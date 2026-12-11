@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { pinyinToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_DIR = join(ROOT, 'schema');
@@ -43,6 +44,7 @@ export const LIST_FIELDS = new Set([
   'classes/specs/range',
   'units/mission',
   'equipment/names',
+  'equipment/name_reading',
 ]);
 
 /** 履歴の項目（from / to で期間ごとの値） */
@@ -164,7 +166,9 @@ export const LENGTH_BEAM_RATIO = { min: 1.5, max: 15 };
 /** 排水量（t）÷ 全長（m）³ の範囲（外れれば注意）。いまの data は 0.0015〜0.0103 */
 export const DISPLACEMENT_LENGTH_RATIO = { min: 0.0007, max: 0.015 };
 /** 運営の推定の出典（これだけに拠る claim は high にしない）。まとめ（ZH-MISC など）や観測（EST-OBS）は含めない */
-export const ESTIMATE_SOURCES = ['EST-OPS'];
+export const ESTIMATE_SOURCES = ['EST-OPS', 'OPS-KANA'];
+/** 運営の転写（ピンイン準拠）。この出典の読みはピンインから規則どおりに写したものでなければならない */
+export const KANA_SOURCE = 'OPS-KANA';
 /** 出力：MW でこれより大きい値、kW・hp などでこれより小さい値は単位の書き違い */
 export const POWER_MW_MAX = 1000;
 export const POWER_SMALL_MIN = 100;
@@ -1152,6 +1156,9 @@ export function checkData(data, files = {}, options = {}) {
     });
   }
 
+  // 19b. 名前の読み（README の「名前の読み」）
+  checkReadings(data, err, warn);
+
   // 20. 参考写真（media.json）
   checkMedia(data, ids, rowsById, now, options, err, warn);
 
@@ -1161,6 +1168,88 @@ export function checkData(data, files = {}, options = {}) {
   });
 
   return { errors, warnings };
+}
+
+const periodKey = (c) => JSON.stringify([c.role ?? null, c.from ?? null, c.to ?? null]);
+
+/**
+ * 名前の読み：
+ * - 個艦の name_ja_kana・name_pinyin は name_ja と同じ数・同じ順・同じ role と期間で並ぶ
+ * - ピンインが音節に分けられ、音節の数が艦名の漢字の数と合う
+ * - 運営の転写（OPS-KANA）の読みは、ピンインから規則どおりに写した形。慣用の形にするときは note を「慣用」で始め、規則の形を「」で書く
+ * - 装備の name_reading は、読む部分（of）が name_ja か names の名の頭にあり、カタカナとピンインが合う
+ * - 艦級の name_nato_ja があるのに name_nato が無ければ注意
+ */
+function checkReadings(data, err, warn) {
+  const checkKana = (kind, ptr, kana, pinyin, claimNote, useRule) => {
+    const rule = pinyinToKana(pinyin);
+    if (rule === null || !useRule) return;
+    if (kana === rule) return;
+    if (claimNote?.startsWith('慣用') && claimNote.includes(`「${rule}」`)) return;
+    err(kind, ptr, `運営の転写の読みが、ピンイン ${JSON.stringify(pinyin)} を規則で写した「${rule}」と違う：「${kana}」（慣用の形なら note を「慣用」で始め、規則の形「${rule}」を書く）`);
+  };
+  const checkPinyin = (kind, ptr, pinyin, name) => {
+    if (!splitPinyin(pinyin)) {
+      err(kind, ptr, `ピンインを音節に分けられない：${JSON.stringify(pinyin)}（声調記号は 1 音節に 1 つ。母音で始まる 2 つ目からの音節の前にアポストロフィ）`);
+      return false;
+    }
+    const n = syllableCount(pinyin);
+    const h = hanziCount(name);
+    if (n !== h) {
+      err(kind, ptr, `ピンイン ${JSON.stringify(pinyin)} の音節の数（${n}）が「${name}」の漢字の数（${h}）と合わない`);
+      return false;
+    }
+    return true;
+  };
+  data.ships.forEach((s, i) => {
+    const names = s.name_ja ?? [];
+    for (const key of ['name_ja_kana', 'name_pinyin']) {
+      const cs = s[key];
+      if (!cs) {
+        if (names.length) warn('ships', `/${i}`, `艦名（name_ja）があるのに ${key} が無い`);
+        continue;
+      }
+      if (!names.length) {
+        err('ships', `/${i}/${key}`, `艦名（name_ja）が無いのに ${key} がある`);
+        continue;
+      }
+      if (cs.length !== names.length) {
+        err('ships', `/${i}/${key}`, `${key} の claim の数（${cs.length}）が name_ja の数（${names.length}）と違う（同じ順・同じ role と期間で並べる）`);
+        continue;
+      }
+      cs.forEach((c, j) => {
+        if (periodKey(c) !== periodKey(names[j])) {
+          err('ships', `/${i}/${key}/${j}`, `${key} の role・期間が name_ja の ${j} 番目（${JSON.stringify(names[j].v)}）と違う`);
+        }
+      });
+    }
+    const kana = s.name_ja_kana;
+    const pin = s.name_pinyin;
+    if (!pin || pin.length !== names.length) return;
+    pin.forEach((p, j) => {
+      const ok = checkPinyin('ships', `/${i}/name_pinyin/${j}/v`, p.v, names[j].v);
+      if (ok && kana?.length === names.length) {
+        const k = kana[j];
+        checkKana('ships', `/${i}/name_ja_kana/${j}/v`, k.v, p.v, k.note, k.src.includes(KANA_SOURCE));
+      }
+    });
+  });
+  data.equipment.forEach((e, i) => {
+    const labels = [...(e.name_ja ?? []).map((c) => c.v), ...(e.names ?? []).map((c) => c.v.name)];
+    (e.name_reading ?? []).forEach((c, j) => {
+      const { of, kana, pinyin } = c.v;
+      const ptr = `/${i}/name_reading/${j}/v`;
+      if (!labels.some((l) => l.startsWith(of))) {
+        err('equipment', `${ptr}/of`, `読む部分「${of}」が name_ja・names のどの名の頭にも無い`);
+      }
+      if (checkPinyin('equipment', `${ptr}/pinyin`, pinyin, of)) {
+        checkKana('equipment', `${ptr}/kana`, kana, pinyin, c.note, c.src.includes(KANA_SOURCE));
+      }
+    });
+  });
+  data.classes.forEach((c, i) => {
+    if (c.name_nato_ja && !c.name_nato) warn('classes', `/${i}/name_nato_ja`, 'NATO 名のカタカナがあるのに name_nato（ラテン文字）が無い');
+  });
 }
 
 /** Commons の URL の名（%xx を戻し、_ を空白にする） */

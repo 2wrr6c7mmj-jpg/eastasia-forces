@@ -88,6 +88,8 @@ function targetText(t) {
 }
 const fRangeT = (unit) => (v, c) => `${esc(numQual(numText(v.value, unit), c.qualifier))} <span class="tgt">${esc(targetText(v.target))}</span>`;
 const fBand = (v) => esc(`${v.band} 帯（${v.system === 'nato' ? 'NATO' : 'IEEE'}）`);
+/** 中国名の読み（鷹撃＝インジー、Yīngjī） */
+const fReading = (v) => `${esc(v.of)}＝${esc(v.kana)} <span class="lbl">${esc(v.pinyin)}</span>`;
 const fName = (v) => `${esc(v.name)} <span class="lbl">${esc(NAME_KIND_JA[v.kind] ?? v.kind)}</span>`;
 
 // ---- 探す文字 ----
@@ -97,13 +99,13 @@ function claimTexts(claims) {
 }
 function classText(db, c) {
   const hulls = (db.shipsByClass.get(c.id) ?? []).map((s) => (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' ')).join(' ');
-  return norm([c.id, claimTexts(c.name_ja), claimTexts(c.name_local), claimTexts(c.name_nato), hulls].join(' '));
+  return norm([c.id, claimTexts(c.name_ja), claimTexts(c.name_local), claimTexts(c.name_nato), claimTexts(c.name_nato_ja), hulls].join(' '));
 }
 function shipText(s) {
-  return norm([s.id, (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' '), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana)].join(' '));
+  return norm([s.id, (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' '), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana), claimTexts(s.name_pinyin)].join(' '));
 }
 function eqText(e) {
-  return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names)].join(' '));
+  return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names), (e.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' '));
 }
 const matches = (text, q) => !q || norm(q).split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 
@@ -251,6 +253,7 @@ function cls(db, route) {
       claimsRow('艦種', c.type, { fmt: typeF }),
       claimsRow('型式', c.name_local, { fmt: fText }),
       claimsRow('NATO 名', c.name_nato, { fmt: fText }),
+      claimsRow('NATO 名（カタカナ）', c.name_nato_ja, { fmt: fText }),
       claimsRow('状態', c.status, { fmt: fStatus, qualOn: 'from' }),
       claimsRow('派生の元', c.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
@@ -321,6 +324,7 @@ function ship(db, route) {
       claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db), qualOn: 'from' }),
       claimsRow('艦名', s.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('読み', s.name_ja_kana, { fmt: fText, qualOn: 'from' }),
+      claimsRow('ピンイン', s.name_pinyin, { fmt: fText, qualOn: 'from' }),
       claimsRow('現地名', s.name_local, { fmt: fText, qualOn: 'from' }),
       claimsRow('ローマ字', s.name_latin, { fmt: fText, qualOn: 'from' }),
       claimsRow('艦級', s.class, { fmt: ref }),
@@ -418,6 +422,7 @@ function eq(db, route) {
       claimsRow('種類', e.kind, { fmt: fk }),
       claimsRow('名前', e.name_ja, { fmt: fText }),
       claimsRow('別名', e.names, { fmt: fName, list: true }),
+      claimsRow('中国名の読み', e.name_reading, { fmt: fReading, list: true }),
       claimsRow('派生の元', e.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
       claimsRow('射撃管制レーダー', e.fire_control_radar, { fmt: fRef(db) }),

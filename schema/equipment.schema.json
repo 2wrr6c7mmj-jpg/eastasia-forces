@@ -114,6 +114,10 @@
           "unevaluatedProperties": false
         }
       },
+      "name_reading": {
+        "description": "中国名の読み（一覧。系統の名ごとに 1 claim。例：{of: 鷹撃, kana: インジー, pinyin: Yīngjī}）",
+        "$ref": "defs.schema.json#/$defs/readingClaims"
+      },
       "perf": {
         "description": "性能。項目名に単位を入れ、値は出典の単位のまま。1 つの値の項目（両方正しい値は role で分ける）",
         "type": "object",
