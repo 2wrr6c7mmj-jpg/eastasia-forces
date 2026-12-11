@@ -43,6 +43,10 @@
         "description": "日本語の呼び名",
         "$ref": "defs.schema.json#/$defs/textClaims"
       },
+      "status": {
+        "description": "艦級としての状態。1 隻でも就役していれば active。期間が分かれば from / to",
+        "$ref": "defs.schema.json#/$defs/classStatusClaims"
+      },
       "specs": {
         "description": "諸元。1 つの値を持つ項目（航続だけは一覧）",
         "type": "object",

@@ -1,1 +1,1418 @@
-[]
+[
+  {
+    "id": "CN-cls-001",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "001型",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "048工程は改装事業名"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "001型（遼寧）",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-002",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "002型",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "002型（山東）",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-003",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-003",
+          "WZ-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "003型",
+        "src": [
+          "WE-003",
+          "WZ-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "003型（福建）",
+        "src": [
+          "WE-003",
+          "WZ-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "from": "2025-11-05",
+        "src": [
+          "WE-003",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-004",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "原子力空母"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "004型",
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "004型",
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "building",
+        "src": [
+          "WE-004",
+          "N-CSIS004",
+          "N-SCMP004"
+        ],
+        "conf": "low",
+        "asof": "2026-11",
+        "note": "1 隻建造中。進水は早くて 2027 年との分析"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-075",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LHD",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "075型",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yushen",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "075型",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-076",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LHD",
+        "src": [
+          "WE-076",
+          "WZ-076"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "強襲揚陸艦・無人機母艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "076型",
+        "src": [
+          "WE-076",
+          "WZ-076"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yulan",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "076型",
+        "src": [
+          "WE-076",
+          "WZ-076"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "trials",
+        "src": [
+          "N-XH1206",
+          "WZ-076"
+        ],
+        "conf": "high",
+        "asof": "2026-12-06",
+        "note": "1 隻（51 四川）が海上試験済みで「即将入列」と公表。就役日は未公表"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-071",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LPD",
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "071型",
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuzhao",
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "071型",
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-071",
+          "WE-LIST",
+          "WZ-071"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-055",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "大型駆逐艦。NATO・米国防総省は巡洋艦とする"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "055型",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Renhai",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "055型",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-055",
+          "WZ-055",
+          "N-XH1206"
+        ],
+        "conf": "high",
+        "asof": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052D",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052D型",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luyang III",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "052D型",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052DL",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-052D",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052DL型",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luyang III",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "052DL型",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052C",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052C型",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luyang II",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "052C型",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052B型",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luyang I",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "052B型",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-051C",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "051C型",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luzhou",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "051C型",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-051B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "051B型",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luhai",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "051B型（深圳）",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-051B",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "1 隻（167 深圳）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-956E",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "956E型",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Sovremenny",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "956E型（ソブレメンヌイ級）",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST",
+          "WZ-956",
+          "WE-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "136・137"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-956EM",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-956E",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "956EM型",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Sovremenny",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "956EM型（ソブレメンヌイ級）",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST",
+          "WZ-956",
+          "WE-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "138・139"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052型",
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luhu",
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "052型",
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "1 隻（113 青島）。112 哈爾浜は 2026-08-28 退役"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054B型",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangkai III",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "054B型",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054A型",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangkai II",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "054A型",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "054A+ は 054A 型の中の区分として扱い、別の艦級の行にしない"
+  },
+  {
+    "id": "CN-cls-054AG",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-054A",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054AG型",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangkai II",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "054AG型",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054型",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangkai I",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "054型",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-054",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-053H3",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "053H3型",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangwei II",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "053H3型",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-053H3",
+          "WE-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "10 隻建造。中国海軍に 7（うち 2 は試験艦、2 は練習艦に転用）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-056",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFL",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "中国では導弾護衛艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "056型",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangdao",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "056型",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "transferred",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "22 隻が 2021-11〜2022-05 に全艦海警へ移管"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-056A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFL",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "中国では導弾護衛艦"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-056",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "056A型",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jiangdao",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "056A型",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  }
+]

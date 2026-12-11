@@ -588,3 +588,52 @@ test('公開の文書・見本・スキーマに内部の部署名（〇部）�
     assert.ok(!/[0-9０-９二三四五六七八九]部/.test(text), `${f} に部署名がある`);
   }
 });
+
+// ---- 艦級の状態 ----
+
+test('艦級の状態：建造中・試験中・就役・退役・移管を通す', () => {
+  const d = examples();
+  for (const v of ['building', 'trials', 'active', 'retired', 'transferred']) {
+    row(d.classes, 'CN-cls-056A').status[0].v = v;
+    expectNoError(d);
+  }
+});
+
+test('艦級の状態：語彙の外（個艦だけの fitting_out など）を弾く', () => {
+  for (const v of ['fitting_out', 'in_service']) {
+    const d = examples();
+    row(d.classes, 'CN-cls-056A').status[0].v = v;
+    expectError(d, '形が違う');
+  }
+});
+
+test('艦級の状態：出典の無い claim を弾く', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-004').status[0].src;
+  expectError(d, '形が違う');
+});
+
+test('艦級の状態：値の違う claim の期間が重なれば注意（056 の就役と移管）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-056').status[0].to = '2022-05';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('status の期間が重なる')));
+});
+
+test('艦級の状態：艦級に移管先（transferred_to）を書くと弾く（移管先は個艦で持つ）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-056').transferred_to = [{ v: { country: 'CN', service: 'coast_guard' }, src: ['WE-056'], conf: 'high' }];
+  expectError(d, '形が違う');
+});
+
+test('data/：派生の艦級は元の艦級を指し、元の艦級は派生でない', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const byId = new Map(data.classes.map((c) => [c.id, c]));
+  for (const c of data.classes) {
+    for (const p of c.variant_of ?? []) {
+      assert.ok(byId.has(p.v), `${c.id} の元 ${p.v} が無い`);
+      assert.ok(!byId.get(p.v).variant_of, `${c.id} の元 ${p.v} がさらに派生`);
+    }
+  }
+});

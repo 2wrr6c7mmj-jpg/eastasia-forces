@@ -25,6 +25,18 @@
         "asof": "2026-12-10"
       }
     ],
+    "status": [
+      {
+        "v": "active",
+        "from": "2012-09-25",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "specs": {
       "displacement_light_t": [
         {
@@ -316,6 +328,16 @@
           "WE-004"
         ],
         "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "building",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "low",
         "asof": "2026-12-10"
       }
     ],
@@ -764,6 +786,27 @@
         "conf": "medium",
         "asof": "2026-12-10"
       }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "to": "2021-11",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "transferred",
+        "from": "2021-11",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "全艦が海警へ移管。移管先は個艦の transferred_to で持つ"
+      }
     ]
   },
   {
@@ -787,6 +830,16 @@
           "WE-056"
         ],
         "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "high",
         "asof": "2026-12-10"
       }
     ],

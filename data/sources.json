@@ -1,1 +1,374 @@
-[]
+[
+  {
+    "id": "WE-LIST",
+    "kind": "web",
+    "title": "英 WP「List of ships of the People's Liberation Army Navy」",
+    "url": "https://en.wikipedia.org/wiki/List_of_ships_of_the_People%27s_Liberation_Army_Navy",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-001",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Liaoning」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Liaoning",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-001",
+    "kind": "web",
+    "title": "中 WP「辽宁号航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/辽宁号航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-002",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Shandong」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Shandong",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-002",
+    "kind": "web",
+    "title": "中 WP「山东号航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/山东号航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-003",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Fujian」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Fujian",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-003",
+    "kind": "web",
+    "title": "中 WP「福建號航空母艦」",
+    "url": "https://zh.wikipedia.org/wiki/福建號航空母艦",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-004",
+    "kind": "web",
+    "title": "英 WP「Type 004 aircraft carrier」",
+    "url": "https://en.wikipedia.org/wiki/Type_004_aircraft_carrier",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-004",
+    "kind": "web",
+    "title": "中 WP「004型航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/004型航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-075",
+    "kind": "web",
+    "title": "英 WP「Type 075 landing helicopter dock」",
+    "url": "https://en.wikipedia.org/wiki/Type_075_landing_helicopter_dock",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-075",
+    "kind": "web",
+    "title": "中 WP「075型两栖攻击舰」",
+    "url": "https://zh.wikipedia.org/wiki/075型两栖攻击舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-076",
+    "kind": "web",
+    "title": "英 WP「Type 076 landing helicopter dock」",
+    "url": "https://en.wikipedia.org/wiki/Type_076_landing_helicopter_dock",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-076",
+    "kind": "web",
+    "title": "中 WP「076型两栖攻击舰」",
+    "url": "https://zh.wikipedia.org/wiki/076型两栖攻击舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-071",
+    "kind": "web",
+    "title": "英 WP「Type 071 amphibious transport dock」",
+    "url": "https://en.wikipedia.org/wiki/Type_071_amphibious_transport_dock",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-071",
+    "kind": "web",
+    "title": "中 WP「071型综合登陆舰」",
+    "url": "https://zh.wikipedia.org/wiki/071型综合登陆舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-055",
+    "kind": "web",
+    "title": "英 WP「Type 055 destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_055_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-055",
+    "kind": "web",
+    "title": "中 WP「055型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/055型导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-052D",
+    "kind": "web",
+    "title": "英 WP「Type 052D destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_052D_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-052D",
+    "kind": "web",
+    "title": "中 WP「052D型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/052D型导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-052C",
+    "kind": "web",
+    "title": "英 WP「Type 052C destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_052C_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-052C",
+    "kind": "web",
+    "title": "中 WP「052C型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/052C型导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-052B",
+    "kind": "web",
+    "title": "英 WP「Type 052B destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_052B_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-052B",
+    "kind": "web",
+    "title": "中 WP「052B型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/052B型导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-052",
+    "kind": "web",
+    "title": "英 WP「Type 052 destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_052_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-051C",
+    "kind": "web",
+    "title": "英 WP「Type 051C destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_051C_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-051C",
+    "kind": "web",
+    "title": "中 WP「051C型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/051C型导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-051B",
+    "kind": "web",
+    "title": "英 WP「Chinese destroyer Shenzhen」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_destroyer_Shenzhen",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "Type 051B の転送先"
+  },
+  {
+    "id": "WE-956",
+    "kind": "web",
+    "title": "英 WP「Sovremenny-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Sovremenny-class_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-956",
+    "kind": "web",
+    "title": "中 WP「现代级导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/现代级导弹驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-054B",
+    "kind": "web",
+    "title": "英 WP「Type 054B frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_054B_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-054B",
+    "kind": "web",
+    "title": "中 WP「054B型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/054B型导弹护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-054A",
+    "kind": "web",
+    "title": "英 WP「Type 054A frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_054A_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-054A",
+    "kind": "web",
+    "title": "中 WP「054A型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/054A型导弹护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-054",
+    "kind": "web",
+    "title": "英 WP「Type 054 frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_054_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-053H3",
+    "kind": "web",
+    "title": "英 WP「Type 053H3 frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_053H3_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-053H3",
+    "kind": "web",
+    "title": "中 WP「053H3型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/053H3型导弹护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-056",
+    "kind": "web",
+    "title": "英 WP「Type 056 corvette」",
+    "url": "https://en.wikipedia.org/wiki/Type_056_corvette",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-056",
+    "kind": "web",
+    "title": "中 WP「056型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/056型导弹护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "N-XH1206",
+    "kind": "web",
+    "title": "新華網 2026-12-06「183舰舰名为珠海舰 四川舰即将加入人民海军战斗序列」",
+    "url": "https://www.news.cn/20261206/023462df9c294286aa7028babdc1e5d2/c.html",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "N-CSIS004",
+    "kind": "web",
+    "title": "CSIS「A New Supercarrier Emerges」",
+    "url": "https://features.csis.org/hiddenreach/china-fourth-carrier/",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "004 型の衛星画像分析。検索結果の題名で確認"
+  },
+  {
+    "id": "N-SCMP004",
+    "kind": "web",
+    "title": "SCMP「new images suggest China's fourth aircraft carrier could launch 2027」",
+    "url": "https://www.scmp.com/news/china/military/article/3372578/new-images-suggest-chinas-fourth-aircraft-carrier-could-launch-2027-analysts-say",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の題名で確認"
+  }
+]
