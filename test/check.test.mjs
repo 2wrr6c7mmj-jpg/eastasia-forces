@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { checkData, checkDir, loadData, isRealDate, claimGroups, todayInTokyo } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -752,4 +753,95 @@ test('予備役：予備役と退役が出典で割れる艦級（091）は誤�
   const { errors, warnings } = check(examples());
   assert.deepEqual(errors, []);
   assert.ok(!warnings.some((w) => w.message.includes('status')), JSON.stringify(warnings));
+});
+
+// ---- 審査の指摘（段階 4a） ----
+
+const dataRows = () => structuredClone(loadData(join(ROOT, 'data')).data);
+
+test('旧名：to の無い旧名を弾く（遼寧の Varyag）', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').to;
+  expectError(d, '旧名に to が無い');
+});
+
+test('旧名：data/ の 956 型の旧名から to を消すと弾く（杭州の Vazhny）', () => {
+  const d = dataRows();
+  delete row(d.ships, 'CN-ship-136').name_latin[0].to;
+  expectError(d, '旧名に to が無い');
+});
+
+test('旧名：data/ の旧名はどれも to で終わる', () => {
+  for (const s of dataRows().ships) {
+    for (const c of s.name_latin ?? []) {
+      if (c.note?.startsWith('旧名')) assert.ok(c.to, `${s.id} の ${c.v} に to が無い`);
+    }
+  }
+});
+
+test('052DL：3 次の 5 隻は 052D と 052DL の割れとして持つ', () => {
+  const d = dataRows();
+  for (const id of ['CN-ship-165-zhanjiang', 'CN-ship-133-baotou', 'CN-ship-163-jiaozuo', 'CN-ship-134-shaoxing', 'CN-ship-157']) {
+    const cls = row(d.ships, id).class;
+    assert.deepEqual(cls.map((c) => c.v).sort(), ['CN-cls-052D', 'CN-cls-052DL'], id);
+    assert.ok(claimGroups(cls).some((g) => g.split), `${id} の艦級が割れとして読まれない`);
+  }
+});
+
+test('状態：艦級が active なのに、状態のある個艦のどれも就役していなければ注意', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').status = [{ v: 'trials', src: ['WE-001'], conf: 'high' }];
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('艦級の status が active なのに')), JSON.stringify(warnings));
+});
+
+test('状態：状態のある個艦がいるのに艦級に status が無ければ注意', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-001').status;
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('status が無い')), JSON.stringify(warnings));
+});
+
+test('状態：建造中の個艦がいるのに艦級が retired だけなら注意', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-004').status = [{ v: 'retired', src: ['WE-004'], conf: 'low' }];
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('CN-ship-004-1')), JSON.stringify(warnings));
+});
+
+const addRescueShip = (d, id, prefix) => {
+  const s = structuredClone(row(d.ships, 'CN-ship-121-changxingdao'));
+  s.id = id;
+  if (prefix === undefined) delete s.hull_numbers[0].prefix;
+  else s.hull_numbers[0].prefix = prefix;
+  d.ships.push(s);
+};
+
+test('接頭辞：同じ接頭辞と番号を現役の 2 隻が使えば弾く（北救121）', () => {
+  const d = examples();
+  addRescueShip(d, 'CN-ship-121-other', '北救');
+  expectError(d, '艦番号 北救121');
+});
+
+test('接頭辞：接頭辞が違えば同じ番号でも通す（北救121 と南救121、接頭辞の無い 121）', () => {
+  const d = examples();
+  addRescueShip(d, 'CN-ship-121-south', '南救');
+  addRescueShip(d, 'CN-ship-121-plain');
+  expectNoError(d);
+});
+
+test('形：接頭辞の前後の空白を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].prefix = ' 北救';
+  expectError(d, '形が違う');
+});
+
+test('Actions の中では、件数の要約を notice で出す（注釈が 10 件で切れても件数が分かる）', () => {
+  const r = spawnSync(process.execPath, [join(ROOT, 'scripts/check.mjs'), 'examples'], {
+    cwd: ROOT, env: { ...process.env, GITHUB_ACTIONS: 'true' }, encoding: 'utf8',
+  });
+  assert.match(r.stdout, /::notice title=examples の件数::examples：誤り 0 件、注意 \d+ 件/);
 });

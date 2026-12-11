@@ -387,32 +387,76 @@ export function checkData(data, files = {}, options = {}) {
     if (!transferred && s.transferred_to) err('ships', `/${i}/transferred_to`, 'transferred_to があるのに status に transferred が無い');
   });
 
+  // 15a. 旧名（note が「旧名」で始まる名前の claim）は to で終える。to が無いと、いまの名前として読める
+  for (const kind of ['ships', 'units']) {
+    data[kind].forEach((r, i) => {
+      for (const key of HISTORY_FIELDS[kind].filter((k) => k.startsWith('name_'))) {
+        (r[key] ?? []).forEach((c, j) => {
+          if (c.note?.startsWith('旧名') && !c.to) {
+            err(kind, `/${i}/${key}/${j}`, `旧名に to が無い（いまの名前として読める）：${JSON.stringify(c.v)}`);
+          }
+        });
+      }
+    });
+  }
+
   // 15b. 艦級の status と個艦のいまの状態が食い違わない。
   //      いまの状態は to の無い claim の値。退役・移管の印がある艦は数えない（期間の端が分からないことがある）。
+  //      誤り：
   //      - 就役中の個艦がいるのに、艦級のいまの status に active が無い（building・trials・retired など）
   //      - 建造中・艤装中・試験中の個艦がいるのに、艦級のいまの status が planned だけ
-  //      個艦の艦級が出典で割れていれば、どの候補とも食い違うときだけ誤りにする
+  //      注意：
+  //      - 状態のある個艦がいるのに、艦級に status が無い
+  //      - 建造中・艤装中・試験中の個艦がいるのに、艦級のいまの status に建造・試験・就役のどれも無い（retired だけなど）
+  //      - 艦級のいまの status が active なのに、状態のある個艦のどれも就役していない
+  //      個艦の艦級が出典で割れていれば、どの候補とも食い違うときだけ誤り・注意にする
   const STATUS_JA = { planned: '計画', building: '建造中', fitting_out: '艤装中', trials: '試験中', active: '就役', reserve: '予備役', retired: '退役', transferred: '移管' };
   const nowValues = (claims) => new Set((claims ?? []).filter((c) => !c.to).map((c) => c.v));
-  data.ships.forEach((s, i) => {
+  const BUILDING = ['building', 'fitting_out', 'trials'];
+  const shipNow = (s) => {
     const cs = s.status ?? [];
-    if (cs.some((c) => c.v === 'retired' || c.v === 'transferred')) return;
+    const gone = cs.some((c) => c.v === 'retired' || c.v === 'transferred');
     const now = nowValues(cs);
-    const building = ['building', 'fitting_out', 'trials'].find((v) => now.has(v));
-    if (!now.has('active') && !building) return;
-    const clash = [];
+    return { gone, active: !gone && now.has('active'), building: gone ? undefined : BUILDING.find((v) => now.has(v)) };
+  };
+  const label = (id, set) => `${id}（${[...set].join('・')}）`;
+  const shipsOfClass = new Map(); // 艦級 → 状態のある個艦の いまの状態
+  data.ships.forEach((s, i) => {
+    const st = shipNow(s);
+    if ((s.status ?? []).length) {
+      for (const c of s.class ?? []) {
+        if (!shipsOfClass.has(c.v)) shipsOfClass.set(c.v, []);
+        shipsOfClass.get(c.v).push(st);
+      }
+    }
+    if (!st.active && !st.building) return;
+    const what = st.active ? STATUS_JA.active : STATUS_JA[st.building];
+    const errs = [];
+    const warns = [];
+    let ok = false;
     for (const c of s.class ?? []) {
       const cls = rowsById.get(c.v);
-      if (!cls || !cls.status) return; // 状態の無い艦級とは比べない
+      if (!cls) { ok = true; continue; } // 参照の先が無いことは別に弾く
       const clsNow = nowValues(cls.status);
-      if (!clsNow.size) return;
-      if (now.has('active') && !clsNow.has('active')) clash.push(`${c.v}（${[...clsNow].join('・')}）`);
-      else if (!now.has('active') && [...clsNow].every((v) => v === 'planned')) clash.push(`${c.v}（${[...clsNow].join('・')}）`);
-      else return; // 合う候補がある
+      if (!clsNow.size) { warns.push(`${c.v}（status が無い）`); continue; }
+      if (st.active && !clsNow.has('active')) errs.push(label(c.v, clsNow));
+      else if (!st.active && [...clsNow].every((v) => v === 'planned')) errs.push(label(c.v, clsNow));
+      else if (!st.active && ![...clsNow].some((v) => ['planned', ...BUILDING, 'active'].includes(v))) warns.push(label(c.v, clsNow));
+      else ok = true;
     }
-    if (!clash.length) return;
-    const what = now.has('active') ? STATUS_JA.active : STATUS_JA[building];
-    err('ships', `/${i}/status`, `艦級の status と食い違う：${s.id} は${what}なのに、艦級 ${clash.join('、')}の status が合わない`);
+    if (ok) return;
+    if (errs.length && !warns.length) {
+      err('ships', `/${i}/status`, `艦級の status と食い違う：${s.id} は${what}なのに、艦級 ${errs.join('、')}の status が合わない`);
+    } else if (errs.length || warns.length) {
+      warn('ships', `/${i}/status`, `艦級の status と合わないかもしれない：${s.id} は${what}なのに、艦級 ${[...errs, ...warns].join('、')}`);
+    }
+  });
+  data.classes.forEach((c, i) => {
+    const list = shipsOfClass.get(c.id);
+    if (!list || !list.length) return;
+    if (nowValues(c.status).has('active') && !list.some((st) => st.active)) {
+      warn('classes', `/${i}/status`, `艦級の status が active なのに、状態のある個艦のどれも就役していない：${c.id}`);
+    }
   });
 
   // 16. 同じ国で同じ艦番号を別の艦が同じ時期に使っていない。
@@ -451,7 +495,7 @@ export function checkData(data, files = {}, options = {}) {
       else if (!last) end = hs[j + 1].from ? lowerBound(hs[j + 1].from) : null;
       else end = span.end;
       const current = last && !h.to && !span.gone;
-      const key = `${s.country}:${h.v}`;
+      const key = JSON.stringify([s.country, h.prefix ?? '', h.v]); // 接頭辞（北救 など）と番号の組で見る
       if (!hulls.has(key)) hulls.set(key, []);
       hulls.get(key).push({ ship: s.id, i, j, start, end, current });
       // 古い順に並んでいる
@@ -469,7 +513,8 @@ export function checkData(data, files = {}, options = {}) {
         if (x.ship === y.ship) continue;
         if (!(before(x.start, y.end) && before(y.start, x.end))) continue;
         const known = [x.start, x.end, y.start, y.end].every((d) => d !== null);
-        const msg = `艦番号 ${key.split(':')[1]} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
+        const [, prefix, number] = JSON.parse(key);
+        const msg = `艦番号 ${prefix}${number} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
         if (x.current && y.current) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
         else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
         else warn('ships', `/${y.i}/hull_numbers/${y.j}`,
@@ -553,6 +598,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       if (inActions) console.log(`::error file=${e.file}::${escapeAnnotation(`${e.path} ${e.message}`)}`);
     }
     console.log(`${d}：誤り ${errors.length} 件、注意 ${warnings.length} 件`);
+    // 注釈は種類ごとに 10 件で切れるので、件数の要約を notice で 1 行出す
+    if (inActions) console.log(`::notice title=${d} の件数::${d}：誤り ${errors.length} 件、注意 ${warnings.length} 件`);
     if (errors.length) failed = true;
   }
   process.exit(failed ? 1 : 0);
