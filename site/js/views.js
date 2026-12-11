@@ -264,7 +264,7 @@ function cls(db, route) {
     sec('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : ''),
     sec('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : ''),
     sec('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : ''),
-    sec('写真', galleryHtml(db.mediaFor.get(c.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(c.id), db.imgFiles)),
     sec(`個艦 ${ships.length}`, ships.length ? shipRows(db, ships, { showClass: false }) : ''),
   ]);
   return { title: nameOf(db, c.id), html };
@@ -334,7 +334,7 @@ function ship(db, route) {
       claimsRow('就役', s.commissioned, { fmt: fDate }),
       claimsRow('退役', s.decommissioned, { fmt: fDate }),
     ]) + rowNote(s.note)),
-    sec('写真', galleryHtml(db.mediaFor.get(s.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(s.id), db.imgFiles)),
   ]);
   return { title: nameOf(db, s.id), html };
 }
@@ -425,7 +425,7 @@ function eq(db, route) {
     ]) + rowNote(e.note)),
     sec('性能', (labels.length ? `<p class="ns-note">${labels.map((l) => `<span class="chip chip-ns">${esc(l)}</span>`).join('')}<span>の札の値は艦載型の数字ではない</span></p>` : '') + kv(perfRows)),
     sec(`載せている艦級 ${byCls.size}`, usersHtml),
-    sec('写真', galleryHtml(db.mediaFor.get(e.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(e.id), db.imgFiles)),
   ]);
   return { title: nameOf(db, e.id), html };
 }
@@ -572,14 +572,15 @@ function about() {
     sec('利用条件', `<p>データの多くは Wikipedia の記事を元に変更して作成しました（値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています）。Wikipedia を元にしたデータは ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します。元の記事は各値の出典の記号からたどれます。著作者は各記事の履歴で示されます。</p>
 <p>Wikipedia 以外の出典の利用条件は、出典の頁に書いています。運営の推定・まとめは出典の種類を「推定・まとめ」にしています。</p>
 <p>データの JSON：<a href="data/classes.json">classes</a>・<a href="data/ships.json">ships</a>・<a href="data/equipment.json">equipment</a>・<a href="data/units.json">units</a>・<a href="data/places.json">places</a>・<a href="data/sources.json">sources</a>・<a href="data/media.json">media</a></p>`),
-    sec('写真', `<p>写真は参考です。画像はこのサイトに置かず、Wikimedia Commons から読みます。データの利用条件でなく、写真ごとの利用条件で使えます。</p>
+    sec('写真', `<p>写真は参考です。Wikimedia Commons の写真を縮小して、このサイトから出しています。データの利用条件でなく、写真ごとの利用条件で使えます。</p>
 <ul class="plain">
 <li>写真の下に作者の表示（credit）、利用条件（条文への link）、元の頁への link を出します</li>
 <li>CC の 3.0 以前の写真は題（ファイル名）も出します</li>
 <li>縮小のほかは加工せず、切り抜きません。透かしは消しません</li>
+<li>写真を押すと Commons の写真の頁が開きます。読み込めない写真は、画像の代わりにその旨を出します（作者の表示と元の頁への link は残します）</li>
 <li>「写っている物」を開くと、確度・根拠・目視の有無が見られます</li>
 </ul>`),
-    sec('外部への通信', `<p>写真を読むときだけ upload.wikimedia.org に接続します。ほかの外部のスクリプト・フォント・計測は使いません。</p>`),
+    sec('外部への通信', `<p>写真は公開のときに取り込んで、このサイトから出します。閲覧のときに Wikimedia などの外部には接続しません。外部のスクリプト・フォント・計測も使いません。外部への接続は、利用条件・元の頁・出典の link を押したときだけです。</p>`),
   ]);
   return { title: 'このサイトについて', html };
 }

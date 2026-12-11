@@ -1,10 +1,13 @@
 // 公開の出力を組む：site/ と data/ を 1 つの置き場（既定は dist/）にまとめる。
-// 使い方：node scripts/build-site.mjs [出力の置き場]
+// 使い方：node scripts/build-site.mjs [出力の置き場] [--images]
 // - site/ の中身をそのまま写す（index.html の {{SITE_NAME}} は site/js/config.js のサイト名に置き換える）
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
+// - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
+//   取り込めた写真の一覧は img/files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fetchImages, writeImgIndex } from './fetch-images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -18,8 +21,12 @@ function files(dir) {
   return out;
 }
 
-/** 出力を組み、写したファイルの一覧（出力からの道筋と大きさ）を返す */
-export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT } = {}) {
+/**
+ * 出力を組み、写したファイルの一覧（出力からの道筋と大きさ）を返す。
+ * images が真なら写真を取り込む（imageOptions は fetchImages に渡す。試験で取り込む関数を差し替える）。
+ * 取り込めなかった写真は返り値の failedImages（{id, status} の配列）に入れる。
+ */
+export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, images = false, imageOptions = {} } = {}) {
   const out = resolve(outDir);
   if (out === resolve(root) || !relative(resolve(root), out) || out === '/') throw new Error(`出力の置き場が不正：${out}`);
   rmSync(out, { recursive: true, force: true });
@@ -41,11 +48,34 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT } = {
     if (f.endsWith('.json')) put(rel, JSON.stringify(JSON.parse(readFileSync(f, 'utf8'))));
     else if (f.endsWith('.md')) put(rel, readFileSync(f));
   }
+  let imgFiles = {};
+  let failedImages = [];
+  if (images) {
+    const media = JSON.parse(readFileSync(join(root, 'data/media.json'), 'utf8'));
+    const got = await fetchImages(media, out, imageOptions);
+    imgFiles = got.files;
+    failedImages = got.failed;
+    written.push(...got.written);
+  }
+  written.push(writeImgIndex(out, imgFiles));
+  written.failedImages = failedImages;
   return written;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const written = await buildSite(process.argv[2] ? resolve(process.argv[2]) : undefined);
+  const args = process.argv.slice(2);
+  const images = args.includes('--images');
+  const dir = args.find((a) => !a.startsWith('--'));
+  const t0 = Date.now();
+  const written = await buildSite(dir ? resolve(dir) : undefined, { images });
   const total = written.reduce((a, f) => a + f.bytes, 0);
-  console.log(`出力 ${written.length} ファイル・${(total / 1024).toFixed(0)} KiB`);
+  const img = written.filter((f) => f.path.startsWith('img/') && !f.path.endsWith('.json'));
+  const imgBytes = img.reduce((a, f) => a + f.bytes, 0);
+  const sec = ((Date.now() - t0) / 1000).toFixed(0);
+  console.log(`出力 ${written.length} ファイル・${(total / 1024).toFixed(0)} KiB（写真 ${img.length} 枚・${(imgBytes / 1024).toFixed(0)} KiB、${sec} 秒）`);
+  if (images) {
+    // Actions のログ本文は外から読めないので、取り込めなかった写真は注釈に出す
+    for (const f of written.failedImages) console.log(`::warning::写真を取り込めない：${f.id}（HTTP ${f.status}）`);
+    console.log(`::notice::写真 ${img.length} 枚を取り込んだ（${(imgBytes / 1024).toFixed(0)} KiB・${sec} 秒）。取り込めない写真 ${written.failedImages.length} 枚`);
+  }
 }

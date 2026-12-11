@@ -6,14 +6,15 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
-import { parseHash, hashOf, hrefOf } from '../site/js/route.js';
+import { parseHash, hashOf, hrefOf, upOf, backAction } from '../site/js/route.js';
 import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
 import { buildDb, DATA_FILES } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
-import { photoHtml, thumbUrl, isOldCc } from '../site/js/media.js';
+import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX } from '../scripts/fetch-images.mjs';
 import { SITE_NAME } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
 import { buildSite } from '../scripts/build-site.mjs';
@@ -258,6 +259,57 @@ test('一覧の絞り込み', () => {
   assert.equal(n(RESULTS.sources(d, { kind: 'analysis' })), d.sources.filter((s) => s.kind === 'analysis').length);
 });
 
+// ---- 戻るボタン ----
+
+test('戻る：履歴が無ければ 1 つ上の頁。個々の頁はその一覧、それ以外は最初の頁。最初の頁では出さない', () => {
+  const up = (h) => upOf(parseHash(h));
+  assert.equal(up('#/class/CN-cls-055'), '#/classes');
+  assert.equal(up('#/ship/CN-ship-101'), '#/ships');
+  assert.equal(up('#/eq/CN-eq-HHQ-9'), '#/eq');
+  assert.equal(up('#/place/CN-place-x'), '#/places');
+  assert.equal(up('#/unit/CN-unit-x'), '#/units');
+  assert.equal(up('#/source/WE-055'), '#/sources');
+  for (const h of ['#/classes', '#/ships?class=CN-cls-055', '#/eq', '#/about', '#/search', '#/nope']) assert.equal(up(h), '#/', h);
+  assert.equal(up('#/'), null);
+  assert.equal(up(''), null);
+  // data のどの頁でも、行き先は読める頁
+  const d = db();
+  for (const id of d.byId.keys()) {
+    const u = up(hrefOf(id));
+    assert.notEqual(parseHash(u).page, 'notfound', `${id} → ${u}`);
+  }
+});
+
+test('戻る：このサイトの中で進んだ履歴があればブラウザの履歴を戻り、無ければ 1 つ上へ', () => {
+  const r = parseHash('#/class/CN-cls-055');
+  assert.deepEqual(backAction(2, r), { kind: 'history' });
+  assert.deepEqual(backAction(1, r), { kind: 'history' });
+  assert.deepEqual(backAction(0, r), { kind: 'href', href: '#/classes' });
+  assert.deepEqual(backAction(undefined, r), { kind: 'href', href: '#/classes' }); // 直接開いた
+  assert.deepEqual(backAction(null, parseHash('#/about')), { kind: 'href', href: '#/' });
+  assert.equal(backAction(0, parseHash('#/')), null);
+  // 画面の側：押すと history.back()、絞り込みは履歴の state を消さない
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /history\.back\(\)/);
+  assert.ok(!/replaceState\(null/.test(app), '絞り込みが履歴の state（進んだ数）を消す');
+});
+
+test('戻る：ヘッダーの右上、検索ボタンの隣に置き、押せる大きさは 32px 以上', () => {
+  const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
+  const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
+  const tags = [...header.matchAll(/<a class="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(tags, ['brand', 'tsearch', 'tback']);
+  assert.match(header, /<a class="tback"[^>]*aria-label="戻る"[^>]*hidden>/);
+  assert.match(header, /戻る<\/span><\/a>/);
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  const rule = /\.tback \{([^}]+)\}/.exec(css)[1];
+  const px = (name) => Number(new RegExp(`(?:^|;)\\s*${name}:\\s*(\\d+)px`).exec(rule)?.[1] ?? 0);
+  assert.ok(px('height') >= 32, `高さ ${px('height')}px`);
+  assert.ok(px('min-width') >= 32, `幅 ${px('min-width')}px`);
+  assert.match(css, /\.tback\[hidden\] \{ display: none; \}/); // display の指定で hidden が効かなくならない
+  assert.match(css, /\.tsearch \{ margin-left: auto;/); // 検索と戻るが右に寄る
+});
+
 // ---- 写真 ----
 
 test('写真：どの写真にも credit・利用条件の link・元の頁・確度と根拠', () => {
@@ -291,8 +343,220 @@ test('写真：CC の 3.0 以前の判定と縮小の URL', () => {
   assert.equal(isOldCc('PDL-1.0'), false);
   const m = { image_url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/CNS_Zhanjiang_LIMA_2023.jpg', width: 4000 };
   assert.equal(thumbUrl(m, 330), 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/CNS_Zhanjiang_LIMA_2023.jpg/330px-CNS_Zhanjiang_LIMA_2023.jpg');
+  assert.equal(thumbUrl(m), `https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/CNS_Zhanjiang_LIMA_2023.jpg/${IMG_WIDTH}px-CNS_Zhanjiang_LIMA_2023.jpg`);
   assert.equal(thumbUrl({ ...m, width: 300 }, 330), m.image_url); // 元が小さければ元の URL
-  for (const x of db().media) assert.ok(thumbUrl(x, 330).startsWith('https://upload.wikimedia.org/'), x.id);
+  assert.equal(thumbUrl({ image_url: 'https://example.com/a.jpg' }), null);
+  assert.ok([250, 330, 500, 960, 1280].includes(IMG_WIDTH), 'Wikimedia の標準の幅');
+  for (const x of db().media) {
+    assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
+    assert.equal(imgPath(x), `img/${x.id}.${/\.png$/i.test(x.image_url) ? 'png' : 'jpg'}`, x.id);
+  }
+});
+
+test('写真：画像はこのサイトの img/ を読み、押すと Commons の頁を開く', () => {
+  for (const m of db().media) {
+    const html = photoHtml(m, { src: imgPath(m) });
+    assert.ok(html.includes(`<img src="${esc(imgPath(m))}"`), m.id);
+    assert.ok(html.includes(`<a class="ph" href="${esc(m.page_url)}"`), m.id);
+    assert.ok(!/<img src="https?:/.test(html), `${m.id} が外部の画像を読む`);
+    assert.ok(!html.includes(MISSING_TEXT));
+  }
+  // 外部の URL を渡しても画像にしない
+  const m = db().media[0];
+  const ext = photoHtml(m, { src: m.image_url });
+  assert.ok(!ext.includes('<img'));
+  assert.ok(ext.includes(MISSING_TEXT));
+});
+
+test('写真：取り込めなかった写真は画像を出さず「写真を読み込めません」。credit と元の頁は残す', () => {
+  const d = db();
+  const [ok, ng] = d.media;
+  const html = galleryHtml([ok, ng], new Map([[ok.id, imgPath(ok)]]));
+  assert.equal(countOf(html, '<img '), 1);
+  assert.equal(countOf(html, MISSING_TEXT), 1);
+  const ngHtml = photoHtml(ng);
+  assert.ok(ngHtml.includes(MISSING_TEXT));
+  assert.ok(!ngHtml.includes('<img'));
+  assert.ok(ngHtml.includes(esc(ng.credit)));
+  assert.ok(ngHtml.includes(`href="${esc(ng.page_url)}"`));
+  assert.ok(ngHtml.includes(`href="${esc(ng.license.url)}"`));
+  // 一覧が無い（手元の組み立て）頁でも描け、写真の数だけ「読み込めません」
+  const [id, list] = [...d.mediaFor].find(([k]) => d.byId.has(k));
+  const page0 = render(d, parseHash(hrefOf(id))).html;
+  assert.equal(countOf(page0, MISSING_TEXT), list.length);
+  const d2 = buildDb({ ...Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))])), imgFiles: Object.fromEntries(list.map((m) => [m.id, imgPath(m)])) });
+  const page1 = render(d2, parseHash(hrefOf(id))).html;
+  assert.equal(countOf(page1, MISSING_TEXT), 0);
+  assert.equal(countOf(page1, '<img '), list.length);
+});
+
+// ---- 写真の取り込み（ネットワークを使わない。取り込む関数を差し替える） ----
+
+const fakeRes = (status, { type = 'image/jpeg', body = 'JPEGDATA', headers = {} } = {}) => ({
+  status,
+  ok: status >= 200 && status < 300,
+  headers: new Headers({ 'content-type': type, ...headers }),
+  arrayBuffer: async () => new TextEncoder().encode(body).buffer,
+});
+const sampleMedia = (n) => db().media.slice(0, n);
+
+test('取り込み：成功した写真を img/<ID>.<拡張子> に書き、1 枚ずつ間を空ける', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const calls = [];
+    const sleeps = [];
+    let inFlight = 0;
+    const fetchFn = async (url, opt) => {
+      inFlight++;
+      assert.equal(inFlight, 1, '同時に 2 枚以上取っている');
+      calls.push({ url, ua: opt.headers['User-Agent'] });
+      await new Promise((r) => setTimeout(r, 1));
+      inFlight--;
+      return fakeRes(200);
+    };
+    const media = sampleMedia(3);
+    const r = await fetchImages(media, out, { fetchFn, sleep: async (ms) => sleeps.push(ms), delayMs: 1000 });
+    assert.deepEqual(r.failed, []);
+    assert.equal(calls.length, 3);
+    assert.deepEqual(calls.map((c) => c.url), media.map((m) => thumbUrl(m)));
+    assert.deepEqual(sleeps, [1000, 1000]); // 2 枚目から間を空ける
+    for (const m of media) {
+      assert.equal(r.files[m.id], imgPath(m));
+      assert.equal(readFileSync(join(out, imgPath(m)), 'utf8'), 'JPEGDATA');
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：404 は取り直さず、ID と HTTP の番号を返す', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const [a, b] = sampleMedia(2);
+    let n = 0;
+    const fetchFn = async (url) => {
+      n++;
+      return url === thumbUrl(a) ? fakeRes(404, { type: 'text/html' }) : fakeRes(200);
+    };
+    const r = await fetchImages([a, b], out, { fetchFn, sleep: async () => {} });
+    assert.equal(n, 2);
+    assert.deepEqual(r.failed, [{ id: a.id, status: 404 }]);
+    assert.deepEqual(Object.keys(r.files), [b.id]);
+    assert.ok(!existsSync(join(out, imgPath(a))));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：429 は待って取り直す（Retry-After に従う）。取り直しても 429 なら諦める', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const [a, b] = sampleMedia(2);
+    const seq = { [thumbUrl(a)]: [429, 429, 200], [thumbUrl(b)]: [429, 429, 429, 429, 429] };
+    const sleeps = [];
+    const fetchFn = async (url) => fakeRes(seq[url].shift(), { headers: { 'retry-after': '7' } });
+    const r = await fetchImages([a, b], out, { fetchFn, sleep: async (ms) => sleeps.push(ms), delayMs: 1000, retries: 3 });
+    assert.deepEqual(Object.keys(r.files), [a.id]);
+    assert.deepEqual(r.failed, [{ id: b.id, status: 429 }]);
+    assert.equal(seq[thumbUrl(b)].length, 1); // 1 回 + 取り直し 3 回
+    assert.ok(sleeps.filter((ms) => ms === 7000).length >= 5, '429 の後に Retry-After だけ待つ');
+    // Retry-After が無ければ既定の待ち
+    const c = sampleMedia(3)[2];
+    const seq2 = [429, 200];
+    const sleeps2 = [];
+    const r2 = await fetchImages([c], out, { fetchFn: async () => ({ ...fakeRes(seq2.shift()), headers: new Headers({ 'content-type': 'image/jpeg' }) }), sleep: async (ms) => sleeps2.push(ms), retryWaitMs: 5000 });
+    assert.deepEqual(r2.failed, []);
+    assert.ok(sleeps2.includes(5000));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：画像でない返事・通信の失敗も取り込めない写真にする', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const [a, b] = sampleMedia(2);
+    const fetchFn = async (url) => {
+      if (url === thumbUrl(a)) return fakeRes(200, { type: 'text/html', body: '<html>' });
+      throw new Error('ECONNRESET');
+    };
+    const r = await fetchImages([a, b], out, { fetchFn, sleep: async () => {} });
+    assert.deepEqual(r.files, {});
+    assert.deepEqual(r.failed.map((f) => f.id), [a.id, b.id]);
+    assert.match(String(r.failed[0].status), /^200 text\/html/);
+    assert.equal(r.failed[1].status, 'network');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：全体の持ち時間を過ぎたら、残りの写真は取らずに time で返す', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const media = sampleMedia(4);
+    let t = 0;
+    let n = 0;
+    const fetchFn = async () => { n++; t += 400; return fakeRes(200); };
+    const r = await fetchImages(media, out, { fetchFn, sleep: async () => {}, now: () => t, budgetMs: 700 });
+    assert.equal(n, 2);
+    assert.deepEqual(Object.keys(r.files), media.slice(0, 2).map((m) => m.id));
+    assert.deepEqual(r.failed, media.slice(2).map((m) => ({ id: m.id, status: 'time' })));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：名乗り（User-Agent）はサイトの URL だけで、身元・連絡先を入れない', async () => {
+  assert.equal(USER_AGENT, 'eastasia-forces-build/1.0 (+https://eastasia-forces.pages.dev/)');
+  assert.ok(!/@|mailto:|github|gmail|twitter|x\.com/i.test(USER_AGENT));
+  assert.equal(INTERNAL_RE.exec(USER_AGENT), null);
+  const urls = USER_AGENT.match(/https?:\/\/[^\s)]+/g);
+  assert.deepEqual(urls, ['https://eastasia-forces.pages.dev/']);
+  // 実際に送る名乗りも同じ
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const uas = new Set();
+    await fetchImages(sampleMedia(2), out, { fetchFn: async (u, o) => { uas.add(o.headers['User-Agent']); return fakeRes(200); }, sleep: async () => {} });
+    assert.deepEqual([...uas], [USER_AGENT]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：組み立てに差し替えた関数を渡すと img/ と一覧が出力に入り、失敗は返り値に出る', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-site-'));
+  try {
+    const media = db().media;
+    const bad = media[1].id;
+    const fetchFn = async (url) => (url === thumbUrl(media[1]) ? fakeRes(404) : fakeRes(200));
+    const written = await buildSite(join(out, 'dist'), { images: true, imageOptions: { fetchFn, sleep: async () => {} } });
+    const dist = join(out, 'dist');
+    assert.equal(written.length, filesUnder(dist).length);
+    assert.deepEqual(written.failedImages, [{ id: bad, status: 404 }]);
+    const files = JSON.parse(readFileSync(join(dist, IMG_INDEX), 'utf8'));
+    assert.equal(Object.keys(files).length, media.length - 1);
+    assert.ok(!(bad in files));
+    for (const [id, p] of Object.entries(files)) assert.ok(existsSync(join(dist, p)), id);
+    // 出力のどこにも img-src の外部が無い
+    const h = readFileSync(join(dist, '_headers'), 'utf8');
+    assert.deepEqual(/img-src ([^;]+)/.exec(h)[1].trim().split(/\s+/), ["'self'"]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：手元の組み立て（--images なし）はネットワークを使わず、一覧は空', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-site-'));
+  const orig = globalThis.fetch;
+  globalThis.fetch = () => { throw new Error('ネットワークを使った'); };
+  try {
+    const written = await buildSite(join(out, 'dist'));
+    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', IMG_INDEX), 'utf8')), {});
+    assert.deepEqual(written.failedImages, []);
+  } finally {
+    globalThis.fetch = orig;
+    rmSync(out, { recursive: true, force: true });
+  }
 });
 
 // ---- 公開の出力 ----
@@ -329,18 +593,19 @@ test('出力の置き場にリポジトリそのものを渡すと止まる', as
   await assert.rejects(buildSite(ROOT));
 });
 
-test('CSP：画像は自分と upload.wikimedia.org だけ。外部のスクリプト・フォントは使わない', () => {
+test('CSP：画像は自分だけ。外部のスクリプト・フォントは使わない', () => {
   const h = readFileSync(join(ROOT, 'site/_headers'), 'utf8');
   const csp = /Content-Security-Policy:\s*(.+)/.exec(h)[1];
   const dir = (name) => (new RegExp(`(?:^|;)\\s*${name}\\s+([^;]+)`).exec(csp)?.[1] ?? '').trim().split(/\s+/);
-  assert.deepEqual(dir('img-src'), ["'self'", 'https://upload.wikimedia.org']);
+  assert.deepEqual(dir('img-src'), ["'self'"]);
+  assert.ok(!/wikimedia/i.test(csp), 'CSP に Wikimedia が残っている');
   assert.deepEqual(dir('script-src'), ["'self'"]);
   assert.deepEqual(dir('style-src'), ["'self'"]);
   assert.deepEqual(dir('font-src'), ["'self'"]);
   assert.deepEqual(dir('default-src'), ["'self'"]);
   for (const f of filesUnder(join(ROOT, 'site')).filter((f) => /\.(js|css|html)$/.test(f))) {
     const s = readFileSync(f, 'utf8');
-    assert.ok(!/@import|url\(\s*['"]?https?:|<script[^>]+src="https?:/.test(s), `${relative(ROOT, f)} が外部を読む`);
+    assert.ok(!/@import|url\(\s*['"]?https?:|<script[^>]+src="https?:|<img[^>]+src="https?:|upload\.wikimedia\.org/.test(s), `${relative(ROOT, f)} が外部を読む`);
   }
 });
 
@@ -518,6 +783,10 @@ test('公開の工程は check のあと、main への push だけで動き、�
   // プロジェクトの有無は名前の完全一致（grep の語の一致は使わない）
   assert.ok(!/grep -qw/.test(deploy));
   assert.match(deploy, /pages\/projects\/\$PAGES_PROJECT/);
+  // 写真は公開の組み立てで取り込む（鍵を渡さない工程）
+  const build = steps.find((s) => s.includes('build-site.mjs'));
+  assert.match(build, /node scripts\/build-site\.mjs dist --images/);
+  assert.ok(!build.includes('secrets.'));
   // check は push と pull_request の両方で動く
   assert.match(wf, /on:\n  push:\n    branches: \[main\]\n  pull_request:/);
 });

@@ -53,9 +53,12 @@ jobs:
         if: steps.keys.outputs.ok == 'true'
         with:
           node-version: 22
-      - name: 出力の組み立て
+      # 写真の縮小画像を Wikimedia から 1 枚ずつ取り込む（鍵は渡さない）。
+      # 取り込めなかった写真は ::warning 注釈に出し、公開は止めない
+      - name: 出力の組み立て（写真の取り込みを含む）
         if: steps.keys.outputs.ok == 'true'
-        run: node scripts/build-site.mjs dist
+        timeout-minutes: 25
+        run: node scripts/build-site.mjs dist --images
       - name: Pages のプロジェクトが無ければ作る
         if: steps.keys.outputs.ok == 'true'
         env:
