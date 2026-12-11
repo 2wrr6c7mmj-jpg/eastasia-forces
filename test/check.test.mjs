@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, unitCompatible, todayInTokyo, periodEdge } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = '2026-12-11';
@@ -180,7 +180,7 @@ test('まとまり：role が違えば両方正しい値（遼寧の建造所：
 
 test('まとまり：一覧で item が同じなら 1 項目の割れ、違えば別の項目（002 の搭載機）', () => {
   const g = claimGroups(row(examples().classes, 'CN-cls-002').aircraft, { list: true });
-  assert.equal(g.length, 2);
+  assert.equal(g.length, 3); // 計・殲-15・直-18J
   assert.equal(g.find((x) => x.item === '殲-15').split, true);
   assert.equal(g.find((x) => x.item === '直-18J').split, false);
 });
@@ -1559,7 +1559,7 @@ test('諸元：qualifier の付いた値も幅の端として排水量の順に�
 
 test('確度：運営の推定（EST-OPS）だけに拠る claim を high にすると弾き、medium は通す', () => {
   const d = examples();
-  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: '電磁カタパルト ×3', src: ['EST-OPS'], conf: 'high' }];
+  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: { name: '電磁カタパルト', count: 3 }, src: ['EST-OPS'], conf: 'high' }];
   expectError(d, '運営の推定');
   row(d.classes, 'CN-cls-003').aviation_facilities[0].conf = 'medium';
   expectNoError(d);
@@ -1567,7 +1567,7 @@ test('確度：運営の推定（EST-OPS）だけに拠る claim を high にす
 
 test('確度：運営の推定と出典の組なら high でも弾かない', () => {
   const d = examples();
-  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: '電磁カタパルト ×3', src: ['EST-OPS', 'WE-003'], conf: 'high' }];
+  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: { name: '電磁カタパルト', count: 3 }, src: ['EST-OPS', 'WE-003'], conf: 'high' }];
   expectNoError(d);
 });
 
@@ -1698,4 +1698,363 @@ test('6：data/ の種類の印は次の印か区切りまでの値に掛かる�
     assert.ok(!cls(data, k).specs.displacement_t, k);
     assert.ok(cls(data, k).specs.displacement_full_t.some((x) => x.src.includes(src)), k);
   }
+});
+
+// ---- 段階 7・8：武装・搭載機器・搭載機・発艦・舟艇・搭載力 ----
+
+test('形：武装の値を文字列（名前と数を混ぜた旧い形）で書くと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[0].v = 'H/PJ-45 130 mm ×1';
+  expectError(d, '形が違う');
+});
+
+test('形：武装の kind が語彙の外だと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[0].v.kind = 'cannon';
+  expectError(d, '形が違う');
+});
+
+test('形：装備の数が整数でない・0・負だと弾く（幅の端も）', () => {
+  for (const bad of [2.5, 0, -1, { min: 0, max: 3 }, { min: 1.5, max: 3 }]) {
+    const d = examples();
+    row(d.classes, 'CN-cls-052D').armament[0].v.count = bad;
+    expectError(d, '形が違う');
+  }
+});
+
+test('形：装備の名前が無い、知らない鍵（mount など）があると弾く', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-052D').armament[0].v.name;
+  expectError(d, '形が違う');
+  const e = examples();
+  row(e.classes, 'CN-cls-052D').armament[0].v.mount = 2;
+  expectError(e, '形が違う');
+});
+
+test('形：搭載機器・搭載機の値に kind を付けると弾く（kind は武装だけ）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').sensors.radar[0].v.kind = 'gun';
+  expectError(d, '形が違う');
+  const e = examples();
+  row(e.classes, 'CN-cls-052D').aircraft[0].v.kind = 'gun';
+  expectError(e, '形が違う');
+});
+
+test('形：搭載力に数もトンも無い、kind が無い・語彙の外だと弾く', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-075').capacity[0].v.count;
+  expectError(d, '形が違う');
+  const e = examples();
+  delete row(e.classes, 'CN-cls-075').capacity[0].v.kind;
+  expectError(e, '形が違う');
+  const f = examples();
+  row(f.classes, 'CN-cls-075').capacity[0].v.kind = 'cargo';
+  expectError(f, '形が違う');
+});
+
+test('装備：数を名前に書くと弾く（×3・8 連装・6 連・112 セル・7 砲身・48 発）', () => {
+  for (const name of ['1130型 CIWS ×3', 'HQ-10 18 連装', 'S-300FM 8 連回転式', '汎用 VLS 112 セル', '730型 7 砲身', '回転式 VLS（48 発）']) {
+    const d = examples();
+    row(d.classes, 'CN-cls-052D').armament[0].v.name = name;
+    expectError(d, '数を名前に書いている');
+  }
+  const e = examples();
+  row(e.classes, 'CN-cls-052D').sensors.ew[0].v.name = '726-4型 18 連装';
+  expectError(e, '数を名前に書いている');
+  const f = examples();
+  row(f.classes, 'CN-cls-075').capacity[0].v.name = '兵 ×60';
+  expectError(f, '数を名前に書いている');
+});
+
+test('装備：型式の数字（726-4型・346A型・H/PJ-45 130 mm）は数として弾かない', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[0].v.name = '726-4型 346A型 H/PJ-45 130 mm（4 面）';
+  expectNoError(d);
+});
+
+test('装備：qualifier があるのに数が無いと弾く（qualifier は数に掛かる）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[2].qualifier = 'approx';
+  expectError(d, 'qualifier は数');
+  const e = examples();
+  row(e.classes, 'CN-cls-002').aircraft[0].qualifier = 'min';
+  expectNoError(e);
+});
+
+test('装備：数の幅の min が max より大きいと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-002').aircraft[0].v.count = { min: 40, max: 36 };
+  expectError(d, '幅の min');
+});
+
+test('装備：item を名前の違う 2 つの claim にそろえると割れ、role が違えば両方正しい値（052D の HHQ-9 と CIWS）', () => {
+  const g = claimGroups(row(examples().classes, 'CN-cls-052D').armament, { list: true });
+  assert.equal(g.find((x) => x.item === 'HHQ-9').split, true);
+  const ciws = g.filter((x) => x.role);
+  assert.equal(ciws.length, 2);
+  assert.ok(ciws.every((x) => !x.split));
+});
+
+// ---- 段階 7・8 の審査の直し：選択の組・項目名と種類・型式 ----
+
+test('選択：「A または B」は choice と option で持ち、同じ組では option ごとに 1 つだけが当てはまる（割れでも両方でもない）', () => {
+  const cs = row(examples().classes, 'CN-cls-094').armament;
+  const g = claimGroups(cs, { list: true });
+  assert.equal(g.length, 2);
+  assert.ok(g.every((x) => !x.split && x.choice === 'SLBM'));
+  const opts = choiceOptions(cs).get('SLBM');
+  assert.deepEqual([...opts.keys()], ['巨浪-2（JL-2）', '巨浪-3（JL-3）']);
+});
+
+test('選択：2 つの claim で 1 つの積み方を表せる（兵＋戦車）', () => {
+  const opts = choiceOptions(row(examples().classes, 'CN-cls-075').capacity).get('積み方');
+  assert.equal(opts.size, 2);
+  assert.deepEqual(opts.get('兵＋戦車').map((c) => c.v.name), ['兵', '戦車']);
+});
+
+test('選択：item が同じでも option が違えば割れにしない', () => {
+  const cs = structuredClone(row(examples().classes, 'CN-cls-094').armament);
+  for (const c of cs) c.item = '巨浪';
+  assert.ok(claimGroups(cs, { list: true }).every((x) => !x.split));
+});
+
+test('選択：choice だけ・option だけだと弾く', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-094').armament[0].option;
+  expectError(d, '形が違う');
+  const e = examples();
+  delete row(e.classes, 'CN-cls-094').armament[0].choice;
+  expectError(e, '形が違う');
+});
+
+test('選択：組に積み方が 1 つしかないと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-094').armament[1].option = '巨浪-2（JL-2）';
+  expectError(d, '積み方（option）が 1 つしかない');
+});
+
+test('選択：choice を一覧でない項目（諸元）で使うと弾く', () => {
+  const d = examples();
+  Object.assign(row(d.classes, 'CN-cls-094').specs.displacement_surfaced_t[0], { choice: '排水量', option: 'A' });
+  expectError(d, 'choice・option は一覧の項目だけ');
+});
+
+test('形：武装に項目名（section）が無いと弾く', () => {
+  const d = examples();
+  delete row(d.classes, 'CN-cls-052D').armament[0].v.section;
+  expectError(d, '形が違う');
+});
+
+test('形：型式（designation）は武装・搭載機器に置け、搭載力には置けない', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').sensors.radar[0].v.designation = '346A型';
+  expectNoError(d);
+  const e = examples();
+  row(e.classes, 'CN-cls-075').capacity[0].v.designation = 'X';
+  expectError(e, '形が違う');
+});
+
+test('装備：半角の x3・漢数字の連装・括弧の中だけの数も名前の数として弾く', () => {
+  for (const name of ['1130型 CIWS x3', 'HQ-10 X 3', '鷹撃-83 四連装', 'HQ-10（18）', 'VLS（48）', '鷹撃-12 ✕8']) {
+    const d = examples();
+    row(d.classes, 'CN-cls-052D').armament[0].v.name = name;
+    expectError(d, '数を名前に書いている');
+  }
+  // 単装・型式の英字と数字・x の付いた語は弾かない
+  for (const name of ['Shtil-1 単装発射機', 'MR-750「Top Plate」', 'HZ-100 ECM/ELINT', 'Fregat-MAE-5', 'Max 3', '鷹撃-62 発射機', 'HQ-7 発射筒']) {
+    const d = examples();
+    row(d.classes, 'CN-cls-052D').armament[0].v.name = name;
+    expectNoError(d);
+  }
+});
+
+test('装備：弾数が発射口（連装数・セル数 × 基数）より少なければ注意、多ければ（弾庫）通す', () => {
+  const d = examples();
+  Object.assign(row(d.classes, 'CN-cls-052D').armament[0].v, { per_mount: 4, count: 2, rounds: 6 });
+  assert.ok(warnsOf(d).some((m) => m.includes('弾数（6 発）が発射口')));
+  const e = examples();
+  Object.assign(row(e.classes, 'CN-cls-052D').armament[0].v, { per_mount: 1, count: 2, rounds: 48 });
+  assert.ok(!warnsOf(e).some((m) => m.includes('弾数')));
+  assert.ok(!warnsOf(fromData()).some((m) => m.includes('弾数')), 'いまの data を注意にしている');
+});
+
+test('装備：同じ item の claim で kind が違えば注意', () => {
+  const d = examples();
+  const cs = row(d.classes, 'CN-cls-052D').armament.filter((x) => x.item === 'HHQ-9');
+  cs[0].v.kind = 'anti_air';
+  cs[1].v.kind = 'anti_ship';
+  assert.ok(warnsOf(d).some((m) => m.includes('種類（kind）が違う')));
+  assert.ok(!warnsOf(fromData()).some((m) => m.includes('種類（kind）が違う')));
+});
+
+const stage7 = () => loadData(join(ROOT, 'data')).data;
+const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats', 'capacity'];
+const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
+const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
+
+test('7・8：data/ の 57 艦級に 406 claim（武装 198・搭載機器 120・搭載機 58・発艦 8・舟艇 2・搭載力 20）', () => {
+  const data = stage7();
+  assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 57);
+  const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
+  assert.deepEqual(EQUIP.map(n), [198, 120, 58, 8, 2, 20]);
+});
+
+test('7・8：data/ の 003 のカタパルト数は運営の推定（EST-OPS）・medium・note に推定。high にすると弾く', () => {
+  const data = fromData();
+  const cat = cls(data, '003').aviation_facilities;
+  assert.equal(cat.length, 1);
+  assert.deepEqual(cat[0].v, { name: '電磁カタパルト', count: 3 });
+  assert.deepEqual(cat[0].src, ['EST-OPS']);
+  assert.equal(cat[0].conf, 'medium');
+  assert.ok(cat[0].note.includes('推定'));
+  cat[0].conf = 'high';
+  expectError(data, '運営の推定（EST-OPS）だけに拠る claim を high');
+});
+
+test('7・8：data/ で運営の推定（EST-OPS）を使う装備の claim は 003 のカタパルト数だけ', () => {
+  const hits = [];
+  for (const c of stage7().classes) for (const x of equipClaims(c)) if (x.src.includes('EST-OPS')) hits.push(`${c.id} ${x.v.name}`);
+  assert.deepEqual(hits, ['CN-cls-003 電磁カタパルト']);
+});
+
+test('7・8：data/ の派生の艦級は、元データが型を名指しした値だけを持つ（039 系の括弧は割り振らない）', () => {
+  const data = stage7();
+  assert.deepEqual(names(data, '052DL', 'aircraft'), ['直-20F']);
+  assert.deepEqual(names(data, '052D', 'aircraft'), ['直-9C']);
+  assert.deepEqual(names(data, '054AG', 'armament'), ['H/PJ-87 100 mm']);
+  assert.deepEqual(names(data, '054AG', 'aircraft'), ['直-20F／直-20J']);
+  assert.ok(names(data, '054A', 'armament').includes('H/PJ-26 76 mm'));
+  assert.deepEqual(names(data, '093B', 'armament'), ['鷹撃-18C 等']);
+  assert.ok(!cls(data, '093').armament.some((x) => x.v.section === 'VLS'));
+  assert.deepEqual(cls(data, '093A').sensors.sonar.map((x) => x.v.name), ['曳航']);
+  assert.deepEqual(cls(data, '056A').sensors.sonar.map((x) => x.v.name), ['曳航・可変深度ソナー']);
+  assert.deepEqual(cls(data, '056').sensors.sonar.map((x) => x.v.name), ['艦首ソナー']);
+  assert.deepEqual(names(data, '081A', 'armament'), ['H/PJ-14 30 mm']);
+  // 「鷹撃-18（A・B）」「鷹撃-19（B・C）」は括弧が艦の型かミサイルの型か決まらないので、039A 型にだけ書かれたまま置く
+  const a39 = cls(data, '039A').armament.filter((x) => /^鷹撃-1[89]/.test(x.v.name));
+  assert.deepEqual(a39.map((x) => x.v.name), ['鷹撃-18（A・B）', '鷹撃-19（B・C）']);
+  assert.ok(a39.every((x) => x.note.includes('括弧が艦の型かミサイルの型かは未確認')));
+  for (const k of ['039B', '039C', '094A', '726A', '815A', '039G', '082I', '903A', '904A', '904B', '909A']) {
+    assert.equal(equipClaims(cls(data, k)).length, 0, `${k} に元データが名指ししない値がある`);
+  }
+});
+
+test('7・8：data/ の「WE 値／WZ 値」は出典ごとに claim を分け、item をそろえる。型式の違いは designation（075・071・056）', () => {
+  const data = stage7();
+  const split = (k, item) => {
+    const cs = cls(data, k).armament.filter((x) => x.item === item);
+    assert.equal(cs.length, 2, `${k} ${item}`);
+    assert.ok(cs.every((x) => x.src.length === 1), `${k} ${item} の claim が出典をまとめている`);
+    assert.notEqual(cs[0].src[0], cs[1].src[0]);
+    assert.ok(claimGroups(cs, { list: true })[0].split);
+    return cs.map((x) => `${x.src[0]}:${x.v.name}:${x.v.designation ?? ''}`);
+  };
+  assert.deepEqual(split('075', '30 mm'), ['WZ-075:30 mm:H/PJ-11（1130）', 'WE-075:30 mm:H/PJ-14']);
+  assert.deepEqual(split('071', '76 mm'), ['WZ-071:76 mm:H/PJ-26', 'WE-071:76 mm:AK-176']);
+  assert.deepEqual(split('056', '30 mm'), ['WE-056:30 mm:H/PJ-17', 'WZ-056:30 mm:H/PJ-15']);
+  assert.deepEqual(split('055', 'HHQ-9'), ['WE-055:HHQ-9／9B:', 'WZ-055:HHQ-9B/C:']);
+  // WE のみ・WZ のみは書かれた側の出典だけ
+  assert.deepEqual(cls(data, '055').armament.find((x) => x.v.name === 'HHQ-16').src, ['WE-055']);
+  assert.deepEqual(cls(data, '052D').armament.find((x) => x.v.name === '鷹撃-17').src, ['WZ-052D']);
+});
+
+test('7・8：data/ の出典の印（WE）（WZ）は「、」で並ぶ行では前の印の直後から自分まで、／ の対では隣の値にだけ掛かる（055・093 の対艦、091 の武装）', () => {
+  const data = stage7();
+  const src = (k, sec) => Object.fromEntries(cls(data, k).armament.filter((x) => x.v.section === sec).map((x) => [x.v.name, x.src.join(',')]));
+  assert.deepEqual(src('055', '対艦'), { '鷹撃-18A': 'WE-055', '鷹撃-21': 'WE-055', '鷹撃-20': 'WZ-055', '鷹撃-17': 'WZ-055' });
+  assert.deepEqual(src('093', '対艦'), { '鷹撃-82': 'WZ-093', '鷹撃-18A': 'WZ-093', '鷹撃-19': 'WZ-093' });
+  assert.ok(cls(data, '093').armament.filter((x) => x.v.section === '対艦').every((x) => x.note.includes('WE-093 がどの値の出典かは書かれていない')));
+  // ／ で対になった値の印は隣の値にだけ掛かる
+  assert.deepEqual(src('091', '武装'), { '533 mm（魚-3・魚-6）': 'WE-091,WZ-091', '鷹撃-82': 'WE-091', '鷹撃-81': 'WZ-091' });
+});
+
+test('7・8：data/ の「A または B」は選択の組（魚雷・機雷、砲、搭載力、艦載ヘリ、SLBM）', () => {
+  const data = stage7();
+  const opts = (k, f, ch) => [...(choiceOptions(cls(data, k)[f]).get(ch)?.keys() ?? [])];
+  for (const k of ['039', '035B', 'kilo']) assert.deepEqual(opts(k, 'armament', '魚雷・機雷の積み方'), ['魚雷', '機雷'], k);
+  assert.deepEqual(opts('903', 'armament', '砲'), ['30 mm 遠隔操作砲', '37 mm 連装']);
+  assert.deepEqual(opts('054A', 'armament', '近接防御'), ['730型', '1130型']);
+  assert.deepEqual(opts('073A', 'capacity', '戦車の積み方'), ['戦車', '63A 水陸両用戦車']);
+  assert.deepEqual(opts('726', 'capacity', '積み方'), ['96式戦車', 'ZBD-05', '兵']);
+  const a74 = choiceOptions(cls(data, '074A').capacity).get('兵・戦車の積み方');
+  assert.deepEqual(a74.get('兵＋96式戦車').map((c) => [c.v.name, c.v.count]), [['兵', 70], ['96式戦車', 3]]);
+  assert.deepEqual(a74.get('兵').map((c) => c.v.count), [250]);
+  assert.deepEqual(opts('052B', 'aircraft', '艦載ヘリ'), ['直-9', 'Ka-28']);
+  assert.deepEqual(opts('052C', 'aircraft', '艦載ヘリ'), ['Ka-28', '直-9C']);
+  assert.deepEqual(opts('094', 'armament', 'SLBM'), ['巨浪-2（JL-2）', '巨浪-3（JL-3）']);
+  // 名前に「または」を残さない
+  for (const c of stage7().classes) for (const x of equipClaims(c)) assert.ok(!x.v.name.includes('または'), `${c.id} ${x.v.name}`);
+});
+
+test('7・8：data/ の改装の前後は role か from / to で分ける（052B・053H3・054・956E/EM・051B）。キロ級の 3M54E は role 636M', () => {
+  const data = stage7();
+  const a = (k) => cls(data, k).armament;
+  assert.deepEqual(a('052B').filter((x) => x.role).map((x) => [x.role, x.v.name]),
+    [['改装後', 'H/AKJ-16'], ['改装前', 'Shtil-1 単装発射機']]);
+  const h3 = Object.fromEntries(a('053H3').filter((x) => /^HQ-/.test(x.v.name)).map((x) => [x.v.name, x.role]));
+  assert.deepEqual(h3, { 'HQ-10': '改装後', 'HQ-7': '改装前' });
+  const s054 = Object.fromEntries(a('054').filter((x) => /^HQ-/.test(x.v.name)).map((x) => [x.v.name, [x.from, x.to]]));
+  assert.deepEqual(s054, { 'HQ-10': ['2020', undefined], 'HQ-7': [undefined, '2020'] });
+  for (const k of ['956E', '956EM']) assert.ok(a(k).every((x) => x.role === '改装後'), k);
+  assert.ok(a('051B').every((x) => x.role === '改装後' && x.from === '2016'));
+  assert.equal(a('kilo').find((x) => x.v.name.startsWith('3M54E')).role, '636M');
+});
+
+test('7・8：data/ の武装の section は元データの項目名、kind は値の文に種類が書かれたものだけ', () => {
+  const data = stage7();
+  const all = data.classes.flatMap((c) => (c.armament ?? []).map((x) => x.v));
+  assert.ok(all.every((v) => v.section));
+  // 種類が文に書かれていない装備には kind を付けない（鷹撃-18・HHQ-10・H/PJ-45 など）
+  for (const v of all) {
+    if (v.kind) assert.match(v.name, /CIWS|VLS|対潜ロケット|魚雷|対潜ミサイル|対艦ミサイル|機雷|掃海具|SAM|砲/, `${v.name} に kind ${v.kind}`);
+  }
+  assert.ok(!cls(data, '052C').armament.find((x) => x.v.name === '鷹撃-62').v.kind);
+  assert.equal(cls(data, '052C').armament.find((x) => x.v.name === '鷹撃-62').v.section, '対艦');
+  assert.equal(cls(data, '055').armament.find((x) => x.v.name === '324 mm 魚雷発射管（魚-7）').v.kind, 'torpedo');
+});
+
+test('7・8：data/ の装備の名前は元データの書き方のまま（組み替えない。英語名に書き換えない）', () => {
+  const data = stage7();
+  const all = data.classes.flatMap((c) => equipClaims(c).map((x) => x.v.name));
+  for (const n of ['鷹撃-18', 'HHQ-9／9B', 'H/PJ-11', '1130型 CIWS', '巨浪-2（JL-2）', '可変深度・曳航ソナー', '984・985型 妨害', '316・317・318型 掃海具', '巡航・対艦・対潜ミサイル']) {
+    assert.ok(all.includes(n), n);
+  }
+  assert.ok(!all.some((n) => /\bYJ-/.test(n)), 'YJ- に書き換えている');
+  assert.ok(all.every((n) => !COUNT_IN_NAME_RE.test(n)));
+  // 071 の甲板の 2 機は「機種の記載なし」で、格納庫・甲板は role
+  assert.deepEqual(cls(data, '071').aircraft.map((x) => [x.v.name, x.v.count, x.role]), [['直-8', 4, '格納庫'], ['機種の記載なし', 2, '甲板']]);
+  // 901 の補給所は左舷・右舷を role で分ける
+  assert.deepEqual(cls(data, '901').capacity.filter((x) => x.v.name === '補給所').map((x) => [x.role, x.v.count]), [['左舷', 4], ['右舷', 3]]);
+});
+
+test('7・8：data/ の確度は元データの行のまま（055 の対地は low、001 の対潜は low、003 の近接防御は medium）', () => {
+  const data = stage7();
+  assert.ok(cls(data, '055').armament.filter((x) => x.v.section === '対地').every((x) => x.conf === 'low'));
+  assert.equal(cls(data, '001').armament.find((x) => x.v.section === '対潜').conf, 'low');
+  assert.ok(cls(data, '003').armament.every((x) => x.conf === 'medium'));
+  assert.ok(cls(data, '901').capacity.every((x) => x.v.kind === 'replenishment'));
+  assert.ok(cls(data, '073A').capacity.every((x) => x.v.kind === 'load'));
+});
+
+test('装備：「発射機」「発射筒」の前の数字は弾数の「発」と取り違えない（N 発 は弾く）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[0].v.name = '鷹撃-62 発射機';
+  expectNoError(d);
+  const e = examples();
+  row(e.classes, 'CN-cls-052D').armament[0].v.name = '鷹撃-62（8 発）';
+  expectError(e, '数を名前に書いている');
+});
+
+test('装備：同じ item で片方にだけ kind があるのは注意にしない（片方の出典だけが種類を書いた）', () => {
+  const d = examples();
+  const cs = row(d.classes, 'CN-cls-052D').armament.filter((x) => x.item === 'HHQ-9');
+  cs[0].v.kind = 'anti_air';
+  delete cs[1].v.kind;
+  assert.ok(!warnsOf(d).some((m) => m.includes('種類（kind）が違う')));
+});
+
+test('7・8：data/ の 075 の WE の 30 mm の count は行の ×2 を両方の出典に共通と読んだと note に書く', () => {
+  const we = cls(stage7(), '075').armament.find((x) => x.v.designation === 'H/PJ-14');
+  assert.equal(we.v.count, 2);
+  assert.ok(we.note.includes('行の ×2 を両方の出典に共通と読んだ'));
 });

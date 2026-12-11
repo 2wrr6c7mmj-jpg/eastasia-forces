@@ -143,43 +143,43 @@
         "additionalProperties": false
       },
       "armament": {
-        "description": "武装（一覧）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "description": "武装（一覧。1 つの装備が 1 claim。名前と数は分ける）",
+        "$ref": "defs.schema.json#/$defs/armamentClaims"
       },
       "sensors": {
-        "description": "搭載機器（一覧）",
+        "description": "搭載機器（一覧。radar＝レーダー、sonar＝ソナー、ew＝電子戦、fire_control＝射撃管制）",
         "type": "object",
         "properties": {
           "radar": {
-            "$ref": "defs.schema.json#/$defs/textClaims"
+            "$ref": "defs.schema.json#/$defs/equipmentClaims"
           },
           "sonar": {
-            "$ref": "defs.schema.json#/$defs/textClaims"
+            "$ref": "defs.schema.json#/$defs/equipmentClaims"
           },
           "ew": {
-            "$ref": "defs.schema.json#/$defs/textClaims"
+            "$ref": "defs.schema.json#/$defs/equipmentClaims"
           },
           "fire_control": {
-            "$ref": "defs.schema.json#/$defs/textClaims"
+            "$ref": "defs.schema.json#/$defs/equipmentClaims"
           }
         },
         "additionalProperties": false
       },
       "aircraft": {
-        "description": "搭載機（一覧）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "description": "搭載機（一覧。合計は name「計」の claim）",
+        "$ref": "defs.schema.json#/$defs/equipmentClaims"
       },
       "aviation_facilities": {
-        "description": "発艦・着艦の設備（一覧。カタパルトなど）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "description": "発艦・着艦の設備（一覧。カタパルト・着艦拘束装置・格納庫など）",
+        "$ref": "defs.schema.json#/$defs/equipmentClaims"
       },
       "boats": {
         "description": "搭載艇（一覧。LCAC など）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "$ref": "defs.schema.json#/$defs/equipmentClaims"
       },
       "capacity": {
         "description": "搭載力・補給能力（一覧）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "$ref": "defs.schema.json#/$defs/capacityClaims"
       },
       "builders": {
         "description": "建造所（一覧。場所の kind: shipyard を参照）",

@@ -187,7 +187,10 @@
     },
     "aircraft": [
       {
-        "v": "殲-15D ×4",
+        "v": {
+          "name": "殲-15D",
+          "count": 4
+        },
         "src": [
           "WZ-001"
         ],
@@ -195,7 +198,10 @@
         "asof": "2026-12-10"
       },
       {
-        "v": "直-18J ×4",
+        "v": {
+          "name": "直-18J",
+          "count": 4
+        },
         "src": [
           "WZ-001"
         ],
@@ -275,9 +281,44 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "section": "近接防御",
+          "name": "HQ-10",
+          "per_mount": 18,
+          "count": 3
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "aircraft": [
       {
-        "v": "殲-15 ×24",
+        "v": {
+          "name": "計",
+          "count": {
+            "min": 36,
+            "max": 40
+          }
+        },
+        "qualifier": "approx",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "殲-15",
+          "count": 24
+        },
         "item": "殲-15",
         "src": [
           "WZ-002"
@@ -286,7 +327,10 @@
         "asof": "2026-12-10"
       },
       {
-        "v": "殲-15 ×36",
+        "v": {
+          "name": "殲-15",
+          "count": 36
+        },
         "item": "殲-15",
         "src": [
           "WE-002"
@@ -296,7 +340,10 @@
         "note": "殲-15 の数が出典で割れる"
       },
       {
-        "v": "直-18J ×4",
+        "v": {
+          "name": "直-18J",
+          "count": 4
+        },
         "item": "直-18J",
         "src": [
           "WE-002",
@@ -416,6 +463,17 @@
         "asof": "2026-12-10"
       }
     ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "specs": {
       "displacement_full_t": [
         {
@@ -461,6 +519,136 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "H/PJ-45 130 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "section": "VLS",
+          "kind": "vls",
+          "name": "汎用 VLS",
+          "cells": 64
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "前 32・後 32"
+      },
+      {
+        "v": {
+          "section": "対空",
+          "name": "HHQ-9／9B"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "section": "対空",
+          "name": "HHQ-9B/C"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WZ は 9B/C と書く"
+      },
+      {
+        "v": {
+          "section": "近接防御",
+          "kind": "close_in",
+          "name": "30 mm CIWS",
+          "designation": "730型",
+          "count": 1
+        },
+        "role": "初期の艦",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "section": "近接防御",
+          "kind": "close_in",
+          "name": "30 mm CIWS",
+          "designation": "1130型",
+          "count": 1
+        },
+        "role": "11 番艦「太原」以降",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346A型 AESA"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "726-4型",
+            "per_mount": 18,
+            "count": 4
+          },
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9C",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan",
@@ -480,17 +668,6 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
-    ],
-    "status": [
-      {
-        "v": "active",
-        "src": [
-          "WE-052D",
-          "WZ-052D"
-        ],
-        "conf": "medium",
-        "asof": "2026-12-10"
-      }
     ]
   },
   {
@@ -500,16 +677,6 @@
     "type": [
       {
         "v": "DDG",
-        "src": [
-          "WE-052D"
-        ],
-        "conf": "medium",
-        "asof": "2026-12-10"
-      }
-    ],
-    "name_local": [
-      {
-        "v": "052DL型",
         "src": [
           "WE-052D"
         ],
@@ -528,6 +695,16 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_local": [
+      {
+        "v": "052DL型",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "specs": {
       "displacement_full_t": [
         {
@@ -539,7 +716,21 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-20F",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-094",
@@ -655,7 +846,41 @@
           "note": "自持日数"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "SLBM",
+          "name": "巨浪-2（JL-2）",
+          "count": 12
+        },
+        "choice": "SLBM",
+        "option": "巨浪-2（JL-2）",
+        "note": "元データ：巨浪-2（JL-2）または巨浪-3（JL-3）×12",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "section": "SLBM",
+          "name": "巨浪-3（JL-3）",
+          "count": 12
+        },
+        "choice": "SLBM",
+        "option": "巨浪-3（JL-3）",
+        "note": "元データ：巨浪-2（JL-2）または巨浪-3（JL-3）×12",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-094A",
@@ -672,17 +897,6 @@
         "asof": "2026-12-10"
       }
     ],
-    "name_local": [
-      {
-        "v": "094A型",
-        "src": [
-          "WE-094",
-          "WZ-094"
-        ],
-        "conf": "medium",
-        "asof": "2026-12-10"
-      }
-    ],
     "variant_of": [
       {
         "v": "CN-cls-094",
@@ -691,6 +905,17 @@
           "WZ-094"
         ],
         "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "094A型",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "medium",
         "asof": "2026-12-10"
       }
     ]
@@ -737,9 +962,9 @@
         "asof": "2026-12-10"
       }
     ],
-    "name_local": [
+    "variant_of": [
       {
-        "v": "054AG型",
+        "v": "CN-cls-054A",
         "src": [
           "WE-054A",
           "WZ-054A"
@@ -748,9 +973,9 @@
         "asof": "2026-12-10"
       }
     ],
-    "variant_of": [
+    "name_local": [
       {
-        "v": "CN-cls-054A",
+        "v": "054AG型",
         "src": [
           "WE-054A",
           "WZ-054A"
@@ -845,6 +1070,16 @@
         "asof": "2026-12-10"
       }
     ],
+    "variant_of": [
+      {
+        "v": "CN-cls-056",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "name_local": [
       {
         "v": "056A型",
@@ -862,16 +1097,6 @@
           "WE-056"
         ],
         "conf": "high",
-        "asof": "2026-12-10"
-      }
-    ],
-    "variant_of": [
-      {
-        "v": "CN-cls-056",
-        "src": [
-          "WE-056"
-        ],
-        "conf": "medium",
         "asof": "2026-12-10"
       }
     ]
@@ -924,6 +1149,20 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "電磁カタパルト",
+          "count": 3
+        },
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "推定。運営が補った値"
+      }
     ]
   },
   {
@@ -949,6 +1188,83 @@
           "WZ-075"
         ],
         "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "boats": [
+      {
+        "v": {
+          "name": "726型 LCAC",
+          "count": 2
+        },
+        "src": [
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": {
+            "min": 60,
+            "max": 70
+          }
+        },
+        "choice": "積み方",
+        "option": "兵",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": 20
+        },
+        "choice": "積み方",
+        "option": "兵＋戦車",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "戦車",
+          "count": 2
+        },
+        "choice": "積み方",
+        "option": "兵＋戦車",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "燃料",
+          "tonnage_t": 500
+        },
+        "qualifier": "approx",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
         "asof": "2026-12-10"
       }
     ]
