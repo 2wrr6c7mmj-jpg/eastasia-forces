@@ -579,8 +579,22 @@ test('艦番号：古い順に並んでいないと弾く', () => {
 test('艦番号：現役の 2 隻が同じ番号なら、始まりが分からなくても弾く', () => {
   const d = examples();
   const s = row(d.ships, 'CN-ship-641');
-  s.hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low' }];
+  s.hull_numbers = [{ v: '133', src: ['WE-052D'], conf: 'low' }];
   expectError(d, 'どちらも現役');
+});
+
+test('艦番号：現役の 2 隻の同じ番号でも、共通の出典が無ければ出典どうしの割れとして注意（891〜894）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low' }];
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('出典どうしの割れ')), JSON.stringify(warnings));
+});
+
+test('艦番号：data/ の 891 で同じ出典を両方に付けると、現役どうしの重なりとして弾く', () => {
+  const d = structuredClone(loadData(join(ROOT, 'data')).data);
+  row(d.ships, 'CN-ship-891-dianshanhu').hull_numbers[0].src.push('WE-LIST');
+  expectError(d, '艦番号 891 を');
 });
 
 test('日付の幅：福建の起工（2015-03〜2016-02）を通す', () => {
@@ -857,9 +871,12 @@ test('4b：925 型の北救121 は接頭辞で 052D 型の 121 と分かれる',
   assert.ok(!warnings.some((w) => /艦番号 (北救)?121 /.test(w.message)), JSON.stringify(warnings));
 });
 
-test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうしで重なって弾く', () => {
+test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうしで重なる（出典が違うので注意、同じなら誤り）', () => {
   const d = data4b();
-  delete row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].prefix;
+  const h = row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0];
+  delete h.prefix;
+  assert.ok(check(d).warnings.some((w) => w.message.includes('艦番号 121 を')));
+  h.src.push('WE-052D');
   expectError(d, '艦番号 121 を');
 });
 
@@ -872,11 +889,16 @@ test('4b：091 型 403〜405 は予備役（WE-LIST）と退役（WZ）の割れ
   }
 });
 
-test('4b：同じ艦名で番号を継いだ 051 系の旧艦は、ID が番号だけ（162・164・165）', () => {
+test('4b：051 系の旧艦は ID が番号だけで、艦名は note が番号と組にしたもの（131・164・165）だけ', () => {
   const d = data4b();
-  for (const h of ['162', '164', '165']) {
-    assert.equal(row(d.ships, `CN-ship-${h}`).class[0].v, 'CN-cls-051');
+  const old = d.ships.filter((s) => s.class[0].v === 'CN-cls-051');
+  assert.equal(old.length, 16);
+  for (const s of old) {
+    assert.match(s.id, /^CN-ship-\d+$/);
+    const named = ['131', '164', '165'].includes(s.hull_numbers[0].v);
+    assert.equal(Boolean(s.name_ja), named, s.id);
   }
+  assert.ok(!row(d.ships, 'CN-ship-105').name_ja && !row(d.ships, 'CN-ship-110').name_ja, '105・110 の大連は入れない');
 });
 
 test('4b：艇名（長征〇号など）の確度は行の確度より一段低い', () => {

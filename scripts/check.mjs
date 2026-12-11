@@ -497,7 +497,7 @@ export function checkData(data, files = {}, options = {}) {
       const current = last && !h.to && !span.gone;
       const key = JSON.stringify([s.country, h.prefix ?? '', h.v]); // 接頭辞（北救 など）と番号の組で見る
       if (!hulls.has(key)) hulls.set(key, []);
-      hulls.get(key).push({ ship: s.id, i, j, start, end, current });
+      hulls.get(key).push({ ship: s.id, i, j, start, end, current, src: h.src });
       // 古い順に並んでいる
       if (!first && h.from && hs[j - 1].from && lowerBound(h.from) < lowerBound(hs[j - 1].from)) {
         err('ships', `/${i}/hull_numbers/${j}`, '艦番号は古い順に並べる（from が前の番号より前）');
@@ -515,7 +515,11 @@ export function checkData(data, files = {}, options = {}) {
         const known = [x.start, x.end, y.start, y.end].every((d) => d !== null);
         const [, prefix, number] = JSON.parse(key);
         const msg = `艦番号 ${prefix}${number} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
-        if (x.current && y.current) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
+        if (x.current && y.current) {
+          // 2 隻の番号の claim に共通の出典が無ければ、出典どうしの割れ（どちらかの出典の番号が改番後か誤り）として注意に下げる
+          if (x.src.some((s) => y.src.includes(s))) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
+          else warn('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役。共通の出典が無いので出典どうしの割れとして読む）`);
+        }
         else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
         else warn('ships', `/${y.i}/hull_numbers/${y.j}`,
           `${msg}かもしれない（期間の端が分からない。改番・退役・移管の日か from / to が分かれば足す）`);
