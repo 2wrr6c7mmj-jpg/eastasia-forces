@@ -111,6 +111,44 @@ export const TOP_UNITS = ['CN-unit-cmc', 'CN-unit-plan'];
 export const COORD_SOURCES = ['EST-OBS'];
 const CONF_RANK = { low: 0, medium: 1, high: 2 };
 
+/**
+ * 諸元の値の上限（単位の書き違いを弾くため。どの艦でもありえない大きさ）。
+ * 排水量の項目は displacement で、出力・航続は別に見る
+ */
+export const SPEC_LIMITS = {
+  displacement: 200000,
+  length_m: 500,
+  beam_m: 100,
+  draft_m: 30,
+  speed_kn: 100,
+  speed_surfaced_kn: 50,
+  speed_submerged_kn: 50,
+  test_depth_m: 1500,
+  crew: 10000,
+  crew_air: 10000,
+  crew_staff: 10000,
+  troops: 10000,
+  endurance_days: 365,
+};
+/** 艦種ごとの速力（speed_kn）の上限（超えれば注意）。LCAC・ミサイル艇は高い */
+export const TYPE_SPEED_LIMITS = { default: 40, PTG: 60, LCAC: 100 };
+/** 全長 ÷ 全幅 の範囲（外れれば注意）。LCAC は 2 前後、細長い艦で 10 前後 */
+export const LENGTH_BEAM_RATIO = { min: 1.5, max: 15 };
+/** 排水量（t）÷ 全長（m）³ の範囲（外れれば注意）。いまの data は 0.0015〜0.0103 */
+export const DISPLACEMENT_LENGTH_RATIO = { min: 0.0007, max: 0.015 };
+/** 運営の推定の出典（これだけに拠る claim は high にしない）。まとめ（ZH-MISC など）や観測（EST-OBS）は含めない */
+export const ESTIMATE_SOURCES = ['EST-OPS'];
+/** 出力：MW でこれより大きい値、kW・hp などでこれより小さい値は単位の書き違い */
+export const POWER_MW_MAX = 1000;
+export const POWER_SMALL_MIN = 100;
+/** 航続の上限 */
+export const RANGE_LIMITS = { nmi: 50000, km: 100000 };
+/** 排水量の順（前 ≦ 後） */
+export const DISPLACEMENT_ORDERS = [
+  ['displacement_light_t', 'displacement_standard_t', 'displacement_normal_t', 'displacement_full_t'],
+  ['displacement_surfaced_t', 'displacement_submerged_t'],
+];
+
 /** 名前の項目（name_ja・name_latin など）で使える role */
 export const NAME_ROLES = ['旧名'];
 
@@ -794,6 +832,116 @@ export function checkData(data, files = {}, options = {}) {
         if (/(^|-)example(-|$)/i.test(row.id)) err(kind, `/${i}/id`, `公開データに見本の ID がある：${row.id}`);
       });
     }
+  }
+
+  // 18. 艦級の諸元：単位の書き違い（ありえない大きさ）、全幅 ＞ 全長、排水量の順の逆
+  const qMax = (q) => (typeof q === 'number' ? q : q.max);
+  const qMin = (q) => (typeof q === 'number' ? q : q.min);
+  const shareSrc = (a, b) => a.src.some((x) => b.src.includes(x));
+  const claimLow = (c) => (c.qualifier === 'max' ? 0 : qMin(c.v));
+  const claimHigh = (c) => (c.qualifier === 'min' ? Infinity : qMax(c.v));
+  data.classes.forEach((c, i) => {
+    const specs = c.specs ?? {};
+    for (const [key, claims] of Object.entries(specs)) {
+      claims.forEach((cl, j) => {
+        const ptr = `/${i}/specs/${key}/${j}/v`;
+        const limit = SPEC_LIMITS[key] ?? (key.startsWith('displacement') ? SPEC_LIMITS.displacement : undefined);
+        if (limit !== undefined && qMax(cl.v) > limit) {
+          err('classes', ptr, `諸元の値がありえない大きさ（単位の書き違いか。${key} は ${limit} まで）：${JSON.stringify(cl.v)}`);
+        }
+        if (key === 'power') {
+          const { value, unit } = cl.v;
+          if (unit === 'MW' && qMax(value) > POWER_MW_MAX) {
+            err('classes', ptr, `出力の値が MW としては大きすぎる（kW や hp の値を MW と書いたか）：${JSON.stringify(cl.v)}`);
+          }
+          if (unit !== 'MW' && qMin(value) < POWER_SMALL_MIN) {
+            err('classes', ptr, `出力の値が ${unit} としては小さすぎる（MW の値を ${unit} と書いたか）：${JSON.stringify(cl.v)}`);
+          }
+        }
+        if (key === 'range') {
+          if (cl.v.nmi !== undefined && qMax(cl.v.nmi) > RANGE_LIMITS.nmi) err('classes', ptr, `航続がありえない大きさ（単位の書き違いか）：${JSON.stringify(cl.v)}`);
+          if (cl.v.km !== undefined && qMax(cl.v.km) > RANGE_LIMITS.km) err('classes', ptr, `航続がありえない大きさ（単位の書き違いか）：${JSON.stringify(cl.v)}`);
+          if (cl.v.at_kn !== undefined && qMax(cl.v.at_kn) > SPEC_LIMITS.speed_kn) err('classes', ptr, `航続の速力がありえない大きさ（単位の書き違いか）：${JSON.stringify(cl.v)}`);
+        }
+      });
+    }
+    // 全幅が全長より大きい（同じ出典の、役目の無い claim どうし）
+    for (const [j, b] of (specs.beam_m ?? []).entries()) {
+      for (const l of specs.length_m ?? []) {
+        if (b.role || l.role || b.qualifier || l.qualifier || !shareSrc(b, l)) continue;
+        if (qMin(b.v) > qMax(l.v)) {
+          err('classes', `/${i}/specs/beam_m/${j}/v`, `全幅（${JSON.stringify(b.v)}）が同じ出典の全長（${JSON.stringify(l.v)}）より大きい`);
+        }
+      }
+    }
+    // 排水量の順：軽荷 ≦ 基準 ≦ 常備 ≦ 満載、水上 ≦ 水中（同じ出典の、役目の無い claim どうし）。
+    // qualifier の付いた値は幅の端として比べる（min＝以上は上が開き、max＝最大・以下は下が開く）
+    for (const order of DISPLACEMENT_ORDERS) {
+      for (let a = 0; a < order.length; a++) {
+        for (let b = a + 1; b < order.length; b++) {
+          for (const [j, x] of (specs[order[a]] ?? []).entries()) {
+            for (const y of specs[order[b]] ?? []) {
+              if (x.role || y.role || !shareSrc(x, y)) continue;
+              if (claimLow(x) > claimHigh(y)) {
+                err('classes', `/${i}/specs/${order[a]}/${j}/v`,
+                  `排水量の順が逆：${order[a]}（${JSON.stringify(x.v)}）が同じ出典の ${order[b]}（${JSON.stringify(y.v)}）より大きい`);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 18b. 艦級の諸元：釣り合いの外れた値（注意）。艦種ごとの速力の上限、全長と全幅の比、全長と排水量の釣り合い
+  data.classes.forEach((c, i) => {
+    const specs = c.specs ?? {};
+    const speedLimit = Math.max(...c.type.map((t) => TYPE_SPEED_LIMITS[t.v] ?? TYPE_SPEED_LIMITS.default));
+    (specs.speed_kn ?? []).forEach((x, j) => {
+      if (qMax(x.v) > speedLimit) {
+        warn('classes', `/${i}/specs/speed_kn/${j}/v`, `速力が艦種（${c.type.map((t) => t.v).join('・')}）の上限 ${speedLimit} kn を超える（単位の書き違いか）：${JSON.stringify(x.v)}`);
+      }
+    });
+    for (const [j, l] of (specs.length_m ?? []).entries()) {
+      for (const b of specs.beam_m ?? []) {
+        if (!shareSrc(l, b)) continue;
+        const lo = qMin(l.v) / qMax(b.v);
+        const hi = qMax(l.v) / qMin(b.v);
+        if (hi < LENGTH_BEAM_RATIO.min || lo > LENGTH_BEAM_RATIO.max) {
+          warn('classes', `/${i}/specs/length_m/${j}/v`,
+            `全長と全幅の比がありえない（${LENGTH_BEAM_RATIO.min}〜${LENGTH_BEAM_RATIO.max} の外。単位の書き違いか）：全長 ${JSON.stringify(l.v)}、全幅 ${JSON.stringify(b.v)}`);
+        }
+      }
+    }
+    for (const [key, claims] of Object.entries(specs)) {
+      if (!key.startsWith('displacement')) continue;
+      for (const [j, d] of claims.entries()) {
+        for (const l of specs.length_m ?? []) {
+          if (!shareSrc(d, l)) continue;
+          const lo = qMin(d.v) / qMax(l.v) ** 3;
+          const hi = qMax(d.v) / qMin(l.v) ** 3;
+          if (hi < DISPLACEMENT_LENGTH_RATIO.min || lo > DISPLACEMENT_LENGTH_RATIO.max) {
+            warn('classes', `/${i}/specs/${key}/${j}/v`,
+              `排水量と全長の釣り合いが大きく外れる（排水量 ÷ 全長³ が ${DISPLACEMENT_LENGTH_RATIO.min}〜${DISPLACEMENT_LENGTH_RATIO.max} の外。単位や桁の書き違いか）：排水量 ${JSON.stringify(d.v)}、全長 ${JSON.stringify(l.v)}`);
+          }
+        }
+      }
+    }
+  });
+
+  // 19. 確度の盛り過ぎ：運営の推定（ESTIMATE_SOURCES）だけに拠る claim は high にしない。
+  //     note に「推定」とある claim が high なら注意（出典の推定は確度を元データより上げない）
+  for (const kind of ROW_KINDS) {
+    data[kind].forEach((row, i) => {
+      walk(row, `/${i}`, kind, (node, ptr) => {
+        if (!isClaim(node) || node.conf !== 'high') return;
+        if (node.src.every((x) => ESTIMATE_SOURCES.includes(x))) {
+          err(kind, `${ptr}/conf`, `運営の推定（${node.src.join('・')}）だけに拠る claim を high にしている（推定は元データの確度のまま）`);
+        } else if (node.note?.includes('推定')) {
+          warn(kind, `${ptr}/conf`, `note に「推定」とあるのに確度が high（元データの確度より上げていないか）：${JSON.stringify(node.v)}`);
+        }
+      });
+    });
   }
 
   // 注意：使われていない出典

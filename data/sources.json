@@ -63,6 +63,15 @@
     "license": "CC BY-SA 4.0"
   },
   {
+    "id": "WZ-004",
+    "kind": "web",
+    "title": "中 WP「004型航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/004型航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
     "id": "WE-075",
     "kind": "web",
     "title": "英 WP「Type 075 landing helicopter dock」",
@@ -408,6 +417,15 @@
     "url": "https://en.wikipedia.org/wiki/Type_096_submarine",
     "retrieved": "2026-12-10",
     "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-096",
+    "kind": "web",
+    "title": "中 WP「09VI型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09VI型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
     "license": "CC BY-SA 4.0"
   },
   {

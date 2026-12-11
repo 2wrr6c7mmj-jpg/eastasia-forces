@@ -45,6 +45,263 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 43000,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_normal_t": [
+        {
+          "v": 54500,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 60900,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 58900,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "WZ-001 の諸元表は頁内で割れる"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 306.4,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 270,
+          "role": "水線長",
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 74.4,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 35,
+          "role": "水線幅",
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 73,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "諸元表"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 10,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "蒸気タービン TV-12 ×4、KVG-4 ボイラー ×8、4 軸",
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 200000,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 32,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 30,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "情報欄"
+        },
+        {
+          "v": 29,
+          "qualifier": "max",
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "諸元表"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3850,
+            "at_kn": {
+              "min": 29,
+              "max": 32
+            }
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "nmi": 8000,
+            "at_kn": 18
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 1960,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 1691,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "諸元表"
+        }
+      ],
+      "crew_air": [
+        {
+          "v": 626,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 620,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "諸元表"
+        }
+      ],
+      "crew_staff": [
+        {
+          "v": 40,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "UA-place-mykolaiv",
+        "role": "起工・進水",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「ニコラエフ造船所（旧ソ連）」"
+      },
+      {
+        "v": "CN-place-dalian-shipyard",
+        "role": "改装",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -89,6 +346,94 @@
         "v": "active",
         "src": [
           "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 60000,
+            "max": 70000
+          },
+          "src": [
+            "WE-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 60000,
+          "src": [
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 305,
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 75,
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 11,
+          "src": [
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "蒸気タービン、4 軸",
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 31,
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-002",
+          "WZ-002"
         ],
         "conf": "high",
         "asof": "2026-12-10"
@@ -143,6 +488,62 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 80000,
+            "max": 85000
+          },
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 316,
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 76,
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "蒸気タービン（通常動力）",
+          "src": [
+            "WE-003"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "出力・軸数は不明"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -193,6 +594,96 @@
         "conf": "low",
         "asof": "2026-11",
         "note": "1 隻建造中。進水は早くて 2027 年との分析"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 120000,
+          "qualifier": "max",
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        },
+        {
+          "v": 110000,
+          "qualifier": "min",
+          "src": [
+            "WZ-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定。WZ は「110,000 t 余」"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 336,
+            "max": 339
+          },
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "衛星画像からの推定"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "原子炉 2 基",
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        },
+        {
+          "v": "加圧水型炉 2、蒸気タービン 4、20 MW タービン発電機 4、4 軸",
+          "src": [
+            "WZ-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "qualifier": "min",
+          "src": [
+            "WE-004",
+            "WZ-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "衛星画像報道は大連"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -249,6 +740,147 @@
         "v": "active",
         "src": [
           "WE-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 35000,
+            "max": 40000
+          },
+          "src": [
+            "WE-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 36000,
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 40000,
+          "qualifier": "min",
+          "role": "最大",
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 232,
+          "src": [
+            "WE-075",
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 36.8,
+          "src": [
+            "WE-075",
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 8.1,
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、16PC2-6B ディーゼル ×4",
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 48000,
+            "unit": "kW"
+          },
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 23,
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 1100,
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "troops": [
+        {
+          "v": 1000,
+          "qualifier": "approx",
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "陸戦隊"
+        },
+        {
+          "v": 1687,
+          "role": "最大",
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "陸戦隊"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-075",
+          "WZ-075"
         ],
         "conf": "high",
         "asof": "2026-12-10"
@@ -314,6 +946,135 @@
         "asof": "2026-12-06",
         "note": "1 隻（51 四川）が海上試験済みで「即将入列」と公表。就役日は未公表"
       }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 50000,
+          "src": [
+            "WE-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 40000,
+          "qualifier": "min",
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "WZ は「40,000 t 余」"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 260,
+          "role": "全長",
+          "src": [
+            "WE-076",
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 252.3,
+          "role": "甲板",
+          "src": [
+            "WE-076",
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 45,
+          "role": "甲板",
+          "src": [
+            "WE-076",
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データは「45 m（甲板）〜52 m（WE）／53.5 m（WZ）」と書く"
+        },
+        {
+          "v": 52,
+          "src": [
+            "WE-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 53.5,
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 9.4,
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "統合電気推進：ガスタービン 21 MW ×2＋ディーゼル 6 MW ×6",
+          "src": [
+            "WE-076",
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 78,
+            "unit": "MW"
+          },
+          "src": [
+            "WE-076",
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 23,
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-076",
+          "WZ-076"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -373,6 +1134,147 @@
           "WZ-071"
         ],
         "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 25000,
+          "src": [
+            "WE-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "min": 21000,
+            "max": 22000
+          },
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 210,
+          "src": [
+            "WE-071",
+            "WZ-071"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 28,
+          "src": [
+            "WE-071",
+            "WZ-071"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7,
+          "src": [
+            "WE-071",
+            "WZ-071"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、16PC2-6MPC ディーゼル ×4",
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WE-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 23,
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 18
+          },
+          "item": "航続",
+          "src": [
+            "WE-071"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "出典で割れる"
+        },
+        {
+          "v": {
+            "nmi": 6000
+          },
+          "item": "航続",
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 175,
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "troops": [
+        {
+          "v": 800,
+          "src": [
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "high",
         "asof": "2026-12-10"
       }
     ]
@@ -436,6 +1338,168 @@
         "conf": "high",
         "asof": "2026-12-06"
       }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 11000,
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE 経由（脚注は Janes）"
+        },
+        {
+          "v": 10000,
+          "src": [
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 12000,
+            "max": 13000
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE 経由（脚注は Janes）"
+        },
+        {
+          "v": 13400,
+          "src": [
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 180,
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 20,
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6.6,
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "COGAG、QC-280 ガスタービン（28 MW）×4。発電は QD-50 ×6（計 30 MW）",
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 112,
+            "unit": "MW"
+          },
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "qualifier": "min",
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データは「30 kn（超）」"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000,
+            "at_kn": 12
+          },
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 300,
+          "qualifier": "approx",
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "長興島"
+      },
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "大孤山工場を含む"
+      }
     ]
   },
   {
@@ -494,6 +1558,168 @@
           "WZ-052D"
         ],
         "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7500,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE の 052D の値。出典で割れる"
+        },
+        {
+          "v": 7000,
+          "role": "1・2 次",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 7500,
+          "role": "4 次",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ は 3・4 次を 7,500 t とする。3 次は 052DL の行"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 156,
+            "max": 157
+          },
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 156,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 17,
+            "max": 18
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": {
+            "min": 5,
+            "max": 6.2
+          },
+          "qualifier": "approx",
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODOG、QC-280 ガスタービン ×2、MTU 20V956TB92 ディーゼル ×2",
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": "CODOG、GT-25000 ガスタービン ×2、MTU 20V956TB92 ディーゼル ×2",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 32,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
         "asof": "2026-12-10"
       }
     ],
@@ -569,7 +1795,47 @@
         "asof": "2026-12-10",
         "note": "052D 型（052DL を含む）の隻数の行から"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7700,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 7500,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ の 3・4 次の値（WZ の区分では 3 次が 052DL）"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 162,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 159,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ は 156 m・159 m と書く。052DL の長さが出典で割れる"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-052C",
@@ -622,6 +1888,142 @@
     "status": [
       {
         "v": "active",
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7000,
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 155,
+            "max": 155.5
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 17,
+            "max": 17.2
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODOG、DA80 ガスタービン ×2、MTU 20V956TB92 ×2",
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 29,
+          "src": [
+            "WE-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 31,
+          "qualifier": "min",
+          "src": [
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "nmi": 4000,
+            "at_kn": 18
+          },
+          "qualifier": "approx",
+          "src": [
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WE-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 220,
+          "src": [
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
         "src": [
           "WE-052C",
           "WZ-052C"
@@ -689,6 +2091,120 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7000,
+          "src": [
+            "WE-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 6600,
+          "src": [
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 155,
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODOG、DA80（UGT-25000）×2、MTU 12V1163TB83 ×2",
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 29,
+            "max": 30
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -742,6 +2258,123 @@
     "status": [
       {
         "v": "active",
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7100,
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 155,
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.1,
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "蒸気タービン ×2（ボイラー ×4）",
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 94000,
+            "unit": "hp"
+          },
+          "qualifier": "approx",
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6500,
+            "at_kn": 15
+          },
+          "src": [
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian-shipyard",
         "src": [
           "WE-051C",
           "WZ-051C"
@@ -810,6 +2443,101 @@
         "asof": "2026-12-10",
         "note": "1 隻（167 深圳）"
       }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 6096,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 154,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODOG、ウクライナ製ガスタービン ×2、MTU 1163TB83 ×2",
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 29,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 14
+          },
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 250,
+          "src": [
+            "WE-051B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -870,6 +2598,162 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "136・137（艦の割り振りは WE-956）"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 6600,
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 6500,
+          "src": [
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 7940,
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 8500,
+          "src": [
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 156.5,
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.2,
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.2,
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 7.8,
+          "src": [
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "喫水が出典で割れる"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "蒸気タービン 2 軸、ボイラー ×4",
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 100000,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 32,
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 18
+          },
+          "qualifier": "approx",
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": {
+            "min": 344,
+            "max": 350
+          },
+          "qualifier": "approx",
+          "src": [
+            "WE-956",
+            "WZ-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "RU-place-severnaya-verf",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -1003,6 +2887,101 @@
         "asof": "2026-12-10",
         "note": "1 隻（113 青島）。112 哈爾浜は 2026-08-28 退役"
       }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 4674,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 144,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.1,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "112：LM2500 ×2、113：DA80 ×2、両艦 MTU 12V1163TB83 ×2",
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 31,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 266,
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-052"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -1115,6 +3094,131 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "specs": {
+      "displacement_normal_t": [
+        {
+          "v": 5000,
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 5500,
+            "max": 6000
+          },
+          "src": [
+            "WE-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 150,
+          "qualifier": "approx",
+          "src": [
+            "WE-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "qualifier": "approx",
+          "src": [
+            "WE-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        },
+        {
+          "v": 16.8,
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、CS16V27 ディーゼル ×4、2 軸",
+          "src": [
+            "WE-054B",
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 29.12,
+            "unit": "MW"
+          },
+          "src": [
+            "WE-054B",
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 28,
+          "src": [
+            "WE-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "src": [
+            "WE-054B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -1168,6 +3272,116 @@
     "status": [
       {
         "v": "active",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3963,
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 134,
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "054A+・054AG は延長型（長さは元データに無い）"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5,
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、SEMT Pielstick 16PA6V280STC ×4、2 軸",
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 20.7,
+            "unit": "MW"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 27,
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3800,
+            "at_kn": 18
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-huangpu-wenchong",
         "src": [
           "WE-054A",
           "WZ-054A"
@@ -1307,6 +3521,102 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3900,
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 134,
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5,
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、SEMT Pielstick 16PA6STC ×4",
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 27,
+          "src": [
+            "WE-054"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 8025
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-shipyard",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東」"
+      },
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「黄埔」"
+      }
     ]
   },
   {
@@ -1367,6 +3677,152 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "10 隻建造。中国海軍に 7（うち 2 は試験艦、2 は練習艦に転用）"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 2250,
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 2393,
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 112,
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 115.4,
+          "src": [
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.4,
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 14.3,
+          "src": [
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.3,
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "CODAD、18E390VA ×2＋MTU ×2、2 軸",
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 27,
+            "max": 28
+          },
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": {
+              "min": 4000,
+              "max": 5000
+            }
+          },
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 168,
+          "src": [
+            "WE-053H3",
+            "WZ-053H3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "士官 30"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-shipyard",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東」"
+      },
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「黄埔」"
       }
     ]
   },
@@ -1479,6 +3935,176 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "22 隻が 2021-11〜2022-05 に全艦海警へ移管"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 1300,
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 1500,
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 88.9,
+            "max": 90
+          },
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 11.14,
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4,
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "SEMT Pielstick 16PA6STC ×2、2 軸",
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 10296,
+            "unit": "kW"
+          },
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3500,
+            "at_kn": 16
+          },
+          "src": [
+            "WE-056",
+            "WZ-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 78,
+          "src": [
+            "WE-056"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 60,
+          "src": [
+            "WZ-056"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東中華」"
+      },
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「黄埔文沖」"
+      },
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「武昌」"
+      },
+      {
+        "v": "CN-place-liaonan-shipyard",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「遼南」"
       }
     ]
   },
@@ -1612,6 +4238,147 @@
         "asof": "2026-12-10",
         "note": "094 型（094A を含む）の就役 6 の行から"
       }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 8000,
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 11000,
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 137,
+          "src": [
+            "WE-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 135,
+          "qualifier": "approx",
+          "src": [
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 13,
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "加圧水型炉、1 軸（7 翼プロペラ）",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 30,
+          "qualifier": "approx",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 20,
+          "qualifier": "min",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 400,
+          "qualifier": "approx",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 140,
+          "src": [
+            "WE-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 120,
+          "src": [
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 70,
+          "src": [
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-bohai-shipyard",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "葫芦島"
+      }
     ]
   },
   {
@@ -1743,6 +4510,40 @@
         "asof": "2026-12-10",
         "note": "隻数は未確認（WE-LIST は「将来 1 以上」）、進水の公的確認は無い。見出しの「建造前〜建造中」は WE-096 から"
       }
+    ],
+    "specs": {
+      "displacement_submerged_t": [
+        {
+          "v": 20000,
+          "src": [
+            "WE-096"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "原子力、ポンプジェット",
+          "src": [
+            "WE-096",
+            "WZ-096"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-bohai-shipyard",
+        "src": [
+          "WZ-096"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -1803,6 +4604,135 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "093 型（093A・093B を含む）の隻数の行から"
+      }
+    ],
+    "specs": {
+      "displacement_submerged_t": [
+        {
+          "v": 7000,
+          "src": [
+            "WZ-093"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 110,
+          "src": [
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 11,
+          "src": [
+            "WE-093",
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7.5,
+          "src": [
+            "WE-093",
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "加圧水型炉、1 軸 7 翼",
+          "src": [
+            "WE-093",
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "093・093A の値。093B はポンプジェット"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": {
+              "min": 70,
+              "max": 75
+            },
+            "unit": "MW"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE は「70〜75 MW ×2」と書く"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WZ-093"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WZ-093"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": {
+            "min": 300,
+            "max": 400
+          },
+          "src": [
+            "WZ-093"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 100,
+          "qualifier": "approx",
+          "src": [
+            "WE-093",
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-bohai-shipyard",
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -1946,7 +4876,20 @@
         "asof": "2026-12-10",
         "note": "093B：6〜8（WE）。艇数が最も不確か"
       }
-    ]
+    ],
+    "specs": {
+      "propulsion": [
+        {
+          "v": "加圧水型炉、ポンプジェット",
+          "src": [
+            "WE-093",
+            "WZ-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-095",
@@ -2007,6 +4950,139 @@
         "conf": "low",
         "asof": "2026-11",
         "note": "元データの見出しは「試験中・建造中」。完成 1・建造中 2 以上（WE）、進水 4（WZ）"
+      }
+    ],
+    "specs": {
+      "displacement_submerged_t": [
+        {
+          "v": {
+            "min": 9000,
+            "max": 11500
+          },
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "min": 10000,
+            "max": 11000
+          },
+          "src": [
+            "WE-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 110,
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-11"
+        },
+        {
+          "v": 123,
+          "role": "095A",
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-11"
+        },
+        {
+          "v": 122,
+          "role": "095A",
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-11",
+          "note": "Janes の 122 m 型の 3 番艇進水の報道（WE-LIST の脚注）"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 12,
+            "max": 13
+          },
+          "src": [
+            "WE-095",
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "加圧水型炉、ポンプジェット 1 軸",
+          "src": [
+            "WE-095",
+            "WZ-095"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 32,
+          "qualifier": "min",
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "愛好家寄りの値"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 500,
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "愛好家寄りの値"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "愛好家寄りの値"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-bohai-shipyard",
+        "src": [
+          "WZ-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WZ-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "江南での原潜進水は 2026-06〜07 に報道"
       }
     ],
     "note": "095A（全長 123 m の型、WZ）は別の行にしていない"
@@ -2078,6 +5154,116 @@
         "asof": "2026-12-10",
         "note": "WZ-091 は全艇退役とする。状態が出典で割れる"
       }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 4500,
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 5000,
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 98,
+          "src": [
+            "WZ-091",
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 10,
+            "max": 10.6
+          },
+          "src": [
+            "WZ-091",
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 9,
+          "src": [
+            "WZ-091",
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "加圧水型炉 90 MW ×1、蒸気タービン ×2",
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 12,
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 75,
+          "src": [
+            "WZ-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-bohai-shipyard",
+        "src": [
+          "WZ-091",
+          "WE-091"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「渤海造船（葫芦島）」"
+      }
     ]
   },
   {
@@ -2141,7 +5327,75 @@
         "asof": "2026-12-10",
         "note": "1 隻（406）。2015 年までに退役"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 6500,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 8000,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 120,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 8,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 100,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-039A",
@@ -2201,6 +5455,178 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "039A 型（039B・039C を含む）の隻数の行から"
+      }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 3000,
+          "qualifier": "approx",
+          "src": [
+            "WZ-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 3600,
+          "src": [
+            "WE-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 4000,
+          "qualifier": "approx",
+          "src": [
+            "WZ-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 77.6,
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 8.4,
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6.7,
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル電気、MTU 16V396SE8 ×3、スターリング機関（AIP）V4-275R ×4、1 軸",
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 12,
+          "src": [
+            "WE-039A",
+            "WZ-039A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 250,
+          "src": [
+            "WE-039A"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 400,
+          "qualifier": "approx",
+          "src": [
+            "WZ-039A"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6500
+          },
+          "qualifier": "approx",
+          "src": [
+            "WZ-039A"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 36,
+          "src": [
+            "WE-039A"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "元データは WE の 36 を疑わしいとする"
+        },
+        {
+          "v": {
+            "min": 55,
+            "max": 58
+          },
+          "src": [
+            "WZ-039A"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -2405,6 +5831,137 @@
         "asof": "2026-12-10",
         "note": "039 型（039G・039G1 を含む）13 隻就役の行から"
       }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 1700,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 2250,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 74.9,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 8.4,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.3,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル電気、MTU 16V396SE8 ×3、1 軸",
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 22,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 15,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 300,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 60,
+          "src": [
+            "WE-039",
+            "WZ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「武漢（武昌）造船」"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -2539,6 +6096,144 @@
         "note": "現役 5（WE）／4（WZ）。隻数は割れるが現役であることは一致"
       }
     ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 1584,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": {
+            "min": 2110,
+            "max": 2114
+          },
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 76,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 7.6,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.1,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "E390ZC-1 ディーゼル",
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 5200,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 300,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 57,
+          "src": [
+            "WE-035",
+            "WZ-035"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-035",
+          "WZ-035"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-035",
+          "WZ-035"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "note": "035 系"
   },
   {
@@ -2599,6 +6294,220 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "計 12 隻導入。現役は 636M 8 隻（WZ）／366〜375 の 10 隻（WE）"
+      }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 2325,
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 3075,
+          "role": "877",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 3950,
+          "role": "636.3",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "636M の値は元データに無い"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 72.6,
+          "role": "877",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 73.8,
+          "role": "636",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 9.9,
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": {
+            "min": 6.2,
+            "max": 6.6
+          },
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル電気、発電機 1,000 kW ×2、1 軸",
+          "src": [
+            "WE-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": {
+              "min": 5500,
+              "max": 6800
+            },
+            "unit": "shp"
+          },
+          "src": [
+            "WE-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "推進電動機"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": {
+            "min": 10,
+            "max": 17
+          },
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": {
+            "min": 17,
+            "max": 20
+          },
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 240,
+          "role": "運用",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 300,
+          "role": "最大",
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": {
+              "min": 6000,
+              "max": 7500
+            },
+            "at_kn": 7
+          },
+          "src": [
+            "WE-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "シュノーケル航行"
+        }
+      ],
+      "crew": [
+        {
+          "v": 52,
+          "src": [
+            "WE-KILO",
+            "WZ-KILO"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "RU-place-krasnoye-sormovo",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "RU-place-admiralty",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "RU-place-sevmash",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ],
     "note": "ロシア製。877EKM・636・636M をまとめて 1 行にする"
@@ -2663,7 +6572,70 @@
         "asof": "2026-12-10",
         "note": "1 隻（201）"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 3797,
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 6600,
+          "qualifier": "approx",
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 92.6,
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.6,
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7,
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル電気",
+          "src": [
+            "WE-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-072A",
@@ -2723,6 +6695,139 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "15 隻就役"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 3770,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4800,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 120,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.4,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.2,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル ×2、2 軸",
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3000,
+            "at_kn": 14
+          },
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 120,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian-shipyard",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「大連」"
+      },
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「中華」"
+      },
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「武漢」"
+      },
+      {
+        "v": "CN-place-mawei-shipyard",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「福建（馬尾）」"
       }
     ],
     "note": "WE-LIST は別に 072B ×6 を挙げるが詳細が無く、行にしていない"
@@ -2787,6 +6892,116 @@
         "note": "11 隻（WE）／072III ×4・072IIIHG ×5（WE-LIST）"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 7000,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "072A より大きく、元データは誤記を疑う"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 119.5,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.4,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.8,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "12PA6V-280MPC ×2",
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 7080,
+            "unit": "kW"
+          },
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3000,
+            "at_kn": 14
+          },
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 104,
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「中華造船（滬東中華）」"
+      }
+    ],
     "note": "072IIIHG は 072III 型の中の区分として扱い、別の艦級の行にしない"
   },
   {
@@ -2847,6 +7062,155 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "10 隻就役（941〜950）"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": {
+            "min": 1460,
+            "max": 1550
+          },
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 1850,
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 87,
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.6,
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": {
+            "min": 2.25,
+            "max": 2.5
+          },
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "6PA6L-280 ディーゼル ×2（各 3,540 kW）、2 軸",
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17,
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 1500,
+            "at_kn": 14
+          },
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 74,
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-073",
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は「中華造船」と書く"
+      },
+      {
+        "v": "CN-place-lushun-shipyard",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「旅順」"
+      },
+      {
+        "v": "CN-place-qingdao-shipyard",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「青島」"
+      },
+      {
+        "v": "CN-place-wuhu-shipyard",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「蕪湖」"
       }
     ]
   },
@@ -2909,7 +7273,81 @@
         "asof": "2026-12-10",
         "note": "10 隻（2004〜05 就役）"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 800,
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 63,
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.8,
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "TBD234V6 ディーゼル",
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 1000
+          },
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 27,
+          "src": [
+            "WZ-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-074",
@@ -2969,6 +7407,91 @@
         "conf": "low",
         "asof": "2026-12-10",
         "note": "12（WE）／15〜16（WE-LIST）。3 隻（7593〜7595）は退役（WE）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 800,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 58.4,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.4,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.7,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 4900,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 56,
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuhu-shipyard",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3031,6 +7554,135 @@
         "conf": "low",
         "asof": "2026-12-10",
         "note": "18（2022-12、WZ）／726 ×3（WE-LIST）。隻数が割れる"
+      }
+    ],
+    "specs": {
+      "displacement_normal_t": [
+        {
+          "v": 150,
+          "src": [
+            "WE-726",
+            "WZ-726"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 160,
+          "src": [
+            "WE-726",
+            "WZ-726"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 33,
+          "src": [
+            "WE-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 30,
+          "src": [
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.8,
+          "src": [
+            "WE-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 16,
+          "src": [
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ガスタービン ×2",
+          "src": [
+            "WE-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": "QC-70 ガスタービン ×2",
+          "src": [
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 7000,
+            "unit": "hp"
+          },
+          "src": [
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 60,
+            "max": 80
+          },
+          "src": [
+            "WE-726",
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "km": 320
+          },
+          "src": [
+            "WE-726",
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-726",
+          "WZ-726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3164,6 +7816,166 @@
         "note": "2 隻就役"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 45000,
+          "src": [
+            "WE-901"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_normal_t": [
+        {
+          "v": 46000,
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 48000,
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 240,
+            "max": 241
+          },
+          "src": [
+            "WE-901",
+            "WZ-901"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 31,
+            "max": 32
+          },
+          "src": [
+            "WE-901",
+            "WZ-901"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 10.8,
+          "src": [
+            "WE-901",
+            "WZ-901"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "QC-280 ガスタービン ×4",
+          "src": [
+            "WE-901"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "ガスタービンかディーゼルかが出典で割れる。要裏取り"
+        },
+        {
+          "v": "16PC2-6B ディーゼル ×4",
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 112,
+            "unit": "MW"
+          },
+          "src": [
+            "WE-901"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WE-901"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 23,
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 18
+          },
+          "qualifier": "min",
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": {
+            "min": 300,
+            "max": 500
+          },
+          "src": [
+            "WZ-901"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WE-901",
+          "WZ-901"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「広船国際（広州）」"
+      }
+    ],
     "note": "901A（1 隻進水 2026-07、WZ）は別の行にしていない"
   },
   {
@@ -3224,6 +8036,146 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "903 型（903A を含む）の隻数の行から"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 20530,
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "元データの「（満載）」は 903A の値にだけ付く"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 178.5,
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 24.8,
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 8.7,
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "SEMT Pielstick 16PC2.6V400 ×2、2 軸",
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 24000,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 19,
+            "max": 20
+          },
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 14
+          },
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-wuhu-xinlian",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3297,7 +8249,23 @@
         "asof": "2026-12-10",
         "note": "903 型（903A を含む）の隻数の行から"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 23369,
+            "max": 23400
+          },
+          "src": [
+            "WE-903",
+            "WZ-903"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-904",
@@ -3357,6 +8325,29 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "883 が現役。884 は 2019-07-15 退役"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 11000,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "一覧表の値"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3428,7 +8419,20 @@
         "asof": "2026-12-10",
         "note": "888。WE-LIST に載るが状態の明記は無い"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 15000,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "一覧表の値（904A・904B）"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-904B",
@@ -3499,6 +8503,30 @@
         "asof": "2026-12-10",
         "note": "961・962（2015 就役）、965 は艤装中"
       }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 15000,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "一覧表の値（904A・904B）"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-csi",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「CSI」とだけ書く"
+      }
     ]
   },
   {
@@ -3559,6 +8587,124 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "1 隻（885）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 37594,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 178.9,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 25.3,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 11,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "B&W ディーゼル ×1",
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 10600,
+            "unit": "bhp"
+          },
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 16.4,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 18000,
+            "at_kn": 14.6
+          },
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 125,
+          "src": [
+            "WE-908"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "UA-place-kherson",
+        "role": "起工",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-dalian-shipyard",
+        "role": "完成",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3621,6 +8767,151 @@
         "asof": "2026-12-10",
         "note": "3 隻（866・867・868）"
       }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 13800,
+          "src": [
+            "WZ-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 14300,
+          "src": [
+            "WZ-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 25760,
+          "src": [
+            "WE-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "出典で割れる。元データは WZ の値が一般的と見る"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 178,
+          "src": [
+            "WZ-920",
+            "WE-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 24,
+          "src": [
+            "WZ-920",
+            "WE-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 11,
+          "src": [
+            "WZ-920",
+            "WE-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 19,
+            "max": 20
+          },
+          "src": [
+            "WZ-920",
+            "WE-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "item": "航続",
+          "src": [
+            "WZ-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "item": "航続",
+          "src": [
+            "WE-920"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "出典で割れる"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "role": "基本",
+          "src": [
+            "WE-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 440,
+          "role": "最大",
+          "src": [
+            "WE-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 428,
+          "qualifier": "min",
+          "role": "最大",
+          "src": [
+            "WZ-920"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ は「428 超」"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WZ-920",
+          "WE-920"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -3682,7 +8973,60 @@
         "asof": "2026-12-10",
         "note": "3 隻。艦番号と艦名は出典で完全に割れる"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 7600,
+          "src": [
+            "WE-926",
+            "WZ-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 135,
+          "src": [
+            "WE-926",
+            "WZ-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 18.6,
+          "src": [
+            "WE-926",
+            "WZ-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "統合電気推進",
+          "src": [
+            "WE-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": "ディーゼル電気",
+          "src": [
+            "WZ-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-925",
@@ -3741,6 +9085,83 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "3 隻（121・302・506）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 10087,
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 156,
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データは「156 m（512 ft）」"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "MAN ディーゼル ×2",
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 9000,
+            "unit": "shp"
+          },
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 308,
+          "src": [
+            "WE-925"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-shipyard",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東造船（上海）」"
       }
     ]
   },
@@ -3804,6 +9225,18 @@
         "note": "830（2023）・841（2024）・840（2024）"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 13800,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "note": "型式番号「927」が海洋監視船（CN-cls-927-dongjian）と重なる。出典の番号のまま、ID を艦の NATO 名で分ける"
   },
   {
@@ -3865,6 +9298,18 @@
         "note": "780（2018）・781（2019）・782（2019）"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5000,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "note": "型式番号「927」が潜水艦支援艦（CN-cls-927-dakai）と重なる。出典の番号のまま、ID を艦の NATO 名で分ける"
   },
   {
@@ -3925,6 +9370,103 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "1 隻（791）"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 6000,
+          "src": [
+            "WZ-815",
+            "WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 6600,
+          "src": [
+            "WZ-815",
+            "WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 132.6,
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "815 と 815A で違う可能性"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.4,
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6.5,
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "12PC2-5V ディーゼル ×2（各 5,736 kW）",
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 250,
+          "src": [
+            "WZ-815"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-815",
+          "WZ-815"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東中華」"
       }
     ]
   },
@@ -4059,6 +9601,30 @@
         "asof": "2026-12-10",
         "note": "891 畢昇（1997-12）。WE-LIST に載るが状態の明記は無い。艦番号 891 は 903A 2 次と重なる（WZ-903）"
       }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 4630,
+          "src": [
+            "WZ-909",
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-xiamen-shipyard",
+        "src": [
+          "WZ-909"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "元データは 909・909A・910 型の節に書く。どの型の建造所かは分けていない"
+      }
     ]
   },
   {
@@ -4130,7 +9696,79 @@
         "asof": "2026-12-10",
         "note": "892 華羅庚（2012）。WE-LIST に載るが状態の明記は無い。艦番号 892 は 903A 2 次と重なる（WZ-903）"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": {
+            "min": 5000,
+            "max": 6000
+          },
+          "qualifier": "approx",
+          "src": [
+            "WZ-909",
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 129,
+          "qualifier": "approx",
+          "src": [
+            "WZ-909"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "qualifier": "approx",
+          "src": [
+            "WZ-909"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "qualifier": "approx",
+          "src": [
+            "WZ-909"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "qualifier": "approx",
+          "src": [
+            "WZ-909"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 100,
+          "qualifier": "approx",
+          "src": [
+            "WZ-909"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-910",
@@ -4191,6 +9829,19 @@
         "note": "893〜896（2012〜2018 以降）。WE-LIST に載るが状態の明記は無い。艦番号 893・894 は 903A 2 次と重なる（WZ-903）"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 6080,
+          "src": [
+            "WZ-909",
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "note": "909A 型の後継型だが型式が別なので、variant_of を付けず独立の行にする"
   },
   {
@@ -4251,7 +9902,19 @@
         "asof": "2026-12-10",
         "note": "9 隻（872〜880）"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5883,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-081",
@@ -4311,6 +9974,55 @@
         "conf": "high",
         "asof": "2026-12-10",
         "note": "081 型（081A を含む）14 隻就役の行から。2017 年前後に全艦改番（8xx→7xx）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 996,
+          "src": [
+            "WZ-081"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 65,
+          "src": [
+            "WZ-081"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-qiuxin",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-wuchuan",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「武船重工」"
       }
     ]
   },
@@ -4383,7 +10095,30 @@
         "asof": "2026-12-10",
         "note": "081A ×10"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1200,
+          "src": [
+            "WZ-081"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "2 次（081A）。元データは種類を書かない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 67.8,
+          "src": [
+            "WZ-081"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-082II",
@@ -4443,6 +10178,29 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "12（WZ の表）／6（WZ の情報欄）／10 以上（WE-LIST）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 600,
+          "src": [
+            "WZ-082II"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-qiuxin",
+        "src": [
+          "WZ-082II"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "1 番艦。他艦は元データに無い"
       }
     ]
   },
@@ -4513,7 +10271,94 @@
         "asof": "2026-12-10",
         "note": "4 隻退役（WZ）。状態が出典で割れる"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 305,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 313,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 44.79,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.2,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.25,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 4400,
+            "unit": "hp"
+          },
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15,
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 500
+          },
+          "src": [
+            "WZ-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-082I",
@@ -4645,6 +10490,119 @@
         "asof": "2026-12-10",
         "note": "60 隻（2004〜2009 建造）"
       }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 220,
+            "max": 224
+          },
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 42.6,
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.2,
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": {
+            "min": 1.4,
+            "max": 1.5
+          },
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "MTU 16V396TE74L ×2（各 6,865 hp）、ウォータージェット ×4",
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "WE-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 50,
+          "qualifier": "max",
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 38,
+          "role": "満載時",
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 12,
+          "src": [
+            "WE-022",
+            "WZ-022"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「滬東中華ほか」。ほかの建造所名は欠落"
+      }
     ]
   },
   {
@@ -4705,6 +10663,123 @@
         "asof": "2026-12-10",
         "note": "6 隻建造、771・772 は 2021-10-15 退役、現役 4"
       }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 520,
+          "src": [
+            "WE-037",
+            "WZ-037II"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 65.5,
+          "src": [
+            "WZ-037II"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 8.6,
+          "src": [
+            "WZ-037II"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.7,
+          "src": [
+            "WZ-037II"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "SEMT Pielstick 12PA6-280 ×3、3 軸",
+          "src": [
+            "WZ-037II"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": "SEMT Pielstick 12PA6-280 ×2",
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE は 2 基と書く"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 1800,
+            "at_kn": 18
+          },
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 75,
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "WZ-037II"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "元データは「黄埔造船」"
+      },
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WZ-037II"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -4764,6 +10839,111 @@
         "conf": "low",
         "asof": "2026-12-10",
         "note": "PLAN 20 隻建造、現役 3（WE）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 478,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 62.8,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 7.2,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.4,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "PR230ZC ディーゼル",
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 28,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 750,
+            "at_kn": 18
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 71,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-qiuxin",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WE は Qiuxing と書く"
+      },
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「黄埔」"
       }
     ]
   },
@@ -4826,6 +11006,91 @@
         "asof": "2026-12-10",
         "note": "27（WE の情報欄）／「一部」（WE-LIST）。隻数が割れる"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 478,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 62.8,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 7.2,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.4,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "PR230ZC ×4",
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 28,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 1300,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 71,
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   }
 ]

@@ -51,6 +51,10 @@
         "description": "諸元。1 つの値を持つ項目（航続だけは一覧）",
         "type": "object",
         "properties": {
+          "displacement_t": {
+            "description": "排水量（出典が軽荷・基準・満載などの種類を書かないもの）。種類を推して他の項目に入れない",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
           "displacement_light_t": {
             "description": "軽荷排水量",
             "$ref": "defs.schema.json#/$defs/quantityClaims"
@@ -129,6 +133,10 @@
           },
           "troops": {
             "description": "搭載する兵員・陸戦隊",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "endurance_days": {
+            "description": "自持日数（補給なしで行動できる日数）",
             "$ref": "defs.schema.json#/$defs/quantityClaims"
           }
         },

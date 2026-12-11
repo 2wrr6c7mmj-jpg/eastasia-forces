@@ -1434,3 +1434,268 @@ test('approx：「2016 年頃に移管」は 2017 年中に進水した新しい
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.message.includes('艦番号 539')), JSON.stringify(warnings));
 });
+
+// ---- 諸元（段階 6） ----
+
+test('形：航続は km だけでも通す（出典の単位のまま）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { km: 320 };
+  expectNoError(d);
+});
+
+test('形：航続に nmi と km を両方書くと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { nmi: 4500, km: 8334, at_kn: 15 };
+  expectError(d, '形が違う');
+});
+
+test('形：航続に nmi も km も無いと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { at_kn: 15 };
+  expectError(d, '形が違う');
+});
+
+test('形：出力の単位 bhp を通し、語彙の外（PS）を弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').specs.power = [{ v: { value: 10600, unit: 'bhp' }, src: ['WE-001'], conf: 'medium' }];
+  expectNoError(d);
+  row(d.classes, 'CN-cls-001').specs.power[0].v.unit = 'PS';
+  expectError(d, '形が違う');
+});
+
+test('形：種類を書かない排水量（displacement_t）と自持日数（endurance_days）を通す', () => {
+  const d = examples();
+  assert.ok(row(d.classes, 'CN-cls-004').specs.displacement_t);
+  assert.ok(row(d.classes, 'CN-cls-094').specs.endurance_days);
+  expectNoError(d);
+});
+
+test('諸元：全長に ft の値を書くと弾く（単位の書き違い）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').specs.length_m = [{ v: 1005, src: ['WE-001'], conf: 'high' }];
+  expectError(d, '単位の書き違い');
+});
+
+test('諸元：速力に km/h の値を書くと弾く（単位の書き違い）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-094').specs.speed_submerged_kn[0].v = 56;
+  expectError(d, '単位の書き違い');
+});
+
+test('諸元：幅のある値も max で上限を見る', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-004').specs.length_m[0].v = { min: 336, max: 1110 };
+  expectError(d, '単位の書き違い');
+});
+
+test('諸元：出力の MW に kW の値、kW に MW の値を書くと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').specs.power = [{ v: { value: 48000, unit: 'MW' }, src: ['WE-001'], conf: 'medium' }];
+  expectError(d, 'MW としては大きすぎる');
+  row(d.classes, 'CN-cls-001').specs.power[0].v = { value: 78, unit: 'kW' };
+  expectError(d, 'kW としては小さすぎる');
+  row(d.classes, 'CN-cls-001').specs.power[0].v = { value: 78, unit: 'MW' };
+  expectNoError(d);
+});
+
+test('諸元：出力の幅の min が max より大きいと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').specs.power = [{ v: { value: { min: 75, max: 70 }, unit: 'MW' }, src: ['WE-001'], conf: 'medium' }];
+  expectError(d, '幅の min');
+});
+
+test('諸元：航続の km・海里・速力のありえない大きさを弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { nmi: 4500, at_kn: 150 };
+  expectError(d, '航続の速力がありえない大きさ');
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { nmi: 450000 };
+  expectError(d, '航続がありえない大きさ');
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = { km: 320000 };
+  expectError(d, '航続がありえない大きさ');
+});
+
+test('諸元：同じ出典で全幅が全長より大きいと弾き、出典が違えば通す', () => {
+  const d = examples();
+  const s = row(d.classes, 'CN-cls-094').specs;
+  s.length_m = [{ v: 10, src: ['WE-094'], conf: 'medium' }];
+  s.beam_m = [{ v: 13, src: ['WE-094'], conf: 'medium' }];
+  expectError(d, '全幅');
+  s.beam_m[0].src = ['WZ-094'];
+  expectNoError(d);
+});
+
+test('諸元：同じ出典で満載が基準より小さい、水中が水上より小さいと弾く', () => {
+  const d = examples();
+  const s = row(d.classes, 'CN-cls-001').specs;
+  s.displacement_standard_t = [{ v: 65000, src: ['WE-001'], conf: 'medium' }];
+  expectError(d, '排水量の順が逆');
+  const e = examples();
+  row(e.classes, 'CN-cls-094').specs.displacement_surfaced_t[0].v = 12000;
+  expectError(e, '排水量の順が逆');
+});
+
+test('諸元：排水量の順は出典が違うか、role の付いた値なら比べない', () => {
+  const d = examples();
+  const s = row(d.classes, 'CN-cls-001').specs;
+  s.displacement_standard_t = [{ v: 65000, src: ['EST-OPS'], conf: 'low' }];
+  expectNoError(d);
+  s.displacement_standard_t = [{ v: 65000, role: '改装前', src: ['WE-001'], conf: 'low' }];
+  expectNoError(d);
+});
+
+test('諸元：qualifier の付いた値も幅の端として排水量の順に入れる（以上は弾き、最大は通す）', () => {
+  const d = examples();
+  const s = row(d.classes, 'CN-cls-001').specs;
+  s.displacement_standard_t = [{ v: 65000, qualifier: 'min', src: ['WE-001'], conf: 'low' }];
+  expectError(d, '排水量の順が逆');
+  s.displacement_standard_t = [{ v: 65000, qualifier: 'max', src: ['WE-001'], conf: 'low' }];
+  expectNoError(d);
+  s.displacement_standard_t = [{ v: 65000, qualifier: 'approx', src: ['WE-001'], conf: 'low' }];
+  expectError(d, '排水量の順が逆');
+  const e = examples();
+  row(e.classes, 'CN-cls-001').specs.displacement_full_t[0] = { v: 40000, qualifier: 'max', src: ['WE-001', 'WZ-001'], conf: 'medium' };
+  expectError(e, '排水量の順が逆');
+});
+
+test('確度：運営の推定（EST-OPS）だけに拠る claim を high にすると弾き、medium は通す', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: '電磁カタパルト ×3', src: ['EST-OPS'], conf: 'high' }];
+  expectError(d, '運営の推定');
+  row(d.classes, 'CN-cls-003').aviation_facilities[0].conf = 'medium';
+  expectNoError(d);
+});
+
+test('確度：運営の推定と出典の組なら high でも弾かない', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-003').aviation_facilities = [{ v: '電磁カタパルト ×3', src: ['EST-OPS', 'WE-003'], conf: 'high' }];
+  expectNoError(d);
+});
+
+test('確度：note に「推定」とある claim が high なら注意', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-004').specs.length_m[0].conf = 'high';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('推定') && w.message.includes('high')), JSON.stringify(warnings));
+});
+
+// ---- data/ の段階 6 ----
+
+const stage6 = () => loadData(join(ROOT, 'data')).data;
+const cls = (data, k) => data.classes.find((c) => c.id === `CN-cls-${k}`);
+
+test('6：data/ の艦級のうち 64 に諸元、48 に建造所がある', () => {
+  const data = stage6();
+  assert.equal(data.classes.filter((c) => c.specs).length, 64);
+  assert.equal(data.classes.filter((c) => c.builders).length, 48);
+});
+
+test('6：data/ の艦級に隻数（count）を入れていない（個艦から数える）', () => {
+  assert.ok(stage6().classes.every((c) => !c.count));
+});
+
+test('6：data/ の建造所はどれも造船所（kind: shipyard）を指し、造船所に座標が無い', () => {
+  const data = stage6();
+  const yards = new Map(data.places.filter((p) => p.kind?.some((k) => k.v === 'shipyard')).map((p) => [p.id, p]));
+  for (const c of data.classes) for (const b of c.builders ?? []) assert.ok(yards.has(b.v), `${c.id} → ${b.v}`);
+  for (const p of yards.values()) assert.ok(!p.coords, `${p.id} に座標がある`);
+  assert.equal(yards.size, 25);
+});
+
+test('6：data/ の派生の艦級は、元データが分けて書いた値だけを持つ', () => {
+  const data = stage6();
+  for (const k of ['052DL', '093B', '903A', '904A', '904B', '909A', '081A']) assert.ok(cls(data, k).specs, `${k} に諸元が無い`);
+  for (const k of ['094A', '056A', '054AG', '956EM', '039B', '039C', '039G', '093A', '726A', '815A', '082I']) {
+    assert.ok(!cls(data, k).specs, `${k} に諸元がある（元データは分けて書いていない）`);
+  }
+  assert.deepEqual(cls(data, '052DL').specs.displacement_full_t.map((c) => c.v), [7700, 7500]);
+});
+
+test('6：data/ の「WE 値／WZ 値」は出典ごとに claim を分ける（001 の乗員、052D の機関・速力）', () => {
+  const data = stage6();
+  const one = (k, f) => cls(data, k).specs[f].map((c) => [c.v, c.src.join(',')]);
+  assert.deepEqual(one('001', 'crew'), [[1960, 'WE-001'], [1691, 'WZ-001']]);
+  assert.deepEqual(one('052D', 'speed_kn'), [[30, 'WE-052D'], [32, 'WZ-052D']]);
+  assert.ok(cls(data, '052D').specs.propulsion.every((c) => c.src.length === 1));
+});
+
+test('6：data/ の諸元に運営の推定（EST-OPS）を使っていない（元データに運営の推定の諸元の値は無い）', () => {
+  for (const c of stage6().classes) {
+    for (const claims of Object.values(c.specs ?? {})) for (const x of claims) assert.ok(!x.src.includes('EST-OPS'), c.id);
+  }
+});
+
+test('6：data/ の出典が種類を書かない排水量は displacement_t に入れ、満載などに寄せない', () => {
+  const data = stage6();
+  for (const k of ['051B', '052', '072III', '926', '037II']) {
+    assert.ok(cls(data, k).specs.displacement_t, k);
+    assert.ok(!cls(data, k).specs.displacement_full_t, k);
+  }
+});
+
+// ---- 段階 6 の審査の直し ----
+
+const warnsOf = (d) => check(d).warnings.map((w) => w.message);
+const fromData = () => structuredClone(loadData(join(ROOT, 'data')).data);
+
+test('諸元：艦種ごとの速力の上限を超えれば注意（駆逐艦 59 kn）、ミサイル艇・LCAC は高くてよい', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.speed_kn = [{ v: 59, src: ['WE-052D'], conf: 'medium' }];
+  assert.ok(warnsOf(d).some((m) => m.includes('速力が艦種（DDG）の上限')));
+  const e = fromData();
+  assert.ok(!warnsOf(e).some((m) => m.includes('速力が艦種')), '022 型（PTG）の 50 kn・726 型（LCAC）の 80 kn を注意にしている');
+});
+
+test('諸元：全長と全幅の比がありえなければ注意（052C の全長 459〜460 m）', () => {
+  const d = fromData();
+  d.classes.find((c) => c.id === 'CN-cls-052C').specs.length_m[0].v = { min: 459, max: 460 };
+  assert.ok(warnsOf(d).some((m) => m.includes('全長と全幅の比')));
+  const e = fromData();
+  assert.ok(!warnsOf(e).some((m) => m.includes('全長と全幅の比')), 'LCAC（比 2 前後）などを注意にしている');
+});
+
+test('諸元：排水量と全長の釣り合いが大きく外れれば注意（052D の満載 75,000 t、052C の全長 459〜460 m）', () => {
+  const d = fromData();
+  d.classes.find((c) => c.id === 'CN-cls-052D').specs.displacement_full_t[0].v = 75000;
+  assert.ok(warnsOf(d).some((m) => m.includes('排水量と全長の釣り合い')));
+  const e = fromData();
+  e.classes.find((c) => c.id === 'CN-cls-052C').specs.length_m[0].v = { min: 459, max: 460 };
+  assert.ok(warnsOf(e).some((m) => m.includes('排水量と全長の釣り合い')));
+  assert.ok(!warnsOf(fromData()).some((m) => m.includes('排水量と全長の釣り合い')), 'いまの data を注意にしている');
+});
+
+test('諸元：釣り合いの注意は出典が違えば比べない', () => {
+  const d = fromData();
+  const s = d.classes.find((c) => c.id === 'CN-cls-052D').specs;
+  s.displacement_full_t[0] = { v: 75000, src: ['EST-OPS'], conf: 'low' };
+  assert.ok(!warnsOf(d).some((m) => m.includes('排水量と全長の釣り合い')));
+});
+
+test('6：data/ の造船所は元データに書かれた名のまま持ち、根拠の無い名寄せをしない', () => {
+  const data = stage6();
+  const b = (k) => cls(data, k).builders.map((x) => x.v);
+  assert.ok(b('054').includes('CN-place-hudong-shipyard') && b('054').includes('CN-place-huangpu-shipyard'));
+  assert.ok(b('053H3').includes('CN-place-hudong-shipyard') && b('053H3').includes('CN-place-huangpu-shipyard'));
+  assert.deepEqual(b('925'), ['CN-place-hudong-shipyard']);
+  assert.ok(b('037II').includes('CN-place-huangpu-shipyard') && b('037IG').includes('CN-place-huangpu-shipyard'));
+  assert.ok(b('081').includes('CN-place-wuchuan'));
+  // 根拠のある名寄せ（072III の「中華造船（滬東中華）」、039 の「武漢（武昌）造船」）はそのまま
+  assert.ok(b('072A').includes('CN-place-hudong-zhonghua') && b('072A').includes('CN-place-wuchang-shipyard'));
+  // note は元の書き方を残す
+  for (const c of data.classes) for (const x of c.builders ?? []) {
+    if (/「(滬東|滬東造船（上海）)」$/.test(x.note ?? '')) assert.equal(x.v, 'CN-place-hudong-shipyard', c.id);
+    if (/「(黄埔|黄埔造船)」$/.test(x.note ?? '')) assert.equal(x.v, 'CN-place-huangpu-shipyard', c.id);
+  }
+});
+
+test('6：data/ の種類の印は次の印か区切りまでの値に掛かる（903 の 20,530 t と 081A は displacement_t、071・076・052D・052DL の WZ は満載）', () => {
+  const data = stage6();
+  assert.deepEqual(cls(data, '903').specs.displacement_t.map((x) => x.v), [20530]);
+  assert.ok(!cls(data, '903').specs.displacement_full_t);
+  assert.deepEqual(cls(data, '903A').specs.displacement_full_t.map((x) => x.v), [{ min: 23369, max: 23400 }]);
+  assert.deepEqual(cls(data, '081A').specs.displacement_t.map((x) => x.v), [1200]);
+  for (const [k, src] of [['071', 'WZ-071'], ['076', 'WZ-076'], ['052D', 'WZ-052D'], ['052DL', 'WZ-052D'], ['055', 'WZ-055'], ['956E', 'WZ-956']]) {
+    assert.ok(!cls(data, k).specs.displacement_t, k);
+    assert.ok(cls(data, k).specs.displacement_full_t.some((x) => x.src.includes(src)), k);
+  }
+});
