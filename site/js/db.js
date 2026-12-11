@@ -1,5 +1,6 @@
 // 読み込んだデータから、画面で引く索引を作る。
 import { firstValue, setSourceTitles } from './claims.js';
+import { classLabel, shipLabel, eqLabel } from './names.js';
 
 /** 読み込むファイル（data/ からの道筋） */
 export const DATA_FILES = {
@@ -156,14 +157,12 @@ export function shipHull(s) {
   return c ? `${c.prefix ?? ''}${c.v}` : '';
 }
 
-/** 行の短い名（link の文字） */
+/** 行の名（link の文字。README の「名前の出し方」） */
 export function nameOf(db, id) {
   const r = db.byId.get(id);
   if (!r) return db.sourceById.get(id)?.id ?? id;
-  if (/-ship-/.test(id)) {
-    const name = firstValue(r.name_ja) ?? firstValue(r.name_latin) ?? '';
-    const hull = shipHull(r);
-    return [hull, name].filter(Boolean).join(' ') || id;
-  }
+  if (/-ship-/.test(id)) return shipLabel(db, r);
+  if (/-cls-/.test(id)) return classLabel(r);
+  if (/-eq-/.test(id)) return eqLabel(r);
   return firstValue(r.name_ja) ?? id;
 }
