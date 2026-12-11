@@ -280,6 +280,129 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型 CIWS",
+          "count": 3
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HQ-10（HHQ-10）",
+          "count": 3
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "RBU-12000 対潜ロケット",
+          "count": 2
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346型 AESA（S 帯）"
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "382型 3 次元捜索"
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "殲-15／殲-35",
+          "count": 20
+        },
+        "qualifier": "approx",
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "殲-35 の搭載は新しい記述で未確認（low 寄り）"
+      },
+      {
+        "v": {
+          "name": "殲-15D",
+          "count": 4
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18J",
+          "count": 4
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18F",
+          "count": 6
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-9S",
+          "count": 2
+        },
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "UA-place-mykolaiv",
@@ -428,6 +551,153 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型 CIWS",
+          "count": 3
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HQ-10",
+          "per_mount": 18,
+          "count": 3
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346A型 AESA（C/S 帯）"
+          },
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "382型"
+          },
+          "src": [
+            "WE-002",
+            "WZ-002"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "計",
+          "count": {
+            "min": 36,
+            "max": 40
+          }
+        },
+        "qualifier": "approx",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "殲-15",
+          "count": 24
+        },
+        "item": "殲-15",
+        "src": [
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "殲-15 の数が出典で割れる"
+      },
+      {
+        "v": {
+          "name": "殲-15",
+          "count": 36
+        },
+        "item": "殲-15",
+        "src": [
+          "WE-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "殲-15 の数が出典で割れる"
+      },
+      {
+        "v": {
+          "name": "殲-15DH",
+          "count": 2
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18J",
+          "count": 4
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18F",
+          "count": 4
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-9S",
+          "count": 2
+        },
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-dalian-shipyard",
@@ -535,6 +805,114 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型 CIWS"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "基数は不明"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HHQ-10"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "基数は不明"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "324 mm 対魚雷魚雷",
+          "per_mount": 6
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "基数は不明"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "計",
+          "count": 50
+        },
+        "qualifier": "min",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データは「50 機超」"
+      },
+      {
+        "v": {
+          "name": "殲-35"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "殲-15T／DT"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "空警-600"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-20 系"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "電磁カタパルト",
+          "count": 3
+        },
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "推定。中 WP の情報欄に数の記載がなく、中 WP の海上試験の表と各報道の一般的な記述から運営が補った。要裏取り"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -666,6 +1044,91 @@
         }
       ]
     },
+    "aircraft": [
+      {
+        "v": {
+          "name": "計",
+          "count": {
+            "min": 70,
+            "max": 100
+          }
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "殲-15T"
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "殲-35"
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "空警-600"
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-20"
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "無人機"
+        },
+        "src": [
+          "WE-004",
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "電磁カタパルト",
+          "count": 4
+        },
+        "src": [
+          "WZ-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-dalian-shipyard",
@@ -875,6 +1338,158 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "H/PJ-11（1130）30 mm",
+          "count": 2
+        },
+        "item": "H/PJ-11／H/PJ-14",
+        "src": [
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WE は H/PJ-14 と書く。割れている"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "H/PJ-14"
+        },
+        "item": "H/PJ-11／H/PJ-14",
+        "src": [
+          "WE-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WE は H/PJ-11（1130）でなく H/PJ-14 と書く（元データの note。数は書かれていない）"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HQ-10",
+          "count": 2
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "382型 3 次元捜索"
+          },
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "368型 X 帯 AESA"
+          },
+          "src": [
+            "WZ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "ヘリ",
+          "count": {
+            "min": 28,
+            "max": 30
+          }
+        },
+        "qualifier": "approx",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-8"
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18"
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-20"
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "陸軍の直-10"
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "無人機 AR-2000"
+        },
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "boats": [
+      {
+        "v": {
+          "name": "726型 LCAC",
+          "count": 2
+        },
+        "src": [
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -1065,6 +1680,94 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "H/PJ-11",
+          "count": 3
+        },
+        "src": [
+          "WZ-076"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HQ-10",
+          "count": 3
+        },
+        "src": [
+          "WZ-076"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "S 帯 2 面回転 AESA"
+          },
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "368型 X 帯 AESA"
+          },
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "ヘリ・固定翼（無人機）",
+          "count": 40
+        },
+        "qualifier": "approx",
+        "src": [
+          "WZ-076"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "計約 40。2026-11 に無人戦闘機の発艦・回収と報道"
+      }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "電磁カタパルト",
+          "count": 1
+        },
+        "src": [
+          "WZ-076"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "着艦拘束装置"
+        },
+        "src": [
+          "WZ-076"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -1267,6 +1970,110 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-26 76 mm",
+          "count": 1
+        },
+        "item": "76 mm 砲",
+        "src": [
+          "WZ-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WE は AK-176 と書く"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "AK-176 76 mm",
+          "count": 1
+        },
+        "item": "76 mm 砲",
+        "src": [
+          "WE-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WE の書き方。WZ は H/PJ-26"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "30 mm（H/PJ-13＝AK-630 系）",
+          "count": 4
+        },
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "ew": [
+        {
+          "v": {
+            "name": "726-4型 デコイ発射機",
+            "per_mount": 18,
+            "count": 4
+          },
+          "src": [
+            "WE-071",
+            "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8",
+          "count": 4
+        },
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：直-8 ×4（格納庫）＋甲板 2。この 4 機は格納庫"
+      },
+      {
+        "v": {
+          "name": "甲板",
+          "count": 2
+        },
+        "src": [
+          "WE-071",
+          "WZ-071"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：直-8 ×4（格納庫）＋甲板 2。甲板の 2 機の機種は書かれていない"
+      }
+    ],
+    "boats": [
+      {
+        "v": {
+          "name": "726型 LCAC",
+          "count": {
+            "min": 3,
+            "max": 4
+          }
+        },
+        "src": [
+          "WZ-071"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -1479,6 +2286,323 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-45 130 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "GJB 5860-2006（H/HT-1）汎用 VLS",
+          "cells": 112
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "前 64・後 48"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-9／9B"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WE-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-9B/C"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は 9B/C と書く"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-16"
+        },
+        "src": [
+          "WE-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "HHQ-16 の搭載は WE のみ"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-18A"
+        },
+        "src": [
+          "WE-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2025-12 に洋上で極超音速対艦弾道弾の試射報道（WE 脚注 USNI）"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-21"
+        },
+        "src": [
+          "WE-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2025-12 に洋上で極超音速対艦弾道弾の試射報道（WE 脚注 USNI）"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-20"
+        },
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-17"
+        },
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "land_attack",
+          "name": "CJ-10"
+        },
+        "item": "CJ-10／鷹撃-18C",
+        "src": [
+          "WE-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "land_attack",
+          "name": "鷹撃-18C"
+        },
+        "item": "CJ-10／鷹撃-18C",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "VLS 発射の対潜ミサイル"
+        },
+        "item": "VLS 発射の対潜ミサイル",
+        "src": [
+          "WE-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "魚-15"
+        },
+        "item": "VLS 発射の対潜ミサイル",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は VLS 発射の対潜ミサイルを 魚-15 と書く"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "324 mm 魚雷発射管（魚-7）",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "H/PJ-11（1130）30 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HHQ-10",
+          "per_mount": 24,
+          "count": 1
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346B型 C/S 帯 AESA（4 面）"
+          },
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "X 帯 AESA（4 面）"
+          },
+          "src": [
+            "WE-055",
+            "WZ-055"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "艦首（船体）ソナー"
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "型式名なし"
+        },
+        {
+          "v": {
+            "name": "可変深度ソナー"
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "型式名なし。元データは「可変深度・曳航ソナー」"
+        },
+        {
+          "v": {
+            "name": "曳航ソナー"
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "型式名なし。元データは「可変深度・曳航ソナー」"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "726-4型 デコイ発射機",
+            "per_mount": 24
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "fire_control": [
+        {
+          "v": {
+            "name": "光学（電子光学）射撃管制"
+          },
+          "src": [
+            "WE-055"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "ヘリ（直-20F。直-9・直-18 も可）",
+          "count": 2
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "格納庫",
+          "count": 2
+        },
+        "src": [
+          "WE-055",
+          "WZ-055"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "搭載機の行の note から"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -1703,6 +2827,356 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-45 130 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "汎用 VLS",
+          "cells": 64
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "前 32・後 32"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-9／9B"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-9B/C"
+        },
+        "item": "HHQ-9",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WZ は 9B/C と書く"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-18"
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-20"
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "3 次から"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-17"
+        },
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "4 次。WZ のみ"
+      },
+      {
+        "v": {
+          "kind": "land_attack",
+          "name": "CJ-10"
+        },
+        "item": "CJ-10／鷹撃-18C",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "land_attack",
+          "name": "鷹撃-18C"
+        },
+        "item": "CJ-10／鷹撃-18C",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "CY-5"
+        },
+        "item": "CY-5／魚-8",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "魚-8"
+        },
+        "item": "CY-5／魚-8",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HHQ-10",
+          "per_mount": 24,
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "730型 30 mm CIWS",
+          "count": 1
+        },
+        "role": "初期の艦",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型 30 mm CIWS",
+          "count": 1
+        },
+        "role": "11 番艦「太原」以降",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346A型 AESA"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "517B／518型 対空"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "364型"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "366型 超水平線"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "344型 砲射撃"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "368型 X 帯"
+          },
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "4 次から。WZ"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "SJD-9 艦首"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "SJG-311 可変深度"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "曳航"
+          },
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "NRJ-6A"
+          },
+          "item": "NRJ-6A／H/RJZ-726",
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "H/RJZ-726"
+          },
+          "item": "NRJ-6A／H/RJZ-726",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "726-4型",
+            "per_mount": 18,
+            "count": 4
+          },
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9C",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -1835,7 +3309,21 @@
           "note": "WZ は 156 m・159 m と書く。052DL の長さが出典で割れる"
         }
       ]
-    }
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-20F",
+          "count": 1
+        },
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-052C",
@@ -2021,6 +3509,211 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-87 100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "HHQ-9 用 回転式 VLS",
+          "per_mount": 6,
+          "count": 8,
+          "rounds": 48
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-62",
+          "per_mount": 4,
+          "count": 2,
+          "rounds": 8
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "730型 30 mm",
+          "count": 2
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "346型 AESA"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "517B"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "364"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "344"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "366"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "SJD-9 艦首"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "曳航"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "NRJ-6A"
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "726-4A デコイ",
+            "count": 4
+          },
+          "src": [
+            "WE-052C",
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "Ka-28 または 直-9C",
+          "count": 1
+        },
+        "src": [
+          "WE-052C",
+          "WZ-052C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -2195,6 +3888,240 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-87 100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "H/AKJ-16（HHQ-16）",
+          "cells": 8,
+          "count": 4
+        },
+        "role": "改装後",
+        "src": [
+          "WZ-052B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：8 セル ×4（32、HHQ-16）。WZ は改装後を書く"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "Shtil-1 単装発射機",
+          "per_mount": 1,
+          "count": 2,
+          "rounds": 48
+        },
+        "role": "改装前",
+        "src": [
+          "WE-052B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WE の情報欄は改装前を書く"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 4,
+          "rounds": 16
+        },
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "B515 324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "730型 30 mm",
+          "count": 2
+        },
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "asw_rocket",
+          "name": "3200型",
+          "per_mount": 6,
+          "count": 2
+        },
+        "src": [
+          "WZ-052B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "MR-750「Top Plate」"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "MR-90 射撃管制"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "366"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "364"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "344"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "SRW210A ESM"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "984型 妨害"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データ：984・985型 妨害"
+        },
+        {
+          "v": {
+            "name": "985型 妨害"
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データ：984・985型 妨害"
+        },
+        {
+          "v": {
+            "name": "726-4A デコイ",
+            "count": 4
+          },
+          "src": [
+            "WE-052B",
+            "WZ-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9 または Ka-28",
+          "count": 1
+        },
+        "src": [
+          "WE-052B",
+          "WZ-052B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -2372,6 +4299,175 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-87 100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "S-300FM（Rif-M）回転式",
+          "per_mount": 8,
+          "count": 6,
+          "rounds": 48
+        },
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "730型",
+          "count": 2
+        },
+        "src": [
+          "WE-051C",
+          "WZ-051C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "Fregat-MAE-5"
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "30N6E1（Tombstone）"
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "Mineral-ME"
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "364"
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "SJD-9 艦首"
+          },
+          "src": [
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "726-4A デコイ",
+            "count": 2
+          },
+          "src": [
+            "WE-051C",
+            "WZ-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "着艦甲板のみ（格納庫なし）"
+        },
+        "src": [
+          "WZ-051C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WE は Ka-28 級と書く"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-dalian-shipyard",
@@ -2529,6 +4625,95 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "100 mm（H/PJ-33B）",
+          "per_mount": 2,
+          "count": 1
+        },
+        "role": "改装後",
+        "from": "2016",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：2016 年以降の改装後の武装"
+      },
+      {
+        "v": {
+          "name": "鷹撃-12",
+          "count": 16
+        },
+        "role": "改装後",
+        "from": "2016",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：2016 年以降の改装後の武装"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS（HHQ-16）",
+          "cells": 32
+        },
+        "role": "改装後",
+        "from": "2016",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：2016 年以降の改装後の武装"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型 CIWS",
+          "count": 2
+        },
+        "role": "改装後",
+        "from": "2016",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：2016 年以降の改装後の武装"
+      },
+      {
+        "v": {
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "role": "改装後",
+        "from": "2016",
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：2016 年以降の改装後の武装"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "ヘリ（Ka-28 または 直-9C）",
+          "count": 2
+        },
+        "src": [
+          "WE-051B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-dalian-shipyard",
@@ -2745,6 +4930,146 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "AK-130",
+          "per_mount": 2,
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956E 改装後（136・137）の武装"
+      },
+      {
+        "v": {
+          "name": "AK-630",
+          "count": 4
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956E 改装後（136・137）の武装"
+      },
+      {
+        "v": {
+          "name": "HHQ-10",
+          "count": 1
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956E 改装後（136・137）の武装"
+      },
+      {
+        "v": {
+          "name": "鷹撃-12",
+          "count": 8
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956E 改装後（136・137）の武装"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS（HHQ-16）"
+        },
+        "item": "VLS",
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956E 改装後（136・137）の武装。WZ は 4 隻とも 32 セル（8×4）と書き、割れる"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS",
+          "cells": 32
+        },
+        "item": "VLS",
+        "role": "改装後",
+        "src": [
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は 4 隻とも VLS 32 セル（8×4）と書く。WE と割れる"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "Fregat（中国改装で 382型）"
+          },
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "Mineral-ME（366型）"
+          },
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "726-4A",
+            "per_mount": 24,
+            "count": 2
+          },
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "Ka-27／28 系 または 直-9",
+          "count": 1
+        },
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "RU-place-severnaya-verf",
@@ -2826,7 +5151,124 @@
         "asof": "2026-12-10",
         "note": "138・139（艦の割り振りは WE-956）"
       }
-    ]
+    ],
+    "armament": [
+      {
+        "v": {
+          "name": "AK-130",
+          "per_mount": 2,
+          "count": 1
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装"
+      },
+      {
+        "v": {
+          "name": "1130型",
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装"
+      },
+      {
+        "v": {
+          "name": "HHQ-10",
+          "per_mount": 24,
+          "count": 1
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装"
+      },
+      {
+        "v": {
+          "name": "鷹撃-12",
+          "per_mount": 4,
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS（HHQ-16・魚-8）",
+          "cells": 48
+        },
+        "item": "VLS",
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装。VLS 48（32+16）。WZ は 4 隻とも 32 セル（8×4）と書き、割れる"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS",
+          "cells": 32
+        },
+        "item": "VLS",
+        "role": "改装後",
+        "src": [
+          "WZ-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は 4 隻とも VLS 32 セル（8×4）と書く。WE と割れる"
+      },
+      {
+        "v": {
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-956"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：956EM 改装後（138・139）の武装"
+      }
+    ],
+    "sensors": {
+      "ew": [
+        {
+          "v": {
+            "name": "726-4A",
+            "per_mount": 24,
+            "count": 4
+          },
+          "src": [
+            "WE-956"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-052",
@@ -2973,6 +5415,169 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 4
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "VLS なし"
+      },
+      {
+        "v": {
+          "name": "HQ-7",
+          "per_mount": 8,
+          "count": 1
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "100 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "730型",
+          "count": 2
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "asw_rocket",
+          "name": "対潜ロケット",
+          "count": 2
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "517B"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "363S"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "364"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "344"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "345"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "DUBV-23 艦首"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "曳航"
+          },
+          "src": [
+            "WE-052"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9C",
+          "count": 2
+        },
+        "src": [
+          "WE-052"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -3200,6 +5805,204 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "PJE-087B 100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "H/AKJ-16",
+          "cells": 32
+        },
+        "role": "1・2 番艦",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "H/AKJ-16",
+          "cells": 48
+        },
+        "role": "3 番艦以降",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-16"
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "魚-8"
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "対艦ミサイル",
+          "count": 8
+        },
+        "item": "対艦ミサイル",
+        "src": [
+          "WE-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "item": "対艦ミサイル",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ の書き方"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "H/PJ-11 30 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HHQ-10",
+          "per_mount": 24,
+          "count": 1
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "S 帯 2 面回転 AESA"
+          },
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "368型 X 帯 AESA"
+          },
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "H/RJZ-726"
+          },
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "726-4A",
+            "per_mount": 24,
+            "count": 2
+          },
+          "src": [
+            "WZ-054B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-20F",
+          "count": 1
+        },
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -3370,6 +6173,244 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-26 76 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "054A・054A+"
+      },
+      {
+        "v": {
+          "kind": "vls",
+          "name": "H/AKJ-16",
+          "cells": 32
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "HHQ-16"
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "魚-8"
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "324 mm（魚-7）",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "asw_rocket",
+          "name": "87型 240 mm",
+          "per_mount": 6,
+          "count": 2
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "730型",
+          "barrels": 7,
+          "count": 2
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "1130型",
+          "count": 2
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "382型"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "344型（Mineral-ME）"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "MR-90",
+            "count": 4
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "MR-36A"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "MGK-335 艦首"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "H/SJG-206 曳航"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "922-1 警戒受信機"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "HZ-100 ECM/ELINT"
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "726-4",
+            "per_mount": 18,
+            "count": 2
+          },
+          "src": [
+            "WE-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9C または Ka-28"
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -3460,6 +6501,32 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "054A 型（054A+・054AG を含む）の隻数の行から"
+      }
+    ],
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-87 100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-20F／直-20J"
+        },
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
       }
     ]
   },
@@ -3598,6 +6665,179 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "HQ-10",
+          "per_mount": 24
+        },
+        "from": "2020",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2020 年に HQ-7 から換装"
+      },
+      {
+        "v": {
+          "name": "HQ-7"
+        },
+        "to": "2020",
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2020 年に HQ-10 へ換装"
+      },
+      {
+        "v": {
+          "name": "100 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "AK-630",
+          "count": 4
+        },
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "324 mm",
+          "per_mount": 3
+        },
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "363S"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "345"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "MR-36A"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "MR34"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "MGK-335"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "922-1"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "HZ-100"
+          },
+          "src": [
+            "WE-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "Ka-28 または 直-9C",
+          "count": 1
+        },
+        "src": [
+          "WE-054"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-shipyard",
@@ -3803,6 +7043,220 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：PLAN 改装後の武装"
+      },
+      {
+        "v": {
+          "name": "HQ-10",
+          "per_mount": 8
+        },
+        "role": "改装後",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "HQ-7 から換装"
+      },
+      {
+        "v": {
+          "name": "HQ-7"
+        },
+        "role": "改装前",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "HQ-10 へ換装"
+      },
+      {
+        "v": {
+          "name": "H/PJ-33 100 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "role": "改装後",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：PLAN 改装後の武装"
+      },
+      {
+        "v": {
+          "name": "30 mm",
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "37 mm 連装 ×4 から換装"
+      },
+      {
+        "v": {
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 4
+        },
+        "role": "改装前",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "30 mm ×2 へ換装"
+      },
+      {
+        "v": {
+          "kind": "asw_rocket",
+          "name": "3200型 対潜ロケット",
+          "count": 2
+        },
+        "role": "改装後",
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：PLAN 改装後の武装"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "360"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "517H-1"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "345"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "352"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "343GA"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "RWD-8"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "981-3 妨害"
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "946型デコイ",
+            "count": 2
+          },
+          "src": [
+            "WE-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-9C",
+          "count": 1
+        },
+        "src": [
+          "WE-053H3",
+          "WZ-053H3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-shipyard",
@@ -4065,6 +7519,139 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-26 76 mm",
+          "count": 1
+        },
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-17 30 mm",
+          "count": 2
+        },
+        "item": "H/PJ-17／H/PJ-15",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-15 30 mm",
+          "count": 2
+        },
+        "item": "H/PJ-17／H/PJ-15",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "WZ は H/PJ-15 と書く"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "close_in",
+          "name": "HHQ-10",
+          "per_mount": 8,
+          "count": 1
+        },
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "324 mm",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "360型"
+          },
+          "src": [
+            "WE-056"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
+          "src": [
+            "WE-056"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "艦首ソナー"
+          },
+          "src": [
+            "WE-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "056 と 056A の見分けの要点"
+        }
+      ]
+    },
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "甲板のみ（格納庫なし。直-9C が発着可）"
+        },
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -4177,7 +7764,33 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
-    ]
+    ],
+    "sensors": {
+      "sonar": [
+        {
+          "v": {
+            "name": "曳航ソナー"
+          },
+          "src": [
+            "WE-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "元データ：056A は曳航・可変深度ソナー。056 と 056A の見分けの要点"
+        },
+        {
+          "v": {
+            "name": "可変深度ソナー"
+          },
+          "src": [
+            "WE-056"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10",
+          "note": "元データ：056A は曳航・可変深度ソナー。056 と 056A の見分けの要点"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-094",
@@ -4368,6 +7981,33 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "slbm",
+          "name": "巨浪-2（JL-2）または巨浪-3（JL-3）",
+          "count": 12
+        },
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "533 mm（魚-6）",
+          "count": 6
+        },
+        "src": [
+          "WZ-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-bohai-shipyard",
@@ -4535,6 +8175,48 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "slbm",
+          "name": "巨浪-3",
+          "count": {
+            "min": 14,
+            "max": 16
+          }
+        },
+        "item": "巨浪-3",
+        "src": [
+          "WZ-096"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "slbm",
+          "name": "JL-3 か（?）"
+        },
+        "item": "巨浪-3",
+        "src": [
+          "WE-096"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "WE の書き方"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "533 mm"
+        },
+        "src": [
+          "WZ-096"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-bohai-shipyard",
@@ -4724,6 +8406,102 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "533 mm（魚-6・魚-9・魚-10 等）",
+          "count": 6
+        },
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-82"
+        },
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-18A"
+        },
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-19"
+        },
+        "src": [
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "359型レーダー"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "艦首"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "舷側"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "受動探知"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "CN-place-bohai-shipyard",
@@ -4805,7 +8583,22 @@
         "asof": "2026-12-10",
         "note": "093A：4（WE）"
       }
-    ]
+    ],
+    "sensors": {
+      "sonar": [
+        {
+          "v": {
+            "name": "曳航"
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データ：曳航（093A）"
+        }
+      ]
+    }
   },
   {
     "id": "CN-cls-093B",
@@ -4889,7 +8682,22 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "kind": "vls",
+          "name": "VLS（鷹撃-18C 等）",
+          "cells": 24
+        },
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-095",
@@ -5063,6 +8871,107 @@
           "conf": "low",
           "asof": "2026-12-10",
           "note": "愛好家寄りの値"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm",
+          "count": 8
+        },
+        "src": [
+          "WZ-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "魚雷"
+        },
+        "src": [
+          "WE-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "巡航ミサイル"
+        },
+        "src": [
+          "WE-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "対艦ミサイル"
+        },
+        "src": [
+          "WE-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "対潜ミサイル"
+        },
+        "src": [
+          "WE-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "mine",
+          "name": "機雷"
+        },
+        "src": [
+          "WE-095"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "sonar": [
+        {
+          "v": {
+            "name": "艦首球形"
+          },
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "舷側多線列"
+          },
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "艦首下部の海底走査"
+          },
+          "src": [
+            "WZ-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
         }
       ]
     },
@@ -5253,6 +9162,42 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm（魚-3・魚-6）",
+          "count": 6
+        },
+        "src": [
+          "WE-091",
+          "WZ-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "鷹撃-82"
+        },
+        "item": "鷹撃-82／鷹撃-81",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "鷹撃-81"
+        },
+        "item": "鷹撃-82／鷹撃-81",
+        "src": [
+          "WZ-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-bohai-shipyard",
@@ -5395,7 +9340,33 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "name": "巨浪-1A",
+          "count": 12
+        },
+        "src": [
+          "WE-092",
+          "WZ-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "533 mm",
+          "count": 6
+        },
+        "src": [
+          "WE-092",
+          "WZ-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-039A",
@@ -5609,6 +9580,43 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm（魚-6・魚-10）",
+          "count": 6
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "鷹撃-82"
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "鷹撃-18"
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：鷹撃-18（A・B）"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-wuchang-shipyard",
@@ -5699,6 +9707,32 @@
         "asof": "2026-12-10",
         "note": "IISS の B 16（WE 経由）"
       }
+    ],
+    "armament": [
+      {
+        "v": {
+          "name": "鷹撃-18"
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：鷹撃-18（A・B）"
+      },
+      {
+        "v": {
+          "name": "鷹撃-19"
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：鷹撃-19（B・C）"
+      }
     ]
   },
   {
@@ -5769,6 +9803,20 @@
         "conf": "low",
         "asof": "2026-12-10",
         "note": "C 1 以上（WE）。艇数が不確か"
+      }
+    ],
+    "armament": [
+      {
+        "v": {
+          "name": "鷹撃-19"
+        },
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：鷹撃-19（B・C）"
       }
     ]
   },
@@ -5944,6 +9992,71 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm",
+          "count": 6
+        },
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "魚雷",
+          "count": 18
+        },
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：533 mm ×6（魚雷 18 または機雷 36）"
+      },
+      {
+        "v": {
+          "kind": "mine",
+          "name": "機雷",
+          "count": 36
+        },
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：533 mm ×6（魚雷 18 または機雷 36）"
+      },
+      {
+        "v": {
+          "name": "鷹撃-82"
+        },
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_submarine",
+          "name": "長纓（対潜ミサイル）"
+        },
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-wuchang-shipyard",
@@ -6214,6 +10327,59 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm（艦首 6・艦尾 2）",
+          "count": 8
+        },
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "魚雷",
+          "count": 14
+        },
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：魚雷 14 または機雷 28〜32"
+      },
+      {
+        "v": {
+          "kind": "mine",
+          "name": "機雷",
+          "count": {
+            "min": 28,
+            "max": 32
+          }
+        },
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：魚雷 14 または機雷 28〜32"
+      },
+      {
+        "v": {
+          "name": "巡航ミサイル"
+        },
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "035B は巡航ミサイル発射可"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-wuchang-shipyard",
@@ -6484,6 +10650,61 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "533 mm",
+          "count": 6
+        },
+        "src": [
+          "WE-KILO",
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "torpedo",
+          "name": "魚雷",
+          "count": 18
+        },
+        "src": [
+          "WE-KILO",
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：533 mm ×6（魚雷 18 または機雷 24）"
+      },
+      {
+        "v": {
+          "kind": "mine",
+          "name": "機雷",
+          "count": 24
+        },
+        "src": [
+          "WE-KILO",
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：533 mm ×6（魚雷 18 または機雷 24）"
+      },
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "3M54E（Club-S）対艦ミサイル"
+        },
+        "src": [
+          "WE-KILO",
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "636M"
+      }
+    ],
     "builders": [
       {
         "v": "RU-place-krasnoye-sormovo",
@@ -6635,7 +10856,20 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "name": "弾道ミサイル発射筒（試験用）"
+        },
+        "src": [
+          "WE-032"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "発射筒の数は欠落"
+      }
+    ]
   },
   {
     "id": "CN-cls-072A",
@@ -6792,6 +11026,33 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "37 mm",
+          "per_mount": 2
+        },
+        "role": "1 次",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-17 30 mm"
+        },
+        "role": "2 次",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-dalian-shipyard",
@@ -6991,6 +11252,21 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ76F 37 mm",
+          "per_mount": 2,
+          "count": 3
+        },
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -7174,6 +11450,118 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "76 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "item": "砲",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "割れている"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "57 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "item": "砲",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "割れている"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "122 mm ロケット",
+          "count": 2
+        },
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "割れている（WE は 76 mm 連装 ×1 だけを書く）"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "753／756型 航海・水上捜索"
+          },
+          "src": [
+            "WE-073",
+            "WZ-073A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": 180
+        },
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "戦車",
+          "count": 6
+        },
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：戦車 6 または 63A 水陸両用戦車 8"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "63A 水陸両用戦車",
+          "count": 8
+        },
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：戦車 6 または 63A 水陸両用戦車 8"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "物資",
+          "tonnage_t": 250
+        },
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -7347,7 +11735,62 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "14.5 mm 機銃",
+          "count": 2
+        },
+        "src": [
+          "WZ-074A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": 250
+        },
+        "src": [
+          "WZ-074A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：兵 250、または兵 70＋96式戦車 3"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": 70
+        },
+        "src": [
+          "WZ-074A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：兵 250、または兵 70＋96式戦車 3"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "96式戦車",
+          "count": 3
+        },
+        "src": [
+          "WZ-074A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：兵 250、または兵 70＋96式戦車 3"
+      }
+    ]
   },
   {
     "id": "CN-cls-074",
@@ -7484,6 +11927,19 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "25 mm",
+          "count": 3
+        },
+        "src": [
+          "WE-074"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-wuhu-shipyard",
@@ -7674,6 +12130,76 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "14.5 mm",
+          "count": 2
+        },
+        "src": [
+          "WE-726",
+          "WZ-726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "7.62 mm",
+          "count": 2
+        },
+        "src": [
+          "WE-726",
+          "WZ-726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "96式戦車",
+          "count": 1
+        },
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：96式戦車 1、または ZBD-05 ×2、または兵 60〜70"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "ZBD-05",
+          "count": 2
+        },
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：96式戦車 1、または ZBD-05 ×2、または兵 60〜70"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": {
+            "min": 60,
+            "max": 70
+          }
+        },
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：96式戦車 1、または ZBD-05 ×2、または兵 60〜70"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-jiangnan-shipyard",
@@ -7964,6 +12490,114 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "H/PJ-13 30 mm",
+          "count": 4
+        },
+        "src": [
+          "WE-901",
+          "WZ-901"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8",
+          "count": 1
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "直-18",
+          "count": 1
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "左舷の補給所",
+          "count": 4
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "推定（元データ：左舷 4・右舷 3 の補給所）"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "右舷の補給所",
+          "count": 3
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "推定（元データ：左舷 4・右舷 3 の補給所）"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "燃料",
+          "tonnage_t": {
+            "min": 10000,
+            "max": 15000
+          }
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "推定"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "航空燃料",
+          "tonnage_t": 5000
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "推定"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "乾貨・弾薬",
+          "tonnage_t": 3000
+        },
+        "src": [
+          "WZ-901"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "推定"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-gsi",
@@ -8149,6 +12783,112 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "30 mm 遠隔操作砲",
+          "count": 4
+        },
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：30 mm 遠隔操作砲 ×4、または 37 mm 連装 ×4"
+      },
+      {
+        "v": {
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 4
+        },
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：30 mm 遠隔操作砲 ×4、または 37 mm 連装 ×4"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8 または 直-18（直-9）",
+          "count": 1
+        },
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "液体補給所",
+          "count": 2
+        },
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "固体補給所",
+          "count": 1
+        },
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：液体補給所 2、固体 1"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "燃料",
+          "tonnage_t": 10500
+        },
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "清水",
+          "tonnage_t": 250
+        },
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "replenishment",
+          "name": "乾貨",
+          "tonnage_t": 680
+        },
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-gsi",
@@ -8687,6 +13427,19 @@
         }
       ]
     },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8",
+          "count": 1
+        },
+        "src": [
+          "WE-908"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "UA-place-kherson",
@@ -8902,6 +13655,18 @@
         }
       ]
     },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8"
+        },
+        "src": [
+          "WZ-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-gsi",
@@ -9153,6 +13918,19 @@
         }
       ]
     },
+    "aircraft": [
+      {
+        "v": {
+          "name": "直-8",
+          "count": 2
+        },
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-shipyard",
@@ -9457,6 +14235,60 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "src": [
+          "WZ-815"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "815 の記述。815A は 30 mm 系と見られるが未確認"
+      },
+      {
+        "v": {
+          "name": "25 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WZ-815"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "815 の記述。815A は 30 mm 系と見られるが未確認"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "ヘリ",
+          "count": 1
+        },
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：ヘリ甲板（WE：1 機）"
+      }
+    ],
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "ヘリ甲板"
+        },
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -9998,6 +14830,22 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ76F 37 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "1 次（081）"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-qiuxin",
@@ -10118,7 +14966,22 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-14 30 mm",
+          "count": 1
+        },
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2 次（081A）"
+      }
+    ]
   },
   {
     "id": "CN-cls-082II",
@@ -10192,6 +15055,34 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "gun",
+          "name": "61式 25 mm",
+          "per_mount": 2
+        },
+        "role": "初期",
+        "src": [
+          "WZ-082II"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "H/PJ-14 30 mm",
+          "count": 1
+        },
+        "role": "後期",
+        "src": [
+          "WZ-082II"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-qiuxin",
@@ -10358,7 +15249,57 @@
           "asof": "2026-12-10"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "name": "25 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WZ-082"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "minesweeping",
+          "name": "316型 掃海具"
+        },
+        "src": [
+          "WZ-082"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：316・317・318型 掃海具"
+      },
+      {
+        "v": {
+          "kind": "minesweeping",
+          "name": "317型 掃海具"
+        },
+        "src": [
+          "WZ-082"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：316・317・318型 掃海具"
+      },
+      {
+        "v": {
+          "kind": "minesweeping",
+          "name": "318型 掃海具"
+        },
+        "src": [
+          "WZ-082"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ：316・317・318型 掃海具"
+      }
+    ]
   },
   {
     "id": "CN-cls-082I",
@@ -10593,6 +15534,97 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-83",
+          "per_mount": 4,
+          "count": 2
+        },
+        "src": [
+          "WE-022",
+          "WZ-022"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "30 mm（H/PJ-13＝AK-630 系）",
+          "barrels": 6,
+          "count": 1
+        },
+        "src": [
+          "WE-022",
+          "WZ-022"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "anti_air",
+          "name": "携帯 SAM 発射機（FLS-1）",
+          "count": 1
+        },
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "H/LJQ-362 捜索"
+          },
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "ew": [
+        {
+          "v": {
+            "name": "H/RJZ-728 デコイ",
+            "count": 2
+          },
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "fire_control": [
+        {
+          "v": {
+            "name": "H/ZFJ-1A 射撃管制"
+          },
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "H/ZGJ-1B 電子光学追尾"
+          },
+          "src": [
+            "WZ-022"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "CN-place-hudong-zhonghua",
@@ -10753,6 +15785,88 @@
       "crew": [
         {
           "v": 75,
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "kind": "anti_ship",
+          "name": "鷹撃-8A",
+          "per_mount": 3,
+          "count": 2
+        },
+        "src": [
+          "WZ-037II",
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 1
+        },
+        "src": [
+          "WZ-037II",
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "廉江のみ AK-176 を一時搭載"
+      },
+      {
+        "v": {
+          "kind": "gun",
+          "name": "30 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WZ-037II",
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "348型"
+          },
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "765型"
+          },
+          "src": [
+            "WZ-037II",
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347G"
+          },
           "src": [
             "WZ-037II",
             "WE-037"
@@ -10926,6 +16040,77 @@
         }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "name": "C-801／802",
+          "count": 4
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "14.5 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "352型"
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "723型"
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "347型"
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "CN-place-qiuxin",
@@ -11089,6 +16274,73 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "name": "37 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "name": "14.5 mm",
+          "per_mount": 2,
+          "count": 2
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "asw_rocket",
+          "name": "87型 対潜ロケット",
+          "per_mount": 6,
+          "count": 1
+        },
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "723型レーダー"
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データの項目は「センサー」"
+        }
+      ],
+      "sonar": [
+        {
+          "v": {
+            "name": "SS-12 系可変深度ソナー"
+          },
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データの項目は「センサー」"
         }
       ]
     }

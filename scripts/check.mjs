@@ -149,6 +149,16 @@ export const DISPLACEMENT_ORDERS = [
   ['displacement_surfaced_t', 'displacement_submerged_t'],
 ];
 
+/** 装備などの名前に紛れた数の書き方（×3、8 連装、6 連、112 セル、7 砲身、48 発） */
+export const COUNT_IN_NAME_RE = /×\s*\d|\d\s*(連装|連|セル|砲身|発)/;
+/** 艦級の装備の一覧の項目（[項目名, claim の配列]）。値は name を持つ */
+export function equipmentLists(c) {
+  const out = [];
+  for (const f of ['armament', 'aircraft', 'aviation_facilities', 'boats', 'capacity']) if (c[f]) out.push([f, c[f]]);
+  for (const [k, v] of Object.entries(c.sensors ?? {})) out.push([`sensors.${k}`, v]);
+  return out;
+}
+
 /** 名前の項目（name_ja・name_latin など）で使える role */
 export const NAME_ROLES = ['旧名'];
 
@@ -926,6 +936,22 @@ export function checkData(data, files = {}, options = {}) {
           }
         }
       }
+    }
+  });
+
+  // 18c. 艦級の武装・搭載機器・搭載機・発艦・舟艇・搭載力：数は名前と分ける。qualifier は数に掛かる
+  data.classes.forEach((c, i) => {
+    for (const [field, claims] of equipmentLists(c)) {
+      claims.forEach((cl, j) => {
+        const ptr = `/${i}/${field.replace('.', '/')}/${j}`;
+        const m = COUNT_IN_NAME_RE.exec(cl.v.name);
+        if (m) {
+          err('classes', `${ptr}/v/name`, `数を名前に書いている（「${m[0]}」。×N は count、N 連装は per_mount、N セルは cells、N 砲身は barrels、N 発は rounds に分ける）：${cl.v.name}`);
+        }
+        if (cl.qualifier && cl.v.count === undefined && cl.v.tonnage_t === undefined) {
+          err('classes', `${ptr}/qualifier`, `qualifier は数（count・tonnage_t）に掛かるのに、数が無い：${cl.v.name}`);
+        }
+      });
     }
   });
 

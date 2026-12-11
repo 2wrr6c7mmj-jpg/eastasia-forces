@@ -508,6 +508,188 @@
         "unevaluatedProperties": false
       }
     },
+    "count": {
+      "description": "数（1 以上の整数）。幅は {min, max}。約・以上などは claim の qualifier",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "equipmentNumbers": {
+      "description": "装備の数。名前（形式）と分けて持つ。元データの書き方：count＝×N、per_mount＝N 連装・N 連・単装（1）、cells＝N セル、barrels＝N 砲身、rounds＝N 発",
+      "type": "object",
+      "properties": {
+        "count": {
+          "description": "基数・機数（×N）",
+          "$ref": "#/$defs/count"
+        },
+        "per_mount": {
+          "description": "1 基あたりの連装数（N 連装・N 連。単装は 1）",
+          "$ref": "#/$defs/count"
+        },
+        "cells": {
+          "description": "VLS のセル数（N セル）",
+          "$ref": "#/$defs/count"
+        },
+        "barrels": {
+          "description": "砲身数（N 砲身）",
+          "$ref": "#/$defs/count"
+        },
+        "rounds": {
+          "description": "弾数（N 発）",
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "equipment": {
+      "description": "装備・搭載機・舟艇の値。名前は元データの書き方のまま（数の書き方は名前に入れない）",
+      "type": "object",
+      "$ref": "#/$defs/equipmentNumbers",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "armamentItem": {
+      "description": "武装の値。kind は元データの項目名（砲・VLS・対空…）か、値の文に書かれた種類（CIWS・対潜ロケット など）から付け、書かれていなければ付けない",
+      "type": "object",
+      "$ref": "#/$defs/equipmentNumbers",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "description": "gun＝砲、vls＝VLS、anti_air＝対空、anti_ship＝対艦、land_attack＝対地、anti_submarine＝対潜、torpedo＝魚雷・魚雷発射管、close_in＝近接防御、asw_rocket＝対潜ロケット、slbm＝SLBM、mine＝機雷、minesweeping＝掃海具",
+          "enum": [
+            "gun",
+            "vls",
+            "anti_air",
+            "anti_ship",
+            "land_attack",
+            "anti_submarine",
+            "torpedo",
+            "close_in",
+            "asw_rocket",
+            "slbm",
+            "mine",
+            "minesweeping"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "equipmentClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/equipment"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "armamentClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/armamentItem"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "capacityClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "description": "搭載力・補給能力の値。数（count：人・両・所など）かトン（tonnage_t）の少なくとも 1 つ",
+            "type": "object",
+            "required": [
+              "kind",
+              "name"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "count"
+                ],
+                "properties": {
+                  "count": true
+                }
+              },
+              {
+                "required": [
+                  "tonnage_t"
+                ],
+                "properties": {
+                  "tonnage_t": true
+                }
+              }
+            ],
+            "properties": {
+              "kind": {
+                "description": "load＝搭載力（兵・戦車・物資）、replenishment＝補給能力（補給所・燃料など）",
+                "enum": [
+                  "load",
+                  "replenishment"
+                ]
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "count": {
+                "$ref": "#/$defs/count"
+              },
+              "tonnage_t": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
     "transferClaims": {
       "type": "array",
       "minItems": 1,
