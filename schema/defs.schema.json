@@ -233,6 +233,10 @@
         "properties": {
           "v": {
             "$ref": "#/$defs/hullNumber"
+          },
+          "prefix": {
+            "description": "艦番号の前に付く文字（925 型の「北救」121・「南救」506 など。漢字可）。重なりの確かめは prefix と番号の組で見る",
+            "$ref": "#/$defs/text"
           }
         },
         "unevaluatedProperties": false

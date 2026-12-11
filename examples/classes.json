@@ -480,6 +480,17 @@
         "conf": "high",
         "asof": "2026-12-10"
       }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
     ]
   },
   {
@@ -1010,6 +1021,66 @@
         "conf": "medium",
         "asof": "2026-12-10",
         "note": "状態の claim の qualifier は from に掛かる（2015 年までに退役）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-925",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "ASR",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。潜水艦救難支援艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "925型",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dajiang",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "925型",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "3 隻（121・302・506）"
       }
     ]
   }

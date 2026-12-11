@@ -44,16 +44,19 @@
           "WE-001"
         ],
         "conf": "high",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "旧名"
       },
       {
         "v": "Varyag",
         "from": "1990",
+        "to": "2012-09-25",
         "src": [
           "WE-001"
         ],
         "conf": "high",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "旧名。改名の日が分からないので、終わりは中国での就役日"
       },
       {
         "v": "Liaoning",
@@ -913,5 +916,42 @@
         "asof": "2026-12-10"
       }
     ]
+  },
+  {
+    "id": "CN-ship-121-changxingdao",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-925",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "121",
+        "prefix": "北救",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "長興島",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "艦番号に接頭辞（北救）の付く艦。ID は番号の後に艦名"
   }
 ]
