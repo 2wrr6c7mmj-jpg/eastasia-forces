@@ -1,11 +1,203 @@
 [
   {
+    "id": "CN-place-jiangnan",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "江南造船",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-dalian",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連造船",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-huangpu",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "黄埔文沖",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-hudong",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "滬東中華",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-liaonan",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "遼南造船",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "UA-place-mykolaiv",
+    "country": "UA",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ニコラエフの造船所",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "遼寧の起工・進水の地。座標は確かめていないので持たない"
+  },
+  {
     "id": "CN-place-example-base",
     "country": "CN",
     "service": "navy",
-    "kind": [{ "v": "naval_base", "src": ["EX-1"], "conf": "low" }],
-    "name_ja": [{ "v": "見本の基地", "src": ["EX-1"], "conf": "low" }],
-    "coords": [{ "v": { "lat": 30.0, "lon": 122.0 }, "src": ["EX-1"], "conf": "low", "note": "架空の座標" }],
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "見本の基地",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 30.0,
+          "lon": 122.0
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "架空の座標"
+      }
+    ],
     "note": "形の見本。実在の基地ではない"
   }
 ]

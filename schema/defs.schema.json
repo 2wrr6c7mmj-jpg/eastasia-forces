@@ -10,7 +10,16 @@
     },
     "service": {
       "description": "軍種",
-      "enum": ["navy", "army", "air", "rocket", "marines", "joint", "coast_guard", "other"]
+      "enum": [
+        "navy",
+        "army",
+        "air",
+        "rocket",
+        "marines",
+        "joint",
+        "coast_guard",
+        "other"
+      ]
     },
     "partialDate": {
       "description": "年だけ・年月だけも可：YYYY / YYYY-MM / YYYY-MM-DD",
@@ -23,7 +32,16 @@
     },
     "conf": {
       "description": "確度",
-      "enum": ["high", "medium", "low"]
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "text": {
+      "description": "前後に空白の無い 1 行の文字列",
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
     },
     "sourceId": {
       "description": "出典の記号（例：WE-052D）",
@@ -34,51 +52,140 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "$ref": "#/$defs/sourceId" }
+      "items": {
+        "$ref": "#/$defs/sourceId"
+      }
     },
     "shipTypeCode": {
       "description": "艦種の共通語彙の記号（data/vocab/ship-types.json）",
       "type": "string",
       "pattern": "^[A-Z][A-Z0-9]*$"
     },
-    "classId": { "type": "string", "pattern": "^[A-Z]{2}-cls-[A-Za-z0-9][A-Za-z0-9._-]*$" },
-    "shipId": { "type": "string", "pattern": "^[A-Z]{2}-ship-[A-Za-z0-9][A-Za-z0-9._-]*$" },
-    "unitId": { "type": "string", "pattern": "^[A-Z]{2}-unit-[A-Za-z0-9][A-Za-z0-9._-]*$" },
-    "placeId": { "type": "string", "pattern": "^[A-Z]{2}-place-[A-Za-z0-9][A-Za-z0-9._-]*$" },
-    "eventId": { "type": "string", "pattern": "^[A-Z]{2}-evt-[A-Za-z0-9][A-Za-z0-9._-]*$" },
-
+    "classId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-cls-[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "shipId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-ship-[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "unitId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-unit-[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "placeId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-place-[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-evt-[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "hullNumber": {
+      "description": "艦番号。英数字とハイフンだけ（前後の空白は不可）",
+      "type": "string",
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z-]*$"
+    },
+    "quantity": {
+      "description": "数。幅のある値は {min, max}",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "claimMeta": {
-      "description": "値 1 つぶんの出典・確度・時点。from / to はその値が当てはまった期間",
+      "description": "値 1 つぶんの出典・確度・時点。README の「claim」を参照",
       "type": "object",
-      "required": ["v", "src", "conf"],
+      "required": [
+        "v",
+        "src",
+        "conf"
+      ],
       "properties": {
         "v": true,
-        "src": { "$ref": "#/$defs/srcList" },
-        "conf": { "$ref": "#/$defs/conf" },
-        "asof": { "$ref": "#/$defs/partialDate" },
-        "from": { "$ref": "#/$defs/partialDate" },
-        "to": { "$ref": "#/$defs/partialDate" },
-        "note": { "type": "string", "minLength": 1 }
+        "src": {
+          "$ref": "#/$defs/srcList"
+        },
+        "conf": {
+          "$ref": "#/$defs/conf"
+        },
+        "asof": {
+          "$ref": "#/$defs/partialDate"
+        },
+        "from": {
+          "description": "当てはまり始めた時（含む）",
+          "$ref": "#/$defs/partialDate"
+        },
+        "to": {
+          "description": "当てはまらなくなった時（含まない）",
+          "$ref": "#/$defs/partialDate"
+        },
+        "item": {
+          "description": "一覧の項目で、同じ 1 項目を指す claim に付ける共通の名。同じ item の claim どうしは 1 項目の割れ",
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "description": "同じ項目の中で、両方正しい値を分ける役目（例：起工・進水／改装、甲板／全長）",
+          "$ref": "#/$defs/text"
+        },
+        "qualifier": {
+          "description": "approx＝約、min＝以上、max＝最大・以下",
+          "enum": [
+            "approx",
+            "min",
+            "max"
+          ]
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
       }
     },
-
     "textClaims": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "type": "string", "minLength": 1 } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/text"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
-    "numberClaims": {
+    "quantityClaims": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "type": "number", "minimum": 0 } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/quantity"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -88,7 +195,25 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "$ref": "#/$defs/partialDate" } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/partialDate"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "hullClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/hullNumber"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -98,7 +223,11 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "$ref": "#/$defs/shipTypeCode" } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/shipTypeCode"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -108,7 +237,11 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "$ref": "#/$defs/classId" } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/classId"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -118,7 +251,11 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "$ref": "#/$defs/unitId" } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/unitId"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -128,7 +265,11 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/claimMeta",
-        "properties": { "v": { "$ref": "#/$defs/placeId" } },
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/placeId"
+          }
+        },
         "unevaluatedProperties": false
       }
     },
@@ -141,10 +282,21 @@
         "properties": {
           "v": {
             "type": "object",
-            "required": ["lat", "lon"],
+            "required": [
+              "lat",
+              "lon"
+            ],
             "properties": {
-              "lat": { "type": "number", "minimum": -90, "maximum": 90 },
-              "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
             },
             "additionalProperties": false
           }
@@ -161,7 +313,14 @@
         "properties": {
           "v": {
             "description": "建造中・艤装中・試験中・就役・退役・移管",
-            "enum": ["building", "fitting_out", "trials", "active", "retired", "transferred"]
+            "enum": [
+              "building",
+              "fitting_out",
+              "trials",
+              "active",
+              "retired",
+              "transferred"
+            ]
           }
         },
         "unevaluatedProperties": false
@@ -174,7 +333,110 @@
         "type": "object",
         "$ref": "#/$defs/claimMeta",
         "properties": {
-          "v": { "enum": ["naval_base", "port", "shipyard", "air_base", "army_base", "other"] }
+          "v": {
+            "enum": [
+              "naval_base",
+              "port",
+              "shipyard",
+              "air_base",
+              "army_base",
+              "other"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "rangeClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "description": "航続。速力は分かれば",
+            "type": "object",
+            "required": [
+              "nmi"
+            ],
+            "properties": {
+              "nmi": {
+                "$ref": "#/$defs/quantity"
+              },
+              "at_kn": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "powerClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "description": "出力。出典の単位のまま",
+            "type": "object",
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/quantity"
+              },
+              "unit": {
+                "enum": [
+                  "hp",
+                  "shp",
+                  "kW",
+                  "MW"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "transferClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "description": "移管先。行の country・service は元のまま",
+            "type": "object",
+            "required": [
+              "country",
+              "service"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/country"
+              },
+              "service": {
+                "$ref": "#/$defs/service"
+              },
+              "hull_number": {
+                "$ref": "#/$defs/hullNumber"
+              },
+              "name": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
         },
         "unevaluatedProperties": false
       }

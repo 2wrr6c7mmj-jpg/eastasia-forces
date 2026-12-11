@@ -1,5 +1,134 @@
 [
-  { "id": "WE-052D", "title": "英 WP「Type 052D destroyer」", "url": "https://en.wikipedia.org/wiki/Type_052D_destroyer", "retrieved": "2026-12-10", "lang": "en", "license": "CC BY-SA 4.0" },
-  { "id": "WZ-052D", "title": "中 WP「052D型驱逐舰」", "url": "https://zh.wikipedia.org/wiki/052D型驱逐舰", "retrieved": "2026-12-10", "lang": "zh", "license": "CC BY-SA 4.0" },
-  { "id": "EX-1", "title": "形の見本のための架空の出典", "url": "https://example.com/", "retrieved": "2026-12-11", "note": "examples/ の中だけで使う。data/ では使わない" }
+  {
+    "id": "WE-001",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Liaoning」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Liaoning",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-001",
+    "kind": "web",
+    "title": "中 WP「辽宁号航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/辽宁号航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-002",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Shandong」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Shandong",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-002",
+    "kind": "web",
+    "title": "中 WP「山东号航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/山东号航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-004",
+    "kind": "web",
+    "title": "英 WP「Type 004 aircraft carrier」",
+    "url": "https://en.wikipedia.org/wiki/Type_004_aircraft_carrier",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-052D",
+    "kind": "web",
+    "title": "英 WP「Type 052D destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_052D_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-052D",
+    "kind": "web",
+    "title": "中 WP「052D型驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/052D型驱逐舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-094",
+    "kind": "web",
+    "title": "英 WP「Type 094 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_094_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-094",
+    "kind": "web",
+    "title": "中 WP「094型战略核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/094型战略核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-054A",
+    "kind": "web",
+    "title": "英 WP「Type 054A frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_054A_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-054A",
+    "kind": "web",
+    "title": "中 WP「054A型护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/054A型护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-053H2G",
+    "kind": "web",
+    "title": "英 WP「Type 053H2G frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_053H2G_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-056",
+    "kind": "web",
+    "title": "中 WP「056型护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/056型护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "2B-EST",
+    "kind": "analysis",
+    "title": "2部推定",
+    "retrieved": "2026-12-10",
+    "note": "自分たちの推定。日本語の読みなど"
+  },
+  {
+    "id": "EX-1",
+    "kind": "web",
+    "title": "形の見本のための架空の出典",
+    "url": "https://example.com/",
+    "retrieved": "2026-12-11",
+    "note": "examples/ の中だけで使う。data/ では使わない"
+  }
 ]

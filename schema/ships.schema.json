@@ -5,25 +5,81 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "country", "service", "class", "hull_numbers"],
+    "required": [
+      "id",
+      "country",
+      "service",
+      "class"
+    ],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/$defs/shipId" },
-      "country": { "$ref": "defs.schema.json#/$defs/country" },
-      "service": { "$ref": "defs.schema.json#/$defs/service" },
-      "class": { "$ref": "defs.schema.json#/$defs/classRefClaims" },
-      "hull_numbers": { "description": "艦番号の履歴（from / to で期間）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_local": { "description": "艦名（漢字）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_latin": { "description": "艦名（ローマ字）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_ja": { "description": "艦名の日本語読み", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "status": { "description": "状態の履歴（from / to で期間）", "$ref": "defs.schema.json#/$defs/shipStatusClaims" },
-      "builder": { "$ref": "defs.schema.json#/$defs/textClaims" },
-      "laid_down": { "$ref": "defs.schema.json#/$defs/dateClaims" },
-      "launched": { "$ref": "defs.schema.json#/$defs/dateClaims" },
-      "commissioned": { "$ref": "defs.schema.json#/$defs/dateClaims" },
-      "decommissioned": { "$ref": "defs.schema.json#/$defs/dateClaims" },
-      "unit": { "description": "所属の履歴", "$ref": "defs.schema.json#/$defs/unitRefClaims" },
-      "homeport": { "description": "母港の履歴", "$ref": "defs.schema.json#/$defs/placeRefClaims" },
-      "note": { "type": "string", "minLength": 1 }
+      "id": {
+        "$ref": "defs.schema.json#/$defs/shipId"
+      },
+      "country": {
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "description": "軍種。移管した艦も元の軍種のまま",
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "class": {
+        "$ref": "defs.schema.json#/$defs/classRefClaims"
+      },
+      "hull_numbers": {
+        "description": "艦番号の履歴（from / to）。番号の無い艦は持たない",
+        "$ref": "defs.schema.json#/$defs/hullClaims"
+      },
+      "name_local": {
+        "description": "艦名（自国の表記。中国なら簡体字）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_latin": {
+        "description": "艦名（ローマ字）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_ja": {
+        "description": "艦名の日本語の漢字表記",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_ja_kana": {
+        "description": "艦名の読み（かな）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "status": {
+        "description": "状態の履歴（from / to）",
+        "$ref": "defs.schema.json#/$defs/shipStatusClaims"
+      },
+      "transferred_to": {
+        "description": "移管先（status が transferred のとき）",
+        "$ref": "defs.schema.json#/$defs/transferClaims"
+      },
+      "builder": {
+        "description": "建造所（場所の kind: shipyard を参照）。起工と改装などは role で分ける",
+        "$ref": "defs.schema.json#/$defs/placeRefClaims"
+      },
+      "laid_down": {
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "launched": {
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "commissioned": {
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "decommissioned": {
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "unit": {
+        "description": "所属の履歴",
+        "$ref": "defs.schema.json#/$defs/unitRefClaims"
+      },
+      "homeport": {
+        "description": "母港の履歴",
+        "$ref": "defs.schema.json#/$defs/placeRefClaims"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
     },
     "additionalProperties": false
   }

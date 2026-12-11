@@ -1,21 +1,46 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "places.schema.json",
-  "title": "場所（港・基地）",
+  "title": "場所（港・基地・造船所）",
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "country", "service", "name_ja", "coords"],
+    "required": [
+      "id",
+      "country",
+      "service",
+      "name_ja"
+    ],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/$defs/placeId" },
-      "country": { "$ref": "defs.schema.json#/$defs/country" },
-      "service": { "$ref": "defs.schema.json#/$defs/service" },
-      "kind": { "$ref": "defs.schema.json#/$defs/placeKindClaims" },
-      "name_ja": { "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_local": { "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_en": { "$ref": "defs.schema.json#/$defs/textClaims" },
-      "coords": { "description": "WGS84 の緯度経度", "$ref": "defs.schema.json#/$defs/coordClaims" },
-      "note": { "type": "string", "minLength": 1 }
+      "id": {
+        "$ref": "defs.schema.json#/$defs/placeId"
+      },
+      "country": {
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "description": "軍種。移管した艦も元の軍種のまま",
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "kind": {
+        "$ref": "defs.schema.json#/$defs/placeKindClaims"
+      },
+      "name_ja": {
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_local": {
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_en": {
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "coords": {
+        "description": "WGS84 の緯度経度。確かめていなければ持たない",
+        "$ref": "defs.schema.json#/$defs/coordClaims"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
     },
     "additionalProperties": false
   }

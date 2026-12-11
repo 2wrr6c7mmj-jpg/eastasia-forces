@@ -5,47 +5,181 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "country", "service", "type", "name_local"],
+    "required": [
+      "id",
+      "country",
+      "service",
+      "type",
+      "name_local"
+    ],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/$defs/classId" },
-      "country": { "$ref": "defs.schema.json#/$defs/country" },
-      "service": { "$ref": "defs.schema.json#/$defs/service" },
-      "type": { "description": "艦種（共通語彙の記号）", "$ref": "defs.schema.json#/$defs/shipTypeClaims" },
-      "name_local": { "description": "自国の型式（例：052D 型）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_nato": { "description": "NATO 名（例：Luyang III）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "name_ja": { "description": "日本語の呼び名", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "id": {
+        "$ref": "defs.schema.json#/$defs/classId"
+      },
+      "country": {
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "description": "軍種。移管した艦も元の軍種のまま",
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "type": {
+        "description": "艦種（共通語彙の記号）",
+        "$ref": "defs.schema.json#/$defs/shipTypeClaims"
+      },
+      "variant_of": {
+        "description": "元の艦級（052DL → 052D、094A → 094 など）",
+        "$ref": "defs.schema.json#/$defs/classRefClaims"
+      },
+      "name_local": {
+        "description": "自国の型式（例：052D型）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_nato": {
+        "description": "NATO 名（例：Luyang III）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "name_ja": {
+        "description": "日本語の呼び名",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
       "specs": {
-        "description": "諸元。値が割れたら claim を並べる",
+        "description": "諸元。1 つの値を持つ項目（航続だけは一覧）",
         "type": "object",
         "properties": {
-          "displacement_standard_t": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "displacement_full_t": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "length_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "beam_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "draft_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "propulsion": { "$ref": "defs.schema.json#/$defs/textClaims" },
-          "speed_kn": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "range_nmi": { "$ref": "defs.schema.json#/$defs/numberClaims" },
-          "crew": { "$ref": "defs.schema.json#/$defs/numberClaims" }
+          "displacement_light_t": {
+            "description": "軽荷排水量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "displacement_standard_t": {
+            "description": "基準排水量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "displacement_normal_t": {
+            "description": "常備排水量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "displacement_full_t": {
+            "description": "満載排水量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "displacement_surfaced_t": {
+            "description": "水上排水量（潜水艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "displacement_submerged_t": {
+            "description": "水中排水量（潜水艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "length_m": {
+            "description": "全長。甲板長などは role で分ける",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "beam_m": {
+            "description": "全幅",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "draft_m": {
+            "description": "喫水",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "propulsion": {
+            "description": "機関",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "power": {
+            "description": "出力",
+            "$ref": "defs.schema.json#/$defs/powerClaims"
+          },
+          "speed_kn": {
+            "description": "速力（水上艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "speed_surfaced_kn": {
+            "description": "水上速力（潜水艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "speed_submerged_kn": {
+            "description": "水中速力（潜水艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "range": {
+            "description": "航続（一覧。速力ごとに 1 項目）",
+            "$ref": "defs.schema.json#/$defs/rangeClaims"
+          },
+          "test_depth_m": {
+            "description": "潜航深度",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "crew": {
+            "description": "乗員（艦）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "crew_air": {
+            "description": "航空要員",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "crew_staff": {
+            "description": "司令部要員",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "troops": {
+            "description": "搭載する兵員・陸戦隊",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          }
         },
         "additionalProperties": false
       },
-      "armament": { "description": "武装（一覧。1 claim が 1 項目）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "armament": {
+        "description": "武装（一覧）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
       "sensors": {
-        "description": "搭載機器（一覧。1 claim が 1 項目）",
+        "description": "搭載機器（一覧）",
         "type": "object",
         "properties": {
-          "radar": { "$ref": "defs.schema.json#/$defs/textClaims" },
-          "sonar": { "$ref": "defs.schema.json#/$defs/textClaims" },
-          "ew": { "$ref": "defs.schema.json#/$defs/textClaims" },
-          "fire_control": { "$ref": "defs.schema.json#/$defs/textClaims" }
+          "radar": {
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "sonar": {
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "ew": {
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "fire_control": {
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          }
         },
         "additionalProperties": false
       },
-      "aircraft": { "description": "搭載機（一覧）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "builders": { "description": "建造所（一覧）", "$ref": "defs.schema.json#/$defs/textClaims" },
-      "count": { "description": "隻数（asof にその時点）", "$ref": "defs.schema.json#/$defs/numberClaims" },
-      "note": { "type": "string", "minLength": 1 }
+      "aircraft": {
+        "description": "搭載機（一覧）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "aviation_facilities": {
+        "description": "発艦・着艦の設備（一覧。カタパルトなど）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "boats": {
+        "description": "搭載艇（一覧。LCAC など）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "capacity": {
+        "description": "搭載力・補給能力（一覧）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "builders": {
+        "description": "建造所（一覧。場所の kind: shipyard を参照）",
+        "$ref": "defs.schema.json#/$defs/placeRefClaims"
+      },
+      "count": {
+        "description": "隻数。就役・建造中・計画などは role で分ける",
+        "$ref": "defs.schema.json#/$defs/quantityClaims"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
     },
     "additionalProperties": false
   }

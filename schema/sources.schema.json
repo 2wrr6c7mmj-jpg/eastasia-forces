@@ -5,16 +5,71 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "title", "url", "retrieved"],
+    "required": [
+      "id",
+      "kind",
+      "title",
+      "retrieved"
+    ],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/$defs/sourceId" },
-      "title": { "description": "出典の名前（例：英 WP「Type 052D destroyer」）", "type": "string", "minLength": 1 },
-      "url": { "type": "string", "pattern": "^https?://\\S+$" },
-      "retrieved": { "description": "取得日", "$ref": "defs.schema.json#/$defs/fullDate" },
-      "lang": { "description": "出典の言語（BCP 47。例：en, zh, ja）", "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
-      "license": { "description": "出典のライセンス（例：CC BY-SA 4.0）", "type": "string", "minLength": 1 },
-      "note": { "type": "string", "minLength": 1 }
+      "id": {
+        "$ref": "defs.schema.json#/$defs/sourceId"
+      },
+      "kind": {
+        "description": "web＝公開の web 頁、print＝紙・PDF などの刊行物、analysis＝自分たちの推定（url は任意）",
+        "enum": [
+          "web",
+          "print",
+          "analysis"
+        ]
+      },
+      "title": {
+        "description": "出典の名前（例：英 WP「Type 052D destroyer」）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https?://\\S+$"
+      },
+      "retrieved": {
+        "description": "取得日（analysis なら推定した日）",
+        "$ref": "defs.schema.json#/$defs/fullDate"
+      },
+      "lang": {
+        "description": "出典の言語（BCP 47。例：en, zh, ja）",
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+      },
+      "license": {
+        "description": "出典のライセンス・利用条件（例：CC BY-SA 4.0）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
     },
-    "additionalProperties": false
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "web"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": true
+          }
+        }
+      }
+    ]
   }
 }

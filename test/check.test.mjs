@@ -3,32 +3,47 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkData, checkDir, loadData, isRealDate } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const TODAY = '2026-12-11';
 const examples = () => structuredClone(loadData(join(ROOT, 'examples')).data);
+const row = (rows, id) => {
+  const r = rows.find((x) => x.id === id);
+  assert.ok(r, `見本に ${id} が無い`);
+  return r;
+};
+const check = (d, options = {}) => checkData(d, {}, { today: TODAY, ...options });
 
 /** 崩したデータを確かめ、誤りの文に needle が含まれることを確かめる */
-function expectError(data, needle) {
-  const { errors } = checkData(data);
+function expectError(data, needle, options) {
+  const { errors } = check(data, options);
   assert.ok(
     errors.some((e) => e.message.includes(needle)),
     `「${needle}」の誤りが出ない。出た誤り：${JSON.stringify(errors, null, 2)}`,
   );
 }
+function expectNoError(data, options) {
+  assert.deepEqual(check(data, options).errors, []);
+}
 
-test('data/ が通る', () => {
-  assert.deepEqual(checkDir(join(ROOT, 'data')).errors, []);
+test('data/ が通る（公開データとして）', () => {
+  assert.deepEqual(checkDir(join(ROOT, 'data'), { publish: true }).errors, []);
 });
 
 test('examples/ が通る', () => {
-  assert.deepEqual(checkDir(join(ROOT, 'examples')).errors, []);
+  expectNoError(examples());
 });
 
 test('examples/ はどの種類も 1 行以上ある（形の見本として）', () => {
   for (const [kind, rows] of Object.entries(examples())) {
     assert.ok(rows.length > 0, `${kind} が空`);
   }
+});
+
+test('置き場が無ければ誤りにする（空として通さない）', () => {
+  const { errors } = checkDir(join(ROOT, 'no-such-dir'));
+  assert.ok(errors.some((e) => e.message.includes('置き場が無い')));
 });
 
 test('日付：年だけ・年月だけを受け、ありえない日を弾く', () => {
@@ -46,19 +61,19 @@ test('形：claim に出典が無いと弾く', () => {
 
 test('形：確度が語彙の外だと弾く', () => {
   const d = examples();
-  d.ships[0].launched[0].conf = 'certain';
+  row(d.ships, 'CN-ship-133').launched[0].conf = 'certain';
   expectError(d, '形が違う');
 });
 
 test('形：知らない項目を弾く', () => {
   const d = examples();
-  d.ships[0].colour = [{ v: 'grey', src: ['EX-1'], conf: 'low' }];
+  row(d.ships, 'CN-ship-133').colour = [{ v: 'grey', src: ['EX-1'], conf: 'low' }];
   expectError(d, '形が違う');
 });
 
 test('形：claim の中の知らない項目を弾く', () => {
   const d = examples();
-  d.ships[0].launched[0].confidence = 'low';
+  row(d.ships, 'CN-ship-133').launched[0].confidence = 'low';
   expectError(d, '形が違う');
 });
 
@@ -71,21 +86,126 @@ test('形：country と service が無い行を弾く', () => {
 
 test('形：日付の書き方の誤りを弾く', () => {
   const d = examples();
-  d.ships[0].commissioned[0].v = '2021/12/28';
+  row(d.ships, 'CN-ship-133').commissioned[0].v = '2021/12/28';
   expectError(d, '形が違う');
 });
 
 test('形：参照の種類が違う ID を弾く（class に部隊の ID）', () => {
   const d = examples();
-  d.ships[0].class[0].v = 'CN-unit-esf';
+  row(d.ships, 'CN-ship-133').class[0].v = 'CN-unit-esf';
   expectError(d, '形が違う');
+});
+
+test('形：艦番号の前後の空白を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').hull_numbers[0].v = ' 133';
+  expectError(d, '形が違う');
+});
+
+test('形：文字列の前後の空白を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').name_ja[0].v = '包頭 ';
+  expectError(d, '形が違う');
+});
+
+test('形：qualifier が語彙の外だと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-094').specs.test_depth_m[0].qualifier = 'about';
+  expectError(d, '形が違う');
+});
+
+test('形：航続は {nmi, at_kn} の形（数だけは弾く）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').specs.range[0].v = 4500;
+  expectError(d, '形が違う');
+});
+
+test('形：幅のある値に max が無いと弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-002').specs.displacement_full_t[0].v = { min: 60000 };
+  expectError(d, '形が違う');
+});
+
+test('形：諸元の知らない項目を弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-094').specs.depth_m = [{ v: 400, src: ['WE-094'], conf: 'low' }];
+  expectError(d, '形が違う');
+});
+
+test('形：web の出典に url が無いと弾く', () => {
+  const d = examples();
+  delete row(d.sources, 'WE-001').url;
+  expectError(d, '形が違う');
+});
+
+test('形：analysis の出典は url が無くても通す', () => {
+  const d = examples();
+  assert.equal(row(d.sources, '2B-EST').url, undefined);
+  expectNoError(d);
+});
+
+test('形：出典に kind が無いと弾く', () => {
+  const d = examples();
+  delete row(d.sources, 'WE-001').kind;
+  expectError(d, '形が違う');
+});
+
+test('形：移管先に軍種が無いと弾く', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-580-datong').transferred_to[0].v.service;
+  expectError(d, '形が違う');
+});
+
+test('形：艦番号の無い艦を通す', () => {
+  const d = examples();
+  assert.equal(row(d.ships, 'CN-ship-004-1').hull_numbers, undefined);
+  expectNoError(d);
+});
+
+// ---- claim のまとまり（割れと別の項目・両方正しい値の区別） ----
+
+test('まとまり：1 つの値の項目で v が違えば割れ（包頭の建造所）', () => {
+  const g = claimGroups(row(examples().ships, 'CN-ship-133').builder);
+  assert.equal(g.length, 1);
+  assert.equal(g[0].split, true);
+});
+
+test('まとまり：role が違えば両方正しい値（遼寧の建造所：起工・進水と改装）', () => {
+  const g = claimGroups(row(examples().ships, 'CN-ship-16').builder);
+  assert.equal(g.length, 2);
+  assert.ok(g.every((x) => !x.split));
+});
+
+test('まとまり：一覧で item が同じなら 1 項目の割れ、違えば別の項目（002 の搭載機）', () => {
+  const g = claimGroups(row(examples().classes, 'CN-cls-002').aircraft, { list: true });
+  assert.equal(g.length, 2);
+  assert.equal(g.find((x) => x.item === '殲-15').split, true);
+  assert.equal(g.find((x) => x.item === '直-18J').split, false);
+});
+
+test('まとまり：一覧で item が無ければ claim ごとに別の項目（航続）', () => {
+  const g = claimGroups(row(examples().classes, 'CN-cls-001').specs.range, { list: true });
+  assert.equal(g.length, 2);
+  assert.ok(g.every((x) => !x.split));
+});
+
+test('まとまり：期間が違えば履歴（遼寧の旧名）', () => {
+  const g = claimGroups(row(examples().ships, 'CN-ship-16').name_latin);
+  assert.equal(g.length, 3);
+  assert.ok(g.every((x) => !x.split));
+});
+
+test('整合：item を 1 つの値の項目で使うと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').builder[0].item = '江南';
+  expectError(d, 'item は一覧の項目だけ');
 });
 
 // ---- 参照と整合 ----
 
 test('整合：出典の表に無い記号を弾く', () => {
   const d = examples();
-  d.ships[0].launched[0].src = ['WE-999'];
+  row(d.ships, 'CN-ship-133').launched[0].src = ['WE-999'];
   expectError(d, '出典の表に無い記号：WE-999');
 });
 
@@ -101,28 +221,60 @@ test('整合：出典の記号の重なりを弾く', () => {
   expectError(d, '出典の記号が重なる');
 });
 
+test('整合：出典の取得日のありえない日付を弾く', () => {
+  const d = examples();
+  row(d.sources, 'WE-001').retrieved = '2026-02-30';
+  expectError(d, 'ありえない日付：2026-02-30');
+});
+
+test('整合：出典の取得日の未来の日付を弾く', () => {
+  const d = examples();
+  row(d.sources, 'WE-001').retrieved = '2027-01-01';
+  expectError(d, '未来の日付');
+});
+
+test('整合：asof の未来の日付を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').launched[0].asof = '2027';
+  expectError(d, 'asof が未来の日付');
+});
+
 test('整合：ID の重なりを弾く', () => {
   const d = examples();
-  d.ships.push(structuredClone(d.ships[0]));
+  d.ships.push(structuredClone(row(d.ships, 'CN-ship-133')));
   expectError(d, 'ID が重なる');
 });
 
 test('整合：ID の国と country の食い違いを弾く', () => {
   const d = examples();
-  d.places[0].country = 'TW';
+  row(d.places, 'CN-place-example-base').country = 'TW';
   expectError(d, 'ID の国');
 });
 
 test('整合：参照の先が無い艦級を弾く', () => {
   const d = examples();
-  d.ships[0].class[0].v = 'CN-cls-999';
+  row(d.ships, 'CN-ship-133').class[0].v = 'CN-cls-999';
   expectError(d, '参照の先が無い：CN-cls-999');
 });
 
 test('整合：参照の先が無い母港を弾く', () => {
   const d = examples();
-  d.ships[0].homeport[0].v = 'CN-place-nowhere';
+  row(d.ships, 'CN-ship-133').homeport[0].v = 'CN-place-nowhere';
   expectError(d, '参照の先が無い：CN-place-nowhere');
+});
+
+test('整合：参照の先が無い建造所を弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').builders[0].v = 'CN-place-nowhere';
+  expectError(d, '参照の先が無い：CN-place-nowhere');
+});
+
+test('整合：建造所が造船所でない場所なら注意', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').builder[0].v = 'CN-place-example-base';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('造船所')));
 });
 
 test('整合：活動から参照の先が無い艦を弾く', () => {
@@ -137,53 +289,178 @@ test('整合：艦種の語彙に無い記号を弾く', () => {
   expectError(d, '艦種の語彙に無い記号：BB');
 });
 
-test('整合：from が to より後だと弾く', () => {
+test('整合：元の艦級（variant_of）の先が無いと弾く', () => {
   const d = examples();
-  d.ships[1].status[0].from = '2021';
-  expectError(d, 'より後');
+  row(d.classes, 'CN-cls-052DL').variant_of[0].v = 'CN-cls-052X';
+  expectError(d, '参照の先が無い：CN-cls-052X');
 });
 
-test('整合：年だけの from と年月の to が同じ年なら通す', () => {
+test('整合：元の艦級が自分自身だと弾く', () => {
   const d = examples();
-  d.ships[1].status[0].from = '2020';
-  assert.deepEqual(checkData(d).errors, []);
+  row(d.classes, 'CN-cls-052DL').variant_of[0].v = 'CN-cls-052DL';
+  expectError(d, '自分自身');
 });
 
-test('整合：ありえない日付（2 月 30 日）を弾く', () => {
+test('整合：艦級の派生の輪を弾く', () => {
   const d = examples();
-  d.ships[0].launched[0].v = '2019-02-30';
-  expectError(d, 'ありえない日付');
+  row(d.classes, 'CN-cls-052D').variant_of = [{ v: 'CN-cls-052DL', src: ['WE-052D'], conf: 'low' }];
+  expectError(d, '艦級の派生の関係が輪になる');
 });
 
 test('整合：部隊の上下関係の輪を弾く', () => {
   const d = examples();
   d.units[0].parent = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'low' }];
-  expectError(d, '上下関係が輪になる');
+  expectError(d, '部隊の上下関係が輪になる');
 });
 
-test('整合：同じ艦番号を別の艦が同じ時期に使うと弾く', () => {
+test('整合：幅の min が max より大きいと弾く', () => {
   const d = examples();
-  d.ships[1].hull_numbers.push({ v: '133', src: ['EX-1'], conf: 'low' });
-  expectError(d, '艦番号 133');
+  row(d.classes, 'CN-cls-002').specs.displacement_full_t[0].v = { min: 70000, max: 60000 };
+  expectError(d, '幅の min');
 });
 
-test('整合：艦番号の再使用は期間が分かれていれば通す', () => {
-  // 例：054A 型の 539 は旧 053H2G の 539 を再使用している
+test('整合：航続の速力の幅も確かめる', () => {
   const d = examples();
-  d.ships[0].hull_numbers[0].from = '2021-12';
-  d.ships[1].hull_numbers.push({ v: '133', from: '1990', to: '2015', src: ['EX-1'], conf: 'low' });
-  assert.deepEqual(checkData(d).errors, []);
+  row(d.classes, 'CN-cls-001').specs.range[0].v.at_kn = { min: 32, max: 29 };
+  expectError(d, '幅の min');
 });
+
+// ---- 期間（from を含み、to を含まない） ----
+
+test('期間：from が to より後だと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').name_latin[0].from = '1991';
+  expectError(d, 'より後');
+});
+
+test('期間：年だけの from と年月の to が同じ年なら通す', () => {
+  const d = examples();
+  Object.assign(row(d.ships, 'CN-ship-16').name_latin[0], { from: '1990', to: '1990-06' });
+  expectNoError(d);
+});
+
+test('期間：from と to が同じなら通す（その時に入れ替わった）', () => {
+  const d = examples();
+  Object.assign(row(d.ships, 'CN-ship-16').name_latin[0], { from: '1990', to: '1990' });
+  expectNoError(d);
+});
+
+test('整合：ありえない日付（2 月 30 日）を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').launched[0].v = '2019-02-30';
+  expectError(d, 'ありえない日付');
+});
+
+// ---- 個艦の日付の順序 ----
+
+test('順序：就役が進水より前だと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-539-wuhu').commissioned[0].v = '2015';
+  expectError(d, 'commissioned が launched より前');
+});
+
+test('順序：進水が起工より前だと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').launched[0].v = '1985-01';
+  expectError(d, 'launched が laid_down より前');
+});
+
+test('順序：退役が就役より前だと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').decommissioned = [{ v: '2010', src: ['WE-001'], conf: 'low' }];
+  expectError(d, 'decommissioned が commissioned より前');
+});
+
+test('順序：同じ出典の中で逆なら、ほかの出典で辻褄が合っても弾く', () => {
+  const d = examples();
+  // 包頭：WE の進水 2019-08-28、WZ の進水 2019-05-10。WE の就役だけを進水より前にする
+  row(d.ships, 'CN-ship-133').commissioned = [
+    { v: '2019-06', src: ['WE-052D'], conf: 'low' },
+    { v: '2021-12-28', src: ['WZ-052D'], conf: 'low' },
+  ];
+  expectError(d, '同じ出典で commissioned');
+});
+
+test('順序：年だけの就役と年月の進水が同じ年なら通す', () => {
+  const d = examples();
+  // 鄂爾多斯：進水 2024-08、就役 2024（WE）
+  assert.equal(row(d.ships, 'CN-ship-580-ordos').commissioned[1].v, '2024');
+  expectNoError(d);
+});
+
+// ---- 移管 ----
+
+test('移管：status が transferred なのに移管先が無いと弾く', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-580-datong').transferred_to;
+  expectError(d, 'transferred_to（移管先）が無い');
+});
+
+test('移管：移管先があるのに status に transferred が無いと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-580-datong').status = [{ v: 'active', src: ['WZ-056'], conf: 'low' }];
+  expectError(d, 'status に transferred が無い');
+});
+
+// ---- 艦番号の重なり ----
+
+test('艦番号：期間が分かっていて重なれば弾く', () => {
+  const d = examples();
+  // 安慶が 539 を 2018 まで使っていたことにする（蕪湖は 2016 進水）
+  row(d.ships, 'CN-ship-539-anqing').status[0].from = '2018';
+  row(d.ships, 'CN-ship-539-anqing').commissioned = [{ v: '1992', src: ['WE-053H2G'], conf: 'low' }];
+  expectError(d, '艦番号 539');
+});
+
+test('艦番号：退役・移管の日で期間が分かれていれば通す（539 の再使用）', () => {
+  const { errors, warnings } = check(examples());
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('艦番号 539')));
+});
+
+test('艦番号：端が分からないときは誤りでなく注意（580）', () => {
+  const { errors, warnings } = check(examples());
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('艦番号 580')));
+});
+
+test('艦番号：移管の日が分かれば注意が消える（580）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-580-datong').status[0].from = '2021-11';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('艦番号 580')));
+});
+
+test('艦番号：番号の from / to があればそれを使う', () => {
+  const d = examples();
+  // 大同が 580 を 2025 まで使っていたことにすると、鄂爾多斯（2024-08 進水）と重なる
+  Object.assign(row(d.ships, 'CN-ship-580-datong').hull_numbers[0], { from: '2013', to: '2025' });
+  expectError(d, '艦番号 580');
+});
+
+// ---- 公開データ ----
+
+test('公開データ：見本の出典 EX- を弾く', () => {
+  expectError(examples(), '公開データに見本の出典', { publish: true });
+});
+
+test('公開データ：example.com の URL を弾く', () => {
+  const d = examples();
+  d.sources.push({ id: 'XX-1', kind: 'web', title: '見本', url: 'https://www.example.com/a', retrieved: TODAY });
+  expectError(d, '公開データに見本の URL', { publish: true });
+});
+
+test('公開データ：example を含む ID を弾く', () => {
+  expectError(examples(), '公開データに見本の ID', { publish: true });
+});
+
+// ---- 注意 ----
 
 test('注意：使われていない出典は誤りでなく注意', () => {
   const d = examples();
-  d.sources.push({ id: 'UNUSED', title: '未使用', url: 'https://example.com/x', retrieved: '2026-12-11' });
-  const { errors, warnings } = checkData(d);
+  d.sources.push({ id: 'UNUSED', kind: 'web', title: '未使用', url: 'https://example.com/x', retrieved: TODAY });
+  const { errors, warnings } = check(d);
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.message.includes('UNUSED')));
-});
-
-test('置き場が無ければ誤りにする（空として通さない）', () => {
-  const { errors } = checkDir(join(ROOT, 'no-such-dir'));
-  assert.ok(errors.some((e) => e.message.includes('置き場が無い')));
 });
