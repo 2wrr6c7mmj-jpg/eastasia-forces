@@ -96,8 +96,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .ships .c-cls, .ships .c-sub { grid-column: 2 / 4; }
 .eqs .row { grid-template-columns: 1fr auto; }
 .eqs .c-type { grid-column: 1 / -1; font-size: 11px; color: var(--dim); }
-.srcs .row { grid-template-columns: 6.5em 1fr; }
-.srcs .c-sub { grid-column: 2; }
 .tree .row { grid-template-columns: 1fr auto auto; }
 .tree .d1 { padding-left: 20px; } .tree .d2 { padding-left: 36px; } .tree .d3 { padding-left: 52px; } .tree .d4 { padding-left: 68px; }
 .tree .d1 .c-name, .tree .d2 .c-name, .tree .d3 .c-name, .tree .d4 .c-name { font-weight: 400; }
@@ -172,12 +170,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .basis dt { color: var(--dim); }
 .basis dd { margin: 0; color: var(--muted); }
 
-/* 最初の頁 */
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tile { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 2px; }
-.tile:hover { border-color: var(--cyan); text-decoration: none; }
-.tile .t { font-size: 13px; color: var(--muted); }
-.tile .num { font-size: 26px; color: var(--cyan); line-height: 1.2; }
 .foot-note { color: var(--dim); font-size: 12px; margin-top: 16px; }
 .legend > dd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .sec p { color: var(--muted); font-size: 14px; }
@@ -211,12 +203,17 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .fgh { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 .digits .fchip { min-width: 52px; justify-content: center; }
 .digits b { color: var(--cyan); }
-.hullform { grid-template-columns: 1fr; max-width: 320px; }
+.hullform { grid-template-columns: 1fr; max-width: 360px; }
+.hull-in { display: flex; gap: 6px; }
+.hull-in input { flex: 1; min-width: 0; }
+.hull-in button { flex: none; min-width: 64px; height: 38px; padding: 0 12px; border: 1px solid var(--cyan); background: var(--cyan-dark); color: var(--cyan); font: 14px var(--jp); border-radius: 2px; }
+.bk-shiplink { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 44px; padding: 4px 2px 4px 1.4em; border-bottom: 1px solid var(--line); color: var(--muted); }
+.bk-shiplink .bk-sname { color: var(--text); }
 
 /* 艦種の記号（押すと訳） */
 .tcode { position: relative; display: inline-flex; align-items: center; min-height: 28px; padding: 0 3px; margin: 0; border: 0; border-bottom: 1px dotted var(--cyan); background: none; color: var(--cyan); font: inherit; font-family: var(--mono); cursor: pointer; }
 .tcode::after { content: ""; position: absolute; inset: -6px -4px; }
-.tcode .tip { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 4px); white-space: nowrap; padding: 3px 8px; font: 12px/1.5 var(--jp); color: var(--text); background: var(--panel-2); border: 1px solid var(--cyan); border-radius: 2px; }
+.tcode .tip { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 4px); width: max-content; max-width: calc(100vw - 16px); white-space: normal; text-align: left; padding: 3px 8px; font: 12px/1.5 var(--jp); color: var(--text); background: var(--panel-2); border: 1px solid var(--cyan); border-radius: 2px; }
 .tcode[aria-expanded="true"] .tip { display: block; }
 
 /* 長い頁 */
@@ -238,6 +235,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .anchor:hover { color: var(--cyan); text-decoration: none; }
 [id] { scroll-margin-top: 56px; }
 .hit { outline: 1px solid var(--cyan); outline-offset: 2px; }
+.bk-body, .bk-sbody { display: flow-root; }
 .bk-body > .gallery, .bk-sbody > .gallery { margin: 0 0 10px; }
 .bk-ships { border-top: 1px solid var(--line); }
 .bk-ship { border-bottom: 1px solid var(--line); }
@@ -263,13 +261,12 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
   h1 { font-size: 26px; }
   .filters { grid-template-columns: repeat(4, 1fr); }
   .fld-q { grid-column: auto / span 2; }
-  .filters[data-list="classes"], .filters[data-list="eq"], .filters[data-list="sources"] { grid-template-columns: 1fr 1fr 2fr; }
-  .filters[data-list="classes"] .fld-q, .filters[data-list="eq"] .fld-q, .filters[data-list="sources"] .fld-q { grid-column: auto; }
   .kv { grid-template-columns: 10em 1fr; }
   .kv > dt { padding: 9px 8px 9px 2px; border-bottom: 1px solid var(--line); font-size: 12px; }
   .kv > dd { padding: 7px 2px; }
-  .tiles { grid-template-columns: repeat(3, 1fr); }
   .gallery { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .gsearch, .hullform { grid-template-columns: 1fr; }
+  .gsearch .fld-q, .hullform .fld-q { grid-column: auto; }
   .classes .row { grid-template-columns: 4em 14em 1fr auto 5em; }
   .classes .c-nato { grid-column: auto; }
   .classes .c-st, .classes .c-cnt { grid-column: auto; grid-row: auto; }
@@ -278,6 +275,4 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
   .ships .c-st { grid-column: auto; grid-row: auto; order: 9; justify-self: end; }
   .eqs .row { grid-template-columns: 11em 1fr 1fr 5em; }
   .eqs .c-type { grid-column: auto; font-size: 12px; }
-  .srcs .row { grid-template-columns: 9em 1fr 12em; }
-  .srcs .c-sub { grid-column: auto; }
 }

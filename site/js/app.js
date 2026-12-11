@@ -1,13 +1,14 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
-import { parseHash, hashOf, upOf } from './route.js';
+import { parseHash, hashOf, upOf, canonicalHash } from './route.js';
+import { scrollDelta, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf } from './db.js';
 import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
-import { onTipClick, closeTips } from './tips.js';
+import { onTipClick, closeTips, placeTip } from './tips.js';
 
 const main = document.getElementById('main');
 const back = document.querySelector('.tback');
@@ -27,15 +28,15 @@ const nav = createBackNav(window);
 function fill(el) {
   if (!el || el.dataset.filled) return;
   const ref = pin && pin.isConnected && !el.contains(pin) ? pin : null;
-  const refTop = ref?.getBoundingClientRect().top;
-  const above = el.getBoundingClientRect().top < 0;
-  const before = el.offsetHeight;
+  const refTopBefore = ref?.getBoundingClientRect().top;
+  const top = el.getBoundingClientRect().top;
+  const heightBefore = el.offsetHeight;
   el.innerHTML = bookBody(db, el.dataset.fill);
   el.dataset.filled = '1';
   el.style.minHeight = '';
   observer?.unobserve(el);
-  if (ref) window.scrollBy(0, ref.getBoundingClientRect().top - refTop);
-  else if (above) window.scrollBy(0, el.offsetHeight - before);
+  const d = scrollDelta({ refTopBefore, refTopAfter: ref?.getBoundingClientRect().top, top, heightBefore, heightAfter: el.offsetHeight });
+  if (d) window.scrollBy(0, d);
 }
 /** 個艦の行の中身（開いたときに描く） */
 function fillShip(details) {
@@ -48,7 +49,7 @@ function fillShip(details) {
 function setupBook() {
   observer?.disconnect();
   const bodies = main.querySelectorAll('.bk-body[data-fill]');
-  for (const el of bodies) el.style.minHeight = `${el.dataset.est}px`;
+  for (const el of bodies) el.style.minHeight = `${estimateFor(el.dataset, window.innerWidth)}px`;
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) fill(en.target);
@@ -80,6 +81,9 @@ function jump(id) {
 }
 
 function draw() {
+  // 前の形の URL は、今の形に書き直す（履歴は増やさない）
+  const canon = canonicalHash(location.hash);
+  if (canon) history.replaceState(history.state, '', canon);
   const route = parseHash(location.hash);
   closeTips(document);
   if (route.page === 'book' && main.dataset.view === 'book') {
@@ -138,7 +142,11 @@ main.addEventListener('toggle', (ev) => {
 
 // 艦種の記号の訳
 document.addEventListener('click', (ev) => {
-  if (onTipClick(document, ev.target)) ev.preventDefault();
+  if (onTipClick(document, ev.target)) {
+    ev.preventDefault();
+    const tip = ev.target.closest('.tcode')?.querySelector('.tip');
+    if (tip) placeTip(tip, document.documentElement.clientWidth);
+  }
 });
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') closeTips(document);

@@ -9,7 +9,7 @@ import {
   link, sec, kv, claimsRow, head, rowNote, norm, count, searchBox, filterForm, fText, fRef,
   claimTexts, classText, shipText, eqText, matches, sortClasses, shipRows, classRows, eqRows,
 } from './parts.js';
-import { home, find } from './finder.js';
+import { home, find, hullResults } from './finder.js';
 import { book } from './book.js';
 
 // 文字の検索（小さく残す）
@@ -108,7 +108,7 @@ function about() {
 <dt>注</dt><dd>押すと補足が開く</dd>
 </dl>`),
     sec('利用条件', `<p>データの多くは Wikipedia の記事を元に変更して作成しました（値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています）。Wikipedia を元にしたデータは ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します。元の記事は各値の出典の記号からたどれます。著作者は各記事の履歴で示されます。</p>
-<p>Wikipedia 以外の出典の利用条件は、出典の頁に書いています。運営の推定・まとめは出典の種類を「推定・まとめ」にしています。</p>
+<p>Wikipedia 以外の出典の利用条件は、巻末の出典に書いています。運営の推定・まとめは出典の種類を「推定・まとめ」にしています。</p>
 <p>データの JSON：<a href="data/classes.json">classes</a>・<a href="data/ships.json">ships</a>・<a href="data/equipment.json">equipment</a>・<a href="data/units.json">units</a>・<a href="data/places.json">places</a>・<a href="data/sources.json">sources</a>・<a href="data/media.json">media</a></p>`),
     sec('写真', `<p>写真は参考です。Wikimedia Commons の写真を縮小して、このサイトから出しています。データの利用条件でなく、写真ごとの利用条件で使えます。</p>
 <ul class="plain">
@@ -133,7 +133,7 @@ export const VIEWS = {
   notfound: () => notfound(),
 };
 /** 絞り込みの結果だけを描く関数 */
-export const RESULTS = { search: searchResults };
+export const RESULTS = { search: searchResults, find: (db, p) => (p.by === 'hull' ? hullResults(db, p) : '') };
 
 /** route → { title, html } */
 export function render(db, route) {

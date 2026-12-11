@@ -16,3 +16,21 @@ export function onTipClick(root, target) {
 export function closeTips(root) {
   for (const b of root.querySelectorAll('.tcode[aria-expanded="true"]')) b.setAttribute('aria-expanded', 'false');
 }
+
+/**
+ * 訳の吹き出しを横にずらす量（px）。画面の右端（margin を残す）からはみ出す分だけ左へ、左端より左へは出さない。
+ * left・width は、ずらす前（ボタンの左端にそろえた）の吹き出しの画面での位置と幅
+ */
+export function tipShift(left, width, viewportWidth, margin = 8) {
+  let shift = 0;
+  if (left + width > viewportWidth - margin) shift = viewportWidth - margin - (left + width);
+  if (left + shift < margin) shift = margin - left;
+  return Math.round(shift);
+}
+
+/** 開いた吹き出しを画面の中に収める（幅は CSS で画面の幅までに限り、折り返す） */
+export function placeTip(tip, viewportWidth) {
+  tip.style.left = '0px';
+  const r = tip.getBoundingClientRect();
+  tip.style.left = `${tipShift(r.left, r.width, viewportWidth)}px`;
+}

@@ -16,7 +16,7 @@ import { primaryType, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, 
 /** 本の中の飛ぶ先の # */
 export const bookHref = (id) => hashOf('book', id);
 /** # の印（節・行への link） */
-const anchor = (id) => `<a class="anchor" href="${bookHref(id)}" aria-label="この場所への link">#</a>`;
+const anchor = (id) => `<a class="anchor" href="${bookHref(id)}" aria-label="この場所へのリンク">#</a>`;
 
 /** 要素の id。出典は行の ID と重ならないよう s- を付ける */
 export function elementId(db, id) {
@@ -61,7 +61,7 @@ export function locate(db, id) {
   if (r && /-cls-/.test(id)) return { sec: id, row: id };
   if (r && /-eq-/.test(id)) return { sec: id, row: id };
   if (r && /-ship-/.test(id)) {
-    const cls = firstValue(r.class);
+    const cls = homeClass(r);
     return db.byId.has(cls) ? { sec: cls, row: id } : null;
   }
   if (db.sourceById.has(id)) return { sec: 'part-src', row: `s-${id}` };
@@ -70,10 +70,30 @@ export function locate(db, id) {
 
 // ---- 骨組み（どの節も見出しと空の中身。中身は見えてきた所から描く） ----
 
-/** 中身の高さの見込み（描く前の場所取り。飛ぶ先の位置がずれないよう、描いたら差を詰める） */
-function estimate(db, c) {
-  return 700 + (db.shipsByClass.get(c.id)?.length ?? 0) * 44;
+/** claim の数（値の数。中身の高さの見込みに使う） */
+function claimCount(node) {
+  if (Array.isArray(node)) return node.reduce((n, x) => n + claimCount(x), 0);
+  if (node && typeof node === 'object') return 'v' in node && Array.isArray(node.src) ? 1 : Object.values(node).reduce((n, x) => n + claimCount(x), 0);
+  return 0;
 }
+/**
+ * 中身の高さの見込み（px）：[幅 720px 未満, 720px 以上]。描く前の場所取りで、描いたら差を詰める。
+ * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真 1 枚）
+ */
+export const EST = {
+  cls: { narrow: [150, 47, 64, 222], wide: [178, 45, 47, 84] },
+  eq: { narrow: [190, 0, 61, 198], wide: [143, 0, 51, 113] },
+  src: { narrow: 122, wide: 108 },
+};
+export function estimate(db, r) {
+  const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
+  const ships = (db.shipsByClass.get(r.id) ?? []).length;
+  const claims = claimCount(r);
+  const photos = (db.mediaFor.get(r.id) ?? []).length;
+  const f = ([a, b, c, d]) => Math.round(a + b * ships + c * claims + d * photos);
+  return [f(k.narrow), f(k.wide)];
+}
+const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
 function classHead(db, c) {
   const n = (db.shipsByClass.get(c.id) ?? []).length;
@@ -86,9 +106,9 @@ export function bookSkeleton(db) {
   const toc = `<nav class="toc" aria-label="目次">${order.map((g) => `<a class="toc-a" href="${bookHref(`type-${g.code}`)}"><span class="mono">${esc(g.code === OTHER ? '—' : g.code)}</span><span class="toc-n">${g.classes.length}</span></a>`).join('')}<a class="toc-a" href="${bookHref('part-eq')}">装備編</a><a class="toc-a" href="${bookHref('part-src')}">出典</a></nav>`;
   const parts = order.map((g) => `<section class="bk-type" id="type-${esc(g.code)}">
 <h2 class="bk-th">${anchor(`type-${g.code}`)}${g.code === OTHER ? '' : typeCodeHtml(db, g.code)}<span class="bk-tja">${esc(g.ja)}</span><span class="bk-n">${g.classes.length} 艦級</span></h2>
-${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db, c)}<div class="bk-body" data-fill="${esc(c.id)}" data-est="${estimate(db, c)}"></div></section>`).join('\n')}
+${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db, c)}<div class="bk-body" data-fill="${esc(c.id)}" ${estAttr(estimate(db, c))}></div></section>`).join('\n')}
 </section>`);
-  const eqs = eqOrder(db).map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${anchor(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" data-est="600"></div></section>`);
+  const eqs = eqOrder(db).map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${anchor(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
   return `<div class="book" id="top">
 <header class="ph-head"><div class="kicker">中国海軍</div><h1>艦艇と装備</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に装備編と出典。どの節・行にも # の印</div></header>
 ${toc}
@@ -97,7 +117,7 @@ ${parts.join('\n')}
 ${eqs.join('\n')}
 </section>
 <section class="bk-part" id="part-src"><h2 class="bk-th">${anchor('part-src')}<span class="bk-tja">出典</span><span class="bk-n">${db.sources.length}</span></h2>
-<div class="bk-body" data-fill="part-src" data-est="${db.sources.length * 48}"></div>
+<div class="bk-body" data-fill="part-src" ${estAttr([db.sources.length * EST.src.narrow, db.sources.length * EST.src.wide])}></div>
 </section>
 </div>`;
 }
@@ -112,6 +132,15 @@ export function bookBody(db, id) {
   if (/-cls-/.test(id)) return classBody(db, r);
   if (/-eq-/.test(id)) return eqBody(db, r);
   return '';
+}
+
+/** 個艦の行を置く艦級（艦級が出典で割れていれば、見出しの先頭の艦級。飛ぶ先の locate と同じ） */
+export const homeClass = (s) => firstValue(s.class);
+
+/** 艦級が割れている個艦の、もう一方の艦級の側の行（id を持たない link。行は本来の艦級の節にある） */
+export function shipLinkHtml(db, s) {
+  const home = db.byId.get(homeClass(s));
+  return `<a class="bk-shiplink" href="${bookHref(s.id)}"><span class="bk-sname">${esc(nameOf(db, s.id))}</span><span class="lbl">→ ${esc(home ? nameOf(db, home.id) : '')} の節</span><span class="lbl">（艦級が出典で割れる）</span></a>`;
 }
 
 /** 個艦の行（押すと開く。中身は開いたときに shipBody で描く） */
@@ -153,7 +182,7 @@ function classBody(db, c) {
     sec('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : ''),
     sec('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : ''),
     sec('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : ''),
-    sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => shipRowHtml(db, s)).join('')}</div>` : ''),
+    sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : ''),
   ]);
 }
 

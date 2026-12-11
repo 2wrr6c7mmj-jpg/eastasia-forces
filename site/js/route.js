@@ -12,7 +12,7 @@ export const PAGES = {
   class: true,
   ships: false,
   ship: true,
-  eq: 'optional', // #/eq は一覧、#/eq/<ID> は装備の頁
+  eq: 'optional', // 前の形：#/eq は装備編、#/eq/<ID> は長い頁のその装備
   places: false,
   place: true,
   units: false,
@@ -49,12 +49,33 @@ export function parseHash(hash) {
   if (needs === true && !id) return { page: 'notfound', id, params };
   if (needs === false && id) return { page: 'notfound', id, params };
   if (page === '') page = 'home';
-  // 前の形の読み替え
-  if (['class', 'ship', 'source'].includes(page) || (page === 'eq' && id)) return { page: 'book', id, params: {} };
-  if (['classes', 'ships', 'sources', 'eq'].includes(page)) return { page: 'book', id: null, params: {} };
-  if (page === 'places') return { page: 'find', id: null, params: { by: 'base' } };
-  if (page === 'units') return { page: 'find', id: null, params: { by: 'unit' } };
-  return { page, id, params };
+  return LEGACY[page] ? LEGACY[page](id, params) : { page, id, params };
+}
+
+/** 前の形（タブの頁）の読み替え：頁の名 → (ID, 鍵) → 今の形 */
+const LEGACY = {
+  class: (id) => ({ page: 'book', id, params: {} }),
+  ship: (id) => ({ page: 'book', id, params: {} }),
+  source: (id) => ({ page: 'book', id, params: {} }),
+  eq: (id) => ({ page: 'book', id: id ?? 'part-eq', params: {} }), // 一覧は装備編へ
+  sources: () => ({ page: 'book', id: 'part-src', params: {} }), // 一覧は巻末の出典へ
+  classes: (id, p) => (p.type ? { page: 'find', id: null, params: { by: 'type', type: p.type } } : { page: 'book', id: null, params: {} }),
+  ships: (id, p) => (p.class ? { page: 'find', id: null, params: { by: 'class', cls: p.class } }
+    : p.unit ? { page: 'find', id: null, params: { by: 'unit', unit: p.unit } }
+      : { page: 'book', id: null, params: {} }),
+  places: () => ({ page: 'find', id: null, params: { by: 'base' } }),
+  units: () => ({ page: 'find', id: null, params: { by: 'unit' } }),
+};
+
+/** 前の形の # なら今の形の #（開いたら replaceState で書き直す）。今の形・読めない形なら null */
+export function canonicalHash(hash) {
+  let s = String(hash ?? '');
+  if (s.startsWith('#')) s = s.slice(1);
+  if (s.startsWith('/')) s = s.slice(1);
+  const first = s.split(/[/?]/)[0];
+  if (!LEGACY[first]) return null;
+  const r = parseHash(hash);
+  return r.page === 'notfound' ? null : hashOf(r.page, r.id, r.params);
 }
 
 /** # の文字列を組む。空の値の鍵は落とす */

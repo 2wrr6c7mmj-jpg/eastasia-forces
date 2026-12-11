@@ -55,7 +55,8 @@ export function find(db, route) {
   const fn = FINDERS[by];
   if (!fn) return home(db);
   const { conds = [], body } = fn(db, p);
-  const html = `${head(esc(PATH_JA[by]), '', '探す')}
+  // 見出しは「探す」。探し方は先頭の条件の札（押すと最初の画面へ）
+  const html = `${head('探す')}
 <div class="conds">${cond(esc(PATH_JA[by]), hashOf('home'))}${conds.join('')}</div>
 ${body}`;
   return { title: PATH_JA[by], html };
@@ -101,25 +102,35 @@ function byClass(db, p) {
   return { conds: [cond(esc(classLabel(c)), findHref({ by: 'class' }))], body: classEnd(db, c) };
 }
 
-// 艦番号から：数字の入力か、桁の札
-/** 個艦のいまの艦番号（接頭辞を除いた数字）。無ければ null */
-function hullDigits(db, s) {
-  const pt = shipParts(db, s);
-  return pt.number;
+// 艦番号から：数字の入力（打つたびに絞る）か、桁の札
+/** 個艦のいまの艦番号（接頭辞を除いた番号）。無ければ null */
+function hullOf(db, s) {
+  return shipParts(db, s).number;
+}
+/** 入れた艦番号の頭（前後の空白を除き、英字は大文字にそろえる） */
+export const hullQuery = (n) => String(n ?? '').trim().toUpperCase();
+/** 艦番号の頭 n で絞った結果（条件の札・艦・次の桁の札）。入力のたびに #results に描き直す */
+export function hullResults(db, p) {
+  const n = hullQuery(p.n);
+  const key = (s) => String(hullOf(db, s)).toUpperCase();
+  const all = db.ships.filter((s) => hullOf(db, s) !== null);
+  const hits = all.filter((s) => key(s).startsWith(n));
+  // 次の 1 文字（数字でも英字でも）。番号に英字が入っていても行き止まりにしない
+  const next = [...new Set(hits.map(key).filter((h) => h.length > n.length).map((h) => h[n.length]))].sort();
+  const digits = next.length ? step(n ? `${n} の次の桁` : '最初の桁', `<div class="fchips digits">${next.map((d) => fchip(findHref({ by: 'hull', n: n + d }), `<span class="mono">${esc(n)}<b>${esc(d)}</b></span>`, hits.filter((s) => key(s).startsWith(n + d)).length)).join('')}</div>`) : '';
+  const exact = hits.filter((s) => key(s) === n);
+  let list = '';
+  if (n && !hits.length) list = '<p class="none">該当なし</p>';
+  else if (n && (hits.length <= 40 || exact.length)) list = step(`艦番号 ${n}${hits.length > exact.length ? ' で始まる' : ''}`, shipChips(db, hits.length <= 40 ? hits : exact));
+  else if (n) list = `<p class="none">${fmtN(hits.length)} 隻。もう 1 桁選んでください</p>`;
+  const conds = n ? `<div class="conds">${cond(`<span class="mono">${esc(n)}</span>`, findHref({ by: 'hull' }))}</div>` : '';
+  return conds + list + digits;
 }
 function byHull(db, p) {
-  const n = String(p.n ?? '').replace(/[^0-9]/g, '');
-  const all = db.ships.filter((s) => hullDigits(db, s) !== null);
-  const hits = all.filter((s) => hullDigits(db, s).startsWith(n));
-  const next = [...new Set(hits.map((s) => hullDigits(db, s)).filter((h) => h.length > n.length).map((h) => h[n.length]))].sort();
-  const form = `<form class="filters hullform" data-go="find" role="search"><input type="hidden" name="by" value="hull" data-f><label class="fld fld-q"><span>艦番号</span><input type="search" name="n" inputmode="numeric" pattern="[0-9]*" data-f value="${esc(n)}" placeholder="101" autocomplete="off"></label></form>`;
-  const digits = next.length ? step(n ? `${n} の次の桁` : '最初の桁', `<div class="fchips digits">${next.map((d) => fchip(findHref({ by: 'hull', n: n + d }), `<span class="mono">${esc(n)}<b>${d}</b></span>`, hits.filter((s) => hullDigits(db, s).startsWith(n + d)).length)).join('')}</div>`) : '';
-  const exact = hits.filter((s) => hullDigits(db, s) === n);
-  const list = n && (hits.length <= 40 || exact.length)
-    ? step(`艦番号 ${n}${hits.length > exact.length ? ' で始まる' : ''}`, shipChips(db, hits.length <= 40 ? hits : exact))
-    : (n ? `<p class="none">${fmtN(hits.length)} 隻。もう 1 桁選んでください</p>` : '');
-  const conds = n ? [cond(`<span class="mono">${esc(n)}</span>`, findHref({ by: 'hull' }))] : [];
-  return { conds, body: form + list + digits };
+  const n = hullQuery(p.n);
+  // data-list="find"：打つたびに # を書き換え（履歴は増やさない）、#results だけ描き直す。決定のボタンでも絞れる（iPhone のテンキーに Enter が無い）
+  const form = `<form class="filters hullform" data-list="find" role="search"><input type="hidden" name="by" value="hull" data-f><label class="fld fld-q"><span>艦番号</span><span class="hull-in"><input type="search" name="n" inputmode="numeric" data-f value="${esc(n)}" placeholder="101" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit">絞る</button></span></label></form>`;
+  return { body: `${form}<div id="results">${hullResults(db, p)}</div>` };
 }
 
 // 基地から：戦区 → 基地（いちばん外の場所）→ 個艦

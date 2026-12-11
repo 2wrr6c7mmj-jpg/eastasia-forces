@@ -72,8 +72,13 @@ test('# の読み方：頁・ID・絞り込み', () => {
   assert.deepEqual(parseHash('#/ship/CN-ship-101'), { page: 'book', id: 'CN-ship-101', params: {} });
   assert.deepEqual(parseHash('#/eq/CN-eq-HHQ-9'), { page: 'book', id: 'CN-eq-HHQ-9', params: {} });
   assert.deepEqual(parseHash('#/source/WE-055'), { page: 'book', id: 'WE-055', params: {} });
-  assert.deepEqual(parseHash('#/eq?kind=radar'), { page: 'book', id: null, params: {} });
-  assert.deepEqual(parseHash('#/ships?class=CN-cls-055'), { page: 'book', id: null, params: {} });
+  assert.deepEqual(parseHash('#/eq?kind=radar'), { page: 'book', id: 'part-eq', params: {} }); // 装備編へ
+  assert.deepEqual(parseHash('#/eq'), { page: 'book', id: 'part-eq', params: {} });
+  assert.deepEqual(parseHash('#/sources'), { page: 'book', id: 'part-src', params: {} }); // 巻末の出典へ
+  assert.deepEqual(parseHash('#/ships?class=CN-cls-055'), { page: 'find', id: null, params: { by: 'class', cls: 'CN-cls-055' } });
+  assert.deepEqual(parseHash('#/ships?unit=CN-unit-ntn'), { page: 'find', id: null, params: { by: 'unit', unit: 'CN-unit-ntn' } });
+  assert.deepEqual(parseHash('#/classes?type=DDG'), { page: 'find', id: null, params: { by: 'type', type: 'DDG' } });
+  assert.deepEqual(parseHash('#/ships'), { page: 'book', id: null, params: {} });
   assert.deepEqual(parseHash('#/units'), { page: 'find', id: null, params: { by: 'unit' } });
   assert.deepEqual(parseHash('#/places'), { page: 'find', id: null, params: { by: 'base' } });
 });
@@ -289,7 +294,7 @@ test('文字の検索（小さく残す）：艦級・個艦・装備を名前�
 
 // ---- 戻るボタン ----
 
-test('戻る：履歴が無ければ 1 つ上の頁。個々の頁はその一覧、それ以外は最初の頁。最初の頁では出さない', () => {
+test('戻る：履歴が無ければ 1 つ上の画面。絞る画面は最後の条件を外した画面、長い頁などは最初の画面。最初の画面では出さない', () => {
   const up = (h) => upOf(parseHash(h));
   // 長い頁（どこへ飛んだ後でも）は最初の画面（条件の画面）へ
   for (const h of ['#/book', '#/book/CN-cls-055', '#/book/CN-ship-101', '#/class/CN-cls-055', '#/about', '#/search', '#/nope', '#/find?by=type']) assert.equal(up(h), '#/', h);
@@ -1177,7 +1182,8 @@ test('艦種の記号の訳：押すと開き、もう一度押すか外を押�
   closeTips(root);
   assert.equal(a.attrs['aria-expanded'], 'false');
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
-  assert.match(app, /onTipClick\(document, ev\.target\)\) ev\.preventDefault\(\)/); // 行の開閉を止める
+  assert.match(app, /if \(onTipClick\(document, ev\.target\)\) \{\n\s+ev\.preventDefault\(\);/); // 行の開閉を止める
+  assert.match(app, /placeTip\(tip, document\.documentElement\.clientWidth\)/); // 開いたら画面の中に収める
   assert.match(app, /Escape/);
 });
 
@@ -1209,10 +1215,10 @@ test('長い頁：500 隻を一度に描かない。骨組みには個艦の行�
   // 中身は節ごとに描く（場所取りの高さの見込みを持つ。style 属性は使わない）
   assert.equal(countOf(sk, 'data-fill='), d.classes.length + d.equipment.length + 1);
   assert.equal(countOf(sk, 'data-est='), d.classes.length + d.equipment.length + 1);
+  assert.equal(countOf(sk, 'data-estw='), d.classes.length + d.equipment.length + 1);
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /new IntersectionObserver/);
-  assert.match(app, /window\.scrollBy\(0, el\.offsetHeight - before\)/); // 上の節が伸びても見ている所を動かさない
-  assert.match(app, /window\.scrollBy\(0, ref\.getBoundingClientRect\(\)\.top - refTop\)/); // 飛んだ直後は飛ぶ先の位置を保つ
+  assert.match(app, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: ref\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) window\.scrollBy\(0, d\);/);
   assert.match(readFileSync(join(ROOT, 'site/css/site.css'), 'utf8'), /overflow-anchor: none/); // ブラウザの自動の詰めと二重にしない
   // 飛ぶときは、その節を先に描いてから飛ぶ
   const jumpFn = app.slice(app.indexOf('function jump('), app.indexOf('function draw('));
@@ -1340,4 +1346,147 @@ test('条件の画面：どの札の行き先も読める頁で、長い頁の�
       if (r.page === 'book' && r.id) assert.ok(locate(d, r.id), `${h} → ${x}`);
     }
   }
+});
+
+// ---- 段階 13b の審査の直し ----
+
+import { scrollDelta, estimateFor } from '../site/js/scroll.js';
+import { tipShift } from '../site/js/tips.js';
+import { canonicalHash } from '../site/js/route.js';
+import { estimate, EST, shipLinkHtml, homeClass } from '../site/js/book.js';
+import { hullResults } from '../site/js/finder.js';
+
+const idsIn = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+
+test('長い頁：骨組み・全節の中身・全個艦の中身を描いても、同じ id は 2 度出ない', () => {
+  const d = db();
+  const all = [render(d, parseHash('#/book')).html, ...d.classes.map((c) => bookBody(d, c.id)), ...d.equipment.map((e) => bookBody(d, e.id)), bookBody(d, 'part-src'), ...d.ships.map((s) => shipBody(d, s.id))];
+  const seen = new Map();
+  for (const html of all) for (const id of idsIn(html)) seen.set(id, (seen.get(id) ?? 0) + 1);
+  const dup = [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+  assert.deepEqual(dup, []);
+  // どの個艦も行はちょうど 1 つ
+  for (const s of d.ships) assert.equal(seen.get(s.id), 1, s.id);
+});
+
+test('長い頁：艦級が割れる個艦は、先頭の艦級の節に行、もう一方には id の無い link の行', () => {
+  const d = db();
+  const split = d.ships.filter((s) => new Set((s.class ?? []).map((c) => c.v)).size > 1);
+  for (const id of ['CN-ship-133-baotou', 'CN-ship-134-shaoxing', 'CN-ship-157', 'CN-ship-163-jiaozuo', 'CN-ship-165-zhanjiang']) assert.ok(split.some((s) => s.id === id), id);
+  for (const s of split) {
+    const home = homeClass(s);
+    assert.ok(bookBody(d, home).includes(`<details class="bk-ship" id="${s.id}">`), s.id);
+    for (const other of new Set(s.class.map((c) => c.v))) {
+      if (other === home) continue;
+      const body = bookBody(d, other);
+      assert.ok(!body.includes(`id="${s.id}"`), `${s.id} が ${other} にも id 付きで出る`);
+      assert.ok(body.includes(shipLinkHtml(d, s)), `${s.id} の link の行が ${other} に無い`);
+    }
+  }
+  const link = shipLinkHtml(d, d.byId.get('CN-ship-133-baotou'));
+  assert.match(link, /^<a class="bk-shiplink" href="#\/book\/CN-ship-133-baotou">/);
+  assert.match(link, /DDG-133 包頭（バオトウ）/);
+  assert.match(link, /→ ルーヤンⅢ級（052D型） の節/);
+  assert.ok(!/\sid=/.test(link));
+  assert.deepEqual(locate(d, 'CN-ship-133-baotou'), { sec: homeClass(d.byId.get('CN-ship-133-baotou')), row: 'CN-ship-133-baotou' });
+});
+
+test('位置を保つ：送る量（飛んだ直後は飛ぶ先の位置を戻す。ほかは画面より上の節が伸びた分だけ）', () => {
+  // 画面より上の節が 700 → 1900 に伸びた：1200 送る
+  assert.equal(scrollDelta({ top: -3000, heightBefore: 700, heightAfter: 1900 }), 1200);
+  // 縮んだら戻す
+  assert.equal(scrollDelta({ top: -10, heightBefore: 900, heightAfter: 600 }), -300);
+  // 画面の中・下の節は送らない
+  assert.equal(scrollDelta({ top: 0, heightBefore: 700, heightAfter: 1900 }), 0);
+  assert.equal(scrollDelta({ top: 400, heightBefore: 700, heightAfter: 1900 }), 0);
+  // 飛んだ直後：飛ぶ先が 56 → 1256 へずれたら 1200 送る（上の節の向きに関わらず）
+  assert.equal(scrollDelta({ refTopBefore: 56, refTopAfter: 1256, top: 300, heightBefore: 700, heightAfter: 1900 }), 1200);
+  assert.equal(scrollDelta({ refTopBefore: 56, refTopAfter: 56, top: -500, heightBefore: 700, heightAfter: 1900 }), 0);
+  // 見込みの高さ：幅で係数を選ぶ
+  assert.equal(estimateFor({ est: '900', estw: '700' }, 360), 900);
+  assert.equal(estimateFor({ est: '900', estw: '700' }, 1280), 700);
+  assert.equal(estimateFor({ est: 'x' }, 360), 0);
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(css, /\.bk-body, \.bk-sbody \{ display: flow-root; \}/); // 余白が外へ抜けて高さの計算がずれない
+});
+
+test('位置を保つ：見込みの高さは実測に合わせた係数で、隻数・値・写真が多い節ほど高い', () => {
+  const d = db();
+  const c055 = d.byId.get('CN-cls-055');
+  const [n, w] = estimate(d, c055);
+  assert.ok(n > w && w > 0, `${n} ${w}`); // 狭い幅の方が高い
+  const ships = (d.shipsByClass.get('CN-cls-055') ?? []).length;
+  assert.ok(n >= EST.cls.narrow[0] + EST.cls.narrow[1] * ships);
+  assert.ok(estimate(d, d.byId.get('CN-cls-052D'))[0] > estimate(d, d.byId.get('CN-cls-004'))[0]);
+  for (const e of d.equipment) assert.ok(estimate(d, e).every((x) => x > 0), e.id);
+  const sk = render(d, parseHash('#/book')).html;
+  assert.ok(sk.includes(`data-fill="CN-cls-055" data-est="${n}" data-estw="${w}"`));
+});
+
+test('艦番号：打つたびに絞り（# を書き換えて結果だけ描き直す）、決定のボタンでも進める', () => {
+  const html = page('#/find?by=hull').html;
+  assert.match(html, /<form class="filters hullform" data-list="find" role="search">/); // data-go でない＝打つたびに絞る
+  assert.match(html, /<button type="submit">絞る<\/button>/);
+  assert.match(html, /<div id="results">/);
+  const d = db();
+  assert.equal(RESULTS.find(d, { by: 'hull', n: '101' }), hullResults(d, { by: 'hull', n: '101' }));
+  assert.ok(hrefsIn(RESULTS.find(d, { by: 'hull', n: '101' })).includes('#/book/CN-ship-101'));
+  assert.match(RESULTS.find(d, { by: 'hull', n: ' 10 ' }), /10 の次の桁/); // 前後の空白は除く
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /if \(!form \|\| form\.dataset\.go\) return;/); // data-go の無い form は input で絞る
+});
+
+test('艦番号：英字の入った番号でも次の札が出て行き止まりにならず、札の文字は esc を通す', () => {
+  const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
+  const s = raw.ships.find((x) => x.id === 'CN-ship-101');
+  s.hull_numbers[s.hull_numbers.length - 1].v = '10A<b>';
+  const d = buildDb(raw);
+  const h1 = hullResults(d, { n: '10' });
+  assert.ok(hrefsIn(h1).includes('#/find?by=hull&n=10A'), '英字の札が無い');
+  const h2 = hullResults(d, { n: '10a' }); // 小文字でも
+  assert.ok(hrefsIn(h2).some((h) => h.startsWith('#/find?by=hull&n=10A%3C')), '次の札が無い');
+  assert.ok(h2.includes('<b>&lt;</b>'), '札の文字が esc されていない');
+  assert.ok(!/10A<b><\/b>|<b><b>|10A<b>[^&]/.test(h2.replace(/<b>&lt;<\/b>/g, '')), '生の < が出た');
+  const h3 = hullResults(d, { n: '10A<B>' });
+  assert.ok(hrefsIn(h3).includes('#/book/CN-ship-101'));
+  buildDb(Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]))); // 出典の記事名を戻す
+});
+
+test('艦種記号の訳：吹き出しは画面の幅までで折り返し、右端からはみ出す分は左へずらす', () => {
+  assert.equal(tipShift(300, 120, 360), -68); // 300+120=420 → 352 に収める
+  assert.equal(tipShift(20, 100, 360), 0);
+  assert.equal(tipShift(5, 100, 360), 3); // 左端より左へは出さない
+  assert.equal(tipShift(200, 400, 360), -192); // 画面より広くても左端（8px）から
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  const rule = css.slice(css.indexOf('.tcode .tip {'), css.indexOf('}', css.indexOf('.tcode .tip {')));
+  assert.match(rule, /max-width: calc\(100vw - 16px\)/);
+  assert.match(rule, /white-space: normal/);
+});
+
+test('前の形の URL は今の形に書き直す（replaceState）', () => {
+  assert.equal(canonicalHash('#/class/CN-cls-055'), '#/book/CN-cls-055');
+  assert.equal(canonicalHash('#/ship/CN-ship-101'), '#/book/CN-ship-101');
+  assert.equal(canonicalHash('#/source/WE-055'), '#/book/WE-055');
+  assert.equal(canonicalHash('#/sources'), '#/book/part-src');
+  assert.equal(canonicalHash('#/eq'), '#/book/part-eq');
+  assert.equal(canonicalHash('#/eq/CN-eq-HHQ-9'), '#/book/CN-eq-HHQ-9');
+  assert.equal(canonicalHash('#/ships?class=CN-cls-055'), '#/find?by=class&cls=CN-cls-055');
+  assert.equal(canonicalHash('#/units'), '#/find?by=unit');
+  for (const h of ['#/', '#/book/CN-cls-055', '#/find?by=type', '#/search?q=a', '#/class', '#/nope']) assert.equal(canonicalHash(h), null, h);
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /const canon = canonicalHash\(location\.hash\);\n\s+if \(canon\) history\.replaceState\(history\.state, '', canon\);/);
+});
+
+test('絞る画面：見出しと先頭の条件の札の文言が重ならない。# の印の読み上げ、一覧の名残の見た目が無い', () => {
+  for (const [k, t] of FIND_PATHS) {
+    const html = page(`#/find?by=${k}`).html;
+    assert.match(html, /<h1>探す<\/h1>/);
+    assert.ok(!html.includes(`<h1>${t}</h1>`), k);
+    assert.ok(html.includes(`<a class="cond" href="#/" title="この条件を外す">${t}<`), k);
+  }
+  const sk = render(db(), parseHash('#/book')).html;
+  assert.ok(sk.includes('aria-label="この場所へのリンク"'));
+  assert.ok(!sk.includes('aria-label="この場所への link"'));
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  for (const sel of ['.srcs ', '.tiles', '.tile ', 'data-list="classes"', 'data-list="sources"']) assert.ok(!css.includes(sel), `${sel} が残っている`);
 });
