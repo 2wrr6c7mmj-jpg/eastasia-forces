@@ -198,7 +198,7 @@ export const MEDIA_LICENSES = {
   'PD-self': { url: /^https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+$/, label: 'パブリックドメイン' },
   'CC0-1.0': { url: /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/(deed\.[a-z-]+)?$/, label: 'CC0' },
   'PDL-1.0': { url: /^https:\/\/www\.digital\.go\.jp\/resources\/open_data\/public_data_license_v1\.0$/, label: 'PDL1.0' },
-  'GSTOU-2.0': { url: /^https:\/\/www\.(kantei|digital)\.go\.jp\/\S+$/, label: '政府標準利用規約（第2.0版）' },
+  'GSTOU-2.0': { url: /^https:\/\/www\.kantei\.go\.jp\/jp\/singi\/it2\/densi\/kettei\/gl2_betten_1\.pdf$/, label: '政府標準利用規約（第2.0版）' },
   'OGL-UK-3.0': { url: /^https:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/, label: 'Open Government Licence v3.0' },
 };
 for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
@@ -209,8 +209,8 @@ for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
 /** Commons のファイルの頁と画像の URL の頭 */
 const COMMONS_PAGE = 'https://commons.wikimedia.org/wiki/File:';
 const COMMONS_UPLOAD_RE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)$/;
-/** 写真の depicts が指してよい行の種類 */
-const MEDIA_DEPICT_KINDS = ['classes', 'equipment', 'ships'];
+/** CC BY・CC BY-SA（作者の名を credit に書く利用条件） */
+const CC_BY_RE = /^CC-BY(?:-SA)?-[0-9.]+$/;
 
 /** 名前の項目（name_ja・name_latin など）で使える role */
 export const NAME_ROLES = ['旧名'];
@@ -1187,13 +1187,11 @@ function checkMedia(data, ids, rowsById, now, options, err) {
     if (prefix !== m.country) err('media', `/${i}/id`, `ID の国（${prefix}）が country（${m.country}）と違う`);
     if (options.publish && /(^|-)example(-|$)/i.test(m.id)) err('media', `/${i}/id`, `公開データに見本の ID がある：${m.id}`);
 
-    // depicts：参照の先があり、艦級・装備・個艦のどれか。国はどれかと合う
+    // depicts：参照の先がある（艦級・装備・個艦のどれかであることは形の ID の頭で縛る）。国はどれかと合う
     const kinds = [];
     m.depicts.forEach((id, j) => {
       if (!ids.has(id)) { err('media', `/${i}/depicts/${j}`, `写っている物の参照の先が無い：${id}`); return; }
-      const k = ids.get(id);
-      if (!MEDIA_DEPICT_KINDS.includes(k)) { err('media', `/${i}/depicts/${j}`, `写っている物は艦級・装備・個艦を指す：${id} は ${k}`); return; }
-      kinds.push([id, k]);
+      kinds.push([id, ids.get(id)]);
     });
     if (kinds.length && !kinds.some(([id]) => rowsById.get(id).country === m.country)) {
       err('media', `/${i}/country`, `country（${m.country}）が写っている物のどの国とも合わない`);
@@ -1207,6 +1205,25 @@ function checkMedia(data, ids, rowsById, now, options, err) {
           err('media', `/${i}/depicts/${m.depicts.indexOf(id)}`, `個艦 ${id} の艦級（${own.join('・') || 'なし'}）が写真の艦級（${classes.join('・')}）と合わない`);
         }
       });
+    }
+    // 個艦は写真で艦番号を読み、ships.json と合うときだけ：depicts の個艦と hull_numbers_read の艦がそろい、
+    // 読んだ番号がその艦の艦番号のどれか。目で見ていない写真には個艦を入れない
+    const shipIds = m.depicts.filter((id) => ids.get(id) === 'ships');
+    const read = m.hull_numbers_read ?? [];
+    for (const id of shipIds) {
+      if (!read.some((h) => h.ship === id)) {
+        err('media', `/${i}/depicts/${m.depicts.indexOf(id)}`, `個艦 ${id} を写っている物にしているのに、写真で読んだ艦番号（hull_numbers_read）が無い`);
+      }
+    }
+    read.forEach((h, j) => {
+      if (!shipIds.includes(h.ship)) { err('media', `/${i}/hull_numbers_read/${j}/ship`, `艦番号を読んだ艦 ${h.ship} が depicts に無い`); return; }
+      const nums = (rowsById.get(h.ship).hull_numbers ?? []).map((c) => c.v);
+      if (!nums.includes(h.number)) {
+        err('media', `/${i}/hull_numbers_read/${j}/number`, `写真で読んだ艦番号 ${h.number} が ${h.ship} の艦番号（${nums.join('・') || 'なし'}）に無い`);
+      }
+    });
+    if (!m.visually_checked && shipIds.length) {
+      err('media', `/${i}/depicts`, `目で見ていない写真（visually_checked: false）に個艦を入れている：${shipIds.join('・')}`);
     }
 
     // 利用条件：許可リストにあり、条文の URL が記号（版）と合う。credit に利用条件の名前（版を含む）がある
@@ -1223,14 +1240,25 @@ function checkMedia(data, ids, rowsById, now, options, err) {
           if (x[0] !== lic.label) err('media', `/${i}/credit`, `credit の利用条件の版が記号と合わない：${x[0]}（${lic.label}）`);
         }
       }
+      // CC BY・BY-SA は作者の名を credit に書く
+      if (CC_BY_RE.test(m.license.code) && !m.credit.includes(m.author)) {
+        err('media', `/${i}/credit`, `credit に作者の名（${m.author}）が無い`);
+      }
       if (m.license.code === 'PD-self' && m.license.url !== m.page_url) {
         err('media', `/${i}/license/url`, 'PD-self の利用条件の URL は、PD の表示のある写真の頁（page_url）にする');
       }
       // 公共データ利用規約：元の頁（統幕の PDF など）の URL と規約の URL を credit に書く
       if (m.license.code === 'PDL-1.0') {
         if (!m.origin_url) err('media', `/${i}`, 'PDL1.0 の写真に元の出典の URL（origin_url）が無い');
-        else if (!m.credit.startsWith('出典：') || !m.credit.includes(`（${m.origin_url}）`) || !m.credit.includes(`PDL1.0（${m.license.url}）`)) {
-          err('media', `/${i}/credit`, 'PDL1.0 の credit は「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形にする');
+        else {
+          const head = `出典：`;
+          const tail = `（${m.origin_url}）、PDL1.0（${m.license.url}）`;
+          const name = m.credit.startsWith(head) && m.credit.endsWith(tail) ? m.credit.slice(head.length, -tail.length) : null;
+          if (!name || !/^\S+$/.test(name) || /[（）]/.test(name)) {
+            err('media', `/${i}/credit`, 'PDL1.0 の credit は「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形にする（出典名を書く）');
+          } else if (m.author === '防衛省統合幕僚監部' && name !== '防衛省統合幕僚監部ウェブサイト') {
+            err('media', `/${i}/credit`, `統幕の写真の出典名は「防衛省統合幕僚監部ウェブサイト」にする：${name}`);
+          }
         }
       }
     }
@@ -1261,9 +1289,9 @@ function checkMedia(data, ids, rowsById, now, options, err) {
     if (!isRealDate(m.retrieved)) err('media', `/${i}/retrieved`, `ありえない日付：${m.retrieved}`);
     else if (m.retrieved > now) err('media', `/${i}/retrieved`, `未来の日付：${m.retrieved}`);
 
-    // 目視が未確認の写真を high にしない（1 段下げるか low）
-    if (m.conf === 'high' && [m.basis, m.note].some((t) => t?.includes('目視は未確認'))) {
-      err('media', `/${i}/conf`, '目視は未確認の写真を high にしている（1 段下げるか low にする）');
+    // 目で見ていない写真（visually_checked: false）を high にしない（1 段下げるか low）
+    if (!m.visually_checked && m.conf === 'high') {
+      err('media', `/${i}/conf`, '目視は未確認（visually_checked: false）の写真を high にしている（1 段下げるか low にする）');
     }
     // 透かしのある写真は、改変の条件に透かしを消さないことを書く
     if ([m.basis, m.note].some((t) => t?.includes('透かし')) && !m.modification.includes('透かし')) {

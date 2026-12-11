@@ -934,14 +934,27 @@ test('建造所が kind の無い場所を指すと注意', () => {
   assert.ok(warnings.some((w) => w.message.includes('kind の無い場所')));
 });
 
-test('公開の文書・見本・スキーマに内部の部署名（〇部）が無い', () => {
-  const files = ['README.md', 'CLAUDE.md',
-    ...readdirSync(join(ROOT, 'examples')).filter((f) => f.endsWith('.json')).map((f) => `examples/${f}`),
-    ...readdirSync(join(ROOT, 'schema')).map((f) => `schema/${f}`)];
+/** 内部の部署名（数字か漢数字の後に「部」。間の空白も見る）。「一部」はふつうの言葉なので見ない */
+const DEPT_NAME_RE = /[0-9０-９二三四五六七八九][ 　]*部/;
+
+test('公開の文書・見本・スキーマ・データ・スクリプト・試験（試験の名前を含む）に内部の部署名（〇部）が無い', () => {
+  const list = (dir, ext) => readdirSync(join(ROOT, dir), { recursive: true })
+    .filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`);
+  const files = ['README.md', 'CLAUDE.md', 'data/README.md',
+    ...list('examples', '.json'), ...list('schema', '.json'), ...list('data', '.json'),
+    ...list('scripts', '.mjs'), ...list('test', '.mjs')];
   for (const f of files) {
     const text = readFileSync(join(ROOT, f), 'utf8');
-    assert.ok(!/[0-9０-９二三四五六七八九]部/.test(text), `${f} に部署名がある`);
+    const hit = text.split('\n').findIndex((l) => DEPT_NAME_RE.test(l));
+    assert.equal(hit, -1, `${f}:${hit + 1} に部署名がある`);
   }
+});
+
+test('部署名の確かめは、数字と「部」の間に空白があっても拾い、「一部」は拾わない', () => {
+  // 試験の文そのものが確かめに掛からないよう、数字と「部」を分けて書く
+  const bu = '部';
+  for (const ng of [`2${bu}`, `2 ${bu}の選んだ`, `３${bu}`, `三${bu}`]) assert.ok(DEPT_NAME_RE.test(ng), ng);
+  for (const ok of ['一部の値', '内部', '全部', '部隊']) assert.ok(!DEPT_NAME_RE.test(ok), ok);
 });
 
 // ---- 艦級の状態 ----
@@ -2502,10 +2515,81 @@ test('写真：depicts の参照の先が無ければ弾く', () => {
   expectError(d, '写っている物の参照の先が無い：CN-cls-999');
 });
 
-test('写真：depicts が艦級・装備・個艦でない行（部隊・場所）を指せば弾く', () => {
+test('写真：depicts が艦級・装備・個艦でない行（部隊・場所）を指せば弾く（形の ID の頭で縛る）', () => {
+  for (const id of [examples().units[0].id, examples().places[0].id]) {
+    const d = examples();
+    media(d, 'CN-img-cls-054A-1').depicts.push(id);
+    expectError(d, '形が違う');
+  }
+});
+
+test('写真：個艦を depicts に入れるなら、写真で読んだ艦番号（hull_numbers_read）が要る', () => {
   const d = examples();
-  media(d, 'CN-img-cls-054A-1').depicts.push(d.units[0].id);
-  expectError(d, '形が違う');
+  delete media(d, 'CN-img-cls-054A-1').hull_numbers_read;
+  expectError(d, '写真で読んだ艦番号（hull_numbers_read）が無い');
+});
+
+test('写真：読んだ艦番号が ships.json のその艦の艦番号に無ければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').hull_numbers_read[0].number = '861';
+  expectError(d, '写真で読んだ艦番号 861 が CN-ship-539-wuhu の艦番号（539）に無い');
+});
+
+test('写真：艦番号を読んだ艦が depicts に無ければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-eq-346A-1').hull_numbers_read = [{ ship: 'CN-ship-133', number: '133' }];
+  expectError(d, '艦番号を読んだ艦 CN-ship-133 が depicts に無い');
+});
+
+test('写真：目で見ていない写真（visually_checked: false）に個艦を入れれば弾く', () => {
+  const d = examples();
+  const m = media(d, 'CN-img-cls-054A-1');
+  m.visually_checked = false;
+  m.conf = 'medium';
+  expectError(d, '目で見ていない写真（visually_checked: false）に個艦を入れている');
+});
+
+test('写真：visually_checked が無い・真偽でなければ弾く', () => {
+  const d = examples();
+  delete media(d, 'CN-img-cls-054A-1').visually_checked;
+  expectError(d, "形が違う：must have required property 'visually_checked'");
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').visually_checked = 'no';
+  expectError(e, '形が違う');
+});
+
+test('写真：CC BY・BY-SA の credit に作者の名が無ければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').credit = '写真：別の名 ／ CC BY-SA 4.0（Wikimedia Commons）';
+  expectError(d, 'credit に作者の名（架空の作者）が無い');
+});
+
+test('写真：政府標準利用規約 2.0 の URL は条文の頁だけ', () => {
+  const d = examples();
+  const m = media(d, 'CN-img-cls-054A-1');
+  m.license = { code: 'GSTOU-2.0', name: '政府標準利用規約（第2.0版）', url: 'https://www.kantei.go.jp/' };
+  m.credit = '出典：架空の省ウェブサイト、政府標準利用規約（第2.0版）';
+  expectError(d, '利用条件の URL が GSTOU-2.0 の条文と合わない');
+});
+
+test('写真：PDL1.0 の credit に出典名が無い・統幕の写真の出典名が違えば弾く', () => {
+  const d = examples();
+  const m = media(d, 'CN-img-eq-HHQ-9-1');
+  m.credit = `出典：（${m.origin_url}）、PDL1.0（${m.license.url}）`;
+  expectError(d, '（出典名を書く）');
+  const e = examples();
+  const n = media(e, 'CN-img-eq-HHQ-9-1');
+  n.credit = `出典：防衛省ウェブサイト（${n.origin_url}）、PDL1.0（${n.license.url}）`;
+  expectError(e, '統幕の写真の出典名は「防衛省統合幕僚監部ウェブサイト」にする');
+});
+
+test('写真：retrieved がありえない・未来の日付なら弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').retrieved = '2026-12-12';
+  expectError(d, '未来の日付：2026-12-12');
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').retrieved = '2026-02-30';
+  expectError(e, 'ありえない日付：2026-02-30');
 });
 
 test('写真：depicts の個艦の艦級が、写真の艦級と合わなければ弾く', () => {
@@ -2647,7 +2731,7 @@ test('写真：撮影日がありえない・未来なら弾く', () => {
 test('写真：目視は未確認の写真を high にすれば弾く', () => {
   const d = examples();
   media(d, 'CN-img-eq-HHQ-9-1').conf = 'high';
-  expectError(d, '目視は未確認の写真を high にしている');
+  expectError(d, '目視は未確認（visually_checked: false）の写真を high にしている');
 });
 
 test('写真：透かしのある写真は改変の条件に透かしを書く', () => {
@@ -2664,14 +2748,14 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の写真は 2 部の選んだ 97 枚で、艦級 39・装備 22 に付く', () => {
+test('10：data/ の写真は調べて選んだ 96 枚で、艦級 39・装備 21 に付く', () => {
   const d = loadPublished();
-  assert.equal(d.media.length, 97);
+  assert.equal(d.media.length, 96);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
   assert.equal(cls.size, 39);
-  assert.equal(eq.size, 22);
+  assert.equal(eq.size, 21);
 });
 
 test('10：data/ の写真は迷ったもの（使わない写真）を含まない', () => {
@@ -2683,12 +2767,14 @@ test('10：data/ の写真は迷ったもの（使わない写真）を含まな
   }
 });
 
-test('10：data/ の目視は未確認の 18 枚は high でなく note に残す。HHQ-9 の陸上型は low', () => {
+test('10：data/ の目視は未確認の 18 枚は visually_checked: false で high でなく、個艦を入れず note に残す。HHQ-9 の陸上型は low', () => {
   const d = loadPublished();
-  const unseen = d.media.filter((m) => m.basis.includes('目視は未確認'));
+  const unseen = d.media.filter((m) => !m.visually_checked);
   assert.equal(unseen.length, 18);
+  assert.deepEqual(unseen, d.media.filter((m) => m.basis.includes('目視は未確認')));
   for (const m of unseen) {
     assert.notEqual(m.conf, 'high', m.id);
+    assert.ok(!m.depicts.some((x) => x.includes('-ship-')), m.id);
     assert.ok(m.note?.includes('目視は未確認'), m.id);
   }
   const hq9 = media(d, 'CN-img-eq-HHQ-9-1');
@@ -2721,4 +2807,29 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
   const d = loadPublished();
   const m = d.media.find((x) => x.author === 'Vitaly V. Kuzmin');
   assert.ok(m.modification.includes('透かし'));
+});
+
+test('10：data/ の個艦は、写真で読んだ艦番号のある 48 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
+  const d = loadPublished();
+  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 48);
+  for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
+    'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
+    const m = media(d, id);
+    assert.ok(!m.depicts.some((x) => x.includes('-ship-')), id);
+    assert.ok(m.note.includes('depicts に入れない'), id);
+  }
+});
+
+test('10：data/ の根拠は「同上」に頼らず書き出す', () => {
+  const d = loadPublished();
+  for (const m of d.media) assert.ok(!m.basis.includes('同上'), m.id);
+});
+
+test('10：data/ の 926 型の写真は番号・艦名の割れを書いて medium、Fregat の 1988 年の写真は年だけ、AK-176 の写真は入れない', () => {
+  const d = loadPublished();
+  const m926 = media(d, 'CN-img-cls-926-1');
+  assert.equal(m926.conf, 'medium');
+  assert.ok(m926.basis.includes('割れる') && !m926.basis.includes('改番'));
+  assert.equal(media(d, 'RU-img-eq-Fregat-2').date, '1988');
+  assert.ok(!d.media.some((m) => m.depicts.includes('RU-eq-AK-176')));
 });

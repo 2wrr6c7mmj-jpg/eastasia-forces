@@ -293,7 +293,9 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 {
   "id": "CN-img-cls-052D-3", "country": "CN",
   "depicts": ["CN-cls-052D", "CN-ship-165-zhanjiang"],
-  "caption": "052D型", "basis": "LIMA 2023 での係留。艦番号「165」", "conf": "high",
+  "caption": "052D型", "basis": "LIMA 2023 での係留。艦番号「165」",
+  "hull_numbers_read": [{ "ship": "CN-ship-165-zhanjiang", "number": "165" }],
+  "conf": "high", "visually_checked": true,
   "commons_file": "CNS Zhanjiang LIMA 2023.jpg",
   "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Zhanjiang_LIMA_2023.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/CNS_Zhanjiang_LIMA_2023.jpg",
@@ -308,8 +310,10 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 | 鍵 | 要否 | 意味 |
 | --- | --- | --- |
 | `id`・`country` | 必須 | 写真の行は出典と同じ扱いで、`id` と `country` だけを求め、`service` は持ちません（置くと形の誤り）。`id` は `<国>-img-<短い名>`。短い名は最初に写っている物の種類と名と連番（`cls-052D-1`・`eq-AK-130-2`）。国は `country` と同じで、写っている物のどれかの国 |
-| `depicts` | 必須 | 写っている物の ID（艦級・装備・個艦）。個艦は艦番号が読めて `ships.json` と合うときだけ入れます。艦級と個艦を両方入れるなら、個艦の艦級は入れた艦級のどれか |
-| `basis`・`conf` | 必須 | `depicts` の根拠と確度（`high`＝発表文・説明・艦番号がそろう、`medium`＝一部だけ・展示・輸出先・旧状態などの但し書き、`low`＝決め手が無い・別の型） |
+| `depicts` | 必須 | 写っている物の ID（艦級・装備・個艦）。個艦は、写真で艦番号を読み、その番号が `ships.json` のその艦の艦番号と合うときだけ入れます（発表文・作者の説明・Commons の題だけで艦が決まるときは入れず、`note` に書きます）。艦級と個艦を両方入れるなら、個艦の艦級は入れた艦級のどれか |
+| `hull_numbers_read` | 個艦があれば必須 | 写真で読んだ艦番号と艦（`{ "ship": 個艦の ID, "number": "989" }` の配列）。`depicts` の個艦をすべて書きます。改番の前の番号（901 の旧 965 など）でも、その艦の艦番号の履歴にあれば合うとします |
+| `basis`・`conf` | 必須 | `depicts` の根拠と確度（`high`＝発表文・説明・艦番号がそろう、`medium`＝一部だけ・展示・輸出先・旧状態などの但し書き、`low`＝決め手が無い・別の型）。根拠は「同上」と書かず、行ごとに書き出します |
+| `visually_checked` | 必須 | 写真（縮小画像）を目で見て、写っている物を確かめたか。`false` なら確度を 1 段下げるか `low` にし（`high` にしない）、個艦を入れません |
 | `caption` | 任意 | 写っている物の説明 |
 | `commons_file` | 任意 | Wikimedia Commons のファイル名。あれば `page_url`・`image_url` はそのファイルのもの |
 | `page_url`・`image_url` | 必須 | 写真の頁と画像の URL |
@@ -317,7 +321,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 | `author` | 必須 | 作者。名の無いときはそう書きます |
 | `date` | 任意 | 撮影日。分かる細かさまで（`YYYY`・`YYYY-MM`・`YYYY-MM-DD`）。月と日の順が分からない書き方（5/1/1994）は年だけにし、分からなければ置きません |
 | `license` | 必須 | 利用条件の記号（`code`）・名前（`name`。版を含む）・条文の URL（`url`） |
-| `credit` | 必須 | 画面に出す表示の文 |
+| `credit` | 必須 | 画面に出す表示の文。CC BY・CC BY-SA は作者の名（`author` のまま）を含めます |
 | `modification` | 必須 | 改変の条件（加工したら書く・透かしを消さない・同じ利用条件で出すなど） |
 | `origin_url`・`origin` | 任意 | 元の出典の URL（統幕の PDF など）と説明（Own work・米海軍の画像 ID など） |
 | `retrieved` | 必須 | 写真の頁を読んだ日 |
@@ -333,17 +337,18 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 | `CC-BY-<版>` | CC BY（1.0・2.0・2.5・3.0・4.0） |
 | `CC-BY-SA-<版>` | CC BY-SA（1.0・2.0・2.5・3.0・4.0）。版は記号・名前・条文の URL・`credit` でそろえます |
 | `PDL-1.0` | 公共データ利用規約（第1.0版）（PDL1.0）。統合幕僚監部（統幕）の写真 |
-| `GSTOU-2.0` | 政府標準利用規約（第2.0版） |
+| `GSTOU-2.0` | 政府標準利用規約（第2.0版）。条文の URL は https://www.kantei.go.jp/jp/singi/it2/densi/kettei/gl2_betten_1.pdf |
 | `OGL-UK-3.0` | Open Government Licence v3.0（英国。CC BY 4.0 と互換） |
 
 写真の表示の仕方：
 
 - 写真を出すときは、そばに `credit` と、利用条件の名前（`license.name`）を条文（`license.url`）への link にして必ず出します。Commons の写真は写真の頁（`page_url`）への link も置きます
+- CC の 3.0 以前（`CC-BY-3.0`・`CC-BY-SA-3.0` など）の写真は、作品の題（Commons のファイル名 `commons_file`）も表示します
 - 統幕の写真の `credit` は「出典：防衛省統合幕僚監部ウェブサイト（元の PDF の URL）、PDL1.0（規約の URL）」の形にそろえます。統幕の頁は、権利表記の無い掲載情報を PDL1.0 に準拠した条件で使えるとしています。2024-07-05（PDL1.0 の制定）より前の発表は当時の政府標準利用規約（第2.0版）で出ていますが、表示はいまの PDL1.0 の形にそろえます
 - 縮小は改変として扱いません。切り抜く・色を変えるなど加工したら、`credit` とは別に加工したことを書きます（PDL1.0 は「…を加工して作成」と書き、加工したものを国が作ったように見せない）。CC BY-SA の写真を加工したら、加工した画像も同じ（または互換の）利用条件で出します
 - 透かし（撮影者の © など）のある写真は、透かしを消しません（`modification` に書く）
 - 米軍の記章・人物の写る写真は、宣伝に使うと見える使い方をしません
-- 写真は参考で、`depicts` の確度（`conf`）を画面にも出します。目視が未確認の写真は確度を 1 段下げるか `low` にし、`note` に残します。艦載型でない物（陸上型の発射車・展示・輸出先の艦の搭載品）の写真は `basis` と `note` に書きます
+- 写真は参考で、`depicts` の確度（`conf`）を画面にも出します。目視が未確認の写真（`visually_checked: false`）は確度を 1 段下げるか `low` にし、`note` に残します。艦載型でない物（陸上型の発射車・展示・輸出先の艦の搭載品）の写真は `basis` と `note` に書きます
 
 ### 出典
 
@@ -393,7 +398,7 @@ npm test
 - `data/` に見本の出典（`EX-`）・見本の URL（example.com など）・`example` を含む ID が無い
 - 装備の表：ID が `<国>-eq-<型式>`（英数字と「-」だけ）。`variant_of` が装備を指し、派生でない元の行を指す（1 段だけ）。元と派生の `kind` が合う。`fire_control_radar` が `radar_fc` の装備を指す。整数の項目が整数で、`probability` が 0〜1。艦載型でない数字の札が「型」まで書かれている。性能の値が負でない（数・幅・射程の value）。幅の min ≦ max。射程・探知距離が目標の前提（`target`。null は前提なし）を持ち、RCS が正。帯域の記号が NATO・IEEE の別と合う。性能の項目名が決まったもの
 - 艦級の武装・搭載機器の `equipment`：参照の先が装備の表にあり、装備の種類が claim の側（武装か、レーダー・ソナー・電子戦・射撃管制か）と合う
-- 参考写真：ID が全体で重ならず、頭の国が `country` と合い、写っている物のどれかの国と合う。`depicts` の参照の先があり、艦級・装備・個艦のどれか。艦級と個艦を両方指すなら個艦の艦級が合う。利用条件が許可リスト（`MEDIA_LICENSES`）にあり、条文の URL が記号（版）と合う。`credit` に利用条件の名前（版を含む）があり、CC の版が名前・`credit` でそろう。`credit`・作者・利用条件の URL・改変の条件がある。PDL1.0 は元の URL（`origin_url`）を持ち、`credit` が「出典：…（元の URL）、PDL1.0（規約の URL）」の形。PD-self の条文の URL は写真の頁。Commons の頁・画像の URL がファイル名と合う。同じ写真・同じ頁の行が重ならない。撮影日が暦として正しく未来でない。目視が未確認の写真が `high` でない。透かしのある写真の改変の条件に透かしを書く。`data/` に見本の ID・URL が無い
+- 参考写真：ID が全体で重ならず、頭の国が `country` と合い、写っている物のどれかの国と合う。`depicts` の参照の先があり、艦級・装備・個艦のどれか（形の ID の頭で縛る）。艦級と個艦を両方指すなら個艦の艦級が合う。個艦には写真で読んだ艦番号（`hull_numbers_read`）があり、番号がその艦の艦番号のどれかで、読んだ艦が `depicts` にある。目で見ていない写真（`visually_checked: false`）に個艦が無く、`high` でない。CC BY・BY-SA の `credit` に作者の名がある。政府標準利用規約 2.0 の URL は条文の頁だけ。利用条件が許可リスト（`MEDIA_LICENSES`）にあり、条文の URL が記号（版）と合う。`credit` に利用条件の名前（版を含む）があり、CC の版が名前・`credit` でそろう。`credit`・作者・利用条件の URL・改変の条件がある。PDL1.0 は元の URL（`origin_url`）を持ち、`credit` が「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形で出典名があり、統幕の写真は出典名が「防衛省統合幕僚監部ウェブサイト」。PD-self の条文の URL は写真の頁。Commons の頁・画像の URL がファイル名と合う。同じ写真・同じ頁の行が重ならない。撮影日・`retrieved` が暦として正しく未来でない。透かしのある写真の改変の条件に透かしを書く。`data/` に見本の ID・URL が無い
 
 艦番号の重なりの確かめ方：
 

@@ -12,6 +12,7 @@
       "depicts",
       "basis",
       "conf",
+      "visually_checked",
       "page_url",
       "image_url",
       "author",
@@ -22,17 +23,17 @@
     ],
     "properties": {
       "id": {
-        "description": "<国>-img-<短い名>（例：CN-img-cls-052D-1）。国は depicts の最初の行の国",
+        "description": "<国>-img-<短い名>（例：CN-img-cls-052D-1）。国は country と同じ",
         "type": "string",
         "pattern": "^[A-Z]{2}-img-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$"
       },
       "country": {
-        "description": "ISO 3166-1 の 2 文字。ID の頭と同じ",
+        "description": "ISO 3166-1 の 2 文字。ID の頭と同じで、写っている物（depicts）のどれかの国と合う",
         "type": "string",
         "pattern": "^[A-Z]{2}$"
       },
       "depicts": {
-        "description": "写っている物の ID（艦級・装備・個艦）。個艦は艦番号が読めて ships.json と合うときだけ",
+        "description": "写っている物の ID（艦級・装備・個艦）。個艦は写真で艦番号を読み、ships.json と合うときだけ（hull_numbers_read に書く）",
         "type": "array",
         "minItems": 1,
         "uniqueItems": true,
@@ -52,6 +53,32 @@
       "conf": {
         "description": "depicts の確度",
         "$ref": "defs.schema.json#/$defs/conf"
+      },
+      "visually_checked": {
+        "description": "写真（縮小画像）を目で見て、写っている物を確かめたか。false なら conf は high にせず、個艦を depicts に入れない",
+        "type": "boolean"
+      },
+      "hull_numbers_read": {
+        "description": "写真で読んだ艦番号と、その個艦（depicts の個艦の全部をここに書く）。番号は ships.json のその艦の艦番号のどれか",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "ship",
+            "number"
+          ],
+          "properties": {
+            "ship": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}-ship-\\S+$"
+            },
+            "number": {
+              "$ref": "defs.schema.json#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        }
       },
       "commons_file": {
         "description": "Wikimedia Commons のファイル名（「File:」を除く）。Commons の写真のときだけ",

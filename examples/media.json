@@ -8,7 +8,14 @@
     ],
     "caption": "054A型（架空の見本）",
     "basis": "架空の見本：写真の艦番号「539」と撮影の年（2019 年。旧 053H2G の 539 とは別艦）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-539-wuhu",
+        "number": "539"
+      }
+    ],
     "conf": "high",
+    "visually_checked": true,
     "commons_file": "Example frigate 539 (fictional).jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Example_frigate_539_(fictional).jpg",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Example_frigate_539_%28fictional%29.jpg",
@@ -33,8 +40,9 @@
       "CN-eq-HHQ-9"
     ],
     "caption": "海紅旗-9 の発射機（架空の見本）",
-    "basis": "架空の見本：発表文の説明による（縮小画像の目視は未確認）",
+    "basis": "架空の見本：発表文の説明による",
     "conf": "medium",
+    "visually_checked": false,
     "page_url": "https://www.example.org/press/20261201.html",
     "image_url": "https://www.example.org/press/20261201.jpg",
     "author": "防衛省統合幕僚監部",
@@ -59,6 +67,7 @@
     "caption": "346A型（架空の見本。撮影日は分からないので置かない）",
     "basis": "架空の見本：米海軍の写真の説明による",
     "conf": "medium",
+    "visually_checked": true,
     "commons_file": "Example radar (fictional).jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Example_radar_(fictional).jpg",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Example_radar_%28fictional%29.jpg",
