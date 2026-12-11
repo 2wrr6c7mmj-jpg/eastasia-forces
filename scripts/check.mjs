@@ -44,6 +44,7 @@ export const LIST_FIELDS = new Set([
 
 /** 履歴の項目（from / to で期間ごとの値） */
 export const HISTORY_FIELDS = {
+  classes: ['status'],
   ships: ['hull_numbers', 'name_local', 'name_latin', 'name_ja', 'name_ja_kana', 'status', 'unit', 'homeport'],
   units: ['name_ja', 'name_ja_kana', 'name_local', 'name_en', 'parent', 'garrison'],
 };

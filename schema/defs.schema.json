@@ -347,6 +347,28 @@
         "unevaluatedProperties": false
       }
     },
+    "classStatusClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "description": "艦級としての状態：計画（建造前）・建造中・試験中・就役・退役・移管（全艦が他の軍種・国へ移った）",
+            "enum": [
+              "planned",
+              "building",
+              "trials",
+              "active",
+              "retired",
+              "transferred"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
     "placeKindClaims": {
       "type": "array",
       "minItems": 1,
