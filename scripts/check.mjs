@@ -42,6 +42,12 @@ export const LIST_FIELDS = new Set([
   'units/mission',
 ]);
 
+/** 履歴の項目（from / to で期間ごとの値） */
+export const HISTORY_FIELDS = {
+  ships: ['hull_numbers', 'name_local', 'name_latin', 'name_ja', 'name_ja_kana', 'status', 'unit', 'homeport'],
+  units: ['name_ja', 'name_ja_kana', 'name_local', 'name_en', 'parent', 'garrison'],
+};
+
 // 参照の項目 → 先の種類
 const REF_FIELDS = {
   classes: { variant_of: 'classes', builders: 'places' },
@@ -123,6 +129,25 @@ export function upperBound(s) {
   return `${y}-12-31`;
 }
 
+/**
+ * 日付の claim のありうるいちばん早い日・遅い日。
+ * v は日付か幅 {min, max}。qualifier は日付では max＝以前、min＝以後、approx＝頃（前後 1 年に広げる）。
+ */
+export function dateRange(claim) {
+  const v = claim.v;
+  let low = lowerBound(typeof v === 'string' ? v : v.min);
+  let high = upperBound(typeof v === 'string' ? v : v.max);
+  if (claim.qualifier === 'max') low = '0000-01-01';
+  if (claim.qualifier === 'min') high = '9999-12-31';
+  if (claim.qualifier === 'approx') {
+    low = `${String(+low.slice(0, 4) - 1).padStart(4, '0')}${low.slice(4)}`;
+    high = `${String(+high.slice(0, 4) + 1).padStart(4, '0')}${high.slice(4)}`;
+  }
+  return { low, high };
+}
+/** 日付の claim の書かれた日（幅なら min）。期間の端を補うのに使う */
+const datePoint = (v) => lowerBound(typeof v === 'string' ? v : v.min);
+
 // ---- claim のまとまり ----
 
 /**
@@ -160,18 +185,22 @@ function isClaim(node) {
   return node && typeof node === 'object' && !Array.isArray(node) && 'v' in node && 'src' in node && 'conf' in node;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** 日本時間（Asia/Tokyo）の今日（YYYY-MM-DD）。UTC だと日本時間 0〜9 時に今日の日付が未来になる */
+export function todayInTokyo(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(date);
+}
 
 // 見本・架空の値の目印（公開データに入れない）
 const EXAMPLE_HOST_RE = /^https?:\/\/([^/]*\.)?(example\.(com|org|net)|[^/]*\.(invalid|example|test))(\/|:|$)/i;
 
 /**
  * 全種類のデータを確かめ、誤り（errors）と注意（warnings）を返す。
- * options.today：未来の日付を確かめる基準の日（YYYY-MM-DD。既定は今日）
+ * options.today：未来の日付を確かめる基準の日（YYYY-MM-DD。既定は日本時間の今日）
  * options.publish：公開データとして、見本の値の紛れ込みも確かめる
  */
 export function checkData(data, files = {}, options = {}) {
-  const now = options.today ?? today();
+  const now = options.today ?? todayInTokyo();
   const errors = [];
   const warnings = [];
   const fileOf = (kind) => files[kind] ?? KINDS[kind].file;
@@ -237,6 +266,10 @@ export function checkData(data, files = {}, options = {}) {
         if (node && typeof node === 'object' && typeof node.min === 'number' && typeof node.max === 'number') {
           if (node.min > node.max) err(kind, ptr, `幅の min（${node.min}）が max（${node.max}）より大きい`);
         }
+        if (node && typeof node === 'object' && typeof node.min === 'string' && typeof node.max === 'string'
+          && DATE_RE.test(node.min) && DATE_RE.test(node.max) && lowerBound(node.min) > lowerBound(node.max)) {
+          err(kind, ptr, `日付の幅の min（${node.min}）が max（${node.max}）より後`);
+        }
         if (isClaim(node)) {
           // 7. from ≦ to（from は含み、to は含まない）
           if (node.from && node.to && lowerBound(node.from) > lowerBound(node.to)) {
@@ -253,7 +286,7 @@ export function checkData(data, files = {}, options = {}) {
           }
         }
         // 10. 暦として正しい日付（2 月 30 日などを弾く）。asof は未来でない
-        if (typeof node === 'string' && DATE_RE.test(node) && /\/(v|asof|from|to|date|date_end)$/.test(ptr)) {
+        if (typeof node === 'string' && DATE_RE.test(node) && /\/(v|asof|from|to|date|date_end|v\/min|v\/max)$/.test(ptr)) {
           if (!isRealDate(node)) err(kind, ptr, `ありえない日付：${node}`);
           else if (ptr.endsWith('/asof') && lowerBound(node) > now) err(kind, ptr, `asof が未来の日付：${node}`);
         }
@@ -291,7 +324,9 @@ export function checkData(data, files = {}, options = {}) {
           if (key === 'variant_of' && c.v === row.id) err(kind, `/${i}/${key}/${j}/v`, '自分自身を元の艦級にしている');
           if ((key === 'builder' || key === 'builders') && got === 'places') {
             const place = rowsById.get(c.v);
-            if (place.kind && !place.kind.some((k) => k.v === 'shipyard')) {
+            if (!place.kind) {
+              warn(kind, `/${i}/${key}/${j}/v`, `建造所が kind の無い場所を指す（kind: shipyard を付ける）：${c.v}`);
+            } else if (!place.kind.some((k) => k.v === 'shipyard')) {
               warn(kind, `/${i}/${key}/${j}/v`, `建造所が造船所（kind: shipyard）でない場所を指す：${c.v}`);
             }
           }
@@ -330,8 +365,8 @@ export function checkData(data, files = {}, options = {}) {
         const cb = s[kb] ?? [];
         if (!ca.length || !cb.length) continue;
         // どの組み合わせでも順序が逆
-        const earliestA = ca.map((c) => lowerBound(c.v)).sort()[0];
-        const latestB = cb.map((c) => upperBound(c.v)).sort().at(-1);
+        const earliestA = ca.map((c) => dateRange(c).low).sort()[0];
+        const latestB = cb.map((c) => dateRange(c).high).sort().at(-1);
         if (latestB < earliestA) {
           err('ships', `/${i}/${kb}`, `${kb} が ${ka} より前`);
           continue;
@@ -339,8 +374,8 @@ export function checkData(data, files = {}, options = {}) {
         // 同じ出典の中で順序が逆
         for (const x of ca) {
           for (const y of cb) {
-            if (x.src.some((src) => y.src.includes(src)) && upperBound(y.v) < lowerBound(x.v)) {
-              err('ships', `/${i}/${kb}`, `同じ出典で ${kb}（${y.v}）が ${ka}（${x.v}）より前`);
+            if (x.src.some((src) => y.src.includes(src)) && dateRange(y).high < dateRange(x).low) {
+              err('ships', `/${i}/${kb}`, `同じ出典で ${kb}（${JSON.stringify(y.v)}）が ${ka}（${JSON.stringify(x.v)}）より前`);
             }
           }
         }
@@ -352,31 +387,48 @@ export function checkData(data, files = {}, options = {}) {
   });
 
   // 16. 同じ国で同じ艦番号を別の艦が同じ時期に使っていない。
-  //     番号の期間が無ければ艦の進水・就役・状態・退役から端を補う。退役・移管の印が無い艦は終わりが無い。
-  //     退役・移管したのに日が分からないなど、端が分からないまま重なりうるときは注意に留める
+  //     hull_numbers は古い順。番号の期間が無ければ次のように端を補う：
+  //     - 始まり：最初の番号は艦の進水・就役・状態の from。2 つ目からは前の番号の to（無ければ分からない）
+  //     - 終わり：最後でない番号は次の番号の from（無ければ分からない）。最後の番号は艦の退役・移管の日。
+  //       退役・移管の印が無い艦の最後の番号は、いまも使っている（終わりは無い）
+  //     端が分からないまま重なりうるときは注意に留める。ただし、いまも使っている 2 隻なら誤り
+  const FOREVER = '9999-12-31';
   const shipSpan = (s) => {
     const starts = [
-      ...(s.status ?? []).filter((c) => c.from).map((c) => c.from),
-      ...(s.launched ?? []).map((c) => c.v),
-      ...(s.commissioned ?? []).map((c) => c.v),
-    ].map(lowerBound).sort();
+      ...(s.status ?? []).filter((c) => c.from).map((c) => lowerBound(c.from)),
+      ...(s.launched ?? []).map((c) => datePoint(c.v)),
+      ...(s.commissioned ?? []).map((c) => datePoint(c.v)),
+    ].sort();
     const ends = [
-      ...(s.decommissioned ?? []).map((c) => c.v),
-      ...(s.status ?? []).filter((c) => (c.v === 'retired' || c.v === 'transferred') && c.from).map((c) => c.from),
-    ].map(lowerBound).sort();
-    // 退役・移管の印が無ければ、いまも使っている（終わりは無い）とみなす
+      ...(s.decommissioned ?? []).map((c) => datePoint(c.v)),
+      ...(s.status ?? []).filter((c) => (c.v === 'retired' || c.v === 'transferred') && c.from).map((c) => lowerBound(c.from)),
+    ].sort();
     const gone = (s.decommissioned ?? []).length > 0 || (s.status ?? []).some((c) => c.v === 'retired' || c.v === 'transferred');
-    return { start: starts[0] ?? null, end: ends[0] ?? (gone ? null : '9999-12-31') };
+    return { start: starts[0] ?? null, end: ends[0] ?? (gone ? null : FOREVER), gone };
   };
-  const hulls = new Map(); // `${country}:${番号}` → [{ ship, i, j, start, end }]
+  const hulls = new Map(); // `${country}:${番号}` → [{ ship, i, j, start, end, current }]
   data.ships.forEach((s, i) => {
     const span = shipSpan(s);
-    (s.hull_numbers ?? []).forEach((h, j) => {
+    const hs = s.hull_numbers ?? [];
+    hs.forEach((h, j) => {
+      const first = j === 0;
+      const last = j === hs.length - 1;
+      let start;
+      if (h.from) start = lowerBound(h.from);
+      else if (first) start = span.start;
+      else start = hs[j - 1].to ? lowerBound(hs[j - 1].to) : null;
+      let end;
+      if (h.to) end = lowerBound(h.to);
+      else if (!last) end = hs[j + 1].from ? lowerBound(hs[j + 1].from) : null;
+      else end = span.end;
+      const current = last && !h.to && !span.gone;
       const key = `${s.country}:${h.v}`;
-      const start = h.from ? lowerBound(h.from) : span.start;
-      const end = h.to ? lowerBound(h.to) : span.end;
       if (!hulls.has(key)) hulls.set(key, []);
-      hulls.get(key).push({ ship: s.id, i, j, start, end });
+      hulls.get(key).push({ ship: s.id, i, j, start, end, current });
+      // 古い順に並んでいる
+      if (!first && h.from && hs[j - 1].from && lowerBound(h.from) < lowerBound(hs[j - 1].from)) {
+        err('ships', `/${i}/hull_numbers/${j}`, '艦番号は古い順に並べる（from が前の番号より前）');
+      }
     });
   });
   const before = (a, b) => (a === null || b === null ? true : a < b); // 端が分からなければ重なりうる
@@ -389,11 +441,37 @@ export function checkData(data, files = {}, options = {}) {
         if (!(before(x.start, y.end) && before(y.start, x.end))) continue;
         const known = [x.start, x.end, y.start, y.end].every((d) => d !== null);
         const msg = `艦番号 ${key.split(':')[1]} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
-        if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
+        if (x.current && y.current) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
+        else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
         else warn('ships', `/${y.i}/hull_numbers/${y.j}`,
-          `${msg}かもしれない（期間の端が分からない。退役・移管の日か from / to が分かれば足す）`);
+          `${msg}かもしれない（期間の端が分からない。改番・退役・移管の日か from / to が分かれば足す）`);
       }
     }
+  }
+
+  // 16b. 履歴の項目で、値の違う claim の期間が重なれば注意（割れなら意図どおりでよい）
+  for (const [kind, fields] of Object.entries(HISTORY_FIELDS)) {
+    data[kind].forEach((r, i) => {
+      for (const key of fields) {
+        const cs = r[key] ?? [];
+        for (let a = 0; a < cs.length; a++) {
+          for (let b = a + 1; b < cs.length; b++) {
+            const x = cs[a];
+            const y = cs[b];
+            if (!(x.from || x.to) || !(y.from || y.to)) continue; // 期間の無い claim は割れとして読む
+            if (JSON.stringify(x.v) === JSON.stringify(y.v) || (x.role ?? '') !== (y.role ?? '')) continue;
+            const xs = x.from ? lowerBound(x.from) : null;
+            const xe = x.to ? lowerBound(x.to) : null;
+            const ys = y.from ? lowerBound(y.from) : null;
+            const ye = y.to ? lowerBound(y.to) : null;
+            if (before(xs, ye) && before(ys, xe)) {
+              warn(kind, `/${i}/${key}/${b}`,
+                `${key} の期間が重なる：${JSON.stringify(x.v)} と ${JSON.stringify(y.v)}（割れでなければ from / to を直す）`);
+            }
+          }
+        }
+      }
+    });
   }
 
   // 17. 公開データに見本の値が紛れ込んでいない

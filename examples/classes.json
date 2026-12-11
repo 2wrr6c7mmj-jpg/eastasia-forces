@@ -765,5 +765,117 @@
         "asof": "2026-12-10"
       }
     ]
+  },
+  {
+    "id": "CN-cls-056A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFL",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "056A型",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-056",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054B型",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-003",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "003型",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-075",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LHD",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "075型",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
   }
 ]

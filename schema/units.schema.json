@@ -20,7 +20,8 @@
         "$ref": "defs.schema.json#/$defs/country"
       },
       "service": {
-        "$ref": "defs.schema.json#/$defs/service"
+        "$ref": "defs.schema.json#/$defs/service",
+        "description": "部隊の軍種（戦区など統合の部隊は joint）"
       },
       "echelon": {
         "description": "階層名（例：戦区・艦隊・支隊・大隊）",

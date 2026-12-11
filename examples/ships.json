@@ -79,7 +79,7 @@
       {
         "v": "りょうねい",
         "src": [
-          "2B-EST"
+          "EST-OPS"
         ],
         "conf": "medium",
         "asof": "2026-12-10"
@@ -153,6 +153,277 @@
       }
     ],
     "note": "1998 年に中国へ売却"
+  },
+  {
+    "id": "CN-ship-18",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-003",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "18",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "福建",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": {
+          "min": "2015-03",
+          "max": "2016-02"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "起工の日は幅でしか分からない"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2022-06-17",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-11-05",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-34",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-075",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "34",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "湖北",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-hudong",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": "2023",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2023-12-14",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-08-01",
+        "src": [
+          "WE-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "2025-08-01",
+        "qualifier": "max",
+        "src": [
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は「以前」と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-641",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-056A",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "518",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "改番の前。改番の日は出典に無い"
+      },
+      {
+        "v": "641",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "義烏",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "旧番号 518 は 054B 型の連雲港が再使用。改番の日が分からないので重なりは注意になる"
+  },
+  {
+    "id": "CN-ship-518-lianyungang",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-054B",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "518",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "連雲港",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-hudong",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2026-07",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "054B 型 2 次"
   },
   {
     "id": "CN-ship-004-1",
@@ -251,7 +522,7 @@
       {
         "v": "パオトウ",
         "src": [
-          "2B-EST"
+          "EST-OPS"
         ],
         "conf": "low",
         "asof": "2026-12-10"

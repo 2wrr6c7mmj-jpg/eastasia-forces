@@ -117,11 +117,56 @@
     "license": "CC BY-SA 4.0"
   },
   {
-    "id": "2B-EST",
-    "kind": "analysis",
-    "title": "2部推定",
+    "id": "WE-003",
+    "kind": "web",
+    "title": "英 WP「Chinese aircraft carrier Fujian」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Fujian",
     "retrieved": "2026-12-10",
-    "note": "自分たちの推定。日本語の読みなど"
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-075",
+    "kind": "web",
+    "title": "英 WP「Type 075 landing helicopter dock」",
+    "url": "https://en.wikipedia.org/wiki/Type_075_landing_helicopter_dock",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-075",
+    "kind": "web",
+    "title": "中 WP「075型两栖攻击舰」",
+    "url": "https://zh.wikipedia.org/wiki/075型两栖攻击舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-056",
+    "kind": "web",
+    "title": "英 WP「Type 056 corvette」",
+    "url": "https://en.wikipedia.org/wiki/Type_056_corvette",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-054B",
+    "kind": "web",
+    "title": "中 WP「054B型护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/054B型护卫舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "EST-OPS",
+    "kind": "analysis",
+    "title": "運営の推定",
+    "retrieved": "2026-12-10",
+    "note": "運営が自分で当てた値。日本語の読みなど"
   },
   {
     "id": "EX-1",

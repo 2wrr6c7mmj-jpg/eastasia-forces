@@ -20,7 +20,7 @@
         "$ref": "defs.schema.json#/$defs/country"
       },
       "service": {
-        "description": "軍種。移管した艦も元の軍種のまま",
+        "description": "艦級を使う軍種",
         "$ref": "defs.schema.json#/$defs/service"
       },
       "type": {

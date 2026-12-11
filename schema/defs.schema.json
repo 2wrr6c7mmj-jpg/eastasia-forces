@@ -149,7 +149,7 @@
           "$ref": "#/$defs/text"
         },
         "qualifier": {
-          "description": "approx＝約、min＝以上、max＝最大・以下",
+          "description": "数では approx＝約、min＝以上、max＝最大・以下。日付では approx＝頃、min＝以後、max＝以前",
           "enum": [
             "approx",
             "min",
@@ -197,7 +197,28 @@
         "$ref": "#/$defs/claimMeta",
         "properties": {
           "v": {
-            "$ref": "#/$defs/partialDate"
+            "description": "日付か、幅 {min, max}（例：起工 2015-03〜2016-02）",
+            "oneOf": [
+              {
+                "$ref": "#/$defs/partialDate"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "properties": {
+                  "min": {
+                    "$ref": "#/$defs/partialDate"
+                  },
+                  "max": {
+                    "$ref": "#/$defs/partialDate"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
           }
         },
         "unevaluatedProperties": false

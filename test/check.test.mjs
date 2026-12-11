@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkData, checkDir, loadData, isRealDate, claimGroups } from '../scripts/check.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, todayInTokyo } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = '2026-12-11';
@@ -140,7 +141,7 @@ test('形：web の出典に url が無いと弾く', () => {
 
 test('形：analysis の出典は url が無くても通す', () => {
   const d = examples();
-  assert.equal(row(d.sources, '2B-EST').url, undefined);
+  assert.equal(row(d.sources, 'EST-OPS').url, undefined);
   expectNoError(d);
 });
 
@@ -463,4 +464,127 @@ test('注意：使われていない出典は誤りでなく注意', () => {
   const { errors, warnings } = check(d);
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.message.includes('UNUSED')));
+});
+
+// ---- 再審査で足した確かめ ----
+
+test('今日は日本時間で数える（UTC 15 時は日本時間の翌日）', () => {
+  assert.equal(todayInTokyo(new Date('2026-12-10T15:00:00Z')), '2026-12-11');
+  assert.equal(todayInTokyo(new Date('2026-12-10T14:59:59Z')), '2026-12-10');
+});
+
+test('今日の取得日は、日本時間の朝（UTC では前日）でも通す', () => {
+  const d = examples();
+  row(d.sources, 'WE-001').retrieved = '2026-12-11';
+  const { errors } = checkData(d, {}, { today: todayInTokyo(new Date('2026-12-11T00:30:00+09:00')) });
+  assert.deepEqual(errors, []);
+});
+
+test('艦番号：改番の日が分からない旧番号の再使用は誤りでなく注意（641 の旧 518 と連雲港）', () => {
+  const { errors, warnings } = check(examples());
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('艦番号 518')));
+});
+
+test('艦番号：新しい番号の from があれば、旧番号の終わりに使う（注意が消える）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers[1].from = '2018';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('艦番号 518')));
+});
+
+test('艦番号：新しい番号の from が再使用より後なら弾く', () => {
+  const d = examples();
+  // 641 への改番が 2027 なら、旧 518 は 2027 まで使われ、連雲港（2026-07 進水）と重なる
+  row(d.ships, 'CN-ship-641').hull_numbers[1].from = '2027';
+  row(d.ships, 'CN-ship-641').hull_numbers[0].from = '2014';
+  expectError(d, '艦番号 518', { today: '2026-12-11' });
+});
+
+test('艦番号：古い順に並んでいないと弾く', () => {
+  const d = examples();
+  Object.assign(row(d.ships, 'CN-ship-641').hull_numbers[0], { from: '2018' });
+  Object.assign(row(d.ships, 'CN-ship-641').hull_numbers[1], { from: '2014' });
+  expectError(d, '古い順');
+});
+
+test('艦番号：現役の 2 隻が同じ番号なら、始まりが分からなくても弾く', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-641');
+  s.hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low' }];
+  expectError(d, 'どちらも現役');
+});
+
+test('日付の幅：福建の起工（2015-03〜2016-02）を通す', () => {
+  const d = examples();
+  assert.deepEqual(row(d.ships, 'CN-ship-18').laid_down[0].v, { min: '2015-03', max: '2016-02' });
+  expectNoError(d);
+});
+
+test('日付の幅：min が max より後だと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-18').laid_down[0].v = { min: '2016-02', max: '2015-03' };
+  expectError(d, '日付の幅の min');
+});
+
+test('日付の幅：ありえない日付を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-18').laid_down[0].v = { min: '2015-02-30', max: '2016-02' };
+  expectError(d, 'ありえない日付：2015-02-30');
+});
+
+test('日付の幅：幅のどこを取っても順序が逆なら弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-18').launched[0].v = '2014';
+  expectError(d, 'launched が laid_down より前');
+});
+
+test('日付の qualifier：max（以前）は早い側が開く（湖北の就役）', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-34');
+  s.commissioned = [{ v: '2025-08-01', qualifier: 'max', src: ['WZ-075'], conf: 'medium' }];
+  expectNoError(d);
+  s.commissioned[0].v = '2023-01'; // 2023-01 以前に就役なら 2023-12-14 の進水より前
+  expectError(d, 'commissioned が launched より前');
+});
+
+test('日付の qualifier：min（以後）は遅い側が開く', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-34');
+  s.commissioned = [{ v: '2020', qualifier: 'min', src: ['WZ-075'], conf: 'low' }];
+  expectNoError(d);
+  delete s.commissioned[0].qualifier;
+  expectError(d, 'commissioned が launched より前');
+});
+
+test('履歴：値の違う claim の期間が重なれば注意（遼寧の旧名）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').name_latin[1].from = '1989';
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('name_latin の期間が重なる')));
+});
+
+test('履歴：期間が続いていれば注意を出さない', () => {
+  const { warnings } = check(examples());
+  assert.ok(!warnings.some((w) => w.message.includes('の期間が重なる')));
+});
+
+test('建造所が kind の無い場所を指すと注意', () => {
+  const d = examples();
+  delete row(d.places, 'CN-place-hudong').kind;
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('kind の無い場所')));
+});
+
+test('公開の文書・見本・スキーマに内部の部署名（〇部）が無い', () => {
+  const files = ['README.md', 'CLAUDE.md',
+    ...readdirSync(join(ROOT, 'examples')).filter((f) => f.endsWith('.json')).map((f) => `examples/${f}`),
+    ...readdirSync(join(ROOT, 'schema')).map((f) => `schema/${f}`)];
+  for (const f of files) {
+    const text = readFileSync(join(ROOT, f), 'utf8');
+    assert.ok(!/[0-9０-９二三四五六七八九]部/.test(text), `${f} に部署名がある`);
+  }
 });
