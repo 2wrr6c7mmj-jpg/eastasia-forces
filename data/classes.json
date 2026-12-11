@@ -288,6 +288,9 @@
           "name": "1130型 CIWS",
           "count": 3
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WZ-001"
         ],
@@ -300,6 +303,9 @@
           "name": "HQ-10（HHQ-10）",
           "count": 3
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WZ-001"
         ],
@@ -313,6 +319,9 @@
           "name": "RBU-12000 対潜ロケット",
           "count": 2
         },
+        "equipment": [
+          "RU-eq-RBU-12000"
+        ],
         "src": [
           "WZ-001"
         ],
@@ -326,6 +335,9 @@
           "v": {
             "name": "346型 AESA（S 帯）"
           },
+          "equipment": [
+            "CN-eq-346"
+          ],
           "src": [
             "WE-001",
             "WZ-001"
@@ -337,6 +349,9 @@
           "v": {
             "name": "382型 3 次元捜索"
           },
+          "equipment": [
+            "CN-eq-382"
+          ],
           "src": [
             "WE-001",
             "WZ-001"
@@ -561,6 +576,9 @@
           "name": "1130型 CIWS",
           "count": 3
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-002",
           "WZ-002"
@@ -575,6 +593,9 @@
           "per_mount": 18,
           "count": 3
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-002",
           "WZ-002"
@@ -589,6 +610,9 @@
           "v": {
             "name": "346A型 AESA（C/S 帯）"
           },
+          "equipment": [
+            "CN-eq-346A"
+          ],
           "src": [
             "WE-002",
             "WZ-002"
@@ -600,6 +624,9 @@
           "v": {
             "name": "382型"
           },
+          "equipment": [
+            "CN-eq-382"
+          ],
           "src": [
             "WE-002",
             "WZ-002"
@@ -815,6 +842,9 @@
           "kind": "close_in",
           "name": "1130型 CIWS"
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-003"
         ],
@@ -827,6 +857,9 @@
           "section": "近接防御",
           "name": "HHQ-10"
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-003"
         ],
@@ -1352,6 +1385,9 @@
           "count": 2
         },
         "item": "30 mm",
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WZ-075"
         ],
@@ -1380,6 +1416,9 @@
           "name": "HQ-10",
           "count": 2
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-075",
           "WZ-075"
@@ -1394,6 +1433,9 @@
           "v": {
             "name": "382型 3 次元捜索"
           },
+          "equipment": [
+            "CN-eq-382"
+          ],
           "src": [
             "WZ-075"
           ],
@@ -1404,6 +1446,9 @@
           "v": {
             "name": "368型 X 帯 AESA"
           },
+          "equipment": [
+            "CN-eq-368"
+          ],
           "src": [
             "WZ-075"
           ],
@@ -1696,6 +1741,9 @@
           "name": "H/PJ-11",
           "count": 3
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WZ-076"
         ],
@@ -1708,6 +1756,9 @@
           "name": "HQ-10",
           "count": 3
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WZ-076"
         ],
@@ -1731,6 +1782,9 @@
           "v": {
             "name": "368型 X 帯 AESA"
           },
+          "equipment": [
+            "CN-eq-368"
+          ],
           "src": [
             "WZ-076"
           ],
@@ -1988,6 +2042,9 @@
           "count": 1
         },
         "item": "76 mm",
+        "equipment": [
+          "CN-eq-H-PJ-26"
+        ],
         "src": [
           "WZ-071"
         ],
@@ -2003,6 +2060,9 @@
           "count": 1
         },
         "item": "76 mm",
+        "equipment": [
+          "RU-eq-AK-176"
+        ],
         "src": [
           "WE-071"
         ],
@@ -2017,6 +2077,9 @@
           "designation": "H/PJ-13＝AK-630 系",
           "count": 4
         },
+        "equipment": [
+          "CN-eq-H-PJ-13"
+        ],
         "src": [
           "WE-071",
           "WZ-071"
@@ -2033,6 +2096,9 @@
             "per_mount": 18,
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-071",
             "WZ-071"
@@ -2307,6 +2373,9 @@
           "name": "H/PJ-45 130 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-45"
+        ],
         "src": [
           "WE-055",
           "WZ-055"
@@ -2321,6 +2390,9 @@
           "name": "GJB 5860-2006（H/HT-1）汎用 VLS",
           "cells": 112
         },
+        "equipment": [
+          "CN-eq-GJB-5860-2006"
+        ],
         "src": [
           "WE-055",
           "WZ-055"
@@ -2335,6 +2407,10 @@
           "name": "HHQ-9／9B"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9",
+          "CN-eq-HHQ-9B"
+        ],
         "src": [
           "WE-055"
         ],
@@ -2347,6 +2423,10 @@
           "name": "HHQ-9B/C"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9B",
+          "CN-eq-HHQ-9"
+        ],
         "src": [
           "WZ-055"
         ],
@@ -2359,6 +2439,9 @@
           "section": "対空",
           "name": "HHQ-16"
         },
+        "equipment": [
+          "CN-eq-HHQ-16"
+        ],
         "src": [
           "WE-055"
         ],
@@ -2371,6 +2454,9 @@
           "section": "対艦",
           "name": "鷹撃-18A"
         },
+        "equipment": [
+          "CN-eq-YJ-18A"
+        ],
         "src": [
           "WE-055"
         ],
@@ -2383,29 +2469,39 @@
           "section": "対艦",
           "name": "鷹撃-21"
         },
+        "equipment": [
+          "CN-eq-YJ-21"
+        ],
         "src": [
           "WE-055"
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "2025-12 に洋上で極超音速対艦弾道弾の試射報道（WE 脚注 USNI）"
+        "note": "2025-12 に洋上で極超音速対艦弾道弾の試射報道（WE 脚注 USNI）。2022 年に 055 から撃った弾は、当時は鷹撃-21 と見られたが 2025 年以後は鷹撃-20 と見る分析が多く（WE-YJ21・WE-YJ20）、WZ の鷹撃-20 と同じ試射を 2 つに数えているおそれがある"
       },
       {
         "v": {
           "section": "対艦",
           "name": "鷹撃-20"
         },
+        "equipment": [
+          "CN-eq-YJ-20"
+        ],
         "src": [
           "WZ-055"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "2022 年に 055 から撃った弾を鷹撃-20 と見る分析がある（WE-YJ20）。WE の鷹撃-21 と同じ試射を 2 つに数えているおそれがある"
       },
       {
         "v": {
           "section": "対艦",
           "name": "鷹撃-17"
         },
+        "equipment": [
+          "CN-eq-YJ-17"
+        ],
         "src": [
           "WZ-055"
         ],
@@ -2418,6 +2514,9 @@
           "name": "CJ-10"
         },
         "item": "CJ-10／鷹撃-18C",
+        "equipment": [
+          "CN-eq-CJ-10"
+        ],
         "src": [
           "WE-055"
         ],
@@ -2430,6 +2529,9 @@
           "name": "鷹撃-18C"
         },
         "item": "CJ-10／鷹撃-18C",
+        "equipment": [
+          "CN-eq-YJ-18C"
+        ],
         "src": [
           "WZ-055"
         ],
@@ -2455,6 +2557,9 @@
           "name": "魚-15"
         },
         "item": "VLS 発射の対潜ミサイル",
+        "equipment": [
+          "CN-eq-Yu-15"
+        ],
         "src": [
           "WZ-055"
         ],
@@ -2470,6 +2575,9 @@
           "per_mount": 3,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-Yu-7"
+        ],
         "src": [
           "WE-055",
           "WZ-055"
@@ -2484,6 +2592,9 @@
           "designation": "H/PJ-11（1130）",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-055",
           "WZ-055"
@@ -2499,6 +2610,9 @@
           "per_mount": 24,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-055",
           "WZ-055"
@@ -2513,6 +2627,9 @@
           "v": {
             "name": "346B型 C/S 帯 AESA（4 面）"
           },
+          "equipment": [
+            "CN-eq-346B"
+          ],
           "src": [
             "WE-055",
             "WZ-055"
@@ -2562,6 +2679,9 @@
             "name": "726-4型デコイ発射機",
             "per_mount": 24
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-055"
           ],
@@ -2842,6 +2962,9 @@
           "name": "H/PJ-45 130 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-45"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -2870,6 +2993,10 @@
           "name": "HHQ-9／9B"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9",
+          "CN-eq-HHQ-9B"
+        ],
         "src": [
           "WE-052D"
         ],
@@ -2882,6 +3009,10 @@
           "name": "HHQ-9B/C"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9B",
+          "CN-eq-HHQ-9"
+        ],
         "src": [
           "WZ-052D"
         ],
@@ -2894,6 +3025,9 @@
           "section": "対艦",
           "name": "鷹撃-18"
         },
+        "equipment": [
+          "CN-eq-YJ-18"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -2906,6 +3040,9 @@
           "section": "対艦",
           "name": "鷹撃-20"
         },
+        "equipment": [
+          "CN-eq-YJ-20"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -2919,6 +3056,9 @@
           "section": "対艦",
           "name": "鷹撃-17"
         },
+        "equipment": [
+          "CN-eq-YJ-17"
+        ],
         "src": [
           "WZ-052D"
         ],
@@ -2932,6 +3072,9 @@
           "name": "CJ-10"
         },
         "item": "CJ-10／鷹撃-18C",
+        "equipment": [
+          "CN-eq-CJ-10"
+        ],
         "src": [
           "WE-052D"
         ],
@@ -2944,6 +3087,9 @@
           "name": "鷹撃-18C"
         },
         "item": "CJ-10／鷹撃-18C",
+        "equipment": [
+          "CN-eq-YJ-18C"
+        ],
         "src": [
           "WZ-052D"
         ],
@@ -2956,6 +3102,9 @@
           "name": "CY-5"
         },
         "item": "CY-5／魚-8",
+        "equipment": [
+          "CN-eq-CY-5"
+        ],
         "src": [
           "WE-052D"
         ],
@@ -2968,6 +3117,9 @@
           "name": "魚-8"
         },
         "item": "CY-5／魚-8",
+        "equipment": [
+          "CN-eq-Yu-8"
+        ],
         "src": [
           "WZ-052D"
         ],
@@ -2995,6 +3147,9 @@
           "per_mount": 24,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -3011,6 +3166,9 @@
           "count": 1
         },
         "role": "初期の艦",
+        "equipment": [
+          "CN-eq-730"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -3028,6 +3186,9 @@
           "count": 1
         },
         "role": "11 番艦「太原」以降",
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-052D",
           "WZ-052D"
@@ -3043,6 +3204,9 @@
           "v": {
             "name": "346A型 AESA"
           },
+          "equipment": [
+            "CN-eq-346A"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3054,6 +3218,10 @@
           "v": {
             "name": "517B／518型 対空"
           },
+          "equipment": [
+            "CN-eq-517",
+            "CN-eq-518"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3065,6 +3233,9 @@
           "v": {
             "name": "364型"
           },
+          "equipment": [
+            "CN-eq-364"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3076,6 +3247,9 @@
           "v": {
             "name": "366型 超水平線"
           },
+          "equipment": [
+            "CN-eq-366"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3087,6 +3261,9 @@
           "v": {
             "name": "344型 砲射撃"
           },
+          "equipment": [
+            "CN-eq-344"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3098,6 +3275,9 @@
           "v": {
             "name": "368型 X 帯"
           },
+          "equipment": [
+            "CN-eq-368"
+          ],
           "src": [
             "WZ-052D"
           ],
@@ -3111,6 +3291,9 @@
           "v": {
             "name": "SJD-9 艦首"
           },
+          "equipment": [
+            "CN-eq-SJD-9"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3122,6 +3305,9 @@
           "v": {
             "name": "SJG-311 可変深度"
           },
+          "equipment": [
+            "CN-eq-SJG-311"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -3147,6 +3333,9 @@
             "name": "NRJ-6A"
           },
           "item": "NRJ-6A／H/RJZ-726",
+          "equipment": [
+            "CN-eq-NRJ-6A"
+          ],
           "src": [
             "WE-052D"
           ],
@@ -3158,6 +3347,9 @@
             "name": "H/RJZ-726"
           },
           "item": "NRJ-6A／H/RJZ-726",
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WZ-052D"
           ],
@@ -3170,6 +3362,9 @@
             "per_mount": 18,
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WZ-052D"
           ],
@@ -3531,6 +3726,9 @@
           "name": "H/PJ-87 100 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-052C",
           "WZ-052C"
@@ -3547,6 +3745,9 @@
           "count": 8,
           "rounds": 48
         },
+        "equipment": [
+          "CN-eq-HHQ-9"
+        ],
         "src": [
           "WE-052C",
           "WZ-052C"
@@ -3563,6 +3764,9 @@
           "count": 2,
           "rounds": 8
         },
+        "equipment": [
+          "CN-eq-YJ-62"
+        ],
         "src": [
           "WE-052C",
           "WZ-052C"
@@ -3590,6 +3794,9 @@
           "name": "730型 30 mm",
           "count": 2
         },
+        "equipment": [
+          "CN-eq-730"
+        ],
         "src": [
           "WE-052C",
           "WZ-052C"
@@ -3604,6 +3811,9 @@
           "v": {
             "name": "346型 AESA"
           },
+          "equipment": [
+            "CN-eq-346"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3615,6 +3825,9 @@
           "v": {
             "name": "517B"
           },
+          "equipment": [
+            "CN-eq-517"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3626,6 +3839,9 @@
           "v": {
             "name": "364"
           },
+          "equipment": [
+            "CN-eq-364"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3637,6 +3853,9 @@
           "v": {
             "name": "344"
           },
+          "equipment": [
+            "CN-eq-344"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3648,6 +3867,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3659,6 +3881,9 @@
           "v": {
             "name": "366"
           },
+          "equipment": [
+            "CN-eq-366"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3672,6 +3897,9 @@
           "v": {
             "name": "SJD-9 艦首"
           },
+          "equipment": [
+            "CN-eq-SJD-9"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3696,6 +3924,9 @@
           "v": {
             "name": "NRJ-6A"
           },
+          "equipment": [
+            "CN-eq-NRJ-6A"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3708,6 +3939,9 @@
             "name": "726-4A デコイ",
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-052C",
             "WZ-052C"
@@ -3930,6 +4164,9 @@
           "name": "H/PJ-87 100 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-052B",
           "WZ-052B"
@@ -3945,6 +4182,9 @@
           "count": 4
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-H-AKJ-16"
+        ],
         "src": [
           "WZ-052B"
         ],
@@ -3961,6 +4201,9 @@
           "rounds": 48
         },
         "role": "改装前",
+        "equipment": [
+          "RU-eq-3S90M"
+        ],
         "src": [
           "WE-052B"
         ],
@@ -3976,6 +4219,9 @@
           "count": 4,
           "rounds": 16
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-052B",
           "WZ-052B"
@@ -4003,6 +4249,9 @@
           "name": "730型 30 mm",
           "count": 2
         },
+        "equipment": [
+          "CN-eq-730"
+        ],
         "src": [
           "WE-052B",
           "WZ-052B"
@@ -4017,6 +4266,9 @@
           "per_mount": 6,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-3200"
+        ],
         "src": [
           "WZ-052B"
         ],
@@ -4030,6 +4282,9 @@
           "v": {
             "name": "MR-750「Top Plate」"
           },
+          "equipment": [
+            "RU-eq-MR-750"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4041,6 +4296,9 @@
           "v": {
             "name": "MR-90 射撃管制"
           },
+          "equipment": [
+            "RU-eq-MR-90"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4052,6 +4310,9 @@
           "v": {
             "name": "366"
           },
+          "equipment": [
+            "CN-eq-366"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4063,6 +4324,9 @@
           "v": {
             "name": "364"
           },
+          "equipment": [
+            "CN-eq-364"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4074,6 +4338,9 @@
           "v": {
             "name": "344"
           },
+          "equipment": [
+            "CN-eq-344"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4085,6 +4352,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4098,6 +4368,9 @@
           "v": {
             "name": "SRW210A ESM"
           },
+          "equipment": [
+            "CN-eq-SRW210A"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4109,6 +4382,10 @@
           "v": {
             "name": "984・985型 妨害"
           },
+          "equipment": [
+            "CN-eq-984",
+            "CN-eq-985"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4121,6 +4398,9 @@
             "name": "726-4A デコイ",
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-052B",
             "WZ-052B"
@@ -4346,6 +4626,9 @@
           "name": "H/PJ-87 100 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-051C",
           "WZ-051C"
@@ -4361,6 +4644,9 @@
           "count": 6,
           "rounds": 48
         },
+        "equipment": [
+          "RU-eq-S-300FM"
+        ],
         "src": [
           "WE-051C",
           "WZ-051C"
@@ -4375,6 +4661,9 @@
           "per_mount": 4,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-051C",
           "WZ-051C"
@@ -4402,6 +4691,9 @@
           "name": "730型",
           "count": 2
         },
+        "equipment": [
+          "CN-eq-730"
+        ],
         "src": [
           "WE-051C",
           "WZ-051C"
@@ -4416,6 +4708,9 @@
           "v": {
             "name": "Fregat-MAE-5"
           },
+          "equipment": [
+            "RU-eq-Fregat-MAE-5"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
@@ -4427,6 +4722,9 @@
           "v": {
             "name": "30N6E1（Tombstone）"
           },
+          "equipment": [
+            "RU-eq-30N6E1"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
@@ -4438,6 +4736,9 @@
           "v": {
             "name": "Mineral-ME"
           },
+          "equipment": [
+            "RU-eq-Mineral-ME"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
@@ -4449,6 +4750,9 @@
           "v": {
             "name": "364"
           },
+          "equipment": [
+            "CN-eq-364"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
@@ -4460,6 +4764,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
@@ -4473,6 +4780,9 @@
           "v": {
             "name": "SJD-9 艦首"
           },
+          "equipment": [
+            "CN-eq-SJD-9"
+          ],
           "src": [
             "WZ-051C"
           ],
@@ -4486,12 +4796,31 @@
             "name": "726-4A デコイ",
             "count": 2
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-051C",
             "WZ-051C"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "946型デコイ",
+            "per_mount": 15,
+            "count": 2
+          },
+          "equipment": [
+            "CN-eq-946"
+          ],
+          "src": [
+            "WE-051C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11",
+          "note": "2026-12-11 に取り直した WE-051C の書き方（946 型 15 連 ×2。726-4 型 18 連 ×2 も挙げる）"
         }
       ]
     },
@@ -4676,6 +5005,9 @@
         },
         "role": "改装後",
         "from": "2016",
+        "equipment": [
+          "CN-eq-H-PJ-33"
+        ],
         "src": [
           "WE-051B"
         ],
@@ -4691,6 +5023,9 @@
         },
         "role": "改装後",
         "from": "2016",
+        "equipment": [
+          "CN-eq-YJ-12"
+        ],
         "src": [
           "WE-051B"
         ],
@@ -4707,6 +5042,9 @@
         },
         "role": "改装後",
         "from": "2016",
+        "equipment": [
+          "CN-eq-HHQ-16"
+        ],
         "src": [
           "WE-051B"
         ],
@@ -4723,6 +5061,9 @@
         },
         "role": "改装後",
         "from": "2016",
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-051B"
         ],
@@ -5002,6 +5343,9 @@
           "count": 2
         },
         "role": "改装後",
+        "equipment": [
+          "RU-eq-AK-130"
+        ],
         "src": [
           "WE-956",
           "WZ-956"
@@ -5017,6 +5361,9 @@
           "count": 4
         },
         "role": "改装後",
+        "equipment": [
+          "RU-eq-AK-630"
+        ],
         "src": [
           "WE-956",
           "WZ-956"
@@ -5032,6 +5379,9 @@
           "count": 1
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-956",
           "WZ-956"
@@ -5047,6 +5397,9 @@
           "count": 8
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-YJ-12"
+        ],
         "src": [
           "WE-956",
           "WZ-956"
@@ -5059,16 +5412,20 @@
         "v": {
           "section": "武装",
           "kind": "vls",
-          "name": "VLS（HHQ-16）"
+          "name": "VLS（HHQ-16）",
+          "cells": 32
         },
         "item": "VLS",
         "role": "改装後",
+        "equipment": [
+          "CN-eq-HHQ-16"
+        ],
         "src": [
           "WE-956"
         ],
         "conf": "medium",
-        "asof": "2026-12-10",
-        "note": "元データ：956E 改装後（136・137）の武装。WZ は 4 隻とも 32 セル（8×4）と書き、割れる"
+        "asof": "2026-12-11",
+        "note": "元データ：956E 改装後（136・137）の武装。セル数は 2026-12-11 に取り直した WE-956 の書き方（32 セル、2×16。HHQ-16・魚-8）"
       },
       {
         "v": {
@@ -5084,7 +5441,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "WZ は 4 隻とも VLS 32 セル（8×4）と書く。WE と割れる"
+        "note": "WZ は 4 隻とも VLS 32 セル（8×4）と書く。WE とは名前（HHQ-16 の有無）と内訳（2×16・8×4）が違う"
       }
     ],
     "sensors": {
@@ -5093,6 +5450,10 @@
           "v": {
             "name": "Fregat（中国改装で 382型）"
           },
+          "equipment": [
+            "RU-eq-Fregat",
+            "CN-eq-382"
+          ],
           "src": [
             "WE-956"
           ],
@@ -5103,6 +5464,10 @@
           "v": {
             "name": "Mineral-ME（366型）"
           },
+          "equipment": [
+            "RU-eq-Mineral-ME",
+            "CN-eq-366"
+          ],
           "src": [
             "WE-956"
           ],
@@ -5117,6 +5482,9 @@
             "per_mount": 24,
             "count": 2
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-956"
           ],
@@ -5249,6 +5617,9 @@
           "count": 1
         },
         "role": "改装後",
+        "equipment": [
+          "RU-eq-AK-130"
+        ],
         "src": [
           "WE-956"
         ],
@@ -5263,6 +5634,9 @@
           "count": 2
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-956"
         ],
@@ -5278,6 +5652,9 @@
           "count": 1
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-956"
         ],
@@ -5293,6 +5670,9 @@
           "count": 2
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-YJ-12"
+        ],
         "src": [
           "WE-956"
         ],
@@ -5356,6 +5736,9 @@
             "per_mount": 24,
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-956"
           ],
@@ -5519,6 +5902,9 @@
           "per_mount": 4,
           "count": 4
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-052"
         ],
@@ -5533,6 +5919,9 @@
           "per_mount": 8,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-HHQ-7"
+        ],
         "src": [
           "WE-052"
         ],
@@ -5544,13 +5933,18 @@
           "section": "武装",
           "name": "100 mm",
           "per_mount": 2,
-          "count": 1
+          "count": 1,
+          "designation": "H/PJ-33B"
         },
+        "equipment": [
+          "CN-eq-H-PJ-33"
+        ],
         "src": [
           "WE-052"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-11",
+        "note": "型式は 2026-12-11 に取り直した WE-052 の書き方"
       },
       {
         "v": {
@@ -5558,6 +5952,9 @@
           "name": "730型",
           "count": 2
         },
+        "equipment": [
+          "CN-eq-730"
+        ],
         "src": [
           "WE-052"
         ],
@@ -5582,13 +5979,19 @@
           "section": "武装",
           "kind": "asw_rocket",
           "name": "対潜ロケット",
+          "designation": "FQF 2500",
+          "per_mount": 12,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-FQF-2500"
+        ],
         "src": [
           "WE-052"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-11",
+        "note": "型式と 12 連は 2026-12-11 に取り直した WE-052 の書き方（FQF 2500 12 連 ×2）"
       }
     ],
     "sensors": {
@@ -5597,6 +6000,9 @@
           "v": {
             "name": "517B"
           },
+          "equipment": [
+            "CN-eq-517"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5607,6 +6013,9 @@
           "v": {
             "name": "363S"
           },
+          "equipment": [
+            "CN-eq-363S"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5617,6 +6026,9 @@
           "v": {
             "name": "364"
           },
+          "equipment": [
+            "CN-eq-364"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5627,6 +6039,9 @@
           "v": {
             "name": "344"
           },
+          "equipment": [
+            "CN-eq-344"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5637,6 +6052,9 @@
           "v": {
             "name": "345"
           },
+          "equipment": [
+            "CN-eq-345"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5649,6 +6067,9 @@
           "v": {
             "name": "DUBV-23 艦首"
           },
+          "equipment": [
+            "FR-eq-DUBV-23"
+          ],
           "src": [
             "WE-052"
           ],
@@ -5914,6 +6335,9 @@
           "name": "PJE-087B 100 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -5928,6 +6352,9 @@
           "cells": 32
         },
         "role": "1・2 番艦",
+        "equipment": [
+          "CN-eq-H-AKJ-16"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -5942,6 +6369,9 @@
           "cells": 48
         },
         "role": "3 番艦以降",
+        "equipment": [
+          "CN-eq-H-AKJ-16"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -5954,6 +6384,9 @@
           "section": "対空",
           "name": "HHQ-16"
         },
+        "equipment": [
+          "CN-eq-HHQ-16"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -5967,6 +6400,9 @@
           "section": "対潜",
           "name": "魚-8"
         },
+        "equipment": [
+          "CN-eq-Yu-8"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -5997,6 +6433,9 @@
           "count": 2
         },
         "item": "対艦ミサイル",
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WZ-054B"
         ],
@@ -6024,6 +6463,9 @@
           "name": "H/PJ-11 30 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-1130"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -6038,6 +6480,9 @@
           "per_mount": 24,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-054B",
           "WZ-054B"
@@ -6062,6 +6507,9 @@
           "v": {
             "name": "368型 X 帯 AESA"
           },
+          "equipment": [
+            "CN-eq-368"
+          ],
           "src": [
             "WZ-054B"
           ],
@@ -6074,6 +6522,9 @@
           "v": {
             "name": "H/RJZ-726"
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WZ-054B"
           ],
@@ -6086,6 +6537,9 @@
             "per_mount": 24,
             "count": 2
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WZ-054B"
           ],
@@ -6285,6 +6739,9 @@
           "name": "H/PJ-26 76 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-26"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6298,6 +6755,9 @@
           "name": "H/AKJ-16",
           "cells": 32
         },
+        "equipment": [
+          "CN-eq-H-AKJ-16"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6309,6 +6769,9 @@
           "section": "対空",
           "name": "HHQ-16"
         },
+        "equipment": [
+          "CN-eq-HHQ-16"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6321,6 +6784,9 @@
           "section": "対潜",
           "name": "魚-8"
         },
+        "equipment": [
+          "CN-eq-Yu-8"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6335,6 +6801,9 @@
           "per_mount": 4,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6348,6 +6817,9 @@
           "per_mount": 3,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-Yu-7"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6361,6 +6833,9 @@
           "per_mount": 6,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-87"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6374,14 +6849,16 @@
           "barrels": 7,
           "count": 2
         },
-        "choice": "近接防御",
-        "option": "730型",
+        "equipment": [
+          "CN-eq-730"
+        ],
+        "role": "初期の艦",
         "src": [
           "WE-054A"
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2"
+        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2。WE-054A は「730 型または 1130 型」と書く。建造の時期（初期・後期）の違いとして role で分ける"
       },
       {
         "v": {
@@ -6389,14 +6866,16 @@
           "name": "1130型",
           "count": 2
         },
-        "choice": "近接防御",
-        "option": "1130型",
+        "equipment": [
+          "CN-eq-1130"
+        ],
+        "role": "後期の艦",
         "src": [
           "WE-054A"
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2"
+        "note": "元データ：730型 7 砲身 ×2、または 1130型 ×2。WE-054A は「730 型または 1130 型」と書く。建造の時期（初期・後期）の違いとして role で分ける"
       }
     ],
     "sensors": {
@@ -6405,6 +6884,9 @@
           "v": {
             "name": "382型"
           },
+          "equipment": [
+            "CN-eq-382"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6419,13 +6901,17 @@
             "WE-054A"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "砲の射撃管制の 344 型と、水平線外の 366 型（Mineral-ME 系）を混ぜた書き方（WE-054A の書き方を受け継ぐ）。名前だけでは装備が決まらないので装備の表を参照しない"
         },
         {
           "v": {
             "name": "MR-90",
             "count": 4
           },
+          "equipment": [
+            "RU-eq-MR-90"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6436,6 +6922,9 @@
           "v": {
             "name": "MR-36A"
           },
+          "equipment": [
+            "CN-eq-MR-36A"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6446,6 +6935,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6458,6 +6950,9 @@
           "v": {
             "name": "MGK-335 艦首"
           },
+          "equipment": [
+            "RU-eq-MGK-335"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6468,6 +6963,9 @@
           "v": {
             "name": "H/SJG-206 曳航"
           },
+          "equipment": [
+            "CN-eq-H-SJG-206"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6480,6 +6978,9 @@
           "v": {
             "name": "922-1 警戒受信機"
           },
+          "equipment": [
+            "CN-eq-922-1"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6490,6 +6991,9 @@
           "v": {
             "name": "HZ-100 ECM/ELINT"
           },
+          "equipment": [
+            "CN-eq-HZ-100"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6502,6 +7006,9 @@
             "per_mount": 18,
             "count": 2
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WE-054A"
           ],
@@ -6637,6 +7144,9 @@
           "name": "H/PJ-87 100 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-054A"
         ],
@@ -6801,6 +7311,9 @@
           "per_mount": 4,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-054"
         ],
@@ -6814,6 +7327,9 @@
           "per_mount": 24
         },
         "from": "2020",
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-054"
         ],
@@ -6827,6 +7343,9 @@
           "name": "HQ-7"
         },
         "to": "2020",
+        "equipment": [
+          "CN-eq-HHQ-7"
+        ],
         "src": [
           "WE-054"
         ],
@@ -6838,13 +7357,18 @@
         "v": {
           "section": "武装",
           "name": "100 mm",
-          "count": 1
+          "count": 1,
+          "designation": "210型"
         },
+        "equipment": [
+          "CN-eq-H-PJ-87"
+        ],
         "src": [
           "WE-054"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-11",
+        "note": "型式は 2026-12-11 に取り直した WE-054 の書き方（Type 210 100 mm。H/PJ-87 の初期型）"
       },
       {
         "v": {
@@ -6852,6 +7376,9 @@
           "name": "AK-630",
           "count": 4
         },
+        "equipment": [
+          "RU-eq-AK-630"
+        ],
         "src": [
           "WE-054"
         ],
@@ -6877,6 +7404,9 @@
           "v": {
             "name": "363S"
           },
+          "equipment": [
+            "CN-eq-363S"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6887,6 +7417,9 @@
           "v": {
             "name": "345"
           },
+          "equipment": [
+            "CN-eq-345"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6897,6 +7430,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6907,6 +7443,9 @@
           "v": {
             "name": "MR-36A"
           },
+          "equipment": [
+            "CN-eq-MR-36A"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6917,6 +7456,9 @@
           "v": {
             "name": "MR34"
           },
+          "equipment": [
+            "CN-eq-344"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6929,6 +7471,9 @@
           "v": {
             "name": "MGK-335"
           },
+          "equipment": [
+            "RU-eq-MGK-335"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6941,6 +7486,9 @@
           "v": {
             "name": "922-1"
           },
+          "equipment": [
+            "CN-eq-922-1"
+          ],
           "src": [
             "WE-054"
           ],
@@ -6951,6 +7499,9 @@
           "v": {
             "name": "HZ-100"
           },
+          "equipment": [
+            "CN-eq-HZ-100"
+          ],
           "src": [
             "WE-054"
           ],
@@ -7203,6 +7754,9 @@
           "count": 2
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -7218,6 +7772,9 @@
           "per_mount": 8
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -7232,6 +7789,9 @@
           "name": "HQ-7"
         },
         "role": "改装前",
+        "equipment": [
+          "CN-eq-HHQ-7"
+        ],
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -7248,6 +7808,9 @@
           "count": 1
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-H-PJ-33"
+        ],
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -7292,16 +7855,21 @@
           "section": "武装",
           "kind": "asw_rocket",
           "name": "3200型 対潜ロケット",
-          "count": 2
+          "per_mount": 6,
+          "count": 2,
+          "rounds": 36
         },
         "role": "改装後",
+        "equipment": [
+          "CN-eq-3200"
+        ],
         "src": [
           "WE-053H3",
           "WZ-053H3"
         ],
         "conf": "medium",
-        "asof": "2026-12-10",
-        "note": "元データ：PLAN 改装後の武装"
+        "asof": "2026-12-11",
+        "note": "元データ：PLAN 改装後の武装。6 連・計 36 発は 2026-12-11 に取り直した WE-053H3 の書き方（WZ は書かない）"
       }
     ],
     "sensors": {
@@ -7310,6 +7878,9 @@
           "v": {
             "name": "360"
           },
+          "equipment": [
+            "CN-eq-360"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7320,6 +7891,9 @@
           "v": {
             "name": "517H-1"
           },
+          "equipment": [
+            "CN-eq-517"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7330,6 +7904,9 @@
           "v": {
             "name": "345"
           },
+          "equipment": [
+            "CN-eq-345"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7340,6 +7917,9 @@
           "v": {
             "name": "352"
           },
+          "equipment": [
+            "CN-eq-352"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7350,6 +7930,9 @@
           "v": {
             "name": "343GA"
           },
+          "equipment": [
+            "CN-eq-343GA"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7360,6 +7943,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7372,6 +7958,9 @@
           "v": {
             "name": "RWD-8"
           },
+          "equipment": [
+            "CN-eq-RWD-8"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7382,6 +7971,9 @@
           "v": {
             "name": "981-3 妨害"
           },
+          "equipment": [
+            "CN-eq-981-3"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7393,6 +7985,9 @@
             "name": "946型デコイ",
             "count": 2
           },
+          "equipment": [
+            "CN-eq-946"
+          ],
           "src": [
             "WE-053H3"
           ],
@@ -7684,6 +8279,9 @@
           "name": "H/PJ-26 76 mm",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-26"
+        ],
         "src": [
           "WE-056",
           "WZ-056"
@@ -7699,6 +8297,9 @@
           "count": 2
         },
         "item": "30 mm",
+        "equipment": [
+          "CN-eq-H-PJ-17"
+        ],
         "src": [
           "WE-056"
         ],
@@ -7727,6 +8328,9 @@
           "per_mount": 2,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-056",
           "WZ-056"
@@ -7741,6 +8345,9 @@
           "per_mount": 8,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-HHQ-10"
+        ],
         "src": [
           "WE-056",
           "WZ-056"
@@ -7769,6 +8376,9 @@
           "v": {
             "name": "360型"
           },
+          "equipment": [
+            "CN-eq-360"
+          ],
           "src": [
             "WE-056"
           ],
@@ -7779,6 +8389,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-056"
           ],
@@ -8139,6 +8752,9 @@
         },
         "choice": "SLBM",
         "option": "巨浪-2（JL-2）",
+        "equipment": [
+          "CN-eq-JL-2"
+        ],
         "src": [
           "WE-094",
           "WZ-094"
@@ -8155,6 +8771,9 @@
         },
         "choice": "SLBM",
         "option": "巨浪-3（JL-3）",
+        "equipment": [
+          "CN-eq-JL-3"
+        ],
         "src": [
           "WE-094",
           "WZ-094"
@@ -8169,6 +8788,9 @@
           "name": "533 mm（魚-6）",
           "count": 6
         },
+        "equipment": [
+          "CN-eq-Yu-6"
+        ],
         "src": [
           "WZ-094"
         ],
@@ -8354,6 +8976,9 @@
           }
         },
         "item": "巨浪-3",
+        "equipment": [
+          "CN-eq-JL-3"
+        ],
         "src": [
           "WZ-096"
         ],
@@ -8366,6 +8991,9 @@
           "name": "JL-3 か（?）"
         },
         "item": "巨浪-3",
+        "equipment": [
+          "CN-eq-JL-3"
+        ],
         "src": [
           "WE-096"
         ],
@@ -8581,6 +9209,11 @@
           "name": "533 mm（魚-6・魚-9・魚-10 等）",
           "count": 6
         },
+        "equipment": [
+          "CN-eq-Yu-6",
+          "CN-eq-Yu-9",
+          "CN-eq-Yu-10"
+        ],
         "src": [
           "WE-093",
           "WZ-093"
@@ -8593,6 +9226,9 @@
           "section": "対艦",
           "name": "鷹撃-82"
         },
+        "equipment": [
+          "CN-eq-YJ-82"
+        ],
         "src": [
           "WZ-093"
         ],
@@ -8605,18 +9241,24 @@
           "section": "対艦",
           "name": "鷹撃-18A"
         },
+        "equipment": [
+          "CN-eq-YJ-18A"
+        ],
         "src": [
           "WZ-093"
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "元データ：鷹撃-82、鷹撃-18A、鷹撃-19（WZ）。出典の印（WZ）は項目の始めから自分までに掛かると読む。行の src にある WE-093 がどの値の出典かは書かれていない"
+        "note": "元データ：鷹撃-82、鷹撃-18A、鷹撃-19（WZ）。出典の印（WZ）は項目の始めから自分までに掛かると読む。行の src にある WE-093 がどの値の出典かは書かれていない。WE-YJ18 では鷹撃-18A は水上艦の VLS 用で、潜水艦の魚雷発射管用は無印の 18、潜水艦の VLS 用は 18B。型の印は確かめが要る"
       },
       {
         "v": {
           "section": "対艦",
           "name": "鷹撃-19"
         },
+        "equipment": [
+          "CN-eq-YJ-19"
+        ],
         "src": [
           "WZ-093"
         ],
@@ -8859,6 +9501,9 @@
           "name": "鷹撃-18C 等",
           "cells": 24
         },
+        "equipment": [
+          "CN-eq-YJ-18C"
+        ],
         "src": [
           "WE-093",
           "WZ-093"
@@ -9321,6 +9966,10 @@
           "name": "533 mm（魚-3・魚-6）",
           "count": 6
         },
+        "equipment": [
+          "CN-eq-Yu-3",
+          "CN-eq-Yu-6"
+        ],
         "src": [
           "WE-091",
           "WZ-091"
@@ -9334,6 +9983,9 @@
           "name": "鷹撃-82"
         },
         "item": "鷹撃-82／鷹撃-81",
+        "equipment": [
+          "CN-eq-YJ-82"
+        ],
         "src": [
           "WE-091"
         ],
@@ -9346,12 +9998,16 @@
           "section": "武装",
           "name": "鷹撃-81"
         },
+        "equipment": [
+          "CN-eq-YJ-81"
+        ],
         "item": "鷹撃-82／鷹撃-81",
         "src": [
           "WZ-091"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "WE-YJ8・USCC-YJ18 では鷹撃-81 は空中発射型。潜水艦の弾としては鷹撃-82 が合う。WZ の書き方のまま置く"
       }
     ],
     "builders": [
@@ -9504,6 +10160,9 @@
           "name": "巨浪-1A",
           "count": 12
         },
+        "equipment": [
+          "CN-eq-JL-1A"
+        ],
         "src": [
           "WE-092",
           "WZ-092"
@@ -9745,6 +10404,10 @@
           "name": "533 mm（魚-6・魚-10）",
           "count": 6
         },
+        "equipment": [
+          "CN-eq-Yu-6",
+          "CN-eq-Yu-10"
+        ],
         "src": [
           "WE-039A",
           "WZ-039A"
@@ -9757,6 +10420,9 @@
           "section": "武装",
           "name": "鷹撃-82"
         },
+        "equipment": [
+          "CN-eq-YJ-82"
+        ],
         "src": [
           "WE-039A",
           "WZ-039A"
@@ -9769,6 +10435,9 @@
           "section": "武装",
           "name": "鷹撃-18（A・B）"
         },
+        "equipment": [
+          "CN-eq-YJ-18"
+        ],
         "src": [
           "WE-039A",
           "WZ-039A"
@@ -9782,6 +10451,9 @@
           "section": "武装",
           "name": "鷹撃-19（B・C）"
         },
+        "equipment": [
+          "CN-eq-YJ-19"
+        ],
         "src": [
           "WE-039A",
           "WZ-039A"
@@ -10179,6 +10851,9 @@
           "section": "武装",
           "name": "鷹撃-82"
         },
+        "equipment": [
+          "CN-eq-YJ-82"
+        ],
         "src": [
           "WE-039",
           "WZ-039"
@@ -10857,6 +11532,9 @@
           "name": "3M54E（Club-S）対艦ミサイル"
         },
         "role": "636M",
+        "equipment": [
+          "RU-eq-3M-54E"
+        ],
         "src": [
           "WE-KILO",
           "WZ-KILO"
@@ -11207,6 +11885,9 @@
           "name": "H/PJ-17 30 mm"
         },
         "role": "2 次",
+        "equipment": [
+          "CN-eq-H-PJ-17"
+        ],
         "src": [
           "WE-072A"
         ],
@@ -11421,6 +12102,9 @@
           "per_mount": 2,
           "count": 3
         },
+        "equipment": [
+          "CN-eq-H-PJ76F"
+        ],
         "src": [
           "WE-072III"
         ],
@@ -11662,6 +12346,10 @@
           "v": {
             "name": "753／756型 航海・水上捜索"
           },
+          "equipment": [
+            "CN-eq-753",
+            "CN-eq-756"
+          ],
           "src": [
             "WE-073",
             "WZ-073A"
@@ -12677,6 +13365,9 @@
           "name": "H/PJ-13 30 mm",
           "count": 4
         },
+        "equipment": [
+          "CN-eq-H-PJ-13"
+        ],
         "src": [
           "WE-901",
           "WZ-901"
@@ -15035,6 +15726,9 @@
           "per_mount": 2,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ76F"
+        ],
         "src": [
           "WZ-081"
         ],
@@ -15716,6 +16410,9 @@
           "per_mount": 4,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-022",
           "WZ-022"
@@ -15731,6 +16428,9 @@
           "barrels": 6,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-H-PJ-13"
+        ],
         "src": [
           "WE-022",
           "WZ-022"
@@ -15745,6 +16445,9 @@
           "name": "携帯 SAM 発射機（FLS-1）",
           "count": 1
         },
+        "equipment": [
+          "CN-eq-FLS-1"
+        ],
         "src": [
           "WE-022"
         ],
@@ -15772,6 +16475,9 @@
             "name": "H/RJZ-728 デコイ",
             "count": 2
           },
+          "equipment": [
+            "CN-eq-H-RJZ-728"
+          ],
           "src": [
             "WZ-022"
           ],
@@ -15981,6 +16687,9 @@
           "per_mount": 3,
           "count": 2
         },
+        "equipment": [
+          "CN-eq-YJ-8A"
+        ],
         "src": [
           "WZ-037II",
           "WE-037"
@@ -16024,6 +16733,9 @@
           "v": {
             "name": "348型"
           },
+          "equipment": [
+            "CN-eq-348"
+          ],
           "src": [
             "WZ-037II",
             "WE-037"
@@ -16046,6 +16758,9 @@
           "v": {
             "name": "347G"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WZ-037II",
             "WE-037"
@@ -16226,6 +16941,10 @@
           "name": "C-801／802",
           "count": 4
         },
+        "equipment": [
+          "CN-eq-YJ-8",
+          "CN-eq-YJ-83"
+        ],
         "src": [
           "WE-037"
         ],
@@ -16265,6 +16984,9 @@
           "v": {
             "name": "352型"
           },
+          "equipment": [
+            "CN-eq-352"
+          ],
           "src": [
             "WE-037"
           ],
@@ -16285,6 +17007,9 @@
           "v": {
             "name": "347型"
           },
+          "equipment": [
+            "CN-eq-347"
+          ],
           "src": [
             "WE-037"
           ],
@@ -16494,6 +17219,9 @@
           "per_mount": 6,
           "count": 1
         },
+        "equipment": [
+          "CN-eq-87"
+        ],
         "src": [
           "WE-037"
         ],
@@ -16521,6 +17249,9 @@
           "v": {
             "name": "SS-12 系可変深度ソナー"
           },
+          "equipment": [
+            "FR-eq-SS-12"
+          ],
           "src": [
             "WE-037"
           ],

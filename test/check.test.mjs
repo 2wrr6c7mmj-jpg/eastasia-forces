@@ -1892,11 +1892,11 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の 57 艦級に 406 claim（武装 198・搭載機器 120・搭載機 58・発艦 8・舟艇 2・搭載力 20）', () => {
+test('7・8：data/ の 57 艦級に 407 claim（武装 198・搭載機器 121・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを足した）', () => {
   const data = stage7();
   assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 57);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
-  assert.deepEqual(EQUIP.map(n), [198, 120, 58, 8, 2, 20]);
+  assert.deepEqual(EQUIP.map(n), [198, 121, 58, 8, 2, 20]);
 });
 
 test('7・8：data/ の 003 のカタパルト数は運営の推定（EST-OPS）・medium・note に推定。high にすると弾く', () => {
@@ -1973,7 +1973,8 @@ test('7・8：data/ の「A または B」は選択の組（魚雷・機雷、�
   const opts = (k, f, ch) => [...(choiceOptions(cls(data, k)[f]).get(ch)?.keys() ?? [])];
   for (const k of ['039', '035B', 'kilo']) assert.deepEqual(opts(k, 'armament', '魚雷・機雷の積み方'), ['魚雷', '機雷'], k);
   assert.deepEqual(opts('903', 'armament', '砲'), ['30 mm 遠隔操作砲', '37 mm 連装']);
-  assert.deepEqual(opts('054A', 'armament', '近接防御'), ['730型', '1130型']);
+  // 054A の 730型と 1130型は「または」でなく建造の時期の違い（段階 9 で role に直した）
+  assert.equal(choiceOptions(cls(data, '054A').armament).size, 0);
   assert.deepEqual(opts('073A', 'capacity', '戦車の積み方'), ['戦車', '63A 水陸両用戦車']);
   assert.deepEqual(opts('726', 'capacity', '積み方'), ['96式戦車', 'ZBD-05', '兵']);
   const a74 = choiceOptions(cls(data, '074A').capacity).get('兵・戦車の積み方');
@@ -2226,6 +2227,14 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
+test('9：data/ の装備の表は 98 行、性能の claim は 499。参照を付けた艦級の claim は 231（武装 136・搭載機器 95）', () => {
+  const data = eqData();
+  assert.equal(data.equipment.length, 98);
+  assert.equal(perfCount(data.equipment), 499);
+  assert.equal(refClaims(data).length, 231);
+  assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 136);
+});
+
 test('9：data/ の装備の ID は <国>-eq-<型式> で、国は開発・製造の国（ロシア・フランスの装備）', () => {
   const data = eqData();
   for (const e of data.equipment) assert.match(e.id, /^(CN|RU|FR)-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$/);
@@ -2288,6 +2297,76 @@ test('9：data/ の電子戦は名前と役目だけ（数の性能を持たな�
   const data = eqData();
   for (const e of data.equipment.filter((x) => ['ew', 'decoy'].includes(x.kind[0].v))) {
     assert.deepEqual(Object.keys(e.perf ?? {}).filter((k) => k !== 'function'), [], e.id);
+  }
+});
+
+test('9：data/ の名前だけでは装備が決まらない claim には equipment を付けない', () => {
+  const data = eqData();
+  const NO = /^(324 mm|533 mm|魚雷|機雷|汎用 VLS|VLS|VLS 発射の対潜ミサイル|対艦ミサイル|巡航ミサイル|巡航・対艦・対潜ミサイル|30 mm 遠隔操作砲|37 mm|25 mm|H\/PJ-14 30 mm|長纓（対潜ミサイル）|弾道ミサイル発射筒（試験用）|X 帯 AESA（4 面）|S 帯 2 面回転 AESA|艦首|艦首ソナー|艦首（船体）ソナー|曳航|舷側|受動探知|可変深度・曳航ソナー|曳航・可変深度ソナー|光学（電子光学）射撃管制|344型（Mineral-ME）)$/;
+  const hits = [];
+  for (const c of data.classes) {
+    for (const x of [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]) {
+      if (NO.test(x.v.name) && x.equipment) hits.push(`${c.id} ${x.v.name}`);
+    }
+  }
+  assert.deepEqual(hits, []);
+  // 型式（designation）で名指しのない 30 mm（053H3・037II）・H/PJ-14・H/PJ-15 も付けない
+  const a = (k) => cls(data, k).armament;
+  assert.ok(!a('053H3').find((x) => x.v.name === '30 mm').equipment);
+  assert.ok(!a('075').find((x) => x.v.designation === 'H/PJ-14').equipment);
+  assert.ok(!a('056').find((x) => x.v.designation === 'H/PJ-15').equipment);
+});
+
+test('9：data/ の「C-801／802」は 2 つの ID、「533 mm（魚-6・魚-10）」は魚-6 と魚-10 の ID を指す', () => {
+  const data = eqData();
+  assert.deepEqual(cls(data, '037IG').armament.find((x) => x.v.name === 'C-801／802').equipment, ['CN-eq-YJ-8', 'CN-eq-YJ-83']);
+  assert.deepEqual(cls(data, '039A').armament.find((x) => x.v.name === '533 mm（魚-6・魚-10）').equipment, ['CN-eq-Yu-6', 'CN-eq-Yu-10']);
+  assert.deepEqual(cls(data, '052D').sensors.radar.find((x) => x.v.name === '517B／518型 対空').equipment, ['CN-eq-517', 'CN-eq-518']);
+});
+
+test('9：data/ の時期の違い（054B の VLS、052D・054A の CIWS）は role で分け、割れにしない', () => {
+  const data = eqData();
+  const roles = (k, pred) => cls(data, k).armament.filter(pred).map((x) => x.role);
+  assert.deepEqual(roles('054B', (x) => x.v.name === 'H/AKJ-16'), ['1・2 番艦', '3 番艦以降']);
+  assert.deepEqual(roles('052D', (x) => x.v.name === '30 mm CIWS'), ['初期の艦', '11 番艦「太原」以降']);
+  const ciws = cls(data, '054A').armament.filter((x) => x.v.section === '近接防御');
+  assert.deepEqual(ciws.map((x) => [x.v.name, x.role, x.choice]), [['730型', '初期の艦', undefined], ['1130型', '後期の艦', undefined]]);
+  const timed = (k) => cls(data, k).armament.filter((x) => x.v.name === 'H/AKJ-16' || x.v.section === '近接防御' && /730|1130/.test(`${x.v.name}${x.v.designation ?? ''}`));
+  for (const k of ['054B', '052D', '054A']) {
+    assert.ok(timed(k).length >= 2, k);
+    assert.ok(claimGroups(timed(k), { list: true }).every((g) => !g.split), k);
+  }
+});
+
+test('9：data/ の疑いの note（055 の鷹撃-21・20、093 の鷹撃-18A、091 の鷹撃-81、054A の 344型）。値は変えない', () => {
+  const data = eqData();
+  const note = (k, f, name) => (f === 'armament' ? cls(data, k).armament : cls(data, k).sensors[f]).find((x) => x.v.name === name);
+  assert.ok(note('055', 'armament', '鷹撃-21').note.includes('同じ試射を 2 つに数えているおそれ'));
+  assert.ok(note('055', 'armament', '鷹撃-20').note.includes('同じ試射を 2 つに数えているおそれ'));
+  assert.ok(note('093', 'armament', '鷹撃-18A').note.includes('水上艦の VLS 用'));
+  assert.ok(note('091', 'armament', '鷹撃-81').note.includes('空中発射型'));
+  const r = note('054A', 'radar', '344型（Mineral-ME）');
+  assert.ok(r.note.includes('366 型'));
+  assert.equal(r.equipment, undefined);
+});
+
+test('9：data/ の取り直した WE から足した値は asof 2026-12-11 で、出典の note に取り直しを書く', () => {
+  const data = eqData();
+  const a = (k) => cls(data, k).armament;
+  const got = [
+    a('956E').find((x) => x.v.name === 'VLS（HHQ-16）'),
+    a('053H3').find((x) => x.v.name === '3200型 対潜ロケット'),
+    a('054').find((x) => x.v.name === '100 mm'),
+    a('052').find((x) => x.v.name === '100 mm'),
+    a('052').find((x) => x.v.name === '対潜ロケット'),
+    cls(data, '051C').sensors.ew.find((x) => x.v.name === '946型デコイ'),
+  ];
+  assert.deepEqual(got.map((x) => x.asof), Array(6).fill('2026-12-11'));
+  assert.equal(got[0].v.cells, 32);
+  assert.equal(got[1].v.rounds, 36);
+  assert.deepEqual([got[2].v.designation, got[3].v.designation, got[4].v.designation], ['210型', 'H/PJ-33B', 'FQF 2500']);
+  for (const id of ['WE-956', 'WE-053H3', 'WE-054', 'WE-052', 'WE-051C']) {
+    assert.ok(data.sources.find((s) => s.id === id).note.includes('2026-12-11 に取り直した'), id);
   }
 });
 
