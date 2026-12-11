@@ -1173,7 +1173,7 @@ function commonsName(s) {
 }
 
 /**
- * 20. 参考写真：ID・depicts の参照・個艦と艦級の組・利用条件の許可リストと版・credit・
+ * 20. 参考写真（出典と同じ扱いの行。id と country だけを求め、service は持たない。ROW_KINDS に入れない）：ID・depicts の参照・個艦と艦級の組・利用条件の許可リストと版・credit・
  *     Commons の名と URL・重なり・日付・目視の未確認と確度
  */
 function checkMedia(data, ids, rowsById, now, options, err) {

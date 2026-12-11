@@ -2528,6 +2528,15 @@ test('写真：ID が重なる・ID の国が country と違う・どの写っ�
   expectError(f, 'country（RU）が写っている物のどの国とも合わない');
 });
 
+test('写真：行は id と country だけを求め、service を持たせない（置けば弾く。country が無ければ弾く）', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').service = 'navy';
+  expectError(d, '形が違う：must NOT have additional properties（service）');
+  const e = examples();
+  delete media(e, 'CN-img-cls-054A-1').country;
+  expectError(e, "形が違う：must have required property 'country'");
+});
+
 test('写真：許可リストに無い利用条件を弾く（CC BY-NC・GFDL・OGL v2・台湾の條款など）', () => {
   for (const code of ['CC-BY-NC-4.0', 'GFDL', 'OGL-UK-2.0', 'GODL-India', 'Taiwan-OGDL-1.0', 'CC-BY-SA']) {
     const d = examples();
