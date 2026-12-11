@@ -2213,3 +2213,91 @@ test('装備：equipment は武装・搭載機器の claim でだけ使える（
   eqClaim(d).equipment = ['CN-eq-HHQ-9', 'CN-eq-HHQ-9'];
   expectError(d, '形が違う');
 });
+
+test('装備：data/ に装備の表の ID が他の種類と重ならない（公開データとして通る）', () => {
+  const d = fromData();
+  const all = [...d.classes, ...d.ships, ...d.units, ...d.places, ...d.equipment].map((r) => r.id);
+  assert.equal(new Set(all).size, all.length);
+});
+
+// ---- 段階 9：data/ ----
+
+const eqData = () => loadData(join(ROOT, 'data')).data;
+const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
+const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
+
+test('9：data/ の装備の ID は <国>-eq-<型式> で、国は開発・製造の国（ロシア・フランスの装備）', () => {
+  const data = eqData();
+  for (const e of data.equipment) assert.match(e.id, /^(CN|RU|FR)-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$/);
+  for (const id of ['RU-eq-AK-130', 'RU-eq-3M-54E', 'RU-eq-3S90M', 'RU-eq-S-300FM', 'FR-eq-DUBV-23']) assert.ok(data.equipment.some((e) => e.id === id), id);
+  // 派生は元の行を指し、元の行は派生でない
+  const byId = new Map(data.equipment.map((e) => [e.id, e]));
+  for (const e of data.equipment) for (const v of e.variant_of ?? []) assert.ok(!byId.get(v.v).variant_of, `${e.id} → ${v.v}`);
+  assert.equal(byId.get('CN-eq-HHQ-9B').variant_of[0].v, 'CN-eq-HHQ-9');
+  assert.equal(byId.get('CN-eq-346A').variant_of[0].v, 'CN-eq-346');
+  assert.equal(byId.get('CN-eq-YJ-18A').variant_of[0].v, 'CN-eq-YJ-18');
+});
+
+test('9：data/ の海紅旗-9・海紅旗-16 の射程・射高は陸上型・輸出型の数字として role を持つ', () => {
+  const data = eqData();
+  for (const id of ['CN-eq-HHQ-9', 'CN-eq-HHQ-9B', 'CN-eq-HHQ-16']) {
+    const p = data.equipment.find((e) => e.id === id).perf;
+    for (const k of ['range_km', 'altitude_km', 'altitude_m']) {
+      for (const x of p[k] ?? []) assert.match(x.role ?? '', /陸上型|輸出型/, `${id} ${k} ${JSON.stringify(x.v)}`);
+    }
+  }
+});
+
+test('9：data/ の射程・探知距離はどれも目標の前提（target）を持つ（前提の無い数字は null）', () => {
+  const data = eqData();
+  let withTarget = 0;
+  for (const e of data.equipment) {
+    for (const k of ['range_km', 'range_nmi', 'range_m', 'detection_range_km']) {
+      for (const x of e.perf?.[k] ?? []) {
+        assert.ok('target' in x.v, `${e.id} ${k}`);
+        if (x.v.target) withTarget++;
+      }
+    }
+  }
+  assert.ok(withTarget > 10);
+  const r517 = data.equipment.find((e) => e.id === 'CN-eq-517').perf.detection_range_km;
+  assert.deepEqual(r517.map((x) => x.v.target), [{ rcs_m2: 4 }, { type: 'ステルス機', rcs_m2: 0.1 }, null]);
+});
+
+test('9：data/ の型として決まる弾数は装備の行に置く（730・1130・H/PJ-26・Shtil・AK-630）', () => {
+  const data = eqData();
+  const rounds = (id) => data.equipment.find((e) => e.id === id).perf.rounds.map((x) => [x.v, x.role]);
+  assert.deepEqual(rounds('CN-eq-730'), [[1280, '弾倉 1']]);
+  assert.deepEqual(rounds('CN-eq-1130'), [[2560, '弾倉 2（1,280 ×2）']]);
+  assert.deepEqual(rounds('CN-eq-H-PJ-26'), [[150, '即用']]);
+  assert.deepEqual(rounds('RU-eq-3S90M'), [[24, '単装発射機 1 基の弾庫']]);
+  assert.deepEqual(rounds('RU-eq-AK-630'), [[2000, 'AK-630M'], [1000, 'AK-630M の予備']]);
+});
+
+test('9：data/ の疑わしい数字は low のまま note に疑いを書いて載せる（鷹撃-18 の重さの WZ・海紅旗-10 の重さ）', () => {
+  const data = eqData();
+  const yj18 = data.equipment.find((e) => e.id === 'CN-eq-YJ-18').perf.mass_kg;
+  assert.deepEqual(yj18.map((x) => [x.v, x.src.join(), x.conf]), [[1579, 'WE-YJ18', 'medium'], [{ min: 300, max: 330 }, 'WZ-YJ18', 'low']]);
+  assert.ok(yj18[1].note.includes('誤りのおそれ'));
+  const hq10 = data.equipment.find((e) => e.id === 'CN-eq-HHQ-10').perf.mass_kg[0];
+  assert.equal(hq10.conf, 'low');
+  assert.ok(hq10.note.includes('軽すぎる'));
+});
+
+test('9：data/ の電子戦は名前と役目だけ（数の性能を持たない）', () => {
+  const data = eqData();
+  for (const e of data.equipment.filter((x) => ['ew', 'decoy'].includes(x.kind[0].v))) {
+    assert.deepEqual(Object.keys(e.perf ?? {}).filter((k) => k !== 'function'), [], e.id);
+  }
+});
+
+test('9：data/ の装備の出典は利用条件を書く（CASI は非商用）。取れなかった資料は引いた側の note に「経由」と書く', () => {
+  const data = eqData();
+  const src = new Map(data.sources.map((s) => [s.id, s]));
+  const used = new Set();
+  JSON.stringify(data.equipment, (k, v) => { if (k === 'src') v.forEach((x) => used.add(x)); return v; });
+  for (const id of used) assert.ok(src.get(id)?.license, `${id} に利用条件が無い`);
+  assert.ok(src.get('CASI-RADAR').license.includes('非商用'));
+  for (const id of ['USCC-YJ18', 'FAS-CMPR2024', 'WE-T346', 'APL-RADAR']) assert.ok(src.get(id).note.includes('経由'), id);
+  assert.equal(src.get('WE-HQ9').revision, '1390450543');
+});
