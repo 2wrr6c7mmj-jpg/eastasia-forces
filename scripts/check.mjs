@@ -148,6 +148,14 @@ export function dateRange(claim) {
 }
 /** 日付の claim の書かれた日（幅なら min）。期間の端を補うのに使う */
 const datePoint = (v) => lowerBound(typeof v === 'string' ? v : v.min);
+/**
+ * 期間の端（from / to）のいちばん早い読み lo と遅い読み hi。
+ * 日付なら、その期間のはじめ（2021 → 2021-01-01）を lo・hi とする。幅 {min, max} なら min のはじめと max の終わり
+ */
+export function periodEdge(d) {
+  if (typeof d === 'string') return { lo: lowerBound(d), hi: lowerBound(d) };
+  return { lo: lowerBound(d.min), hi: upperBound(d.max) };
+}
 
 // ---- claim のまとまり ----
 
@@ -273,8 +281,8 @@ export function checkData(data, files = {}, options = {}) {
         }
         if (isClaim(node)) {
           // 7. from ≦ to（from は含み、to は含まない）
-          if (node.from && node.to && lowerBound(node.from) > lowerBound(node.to)) {
-            err(kind, ptr, `from（${node.from}）が to（${node.to}）より後`);
+          if (node.from && node.to && periodEdge(node.from).lo > periodEdge(node.to).hi) {
+            err(kind, ptr, `from（${JSON.stringify(node.from)}）が to（${JSON.stringify(node.to)}）より後`);
           }
           // 8. item は一覧の項目だけで使う
           if (node.item !== undefined && !LIST_FIELDS.has(field)) {
@@ -287,7 +295,7 @@ export function checkData(data, files = {}, options = {}) {
           }
         }
         // 10. 暦として正しい日付（2 月 30 日などを弾く）。asof は未来でない
-        if (typeof node === 'string' && DATE_RE.test(node) && /\/(v|asof|from|to|date|date_end|v\/min|v\/max)$/.test(ptr)) {
+        if (typeof node === 'string' && DATE_RE.test(node) && /\/(v|asof|from|to|date|date_end|(v|from|to)\/(min|max))$/.test(ptr)) {
           if (!isRealDate(node)) err(kind, ptr, `ありえない日付：${node}`);
           else if (ptr.endsWith('/asof') && lowerBound(node) > now) err(kind, ptr, `asof が未来の日付：${node}`);
         }
@@ -387,13 +395,14 @@ export function checkData(data, files = {}, options = {}) {
     if (!transferred && s.transferred_to) err('ships', `/${i}/transferred_to`, 'transferred_to があるのに status に transferred が無い');
   });
 
-  // 15a. 旧名（note が「旧名」で始まる名前の claim）は to で終える。to が無いと、いまの名前として読める
+  // 15a. 旧名は role: "旧名" で示す（割れでなく改名として読む）。note だけで「旧名」と書くと、いまの名前の割れとして読める。
+  //      role が旧名なら、改名の日が分からず to が無くても通す
   for (const kind of ['ships', 'units']) {
     data[kind].forEach((r, i) => {
       for (const key of HISTORY_FIELDS[kind].filter((k) => k.startsWith('name_'))) {
         (r[key] ?? []).forEach((c, j) => {
-          if (c.note?.startsWith('旧名') && !c.to) {
-            err(kind, `/${i}/${key}/${j}`, `旧名に to が無い（いまの名前として読める）：${JSON.stringify(c.v)}`);
+          if (c.note?.startsWith('旧名') && c.role !== '旧名') {
+            err(kind, `/${i}/${key}/${j}`, `旧名に role: "旧名" が無い（いまの名前として読める）：${JSON.stringify(c.v)}`);
           }
         });
       }
@@ -466,20 +475,23 @@ export function checkData(data, files = {}, options = {}) {
   //       退役・移管の印が無い艦の最後の番号は、いまも使っている（終わりは無い）
   //     端が分からないまま重なりうるときは注意に留める。ただし、いまも使っている 2 隻なら誤り
   const FOREVER = '9999-12-31';
+  // 端は { lo, hi }（いちばん早い読みと遅い読み）で持つ。日付なら lo = hi、幅 {min, max} なら幅の両端
+  const minOf = (xs) => (xs.length ? xs.reduce((a, b) => (a < b ? a : b)) : null);
+  const edge = (list) => (list.length ? { lo: minOf(list.map((x) => x.lo)), hi: minOf(list.map((x) => x.hi)) } : null);
   const shipSpan = (s) => {
-    const starts = [
-      ...(s.status ?? []).filter((c) => c.from).map((c) => lowerBound(c.from)),
-      ...(s.launched ?? []).map((c) => datePoint(c.v)),
-      ...(s.commissioned ?? []).map((c) => datePoint(c.v)),
-    ].sort();
-    const ends = [
-      ...(s.decommissioned ?? []).map((c) => datePoint(c.v)),
-      ...(s.status ?? []).filter((c) => (c.v === 'retired' || c.v === 'transferred') && c.from).map((c) => lowerBound(c.from)),
-    ].sort();
+    const start = edge([
+      ...(s.status ?? []).filter((c) => c.from).map((c) => periodEdge(c.from)),
+      ...(s.launched ?? []).map((c) => periodEdge(datePoint(c.v))),
+      ...(s.commissioned ?? []).map((c) => periodEdge(datePoint(c.v))),
+    ]);
+    const end = edge([
+      ...(s.decommissioned ?? []).map((c) => periodEdge(datePoint(c.v))),
+      ...(s.status ?? []).filter((c) => (c.v === 'retired' || c.v === 'transferred') && c.from).map((c) => periodEdge(c.from)),
+    ]);
     const gone = (s.decommissioned ?? []).length > 0 || (s.status ?? []).some((c) => c.v === 'retired' || c.v === 'transferred');
-    return { start: starts[0] ?? null, end: ends[0] ?? (gone ? null : FOREVER), gone };
+    return { start, end: end ?? (gone ? null : { lo: FOREVER, hi: FOREVER }), gone };
   };
-  const hulls = new Map(); // `${country}:${番号}` → [{ ship, i, j, start, end, current }]
+  const hulls = new Map(); // [国, 接頭辞, 番号] → [{ ship, i, j, start, end, current, conflicts }]
   data.ships.forEach((s, i) => {
     const span = shipSpan(s);
     const hs = s.hull_numbers ?? [];
@@ -487,21 +499,26 @@ export function checkData(data, files = {}, options = {}) {
       const first = j === 0;
       const last = j === hs.length - 1;
       let start;
-      if (h.from) start = lowerBound(h.from);
+      if (h.from) start = periodEdge(h.from);
       else if (first) start = span.start;
-      else start = hs[j - 1].to ? lowerBound(hs[j - 1].to) : null;
+      else start = hs[j - 1].to ? periodEdge(hs[j - 1].to) : null;
       let end;
-      if (h.to) end = lowerBound(h.to);
-      else if (!last) end = hs[j + 1].from ? lowerBound(hs[j + 1].from) : null;
+      if (h.to) end = periodEdge(h.to);
+      else if (!last) end = hs[j + 1].from ? periodEdge(hs[j + 1].from) : null;
       else end = span.end;
       const current = last && !h.to && !span.gone;
       const key = JSON.stringify([s.country, h.prefix ?? '', h.v]); // 接頭辞（北救 など）と番号の組で見る
       if (!hulls.has(key)) hulls.set(key, []);
-      hulls.get(key).push({ ship: s.id, i, j, start, end, current });
+      hulls.get(key).push({ ship: s.id, i, j, start, end, current, conflicts: h.conflicts_with ?? [] });
       // 古い順に並んでいる
-      if (!first && h.from && hs[j - 1].from && lowerBound(h.from) < lowerBound(hs[j - 1].from)) {
+      if (!first && h.from && hs[j - 1].from && periodEdge(h.from).hi < periodEdge(hs[j - 1].from).lo) {
         err('ships', `/${i}/hull_numbers/${j}`, '艦番号は古い順に並べる（from が前の番号より前）');
       }
+      // conflicts_with の先は別の個艦
+      (h.conflicts_with ?? []).forEach((id, k) => {
+        if (id === s.id) err('ships', `/${i}/hull_numbers/${j}/conflicts_with/${k}`, 'conflicts_with が自分自身を指している');
+        else if (ids.get(id) !== 'ships') err('ships', `/${i}/hull_numbers/${j}/conflicts_with/${k}`, `conflicts_with の先が個艦に無い：${id}`);
+      });
     });
   });
   const before = (a, b) => (a === null || b === null ? true : a < b); // 端が分からなければ重なりうる
@@ -511,12 +528,21 @@ export function checkData(data, files = {}, options = {}) {
         const x = list[a];
         const y = list[b];
         if (x.ship === y.ship) continue;
-        if (!(before(x.start, y.end) && before(y.start, x.end))) continue;
-        const known = [x.start, x.end, y.start, y.end].every((d) => d !== null);
+        // 重なりうる：いちばん早い始まりが、相手のいちばん遅い終わりより前
+        if (!(before(x.start?.lo ?? null, y.end?.hi ?? null) && before(y.start?.lo ?? null, x.end?.hi ?? null))) continue;
+        // 必ず重なる：端がすべて分かっていて、いちばん遅い始まりが、相手のいちばん早い終わりより前
+        const known = [x.start, x.end, y.start, y.end].every((d) => d !== null)
+          && x.start.hi < y.end.lo && y.start.hi < x.end.lo;
         const [, prefix, number] = JSON.parse(key);
         const msg = `艦番号 ${prefix}${number} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
-        if (x.current && y.current) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
-        else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
+        if (x.current && y.current) {
+          // 出典どうしで同じ番号を当てていると明示した組（互いに conflicts_with で指す）だけ注意に下げる
+          if (x.conflicts.includes(y.ship) && y.conflicts.includes(x.ship)) {
+            warn('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役。conflicts_with で示した出典どうしの割れ）`);
+          } else {
+            err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
+          }
+        } else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
         else warn('ships', `/${y.i}/hull_numbers/${y.j}`,
           `${msg}かもしれない（期間の端が分からない。改番・退役・移管の日か from / to が分かれば足す）`);
       }
@@ -534,10 +560,10 @@ export function checkData(data, files = {}, options = {}) {
             const y = cs[b];
             if (!(x.from || x.to) || !(y.from || y.to)) continue; // 期間の無い claim は割れとして読む
             if (JSON.stringify(x.v) === JSON.stringify(y.v) || (x.role ?? '') !== (y.role ?? '')) continue;
-            const xs = x.from ? lowerBound(x.from) : null;
-            const xe = x.to ? lowerBound(x.to) : null;
-            const ys = y.from ? lowerBound(y.from) : null;
-            const ye = y.to ? lowerBound(y.to) : null;
+            const xs = x.from ? periodEdge(x.from).lo : null;
+            const xe = x.to ? periodEdge(x.to).hi : null;
+            const ys = y.from ? periodEdge(y.from).lo : null;
+            const ye = y.to ? periodEdge(y.to).hi : null;
             if (before(xs, ye) && before(ys, xe)) {
               warn(kind, `/${i}/${key}/${b}`,
                 `${key} の期間が重なる：${JSON.stringify(x.v)} と ${JSON.stringify(y.v)}（割れでなければ from / to を直す）`);
