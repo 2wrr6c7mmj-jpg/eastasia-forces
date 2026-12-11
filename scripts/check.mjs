@@ -387,6 +387,27 @@ export function checkData(data, files = {}, options = {}) {
     });
   }
 
+  // 13b. 個艦の所属（unit）の部隊は同じ国で、軍種が個艦と同じか統合（joint）。
+  //      部隊の上の部隊（parent）は同じ国で、自分自身を指さない
+  data.ships.forEach((s, i) => {
+    (s.unit ?? []).forEach((c, j) => {
+      const u = rowsById.get(c.v);
+      if (!u || ids.get(c.v) !== 'units') return;
+      if (u.country !== s.country) err('ships', `/${i}/unit/${j}/v`, `所属の部隊が別の国：${c.v}（${u.country}）、個艦は ${s.country}`);
+      if (u.service !== s.service && u.service !== 'joint') {
+        err('ships', `/${i}/unit/${j}/v`, `所属の部隊が別の軍種：${c.v}（${u.service}）、個艦は ${s.service}`);
+      }
+    });
+  });
+  data.units.forEach((u, i) => {
+    (u.parent ?? []).forEach((c, j) => {
+      if (c.v === u.id) { err('units', `/${i}/parent/${j}/v`, '上の部隊が自分自身を指している'); return; }
+      const p = rowsById.get(c.v);
+      if (!p || ids.get(c.v) !== 'units') return;
+      if (p.country !== u.country) err('units', `/${i}/parent/${j}/v`, `上の部隊が別の国：${c.v}（${p.country}）、部隊は ${u.country}`);
+    });
+  });
+
   // 14. 上下関係（部隊の parent、艦級の variant_of）が輪にならない
   const findCycles = (kind, key, label) => {
     const next = new Map(data[kind].map((r) => [r.id, (r[key] ?? []).map((p) => p.v)]));

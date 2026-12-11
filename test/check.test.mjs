@@ -315,6 +315,105 @@ test('整合：部隊の上下関係の輪を弾く', () => {
   expectError(d, '部隊の上下関係が輪になる');
 });
 
+test('部隊：3 段の上下関係の輪を弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-eastern-tc').parent = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '部隊の上下関係が輪になる');
+});
+
+test('部隊：上の部隊が自分自身を指すと弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-esf-dd3').parent[0].v = 'CN-unit-esf-dd3';
+  expectError(d, '上の部隊が自分自身を指している');
+});
+
+test('部隊：参照の先が無い所属・上の部隊・駐屯地を弾く', () => {
+  for (const [kind, id, key, v] of [
+    ['ships', 'CN-ship-133', 'unit', 'CN-unit-nowhere'],
+    ['units', 'CN-unit-esf-dd3', 'parent', 'CN-unit-nowhere'],
+    ['units', 'CN-unit-esf-dd3', 'garrison', 'CN-place-nowhere'],
+  ]) {
+    const d = examples();
+    row(d[kind], id)[key][0].v = v;
+    expectError(d, `参照の先が無い：${v}`);
+  }
+});
+
+test('部隊：所属・駐屯地に違う種類の ID を書くと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').unit[0].v = 'CN-place-example-base';
+  expectError(d, '形が違う');
+  const d2 = examples();
+  row(d2.units, 'CN-unit-esf-dd3').garrison[0].v = 'CN-unit-esf';
+  expectError(d2, '形が違う');
+});
+
+test('部隊：所属の部隊が別の国なら弾く', () => {
+  const d = examples();
+  d.units.push({ ...structuredClone(row(d.units, 'CN-unit-esf-dd3')), id: 'TW-unit-x', country: 'TW', parent: undefined });
+  delete d.units.at(-1).parent;
+  row(d.ships, 'CN-ship-133').unit[0].v = 'TW-unit-x';
+  expectError(d, '所属の部隊が別の国');
+});
+
+test('部隊：所属の部隊が別の軍種なら弾き、統合（joint）の部隊は通す', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-esf-dd3').service = 'army';
+  expectError(d, '所属の部隊が別の軍種');
+  const d2 = examples();
+  row(d2.ships, 'CN-ship-133').unit[0].v = 'CN-unit-eastern-tc';
+  expectNoError(d2);
+});
+
+test('部隊：上の部隊が別の国なら弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-eastern-tc').country = 'CN';
+  d.units.push({ ...structuredClone(row(d.units, 'CN-unit-eastern-tc')), id: 'TW-unit-y', country: 'TW' });
+  row(d.units, 'CN-unit-esf').parent[0].v = 'TW-unit-y';
+  expectError(d, '上の部隊が別の国');
+});
+
+test('5：data/ の部隊はどれも上をたどると海軍（CN-unit-plan）に着く', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const byId = new Map(data.units.map((u) => [u.id, u]));
+  for (const u of data.units) {
+    let x = u;
+    for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
+    assert.equal(x.id, 'CN-unit-plan', `${u.id} が海軍に着かない`);
+  }
+});
+
+test('5：data/ に学習知識（CK）の出典が無い', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  assert.ok(!data.sources.some((s) => /^CK($|-)/.test(s.id)));
+});
+
+test('5：data/ の出典で割れる 5 隻（543・535・517・501・555）は所属の claim が 2 つ以上で、値が違う', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const id of ['CN-ship-543', 'CN-ship-535-yuxi', 'CN-ship-517', 'CN-ship-501-shihezi', 'CN-ship-555']) {
+    const s = data.ships.find((x) => x.id === id);
+    assert.ok(new Set((s.unit ?? []).map((c) => c.v)).size >= 2, `${id} の所属が割れていない`);
+  }
+});
+
+test('5：data/ の座標はどれも運営の観測（EST-OBS）を出典にする', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const p of data.places) {
+    for (const c of p.coords ?? []) assert.deepEqual(c.src, ['EST-OBS'], p.id);
+  }
+});
+
+test('5：data/ の所属の確度は、同じ出典の母港の確度を超えない', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const rank = { low: 0, medium: 1, high: 2 };
+  for (const s of data.ships) {
+    for (const u of s.unit ?? []) {
+      const ports = (s.homeport ?? []).filter((p) => JSON.stringify(p.src) === JSON.stringify(u.src));
+      for (const p of ports) assert.ok(rank[u.conf] <= rank[p.conf], `${s.id} の所属 ${u.v} の確度が母港より高い`);
+    }
+  }
+});
+
 test('整合：幅の min が max より大きいと弾く', () => {
   const d = examples();
   row(d.classes, 'CN-cls-002').specs.displacement_full_t[0].v = { min: 70000, max: 60000 };

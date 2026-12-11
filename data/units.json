@@ -1,1 +1,2816 @@
-[]
+[
+  {
+    "id": "CN-unit-plan",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国人民解放軍海軍",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国人民解放军海军",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "People's Liberation Army Navy",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦区海軍",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北部戦区海軍",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "北部战区海军",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Northern Theater Command Navy",
+        "src": [
+          "WP-EN-202611"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-plan",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-etn",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦区海軍",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東部戦区海軍",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "东部战区海军",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Eastern Theater Command Navy",
+        "src": [
+          "WP-EN-202611"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-plan",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-ningbo",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-stn",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦区海軍",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南部戦区海軍",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "南部战区海军",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Southern Theater Command Navy",
+        "src": [
+          "WP-EN-202611"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-plan",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "high",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn-lushun-base",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "旅順基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "旅顺基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-lushun",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn-qingdao-base",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "青島基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "青岛基地",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn-dd1",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第1支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第1支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-guzhenkou",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "古鎮口"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 11 駆 5 護"
+  },
+  {
+    "id": "CN-unit-ntn-dd10",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第10支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第10支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-lushun",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "旅順口東港"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 8 駆 5 護"
+  },
+  {
+    "id": "CN-unit-ntn-ss2",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第2支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第2支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "市北"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 9 隻（039・039G。320 など）。内訳は抜粋で一部しか読めていない"
+  },
+  {
+    "id": "CN-unit-ntn-ss12",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第12支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第12支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-lushun",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "旅順口"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 10 隻（12 隻とも）。039B ×6（340〜344・347）、残りの型式は読めていない"
+  },
+  {
+    "id": "CN-unit-ntn-css1",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "作戦支援艦第1支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "作战支援舰第1支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn-ls1",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "登陸艦第1大隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "登陆舰第1大队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn-qingdao-base",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ntn-ssbase1",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "基地",
+        "src": [
+          "ZW-NTN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第一基地",
+        "src": [
+          "ZW-NTN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第一基地",
+        "src": [
+          "ZW-NTN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-jianggezhuang",
+        "src": [
+          "ZW-NTN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "姜哥荘"
+      }
+    ],
+    "note": "規模（隻数）：ORF（2024-10）は姜哥荘に攻撃型原潜 2〜3 隻。中国語版 WP は北部に 093 型 4 隻（長征13〜16号）"
+  },
+  {
+    "id": "CN-unit-ntn-mcm11",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "掃雷艦第11大隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "扫雷舰第11大队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-dalian-naval",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 8 隻：081A ×4（730 青州・731 禹城・732 無棣・733 宣威）・082II ×4（734 栄成・735 恵民・736 東港・737 芷江）"
+  },
+  {
+    "id": "CN-unit-ntn-ff11",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第11支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第11支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn-lushun-base",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-haiyangdao",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "長海の海洋島"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 4 隻"
+  },
+  {
+    "id": "CN-unit-ntn-ff12",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第12支隊",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第12支队",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ntn-qingdao-base",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "知乎（2026）"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-weihai",
+        "src": [
+          "ZW-NTN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 7 隻"
+  },
+  {
+    "id": "CN-unit-etn-ss22",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第22支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第22支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-daxie",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "大榭島"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP・知乎は 10 隻：039A ×4（330〜333）・039B ×6（334〜339）"
+  },
+  {
+    "id": "CN-unit-etn-ss42",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第42支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第42支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-xiangshan",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "象山"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP・知乎は 6 隻：636 ×2（366・367）・636M ×4（368〜371）"
+  },
+  {
+    "id": "CN-unit-etn-dd3",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第3支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第3支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "定海"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 10 駆 5 護"
+  },
+  {
+    "id": "CN-unit-etn-dd6",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第6支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第6支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "定海"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 11 駆 6 護"
+  },
+  {
+    "id": "CN-unit-etn-css2",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "作戦支援艦第2支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "作战支援舰第2支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-etn-mcm9",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "掃雷艦第9大隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "扫雷舰第9大队",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-changtu",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "長塗"
+      }
+    ],
+    "note": "規模（隻数）：8 隻（確度 low）：知乎（2026）は東部全体で 081 系 ×4・082II ×4・082I ×4 とし、上海の 4 隻を除いた残り。081A 710 仁懐・082II 712 如東・714 鎮賚など"
+  },
+  {
+    "id": "CN-unit-etn-ptg-zhoushan",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "導弾快艇大隊（舟山）",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "导弹快艇大队",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：知乎（2026）は東部の 3 個大隊で 022 型計 36 隻。中国語版 WP は上海・舟山・福建に各 1 個の大隊"
+  },
+  {
+    "id": "CN-unit-etn-ls5",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "登陸艦第5支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "登陆舰第5支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-shanghai",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "虬江碼頭"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-etn-ff14",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第14支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第14支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-wusong",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "呉淞"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 8 隻"
+  },
+  {
+    "id": "CN-unit-etn-mcm4",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-ETN",
+          "GS-PLAN"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "掃雷艦第4大隊",
+        "src": [
+          "ZW-ETN",
+          "GS-PLAN"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "扫雷舰第4大队",
+        "src": [
+          "ZW-ETN",
+          "GS-PLAN"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "GS-PLAN"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-shanghai",
+        "src": [
+          "ZW-ETN",
+          "GS-PLAN"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 4 隻：081 ×2（705 張家港・706 靖江）・082II ×2（704 霍邱・707 昆山）。大隊の番号は GlobalSecurity による"
+  },
+  {
+    "id": "CN-unit-etn-ptg-shanghai",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "導弾快艇大隊（上海）",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "导弹快艇大队",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-shanghai",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-etn-ff13",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第13支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第13支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-lianyungang",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "連島"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 2 隻"
+  },
+  {
+    "id": "CN-unit-etn-ff15",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第15支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第15支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-ningde",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "三都澳"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 15 隻"
+  },
+  {
+    "id": "CN-unit-etn-ptg-ningde",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "導弾快艇大隊（寧徳）",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "导弹快艇大队",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-ningde",
+        "src": [
+          "ZW-ETN",
+          "ZH-ETN2026"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-etn-ff16",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第16支隊",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第16支队",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-xiamen",
+        "src": [
+          "ZW-ETN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 7 隻"
+  },
+  {
+    "id": "CN-unit-stn-dd2",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第2支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第2支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "麻斜"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 9 駆 6 護"
+  },
+  {
+    "id": "CN-unit-stn-ls6",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "登陸艦第6支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "登陆舰第6支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-stn-css3",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "作戦支援艦第3支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "作战支援舰第3支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "赤坎"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-stn-mcm76",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "掃雷艦第76大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "扫雷舰第76大队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-xuwen",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "徐聞"
+      }
+    ],
+    "note": "規模（隻数）：知乎（2023）は 082I ×6（722〜727）。知乎は 082II もこの大隊とし、中国語版 WP と割り振りが違う"
+  },
+  {
+    "id": "CN-unit-stn-dd9",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駆逐艦第9支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驱逐舰第9支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-yalongwan",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "亜龍湾"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 12 駆 5 護"
+  },
+  {
+    "id": "CN-unit-stn-ss32",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第32支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第32支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-yulin",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "楡林"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP・知乎は 8 隻：039G ×4（324〜326・329）・636M ×4（372〜375）"
+  },
+  {
+    "id": "CN-unit-stn-ff19",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第19支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第19支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-yulin",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "楡林"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 7 隻"
+  },
+  {
+    "id": "CN-unit-stn-ssbase2",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "基地",
+        "src": [
+          "ZW-STN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第二基地",
+        "src": [
+          "ZW-STN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第二基地",
+        "src": [
+          "ZW-STN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-longpo",
+        "src": [
+          "ZW-STN",
+          "ORF-SR234"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "龍坡"
+      }
+    ],
+    "note": "規模（隻数）：ORF（2024-10）は 094 型の全数（6〜7 隻）と攻撃型原潜 4〜5 隻が龍坡"
+  },
+  {
+    "id": "CN-unit-stn-ss52",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦第52支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜艇第52支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-xiachuan",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP・知乎は 6 隻：035B ×4（310〜313）・039B ×2（345・346）"
+  },
+  {
+    "id": "CN-unit-stn-ff17",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第17支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第17支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-huangpu-naval",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "黄埔"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 9 隻"
+  },
+  {
+    "id": "CN-unit-stn-hk",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "駐香港部隊艦艇大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "驻香港部队舰艇大队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-stonecutters",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "昂船洲"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-stn-ff18",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "護衛艦第18支隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "护卫舰第18支队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-beihai",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 11 隻"
+  },
+  {
+    "id": "CN-unit-stn-mcm10",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "掃雷艦第10大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "扫雷舰第10大队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-jiangmen",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "新会"
+      }
+    ],
+    "note": "規模（隻数）：中国語版 WP は 10 隻：081 系 ×6（瀏陽・瀘渓・孝義・台山・常熟・鶴山）・082II ×4（746 開平・747 赤壁・728 河間・729 赤水）"
+  },
+  {
+    "id": "CN-unit-stn-ptg33",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "導弾艇第33大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "导弹艇第33大队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-shangchuan",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "上川島"
+      }
+    ],
+    "note": "規模（隻数）：知乎（2023）は 022 型 12 隻"
+  },
+  {
+    "id": "CN-unit-stn-ptg34",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "導弾艇第34大隊",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "导弹艇第34大队",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-shantou",
+        "src": [
+          "ZW-STN",
+          "ZH-MISC"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "汕頭の礐石"
+      }
+    ],
+    "note": "規模（隻数）：知乎（2023）は 022 型 12 隻"
+  }
+]

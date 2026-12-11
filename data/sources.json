@@ -836,5 +836,291 @@
     "retrieved": "2026-12-10",
     "lang": "zh",
     "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "ZW-NTN",
+    "kind": "web",
+    "title": "中 WP「中国人民解放军北部战区海军」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E5%8C%97%E9%83%A8%E6%88%98%E5%8C%BA%E6%B5%B7%E5%86%9B",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-08〜09 の版。検索結果の抜粋で確認（本文は取得できなかった）"
+  },
+  {
+    "id": "ZW-ETN",
+    "kind": "web",
+    "title": "中 WP「东海舰队」（东部战区海军）",
+    "url": "https://zh.wikipedia.org/zh-hans/%E4%B8%9C%E6%B5%B7%E8%88%B0%E9%98%9F",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-08〜09 の版。検索結果の抜粋で確認（本文は取得できなかった）"
+  },
+  {
+    "id": "ZW-STN",
+    "kind": "web",
+    "title": "中 WP「中国人民解放军南部战区海军」",
+    "url": "https://zh.wikipedia.org/zh-hans/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E5%8D%97%E9%83%A8%E6%88%98%E5%8C%BA%E6%B5%B7%E5%86%9B",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-08〜09 の版。検索結果の抜粋で確認（本文は取得できなかった）"
+  },
+  {
+    "id": "ZH-NTN2023",
+    "kind": "web",
+    "title": "知乎「2023年北部战区海军舰艇战力」",
+    "url": "https://zhuanlan.zhihu.com/p/659463468",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "愛好家の記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の抜粋のみ（自動取得を robots.txt で拒否している）"
+  },
+  {
+    "id": "ZH-ETN2026",
+    "kind": "web",
+    "title": "知乎 東部戦区海軍の編制と装備の整理（2026 年更新版）",
+    "url": "https://zhuanlan.zhihu.com/p/2008564299409401252",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "愛好家の記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の抜粋のみ（自動取得を robots.txt で拒否している）"
+  },
+  {
+    "id": "ZH-STN2023",
+    "kind": "web",
+    "title": "知乎 南部戦区海軍（2023）",
+    "url": "https://zhuanlan.zhihu.com/p/659455771",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "愛好家の記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の抜粋のみ（自動取得を robots.txt で拒否している）"
+  },
+  {
+    "id": "ZH-MISC",
+    "kind": "analysis",
+    "title": "知乎の編制まとめ（2023〜2026）のうち、記事ごとに分けられないもの",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "愛好家の記事。事実（値）だけを使い、本文は載せない",
+    "note": "運営が検索結果の抜粋から拾った値のまとめ。記事の URL を記録していないので、記事ごとに分けていない（年は claim の note に書く）"
+  },
+  {
+    "id": "TX-MISC",
+    "kind": "analysis",
+    "title": "腾讯新闻・网易・新浪の軍事記事のまとめ",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "愛好家の記事で、初期の噂を含む。運営が検索結果から拾った値のまとめ。記事の URL を記録していないので、記事ごとに分けていない"
+  },
+  {
+    "id": "CM-GMW20240604",
+    "kind": "web",
+    "title": "光明網 2024-06-04（東部戦区。淮北艦・衢州艦）",
+    "url": "https://m.gmw.cn/2024-06/04/content_1303754277.htm",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-GMW20260822",
+    "kind": "web",
+    "title": "光明網 2026-08-22（央視軍事。寧徳艦）",
+    "url": "https://m.gmw.cn/2026-08/22/content_1304552167.htm",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-HQ202601",
+    "kind": "web",
+    "title": "環球網 2026-01（央視。青島某軍港の南昌艦・西寧艦・濰坊艦）",
+    "url": "https://mil.huanqiu.com/article/4PopnfCzcuY",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-CNS20260423",
+    "kind": "web",
+    "title": "中新網 2026-04-23（鄂爾多斯艦を大連で公開）",
+    "url": "https://www.chinanews.com.cn/gn/2026/04-23/10609071.shtml",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-HQ20260423",
+    "kind": "web",
+    "title": "環球網 2026-04-23（南寧艦・崑崙山艦・烏倫古湖艦を湛江で公開）",
+    "url": "https://mil.huanqiu.com/article/4RHSBPalSFn",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-XH20250808",
+    "kind": "web",
+    "title": "新華網 2025-08-08（人民海軍。漯河艦・呼倫湖艦・日照艦）",
+    "url": "https://www.news.cn/milpro/20250808/2076387179f84883aaa4f63c52b7eb31/c.html",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-YZWB20260314",
+    "kind": "web",
+    "title": "揚子晩報網 2026-03-14（央視新聞。055 型 109・110）",
+    "url": "https://www.yzwb.net/news/txs/202603/t20260314_331583.html",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-PAPER20260828",
+    "kind": "web",
+    "title": "澎湃新聞 2026-08-28（新華社。哈爾浜艦の退役）",
+    "url": "https://m.thepaper.cn/newsDetail_forward_33965091",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-CD20260117",
+    "kind": "web",
+    "title": "中国日報網 2026-01-17（新華社。南部戦区海軍某駆逐艦支隊の訓練）",
+    "url": "https://cn.chinadaily.com.cn/a/202601/17/WS696b18dfa310942cc499ba4d.html",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-XH20260702",
+    "kind": "web",
+    "title": "新華網 2026-07-02（南寧艦・衡陽艦の香港訪問）",
+    "url": "https://www.news.cn/gangao/20260702/b655406791f84593b7cb187c6120b8fe/c.html",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-GC20260812",
+    "kind": "web",
+    "title": "観察者網 2026-08-12（昆明艦・岳陽艦・駱馬湖艦）",
+    "url": "https://www.guancha.cn/military-affairs/2026_08_12_827039.shtml",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-MISC",
+    "kind": "analysis",
+    "title": "中国国営メディア（新華社・央視・環球時報・中新社・解放軍報・人民海軍・中国軍号）の報道のまとめ",
+    "retrieved": "2026-11-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "運営が拾った報道のうち、記事の URL を記録していないもの。記事ごとに分けられないのでまとめた。国営報道は支隊を「某支隊」、港を「某軍港」としか書かない"
+  },
+  {
+    "id": "WP-EN-202611",
+    "kind": "analysis",
+    "title": "英語版 Wikipedia の艦隊・艦艇一覧の頁（2026-11 取得）のまとめ",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁ごとに分けていない（頁の URL を記録していない）。艦隊までは書くが、艦名と艦番号に誤りがあった。南海艦隊の頁は WP-EN-SSF"
+  },
+  {
+    "id": "WP-EN-SSF",
+    "kind": "web",
+    "title": "英 WP「South Sea Fleet」",
+    "url": "https://en.wikipedia.org/wiki/South_Sea_Fleet",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "誤記の多い頁"
+  },
+  {
+    "id": "NN-202603-903",
+    "kind": "web",
+    "title": "Naval News 2026-03「Chinese Navy inducts more Type 903 fleet replenishment ships」",
+    "url": "https://www.navalnews.com/naval-news/2026/03/chinese-navy-inducts-more-type-903-fleet-replenishment-ships/",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NN-MISC",
+    "kind": "analysis",
+    "title": "Naval News の記事のまとめ",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "運営が拾った記事のうち、URL を記録していないもの。記事ごとに分けられないのでまとめた"
+  },
+  {
+    "id": "USNI-20251119",
+    "kind": "web",
+    "title": "USNI News 2025-11-19（福建の母港）",
+    "url": "https://news.usni.org/2025/11/19/video-chinas-newest-carrier-conducts-first-at-sea-training-with-strike-group",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "USNI-MISC",
+    "kind": "analysis",
+    "title": "USNI News の記事のまとめ",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "運営が拾った記事のうち、URL を記録していないもの。記事ごとに分けられないのでまとめた"
+  },
+  {
+    "id": "AR-2025-052DM",
+    "kind": "web",
+    "title": "Army Recognition 2025（菏沢・駐馬店）",
+    "url": "https://armyrecognition.com/news/navy-news/2025/china-strengthens-north-fleet-air-defense-with-new-type-052dm-destroyers-heze-and-zhumadian",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "ORF-SR234",
+    "kind": "web",
+    "title": "ORF Special Report 234（2024-10-21）「China's nuclear submarine bases: a stocktaking」",
+    "url": "https://www.orfonline.org/research/china-s-nuclear-submarine-bases-a-stocktaking",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "研究機関の報告。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CDB-202602",
+    "kind": "web",
+    "title": "china-defense blog 2026-02（903A 型 2 隻）",
+    "url": "https://china-defense.blogspot.com/2026/02/two-new-type-903a-replenishment-ships.html",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "ブログ。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "GS-PLAN",
+    "kind": "web",
+    "title": "GlobalSecurity「People's Liberation Army Navy」編成表",
+    "url": "https://www.globalsecurity.org/military/world/china/plan.htm",
+    "retrieved": "2026-11-12",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない",
+    "note": "日付なし"
+  },
+  {
+    "id": "EST-OBS",
+    "kind": "analysis",
+    "title": "運営の観測（世界情勢観測の監視範囲）",
+    "retrieved": "2026-12-11",
+    "lang": "ja",
+    "note": "座標は世界情勢観測が衛星画像で見ている範囲の中心。基地の正確な位置や境界ではない"
   }
 ]
