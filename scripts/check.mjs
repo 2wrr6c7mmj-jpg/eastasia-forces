@@ -104,6 +104,10 @@ export function loadData(dir) {
 
 const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 
+/** parent を持たなくてよい最上位の部隊の階層名 */
+export const TOP_ECHELONS = ['軍種', '戦区'];
+const CONF_RANK = { low: 0, medium: 1, high: 2 };
+
 /** 名前の項目（name_ja・name_latin など）で使える role */
 export const NAME_ROLES = ['旧名'];
 
@@ -187,7 +191,7 @@ const dateEdge = (c) => periodEdge(c.v, c.qualifier);
  * - どの項目も：role・期間（from / to）が違えば別のまとまり（両方正しい値）
  * 同じまとまりの中で v が 2 つ以上あれば、出典どうしで値が割れている（split）。
  */
-export function claimGroups(claims, { list = false } = {}) {
+export function claimGroups(claims, { list = false, compatible = (a, b) => a === b } = {}) {
   const groups = new Map();
   claims.forEach((c, i) => {
     const item = list ? (c.item ?? `#${i}`) : '';
@@ -195,10 +199,44 @@ export function claimGroups(claims, { list = false } = {}) {
     if (!groups.has(key)) groups.set(key, { item: c.item, role: c.role, from: c.from, to: c.to, claims: [] });
     groups.get(key).claims.push(c);
   });
-  return [...groups.values()].map((g) => ({
-    ...g,
-    split: new Set(g.claims.map((c) => JSON.stringify(c.v))).size > 1,
-  }));
+  return [...groups.values()].map((g) => {
+    // 合わない値の組（compatible で合うとみなす組は割れにしない。所属なら部隊のツリーの上下）
+    const values = [...new Set(g.claims.map((c) => JSON.stringify(c.v)))].map((v) => JSON.parse(v));
+    const conflicts = [];
+    for (let a = 0; a < values.length; a++) {
+      for (let b = a + 1; b < values.length; b++) {
+        if (!compatible(values[a], values[b])) conflicts.push([values[a], values[b]]);
+      }
+    }
+    return { ...g, split: conflicts.length > 0, conflicts };
+  });
+}
+
+/** 部隊の上の部隊をすべて（parent の claim をどれもたどって）集める。自分は含まない */
+export function unitAncestors(units, id) {
+  const byId = new Map(units.map((u) => [u.id, u]));
+  const seen = new Set();
+  const stack = [id];
+  while (stack.length) {
+    const u = byId.get(stack.pop());
+    for (const c of u?.parent ?? []) {
+      if (!seen.has(c.v) && c.v !== id) { seen.add(c.v); stack.push(c.v); }
+    }
+  }
+  return seen;
+}
+
+/**
+ * 所属の値どうしが合うか。部隊のツリーの上下にある値（北部戦区海軍と、その下の護衛艦第11支隊）は
+ * 細かさが違うだけで、割れではない
+ */
+export function unitCompatible(units) {
+  const cache = new Map();
+  const anc = (id) => {
+    if (!cache.has(id)) cache.set(id, unitAncestors(units, id));
+    return cache.get(id);
+  };
+  return (a, b) => a === b || anc(a).has(b) || anc(b).has(a);
 }
 
 // ---- 走査 ----
@@ -387,8 +425,8 @@ export function checkData(data, files = {}, options = {}) {
     });
   }
 
-  // 13b. 個艦の所属（unit）の部隊は同じ国で、軍種が個艦と同じか統合（joint）。
-  //      部隊の上の部隊（parent）は同じ国で、自分自身を指さない
+  // 13b. 個艦の所属（unit）の部隊は同じ国で、軍種が個艦と同じか統合（joint）。母港は同じ国の場所。
+  //      部隊の上の部隊（parent）は同じ国で、自分自身を指さない。最上位（TOP_ECHELONS）でない部隊は parent を持つ
   data.ships.forEach((s, i) => {
     (s.unit ?? []).forEach((c, j) => {
       const u = rowsById.get(c.v);
@@ -398,6 +436,19 @@ export function checkData(data, files = {}, options = {}) {
         err('ships', `/${i}/unit/${j}/v`, `所属の部隊が別の軍種：${c.v}（${u.service}）、個艦は ${s.service}`);
       }
     });
+    (s.homeport ?? []).forEach((c, j) => {
+      const p = rowsById.get(c.v);
+      if (!p || ids.get(c.v) !== 'places') return;
+      if (p.country !== s.country) err('ships', `/${i}/homeport/${j}/v`, `母港が別の国の場所：${c.v}（${p.country}）、個艦は ${s.country}`);
+    });
+    // 所属の確度は、同じ出典の母港の確度を超えない
+    for (const [j, u] of (s.unit ?? []).entries()) {
+      for (const p of s.homeport ?? []) {
+        if (JSON.stringify([...u.src].sort()) === JSON.stringify([...p.src].sort()) && CONF_RANK[u.conf] > CONF_RANK[p.conf]) {
+          err('ships', `/${i}/unit/${j}/conf`, `所属の確度（${u.conf}）が同じ出典の母港の確度（${p.conf}）を超える：${u.v}`);
+        }
+      }
+    }
   });
   data.units.forEach((u, i) => {
     (u.parent ?? []).forEach((c, j) => {
@@ -405,6 +456,45 @@ export function checkData(data, files = {}, options = {}) {
       const p = rowsById.get(c.v);
       if (!p || ids.get(c.v) !== 'units') return;
       if (p.country !== u.country) err('units', `/${i}/parent/${j}/v`, `上の部隊が別の国：${c.v}（${p.country}）、部隊は ${u.country}`);
+    });
+    if (!u.parent?.length && !u.echelon.some((e) => TOP_ECHELONS.includes(e.v))) {
+      err('units', `/${i}`, `上の部隊（parent）が無い：${u.id}（最上位の階層名 ${TOP_ECHELONS.join('・')} でない部隊は parent を持つ）`);
+    }
+  });
+
+  // 13c. 所属の部隊（上をたどる）の戦区と、母港を駐屯地にする部隊の戦区が違えば注意（同じ出典の claim どうし）。
+  //      戦区は、階層名に「戦区」を含む部隊（自分か上の部隊）
+  const theatersOf = (id) => new Set([id, ...unitAncestors(data.units, id)]
+    .filter((x) => rowsById.get(x)?.echelon?.some((e) => e.v.includes('戦区'))));
+  const placeTheaters = new Map();
+  for (const u of data.units) {
+    for (const g of u.garrison ?? []) {
+      if (!placeTheaters.has(g.v)) placeTheaters.set(g.v, new Set());
+      for (const t of theatersOf(u.id)) placeTheaters.get(g.v).add(t);
+    }
+  }
+  data.ships.forEach((s, i) => {
+    for (const [j, u] of (s.unit ?? []).entries()) {
+      const ut = theatersOf(u.v);
+      for (const p of s.homeport ?? []) {
+        const pt = placeTheaters.get(p.v) ?? new Set();
+        if (!ut.size || !pt.size || !u.src.some((x) => p.src.includes(x))) continue;
+        if (![...ut].some((t) => pt.has(t))) {
+          warn('ships', `/${i}/unit/${j}`, `所属 ${u.v} の戦区（${[...ut].join('・')}）と母港 ${p.v} の戦区（${[...pt].join('・')}）が違う`);
+        }
+      }
+    }
+  });
+
+  // 13d. 場所の座標の出典は運営の観測など analysis の出典
+  const sourceKind = new Map(data.sources.map((x) => [x.id, x.kind]));
+  data.places.forEach((p, i) => {
+    (p.coords ?? []).forEach((c, j) => {
+      for (const x of c.src) {
+        if (sourceKind.has(x) && sourceKind.get(x) !== 'analysis') {
+          err('places', `/${i}/coords/${j}/src`, `座標の出典は analysis（運営の観測）にする：${x} は ${sourceKind.get(x)}`);
+        }
+      }
     });
   });
 
@@ -628,6 +718,7 @@ export function checkData(data, files = {}, options = {}) {
     }
   }
 
+  const sameUnit = unitCompatible(data.units);
   // 16b. 履歴の項目で、値の違う claim の期間が重なれば注意（割れなら意図どおりでよい）
   for (const [kind, fields] of Object.entries(HISTORY_FIELDS)) {
     data[kind].forEach((r, i) => {
@@ -639,6 +730,7 @@ export function checkData(data, files = {}, options = {}) {
             const y = cs[b];
             if (!(x.from || x.to) || !(y.from || y.to)) continue; // 期間の無い claim は割れとして読む
             if (JSON.stringify(x.v) === JSON.stringify(y.v) || (x.role ?? '') !== (y.role ?? '')) continue;
+            if (kind === 'ships' && key === 'unit' && sameUnit(x.v, y.v)) continue; // ツリーの上下は細かさの違い
             // 同じ端で受け渡していれば（x の to と y の from が同じ値。幅 {min, max} でも）入れ替わりとして通す
             const same = (a, b) => {
               if (a === undefined || b === undefined) return false;
