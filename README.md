@@ -2,7 +2,7 @@
 
 東アジアの軍の戦力を、日本語で、値ごとに出典と確度を付けて公開する静的サイトのデータです。最初は中国海軍を扱い、艦の種類・場所・部隊・時期から探せるようにします。陸軍・空軍とほかの国は後で足します。
 
-いまは段階 10 です。データの形（スキーマ）と、形と参照の整合を確かめる試験に加えて、`data/` に中国海軍の艦級の一覧と個艦の一覧があります。艦級は見分けに要る項目（艦種・型式・NATO 名・日本語の呼び名・派生の元・状態）と、諸元（`specs`）・建造所（`builders`）・武装（`armament`）・搭載機器（`sensors`）・搭載機（`aircraft`）・発艦の設備（`aviation_facilities`）・舟艇（`boats`）・搭載力と補給能力（`capacity`）です。隻数は個艦から数えるので艦級には持ちません。個艦は艦番号（改番の履歴と接頭辞）・艦名・艦級・状態（`from` は就役・退役・移管の日）・移管先・所属（`unit`）・母港（`homeport`）で、建造所・起工・進水は後の段階で足します。部隊（`units.json`）は中国海軍の部隊のツリー（海軍 → 戦区海軍 → 基地・支隊・大隊）、場所（`places.json`）は部隊の駐屯地・個艦の母港・艦級の建造所（造船所。座標は持たない）です。退役・移管済みの艦は、番号の再使用を見分けるのに要るもの（051 系・053H2G 型）だけを入れています。装備の表（`equipment.json`）は、艦級の武装と搭載機器に載る装備（ミサイル・魚雷・砲・VLS・レーダー・ソナー・電子戦）の別名と概ねの性能（射程・速度・誘導・弾頭・弾数、レーダーの帯域・探知距離など）で、艦級の武装・搭載機器の claim から `equipment` で参照します。参考写真（`media.json`）は、艦級・装備（・読める艦番号の個艦）の写真を 1 枚 1 行で、作者と利用条件を付けて URL で参照します（画像そのものはリポジトリに入れません）。
+いまは段階 11 です。データの形（スキーマ）と、形と参照の整合を確かめる試験に加えて、`data/` に中国海軍の艦級の一覧と個艦の一覧があります。艦級は見分けに要る項目（艦種・型式・NATO 名・日本語の呼び名・派生の元・状態）と、諸元（`specs`）・建造所（`builders`）・武装（`armament`）・搭載機器（`sensors`）・搭載機（`aircraft`）・発艦の設備（`aviation_facilities`）・舟艇（`boats`）・搭載力と補給能力（`capacity`）です。隻数は個艦から数えるので艦級には持ちません。個艦は艦番号（改番の履歴と接頭辞）・艦名・艦級・状態（`from` は就役・退役・移管の日）・移管先・所属（`unit`）・母港（`homeport`）で、建造所・起工・進水は後の段階で足します。部隊（`units.json`）は中国海軍の部隊のツリー（海軍 → 戦区海軍 → 基地・支隊・大隊）、場所（`places.json`）は部隊の駐屯地・個艦の母港・艦級の建造所（造船所。座標は持たない）です。退役・移管済みの艦は、番号の再使用を見分けるのに要るもの（051 系・053H2G 型）だけを入れています。装備の表（`equipment.json`）は、艦級の武装と搭載機器に載る装備（ミサイル・魚雷・砲・VLS・レーダー・ソナー・電子戦）の別名と概ねの性能（射程・速度・誘導・弾頭・弾数、レーダーの帯域・探知距離など）で、艦級の武装・搭載機器の claim から `equipment` で参照します。参考写真（`media.json`）は、艦級・装備（・読める艦番号の個艦）の写真を 1 枚 1 行で、作者と利用条件を付けて URL で参照します（画像そのものはリポジトリに入れません）。画面（`site/`）はこのデータをそのまま読んで見せ、main への push で Cloudflare Pages に公開します（下の「画面」「公開」）。
 
 ## 置き場
 
@@ -13,6 +13,8 @@
 | `examples/` | 形を示す見本。公開しない。架空の値を含む |
 | `schema/` | JSON Schema（draft 2020-12） |
 | `scripts/check.mjs` | 形と参照の整合を確かめるスクリプト |
+| `site/` | 画面（素の HTML・CSS・JavaScript の ES モジュール） |
+| `scripts/build-site.mjs` | 公開の出力（`site/` と `data/`）を組むスクリプト |
 | `test/` | 試験（`node:test`） |
 
 データの種類とファイル：
@@ -358,6 +360,64 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 
 記事の URL を記録していない報道や記事のまとめ（`CM-MISC`・`TX-MISC`・`ZH-MISC`・`NN-MISC`・`USNI-MISC`・`WP-EN-202611`）は、運営が拾った値のまとめとして `analysis` にし、何をまとめたかを `note` に書きます。記事ごとに分けられるものは記事ごとの `web` の出典にします（`CM-HQ20260423` など）。学習知識など裏取りの無いものは出典にしません。
 
+## 画面
+
+`site/` は、`data/` の JSON をそのまま読んで見せる静的な画面です。フレームワーク・組み立て（build）・npm の依存を使いません。
+
+| ファイル | 中身 |
+| --- | --- |
+| `site/index.html` | 枠（上の帯・ナビ） |
+| `site/css/site.css` | 見た目（スマホを先に、720px 以上で PC の並び） |
+| `site/js/config.js` | 設定。サイト名（`SITE_NAME`）はここだけで変える |
+| `site/js/route.js` | URL の `#` の読み方と組み方 |
+| `site/js/claims.js` | claim の読み方（割れ・role・item・choice/option）と値の整形（幅・qualifier・期間・札） |
+| `site/js/db.js` | 読み込んだデータの索引（艦級 → 個艦、装備 → 艦級、場所・部隊のツリーなど） |
+| `site/js/media.js` | 写真の表示（縮小の URL・credit・利用条件） |
+| `site/js/views.js` | 頁ごとの HTML（`(db, route) → { title, html }` の純な関数） |
+| `site/js/app.js` | 起動（データを読み、`#` の変化で頁を描く） |
+| `site/_headers` | Cloudflare Pages の応答ヘッダー（CSP） |
+
+頁と URL：
+
+| 頁 | URL |
+| --- | --- |
+| 最初の頁・検索 | `#/`・`#/search?q=…` |
+| 艦級の一覧・頁 | `#/classes?type=DDG&status=active&q=…`・`#/class/CN-cls-055` |
+| 個艦の一覧・頁 | `#/ships?class=…&status=…&unit=…&port=…&q=…`・`#/ship/CN-ship-101` |
+| 装備の一覧・頁 | `#/eq?kind=missile&q=…`・`#/eq/CN-eq-HHQ-9` |
+| 場所の一覧・頁 | `#/places`・`#/place/CN-place-qingdao` |
+| 部隊の一覧・頁 | `#/units`・`#/unit/CN-unit-ntn` |
+| 出典の一覧・頁 | `#/sources?kind=…&q=…`・`#/source/WE-055` |
+| 読み方 | `#/about` |
+
+値の見せ方：
+
+- どの値にも確度の印（高・中・低）と出典の記号（出典の頁への link）を添え、`asof` があれば時点を、`note` は「注」に畳んで出します
+- まとまりの読み方は `scripts/check.mjs` の `claimGroups` と同じです（`site/js/claims.js` に同じ関数を置き、試験で data の全項目の結果を突き合わせます）。割れたまとまりは赤い線と「割れ」の印で、値を並べます
+- `role` は札、一覧の項目の `item` はまとまりの名、`choice`・`option` は「いずれか 1 つ」の組で出します
+- 数の `qualifier` は「約・以上・以下」、日付は「頃・以後・以前」、幅は「a〜b」、期間は「A から B まで」です。数は丸めません
+- 履歴の項目の `qualifier` は期間の始まり（`from`）に、装備の一覧では数に掛けて出します
+- 所属の値は、部隊のツリーの上下にある値どうしを割れにしません（`unitCompatible` と同じ読み方）
+- 装備の性能の `role` に「陸上型」「輸出型」「空中発射型」があれば、目立つ札で出します
+- 写真は Wikimedia の URL から読み（一覧・頁とも 330px の縮小）、どの写真にも `credit`・利用条件の名前（条文への link）・元の頁への link を出します。CC の 3.0 以前は題（ファイル名）も出します。切り抜かず（`object-fit: contain`）、写っている物の確度・根拠・目視の有無は「写っている物」に畳みます
+
+手元で見るには、出力を組んで静的なサーバーで開きます。
+
+```sh
+node scripts/build-site.mjs dist
+cd dist && python3 -m http.server 8000
+```
+
+## 公開
+
+GitHub Actions（`.github/workflows/check.yml`）で、main への push のときに、試験（`check`）が通ってから出力を組み、Cloudflare Pages へ直接アップロードします（`deploy`）。
+
+- 出力は `node scripts/build-site.mjs dist` で組みます。`site/` の中身と `data/` の JSON（空白を除くだけで値は変えない）・`data/README.md` を `dist/` にまとめます。`index.html` の `{{SITE_NAME}}` は `site/js/config.js` のサイト名に置き換えます。いまの出力は 23 ファイル・約 920 KiB（データの JSON は gzip で約 90 KiB）なので、データは分けずに最初にすべて読みます
+- Pages のプロジェクト名は `eastasia-forces`（公開先は https://eastasia-forces.pages.dev/ ）で、ワークフローに書いています。プロジェクトが無ければ `wrangler pages project create` で作ります
+- アップロードは `npx wrangler pages deploy` です。wrangler は package.json に足さず、版を固定して npx で呼びます（試験の依存を増やさないため）
+- 鍵は repository secrets の `CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集の権限）と `CLOUDFLARE_ACCOUNT_ID` から読みます。どちらかが無ければ公開を飛ばし、成功で終えます
+- `site/_headers` の CSP で、画像は自分と `upload.wikimedia.org` だけ、スクリプト・スタイル・フォントは自分だけにしています。外部のスクリプト・フォント・計測は使いません
+
 ## 試験
 
 Node.js 22 以上で、手元と GitHub Actions は同じコマンドです。
@@ -367,7 +427,7 @@ npm ci
 npm test
 ```
 
-`npm test` は `scripts/check.mjs`（`data/` と `examples/` の形と参照の整合）と `test/` の試験を回します。確かめること：
+`npm test` は `scripts/check.mjs`（`data/` と `examples/` の形と参照の整合）と `test/` の試験を回します。画面の試験（`test/site.test.mjs`）は、`#` の読み方、値の整形（幅・qualifier・札・割れの判定・choice/option）、艦級・個艦の頁に claim の数だけ確度の印があること、どの頁も描けること、写真の credit、出力の組み立てと CSP、サイト名が 1 か所にあること、内部の部署名が出力に無いことを確かめます。データの確かめること：
 
 - 形がスキーマに合う（文字列・艦番号の前後の空白も弾く）
 - ID・出典の記号が重ならない。ID の国と `country` が合う

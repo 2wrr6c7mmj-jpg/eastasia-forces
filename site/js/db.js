@@ -1,0 +1,166 @@
+// 読み込んだデータから、画面で引く索引を作る。
+import { firstValue } from './claims.js';
+
+/** 読み込むファイル（data/ からの道筋） */
+export const DATA_FILES = {
+  classes: 'classes.json',
+  ships: 'ships.json',
+  equipment: 'equipment.json',
+  units: 'units.json',
+  places: 'places.json',
+  sources: 'sources.json',
+  media: 'media.json',
+  shipTypes: 'vocab/ship-types.json',
+};
+
+const push = (m, k, v) => {
+  if (!m.has(k)) m.set(k, []);
+  m.get(k).push(v);
+};
+
+/** claim を深さ優先でたどる */
+function eachClaim(node, fn) {
+  if (Array.isArray(node)) {
+    for (const x of node) eachClaim(x, fn);
+  } else if (node && typeof node === 'object') {
+    if ('v' in node && Array.isArray(node.src)) fn(node);
+    else for (const k of Object.keys(node)) eachClaim(node[k], fn);
+  }
+}
+
+export function buildDb(raw) {
+  const db = { ...raw };
+  db.byId = new Map();
+  for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) for (const r of raw[k]) db.byId.set(r.id, r);
+  db.sourceById = new Map(raw.sources.map((s) => [s.id, s]));
+  db.typeByCode = new Map(raw.shipTypes.map((t) => [t.code, t]));
+
+  db.shipsByClass = new Map();
+  db.shipsByUnit = new Map();
+  db.shipsByPort = new Map();
+  for (const s of raw.ships) {
+    for (const v of new Set((s.class ?? []).map((c) => c.v))) push(db.shipsByClass, v, s);
+    for (const v of new Set((s.unit ?? []).map((c) => c.v))) push(db.shipsByUnit, v, s);
+    for (const v of new Set((s.homeport ?? []).map((c) => c.v))) push(db.shipsByPort, v, s);
+  }
+
+  db.classVariants = new Map();
+  db.classesByBuilder = new Map();
+  db.eqUsedBy = new Map(); // 装備 → [{ cls, field, claim }]
+  for (const c of raw.classes) {
+    for (const v of new Set((c.variant_of ?? []).map((x) => x.v))) push(db.classVariants, v, c);
+    for (const v of new Set((c.builders ?? []).map((x) => x.v))) push(db.classesByBuilder, v, c);
+    const lists = [['armament', c.armament], ...Object.entries(c.sensors ?? {}).map(([k, v]) => [`sensors.${k}`, v])];
+    for (const [field, claims] of lists) {
+      for (const cl of claims ?? []) for (const e of cl.equipment ?? []) push(db.eqUsedBy, e, { cls: c, field, claim: cl });
+    }
+  }
+  db.eqVariants = new Map();
+  db.eqFcUsers = new Map();
+  for (const e of raw.equipment) {
+    for (const v of new Set((e.variant_of ?? []).map((x) => x.v))) push(db.eqVariants, v, e);
+    for (const v of new Set((e.fire_control_radar ?? []).map((x) => x.v))) push(db.eqFcUsers, v, e);
+  }
+
+  db.unitChildren = new Map();
+  db.unitsByPlace = new Map();
+  for (const u of raw.units) {
+    for (const v of new Set((u.parent ?? []).map((x) => x.v))) push(db.unitChildren, v, u);
+    for (const v of new Set((u.garrison ?? []).map((x) => x.v))) push(db.unitsByPlace, v, u);
+  }
+  db.placeChildren = new Map();
+  for (const p of raw.places) for (const v of new Set((p.part_of ?? []).map((x) => x.v))) push(db.placeChildren, v, p);
+
+  db.mediaFor = new Map();
+  for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
+
+  // 出典 → その出典を使う行の ID
+  db.srcUses = new Map();
+  for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) {
+    for (const r of raw[k]) {
+      eachClaim(r, (c) => {
+        for (const s of c.src) {
+          if (!db.srcUses.has(s)) db.srcUses.set(s, new Set());
+          db.srcUses.get(s).add(r.id);
+        }
+      });
+    }
+  }
+  return db;
+}
+
+/** 下の部隊を自分を含めてすべて */
+export function unitDescendants(db, id) {
+  const out = new Set([id]);
+  const stack = [id];
+  while (stack.length) {
+    for (const u of db.unitChildren.get(stack.pop()) ?? []) {
+      if (!out.has(u.id)) { out.add(u.id); stack.push(u.id); }
+    }
+  }
+  return out;
+}
+
+/** 中の場所を自分を含めてすべて */
+export function placeDescendants(db, id) {
+  const out = new Set([id]);
+  const stack = [id];
+  while (stack.length) {
+    for (const p of db.placeChildren.get(stack.pop()) ?? []) {
+      if (!out.has(p.id)) { out.add(p.id); stack.push(p.id); }
+    }
+  }
+  return out;
+}
+
+/** 上の部隊を近い順に（最初の parent をたどる） */
+export function unitPath(db, id) {
+  const out = [];
+  const seen = new Set([id]);
+  let u = db.byId.get(id);
+  while (u) {
+    const p = firstValue(u.parent);
+    if (!p || seen.has(p)) break;
+    seen.add(p);
+    u = db.byId.get(p);
+    if (u) out.unshift(u);
+  }
+  return out;
+}
+
+/** 所属の値どうしが合うか（部隊のツリーの上下は割れにしない。scripts/check.mjs の unitCompatible と同じ読み方） */
+export function unitCompatible(db) {
+  const anc = new Map();
+  const ancestors = (id) => {
+    if (anc.has(id)) return anc.get(id);
+    const seen = new Set();
+    const stack = [id];
+    while (stack.length) {
+      const u = db.byId.get(stack.pop());
+      for (const c of u?.parent ?? []) if (!seen.has(c.v) && c.v !== id) { seen.add(c.v); stack.push(c.v); }
+    }
+    anc.set(id, seen);
+    return seen;
+  };
+  return (a, b) => a === b || ancestors(a).has(b) || ancestors(b).has(a);
+}
+
+/** 個艦のいまの艦番号（接頭辞を含む） */
+export function shipHull(s) {
+  const hs = s.hull_numbers ?? [];
+  const cur = hs.filter((c) => c.to === undefined);
+  const c = cur[cur.length - 1] ?? hs[hs.length - 1];
+  return c ? `${c.prefix ?? ''}${c.v}` : '';
+}
+
+/** 行の短い名（link の文字） */
+export function nameOf(db, id) {
+  const r = db.byId.get(id);
+  if (!r) return db.sourceById.get(id)?.id ?? id;
+  if (/-ship-/.test(id)) {
+    const name = firstValue(r.name_ja) ?? firstValue(r.name_latin) ?? '';
+    const hull = shipHull(r);
+    return [hull, name].filter(Boolean).join(' ') || id;
+  }
+  return firstValue(r.name_ja) ?? id;
+}
