@@ -637,3 +637,28 @@ test('data/：派生の艦級は元の艦級を指し、元の艦級は派生で
     }
   }
 });
+
+/** 同じ型式（name_local の値）を持つ艦級が 2 行以上あるのに、行の note が無いものを返す */
+function undocumentedSharedNames(classes) {
+  const byName = new Map();
+  for (const c of classes) {
+    for (const n of new Set((c.name_local ?? []).map((x) => x.v))) {
+      byName.set(n, [...(byName.get(n) ?? []), c]);
+    }
+  }
+  return [...byName.entries()]
+    .filter(([, rows]) => rows.length > 1)
+    .flatMap(([n, rows]) => rows.filter((c) => !c.note).map((c) => `${n}：${c.id}`));
+}
+
+test('data/：同じ型式の艦級が 2 行あれば、どちらの行にも note で重なりを書く（927 型）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  assert.deepEqual(undocumentedSharedNames(data.classes), []);
+});
+
+test('data/：型式の重なりの note を消すと見つける', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const d = structuredClone(data);
+  delete row(d.classes, 'CN-cls-927-dakai').note;
+  assert.deepEqual(undocumentedSharedNames(d.classes), ['927型：CN-cls-927-dakai']);
+});
