@@ -948,15 +948,7 @@
       }
     ],
     "specs": {
-      "displacement_full_t": [
-        {
-          "v": 50000,
-          "src": [
-            "WE-076"
-          ],
-          "conf": "low",
-          "asof": "2026-12-10"
-        },
+      "displacement_t": [
         {
           "v": 40000,
           "qualifier": "min",
@@ -965,7 +957,17 @@
           ],
           "conf": "low",
           "asof": "2026-12-10",
-          "note": "WZ は「40,000 t 余」"
+          "note": "WZ は「40,000 t 余」。元データは種類の印をこの値に付けていない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 50000,
+          "src": [
+            "WE-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
         }
       ],
       "length_m": [
@@ -1138,15 +1140,7 @@
       }
     ],
     "specs": {
-      "displacement_full_t": [
-        {
-          "v": 25000,
-          "src": [
-            "WE-071"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10"
-        },
+      "displacement_t": [
         {
           "v": {
             "min": 21000,
@@ -1154,6 +1148,17 @@
           },
           "src": [
             "WZ-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "元データは種類の印をこの値に付けていない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 25000,
+          "src": [
+            "WE-071"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
@@ -1562,16 +1567,7 @@
       }
     ],
     "specs": {
-      "displacement_full_t": [
-        {
-          "v": 7500,
-          "src": [
-            "WE-052D"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "WE の 052D の値。出典で割れる"
-        },
+      "displacement_t": [
         {
           "v": 7000,
           "role": "1・2 次",
@@ -1579,7 +1575,8 @@
             "WZ-052D"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "元データは種類の印をこの値に付けていない"
         },
         {
           "v": 7500,
@@ -1589,7 +1586,18 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10",
-          "note": "WZ は 3・4 次を 7,500 t とする。3 次は 052DL の行"
+          "note": "WZ は 3・4 次を 7,500 t とする。3 次は 052DL の行。元データは種類の印をこの値に付けていない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 7500,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE の 052D の値。出典で割れる"
         }
       ],
       "length_m": [
@@ -1797,6 +1805,17 @@
       }
     ],
     "specs": {
+      "displacement_t": [
+        {
+          "v": 7500,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ の 3・4 次の値（WZ の区分では 3 次が 052DL）。元データは種類の印をこの値に付けていない"
+        }
+      ],
       "displacement_full_t": [
         {
           "v": 7700,
@@ -1805,15 +1824,6 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
-        },
-        {
-          "v": 7500,
-          "src": [
-            "WZ-052D"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "WZ の 3・4 次の値（WZ の区分では 3 次が 052DL）"
         }
       ],
       "length_m": [
@@ -3600,7 +3610,7 @@
     },
     "builders": [
       {
-        "v": "CN-place-hudong-zhonghua",
+        "v": "CN-place-hudong-shipyard",
         "src": [
           "WE-054"
         ],
@@ -3609,7 +3619,7 @@
         "note": "元データは「滬東」"
       },
       {
-        "v": "CN-place-huangpu-wenchong",
+        "v": "CN-place-huangpu-shipyard",
         "src": [
           "WE-054"
         ],
@@ -3805,7 +3815,7 @@
     },
     "builders": [
       {
-        "v": "CN-place-hudong-zhonghua",
+        "v": "CN-place-hudong-shipyard",
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -3815,7 +3825,7 @@
         "note": "元データは「滬東」"
       },
       {
-        "v": "CN-place-huangpu-wenchong",
+        "v": "CN-place-huangpu-shipyard",
         "src": [
           "WE-053H3",
           "WZ-053H3"
@@ -8039,7 +8049,7 @@
       }
     ],
     "specs": {
-      "displacement_full_t": [
+      "displacement_t": [
         {
           "v": 20530,
           "src": [
@@ -8047,7 +8057,8 @@
             "WZ-903"
           ],
           "conf": "high",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "元データの「（満載）」は 903A の値にだけ付く"
         }
       ],
       "length_m": [
@@ -9154,7 +9165,7 @@
     },
     "builders": [
       {
-        "v": "CN-place-hudong-zhonghua",
+        "v": "CN-place-hudong-shipyard",
         "src": [
           "WE-925"
         ],
@@ -10015,7 +10026,7 @@
         "asof": "2026-12-10"
       },
       {
-        "v": "CN-place-wuchang-shipyard",
+        "v": "CN-place-wuchuan",
         "src": [
           "WZ-081"
         ],
@@ -10763,7 +10774,7 @@
     },
     "builders": [
       {
-        "v": "CN-place-huangpu-wenchong",
+        "v": "CN-place-huangpu-shipyard",
         "src": [
           "WZ-037II"
         ],
@@ -10936,7 +10947,7 @@
         "note": "WE は Qiuxing と書く"
       },
       {
-        "v": "CN-place-huangpu-wenchong",
+        "v": "CN-place-huangpu-shipyard",
         "src": [
           "WE-037"
         ],

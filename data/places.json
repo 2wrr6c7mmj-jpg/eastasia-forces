@@ -1512,7 +1512,33 @@
         "asof": "2026-12-10"
       }
     ],
-    "note": "元データは「滬東」「中華造船」「滬東造船（上海）」とも書く。072III 型は「中華造船（滬東中華）」"
+    "note": "元データは「中華」（072A 型）、「中華造船」（073A 型の WZ）とも書く。072III 型の「中華造船（滬東中華）」から同じ造船所とする"
+  },
+  {
+    "id": "CN-place-hudong-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "滬東造船",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「滬東造船（上海）」（925 型）、「滬東」（054・053H3 型）と書く"
   },
   {
     "id": "CN-place-huangpu-wenchong",
@@ -1540,7 +1566,33 @@
         "asof": "2026-12-10"
       }
     ],
-    "note": "元データは「黄埔」「黄埔造船」とも書く"
+    "note": "元データは「黄埔文沖」と書く（056 型など）"
+  },
+  {
+    "id": "CN-place-huangpu-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WZ-037II"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "黄埔造船",
+        "src": [
+          "WZ-037II"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「黄埔造船」（037II 型）、「黄埔」（054・053H3・037IG 型）と書く"
   },
   {
     "id": "CN-place-wuchang-shipyard",
@@ -1568,7 +1620,33 @@
         "asof": "2026-12-10"
       }
     ],
-    "note": "元データは「武漢」「武漢（武昌）造船」「武船重工」とも書く"
+    "note": "元データは「武漢」（072A 型）とも書く。039 型の「武漢（武昌）造船」から同じ造船所とする"
+  },
+  {
+    "id": "CN-place-wuchuan",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "武船重工",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「武船重工」（081 型）と書く"
   },
   {
     "id": "CN-place-liaonan-shipyard",
