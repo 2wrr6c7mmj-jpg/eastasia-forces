@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, todayInTokyo, periodEdge } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, unitCompatible, todayInTokyo, periodEdge } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = '2026-12-11';
@@ -313,6 +313,294 @@ test('整合：部隊の上下関係の輪を弾く', () => {
   const d = examples();
   d.units[0].parent = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'low' }];
   expectError(d, '部隊の上下関係が輪になる');
+});
+
+test('部隊：3 段の上下関係の輪を弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-eastern-tc').parent = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '部隊の上下関係が輪になる');
+});
+
+test('部隊：上の部隊が自分自身を指すと弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-esf-dd3').parent[0].v = 'CN-unit-esf-dd3';
+  expectError(d, '上の部隊が自分自身を指している');
+});
+
+test('部隊：参照の先が無い所属・上の部隊・駐屯地を弾く', () => {
+  for (const [kind, id, key, v] of [
+    ['ships', 'CN-ship-133', 'unit', 'CN-unit-nowhere'],
+    ['units', 'CN-unit-esf-dd3', 'parent', 'CN-unit-nowhere'],
+    ['units', 'CN-unit-esf-dd3', 'garrison', 'CN-place-nowhere'],
+  ]) {
+    const d = examples();
+    row(d[kind], id)[key][0].v = v;
+    expectError(d, `参照の先が無い：${v}`);
+  }
+});
+
+test('部隊：所属・駐屯地に違う種類の ID を書くと弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').unit[0].v = 'CN-place-example-base';
+  expectError(d, '形が違う');
+  const d2 = examples();
+  row(d2.units, 'CN-unit-esf-dd3').garrison[0].v = 'CN-unit-esf';
+  expectError(d2, '形が違う');
+});
+
+test('部隊：所属の部隊が別の国なら弾く', () => {
+  const d = examples();
+  d.units.push({ ...structuredClone(row(d.units, 'CN-unit-esf-dd3')), id: 'TW-unit-x', country: 'TW', parent: undefined });
+  delete d.units.at(-1).parent;
+  row(d.ships, 'CN-ship-133').unit[0].v = 'TW-unit-x';
+  expectError(d, '所属の部隊が別の国');
+});
+
+test('部隊：所属の部隊が別の軍種なら弾き、統合（joint）の部隊は通す', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-esf-dd3').service = 'army';
+  expectError(d, '所属の部隊が別の軍種');
+  const d2 = examples();
+  row(d2.ships, 'CN-ship-133').unit[0].v = 'CN-unit-eastern-tc';
+  expectNoError(d2);
+});
+
+test('部隊：上の部隊が別の国なら弾く', () => {
+  const d = examples();
+  row(d.units, 'CN-unit-eastern-tc').country = 'CN';
+  d.units.push({ ...structuredClone(row(d.units, 'CN-unit-eastern-tc')), id: 'TW-unit-y', country: 'TW' });
+  row(d.units, 'CN-unit-esf').parent[0].v = 'TW-unit-y';
+  expectError(d, '上の部隊が別の国');
+});
+
+test('5：data/ の部隊はどれも上をたどると海軍（CN-unit-plan）に着く', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const byId = new Map(data.units.map((u) => [u.id, u]));
+  for (const u of data.units) {
+    let x = u;
+    for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
+    assert.equal(x.id, 'CN-unit-plan', `${u.id} が海軍に着かない`);
+  }
+});
+
+test('5：data/ に学習知識（CK）の出典が無い', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  assert.ok(!data.sources.some((s) => /^CK($|-)/.test(s.id)));
+});
+
+test('5：data/ の出典で割れる 5 隻（543・535・517・501・555）は所属の claim が 2 つ以上で、値が違う', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const id of ['CN-ship-543', 'CN-ship-535-yuxi', 'CN-ship-517', 'CN-ship-501-shihezi', 'CN-ship-555']) {
+    const s = data.ships.find((x) => x.id === id);
+    assert.ok(new Set((s.unit ?? []).map((c) => c.v)).size >= 2, `${id} の所属が割れていない`);
+  }
+});
+
+test('5：data/ の座標はどれも運営の観測（EST-OBS）を出典にする', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const p of data.places) {
+    for (const c of p.coords ?? []) assert.deepEqual(c.src, ['EST-OBS'], p.id);
+  }
+});
+
+test('5：data/ の所属の確度は、同じ出典の母港の確度を超えない', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const rank = { low: 0, medium: 1, high: 2 };
+  for (const s of data.ships) {
+    for (const u of s.unit ?? []) {
+      const ports = (s.homeport ?? []).filter((p) => JSON.stringify(p.src) === JSON.stringify(u.src));
+      for (const p of ports) assert.ok(rank[u.conf] <= rank[p.conf], `${s.id} の所属 ${u.v} の確度が母港より高い`);
+    }
+  }
+});
+
+test('所属：ツリーの上下にある値は割れでない（580：北部戦区と第 11 支隊）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const s = data.ships.find((x) => x.id === 'CN-ship-580-ordos');
+  assert.ok(new Set(s.unit.map((c) => c.v)).size >= 2);
+  const g = claimGroups(s.unit, { compatible: unitCompatible(data.units) });
+  assert.ok(!g.some((x) => x.split), JSON.stringify(g));
+  assert.ok(claimGroups(s.unit).some((x) => x.split), '上下をたどらなければ割れになるはず');
+});
+
+test('所属：543 は北部戦区と第 11 支隊が合い、東部の第 16 支隊とだけ割れる', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const s = data.ships.find((x) => x.id === 'CN-ship-543');
+  const [g] = claimGroups(s.unit, { compatible: unitCompatible(data.units) });
+  assert.ok(g.split);
+  assert.ok(g.conflicts.length > 0 && g.conflicts.every((p) => p.includes('CN-unit-etn-ff16')), JSON.stringify(g.conflicts));
+});
+
+test('所属：期間の重なる所属でも、ツリーの上下なら注意を出さず、別の部隊なら注意', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-133');
+  s.unit = [
+    { v: 'CN-unit-esf', from: '2020', src: ['EX-1'], conf: 'low' },
+    { v: 'CN-unit-esf-dd3', from: '2021', src: ['EX-1'], conf: 'low' },
+  ];
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('unit の期間が重なる')));
+  s.unit[0].v = 'CN-unit-eastern-tc';
+  row(d.units, 'CN-unit-esf').parent = [{ v: 'CN-unit-eastern-tc', src: ['EX-1'], conf: 'low' }];
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('unit の期間が重なる')));
+  d.units.push({ ...structuredClone(row(d.units, 'CN-unit-esf-dd3')), id: 'CN-unit-esf-dd6' });
+  s.unit[0].v = 'CN-unit-esf-dd6';
+  assert.ok(check(d).warnings.some((w) => w.message.includes('unit の期間が重なる')));
+});
+
+test('所属：母港が別の国の場所なら弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').homeport[0].v = 'UA-place-mykolaiv';
+  expectError(d, '母港が別の国の場所');
+});
+
+test('所属：同じ出典で、所属の戦区と母港の戦区が違えば注意（出典が違えば出さない）', () => {
+  const d = examples();
+  // 別の戦区と、そこを駐屯地にする部隊を足す
+  d.units.push({ id: 'CN-unit-southern-tc', country: 'CN', service: 'joint',
+    echelon: [{ v: '戦区', src: ['EX-1'], conf: 'low' }], name_ja: [{ v: '南部戦区', src: ['EX-1'], conf: 'low' }],
+    parent: [{ v: 'CN-unit-cmc', src: ['EX-1'], conf: 'low' }] });
+  d.places.push({ ...structuredClone(row(d.places, 'CN-place-example-base')), id: 'CN-place-example-south' });
+  d.units.push({ id: 'CN-unit-ssf', country: 'CN', service: 'navy',
+    echelon: [{ v: '艦隊', src: ['EX-1'], conf: 'low' }], name_ja: [{ v: '南部戦区海軍', src: ['EX-1'], conf: 'low' }],
+    parent: [{ v: 'CN-unit-southern-tc', src: ['EX-1'], conf: 'low' }],
+    garrison: [{ v: 'CN-place-example-south', src: ['EX-1'], conf: 'low' }] });
+  row(d.units, 'CN-unit-esf').parent = [{ v: 'CN-unit-eastern-tc', src: ['EX-1'], conf: 'low' }];
+  const s = row(d.ships, 'CN-ship-133');
+  s.unit = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'low' }];
+  s.homeport = [{ v: 'CN-place-example-south', src: ['EX-1'], conf: 'low' }];
+  assert.deepEqual(check(d).errors, []);
+  assert.ok(check(d).warnings.some((w) => w.message.includes('戦区') && w.message.includes('が違う')));
+  s.homeport[0].src = ['EST-OPS'];
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('戦区') && w.message.includes('が違う')));
+});
+
+test('部隊：最上位の部隊（ID で決める）のほかに上の部隊が無ければ弾く', () => {
+  for (const id of ['CN-unit-esf-dd3', 'CN-unit-eastern-tc']) {
+    const d = examples();
+    delete row(d.units, id).parent;
+    expectError(d, `上の部隊（parent）が無い：${id}`);
+  }
+  const d2 = examples();
+  assert.ok(!row(d2.units, 'CN-unit-cmc').parent);
+  expectNoError(d2);
+});
+
+test('所属：所属の確度が同じ出典の母港の確度を超えれば弾く', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-133');
+  s.unit = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'medium' }];
+  s.homeport = [{ v: 'CN-place-example-base', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '所属の確度（medium）が同じ出典（EX-1）の母港の確度（low）を超える');
+  s.homeport[0].conf = 'medium';
+  expectNoError(d);
+  // 出典が 1 つでも重なれば比べる（記号の完全一致だけで比べない）
+  s.unit[0].src = ['EX-1', 'WE-052D'];
+  s.homeport[0] = { v: 'CN-place-example-base', src: ['EX-1', 'EST-OPS'], conf: 'low' };
+  expectError(d, '母港の確度（low）を超える');
+  s.homeport[0].src = ['EST-OPS'];
+  expectNoError(d);
+});
+
+test('所属：集約の地名（三亜）の母港も、中の場所から戦区をたどる（北部の 101 の母港を三亜にすると注意）', () => {
+  const d = dataRows();
+  const s = row(d.ships, 'CN-ship-101');
+  const before = check(d).warnings.filter((w) => w.message.includes('戦区') && w.message.includes('が違う')).length;
+  s.homeport[0].v = 'CN-place-sanya';
+  const ws = check(d).warnings.filter((w) => w.message.includes('戦区') && w.message.includes('が違う'));
+  assert.equal(before, 0);
+  assert.ok(ws.some((w) => w.message.includes('CN-place-sanya')), JSON.stringify(ws));
+  // 含む場所（part_of）を外すと三亜の戦区が分からず、注意も出ない
+  for (const p of d.places) delete p.part_of;
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('CN-place-sanya')));
+});
+
+test('場所：含む場所（part_of）の輪・自分自身・別の国・参照の先が無いと弾く', () => {
+  const d = examples();
+  row(d.places, 'CN-place-example-base').part_of = [{ v: 'CN-place-example-pier', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '場所の含む関係が輪になる');
+  const d2 = examples();
+  row(d2.places, 'CN-place-example-pier').part_of[0].v = 'CN-place-example-pier';
+  expectError(d2, '含む場所が自分自身');
+  const d3 = examples();
+  row(d3.places, 'CN-place-example-pier').part_of[0].v = 'UA-place-mykolaiv';
+  expectError(d3, '含む場所が別の国');
+  const d4 = examples();
+  row(d4.places, 'CN-place-example-pier').part_of[0].v = 'CN-place-nowhere';
+  expectError(d4, '参照の先が無い：CN-place-nowhere');
+});
+
+test('5：data/ の同じ値の所属の claim は、出典をまとめるとき確度をそろえる（886・887・795・797 の戦区）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const id of ['CN-ship-886', 'CN-ship-887', 'CN-ship-795', 'CN-ship-797']) {
+    const s = data.ships.find((x) => x.id === id);
+    for (const c of s.unit) {
+      if (c.src.some((x) => /^W[EZ]-/.test(x)) && c.src.includes('WP-EN-202611')) assert.fail(`${id} の ${c.v} に英語版 WP と艦級の頁がまとまっている`);
+    }
+    assert.ok(s.unit.some((c) => c.src.some((x) => /^WZ-/.test(x)) && c.conf === 'low'), id);
+  }
+});
+
+test('5：data/ の推定の支隊（885・888・961・962・907 の第 3 支隊）は EST-OPS・low', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const n of ['885', '888', '961', '962', '907']) {
+    const c = data.ships.find((x) => x.id === `CN-ship-${n}`).unit.find((x) => x.v === 'CN-unit-stn-css3');
+    assert.deepEqual([c.src, c.conf], [['EST-OPS'], 'low'], n);
+  }
+});
+
+test('場所：座標の出典が運営の観測（EST-OBS）でなければ弾く（analysis の EST-OPS でも弾く）', () => {
+  for (const x of ['EX-1', 'EST-OPS']) {
+    const d = examples();
+    row(d.places, 'CN-place-example-base').coords[0].src = [x];
+    expectError(d, '座標の出典は運営の観測');
+  }
+});
+
+test('5：data/ の「港は CK」の 9 隻は母港を持たず、所属に戦区海軍がある', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const n of ['988', '980', '986', '31', '999', '985', '989', '987', '171']) {
+    const s = data.ships.find((x) => x.id === `CN-ship-${n}`);
+    assert.ok(!s.homeport, `${s.id} に母港がある`);
+    assert.ok(s.unit.some((c) => ['CN-unit-etn', 'CN-unit-stn'].includes(c.v)), `${s.id} に戦区の所属が無い`);
+    for (const c of s.unit) if (!['CN-unit-etn', 'CN-unit-stn'].includes(c.v)) assert.ok(!c.src.includes('WP-EN-202611'));
+  }
+  const s989 = data.ships.find((x) => x.id === 'CN-ship-989').unit.find((c) => c.v === 'CN-unit-stn-ls6');
+  assert.deepEqual([s989.src, s989.conf], [['EST-OPS'], 'low']);
+});
+
+test('5：data/ の就役前の 51 四川には所属が無い', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  assert.ok(!data.ships.find((x) => x.id === 'CN-ship-51').unit);
+});
+
+test('5：data/ の推定の支隊（609・619・648・649）は EST-OPS・low で、英語版 WP は別の claim', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const [n, est, wp] of [['609', 'CN-unit-etn-ff15', 'CN-unit-etn'], ['619', 'CN-unit-etn-ff15', 'CN-unit-etn'],
+    ['648', 'CN-unit-stn-ff17', 'CN-unit-stn-ff18'], ['649', 'CN-unit-stn-ff17', 'CN-unit-stn-ff18']]) {
+    const s = data.ships.find((x) => x.id === `CN-ship-${n}`);
+    const e = s.unit.find((c) => c.v === est);
+    assert.deepEqual([e.src, e.conf], [['EST-OPS'], 'low'], n);
+    assert.ok(s.unit.find((c) => c.v === wp).src.includes('WP-EN-202611'), n);
+  }
+});
+
+test('5：data/ の母港の出典に英語版 WP のまとめ（WP-EN-202611）を使うのは、元データが英語版 WP の支隊を書く艦だけ', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const ok = new Set(['CN-ship-555', 'CN-ship-666', 'CN-ship-667']);
+  for (const s of data.ships) {
+    for (const p of s.homeport ?? []) if (p.src.includes('WP-EN-202611')) assert.ok(ok.has(s.id), s.id);
+  }
+});
+
+test('5：data/ の改番の抜けを補った（072A 911→921、072III 908→970、056A 664／644 の割れ）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const last = (id) => data.ships.find((x) => x.id === id).hull_numbers.at(-1).v;
+  assert.equal(last('CN-ship-911'), '921');
+  assert.equal(last('CN-ship-913'), '973');
+  assert.equal(last('CN-ship-908'), '970');
+  const hs = data.ships.find((x) => x.id === 'CN-ship-664').hull_numbers.slice(-2);
+  assert.deepEqual(hs.map((h) => h.v), ['664', '644']);
+  assert.ok(hs.every((h) => !h.from && !h.to));
 });
 
 test('整合：幅の min が max より大きいと弾く', () => {
@@ -904,7 +1192,7 @@ test('艦番号：data/ の 891 の conflicts_with を片方消すと弾く', ()
 for (const [id, to, needle] of [
   ['CN-ship-101', '172', '艦番号 172 を'],
   ['CN-ship-321', '330', '艦番号 330 を'],
-  ['CN-ship-941', '911', '艦番号 911 を'],
+  ['CN-ship-941', '921', '艦番号 921 を'], // 911 天柱山は 921 に改番したので、いまの番号 921 で確かめる
   ['CN-ship-704', '705', '艦番号 705 を'],
   ['CN-ship-3111', '3128', '艦番号 3128 を'],
 ]) {

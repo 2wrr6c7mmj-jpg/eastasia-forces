@@ -191,7 +191,7 @@
           "lon": 122.0
         },
         "src": [
-          "EX-1"
+          "EST-OBS"
         ],
         "conf": "low",
         "asof": "2026-12-11",
@@ -199,5 +199,41 @@
       }
     ],
     "note": "形の見本。実在の基地ではない"
+  },
+  {
+    "id": "CN-place-example-pier",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-example-base",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "見本の桟橋",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "note": "形の見本。見本の基地の中の場所（part_of）"
   }
 ]

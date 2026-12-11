@@ -220,5 +220,13 @@
     "url": "https://example.com/",
     "retrieved": "2026-12-11",
     "note": "examples/ の中だけで使う。data/ では使わない"
+  },
+  {
+    "id": "EST-OBS",
+    "kind": "analysis",
+    "title": "運営の観測（見本）",
+    "retrieved": "2026-12-11",
+    "lang": "ja",
+    "note": "形の見本。座標の出典"
   }
 ]

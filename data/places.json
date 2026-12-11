@@ -1,1 +1,1433 @@
-[]
+[
+  {
+    "id": "CN-place-qingdao",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "青島",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "青岛",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "北部戦区海軍の司令部の地。古鎮口（楡池）・市北・姜哥荘などの海軍の区域をまとめた港の名"
+  },
+  {
+    "id": "CN-place-guzhenkou",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "青島・古鎮口（楡池）",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "青岛古镇口",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 35.7233,
+          "lon": 119.9817
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（青島・古鎮口（楡池海軍基地））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-jianggezhuang",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "青島・姜哥荘",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "青岛姜哥庄",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 36.1083,
+          "lon": 120.585
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（青島・姜哥荘（第 1 潜水艦基地））の中心。基地の正確な位置ではない"
+      }
+    ],
+    "note": "原子力潜水艦の基地"
+  },
+  {
+    "id": "CN-place-lushun",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連・旅順",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大连旅顺",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 38.805,
+          "lon": 121.252
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（大連・旅順（旅順港））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-dalian-naval",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連（海軍）",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大连",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "造船所（大連造船）とは別"
+  },
+  {
+    "id": "CN-place-haiyangdao",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連・長海の海洋島",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大连长海海洋岛",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-weihai",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "威海",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "威海",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 37.511,
+          "lon": 122.132
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（威海（護衛艦第 12 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-ningbo",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "寧波",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "宁波",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "東部戦区海軍の司令部の地"
+  },
+  {
+    "id": "CN-place-daxie",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-ningbo",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "寧波・大榭島",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "宁波大榭岛",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 29.8965,
+          "lon": 121.966
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（寧波・大榭島（潜水艦第 22 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-xiangshan",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-ningbo",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "寧波・象山",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "宁波象山",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 29.535,
+          "lon": 121.7725
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（象山（潜水艦基地））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-zhoushan",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "舟山・定海",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "舟山定海",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 30.0125,
+          "lon": 122.0375
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（舟山・定海（東海艦隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-changtu",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "舟山・長塗",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "舟山长涂",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-shanghai",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "上海",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "上海",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "虬江碼頭・呉淞などの海軍の区域をまとめた港の名"
+  },
+  {
+    "id": "CN-place-wusong",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-shanghai",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "上海・呉淞",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "上海吴淞",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 31.385,
+          "lon": 121.5
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（上海・呉淞（上海水警区））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-lianyungang",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "連雲港・連島",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "连云港连岛",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 34.754,
+          "lon": 119.4585
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（連雲港・連島（護衛艦第 13 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-ningde",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "寧徳・三都澳",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "宁德三都澳",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 26.6145,
+          "lon": 119.685
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（寧徳・三都澳（護衛艦第 15 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-xiamen",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "廈門",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "厦门",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 24.4525,
+          "lon": 118.0775
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（廈門（廈門水警区））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-zhanjiang",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "湛江",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "湛江",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 21.23,
+          "lon": 110.44
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（湛江）の中心。基地の正確な位置ではない"
+      }
+    ],
+    "note": "南部戦区海軍の司令部の地。麻斜・赤坎などの海軍の区域をまとめた港の名"
+  },
+  {
+    "id": "CN-place-xuwen",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "湛江・徐聞",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "湛江徐闻",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-sanya",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三亜",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三亚",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "楡林・亜龍湾・龍坡の海軍の区域をまとめた港の名"
+  },
+  {
+    "id": "CN-place-yulin",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三亜・楡林",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三亚榆林",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 18.215,
+          "lon": 109.555
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（三亜・楡林（楡林海軍基地））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-yalongwan",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三亜・亜龍湾",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三亚亚龙湾",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "note": "龍坡（CN-place-longpo）と同じ湾。出典は駆逐艦第 9 支隊の駐屯地を亜龍湾、原潜基地を龍坡と分けて書く"
+  },
+  {
+    "id": "CN-place-longpo",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三亜・龍坡",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三亚龙坡",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 18.2135,
+          "lon": 109.688
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（三亜・亜龍湾（龍坡、潜水艦基地））の中心。基地の正確な位置ではない"
+      }
+    ],
+    "note": "原子力潜水艦の基地"
+  },
+  {
+    "id": "CN-place-xiachuan",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "台山・下川島",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "台山下川岛",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 21.5995,
+          "lon": 112.55
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（台山・下川島（潜水艦第 52 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-huangpu-naval",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広州・黄埔（海軍）",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "广州黄埔",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 23.0895,
+          "lon": 113.421
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（広州・黄埔（護衛艦第 17 支隊））の中心。基地の正確な位置ではない"
+      }
+    ],
+    "note": "造船所（黄埔文沖）とは別"
+  },
+  {
+    "id": "CN-place-stonecutters",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "香港・昂船洲",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "香港昂船洲",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 22.3165,
+          "lon": 114.136
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（香港・昂船洲（駐香港部隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-beihai",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北海",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "北海",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 21.4875,
+          "lon": 109.074
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（北海（護衛艦第 18 支隊））の中心。基地の正確な位置ではない"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-jiangmen",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "江門・新会",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "江门新会",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 22.279,
+          "lon": 113.075
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（江門・崖門（掃雷艦第 10 大隊））の中心。基地の正確な位置ではない"
+      }
+    ],
+    "note": "世界情勢観測の監視範囲は崖門。崖門は新会区の中"
+  },
+  {
+    "id": "CN-place-shangchuan",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "台山・上川島",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "台山上川岛",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-shantou",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "汕頭",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "汕头",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "coords": [
+      {
+        "v": {
+          "lat": 23.3375,
+          "lon": 116.6675
+        },
+        "src": [
+          "EST-OBS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "世界情勢観測の監視範囲（汕頭（汕頭水警区））の中心。基地の正確な位置ではない"
+      }
+    ]
+  }
+]
