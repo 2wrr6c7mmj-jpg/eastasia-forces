@@ -1,0 +1,881 @@
+[
+  {
+    "id": "CN-cls-001",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "001型",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 43000,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_normal_t": [
+        {
+          "v": 54500,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 60900,
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 58900,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "WZ-001 の諸元表は頁内で割れる"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 32,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 30,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "情報欄"
+        },
+        {
+          "v": 29,
+          "qualifier": "max",
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "諸元表"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3850,
+            "at_kn": {
+              "min": 29,
+              "max": 32
+            }
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "nmi": 8000,
+            "at_kn": 18
+          },
+          "src": [
+            "WE-001",
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 1960,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 1691,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew_air": [
+        {
+          "v": 626,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 620,
+          "src": [
+            "WZ-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew_staff": [
+        {
+          "v": 40,
+          "src": [
+            "WE-001"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": "殲-15D ×4",
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "直-18J ×4",
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-dalian",
+        "role": "改装",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "UA-place-mykolaiv",
+        "role": "起工・進水",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-002",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "002型",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 60000,
+            "max": 70000
+          },
+          "src": [
+            "WE-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 60000,
+          "src": [
+            "WZ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": "殲-15 ×24",
+        "item": "殲-15",
+        "src": [
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "殲-15 ×36",
+        "item": "殲-15",
+        "src": [
+          "WE-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "殲-15 の数が出典で割れる"
+      },
+      {
+        "v": "直-18J ×4",
+        "item": "直-18J",
+        "src": [
+          "WE-002",
+          "WZ-002"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-004",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "004型",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 120000,
+          "qualifier": "max",
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "推定"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 336,
+            "max": 339
+          },
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "衛星画像からの推定"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-dalian",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052D",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052D型",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Luyang III",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7500,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 7000,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "1・2 次。出典で割れている"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WE-052D",
+            "WZ-052D"
+          ],
+          "conf": "high",
+          "asof": "2026-12-10"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-dalian",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-052DL",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "052DL型",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-052D",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 7700,
+          "src": [
+            "WE-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-094",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "094型",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "specs": {
+      "displacement_surfaced_t": [
+        {
+          "v": 8000,
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 11000,
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 30,
+          "qualifier": "approx",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "speed_surfaced_kn": [
+        {
+          "v": 20,
+          "qualifier": "min",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "test_depth_m": [
+        {
+          "v": 400,
+          "qualifier": "approx",
+          "src": [
+            "WE-094",
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 140,
+          "src": [
+            "WE-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 120,
+          "src": [
+            "WZ-094"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-094A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "094A型",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-094",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054A型",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054AG",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054AG型",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-054A",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-053H2G",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "053H2G型",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-056",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFL",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "056型",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-056A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFL",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "056A型",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-056",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-054B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "054B型",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-003",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "CV",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "003型",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-075",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LHD",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "075型",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  }
+]

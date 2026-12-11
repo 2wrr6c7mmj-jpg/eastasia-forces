@@ -1,0 +1,130 @@
+[
+  {
+    "id": "CN-unit-eastern-tc",
+    "country": "CN",
+    "service": "joint",
+    "echelon": [
+      {
+        "v": "戦区",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東部戦区",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "东部战区",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-esf",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東部戦区海軍",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-eastern-tc",
+        "from": "2016",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-esf-dd3",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東部戦区 駆3",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-esf",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "mission": [
+      {
+        "v": "見本の任務",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "CN-place-example-base",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "形の見本。架空"
+      }
+    ]
+  }
+]

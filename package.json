@@ -1,0 +1,16 @@
+{
+  "name": "eastasia-forces",
+  "private": true,
+  "version": "0.0.0",
+  "description": "東アジアの軍の戦力を出典と確度つきで公開する静的サイトのデータ",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

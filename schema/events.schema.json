@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "events.schema.json",
+  "title": "活動（1 行が 1 つの出来事。出典と確度は行に付ける）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "country",
+      "service",
+      "date",
+      "summary",
+      "src",
+      "conf"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "defs.schema.json#/$defs/eventId"
+      },
+      "country": {
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "date": {
+        "$ref": "defs.schema.json#/$defs/partialDate"
+      },
+      "date_end": {
+        "$ref": "defs.schema.json#/$defs/partialDate"
+      },
+      "summary": {
+        "description": "内容（日本語）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "area": {
+        "description": "海域",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "ships": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "defs.schema.json#/$defs/shipId"
+        }
+      },
+      "units": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "defs.schema.json#/$defs/unitId"
+        }
+      },
+      "places": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "defs.schema.json#/$defs/placeId"
+        }
+      },
+      "src": {
+        "$ref": "defs.schema.json#/$defs/srcList"
+      },
+      "conf": {
+        "$ref": "defs.schema.json#/$defs/conf"
+      },
+      "asof": {
+        "$ref": "defs.schema.json#/$defs/partialDate"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
+    },
+    "additionalProperties": false
+  }
+}

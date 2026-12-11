@@ -1,0 +1,917 @@
+[
+  {
+    "id": "CN-ship-16",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-001",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "16",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "辽宁",
+        "src": [
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_latin": [
+      {
+        "v": "Riga",
+        "from": "1988",
+        "to": "1990",
+        "src": [
+          "WE-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "Varyag",
+        "from": "1990",
+        "src": [
+          "WE-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "Liaoning",
+        "src": [
+          "WE-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "遼寧",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "りょうねい",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "UA-place-mykolaiv",
+        "role": "起工・進水",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-dalian",
+        "role": "改装",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": "1985-12-06",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "1988-12-04",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2012-09-25",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "from": "2012-09-25",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "1998 年に中国へ売却"
+  },
+  {
+    "id": "CN-ship-18",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-003",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "18",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "福建",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": {
+          "min": "2015-03",
+          "max": "2016-02"
+        },
+        "src": [
+          "WE-003"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "起工の日は幅でしか分からない"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2022-06-17",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-11-05",
+        "src": [
+          "WE-003"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-34",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-075",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "34",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "湖北",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-hudong",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": "2023",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2023-12-14",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-08-01",
+        "src": [
+          "WE-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "2025-08-01",
+        "qualifier": "max",
+        "src": [
+          "WZ-075"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WZ は「以前」と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-641",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-056A",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "518",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "改番の前。改番の日は出典に無い"
+      },
+      {
+        "v": "641",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "義烏",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "旧番号 518 は 054B 型の連雲港が再使用。改番の日が分からないので重なりは注意になる"
+  },
+  {
+    "id": "CN-ship-518-lianyungang",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-054B",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "518",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "連雲港",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-hudong",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2026-07",
+        "src": [
+          "WZ-054B"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "054B 型 2 次"
+  },
+  {
+    "id": "CN-ship-004-1",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-004",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "building",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-dalian",
+        "src": [
+          "WE-004"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "艦番号の無い艦（004 型 1 番艦）。ID は艦級と建造順"
+  },
+  {
+    "id": "CN-ship-133",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-052D",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "133",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "包头",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_latin": [
+      {
+        "v": "Baotou",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "包頭",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "パオトウ",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-place-dalian",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "建造所が出典で割れる"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2019-08-28",
+        "src": [
+          "WE-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "2019-05-10",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "進水が出典で割れる"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2021-12-28",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "from": "2021-12-28",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-esf-dd3",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-example-base",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "形の見本。架空"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-539-anqing",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-053H2G",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "539",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "安慶",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "transferred",
+        "from": "2015",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "transferred_to": [
+      {
+        "v": {
+          "country": "CN",
+          "service": "coast_guard"
+        },
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "海警での番号は 2201〜2203 のどれか"
+      }
+    ],
+    "note": "539 は 054A 型の蕪湖が再使用"
+  },
+  {
+    "id": "CN-ship-539-wuhu",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-054A",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "539",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "蕪湖",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-hudong",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2016-06-08",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2017-06-29",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-580-datong",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-056",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "580",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大同",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-liaonan",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2012-08-10",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2013-05-18",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "transferred",
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "移管の日は出典に無い"
+      }
+    ],
+    "transferred_to": [
+      {
+        "v": {
+          "country": "CN",
+          "service": "coast_guard",
+          "hull_number": "6108",
+          "name": "平山"
+        },
+        "src": [
+          "WZ-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "移管の日が分からないので、580 の重なりは注意として出る"
+  },
+  {
+    "id": "CN-ship-580-ordos",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-054AG",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "580",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "鄂爾多斯",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-huangpu",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2024-08",
+        "src": [
+          "WE-054A",
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-12",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "2024",
+        "src": [
+          "WE-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ]
+  }
+]

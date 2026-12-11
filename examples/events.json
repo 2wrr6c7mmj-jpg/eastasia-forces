@@ -1,0 +1,25 @@
+[
+  {
+    "id": "CN-evt-example-1",
+    "country": "CN",
+    "service": "navy",
+    "date": "2026-12",
+    "summary": "形の見本の架空の活動",
+    "area": "見本の海域",
+    "ships": [
+      "CN-ship-133"
+    ],
+    "units": [
+      "CN-unit-esf-dd3"
+    ],
+    "places": [
+      "CN-place-example-base"
+    ],
+    "src": [
+      "EX-1"
+    ],
+    "conf": "low",
+    "asof": "2026-12-11",
+    "note": "架空。実際の出来事ではない"
+  }
+]

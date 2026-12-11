@@ -1,0 +1,530 @@
+// データの形（スキーマ）と参照の整合を確かめる。
+// 使い方：node scripts/check.mjs [データの置き場 ...]（省略時は data と examples）
+// 置き場の名が data のものは公開データとして、見本の値の紛れ込みも確かめる。
+// GitHub Actions の中では誤りを ::error、注意を ::warning の注釈でも出す。
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, relative, dirname, resolve, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SCHEMA_DIR = join(ROOT, 'schema');
+
+// データの種類 → ファイル名とスキーマ
+export const KINDS = {
+  sources: { file: 'sources.json', schema: 'sources.schema.json' },
+  shipTypes: { file: 'vocab/ship-types.json', schema: 'ship-types.schema.json' },
+  classes: { file: 'classes.json', schema: 'classes.schema.json' },
+  ships: { file: 'ships.json', schema: 'ships.schema.json' },
+  units: { file: 'units.json', schema: 'units.schema.json' },
+  places: { file: 'places.json', schema: 'places.schema.json' },
+  events: { file: 'events.json', schema: 'events.schema.json' },
+};
+
+const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events'];
+
+/**
+ * 一覧の項目（1 claim が 1 項目。item で同じ項目をまとめる）。
+ * ここに無い項目は 1 つの値（履歴の項目は from / to で期間ごとの値）を持つ。
+ */
+export const LIST_FIELDS = new Set([
+  'classes/armament',
+  'classes/sensors/radar',
+  'classes/sensors/sonar',
+  'classes/sensors/ew',
+  'classes/sensors/fire_control',
+  'classes/aircraft',
+  'classes/aviation_facilities',
+  'classes/boats',
+  'classes/capacity',
+  'classes/builders',
+  'classes/specs/range',
+  'units/mission',
+]);
+
+/** 履歴の項目（from / to で期間ごとの値） */
+export const HISTORY_FIELDS = {
+  ships: ['hull_numbers', 'name_local', 'name_latin', 'name_ja', 'name_ja_kana', 'status', 'unit', 'homeport'],
+  units: ['name_ja', 'name_ja_kana', 'name_local', 'name_en', 'parent', 'garrison'],
+};
+
+// 参照の項目 → 先の種類
+const REF_FIELDS = {
+  classes: { variant_of: 'classes', builders: 'places' },
+  ships: { class: 'classes', unit: 'units', homeport: 'places', builder: 'places' },
+  units: { parent: 'units', garrison: 'places' },
+};
+
+// 順序が決まっている日付（前 ≦ 後）
+const SHIP_DATE_ORDER = ['laid_down', 'launched', 'commissioned', 'decommissioned'];
+
+let ajvCache;
+function getAjv() {
+  if (ajvCache) return ajvCache;
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  for (const f of readdirSync(SCHEMA_DIR).filter((n) => n.endsWith('.schema.json'))) {
+    ajv.addSchema(JSON.parse(readFileSync(join(SCHEMA_DIR, f), 'utf8')));
+  }
+  ajvCache = ajv;
+  return ajv;
+}
+
+/** データの置き場から全種類を読む。ファイルが無い種類は空の配列。 */
+export function loadData(dir) {
+  const data = {};
+  const files = {};
+  const errors = [];
+  if (!existsSync(dir)) {
+    errors.push({ file: dir, path: '', message: 'データの置き場が無い' });
+    return { data, files, errors };
+  }
+  for (const [kind, { file }] of Object.entries(KINDS)) {
+    let path = join(dir, file);
+    // 艦種の語彙は全体で 1 つ。置き場に無ければ data/ のものを使う
+    if (kind === 'shipTypes' && !existsSync(path)) path = join(ROOT, 'data', file);
+    files[kind] = relative(ROOT, path) || path;
+    if (!existsSync(path)) {
+      data[kind] = [];
+      continue;
+    }
+    try {
+      data[kind] = JSON.parse(readFileSync(path, 'utf8'));
+    } catch (e) {
+      errors.push({ file: files[kind], path: '', message: `JSON として読めない：${e.message}` });
+      data[kind] = [];
+    }
+  }
+  return { data, files, errors };
+}
+
+// ---- 日付 ----
+// 期間は from を含み、to を含まない（to は「当てはまらなくなった時」）。
+// 年だけ・年月だけの日付は、その期間のはじめ（2021 → 2021-01-01）として比べる。
+
+const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
+
+/** 年だけ・年月だけの日付も含め、暦として正しいか */
+export function isRealDate(s) {
+  const m = DATE_RE.exec(s);
+  if (!m) return false;
+  const [, y, mo, d] = m;
+  if (mo && (+mo < 1 || +mo > 12)) return false;
+  if (d) {
+    const last = new Date(Date.UTC(+y, +mo, 0)).getUTCDate();
+    if (+d < 1 || +d > last) return false;
+  }
+  return true;
+}
+
+/** 日付のいちばん早い読み（2021 → 2021-01-01） */
+export function lowerBound(s) {
+  const [y, mo = '01', d = '01'] = s.split('-');
+  return `${y}-${mo}-${d}`;
+}
+/** 日付のいちばん遅い読み（2021 → 2021-12-31） */
+export function upperBound(s) {
+  const [y, mo, d] = s.split('-');
+  if (d) return s;
+  if (mo) return `${y}-${mo}-${String(new Date(Date.UTC(+y, +mo, 0)).getUTCDate()).padStart(2, '0')}`;
+  return `${y}-12-31`;
+}
+
+/**
+ * 日付の claim のありうるいちばん早い日・遅い日。
+ * v は日付か幅 {min, max}。qualifier は日付では max＝以前、min＝以後、approx＝頃（前後 1 年に広げる）。
+ */
+export function dateRange(claim) {
+  const v = claim.v;
+  let low = lowerBound(typeof v === 'string' ? v : v.min);
+  let high = upperBound(typeof v === 'string' ? v : v.max);
+  if (claim.qualifier === 'max') low = '0000-01-01';
+  if (claim.qualifier === 'min') high = '9999-12-31';
+  if (claim.qualifier === 'approx') {
+    low = `${String(+low.slice(0, 4) - 1).padStart(4, '0')}${low.slice(4)}`;
+    high = `${String(+high.slice(0, 4) + 1).padStart(4, '0')}${high.slice(4)}`;
+  }
+  return { low, high };
+}
+/** 日付の claim の書かれた日（幅なら min）。期間の端を補うのに使う */
+const datePoint = (v) => lowerBound(typeof v === 'string' ? v : v.min);
+
+// ---- claim のまとまり ----
+
+/**
+ * claim の配列を「1 つの値のまとまり」に分ける。
+ * - 一覧の項目：item ごと（item が無ければ claim ごとに別の項目）
+ * - どの項目も：role・期間（from / to）が違えば別のまとまり（両方正しい値）
+ * 同じまとまりの中で v が 2 つ以上あれば、出典どうしで値が割れている（split）。
+ */
+export function claimGroups(claims, { list = false } = {}) {
+  const groups = new Map();
+  claims.forEach((c, i) => {
+    const item = list ? (c.item ?? `#${i}`) : '';
+    const key = JSON.stringify([item, c.role ?? '', c.from ?? '', c.to ?? '']);
+    if (!groups.has(key)) groups.set(key, { item: c.item, role: c.role, from: c.from, to: c.to, claims: [] });
+    groups.get(key).claims.push(c);
+  });
+  return [...groups.values()].map((g) => ({
+    ...g,
+    split: new Set(g.claims.map((c) => JSON.stringify(c.v))).size > 1,
+  }));
+}
+
+// ---- 走査 ----
+
+/** 値を深さ優先でたどり、(値, JSON ポインタ, 配列の添字を除いた項目の道筋) を渡す */
+function walk(node, ptr, field, fn) {
+  fn(node, ptr, field);
+  if (Array.isArray(node)) node.forEach((x, i) => walk(x, `${ptr}/${i}`, field, fn));
+  else if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) walk(v, `${ptr}/${k}`, `${field}/${k}`, fn);
+  }
+}
+
+function isClaim(node) {
+  return node && typeof node === 'object' && !Array.isArray(node) && 'v' in node && 'src' in node && 'conf' in node;
+}
+
+/** 日本時間（Asia/Tokyo）の今日（YYYY-MM-DD）。UTC だと日本時間 0〜9 時に今日の日付が未来になる */
+export function todayInTokyo(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(date);
+}
+
+// 見本・架空の値の目印（公開データに入れない）
+const EXAMPLE_HOST_RE = /^https?:\/\/([^/]*\.)?(example\.(com|org|net)|[^/]*\.(invalid|example|test))(\/|:|$)/i;
+
+/**
+ * 全種類のデータを確かめ、誤り（errors）と注意（warnings）を返す。
+ * options.today：未来の日付を確かめる基準の日（YYYY-MM-DD。既定は日本時間の今日）
+ * options.publish：公開データとして、見本の値の紛れ込みも確かめる
+ */
+export function checkData(data, files = {}, options = {}) {
+  const now = options.today ?? todayInTokyo();
+  const errors = [];
+  const warnings = [];
+  const fileOf = (kind) => files[kind] ?? KINDS[kind].file;
+  const err = (kind, path, message) => errors.push({ file: fileOf(kind), path, message });
+  const warn = (kind, path, message) => warnings.push({ file: fileOf(kind), path, message });
+
+  // 1. 形（スキーマ）。形が崩れていたら参照の確かめはしない
+  const ajv = getAjv();
+  for (const [kind, { schema }] of Object.entries(KINDS)) {
+    const validate = ajv.getSchema(schema);
+    if (!validate(data[kind])) {
+      for (const e of validate.errors) {
+        const extra = e.params?.additionalProperty ?? e.params?.unevaluatedProperty ?? e.params?.missingProperty;
+        err(kind, e.instancePath, `形が違う：${e.message}${extra ? `（${extra}）` : ''}`);
+      }
+    }
+  }
+  if (errors.length) return { errors, warnings };
+
+  // 2. 出典：記号が重ならない、取得日が暦としてありえて未来でない
+  const sourceIds = new Set();
+  data.sources.forEach((s, i) => {
+    if (sourceIds.has(s.id)) err('sources', `/${i}/id`, `出典の記号が重なる：${s.id}`);
+    sourceIds.add(s.id);
+    if (!isRealDate(s.retrieved)) err('sources', `/${i}/retrieved`, `ありえない日付：${s.retrieved}`);
+    else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
+  });
+
+  // 3. 艦種の記号が重ならない
+  const typeCodes = new Set();
+  data.shipTypes.forEach((t, i) => {
+    if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
+    typeCodes.add(t.code);
+  });
+
+  // 4. ID が全体で重ならず、接頭辞の国が country と合う
+  const ids = new Map(); // id → kind
+  const rowsById = new Map();
+  for (const kind of ROW_KINDS) {
+    data[kind].forEach((row, i) => {
+      if (ids.has(row.id)) err(kind, `/${i}/id`, `ID が重なる：${row.id}`);
+      ids.set(row.id, kind);
+      rowsById.set(row.id, row);
+      const prefix = row.id.split('-')[0];
+      if (prefix !== row.country) err(kind, `/${i}/id`, `ID の国（${prefix}）が country（${row.country}）と違う`);
+    });
+  }
+
+  const usedSources = new Set();
+
+  // 5〜10. 全部の行をたどる
+  for (const kind of ROW_KINDS) {
+    data[kind].forEach((row, i) => {
+      walk(row, `/${i}`, kind, (node, ptr, field) => {
+        // 5. 出典の記号が出典の表にある
+        if (node && typeof node === 'object' && Array.isArray(node.src)) {
+          for (const s of node.src) {
+            usedSources.add(s);
+            if (!sourceIds.has(s)) err(kind, `${ptr}/src`, `出典の表に無い記号：${s}`);
+          }
+        }
+        // 6. 幅のある値は min ≦ max
+        if (node && typeof node === 'object' && typeof node.min === 'number' && typeof node.max === 'number') {
+          if (node.min > node.max) err(kind, ptr, `幅の min（${node.min}）が max（${node.max}）より大きい`);
+        }
+        if (node && typeof node === 'object' && typeof node.min === 'string' && typeof node.max === 'string'
+          && DATE_RE.test(node.min) && DATE_RE.test(node.max) && lowerBound(node.min) > lowerBound(node.max)) {
+          err(kind, ptr, `日付の幅の min（${node.min}）が max（${node.max}）より後`);
+        }
+        if (isClaim(node)) {
+          // 7. from ≦ to（from は含み、to は含まない）
+          if (node.from && node.to && lowerBound(node.from) > lowerBound(node.to)) {
+            err(kind, ptr, `from（${node.from}）が to（${node.to}）より後`);
+          }
+          // 8. item は一覧の項目だけで使う
+          if (node.item !== undefined && !LIST_FIELDS.has(field)) {
+            err(kind, `${ptr}/item`,
+              `item は一覧の項目だけで使う（${field.split('/').slice(1).join('.')} は 1 つの値の項目。両方正しい値は role で分ける）`);
+          }
+          // 9. 参照（〇〇-cls- など）の先がある
+          if (typeof node.v === 'string' && /^[A-Z]{2}-(cls|ship|unit|place|evt)-/.test(node.v)) {
+            if (!ids.has(node.v)) err(kind, `${ptr}/v`, `参照の先が無い：${node.v}`);
+          }
+        }
+        // 10. 暦として正しい日付（2 月 30 日などを弾く）。asof は未来でない
+        if (typeof node === 'string' && DATE_RE.test(node) && /\/(v|asof|from|to|date|date_end|v\/min|v\/max)$/.test(ptr)) {
+          if (!isRealDate(node)) err(kind, ptr, `ありえない日付：${node}`);
+          else if (ptr.endsWith('/asof') && lowerBound(node) > now) err(kind, ptr, `asof が未来の日付：${node}`);
+        }
+      });
+    });
+  }
+
+  // 11. 艦種の記号が語彙にある
+  data.classes.forEach((c, i) => {
+    c.type.forEach((t, j) => {
+      if (!typeCodes.has(t.v)) err('classes', `/${i}/type/${j}/v`, `艦種の語彙に無い記号：${t.v}`);
+    });
+  });
+
+  // 12. 活動の参照の先がある
+  data.events.forEach((e, i) => {
+    for (const key of ['ships', 'units', 'places']) {
+      (e[key] ?? []).forEach((id, j) => {
+        if (!ids.has(id)) err('events', `/${i}/${key}/${j}`, `参照の先が無い：${id}`);
+      });
+    }
+    if (e.date_end && lowerBound(e.date) > lowerBound(e.date_end)) {
+      err('events', `/${i}`, `date（${e.date}）が date_end（${e.date_end}）より後`);
+    }
+  });
+
+  // 13. 参照の種類が合う（形で縛っているが、ID の種類でも確かめる）。建造所は造船所を指す
+  for (const [kind, fields] of Object.entries(REF_FIELDS)) {
+    data[kind].forEach((row, i) => {
+      for (const [key, want] of Object.entries(fields)) {
+        (row[key] ?? []).forEach((c, j) => {
+          if (!ids.has(c.v)) return;
+          const got = ids.get(c.v);
+          if (got !== want) err(kind, `/${i}/${key}/${j}/v`, `参照の種類が違う：${c.v} は ${got}`);
+          if (key === 'variant_of' && c.v === row.id) err(kind, `/${i}/${key}/${j}/v`, '自分自身を元の艦級にしている');
+          if ((key === 'builder' || key === 'builders') && got === 'places') {
+            const place = rowsById.get(c.v);
+            if (!place.kind) {
+              warn(kind, `/${i}/${key}/${j}/v`, `建造所が kind の無い場所を指す（kind: shipyard を付ける）：${c.v}`);
+            } else if (!place.kind.some((k) => k.v === 'shipyard')) {
+              warn(kind, `/${i}/${key}/${j}/v`, `建造所が造船所（kind: shipyard）でない場所を指す：${c.v}`);
+            }
+          }
+        });
+      }
+    });
+  }
+
+  // 14. 上下関係（部隊の parent、艦級の variant_of）が輪にならない
+  const findCycles = (kind, key, label) => {
+    const next = new Map(data[kind].map((r) => [r.id, (r[key] ?? []).map((p) => p.v)]));
+    const state = new Map(); // 1 = たどり中, 2 = 済み
+    const visit = (id, stack) => {
+      if (state.get(id) === 2) return;
+      if (state.get(id) === 1) {
+        const idx = data[kind].findIndex((r) => r.id === id);
+        err(kind, `/${idx}/${key}`, `${label}が輪になる：${[...stack.slice(stack.indexOf(id)), id].join(' → ')}`);
+        return;
+      }
+      state.set(id, 1);
+      for (const p of next.get(id) ?? []) if (next.has(p) && p !== id) visit(p, [...stack, id]);
+      state.set(id, 2);
+    };
+    for (const id of next.keys()) visit(id, []);
+  };
+  findCycles('units', 'parent', '部隊の上下関係');
+  findCycles('classes', 'variant_of', '艦級の派生の関係');
+
+  // 15. 個艦：起工 ≦ 進水 ≦ 就役 ≦ 退役。移管と移管先がそろう
+  data.ships.forEach((s, i) => {
+    for (let a = 0; a < SHIP_DATE_ORDER.length; a++) {
+      for (let b = a + 1; b < SHIP_DATE_ORDER.length; b++) {
+        const ka = SHIP_DATE_ORDER[a];
+        const kb = SHIP_DATE_ORDER[b];
+        const ca = s[ka] ?? [];
+        const cb = s[kb] ?? [];
+        if (!ca.length || !cb.length) continue;
+        // どの組み合わせでも順序が逆
+        const earliestA = ca.map((c) => dateRange(c).low).sort()[0];
+        const latestB = cb.map((c) => dateRange(c).high).sort().at(-1);
+        if (latestB < earliestA) {
+          err('ships', `/${i}/${kb}`, `${kb} が ${ka} より前`);
+          continue;
+        }
+        // 同じ出典の中で順序が逆
+        for (const x of ca) {
+          for (const y of cb) {
+            if (x.src.some((src) => y.src.includes(src)) && dateRange(y).high < dateRange(x).low) {
+              err('ships', `/${i}/${kb}`, `同じ出典で ${kb}（${JSON.stringify(y.v)}）が ${ka}（${JSON.stringify(x.v)}）より前`);
+            }
+          }
+        }
+      }
+    }
+    const transferred = (s.status ?? []).some((c) => c.v === 'transferred');
+    if (transferred && !s.transferred_to) err('ships', `/${i}`, 'status が transferred なのに transferred_to（移管先）が無い');
+    if (!transferred && s.transferred_to) err('ships', `/${i}/transferred_to`, 'transferred_to があるのに status に transferred が無い');
+  });
+
+  // 16. 同じ国で同じ艦番号を別の艦が同じ時期に使っていない。
+  //     hull_numbers は古い順。番号の期間が無ければ次のように端を補う：
+  //     - 始まり：最初の番号は艦の進水・就役・状態の from。2 つ目からは前の番号の to（無ければ分からない）
+  //     - 終わり：最後でない番号は次の番号の from（無ければ分からない）。最後の番号は艦の退役・移管の日。
+  //       退役・移管の印が無い艦の最後の番号は、いまも使っている（終わりは無い）
+  //     端が分からないまま重なりうるときは注意に留める。ただし、いまも使っている 2 隻なら誤り
+  const FOREVER = '9999-12-31';
+  const shipSpan = (s) => {
+    const starts = [
+      ...(s.status ?? []).filter((c) => c.from).map((c) => lowerBound(c.from)),
+      ...(s.launched ?? []).map((c) => datePoint(c.v)),
+      ...(s.commissioned ?? []).map((c) => datePoint(c.v)),
+    ].sort();
+    const ends = [
+      ...(s.decommissioned ?? []).map((c) => datePoint(c.v)),
+      ...(s.status ?? []).filter((c) => (c.v === 'retired' || c.v === 'transferred') && c.from).map((c) => lowerBound(c.from)),
+    ].sort();
+    const gone = (s.decommissioned ?? []).length > 0 || (s.status ?? []).some((c) => c.v === 'retired' || c.v === 'transferred');
+    return { start: starts[0] ?? null, end: ends[0] ?? (gone ? null : FOREVER), gone };
+  };
+  const hulls = new Map(); // `${country}:${番号}` → [{ ship, i, j, start, end, current }]
+  data.ships.forEach((s, i) => {
+    const span = shipSpan(s);
+    const hs = s.hull_numbers ?? [];
+    hs.forEach((h, j) => {
+      const first = j === 0;
+      const last = j === hs.length - 1;
+      let start;
+      if (h.from) start = lowerBound(h.from);
+      else if (first) start = span.start;
+      else start = hs[j - 1].to ? lowerBound(hs[j - 1].to) : null;
+      let end;
+      if (h.to) end = lowerBound(h.to);
+      else if (!last) end = hs[j + 1].from ? lowerBound(hs[j + 1].from) : null;
+      else end = span.end;
+      const current = last && !h.to && !span.gone;
+      const key = `${s.country}:${h.v}`;
+      if (!hulls.has(key)) hulls.set(key, []);
+      hulls.get(key).push({ ship: s.id, i, j, start, end, current });
+      // 古い順に並んでいる
+      if (!first && h.from && hs[j - 1].from && lowerBound(h.from) < lowerBound(hs[j - 1].from)) {
+        err('ships', `/${i}/hull_numbers/${j}`, '艦番号は古い順に並べる（from が前の番号より前）');
+      }
+    });
+  });
+  const before = (a, b) => (a === null || b === null ? true : a < b); // 端が分からなければ重なりうる
+  for (const [key, list] of hulls) {
+    for (let a = 0; a < list.length; a++) {
+      for (let b = a + 1; b < list.length; b++) {
+        const x = list[a];
+        const y = list[b];
+        if (x.ship === y.ship) continue;
+        if (!(before(x.start, y.end) && before(y.start, x.end))) continue;
+        const known = [x.start, x.end, y.start, y.end].every((d) => d !== null);
+        const msg = `艦番号 ${key.split(':')[1]} を ${x.ship} と ${y.ship} が同じ時期に使っている`;
+        if (x.current && y.current) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（どちらも現役）`);
+        else if (known) err('ships', `/${y.i}/hull_numbers/${y.j}`, `${msg}（期間が重なる）`);
+        else warn('ships', `/${y.i}/hull_numbers/${y.j}`,
+          `${msg}かもしれない（期間の端が分からない。改番・退役・移管の日か from / to が分かれば足す）`);
+      }
+    }
+  }
+
+  // 16b. 履歴の項目で、値の違う claim の期間が重なれば注意（割れなら意図どおりでよい）
+  for (const [kind, fields] of Object.entries(HISTORY_FIELDS)) {
+    data[kind].forEach((r, i) => {
+      for (const key of fields) {
+        const cs = r[key] ?? [];
+        for (let a = 0; a < cs.length; a++) {
+          for (let b = a + 1; b < cs.length; b++) {
+            const x = cs[a];
+            const y = cs[b];
+            if (!(x.from || x.to) || !(y.from || y.to)) continue; // 期間の無い claim は割れとして読む
+            if (JSON.stringify(x.v) === JSON.stringify(y.v) || (x.role ?? '') !== (y.role ?? '')) continue;
+            const xs = x.from ? lowerBound(x.from) : null;
+            const xe = x.to ? lowerBound(x.to) : null;
+            const ys = y.from ? lowerBound(y.from) : null;
+            const ye = y.to ? lowerBound(y.to) : null;
+            if (before(xs, ye) && before(ys, xe)) {
+              warn(kind, `/${i}/${key}/${b}`,
+                `${key} の期間が重なる：${JSON.stringify(x.v)} と ${JSON.stringify(y.v)}（割れでなければ from / to を直す）`);
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // 17. 公開データに見本の値が紛れ込んでいない
+  if (options.publish) {
+    data.sources.forEach((s, i) => {
+      if (/^EX-/i.test(s.id)) err('sources', `/${i}/id`, `公開データに見本の出典がある：${s.id}`);
+      if (s.url && EXAMPLE_HOST_RE.test(s.url)) err('sources', `/${i}/url`, `公開データに見本の URL がある：${s.url}`);
+    });
+    for (const kind of ROW_KINDS) {
+      data[kind].forEach((row, i) => {
+        if (/(^|-)example(-|$)/i.test(row.id)) err(kind, `/${i}/id`, `公開データに見本の ID がある：${row.id}`);
+      });
+    }
+  }
+
+  // 注意：使われていない出典
+  data.sources.forEach((s, i) => {
+    if (!usedSources.has(s.id)) warn('sources', `/${i}`, `どこからも使われていない出典：${s.id}`);
+  });
+
+  return { errors, warnings };
+}
+
+/** 置き場 1 つぶんを読んで確かめる */
+export function checkDir(dir, options = {}) {
+  const { data, files, errors: loadErrors } = loadData(dir);
+  if (loadErrors.length) return { errors: loadErrors, warnings: [] };
+  return checkData(data, files, options);
+}
+
+// ---- コマンドとして動かしたとき ----
+
+function escapeAnnotation(s) {
+  return s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const dirs = process.argv.slice(2).length ? process.argv.slice(2) : ['data', 'examples'];
+  const inActions = process.env.GITHUB_ACTIONS === 'true';
+  let failed = false;
+  for (const d of dirs) {
+    const dir = resolve(ROOT, d);
+    const { errors, warnings } = checkDir(dir, { publish: basename(dir) === 'data' });
+    for (const w of warnings) {
+      console.warn(`注意 ${w.file}${w.path}：${w.message}`);
+      if (inActions) console.log(`::warning file=${w.file}::${escapeAnnotation(`${w.path} ${w.message}`)}`);
+    }
+    for (const e of errors) {
+      console.error(`誤り ${e.file}${e.path}：${e.message}`);
+      if (inActions) console.log(`::error file=${e.file}::${escapeAnnotation(`${e.path} ${e.message}`)}`);
+    }
+    console.log(`${d}：誤り ${errors.length} 件、注意 ${warnings.length} 件`);
+    if (errors.length) failed = true;
+  }
+  process.exit(failed ? 1 : 0);
+}
