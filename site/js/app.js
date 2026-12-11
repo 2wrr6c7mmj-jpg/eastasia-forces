@@ -1,11 +1,17 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
-import { SITE_NAME, DATA_BASE } from './config.js';
-import { parseHash, hashOf } from './route.js';
+import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
+import { parseHash, hashOf, upOf } from './route.js';
+import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES } from './db.js';
 import { render, RESULTS } from './views.js';
+import { missingHtml } from './media.js';
 
 const main = document.getElementById('main');
+const back = document.querySelector('.tback');
 let db = null;
+
+// 戻るボタン（このサイトの中で進んだ数を履歴の state に持つ。site/js/back.js）
+const nav = createBackNav(window);
 
 /** ナビの今の頁の印 */
 const NAV_OF = { class: 'classes', ship: 'ships', place: 'places', unit: 'units', source: 'sources' };
@@ -17,6 +23,11 @@ function draw() {
   document.title = title ? `${title}｜${SITE_NAME}` : SITE_NAME;
   const cur = NAV_OF[route.page] ?? route.page;
   for (const a of document.querySelectorAll('.nav a')) a.classList.toggle('on', a.dataset.p === cur);
+  if (back) {
+    const up = upOf(route);
+    back.hidden = !up; // 最初の頁では出さない
+    if (up) back.setAttribute('href', up);
+  }
   window.scrollTo(0, 0);
 }
 
@@ -29,10 +40,22 @@ function onFilter(form) {
     return;
   }
   const list = form.dataset.list;
-  history.replaceState(null, '', hashOf(list, null, params));
+  history.replaceState(history.state, '', hashOf(list, null, params));
   const box = document.getElementById('results');
   if (box && RESULTS[list]) box.innerHTML = RESULTS[list](db, params);
 }
+
+// 画像が読めなかったら、画像の代わりに「読み込めません」を出す（credit と元の頁は残る）
+main.addEventListener('error', (ev) => {
+  const img = ev.target;
+  if (img?.tagName !== 'IMG') return;
+  const a = img.closest('a.ph');
+  if (a) a.outerHTML = missingHtml();
+}, true);
+
+back?.addEventListener('click', (ev) => {
+  if (nav.onClick()) ev.preventDefault();
+});
 
 let timer = 0;
 main.addEventListener('input', (ev) => {
@@ -58,12 +81,18 @@ async function boot() {
       if (!res.ok) throw new Error(`${f}: ${res.status}`);
       return [k, await res.json()];
     }));
-    db = buildDb(Object.fromEntries(entries));
+    // 取り込めた写真の一覧。読めなくても頁は描く（写真は「読み込めません」になる）
+    const imgFiles = await fetch(IMG_INDEX).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    db = buildDb({ ...Object.fromEntries(entries), imgFiles });
   } catch (e) {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;
   }
-  window.addEventListener('hashchange', draw);
+  nav.boot();
+  window.addEventListener('hashchange', () => {
+    nav.onHashChange();
+    draw();
+  });
   draw();
 }
 boot();

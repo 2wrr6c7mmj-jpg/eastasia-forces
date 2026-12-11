@@ -67,3 +67,22 @@ export function hrefOf(id) {
   if (/^[A-Z]{2}-place-/.test(id)) return hashOf('place', id);
   return hashOf('source', id);
 }
+
+/** 1 つ上の頁（戻る履歴が無いときの行き先）。個々の頁はその一覧、それ以外は最初の頁。最初の頁は null */
+const UP_OF = { class: 'classes', ship: 'ships', eq: 'eq', place: 'places', unit: 'units', source: 'sources' };
+export function upOf(route) {
+  if (!route || route.page === 'home') return null;
+  if (route.id && UP_OF[route.page]) return hashOf(UP_OF[route.page]);
+  return hashOf('home');
+}
+
+/**
+ * 戻るボタンを押したときの動き。
+ * このサイトの中で進んだ履歴があれば（depth > 0）ブラウザの履歴を 1 つ戻る。無ければ 1 つ上の頁へ。
+ * @returns {{ kind: 'history' } | { kind: 'href', href: string } | null}
+ */
+export function backAction(depth, route) {
+  if (Number.isInteger(depth) && depth > 0) return { kind: 'history' };
+  const href = upOf(route);
+  return href ? { kind: 'href', href } : null;
+}

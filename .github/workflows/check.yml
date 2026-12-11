@@ -27,6 +27,7 @@ jobs:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
@@ -53,9 +54,39 @@ jobs:
         if: steps.keys.outputs.ok == 'true'
         with:
           node-version: 22
-      - name: 出力の組み立て
+      # 写真の縮小は Actions のキャッシュに残し、前回の分を戻して足りない分だけ取り込む。
+      # 鍵は media.json の取り込みに関わる部分（写真の ID・画像の URL・幅）の hash
+      - name: 写真のキャッシュの鍵
+        id: imgkey
         if: steps.keys.outputs.ok == 'true'
-        run: node scripts/build-site.mjs dist
+        run: echo "media=$(node scripts/fetch-images.mjs --media-key)" >> "$GITHUB_OUTPUT"
+      - name: 写真のキャッシュを戻す
+        id: imgrestore
+        if: steps.keys.outputs.ok == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .img-cache
+          key: img-${{ steps.imgkey.outputs.media }}
+          restore-keys: img-
+      # 写真の縮小画像を Wikimedia から 1 枚ずつ取り込む（鍵は渡さない）。
+      # キャッシュに同じ ID・同じ URL の画像があれば取り直さない。今の media.json に無い写真は出力にもキャッシュにも残さない。
+      # 取り込めなかった写真は ::warning 注釈に出し、公開は止めない
+      - name: 出力の組み立て（写真の取り込みを含む）
+        if: steps.keys.outputs.ok == 'true'
+        timeout-minutes: 25
+        run: node scripts/build-site.mjs dist --images --cache .img-cache
+      # 中身の hash を鍵に足して残す（取り込めなかった写真があっても、次の公開で足りない分を取れるように）
+      - name: 写真のキャッシュの中身の鍵
+        id: imgsave
+        if: steps.keys.outputs.ok == 'true'
+        run: echo "key=img-${{ steps.imgkey.outputs.media }}-$(node scripts/fetch-images.mjs --cache-key .img-cache)" >> "$GITHUB_OUTPUT"
+      - name: 写真のキャッシュを残す
+        if: steps.keys.outputs.ok == 'true' && steps.imgrestore.outputs.cache-matched-key != steps.imgsave.outputs.key
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .img-cache
+          key: ${{ steps.imgsave.outputs.key }}
       - name: Pages のプロジェクトが無ければ作る
         if: steps.keys.outputs.ok == 'true'
         env:
