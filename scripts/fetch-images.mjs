@@ -3,8 +3,12 @@
 // - 名乗り（User-Agent）にはサイトの URL だけを入れる。運営の身元・連絡先は入れない
 // - 取り込めなかった写真は飛ばし、ID と HTTP の番号を返す（公開は止めない）
 // - 全体の持ち時間（budgetMs）を過ぎたら、残りの写真は取らずに「time」で返す（公開を待たせすぎない）
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// - cacheDir を渡すと、前回取り込んだ画像（Actions のキャッシュから戻したもの）を使う。
+//   同じ写真の ID で同じ URL（幅を含む）の画像は取り直さず、足りない分だけ取る。今の media.json に無い写真はキャッシュから消す
+import { mkdirSync, writeFileSync, readFileSync, existsSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 /** Wikimedia の決まりに従う名乗り。サイトの URL だけ */
 export const USER_AGENT = 'eastasia-forces-build/1.0 (+https://eastasia-forces.pages.dev/)';
@@ -45,6 +49,31 @@ function retryAfterMs(res, fallback) {
   return Number.isFinite(t) ? Math.max(0, t - Date.now()) : fallback;
 }
 
+/** キャッシュの中の一覧（写真の ID → { url, file }） */
+export const CACHE_INDEX = 'index.json';
+
+const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+
+/** media.json の取り込みに関わる部分（写真の ID・画像の URL・幅）の hash。キャッシュの鍵に使う */
+export function mediaKey(media, width = IMG_WIDTH) {
+  return sha(JSON.stringify(media.map((m) => [m.id, thumbUrl(m, width)])));
+}
+
+/** キャッシュの中身の hash（中身が変われば違う鍵で残す） */
+export function cacheKey(cacheDir) {
+  const p = join(cacheDir, CACHE_INDEX);
+  return existsSync(p) ? sha(readFileSync(p, 'utf8')) : 'empty';
+}
+
+function readCacheIndex(cacheDir) {
+  try {
+    const j = JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'));
+    return j && typeof j === 'object' && !Array.isArray(j) ? j : {};
+  } catch {
+    return {};
+  }
+}
+
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -63,18 +92,45 @@ export async function fetchImages(media, outDir, {
   width = IMG_WIDTH,
   budgetMs = 15 * 60_000,
   now = Date.now,
+  cacheDir = null,
 } = {}) {
   const t0 = now();
   const files = {};
   const written = [];
   const failed = [];
+  const cached = [];
+  const old = cacheDir ? readCacheIndex(cacheDir) : {};
+  const next = {};
   let first = true;
+  const put = (m, rel, buf, url) => {
+    mkdirSync(join(outDir, IMG_DIR), { recursive: true });
+    writeFileSync(join(outDir, rel), buf);
+    files[m.id] = rel;
+    written.push({ path: rel, bytes: buf.length });
+    if (cacheDir) {
+      const name = rel.slice(IMG_DIR.length + 1);
+      mkdirSync(cacheDir, { recursive: true });
+      if (!old[m.id] || old[m.id].file !== name || old[m.id].url !== url) writeFileSync(join(cacheDir, name), buf);
+      next[m.id] = { url, file: name };
+    }
+  };
   for (const m of media) {
     const url = thumbUrl(m, width);
     const rel = imgPath(m);
     if (!url || !rel) {
       failed.push({ id: m.id, status: 'URL' });
       continue;
+    }
+    // キャッシュに同じ ID・同じ URL の画像があれば取り直さない
+    const hit = old[m.id];
+    const name = rel.slice(IMG_DIR.length + 1);
+    if (cacheDir && hit && hit.url === url && hit.file === name && existsSync(join(cacheDir, name))) {
+      const buf = readFileSync(join(cacheDir, name));
+      if (buf.length > 0) {
+        put(m, rel, buf, url);
+        cached.push(m.id);
+        continue;
+      }
     }
     if (now() - t0 > budgetMs) {
       failed.push({ id: m.id, status: 'time' });
@@ -107,11 +163,7 @@ export async function fetchImages(media, outDir, {
           status = `${res.status} empty`;
           break;
         }
-        const p = join(outDir, rel);
-        mkdirSync(join(outDir, IMG_DIR), { recursive: true });
-        writeFileSync(p, buf);
-        files[m.id] = rel;
-        written.push({ path: rel, bytes: buf.length });
+        put(m, rel, buf, url);
         status = null;
         break;
       }
@@ -120,7 +172,14 @@ export async function fetchImages(media, outDir, {
     }
     if (status !== null) failed.push({ id: m.id, status });
   }
-  return { files, written, failed };
+  if (cacheDir) {
+    // 今の media.json に無い写真・URL の変わった古い画像はキャッシュから消す
+    mkdirSync(cacheDir, { recursive: true });
+    const keep = new Set(Object.values(next).map((e) => e.file));
+    for (const f of readdirSync(cacheDir)) if (f !== CACHE_INDEX && !keep.has(f)) rmSync(join(cacheDir, f), { force: true });
+    writeFileSync(join(cacheDir, CACHE_INDEX), JSON.stringify(Object.fromEntries(Object.keys(next).sort().map((k) => [k, next[k]]))));
+  }
+  return { files, written, failed, cached };
 }
 
 /** 取り込めた写真の一覧を書く */
@@ -129,4 +188,20 @@ export function writeImgIndex(outDir, files) {
   mkdirSync(join(outDir, IMG_DIR), { recursive: true });
   writeFileSync(join(outDir, IMG_INDEX), buf);
   return { path: IMG_INDEX, bytes: Buffer.byteLength(buf) };
+}
+
+// 使い方（Actions のキャッシュの鍵）：
+//   node scripts/fetch-images.mjs --media-key        … media.json の取り込みに関わる部分の hash
+//   node scripts/fetch-images.mjs --cache-key <dir>  … キャッシュの中身の hash
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [cmd, arg] = process.argv.slice(2);
+  if (cmd === '--media-key') {
+    const root = join(fileURLToPath(new URL('..', import.meta.url)));
+    console.log(mediaKey(JSON.parse(readFileSync(join(root, 'data/media.json'), 'utf8'))));
+  } else if (cmd === '--cache-key' && arg) {
+    console.log(cacheKey(arg));
+  } else {
+    console.error('使い方：--media-key | --cache-key <dir>');
+    process.exit(2);
+  }
 }

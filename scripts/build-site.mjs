@@ -1,5 +1,5 @@
 // 公開の出力を組む：site/ と data/ を 1 つの置き場（既定は dist/）にまとめる。
-// 使い方：node scripts/build-site.mjs [出力の置き場] [--images]
+// 使い方：node scripts/build-site.mjs [出力の置き場] [--images] [--cache <キャッシュの置き場>]
 // - site/ の中身をそのまま写す（index.html の {{SITE_NAME}} は site/js/config.js のサイト名に置き換える）
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
@@ -55,19 +55,23 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
     const got = await fetchImages(media, out, imageOptions);
     imgFiles = got.files;
     failedImages = got.failed;
+    written.cachedImages = got.cached;
     written.push(...got.written);
   }
   written.push(writeImgIndex(out, imgFiles));
   written.failedImages = failedImages;
+  written.cachedImages ??= [];
   return written;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const images = args.includes('--images');
-  const dir = args.find((a) => !a.startsWith('--'));
+  const ci = args.indexOf('--cache');
+  const cacheDir = ci >= 0 && args[ci + 1] ? resolve(args[ci + 1]) : null;
+  const dir = args.find((a, i) => !a.startsWith('--') && i !== ci + 1);
   const t0 = Date.now();
-  const written = await buildSite(dir ? resolve(dir) : undefined, { images });
+  const written = await buildSite(dir ? resolve(dir) : undefined, { images, imageOptions: { cacheDir } });
   const total = written.reduce((a, f) => a + f.bytes, 0);
   const img = written.filter((f) => f.path.startsWith('img/') && !f.path.endsWith('.json'));
   const imgBytes = img.reduce((a, f) => a + f.bytes, 0);
@@ -76,6 +80,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (images) {
     // Actions のログ本文は外から読めないので、取り込めなかった写真は注釈に出す
     for (const f of written.failedImages) console.log(`::warning::写真を取り込めない：${f.id}（HTTP ${f.status}）`);
-    console.log(`::notice::写真 ${img.length} 枚を取り込んだ（${(imgBytes / 1024).toFixed(0)} KiB・${sec} 秒）。取り込めない写真 ${written.failedImages.length} 枚`);
+    console.log(`::notice::写真 ${img.length} 枚を出した（うちキャッシュから ${written.cachedImages.length} 枚、${(imgBytes / 1024).toFixed(0)} KiB・${sec} 秒）。取り込めない写真 ${written.failedImages.length} 枚`);
   }
 }

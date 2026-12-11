@@ -14,7 +14,7 @@ import {
 import { buildDb, DATA_FILES } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
-import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX } from '../scripts/fetch-images.mjs';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey } from '../scripts/fetch-images.mjs';
 import { SITE_NAME } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
 import { buildSite } from '../scripts/build-site.mjs';
@@ -506,6 +506,75 @@ test('取り込み：全体の持ち時間を過ぎたら、残りの写真は�
   }
 });
 
+test('取り込み：キャッシュにある写真（同じ ID・同じ URL）は取らず、足りない分だけ取る', async () => {
+  const out1 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const out2 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const cacheDir = join(mkdtempSync(join(tmpdir(), 'eaf-cache-')), 'c');
+  try {
+    const [a, b, c] = sampleMedia(3);
+    // 1 回目：a は取れ、b は 429 で取れない
+    const f1 = async (url) => (url === thumbUrl(b) ? fakeRes(404) : fakeRes(200, { body: `IMG:${url}` }));
+    const r1 = await fetchImages([a, b], out1, { fetchFn: f1, sleep: async () => {}, cacheDir });
+    assert.deepEqual(Object.keys(r1.files), [a.id]);
+    assert.deepEqual(r1.cached, []);
+    const idx = JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'));
+    assert.deepEqual(idx, { [a.id]: { url: thumbUrl(a), file: imgPath(a).slice(4) } });
+    // 2 回目：a はキャッシュから。取りに行くのは b と c だけ
+    const asked = [];
+    const f2 = async (url) => { asked.push(url); return fakeRes(200, { body: `IMG:${url}` }); };
+    const r2 = await fetchImages([a, b, c], out2, { fetchFn: f2, sleep: async () => {}, cacheDir });
+    assert.deepEqual(asked, [thumbUrl(b), thumbUrl(c)]);
+    assert.deepEqual(r2.cached, [a.id]);
+    assert.deepEqual(r2.failed, []);
+    for (const m of [a, b, c]) assert.equal(readFileSync(join(out2, imgPath(m)), 'utf8'), `IMG:${thumbUrl(m)}`, m.id);
+    assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'))).sort(), [a.id, b.id, c.id].sort());
+  } finally {
+    for (const d of [out1, out2, dirname(cacheDir)]) rmSync(d, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：URL が変わった写真はキャッシュがあっても取り直し、今の media.json に無い写真は出力にもキャッシュにも残さない', async () => {
+  const out1 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const out2 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const cacheDir = join(mkdtempSync(join(tmpdir(), 'eaf-cache-')), 'c');
+  try {
+    const [a, b, gone] = sampleMedia(3);
+    const ok = async (url) => fakeRes(200, { body: `IMG:${url}` });
+    await fetchImages([a, b, gone], out1, { fetchFn: ok, sleep: async () => {}, cacheDir });
+    const key1 = cacheKey(cacheDir);
+    // a の画像の URL が変わり、gone は media.json から消えた
+    const a2 = { ...a, image_url: a.image_url.replace(/\/([^/]+)$/, '/Changed_$1') };
+    assert.notEqual(thumbUrl(a2), thumbUrl(a));
+    const asked = [];
+    const r = await fetchImages([a2, b], out2, { fetchFn: async (url) => { asked.push(url); return ok(url); }, sleep: async () => {}, cacheDir });
+    assert.deepEqual(asked, [thumbUrl(a2)]);
+    assert.deepEqual(r.cached, [b.id]);
+    assert.equal(readFileSync(join(out2, imgPath(a2)), 'utf8'), `IMG:${thumbUrl(a2)}`);
+    assert.ok(!existsSync(join(out2, imgPath(gone))), '消えた写真が出力にある');
+    assert.ok(!existsSync(join(cacheDir, imgPath(gone).slice(4))), '消えた写真がキャッシュに残る');
+    const idx = JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'));
+    assert.deepEqual(Object.keys(idx).sort(), [a.id, b.id].sort());
+    assert.equal(idx[a.id].url, thumbUrl(a2));
+    assert.notEqual(cacheKey(cacheDir), key1); // 中身が変われば保存の鍵も変わる
+    // 幅が変われば URL が変わるので取り直す
+    const asked2 = [];
+    await fetchImages([b], out2, { fetchFn: async (url) => { asked2.push(url); return ok(url); }, sleep: async () => {}, cacheDir, width: 330 });
+    assert.deepEqual(asked2, [thumbUrl(b, 330)]);
+  } finally {
+    for (const d of [out1, out2, dirname(cacheDir)]) rmSync(d, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：キャッシュの鍵は写真の ID・画像の URL・幅で決まる', () => {
+  const media = sampleMedia(3);
+  assert.equal(mediaKey(media), mediaKey(structuredClone(media)));
+  assert.equal(mediaKey(media), mediaKey(media.map((m) => ({ ...m, caption: 'ちがう説明', note: 'x' })))); // 関わらない項目は鍵を変えない
+  assert.notEqual(mediaKey(media), mediaKey([{ ...media[0], image_url: media[0].image_url.replace('.jpg', '_2.jpg') }, ...media.slice(1)]));
+  assert.notEqual(mediaKey(media), mediaKey(media, 330));
+  assert.notEqual(mediaKey(media), mediaKey(media.slice(1)));
+  assert.equal(cacheKey(join(tmpdir(), 'eaf-no-such-cache')), 'empty');
+});
+
 test('取り込み：名乗り（User-Agent）はサイトの URL だけで、身元・連絡先を入れない', async () => {
   assert.equal(USER_AGENT, 'eastasia-forces-build/1.0 (+https://eastasia-forces.pages.dev/)');
   assert.ok(!/@|mailto:|github|gmail|twitter|x\.com/i.test(USER_AGENT));
@@ -785,8 +854,21 @@ test('公開の工程は check のあと、main への push だけで動き、�
   assert.match(deploy, /pages\/projects\/\$PAGES_PROJECT/);
   // 写真は公開の組み立てで取り込む（鍵を渡さない工程）
   const build = steps.find((s) => s.includes('build-site.mjs'));
-  assert.match(build, /node scripts\/build-site\.mjs dist --images/);
+  assert.match(build, /node scripts\/build-site\.mjs dist --images --cache \.img-cache/);
   assert.ok(!build.includes('secrets.'));
+  // 取り込んだ画像は Actions のキャッシュに残す。戻すときは前回の分も（restore-keys）。残すのは組み立ての後、公開の前
+  const iRestore = steps.findIndex((s) => s.includes('actions/cache/restore@'));
+  const iBuild = steps.indexOf(build);
+  const iSave = steps.findIndex((s) => s.includes('actions/cache/save@'));
+  const iDeploy = steps.findIndex((s) => s.startsWith('name: 公開\n'));
+  assert.ok(iRestore >= 0 && iRestore < iBuild && iBuild < iSave && iSave < iDeploy, '戻す → 組み立て → 残す → 公開 の順');
+  assert.match(steps[iRestore], /path: \.img-cache/);
+  assert.match(steps[iRestore], /restore-keys: \|?\s*img-/);
+  assert.match(steps[iRestore], /key: img-\$\{\{ steps\.imgkey\.outputs\.media \}\}/);
+  assert.match(steps[iSave], /path: \.img-cache/);
+  assert.ok(steps.some((s) => s.includes('fetch-images.mjs --media-key')));
+  assert.ok(steps.some((s) => s.includes('fetch-images.mjs --cache-key .img-cache')));
+  for (const st of [steps[iRestore], steps[iSave]]) assert.ok(!st.includes('secrets.'));
   // check は push と pull_request の両方で動く
   assert.match(wf, /on:\n  push:\n    branches: \[main\]\n  pull_request:/);
 });

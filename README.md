@@ -423,6 +423,7 @@ GitHub Actions（`.github/workflows/check.yml`）で、main への push のと�
   - 名乗り（User-Agent）は `eastasia-forces-build/1.0 (+https://eastasia-forces.pages.dev/)` で、サイトの URL だけです。運営の身元・連絡先は入れません
   - 1 枚ずつ、1 秒空けて取ります。429・503 は `Retry-After`（無ければ 30 秒・60 秒…）だけ待って 3 回まで取り直します。全体の持ち時間は 15 分で、過ぎたら残りは取りません（工程の時間切れは 25 分）
   - 取り込めなかった写真は、ID と HTTP の番号（通信の失敗は `network`、画像でない返事は番号と型、持ち時間切れは `time`）を Actions の `::warning` 注釈に出します。公開は止めません
+  - 取り込んだ画像は Actions のキャッシュ（`actions/cache/restore`・`save`、置き場は `.img-cache/`）に残します。戻す鍵は `img-<media.json の取り込みに関わる部分の hash>`（写真の ID・画像の URL・幅。`node scripts/fetch-images.mjs --media-key`）で、`restore-keys: img-` で前回の分を戻します。戻した中にあって、今の media.json でも同じ ID・同じ URL（幅を含む）の写真は取り直さず、足りない分だけ取り込みます。今の media.json に無い写真と URL の変わった古い画像は、出力にもキャッシュにも残しません。残すときの鍵は、戻す鍵にキャッシュの中身の hash（`--cache-key`）を足したもので、取り込めなかった写真があっても次の公開で足りない分を取れます。中身が戻したものと同じなら残しません
   - 画像はリポジトリに入れません。`/img/*` は 1 日キャッシュします
 - Pages のプロジェクト名は `eastasia-forces`（公開先は https://eastasia-forces.pages.dev/ ）で、ワークフローに書いています。プロジェクトが無ければ `wrangler pages project create` で作ります
 - アップロードは `npx wrangler pages deploy` です。wrangler は package.json に足さず、版を固定して npx で呼びます（試験の依存を増やさないため）
@@ -440,7 +441,7 @@ npm ci
 npm test
 ```
 
-`npm test` は `scripts/check.mjs`（`data/` と `examples/` の形と参照の整合）と `test/` の試験を回します。画面の試験（`test/site.test.mjs`）は、`#` の読み方、値の整形（幅・qualifier・札・割れの判定・choice/option）、艦級・個艦の頁に claim の数だけ確度の印があること、どの頁も描けること、写真の credit・取り込んだ縮小の表示・取り込めなかった写真の表示、写真の取り込み（取り込む関数を差し替え、ネットワークを使わずに成功・404・429・画像でない返事・通信の失敗・持ち時間切れ・名乗りを試す）、戻るボタンの行き先と置き場所・大きさ、出力の組み立てと CSP（`img-src` に外部が無い）、サイト名が 1 か所にあること、内部の部署名が出力に無いことを確かめます。データの確かめること：
+`npm test` は `scripts/check.mjs`（`data/` と `examples/` の形と参照の整合）と `test/` の試験を回します。画面の試験（`test/site.test.mjs`）は、`#` の読み方、値の整形（幅・qualifier・札・割れの判定・choice/option）、艦級・個艦の頁に claim の数だけ確度の印があること、どの頁も描けること、写真の credit・取り込んだ縮小の表示・取り込めなかった写真の表示、写真の取り込み（取り込む関数を差し替え、ネットワークを使わずに成功・404・429・画像でない返事・通信の失敗・持ち時間切れ・名乗り・キャッシュにある写真は取らないこと・URL の変わった写真は取り直すこと・消えた写真を残さないことを試す）、戻るボタンの行き先と置き場所・大きさ、出力の組み立てと CSP（`img-src` に外部が無い）、サイト名が 1 か所にあること、内部の部署名が出力に無いことを確かめます。データの確かめること：
 
 - 形がスキーマに合う（文字列・艦番号の前後の空白も弾く）
 - ID・出典の記号が重ならない。ID の国と `country` が合う
