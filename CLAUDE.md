@@ -22,8 +22,9 @@
   - 艦番号がある艦は `<国>-ship-<艦番号>`（例：`CN-ship-133`）。
   - 番号を再使用している（またはしそうな）艦は、番号の後にローマ字の艦名を小文字で付ける（例：`CN-ship-539-anqing`・`CN-ship-539-wuhu`）。すでに公開した ID は変えないので、後から再使用が分かったら新しい艦の側にだけ付ける。
   - 番号の無い艦（004 型 1 番艦、054B 型 2 次の未命名艦など）は `<国>-ship-<艦級>-<建造順>`（例：`CN-ship-004-1`）。後で番号が付いても ID は変えず、`hull_numbers` に足す。
+- 艦級の ID は `<国>-cls-<型式>`。出典で同じ型式番号が 2 つの艦級に使われていれば、番号の後に NATO 名を小文字で付けて分け（例：`CN-cls-927-dakai`・`CN-cls-927-dongjian`）、両方の `note` に重なりを書く。
 - 派生の艦級（052DL・094A・956EM・054AG など）は別の艦級の行にして、`variant_of` で元の艦級を指す。`variant_of` は常に派生でない元の艦級を指す（1 段だけ。派生の派生を作らない）。
-- 艦級の `status` は艦級としての状態（`planned`・`building`・`trials`・`active`・`retired`・`transferred`。1 隻でも就役していれば `active`）。全艦が移った艦級は `transferred` で、移管先は個艦の `transferred_to` に持つ。出典が書いていなければ置かない。
+- 艦級の `status` は艦級としての状態（`planned`・`building`・`trials`・`active`・`reserve`・`retired`・`transferred`。1 隻でも就役していれば `active`）。全艦が移った艦級は `transferred` で、移管先は個艦の `transferred_to` に持つ。出典が書いていなければ置かない。
 - 軍種や国をまたぐ移管（056 型の海警への移管など）は、行の `country`・`service` を元のまま、`status: transferred` と `transferred_to` で持つ。移管先で別の行は作らない。
 - 艦名は `name_ja` に漢字だけ、読みは `name_ja_kana` に分ける。建造所は文字でなく場所（`kind: shipyard`）を参照する。
 - 自分たちの推定は `kind: analysis` の出典（例：記号 `EST-OPS`「運営の推定」）を作って `src` に付ける。

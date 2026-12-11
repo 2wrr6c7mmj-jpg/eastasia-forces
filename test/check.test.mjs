@@ -591,9 +591,9 @@ test('公開の文書・見本・スキーマに内部の部署名（〇部）�
 
 // ---- 艦級の状態 ----
 
-test('艦級の状態：計画・建造中・試験中・就役・退役・移管を通す', () => {
+test('艦級の状態：計画・建造中・試験中・就役・予備役・退役・移管を通す', () => {
   const d = examples();
-  for (const v of ['planned', 'building', 'trials', 'active', 'retired', 'transferred']) {
+  for (const v of ['planned', 'building', 'trials', 'active', 'reserve', 'retired', 'transferred']) {
     row(d.classes, 'CN-cls-056A').status[0].v = v;
     expectNoError(d);
   }
@@ -661,4 +661,29 @@ test('data/：型式の重なりの note を消すと見つける', () => {
   const d = structuredClone(data);
   delete row(d.classes, 'CN-cls-927-dakai').note;
   assert.deepEqual(undocumentedSharedNames(d.classes), ['927型：CN-cls-927-dakai']);
+});
+
+// ---- 予備役 ----
+
+test('予備役：個艦の状態に reserve を通す', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').status[0].v = 'reserve';
+  expectNoError(d);
+});
+
+test('予備役：語彙の外の書き方（reserved・mothballed）を艦級でも個艦でも弾く', () => {
+  for (const v of ['reserved', 'mothballed']) {
+    const d1 = examples();
+    row(d1.classes, 'CN-cls-091').status[0].v = v;
+    expectError(d1, '形が違う');
+    const d2 = examples();
+    row(d2.ships, 'CN-ship-133').status[0].v = v;
+    expectError(d2, '形が違う');
+  }
+});
+
+test('予備役：予備役と退役が出典で割れる艦級（091）は誤りにも注意にもしない', () => {
+  const { errors, warnings } = check(examples());
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('status')), JSON.stringify(warnings));
 });

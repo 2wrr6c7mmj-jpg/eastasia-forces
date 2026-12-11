@@ -11,7 +11,7 @@
   {"code": "FFL", "name_ja": "コルベット", "name_en": "Corvette", "local_names": {"CN": {"zh": "轻型护卫舰"}}},
   {"code": "PG", "name_ja": "哨戒艇（砲艇）", "name_en": "Patrol gunboat"},
   {"code": "PTG", "name_ja": "ミサイル艇", "name_en": "Missile boat", "local_names": {"CN": {"zh": "导弹艇"}}},
-  {"code": "PC", "name_ja": "駆潜艇", "name_en": "Patrol craft (submarine chaser)", "local_names": {"CN": {"zh": "猎潜艇"}}},
+  {"code": "PC", "name_ja": "駆潜艇", "name_en": "Patrol craft (submarine chaser)"},
   {"code": "MCM", "name_ja": "掃海・掃討艦艇", "name_en": "Mine countermeasures vessel", "local_names": {"CN": {"zh": "扫雷舰艇"}}},
   {"code": "MSO", "name_ja": "掃海艦", "name_en": "Ocean minesweeper", "local_names": {"CN": {"zh": "扫雷舰"}}},
   {"code": "MSC", "name_ja": "掃海艇", "name_en": "Coastal minesweeper", "local_names": {"CN": {"zh": "扫雷艇"}}},

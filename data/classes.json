@@ -1633,12 +1633,11 @@
       {
         "v": "planned",
         "src": [
-          "WE-LIST",
-          "WE-096"
+          "WE-LIST"
         ],
         "conf": "low",
         "asof": "2026-12-10",
-        "note": "元データの見出しは「建造前〜建造中」。隻数は未確認（WE-LIST は「将来 1 以上」）、進水の公的確認は無い"
+        "note": "隻数は未確認（WE-LIST は「将来 1 以上」）、進水の公的確認は無い。見出しの「建造前〜建造中」は WE-096 から"
       }
     ]
   },
@@ -1837,8 +1836,7 @@
       {
         "v": "active",
         "src": [
-          "WE-093",
-          "WZ-093"
+          "WE-093"
         ],
         "conf": "medium",
         "asof": "2026-12-10",
@@ -1959,7 +1957,7 @@
     ],
     "status": [
       {
-        "v": "active",
+        "v": "reserve",
         "src": [
           "WE-LIST"
         ],
@@ -2029,6 +2027,8 @@
     "status": [
       {
         "v": "retired",
+        "from": "2015",
+        "qualifier": "max",
         "src": [
           "WE-092",
           "WZ-092"
@@ -2862,7 +2862,7 @@
           "WE-074",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-10",
         "note": "12（WE）／15〜16（WE-LIST）。3 隻（7593〜7595）は退役（WE）"
       }
@@ -2924,7 +2924,7 @@
           "WZ-726",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-10",
         "note": "18（2022-12、WZ）／726 ×3（WE-LIST）。隻数が割れる"
       }
@@ -2994,7 +2994,7 @@
         "src": [
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-10",
         "note": "726A 40 超（WE-LIST）。726 との区分は WE-LIST だけ"
       }
