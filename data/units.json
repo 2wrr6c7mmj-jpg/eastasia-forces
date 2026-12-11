@@ -2812,5 +2812,7191 @@
       }
     ],
     "note": "規模（隻数）：知乎（2023）は 022 型 12 隻"
+  },
+  {
+    "id": "JP-unit-jmsdf",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "JP-WE-jmsdf",
+          "JP-MOD-org"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海上自衛隊",
+        "src": [
+          "JP-WE-jmsdf",
+          "JP-MOD-org"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海上自衛隊",
+        "src": [
+          "JP-WE-jmsdf",
+          "JP-MOD-org"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Japan Maritime Self-Defense Force",
+        "src": [
+          "JP-WE-jmsdf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sdf",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "自衛艦隊",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自衛艦隊",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Self Defense Fleet",
+        "src": [
+          "JP-WE-jmsdf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-jmsdf",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-org",
+          "JP-WE-jmsdf"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-suf",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "JP-MOD-suf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "水上艦隊",
+        "src": [
+          "JP-MOD-suf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "水上艦隊",
+        "src": [
+          "JP-MOD-suf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sdf",
+        "src": [
+          "JP-MOD-suf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "2026-03-23 の改編で新編"
+  },
+  {
+    "id": "JP-unit-wg1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-wg1",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1水上戦群",
+        "src": [
+          "JP-MOD-wg1",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1水上戦群",
+        "src": [
+          "JP-MOD-wg1",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-wg1",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部。組織・所在地の頁は第1水上戦群（司令部）の所在地を神奈川県横須賀市長浦町と書く。第1水上戦群の頁は群の司令部の所在地を書かない"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wg2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-wg2",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2水上戦群",
+        "src": [
+          "JP-MOD-wg2",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2水上戦群",
+        "src": [
+          "JP-MOD-wg2",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-wg2",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-org",
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wg3",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-wg3",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3水上戦群",
+        "src": [
+          "JP-MOD-wg3",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第3水上戦群",
+        "src": [
+          "JP-MOD-wg3",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-wg3",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-maizuru",
+        "src": [
+          "JP-MOD-org",
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg1",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg2",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq3",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第3水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg3",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-maizuru",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq4",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第4水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第4水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg1",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-ominato",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq5",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第5水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg2",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-sasebo",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq6",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第6水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第6水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg3",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-sasebo",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "第2護衛隊から改称"
+  },
+  {
+    "id": "JP-unit-wsq7",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第7水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第7水上戦隊",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg1",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-sasebo",
+        "src": [
+          "JP-MOD-wg1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq8",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第8水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第8水上戦隊",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg2",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-wg2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-wsq9",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第9水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第9水上戦隊",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-wg3",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-wg3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-amwg",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-amwg",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "水陸両用戦機雷戦群",
+        "src": [
+          "JP-MOD-amwg",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "水陸両用戦機雷戦群",
+        "src": [
+          "JP-MOD-amwg",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-amwg",
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-sasebo",
+        "src": [
+          "JP-MOD-org",
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "2026-03-23 の改編で掃海隊群から改編"
+  },
+  {
+    "id": "JP-unit-amw1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1水陸両用戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1水陸両用戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "頁は輸送艦 3 隻・エアクッション艇 6 隻と書き、艦の名を書かない"
+  },
+  {
+    "id": "JP-unit-mwd1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd3",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第3機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd4",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第4機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第4機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd5",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第5機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd6",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第6機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第6機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-mwd7",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第7機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第7機雷戦隊",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-amwg",
+        "src": [
+          "JP-MOD-amwg"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は掃海艦艇 2〜4 隻ずつと書き、艦の名と所在地を書かない"
+  },
+  {
+    "id": "JP-unit-pdg",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-suf",
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "哨戒防備群",
+        "src": [
+          "JP-MOD-suf",
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "哨戒防備群",
+        "src": [
+          "JP-MOD-suf",
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Patrol and Defense Group",
+        "src": [
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-suf",
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-NN-202604"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "Naval News によれば、2026-03 末に第11〜15護衛隊を改編して新編"
+  },
+  {
+    "id": "JP-unit-pdu1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-pdg",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23",
+        "note": "水上艦隊の頁は「令和8年3月23日、水上艦隊新編に伴い発足」と書く"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-pdu2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-pdg",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-pdu3",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第3哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-pdg",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23",
+        "note": "水上艦隊の頁は、隊の司令が令和8年3月23日に着任（拝命）し、この部隊改編で隊が編成されたと書く。哨戒防備群は同じ日の改編で新編"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-sasebo",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-pdu4",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第4哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第4哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-pdg",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23",
+        "note": "水上艦隊の頁は、隊の司令が令和8年3月23日に着任（拝命）し、この部隊改編で隊が編成されたと書く。哨戒防備群は同じ日の改編で新編"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-maizuru",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-pdu5",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第5哨戒防備隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-pdg",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-ominato",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-rs1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1水上補給隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1水上補給隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は所在地を書かない"
+  },
+  {
+    "id": "JP-unit-tss1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1水上訓練支援隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1水上訓練支援隊",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-suf",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "from": "2026-03-23"
+      }
+    ],
+    "note": "頁は所在地を書かない"
+  },
+  {
+    "id": "JP-unit-sbf",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "JP-MOD-sbf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦隊",
+        "src": [
+          "JP-MOD-sbf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "潜水艦隊",
+        "src": [
+          "JP-MOD-sbf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sdf",
+        "src": [
+          "JP-MOD-sbf",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sfl1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1潜水隊群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1潜水隊群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sbf",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sfl2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2潜水隊群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2潜水隊群",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sbf",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-yokosuka",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl1",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd3",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第3潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl1",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd5",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第5潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl1",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd2",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第2潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl2",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd4",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第4潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第4潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl2",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd6",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第6潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第6潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sfl2",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-sd11",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第11潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第11潜水隊",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-sbf",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-sbf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-ts",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "JP-MOD-ts",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "練習艦隊",
+        "src": [
+          "JP-MOD-ts",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "練習艦隊",
+        "src": [
+          "JP-MOD-ts",
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-jmsdf",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "上の部隊は読んだ頁に無い。海上自衛隊の直下に置いたのは運営の推定"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-org",
+          "JP-MOD-ts"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "JP-unit-td1",
+    "country": "JP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "隊",
+        "src": [
+          "JP-MOD-ts1td",
+          "JP-MOD-ts"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1練習隊",
+        "src": [
+          "JP-MOD-ts1td",
+          "JP-MOD-ts"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "第1練習隊",
+        "src": [
+          "JP-MOD-ts1td",
+          "JP-MOD-ts"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "JP-unit-ts",
+        "src": [
+          "JP-MOD-ts1td",
+          "JP-MOD-ts"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "JP-place-kure",
+        "src": [
+          "JP-MOD-ts1td"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-rocn",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "TW-WE-ROCN",
+          "TW-WZ-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中華民国海軍",
+        "src": [
+          "TW-WE-ROCN",
+          "TW-WZ-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30",
+        "note": "出典の表記は旧字体の「中華民國海軍」"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中華民國海軍",
+        "src": [
+          "TW-WZ-ROCN"
+        ],
+        "conf": "medium"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Republic of China Navy",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "中 WP は海軍司令部の所在地を台北市中山區北安路と書く"
+  },
+  {
+    "id": "TW-unit-fleetcmd",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "指揮部",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "艦隊指揮部",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "艦隊指揮部",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Naval Fleets Command",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-rocn",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-124",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第124艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "124th Fleet",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-124-242",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第242戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "242nd Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-124",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-124-262",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第262戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "262nd Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-124",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-131",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第131艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海軍一三一艦隊",
+        "src": [
+          "TW-WZ-tuochiang"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "131st Fleet",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-keelung",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "TVBS（2026-02-02）と Taiwan Security Monitor（2026-05-29）は光六（光華六號）飛彈快艇の艦隊と書く。2026-07-01 に成編予定の濱海作戰指揮部へは移さないことになった（Taiwan Security Monitor）"
+  },
+  {
+    "id": "TW-unit-131-212",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第212戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "212th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-131",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-131-232",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第232戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "232nd Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-131",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-131-252",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第252戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "252nd Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-131",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-146",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第146艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海軍一四六艦隊",
+        "src": [
+          "TW-WZ-chengkung"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "146th Fleet",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-magong",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-146-226",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第226戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "226th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-146",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-146-268",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第268戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "268th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-146",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-151",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第151艦隊（両用艦隊）",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Amphibious Fleet (151st Fleet)",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-151-lc",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "揚陸艇戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Landing Craft Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-151",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-151-sb",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "小型艇戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Small Boat Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-151",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-168",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第168艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海軍一六八艦隊",
+        "src": [
+          "TW-WZ-keelung"
+        ],
+        "conf": "medium"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "168th Fleet",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-suao",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "英 WP「Knox-class frigate」は濟陽級を「ROCN 168 Patrol Squadron」に配したと書く"
+  },
+  {
+    "id": "TW-unit-168-231",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第231戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "231st Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-168",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-168-251",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第251戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "251st Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-168",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-192",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第192艦隊（掃海艦隊）",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "192nd Fleet (Navy Minesweeper Fleet)",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-192-216",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第216戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "216th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-192",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-192-236",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第236戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "236th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-192",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-192-248",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第248戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "248th Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-192",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-256",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第256戦隊（潜水艦）",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海軍二五六戰隊",
+        "src": [
+          "TW-WZ-hailung"
+        ],
+        "conf": "medium"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "256th Submarine Squadron",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-fleetcmd",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "TW-unit-haichiao",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海蛟大隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海蛟大隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hai Chiao (Sea Dragon) PGMG Guided Missile Boat/Craft Group",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-131",
+        "src": [
+          "TW-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "英 WP は海蛟大隊の上の部隊を書かない。光華六號を 131 艦隊の艇とする報道（TVBS・Taiwan Security Monitor）に合わせて運営が当てた"
+      }
+    ],
+    "note": "光華六號飛彈快艇の大隊。英 WP の中隊の編成は 2010〜2011 年の記述"
+  },
+  {
+    "id": "TW-unit-haichiao-5",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5ミサイル艇中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "5th Missile Boat Squadron",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-haichiao",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "2010-05-18 に編成。艇は 60（原型）・61〜71 の 11 隻（英 WP）。中国語の階層名は読めた頁に無い"
+  },
+  {
+    "id": "TW-unit-haichiao-1",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1ミサイル艇中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "1st Missile Boat Squadron",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-haichiao",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-suao",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "2011-04-07 に編成。艇は 72〜82 の 10 隻（英 WP）"
+  },
+  {
+    "id": "TW-unit-haichiao-2",
+    "country": "TW",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2ミサイル艇中隊",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "2nd Missile Boat Squadron",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "parent": [
+      {
+        "v": "TW-unit-haichiao",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "TW-place-zuoying",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "2011-12-02 に編成。艇は 83〜93 の 10 隻（英 WP）"
+  },
+  {
+    "id": "KR-unit-rokn",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大韓民国海軍",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "대한민국 해군",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Republic of Korea Navy",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-gyeryongdae",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12",
+        "note": "海軍本部"
+      }
+    ],
+    "note": "海軍参謀総長は軍政の職で、作戦の指揮は合同参謀議長が持つ（英 WP）。海兵隊（大韓民国海兵隊）は海軍の中の別の軍種として、ここには入れない"
+  },
+  {
+    "id": "KR-unit-rokflt",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "作戦部隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大韓民国艦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "英語名「Republic of Korea Fleet」の訳。韓国語の名は「해군작전사령부（海軍作戰司令部）」。「司令部」の語はサイトの文言の確かめに掛かるので、日本語名では部隊・艦隊とした"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "해군작전사령부",
+        "src": [
+          "KR-WK-ROKFLT",
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Republic of Korea Fleet",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      },
+      {
+        "v": "Republic of Korea Fleet Command",
+        "src": [
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "韓 WP の英語名"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokn",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-busan",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKFLT",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "1953 年 9 月の韓国艦隊が前身。韓 WP は 1986 年 2 月に作戦司令部と第1〜3艦隊に改めたと書く。司令官（中将）は韓米連合軍の海軍構成軍の司令官を兼ねる（英 WP）"
+  },
+  {
+    "id": "KR-unit-1flt",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제1함대사령부",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "First Fleet",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "韓 WP は作戦司令部の下の 3 つの海域艦隊と書くが、艦隊ごとの上の部隊は書かない"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-donghae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "東の海域（東海）を受け持つ。英 WP は艦隊ごとに海上戦闘団・軍需戦隊・基地戦隊・訓練戦隊を置くと書く（1986 年の編制の説明）。どの艦がどの艦隊に属するかは、読んだ出典に書かれていない"
+  },
+  {
+    "id": "KR-unit-2flt",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제2함대사령부",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Second Fleet",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "韓 WP は作戦司令部の下の 3 つの海域艦隊と書くが、艦隊ごとの上の部隊は書かない"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-pyeongtaek",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "西の海域（黄海）を受け持つ。英 WP は艦隊ごとに海上戦闘団・軍需戦隊・基地戦隊・訓練戦隊を置くと書く（1986 年の編制の説明）。どの艦がどの艦隊に属するかは、読んだ出典に書かれていない"
+  },
+  {
+    "id": "KR-unit-3flt",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제3함대사령부",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Third Fleet",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "韓 WP は作戦司令部の下の 3 つの海域艦隊と書くが、艦隊ごとの上の部隊は書かない"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-mokpo",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "南の海域（済州島を含む）を受け持つ。英 WP は艦隊ごとに海上戦闘団・軍需戦隊・基地戦隊・訓練戦隊を置くと書く（1986 年の編制の説明）。どの艦がどの艦隊に属するかは、読んだ出典に書かれていない"
+  },
+  {
+    "id": "KR-unit-tf",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "機動艦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "英語名「Task Fleet」の訳。韓国語の名は「기동함대사령부」。「司令部」の語はサイトの文言の確かめに掛かるので、日本語名では部隊・艦隊とした"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "기동함대사령부",
+        "src": [
+          "KR-WK-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Task Fleet",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "世界日報は上の部隊を「海軍」と書く"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-jeju",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "第7機動戦団（2010-02-01 創設）を改めて 2025-02-01 に創設（英 WP・韓 WP）。世界日報は創設式を 2025-02-03 と書く。世界日報は駆逐艦 10 隻・軍需支援艦 4 隻、英 WP は駆逐艦 18 隻に増やす計画と書く"
+  },
+  {
+    "id": "KR-unit-tf-71",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第71戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제71전대",
+        "src": [
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Task Squadron 71",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-tf",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "機動戦隊。英 WP は 71・72・73 戦隊に世宗大王級 3 隻と忠武公李舜臣級 6 隻を置くと書くが、艦ごとの戦隊は書かない（USNI も各戦隊をイージス艦が率いるとだけ書く）"
+  },
+  {
+    "id": "KR-unit-tf-72",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第72戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제72전대",
+        "src": [
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Task Squadron 72",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-tf",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "機動戦隊。英 WP は 71・72・73 戦隊に世宗大王級 3 隻と忠武公李舜臣級 6 隻を置くと書くが、艦ごとの戦隊は書かない（USNI も各戦隊をイージス艦が率いるとだけ書く）"
+  },
+  {
+    "id": "KR-unit-tf-73",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第73戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203",
+          "KR-N-USNI20251112"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제73전대",
+        "src": [
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Task Squadron 73",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-tf",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "機動戦隊。英 WP は 71・72・73 戦隊に世宗大王級 3 隻と忠武公李舜臣級 6 隻を置くと書くが、艦ごとの戦隊は書かない（USNI も各戦隊をイージス艦が率いるとだけ書く）"
+  },
+  {
+    "id": "KR-unit-tf-77",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第77機動軍需戦隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "기동군수전대",
+        "src": [
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "世界日報は番号を書かない"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mobile Logistics Squadron 77",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-tf",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP は昭陽級と天池級の軍需支援艦を置くと書く"
+  },
+  {
+    "id": "KR-unit-subcom",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "部隊",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "潜水艦部隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "英語名「Submarine Force Command」の訳。韓国語の名は「해군잠수함사령부」。「司令部」の語はサイトの文言の確かめに掛かるので、日本語名では部隊・艦隊とした"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "해군잠수함사령부",
+        "src": [
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      },
+      {
+        "v": "잠수함사령부",
+        "src": [
+          "KR-N-HK20251228"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Submarine Force Command",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-jinhae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "2015-02-01 に第9潜水艦戦団を元に創設（韓 WP。英 WP は 2015 年 2 月）。英 WP は潜水艦戦隊 6 個を置くと書く"
+  },
+  {
+    "id": "KR-unit-sub-93",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第93潜水艦戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Submarine Squadron 93",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-subcom",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-jeju",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-unit-flot5",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦団",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5機雷・上陸戦団",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mine/Amphibious Flotilla Five",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-jinhae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "旧第5成分戦団（1986 年創設）。英 WP は 2018 年 12 月の時点の下の部隊を第52機雷戦隊・第53上陸戦隊・第59機動建設戦隊と書く。どの艦が属するかは書かない"
+  },
+  {
+    "id": "KR-unit-flot5-52",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第52機雷戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mine Squadron 52",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-flot5",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2018-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-unit-flot5-53",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第53上陸戦隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Amphibious Squadron 53",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-flot5",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2018-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-unit-incheon",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "部隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "仁川海域防衛部隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "英語名「Incheon Naval Sector Defense Command」の訳。「司令部」の語はサイトの文言の確かめに掛かるので、日本語名では部隊・艦隊とした"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Incheon Naval Sector Defense Command",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "英 WP の並びから。上の部隊を名指しした文は無い"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-incheon",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ソウルに近い沿岸を守る（英 WP）。韓 WP は国防改革 2020 で解体する方針が 2008 年に出たと書くが、解体したかは書かない"
+  },
+  {
+    "id": "KR-unit-air",
+    "country": "KR",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "部隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海軍航空部隊",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "英語名「Naval Air Command」の訳。「司令部」の語はサイトの文言の確かめに掛かるので、日本語名では部隊・艦隊とした"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Naval Air Command",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KR-unit-rokflt",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KR-place-pohang",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "第6航空戦団を 2022 年に司令部に改めた（英 WP）。航空群 3 個。浦項・木浦・鎮海と済州国際空港の分遣隊"
+  },
+  {
+    "id": "KP-unit-kpn",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "朝鮮人民軍海軍",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "조선인민군 해군",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Korean People's Navy",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "en は艦隊が艦を融通し合わないと書く。海兵隊・海軍航空隊を持たない（en）。ko（2025-04 版）は東西の艦隊司令部・13 個戦隊・2 個海上狙撃旅団とする"
+  },
+  {
+    "id": "KP-unit-esf",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東海艦隊",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "동해함대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "East Coast Fleet",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-kpn",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-toejo",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部。en は DIA の Toejo Dong、ko は 함경남도 낙원군 퇴조리"
+      },
+      {
+        "v": "KP-place-wonsan",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "司令部。en の基地の一覧の書き方（DIA の記述と割れる）"
+      },
+      {
+        "v": "KP-place-nagwon",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09",
+        "note": "司令部（日 WP：楽園郡楽園邑）"
+      }
+    ],
+    "note": "en：作戦の司令部 8（DIA）・10 個戦隊（国家情報院 1999）。主要な基地は羅津と元山（DIA）。ko：通称 597연합군부대、約 570 隻（潜水艦約 47・공기부양정 60）。ja：第597連合部隊、10 個戦隊。ko の旗艦は羅津級 531"
+  },
+  {
+    "id": "KP-unit-wsf",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "西海艦隊",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "서해함대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "West Coast Fleet",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-kpn",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-nampo",
+        "src": [
+          "KP-WE-kpn",
+          "KP-WK-kpn",
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部"
+      }
+    ],
+    "note": "en：作戦の司令部 5（DIA）・6 個戦隊（国家情報院 1999）。主要な基地は琵琶串と沙串（DIA）。ko：通称 587연합군부대、約 420 隻（潜水艦 23・공기부양정 70）。ja：第587連合部隊、6 個戦隊。ko の旗艦は羅津級 631"
+  },
+  {
+    "id": "KP-unit-sq1",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제1전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "揚陸艇",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      },
+      {
+        "v": "輸送船",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-wonsan",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：790군부대"
+  },
+  {
+    "id": "KP-unit-sq3",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제3전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-chaho",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "規模（隻数）：로미오급 8・상어급 3・사리원급 4（ko。頁の中で食い違いあり）"
+  },
+  {
+    "id": "KP-unit-sq4",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第4戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제4전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-mayangdo",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：167군부대。規模（隻数）：로미오급 18・상어급 17（ko）"
+  },
+  {
+    "id": "KP-unit-sq5",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제5전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艇",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      },
+      {
+        "v": "中型警備艇",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-kimchaek",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ]
+  },
+  {
+    "id": "KP-unit-sq6",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第6戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제6전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-changjon",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "東海で最も南の基地（ko）"
+  },
+  {
+    "id": "KP-unit-sq13",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第13戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제13전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      },
+      {
+        "v": "ホバークラフト",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-munchon",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：291군부대"
+  },
+  {
+    "id": "KP-unit-sq22",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第22戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제22전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-esf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-yoho",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：해상저격여단と 448군부대の潜水艦戦隊の地。下に 3 個編隊（상어급 2・상어급 2・유고급 1）"
+  },
+  {
+    "id": "KP-unit-sq2",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제2전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-haeju",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：潜水艦の前方基地"
+  },
+  {
+    "id": "KP-unit-sq7",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第7戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제7전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-pipagot",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：164군부대（のち 나선 269군부대）"
+  },
+  {
+    "id": "KP-unit-sq8",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第8戦隊",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제8전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Squadron 8",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-sagot",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ko：沙串島と용호도、8 個編隊"
+  },
+  {
+    "id": "KP-unit-sq9",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第9戦隊",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제9전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Squadron 9",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "mission": [
+      {
+        "v": "高速攻撃艇",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-chodo",
+        "src": [
+          "KP-WK-kpn",
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "en：高速攻撃艇の戦隊。ko：主力"
+  },
+  {
+    "id": "KP-unit-sq11",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第11戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제11전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "潜水艦",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-nampo",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "ko：189군부대（のち 164군부대）。規模（隻数）：로미오급 4・위스키급 4・상어급 15（ko）"
+  },
+  {
+    "id": "KP-unit-sq12",
+    "country": "KP",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第12戦隊",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제12전대",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "parent": [
+      {
+        "v": "KP-unit-wsf",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "mission": [
+      {
+        "v": "ホバークラフト",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      },
+      {
+        "v": "特殊部隊の上陸",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "KP-place-tasari",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-vmf",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ロシア海軍",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Russian Navy",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "太平洋艦隊",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Тихоокеанский флот",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Pacific Fleet",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-vmf",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部（本文）"
+      },
+      {
+        "v": "RU-place-fokino",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "司令部（情報欄）。本文は主な基地を Fokino へ移すと書く"
+      }
+    ],
+    "note": "英 WP は司令部を本文で Vladivostok、情報欄で Fokino と書く（割れ）。駐屯地にペトロパブロフスク・カムチャツキーとヴィリュチンスクを挙げる"
+  },
+  {
+    "id": "RU-unit-pacific-sub2",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "小艦隊",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2潜水艦小艦隊",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "2nd flotilla of submarines",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Russian submarine Omsk」が「10th division of the 2nd flotilla of submarines」と書く。この 1 頁だけに拠る"
+  },
+  {
+    "id": "RU-unit-pacific-sub2-div10",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "師団",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第10潜水艦師団",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "10th submarine division",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-sub2",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-rybachiy",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "規模（隻数）は出典に無い。オムスクの所属として書かれる"
+  },
+  {
+    "id": "RU-unit-pacific-dnk36",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "師団",
+        "src": [
+          "RU-WE-VARYAG"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第36水上艦師団",
+        "src": [
+          "RU-WE-VARYAG"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "36th Surface Ship Division",
+        "src": [
+          "RU-WE-VARYAG"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WE-VARYAG"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WE-VARYAG"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Russian cruiser Varyag (1983)」が「36th Surface Ship Division at Vladivostok」と書く（1995 年の改名の後のこととして）"
+  },
+  {
+    "id": "RU-unit-pacific-asw183",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WE-TRIBUTS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第183対潜艦旅団",
+        "src": [
+          "RU-WE-TRIBUTS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "183rd Anti-Submarine Warfare Brigade",
+        "src": [
+          "RU-WE-TRIBUTS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WE-TRIBUTS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Russian destroyer Admiral Tributs」だけが書く。いつの所属かは出典に無い"
+  },
+  {
+    "id": "US-unit-usn",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "軍種",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-PACFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アメリカ海軍",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-PACFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "United States Navy",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-PACFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "United States Navy",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-PACFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-unit-pacflt",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "艦隊",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "太平洋艦隊",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "United States Pacific Fleet",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "United States Pacific Fleet",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-usn",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-pearl-harbor",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "WP は 2011 年の時点の隷下として第3艦隊・第7艦隊・太平洋海軍航空部隊・太平洋水上部隊・太平洋潜水艦部隊・太平洋艦隊海兵隊などを挙げる"
+  },
+  {
+    "id": "US-unit-c3f",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "番号艦隊",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3艦隊",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "United States Third Fleet",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "United States Third Fleet",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-pacflt",
+        "src": [
+          "US-WE-PACFLT",
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-point-loma",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "東太平洋。任務部隊 CTF-30〜39"
+  },
+  {
+    "id": "US-unit-c7f",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "番号艦隊",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第7艦隊",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "United States Seventh Fleet",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "United States Seventh Fleet",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-pacflt",
+        "src": [
+          "US-WE-PACFLT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-yokosuka",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "西太平洋・インド洋。任務部隊 CTF 70〜79。WP は日本とグアムに 18 隻の前方展開艦がいると書く"
+  },
+  {
+    "id": "US-unit-subpac",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "型別部隊",
+        "src": [
+          "US-WE-SUBPAC",
+          "US-NAVY-SUBPAC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "太平洋潜水艦部隊",
+        "src": [
+          "US-WE-SUBPAC",
+          "US-NAVY-SUBPAC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Commander, Submarine Force, U.S. Pacific Fleet",
+        "src": [
+          "US-WE-SUBPAC",
+          "US-NAVY-SUBPAC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Commander, Submarine Force, U.S. Pacific Fleet",
+        "src": [
+          "US-WE-SUBPAC",
+          "US-NAVY-SUBPAC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-pacflt",
+        "src": [
+          "US-WE-PACFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-pearl-harbor",
+        "src": [
+          "US-WE-SUBPAC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "潜水艦群（第7・第9）と潜水艦戦隊（第1・第7・第11・第15・第17・第19・第21・第5開発）を持つ。戦隊ごとの艦の割り当ては出典に無いので、艦はこの部隊に付ける"
+  },
+  {
+    "id": "US-unit-csg1",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group One",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group One",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-unit-csg3",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group Three",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group Three",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-unit-csg9",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第9空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group Nine",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group Nine",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-unit-csg11",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第11空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group Eleven",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group Eleven",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-unit-csg15",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第15空母打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group Fifteen",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group Fifteen",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "艦を名指しする出典は無い"
+  },
+  {
+    "id": "US-unit-esg3",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "遠征打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第3遠征打撃群",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Expeditionary Strike Group Three",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Expeditionary Strike Group Three",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "艦を名指しする出典は無い"
+  },
+  {
+    "id": "US-unit-lcsron1",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "沿海域戦闘艦戦隊",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第1沿海域戦闘艦戦隊",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Littoral Combat Ship Squadron One",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Littoral Combat Ship Squadron One",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c3f",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "艦を名指しする出典は無い"
+  },
+  {
+    "id": "US-unit-csg5",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "空母打撃群",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第5空母打撃群",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Carrier Strike Group Five",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Carrier Strike Group Five",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c7f",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "WP は CTF 70（戦闘部隊）が第5空母打撃群を中心にすると書く。乗員は空母が横須賀にいる間も横須賀に残る"
+  },
+  {
+    "id": "US-unit-desron15",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "駆逐艦戦隊",
+        "src": [
+          "US-WE-C7F",
+          "US-NAVY-CDS15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第15駆逐艦戦隊",
+        "src": [
+          "US-WE-C7F",
+          "US-NAVY-CDS15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Destroyer Squadron 15",
+        "src": [
+          "US-WE-C7F",
+          "US-NAVY-CDS15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Destroyer Squadron 15",
+        "src": [
+          "US-WE-C7F",
+          "US-NAVY-CDS15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c7f",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-yokosuka",
+        "src": [
+          "US-NAVY-CDS15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "公式の頁は「海軍で最大の駆逐艦戦隊」で、CTF 71 として書く（WP の第7艦隊の頁は CTF 71 を特殊戦・爆発物処理の部隊とする）。1971 年から横須賀に前方展開"
+  },
+  {
+    "id": "US-unit-esg7",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "遠征打撃群",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第7遠征打撃群",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Expeditionary Strike Group 7",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Expeditionary Strike Group 7",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-c7f",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "US-place-sasebo",
+        "src": [
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "公式の頁の見出しは「ESG 7 / CTF 76」。WP は CTF 76（揚陸部隊）の司令部を佐世保とする。駐屯地は CTF 76 の司令部からの読み"
+  },
+  {
+    "id": "US-unit-phibron11",
+    "country": "US",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "揚陸戦隊",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第11揚陸戦隊",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Amphibious Squadron 11",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Amphibious Squadron 11",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "parent": [
+      {
+        "v": "US-unit-esg7",
+        "src": [
+          "US-NAVY-ESG7-20191202"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "2019-12 の公式の記事は New Orleans・Green Bay・America（加わる予定）を挙げる"
   }
 ]

@@ -1805,5 +1805,2489 @@
     "retrieved": "2026-12-11",
     "lang": "ja",
     "note": "座標は世界情勢観測が衛星画像で見ている範囲の中心。基地の正確な位置や境界ではない"
+  },
+  {
+    "id": "JP-WE-mogami",
+    "kind": "web",
+    "title": "英 WP「Mogami-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Mogami-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-izumo",
+    "kind": "web",
+    "title": "英 WP「Izumo-class helicopter destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Izumo-class_helicopter_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hyuga",
+    "kind": "web",
+    "title": "英 WP「Hyūga-class helicopter destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Hy%C5%ABga-class_helicopter_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-kongo",
+    "kind": "web",
+    "title": "英 WP「Kongō-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Kong%C5%8D-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-atago",
+    "kind": "web",
+    "title": "英 WP「Atago-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Atago-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-maya",
+    "kind": "web",
+    "title": "英 WP「Maya-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Maya-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-murasame",
+    "kind": "web",
+    "title": "英 WP「Murasame-class destroyer (1994)」",
+    "url": "https://en.wikipedia.org/wiki/Murasame-class_destroyer_(1994)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-takanami",
+    "kind": "web",
+    "title": "英 WP「Takanami-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Takanami-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-akizuki",
+    "kind": "web",
+    "title": "英 WP「Akizuki-class destroyer (2010)」",
+    "url": "https://en.wikipedia.org/wiki/Akizuki-class_destroyer_(2010)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-asahi",
+    "kind": "web",
+    "title": "英 WP「Asahi-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Asahi-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-asagiri",
+    "kind": "web",
+    "title": "英 WP「Asagiri-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Asagiri-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-abukuma",
+    "kind": "web",
+    "title": "英 WP「Abukuma-class destroyer escort」",
+    "url": "https://en.wikipedia.org/wiki/Abukuma-class_destroyer_escort",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-soryu",
+    "kind": "web",
+    "title": "英 WP「Sōryū-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/S%C5%8Dry%C5%AB-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-taigei",
+    "kind": "web",
+    "title": "英 WP「Taigei-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Taigei-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-oyashio",
+    "kind": "web",
+    "title": "英 WP「Oyashio-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Oyashio-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-osumi",
+    "kind": "web",
+    "title": "英 WP「Ōsumi-class tank landing ship」",
+    "url": "https://en.wikipedia.org/wiki/%C5%8Csumi-class_tank_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hayabusa",
+    "kind": "web",
+    "title": "英 WP「Hayabusa-class patrol boat」",
+    "url": "https://en.wikipedia.org/wiki/Hayabusa-class_patrol_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-uraga",
+    "kind": "web",
+    "title": "英 WP「Uraga-class mine countermeasure vessel」",
+    "url": "https://en.wikipedia.org/wiki/Uraga-class_mine_countermeasure_vessel",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-awaji",
+    "kind": "web",
+    "title": "英 WP「Awaji-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Awaji-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-sugashima",
+    "kind": "web",
+    "title": "英 WP「Sugashima-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Sugashima-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hibiki",
+    "kind": "web",
+    "title": "英 WP「Hibiki-class ocean surveillance ship」",
+    "url": "https://en.wikipedia.org/wiki/Hibiki-class_ocean_surveillance_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-towada",
+    "kind": "web",
+    "title": "英 WP「Towada-class replenishment ship」",
+    "url": "https://en.wikipedia.org/wiki/Towada-class_replenishment_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-mashu",
+    "kind": "web",
+    "title": "英 WP「Mashū-class replenishment ship」",
+    "url": "https://en.wikipedia.org/wiki/Mash%C5%AB-class_replenishment_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hatakaze",
+    "kind": "web",
+    "title": "英 WP「Hatakaze-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Hatakaze-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-kashima",
+    "kind": "web",
+    "title": "英 WP「JS Kashima」",
+    "url": "https://en.wikipedia.org/wiki/JS_Kashima",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-asuka",
+    "kind": "web",
+    "title": "英 WP「JS Asuka」",
+    "url": "https://en.wikipedia.org/wiki/JS_Asuka",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-kurobe",
+    "kind": "web",
+    "title": "英 WP「JS Kurobe」",
+    "url": "https://en.wikipedia.org/wiki/JS_Kurobe",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-tenryu",
+    "kind": "web",
+    "title": "英 WP「JS Tenryū」",
+    "url": "https://en.wikipedia.org/wiki/JS_Tenry%C5%AB",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-chihaya",
+    "kind": "web",
+    "title": "英 WP「JS Chihaya」",
+    "url": "https://en.wikipedia.org/wiki/JS_Chihaya",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-chiyoda",
+    "kind": "web",
+    "title": "英 WP「JS Chiyoda (2016)」",
+    "url": "https://en.wikipedia.org/wiki/JS_Chiyoda_(2016)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hashidate",
+    "kind": "web",
+    "title": "英 WP「JS Hashidate」",
+    "url": "https://en.wikipedia.org/wiki/JS_Hashidate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-muroto",
+    "kind": "web",
+    "title": "英 WP「JS Muroto (2012)」",
+    "url": "https://en.wikipedia.org/wiki/JS_Muroto_(2012)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-shirase",
+    "kind": "web",
+    "title": "英 WP「Japanese icebreaker Shirase (AGB-5003)」",
+    "url": "https://en.wikipedia.org/wiki/Japanese_icebreaker_Shirase_(AGB-5003)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-nichinan",
+    "kind": "web",
+    "title": "英 WP「JS Nichinan」",
+    "url": "https://en.wikipedia.org/wiki/JS_Nichinan",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-shonan",
+    "kind": "web",
+    "title": "英 WP「JS Shōnan」",
+    "url": "https://en.wikipedia.org/wiki/JS_Sh%C5%8Dnan",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-hiuchi",
+    "kind": "web",
+    "title": "英 WP「Hiuchi-class support ship」",
+    "url": "https://en.wikipedia.org/wiki/Hiuchi-class_support_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-sakura",
+    "kind": "web",
+    "title": "英 WP「Sakura-class patrol ship」",
+    "url": "https://en.wikipedia.org/wiki/Sakura-class_patrol_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-asev",
+    "kind": "web",
+    "title": "英 WP「Aegis system equipped vessels (ASV)」",
+    "url": "https://en.wikipedia.org/wiki/Aegis_system_equipped_vessels_(ASV)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WJ-mogami",
+    "kind": "web",
+    "title": "日本語版 WP「もがみ型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%82%E3%81%8C%E3%81%BF%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返したのは 2025-04-09 の保存版で、表が崩れていた。読めた値だけを使う"
+  },
+  {
+    "id": "JP-WJ-uraga",
+    "kind": "web",
+    "title": "日本語版 WP「うらが型掃海母艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%86%E3%82%89%E3%81%8C%E5%9E%8B%E6%8E%83%E6%B5%B7%E6%AF%8D%E8%89%A6",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返したのは 2025-04-09 の保存版で、表が崩れていた。読めた値だけを使う"
+  },
+  {
+    "id": "JP-WJ-hirashima",
+    "kind": "web",
+    "title": "日本語版 WP「ひらしま型掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%B2%E3%82%89%E3%81%97%E3%81%BE%E5%9E%8B%E6%8E%83%E6%B5%B7%E8%89%87",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返したのは 2025-04-09 の保存版で、表が崩れていた。読めた値だけを使う"
+  },
+  {
+    "id": "JP-WJ-enoshima",
+    "kind": "web",
+    "title": "日本語版 WP「えのしま型掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%88%E3%81%AE%E3%81%97%E3%81%BE%E5%9E%8B%E6%8E%83%E6%B5%B7%E8%89%87",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返したのは 2025-04-09 の保存版で、表が崩れていた。読めた値だけを使う"
+  },
+  {
+    "id": "JP-WE-list",
+    "kind": "web",
+    "title": "英 WP「List of active Japan Maritime Self-Defense Force ships」",
+    "url": "https://en.wikipedia.org/wiki/List_of_active_Japan_Maritime_Self-Defense_Force_ships",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ"
+  },
+  {
+    "id": "JP-WE-jmsdf",
+    "kind": "web",
+    "title": "英 WP「Japan Maritime Self-Defense Force」",
+    "url": "https://en.wikipedia.org/wiki/Japan_Maritime_Self-Defense_Force",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch が返した保存版（2026-07〜12 の版）を読んだ。部隊の記述は 2026-03 の改編の前のもの"
+  },
+  {
+    "id": "JP-MOD-org",
+    "kind": "web",
+    "title": "海上自衛隊「組織・所在地」",
+    "url": "https://www.mod.go.jp/msdf/about/org/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-suf",
+    "kind": "web",
+    "title": "海上自衛隊「水上艦隊」",
+    "url": "https://www.mod.go.jp/msdf/suf/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-wg1",
+    "kind": "web",
+    "title": "海上自衛隊「第1水上戦群」",
+    "url": "https://www.mod.go.jp/msdf/wg1hq/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-wg2",
+    "kind": "web",
+    "title": "海上自衛隊「第2水上戦群」",
+    "url": "https://www.mod.go.jp/msdf/wg2hq/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-wg3",
+    "kind": "web",
+    "title": "海上自衛隊「第3水上戦群」",
+    "url": "https://www.mod.go.jp/msdf/wg3hq/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-amwg",
+    "kind": "web",
+    "title": "海上自衛隊「水陸両用戦機雷戦群」",
+    "url": "https://www.mod.go.jp/msdf/mf/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-sbf",
+    "kind": "web",
+    "title": "海上自衛隊「潜水艦隊」",
+    "url": "https://www.mod.go.jp/msdf/sbf/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-ts",
+    "kind": "web",
+    "title": "海上自衛隊「練習艦隊」",
+    "url": "https://www.mod.go.jp/msdf/ts/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-ts1td",
+    "kind": "web",
+    "title": "海上自衛隊「第1練習隊」",
+    "url": "https://www.mod.go.jp/msdf/ts/1td.html",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-list",
+    "kind": "web",
+    "title": "海上自衛隊「艦番号一覧表」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/list/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。載る艦は古い（退役した MSC 683・685 が載る、MSO-307 が無いなど）"
+  },
+  {
+    "id": "JP-MOD-mogami",
+    "kind": "web",
+    "title": "海上自衛隊「もがみ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ffm/mogami/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-murasame",
+    "kind": "web",
+    "title": "海上自衛隊「むらさめ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/dd/murasame/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-takanami",
+    "kind": "web",
+    "title": "海上自衛隊「たかなみ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/dd/takanami/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-asagiri",
+    "kind": "web",
+    "title": "海上自衛隊「あさぎり型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/dd/asagiri/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-akizuki",
+    "kind": "web",
+    "title": "海上自衛隊「あきづき型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/dd/akizuki/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-asahi",
+    "kind": "web",
+    "title": "海上自衛隊「あさひ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/dd/asahi/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-hyuga",
+    "kind": "web",
+    "title": "海上自衛隊「ひゅうが型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ddh/hyuga/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-izumo",
+    "kind": "web",
+    "title": "海上自衛隊「いずも型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ddh/izumo/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-kongo",
+    "kind": "web",
+    "title": "海上自衛隊「こんごう型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ddg/kongou/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-atago",
+    "kind": "web",
+    "title": "海上自衛隊「あたご型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ddg/atago/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-maya",
+    "kind": "web",
+    "title": "海上自衛隊「まや型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ddg/maya/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-abukuma",
+    "kind": "web",
+    "title": "海上自衛隊「あぶくま型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/de/abukuma/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-awaji",
+    "kind": "web",
+    "title": "海上自衛隊「あわじ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/mso/awaji/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-enoshima",
+    "kind": "web",
+    "title": "海上自衛隊「えのしま型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/msc/enoshima/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-hirashima",
+    "kind": "web",
+    "title": "海上自衛隊「ひらしま型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/msc/hirashima/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-sugashima",
+    "kind": "web",
+    "title": "海上自衛隊「すがしま型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/msc/sugashima/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-uraga",
+    "kind": "web",
+    "title": "海上自衛隊「うらが型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/mst/uraga/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-hayabusa",
+    "kind": "web",
+    "title": "海上自衛隊「はやぶさ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/pg/hayabusa/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-osumi",
+    "kind": "web",
+    "title": "海上自衛隊「おおすみ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/lst/osumi/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-lcu",
+    "kind": "web",
+    "title": "海上自衛隊「1号型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/lcu/1-go/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-lcac",
+    "kind": "web",
+    "title": "海上自衛隊「1号型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/lcac/1-go/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-akashi",
+    "kind": "web",
+    "title": "海上自衛隊「あかし型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ags/akashi/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-hibiki",
+    "kind": "web",
+    "title": "海上自衛隊「ひびき型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/aos/hibiki/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-towada",
+    "kind": "web",
+    "title": "海上自衛隊「とわだ型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/aoe/towada/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-MOD-mashu",
+    "kind": "web",
+    "title": "海上自衛隊「ましゅう型」（装備品）",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/aoe/masyuu/",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）"
+  },
+  {
+    "id": "JP-NN-202604",
+    "kind": "web",
+    "title": "Naval News「JMDSF sets up Patrol and Defense Group with Mogami-class vessels」",
+    "url": "https://www.navalnews.com/naval-news/2026/04/jmdsf-sets-up-patrol-and-defense-group-with-mogami-class-vessels/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "note": "報道記事。本文は写さず、事実だけを使う"
+  },
+  {
+    "id": "TW-WE-LIST",
+    "kind": "web",
+    "title": "英 WP「List of Republic of China Navy ships」",
+    "url": "https://en.wikipedia.org/wiki/List_of_Republic_of_China_Navy_ships",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 時点）を読んだ。艦級・艦名・艦番号・就役日・排水量の表。日付が 2 つ並ぶ行は、台湾での日と米国などでの日の別が表に書かれていない"
+  },
+  {
+    "id": "TW-WE-ROCN",
+    "kind": "web",
+    "title": "英 WP「Republic of China Navy」",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_China_Navy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 時点）を読んだ。艦隊指揮部の下の艦隊・戦隊と駐地、基地の一覧"
+  },
+  {
+    "id": "TW-WZ-ROCN",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版を読んだ（保存の時点は示されなかった）。保存版の内容は 2013 年ごろまでの記述"
+  },
+  {
+    "id": "TW-WE-kidd",
+    "kind": "web",
+    "title": "英 WP「Kidd-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Kee_Lung-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-07-25 時点）を読んだ。Kee Lung-class destroyer から転送される記事"
+  },
+  {
+    "id": "TW-WZ-keelung",
+    "kind": "web",
+    "title": "中 WP「基隆級驅逐艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E7%B4%9A%E9%A9%85%E9%80%90%E8%89%A6",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版を読んだ（保存の時点は示されなかった）"
+  },
+  {
+    "id": "TW-WE-chengkung",
+    "kind": "web",
+    "title": "英 WP「Cheng Kung-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Cheng_Kung-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WZ-chengkung",
+    "kind": "web",
+    "title": "中 WP「成功級巡防艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%88%90%E5%8A%9F%E7%B4%9A%E5%B7%A1%E9%98%B2%E8%89%A6",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 時点）を読んだ。保存版は情報欄と艦の表の多くが欠けていた"
+  },
+  {
+    "id": "TW-WE-kangding",
+    "kind": "web",
+    "title": "英 WP「Kang Ding-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Kang_Ding-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-07 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-knox",
+    "kind": "web",
+    "title": "英 WP「Knox-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Chi_Yang-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-07-25 時点）を読んだ。Chi Yang-class frigate から転送される記事。諸元は米海軍での形"
+  },
+  {
+    "id": "TW-WE-tuochiang",
+    "kind": "web",
+    "title": "英 WP「Tuo Chiang-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Tuo_Chiang-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 時点）を読んだ"
+  },
+  {
+    "id": "TW-WZ-tuochiang",
+    "kind": "web",
+    "title": "中 WP「沱江級巡邏艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E6%B1%9F%E7%B4%9A%E5%B7%A1%E9%82%8F%E8%89%A6",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 時点）を読んだ。保存版は 2025-04 時点で古く、量産艦の多くの行が空だった"
+  },
+  {
+    "id": "TW-WE-chingchiang",
+    "kind": "web",
+    "title": "英 WP「Ching Chiang-class patrol ship」",
+    "url": "https://en.wikipedia.org/wiki/Ching_Chiang-class_patrol_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-kh6",
+    "kind": "web",
+    "title": "英 WP「Kuang Hua VI-class missile boat」",
+    "url": "https://en.wikipedia.org/wiki/Kuang_Hua_VI-class_missile_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ。中隊の編成は 2010〜2011 年の記述"
+  },
+  {
+    "id": "TW-WE-hailung",
+    "kind": "web",
+    "title": "英 WP「Hai Lung-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Hai_Lung-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-26 時点）を読んだ"
+  },
+  {
+    "id": "TW-WZ-hailung",
+    "kind": "web",
+    "title": "中 WP「劍龍級潛艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8A%8D%E9%BE%8D%E7%B4%9A%E6%BD%9B%E8%89%87",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版を読んだ（保存の時点は示されなかった）"
+  },
+  {
+    "id": "TW-WE-haikun",
+    "kind": "web",
+    "title": "英 WP「Hai Kun-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Hai_Kun-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-26 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-cutlass",
+    "kind": "web",
+    "title": "英 WP「USS Cutlass」",
+    "url": "https://en.wikipedia.org/wiki/USS_Cutlass",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-12 時点）を読んだ。台湾の海獅（SS-791）の元の艦"
+  },
+  {
+    "id": "TW-WE-tusk",
+    "kind": "web",
+    "title": "英 WP「USS Tusk」",
+    "url": "https://en.wikipedia.org/wiki/USS_Tusk",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-12 時点）を読んだ。台湾の海豹（SS-792）の元の艦"
+  },
+  {
+    "id": "TW-WE-yungfeng",
+    "kind": "web",
+    "title": "英 WP「Yung Feng-class minehunter」",
+    "url": "https://en.wikipedia.org/wiki/Yung_Feng-class_minehunter",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ。情報欄の無い記事"
+  },
+  {
+    "id": "TW-WE-osprey",
+    "kind": "web",
+    "title": "英 WP「Osprey-class minehunter」",
+    "url": "https://en.wikipedia.org/wiki/Osprey-class_minehunter",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-02 時点）を読んだ。諸元・武装は米海軍での形"
+  },
+  {
+    "id": "TW-WE-minjiang",
+    "kind": "web",
+    "title": "英 WP「Min Jiang-class minelayer」",
+    "url": "https://en.wikipedia.org/wiki/Min_Jiang-class_minelayer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-yushan",
+    "kind": "web",
+    "title": "英 WP「Yushan-class landing platform dock」",
+    "url": "https://en.wikipedia.org/wiki/Yushan-class_landing_platform_dock",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-pensacola",
+    "kind": "web",
+    "title": "英 WP「USS Pensacola (LSD-38)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Pensacola_(LSD-38)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-28 時点）を読んだ。台湾の旭海（LSD-193）の元の艦"
+  },
+  {
+    "id": "TW-WE-manitowoc",
+    "kind": "web",
+    "title": "英 WP「USS Manitowoc (LST-1180)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Manitowoc_(LST-1180)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-28 時点）を読んだ。台湾の中和（LST-232）の元の艦"
+  },
+  {
+    "id": "TW-WE-sumter",
+    "kind": "web",
+    "title": "英 WP「USS Sumter (LST-1181)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Sumter_(LST-1181)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-28 時点）を読んだ。台湾の中平（LST-233）の元の艦"
+  },
+  {
+    "id": "TW-WE-panshih",
+    "kind": "web",
+    "title": "英 WP「Panshih-class fast combat support ship」",
+    "url": "https://en.wikipedia.org/wiki/Panshih-class_fast_combat_support_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-wuyi",
+    "kind": "web",
+    "title": "英 WP「ROCS Wu Yi」",
+    "url": "https://en.wikipedia.org/wiki/ROCS_Wu_Yi",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-dawu",
+    "kind": "web",
+    "title": "英 WP「Da Wu-class rescue and salvage ship」",
+    "url": "https://en.wikipedia.org/wiki/Da_Wu-class_rescue_and_salvage_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-takuan",
+    "kind": "web",
+    "title": "英 WP「ROCS Ta Kuan」",
+    "url": "https://en.wikipedia.org/wiki/ROCS_Ta_Kuan",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-19 時点）を読んだ"
+  },
+  {
+    "id": "TW-WE-taylor",
+    "kind": "web",
+    "title": "英 WP「USS Taylor (FFG-50)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Taylor_(FFG-50)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-12 時点）を読んだ。台湾の銘傳（PFG-1112）の元の艦"
+  },
+  {
+    "id": "TW-TT-20250106",
+    "kind": "web",
+    "title": "Taipei Times の記事（2025-01-06、濟陽級の蘭陽の退役）",
+    "url": "https://taipeitimes.com/News/taiwan/archives/2025/01/06/2003829721",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "記事の日付は URL から。濟陽級 8 隻のうち濟陽・海陽が 2015-05 に退役、蘭陽が 3 隻目の退役、残る 5 隻に退役の予定は無いと書く"
+  },
+  {
+    "id": "TW-DP-20260727",
+    "kind": "web",
+    "title": "The Defense Post の記事（2026-07-27、丹江の就役）",
+    "url": "https://thedefensepost.com/2026/07/27/taiwan-dan-chiang-corvette/amp/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "高雄・左營で就役。日付は 2026-07-25 の Taipei Times の記事を引く"
+  },
+  {
+    "id": "TW-USNI-20261126",
+    "kind": "web",
+    "title": "USNI News「Taiwan Navy Receives Last Tuo Chiang-class Missile Corvettes」（2026-11-26）",
+    "url": "https://news.usni.org/?p=126909",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "12 隻目の寶江（PCG-632）が 2026-11-19 に引き渡された。艦番号の接頭辞を PCG と書く"
+  },
+  {
+    "id": "TW-TVBS-20260202",
+    "kind": "web",
+    "title": "TVBS の記事「光六、雄三、雷達將「帶槍改隸」! 海軍「濱海作戰指揮部」確定7月成編」（2026-02-02）",
+    "url": "https://news.tvbs.com.tw/politics/3113769",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "光六（光華六號）飛彈快艇は 131 艦隊に属し、濱海作戰指揮部へ移す予定と書く"
+  },
+  {
+    "id": "TW-TSM-20260529",
+    "kind": "web",
+    "title": "Taiwan Security Monitor の記事（2026-05-29、濱海作戰指揮部の解説）",
+    "url": "https://tsm.schar.gmu.edu/everything-to-know-about-taiwans-new-littoral-combat-command/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "ミサイル艇からなる 131 艦隊と敷設艇の部隊は濱海作戰指揮部に移さないことになったと書く"
+  },
+  {
+    "id": "TW-FT-20261124",
+    "kind": "web",
+    "title": "Focus Taiwan の記事（2026-11-24、海鯤の海上試験）",
+    "url": "https://focustaiwan.tw/politics/202611240015",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "2026-11-24 に 26 回目の海上試験（20 回目の潜航試験）に出た。引き渡しは年末か翌 1 月との見方"
+  },
+  {
+    "id": "TW-EST-OPS",
+    "kind": "analysis",
+    "title": "運営の推定（台湾海軍）",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "艦名の読み（かな）、ローマ字の艦名から当てた漢字、出典が関係を書かない部隊の上下の当てはめ、検索結果の記事名だけで確かめた漢字の表記"
+  },
+  {
+    "id": "KR-WE-LIST",
+    "kind": "web",
+    "title": "英 WP「List of active Republic of Korea Navy ships」",
+    "url": "https://en.wikipedia.org/wiki/List_of_active_Republic_of_Korea_Navy_ships",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-30 03:45 UTC の写し）を読んだ。艦番号・艦名（ハングル・漢字）・就役・引き渡しの日。母港・所属の欄は無い"
+  },
+  {
+    "id": "KR-WE-ROKN",
+    "kind": "web",
+    "title": "英 WP「Republic of Korea Navy」",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Korea_Navy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-12-07 03:44 UTC の写し）を読んだ。編制の節。頁の先頭 100,000 字まで読んだ（残り 20,000 字は読んでいない）"
+  },
+  {
+    "id": "KR-WK-ROKN",
+    "kind": "web",
+    "title": "韓 WP「대한민국 해군」",
+    "url": "https://ko.wikipedia.org/wiki/대한민국_해군",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 01:07 UTC の写し）を読んだ。編制の節"
+  },
+  {
+    "id": "KR-WK-ROKFLT",
+    "kind": "web",
+    "title": "韓 WP「해군작전사령부」",
+    "url": "https://ko.wikipedia.org/wiki/해군작전사령부",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:59 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-LIST",
+    "kind": "web",
+    "title": "韓 WP「대한민국 해군의 함정 목록」",
+    "url": "https://ko.wikipedia.org/wiki/대한민국_해군의_함정_목록",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 01:00 UTC の写し）を読んだ。表の多くが空。艦番号と艦名が読めたのは SS-083・085・086 だけ"
+  },
+  {
+    "id": "KR-WE-KDX3",
+    "kind": "web",
+    "title": "英 WP「Sejong the Great-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Sejong_the_Great-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-16 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-KDX3",
+    "kind": "web",
+    "title": "韓 WP「세종대왕급 구축함」",
+    "url": "https://ko.wikipedia.org/wiki/세종대왕급_구축함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 01:09 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-KDX2",
+    "kind": "web",
+    "title": "英 WP「Chungmugong Yi Sun-sin-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Chungmugong_Yi_Sun-sin-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-14 03:55 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-KDX2",
+    "kind": "web",
+    "title": "韓 WP「충무공이순신급 구축함」",
+    "url": "https://ko.wikipedia.org/wiki/충무공이순신급_구축함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:52 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-KDX1",
+    "kind": "web",
+    "title": "英 WP「Gwanggaeto the Great-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Gwanggaeto_the_Great-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-02 03:24 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-KSS3",
+    "kind": "web",
+    "title": "英 WP「Dosan Ahn Changho-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Dosan_Ahn_Changho-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-02 03:24 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-KSS2",
+    "kind": "web",
+    "title": "英 WP「Type 214 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Son_Won-il-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-30 03:45 UTC の写し）を読んだ。「Son Won-il-class submarine」から「Type 214 submarine」へ転送された頁。諸元はギリシャ・ポルトガル・トルコの艇を含む 214 型の値"
+  },
+  {
+    "id": "KR-WK-KSS2",
+    "kind": "web",
+    "title": "韓 WP「손원일급 잠수함」",
+    "url": "https://ko.wikipedia.org/wiki/손원일급_잠수함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 01:01 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-KSS1",
+    "kind": "web",
+    "title": "英 WP「Chang Bogo-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Chang_Bogo-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-07-25 18:05 UTC の写し）を読んだ。個艦の表はほぼ空"
+  },
+  {
+    "id": "KR-WK-KSS1",
+    "kind": "web",
+    "title": "韓 WP「장보고급 잠수함」",
+    "url": "https://ko.wikipedia.org/wiki/장보고급_잠수함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:53 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-FFX1",
+    "kind": "web",
+    "title": "英 WP「Incheon-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Incheon-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-FFX1",
+    "kind": "web",
+    "title": "韓 WP「인천급 호위함」",
+    "url": "https://ko.wikipedia.org/wiki/인천급_호위함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:50 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-FFX2",
+    "kind": "web",
+    "title": "英 WP「Daegu-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Daegu-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-FFX2",
+    "kind": "web",
+    "title": "韓 WP「대구급 호위함」",
+    "url": "https://ko.wikipedia.org/wiki/대구급_호위함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:51 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-FFX3",
+    "kind": "web",
+    "title": "英 WP「Chungnam-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Chungnam-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-23 03:42 UTC の写し）を読んだ。個艦の表の 831・832 の行は欄がずれて見える"
+  },
+  {
+    "id": "KR-WE-ULSAN",
+    "kind": "web",
+    "title": "英 WP「Ulsan-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Ulsan-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-PCC",
+    "kind": "web",
+    "title": "英 WP「Pohang-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Pohang-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:28 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-PKX",
+    "kind": "web",
+    "title": "英 WP「Yoon Youngha-class patrol vessel」",
+    "url": "https://en.wikipedia.org/wiki/Yoon_Youngha-class_patrol_vessel",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-02 03:25 UTC の写し）を読んだ。PKX-A（PKG）と PKX-B（PKMR）の両方を載せる頁"
+  },
+  {
+    "id": "KR-WE-PKM",
+    "kind": "web",
+    "title": "英 WP「Chamsuri-class patrol boat」",
+    "url": "https://en.wikipedia.org/wiki/Chamsuri-class_patrol_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-30 03:47 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-LPH",
+    "kind": "web",
+    "title": "英 WP「Dokdo-class amphibious assault ship」",
+    "url": "https://en.wikipedia.org/wiki/Dokdo-class_amphibious_assault_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:28 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WK-LPH",
+    "kind": "web",
+    "title": "韓 WP「독도급 대형수송함」",
+    "url": "https://ko.wikipedia.org/wiki/독도급_대형수송함",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2025-04-09 00:55 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-LST2",
+    "kind": "web",
+    "title": "英 WP「Cheon Wang Bong-class landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Cheon_Wang_Bong-class_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-LST1",
+    "kind": "web",
+    "title": "英 WP「Go Jun Bong-class tank landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Go_Jun_Bong_class_LST",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-07-25 18:00 UTC の写し）を読んだ。「Go Jun Bong class LST」から転送された頁"
+  },
+  {
+    "id": "KR-WE-AOE2",
+    "kind": "web",
+    "title": "英 WP「Soyang-class fast combat support ship」",
+    "url": "https://en.wikipedia.org/wiki/Soyang-class_fast_combat_support_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:28 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-AOE1",
+    "kind": "web",
+    "title": "英 WP「Cheonji-class fast combat support ship」",
+    "url": "https://en.wikipedia.org/wiki/Cheonji-class_combat_support_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-07-25 17:16 UTC の写し）を読んだ。「Cheonji-class combat support ship」から転送された頁"
+  },
+  {
+    "id": "KR-WE-ATH",
+    "kind": "web",
+    "title": "英 WP「ROKS Hansando」",
+    "url": "https://en.wikipedia.org/wiki/ROKS_Hansando",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-11-30 03:48 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-MLS2",
+    "kind": "web",
+    "title": "英 WP「Nampo-class minelayer」",
+    "url": "https://en.wikipedia.org/wiki/Nampo-class_minelayer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-12-07 03:45 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-MLS1",
+    "kind": "web",
+    "title": "英 WP「Wonsan-class minelayer」",
+    "url": "https://en.wikipedia.org/wiki/Wonsan-class_minelayer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:28 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-MSH",
+    "kind": "web",
+    "title": "英 WP「Yangyang-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Yangyang-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:29 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-WE-MHC",
+    "kind": "web",
+    "title": "英 WP「Ganggyeong-class minehunter」",
+    "url": "https://en.wikipedia.org/wiki/Ganggyeong-class_minehunter",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "WebFetch の保存版（2026-09-04 03:27 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-N-SEGYE20250203",
+    "kind": "web",
+    "title": "世界日報 2025-02-03（機動艦隊の発足）",
+    "url": "https://www.segye.com/newsView/20250203514774",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch の保存版（2026-11-11 19:48 UTC の写し）を読んだ"
+  },
+  {
+    "id": "KR-N-USNI20251112",
+    "kind": "web",
+    "title": "USNI News 2025-11-12（機動艦隊の初の艦隊演習）",
+    "url": "https://news.usni.org/2025/11/12/new-south-korean-destroyer-formation-practices-missile-defense-in-first-ever-fleet-wargames",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-HK20251228",
+    "kind": "web",
+    "title": "ヘラルド経済 2025-12-28（張保皐の退役とポーランドへの無償譲渡）",
+    "url": "https://www.heraldk.com/article/2025122817280761594",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch の保存版（2026-10-21 23:30 UTC の写し）を読んだ。記事は 29 日に退役式、31 日に退役の予定と書く"
+  },
+  {
+    "id": "KR-EST-KANA",
+    "kind": "analysis",
+    "title": "運営の表記（漢字の無い韓国の艦名・艦級名のカタカナ）",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "漢字表記の無い艦名（ソウル、チャムスリ、ソルゲ、ムルゲなど）を、運営がハングルからカタカナに写したもの"
+  },
+  {
+    "id": "KP-WE-list",
+    "kind": "web",
+    "title": "英 WP「List of active ships of the Korean People's Navy」",
+    "url": "https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Korean_People%27s_Navy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-kpn",
+    "kind": "web",
+    "title": "英 WP「Korean People's Navy」",
+    "url": "https://en.wikipedia.org/wiki/Korean_People%27s_Navy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-16 UTC）を読んだ。編制は DIA・韓国国家情報院（1999）の記述を引く"
+  },
+  {
+    "id": "KP-WK-kpn",
+    "kind": "web",
+    "title": "韓 WP「조선인민군 해군」",
+    "url": "https://ko.wikipedia.org/wiki/조선인민군_해군",
+    "retrieved": "2026-12-12",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 UTC）を読んだ。claim の asof はその日。頁の中で人員・戦隊の数・隻数が食い違う"
+  },
+  {
+    "id": "KP-WJ-kpn",
+    "kind": "web",
+    "title": "日 WP「朝鮮人民軍海軍」",
+    "url": "https://ja.wikipedia.org/wiki/朝鮮人民軍海軍",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 UTC）を読んだ。claim の asof はその日"
+  },
+  {
+    "id": "KP-WJ-list",
+    "kind": "web",
+    "title": "日 WP「朝鮮人民軍海軍艦艇一覧」",
+    "url": "https://ja.wikipedia.org/wiki/朝鮮人民軍海軍艦艇一覧",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 UTC）を読んだ。claim の asof はその日"
+  },
+  {
+    "id": "KP-WE-choehyon",
+    "kind": "web",
+    "title": "英 WP「Choe Hyon-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Choe_Hyon-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-02 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-choehyon-ship",
+    "kind": "web",
+    "title": "英 WP「North Korean destroyer Choe Hyon」",
+    "url": "https://en.wikipedia.org/wiki/North_Korean_destroyer_Choe_Hyon",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-09 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-kangkon",
+    "kind": "web",
+    "title": "英 WP「North Korean destroyer Kang Kon」",
+    "url": "https://en.wikipedia.org/wiki/North_Korean_destroyer_Kang_Kon",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-16 UTC）を読んだ。この版は就役を書かず、状態を試験中とする"
+  },
+  {
+    "id": "KP-WE-najin",
+    "kind": "web",
+    "title": "英 WP「Najin-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Najin-class_frigate",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-16 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-nampo",
+    "kind": "web",
+    "title": "英 WP「Nampo-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Nampo-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-sariwon",
+    "kind": "web",
+    "title": "英 WP「Sariwon-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Sariwon-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-19 UTC）を読んだ。諸元は Janes を引く"
+  },
+  {
+    "id": "KP-WE-sinpo",
+    "kind": "web",
+    "title": "英 WP「Sinpo-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Sinpo-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-herokko",
+    "kind": "web",
+    "title": "英 WP「Hero Kim Kun Ok」",
+    "url": "https://en.wikipedia.org/wiki/Hero_Kim_Kun_Ok",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-07-25 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-sango",
+    "kind": "web",
+    "title": "英 WP「Sang-O-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Sang-O-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-yono",
+    "kind": "web",
+    "title": "英 WP「Yono-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Yono-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-romeo",
+    "kind": "web",
+    "title": "英 WP「Romeo-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Romeo-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC）を読んだ。諸元はソ連の 633 型のもの"
+  },
+  {
+    "id": "KP-WE-nongo",
+    "kind": "web",
+    "title": "英 WP「Nongo-class warship」",
+    "url": "https://en.wikipedia.org/wiki/Nongo-class_warship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC）を読んだ"
+  },
+  {
+    "id": "KP-WE-osa",
+    "kind": "web",
+    "title": "英 WP「Osa-class missile boat」",
+    "url": "https://en.wikipedia.org/wiki/Osa-class_missile_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC）を読んだ。諸元はソ連の 205 型（Osa I）のもの"
+  },
+  {
+    "id": "KP-WE-021",
+    "kind": "web",
+    "title": "英 WP「Type 021 missile boat」",
+    "url": "https://en.wikipedia.org/wiki/Type_021_missile_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC）を読んだ。諸元は中国の 021 型（黄蜂級）のもの"
+  },
+  {
+    "id": "KP-WE-komar",
+    "kind": "web",
+    "title": "英 WP「Komar-class missile boat」",
+    "url": "https://en.wikipedia.org/wiki/Komar-class_missile_boat",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-02 UTC）を読んだ。諸元はソ連の 183R 型のもの"
+  },
+  {
+    "id": "KP-WE-hainan",
+    "kind": "web",
+    "title": "英 WP「Hainan-class submarine chaser」",
+    "url": "https://en.wikipedia.org/wiki/Hainan-class_submarine_chaser",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC）を読んだ。諸元は中国の 037 型のもの。中国の分の WE-037（Type 037 corvette）とは別の記事"
+  },
+  {
+    "id": "KP-N-NN-amnok",
+    "kind": "web",
+    "title": "Naval News「North Korea reveals a new cruise missile-armed corvette」（2023-08）",
+    "url": "https://www.navalnews.com/?p=48118",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "記事の日付は頁に無い。本文の「8 月 21 日に始まる乙支フリーダムシールド」から 2023-08"
+  },
+  {
+    "id": "KP-N-AT-661",
+    "kind": "web",
+    "title": "Asia Times 2023-08-24「N Korea's new 661 ship makes a nuclear-tipped point」",
+    "url": "https://asiatimes.com/2023/08/n-koreas-new-661-ship-makes-a-nuclear-tipped-point/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-NN-ssbn",
+    "kind": "web",
+    "title": "Naval News「North Korea's First Nuclear Powered Missile Submarine is Revealed」",
+    "url": "https://www.navalnews.com/?p=81709",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "記事の日付は頁に無い"
+  },
+  {
+    "id": "KP-N-AR-8700",
+    "kind": "web",
+    "title": "Army Recognition 2026-12-05「North Korea nears completion of its first 8,700-ton nuclear-powered strategic missile submarine」",
+    "url": "https://www.armyrecognition.com/news/navy-news/2026/north-korea-nears-completion-of-its-first-8700-ton-nuclear-powered-strategic-missile-submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "韓国国防情報本部の 2026-12-04 の評価を国会議員経由で引く"
+  },
+  {
+    "id": "KP-N-AFP-choehyon",
+    "kind": "web",
+    "title": "AFPBB News 2026-06-26（駆逐艦「崔賢」の就役）",
+    "url": "https://www.afpbb.com/articles/-/3641256",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-CNA-kangkon",
+    "kind": "web",
+    "title": "中央社 2026-09-07「北韓新驅逐艦姜健號成軍」",
+    "url": "https://cna.com.tw/news/aopl/202609070029.aspx",
+    "retrieved": "2026-12-12",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "記事は元山で「昨日」服役式と書く（発稿 2026-09-07）"
+  },
+  {
+    "id": "KP-EST-OPS",
+    "kind": "analysis",
+    "title": "運営の推定（北朝鮮）",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "運営の推定",
+    "note": "読んだ出典に日本語・ハングルの表記が無い地名・艦名のかな・漢字の当て字と、艦名の読み（name_ja_kana）"
+  },
+  {
+    "id": "RU-WE-LIST",
+    "kind": "web",
+    "title": "英 WP「List of active Russian Navy ships」",
+    "url": "https://en.wikipedia.org/wiki/List_of_active_Russian_Navy_ships",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-12-07（UTC）時点の版の写し。太平洋艦隊の艦の艦名・艦番号・就役年・状態の表。表の後ろ（約 2 万字、参考文献）は艦の行を含まない"
+  },
+  {
+    "id": "RU-WE-PF",
+    "kind": "web",
+    "title": "英 WP「Pacific Fleet (Russia)」",
+    "url": "https://en.wikipedia.org/wiki/Pacific_Fleet_(Russia)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-12-07（UTC）時点の版の写し。司令部（本文は Vladivostok、情報欄は Fokino）と駐屯地。艦隊の下の艦艇の部隊は番号でほとんど書かない"
+  },
+  {
+    "id": "RU-WE-955",
+    "kind": "web",
+    "title": "英 WP「Borei-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Borei-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-10-26（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-NEVSKIY",
+    "kind": "web",
+    "title": "英 WP「Russian submarine Aleksandr Nevskiy」",
+    "url": "https://en.wikipedia.org/wiki/Russian_submarine_Aleksandr_Nevskiy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-07-25（UTC）時点の版の写し。頁名は「Russian submarine Alexander Nevsky」"
+  },
+  {
+    "id": "RU-WE-949A",
+    "kind": "web",
+    "title": "英 WP「Oscar-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Oscar-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-16（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-OMSK",
+    "kind": "web",
+    "title": "英 WP「Russian submarine Omsk」",
+    "url": "https://en.wikipedia.org/wiki/Russian_submarine_Omsk",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-16（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-885",
+    "kind": "web",
+    "title": "英 WP「Yasen-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Yasen-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-12-07（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-971",
+    "kind": "web",
+    "title": "英 WP「Akula-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Akula-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1164",
+    "kind": "web",
+    "title": "英 WP「Slava-class cruiser」",
+    "url": "https://en.wikipedia.org/wiki/Slava-class_cruiser",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-VARYAG",
+    "kind": "web",
+    "title": "英 WP「Russian cruiser Varyag (1983)」",
+    "url": "https://en.wikipedia.org/wiki/Russian_cruiser_Varyag_(1983)",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1155",
+    "kind": "web",
+    "title": "英 WP「Udaloy-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Udaloy-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-23（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-SHAPOSHNIKOV",
+    "kind": "web",
+    "title": "英 WP「Russian destroyer Marshal Shaposhnikov」",
+    "url": "https://en.wikipedia.org/wiki/Russian_destroyer_Marshal_Shaposhnikov",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し。頁名は「Russian frigate Marshal Shaposhnikov」"
+  },
+  {
+    "id": "RU-WE-TRIBUTS",
+    "kind": "web",
+    "title": "英 WP「Russian destroyer Admiral Tributs」",
+    "url": "https://en.wikipedia.org/wiki/Russian_destroyer_Admiral_Tributs",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-PANTELEYEV",
+    "kind": "web",
+    "title": "英 WP「Russian destroyer Admiral Panteleyev」",
+    "url": "https://en.wikipedia.org/wiki/Russian_destroyer_Admiral_Panteleyev",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-10-12（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-20380",
+    "kind": "web",
+    "title": "英 WP「Steregushchiy-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Steregushchiy-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-20385",
+    "kind": "web",
+    "title": "英 WP「Gremyashchiy-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Gremyashchiy-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-12341",
+    "kind": "web",
+    "title": "英 WP「Nanuchka-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Nanuchka-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-09-04（UTC）時点の版の写し。艦ごとの所属・艦番号を書かない"
+  },
+  {
+    "id": "RU-WE-12411",
+    "kind": "web",
+    "title": "英 WP「Tarantul-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Tarantul-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し。太平洋艦隊の艦の名を書かない"
+  },
+  {
+    "id": "RU-WE-1124",
+    "kind": "web",
+    "title": "英 WP「Grisha-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Grisha-class_corvette",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-12-07（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-775",
+    "kind": "web",
+    "title": "英 WP「Ropucha-class landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Ropucha-class_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1171",
+    "kind": "web",
+    "title": "英 WP「Alligator-class landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Alligator-class_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-16（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-266M",
+    "kind": "web",
+    "title": "英 WP「Natya-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Natya-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-09-04（UTC）時点の版の写し。太平洋艦隊の 2 隻の艦名を書かない"
+  },
+  {
+    "id": "RU-WE-12700",
+    "kind": "web",
+    "title": "英 WP「Alexandrit-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Alexandrit-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-23（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1265",
+    "kind": "web",
+    "title": "英 WP「Sonya-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Sonya-class_minesweeper",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し。太平洋艦隊の艦の名を書かない"
+  },
+  {
+    "id": "RU-WE-864",
+    "kind": "web",
+    "title": "英 WP「Vishnya-class intelligence ship」",
+    "url": "https://en.wikipedia.org/wiki/Vishnya-class_intelligence_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-11-30（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1826",
+    "kind": "web",
+    "title": "英 WP「Balzam-class intelligence ship」",
+    "url": "https://en.wikipedia.org/wiki/Balzam-class_intelligence_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-09-04（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-IRTYSH",
+    "kind": "web",
+    "title": "英 WP「Russian hospital ship Irtysh」",
+    "url": "https://en.wikipedia.org/wiki/Russian_hospital_ship_Irtysh",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-10-12（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-1559V",
+    "kind": "web",
+    "title": "英 WP「Boris Chilikin-class fleet oiler」",
+    "url": "https://en.wikipedia.org/wiki/Boris_Chilikin-class_fleet_oiler",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-09-04（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-WE-DUBNA",
+    "kind": "web",
+    "title": "英 WP「Dubna-class tanker」",
+    "url": "https://en.wikipedia.org/wiki/Dubna-class_tanker",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "読んだのは 2026-09-04（UTC）時点の版の写し"
+  },
+  {
+    "id": "RU-EST-KANA",
+    "kind": "analysis",
+    "title": "運営によるロシア語の艦名・艦級名のカタカナ表記",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "英語版 Wikipedia のラテン文字の表記から運営が当てたカタカナ。ロシア語版 Wikipedia は読めなかったので、キリル文字の綴りでは確かめていない"
+  },
+  {
+    "id": "RU-WE-SEVERNAYA",
+    "kind": "web",
+    "title": "英 WP「Severnaya Verf」",
+    "url": "https://en.wikipedia.org/wiki/Severnaya_Verf",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ。前身に「Shipyard No. 190 (in the name of Zhdanov)」を挙げ、1989-08-02 に Severnaya Verf の名に戻ったと書く"
+  },
+  {
+    "id": "US-WE-CURRENT",
+    "kind": "web",
+    "title": "英 WP「List of current ships of the United States Navy」",
+    "url": "https://en.wikipedia.org/wiki/List_of_current_ships_of_the_United_States_Navy",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-23 UTC 取得）を読んだ。就役艦の表（艦番号・艦名・艦級・母港・就役日）"
+  },
+  {
+    "id": "US-WE-DDG51LIST",
+    "kind": "web",
+    "title": "英 WP「List of Arleigh Burke-class destroyers」",
+    "url": "https://en.wikipedia.org/wiki/List_of_Arleigh_Burke-class_destroyers",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ。フライト・建造所・起工・進水・就役・母港の表"
+  },
+  {
+    "id": "US-WE-PACFLT",
+    "kind": "web",
+    "title": "英 WP「United States Pacific Fleet」",
+    "url": "https://en.wikipedia.org/wiki/United_States_Pacific_Fleet",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-C3F",
+    "kind": "web",
+    "title": "英 WP「United States Third Fleet」",
+    "url": "https://en.wikipedia.org/wiki/United_States_Third_Fleet",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-02 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-C7F",
+    "kind": "web",
+    "title": "英 WP「United States Seventh Fleet」",
+    "url": "https://en.wikipedia.org/wiki/United_States_Seventh_Fleet",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-SUBPAC",
+    "kind": "web",
+    "title": "英 WP「Commander, Submarine Force, U.S. Pacific Fleet」",
+    "url": "https://en.wikipedia.org/wiki/Commander,_Submarine_Force,_U.S._Pacific_Fleet",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-23 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-CVN68",
+    "kind": "web",
+    "title": "英 WP「Nimitz-class aircraft carrier」",
+    "url": "https://en.wikipedia.org/wiki/Nimitz-class_aircraft_carrier",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-09 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-CG47",
+    "kind": "web",
+    "title": "英 WP「Ticonderoga-class cruiser」",
+    "url": "https://en.wikipedia.org/wiki/Ticonderoga-class_cruiser",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-CG62",
+    "kind": "web",
+    "title": "英 WP「USS Robert Smalls」",
+    "url": "https://en.wikipedia.org/wiki/USS_Robert_Smalls",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-23 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-DDG51",
+    "kind": "web",
+    "title": "英 WP「Arleigh Burke-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-DDG1000",
+    "kind": "web",
+    "title": "英 WP「Zumwalt-class destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Zumwalt-class_destroyer",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-16 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LCS2",
+    "kind": "web",
+    "title": "英 WP「Independence-class littoral combat ship」",
+    "url": "https://en.wikipedia.org/wiki/Independence-class_littoral_combat_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LHA6",
+    "kind": "web",
+    "title": "英 WP「America-class amphibious assault ship」",
+    "url": "https://en.wikipedia.org/wiki/America-class_amphibious_assault_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LHD1",
+    "kind": "web",
+    "title": "英 WP「Wasp-class amphibious assault ship」",
+    "url": "https://en.wikipedia.org/wiki/Wasp-class_amphibious_assault_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-09 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LPD17",
+    "kind": "web",
+    "title": "英 WP「San Antonio-class amphibious transport dock」",
+    "url": "https://en.wikipedia.org/wiki/San_Antonio-class_amphibious_transport_dock",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-12 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LSD41",
+    "kind": "web",
+    "title": "英 WP「Whidbey Island-class dock landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Whidbey_Island-class_dock_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-10-12 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LSD49",
+    "kind": "web",
+    "title": "英 WP「Harpers Ferry-class dock landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Harpers_Ferry-class_dock_landing_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-09 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-LCC19",
+    "kind": "web",
+    "title": "英 WP「Blue Ridge-class command ship」",
+    "url": "https://en.wikipedia.org/wiki/Blue_Ridge-class_command_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-ESB3",
+    "kind": "web",
+    "title": "英 WP「Lewis B. Puller-class expeditionary mobile base」",
+    "url": "https://en.wikipedia.org/wiki/Lewis_B._Puller-class_expeditionary_mobile_base",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-16 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-AS39",
+    "kind": "web",
+    "title": "英 WP「Emory S. Land-class submarine tender」",
+    "url": "https://en.wikipedia.org/wiki/Emory_S._Land-class_submarine_tender",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-04 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-MCM1",
+    "kind": "web",
+    "title": "英 WP「Avenger-class mine countermeasures ship」",
+    "url": "https://en.wikipedia.org/wiki/Avenger-class_mine_countermeasures_ship",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-30 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-SSN774",
+    "kind": "web",
+    "title": "英 WP「Virginia-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Virginia-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-SSN688",
+    "kind": "web",
+    "title": "英 WP「Los Angeles-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Los_Angeles-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-02 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-SSN21",
+    "kind": "web",
+    "title": "英 WP「Seawolf-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Seawolf-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-09-14 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WE-SSBN726",
+    "kind": "web",
+    "title": "英 WP「Ohio-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Ohio-class_submarine",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2026-11-09 UTC 取得）を読んだ"
+  },
+  {
+    "id": "US-WJ-USNLIST",
+    "kind": "web",
+    "title": "日 WP「アメリカ海軍艦艇一覧」",
+    "url": "https://ja.wikipedia.org/wiki/アメリカ海軍艦艇一覧",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 UTC 取得）を読んだ。艦級と艦名の日本語表記だけを使う"
+  },
+  {
+    "id": "US-WJ-DDG51",
+    "kind": "web",
+    "title": "日 WP「アーレイ・バーク級ミサイル駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/アーレイ・バーク級ミサイル駆逐艦",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "取得の道具が返した保存版（2025-04-09 UTC 取得）を読んだ。諸元表は読めず、本文の機関・武装・搭載機器だけを使う"
+  },
+  {
+    "id": "US-NAVY-CDS15",
+    "kind": "web",
+    "title": "米海軍 水上部隊太平洋「Commander, Destroyer Squadron 15 (COMDESRON 15) About」",
+    "url": "https://www.surfpac.navy.mil/Warships/Commander-Destroyer-Squadron-15-COMDESRON-15/About/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁に更新日の記載が無い。9 隻を所属艦として挙げる（McCampbell・Preble の戻り・着任より前の書き方とみられる）"
+  },
+  {
+    "id": "US-NAVY-C7F-20210816",
+    "kind": "web",
+    "title": "米第7艦隊 2021-08-16「USS Higgins and USS Howard Arrive in Yokosuka, Japan, Join DESRON 15」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/2733578/uss-higgins-and-uss-howard-arrive-in-yokosuka-japan-join-desron-15",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-C7F-20211004",
+    "kind": "web",
+    "title": "米第7艦隊 2021-10-04「USS Ralph Johnson Joins Forward Deployed Naval Forces Japan」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/2798080/uss-ralph-johnson-joins-forward-deployed-naval-forces-japan/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-C7F-20221219",
+    "kind": "web",
+    "title": "米第7艦隊 2022-12-19「USS Shoup Joins CTF 71/DESRON 15」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/3249407/uss-shoup-joins-ctf-71-desron-15/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-C7F-20240304",
+    "kind": "web",
+    "title": "米第7艦隊 2024-03-04「USS McCampbell Returns to Yokosuka to Commander, Destroyer Squadron 15」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/3693617/uss-mccampbell-returns-to-yokosuka-to-commander-destroyer-squadron-15/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-C7F-20241012",
+    "kind": "web",
+    "title": "米第7艦隊 2024-10-12「USS Preble (DDG 88) Arrives in Yokosuka to Join Commander, Destroyer Squadron 15」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/3934343/uss-preble-ddg-88-arrives-in-yokosuka-to-join-commander-destroyer-squadron-15",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-C7F-20250623",
+    "kind": "web",
+    "title": "米第7艦隊 2025-06-23「Tripoli Arrives in Sasebo, Japan」",
+    "url": "https://www.c7f.navy.mil/Media/News/Display/Article/4222711/tripoli-arrives-in-sasebo-japan/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う"
+  },
+  {
+    "id": "US-NAVY-SURFPAC-20240919",
+    "kind": "web",
+    "title": "米海軍 水上部隊太平洋 2024-09-19「USS San Diego Forward Deploys to Sasebo, Japan」",
+    "url": "https://www.surfpac.navy.mil/Media/News/Article/3914444/uss-san-diego-forward-deploys-to-sasebo-japan",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "同じ文の太平洋艦隊の頁（cpf.navy.mil 3911509）も読んだ。Green Bay と入れ替わると書く"
+  },
+  {
+    "id": "US-NAVY-ESG7-20191202",
+    "kind": "web",
+    "title": "米第7遠征打撃群 2019-12-02「USS New Orleans Arrives in Sasebo」",
+    "url": "https://www.amphib7flt.navy.mil/Media/News/Article/2029233/uss-new-orleans-arrives-in-sasebo/",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁の見出しは「ESG 7 / CTF 76 News」"
+  },
+  {
+    "id": "US-NAVY-SUBPAC",
+    "kind": "web",
+    "title": "米海軍 太平洋潜水艦部隊「SUBPAC Commands」",
+    "url": "https://www.csp.navy.mil/SUBPAC-Commands",
+    "retrieved": "2026-12-12",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁に更新日の記載が無い。潜水艦群・戦隊と、部隊の頁を持つ潜水艦・潜水母艦の名を並べる（戦隊ごとの割り当ては書かない）"
+  },
+  {
+    "id": "US-EST-KANA",
+    "kind": "analysis",
+    "title": "運営の表記（米艦・米国の地名のカタカナ）",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "日 WP の一覧に載っていない艦名・艦級名・地名のカタカナ表記を運営が当てたもの"
+  },
+  {
+    "id": "US-EST-OPS",
+    "kind": "analysis",
+    "title": "運営の推定（米海軍の所属）",
+    "retrieved": "2026-12-12",
+    "lang": "ja",
+    "note": "部隊を名指しする出典の無い艦を、母港（太平洋の港）から太平洋艦隊の所属とした当てはめ"
   }
 ]

@@ -2098,5 +2098,5650 @@
       }
     ],
     "note": "元データは「ヘルソン造船所（ウクライナ）」"
+  },
+  {
+    "id": "JP-place-yokosuka",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "横須賀",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない。米海軍の基地は別の行（US-place-yokosuka）。海上自衛隊の頁は「横須賀」「佐世保」と地名で書き、「〜基地」の書き方は読んだ頁に無い"
+  },
+  {
+    "id": "JP-place-kure",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "呉",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない"
+  },
+  {
+    "id": "JP-place-sasebo",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "佐世保",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない。米海軍の基地は別の行（US-place-sasebo）。海上自衛隊の頁は「横須賀」「佐世保」と地名で書き、「〜基地」の書き方は読んだ頁に無い"
+  },
+  {
+    "id": "JP-place-maizuru",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "舞鶴",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない"
+  },
+  {
+    "id": "JP-place-ominato",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大湊",
+        "src": [
+          "JP-MOD-org"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない"
+  },
+  {
+    "id": "JP-place-yoichi",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "余市",
+        "src": [
+          "JP-MOD-suf"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海上自衛隊の基地の地。座標は持たない"
+  },
+  {
+    "id": "JP-place-mhi",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-asev",
+          "JP-WE-atago",
+          "JP-WE-hatakaze",
+          "JP-WE-hayabusa",
+          "JP-WE-kongo",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-nichinan",
+          "JP-WE-oyashio",
+          "JP-WE-sakura",
+          "JP-WE-soryu",
+          "JP-WE-taigei",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱重工業",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-asev",
+          "JP-WE-atago",
+          "JP-WE-hatakaze",
+          "JP-WE-hayabusa",
+          "JP-WE-kongo",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-nichinan",
+          "JP-WE-oyashio",
+          "JP-WE-sakura",
+          "JP-WE-soryu",
+          "JP-WE-taigei",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mitsubishi Heavy Industries",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-asev",
+          "JP-WE-atago",
+          "JP-WE-hatakaze",
+          "JP-WE-hayabusa",
+          "JP-WE-kongo",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-nichinan",
+          "JP-WE-oyashio",
+          "JP-WE-sakura",
+          "JP-WE-soryu",
+          "JP-WE-taigei",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-mhi-nagasaki",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-hatakaze",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱重工業 長崎造船所",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-hatakaze",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-mhi",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-asahi",
+          "JP-WE-hatakaze",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-mhi-kobe",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱重工業 神戸造船所",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-mhi",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-mhi-shimonoseki",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hayabusa",
+          "JP-WE-nichinan"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱重工業 下関造船所",
+        "src": [
+          "JP-WE-hayabusa",
+          "JP-WE-nichinan"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-mhi",
+        "src": [
+          "JP-WE-hayabusa",
+          "JP-WE-nichinan"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-mhi-tamano",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-mogami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱重工業 玉野",
+        "src": [
+          "JP-WE-mogami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-mhi",
+        "src": [
+          "JP-WE-mogami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-mhi-tokyo",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-muroto"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三菱 東京",
+        "src": [
+          "JP-WE-muroto"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-mitsui",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三井造船",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mitsui Engineering & Shipbuilding",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-mitsui-tamano",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三井造船 玉野",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-mitsui",
+        "src": [
+          "JP-WE-akizuki",
+          "JP-WE-asagiri",
+          "JP-WE-chihaya",
+          "JP-WE-chiyoda",
+          "JP-WE-hibiki",
+          "JP-WE-hiuchi",
+          "JP-WE-mogami",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-shonan",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-ihi",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kongo",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-takanami",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "石川島播磨重工業",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kongo",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-takanami",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Ishikawajima-Harima Heavy Industries",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kongo",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-takanami",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-ihi-tokyo",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "石川島播磨重工業 東京",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-ihi",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-towada"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-ihi-uraga",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "石川島播磨重工業 浦賀",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-ihi",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-ihimu",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "IHI マリンユナイテッド",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "IHI Marine United",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-ihimu-yokohama",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "IHI マリンユナイテッド 横浜",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-ihimu",
+        "src": [
+          "JP-WE-hyuga",
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-ihimu-uraga",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "IHI マリンユナイテッド 浦賀",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-ihimu",
+        "src": [
+          "JP-WE-takanami"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-jmu",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asev",
+          "JP-WE-awaji",
+          "JP-WE-izumo",
+          "JP-WE-maya",
+          "JP-WE-sakura"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ジャパン マリンユナイテッド",
+        "src": [
+          "JP-WE-asev",
+          "JP-WE-awaji",
+          "JP-WE-izumo",
+          "JP-WE-maya",
+          "JP-WE-sakura"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Japan Marine United",
+        "src": [
+          "JP-WE-asev",
+          "JP-WE-awaji",
+          "JP-WE-izumo",
+          "JP-WE-maya",
+          "JP-WE-sakura"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-jmu-yokohama",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-awaji",
+          "JP-WE-maya"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ジャパン マリンユナイテッド 横浜",
+        "src": [
+          "JP-WE-awaji",
+          "JP-WE-maya"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-jmu",
+        "src": [
+          "JP-WE-awaji",
+          "JP-WE-maya"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-hitachi",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-hashidate",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-sugashima",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "日立造船",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-hashidate",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-sugashima",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hitachi Zosen",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-hashidate",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-sugashima",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-hitachi-maizuru",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "日立造船 舞鶴",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-hitachi",
+        "src": [
+          "JP-WE-asagiri",
+          "JP-WE-kashima",
+          "JP-WE-mashu",
+          "JP-WE-murasame",
+          "JP-WE-osumi",
+          "JP-WE-towada",
+          "JP-WE-uraga"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-hitachi-kanagawa",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hashidate",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "日立造船 神奈川",
+        "src": [
+          "JP-WE-hashidate",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-hitachi",
+        "src": [
+          "JP-WE-hashidate",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-shi",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-asagiri",
+          "JP-WE-asuka",
+          "JP-WE-murasame",
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "住友重機械工業",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-asagiri",
+          "JP-WE-asuka",
+          "JP-WE-murasame",
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Sumitomo Heavy Industries",
+        "src": [
+          "JP-WE-abukuma",
+          "JP-WE-asagiri",
+          "JP-WE-asuka",
+          "JP-WE-murasame",
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-shi-oppama",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-murasame"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "住友重機械工業 追浜",
+        "src": [
+          "JP-WE-murasame"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-shi",
+        "src": [
+          "JP-WE-murasame"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-shi-uraga",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asagiri"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "住友重機械工業 浦賀",
+        "src": [
+          "JP-WE-asagiri"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-shi",
+        "src": [
+          "JP-WE-asagiri"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-shi-tokyo",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-asuka"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "住友重機械工業 東京",
+        "src": [
+          "JP-WE-asuka"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-shi",
+        "src": [
+          "JP-WE-asuka"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-shi-yokosuka",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "住友重機械工業 横須賀",
+        "src": [
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-shi",
+        "src": [
+          "JP-WE-tenryu"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-khi",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-soryu",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "川崎重工業",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-soryu",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Kawasaki Heavy Industries",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-soryu",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-khi-kobe",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "川崎重工業 神戸",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-khi",
+        "src": [
+          "JP-WE-oyashio",
+          "JP-WE-taigei"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-nkk-keihin",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "日本鋼管 京浜",
+        "src": [
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-usc",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima",
+          "JP-WJ-enoshima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ユニバーサル造船",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima",
+          "JP-WJ-enoshima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Universal Shipbuilding",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima",
+          "JP-WJ-enoshima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "JP-place-usc-keihin",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ユニバーサル造船 京浜",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "JP-place-usc",
+        "src": [
+          "JP-WE-hiuchi",
+          "JP-WE-sugashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。会社の名は運営が添えた"
+  },
+  {
+    "id": "JP-place-keihin-works",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WJ-enoshima",
+          "JP-WJ-hirashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "京浜事業所",
+        "src": [
+          "JP-WJ-enoshima",
+          "JP-WJ-hirashima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。元データは事業所の名だけで、会社の名を書かない"
+  },
+  {
+    "id": "JP-place-tsurumi-works",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WJ-enoshima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "横浜事業所鶴見工場",
+        "src": [
+          "JP-WJ-enoshima"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない。元データは事業所の名だけで、会社の名を書かない"
+  },
+  {
+    "id": "JP-place-jfe-kure",
+    "country": "JP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "JP-WE-kurobe"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "JFE 呉",
+        "src": [
+          "JP-WE-kurobe"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "建造所。元データ（英 WP・日本語版 WP）の書き方のままで 1 行にした。同じ造船所の別の書き方（社名の変わる前・後）を 1 つに寄せていない"
+  },
+  {
+    "id": "TW-place-zuoying",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "左営",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "左營",
+        "src": [
+          "TW-WZ-ROCN"
+        ],
+        "conf": "medium"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Zuoying Naval Base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "高雄市左營區。第一軍区の司令部、台湾で最大の海軍基地（英 WP）"
+  },
+  {
+    "id": "TW-place-keelung",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "基隆",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Keelung Naval Base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "第三軍区の司令部（英 WP）"
+  },
+  {
+    "id": "TW-place-magong",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "馬公",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Makung Naval Base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "澎湖県馬公市。第二軍区の司令部（英 WP）。中 WP「成功級巡防艦」は成功級の母港を「馬公基地測天島軍港」と書く"
+  },
+  {
+    "id": "TW-place-suao",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "蘇澳",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Suao Naval Base",
+        "src": [
+          "TW-WE-ROCN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "宜蘭県蘇澳。東部の基地（英 WP）"
+  },
+  {
+    "id": "TW-place-csbc",
+    "country": "TW",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-tuochiang",
+          "TW-WE-kh6",
+          "TW-WE-haikun",
+          "TW-WE-yushan",
+          "TW-WE-panshih",
+          "TW-WE-wuyi",
+          "TW-WE-dawu",
+          "TW-WE-chingchiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "台湾国際造船（CSBC）",
+        "src": [
+          "TW-WE-tuochiang",
+          "TW-WE-kh6",
+          "TW-WE-haikun",
+          "TW-WE-yushan",
+          "TW-WE-panshih",
+          "TW-WE-wuyi",
+          "TW-WE-dawu",
+          "TW-WE-chingchiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "CSBC Corporation, Taiwan",
+        "src": [
+          "TW-WE-kh6"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "高雄。元データの書き方は「CSBC Corporation, Taiwan」。成功級の頁の「China Shipbuilding Corporation」は元データが同じと書かないので別の場所（TW-place-china-shipbuilding）にした"
+  },
+  {
+    "id": "TW-place-china-shipbuilding",
+    "country": "TW",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-chengkung",
+          "TW-WZ-chengkung"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国造船（China Shipbuilding Corporation）",
+        "src": [
+          "TW-WE-chengkung",
+          "TW-WZ-chengkung"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中國造船公司",
+        "src": [
+          "TW-WZ-chengkung"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "China Shipbuilding Corporation",
+        "src": [
+          "TW-WE-chengkung"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "英 WP は「Kaoshiung, Taiwan」と書く"
+  },
+  {
+    "id": "TW-place-lungteh",
+    "country": "TW",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-tuochiang",
+          "TW-WZ-tuochiang",
+          "TW-WE-minjiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "龍徳造船",
+        "src": [
+          "TW-WE-tuochiang",
+          "TW-WZ-tuochiang",
+          "TW-WE-minjiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "龍德造船",
+        "src": [
+          "TW-WZ-tuochiang"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Lungteh Shipbuilding",
+        "src": [
+          "TW-WE-tuochiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-30"
+      }
+    ],
+    "note": "宜蘭県蘇澳（英 WP）。敏江級の頁は「Lung Teh Shipbuilding Co.」と書く"
+  },
+  {
+    "id": "NL-place-wilton-fijenoord",
+    "country": "NL",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-hailung",
+          "TW-WZ-hailung"
+        ],
+        "conf": "medium",
+        "asof": "2026-10-26"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ウィルトン・フェイエノールト",
+        "src": [
+          "TW-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-10-26",
+        "note": "運営が当てたカタカナ。綴りの出典：TW-WE-hailung・TW-WZ-hailung"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Wilton-Fijenoord",
+        "src": [
+          "TW-WE-hailung"
+        ],
+        "conf": "medium",
+        "asof": "2026-10-26"
+      }
+    ],
+    "note": "オランダ。中 WP は「威爾頓費諾德造船廠」"
+  },
+  {
+    "id": "FR-place-dcns",
+    "country": "FR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-kangding"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-07"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "DCNS",
+        "src": [
+          "TW-WE-kangding"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-07"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "DCNS",
+        "src": [
+          "TW-WE-kangding"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-07"
+      }
+    ],
+    "note": "フランス。英 WP の情報欄は「DNCS」、本文は「DCNS」と書く"
+  },
+  {
+    "id": "DE-place-abeking-rasmussen",
+    "country": "DE",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-yungfeng"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アベキング・ウント・ラスムッセン",
+        "src": [
+          "TW-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-09-04",
+        "note": "運営が当てたカタカナ。綴りの出典：TW-WE-yungfeng"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Abeking & Rasmussen",
+        "src": [
+          "TW-WE-yungfeng"
+        ],
+        "conf": "medium",
+        "asof": "2026-09-04"
+      }
+    ],
+    "note": "ドイツ"
+  },
+  {
+    "id": "IT-place-fincantieri",
+    "country": "IT",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-takuan"
+        ],
+        "conf": "medium",
+        "asof": "2026-10-19"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "フィンカンティエリ",
+        "src": [
+          "TW-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-10-19",
+        "note": "運営が当てたカタカナ。綴りの出典：TW-WE-takuan"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Fincantieri",
+        "src": [
+          "TW-WE-takuan"
+        ],
+        "conf": "medium",
+        "asof": "2026-10-19"
+      }
+    ],
+    "note": "イタリア"
+  },
+  {
+    "id": "KR-place-gyeryongdae",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "other",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "鶏龍台",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "계룡대",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Gyeryongdae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "陸海空軍の本部の置かれる区域（鶏龍）。韓 WP は海軍本部が 1993 年 6 月にソウルから移ったと書く"
+  },
+  {
+    "id": "KR-place-busan",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "釜山海軍基地",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "부산 해군기지",
+        "src": [
+          "KR-WK-ROKFLT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Busan Naval Base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "海軍作戦司令部の地（韓 WP は 2007 年 12 月に鎮海から移ったと書く）"
+  },
+  {
+    "id": "KR-place-jinhae",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "鎮海",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "진해",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Jinhae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP は艦隊の主な母港、海軍工廠・潜水艦司令部の地と書く。行政区は昌原市（ヘラルド経済は潜水艦司令部を「慶南昌原」と書く）"
+  },
+  {
+    "id": "KR-place-jeju",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "済州海軍基地",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "제주 해군기지",
+        "src": [
+          "KR-N-SEGYE20250203"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Jeju Naval Base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "機動艦隊司令部・第93潜水艦戦隊の地。世界日報は西帰浦市江汀洞と書く"
+  },
+  {
+    "id": "KR-place-donghae",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東海",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "동해",
+        "src": [
+          "KR-WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Donghae",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "第1艦隊司令部の地"
+  },
+  {
+    "id": "KR-place-pyeongtaek",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "平沢",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "평택",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Pyeongtaek",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "第2艦隊司令部の地。韓 WP は 1999 年 11 月の平沢作戦基地の完成後に仁川から移ったと書く"
+  },
+  {
+    "id": "KR-place-mokpo",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "木浦",
+        "src": [
+          "KR-WE-ROKN",
+          "KR-WK-ROKN"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "목포",
+        "src": [
+          "KR-WK-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mokpo",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "第3艦隊司令部の地。韓 WP は 2007 年 11 月に釜山から移ったと書く"
+  },
+  {
+    "id": "KR-place-incheon",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "仁川",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Incheon",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "仁川海域防衛司令部の地"
+  },
+  {
+    "id": "KR-place-pohang",
+    "country": "KR",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "air_base",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "浦項",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Pohang",
+        "src": [
+          "KR-WE-ROKN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "航空司令部の地（英 WP は Pohang (K-3) と書く）。英 WP は上陸部隊の基地でもあると書く"
+  },
+  {
+    "id": "KR-place-hhi",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-KDX3",
+          "KR-WE-KDX2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "現代重工業",
+        "src": [
+          "KR-WE-KDX3",
+          "KR-WE-KDX2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "현대중공업",
+        "src": [
+          "KR-WK-KDX2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hyundai Heavy Industries",
+        "src": [
+          "KR-WE-KDX3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "蔚山。英 WP「ROKS Hansando」は「Hyundai, Ulsan」と書く"
+  },
+  {
+    "id": "KR-place-dsme",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-KDX3",
+          "KR-WE-KDX2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大宇造船海洋",
+        "src": [
+          "KR-WE-KDX3",
+          "KR-WE-KDX2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "대우조선해양",
+        "src": [
+          "KR-WK-KDX2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Daewoo Shipbuilding & Marine Engineering",
+        "src": [
+          "KR-WE-KDX3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-place-daewoo-hi",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-KDX1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大宇重工業（玉浦）",
+        "src": [
+          "KR-WE-KDX1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Daewoo Heavy Industries Co., Okpo, Geoje",
+        "src": [
+          "KR-WE-KDX1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Gwanggaeto the Great-class destroyer」の書き方。大宇造船海洋との関係は読んだ出典に書かれていないので別の場所にする"
+  },
+  {
+    "id": "KR-place-okpo-daewoo",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WK-KSS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "玉浦大宇造船所",
+        "src": [
+          "KR-WK-KSS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "옥포대우조선소",
+        "src": [
+          "KR-WK-KSS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "韓 WP「장보고급 잠수함」の書き方。ほかの大宇の造船所との関係は読んだ出典に書かれていないので別の場所にする"
+  },
+  {
+    "id": "KR-place-hanwha-ocean",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-AOE2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ハンファオーシャン",
+        "src": [
+          "KR-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：KR-WE-AOE2"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hanwha Ocean",
+        "src": [
+          "KR-WE-AOE2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-place-hanjin",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-LPH",
+          "KR-WE-PKX"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "韓進重工業",
+        "src": [
+          "KR-WE-LPH",
+          "KR-WE-PKX"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hanjin Heavy Industries",
+        "src": [
+          "KR-WE-LPH"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-place-stx",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-FFX1",
+          "KR-WE-PKX"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "STX造船海洋",
+        "src": [
+          "KR-WE-FFX1",
+          "KR-WE-PKX"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "STX Offshore & Shipbuilding",
+        "src": [
+          "KR-WE-FFX1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Yoon Youngha-class patrol vessel」の情報箱は「STX」と書く"
+  },
+  {
+    "id": "KR-place-sk-oceanplant",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-FFX3",
+          "KR-WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "SKオーシャンプラント",
+        "src": [
+          "KR-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：KR-WE-FFX3・KR-WE-LIST"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "SK Oceanplant",
+        "src": [
+          "KR-WE-FFX3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-place-kangnam",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-MSH",
+          "KR-WE-MHC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "江南",
+        "src": [
+          "KR-WE-MSH",
+          "KR-WE-MHC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Kangnam Corporation",
+        "src": [
+          "KR-WE-MSH"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "KR-place-korea-tacoma",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-ULSAN",
+          "KR-WE-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "韓国タコマ造船",
+        "src": [
+          "KR-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：KR-WE-ULSAN・KR-WE-PCC"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Korea Tacoma Shipyard",
+        "src": [
+          "KR-WE-ULSAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP「Go Jun Bong-class tank landing ship」は「Korea Tacoma, now Hanjin Heavy Industries」と書く"
+  },
+  {
+    "id": "KR-place-korea-shipbuilding",
+    "country": "KR",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-ULSAN",
+          "KR-WE-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大韓造船公社",
+        "src": [
+          "KR-WE-ULSAN",
+          "KR-WE-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Korea Shipbuilding Corporation",
+        "src": [
+          "KR-WE-ULSAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "DE-place-hdw",
+    "country": "DE",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KR-WE-LIST",
+          "KR-WK-KSS1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ホヴァルツヴェルケ・ドイチェ・ヴェルフト（HDW）",
+        "src": [
+          "KR-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：KR-WE-LIST・KR-WK-KSS1"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Howaldtswerke-Deutsche Werft",
+        "src": [
+          "KR-WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "キール。209 型・214 型の設計元"
+  },
+  {
+    "id": "KP-place-nampo",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南浦",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "남포항",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Nampo",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "西海艦隊の司令部の地（ja は「南浦特別市」、ko は「평안남도 남포항」）"
+  },
+  {
+    "id": "KP-place-toejo",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "トェジョ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "퇴조리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "T'oejo-dong",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "東海艦隊の司令部の地（en は DIA の Toejo Dong、ko は「함경남도 낙원군 퇴조리」）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-nagwon",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "other",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "楽園郡楽園邑",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "日 WP が東海艦隊司令部の所在地として書く地名。退潮（퇴조리）との関係は読んだ出典に書かれていないので別の場所にした"
+  },
+  {
+    "id": "KP-place-wonsan",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "元山",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Wonsan (Munch'on)",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "en の基地の一覧は大きな海事の複合施設で東海艦隊の司令部の地とする（DIA の司令部は Toejo Dong で割れる）"
+  },
+  {
+    "id": "KP-place-munchon",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ムンチョン",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "문천시 문천리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Munch'on",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "en は「Wonsan (Munch'on)」と元山と組にして書く。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-rajin",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "羅津",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "나진시",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Rason (Rajin)",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "en は主要な作戦・訓練の拠点、DIA は主要な基地（Najin）とする。日本語名は日 WP の艦級名「羅津級」の表記から"
+  },
+  {
+    "id": "KP-place-chaho",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "チャホ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "이원군 차호리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Ch'aho",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "2 つの潜水艦基地の 1 つ（en）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-mayangdo",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "馬養島",
+        "src": [
+          "KP-WJ-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "신포시 마양도",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mayangdo",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "潜水艦・対潜・哨戒艇の支援の基地で、2 つの潜水艦基地の 1 つ（en）。日 WP は参考文献の題で東海最大の潜水艦基地とする"
+  },
+  {
+    "id": "KP-place-kimchaek",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "キムチェク",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "김책시",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "かなは運営の音写"
+  },
+  {
+    "id": "KP-place-changjon",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "チャンジョン",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "고성군 장전리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Ch'angjon",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "小さな哨戒艇の母基地（en）。東海の最も南の基地（ko）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-yoho",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヨホリ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "낙원(퇴조)군 여호리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "low",
+        "asof": "2025-04-09"
+      }
+    ],
+    "note": "かなは運営の音写"
+  },
+  {
+    "id": "KP-place-haeju",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヘジュ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "해주시",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Haeju",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "主要な基地・修理施設で、軍事境界線に近い（en）"
+  },
+  {
+    "id": "KP-place-pipagot",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ピパゴッ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "과일군 비파곶",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Pip'a-got",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "DIA は西海艦隊の主要な基地とする。潜水艦の一部も置く（en）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-sagot",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "サゴッ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "웅진군 사곶",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Sagot (Sagon-ni)",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "DIA は西海艦隊の主要な基地（Sagon Ni）とする。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-chodo",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "チョド",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "과일군 초도",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Ch'o-do",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "小さな支援基地（en）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-tasari",
+    "country": "KP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "タサリ",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "염주군 다사리",
+        "src": [
+          "KP-WK-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2025-04-09"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Tasa-ri",
+        "src": [
+          "KP-WE-kpn"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "小さな基地（en）。かなは運営の音写"
+  },
+  {
+    "id": "KP-place-nampo-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-choehyon"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南浦造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Nampo Shipyard",
+        "src": [
+          "KP-WE-choehyon"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本語名は運営の訳"
+  },
+  {
+    "id": "KP-place-hambuk-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-choehyon"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "咸北造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Hambuk Shipyard",
+        "src": [
+          "KP-WE-choehyon"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "清津にある（en）。日本語名は運営の訳"
+  },
+  {
+    "id": "KP-place-najin-shipyards",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-najin"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "羅津造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Najin Shipyards",
+        "src": [
+          "KP-WE-najin"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "羅津級の頁の書き方。日本語名は運営の訳。「No 28 Shipyard Najin」との関係は出典に無いので別の場所"
+  },
+  {
+    "id": "KP-place-no28-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-nampo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "羅津第 28 号造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "No 28 Shipyard Najin",
+        "src": [
+          "KP-WE-nampo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "南浦級コルベットの頁の書き方。日本語名は運営の訳"
+  },
+  {
+    "id": "KP-place-sinpo-south-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-sinpo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "新浦南造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Sinpo South Shipyard",
+        "src": [
+          "KP-WE-sinpo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本語名は運営の訳。英 WP「Hero Kim Kun Ok」は建造地として Pongdae submarine factory も挙げる"
+  },
+  {
+    "id": "KP-place-bongdaobo-shipyards",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-sango"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "新浦 Bong Dao Bo 造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Bong Dao Bo Shipyards",
+        "src": [
+          "KP-WE-sango"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "新浦にある（en）。新浦南造船所との関係は出典に無いので別の場所"
+  },
+  {
+    "id": "KP-place-mayangdo-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-romeo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "馬養島海軍造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Mayang-do Naval Shipyard",
+        "src": [
+          "KP-WE-romeo"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本語名は運営の訳"
+  },
+  {
+    "id": "KP-place-yukdaeso-shipyard",
+    "country": "KP",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "KP-WE-yono"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ユクテソリ海軍造船所",
+        "src": [
+          "KP-EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Yukdaeso-ri Naval Shipyards",
+        "src": [
+          "KP-WE-yono"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本語名は運営の訳"
+  },
+  {
+    "id": "RU-place-vladivostok",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "RU-WE-PF",
+          "RU-WE-VARYAG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ウラジオストク",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-PF・RU-WE-VARYAG"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Vladivostok",
+        "src": [
+          "RU-WE-PF",
+          "RU-WE-VARYAG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "艦隊の司令部（本文）。第36水上艦師団の所在"
+  },
+  {
+    "id": "RU-place-fokino",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "フォキノ",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-PF"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Fokino",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP の情報欄は艦隊司令部を Fokino とし、本文は主な基地を Fokino へ移すと書く"
+  },
+  {
+    "id": "RU-place-petropavlovsk-kamchatsky",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ペトロパブロフスク・カムチャツキー",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-PF"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Petropavlovsk-Kamchatsky",
+        "src": [
+          "RU-WE-PF"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP の情報欄の駐屯地"
+  },
+  {
+    "id": "RU-place-vilyuchinsk",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "RU-WE-PF",
+          "RU-WE-NEVSKIY"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヴィリュチンスク",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-PF・RU-WE-NEVSKIY"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Vilyuchinsk",
+        "src": [
+          "RU-WE-PF",
+          "RU-WE-NEVSKIY"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "英 WP の情報欄の駐屯地。カムチャツカ半島"
+  },
+  {
+    "id": "RU-place-rybachiy",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ルイバチー潜水艦基地",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-OMSK"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Rybachy submarine base",
+        "src": [
+          "RU-WE-OMSK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データの書き方は「Rybachy submarine base」。ヴィリュチンスクとの含む関係は読んだ出典に無いので part_of を付けない"
+  },
+  {
+    "id": "RU-place-amur",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-971",
+          "RU-WE-20380",
+          "RU-WE-20385",
+          "WE-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アムール造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-971・RU-WE-20380・RU-WE-20385・WE-KILO"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Amur Shipyard",
+        "src": [
+          "RU-WE-971",
+          "RU-WE-20380",
+          "RU-WE-20385",
+          "WE-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "コムソモリスク・ナ・アムーレ。元データは「Amur Shipyard」「Komsomolsk-on-Amur」「Komsomolsk Shipyard」と書く"
+  },
+  {
+    "id": "UA-place-61-kommunara",
+    "country": "UA",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1164",
+          "RU-WE-VARYAG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "61 コムナール造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1164・RU-WE-VARYAG"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "61 Communards Shipyard",
+        "src": [
+          "RU-WE-1164",
+          "RU-WE-VARYAG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ニコラエフ（ミコライウ）。元データの書き方は「61 Communards Shipyard, Mykolaiv」「61 Kommunara Shipbuilding Plant」。同じ市の UA-place-mykolaiv（遼寧の建造所）とは別の場所にする"
+  },
+  {
+    "id": "RU-place-yantar",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1155",
+          "RU-WE-1826"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヤンタル造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1155・RU-WE-1826"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Yantar Shipyard",
+        "src": [
+          "RU-WE-1155",
+          "RU-WE-1826"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "カリーニングラード"
+  },
+  {
+    "id": "RU-place-almaz",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-12341"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アルマース造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-12341"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Almaz Shipyard",
+        "src": [
+          "RU-WE-12341"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "サンクトペテルブルク"
+  },
+  {
+    "id": "RU-place-vostochnaya-verf",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-12341",
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヴォストーチナヤ・ヴェルフ",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-12341・RU-WE-1124"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Vostochnaya Verf",
+        "src": [
+          "RU-WE-12341",
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ウラジオストク。英 WP「Grisha-class corvette」は「Eastern Shipyard (602), Vladivostok」と書く（Vostochnaya Verf の英訳）"
+  },
+  {
+    "id": "RU-place-vympel",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-12341",
+          "RU-WE-12411"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヴィンペル造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-12341・RU-WE-12411"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Vympel Shipyard",
+        "src": [
+          "RU-WE-12341",
+          "RU-WE-12411"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "RU-place-zelenodolsk",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ゼレノドリスク造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1124"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Zelenodolsk Gorky Plant",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データは「Zelenodolsk Gorky Plant (340), Zelenodolsk」"
+  },
+  {
+    "id": "UA-place-leninska-kuznya",
+    "country": "UA",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "レニンスカ・クーズニャ造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1124"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Leninska Kuznya",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "キーウ。元データは「Leninska Kuznya (302), Kiev」、個艦の表は「Kuznya na Rybalskomu」"
+  },
+  {
+    "id": "RU-place-khabarovsk-kirov",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "キーロフ造船所（ハバロフスク）",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1124"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Kirov Shipyard, Khabarovsk",
+        "src": [
+          "RU-WE-1124"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データは「Kirov Shipyard (876), Khabarovsk」"
+  },
+  {
+    "id": "PL-place-polnocna",
+    "country": "PL",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-775",
+          "RU-WE-864"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北造船所（グダニスク）",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-775・RU-WE-864"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Stocznia Północna",
+        "src": [
+          "RU-WE-775",
+          "RU-WE-864"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ポーランド、グダニスク"
+  },
+  {
+    "id": "RU-place-baltic-zavod-kb",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-266M"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "バルチック工場（KB）",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-266M"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "KB Baltic Zavod",
+        "src": [
+          "RU-WE-266M"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データ（英 WP「Natya-class minesweeper」）の書き方のまま。RU-place-baltic（バルチック造船所）と同じかは出典に無い"
+  },
+  {
+    "id": "RU-place-baltic",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1559V"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "バルチック造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1559V"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Baltic Shipyard",
+        "src": [
+          "RU-WE-1559V"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "サンクトペテルブルク。RU-place-baltic-zavod-kb（英 WP「Natya-class minesweeper」の「KB Baltic Zavod」）と同じかは読んだ出典に無いので別の場所にする"
+  },
+  {
+    "id": "RU-place-sredne-nevsky",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-12700"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "スレドネ・ネフスキー造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-12700"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Sredne-Nevsky Shipyard",
+        "src": [
+          "RU-WE-12700"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "RU-place-uliis",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1265"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ウリス造船所（ウラジオストク）",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1265"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Uliis",
+        "src": [
+          "RU-WE-1265"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データは「Uliis yard in the Vladivostok」"
+  },
+  {
+    "id": "RU-place-avangard",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-1265"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アヴァンガルド造船所",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-1265"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Avangard",
+        "src": [
+          "RU-WE-1265"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ペトロザヴォーツク"
+  },
+  {
+    "id": "PL-place-szczecin-barsky",
+    "country": "PL",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-IRTYSH"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アドルフ・バルスキ造船所（シュチェチン）",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-IRTYSH"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Adolf Barsky, Szczecin",
+        "src": [
+          "RU-WE-IRTYSH"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "元データの書き方は「Adolf Barsky, Szczecin」"
+  },
+  {
+    "id": "FI-place-rauma-repola",
+    "country": "FI",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "RU-WE-DUBNA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ラウマ・レポラ",
+        "src": [
+          "RU-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "運営が当てたカタカナ。綴りの出典：RU-WE-DUBNA"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Rauma-Repola",
+        "src": [
+          "RU-WE-DUBNA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "フィンランド"
+  },
+  {
+    "id": "US-place-pearl-harbor",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-PACFLT",
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "真珠湾",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Pearl Harbor",
+        "src": [
+          "US-WE-PACFLT",
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Joint Base Pearl Harbor–Hickam",
+        "src": [
+          "US-WE-PACFLT",
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "太平洋艦隊の司令部（統合基地パール・ハーバー＝ヒッカム）。艦の母港の表では「Pearl Harbor, HI」"
+  },
+  {
+    "id": "US-place-san-diego",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-CVN68",
+          "US-WE-LSD49"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "サンディエゴ",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "San Diego",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-CVN68",
+          "US-WE-LSD49"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "サンディエゴの海軍の区域をまとめた名。出典は Naval Base San Diego・Naval Air Station North Island（空母）・Naval Base Point Loma と書き分けることがある"
+  },
+  {
+    "id": "US-place-point-loma",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "US-place-san-diego",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "サンディエゴ・ポイント・ロマ",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Naval Base Point Loma",
+        "src": [
+          "US-WE-C3F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-place-everett",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-DDG51LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "エバレット",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Everett",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-DDG51LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ワシントン州。海軍基地エバレット"
+  },
+  {
+    "id": "US-place-kitsap",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CVN68",
+          "US-WE-SSBN726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "キトサップ",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Naval Base Kitsap",
+        "src": [
+          "US-WE-CVN68",
+          "US-WE-SSBN726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ワシントン州。ブレマートンとバンゴーをまとめた基地の名"
+  },
+  {
+    "id": "US-place-bremerton",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "US-place-kitsap",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ブレマートン",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Bremerton",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-place-bangor",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "US-place-kitsap",
+        "src": [
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "バンゴー",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Bangor",
+        "src": [
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "弾道ミサイル潜水艦の基地"
+  },
+  {
+    "id": "US-place-yokosuka",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "米海軍横須賀基地",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "英 WP の「Fleet Activities Yokosuka」を運営が訳した名。海上自衛隊の基地の行（JP-place-yokosuka）と見分けるため"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Yokosuka",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Fleet Activities Yokosuka",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本の神奈川県にある米海軍の基地（艦隊基地隊横須賀）。第7艦隊の司令部"
+  },
+  {
+    "id": "US-place-sasebo",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "米海軍佐世保基地",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12",
+        "note": "英 WP の「Fleet Activities Sasebo」を運営が訳した名。海上自衛隊の基地の行（JP-place-sasebo）と見分けるため"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Sasebo",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_en": [
+      {
+        "v": "Fleet Activities Sasebo",
+        "src": [
+          "US-WE-CURRENT",
+          "US-WE-C7F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "日本の長崎県にある米海軍の基地（艦隊基地隊佐世保）"
+  },
+  {
+    "id": "US-place-guam",
+    "country": "US",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "naval_base",
+        "src": [
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "グアム・アプラ港",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Apra Harbor",
+        "src": [
+          "US-WE-CURRENT"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "グアム。艦の母港の表では「Apra Harbor, GU」"
+  },
+  {
+    "id": "US-place-newport-news",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-CVN68",
+          "US-WE-SSN774",
+          "US-WE-SSN688",
+          "US-WE-LCC19"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ニューポート・ニューズ造船所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Newport News Shipbuilding",
+        "src": [
+          "US-WE-CVN68",
+          "US-WE-SSN774",
+          "US-WE-SSN688",
+          "US-WE-LCC19"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "バージニア州。LCC-20 の頁は「Newport News Shipbuilding and Drydock Co.」と書く"
+  },
+  {
+    "id": "US-place-ingalls",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-CG47",
+          "US-WE-DDG51",
+          "US-WE-DDG1000",
+          "US-WE-LHA6",
+          "US-WE-LHD1",
+          "US-WE-LPD17"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "インガルス造船所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Ingalls Shipbuilding",
+        "src": [
+          "US-WE-CG47",
+          "US-WE-DDG51",
+          "US-WE-DDG1000",
+          "US-WE-LHA6",
+          "US-WE-LHD1",
+          "US-WE-LPD17"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ミシシッピ州パスカグーラ。アメリカ級の頁は「Huntington Ingalls Industries; Ingalls Shipbuilding Division」と書く"
+  },
+  {
+    "id": "US-place-bath",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-CG47",
+          "US-WE-DDG51",
+          "US-WE-DDG1000"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "バス鉄工所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Bath Iron Works",
+        "src": [
+          "US-WE-CG47",
+          "US-WE-DDG51",
+          "US-WE-DDG1000"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "メイン州"
+  },
+  {
+    "id": "US-place-austal",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-LCS2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "オースタル USA",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Austal USA",
+        "src": [
+          "US-WE-LCS2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "アラバマ州モービル"
+  },
+  {
+    "id": "US-place-avondale",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-LPD17",
+          "US-WE-LSD49",
+          "US-WE-LSD41"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "エイボンデール造船所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Avondale Shipyard",
+        "src": [
+          "US-WE-LPD17",
+          "US-WE-LSD49",
+          "US-WE-LSD41"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ルイジアナ州"
+  },
+  {
+    "id": "US-place-lockheed-seattle",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-LSD41",
+          "US-WE-AS39"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ロッキード造船（シアトル）",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Lockheed Shipbuilding and Construction Company",
+        "src": [
+          "US-WE-LSD41",
+          "US-WE-AS39"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ワシントン州シアトル"
+  },
+  {
+    "id": "US-place-general-dynamics",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-ESB3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ジェネラル・ダイナミクス",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "General Dynamics",
+        "src": [
+          "US-WE-ESB3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ルイス・B・プラー級の頁が建造所を会社の名で書く。造船所の名は書かない"
+  },
+  {
+    "id": "US-place-electric-boat",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-SSN774",
+          "US-WE-SSN688",
+          "US-WE-SSN21",
+          "US-WE-SSBN726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ジェネラル・ダイナミクス・エレクトリック・ボート",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "General Dynamics Electric Boat",
+        "src": [
+          "US-WE-SSN774",
+          "US-WE-SSN688",
+          "US-WE-SSN21",
+          "US-WE-SSBN726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "コネチカット州グロトン"
+  },
+  {
+    "id": "US-place-philadelphia-nsy",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-LCC19"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "フィラデルフィア海軍工廠",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Philadelphia Naval Shipyard",
+        "src": [
+          "US-WE-LCC19"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-place-peterson",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-MCM1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ピーターソン造船",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Peterson Shipbuilders",
+        "src": [
+          "US-WE-MCM1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-place-marinette",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "US-WE-MCM1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "マリネット・マリン",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Marinette Marine",
+        "src": [
+          "US-WE-MCM1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "US-place-fore-river",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-pensacola"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "フォアリバー造船所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Fore River Shipyard",
+        "src": [
+          "TW-WE-pensacola"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "マサチューセッツ州クインシー。英 WP「USS Pensacola (LSD-38)」の書き方。台湾の旭海級（TW-cls-hsuhai）の建造所として足した。出典は台湾の分の出典"
+  },
+  {
+    "id": "US-place-portsmouth-nsy",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-cutlass"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ポーツマス海軍工廠",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Portsmouth Naval Shipyard",
+        "src": [
+          "TW-WE-cutlass"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "メイン州キタリー。英 WP「USS Cutlass」の情報欄の書き方（本文は「Portsmouth Navy Yard」）。台湾の海獅級（TW-cls-haishih）の建造所として足した。出典は台湾の分の出典"
+  },
+  {
+    "id": "US-place-cramp",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-tusk"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "クランプ造船所",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Cramp Shipbuilding Company",
+        "src": [
+          "TW-WE-tusk"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "フィラデルフィア。英 WP「USS Tusk」の書き方。台湾の海獅級（TW-cls-haishih）の建造所として足した。出典は台湾の分の出典"
+  },
+  {
+    "id": "US-place-intermarine-usa",
+    "country": "US",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "TW-WE-osprey"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "インターマリン USA",
+        "src": [
+          "US-EST-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-12"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "Intermarine USA",
+        "src": [
+          "TW-WE-osprey"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      }
+    ],
+    "note": "ジョージア州サバンナ（英 WP「Osprey-class minehunter」は Intermarine がサバンナの造船所で建造したと書く）。台湾の永靖級（TW-cls-yungjin）の建造所として足した。出典は台湾の分の出典"
   }
 ]
