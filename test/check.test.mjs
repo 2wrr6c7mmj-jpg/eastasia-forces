@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, todayInTokyo } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, todayInTokyo, periodEdge } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = '2026-12-11';
@@ -1087,10 +1087,12 @@ test('旧名：role: "旧名" を名前の項目でない所（状態）に使�
   expectError(d, 'role: "旧名" は名前の項目でだけ使う');
 });
 
-test('旧名：note に「旧名」とあっても、判定は role でする（note だけなら誤りにも注意にもしない）', () => {
+test('旧名：note に「旧名」とあって role が無ければ、誤りでなく付け忘れの注意', () => {
   const d = examples();
   delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').role;
-  expectNoError(d);
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('role: "旧名" が無い')), JSON.stringify(warnings));
 });
 
 test('旧名：期間の無い旧名が 2 つ以上あり値が違えば注意、期間があれば通す', () => {
@@ -1100,4 +1102,47 @@ test('旧名：期間の無い旧名が 2 つ以上あり値が違えば注意�
   assert.ok(check(d).warnings.some((w) => w.message.includes('旧名が 2 つ以上')));
   const ok = examples();
   assert.ok(!check(ok).warnings.some((w) => w.message.includes('旧名が 2 つ以上')));
+});
+
+test('旧名：名前の項目で決まった語（旧名）でない role は誤り', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').role = '改名前';
+  expectError(d, '名前の項目で使える role は "旧名" だけ');
+});
+
+test('旧名：名前でない項目の role（建造所の 起工・進水 など）は名前の決まりに掛からない', () => {
+  const { errors } = check(examples());
+  assert.ok(!errors.some((e) => e.message.includes('名前の項目で使える role')));
+});
+
+test('qualifier：日付の項目の v でも、幅 {min, max} と qualifier の併用は誤り（福建の起工）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-18').laid_down[0].qualifier = 'approx';
+  expectError(d, '日付の幅 {min, max} と qualifier を併せて使わない');
+});
+
+test('状態：受け渡しの同じ幅は min・max を別々に比べる（鍵の順が違っても入れ替わりとして通す）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').status = [
+    { v: 'active', from: '2012-09-25', to: { min: '2020', max: '2021' }, src: ['WE-001'], conf: 'low' },
+    { v: 'retired', from: { max: '2021', min: '2020' }, src: ['WE-001'], conf: 'low' },
+  ];
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('期間が重なる')));
+});
+
+test('approx：前後 1 年は文字どおり（年だけなら前年 1 月 1 日〜翌年 12 月 31 日、年月だけなら同じ月の前後 1 年）', () => {
+  assert.deepEqual(periodEdge('2016', 'approx'), { lo: '2015-01-01', hi: '2017-12-31' });
+  assert.deepEqual(periodEdge('2016-05', 'approx'), { lo: '2015-05-01', hi: '2017-05-31' });
+  assert.deepEqual(periodEdge('2016-05-10', 'approx'), { lo: '2015-05-10', hi: '2017-05-10' });
+});
+
+test('approx：「2016 年頃に移管」は 2017 年中に進水した新しい艦とも重なりうる（注意）', () => {
+  const d = examples();
+  Object.assign(anqingWithCommission(d).status[0], { from: '2016', qualifier: 'approx' });
+  const wuhu = row(d.ships, 'CN-ship-539-wuhu');
+  wuhu.launched = [{ v: '2017-11', src: ['WE-054A'], conf: 'low' }];
+  wuhu.commissioned = [{ v: '2018', src: ['WE-054A'], conf: 'low' }];
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('艦番号 539')), JSON.stringify(warnings));
 });

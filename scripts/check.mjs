@@ -104,6 +104,9 @@ export function loadData(dir) {
 
 const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 
+/** 名前の項目（name_ja・name_latin など）で使える role */
+export const NAME_ROLES = ['旧名'];
+
 /** 年だけ・年月だけの日付も含め、暦として正しいか */
 export function isRealDate(s) {
   const m = DATE_RE.exec(s);
@@ -151,18 +154,22 @@ export function dateRange(claim) {
  * 日付なら、その期間のはじめ（2021 → 2021-01-01）を lo・hi とする。幅 {min, max} なら min のはじめと max の終わり
  */
 export function periodEdge(d, qualifier) {
+  if (qualifier === 'approx') {
+    // 頃：文字どおり前後 1 年。年だけなら前年 1 月 1 日〜翌年 12 月 31 日、年月だけなら同じ月の前後 1 年
+    const [a, b] = typeof d === 'string' ? [d, d] : [d.min, d.max];
+    return { lo: shiftYear(lowerBound(a), -1), hi: shiftYear(upperBound(b), 1) };
+  }
   const e = typeof d === 'string' ? { lo: lowerBound(d), hi: lowerBound(d) } : { lo: lowerBound(d.min), hi: upperBound(d.max) };
   return withQualifier(e, qualifier);
 }
 const shiftYear = (s, n) => `${String(+s.slice(0, 4) + n).padStart(4, '0')}${s.slice(4)}`;
 /**
  * 端に qualifier を掛ける（日付の順序の確かめ dateRange と同じ扱い）。
- * max（以前）は早い側が分からない、min（以後）は遅い側が分からない、approx（頃）は前後 1 年に広げる
+ * max（以前）は早い側が分からない、min（以後）は遅い側が分からない（approx は periodEdge で扱う）
  */
 function withQualifier(e, qualifier) {
   if (qualifier === 'max') return { lo: '0000-01-01', hi: e.hi };
   if (qualifier === 'min') return { lo: e.lo, hi: '9999-12-31' };
-  if (qualifier === 'approx') return { lo: shiftYear(e.lo, -1), hi: shiftYear(e.hi, 1) };
   return e;
 }
 /** claim の from の端。状態・艦番号などの履歴の claim の qualifier は from に掛かる */
@@ -303,8 +310,21 @@ export function checkData(data, files = {}, options = {}) {
           if (node.qualifier && [node.from, node.to].some((d) => d && typeof d === 'object')) {
             err(kind, `${ptr}/qualifier`, 'from・to の幅 {min, max} と qualifier を併せて使わない');
           }
+          // 7b'. 日付の項目の v でも、幅 {min, max} と qualifier を併せて使わない
+          if (node.qualifier && node.v && typeof node.v === 'object' && typeof node.v.min === 'string' && DATE_RE.test(node.v.min)) {
+            err(kind, `${ptr}/qualifier`, '日付の幅 {min, max} と qualifier を併せて使わない');
+          }
+          const isNameField = /\/name_[a-z_]+$/.test(field);
+          // 7d. 名前の項目で使える role は決まった語だけ
+          if (isNameField && node.role !== undefined && !NAME_ROLES.includes(node.role)) {
+            err(kind, `${ptr}/role`, `名前の項目で使える role は ${NAME_ROLES.map((r) => `"${r}"`).join('・')} だけ：${JSON.stringify(node.role)}`);
+          }
+          // 7e. note が「旧名」で始まるのに role が無ければ、付け忘れかもしれないので注意（旧名の判定は role でする）
+          if (isNameField && node.note?.startsWith('旧名') && node.role !== '旧名') {
+            warn(kind, `${ptr}`, `note は旧名なのに role: "旧名" が無い（付け忘れなら role を足す）：${JSON.stringify(node.v)}`);
+          }
           // 7c. role: "旧名" は名前の項目（name_ja・name_latin など）でだけ使う
-          if (node.role === '旧名' && !/\/name_[a-z_]+$/.test(field)) {
+          if (node.role === '旧名' && !isNameField) {
             err(kind, `${ptr}/role`, `role: "旧名" は名前の項目でだけ使う（${field.split('/').slice(1).join('.')}）`);
           }
           // 8. item は一覧の項目だけで使う
@@ -599,7 +619,11 @@ export function checkData(data, files = {}, options = {}) {
             if (!(x.from || x.to) || !(y.from || y.to)) continue; // 期間の無い claim は割れとして読む
             if (JSON.stringify(x.v) === JSON.stringify(y.v) || (x.role ?? '') !== (y.role ?? '')) continue;
             // 同じ端で受け渡していれば（x の to と y の from が同じ値。幅 {min, max} でも）入れ替わりとして通す
-            const same = (a, b) => a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b);
+            const same = (a, b) => {
+              if (a === undefined || b === undefined) return false;
+              if (typeof a === 'string' || typeof b === 'string') return a === b;
+              return a.min === b.min && a.max === b.max;
+            };
             if (same(x.to, y.from) || same(y.to, x.from)) continue;
             const xs = x.from ? fromEdge(x).lo : null;
             const xe = x.to ? toEdge(x).hi : null;
