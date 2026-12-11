@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const TODAY = '2026-12-11';
+const TODAY = '2026-12-31';
 const examples = () => structuredClone(loadData(join(ROOT, 'examples')).data);
 const row = (rows, id) => {
   const r = rows.find((x) => x.id === id);
@@ -373,13 +373,14 @@ test('部隊：上の部隊が別の国なら弾く', () => {
   expectError(d, '上の部隊が別の国');
 });
 
-test('5：data/ の部隊はどれも上をたどると海軍（CN-unit-plan）に着く', () => {
+test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan）に着く', () => {
   const { data } = loadData(join(ROOT, 'data'));
   const byId = new Map(data.units.map((u) => [u.id, u]));
+  const navy = { CN: 'CN-unit-plan', JP: 'JP-unit-jmsdf', TW: 'TW-unit-rocn', KR: 'KR-unit-rokn', KP: 'KP-unit-kpn', RU: 'RU-unit-vmf', US: 'US-unit-usn' };
   for (const u of data.units) {
     let x = u;
     for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
-    assert.equal(x.id, 'CN-unit-plan', `${u.id} が海軍に着かない`);
+    assert.equal(x.id, navy[u.country], `${u.id} が海軍に着かない`);
   }
 });
 
@@ -1599,10 +1600,11 @@ test('確度：note に「推定」とある claim が high なら注意', () =>
 const stage6 = () => loadData(join(ROOT, 'data')).data;
 const cls = (data, k) => data.classes.find((c) => c.id === `CN-cls-${k}`);
 
-test('6：data/ の艦級のうち 64 に諸元、48 に建造所がある', () => {
+test('6：data/ の中国の艦級のうち 64 に諸元、48 に建造所がある', () => {
   const data = stage6();
-  assert.equal(data.classes.filter((c) => c.specs).length, 64);
-  assert.equal(data.classes.filter((c) => c.builders).length, 48);
+  const cn = data.classes.filter((c) => c.country === 'CN');
+  assert.equal(cn.filter((c) => c.specs).length, 64);
+  assert.equal(cn.filter((c) => c.builders).length, 48);
 });
 
 test('6：data/ の艦級に隻数（count）を入れていない（個艦から数える）', () => {
@@ -1614,7 +1616,9 @@ test('6：data/ の建造所はどれも造船所（kind: shipyard）を指し�
   const yards = new Map(data.places.filter((p) => p.kind?.some((k) => k.v === 'shipyard')).map((p) => [p.id, p]));
   for (const c of data.classes) for (const b of c.builders ?? []) assert.ok(yards.has(b.v), `${c.id} → ${b.v}`);
   for (const p of yards.values()) assert.ok(!p.coords, `${p.id} に座標がある`);
-  assert.equal(yards.size, 25);
+  // 中国の艦級の建造所（中国の造船所と、ソ連時代のロシア・ウクライナの造船所）
+  const cnYards = new Set(data.classes.filter((c) => c.country === 'CN').flatMap((c) => (c.builders ?? []).map((b) => b.v)));
+  assert.equal(cnYards.size, 25);
 });
 
 test('6：data/ の派生の艦級は、元データが分けて書いた値だけを持つ', () => {
@@ -1658,7 +1662,7 @@ test('諸元：艦種ごとの速力の上限を超えれば注意（駆逐艦 5
   row(d.classes, 'CN-cls-052D').specs.speed_kn = [{ v: 59, src: ['WE-052D'], conf: 'medium' }];
   assert.ok(warnsOf(d).some((m) => m.includes('速力が艦種（DDG）の上限')));
   const e = fromData();
-  assert.ok(!warnsOf(e).some((m) => m.includes('速力が艦種')), '022 型（PTG）の 50 kn・726 型（LCAC）の 80 kn を注意にしている');
+  assert.ok(!warnsOf(e).some((m) => m.includes('速力が艦種')), '022 型（PTG）の 50 kn・726 型（LCAC）の 80 kn・沱江級（FFL）の 45 kn・インディペンデンス級（LCS）の 44 kn を注意にしている');
 });
 
 test('諸元：全長と全幅の比がありえなければ注意（052C の全長 459〜460 m）', () => {
@@ -1907,8 +1911,9 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の 57 艦級に 407 claim（武装 198・搭載機器 121・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを足した）', () => {
+test('7・8：data/ の中国の 57 艦級に 407 claim（武装 198・搭載機器 121・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを足した）', () => {
   const data = stage7();
+  data.classes = data.classes.filter((c) => c.country === 'CN');
   assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 57);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
   assert.deepEqual(EQUIP.map(n), [198, 121, 58, 8, 2, 20]);
@@ -2587,8 +2592,8 @@ test('写真：PDL1.0 の credit に出典名が無い・統幕の写真の出�
 
 test('写真：retrieved がありえない・未来の日付なら弾く', () => {
   const d = examples();
-  media(d, 'CN-img-cls-054A-1').retrieved = '2026-12-12';
-  expectError(d, '未来の日付：2026-12-12');
+  media(d, 'CN-img-cls-054A-1').retrieved = '2027-01-01';
+  expectError(d, '未来の日付：2027-01-01');
   const e = examples();
   media(e, 'CN-img-cls-054A-1').retrieved = '2026-02-30';
   expectError(e, 'ありえない日付：2026-02-30');

@@ -132,8 +132,20 @@ export function loadData(dir) {
 
 const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 
-/** parent を持たなくてよい最上位の部隊（ID で決める）：中央軍事委員会と、軍種の部隊（いまは海軍） */
-export const TOP_UNITS = ['CN-unit-cmc', 'CN-unit-plan'];
+/**
+ * parent を持たなくてよい最上位の部隊（ID で決める）。中国は中央軍事委員会と海軍、ほかの国は海軍
+ * （日本の海上自衛隊・台湾の海軍・韓国の海軍・北朝鮮の海軍・ロシアの海軍・米国の海軍）
+ */
+export const TOP_UNITS = [
+  'CN-unit-cmc',
+  'CN-unit-plan',
+  'JP-unit-jmsdf',
+  'TW-unit-rocn',
+  'KR-unit-rokn',
+  'KP-unit-kpn',
+  'RU-unit-vmf',
+  'US-unit-usn',
+];
 /** 場所の座標に使える出典（運営の観測） */
 export const COORD_SOURCES = ['EST-OBS'];
 const CONF_RANK = { low: 0, medium: 1, high: 2 };
@@ -157,8 +169,11 @@ export const SPEC_LIMITS = {
   troops: 10000,
   endurance_days: 365,
 };
-/** 艦種ごとの速力（speed_kn）の上限（超えれば注意）。LCAC・ミサイル艇は高い */
-export const TYPE_SPEED_LIMITS = { default: 40, PTG: 60, LCAC: 100 };
+/**
+ * 艦種ごとの速力（speed_kn）の上限（超えれば注意）。LCAC・ミサイル艇は高い。
+ * 沿海域戦闘艦（LCS）と、双胴のコルベット（台湾の沱江級 45 kn）も 40 kn を超える
+ */
+export const TYPE_SPEED_LIMITS = { default: 40, PTG: 60, LCAC: 100, LCS: 50, FFL: 50 };
 /** 全長 ÷ 全幅 の範囲（外れれば注意）。LCAC は 2 前後、細長い艦で 10 前後 */
 export const LENGTH_BEAM_RATIO = { min: 1.5, max: 15 };
 /** 排水量（t）÷ 全長（m）³ の範囲（外れれば注意）。いまの data は 0.0015〜0.0103 */
