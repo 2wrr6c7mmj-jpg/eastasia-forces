@@ -3,11 +3,11 @@
 // - site/ の中身をそのまま写す（index.html の {{SITE_NAME}} は site/js/config.js のサイト名に置き換える）
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
-//   取り込めた写真の一覧は img/files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
+//   取り込めた写真の一覧は img-files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { fetchImages, writeImgIndex } from './fetch-images.mjs';
+import { fetchImages, writeImgIndex, warningLine } from './fetch-images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,12 +64,22 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   return written;
 }
 
+/** 台本の引数を読む：[出力の置き場] [--images] [--cache <キャッシュの置き場>] */
+export function parseArgs(args) {
+  let dir = null;
+  let images = false;
+  let cacheDir = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--images') images = true;
+    else if (args[i] === '--cache' && args[i + 1] && !args[i + 1].startsWith('--')) cacheDir = resolve(args[++i]);
+    else if (!args[i].startsWith('--') && dir === null) dir = resolve(args[i]);
+    else throw new Error(`読めない引数：${args[i]}`);
+  }
+  return { dir: dir ?? undefined, images, cacheDir };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const images = args.includes('--images');
-  const ci = args.indexOf('--cache');
-  const cacheDir = ci >= 0 && args[ci + 1] ? resolve(args[ci + 1]) : null;
-  const dir = args.find((a, i) => !a.startsWith('--') && i !== ci + 1);
+  const { dir, images, cacheDir } = parseArgs(process.argv.slice(2));
   const t0 = Date.now();
   const written = await buildSite(dir ? resolve(dir) : undefined, { images, imageOptions: { cacheDir } });
   const total = written.reduce((a, f) => a + f.bytes, 0);
@@ -79,7 +89,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(`出力 ${written.length} ファイル・${(total / 1024).toFixed(0)} KiB（写真 ${img.length} 枚・${(imgBytes / 1024).toFixed(0)} KiB、${sec} 秒）`);
   if (images) {
     // Actions のログ本文は外から読めないので、取り込めなかった写真は注釈に出す
-    for (const f of written.failedImages) console.log(`::warning::写真を取り込めない：${f.id}（HTTP ${f.status}）`);
+    for (const f of written.failedImages) console.log(warningLine(f));
     console.log(`::notice::写真 ${img.length} 枚を出した（うちキャッシュから ${written.cachedImages.length} 枚、${(imgBytes / 1024).toFixed(0)} KiB・${sec} 秒）。取り込めない写真 ${written.failedImages.length} 枚`);
   }
 }

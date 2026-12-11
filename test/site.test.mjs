@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
 import { parseHash, hashOf, hrefOf, upOf, backAction } from '../site/js/route.js';
@@ -14,10 +14,12 @@ import {
 import { buildDb, DATA_FILES } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
-import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey } from '../scripts/fetch-images.mjs';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
+import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
-import { buildSite } from '../scripts/build-site.mjs';
+import { buildSite, parseArgs } from '../scripts/build-site.mjs';
+import { resolve as resolvePath } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -290,8 +292,89 @@ test('戻る：このサイトの中で進んだ履歴があればブラウザ�
   assert.equal(backAction(0, parseHash('#/')), null);
   // 画面の側：押すと history.back()、絞り込みは履歴の state を消さない
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
-  assert.match(app, /history\.back\(\)/);
+  assert.match(readFileSync(join(ROOT, 'site/js/back.js'), 'utf8'), /history\.back\(\)/);
+  assert.match(app, /createBackNav\(window\)/);
   assert.ok(!/replaceState\(null/.test(app), '絞り込みが履歴の state（進んだ数）を消す');
+});
+
+// history と location を真似る（# の変化で hashchange を同期で呼ぶ）
+function fakeWindow(startHash) {
+  const entries = [{ hash: startHash, state: null }];
+  let i = 0;
+  const w = { left: false, onhash: () => {} };
+  const fire = () => w.onhash();
+  w.history = {
+    get state() { return entries[i].state; },
+    get length() { return entries.length; },
+    replaceState(state) { entries[i].state = state; },
+    back() {
+      if (i === 0) { w.left = true; return; }
+      i--;
+      fire();
+    },
+  };
+  w.location = {
+    get hash() { return entries[i].hash; },
+    set hash(h) { entries.splice(i + 1); entries.push({ hash: h, state: null }); i++; fire(); },
+    replace(h) { const same = entries[i].hash === h; entries[i] = { hash: h, state: null }; if (!same) fire(); },
+  };
+  return w;
+}
+function navOn(startHash) {
+  const w = fakeWindow(startHash);
+  const nav = createBackNav(w);
+  w.onhash = () => nav.onHashChange();
+  nav.boot();
+  // 押す：既定の動きを止めなければ href（1 つ上）へ進む
+  const press = () => {
+    const stopped = nav.onClick();
+    if (!stopped) { const up = upOf(parseHash(w.location.hash)); if (up) w.location.hash = up; }
+  };
+  return { w, nav, press };
+}
+
+test('戻る：直接開いた頁で押し続けると、一覧 → 最初の頁と上がり、行き来しない', () => {
+  const { w, nav, press } = navOn('#/class/CN-cls-055');
+  assert.equal(nav.depth(), 0);
+  press();
+  assert.equal(w.location.hash, '#/classes');
+  assert.equal(nav.depth(), 0);
+  assert.equal(w.history.length, 1, '上へ移るとき履歴に積んだ');
+  press();
+  assert.equal(w.location.hash, '#/');
+  assert.equal(w.history.length, 1);
+  press(); // 最初の頁では何もしない
+  assert.equal(w.location.hash, '#/');
+  assert.equal(w.left, false);
+});
+
+test('戻る：サイトの中で進んだ分は履歴を戻り、尽きたら 1 つ上へ', () => {
+  const { w, nav, press } = navOn('#/');
+  w.location.hash = '#/ships';
+  w.location.hash = '#/ship/CN-ship-101';
+  assert.equal(nav.depth(), 2);
+  press();
+  assert.equal(w.location.hash, '#/ships');
+  assert.equal(nav.depth(), 1);
+  press();
+  assert.equal(w.location.hash, '#/');
+  assert.equal(w.left, false, 'サイトの外へ戻った');
+  // 直接開いた頁 → 上へ → また進む → 戻る → 上へ
+  const t = navOn('#/class/CN-cls-055');
+  t.press();
+  assert.equal(t.w.location.hash, '#/classes');
+  t.w.location.hash = '#/class/CN-cls-052D';
+  assert.equal(t.nav.depth(), 1);
+  t.press();
+  assert.equal(t.w.location.hash, '#/classes');
+  t.press();
+  assert.equal(t.w.location.hash, '#/');
+  assert.equal(t.w.left, false);
+  // 絞り込み（replaceState で state を保つ）の後も深さは残る
+  const u = navOn('#/');
+  u.w.location.hash = '#/ships';
+  u.w.history.replaceState(u.w.history.state, '', '#/ships?q=x');
+  assert.equal(u.nav.depth(), 1);
 });
 
 test('戻る：ヘッダーの右上、検索ボタンの隣に置き、押せる大きさは 32px 以上', () => {
@@ -349,7 +432,7 @@ test('写真：CC の 3.0 以前の判定と縮小の URL', () => {
   assert.ok([250, 330, 500, 960, 1280].includes(IMG_WIDTH), 'Wikimedia の標準の幅');
   for (const x of db().media) {
     assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
-    assert.equal(imgPath(x), `img/${x.id}.${/\.png$/i.test(x.image_url) ? 'png' : 'jpg'}`, x.id);
+    assert.match(imgPath(x), new RegExp(`^img/${x.id}\\.[0-9a-f]{8}\\.${/\.png$/i.test(x.image_url) ? 'png' : 'jpg'}$`), x.id);
   }
 });
 
@@ -392,12 +475,18 @@ test('写真：取り込めなかった写真は画像を出さず「写真を�
 
 // ---- 写真の取り込み（ネットワークを使わない。取り込む関数を差し替える） ----
 
-const fakeRes = (status, { type = 'image/jpeg', body = 'JPEGDATA', headers = {} } = {}) => ({
+// 画像の中身は JPEG の印（FF D8 FF）の後に文字を続けたもの。raw を渡せば印を付けない
+const JPEG = Buffer.from([0xff, 0xd8, 0xff]);
+const fakeRes = (status, { type = 'image/jpeg', body = 'JPEGDATA', raw = null, headers = {} } = {}) => ({
   status,
   ok: status >= 200 && status < 300,
   headers: new Headers({ 'content-type': type, ...headers }),
-  arrayBuffer: async () => new TextEncoder().encode(body).buffer,
+  arrayBuffer: async () => {
+    const b = raw ?? Buffer.concat([JPEG, Buffer.from(body)]);
+    return b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
+  },
 });
+const bodyOf = (p) => readFileSync(p).subarray(3).toString();
 const sampleMedia = (n) => db().media.slice(0, n);
 
 test('取り込み：成功した写真を img/<ID>.<拡張子> に書き、1 枚ずつ間を空ける', async () => {
@@ -422,7 +511,7 @@ test('取り込み：成功した写真を img/<ID>.<拡張子> に書き、1 �
     assert.deepEqual(sleeps, [1000, 1000]); // 2 枚目から間を空ける
     for (const m of media) {
       assert.equal(r.files[m.id], imgPath(m));
-      assert.equal(readFileSync(join(out, imgPath(m)), 'utf8'), 'JPEGDATA');
+      assert.equal(bodyOf(join(out, imgPath(m))), 'JPEGDATA');
     }
   } finally {
     rmSync(out, { recursive: true, force: true });
@@ -519,6 +608,7 @@ test('取り込み：キャッシュにある写真（同じ ID・同じ URL）�
     assert.deepEqual(r1.cached, []);
     const idx = JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'));
     assert.deepEqual(idx, { [a.id]: { url: thumbUrl(a), file: imgPath(a).slice(4) } });
+    // キャッシュの画像が壊れていれば（中身が拡張子と合わない）使わず取り直す……は下の試験
     // 2 回目：a はキャッシュから。取りに行くのは b と c だけ
     const asked = [];
     const f2 = async (url) => { asked.push(url); return fakeRes(200, { body: `IMG:${url}` }); };
@@ -526,7 +616,7 @@ test('取り込み：キャッシュにある写真（同じ ID・同じ URL）�
     assert.deepEqual(asked, [thumbUrl(b), thumbUrl(c)]);
     assert.deepEqual(r2.cached, [a.id]);
     assert.deepEqual(r2.failed, []);
-    for (const m of [a, b, c]) assert.equal(readFileSync(join(out2, imgPath(m)), 'utf8'), `IMG:${thumbUrl(m)}`, m.id);
+    for (const m of [a, b, c]) assert.equal(bodyOf(join(out2, imgPath(m))), `IMG:${thumbUrl(m)}`, m.id);
     assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'))).sort(), [a.id, b.id, c.id].sort());
   } finally {
     for (const d of [out1, out2, dirname(cacheDir)]) rmSync(d, { recursive: true, force: true });
@@ -549,7 +639,7 @@ test('取り込み：URL が変わった写真はキャッシュがあっても�
     const r = await fetchImages([a2, b], out2, { fetchFn: async (url) => { asked.push(url); return ok(url); }, sleep: async () => {}, cacheDir });
     assert.deepEqual(asked, [thumbUrl(a2)]);
     assert.deepEqual(r.cached, [b.id]);
-    assert.equal(readFileSync(join(out2, imgPath(a2)), 'utf8'), `IMG:${thumbUrl(a2)}`);
+    assert.equal(bodyOf(join(out2, imgPath(a2))), `IMG:${thumbUrl(a2)}`);
     assert.ok(!existsSync(join(out2, imgPath(gone))), '消えた写真が出力にある');
     assert.ok(!existsSync(join(cacheDir, imgPath(gone).slice(4))), '消えた写真がキャッシュに残る');
     const idx = JSON.parse(readFileSync(join(cacheDir, CACHE_INDEX), 'utf8'));
@@ -575,6 +665,80 @@ test('取り込み：キャッシュの鍵は写真の ID・画像の URL・幅�
   assert.equal(cacheKey(join(tmpdir(), 'eaf-no-such-cache')), 'empty');
 });
 
+test('取り込み：429 で諦めたら以後の間を Retry-After 以上に広げ、続くなら残りを打ち切って stop で返す', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const media = sampleMedia(5);
+    const [a, b, c, d, e] = media;
+    // a は 429 で諦め、b は取れ、c・d は 429 で諦め、e は取りに行かない
+    const plan = { [thumbUrl(a)]: 429, [thumbUrl(b)]: 200, [thumbUrl(c)]: 429, [thumbUrl(d)]: 429, [thumbUrl(e)]: 200 };
+    const log = [];
+    const fetchFn = async (url) => { log.push(['get', url]); return fakeRes(plan[url], { headers: { 'retry-after': '9' } }); };
+    const sleep = async (ms) => log.push(['sleep', ms]);
+    const r = await fetchImages(media, out, { fetchFn, sleep, delayMs: 1000, retries: 1, stopAfter429: 2 });
+    assert.deepEqual(Object.keys(r.files), [b.id]);
+    assert.deepEqual(r.failed, [{ id: a.id, status: 429 }, { id: c.id, status: 429 }, { id: d.id, status: 429 }, { id: e.id, status: 'stop' }]);
+    assert.ok(!log.some(([k, u]) => k === 'get' && u === thumbUrl(e)), '打ち切った後も取りに行った');
+    // a で諦めた後、b の前の間は 9 秒以上（1 秒に戻らない）
+    const iB = log.findIndex(([k, u]) => k === 'get' && u === thumbUrl(b));
+    assert.deepEqual(log[iB - 1], ['sleep', 9000]);
+    // 取れた写真をはさむと、429 で諦めた数は数え直す（b の後の c は 1 枚目、d で 2 枚目）
+    assert.ok(log.some(([k, u]) => k === 'get' && u === thumbUrl(d)));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('取り込み：中身の先頭のバイト（JPEG・PNG・GIF・WebP の印）が拡張子と合わなければ取り込まない', async () => {
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  const gif = Buffer.from('GIF89a\0\0\0\0\0\0');
+  const webp = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 ')]);
+  const jpg = Buffer.concat([JPEG, Buffer.alloc(9)]);
+  assert.equal(sniffExt(jpg), 'jpg');
+  assert.equal(sniffExt(png), 'png');
+  assert.equal(sniffExt(gif), 'gif');
+  assert.equal(sniffExt(webp), 'webp');
+  assert.equal(sniffExt(Buffer.from('<html><body>')), null);
+  assert.equal(sniffExt(Buffer.alloc(0)), null);
+  assert.ok(extMatches('img/x.12345678.jpg', jpg));
+  assert.ok(!extMatches('img/x.12345678.jpg', png));
+  assert.ok(!extMatches('img/x.12345678.png', jpg));
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const cacheDir = join(mkdtempSync(join(tmpdir(), 'eaf-cache-')), 'c');
+  try {
+    const [a, b] = sampleMedia(2); // どちらも jpg
+    const fetchFn = async (url) => (url === thumbUrl(a) ? fakeRes(200, { raw: png }) : fakeRes(200, { raw: Buffer.from('<html>error</html>') }));
+    const r = await fetchImages([a, b], out, { fetchFn, sleep: async () => {} });
+    assert.deepEqual(r.files, {});
+    assert.match(String(r.failed[0].status), /^200 中身が jpg でない：png$/);
+    assert.match(String(r.failed[1].status), /^200 中身が jpg でない：不明$/);
+    // キャッシュの画像が壊れていれば使わず取り直す
+    await fetchImages([a], out, { fetchFn: async () => fakeRes(200), sleep: async () => {}, cacheDir });
+    writeFileSync(join(cacheDir, imgPath(a).slice(4)), '<html>');
+    const asked = [];
+    const r2 = await fetchImages([a], out, { fetchFn: async (u) => { asked.push(u); return fakeRes(200); }, sleep: async () => {}, cacheDir });
+    assert.deepEqual(asked, [thumbUrl(a)]);
+    assert.deepEqual(r2.cached, []);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+    rmSync(dirname(cacheDir), { recursive: true, force: true });
+  }
+});
+
+test('取り込み：取り込めなかった写真の注釈の書式', () => {
+  assert.equal(warningLine({ id: 'CN-img-cls-052D-1', status: 404 }), '::warning::写真を取り込めない：CN-img-cls-052D-1（HTTP 404）');
+  assert.equal(warningLine({ id: 'CN-img-cls-052D-1', status: 429 }), '::warning::写真を取り込めない：CN-img-cls-052D-1（HTTP 429）');
+  assert.equal(warningLine({ id: 'X', status: '200 text/html' }), '::warning::写真を取り込めない：X（HTTP 200 text/html）');
+  assert.equal(failReason('network'), '通信の失敗');
+  assert.equal(failReason('time'), '持ち時間切れ');
+  assert.equal(failReason('stop'), '429 が続き打ち切り');
+  for (const st of [404, 'network', 'time', 'stop', 'URL', '200 中身が jpg でない：png']) {
+    assert.match(warningLine({ id: 'CN-img-x-1', status: st }), /^::warning::写真を取り込めない：CN-img-x-1（[^）\n]+）$/);
+  }
+  // 組み立ての台本はこの書式で出す
+  assert.match(readFileSync(join(ROOT, 'scripts/build-site.mjs'), 'utf8'), /console\.log\(warningLine\(f\)\)/);
+});
+
 test('取り込み：名乗り（User-Agent）はサイトの URL だけで、身元・連絡先を入れない', async () => {
   assert.equal(USER_AGENT, 'eastasia-forces-build/1.0 (+https://eastasia-forces.pages.dev/)');
   assert.ok(!/@|mailto:|github|gmail|twitter|x\.com/i.test(USER_AGENT));
@@ -597,7 +761,8 @@ test('取り込み：組み立てに差し替えた関数を渡すと img/ と�
   try {
     const media = db().media;
     const bad = media[1].id;
-    const fetchFn = async (url) => (url === thumbUrl(media[1]) ? fakeRes(404) : fakeRes(200));
+    const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const fetchFn = async (url) => (url === thumbUrl(media[1]) ? fakeRes(404) : /\.png$/i.test(url) ? fakeRes(200, { type: 'image/png', raw: PNG }) : fakeRes(200));
     const written = await buildSite(join(out, 'dist'), { images: true, imageOptions: { fetchFn, sleep: async () => {} } });
     const dist = join(out, 'dist');
     assert.equal(written.length, filesUnder(dist).length);
@@ -656,6 +821,17 @@ test('出力の組み立て：site/ と data/ を 1 つにまとめ、データ�
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
+});
+
+test('組み立ての引数：出力の置き場・--images・--cache をどの並びでも読む', () => {
+  assert.deepEqual(parseArgs(['dist']), { dir: resolvePath('dist'), images: false, cacheDir: null });
+  assert.deepEqual(parseArgs(['/tmp/x', '--images']), { dir: '/tmp/x', images: true, cacheDir: null });
+  assert.deepEqual(parseArgs(['dist', '--images', '--cache', '.img-cache']), { dir: resolvePath('dist'), images: true, cacheDir: resolvePath('.img-cache') });
+  assert.deepEqual(parseArgs(['--cache', '/c', 'out']), { dir: resolvePath('out'), images: false, cacheDir: '/c' });
+  assert.deepEqual(parseArgs([]), { dir: undefined, images: false, cacheDir: null });
+  assert.throws(() => parseArgs(['--cache']));
+  assert.throws(() => parseArgs(['a', 'b']));
+  assert.throws(() => parseArgs(['--imgs']));
 });
 
 test('出力の置き場にリポジトリそのものを渡すと止まる', async () => {
@@ -871,6 +1047,25 @@ test('公開の工程は check のあと、main への push だけで動き、�
   for (const st of [steps[iRestore], steps[iSave]]) assert.ok(!st.includes('secrets.'));
   // check は push と pull_request の両方で動く
   assert.match(wf, /on:\n  push:\n    branches: \[main\]\n  pull_request:/);
+});
+
+test('写真の一覧は長くキャッシュする /img/ の外に置き、画像の名前には URL・幅の hash を入れる', () => {
+  const h = readFileSync(join(ROOT, 'site/_headers'), 'utf8');
+  assert.ok(!IMG_INDEX.startsWith('img/'), '一覧が /img/ の下にある');
+  assert.match(h, /\/img\/\*\n  Cache-Control: public, max-age=\d+, immutable/);
+  assert.match(h, new RegExp(`\\n/${IMG_INDEX.replace('.', '\\.')}\\n  Cache-Control: public, max-age=0, must-revalidate`));
+  const m = db().media[0];
+  const m2 = { ...m, image_url: m.image_url.replace(/\/([^/]+)$/, '/Other_$1') };
+  assert.notEqual(imgPath(m), imgPath(m2)); // 差し替えれば名前が変わる
+  assert.notEqual(imgPath(m), imgPath(m, 330)); // 幅が変わっても
+  assert.equal(imgPath(m), imgPath(structuredClone(m)));
+});
+
+test('公開の job には時間の上限（40 分）がある', () => {
+  const wf = readFileSync(join(ROOT, '.github/workflows/check.yml'), 'utf8');
+  const deploy = wf.slice(wf.indexOf('\n  deploy:'));
+  const jobHead = deploy.slice(0, deploy.indexOf('\n    steps:'));
+  assert.match(jobHead, /\n    timeout-minutes: 40\n/);
 });
 
 test('/data/* は他から読める（CORS）', () => {

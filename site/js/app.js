@@ -1,6 +1,7 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
-import { parseHash, hashOf, upOf, backAction } from './route.js';
+import { parseHash, hashOf, upOf } from './route.js';
+import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES } from './db.js';
 import { render, RESULTS } from './views.js';
 import { missingHtml } from './media.js';
@@ -9,13 +10,8 @@ const main = document.getElementById('main');
 const back = document.querySelector('.tback');
 let db = null;
 
-// このサイトの中で進んだ数を履歴の state に持つ（直接開いた頁は 0）。戻るボタンが履歴を戻ってよいかの判定に使う
-const depthNow = () => history.state?.eafDepth;
-let lastDepth = 0;
-function markDepth() {
-  if (!Number.isInteger(depthNow())) history.replaceState({ ...(history.state ?? {}), eafDepth: lastDepth + 1 }, '');
-  lastDepth = depthNow();
-}
+// 戻るボタン（このサイトの中で進んだ数を履歴の state に持つ。site/js/back.js）
+const nav = createBackNav(window);
 
 /** ナビの今の頁の印 */
 const NAV_OF = { class: 'classes', ship: 'ships', place: 'places', unit: 'units', source: 'sources' };
@@ -58,11 +54,7 @@ main.addEventListener('error', (ev) => {
 }, true);
 
 back?.addEventListener('click', (ev) => {
-  const act = backAction(depthNow(), parseHash(location.hash));
-  if (act?.kind === 'history') {
-    ev.preventDefault();
-    history.back();
-  } // 履歴が無ければ href（1 つ上の頁）へ進む
+  if (nav.onClick()) ev.preventDefault();
 });
 
 let timer = 0;
@@ -96,10 +88,9 @@ async function boot() {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;
   }
-  if (!Number.isInteger(depthNow())) history.replaceState({ ...(history.state ?? {}), eafDepth: 0 }, '');
-  lastDepth = depthNow();
+  nav.boot();
   window.addEventListener('hashchange', () => {
-    markDepth();
+    nav.onHashChange();
     draw();
   });
   draw();
