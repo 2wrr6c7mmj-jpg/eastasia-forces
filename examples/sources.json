@@ -162,6 +162,42 @@
     "license": "CC BY-SA 4.0"
   },
   {
+    "id": "WE-LIST",
+    "kind": "web",
+    "title": "英 WP「List of ships of the People's Liberation Army Navy」",
+    "url": "https://en.wikipedia.org/wiki/List_of_ships_of_the_People%27s_Liberation_Army_Navy",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-091",
+    "kind": "web",
+    "title": "英 WP「Type 091 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_091_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-091",
+    "kind": "web",
+    "title": "中 WP「09I型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09I型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-092",
+    "kind": "web",
+    "title": "英 WP「Type 092 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_092_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
     "id": "EST-OPS",
     "kind": "analysis",
     "title": "運営の推定",

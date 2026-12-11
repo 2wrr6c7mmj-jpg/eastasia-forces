@@ -930,5 +930,87 @@
         "asof": "2026-12-10"
       }
     ]
+  },
+  {
+    "id": "CN-cls-091",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "091型",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "reserve",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "予備役と退役が出典で割れる例"
+      },
+      {
+        "v": "retired",
+        "src": [
+          "WZ-091"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-092",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "092型",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "from": "2015",
+        "qualifier": "max",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "状態の claim の qualifier は from に掛かる（2015 年までに退役）"
+      }
+    ]
   }
 ]

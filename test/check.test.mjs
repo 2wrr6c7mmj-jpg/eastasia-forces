@@ -591,9 +591,9 @@ test('公開の文書・見本・スキーマに内部の部署名（〇部）�
 
 // ---- 艦級の状態 ----
 
-test('艦級の状態：計画・建造中・試験中・就役・退役・移管を通す', () => {
+test('艦級の状態：計画・建造中・試験中・就役・予備役・退役・移管を通す', () => {
   const d = examples();
-  for (const v of ['planned', 'building', 'trials', 'active', 'retired', 'transferred']) {
+  for (const v of ['planned', 'building', 'trials', 'active', 'reserve', 'retired', 'transferred']) {
     row(d.classes, 'CN-cls-056A').status[0].v = v;
     expectNoError(d);
   }
@@ -636,4 +636,54 @@ test('data/：派生の艦級は元の艦級を指し、元の艦級は派生で
       assert.ok(!byId.get(p.v).variant_of, `${c.id} の元 ${p.v} がさらに派生`);
     }
   }
+});
+
+/** 同じ型式（name_local の値）を持つ艦級が 2 行以上あるのに、行の note が無いものを返す */
+function undocumentedSharedNames(classes) {
+  const byName = new Map();
+  for (const c of classes) {
+    for (const n of new Set((c.name_local ?? []).map((x) => x.v))) {
+      byName.set(n, [...(byName.get(n) ?? []), c]);
+    }
+  }
+  return [...byName.entries()]
+    .filter(([, rows]) => rows.length > 1)
+    .flatMap(([n, rows]) => rows.filter((c) => !c.note).map((c) => `${n}：${c.id}`));
+}
+
+test('data/：同じ型式の艦級が 2 行あれば、どちらの行にも note で重なりを書く（927 型）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  assert.deepEqual(undocumentedSharedNames(data.classes), []);
+});
+
+test('data/：型式の重なりの note を消すと見つける', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const d = structuredClone(data);
+  delete row(d.classes, 'CN-cls-927-dakai').note;
+  assert.deepEqual(undocumentedSharedNames(d.classes), ['927型：CN-cls-927-dakai']);
+});
+
+// ---- 予備役 ----
+
+test('予備役：個艦の状態に reserve を通す', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').status[0].v = 'reserve';
+  expectNoError(d);
+});
+
+test('予備役：語彙の外の書き方（reserved・mothballed）を艦級でも個艦でも弾く', () => {
+  for (const v of ['reserved', 'mothballed']) {
+    const d1 = examples();
+    row(d1.classes, 'CN-cls-091').status[0].v = v;
+    expectError(d1, '形が違う');
+    const d2 = examples();
+    row(d2.ships, 'CN-ship-133').status[0].v = v;
+    expectError(d2, '形が違う');
+  }
+});
+
+test('予備役：予備役と退役が出典で割れる艦級（091）は誤りにも注意にもしない', () => {
+  const { errors, warnings } = check(examples());
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('status')), JSON.stringify(warnings));
 });

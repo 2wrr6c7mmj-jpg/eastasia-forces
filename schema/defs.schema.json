@@ -333,12 +333,13 @@
         "$ref": "#/$defs/claimMeta",
         "properties": {
           "v": {
-            "description": "建造中・艤装中・試験中・就役・退役・移管",
+            "description": "建造中・艤装中・試験中・就役・予備役・退役・移管",
             "enum": [
               "building",
               "fitting_out",
               "trials",
               "active",
+              "reserve",
               "retired",
               "transferred"
             ]
@@ -355,12 +356,13 @@
         "$ref": "#/$defs/claimMeta",
         "properties": {
           "v": {
-            "description": "艦級としての状態：計画（建造前）・建造中・試験中・就役・退役・移管（全艦が他の軍種・国へ移った）",
+            "description": "艦級としての状態：計画（建造前）・建造中・試験中・就役・予備役（全艦が予備役）・退役・移管（全艦が他の軍種・国へ移った）",
             "enum": [
               "planned",
               "building",
               "trials",
               "active",
+              "reserve",
               "retired",
               "transferred"
             ]

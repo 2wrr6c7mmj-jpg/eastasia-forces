@@ -1448,5 +1448,3280 @@
         "asof": "2026-12-10"
       }
     ]
+  },
+  {
+    "id": "CN-cls-094",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "094型",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jin",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "094型",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "094 型（094A を含む）の就役 6 の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-094A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-094",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "094A型",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Jin",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "094A型",
+        "src": [
+          "WE-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-094"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "412・414・420・421。094 と 094A の割り振りは WZ-094 だけ"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-096",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-096"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "096型",
+        "src": [
+          "WE-096"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Tang",
+        "src": [
+          "WE-096"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "096型",
+        "src": [
+          "WE-096"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "planned",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "隻数は未確認（WE-LIST は「将来 1 以上」）、進水の公的確認は無い。見出しの「建造前〜建造中」は WE-096 から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-093",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "093型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shang",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "093型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "093 型（093A・093B を含む）の隻数の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-093A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-093",
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "093A型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shang",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "093A型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "093A：4（WE）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-093B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。VLS 付きで SSGN に近い"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-093",
+        "src": [
+          "WE-093",
+          "WZ-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "093B型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shang",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "093B型",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-093"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "093B：6〜8（WE）。艇数が最も不確か"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-095",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "095型",
+        "src": [
+          "WE-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Sui",
+        "src": [
+          "WE-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "095型",
+        "src": [
+          "WE-095"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "trials",
+        "src": [
+          "WE-095",
+          "WZ-095",
+          "N-NN2602"
+        ],
+        "conf": "low",
+        "asof": "2026-11",
+        "note": "元データの見出しは「試験中・建造中」。完成 1・建造中 2 以上（WE）、進水 4（WZ）"
+      }
+    ],
+    "note": "095A（全長 123 m の型、WZ）は別の行にしていない"
+  },
+  {
+    "id": "CN-cls-091",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSN",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "091型",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Han",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "091型",
+        "src": [
+          "WE-091"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "reserve",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "WE-LIST は 3 隻を予備役とする。状態が出典で割れる"
+      },
+      {
+        "v": "retired",
+        "src": [
+          "WZ-091"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "WZ-091 は全艇退役とする。状態が出典で割れる"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-092",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSBN",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "092型",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Xia",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "092型",
+        "src": [
+          "WE-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "from": "2015",
+        "qualifier": "max",
+        "src": [
+          "WE-092",
+          "WZ-092"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "1 隻（406）。2015 年までに退役"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-039A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。AIP 付き"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "039A型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuan",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "039A型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "039A 型（039B・039C を含む）の隻数の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-039B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。AIP 付き"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-039A",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "039B型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuan",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "039B型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "IISS の B 16（WE 経由）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-039C",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。AIP 付き"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-039A",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "039C型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuan",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "039C型",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-039A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "C 1 以上（WE）。艇数が不確か"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-039",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "039型",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Song",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "039型",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "039 型（039G・039G1 を含む）13 隻就役の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-039G",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-039",
+        "src": [
+          "WE-039",
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "039G型",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Song",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "039G型",
+        "src": [
+          "WE-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-039"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "039G ×4・039G1 ×8。細分は WZ-039 だけ"
+      }
+    ],
+    "note": "039G1 は 039G 型の中の区分として扱い、別の艦級の行にしない"
+  },
+  {
+    "id": "CN-cls-035B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "035B型",
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Ming",
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "035B型",
+        "src": [
+          "WE-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-035",
+          "WZ-035"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "現役 5（WE）／4（WZ）。隻数は割れるが現役であることは一致"
+      }
+    ],
+    "note": "035 系"
+  },
+  {
+    "id": "CN-cls-kilo",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSK",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "基洛级",
+        "src": [
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "中 WP の頁名から"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Kilo",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "キロ級",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-KILO",
+          "WZ-KILO"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "計 12 隻導入。現役は 636M 8 隻（WZ）／366〜375 の 10 隻（WE）"
+      }
+    ],
+    "note": "ロシア製。877EKM・636・636M をまとめて 1 行にする"
+  },
+  {
+    "id": "CN-cls-032",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "SSB",
+        "src": [
+          "WE-032"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。通常動力の弾道ミサイル試験潜水艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "032型",
+        "src": [
+          "WE-032"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Qing",
+        "src": [
+          "WE-032"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "032型",
+        "src": [
+          "WE-032"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "from": "2012-10-16",
+        "src": [
+          "WE-032",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "1 隻（201）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-072A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LST",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "072A型",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuting II",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "072A型",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-072A",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "15 隻就役"
+      }
+    ],
+    "note": "WE-LIST は別に 072B ×6 を挙げるが詳細が無く、行にしていない"
+  },
+  {
+    "id": "CN-cls-072III",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LST",
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "072III型",
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuting I",
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "072III型",
+        "src": [
+          "WE-072III"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-072III",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "11 隻（WE）／072III ×4・072IIIHG ×5（WE-LIST）"
+      }
+    ],
+    "note": "072IIIHG は 072III 型の中の区分として扱い、別の艦級の行にしない"
+  },
+  {
+    "id": "CN-cls-073A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LSM",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "073A型",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yunshu",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "073A型",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-073",
+          "WZ-073A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "10 隻就役（941〜950）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-074A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LSM",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "074A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yubei",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "074A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-074A",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "10 隻（2004〜05 就役）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-074",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LSM",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "074型",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuhai",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "074型",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-074",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "12（WE）／15〜16（WE-LIST）。3 隻（7593〜7595）は退役（WE）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-726",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LCAC",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "726型",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuyi",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "726型",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-726",
+          "WZ-726",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "18（2022-12、WZ）／726 ×3（WE-LIST）。隻数が割れる"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-726A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "LCAC",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-726",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "726A型",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yuyi",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "726A型",
+        "src": [
+          "WE-726"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "726A 40 超（WE-LIST）。726 との区分は WE-LIST だけ"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-901",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AOE",
+        "src": [
+          "WE-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "901型",
+        "src": [
+          "WE-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Fuyu",
+        "src": [
+          "WE-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "901型",
+        "src": [
+          "WE-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-901",
+          "WZ-901"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "2 隻就役"
+      }
+    ],
+    "note": "901A（1 隻進水 2026-07、WZ）は別の行にしていない"
+  },
+  {
+    "id": "CN-cls-903",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AOR",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "903型",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Fuchi",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "903型",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "903 型（903A を含む）の隻数の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-903A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AOR",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-903",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "903A型",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Fuchi",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "903A型",
+        "src": [
+          "WE-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "903 型（903A を含む）の隻数の行から"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-904",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AFS",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "904型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dayun",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "904型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-904",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "883 が現役。884 は 2019-07-15 退役"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-904A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AFS",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-904",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "904A型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Danyao",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "904A型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "888。WE-LIST に載るが状態の明記は無い"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-904B",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AFS",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-904",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "904B型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Danyao",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "904B型",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-904",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "961・962（2015 就役）、965 は艤装中"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-908",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AOR",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "908型",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Fusu",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "908型（青海湖）",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "from": "1996-06-02",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "1 隻（885）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-920",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AH",
+        "src": [
+          "WE-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "920型",
+        "src": [
+          "WE-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Anwei",
+        "src": [
+          "WE-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "920型",
+        "src": [
+          "WE-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-920",
+          "WZ-920"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "3 隻（866・867・868）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-926",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AS",
+        "src": [
+          "WE-926"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "926型",
+        "src": [
+          "WE-926"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dalao",
+        "src": [
+          "WE-926"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "926型",
+        "src": [
+          "WE-926"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-926",
+          "WZ-926"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "3 隻。艦番号と艦名は出典で完全に割れる"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-925",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "ASR",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。潜水艦救難支援艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "925型",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dajiang",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "925型",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-925"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "3 隻（121・302・506）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-927-dakai",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AS",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "927型",
+        "src": [
+          "WE-LIST",
+          "WZ-926"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "WE-LIST の「Type 927」。WZ-926 は 926 型の次型を「927型综合援潜救生船」とする"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dakai",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "927型（潜水艦支援艦）",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "830（2023）・841（2024）・840（2024）"
+      }
+    ],
+    "note": "型式番号「927」が海洋監視船（CN-cls-927-dongjian）と重なる。出典の番号のまま、ID を艦の NATO 名で分ける"
+  },
+  {
+    "id": "CN-cls-927-dongjian",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGOS",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。曳航アレイを持つ海洋監視船"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "927型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dongjian",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "927型（海洋監視船）",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "780（2018）・781（2019）・782（2019）"
+      }
+    ],
+    "note": "型式番号「927」が潜水艦支援艦（CN-cls-927-dakai）と重なる。出典の番号のまま、ID を艦の NATO 名で分ける"
+  },
+  {
+    "id": "CN-cls-815",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGI",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "815型",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dongdiao",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "815型",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-815",
+          "WZ-815"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "1 隻（791）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-815A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGI",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-815",
+        "src": [
+          "WE-815",
+          "WZ-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "815A型",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dongdiao",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "815A型",
+        "src": [
+          "WE-815"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-815",
+          "WZ-815"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "8 隻（792〜799）"
+      }
+    ],
+    "note": "WE-LIST は 792〜795 を「815G」と区分する。区分の確度は medium"
+  },
+  {
+    "id": "CN-cls-909",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGM",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "909型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wuhu-B",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "909型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "891 畢昇（1997-12）。WE-LIST に載るが状態の明記は無い。艦番号 891 は 903A 2 次と重なる（WZ-903）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-909A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGM",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-909",
+        "src": [
+          "WE-LIST",
+          "WZ-909"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "909A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dahua",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "909A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "892 華羅庚（2012）。WE-LIST に載るが状態の明記は無い。艦番号 892 は 903A 2 次と重なる（WZ-903）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-910",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGM",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "910型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dahua-II",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "910型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "893〜896（2012〜2018 以降）。WE-LIST に載るが状態の明記は無い。艦番号 893・894 は 903A 2 次と重なる（WZ-903）"
+      }
+    ],
+    "note": "909A 型の後継型だが型式が別なので、variant_of を付けず独立の行にする"
+  },
+  {
+    "id": "CN-cls-636A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGS",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "636A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shupang",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "636A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "9 隻（872〜880）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-081",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "MSO",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "081型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wochi",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "081型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-081",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "081 型（081A を含む）14 隻就役の行から。2017 年前後に全艦改番（8xx→7xx）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-081A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "MSO",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-081",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "081A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wochi",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "081A型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-081",
+          "WE-LIST"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10",
+        "note": "081A ×10"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-082II",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "MCM",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。掃討艦（掃海・掃討）"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "082II型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wozang",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "082II型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-082II",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "12（WZ の表）／6（WZ の情報欄）／10 以上（WE-LIST）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-082",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "MSC",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "082型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wosao",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "082型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "4 隻現役（WE-LIST）。状態が出典で割れる"
+      },
+      {
+        "v": "retired",
+        "src": [
+          "WZ-082"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "4 隻退役（WZ）。状態が出典で割れる"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-082I",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "MSC",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-cls-082",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "082I型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wosao",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "082I型",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "12（WE-LIST）。諸元は欠落"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-022",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "PTG",
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。双胴"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "022型",
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Houbei",
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "022型",
+        "src": [
+          "WE-022"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-022",
+          "WZ-022",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "60 隻（2004〜2009 建造）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-037II",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "PTG",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。中国では導弾護衛艇"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "037II型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Houjian",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "037II型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-037II"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "6 隻建造、771・772 は 2021-10-15 退役、現役 4"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-037IG",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "PTG",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "037IG型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Houxin",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "037IG型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "PLAN 20 隻建造、現役 3（WE）"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-037IS",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "PC",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから。駆潜艇"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "037IS型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Haiqing",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "037IS型",
+        "src": [
+          "WE-037"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データの見出しから"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-037",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10",
+        "note": "27（WE の情報欄）／「一部」（WE-LIST）。隻数が割れる"
+      }
+    ]
   }
 ]

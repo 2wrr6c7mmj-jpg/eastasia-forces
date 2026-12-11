@@ -334,5 +334,459 @@
     "lang": "en",
     "license": "報道記事。事実（値）だけを使い、本文は載せない",
     "note": "検索結果の題名で確認"
+  },
+  {
+    "id": "WE-094",
+    "kind": "web",
+    "title": "英 WP「Type 094 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_094_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-094",
+    "kind": "web",
+    "title": "中 WP「09IV型核潛艇」",
+    "url": "https://zh.wikipedia.org/wiki/09IV型核潛艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-096",
+    "kind": "web",
+    "title": "英 WP「Type 096 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_096_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-093",
+    "kind": "web",
+    "title": "英 WP「Type 093 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_093_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-093",
+    "kind": "web",
+    "title": "中 WP「09III型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09III型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-095",
+    "kind": "web",
+    "title": "英 WP「Type 095 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_095_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-095",
+    "kind": "web",
+    "title": "中 WP「09V型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09V型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "N-NN2602",
+    "kind": "web",
+    "title": "Naval News 2026-02「First Chinese Type 09V Nuclear Powered Attack Submarine Appears At Bohai」",
+    "url": "https://www.navalnews.com/naval-news/2026/02/chinese-type-09v-next-generation-ssn-appears-at-bohai/",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の題名で確認"
+  },
+  {
+    "id": "WE-091",
+    "kind": "web",
+    "title": "英 WP「Type 091 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_091_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-091",
+    "kind": "web",
+    "title": "中 WP「09I型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09I型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-092",
+    "kind": "web",
+    "title": "英 WP「Type 092 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_092_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-092",
+    "kind": "web",
+    "title": "中 WP「09II型核潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/09II型核潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-039A",
+    "kind": "web",
+    "title": "英 WP「Type 039A submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_039A_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "Type 039A/B/C をまとめた頁"
+  },
+  {
+    "id": "WZ-039A",
+    "kind": "web",
+    "title": "中 WP「039A型潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/039A型潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-039",
+    "kind": "web",
+    "title": "英 WP「Type 039 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_039_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-039",
+    "kind": "web",
+    "title": "中 WP「039型潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/039型潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-035",
+    "kind": "web",
+    "title": "英 WP「Type 035 submarine」",
+    "url": "https://en.wikipedia.org/wiki/Type_035_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-035",
+    "kind": "web",
+    "title": "中 WP「035型潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/035型潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-KILO",
+    "kind": "web",
+    "title": "英 WP「Kilo-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Kilo-class_submarine",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-KILO",
+    "kind": "web",
+    "title": "中 WP「基洛级潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/基洛级潜艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-032",
+    "kind": "web",
+    "title": "英 WP「Chinese submarine 201」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_submarine_201",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "Type 032 の転送先"
+  },
+  {
+    "id": "WE-072A",
+    "kind": "web",
+    "title": "英 WP「Type 072A landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_072A_landing_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-072III",
+    "kind": "web",
+    "title": "英 WP「Type 072III landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_072III_landing_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-073",
+    "kind": "web",
+    "title": "英 WP「Type 073 landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_073_landing_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-073A",
+    "kind": "web",
+    "title": "中 WP「073A型中型登陆舰」",
+    "url": "https://zh.wikipedia.org/wiki/073A型中型登陆舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-074",
+    "kind": "web",
+    "title": "英 WP「Type 074 landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_074_landing_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-074A",
+    "kind": "web",
+    "title": "中 WP「074A型登陆艇」",
+    "url": "https://zh.wikipedia.org/wiki/074A型登陆艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-726",
+    "kind": "web",
+    "title": "英 WP「Type 726 LCAC」",
+    "url": "https://en.wikipedia.org/wiki/Type_726_LCAC",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-726",
+    "kind": "web",
+    "title": "中 WP「726型气垫登陆艇」",
+    "url": "https://zh.wikipedia.org/wiki/726型气垫登陆艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-901",
+    "kind": "web",
+    "title": "英 WP「Type 901 fast combat support ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_901_fast_combat_support_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-901",
+    "kind": "web",
+    "title": "中 WP「901型综合补给舰」",
+    "url": "https://zh.wikipedia.org/wiki/901型综合补给舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-903",
+    "kind": "web",
+    "title": "英 WP「Type 903 replenishment ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_903_replenishment_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-903",
+    "kind": "web",
+    "title": "中 WP「903型综合补给舰」",
+    "url": "https://zh.wikipedia.org/wiki/903型综合补给舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-904",
+    "kind": "web",
+    "title": "英 WP「Type 904 supply ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_904_supply_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-908",
+    "kind": "web",
+    "title": "英 WP「Chinese replenishment ship Qinghaihu」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_replenishment_ship_Qinghaihu",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-920",
+    "kind": "web",
+    "title": "英 WP「Type 920 hospital ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_920_hospital_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-920",
+    "kind": "web",
+    "title": "中 WP「920型医院船」",
+    "url": "https://zh.wikipedia.org/wiki/920型医院船",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-926",
+    "kind": "web",
+    "title": "英 WP「Type 926 submarine support ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_926_submarine_support_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-926",
+    "kind": "web",
+    "title": "中 WP「926型潜艇支援舰」",
+    "url": "https://zh.wikipedia.org/wiki/926型潜艇支援舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-925",
+    "kind": "web",
+    "title": "英 WP「Type 925 submarine support ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_925_submarine_support_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-815",
+    "kind": "web",
+    "title": "英 WP「Type 815 spy ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_815_spy_ship",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-815",
+    "kind": "web",
+    "title": "中 WP「815型電子偵察艦」",
+    "url": "https://zh.wikipedia.org/wiki/815型電子偵察艦",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-909",
+    "kind": "web",
+    "title": "中 WP「909型综合试验舰」",
+    "url": "https://zh.wikipedia.org/wiki/909型综合试验舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-081",
+    "kind": "web",
+    "title": "中 WP「081型扫雷舰」",
+    "url": "https://zh.wikipedia.org/wiki/081型扫雷舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-082II",
+    "kind": "web",
+    "title": "中 WP「082II型猎扫雷舰」",
+    "url": "https://zh.wikipedia.org/wiki/082II型猎扫雷舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-082",
+    "kind": "web",
+    "title": "中 WP「082型扫雷艇」",
+    "url": "https://zh.wikipedia.org/wiki/082型扫雷艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-022",
+    "kind": "web",
+    "title": "英 WP「Type 022 missile boat」",
+    "url": "https://en.wikipedia.org/wiki/Type_022_missile_boat",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-022",
+    "kind": "web",
+    "title": "中 WP「22型导弹快艇」",
+    "url": "https://zh.wikipedia.org/wiki/22型导弹快艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-037",
+    "kind": "web",
+    "title": "英 WP「Type 037 corvette」",
+    "url": "https://en.wikipedia.org/wiki/Type_037_corvette",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "037・037I・037IS・037IG・037II をまとめた頁"
+  },
+  {
+    "id": "WZ-037II",
+    "kind": "web",
+    "title": "中 WP「037II型导弹护卫艇」",
+    "url": "https://zh.wikipedia.org/wiki/037II型导弹护卫艇",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
   }
 ]
