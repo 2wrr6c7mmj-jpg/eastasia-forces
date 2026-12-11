@@ -235,6 +235,16 @@
     "license": "CC BY-SA 4.0"
   },
   {
+    "id": "WE-051",
+    "kind": "web",
+    "title": "英 WP「Type 051 destroyer」",
+    "url": "https://en.wikipedia.org/wiki/Type_051_destroyer",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "退役済みの参考"
+  },
+  {
     "id": "WZ-956",
     "kind": "web",
     "title": "中 WP「现代级导弹驱逐舰」",
@@ -305,6 +315,16 @@
     "retrieved": "2026-12-10",
     "lang": "zh",
     "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-053H2G",
+    "kind": "web",
+    "title": "英 WP「Type 053H2G frigate」",
+    "url": "https://en.wikipedia.org/wiki/Type_053H2G_frigate",
+    "retrieved": "2026-12-10",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "退役済みの参考"
   },
   {
     "id": "WE-056",

@@ -1006,6 +1006,58 @@
     ]
   },
   {
+    "id": "CN-cls-051",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "DDG",
+        "src": [
+          "WE-051"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "051型",
+        "src": [
+          "WE-051"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "051型",
+        "src": [
+          "WE-051"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "from": "2020",
+        "qualifier": "max",
+        "src": [
+          "WE-051"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2007〜2020 に全艦退役（多くは記念艦）"
+      }
+    ],
+    "note": "051・051D・051DT・051Z・051G をまとめて 1 行にする（退役済み。番号の再使用を見分けるための参考）"
+  },
+  {
     "id": "CN-cls-054B",
     "country": "CN",
     "service": "navy",
@@ -1317,6 +1369,57 @@
         "note": "10 隻建造。中国海軍に 7（うち 2 は試験艦、2 は練習艦に転用）"
       }
     ]
+  },
+  {
+    "id": "CN-cls-053H2G",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "FFG",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "053H2G型",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "053H2G型",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "元データ 11 章から"
+      }
+    ],
+    "status": [
+      {
+        "v": "transferred",
+        "from": "2015",
+        "src": [
+          "WE-053H2G"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10",
+        "note": "2015 年に全艦退役。3 隻は海警へ、1 隻はスリランカへ"
+      }
+    ],
+    "note": "退役済み。番号の再使用を見分けるための参考"
   },
   {
     "id": "CN-cls-056",

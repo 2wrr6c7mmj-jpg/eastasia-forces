@@ -845,3 +845,42 @@ test('Actions の中では、件数の要約を notice で出す（注釈が 10 
   });
   assert.match(r.stdout, /::notice title=examples の件数::examples：誤り 0 件、注意 \d+ 件/);
 });
+
+// ---- 段階 4b のデータ ----
+
+const data4b = () => structuredClone(loadData(join(ROOT, 'data')).data);
+
+test('4b：925 型の北救121 は接頭辞で 052D 型の 121 と分かれる', () => {
+  const d = data4b();
+  assert.equal(row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].prefix, '北救');
+  const { warnings } = check(d);
+  assert.ok(!warnings.some((w) => /艦番号 (北救)?121 /.test(w.message)), JSON.stringify(warnings));
+});
+
+test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうしで重なって弾く', () => {
+  const d = data4b();
+  delete row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].prefix;
+  expectError(d, '艦番号 121 を');
+});
+
+test('4b：091 型 403〜405 は予備役（WE-LIST）と退役（WZ）の割れ', () => {
+  const d = data4b();
+  for (const id of ['CN-ship-403', 'CN-ship-404', 'CN-ship-405']) {
+    const st = row(d.ships, id).status;
+    assert.ok(st.some((c) => c.v === 'reserve' && c.src.includes('WE-LIST')), id);
+    assert.ok(st.some((c) => c.v === 'retired' && c.src.includes('WZ-091')), id);
+  }
+});
+
+test('4b：同じ艦名で番号を継いだ 051 系の旧艦は、ID が番号だけ（162・164・165）', () => {
+  const d = data4b();
+  for (const h of ['162', '164', '165']) {
+    assert.equal(row(d.ships, `CN-ship-${h}`).class[0].v, 'CN-cls-051');
+  }
+});
+
+test('4b：艇名（長征〇号など）の確度は行の確度より一段低い', () => {
+  const d = data4b();
+  assert.equal(row(d.ships, 'CN-ship-411').name_ja[0].conf, 'low'); // 行は medium
+  assert.equal(row(d.ships, 'CN-ship-368').name_ja[0].conf, 'medium'); // 行は high
+});
