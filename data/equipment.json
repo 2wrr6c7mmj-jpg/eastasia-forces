@@ -149,6 +149,7 @@
         {
           "v": 4,
           "qualifier": "min",
+          "role": "陸上型",
           "src": [
             "WE-HQ9"
           ],
@@ -157,6 +158,7 @@
         },
         {
           "v": 4.2,
+          "role": "陸上型",
           "src": [
             "WZ-HQ9"
           ],
@@ -168,6 +170,7 @@
       "guidance": [
         {
           "v": "セミアクティブ・レーダー誘導",
+          "role": "陸上型",
           "src": [
             "WE-HQ9"
           ],
@@ -177,6 +180,7 @@
         },
         {
           "v": "中間は無線指令、終末はアクティブ・レーダー",
+          "role": "陸上型",
           "src": [
             "WZ-HQ9"
           ],
@@ -188,6 +192,7 @@
       "warhead_kg": [
         {
           "v": 180,
+          "role": "陸上型",
           "src": [
             "WE-HQ9",
             "WZ-HQ9"
@@ -199,6 +204,7 @@
       "length_m": [
         {
           "v": 6.8,
+          "role": "陸上型",
           "src": [
             "WE-HQ9"
           ],
@@ -208,6 +214,7 @@
         },
         {
           "v": 6.5,
+          "role": "陸上型",
           "src": [
             "WZ-HQ9"
           ],
@@ -219,6 +226,7 @@
         {
           "v": 2000,
           "qualifier": "approx",
+          "role": "陸上型",
           "src": [
             "WE-HQ9"
           ],
@@ -227,6 +235,7 @@
         },
         {
           "v": 1300,
+          "role": "陸上型",
           "src": [
             "WZ-HQ9"
           ],
@@ -237,7 +246,7 @@
       "diameter_mm": [
         {
           "v": 700,
-          "role": "1 段",
+          "role": "陸上型（1 段）",
           "src": [
             "WE-HQ9"
           ],
@@ -246,7 +255,7 @@
         },
         {
           "v": 560,
-          "role": "2 段",
+          "role": "陸上型（2 段）",
           "src": [
             "WE-HQ9"
           ],
@@ -279,7 +288,7 @@
         }
       ]
     },
-    "note": "艦載型そのものの射程・射高の公表は見つからない。射程・射高は陸上型・輸出型の数字で、role に型を書く"
+    "note": "艦載型そのものの数字の公表は見つからない。HQ-9 の頁（WE-HQ9・WZ-HQ9）の数字は陸上型・輸出型の数字として role に型を書く"
   },
   {
     "id": "CN-eq-HHQ-9B",
@@ -416,7 +425,7 @@
       "speed_mach": [
         {
           "v": 6,
-          "role": "HQ-9B",
+          "role": "HQ-9B（陸上型）",
           "src": [
             "WZ-HQ9"
           ],
@@ -612,7 +621,7 @@
             "value": 160,
             "target": null
           },
-          "role": "HQ-16FE（輸出型・陸上）",
+          "role": "HQ-16FE（輸出型・陸上型）",
           "src": [
             "WE-HQ16"
           ],
@@ -624,7 +633,7 @@
       "altitude_m": [
         {
           "v": 15,
-          "role": "HQ-16FE（輸出型・陸上）最低",
+          "role": "HQ-16FE（輸出型・陸上型）最低",
           "src": [
             "WE-HQ16"
           ],
@@ -635,7 +644,7 @@
       "altitude_km": [
         {
           "v": 27,
-          "role": "HQ-16FE（輸出型・陸上）最高",
+          "role": "HQ-16FE（輸出型・陸上型）最高",
           "src": [
             "WE-HQ16"
           ],
@@ -646,6 +655,7 @@
       "guidance": [
         {
           "v": "セミアクティブ・レーダー誘導",
+          "role": "陸上型",
           "src": [
             "WE-HQ16"
           ],
@@ -676,7 +686,7 @@
         }
       ]
     },
-    "note": "艦載型の射程の公表は見つからない。射程・射高は陸上型・輸出型の数字で、role に型を書く"
+    "note": "艦載型の数字の公表は見つからない。HQ-16 の頁の数字は陸上型・輸出型の数字として role に型を書く"
   },
   {
     "id": "CN-eq-HHQ-10",
@@ -1018,6 +1028,7 @@
               "type": "速い目標"
             }
           },
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -1032,6 +1043,7 @@
               "type": "遅い目標"
             }
           },
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -1043,6 +1055,7 @@
       "guidance": [
         {
           "v": "指令誘導",
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -1053,6 +1066,7 @@
       "length_m": [
         {
           "v": 3,
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -1063,6 +1077,7 @@
       "diameter_m": [
         {
           "v": 0.156,
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -1073,6 +1088,7 @@
       "mass_kg": [
         {
           "v": 84.5,
+          "role": "陸上型",
           "src": [
             "WE-HQ7"
           ],
@@ -2867,7 +2883,19 @@
             "value": 180,
             "target": null
           },
-          "role": "YJ-83・YJ-83K",
+          "role": "YJ-83",
+          "src": [
+            "WE-YJ83"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        },
+        {
+          "v": {
+            "value": 180,
+            "target": null
+          },
+          "role": "YJ-83K（空中発射型）",
           "src": [
             "WE-YJ83"
           ],
@@ -2879,7 +2907,7 @@
             "value": 230,
             "target": null
           },
-          "role": "YJ-83KH（空中発射）",
+          "role": "YJ-83KH（空中発射型）",
           "src": [
             "WE-YJ83"
           ],
@@ -2973,7 +3001,7 @@
         },
         {
           "v": 165,
-          "role": "YJ-83K",
+          "role": "YJ-83K（空中発射型）",
           "src": [
             "WE-YJ83"
           ],
@@ -3059,7 +3087,7 @@
         },
         {
           "v": "1992",
-          "role": "C-802",
+          "role": "C-802（輸出型）",
           "src": [
             "WZ-YJ83"
           ],
@@ -3377,12 +3405,12 @@
             "value": 27,
             "target": null
           },
+          "role": "空中発射型",
           "src": [
             "USCC-YJ18"
           ],
           "conf": "medium",
-          "asof": "2026-12-11",
-          "note": "空中発射"
+          "asof": "2026-12-11"
         }
       ]
     }
@@ -3833,6 +3861,7 @@
             "min": 0.65,
             "max": 0.75
           },
+          "role": "陸上型",
           "src": [
             "WZ-CJ10"
           ],
@@ -3843,6 +3872,7 @@
       "flight_profile": [
         {
           "v": "高度 50〜150 m",
+          "role": "陸上型",
           "src": [
             "WZ-CJ10"
           ],
@@ -3853,6 +3883,7 @@
       "guidance": [
         {
           "v": "慣性・衛星・TERCOM、終末 DSMAC",
+          "role": "陸上型",
           "src": [
             "WE-CJ10"
           ],
@@ -3863,6 +3894,7 @@
       "warhead_kg": [
         {
           "v": 500,
+          "role": "陸上型",
           "src": [
             "WE-CJ10"
           ],
@@ -3873,6 +3905,7 @@
       "warhead": [
         {
           "v": "通常または核",
+          "role": "陸上型",
           "src": [
             "WE-CJ10"
           ],
@@ -3883,6 +3916,7 @@
       "length_m": [
         {
           "v": 8.3,
+          "role": "陸上型",
           "src": [
             "WZ-CJ10"
           ],
@@ -3893,6 +3927,7 @@
       "mass_t": [
         {
           "v": 2.5,
+          "role": "陸上型",
           "src": [
             "WZ-CJ10"
           ],
@@ -5894,6 +5929,16 @@
         "asof": "2026-12-11"
       }
     ],
+    "fire_control_radar": [
+      {
+        "v": "RU-eq-MR-184",
+        "src": [
+          "WE-AK130"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "caliber_mm": [
         {
@@ -5984,12 +6029,13 @@
       ],
       "fire_control": [
         {
-          "v": "MR-184（Lev-218）。探知 75 km・追尾 40 km、2 目標を同時追尾",
+          "v": "MR-184（Lev-218）",
           "src": [
             "WE-AK130"
           ],
           "conf": "medium",
-          "asof": "2026-12-11"
+          "asof": "2026-12-11",
+          "note": "MR-184 の距離は RU-eq-MR-184 の行"
         }
       ]
     }
@@ -6250,6 +6296,16 @@
         "asof": "2026-12-11"
       }
     ],
+    "fire_control_radar": [
+      {
+        "v": "CN-eq-TR47C",
+        "src": [
+          "WE-T730"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "caliber_mm": [
         {
@@ -6373,7 +6429,7 @@
           ],
           "conf": "medium",
           "asof": "2026-12-11",
-          "note": "TR47C は 0.1 m² の海面すれすれの目標を 8 km、2 m² を 15 km、10 m² を 20 km で追う（要出典の札）"
+          "note": "TR47C の距離は CN-eq-TR47C の行"
         }
       ]
     }
@@ -6436,7 +6492,7 @@
         ],
         "conf": "low",
         "asof": "2026-12-11",
-        "note": "Navy Recognition 2013 の記事名（WE-T730 の脚注）。H/PJ-14 の名は小艦の単装 30 mm 砲と読める使い方もあり、艦級の claim の H/PJ-14 はこの行に当てない"
+        "note": "Navy Recognition 2013 の記事名（WE-T730 の脚注）。H/PJ-14 の名は小艦の単装 30 mm 砲と読める使い方もあり、081A・082II の H/PJ-14（と 075 の WE の H/PJ-14）とは結び付けない"
       }
     ],
     "perf": {
@@ -6845,7 +6901,7 @@
     }
   },
   {
-    "id": "CN-eq-76",
+    "id": "CN-eq-76-37mm",
     "country": "CN",
     "service": "navy",
     "kind": [
@@ -6922,7 +6978,7 @@
     ],
     "variant_of": [
       {
-        "v": "CN-eq-76",
+        "v": "CN-eq-76-37mm",
         "src": [
           "WE-PLANEQ"
         ],
@@ -9798,6 +9854,201 @@
     }
   },
   {
+    "id": "CN-eq-TR47C",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "radar_fc",
+        "src": [
+          "WE-T730"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "TR47C",
+        "src": [
+          "WE-T730"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "EFR-1／LR66",
+          "kind": "origin"
+        },
+        "src": [
+          "WE-T730"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "EFR-1／LR66（J 帯）の発展型とされる"
+      }
+    ],
+    "perf": {
+      "band": [
+        {
+          "v": {
+            "system": "nato",
+            "band": "J"
+          },
+          "src": [
+            "WE-T730"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ],
+      "detection_range_km": [
+        {
+          "v": {
+            "value": 8,
+            "target": {
+              "type": "海面すれすれの目標",
+              "rcs_m2": 0.1
+            }
+          },
+          "src": [
+            "WE-T730"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "追尾の距離として書く。要出典の札"
+        },
+        {
+          "v": {
+            "value": 15,
+            "target": {
+              "rcs_m2": 2
+            }
+          },
+          "src": [
+            "WE-T730"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "追尾の距離として書く。要出典の札"
+        },
+        {
+          "v": {
+            "value": 20,
+            "target": {
+              "rcs_m2": 10
+            }
+          },
+          "src": [
+            "WE-T730"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "追尾の距離として書く。要出典の札"
+        }
+      ],
+      "function": [
+        {
+          "v": "730 型 CIWS の射撃管制",
+          "src": [
+            "WE-T730"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RU-eq-MR-184",
+    "country": "RU",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "radar_fc",
+        "src": [
+          "WE-AK130"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "MR-184",
+        "src": [
+          "WE-AK130"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Lev-218",
+          "kind": "russian"
+        },
+        "src": [
+          "WE-AK130"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "detection_range_km": [
+        {
+          "v": {
+            "value": 75,
+            "target": null
+          },
+          "src": [
+            "WE-AK130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ],
+      "tracking_range_km": [
+        {
+          "v": {
+            "value": 40,
+            "target": null
+          },
+          "src": [
+            "WE-AK130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ],
+      "tracks": [
+        {
+          "v": 2,
+          "src": [
+            "WE-AK130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ],
+      "function": [
+        {
+          "v": "AK-130 の射撃管制",
+          "src": [
+            "WE-AK130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-11"
+        }
+      ]
+    }
+  },
+  {
     "id": "CN-eq-343GA",
     "country": "CN",
     "service": "navy",
@@ -10110,39 +10361,9 @@
           "conf": "medium",
           "asof": "2026-12-11"
         }
-      ],
-      "detection_range_km": [
-        {
-          "v": {
-            "value": 20,
-            "target": null
-          },
-          "role": "船体装備",
-          "qualifier": "approx",
-          "src": [
-            "WE-PLANEQ"
-          ],
-          "conf": "low",
-          "asof": "2026-12-11",
-          "note": "同じ系の ESS-2／ESS-1 の数字（中国政府の資料が確認すると書く）。SJD-9 そのものの数字ではない"
-        },
-        {
-          "v": {
-            "value": 50,
-            "target": null
-          },
-          "role": "可変深度",
-          "qualifier": "approx",
-          "src": [
-            "WE-PLANEQ"
-          ],
-          "conf": "low",
-          "asof": "2026-12-11",
-          "note": "同じ系の ESS-2／ESS-1 の数字（中国政府の資料が確認すると書く）。SJD-9 そのものの数字ではない"
-        }
       ]
     },
-    "note": "蒸気機関の艦に載せるため雑音・振動の対策を足した（WE-PLANEQ）"
+    "note": "蒸気機関の艦に載せるため雑音・振動の対策を足した（WE-PLANEQ）。WE-PLANEQ は同じ系の ESS-2／ESS-1 について船体装備 約 20 km・可変深度 約 50 km（中国政府の資料が確認すると書く）と書くが、SJD-9 そのものの数字ではないので値にしない。SJD-9 の探知距離の出典は見つからなかった"
   },
   {
     "id": "FR-eq-DUBV-23",

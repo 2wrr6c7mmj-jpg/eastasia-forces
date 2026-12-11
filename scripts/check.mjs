@@ -57,7 +57,7 @@ const REF_FIELDS = {
   ships: { class: 'classes', unit: 'units', homeport: 'places', builder: 'places' },
   units: { parent: 'units', garrison: 'places' },
   places: { part_of: 'places' },
-  equipment: { variant_of: 'equipment' },
+  equipment: { variant_of: 'equipment', fire_control_radar: 'equipment' },
 };
 
 /** 装備の種類（equipment.json の kind） */
@@ -71,6 +71,12 @@ export const EQUIPMENT_KINDS_FOR = {
   'sensors.ew': ['ew', 'decoy'],
   'sensors.fire_control': ['radar_fc'],
 };
+/** 艦載型でない数字の札（role に含める語）。札の無い値は艦載型（または型を分けない）の数字と読む */
+export const NON_SHIPBORNE_LABELS = ['陸上型', '輸出型', '空中発射型'];
+/** 札の語の書き違い（「陸上」「輸出」「空中発射」のあとに「型」が無い） */
+export const LABEL_STEM_RE = /(陸上|輸出|空中発射)(?!型)/;
+/** 整数でなければならない性能の項目 */
+export const INTEGER_PERF = ['barrels', 'per_mount', 'tubes', 'tracks', 'rounds', 'rounds_per_cell', 'cells_per_module', 'elements'];
 /** 帯域の記号：NATO の帯（A〜M）と IEEE の帯 */
 export const BAND_LETTERS = {
   nato: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'],
@@ -1039,6 +1045,23 @@ export function checkData(data, files = {}, options = {}) {
         err('equipment', `/${i}/variant_of/${j}/v`,
           `variant_of は派生でない元の装備を指す（1 段だけ）：${c.v} は ${base.variant_of.map((x) => x.v).join('・')} の派生`);
       }
+      // 元と派生の種類が合う（どれか 1 つが同じ）
+      if (base && ids.get(c.v) === 'equipment' && c.v !== e.id) {
+        const mine = e.kind.map((k) => k.v);
+        const theirs = base.kind.map((k) => k.v);
+        if (!mine.some((k) => theirs.includes(k))) {
+          err('equipment', `/${i}/variant_of/${j}/v`, `派生の種類（${mine.join('・')}）が元の装備 ${c.v} の種類（${theirs.join('・')}）と合わない`);
+        }
+      }
+    });
+    // 組む射撃管制レーダーは射撃管制レーダー（radar_fc）を指す
+    (e.fire_control_radar ?? []).forEach((c, j) => {
+      const fc = rowsById.get(c.v);
+      if (!fc || ids.get(c.v) !== 'equipment') return;
+      if (c.v === e.id) { err('equipment', `/${i}/fire_control_radar/${j}/v`, '組む射撃管制レーダーが自分自身を指している'); return; }
+      if (!fc.kind.some((k) => k.v === 'radar_fc')) {
+        err('equipment', `/${i}/fire_control_radar/${j}/v`, `組む射撃管制レーダーの種類が radar_fc でない：${c.v}（${fc.kind.map((k) => k.v).join('・')}）`);
+      }
     });
     for (const [key, claims] of Object.entries(e.perf ?? {})) {
       claims.forEach((cl, j) => {
@@ -1046,6 +1069,17 @@ export function checkData(data, files = {}, options = {}) {
         const num = cl.v && typeof cl.v === 'object' && 'value' in cl.v ? cl.v.value : cl.v;
         const nums = typeof num === 'number' ? [num] : num && typeof num === 'object' && typeof num.min === 'number' ? [num.min, num.max] : [];
         if (nums.some((x) => x < 0)) err('equipment', ptr, `性能の値が負（${key}）：${JSON.stringify(num)}`);
+        if (INTEGER_PERF.includes(key) && nums.some((x) => !Number.isInteger(x))) {
+          err('equipment', ptr, `性能の値が整数でない（${key}）：${JSON.stringify(num)}`);
+        }
+        if (key === 'probability' && nums.some((x) => x > 1)) {
+          err('equipment', ptr, `確率が 0〜1 の外：${JSON.stringify(num)}`);
+        }
+        // 艦載型でない数字の札は「陸上型」「輸出型」「空中発射型」の形で書く
+        if (cl.role !== undefined && LABEL_STEM_RE.test(cl.role)) {
+          err('equipment', `/${i}/perf/${key}/${j}/role`,
+            `艦載型でない数字の札は ${NON_SHIPBORNE_LABELS.map((x) => `「${x}」`).join('')} の形で書く（「型」が無い）：${cl.role}`);
+        }
         if (cl.v?.target?.rcs_m2 !== undefined && cl.v.target.rcs_m2 <= 0) {
           err('equipment', `${ptr}/target/rcs_m2`, `目標の RCS が 0 以下：${cl.v.target.rcs_m2}`);
         }

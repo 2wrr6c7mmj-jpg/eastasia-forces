@@ -335,5 +335,170 @@
         }
       ]
     }
+  },
+  {
+    "id": "CN-eq-344",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "radar_fc",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "344型",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "detection_range_km": [
+        {
+          "v": {
+            "value": 25,
+            "target": null
+          },
+          "qualifier": "approx",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ],
+      "tracking_range_km": [
+        {
+          "v": {
+            "value": 20,
+            "target": {
+              "type": "航空機"
+            }
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。追尾の距離は探知と別の項目"
+        }
+      ],
+      "tracks": [
+        {
+          "v": 2,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-eq-H-PJ-26",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "gun",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "fire_control_radar": [
+      {
+        "v": "CN-eq-344",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "H/PJ-26 76 mm 砲",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "caliber_mm": [
+        {
+          "v": 76,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        }
+      ],
+      "barrels": [
+        {
+          "v": 1,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        }
+      ],
+      "rounds": [
+        {
+          "v": 150,
+          "role": "即用",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。型として決まる弾数"
+        }
+      ],
+      "range_km": [
+        {
+          "v": {
+            "value": 10,
+            "target": null
+          },
+          "role": "輸出型",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。艦載型でない数字の札"
+        }
+      ],
+      "probability": [
+        {
+          "v": 0.5,
+          "role": "命中（斉射）",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。0〜1"
+        }
+      ]
+    }
   }
 ]

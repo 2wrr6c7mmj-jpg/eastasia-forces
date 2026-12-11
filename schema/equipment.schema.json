@@ -54,6 +54,21 @@
           "unevaluatedProperties": false
         }
       },
+      "fire_control_radar": {
+        "description": "組む射撃管制レーダー（装備の表の ID。種類は radar_fc）",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "$ref": "defs.schema.json#/$defs/equipmentId"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
       "name_ja": {
         "description": "日本語の呼び名。中国の装備は中国名の漢字（海紅旗-9・鷹撃-18・346型）、外国の装備は型式（AK-130）",
         "$ref": "defs.schema.json#/$defs/textClaims"
@@ -704,7 +719,22 @@
             }
           },
           "detection_range_km": {
-            "description": "探知・追尾の距離（km）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "description": "探知の距離（km）。追尾の距離が別に書かれていれば tracking_range_km。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/rangeValue"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "tracking_range_km": {
+            "description": "追尾の距離（km）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
             "type": "array",
             "minItems": 1,
             "items": {

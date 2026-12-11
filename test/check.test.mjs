@@ -2227,10 +2227,10 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
-test('9：data/ の装備の表は 98 行、性能の claim は 499。参照を付けた艦級の claim は 231（武装 136・搭載機器 95）', () => {
+test('9：data/ の装備の表は 100 行、性能の claim は 507。参照を付けた艦級の claim は 231（武装 136・搭載機器 95）', () => {
   const data = eqData();
-  assert.equal(data.equipment.length, 98);
-  assert.equal(perfCount(data.equipment), 499);
+  assert.equal(data.equipment.length, 100);
+  assert.equal(perfCount(data.equipment), 507);
   assert.equal(refClaims(data).length, 231);
   assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 136);
 });
@@ -2379,4 +2379,114 @@ test('9：data/ の装備の出典は利用条件を書く（CASI は非商用�
   assert.ok(src.get('CASI-RADAR').license.includes('非商用'));
   for (const id of ['USCC-YJ18', 'FAS-CMPR2024', 'WE-T346', 'APL-RADAR']) assert.ok(src.get(id).note.includes('経由'), id);
   assert.equal(src.get('WE-HQ9').revision, '1390450543');
+});
+
+// ---- 段階 9 の審査の直し ----
+
+test('装備：variant_of の元と派生の種類（kind）が合わなければ弾く', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-HHQ-9B').kind[0].v = 'radar_search';
+  expectError(d, '派生の種類（radar_search）が元の装備 CN-eq-HHQ-9 の種類（sam）と合わない');
+});
+
+test('装備：barrels・per_mount・tubes・tracks・rounds が整数でなければ弾く（幅の端も）', () => {
+  for (const [id, key, v] of [['CN-eq-H-PJ-26', 'barrels', 1.5], ['CN-eq-H-PJ-26', 'rounds', { min: 100, max: 150.5 }], ['CN-eq-344', 'tracks', 2.2]]) {
+    const d = examples();
+    eqRow(d, id).perf[key][0].v = v;
+    expectError(d, `性能の値が整数でない（${key}）`);
+  }
+  for (const key of ['per_mount', 'tubes']) {
+    const d = examples();
+    eqRow(d, 'CN-eq-H-PJ-26').perf[key] = [{ v: 6.5, src: ['EX-1'], conf: 'low' }];
+    expectError(d, `性能の値が整数でない（${key}）`);
+  }
+});
+
+test('装備：probability が 0〜1 の外なら弾く', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-H-PJ-26').perf.probability[0].v = 76;
+  expectError(d, '確率が 0〜1 の外');
+  d = examples();
+  eqRow(d, 'CN-eq-H-PJ-26').perf.probability[0].v = -0.1;
+  expectError(d, '性能の値が負（probability）');
+});
+
+test('装備：艦載型でない数字の札は「陸上型」「輸出型」「空中発射型」の形（「型」の無い語を弾く）', () => {
+  for (const bad of ['輸出', 'HQ-16FE（輸出型・陸上）', 'YJ-83KH（空中発射）']) {
+    const d = examples();
+    eqRow(d, 'CN-eq-H-PJ-26').perf.range_km[0].role = bad;
+    expectError(d, '艦載型でない数字の札は');
+  }
+  const d = examples();
+  eqRow(d, 'CN-eq-H-PJ-26').perf.range_km[0].role = 'YJ-83KH（空中発射型）';
+  expectNoError(d);
+});
+
+test('装備：組む射撃管制レーダー（fire_control_radar）は radar_fc の装備を指す（無い・別の種類・自分自身を弾く）', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-H-PJ-26').fire_control_radar[0].v = 'CN-eq-346A';
+  expectError(d, '組む射撃管制レーダーの種類が radar_fc でない：CN-eq-346A');
+  d = examples();
+  eqRow(d, 'CN-eq-H-PJ-26').fire_control_radar[0].v = 'CN-eq-999';
+  expectError(d, '参照の先が無い：CN-eq-999');
+  d = examples();
+  eqRow(d, 'CN-eq-344').fire_control_radar = [{ v: 'CN-eq-344', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '組む射撃管制レーダーが自分自身を指している');
+});
+
+test('装備：追尾の距離（tracking_range_km）も目標の前提を持つ', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-344').perf.tracking_range_km[0].v = 20;
+  expectError(d, '形が違う');
+});
+
+test('9：data/ の陸上型・輸出型の頁（HQ-9・HQ-16・HQ-7・CJ-10）から取った値は、艦載型の note のあるもののほか札を持つ', () => {
+  const data = eqData();
+  const PAGES = { 'CN-eq-HHQ-9': ['WE-HQ9', 'WZ-HQ9'], 'CN-eq-HHQ-16': ['WE-HQ16'], 'CN-eq-HHQ-7': ['WE-HQ7'], 'CN-eq-CJ-10': ['WE-CJ10', 'WZ-CJ10'] };
+  const miss = [];
+  for (const [id, pages] of Object.entries(PAGES)) {
+    for (const [k, cs] of Object.entries(data.equipment.find((e) => e.id === id).perf)) {
+      for (const x of cs) {
+        if (!x.src.every((s) => pages.includes(s)) || (x.note ?? '').includes('艦載型')) continue;
+        if (!['陸上型', '輸出型', '空中発射型'].some((l) => (x.role ?? '').includes(l))) miss.push(`${id} ${k} ${JSON.stringify(x.v)}`);
+      }
+    }
+  }
+  assert.deepEqual(miss, []);
+  const p = data.equipment.find((e) => e.id === 'CN-eq-HHQ-9').perf;
+  assert.deepEqual(p.speed_mach.map((x) => x.role), ['陸上型', '陸上型']);
+  assert.equal(data.equipment.find((e) => e.id === 'CN-eq-HHQ-9B').perf.speed_mach[0].role, 'HQ-9B（陸上型）');
+});
+
+test('9：data/ の空中発射型・輸出型の札（鷹撃-12 の 216 nmi、YJ-83KH、C-802 の配備）', () => {
+  const data = eqData();
+  const p = (id) => data.equipment.find((e) => e.id === id).perf;
+  assert.equal(p('CN-eq-YJ-12').range_nmi.find((x) => x.v.value === 216).role, '空中発射型');
+  assert.equal(p('CN-eq-YJ-83').range_km.find((x) => x.v.value === 230).role, 'YJ-83KH（空中発射型）');
+  assert.equal(p('CN-eq-YJ-83').ioc.find((x) => x.v === '1992').role, 'C-802（輸出型）');
+});
+
+test('9：data/ の射撃管制レーダーの距離は装備の行に持ち、730 型・AK-130 から参照する（TR47C・MR-184）', () => {
+  const data = eqData();
+  const e = (id) => data.equipment.find((x) => x.id === id);
+  assert.deepEqual(e('CN-eq-730').fire_control_radar.map((x) => x.v), ['CN-eq-TR47C']);
+  assert.deepEqual(e('RU-eq-AK-130').fire_control_radar.map((x) => x.v), ['RU-eq-MR-184']);
+  const tr = e('CN-eq-TR47C').perf.detection_range_km;
+  assert.deepEqual(tr.map((x) => [x.v.value, x.v.target.rcs_m2, x.conf]), [[8, 0.1, 'low'], [15, 2, 'low'], [20, 10, 'low']]);
+  assert.ok(tr.every((x) => x.note.includes('要出典')));
+  const mr = e('RU-eq-MR-184').perf;
+  assert.deepEqual([mr.detection_range_km[0].v, mr.tracking_range_km[0].v], [{ value: 75, target: null }, { value: 40, target: null }]);
+});
+
+test('9：data/ の SJD-9 は同じ系の数字を値にせず note に書く。37 mm 連装砲の ID は CN-eq-76-37mm。1130 型の H/PJ-14 は 081A・082II と結ばない', () => {
+  const data = eqData();
+  const e = (id) => data.equipment.find((x) => x.id === id);
+  assert.equal(e('CN-eq-SJD-9').perf.detection_range_km, undefined);
+  assert.ok(e('CN-eq-SJD-9').note.includes('ESS-2／ESS-1'));
+  assert.equal(e('CN-eq-76'), undefined);
+  assert.equal(e('CN-eq-H-PJ76F').variant_of[0].v, 'CN-eq-76-37mm');
+  const hpj14 = e('CN-eq-1130').names.find((x) => x.v.name === 'H/PJ-14');
+  assert.equal(hpj14.conf, 'low');
+  assert.ok(hpj14.note.includes('081A・082II の H/PJ-14'));
+  for (const k of ['081A', '082II']) assert.ok(cls(data, k).armament.every((x) => !x.equipment?.includes('CN-eq-1130')), k);
 });

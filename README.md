@@ -170,14 +170,14 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 #### 性能（`perf`）
 
 - 値は claim の配列で、決まりはほかのデータと同じです（`src`・`conf`・`asof`・`qualifier`・`{min, max}`・`note`・`role`）。性能の項目は 1 つの値の項目で、両方正しい値（巡航と終末の速度、1 段と 2 段の胴径、水平と垂直のビーム幅、有効と最大の射程など）は `role` で分けます。`role` の無い値が 2 つあれば出典どうしの割れです
-- 単位は出典のまま（換算しない）で、単位を項目名に入れます。数の項目：`range_km`・`range_nmi`・`range_m`（射程）・`detection_range_km`（探知・追尾の距離）・`speed_mach`・`speed_kn`・`altitude_km`・`altitude_m`（射高・最大高度）・`depth_m`・`warhead_kg`・`length_m`・`length_mm`・`mass_kg`・`mass_t`・`diameter_mm`・`diameter_m`・`caliber_mm`・`barrels`・`rate_rpm`（発／分）・`muzzle_velocity_ms`・`freq_ghz`・`freq_mhz`・`wavelength_cm`・`rounds`（型として決まる弾数）・`rounds_per_cell`・`per_mount`（型として決まる連装数）・`tubes`（発射筒）・`cell_size_mm`・`cell_depth_m`・`cells_per_module`・`peak_power_kw`・`power_kw`・`rotation_rpm`・`beamwidth_deg`・`reaction_s`・`tracks`（同時追尾）・`elements`（素子数）・`antenna_diameter_m`・`throw_weight_kg`・`cep_m`・`probability`
+- 単位は出典のまま（換算しない）で、単位を項目名に入れます。数の項目：`range_km`・`range_nmi`・`range_m`（射程）・`detection_range_km`（探知の距離）・`tracking_range_km`（追尾の距離）・`speed_mach`・`speed_kn`・`altitude_km`・`altitude_m`（射高・最大高度）・`depth_m`・`warhead_kg`・`length_m`・`length_mm`・`mass_kg`・`mass_t`・`diameter_mm`・`diameter_m`・`caliber_mm`・`barrels`・`rate_rpm`（発／分）・`muzzle_velocity_ms`・`freq_ghz`・`freq_mhz`・`wavelength_cm`・`rounds`（型として決まる弾数）・`rounds_per_cell`・`per_mount`（型として決まる連装数）・`tubes`（発射筒）・`cell_size_mm`・`cell_depth_m`・`cells_per_module`・`peak_power_kw`・`power_kw`・`rotation_rpm`・`beamwidth_deg`・`reaction_s`・`tracks`（同時追尾）・`elements`（素子数）・`antenna_diameter_m`・`throw_weight_kg`・`cep_m`・`probability`
 - 文字の項目：`category`（種類の説明）・`guidance`（誘導）・`propulsion`（動力）・`flight_profile`（飛び方）・`launch`（発射の方式）・`warhead`（弾頭の種類）・`ammunition`（弾）・`fire_control`（組む射撃管制）・`antenna`・`mode`（方式）・`function`（役目）・`developer`（開発元）。日付の項目：`ioc`（配備の始まり。日付の決まりに従い、「1980 年代初め」のように年が決まらなければ `{min: "1980", max: "1989"}` にして元の書き方を `note` に残す）
 - 数を丸めたり幅の真ん中を取ったりしません。「約・以上・最大」は `qualifier`、幅は `{min, max}` です。出典が「346A より 60% 増」のように数で書かないものは掛け算せず、`note` に書きます
 - 型として決まる弾数（730 型 1,280 発、1130 型 2,560 発、H/PJ-26 の即用 150 発、Shtil-1 の発射機 1 基に 24 発など）は装備の行の `rounds` に置き、即用・予備・弾倉は `role` で分けます。艦ごとの搭載数（セル数・基数・弾数）は艦級の武装の claim に置きます
 
 #### 射程・探知距離の目標の前提
 
-射程と探知距離（`range_km`・`range_nmi`・`range_m`・`detection_range_km`）の値は `{ "value": 数か幅, "target": 前提 }` の形で、目標の前提を値の中に持ちます。
+射程と探知・追尾の距離（`range_km`・`range_nmi`・`range_m`・`detection_range_km`・`tracking_range_km`）の値は `{ "value": 数か幅, "target": 前提 }` の形で、目標の前提を値の中に持ちます。
 
 ```json
 { "v": { "value": 350, "target": { "rcs_m2": 4 } }, "src": ["WE-T517"], "conf": "medium" }
@@ -188,11 +188,13 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - `target` は目標の種類（`type`：航空機・ミサイル・水上目標・亜音速目標など）と RCS（`rcs_m2`）の少なくとも 1 つです。出典が前提を書かない数字は `target: null` にし、画面では「前提なし」と出します
 - 前提の違う値（517 型の RCS 4 m² で 350 km と、ステルス機で 100 km）は割れでなく、前提ごとの値として読みます
 
-#### 陸上型・輸出型の数字
+#### 陸上型・輸出型・空中発射型の数字（艦載型でない数字の札）
 
-艦載型の数字の公表が無く、陸上型・輸出型の数字しか無い装備（海紅旗-9・海紅旗-16・長剣-10 など）は、その数字を艦載の行に置き、`role` に型を書きます（「陸上型」「HQ-9B（陸上型）」「HQ-16FE（輸出型・陸上）」「輸出型 FD-2000」「C-802（輸出型）」など）。
+艦載型の数字の公表が無く、陸上型・輸出型・空中発射型の数字しか無い装備（海紅旗-9・海紅旗-16・海紅旗-7・長剣-10 など）は、その数字を艦載の行に置き、`role` に型を書きます（「陸上型」「HQ-9B（陸上型）」「HQ-16FE（輸出型・陸上型）」「輸出型 FD-2000」「C-802（輸出型）」「YJ-83KH（空中発射型）」など）。
 
-- 画面では `role` に「陸上型」「輸出型」を含む値に、艦載型の数字でないことを示す札を付けます。`role` の無い値だけが艦載型（または型を分けない）の数字です
+- 札は「陸上型」「輸出型」「空中発射型」の 3 つです（`NON_SHIPBORNE_LABELS`）。`role` にこのどれかを含む値は艦載型の数字ではありません。札の語は「型」まで書きます（「陸上」「輸出」「空中発射」で止めると誤り）
+- 札の無い値は艦載型（または型を分けない）の数字と読みます。そのため、陸上型・輸出型の頁から取った値は、射程・射高だけでなく速度・全長・重さ・弾頭・誘導などにもすべて札を付けます。頁から取った値でも艦載型のことを書いたもの（海紅旗-9 の「052C で 2009 年までに」など）は札を付けず、`note` に艦載型と書きます
+- 画面では札のある値に、艦載型の数字でないことを示す印を付けます
 - 1 つの装備の中で型ごとに数字が違う（鷹撃-83 の YJ-83・YJ-83KH・C-802、鷹撃-62 の YJ-62・C-602・CM-602G）ときも、`role` に型を書いて分けます
 
 #### 帯域
@@ -204,6 +206,12 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - 確度は、公式・メーカー・輸出元の数字が `high`、信頼できる二次資料（Wikipedia を含む）が `medium`、推定・出どころの分からない数字・「主張」「要出典」と書かれた数字・Wikipedia の中で割れる数字が `low` です
 - 疑わしい数字（全長に比べて軽すぎる重さなど）も、片方に寄せず `low` のまま載せ、疑いを `note` に書きます（鷹撃-18 の重さ 300〜330 kg、海紅旗-10 の重さ 20 kg）
 - 電子戦（`ew`・`decoy`）は名前と役目（`function`）だけを持ちます
+- 同じ系の別の装備の数字（SJD-9 に対する ESS-2／ESS-1 の 20／50 km など）は値にせず、行の `note` に書きます
+- `barrels`・`per_mount`・`tubes`・`tracks`・`rounds`・`rounds_per_cell`・`cells_per_module`・`elements` は整数、`probability` は 0〜1 です
+
+#### 組む射撃管制レーダー
+
+砲・CIWS と組む射撃管制レーダーの距離は、レーダーの行（`kind: radar_fc`）に持ち、砲の行から `fire_control_radar`（装備の ID の claim）で指します（730 型 → TR47C、AK-130 → MR-184）。探知と追尾の距離が別に書かれていれば `detection_range_km` と `tracking_range_km` に分けます。
 
 #### 艦級からの参照（`equipment`）
 
@@ -322,7 +330,7 @@ npm test
 - 名前の項目の `role` は決まった語（旧名）だけ。`role: "旧名"` を名前の項目でだけ使っている。期間の無い旧名が 1 つの名前の項目に 2 つ以上（値が違う）あれば注意。`note` が旧名なのに `role` が無ければ注意
 - 同じ国で同じ艦番号を別の艦が同じ時期に使っていない。1 隻の艦番号が古い順に並んでいる
 - `data/` に見本の出典（`EX-`）・見本の URL（example.com など）・`example` を含む ID が無い
-- 装備の表：ID が `<国>-eq-<型式>`（英数字と「-」だけ）。`variant_of` が装備を指し、派生でない元の行を指す（1 段だけ）。性能の値が負でない（数・幅・射程の value）。幅の min ≦ max。射程・探知距離が目標の前提（`target`。null は前提なし）を持ち、RCS が正。帯域の記号が NATO・IEEE の別と合う。性能の項目名が決まったもの
+- 装備の表：ID が `<国>-eq-<型式>`（英数字と「-」だけ）。`variant_of` が装備を指し、派生でない元の行を指す（1 段だけ）。元と派生の `kind` が合う。`fire_control_radar` が `radar_fc` の装備を指す。整数の項目が整数で、`probability` が 0〜1。艦載型でない数字の札が「型」まで書かれている。性能の値が負でない（数・幅・射程の value）。幅の min ≦ max。射程・探知距離が目標の前提（`target`。null は前提なし）を持ち、RCS が正。帯域の記号が NATO・IEEE の別と合う。性能の項目名が決まったもの
 - 艦級の武装・搭載機器の `equipment`：参照の先が装備の表にあり、装備の種類が claim の側（武装か、レーダー・ソナー・電子戦・射撃管制か）と合う
 
 艦番号の重なりの確かめ方：
