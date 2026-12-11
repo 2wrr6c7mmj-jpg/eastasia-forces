@@ -63,15 +63,26 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           # 名前の完全一致で見る（API の頁はプロジェクト名そのものを引く）
-          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+          # Actions のログ本文は外から読めないので、失敗の中身は注釈に出す（鍵は出さない）
+          code=$(curl -sS -o resp.json -w '%{http_code}' \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT")
+          errs=$(node -e 'try{const j=JSON.parse(require("fs").readFileSync("resp.json","utf8"));console.log((j.errors||[]).map(e=>e.code+" "+e.message).join(" / "))}catch{console.log("")}')
+          echo "::notice::プロジェクトの確かめ：HTTP $code ${errs}"
           if [ "$code" = "200" ]; then
             echo "プロジェクト $PAGES_PROJECT はある"
           elif [ "$code" = "404" ]; then
-            npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main
+            set +e
+            npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main > create.log 2>&1
+            st=$?
+            set -e
+            cat create.log
+            if [ $st -ne 0 ]; then
+              grep -v '^\s*$' create.log | tail -n 15 | sed 's/^/::error::作る：/'
+              exit $st
+            fi
           else
-            echo "::error::プロジェクトの有無を確かめられない（HTTP $code）"
+            echo "::error::プロジェクトの有無を確かめられない（HTTP $code ${errs}）"
             exit 1
           fi
       - name: 公開
@@ -79,4 +90,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes "$WRANGLER" pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true
+        run: |
+          set +e
+          npx --yes "$WRANGLER" pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true > deploy.log 2>&1
+          st=$?
+          set -e
+          cat deploy.log
+          if [ $st -ne 0 ]; then
+            grep -v '^\s*$' deploy.log | tail -n 15 | sed 's/^/::error::公開：/'
+            exit $st
+          fi
+          url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -n 1)
+          echo "::notice::公開した：${url}"
