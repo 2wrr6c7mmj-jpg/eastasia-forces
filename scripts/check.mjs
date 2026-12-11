@@ -19,9 +19,10 @@ export const KINDS = {
   units: { file: 'units.json', schema: 'units.schema.json' },
   places: { file: 'places.json', schema: 'places.schema.json' },
   events: { file: 'events.json', schema: 'events.schema.json' },
+  equipment: { file: 'equipment.json', schema: 'equipment.schema.json' },
 };
 
-const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events'];
+const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events', 'equipment'];
 
 /**
  * 一覧の項目（1 claim が 1 項目。item で同じ項目をまとめる）。
@@ -40,6 +41,7 @@ export const LIST_FIELDS = new Set([
   'classes/builders',
   'classes/specs/range',
   'units/mission',
+  'equipment/names',
 ]);
 
 /** 履歴の項目（from / to で期間ごとの値） */
@@ -55,6 +57,24 @@ const REF_FIELDS = {
   ships: { class: 'classes', unit: 'units', homeport: 'places', builder: 'places' },
   units: { parent: 'units', garrison: 'places' },
   places: { part_of: 'places' },
+  equipment: { variant_of: 'equipment' },
+};
+
+/** 装備の種類（equipment.json の kind） */
+export const WEAPON_KINDS = ['sam', 'asm', 'ballistic', 'asw_weapon', 'torpedo', 'gun', 'ciws', 'vls', 'launcher'];
+export const SENSOR_KINDS = ['radar_search', 'radar_fc', 'radar_nav', 'sonar', 'ew', 'decoy'];
+/** 艦級の claim の側 → 参照してよい装備の種類 */
+export const EQUIPMENT_KINDS_FOR = {
+  armament: WEAPON_KINDS,
+  'sensors.radar': ['radar_search', 'radar_fc', 'radar_nav'],
+  'sensors.sonar': ['sonar'],
+  'sensors.ew': ['ew', 'decoy'],
+  'sensors.fire_control': ['radar_fc'],
+};
+/** 帯域の記号：NATO の帯（A〜M）と IEEE の帯 */
+export const BAND_LETTERS = {
+  nato: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'],
+  ieee: ['HF', 'VHF', 'UHF', 'L', 'S', 'C', 'X', 'Ku', 'K', 'Ka', 'V', 'W'],
 };
 
 // 順序が決まっている日付（前 ≦ 後）
@@ -450,7 +470,7 @@ export function checkData(data, files = {}, options = {}) {
             err(kind, `${ptr}/choice`, `choice・option は一覧の項目だけで使う（${field.split('/').slice(1).join('.')}）`);
           }
           // 9. 参照（〇〇-cls- など）の先がある
-          if (typeof node.v === 'string' && /^[A-Z]{2}-(cls|ship|unit|place|evt)-/.test(node.v)) {
+          if (typeof node.v === 'string' && /^[A-Z]{2}-(cls|ship|unit|place|evt|eq)-/.test(node.v)) {
             if (!ids.has(node.v)) err(kind, `${ptr}/v`, `参照の先が無い：${node.v}`);
           }
         }
@@ -490,7 +510,7 @@ export function checkData(data, files = {}, options = {}) {
           if (!ids.has(c.v)) return;
           const got = ids.get(c.v);
           if (got !== want) err(kind, `/${i}/${key}/${j}/v`, `参照の種類が違う：${c.v} は ${got}`);
-          if (key === 'variant_of' && c.v === row.id) err(kind, `/${i}/${key}/${j}/v`, '自分自身を元の艦級にしている');
+          if (key === 'variant_of' && c.v === row.id) err(kind, `/${i}/${key}/${j}/v`, `自分自身を元の${kind === 'equipment' ? '装備' : '艦級'}にしている`);
           if ((key === 'builder' || key === 'builders') && got === 'places') {
             const place = rowsById.get(c.v);
             if (!place.kind) {
@@ -624,6 +644,7 @@ export function checkData(data, files = {}, options = {}) {
   findCycles('units', 'parent', '部隊の上下関係');
   findCycles('classes', 'variant_of', '艦級の派生の関係');
   findCycles('places', 'part_of', '場所の含む関係');
+  findCycles('equipment', 'variant_of', '装備の派生の関係');
 
   // 15. 個艦：起工 ≦ 進水 ≦ 就役 ≦ 退役。移管と移管先がそろう
   data.ships.forEach((s, i) => {
@@ -1007,6 +1028,54 @@ export function checkData(data, files = {}, options = {}) {
           err('classes', `/${i}/${field.replace('.', '/')}/${j}/choice`, `選択の組「${choice}」に積み方（option）が 1 つしかない（「A または B」の両方を option に分ける）`);
         }
       }
+    }
+  });
+
+  // 18d. 装備の表：派生は 1 段だけ。性能の値は負にならない。帯域の記号が NATO・IEEE の別と合う
+  data.equipment.forEach((e, i) => {
+    (e.variant_of ?? []).forEach((c, j) => {
+      const base = rowsById.get(c.v);
+      if (base && ids.get(c.v) === 'equipment' && c.v !== e.id && base.variant_of?.length) {
+        err('equipment', `/${i}/variant_of/${j}/v`,
+          `variant_of は派生でない元の装備を指す（1 段だけ）：${c.v} は ${base.variant_of.map((x) => x.v).join('・')} の派生`);
+      }
+    });
+    for (const [key, claims] of Object.entries(e.perf ?? {})) {
+      claims.forEach((cl, j) => {
+        const ptr = `/${i}/perf/${key}/${j}/v`;
+        const num = cl.v && typeof cl.v === 'object' && 'value' in cl.v ? cl.v.value : cl.v;
+        const nums = typeof num === 'number' ? [num] : num && typeof num === 'object' && typeof num.min === 'number' ? [num.min, num.max] : [];
+        if (nums.some((x) => x < 0)) err('equipment', ptr, `性能の値が負（${key}）：${JSON.stringify(num)}`);
+        if (cl.v?.target?.rcs_m2 !== undefined && cl.v.target.rcs_m2 <= 0) {
+          err('equipment', `${ptr}/target/rcs_m2`, `目標の RCS が 0 以下：${cl.v.target.rcs_m2}`);
+        }
+        if (key === 'band') {
+          const bad = cl.v.band.split('/').filter((b) => !BAND_LETTERS[cl.v.system].includes(b));
+          if (bad.length) {
+            err('equipment', `${ptr}/band`, `帯域の記号が ${cl.v.system === 'nato' ? 'NATO の帯（A〜M）' : 'IEEE の帯'}に無い：${bad.join('・')}（system を確かめる）`);
+          }
+        }
+      });
+    }
+  });
+
+  // 18e. 艦級の武装・搭載機器の claim の equipment（装備の表の ID）：参照の先があり、種類が claim の側と合う
+  const eqKinds = (id) => (rowsById.get(id)?.kind ?? []).map((k) => k.v);
+  data.classes.forEach((c, i) => {
+    for (const [field, claims] of equipmentLists(c)) {
+      const allowed = EQUIPMENT_KINDS_FOR[field];
+      claims.forEach((cl, j) => {
+        (cl.equipment ?? []).forEach((id, k) => {
+          const ptr = `/${i}/${field.replace('.', '/')}/${j}/equipment/${k}`;
+          if (!ids.has(id)) { err('classes', ptr, `装備の参照の先が無い：${id}`); return; }
+          if (ids.get(id) !== 'equipment') { err('classes', ptr, `装備の参照の種類が違う：${id} は ${ids.get(id)}`); return; }
+          if (!allowed) { err('classes', ptr, `equipment は武装・搭載機器の claim でだけ使う（${field}）`); return; }
+          const ks = eqKinds(id);
+          if (!ks.some((x) => allowed.includes(x))) {
+            err('classes', ptr, `装備の種類（${ks.join('・')}）が claim の側（${field}）と合わない：${id}`);
+          }
+        });
+      });
     }
   });
 

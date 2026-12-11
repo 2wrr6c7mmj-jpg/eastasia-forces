@@ -105,6 +105,40 @@
       "type": "string",
       "pattern": "^[A-Z]{2}-evt-[A-Za-z0-9][A-Za-z0-9._-]*$"
     },
+    "equipmentId": {
+      "description": "装備の ID：<国>-eq-<型式>。型式の「/」などは「-」にし、英数字と「-」だけ（例：CN-eq-HHQ-9、RU-eq-3M-54E）",
+      "type": "string",
+      "pattern": "^[A-Z]{2}-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$"
+    },
+    "equipmentKind": {
+      "description": "装備の種類。sam＝艦対空ミサイル、asm＝対艦・対地ミサイル（巡航を含む）、ballistic＝弾道ミサイル（対艦弾道・SLBM）、asw_weapon＝対潜ミサイル・対潜ロケット、torpedo＝魚雷、gun＝砲、ciws＝近接防御火器、vls＝垂直発射装置、launcher＝発射機、radar_search＝捜索・多機能レーダー、radar_fc＝射撃管制レーダー、radar_nav＝航海レーダー、sonar＝ソナー、ew＝電子戦（警戒受信・妨害・ESM）、decoy＝デコイ発射機",
+      "enum": [
+        "sam",
+        "asm",
+        "ballistic",
+        "asw_weapon",
+        "torpedo",
+        "gun",
+        "ciws",
+        "vls",
+        "launcher",
+        "radar_search",
+        "radar_fc",
+        "radar_nav",
+        "sonar",
+        "ew",
+        "decoy"
+      ]
+    },
+    "equipmentRefs": {
+      "description": "この claim の装備が指す装備の表（equipment.json）の ID。名前だけでは装備が決まらない claim には付けない",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/equipmentId"
+      }
+    },
     "hullNumber": {
       "description": "艦番号。英数字とハイフンだけ（前後の空白は不可）",
       "type": "string",
@@ -645,6 +679,23 @@
         "unevaluatedProperties": false
       }
     },
+    "sensorClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "$ref": "#/$defs/claimMeta",
+        "properties": {
+          "v": {
+            "$ref": "#/$defs/equipment"
+          },
+          "equipment": {
+            "$ref": "#/$defs/equipmentRefs"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
     "armamentClaims": {
       "type": "array",
       "minItems": 1,
@@ -654,6 +705,9 @@
         "properties": {
           "v": {
             "$ref": "#/$defs/armamentItem"
+          },
+          "equipment": {
+            "$ref": "#/$defs/equipmentRefs"
           }
         },
         "unevaluatedProperties": false

@@ -35,6 +35,11 @@
         "description": "取得日（analysis なら推定した日）",
         "$ref": "defs.schema.json#/$defs/fullDate"
       },
+      "revision": {
+        "description": "読んだ版（Wikipedia の版の番号 oldid など）。分かったものだけ",
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      },
       "lang": {
         "description": "出典の言語（BCP 47。例：en, zh, ja）",
         "type": "string",

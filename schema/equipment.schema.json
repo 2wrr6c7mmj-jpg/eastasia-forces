@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "equipment.schema.json",
+  "title": "装備（武装・センサー）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "country",
+      "service",
+      "kind",
+      "name_ja"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "defs.schema.json#/$defs/equipmentId"
+      },
+      "country": {
+        "description": "開発・製造の国",
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "description": "装備を使う軍種（艦載の装備は navy。陸上型の数字を持っていても艦載の行は navy）",
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "kind": {
+        "description": "装備の種類",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "$ref": "defs.schema.json#/$defs/equipmentKind"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "variant_of": {
+        "description": "元の装備（HHQ-9B → HHQ-9 など。1 段だけ）",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "$ref": "defs.schema.json#/$defs/equipmentId"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "name_ja": {
+        "description": "日本語の呼び名。中国の装備は中国名の漢字（海紅旗-9・鷹撃-18・346型）、外国の装備は型式（AK-130）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "names": {
+        "description": "別名（一覧。1 claim が 1 つの名）。種類は kind",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "type": "object",
+              "required": [
+                "name",
+                "kind"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "defs.schema.json#/$defs/text"
+                },
+                "kind": {
+                  "description": "chinese＝中国名、export＝輸出名、nato＝NATO 名、us＝米国の名、russian＝ロシア名、former＝旧名、designation＝型式・別の型番、variant＝別の行を立てない派生の名、land_based＝陸上型の名、origin＝元にした外国の装備の名、other＝ほか",
+                  "enum": [
+                    "chinese",
+                    "export",
+                    "nato",
+                    "us",
+                    "russian",
+                    "former",
+                    "designation",
+                    "variant",
+                    "land_based",
+                    "origin",
+                    "other"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "perf": {
+        "description": "性能。項目名に単位を入れ、値は出典の単位のまま。1 つの値の項目（両方正しい値は role で分ける）",
+        "type": "object",
+        "properties": {
+          "speed_mach": {
+            "description": "速度（マッハ数）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "speed_kn": {
+            "description": "速度（ノット）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "warhead_kg": {
+            "description": "弾頭の重さ（kg）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "length_m": {
+            "description": "全長（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "length_mm": {
+            "description": "全長（mm）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "mass_kg": {
+            "description": "重さ（kg）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "mass_t": {
+            "description": "重さ（t）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "diameter_mm": {
+            "description": "胴径・直径（mm）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "diameter_m": {
+            "description": "胴径・直径（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "caliber_mm": {
+            "description": "口径（mm）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "rate_rpm": {
+            "description": "発射速度（発／分）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "barrels": {
+            "description": "砲身数",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "muzzle_velocity_ms": {
+            "description": "初速（m/s）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "altitude_km": {
+            "description": "射高・最大高度（km）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "altitude_m": {
+            "description": "射高・最大高度（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "depth_m": {
+            "description": "深度（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "freq_ghz": {
+            "description": "周波数（GHz）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "freq_mhz": {
+            "description": "周波数（MHz）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "wavelength_cm": {
+            "description": "波長（cm）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "rounds": {
+            "description": "型として決まる弾数（発）。即用・予備・弾倉などは role で分ける",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "rounds_per_cell": {
+            "description": "1 セルの弾数（発）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "per_mount": {
+            "description": "型として決まる連装数（N 連装）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "tubes": {
+            "description": "発射筒の数",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "cell_size_mm": {
+            "description": "セルの断面の一辺（mm）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "cell_depth_m": {
+            "description": "セルの深さ（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "cells_per_module": {
+            "description": "1 モジュールのセル数",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "peak_power_kw": {
+            "description": "尖頭電力（kW）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "power_kw": {
+            "description": "消費電力（kW）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "rotation_rpm": {
+            "description": "アンテナの回転（回／分）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "beamwidth_deg": {
+            "description": "ビーム幅（度）。水平・垂直は role で分ける",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "reaction_s": {
+            "description": "反応時間（秒）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "tracks": {
+            "description": "同時に追尾できる目標の数",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "elements": {
+            "description": "アンテナの素子数",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "antenna_diameter_m": {
+            "description": "アンテナの直径（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "throw_weight_kg": {
+            "description": "投射重量（kg）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "cep_m": {
+            "description": "半数必中界（m）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "probability": {
+            "description": "確率（0〜1）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/perfNumber"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "range_km": {
+            "description": "射程（km）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/rangeValue"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "range_nmi": {
+            "description": "射程（海里）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/rangeValue"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "range_m": {
+            "description": "射程（m）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/rangeValue"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "detection_range_km": {
+            "description": "探知・追尾の距離（km）。値は {value, target}。target は目標の前提（無ければ null＝前提なし）",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "$ref": "#/$defs/rangeValue"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "category": {
+            "description": "種類の説明（対艦弾道ミサイル・極超音速など）",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "guidance": {
+            "description": "誘導",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "propulsion": {
+            "description": "動力",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "flight_profile": {
+            "description": "飛び方（巡航の高さ・終末の動きなど）",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "launch": {
+            "description": "発射の方式・発射機",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "antenna": {
+            "description": "アンテナ",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "function": {
+            "description": "役目",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "warhead": {
+            "description": "弾頭の種類",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "developer": {
+            "description": "開発・製造の元",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "fire_control": {
+            "description": "組む射撃管制",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "ammunition": {
+            "description": "弾の種類",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "mode": {
+            "description": "方式（2 次元・周波数ホッピングなど）",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "band": {
+            "description": "帯域。出典が NATO の帯（A〜M）で書いたか IEEE の帯（HF・VHF・UHF・L・S・C・X・Ku・K・Ka）で書いたかを system に持つ",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "$ref": "defs.schema.json#/$defs/claimMeta",
+              "properties": {
+                "v": {
+                  "type": "object",
+                  "required": [
+                    "system",
+                    "band"
+                  ],
+                  "properties": {
+                    "system": {
+                      "description": "nato＝NATO の帯（A〜M）、ieee＝IEEE の帯（L・S・C・X など）",
+                      "enum": [
+                        "nato",
+                        "ieee"
+                      ]
+                    },
+                    "band": {
+                      "description": "帯の記号。2 つにまたがる帯は ／ でなく / で並べる（E/F・C/S）",
+                      "type": "string",
+                      "pattern": "^[A-Za-z]+(/[A-Za-z]+)*$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "ioc": {
+            "description": "配備の始まり（日付の決まりに従う。分かる細かさまで）",
+            "$ref": "defs.schema.json#/$defs/dateClaims"
+          }
+        },
+        "additionalProperties": false
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
+    },
+    "additionalProperties": false
+  },
+  "$defs": {
+    "perfNumber": {
+      "description": "数か幅 {min, max}。負の値は scripts/check.mjs で弾く",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "rangeValue": {
+      "description": "射程・探知距離。target は目標の前提（目標の種類 type・RCS rcs_m2）。出典が前提を書かなければ null（前提なし）",
+      "type": "object",
+      "required": [
+        "value",
+        "target"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/perfNumber"
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "properties": {
+                "type": {
+                  "description": "目標の種類（航空機・ミサイル・水上目標・ステルス機・亜音速目標 など）",
+                  "$ref": "defs.schema.json#/$defs/text"
+                },
+                "rcs_m2": {
+                  "description": "目標の RCS（m²）",
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

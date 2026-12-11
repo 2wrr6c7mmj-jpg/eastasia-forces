@@ -2058,3 +2058,158 @@ test('7・8：data/ の 075 の WE の 30 mm の count は行の ×2 を両方�
   assert.equal(we.v.count, 2);
   assert.ok(we.note.includes('行の ×2 を両方の出典に共通と読んだ'));
 });
+
+// ---- 段階 9：装備の表（武装・センサーの性能） ----
+
+const eqRow = (d, id) => row(d.equipment, id);
+const eqClaim = (d) => row(d.classes, 'CN-cls-052D').armament.find((x) => x.v.name === 'HHQ-9／9B');
+
+test('装備：examples/ に装備の表があり、艦級の武装・搭載機器から参照している', () => {
+  const d = examples();
+  assert.ok(d.equipment.length >= 3);
+  assert.deepEqual(eqClaim(d).equipment, ['CN-eq-HHQ-9', 'CN-eq-HHQ-9B']);
+  assert.deepEqual(row(d.classes, 'CN-cls-052D').sensors.radar[0].equipment, ['CN-eq-346A']);
+});
+
+test('装備：ID に「/」や空白があると弾く（英数字と「-」だけ）', () => {
+  for (const bad of ['CN-eq-H/PJ-26', 'CN-eq-HHQ 9', 'CN-eq-', 'CN-eq-HHQ--9']) {
+    const d = examples();
+    eqRow(d, 'CN-eq-726').id = bad;
+    expectError(d, '形が違う');
+  }
+});
+
+test('装備：ID の国と country が違うと弾く（国は開発・製造の国）', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-726').country = 'RU';
+  expectError(d, 'ID の国（CN）が country（RU）と違う');
+});
+
+test('装備：種類（kind）が語彙の外だと弾く', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-726').kind[0].v = 'chaff';
+  expectError(d, '形が違う');
+});
+
+test('装備：別名の種類が語彙の外だと弾く', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').names[0].v.kind = 'nickname';
+  expectError(d, '形が違う');
+});
+
+test('装備：variant_of は 1 段だけ（派生の派生を弾く）', () => {
+  const d = examples();
+  d.equipment.push({
+    id: 'CN-eq-HHQ-9BX', country: 'CN', service: 'navy',
+    kind: [{ v: 'sam', src: ['EX-1'], conf: 'low' }],
+    variant_of: [{ v: 'CN-eq-HHQ-9B', src: ['EX-1'], conf: 'low' }],
+    name_ja: [{ v: '架空', src: ['EX-1'], conf: 'low' }],
+  });
+  expectError(d, 'variant_of は派生でない元の装備を指す（1 段だけ）');
+});
+
+test('装備：variant_of が自分自身・無い装備・艦級を指すと弾く', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-HHQ-9B').variant_of[0].v = 'CN-eq-HHQ-9B';
+  expectError(d, '自分自身を元の装備にしている');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9B').variant_of[0].v = 'CN-eq-HHQ-99';
+  expectError(d, '参照の先が無い：CN-eq-HHQ-99');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9B').variant_of[0].v = 'CN-cls-052D';
+  expectError(d, '形が違う');
+});
+
+test('装備：性能の値が負なら弾く（数・幅・射程の value）', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.speed_mach[0].v = -4;
+  expectError(d, '性能の値が負（speed_mach）');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.range_km[1].v.value = { min: -90, max: 110 };
+  expectError(d, '性能の値が負（range_km）');
+  d = examples();
+  eqRow(d, 'CN-eq-346A').perf.detection_range_km[0].v.value = -300;
+  expectError(d, '性能の値が負（detection_range_km）');
+});
+
+test('装備：性能の幅 {min, max} の大小が逆なら弾く', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-346A').perf.freq_ghz[0].v = { min: 4, max: 2 };
+  expectError(d, '幅の min（4）が max（2）より大きい');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.range_km[1].v.value = { min: 110, max: 90 };
+  expectError(d, '幅の min（110）が max（90）より大きい');
+});
+
+test('装備：射程・探知距離は目標の前提（target）を値に持つ。無い・数だけ・空の前提は弾き、null（前提なし）は通す', () => {
+  let d = examples();
+  delete eqRow(d, 'CN-eq-346A').perf.detection_range_km[0].v.target;
+  expectError(d, '形が違う');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.range_km[0].v = 100;
+  expectError(d, '形が違う');
+  d = examples();
+  eqRow(d, 'CN-eq-346A').perf.detection_range_km[1].v.target = {};
+  expectError(d, '形が違う');
+  d = examples();
+  eqRow(d, 'CN-eq-346A').perf.detection_range_km[1].v.target.rcs_m2 = 0;
+  expectError(d, '目標の RCS が 0 以下');
+  d = examples();
+  assert.equal(eqRow(d, 'CN-eq-346A').perf.detection_range_km[0].v.target, null);
+  expectNoError(d);
+});
+
+test('装備：性能の項目名は決まったもの（単位を名に入れる）。知らない項目を弾く', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.range = [{ v: { value: 100, target: null }, src: ['EX-1'], conf: 'low' }];
+  expectError(d, '形が違う');
+});
+
+test('装備：帯域は NATO の帯（A〜M）か IEEE の帯かを持ち、記号が合わなければ弾く', () => {
+  let d = examples();
+  eqRow(d, 'CN-eq-346A').perf.band[0].v = { system: 'nato', band: 'S' };
+  expectError(d, '帯域の記号が NATO の帯（A〜M）に無い：S');
+  d = examples();
+  eqRow(d, 'CN-eq-346A').perf.band[1].v = { system: 'ieee', band: 'E/F' };
+  expectError(d, '帯域の記号が IEEE の帯に無い：E・F');
+  d = examples();
+  delete eqRow(d, 'CN-eq-346A').perf.band[0].v.system;
+  expectError(d, '形が違う');
+});
+
+test('装備：配備の始まり（ioc）は日付の決まりに従う（ありえない日を弾く）', () => {
+  const d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').perf.ioc[0].v = '2009-02-30';
+  expectError(d, 'ありえない日付');
+});
+
+test('装備：艦級の claim の equipment の先が無いと弾く', () => {
+  const d = examples();
+  eqClaim(d).equipment = ['CN-eq-HHQ-99'];
+  expectError(d, '装備の参照の先が無い：CN-eq-HHQ-99');
+});
+
+test('装備：参照の種類が claim の側と合わなければ弾く（武装 → レーダー、レーダー → ミサイル、電子戦 → レーダー）', () => {
+  let d = examples();
+  eqClaim(d).equipment = ['CN-eq-346A'];
+  expectError(d, '装備の種類（radar_search）が claim の側（armament）と合わない');
+  d = examples();
+  row(d.classes, 'CN-cls-052D').sensors.radar[0].equipment = ['CN-eq-HHQ-9'];
+  expectError(d, '装備の種類（sam）が claim の側（sensors.radar）と合わない');
+  d = examples();
+  row(d.classes, 'CN-cls-052D').sensors.ew[0].equipment = ['CN-eq-346A'];
+  expectError(d, '装備の種類（radar_search）が claim の側（sensors.ew）と合わない');
+  // ソナーの claim にレーダーは合わない
+  d = examples();
+  row(d.classes, 'CN-cls-052D').sensors.sonar = [{ v: { name: '架空のソナー' }, equipment: ['CN-eq-346A'], src: ['EX-1'], conf: 'low' }];
+  expectError(d, '装備の種類（radar_search）が claim の側（sensors.sonar）と合わない');
+});
+
+test('装備：equipment は武装・搭載機器の claim でだけ使える（搭載機・搭載力では形が違う）。同じ ID の重なりも弾く', () => {
+  let d = examples();
+  row(d.classes, 'CN-cls-001').aircraft[0].equipment = ['CN-eq-726'];
+  expectError(d, '形が違う');
+  d = examples();
+  eqClaim(d).equipment = ['CN-eq-HHQ-9', 'CN-eq-HHQ-9'];
+  expectError(d, '形が違う');
+});
