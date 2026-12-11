@@ -228,5 +228,23 @@
     "retrieved": "2026-12-11",
     "lang": "ja",
     "note": "形の見本。座標の出典"
+  },
+  {
+    "id": "OPS-KANA",
+    "kind": "analysis",
+    "title": "運営の転写（ピンイン準拠）",
+    "retrieved": "2026-12-11",
+    "lang": "ja",
+    "license": "運営の作成。このデータのライセンスで公開",
+    "note": "艦名・装備の中国名の漢字をピンインに直し、README の「名前の読み」の規則でカタカナにしたもの。慣用の読みは claim 1 つにし、note を「慣用」で始めて規則の形を書く"
+  },
+  {
+    "id": "JS-20220621",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2022-06-21）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220621_01.pdf",
+    "retrieved": "2026-12-11",
+    "lang": "ja",
+    "license": "PDL1.0"
   }
 ]

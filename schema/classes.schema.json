@@ -39,6 +39,10 @@
         "description": "NATO 名（例：Luyang III）",
         "$ref": "defs.schema.json#/$defs/textClaims"
       },
+      "name_nato_ja": {
+        "description": "NATO 名のカタカナ（例：レンハイ。「級」は付けない）。統幕・防衛白書の表記を先頭に置き、無ければ運営の転写（OPS-KANA）",
+        "$ref": "defs.schema.json#/$defs/natoKanaClaims"
+      },
       "name_ja": {
         "description": "日本語の呼び名",
         "$ref": "defs.schema.json#/$defs/textClaims"
