@@ -1,0 +1,18 @@
+[
+  {
+    "id": "CN-cls-052D",
+    "country": "CN",
+    "service": "navy",
+    "type": [{ "v": "DDG", "src": ["WE-052D", "WZ-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "name_local": [{ "v": "052D型", "src": ["WZ-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "name_nato": [{ "v": "Luyang III", "src": ["WE-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "specs": {
+      "displacement_full_t": [
+        { "v": 7500, "src": ["WE-052D"], "conf": "medium", "asof": "2026-12-10", "note": "052D" },
+        { "v": 7700, "src": ["WE-052D"], "conf": "medium", "asof": "2026-12-10", "note": "052DL" },
+        { "v": 7000, "src": ["WZ-052D"], "conf": "medium", "asof": "2026-12-10", "note": "1・2 次。出典で割れている" }
+      ]
+    },
+    "note": "形の見本。諸元は資料の見本の行から写したもの"
+  }
+]

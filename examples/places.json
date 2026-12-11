@@ -1,0 +1,11 @@
+[
+  {
+    "id": "CN-place-example-base",
+    "country": "CN",
+    "service": "navy",
+    "kind": [{ "v": "naval_base", "src": ["EX-1"], "conf": "low" }],
+    "name_ja": [{ "v": "見本の基地", "src": ["EX-1"], "conf": "low" }],
+    "coords": [{ "v": { "lat": 30.0, "lon": 122.0 }, "src": ["EX-1"], "conf": "low", "note": "架空の座標" }],
+    "note": "形の見本。実在の基地ではない"
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "CN-ship-133",
+    "country": "CN",
+    "service": "navy",
+    "class": [{ "v": "CN-cls-052D", "src": ["WE-052D", "WZ-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "hull_numbers": [{ "v": "133", "src": ["WE-052D", "WZ-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "name_local": [{ "v": "包头", "src": ["WZ-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "name_latin": [{ "v": "Baotou", "src": ["WE-052D"], "conf": "high", "asof": "2026-12-10" }],
+    "name_ja": [{ "v": "包頭（パオトウ）", "src": ["WE-052D", "WZ-052D"], "conf": "medium", "asof": "2026-12-10" }],
+    "builder": [
+      { "v": "江南造船", "src": ["WE-052D"], "conf": "low", "asof": "2026-12-10" },
+      { "v": "大連造船", "src": ["WZ-052D"], "conf": "low", "asof": "2026-12-10", "note": "建造所が出典で割れる" }
+    ],
+    "launched": [
+      { "v": "2019-08-28", "src": ["WE-052D"], "conf": "low", "asof": "2026-12-10" },
+      { "v": "2019-05-10", "src": ["WZ-052D"], "conf": "low", "asof": "2026-12-10", "note": "進水が出典で割れる" }
+    ],
+    "commissioned": [{ "v": "2021-12-28", "src": ["WE-052D", "WZ-052D"], "conf": "low", "asof": "2026-12-10" }],
+    "status": [{ "v": "active", "from": "2021-12-28", "src": ["WE-052D", "WZ-052D"], "conf": "low", "asof": "2026-12-10" }],
+    "unit": [{ "v": "CN-unit-esf-dd3", "src": ["WE-052D", "WZ-052D"], "conf": "low", "asof": "2026-12-10" }],
+    "homeport": [{ "v": "CN-place-example-base", "src": ["EX-1"], "conf": "low", "asof": "2026-12-11", "note": "形の見本。架空" }]
+  },
+  {
+    "id": "CN-ship-example-renumbered",
+    "country": "CN",
+    "service": "navy",
+    "class": [{ "v": "CN-cls-052D", "src": ["EX-1"], "conf": "low" }],
+    "hull_numbers": [
+      { "v": "9901", "to": "2020-06", "src": ["EX-1"], "conf": "low", "note": "改番の前" },
+      { "v": "9902", "from": "2020-06", "src": ["EX-1"], "conf": "low", "note": "改番の後" }
+    ],
+    "status": [
+      { "v": "trials", "from": "2019", "to": "2020-06", "src": ["EX-1"], "conf": "low" },
+      { "v": "active", "from": "2020-06", "src": ["EX-1"], "conf": "low" }
+    ],
+    "note": "改番の履歴の形を示す架空の艦"
+  }
+]

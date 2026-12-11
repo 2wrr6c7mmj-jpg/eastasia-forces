@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "units.schema.json",
+  "title": "部隊（上の部隊と階層名だけで表し、段数は固定しない）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "country", "service", "echelon", "name_ja"],
+    "properties": {
+      "id": { "$ref": "defs.schema.json#/$defs/unitId" },
+      "country": { "$ref": "defs.schema.json#/$defs/country" },
+      "service": { "$ref": "defs.schema.json#/$defs/service" },
+      "echelon": { "description": "階層名（例：戦区・艦隊・支隊・大隊）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_ja": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_local": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_en": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "parent": { "description": "上の部隊の履歴。最上位なら持たない", "$ref": "defs.schema.json#/$defs/unitRefClaims" },
+      "mission": { "description": "任務（一覧）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "garrison": { "description": "駐屯地の履歴", "$ref": "defs.schema.json#/$defs/placeRefClaims" },
+      "note": { "type": "string", "minLength": 1 }
+    },
+    "additionalProperties": false
+  }
+}

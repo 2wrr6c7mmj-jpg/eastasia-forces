@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "places.schema.json",
+  "title": "場所（港・基地）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "country", "service", "name_ja", "coords"],
+    "properties": {
+      "id": { "$ref": "defs.schema.json#/$defs/placeId" },
+      "country": { "$ref": "defs.schema.json#/$defs/country" },
+      "service": { "$ref": "defs.schema.json#/$defs/service" },
+      "kind": { "$ref": "defs.schema.json#/$defs/placeKindClaims" },
+      "name_ja": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_local": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_en": { "$ref": "defs.schema.json#/$defs/textClaims" },
+      "coords": { "description": "WGS84 の緯度経度", "$ref": "defs.schema.json#/$defs/coordClaims" },
+      "note": { "type": "string", "minLength": 1 }
+    },
+    "additionalProperties": false
+  }
+}

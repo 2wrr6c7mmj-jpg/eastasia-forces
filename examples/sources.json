@@ -1,0 +1,5 @@
+[
+  { "id": "WE-052D", "title": "英 WP「Type 052D destroyer」", "url": "https://en.wikipedia.org/wiki/Type_052D_destroyer", "retrieved": "2026-12-10", "lang": "en", "license": "CC BY-SA 4.0" },
+  { "id": "WZ-052D", "title": "中 WP「052D型驱逐舰」", "url": "https://zh.wikipedia.org/wiki/052D型驱逐舰", "retrieved": "2026-12-10", "lang": "zh", "license": "CC BY-SA 4.0" },
+  { "id": "EX-1", "title": "形の見本のための架空の出典", "url": "https://example.com/", "retrieved": "2026-12-11", "note": "examples/ の中だけで使う。data/ では使わない" }
+]

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ship-types.schema.json",
+  "title": "艦種の共通語彙（国をまたいで共通）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["code", "name_ja", "name_en"],
+    "properties": {
+      "code": { "$ref": "defs.schema.json#/$defs/shipTypeCode" },
+      "name_ja": { "type": "string", "minLength": 1 },
+      "name_en": { "type": "string", "minLength": 1 },
+      "local_names": {
+        "description": "国ごとの呼び名（表示名）。鍵は国の記号、値は言語ごとの名前",
+        "type": "object",
+        "propertyNames": { "$ref": "defs.schema.json#/$defs/country" },
+        "additionalProperties": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

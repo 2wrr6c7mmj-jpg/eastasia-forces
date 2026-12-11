@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "classes.schema.json",
+  "title": "艦級",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "country", "service", "type", "name_local"],
+    "properties": {
+      "id": { "$ref": "defs.schema.json#/$defs/classId" },
+      "country": { "$ref": "defs.schema.json#/$defs/country" },
+      "service": { "$ref": "defs.schema.json#/$defs/service" },
+      "type": { "description": "艦種（共通語彙の記号）", "$ref": "defs.schema.json#/$defs/shipTypeClaims" },
+      "name_local": { "description": "自国の型式（例：052D 型）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_nato": { "description": "NATO 名（例：Luyang III）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "name_ja": { "description": "日本語の呼び名", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "specs": {
+        "description": "諸元。値が割れたら claim を並べる",
+        "type": "object",
+        "properties": {
+          "displacement_standard_t": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "displacement_full_t": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "length_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "beam_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "draft_m": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "propulsion": { "$ref": "defs.schema.json#/$defs/textClaims" },
+          "speed_kn": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "range_nmi": { "$ref": "defs.schema.json#/$defs/numberClaims" },
+          "crew": { "$ref": "defs.schema.json#/$defs/numberClaims" }
+        },
+        "additionalProperties": false
+      },
+      "armament": { "description": "武装（一覧。1 claim が 1 項目）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "sensors": {
+        "description": "搭載機器（一覧。1 claim が 1 項目）",
+        "type": "object",
+        "properties": {
+          "radar": { "$ref": "defs.schema.json#/$defs/textClaims" },
+          "sonar": { "$ref": "defs.schema.json#/$defs/textClaims" },
+          "ew": { "$ref": "defs.schema.json#/$defs/textClaims" },
+          "fire_control": { "$ref": "defs.schema.json#/$defs/textClaims" }
+        },
+        "additionalProperties": false
+      },
+      "aircraft": { "description": "搭載機（一覧）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "builders": { "description": "建造所（一覧）", "$ref": "defs.schema.json#/$defs/textClaims" },
+      "count": { "description": "隻数（asof にその時点）", "$ref": "defs.schema.json#/$defs/numberClaims" },
+      "note": { "type": "string", "minLength": 1 }
+    },
+    "additionalProperties": false
+  }
+}
