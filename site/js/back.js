@@ -4,8 +4,11 @@
 //   履歴に積まないので、もう一度押せばさらに上（最初の頁）へ行ける
 import { parseHash, backAction } from './route.js';
 
-/** win は window と同じ形（history・location）。試験で差し替える */
-export function createBackNav(win) {
+/**
+ * win は window と同じ形（history・location）。試験で差し替える。
+ * countryOf は今の国（1 つ上の一覧に付ける）を返す関数
+ */
+export function createBackNav(win, countryOf = () => '') {
   const { history, location } = win;
   const depthNow = () => history.state?.eafDepth;
   const setDepth = (d) => history.replaceState({ ...(history.state ?? {}), eafDepth: d }, '');
@@ -30,7 +33,7 @@ export function createBackNav(win) {
     },
     /** 戻るボタンを押したとき。既定の動き（href へ進む）を止めたら true */
     onClick() {
-      const act = backAction(depthNow(), parseHash(location.hash));
+      const act = backAction(depthNow(), parseHash(location.hash), countryOf());
       if (!act) return false;
       if (act.kind === 'history') {
         history.back();

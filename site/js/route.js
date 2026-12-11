@@ -68,11 +68,18 @@ export function hrefOf(id) {
   return hashOf('source', id);
 }
 
-/** 1 つ上の頁（戻る履歴が無いときの行き先）。個々の頁はその一覧、それ以外は最初の頁。最初の頁は null */
+/** 国で絞れる一覧 */
+export const COUNTRY_LISTS = ['classes', 'ships', 'eq', 'places', 'units'];
+
+/**
+ * 1 つ上の頁（戻る履歴が無いときの行き先）。個々の頁はその一覧、それ以外は最初の頁。最初の頁は null。
+ * country を渡せば、国で絞れる一覧にはその国を付ける
+ */
 const UP_OF = { class: 'classes', ship: 'ships', eq: 'eq', place: 'places', unit: 'units', source: 'sources' };
-export function upOf(route) {
+export function upOf(route, country = '') {
   if (!route || route.page === 'home') return null;
-  if (route.id && UP_OF[route.page]) return hashOf(UP_OF[route.page]);
+  const list = route.id && UP_OF[route.page];
+  if (list) return hashOf(list, null, COUNTRY_LISTS.includes(list) ? { country } : {});
   return hashOf('home');
 }
 
@@ -81,8 +88,8 @@ export function upOf(route) {
  * このサイトの中で進んだ履歴があれば（depth > 0）ブラウザの履歴を 1 つ戻る。無ければ 1 つ上の頁へ。
  * @returns {{ kind: 'history' } | { kind: 'href', href: string } | null}
  */
-export function backAction(depth, route) {
+export function backAction(depth, route, country = '') {
   if (Number.isInteger(depth) && depth > 0) return { kind: 'history' };
-  const href = upOf(route);
+  const href = upOf(route, country);
   return href ? { kind: 'href', href } : null;
 }

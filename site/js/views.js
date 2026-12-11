@@ -1,15 +1,17 @@
 // 頁ごとの HTML。どれも (db, route) → { title, html } の純な関数（node の試験でも回せる）。
 import { esc, extLink, join } from './html.js';
 import { SITE_NAME } from './config.js';
-import { hashOf, hrefOf } from './route.js';
+import { hashOf, hrefOf, COUNTRY_LISTS } from './route.js';
 import {
   renderClaims, rangeCompatible, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
 } from './claims.js';
 import {
   STATUS_JA, STATUS_ORDER, SERVICE_JA, PLACE_KIND_JA, EQ_KIND_JA, EQ_GROUPS, NAME_KIND_JA, CAPACITY_KIND_JA,
-  SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS,
+  SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, COUNTRIES, COUNTRY_CODES,
 } from './labels.js';
-import { nameOf, shipHull, unitDescendants, placeDescendants, unitPath, unitCompatible } from './db.js';
+import {
+  nameOf, shipHull, hullText, hullFormat, shipTitle, inCountry, unitDescendants, placeDescendants, unitPath, unitCompatible,
+} from './db.js';
 import { galleryHtml } from './media.js';
 
 // ---- 小さな部品 ----
@@ -36,6 +38,38 @@ function searchBox(value, placeholder) {
   return `<label class="fld fld-q"><span>文字</span><input type="search" name="q" data-f value="${esc(value ?? '')}" placeholder="${esc(placeholder)}" autocomplete="off" spellcheck="false"></label>`;
 }
 const filterForm = (list, fields) => `<form class="filters" data-list="${list}" role="search">${fields.join('')}</form>`;
+
+// ---- 国 ----
+
+const COUNTRY_BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
+/** 問いの国（知らない記号は無いものとして扱う） */
+export const countryParam = (p) => (COUNTRY_CODES.includes(p?.country) ? p.country : '');
+const countryName = (code) => COUNTRY_BY_CODE.get(code)?.name ?? '';
+/** 国の選択。件数は rows のうちその国のもの */
+function countrySelect(db, rows, value) {
+  return selectHtml('country', '国', COUNTRIES.map((c) => [c.code, `${c.name}（${fmtN(rows.filter((r) => inCountry(db, r, c.code)).length)}）`]), value);
+}
+/** 一覧の見出し。国を選んでいれば国の名と範囲を添える */
+function listHead(title, country) {
+  const c = COUNTRY_BY_CODE.get(country);
+  return head(esc(title), c ? `<span>${esc(c.name)}</span><span class="lbl">${esc(c.scope)}</span>` : '');
+}
+const listTitle = (title, country) => (country ? `${title}（${countryName(country)}）` : title);
+/**
+ * 今の国（ナビと戻るの行き先に付ける）。一覧では問いの国、艦級・個艦・部隊の頁ではその行の国、
+ * 最初の頁ではすべての国（''）、ほかの頁（検索・装備・場所・出典の頁など）では前の国（last）のまま
+ */
+export function navCountry(db, route, last = '') {
+  if (route.page === 'home') return '';
+  if (COUNTRY_LISTS.includes(route.page) && !route.id) return countryParam(route.params);
+  if (['class', 'ship', 'unit'].includes(route.page)) {
+    const r = db?.byId.get(route.id);
+    if (r && COUNTRY_CODES.includes(r.country)) return r.country;
+  }
+  return last;
+}
+/** 個々の頁の見出しの上の小さな字に国の名を添える */
+const kickerOf = (r, text) => join([esc(countryName(r.country)), text], ' ');
 
 // ---- 値の整形 ----
 
@@ -73,8 +107,8 @@ function fCapacity(v, c) {
   if (v.tonnage_t !== undefined) nums.push(numQual(numText(v.tonnage_t, 't'), v.count === undefined ? c.qualifier : undefined));
   return `<span class="sect">${esc(CAPACITY_KIND_JA[v.kind] ?? v.kind)}</span> <span class="nm">${esc(v.name)}</span> <span class="n">${esc(nums.join(' '))}</span>`;
 }
-const fHull = (db) => (v, c) => {
-  let s = `<span class="hull">${esc((c.prefix ?? '') + v)}</span>`;
+const fHull = (db, ship) => (v, c) => {
+  let s = `<span class="hull">${esc(hullFormat(ship.country, { ...c, v }))}</span>`;
   if (c.conflicts_with?.length) s += ` <span class="lbl">同じ番号：</span>${c.conflicts_with.map((id) => link(db, id)).join('・')}`;
   return s;
 };
@@ -143,7 +177,7 @@ function shipRows(db, ships, { showClass = true, showUnit = true, showPort = fal
     const unit = specificUnits(db, currentValues(s.unit));
     const port = currentValues(s.homeport);
     return `<a class="row" href="${hrefOf(s.id)}">
-<span class="c-hull">${esc(shipHull(s) || '—')}</span>
+<span class="c-hull">${esc(hullText(s) || '—')}</span>
 <span class="c-name">${esc(firstValue(s.name_ja) ?? firstValue(s.name_latin) ?? '')}</span>
 ${showClass ? `<span class="c-cls">${esc(cls.map((id) => nameOf(db, id)).join('／'))}</span>` : ''}
 <span class="c-st">${statusesHtml(s.status)}</span>
@@ -165,16 +199,27 @@ function home(db) {
     ['units', '部隊', db.units.length],
     ['sources', '出典', db.sources.length],
   ];
-  const html = `${head(esc(SITE_NAME), '中国海軍')}
-<form class="filters gsearch" data-go="search" role="search">${searchBox('', '055、南昌、HHQ-9、青島')}</form>
-<nav class="tiles">${tiles.map(([p, t, n]) => `<a class="tile" href="${hashOf(p)}"><span class="t">${t}</span><span class="num">${fmtN(n)}</span></a>`).join('')}</nav>
+  const countries = COUNTRIES.map((c) => {
+    const nCls = db.classes.filter((r) => r.country === c.code).length;
+    const nShips = db.ships.filter((r) => r.country === c.code).length;
+    const to = (p) => hashOf(p, null, { country: c.code });
+    return `<div class="row">
+<a class="c-name" href="${to('classes')}">${esc(c.name)}</a>
+<span class="c-sub">${esc(c.scope)}</span>
+<span class="c-cnt"><a href="${to('classes')}">艦級 <span class="num">${fmtN(nCls)}</span></a><a href="${to('ships')}">個艦 <span class="num">${fmtN(nShips)}</span></a></span>
+</div>`;
+  }).join('');
+  const html = `${head(esc(SITE_NAME), `${COUNTRIES.length} か国の海軍`)}
+<form class="filters gsearch" data-go="search" role="search">${searchBox('', '055、南昌、いずも、HHQ-9')}</form>
+${sec('国', `<div class="rows countries">${countries}</div>`)}
+${sec('すべての国', `<nav class="tiles">${tiles.map(([p, t, n]) => `<a class="tile" href="${hashOf(p)}"><span class="t">${t}</span><span class="num">${fmtN(n)}</span></a>`).join('')}</nav>`)}
 <p class="foot-note">値ごとに出典と確度。<a href="${hashOf('about')}">読み方</a></p>`;
   return { title: '', html };
 }
 
 function search(db, route) {
   const q = route.params.q ?? '';
-  return { title: '検索', html: `${head('検索')}${filterForm('search', [searchBox(q, '055、南昌、HHQ-9、青島')])}<div id="results">${searchResults(db, route.params)}</div>` };
+  return { title: '検索', html: `${head('検索')}${filterForm('search', [searchBox(q, '055、南昌、いずも、HHQ-9')])}<div id="results">${searchResults(db, route.params)}</div>` };
 }
 function searchResults(db, params) {
   const q = params.q ?? '';
@@ -198,17 +243,22 @@ function searchResults(db, params) {
 // 艦級の一覧
 function classes(db, route) {
   const p = route.params;
-  const types = db.shipTypes.filter((t) => db.classes.some((c) => (c.type ?? []).some((x) => x.v === t.code)));
-  const statuses = STATUS_ORDER.filter((s) => db.classes.some((c) => currentValues(c.status).includes(s)));
-  const html = `${head('艦級')}${filterForm('classes', [
+  const country = countryParam(p);
+  const pool = db.classes.filter((c) => inCountry(db, c, country));
+  const types = db.shipTypes.filter((t) => pool.some((c) => (c.type ?? []).some((x) => x.v === t.code)));
+  const statuses = STATUS_ORDER.filter((s) => pool.some((c) => currentValues(c.status).includes(s)));
+  const html = `${listHead('艦級', country)}${filterForm('classes', [
+    countrySelect(db, db.classes, country),
     selectHtml('type', '艦種', types.map((t) => [t.code, `${t.code} ${t.name_ja}`]), p.type),
     selectHtml('status', '状態', statuses.map((s) => [s, STATUS_JA[s]]), p.status),
     searchBox(p.q, '名前・型式・NATO 名・艦番号'),
   ])}<div id="results">${classResults(db, p)}</div>`;
-  return { title: '艦級', html };
+  return { title: listTitle('艦級', country), html };
 }
 function classResults(db, p) {
+  const country = countryParam(p);
   const list = db.classes.filter((c) =>
+    inCountry(db, c, country) &&
     (!p.type || (c.type ?? []).some((x) => x.v === p.type)) &&
     (!p.status || currentValues(c.status).includes(p.status)) &&
     matches(classText(db, c), p.q));
@@ -247,7 +297,7 @@ function cls(db, route) {
   const sensors = [['radar', 'レーダー'], ['sonar', 'ソナー'], ['ew', '電子戦'], ['fire_control', '射撃管制']]
     .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true }));
   const html = join([
-    head(esc(nameOf(db, c.id)), join([esc(currentValues(c.name_nato).join('／')), statusesHtml(c.status)], ' '), `<span class="mono">${esc(firstValue(c.type) ?? '')}</span> 艦級`),
+    head(esc(nameOf(db, c.id)), join([esc(currentValues(c.name_nato).join('／')), statusesHtml(c.status)], ' '), kickerOf(c, `<span class="mono">${esc(firstValue(c.type) ?? '')}</span> 艦級`)),
     sec('概要', kv([
       claimsRow('名前', c.name_ja, { fmt: fText }),
       claimsRow('艦種', c.type, { fmt: typeF }),
@@ -276,35 +326,40 @@ function cls(db, route) {
 // 個艦の一覧
 function ships(db, route) {
   const p = route.params;
-  const classOpts = sortClasses(db, db.classes.filter((c) => db.shipsByClass.has(c.id))).map((c) => [c.id, `${firstValue(c.type) ?? ''} ${nameOf(db, c.id)}`]);
-  const statuses = STATUS_ORDER.filter((s) => db.ships.some((x) => currentValues(x.status).includes(s)));
+  const country = countryParam(p);
+  const pool = db.ships.filter((s) => inCountry(db, s, country));
+  const classOpts = sortClasses(db, db.classes.filter((c) => inCountry(db, c, country) && db.shipsByClass.has(c.id))).map((c) => [c.id, `${firstValue(c.type) ?? ''} ${nameOf(db, c.id)}`]);
+  const statuses = STATUS_ORDER.filter((s) => pool.some((x) => currentValues(x.status).includes(s)));
   const unitOpts = [];
   const walkU = (u, d) => {
     unitOpts.push([u.id, nameOf(db, u.id), d]);
     for (const ch of db.unitChildren.get(u.id) ?? []) walkU(ch, d + 1);
   };
-  for (const u of db.units.filter((x) => !x.parent)) walkU(u, 0);
+  for (const u of db.units.filter((x) => !x.parent && inCountry(db, x, country))) walkU(u, 0);
   const portOpts = [];
   const walkP = (pl, d) => {
-    const has = [...placeDescendants(db, pl.id)].some((id) => db.shipsByPort.has(id));
+    const has = [...placeDescendants(db, pl.id)].some((id) => (db.shipsByPort.get(id) ?? []).some((s) => inCountry(db, s, country)));
     if (!has) return;
     portOpts.push([pl.id, nameOf(db, pl.id), d]);
     for (const ch of db.placeChildren.get(pl.id) ?? []) walkP(ch, d + 1);
   };
   for (const pl of db.places.filter((x) => !x.part_of)) walkP(pl, 0);
-  const html = `${head('個艦')}${filterForm('ships', [
+  const html = `${listHead('個艦', country)}${filterForm('ships', [
+    countrySelect(db, db.ships, country),
     selectHtml('class', '艦級', classOpts, p.class),
     selectHtml('status', '状態', statuses.map((s) => [s, STATUS_JA[s]]), p.status),
-    selectHtml('unit', '所属', unitOpts, p.unit),
-    selectHtml('port', '母港', portOpts, p.port),
+    unitOpts.length || p.unit ? selectHtml('unit', '所属', unitOpts, p.unit) : '',
+    portOpts.length || p.port ? selectHtml('port', '母港', portOpts, p.port) : '',
     searchBox(p.q, '艦番号・艦名'),
   ])}<div id="results">${shipResults(db, p)}</div>`;
-  return { title: '個艦', html };
+  return { title: listTitle('個艦', country), html };
 }
 function shipResults(db, p) {
+  const country = countryParam(p);
   const units = p.unit ? unitDescendants(db, p.unit) : null;
   const ports = p.port ? placeDescendants(db, p.port) : null;
   const list = db.ships.filter((s) =>
+    inCountry(db, s, country) &&
     (!p.class || (s.class ?? []).some((c) => c.v === p.class)) &&
     (!p.status || currentValues(s.status).includes(p.status)) &&
     (!units || (s.unit ?? []).some((c) => units.has(c.v))) &&
@@ -319,9 +374,9 @@ function ship(db, route) {
   if (!s || !/-ship-/.test(s.id)) return notfound();
   const ref = fRef(db);
   const html = join([
-    head(esc(nameOf(db, s.id)), join([currentValues(s.class).map((id) => link(db, id)).join('／'), statusesHtml(s.status)], ' '), '個艦'),
+    head(esc(shipTitle(db, s)), join([currentValues(s.class).map((id) => link(db, id)).join('／'), statusesHtml(s.status)], ' '), kickerOf(s, '個艦')),
     sec('概要', kv([
-      claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db), qualOn: 'from' }),
+      claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db, s), qualOn: 'from' }),
       claimsRow('艦名', s.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('読み', s.name_ja_kana, { fmt: fText, qualOn: 'from' }),
       claimsRow('ピンイン', s.name_pinyin, { fmt: fText, qualOn: 'from' }),
@@ -340,7 +395,7 @@ function ship(db, route) {
     ]) + rowNote(s.note)),
     sec('写真', galleryHtml(db.mediaFor.get(s.id), db.imgFiles)),
   ]);
-  return { title: nameOf(db, s.id), html };
+  return { title: shipTitle(db, s), html };
 }
 
 // 装備
@@ -349,14 +404,18 @@ function eqGroupOf(kind) {
 }
 function eqList(db, route) {
   const p = route.params;
-  const html = `${head('装備')}${filterForm('eq', [
+  const country = countryParam(p);
+  const html = `${listHead('装備', country)}${filterForm('eq', [
+    countrySelect(db, db.equipment, country),
     selectHtml('kind', '種類', EQ_GROUPS.map((g) => [g.key, g.label]), p.kind),
     searchBox(p.q, '名前・別名'),
   ])}<div id="results">${eqResults(db, p)}</div>`;
-  return { title: '装備', html };
+  return { title: listTitle('装備', country), html };
 }
 function eqResults(db, p) {
+  const country = countryParam(p);
   const list = db.equipment.filter((e) =>
+    inCountry(db, e, country) &&
     (!p.kind || (e.kind ?? []).some((k) => eqGroupOf(k.v) === p.kind)) && matches(eqText(e), p.q));
   return count(list.length) + eqRows(db, list);
 }
@@ -436,25 +495,32 @@ function eq(db, route) {
 }
 
 // 場所
-function places(db) {
+function places(db, route) {
+  const p = route.params;
+  const country = countryParam(p);
+  const html = `${listHead('場所', country)}${filterForm('places', [countrySelect(db, db.places, country)])}<div id="results">${placeResults(db, p)}</div>`;
+  return { title: listTitle('場所', country), html };
+}
+function placeResults(db, p) {
+  const country = countryParam(p);
+  const mine = (r) => inCountry(db, r, country);
   const node = (pl, depth) => {
     const ids = placeDescendants(db, pl.id);
-    const nShips = new Set([...ids].flatMap((id) => (db.shipsByPort.get(id) ?? []).map((s) => s.id))).size;
-    const nUnits = new Set([...ids].flatMap((id) => (db.unitsByPlace.get(id) ?? []).map((u) => u.id))).size;
-    const nCls = (db.classesByBuilder.get(pl.id) ?? []).length;
+    const nShips = new Set([...ids].flatMap((id) => (db.shipsByPort.get(id) ?? []).filter(mine).map((s) => s.id))).size;
+    const nUnits = new Set([...ids].flatMap((id) => (db.unitsByPlace.get(id) ?? []).filter(mine).map((u) => u.id))).size;
+    const nCls = (db.classesByBuilder.get(pl.id) ?? []).filter(mine).length;
     const counts = join([nShips ? `艦 <span class="num">${nShips}</span>` : '', nUnits ? `部隊 <span class="num">${nUnits}</span>` : '', nCls ? `艦級 <span class="num">${nCls}</span>` : ''], ' ');
-    const kids = (db.placeChildren.get(pl.id) ?? []).map((ch) => node(ch, depth + 1)).join('');
+    const kids = (db.placeChildren.get(pl.id) ?? []).filter(mine).map((ch) => node(ch, depth + 1)).join('');
     return `<a class="row d${Math.min(depth, 3)}" href="${hrefOf(pl.id)}"><span class="c-name">${esc(nameOf(db, pl.id))}</span><span class="c-cnt">${counts}</span></a>${kids}`;
   };
-  const tops = db.places.filter((p) => !p.part_of);
-  const bases = tops.filter((p) => firstValue(p.kind) !== 'shipyard').sort((a, b) => collator.compare(nameOf(db, a.id), nameOf(db, b.id)));
-  const yards = tops.filter((p) => firstValue(p.kind) === 'shipyard').sort((a, b) => collator.compare(nameOf(db, a.id), nameOf(db, b.id)));
-  const html = join([
-    head('場所'),
-    sec('港・基地', `<div class="rows tree">${bases.map((p) => node(p, 0)).join('')}</div>`),
-    sec('造船所', `<div class="rows tree">${yards.map((p) => node(p, 0)).join('')}</div>`),
-  ]);
-  return { title: '場所', html };
+  const tops = db.places.filter((x) => !x.part_of && mine(x));
+  const bases = tops.filter((x) => firstValue(x.kind) !== 'shipyard').sort((a, b) => collator.compare(nameOf(db, a.id), nameOf(db, b.id)));
+  const yards = tops.filter((x) => firstValue(x.kind) === 'shipyard').sort((a, b) => collator.compare(nameOf(db, a.id), nameOf(db, b.id)));
+  return join([
+    count(db.places.filter(mine).length),
+    sec('港・基地', bases.length ? `<div class="rows tree">${bases.map((x) => node(x, 0)).join('')}</div>` : ''),
+    sec('造船所', yards.length ? `<div class="rows tree">${yards.map((x) => node(x, 0)).join('')}</div>` : ''),
+  ]) || '<p class="none">該当なし</p>';
 }
 function place(db, route) {
   const pl = db.byId.get(route.id);
@@ -481,14 +547,22 @@ function place(db, route) {
 }
 
 // 部隊
-function units(db) {
+function units(db, route) {
+  const p = route.params;
+  const country = countryParam(p);
+  const html = `${listHead('部隊', country)}${filterForm('units', [countrySelect(db, db.units, country)])}<div id="results">${unitResults(db, p)}</div>`;
+  return { title: listTitle('部隊', country), html };
+}
+function unitResults(db, p) {
+  const country = countryParam(p);
   const node = (u, depth) => {
     const n = new Set([...unitDescendants(db, u.id)].flatMap((id) => (db.shipsByUnit.get(id) ?? []).map((s) => s.id))).size;
     const kids = (db.unitChildren.get(u.id) ?? []).map((ch) => node(ch, depth + 1)).join('');
     return `<a class="row d${Math.min(depth, 4)}" href="${hrefOf(u.id)}"><span class="c-name">${esc(nameOf(db, u.id))}</span><span class="c-sub">${esc(firstValue(u.echelon) ?? '')}</span><span class="c-cnt">${n ? `<span class="num">${n}</span> 隻` : ''}</span></a>${kids}`;
   };
-  const html = `${head('部隊')}<div class="rows tree">${db.units.filter((u) => !u.parent).map((u) => node(u, 0)).join('')}</div>`;
-  return { title: '部隊', html };
+  const list = db.units.filter((u) => inCountry(db, u, country));
+  const tops = db.units.filter((u) => !u.parent && inCountry(db, u, country));
+  return count(list.length) + `<div class="rows tree">${tops.map((u) => node(u, 0)).join('')}</div>`;
 }
 function unit(db, route) {
   const u = db.byId.get(route.id);
@@ -498,7 +572,7 @@ function unit(db, route) {
   const kids = db.unitChildren.get(u.id) ?? [];
   const path = unitPath(db, u.id).map((x) => link(db, x.id)).join(' <span class="sep">›</span> ');
   const html = join([
-    head(esc(nameOf(db, u.id)), path, esc(firstValue(u.echelon) ?? '部隊')),
+    head(esc(nameOf(db, u.id)), path, kickerOf(u, esc(firstValue(u.echelon) ?? '部隊'))),
     sec('概要', kv([
       claimsRow('名前', u.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('現地名', u.name_local, { fmt: fText, qualOn: 'from' }),
@@ -601,7 +675,7 @@ export const VIEWS = {
 };
 /** 絞り込みの結果だけを描く関数（一覧の頁） */
 export const RESULTS = {
-  classes: classResults, ships: shipResults, eq: eqResults, sources: sourceResults, search: searchResults,
+  classes: classResults, ships: shipResults, eq: eqResults, places: placeResults, units: unitResults, sources: sourceResults, search: searchResults,
 };
 
 /** route → { title, html } */

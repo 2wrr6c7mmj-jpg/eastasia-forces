@@ -11,8 +11,9 @@ import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
-import { buildDb, DATA_FILES } from '../site/js/db.js';
-import { render, RESULTS } from '../site/js/views.js';
+import { buildDb, DATA_FILES, shipTitle, hullText } from '../site/js/db.js';
+import { render, RESULTS, navCountry } from '../site/js/views.js';
+import { COUNTRIES } from '../site/js/labels.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
@@ -261,6 +262,164 @@ test('一覧の絞り込み', () => {
   assert.equal(n(RESULTS.sources(d, { kind: 'analysis' })), d.sources.filter((s) => s.kind === 'analysis').length);
 });
 
+// ---- 国 ----
+
+const numOf = (html) => Number(/<span class="num">([\d,]+)<\/span> 件/.exec(html)[1].replace(/,/g, ''));
+
+test('国：README の「国と範囲」の 7 か国を、表の順に選べる', () => {
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  const table = readme.slice(readme.indexOf('### 国と範囲'), readme.indexOf('## 置き場'));
+  const codes = [...table.matchAll(/^\| [^|]+ \| `([A-Z]{2})` \|/gm)].map((m) => m[1]);
+  assert.deepEqual(COUNTRIES.map((c) => c.code), codes);
+  for (const c of COUNTRIES) assert.ok(db().classes.some((r) => r.country === c.code), `${c.code} の艦級が無い`);
+});
+
+test('国：一覧は ?country で国に絞る。件数は国の行の数で、国を足し合わせると全体', () => {
+  const d = db();
+  for (const [list, rows] of [['classes', d.classes], ['ships', d.ships], ['units', d.units]]) {
+    let sum = 0;
+    for (const { code } of COUNTRIES) {
+      const n = numOf(RESULTS[list](d, { country: code }));
+      assert.equal(n, rows.filter((r) => r.country === code).length, `${list} ${code}`);
+      sum += n;
+    }
+    assert.equal(sum, rows.length, list);
+    assert.equal(numOf(RESULTS[list](d, {})), rows.length, `${list} 国の指定なし`);
+    assert.equal(numOf(RESULTS[list](d, { country: 'XX' })), rows.length, `${list} 知らない国はすべて`);
+  }
+  // 個艦の一覧の行は、その国の個艦だけ
+  const jp = RESULTS.ships(d, { country: 'JP' });
+  assert.match(jp, /href="#\/ship\/JP-ship-183-izumo"/);
+  assert.ok(!/href="#\/ship\/(?!JP-)/.test(jp), '日本の一覧にほかの国の個艦');
+  // ほかの絞り込みと合わせられる
+  assert.equal(numOf(RESULTS.classes(d, { country: 'US', type: 'CVN' })), d.classes.filter((c) => c.country === 'US' && c.type?.some((t) => t.v === 'CVN')).length);
+  // 装備は作った国と載せている艦級の国。場所は母港・駐屯地・建造所として使う国
+  const usedBy = (e, code) => e.country === code || d.classes.some((c) => c.country === code &&
+    [c.armament, ...Object.values(c.sensors ?? {})].flat().some((cl) => cl?.equipment?.includes(e.id)));
+  for (const { code } of COUNTRIES) assert.equal(numOf(RESULTS.eq(d, { country: code })), d.equipment.filter((e) => usedBy(e, code)).length, `eq ${code}`);
+  assert.ok(numOf(RESULTS.eq(d, { country: 'RU' })) >= 1);
+  const cnPlaces = RESULTS.places(d, { country: 'CN' });
+  assert.match(cnPlaces, /href="#\/place\/UA-place-mykolaiv"/); // 遼寧の起工・進水
+  assert.ok(!/href="#\/place\/JP-place-yokosuka"/.test(cnPlaces));
+  const usPlaces = RESULTS.places(d, { country: 'US' });
+  assert.match(usPlaces, /href="#\/place\/US-place-yokosuka"/);
+  assert.ok(!/href="#\/place\/CN-/.test(usPlaces));
+});
+
+test('国：一覧の頁は国の選択（件数つき）を置き、見出しと選択肢を選んだ国に合わせる', () => {
+  const d = db();
+  for (const list of ['classes', 'ships', 'eq', 'places', 'units']) {
+    const html = page(`#/${list}`).html;
+    assert.match(html, /<select name="country" data-f>/, list);
+    for (const c of COUNTRIES) assert.match(html, new RegExp(`<option value="${c.code}">${c.name}（[\\d,]+）</option>`), `${list} ${c.code}`);
+    const sel = page(`#/${list}?country=JP`);
+    assert.match(sel.html, /<option value="JP" selected>日本（[\d,]+）<\/option>/, list);
+    assert.match(sel.html, /<div class="sub"><span>日本<\/span><span class="lbl">海上自衛隊<\/span><\/div>/, list);
+    assert.match(sel.title, /（日本）$/, list);
+  }
+  assert.match(page('#/classes?country=JP').html, /<option value="JP" selected>日本（43）<\/option>/);
+  // 個艦の一覧：艦級・所属・母港の選択肢はその国のものだけ
+  const ships = page('#/ships?country=KR').html;
+  const opts = (name) => [...ships.slice(ships.indexOf(`name="${name}"`)).split('</select>')[0].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(opts('class').length > 0 && opts('class').every((id) => id.startsWith('KR-cls-')), opts('class').join(' '));
+  assert.ok(opts('unit').length > 0 && opts('unit').every((id) => id.startsWith('KR-unit-')), opts('unit').join(' '));
+  // 母港の分からない国（韓国）は母港の選択を出さない。日本は日本の個艦の母港だけ
+  assert.ok(!/name="port"/.test(ships));
+  const jpShips = page('#/ships?country=JP').html;
+  const ports = [...jpShips.slice(jpShips.indexOf('name="port"')).split('</select>')[0].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(ports.length > 0 && ports.every((id) => id.startsWith('JP-place-')), ports.join(' '));
+  // 艦級の一覧：艦種と状態はその国にあるものだけ
+  const cls = page('#/classes?country=KP').html;
+  assert.ok(!/<option value="CVN">/.test(cls));
+  // 中国に固有のもの（海警への移管）はほかの国の頁に出ない
+  for (const { code } of COUNTRIES.filter((c) => c.code !== 'CN')) {
+    assert.ok(!/海警|移管/.test(page(`#/ships?country=${code}`).html), code);
+  }
+  assert.match(page('#/ships?country=CN').html, /<option value="transferred">移管<\/option>/);
+});
+
+test('国：最初の頁から国ごとに入れ、国ごとの艦級と個艦の数が分かる。中国海軍だけを前提にしない', () => {
+  const d = db();
+  const html = page('#/').html;
+  for (const c of COUNTRIES) {
+    const nCls = d.classes.filter((r) => r.country === c.code).length;
+    const nShips = d.ships.filter((r) => r.country === c.code).length;
+    assert.match(html, new RegExp(`<a href="#/classes\\?country=${c.code}">艦級 <span class="num">${fmtN(nCls)}</span></a>`), c.code);
+    assert.match(html, new RegExp(`<a href="#/ships\\?country=${c.code}">個艦 <span class="num">${fmtN(nShips)}</span></a>`), c.code);
+    assert.match(html, new RegExp(`>${c.name}</a>\\s*<span class="c-sub">${c.scope}</span>`), c.code);
+  }
+  assert.ok(!/中国海軍/.test(html));
+});
+
+test('国：ナビと戻るの行き先に今の国を付ける', () => {
+  const d = db();
+  const r = (h) => parseHash(h);
+  assert.equal(navCountry(d, r('#/ships?country=JP'), ''), 'JP');
+  assert.equal(navCountry(d, r('#/ships'), 'JP'), ''); // 一覧で「すべて」に戻した
+  assert.equal(navCountry(d, r('#/ships?country=XX'), 'JP'), '');
+  assert.equal(navCountry(d, r('#/ship/US-ship-65-benfold'), 'JP'), 'US');
+  assert.equal(navCountry(d, r('#/class/KR-cls-KDX-III'), ''), 'KR');
+  assert.equal(navCountry(d, r('#/unit/RU-unit-vmf'), ''), 'RU');
+  assert.equal(navCountry(d, r('#/eq/CN-eq-HHQ-9'), 'RU'), 'RU'); // 装備・場所・出典・検索では前の国のまま
+  assert.equal(navCountry(d, r('#/search?q=055'), 'TW'), 'TW');
+  assert.equal(navCountry(d, r('#/'), 'TW'), ''); // 最初の頁はすべての国
+  assert.equal(upOf(r('#/ship/JP-ship-183-izumo'), 'JP'), '#/ships?country=JP');
+  assert.equal(upOf(r('#/eq/CN-eq-HHQ-9'), 'RU'), '#/eq?country=RU');
+  assert.equal(upOf(r('#/source/WE-055'), 'JP'), '#/sources'); // 出典は国で絞らない
+  assert.equal(upOf(r('#/ships?country=JP'), 'JP'), '#/');
+  assert.deepEqual(backAction(0, r('#/class/KR-cls-KDX-III'), 'KR'), { kind: 'href', href: '#/classes?country=KR' });
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /navCountry\(db, route, country\)/);
+  assert.match(app, /upOf\(route, country\)/);
+  assert.match(app, /createBackNav\(window, \(\) => country\)/);
+  // 国を変えたら、ほかの国の艦級・所属・母港の選択を外して頁ごと描き直す
+  assert.match(app, /changed\?\.name === 'country'/);
+  assert.match(app, /\['class', 'unit', 'port'\]/);
+});
+
+test('個艦の見出し：README の「名前の出し方」。ほかの国は艦番号の接頭辞と、読みの無い艦名をそのまま出す', () => {
+  const d = db();
+  const h1 = (id) => /<h1>(.*?)<\/h1>/.exec(page(`#/ship/${id}`).html)[1];
+  // 中国
+  assert.equal(h1('CN-ship-101'), 'DDG-101 南昌（ナンチャン）');
+  assert.equal(h1('CN-ship-121-changxingdao'), '北救121 長興島（チャンシンダオ）');
+  assert.equal(h1('CN-ship-093B-1'), '093B型 長征3号（チャンジョン3ハオ）');
+  assert.equal(h1('CN-ship-004-1'), '004型 1番艦');
+  assert.equal(h1('CN-ship-184'), 'DDG-184');
+  // ほかの国：英字の接頭辞は空白を挟む。ロシアの潜水艦は K-550 の形
+  assert.equal(h1('US-ship-65-benfold'), 'DDG 65 ベンフォルド');
+  assert.equal(h1('US-ship-65-chosin'), 'CG 65 チョーシン');
+  assert.equal(h1('JP-ship-183-izumo'), `${hullText(d.byId.get('JP-ship-183-izumo'))} いずも`);
+  assert.match(h1('JP-ship-183-izumo'), /^(DDH|CVM) 183 いずも$/);
+  assert.equal(h1('KR-ship-991-sejongthegreat'), 'DDG 991 世宗大王');
+  assert.equal(h1('RU-ship-550-aleksandrnevskiy'), 'K-550 アレクサンドル・ネフスキー');
+  assert.equal(h1('RU-ship-vladivostok'), 'ウラジオストク'); // 艦番号の無いほかの国の艦は艦名だけ
+  assert.equal(h1('KP-ship-choehyon-3'), '崔賢級 3番艦');
+  assert.equal(h1('KP-ship-51'), 'DDG-51 崔賢');
+  // どの個艦にも見出しがあり、ID のままのものは無い。読みのある艦だけ括弧を付ける
+  for (const s of d.ships) {
+    const t = shipTitle(d, s);
+    assert.ok(t && t !== s.id && !/undefined/.test(t), `${s.id}：${t}`);
+    if (s.name_ja_kana) assert.match(t, /（[^）]+）$/, s.id);
+    else assert.ok(!/（/.test(t), `${s.id}：${t}`);
+    assert.equal(page(`#/ship/${s.id}`).title, t);
+  }
+  // 頁の艦番号の履歴も同じ接頭辞の形（いずもは DDH 183 から CVM 183 へ）
+  assert.match(page('#/ship/JP-ship-183-izumo').html, /class="hull">DDH 183<\/span>/);
+  assert.match(page('#/ship/RU-ship-550-aleksandrnevskiy').html, /class="hull">K-550<\/span>/);
+  assert.match(page('#/ship/CN-ship-884').html, /class="hull">南運952<\/span>/);
+  // 一覧の艦番号の欄も同じ接頭辞の形
+  assert.match(RESULTS.ships(d, { country: 'JP', q: 'いずも' }), /<span class="c-hull">(DDH|CVM) 183<\/span>/);
+  assert.match(RESULTS.ships(d, { q: '長興島' }), /<span class="c-hull">北救121<\/span>/);
+  assert.match(RESULTS.ships(d, { q: '南昌' }), /<span class="c-hull">101<\/span>/);
+});
+
+test('個々の頁の見出しの上に国の名を出す', () => {
+  assert.match(page('#/ship/JP-ship-183-izumo').html, /<div class="kicker">日本 個艦<\/div>/);
+  assert.match(page('#/class/CN-cls-055').html, /<div class="kicker">中国 <span class="mono">DDG<\/span> 艦級<\/div>/);
+  assert.match(page('#/unit/US-unit-usn').html, /<div class="kicker">米国 /);
+});
+
 // ---- 戻るボタン ----
 
 test('戻る：履歴が無ければ 1 つ上の頁。個々の頁はその一覧、それ以外は最初の頁。最初の頁では出さない', () => {
@@ -293,7 +452,7 @@ test('戻る：このサイトの中で進んだ履歴があればブラウザ�
   // 画面の側：押すと history.back()、絞り込みは履歴の state を消さない
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(readFileSync(join(ROOT, 'site/js/back.js'), 'utf8'), /history\.back\(\)/);
-  assert.match(app, /createBackNav\(window\)/);
+  assert.match(app, /createBackNav\(window[,)]/);
   assert.ok(!/replaceState\(null/.test(app), '絞り込みが履歴の state（進んだ数）を消す');
 });
 

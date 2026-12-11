@@ -146,3 +146,15 @@ export const PERF_FIELDS = [
   ['ioc', '配備', null, 'date'],
   ['developer', '開発', null, 'text'],
 ];
+
+/** 国（README の「国と範囲」の表の順）。name は国の名、scope は入れている範囲 */
+export const COUNTRIES = [
+  { code: 'CN', name: '中国', scope: '海軍' },
+  { code: 'JP', name: '日本', scope: '海上自衛隊' },
+  { code: 'TW', name: '台湾', scope: '中華民国海軍' },
+  { code: 'KR', name: '韓国', scope: '大韓民国海軍' },
+  { code: 'KP', name: '北朝鮮', scope: '朝鮮人民軍海軍' },
+  { code: 'RU', name: 'ロシア', scope: '太平洋艦隊' },
+  { code: 'US', name: '米国', scope: '太平洋艦隊' },
+];
+export const COUNTRY_CODES = COUNTRIES.map((c) => c.code);
