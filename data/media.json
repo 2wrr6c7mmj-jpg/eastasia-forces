@@ -1,0 +1,2964 @@
+[
+  {
+    "id": "CN-img-cls-001-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-001",
+      "CN-ship-16"
+    ],
+    "caption": "001型（遼寧）",
+    "basis": "統幕の発表（クズネツォフ級空母）と写真の艦番号「16」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-16",
+        "number": "16"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Liaoning (CV-16) 20200428.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Liaoning_(CV-16)_20200428.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/PLANS_Liaoning_%28CV-16%29_20200428.jpg",
+    "width": 2178,
+    "height": 564,
+    "author": "防衛省統合幕僚監部",
+    "date": "2020-04-28",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200428_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200428_04.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-001-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-001",
+      "CN-ship-16"
+    ],
+    "caption": "001型（遼寧）",
+    "basis": "統幕の発表と写真の艦番号「16」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-16",
+        "number": "16"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Liaoning (CV-16) 20161225.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Liaoning_(CV-16)_20161225.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/PLANS_Liaoning_%28CV-16%29_20161225.jpg",
+    "width": 2120,
+    "height": 675,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-12-26",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016.htm）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016.htm",
+    "retrieved": "2026-12-11",
+    "note": "元の出典は統幕の 2016 年の発表の一覧の頁（個別の PDF の URL は Commons に無い）"
+  },
+  {
+    "id": "CN-img-cls-002-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-002"
+    ],
+    "caption": "002型（山東）",
+    "basis": "統幕の発表と写真の艦番号「17」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Shandong (CV-17) 20240719.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Shandong_(CV-17)_20240719.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/PLANS_Shandong_%28CV-17%29_20240719.jpg",
+    "width": 945,
+    "height": 266,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-07-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240719_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240719_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-17）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-002-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-002"
+    ],
+    "caption": "002型（山東）",
+    "basis": "大連の造船所の岸壁。作者の説明が 002 型。縮小では艦番号は読めない。撮影 2019-06 は就役前",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Type 002 aircraft carrier of People's Liberation Army Navy.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Type_002_aircraft_carrier_of_People%27s_Liberation_Army_Navy.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Type_002_aircraft_carrier_of_People%27s_Liberation_Army_Navy.jpg",
+    "width": 2700,
+    "height": 1800,
+    "author": "Tyg728",
+    "date": "2019-06-17",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-17）は depicts に入れない：縮小では艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-003-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-003",
+      "CN-ship-18"
+    ],
+    "caption": "003型（福建）",
+    "basis": "統幕の発表と写真の艦番号「18」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-18",
+        "number": "18"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLAN CV-18 Fujian 20250911.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLAN_CV-18_Fujian_20250911.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/PLAN_CV-18_Fujian_20250911.jpg",
+    "width": 1852,
+    "height": 515,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-09-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250911_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250911_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-075-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-075",
+      "CN-ship-32"
+    ],
+    "caption": "075型",
+    "basis": "統幕の発表と写真の艦番号「32」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-32",
+        "number": "32"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Guangxi (LHD-32) 20230630.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Guangxi_(LHD-32)_20230630.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/PLANS_Guangxi_%28LHD-32%29_20230630.jpg",
+    "width": 604,
+    "height": 170,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-06-30",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2023/press_pdf/p20230630_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2023/press_pdf/p20230630_04.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-075-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-075"
+    ],
+    "caption": "075型",
+    "basis": "統幕の発表と艦番号「33」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Anhui (LHD-33) 20250516.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Anhui_(LHD-33)_20250516.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/PLANS_Anhui_%28LHD-33%29_20250516.jpg",
+    "width": 605,
+    "height": 171,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-05-16",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250516_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250516_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-33）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-075-3",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-075",
+      "CN-ship-31"
+    ],
+    "caption": "075型",
+    "basis": "2024-11 の香港寄港。艦番号「31」が読める",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-31",
+        "number": "31"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Hainan (LHD-31) starboard bow view.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Hainan_(LHD-31)_starboard_bow_view.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/PLANS_Hainan_%28LHD-31%29_starboard_bow_view.jpg",
+    "width": 6000,
+    "height": 4000,
+    "author": "廣九直通車",
+    "date": "2024-11-23",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：廣九直通車 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-071-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-071",
+      "CN-ship-989"
+    ],
+    "caption": "071型",
+    "basis": "統幕の発表（ユージャオ級）と艦番号「989」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-989",
+        "number": "989"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Changbai Mountain (LPD-989) 20150911.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Changbai_Mountain_(LPD-989)_20150911.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/PLANS_Changbai_Mountain_%28LPD-989%29_20150911.jpg",
+    "width": 2133,
+    "height": 604,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-09-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-071-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-071",
+      "CN-ship-999"
+    ],
+    "caption": "071型",
+    "basis": "統幕の発表と艦番号「999」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-999",
+        "number": "999"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Jinggangshan (LPD-999) 20150610.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Jinggangshan_(LPD-999)_20150610.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/PLANS_Jinggangshan_%28LPD-999%29_20150610.jpg",
+    "width": 2114,
+    "height": 718,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-071-3",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-071",
+      "CN-ship-989"
+    ],
+    "caption": "071型",
+    "basis": "ロシア国防省の写真（2015 年の中露演習）。艦番号「989」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-989",
+        "number": "989"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Changbai Mountain (LPD-989) 20150826 4.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Changbai_Mountain_(LPD-989)_20150826_4.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/PLANS_Changbai_Mountain_%28LPD-989%29_20150826_4.jpg",
+    "width": 900,
+    "height": 600,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2015-08-24",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "http://eng.mil.ru/en/multimedia/photo/gallery.htm?id=24299@cmsPhotoGallery",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-055-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-055",
+      "CN-ship-101"
+    ],
+    "caption": "055型",
+    "basis": "統幕の発表（レンハイ級）と艦番号「101」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-101",
+        "number": "101"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Nanchang (DDG-101) 20210825.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Nanchang_(DDG-101)_20210825.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/PLANS_Nanchang_%28DDG-101%29_20210825.jpg",
+    "width": 1608,
+    "height": 594,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-08-25",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_06.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-055-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-055"
+    ],
+    "caption": "055型",
+    "basis": "統幕の発表と艦番号「102」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Lhasa (DDG-102) 20220620.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Lhasa_(DDG-102)_20220620.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/PLANS_Lhasa_%28DDG-102%29_20220620.jpg",
+    "width": 1024,
+    "height": 548,
+    "author": "防衛省統合幕僚監部",
+    "date": "2022-06-20",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2022/press_pdf/p20220620_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2022/press_pdf/p20220620_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-102）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-052D-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052D",
+      "CN-ship-155"
+    ],
+    "caption": "052D型",
+    "basis": "統幕の発表（ルーヤンIII級）と艦番号「155」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-155",
+        "number": "155"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Nanjing (DDG-155) 20191127.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Nanjing_(DDG-155)_20191127.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/PLANS_Nanjing_%28DDG-155%29_20191127.jpg",
+    "width": 2130,
+    "height": 573,
+    "author": "防衛省統合幕僚監部",
+    "date": "2019-11-27",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20191128_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20191128_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052D-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052D",
+      "CN-ship-174"
+    ],
+    "caption": "052D型",
+    "basis": "統幕の発表と艦番号「174」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-174",
+        "number": "174"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Hefei (DDG-174) 20160524.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Hefei_(DDG-174)_20160524.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/PLANS_Hefei_%28DDG-174%29_20160524.jpg",
+    "width": 2047,
+    "height": 644,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-05-25",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160524_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160524_02.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052D-3",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052D",
+      "CN-ship-165-zhanjiang"
+    ],
+    "caption": "052D型",
+    "basis": "LIMA 2023（マレーシア）での係留。艦番号「165」。051 型の旧 165 とは別艦（2023 年・052D の艦形）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-165-zhanjiang",
+        "number": "165"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "CNS Zhanjiang LIMA 2023.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Zhanjiang_LIMA_2023.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/CNS_Zhanjiang_LIMA_2023.jpg",
+    "width": 4032,
+    "height": 3024,
+    "author": "Hiroki.loh.st",
+    "date": "2023-05-26",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hiroki.loh.st ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052DL-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052DL",
+      "CN-ship-122"
+    ],
+    "caption": "052DL型",
+    "basis": "統幕の発表と艦番号「122」。052D との見分けは艦番号による（写真では区別しにくい）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-122",
+        "number": "122"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Tangshan (DDG-122) 20211119.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Tangshan_(DDG-122)_20211119.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/PLANS_Tangshan_%28DDG-122%29_20211119.jpg",
+    "width": 1467,
+    "height": 468,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-11-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211119_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211119_03.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052DL-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052DL",
+      "CN-ship-156"
+    ],
+    "caption": "052DL型",
+    "basis": "統幕の発表と艦番号「156」。052D との見分けは艦番号による（写真では区別しにくい）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-156",
+        "number": "156"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Zibo (DDG-156) 20210825.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Zibo_(DDG-156)_20210825.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/PLANS_Zibo_%28DDG-156%29_20210825.jpg",
+    "width": 1433,
+    "height": 430,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-08-25",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_05.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052C-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052C",
+      "CN-ship-151"
+    ],
+    "caption": "052C型",
+    "basis": "統幕の発表（ルーヤンII級）と艦番号「151」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-151",
+        "number": "151"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Zhengzhou (DDG-151) 20150612.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Zhengzhou_(DDG-151)_20150612.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/PLANS_Zhengzhou_%28DDG-151%29_20150612.jpg",
+    "width": 2148,
+    "height": 872,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150612_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150612_06.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052C-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052C",
+      "CN-ship-150"
+    ],
+    "caption": "052C型",
+    "basis": "統幕の発表と艦番号「150」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-150",
+        "number": "150"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Changchun (DDG-150) 20150718.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Changchun_(DDG-150)_20150718.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/PLANS_Changchun_%28DDG-150%29_20150718.jpg",
+    "width": 2070,
+    "height": 649,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-07-18",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150718_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150718_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052C-3",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052C"
+    ],
+    "caption": "052C型",
+    "basis": "米海軍の RIMPAC 2014 の写真。説明に Haikou (DDG 171)",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "CNS Haikou DDG-171 participates in 2014 RIMPAC.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Haikou_DDG-171_participates_in_2014_RIMPAC.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/CNS_Haikou_DDG-171_participates_in_2014_RIMPAC.JPG",
+    "width": 4256,
+    "height": 2832,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Corey T. Jones",
+    "date": "2014-07-17",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Corey T. Jones）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 140717-N-UL721-079）",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-171）は depicts に入れない：艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-052B-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052B",
+      "CN-ship-169"
+    ],
+    "caption": "052B型",
+    "basis": "統幕の発表（ルーヤンI級）と艦番号「169」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-169",
+        "number": "169"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Wuhan (DDG-169) 20150610.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Wuhan_(DDG-169)_20150610.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/PLANS_Wuhan_%28DDG-169%29_20150610.jpg",
+    "width": 2115,
+    "height": 634,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052B-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052B",
+      "CN-ship-168"
+    ],
+    "caption": "052B型",
+    "basis": "統幕の発表と艦番号「168」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-168",
+        "number": "168"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Guangzhou (DDG-168) 20120506.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Guangzhou_(DDG-168)_20120506.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/PLANS_Guangzhou_%28DDG-168%29_20120506.jpg",
+    "width": 2109,
+    "height": 604,
+    "author": "防衛省統合幕僚監部",
+    "date": "2012-05-06",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2012/press_pdf/p20120508.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2012/press_pdf/p20120508.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-051C-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-051C",
+      "CN-ship-116"
+    ],
+    "caption": "051C型",
+    "basis": "統幕の発表（ルージョウ級）と艦番号「116」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-116",
+        "number": "116"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "CNS Shijiazhuang (DDG-116) 2.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Shijiazhuang_(DDG-116)_2.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/CNS_Shijiazhuang_%28DDG-116%29_2.jpg",
+    "width": 2130,
+    "height": 661,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-07-25",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-051C-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-051C",
+      "CN-ship-115"
+    ],
+    "caption": "051C型",
+    "basis": "統幕の発表。3 隻が写る（左が 115）。全体像の参考",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-115",
+        "number": "115"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "CNS Shenyang (DDG-115), CNS Hongzehu (AO-881) and CNS Yancheng (FFG-546).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Shenyang_(DDG-115),_CNS_Hongzehu_(AO-881)_and_CNS_Yancheng_(FFG-546).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/CNS_Shenyang_%28DDG-115%29%2C_CNS_Hongzehu_%28AO-881%29_and_CNS_Yancheng_%28FFG-546%29.jpg",
+    "width": 2250,
+    "height": 707,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-07-25",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-051B-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-051B",
+      "CN-ship-167"
+    ],
+    "caption": "051B型（深圳）",
+    "basis": "米海軍の写真（2003-10 グアム寄港）。艦番号「167」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-167",
+        "number": "167"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Chinese destroyer Shenzhen DDG167.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chinese_destroyer_Shenzhen_DDG167.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Chinese_destroyer_Shenzhen_DDG167.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "United States Navy, Photographer's Mate 2nd Class Nathanael T. Miller",
+    "date": "2003-10-12",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（United States Navy, Photographer's Mate 2nd Class Nathanael T. Miller）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍 Navy NewsStand の画像（ID 031022-N-7293M-013）",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-051B-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-051B"
+    ],
+    "caption": "051B型（深圳）",
+    "basis": "2018 年の一般公開。人が多く写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Shenzhen (DDG 167) in Shekou,Shenzhen,2018.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Shenzhen_(DDG_167)_in_Shekou,Shenzhen,2018.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Shenzhen_%28DDG_167%29_in_Shekou%2CShenzhen%2C2018.jpg",
+    "width": 7008,
+    "height": 2464,
+    "author": "李汉宗 (Lhzss8)",
+    "date": "2018-10-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：李汉宗 (Lhzss8) ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-167）は depicts に入れない：根拠に艦番号を読んだと書けない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-956E-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-956E"
+    ],
+    "caption": "956E型（ソブレメンヌイ級）",
+    "basis": "統幕の発表文に「ソブレメンヌイ級（艦番号「１３７」及び「１３９」）」。写真の艦は Commons の題で 137（目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Fuzhou (DDG-137) 20230915.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Fuzhou_(DDG-137)_20230915.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/PLANS_Fuzhou_%28DDG-137%29_20230915.jpg",
+    "width": 604,
+    "height": 170,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-09-15",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230915_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230915_06.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-137）は depicts に入れない：艦は Commons の題による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-956EM-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-956EM"
+    ],
+    "caption": "956EM型（ソブレメンヌイ級）",
+    "basis": "作者の説明に「DDG 138 Taizhou、2005-12 にサンクトペテルブルクで引き渡し」。引き渡し時の姿で、後の改装前（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "Taizhou2005Sankt-peterburg.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Taizhou2005Sankt-peterburg.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Taizhou2005Sankt-peterburg.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "en:User:Astrowikizhang",
+    "date": "2005-12",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：en:User:Astrowikizhang ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "en:Image:Destroyer sovremenny.jpg",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）。個艦（CN-ship-138）は depicts に入れない：艦は作者の説明による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-052-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052",
+      "CN-ship-112"
+    ],
+    "caption": "052型",
+    "basis": "統幕の発表（ルフ級）と艦番号「112」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-112",
+        "number": "112"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Harbin (DDG-112) 20160202.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Harbin_(DDG-112)_20160202.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/PLANS_Harbin_%28DDG-112%29_20160202.jpg",
+    "width": 2114,
+    "height": 557,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-02-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160203_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160203_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-052-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-052",
+      "CN-ship-112"
+    ],
+    "caption": "052型",
+    "basis": "統幕の発表（ルフ級）と艦番号「112」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-112",
+        "number": "112"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Harbin (DDG-112) 20160127.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Harbin_(DDG-112)_20160127.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/PLANS_Harbin_%28DDG-112%29_20160127.jpg",
+    "width": 1961,
+    "height": 621,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-01-28",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160127_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160127_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-051-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-051"
+    ],
+    "caption": "051型",
+    "basis": "記念艦として展示中の 162（2015）。現役時と装備が違う場合がある",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANS Nanning (DDG-162) 1.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Nanning_(DDG-162)_1.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/PLANS_Nanning_%28DDG-162%29_1.jpg",
+    "width": 5616,
+    "height": 3744,
+    "author": "fzgfzy",
+    "date": "2015-02-05",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：fzgfzy ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-162）は depicts に入れない：根拠に艦番号を読んだと書けない（展示の記念艦）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-054B-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054B",
+      "CN-ship-545"
+    ],
+    "caption": "054B型",
+    "basis": "統幕の発表と艦番号「545」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-545",
+        "number": "545"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Luohe (FFG-545) 20260519.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Luohe_(FFG-545)_20260519.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/PLANS_Luohe_%28FFG-545%29_20260519.jpg",
+    "width": 610,
+    "height": 172,
+    "author": "防衛省統合幕僚監部",
+    "date": "2026-05-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-054A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054A",
+      "CN-ship-546"
+    ],
+    "caption": "054A型",
+    "basis": "統幕の発表（ジャンカイII級）と艦番号「546」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-546",
+        "number": "546"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Yancheng (FFG-546) 20190819.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Yancheng_(FFG-546)_20190819.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/PLANS_Yancheng_%28FFG-546%29_20190819.jpg",
+    "width": 2178,
+    "height": 732,
+    "author": "防衛省統合幕僚監部",
+    "date": "2019-08-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-054A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054A"
+    ],
+    "caption": "054A型",
+    "basis": "米海軍の RIMPAC 2016 の写真。説明に Hengshui (572)",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Forty Ships and Submarines Steam in Close Formation During RIMPAC - Hengshui (572) 160728-N-SI773-1974.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Forty_Ships_and_Submarines_Steam_in_Close_Formation_During_RIMPAC_-_Hengshui_(572)_160728-N-SI773-1974.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Forty_Ships_and_Submarines_Steam_in_Close_Formation_During_RIMPAC_-_Hengshui_%28572%29_160728-N-SI773-1974.jpg",
+    "width": 4772,
+    "height": 3176,
+    "author": "Petty Officer 1st Class Ace Rheaume",
+    "date": "2016-07-28",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Petty Officer 1st Class Ace Rheaume）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.dvidshub.net/image/2756113/forty-ships-and-submarines-steam-close-formation-during-rimpac-hengshui-572",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-572）は depicts に入れない：艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-054-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054",
+      "CN-ship-525"
+    ],
+    "caption": "054型",
+    "basis": "統幕の発表（ジャンカイI級）と艦番号「525」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-525",
+        "number": "525"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Ma'anshan (FFG-525) 20151213.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Ma%27anshan_(FFG-525)_20151213.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/PLANS_Ma%27anshan_%28FFG-525%29_20151213.jpg",
+    "width": 2122,
+    "height": 630,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-12-13",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-054-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054",
+      "CN-ship-526"
+    ],
+    "caption": "054型",
+    "basis": "統幕の発表と艦番号「526」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-526",
+        "number": "526"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Wenzhou (FFG-526) 20151213.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Wenzhou_(FFG-526)_20151213.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/PLANS_Wenzhou_%28FFG-526%29_20151213.jpg",
+    "width": 2044,
+    "height": 592,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-12-13",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-053H3-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-053H3",
+      "CN-ship-564"
+    ],
+    "caption": "053H3型",
+    "basis": "統幕の発表（ジャンウェイII級）と艦番号「564」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-564",
+        "number": "564"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Yichang (FFG-564) 20190819.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Yichang_(FFG-564)_20190819.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/PLANS_Yichang_%28FFG-564%29_20190819.jpg",
+    "width": 2574,
+    "height": 836,
+    "author": "防衛省統合幕僚監部",
+    "date": "2019-08-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-053H3-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-053H3",
+      "CN-ship-527"
+    ],
+    "caption": "053H3型",
+    "basis": "統幕の発表と艦番号「527」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-527",
+        "number": "527"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "CNS Luoyang (FFG-527).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CNS_Luoyang_(FFG-527).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/CNS_Luoyang_%28FFG-527%29.jpg",
+    "width": 2129,
+    "height": 794,
+    "author": "防衛省統合幕僚監部",
+    "date": "2014-07-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2014/press_pdf/p20140712.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2014/press_pdf/p20140712.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-053H2G-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-053H2G",
+      "CN-ship-540-huainan"
+    ],
+    "caption": "053H2G型",
+    "basis": "米国防総省の写真（1994）。ファイル名の Huiman は Huainan の誤記と見られる。艦番号「540」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-540-huainan",
+        "number": "540"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Starboard side view of PRC Huiman (F-540).JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Starboard_side_view_of_PRC_Huiman_(F-540).JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Starboard_side_view_of_PRC_Huiman_%28F-540%29.JPEG",
+    "width": 2840,
+    "height": 1810,
+    "author": "U.S. Navy",
+    "date": "1994",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.defenseimagery.mil/imagery.html#guid=ccdf564dc69b56de4e201430e7e26ae3a0cf303b",
+    "retrieved": "2026-12-11",
+    "note": "撮影日の Commons の表記は「5/1/1994」で、月と日の順が分からないので年だけにした"
+  },
+  {
+    "id": "CN-img-cls-053H2G-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-053H2G",
+      "CN-ship-540-huainan"
+    ],
+    "caption": "053H2G型",
+    "basis": "Flickr（CC BY 2.0）。艦番号「540」。現 054A の 540 とは別艦（2012 年）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-540-huainan",
+        "number": "540"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANS Huainan (FFG-540) 20121019.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Huainan_(FFG-540)_20121019.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/PLANS_Huainan_%28FFG-540%29_20121019.jpg",
+    "width": 2339,
+    "height": 1507,
+    "author": "Charles W Clark",
+    "date": "2012-10-19",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：Charles W Clark ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/darkcurrent/8102683195",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-056-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-056",
+      "CN-ship-596"
+    ],
+    "caption": "056型",
+    "basis": "香港での航行（2019）。艦番号「596」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-596",
+        "number": "596"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "596 Huizhou.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:596_Huizhou.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/596_Huizhou.jpg",
+    "width": 2446,
+    "height": 1631,
+    "author": "trey333",
+    "date": "2019-11-28",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：trey333 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-056A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-056A",
+      "CN-ship-655"
+    ],
+    "caption": "056A型",
+    "basis": "統幕の発表（ジャンダオ級）と艦番号「502」。502 は後に 054A に再使用（この写真は 2017 年の 056A）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-655",
+        "number": "502"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Huangshi (FSG-502) 20170815.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Huangshi_(FSG-502)_20170815.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/PLANS_Huangshi_%28FSG-502%29_20170815.jpg",
+    "width": 1928,
+    "height": 593,
+    "author": "防衛省統合幕僚監部",
+    "date": "2017-08-16",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2017/press_pdf/p20170815_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2017/press_pdf/p20170815_02.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-056A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-056A",
+      "CN-ship-649"
+    ],
+    "caption": "056A型",
+    "basis": "統幕の発表と艦番号「649」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-649",
+        "number": "649"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Guangyuan (FSG-649) 20210901.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Guangyuan_(FSG-649)_20210901.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/PLANS_Guangyuan_%28FSG-649%29_20210901.jpg",
+    "width": 1650,
+    "height": 475,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-09-01",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210901_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210901_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-091-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-091"
+    ],
+    "caption": "091型",
+    "basis": "青島の海軍博物館で展示中の長征1号（401）",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "青岛中国海军博物馆长征1号核潜艇 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%9B%BD%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E9%95%BF%E5%BE%811%E5%8F%B7%E6%A0%B8%E6%BD%9C%E8%89%87_01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%9B%BD%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E9%95%BF%E5%BE%811%E5%8F%B7%E6%A0%B8%E6%BD%9C%E8%89%87_01.jpg",
+    "width": 3872,
+    "height": 2592,
+    "author": "StefanTsingtauer",
+    "date": "2017-08-27",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：StefanTsingtauer ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-401）は depicts に入れない：根拠に艦番号を読んだと書けない（展示の記念艦）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-091-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-091",
+      "CN-ship-405"
+    ],
+    "caption": "091型",
+    "basis": "米国防総省の写真（1993）。艦番号「405」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-405",
+        "number": "405"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Han class.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Han_class.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Han_class.jpg",
+    "width": 3000,
+    "height": 1943,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1993-04-01",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（DN-SN-94-00790）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国防総省の画像（DN-SN-94-00790）",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-039A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-039A"
+    ],
+    "caption": "039A型（個艦は不明）",
+    "basis": "米海軍の写真（2011 舟山）。説明は「Yuan」。艦橋の一部だけで、039A/039B の別と個艦は不明",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "Mike Mullen departs the Chinese Navy submarine Yuan at the Zhoushan Naval Base.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mike_Mullen_departs_the_Chinese_Navy_submarine_Yuan_at_the_Zhoushan_Naval_Base.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Mike_Mullen_departs_the_Chinese_Navy_submarine_Yuan_at_the_Zhoushan_Naval_Base.jpg",
+    "width": 3000,
+    "height": 1996,
+    "author": "Petty Officer 1st Class Chad J. McNeeley, U.S. Navy",
+    "date": "2011-07-13",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Petty Officer 1st Class Chad J. McNeeley, U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "www.defense.gov",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-039G-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-039G"
+    ],
+    "caption": "039G型（個艦は不明）",
+    "basis": "米国防総省の写真（2012 青島）。説明は「039 Submarine」。039/039G の別と個艦は不明",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "Secretary of Defense Leon E. Panetta disembarks from a Chinese 039 Submarine in Qingdao China, Sept. 20, 2012.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_Defense_Leon_E._Panetta_disembarks_from_a_Chinese_039_Submarine_in_Qingdao_China,_Sept._20,_2012.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Secretary_of_Defense_Leon_E._Panetta_disembarks_from_a_Chinese_039_Submarine_in_Qingdao_China%2C_Sept._20%2C_2012.jpg",
+    "width": 3799,
+    "height": 2532,
+    "author": "Erin A. Kirk-Cuomo",
+    "date": "2012-09-20",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Erin A. Kirk-Cuomo）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/secdef/8007169895",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-072A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-072A",
+      "CN-ship-997"
+    ],
+    "caption": "072A型",
+    "basis": "統幕の発表（ユーティンII級戦車揚陸艦）と艦番号「997」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-997",
+        "number": "997"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Yunwu Mountain (LST-997) 20150817.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Yunwu_Mountain_(LST-997)_20150817.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/PLANS_Yunwu_Mountain_%28LST-997%29_20150817.jpg",
+    "width": 1974,
+    "height": 563,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-08-17",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150817_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150817_03.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-074-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-074",
+      "CN-ship-7595"
+    ],
+    "caption": "074型",
+    "basis": "香港駐留部隊の揚陸艇。艦番号「7595」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-7595",
+        "number": "7595"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "駐港部隊艦艇大隊 - 7595登陸艇.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A_-_7595%E7%99%BB%E9%99%B8%E8%89%87.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A_-_7595%E7%99%BB%E9%99%B8%E8%89%87.JPG",
+    "width": 1829,
+    "height": 1200,
+    "author": "Tksteven",
+    "date": "2012-05-14",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Tksteven ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-074-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-074",
+      "CN-ship-7593"
+    ],
+    "caption": "074型",
+    "basis": "香港駐留部隊の揚陸艇。艦番号「7593」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-7593",
+        "number": "7593"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "駐港部隊艦艇大隊 - 7593登陸艇.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A_-_7593%E7%99%BB%E9%99%B8%E8%89%87.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A_-_7593%E7%99%BB%E9%99%B8%E8%89%87.JPG",
+    "width": 2171,
+    "height": 1200,
+    "author": "Tksteven",
+    "date": "2012-05-14",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Tksteven ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-901-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-901",
+      "CN-ship-901"
+    ],
+    "caption": "901型",
+    "basis": "統幕の発表（フユ級高速戦闘支援艦）と艦番号「965」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-901",
+        "number": "965"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Hulun Lake (AOE-965) 20190611.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Hulun_Lake_(AOE-965)_20190611.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/PLANS_Hulun_Lake_%28AOE-965%29_20190611.jpg",
+    "width": 1472,
+    "height": 433,
+    "author": "防衛省統合幕僚監部",
+    "date": "2019-06-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190611_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190611_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-901-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-901"
+    ],
+    "caption": "901型",
+    "basis": "統幕の発表文に「フユ級高速戦闘支援艦」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Hulunhu (AOE-965) 20210427.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Hulunhu_(AOE-965)_20210427.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/PLANS_Hulunhu_%28AOE-965%29_20210427.png",
+    "width": 1488,
+    "height": 490,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-04-27",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210427_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210427_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-901）は depicts に入れない：艦は発表文による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-903-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-903"
+    ],
+    "caption": "903型",
+    "basis": "統幕の発表（フチ級補給艦）と艦番号「886」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Qiandao Lake (AFS-886) 20200529.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Qiandao_Lake_(AFS-886)_20200529.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/PLANS_Qiandao_Lake_%28AFS-886%29_20200529.jpg",
+    "width": 1651,
+    "height": 525,
+    "author": "防衛省統合幕僚監部",
+    "date": "2020-05-29",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200529_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200529_02.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-886）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-903-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-903",
+      "CN-ship-886"
+    ],
+    "caption": "903型",
+    "basis": "米海軍の写真（2015-11）。艦番号「886」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-886",
+        "number": "886"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Qiandao Lake (AFS-886) 20151103 2.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Qiandao_Lake_(AFS-886)_20151103_2.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/PLANS_Qiandao_Lake_%28AFS-886%29_20151103_2.jpg",
+    "width": 4256,
+    "height": 2832,
+    "author": "Timothy Schumaker, Mark Andrew Hays, Stephanie Turo",
+    "date": "2015-11-03",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Timothy Schumaker, Mark Andrew Hays, Stephanie Turo）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.navy.mil/viewGallery.asp",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-903A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-903A",
+      "CN-ship-903"
+    ],
+    "caption": "903A型",
+    "basis": "統幕の発表（フチ級補給艦）と艦番号「968」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-903",
+        "number": "968"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Kekexili Lake (AFS-968) 20200319.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Kekexili_Lake_(AFS-968)_20200319.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/PLANS_Kekexili_Lake_%28AFS-968%29_20200319.jpg",
+    "width": 3891,
+    "height": 1120,
+    "author": "防衛省統合幕僚監部",
+    "date": "2020-03-19",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200319_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200319_02.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-903A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-903A",
+      "CN-ship-889"
+    ],
+    "caption": "903A型",
+    "basis": "統幕の発表と艦番号「889」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-889",
+        "number": "889"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Tai Lake (AOR-889) 20150911.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Tai_Lake_(AOR-889)_20150911.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/PLANS_Tai_Lake_%28AOR-889%29_20150911.jpg",
+    "width": 2154,
+    "height": 598,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-09-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-920-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-920",
+      "CN-ship-866"
+    ],
+    "caption": "920型",
+    "basis": "統幕の発表（アンウェイ級病院船）と艦番号「866」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-866",
+        "number": "866"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLANS Daishan Island (AH-866) 20160617.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Daishan_Island_(AH-866)_20160617.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/PLANS_Daishan_Island_%28AH-866%29_20160617.jpg",
+    "width": 2063,
+    "height": 813,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-06-18",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-926-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-926",
+      "CN-ship-832"
+    ],
+    "caption": "926型",
+    "basis": "統幕の発表（ダーラオ級潜水艦救難艦）と艦番号「867」。当方のデータでは、この艦の艦番号と艦名が出典で割れる（WE-926 は 867「長島」、WZ-926 は 832「向陽湖」）。病院船の 867（絲路方舟）とは別艦",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-832",
+        "number": "867"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANS Chang Island (ORS-867) 20160617.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Chang_Island_(ORS-867)_20160617.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/PLANS_Chang_Island_%28ORS-867%29_20160617.jpg",
+    "width": 2075,
+    "height": 664,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-06-18",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-925-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-925"
+    ],
+    "caption": "925型",
+    "basis": "統幕の発表（ダージャン級潜水艦救難艦）と写真の艦番号「861」。861 は長興島の旧番号と見られる（当方のデータは「北救121」）",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANS Changxing Island (ORS-861) 20160328.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Changxing_Island_(ORS-861)_20160328.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/PLANS_Changxing_Island_%28ORS-861%29_20160328.jpg",
+    "width": 2190,
+    "height": 691,
+    "author": "防衛省統合幕僚監部",
+    "date": "2016-03-29",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160328_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160328_02.pdf",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-121-changxingdao）は depicts に入れない：写真の艦番号 861 は当方のデータ（北救121 長興島）の艦番号に無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-927-dakai-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-927-dakai"
+    ],
+    "caption": "927型（潜水艦支援艦）",
+    "basis": "統幕の発表文に「ダカイ級潜水艦救難艦（艦番号「８４１」）」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Xi Lake (ORS-841) 20250814.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Xi_Lake_(ORS-841)_20250814.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/PLANS_Xi_Lake_%28ORS-841%29_20250814.jpg",
+    "width": 594,
+    "height": 167,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-08-14",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250814_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250814_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-841-xihu）は depicts に入れない：艦は発表文による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-815-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-815"
+    ],
+    "caption": "815型",
+    "basis": "統幕の発表文に「ドンディアオ級情報収集艦（艦番号「７９１」）」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Polaris (AGI-791) 20230406.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Polaris_(AGI-791)_20230406.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/PLANS_Polaris_%28AGI-791%29_20230406.jpg",
+    "width": 604,
+    "height": 170,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-04-06",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230406_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230406_03.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-791）は depicts に入れない：艦は発表文による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-815-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-815",
+      "CN-ship-791"
+    ],
+    "caption": "815型",
+    "basis": "統幕の発表（ドンディアオ級 1 隻）と艦番号「851」（改番前）",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-791",
+        "number": "851"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANS Beijixing (AGI-851).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Beijixing_(AGI-851).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/PLANS_Beijixing_%28AGI-851%29.jpg",
+    "width": 1990,
+    "height": 745,
+    "author": "防衛省統合幕僚監部",
+    "date": "2014-12-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2014/press_pdf/p20141213.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2014/press_pdf/p20141213.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-815A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-815A"
+    ],
+    "caption": "815A型",
+    "basis": "統幕の発表と艦番号「799」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Venus (AGI-799) 20240729.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Venus_(AGI-799)_20240729.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/PLANS_Venus_%28AGI-799%29_20240729.jpg",
+    "width": 948,
+    "height": 267,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-07-29",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240729_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240729_04.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-799）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-815A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-815A"
+    ],
+    "caption": "815A型",
+    "basis": "統幕の発表と艦番号「795」（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "PLANS Megrez (AGI-795) 20240509.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANS_Megrez_(AGI-795)_20240509.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/PLANS_Megrez_%28AGI-795%29_20240509.jpg",
+    "width": 946,
+    "height": 267,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-05-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240509_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240509_01.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-795）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-cls-081-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-081",
+      "CN-ship-705"
+    ],
+    "caption": "081型",
+    "basis": "統幕の発表と艦番号「805」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-705",
+        "number": "805"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "PLAN-081-805.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLAN-081-805.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/PLAN-081-805.jpg",
+    "width": 929,
+    "height": 428,
+    "author": "防衛省統合幕僚監部",
+    "date": "2009-04-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2009/press_pdf/p20090404_b.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "http://www.mod.go.jp/js/Press/press2009/press_pdf/p20090404_b.pdf",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-037II-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-037II",
+      "CN-ship-771"
+    ],
+    "caption": "037II型",
+    "basis": "香港駐留部隊のミサイル艇。作者の説明に「037II型-771」。艦番号「771」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-771",
+        "number": "771"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "駐港部隊艦艇大隊037II型-771導彈艦.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A037II%E5%9E%8B-771%E5%B0%8E%E5%BD%88%E8%89%A6.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A037II%E5%9E%8B-771%E5%B0%8E%E5%BD%88%E8%89%A6.JPG",
+    "width": 2309,
+    "height": 1200,
+    "author": "Tksteven",
+    "date": "2012-05-14",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Tksteven ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-cls-037II-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-037II",
+      "CN-ship-772"
+    ],
+    "caption": "037II型",
+    "basis": "香港駐留部隊のミサイル艇。ファイル名に「037II型-772」。艦番号「772」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-772",
+        "number": "772"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "駐港部隊艦艇大隊037II型-772導彈艦 2012b.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A037II%E5%9E%8B-772%E5%B0%8E%E5%BD%88%E8%89%A6_2012b.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/%E9%A7%90%E6%B8%AF%E9%83%A8%E9%9A%8A%E8%89%A6%E8%89%87%E5%A4%A7%E9%9A%8A037II%E5%9E%8B-772%E5%B0%8E%E5%BD%88%E8%89%A6_2012b.JPG",
+    "width": 3012,
+    "height": 1200,
+    "author": "Tksteven",
+    "date": "2012-05-14",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Tksteven ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-HHQ-9-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-9"
+    ],
+    "caption": "海紅旗-9。写っている艦・場所：陸上型 HQ-9 の発射車（展示）",
+    "basis": "陸上型。艦載の HHQ-9 そのものではない。説明は「红旗-9地空导弹」",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "HQ-9 Surface-to-air missiles 20170919.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HQ-9_Surface-to-air_missiles_20170919.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/HQ-9_Surface-to-air_missiles_20170919.jpg",
+    "width": 2560,
+    "height": 1920,
+    "author": "Tyg728",
+    "date": "2017-09-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "陸上型 HQ-9 の発射車の展示で、艦載の海紅旗-9 そのものではない。確度は low"
+  },
+  {
+    "id": "CN-img-eq-HHQ-16-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-16"
+    ],
+    "caption": "海紅旗-16。写っている艦・場所：054A 型 徐州（530）",
+    "basis": "米海軍の写真（2012）。説明に「HQ-16 VLS SAM Launchers on Type 054A Frigate Xuzhou」。写るのは VLS の蓋で、弾は見えない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "HQ-16 VLS SAM Launchers.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HQ-16_VLS_SAM_Launchers.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/HQ-16_VLS_SAM_Launchers.jpg",
+    "width": 2592,
+    "height": 1853,
+    "author": "Chief Mass Communication Specialist Sam Shavers",
+    "date": "2012-11-29",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Chief Mass Communication Specialist Sam Shavers）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 121129-N-AC887-009）",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-HHQ-10-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-10"
+    ],
+    "caption": "海紅旗-10。写っている艦・場所：056 型（艦番号は読めない）",
+    "basis": "題は FL-3000N（輸出名）。056 型の後部の 8 連装発射機（赤い蓋）。当方のデータは FL-3000N と HHQ-10 の弾は同じでないとする。発射機の外見の参考",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Type 056 corvette FL-3000N 8-round SAM launcher.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Type_056_corvette_FL-3000N_8-round_SAM_launcher.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Type_056_corvette_FL-3000N_8-round_SAM_launcher.jpg",
+    "width": 969,
+    "height": 600,
+    "author": "樱井千一",
+    "date": "2013-05-15",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：樱井千一 ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-HHQ-7-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-7"
+    ],
+    "caption": "海紅旗-7。写っている艦・場所：青島の海軍博物館の展示",
+    "basis": "作者の説明に「HHQ-7 launcher (left) and HHQ-7 missile (right) at the PLA Naval Museum in Qingdao」。発射機と弾の両方が写る",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "HHQ-7 launcher and missile.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HHQ-7_launcher_and_missile.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/HHQ-7_launcher_and_missile.jpg",
+    "width": 4000,
+    "height": 6000,
+    "author": "Benlisquare",
+    "date": "2025-05-13",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Benlisquare ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-HHQ-7-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-7",
+      "CN-eq-H-PJ-33"
+    ],
+    "caption": "052 型 青島（113）の海紅旗-7 の発射機（左）と H/PJ-33 100 mm 連装砲（右）",
+    "basis": "作者の説明に「HQ-7 missile launcher (left), Type H/PJ33A dual 100 mm gun」。2013 年シドニーの国際観艦式。CN-eq-H-PJ-33：右が H/PJ-33A 連装 100 mm 砲",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "RAN-IFR 2013 D3 176.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:RAN-IFR_2013_D3_176.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/RAN-IFR_2013_D3_176.JPG",
+    "width": 4928,
+    "height": 3264,
+    "author": "Saberwyn",
+    "date": "2013-10-05",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Saberwyn ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-113）は depicts に入れない：艦は作者の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-eq-YJ-62-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-62"
+    ],
+    "caption": "鷹撃-62。写っている艦・場所：鷹撃-62A の地上発射車（軍事博物館）",
+    "basis": "説明に「鹰击-62A岸舰导弹发射车，拍摄于中国人民革命军事博物馆」。地上型の発射車で、艦載の発射機ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "YJ-62 Anti-ship missiles 20170716.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:YJ-62_Anti-ship_missiles_20170716.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/YJ-62_Anti-ship_missiles_20170716.jpg",
+    "width": 2400,
+    "height": 1800,
+    "author": "Tyg728",
+    "date": "2017-07-16",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "RU-img-eq-3M-54E-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-3M-54E"
+    ],
+    "caption": "3M-54E。写っている艦・場所：展示の実物大（Club-S 用 3M-54E）",
+    "basis": "撮影者の説明に「3М-54Э ... Калибр-ПЛЭ/Club-S」。画像に撮影者の透かし（© Vitaly V. Kuzmin）があり、消さないこと。中国の 636 型潜水艦の搭載品と同じ系統",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "3M-54E submarine launched anti-ship missile from Kalibr-PLE-Club-S system 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:3M-54E_submarine_launched_anti-ship_missile_from_Kalibr-PLE-Club-S_system_01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/3M-54E_submarine_launched_anti-ship_missile_from_Kalibr-PLE-Club-S_system_01.jpg",
+    "width": 2250,
+    "height": 1500,
+    "author": "Vitaly V. Kuzmin",
+    "date": "2011-08-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Vitaly V. Kuzmin（vitalykuzmin.net） ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す。画像の撮影者の透かし（© Vitaly V. Kuzmin）を消さない",
+    "origin_url": "http://vitalykuzmin.net",
+    "retrieved": "2026-12-11",
+    "note": "vitalykuzmin.net の写真の CC BY-SA 4.0 の許諾（Commons の VRT の記録あり）による。2017-08-30 より前にその頁にあった写真に限る条件"
+  },
+  {
+    "id": "RU-img-eq-3M-54E-2",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-3M-54E"
+    ],
+    "caption": "3M-54E。写っている艦・場所：模型（MAKS-2009）",
+    "basis": "作者の説明に「Maquette of 3M-54E」。模型（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "3M-54E missile MAKS2009.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:3M-54E_missile_MAKS2009.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/3M-54E_missile_MAKS2009.jpg",
+    "width": 2284,
+    "height": 949,
+    "author": "Allocer",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Allocer ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）"
+  },
+  {
+    "id": "CN-img-eq-JL-1-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-JL-1"
+    ],
+    "caption": "巨浪-1。写っている艦・場所：青島の海軍博物館の展示弾",
+    "basis": "説明に「青岛海军博物馆——巨浪一号（JL-1）导弹」",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "海军博物馆——巨浪一号（JL-1）导弹（功勋弹）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E2%80%94%E2%80%94%E5%B7%A8%E6%B5%AA%E4%B8%80%E5%8F%B7%EF%BC%88JL-1%EF%BC%89%E5%AF%BC%E5%BC%B9%EF%BC%88%E5%8A%9F%E5%8B%8B%E5%BC%B9%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E2%80%94%E2%80%94%E5%B7%A8%E6%B5%AA%E4%B8%80%E5%8F%B7%EF%BC%88JL-1%EF%BC%89%E5%AF%BC%E5%BC%B9%EF%BC%88%E5%8A%9F%E5%8B%8B%E5%BC%B9%EF%BC%89.jpg",
+    "width": 2992,
+    "height": 4000,
+    "author": "Sprt98",
+    "date": "2023-03-10",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Sprt98 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-H-PJ-33-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-H-PJ-33"
+    ],
+    "caption": "H/PJ-33 100 mm 連装砲。写っている艦・場所：051B 型 深圳（167）",
+    "basis": "作者の説明に「Type 79A twin barrel 100 mm turret on ... Shenzhen」。79A 型は当方の H/PJ-33 の行の派生名（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "Chinese HQ-7 and Type 79A 100mm turret.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chinese_HQ-7_and_Type_79A_100mm_turret.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Chinese_HQ-7_and_Type_79A_100mm_turret.jpg",
+    "width": 1273,
+    "height": 888,
+    "author": "Megapixie",
+    "date": "2007-11",
+    "license": {
+      "code": "PD-self",
+      "name": "パブリックドメイン（作者が PD として公開と Commons の頁に表示）",
+      "url": "https://commons.wikimedia.org/wiki/File:Chinese_HQ-7_and_Type_79A_100mm_turret.jpg"
+    },
+    "credit": "写真：Megapixie ／ パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）。個艦（CN-ship-167）は depicts に入れない：艦は作者の説明による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-eq-AK-130-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-AK-130"
+    ],
+    "caption": "AK-130。写っている艦・場所：ロシアの巡洋艦ワリャーグ（011）",
+    "basis": "作者の説明による。中国の 956E 型の搭載品と同じ型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "The Varyag (011) Cruiser's AK-130 Main Gun.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_Varyag_(011)_Cruiser%27s_AK-130_Main_Gun.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/The_Varyag_%28011%29_Cruiser%27s_AK-130_Main_Gun.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-04-21",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "RU-img-eq-AK-130-2",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-AK-130"
+    ],
+    "caption": "AK-130。写っている艦・場所：ロシアの駆逐艦アドミラル・チャバネンコ",
+    "basis": "米海軍の写真（2011 FRUKUS）。説明に AK-130",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Flickr - Official U.S. Navy Imagery - Russian navy destroyer fires the AK-130-MR-184130 mm gun at a distant target during a gunnery exercise.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Russian_navy_destroyer_fires_the_AK-130-MR-184130_mm_gun_at_a_distant_target_during_a_gunnery_exercise.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Flickr_-_Official_U.S._Navy_Imagery_-_Russian_navy_destroyer_fires_the_AK-130-MR-184130_mm_gun_at_a_distant_target_during_a_gunnery_exercise.jpg",
+    "width": 2520,
+    "height": 1800,
+    "author": "Official Navy Page from United States of America MC3 Darren Moore/U.S. Navy",
+    "date": "2011-06-29",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Official Navy Page from United States of America MC3 Darren Moore/U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Russian navy destroyer fires the AK-130-MR-184130 mm gun at a distant target during a gunnery exercise",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-H-PJ-26-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-H-PJ-26"
+    ],
+    "caption": "H/PJ-26 76 mm 砲。写っている艦・場所：パキスタン海軍 F-22P 型 PNS Saif（253）",
+    "basis": "作者の説明に「PJ-26 Main 76 mm Gun」。輸出先の艦の搭載品で、中国艦ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PNS Saif - PJ-26 Gun.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PNS_Saif_-_PJ-26_Gun.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/PNS_Saif_-_PJ-26_Gun.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-12-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-1130-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-1130"
+    ],
+    "caption": "1130型。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "作者の説明に「Type 1130 CIWS of the Wuhu (539), a Type 054A Frigate」。2019-01 マニラ寄港",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 1130 CIWS.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_1130_CIWS.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Wuhu_%28539%29_Frigate_-_Type_1130_CIWS.jpg",
+    "width": 4488,
+    "height": 2358,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-539-wuhu）は depicts に入れない：艦は作者の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "CN-img-eq-1130-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-1130"
+    ],
+    "caption": "1130型。写っている艦・場所：054A 型 邯鄲（579）",
+    "basis": "作者の説明による。2019-01 マニラ寄港",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Handan (579) Frigate - Type 1130 CIWS - Side View.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Handan_(579)_Frigate_-_Type_1130_CIWS_-_Side_View.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Handan_%28579%29_Frigate_-_Type_1130_CIWS_-_Side_View.jpg",
+    "width": 4546,
+    "height": 2479,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "個艦（CN-ship-579）は depicts に入れない：艦は作者の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-eq-AK-630-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-AK-630"
+    ],
+    "caption": "AK-630。写っている艦・場所：ソ連艦（艦名なし）",
+    "basis": "米国防総省の写真（1985）。説明に「AK-630 ... used aboard Soviet naval combatants」",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "The AK-630 gatling-action six barrel gun.JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_AK-630_gatling-action_six_barrel_gun.JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/The_AK-630_gatling-action_six_barrel_gun.JPEG",
+    "width": 2988,
+    "height": 2052,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1985-10-01",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（VIRIN DN-SN-86-00681）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.dodmedia.osd.mil",
+    "origin": "米国防総省の画像（VIRIN DN-SN-86-00681）",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-382-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-382"
+    ],
+    "caption": "382型。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "作者の説明による（2019-01 マニラ）",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 382 Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_382_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Wuhu_%28539%29_Frigate_-_Type_382_Radar.jpg",
+    "width": 4608,
+    "height": 2592,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "RU-img-eq-Fregat-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-Fregat"
+    ],
+    "caption": "Fregat。写っている艦・場所：ロシアの巡洋艦ワリャーグ（011）",
+    "basis": "作者の説明に MR-710 Fregat。当方の Fregat の行（MR-710 系）の元型。956E の搭載は Fregat-M（MR-710M）で細部が違う",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "The Varyag (011) Cruiser's MR-710 Fregat Air-Surface Search Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_Varyag_(011)_Cruiser%27s_MR-710_Fregat_Air-Surface_Search_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/The_Varyag_%28011%29_Cruiser%27s_MR-710_Fregat_Air-Surface_Search_Radar.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-04-21",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "RU-img-eq-Fregat-2",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-Fregat"
+    ],
+    "caption": "Fregat。写っている艦・場所：ソ連の 956 型 Otchayannyy",
+    "basis": "米国防総省の写真（1988）。説明は艦の中央部の写真。題が Fregat-M（956 型の搭載品）（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "Fregat-M DD 956 prj Otlichny.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fregat-M_DD_956_prj_Otlichny.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Fregat-M_DD_956_prj_Otlichny.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "US Navy DN-SN-90-02216",
+    "date": "1988",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（US Navy DN-SN-90-02216）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.defenseimagery.mil/imagery.html#guid=58cac2ec82125d728fc34dad91a086b88a8e7f73",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）。撮影日の Commons の表記は 1988-01-01 で、年の初日なので年だけにした"
+  },
+  {
+    "id": "RU-img-eq-MR-750-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-MR-750"
+    ],
+    "caption": "MR-750。写っている艦・場所：ロシアの駆逐艦アドミラル・トリブツ",
+    "basis": "作者の説明に「MR-750 Fregat-MA」。当方の MR-750 の行は別名に Top Steer・Fregat-M2 を書いており、Fregat-MA との呼び名のずれを確かめてから使う",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "MR-750 Fregat-MA radar(front view) on board Russian Navy destroyer Admiral Tributs(BPK-564) at JMSDF Maizuru Naval Base January 21, 2016.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:MR-750_Fregat-MA_radar(front_view)_on_board_Russian_Navy_destroyer_Admiral_Tributs(BPK-564)_at_JMSDF_Maizuru_Naval_Base_January_21,_2016.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/MR-750_Fregat-MA_radar%28front_view%29_on_board_Russian_Navy_destroyer_Admiral_Tributs%28BPK-564%29_at_JMSDF_Maizuru_Naval_Base_January_21%2C_2016.jpg",
+    "width": 6000,
+    "height": 3376,
+    "author": "Hunini",
+    "date": "2017-01-21",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "食い違い：写真の説明は「MR-750 Fregat-MA」だが、当方の MR-750 の行の別名は Top Steer・Fregat-M2。呼び名のずれは確かめておらず、装備の行は変えない"
+  },
+  {
+    "id": "RU-img-eq-MR-750-2",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-MR-750"
+    ],
+    "caption": "MR-750。写っている艦・場所：ロシアの国境警備艦ヴォロフスキー",
+    "basis": "米沿岸警備隊の写真（2009）の切り抜き。説明に「MR-750 Fregat-MA」。当方の MR-750 の行の別名（Top Steer・Fregat-M2）との呼び名のずれは確かめていない（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "MR-750 «Fregat-MA» on border guard ship «Vorovskiy», 2009 (2).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:MR-750_%C2%ABFregat-MA%C2%BB_on_border_guard_ship_%C2%ABVorovskiy%C2%BB,_2009_(2).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/MR-750_%C2%ABFregat-MA%C2%BB_on_border_guard_ship_%C2%ABVorovskiy%C2%BB%2C_2009_%282%29.jpg",
+    "width": 1210,
+    "height": 960,
+    "author": "U.S. Coast Guard, Petty Officer 1st Class Allyson E.T. Conroy",
+    "date": "2009-08-26",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Coast Guard（Petty Officer 1st Class Allyson E.T. Conroy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "U.S. Coast Guard Visual Information Gallery Photo - 090826-G-7510C-036 Coast Guard Cutter Midget, Pacific Unity 2009 (FOR RELEASE) (cropped)",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）。食い違い：写真の説明は「MR-750 Fregat-MA」だが、当方の MR-750 の行の別名は Top Steer・Fregat-M2。呼び名のずれは確かめておらず、装備の行は変えない"
+  },
+  {
+    "id": "CN-img-eq-517-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-517"
+    ],
+    "caption": "517型。写っている艦・場所：パキスタン海軍 F-22P 型 PNS Saif（253）",
+    "basis": "作者の説明に「Type 517 2D Air Search Radar」。輸出先の艦",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PNS Saif - Type 517 2D ASR.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PNS_Saif_-_Type_517_2D_ASR.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/PNS_Saif_-_Type_517_2D_ASR.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-12-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-364-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-364"
+    ],
+    "caption": "364型。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "作者の説明による",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 364 Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_364_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Wuhu_%28539%29_Frigate_-_Type_364_Radar.jpg",
+    "width": 4509,
+    "height": 2403,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-364-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-364"
+    ],
+    "caption": "364型。写っている艦・場所：056 型（艦番号不明）",
+    "basis": "題は「Type 360」だが説明は「Type 364 ... and TR47 fire-control radar on ... Type 056」。題と説明が食い違うため low（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "Type 360 Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Type_360_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Type_360_Radar.jpg",
+    "width": 1024,
+    "height": 650,
+    "author": "樱井千一",
+    "date": "2013-05-15",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：樱井千一 ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認（確度は元から low）"
+  },
+  {
+    "id": "CN-img-eq-360-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-360"
+    ],
+    "caption": "360型。写っている艦・場所：053H3 型 三明（個艦は不確か）",
+    "basis": "米海軍の写真の切り抜き（元 File:Jiangwei_class_frigate_-Sanming-.jpg）。説明に「三明搭載の360型レーダー」。元の米海軍の説明は「Sanming (FFGHM 523)」だが、当方のデータでは 523 は莆田（`CN-ship-523-putian`）で三明は 524。個艦は決めない。400 px と小さい（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "Type 360 radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Type_360_radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Type_360_radar.jpg",
+    "width": 400,
+    "height": 350,
+    "author": "United States Navy",
+    "date": "2006-06-29",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（United States Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "File:Jiangwei_class_frigate_-Sanming-.jpg",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）。食い違い：元の米海軍の写真の説明は「Sanming (FFGHM 523)」だが、当方のデータでは 523 は莆田（CN-ship-523-putian）、三明は 524。個艦は決めず depicts に入れない"
+  },
+  {
+    "id": "RU-img-eq-MR-90-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-MR-90"
+    ],
+    "caption": "MR-90。写っている艦・場所：インド海軍のシヴァリク級 INS Satpura",
+    "basis": "作者の説明に MR-90 Orekh（Front Dome）。インド艦の搭載品で中国艦ではない（縮小画像の目視は未確認）",
+    "conf": "low",
+    "visually_checked": false,
+    "commons_file": "INS Satpura - MR-90 Orekh Front Dome FCR.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:INS_Satpura_-_MR-90_Orekh_Front_Dome_FCR.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/INS_Satpura_-_MR-90_Orekh_Front_Dome_FCR.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-10-04",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は medium）"
+  },
+  {
+    "id": "CN-img-eq-345-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-345"
+    ],
+    "caption": "345型。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "作者の説明による",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 345 Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_345_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Wuhu_%28539%29_Frigate_-_Type_345_Radar.jpg",
+    "width": 4527,
+    "height": 2441,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-347-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-347"
+    ],
+    "caption": "347型。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "作者の説明は「Type 347G」。当方の 347 型の行の派生と見られる（347G の行は無い）",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 347G Radar.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_347G_Radar.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Wuhu_%28539%29_Frigate_-_Type_347G_Radar.jpg",
+    "width": 4546,
+    "height": 2479,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  }
+]
