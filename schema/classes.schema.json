@@ -151,16 +151,16 @@
         "type": "object",
         "properties": {
           "radar": {
-            "$ref": "defs.schema.json#/$defs/equipmentClaims"
+            "$ref": "defs.schema.json#/$defs/sensorClaims"
           },
           "sonar": {
-            "$ref": "defs.schema.json#/$defs/equipmentClaims"
+            "$ref": "defs.schema.json#/$defs/sensorClaims"
           },
           "ew": {
-            "$ref": "defs.schema.json#/$defs/equipmentClaims"
+            "$ref": "defs.schema.json#/$defs/sensorClaims"
           },
           "fire_control": {
-            "$ref": "defs.schema.json#/$defs/equipmentClaims"
+            "$ref": "defs.schema.json#/$defs/sensorClaims"
           }
         },
         "additionalProperties": false

@@ -1,0 +1,504 @@
+[
+  {
+    "id": "CN-eq-HHQ-9",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "sam",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海紅旗-9",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "HQ-9",
+          "kind": "land_based"
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "name": "FD-2000",
+          "kind": "export"
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "name": "HHQ-9C",
+          "kind": "variant"
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "性能が別に書かれていない派生は別の行にしない"
+      }
+    ],
+    "perf": {
+      "range_km": [
+        {
+          "v": {
+            "value": 100,
+            "target": null
+          },
+          "role": "陸上型",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。艦載型の数字が無く陸上型の数字を置く形の見本"
+        },
+        {
+          "v": {
+            "value": {
+              "min": 90,
+              "max": 110
+            },
+            "target": null
+          },
+          "role": "輸出型 FD-2000",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 4,
+          "qualifier": "min",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ],
+      "mass_kg": [
+        {
+          "v": 1000,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        },
+        {
+          "v": 1200,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。役目の無い 2 つの値は出典どうしの割れ"
+        }
+      ],
+      "guidance": [
+        {
+          "v": "セミアクティブ・レーダー誘導",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        }
+      ],
+      "ioc": [
+        {
+          "v": {
+            "min": "2000",
+            "max": "2009"
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "出典が「2000 年代」とだけ書く形の見本"
+        }
+      ]
+    },
+    "note": "形の見本。値は架空"
+  },
+  {
+    "id": "CN-eq-HHQ-9B",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "sam",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "variant_of": [
+      {
+        "v": "CN-eq-HHQ-9",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海紅旗-9B",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "range_km": [
+        {
+          "v": {
+            "value": 200,
+            "target": null
+          },
+          "role": "HQ-9B（陸上型）",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-eq-346A",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "radar_search",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "346A型",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "band": [
+        {
+          "v": {
+            "system": "ieee",
+            "band": "S"
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        },
+        {
+          "v": {
+            "system": "nato",
+            "band": "E/F"
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "NATO の帯で書く出典の見本"
+        }
+      ],
+      "detection_range_km": [
+        {
+          "v": {
+            "value": 300,
+            "target": null
+          },
+          "qualifier": "approx",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。前提なし"
+        },
+        {
+          "v": {
+            "value": 200,
+            "target": {
+              "type": "航空機",
+              "rcs_m2": 2
+            }
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。目標の前提つき"
+        }
+      ],
+      "freq_ghz": [
+        {
+          "v": {
+            "min": 2,
+            "max": 4
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-eq-726",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "decoy",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "726型 デコイ発射機",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "function": [
+        {
+          "v": "デコイ発射機",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "電子戦は名前と役目だけ"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-eq-344",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "radar_fc",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "344型",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "detection_range_km": [
+        {
+          "v": {
+            "value": 25,
+            "target": null
+          },
+          "qualifier": "approx",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ],
+      "tracking_range_km": [
+        {
+          "v": {
+            "value": 20,
+            "target": {
+              "type": "航空機"
+            }
+          },
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。追尾の距離は探知と別の項目"
+        }
+      ],
+      "tracks": [
+        {
+          "v": 2,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-eq-H-PJ-26",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "gun",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "fire_control_radar": [
+      {
+        "v": "CN-eq-344",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "H/PJ-26 76 mm 砲",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "perf": {
+      "caliber_mm": [
+        {
+          "v": 76,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        }
+      ],
+      "barrels": [
+        {
+          "v": 1,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11"
+        }
+      ],
+      "rounds": [
+        {
+          "v": 150,
+          "role": "即用",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。型として決まる弾数"
+        }
+      ],
+      "range_km": [
+        {
+          "v": {
+            "value": 10,
+            "target": null
+          },
+          "role": "輸出型",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。艦載型でない数字の札"
+        }
+      ],
+      "probability": [
+        {
+          "v": 0.5,
+          "role": "命中（斉射）",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-11",
+          "note": "架空の値。0〜1"
+        }
+      ]
+    }
+  }
+]

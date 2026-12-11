@@ -554,6 +554,10 @@
           "name": "HHQ-9／9B"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9",
+          "CN-eq-HHQ-9B"
+        ],
         "src": [
           "WE-052D"
         ],
@@ -566,6 +570,10 @@
           "name": "HHQ-9B/C"
         },
         "item": "HHQ-9",
+        "equipment": [
+          "CN-eq-HHQ-9B",
+          "CN-eq-HHQ-9"
+        ],
         "src": [
           "WZ-052D"
         ],
@@ -612,6 +620,9 @@
           "v": {
             "name": "346A型 AESA"
           },
+          "equipment": [
+            "CN-eq-346A"
+          ],
           "src": [
             "WE-052D",
             "WZ-052D"
@@ -627,6 +638,9 @@
             "per_mount": 18,
             "count": 4
           },
+          "equipment": [
+            "CN-eq-726"
+          ],
           "src": [
             "WZ-052D"
           ],
