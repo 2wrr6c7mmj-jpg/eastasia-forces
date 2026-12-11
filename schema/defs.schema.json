@@ -437,13 +437,31 @@
         "$ref": "#/$defs/claimMeta",
         "properties": {
           "v": {
-            "description": "航続。速力は分かれば",
+            "description": "航続。出典の単位のまま、海里（nmi）か km のどちらか 1 つ。速力は分かれば",
             "type": "object",
-            "required": [
-              "nmi"
+            "oneOf": [
+              {
+                "required": [
+                  "nmi"
+                ],
+                "properties": {
+                  "nmi": true
+                }
+              },
+              {
+                "required": [
+                  "km"
+                ],
+                "properties": {
+                  "km": true
+                }
+              }
             ],
             "properties": {
               "nmi": {
+                "$ref": "#/$defs/quantity"
+              },
+              "km": {
                 "$ref": "#/$defs/quantity"
               },
               "at_kn": {
@@ -478,6 +496,7 @@
                 "enum": [
                   "hp",
                   "shp",
+                  "bhp",
                   "kW",
                   "MW"
                 ]

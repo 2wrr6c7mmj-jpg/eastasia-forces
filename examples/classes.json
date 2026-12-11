@@ -342,7 +342,7 @@
       }
     ],
     "specs": {
-      "displacement_full_t": [
+      "displacement_t": [
         {
           "v": 120000,
           "qualifier": "max",
@@ -351,7 +351,7 @@
           ],
           "conf": "low",
           "asof": "2026-12-10",
-          "note": "推定"
+          "note": "推定。出典が排水量の種類を書かないので displacement_t に入れる"
         }
       ],
       "length_m": [
@@ -642,6 +642,17 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 70,
+          "src": [
+            "WZ-094"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "自持日数"
         }
       ]
     }

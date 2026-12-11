@@ -1429,5 +1429,596 @@
         "note": "世界情勢観測の監視範囲（汕頭（汕頭水警区））の中心。基地の正確な位置ではない"
       }
     ]
+  },
+  {
+    "id": "CN-place-dalian-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連造船",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "大連造船（DSIC）。055 型は大孤山工場を含む"
+  },
+  {
+    "id": "CN-place-jiangnan-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "江南造船",
+        "src": [
+          "WE-052D",
+          "WZ-052D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "055 型は長興島"
+  },
+  {
+    "id": "CN-place-hudong-zhonghua",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "滬東中華造船",
+        "src": [
+          "WE-075",
+          "WZ-075"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「滬東」「中華造船」「滬東造船（上海）」とも書く。072III 型は「中華造船（滬東中華）」"
+  },
+  {
+    "id": "CN-place-huangpu-wenchong",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "黄埔文沖",
+        "src": [
+          "WE-054B",
+          "WZ-054B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「黄埔」「黄埔造船」とも書く"
+  },
+  {
+    "id": "CN-place-wuchang-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "武昌造船",
+        "src": [
+          "WE-039A",
+          "WZ-039A"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「武漢」「武漢（武昌）造船」「武船重工」とも書く"
+  },
+  {
+    "id": "CN-place-liaonan-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "遼南",
+        "src": [
+          "WE-056",
+          "WZ-056"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「遼南」とだけ書く"
+  },
+  {
+    "id": "CN-place-mawei-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "福建（馬尾）",
+        "src": [
+          "WE-072A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「福建（馬尾）」とだけ書く"
+  },
+  {
+    "id": "CN-place-bohai-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "渤海造船重工",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "葫芦島"
+  },
+  {
+    "id": "CN-place-gsi",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-901",
+          "WZ-901"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広船国際",
+        "src": [
+          "WE-901",
+          "WZ-901"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "広州"
+  },
+  {
+    "id": "CN-place-wuhu-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "蕪湖造船",
+        "src": [
+          "WE-074"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "073A 型の WE は「蕪湖」とだけ書く"
+  },
+  {
+    "id": "CN-place-wuhu-xinlian",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "蕪湖新聯",
+        "src": [
+          "WE-903",
+          "WZ-903"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-lushun-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "旅順（造船所）",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "073A 型の WE は地名「旅順」だけを書く。海軍の港（CN-place-lushun）とは別の行"
+  },
+  {
+    "id": "CN-place-qingdao-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "青島（造船所）",
+        "src": [
+          "WE-073"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "073A 型の WE は地名「青島」だけを書く。海軍の港（CN-place-qingdao）とは別の行"
+  },
+  {
+    "id": "CN-place-qiuxin",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "求新造船",
+        "src": [
+          "WZ-081"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "CN-place-xiamen-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WZ-909"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "廈門造船",
+        "src": [
+          "WZ-909"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "海軍の港（CN-place-xiamen）とは別の行"
+  },
+  {
+    "id": "CN-place-csi",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "CSI",
+        "src": [
+          "WE-904"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは略称「CSI」だけを書く（904B 型）"
+  },
+  {
+    "id": "RU-place-severnaya-verf",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北方造船所",
+        "src": [
+          "WE-956",
+          "WZ-956"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "旧ジダーノフ、サンクトペテルブルク"
+  },
+  {
+    "id": "RU-place-krasnoye-sormovo",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "クラスノエ・ソルモヴォ",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "ニジニ・ノヴゴロド"
+  },
+  {
+    "id": "RU-place-admiralty",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "アドミラルティ",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "サンクトペテルブルク"
+  },
+  {
+    "id": "RU-place-sevmash",
+    "country": "RU",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "セヴマシュ",
+        "src": [
+          "WE-KILO"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "UA-place-mykolaiv",
+    "country": "UA",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ニコラエフ造船所",
+        "src": [
+          "WE-001",
+          "WZ-001"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「旧ソ連」と書く"
+  },
+  {
+    "id": "UA-place-kherson",
+    "country": "UA",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "ヘルソン造船所",
+        "src": [
+          "WE-908"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ],
+    "note": "元データは「ヘルソン造船所（ウクライナ）」"
   }
 ]
