@@ -229,7 +229,8 @@ export function shipTitle(db, s, { reading = true } = {}) {
   const c = hullClaim(s);
   if (c) {
     const type = cls ? firstValue(cls.type) : undefined;
-    const hull = c.prefix ? hullText(s) : type ? `${type}-${c.v}` : c.v;
+    // 艦種の記号を前に付けるのは中国だけ（README の形）。ほかの国の接頭辞の無い番号（ロシアの舷側番号など）は番号だけ
+    const hull = c.prefix ? hullText(s) : s.country === 'CN' && type ? `${type}-${c.v}` : c.v;
     return [hull, name].filter(Boolean).join(' ');
   }
   // 艦番号が無い：中国は艦級の型式（093B型）を前に置く。ほかの国は艦名だけ、艦名も無ければ艦級の名と建造順

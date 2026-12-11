@@ -395,7 +395,7 @@ test('個艦の見出し：README の「名前の出し方」。ほかの国は�
   assert.equal(h1('RU-ship-550-aleksandrnevskiy'), 'K-550 アレクサンドル・ネフスキー');
   assert.equal(h1('RU-ship-vladivostok'), 'ウラジオストク'); // 艦番号の無いほかの国の艦は艦名だけ
   assert.equal(h1('KP-ship-choehyon-3'), '崔賢級 3番艦');
-  assert.equal(h1('KP-ship-51'), 'DDG-51 崔賢');
+  assert.equal(h1('KP-ship-51'), '51 崔賢');
   // どの個艦にも見出しがあり、ID のままのものは無い。読みのある艦だけ括弧を付ける
   for (const s of d.ships) {
     const t = shipTitle(d, s);
