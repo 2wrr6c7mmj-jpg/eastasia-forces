@@ -948,18 +948,6 @@
       }
     ],
     "specs": {
-      "displacement_t": [
-        {
-          "v": 40000,
-          "qualifier": "min",
-          "src": [
-            "WZ-076"
-          ],
-          "conf": "low",
-          "asof": "2026-12-10",
-          "note": "WZ は「40,000 t 余」。元データは種類の印をこの値に付けていない"
-        }
-      ],
       "displacement_full_t": [
         {
           "v": 50000,
@@ -968,6 +956,16 @@
           ],
           "conf": "low",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 40000,
+          "qualifier": "min",
+          "src": [
+            "WZ-076"
+          ],
+          "conf": "low",
+          "asof": "2026-12-10",
+          "note": "WZ は「40,000 t 余」"
         }
       ],
       "length_m": [
@@ -1140,7 +1138,15 @@
       }
     ],
     "specs": {
-      "displacement_t": [
+      "displacement_full_t": [
+        {
+          "v": 25000,
+          "src": [
+            "WE-071"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
         {
           "v": {
             "min": 21000,
@@ -1148,17 +1154,6 @@
           },
           "src": [
             "WZ-071"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "元データは種類の印をこの値に付けていない"
-        }
-      ],
-      "displacement_full_t": [
-        {
-          "v": 25000,
-          "src": [
-            "WE-071"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
@@ -1567,28 +1562,6 @@
       }
     ],
     "specs": {
-      "displacement_t": [
-        {
-          "v": 7000,
-          "role": "1・2 次",
-          "src": [
-            "WZ-052D"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "元データは種類の印をこの値に付けていない"
-        },
-        {
-          "v": 7500,
-          "role": "4 次",
-          "src": [
-            "WZ-052D"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "WZ は 3・4 次を 7,500 t とする。3 次は 052DL の行。元データは種類の印をこの値に付けていない"
-        }
-      ],
       "displacement_full_t": [
         {
           "v": 7500,
@@ -1598,6 +1571,25 @@
           "conf": "medium",
           "asof": "2026-12-10",
           "note": "WE の 052D の値。出典で割れる"
+        },
+        {
+          "v": 7000,
+          "role": "1・2 次",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10"
+        },
+        {
+          "v": 7500,
+          "role": "4 次",
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ は 3・4 次を 7,500 t とする。3 次は 052DL の行"
         }
       ],
       "length_m": [
@@ -1805,17 +1797,6 @@
       }
     ],
     "specs": {
-      "displacement_t": [
-        {
-          "v": 7500,
-          "src": [
-            "WZ-052D"
-          ],
-          "conf": "medium",
-          "asof": "2026-12-10",
-          "note": "WZ の 3・4 次の値（WZ の区分では 3 次が 052DL）。元データは種類の印をこの値に付けていない"
-        }
-      ],
       "displacement_full_t": [
         {
           "v": 7700,
@@ -1824,6 +1805,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 7500,
+          "src": [
+            "WZ-052D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ の 3・4 次の値（WZ の区分では 3 次が 052DL）"
         }
       ],
       "length_m": [

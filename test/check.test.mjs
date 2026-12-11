@@ -1608,8 +1608,7 @@ test('6：data/ の派生の艦級は、元データが分けて書いた値だ�
   for (const k of ['094A', '056A', '054AG', '956EM', '039B', '039C', '039G', '093A', '726A', '815A', '082I']) {
     assert.ok(!cls(data, k).specs, `${k} に諸元がある（元データは分けて書いていない）`);
   }
-  assert.deepEqual(cls(data, '052DL').specs.displacement_full_t.map((c) => c.v), [7700]);
-  assert.deepEqual(cls(data, '052DL').specs.displacement_t.map((c) => c.v), [7500]);
+  assert.deepEqual(cls(data, '052DL').specs.displacement_full_t.map((c) => c.v), [7700, 7500]);
 });
 
 test('6：data/ の「WE 値／WZ 値」は出典ごとに claim を分ける（001 の乗員、052D の機関・速力）', () => {
@@ -1689,13 +1688,14 @@ test('6：data/ の造船所は元データに書かれた名のまま持ち、�
   }
 });
 
-test('6：data/ の種類の印の無い排水量は displacement_t（903 の 20,530 t、071・076・052D・052DL の WZ）', () => {
+test('6：data/ の種類の印は次の印か区切りまでの値に掛かる（903 の 20,530 t と 081A は displacement_t、071・076・052D・052DL の WZ は満載）', () => {
   const data = stage6();
   assert.deepEqual(cls(data, '903').specs.displacement_t.map((x) => x.v), [20530]);
   assert.ok(!cls(data, '903').specs.displacement_full_t);
   assert.deepEqual(cls(data, '903A').specs.displacement_full_t.map((x) => x.v), [{ min: 23369, max: 23400 }]);
-  for (const [k, src] of [['071', 'WZ-071'], ['076', 'WZ-076'], ['052D', 'WZ-052D'], ['052DL', 'WZ-052D']]) {
-    assert.ok(cls(data, k).specs.displacement_t.every((x) => x.src.includes(src)), k);
-    assert.ok(cls(data, k).specs.displacement_full_t.every((x) => !x.src.includes(src)), k);
+  assert.deepEqual(cls(data, '081A').specs.displacement_t.map((x) => x.v), [1200]);
+  for (const [k, src] of [['071', 'WZ-071'], ['076', 'WZ-076'], ['052D', 'WZ-052D'], ['052DL', 'WZ-052D'], ['055', 'WZ-055'], ['956E', 'WZ-956']]) {
+    assert.ok(!cls(data, k).specs.displacement_t, k);
+    assert.ok(cls(data, k).specs.displacement_full_t.some((x) => x.src.includes(src)), k);
   }
 });

@@ -80,7 +80,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 諸元の項目：`displacement_t`（出典が種類を書かない排水量）・`displacement_light_t`（軽荷）・`displacement_standard_t`（基準）・`displacement_normal_t`（常備）・`displacement_full_t`（満載）・`displacement_surfaced_t`（水上）・`displacement_submerged_t`（水中）・`length_m`・`beam_m`・`draft_m`・`propulsion`・`power`・`speed_kn`・`speed_surfaced_kn`・`speed_submerged_kn`・`range`・`test_depth_m`（潜航深度）・`crew`（艦）・`crew_air`（航空）・`crew_staff`（司令部）・`troops`（兵員・陸戦隊）・`endurance_days`（自持日数）。
 
 - 出典が排水量の種類（軽荷・基準・満載など）を書かなければ `displacement_t` に入れ、満載などに寄せません
-- 元データの 1 行で種類の印（満載など）が片方の値にしか付いていなければ、印の付いていない値も `displacement_t` に入れます（903 の 20,530 t、071・076・052D・052DL の WZ の値）
+- 元データの種類の印（満載など）は、書かれた位置から次の印か区切り（、・改行）までの値すべてに掛かるとして読みます。「満載 A（WE）／B（WZ）」のように印が前にあって ／ で出典を分けた値は両方とも満載です。印が後ろの括弧で片方の値にだけ付く形（903 型の「903A：…（満載）」）や、別の型の値に付く形（081 型の「1 次：満載 996 t、2 次：1,200 t」）では、印の外の値を `displacement_t` に入れます
 - 同じ項目で両方正しい値は `role` で分けます（001 の全長と「水線長」、076 の全長と「甲板」、キロ級の型ごとの「877」「636」、潜航深度の「運用」と「最大」、乗員の「基本」と「最大」、052D の「1・2 次」と「4 次」など）
 - 派生の艦級（052DL など）は、元データが派生の値を分けて書いた項目だけを持ちます。分けて書いていない値は元の艦級にだけ置きます
 - 1 つの値に出典が「WE の値／WZ の値」と割れて書かれていれば、出典ごとに claim を分けます。確度の違う出典は 1 つの claim にまとめません
