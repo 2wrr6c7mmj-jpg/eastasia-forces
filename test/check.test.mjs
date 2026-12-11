@@ -1861,7 +1861,7 @@ test('装備：半角の x3・漢数字の連装・括弧の中だけの数も�
     expectError(d, '数を名前に書いている');
   }
   // 単装・型式の英字と数字・x の付いた語は弾かない
-  for (const name of ['Shtil-1 単装発射機', 'MR-750「Top Plate」', 'HZ-100 ECM/ELINT', 'Fregat-MAE-5', 'Max 3']) {
+  for (const name of ['Shtil-1 単装発射機', 'MR-750「Top Plate」', 'HZ-100 ECM/ELINT', 'Fregat-MAE-5', 'Max 3', '鷹撃-62 発射機', 'HQ-7 発射筒']) {
     const d = examples();
     row(d.classes, 'CN-cls-052D').armament[0].v.name = name;
     expectNoError(d);
@@ -1958,13 +1958,14 @@ test('7・8：data/ の「WE 値／WZ 値」は出典ごとに claim を分け�
   assert.deepEqual(cls(data, '052D').armament.find((x) => x.v.name === '鷹撃-17').src, ['WZ-052D']);
 });
 
-test('7・8：data/ の出典の印（WE）（WZ）は前の印の直後から自分までに掛かる（055 の対艦、093 の対艦、091 の武装）', () => {
+test('7・8：data/ の出典の印（WE）（WZ）は「、」で並ぶ行では前の印の直後から自分まで、／ の対では隣の値にだけ掛かる（055・093 の対艦、091 の武装）', () => {
   const data = stage7();
   const src = (k, sec) => Object.fromEntries(cls(data, k).armament.filter((x) => x.v.section === sec).map((x) => [x.v.name, x.src.join(',')]));
   assert.deepEqual(src('055', '対艦'), { '鷹撃-18A': 'WE-055', '鷹撃-21': 'WE-055', '鷹撃-20': 'WZ-055', '鷹撃-17': 'WZ-055' });
   assert.deepEqual(src('093', '対艦'), { '鷹撃-82': 'WZ-093', '鷹撃-18A': 'WZ-093', '鷹撃-19': 'WZ-093' });
   assert.ok(cls(data, '093').armament.filter((x) => x.v.section === '対艦').every((x) => x.note.includes('WE-093 がどの値の出典かは書かれていない')));
-  assert.deepEqual(src('091', '武装'), { '533 mm（魚-3・魚-6）': 'WE-091', '鷹撃-82': 'WE-091', '鷹撃-81': 'WZ-091' });
+  // ／ で対になった値の印は隣の値にだけ掛かる
+  assert.deepEqual(src('091', '武装'), { '533 mm（魚-3・魚-6）': 'WE-091,WZ-091', '鷹撃-82': 'WE-091', '鷹撃-81': 'WZ-091' });
 });
 
 test('7・8：data/ の「A または B」は選択の組（魚雷・機雷、砲、搭載力、艦載ヘリ、SLBM）', () => {
@@ -2033,4 +2034,27 @@ test('7・8：data/ の確度は元データの行のまま（055 の対地は l
   assert.ok(cls(data, '003').armament.every((x) => x.conf === 'medium'));
   assert.ok(cls(data, '901').capacity.every((x) => x.v.kind === 'replenishment'));
   assert.ok(cls(data, '073A').capacity.every((x) => x.v.kind === 'load'));
+});
+
+test('装備：「発射機」「発射筒」の前の数字は弾数の「発」と取り違えない（N 発 は弾く）', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-052D').armament[0].v.name = '鷹撃-62 発射機';
+  expectNoError(d);
+  const e = examples();
+  row(e.classes, 'CN-cls-052D').armament[0].v.name = '鷹撃-62（8 発）';
+  expectError(e, '数を名前に書いている');
+});
+
+test('装備：同じ item で片方にだけ kind があるのは注意にしない（片方の出典だけが種類を書いた）', () => {
+  const d = examples();
+  const cs = row(d.classes, 'CN-cls-052D').armament.filter((x) => x.item === 'HHQ-9');
+  cs[0].v.kind = 'anti_air';
+  delete cs[1].v.kind;
+  assert.ok(!warnsOf(d).some((m) => m.includes('種類（kind）が違う')));
+});
+
+test('7・8：data/ の 075 の WE の 30 mm の count は行の ×2 を両方の出典に共通と読んだと note に書く', () => {
+  const we = cls(stage7(), '075').armament.find((x) => x.v.designation === 'H/PJ-14');
+  assert.equal(we.v.count, 2);
+  assert.ok(we.note.includes('行の ×2 を両方の出典に共通と読んだ'));
 });
