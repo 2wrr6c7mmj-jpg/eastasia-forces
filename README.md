@@ -8,7 +8,7 @@
 
 | 場所 | 中身 |
 | --- | --- |
-| `data/` | 公開するデータ。種類ごとに 1 ファイルの JSON 配列 |
+| `data/` | 公開するデータ。種類ごとに 1 ファイルの JSON 配列。`data/README.md` に出典とライセンスの表示 |
 | `data/vocab/ship-types.json` | 艦種の共通語彙（CV・DDG・SSN など。国をまたいで共通） |
 | `examples/` | 形を示す見本。公開しない。架空の値を含む |
 | `schema/` | JSON Schema（draft 2020-12） |
@@ -98,7 +98,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 
 ### 艦級の状態
 
-艦級の `status` は艦級としての状態で、`building`（建造中）・`trials`（試験中）・`active`（就役）・`retired`（退役）・`transferred`（全艦が他の軍種・国へ移管）のどれかです。1 隻でも就役していれば `active` とし、建造中の艦や退役した艦があっても艦級の状態は分けません（その数は隻数で持ちます）。艤装中（`fitting_out`）は個艦だけの値です。全艦が移った艦級（056 型）は `transferred` とし、移管先は艦級でなく個艦の `transferred_to` で持ちます。出典が状態を書いていない艦級（派生の艦級など）は `status` を置きません。
+艦級の `status` は艦級としての状態で、`planned`（計画・建造前）・`building`（建造中）・`trials`（試験中）・`active`（就役）・`retired`（退役）・`transferred`（全艦が他の軍種・国へ移管）のどれかです。1 隻でも就役していれば `active` とし、建造中の艦や退役した艦があっても艦級の状態は分けません（その数は隻数で持ちます）。艤装中（`fitting_out`）は個艦だけの値です。全艦が移った艦級（056 型）は、移り終えるまで `active`、移り終えてから `transferred` とし、移管先は艦級でなく個艦の `transferred_to` で持ちます。出典が状態を書いていない艦級は `status` を置きません。
 
 ### 移管
 

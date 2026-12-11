@@ -591,9 +591,9 @@ test('公開の文書・見本・スキーマに内部の部署名（〇部）�
 
 // ---- 艦級の状態 ----
 
-test('艦級の状態：建造中・試験中・就役・退役・移管を通す', () => {
+test('艦級の状態：計画・建造中・試験中・就役・退役・移管を通す', () => {
   const d = examples();
-  for (const v of ['building', 'trials', 'active', 'retired', 'transferred']) {
+  for (const v of ['planned', 'building', 'trials', 'active', 'retired', 'transferred']) {
     row(d.classes, 'CN-cls-056A').status[0].v = v;
     expectNoError(d);
   }
@@ -615,7 +615,7 @@ test('艦級の状態：出典の無い claim を弾く', () => {
 
 test('艦級の状態：値の違う claim の期間が重なれば注意（056 の就役と移管）', () => {
   const d = examples();
-  row(d.classes, 'CN-cls-056').status[0].to = '2022-05';
+  row(d.classes, 'CN-cls-056').status[0].to = '2022-11';
   const { errors, warnings } = check(d);
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.message.includes('status の期間が重なる')));
