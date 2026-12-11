@@ -182,7 +182,23 @@
         },
         "note": {
           "$ref": "#/$defs/text"
+        },
+        "choice": {
+          "description": "一覧の項目で「A または B」の選択の組の名。同じ組では option ごとに 1 つだけが当てはまる。option と組で使う",
+          "$ref": "#/$defs/text"
+        },
+        "option": {
+          "description": "選択の組の中の積み方の名。同じ option の claim は合わせて 1 つの積み方（兵 70＋96式戦車 3）",
+          "$ref": "#/$defs/text"
         }
+      },
+      "dependentRequired": {
+        "choice": [
+          "option"
+        ],
+        "option": [
+          "choice"
+        ]
       }
     },
     "textClaims": {
@@ -558,6 +574,10 @@
         "rounds": {
           "description": "弾数（N 発）",
           "$ref": "#/$defs/count"
+        },
+        "designation": {
+          "description": "型式（H/PJ-26・AK-176 など）。名前と別に書かれたもの。出典ごとに型式が違えば claim を分けて item をそろえる",
+          "$ref": "#/$defs/text"
         }
       }
     },
@@ -576,13 +596,18 @@
       "unevaluatedProperties": false
     },
     "armamentItem": {
-      "description": "武装の値。kind は元データの項目名（砲・VLS・対空…）か、値の文に書かれた種類（CIWS・対潜ロケット など）から付け、書かれていなければ付けない",
+      "description": "武装の値。section は元データの項目名、kind は値の文に種類が書かれたもの（CIWS・対潜ロケット・魚雷発射管など）だけに付ける",
       "type": "object",
       "$ref": "#/$defs/equipmentNumbers",
       "required": [
+        "section",
         "name"
       ],
       "properties": {
+        "section": {
+          "description": "元データの項目名（砲・VLS・対空・近接防御・武装・主要諸元など）。「対空／対潜」のように ／ で並ぶ項目名は、値の ／ と同じ位置のもの",
+          "$ref": "#/$defs/text"
+        },
         "kind": {
           "description": "gun＝砲、vls＝VLS、anti_air＝対空、anti_ship＝対艦、land_attack＝対地、anti_submarine＝対潜、torpedo＝魚雷・魚雷発射管、close_in＝近接防御、asw_rocket＝対潜ロケット、slbm＝SLBM、mine＝機雷、minesweeping＝掃海具",
           "enum": [

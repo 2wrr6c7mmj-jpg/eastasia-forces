@@ -284,7 +284,7 @@
     "armament": [
       {
         "v": {
-          "kind": "close_in",
+          "section": "近接防御",
           "name": "HQ-10",
           "per_mount": 18,
           "count": 3
@@ -522,7 +522,7 @@
     "armament": [
       {
         "v": {
-          "kind": "gun",
+          "section": "砲",
           "name": "H/PJ-45 130 mm",
           "count": 1
         },
@@ -535,6 +535,7 @@
       },
       {
         "v": {
+          "section": "VLS",
           "kind": "vls",
           "name": "汎用 VLS",
           "cells": 64
@@ -549,7 +550,7 @@
       },
       {
         "v": {
-          "kind": "anti_air",
+          "section": "対空",
           "name": "HHQ-9／9B"
         },
         "item": "HHQ-9",
@@ -561,7 +562,7 @@
       },
       {
         "v": {
-          "kind": "anti_air",
+          "section": "対空",
           "name": "HHQ-9B/C"
         },
         "item": "HHQ-9",
@@ -574,8 +575,10 @@
       },
       {
         "v": {
+          "section": "近接防御",
           "kind": "close_in",
-          "name": "730型 30 mm CIWS",
+          "name": "30 mm CIWS",
+          "designation": "730型",
           "count": 1
         },
         "role": "初期の艦",
@@ -588,8 +591,10 @@
       },
       {
         "v": {
+          "section": "近接防御",
           "kind": "close_in",
-          "name": "1130型 30 mm CIWS",
+          "name": "30 mm CIWS",
+          "designation": "1130型",
           "count": 1
         },
         "role": "11 番艦「太原」以降",
@@ -841,7 +846,41 @@
           "note": "自持日数"
         }
       ]
-    }
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "SLBM",
+          "name": "巨浪-2（JL-2）",
+          "count": 12
+        },
+        "choice": "SLBM",
+        "option": "巨浪-2（JL-2）",
+        "note": "元データ：巨浪-2（JL-2）または巨浪-3（JL-3）×12",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "section": "SLBM",
+          "name": "巨浪-3（JL-3）",
+          "count": 12
+        },
+        "choice": "SLBM",
+        "option": "巨浪-3（JL-3）",
+        "note": "元データ：巨浪-2（JL-2）または巨浪-3（JL-3）×12",
+        "src": [
+          "WE-094",
+          "WZ-094"
+        ],
+        "conf": "high",
+        "asof": "2026-12-10"
+      }
+    ]
   },
   {
     "id": "CN-cls-094A",
@@ -1175,12 +1214,44 @@
             "max": 70
           }
         },
+        "choice": "積み方",
+        "option": "兵",
+        "note": "見本の架空の値",
         "src": [
           "EX-1"
         ],
         "conf": "low",
-        "asof": "2026-12-10",
-        "note": "見本の架空の値"
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "兵",
+          "count": 20
+        },
+        "choice": "積み方",
+        "option": "兵＋戦車",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": {
+          "kind": "load",
+          "name": "戦車",
+          "count": 2
+        },
+        "choice": "積み方",
+        "option": "兵＋戦車",
+        "note": "見本の架空の値",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       },
       {
         "v": {
@@ -1189,12 +1260,12 @@
           "tonnage_t": 500
         },
         "qualifier": "approx",
+        "note": "見本の架空の値",
         "src": [
           "EX-1"
         ],
         "conf": "low",
-        "asof": "2026-12-10",
-        "note": "見本の架空の値"
+        "asof": "2026-12-10"
       }
     ]
   },

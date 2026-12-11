@@ -149,8 +149,11 @@ export const DISPLACEMENT_ORDERS = [
   ['displacement_surfaced_t', 'displacement_submerged_t'],
 ];
 
-/** 装備などの名前に紛れた数の書き方（×3、8 連装、6 連、112 セル、7 砲身、48 発） */
-export const COUNT_IN_NAME_RE = /×\s*\d|\d\s*(連装|連|セル|砲身|発)/;
+/**
+ * 装備などの名前に紛れた数の書き方：×3・x3、8 連装・四連装・6 連、112 セル、7 砲身、48 発、括弧の中だけの数（「（48）」）。
+ * 単装は数の語として扱わない（per_mount: 1 と名前の「単装」は両方あってよい）
+ */
+export const COUNT_IN_NAME_RE = /[×✕]\s*[0-9０-９一二三四五六七八九十]|(?:^|[^A-Za-z0-9/-])[xX]\s*[0-9]|[0-9０-９一二三四五六七八九十]\s*(連装|連|セル|砲身|発)|[（(]\s*[0-9０-９]+\s*[）)]/;
 /** 艦級の装備の一覧の項目（[項目名, claim の配列]）。値は name を持つ */
 export function equipmentLists(c) {
   const out = [];
@@ -240,14 +243,19 @@ const dateEdge = (c) => periodEdge(c.v, c.qualifier);
  * claim の配列を「1 つの値のまとまり」に分ける。
  * - 一覧の項目：item ごと（item が無ければ claim ごとに別の項目）
  * - どの項目も：role・期間（from / to）が違えば別のまとまり（両方正しい値）
+ * - 一覧の項目の選択の組（choice）：option が違えば別のまとまり。同じ choice では option ごとに 1 つだけが当てはまる
+ *   （choiceOptions で組ごとの積み方を読む）
  * 同じまとまりの中で v が 2 つ以上あれば、出典どうしで値が割れている（split）。
  */
 export function claimGroups(claims, { list = false, compatible = (a, b) => a === b } = {}) {
   const groups = new Map();
   claims.forEach((c, i) => {
     const item = list ? (c.item ?? `#${i}`) : '';
-    const key = JSON.stringify([item, c.role ?? '', c.from ?? '', c.to ?? '']);
-    if (!groups.has(key)) groups.set(key, { item: c.item, role: c.role, from: c.from, to: c.to, claims: [] });
+    // 選択の組（choice）の中で積み方（option）が違えば、どちらか一方だけが当てはまる別の値（割れではない）
+    const key = JSON.stringify([item, c.role ?? '', c.from ?? '', c.to ?? '', c.choice ?? '', c.option ?? '']);
+    if (!groups.has(key)) {
+      groups.set(key, { item: c.item, role: c.role, from: c.from, to: c.to, choice: c.choice, option: c.option, claims: [] });
+    }
     groups.get(key).claims.push(c);
   });
   return [...groups.values()].map((g) => {
@@ -261,6 +269,22 @@ export function claimGroups(claims, { list = false, compatible = (a, b) => a ===
     }
     return { ...g, split: conflicts.length > 0, conflicts };
   });
+}
+
+/**
+ * 一覧の claim の選択の組を読む。choice → option → その積み方の claim の配列。
+ * 同じ choice では option のどれか 1 つだけが当てはまる（同じ option の claim は合わせて 1 つの積み方）
+ */
+export function choiceOptions(claims) {
+  const out = new Map();
+  for (const c of claims) {
+    if (c.choice === undefined) continue;
+    if (!out.has(c.choice)) out.set(c.choice, new Map());
+    const opts = out.get(c.choice);
+    if (!opts.has(c.option)) opts.set(c.option, []);
+    opts.get(c.option).push(c);
+  }
+  return out;
 }
 
 /** 部隊の上の部隊をすべて（parent の claim をどれもたどって）集める。自分は含まない */
@@ -420,6 +444,10 @@ export function checkData(data, files = {}, options = {}) {
           if (node.item !== undefined && !LIST_FIELDS.has(field)) {
             err(kind, `${ptr}/item`,
               `item は一覧の項目だけで使う（${field.split('/').slice(1).join('.')} は 1 つの値の項目。両方正しい値は role で分ける）`);
+          }
+          // 8b. choice・option（「A または B」の選択の組）は一覧の項目だけで使う
+          if (node.choice !== undefined && !LIST_FIELDS.has(field)) {
+            err(kind, `${ptr}/choice`, `choice・option は一覧の項目だけで使う（${field.split('/').slice(1).join('.')}）`);
           }
           // 9. 参照（〇〇-cls- など）の先がある
           if (typeof node.v === 'string' && /^[A-Z]{2}-(cls|ship|unit|place|evt)-/.test(node.v)) {
@@ -951,7 +979,34 @@ export function checkData(data, files = {}, options = {}) {
         if (cl.qualifier && cl.v.count === undefined && cl.v.tonnage_t === undefined) {
           err('classes', `${ptr}/qualifier`, `qualifier は数（count・tonnage_t）に掛かるのに、数が無い：${cl.v.name}`);
         }
+        // 数どうしの矛盾（注意）：弾数が発射口（連装数またはセル数 × 基数）より少ない。
+        // 多いのは再装填の弾庫（052B の Shtil-1 単装 ×2・48 発）としてありうるので比べない
+        const { per_mount: pm, cells, count: n, rounds } = cl.v;
+        const per = pm ?? cells;
+        if (typeof rounds === 'number' && typeof per === 'number' && typeof n === 'number' && rounds < per * n) {
+          warn('classes', `${ptr}/v/rounds`, `弾数（${rounds} 発）が発射口（${per} × ${n} = ${per * n}）より少ない：${cl.v.name}`);
+        }
       });
+      // 同じ item の claim で武装の種類（kind）が違えば注意（種類の付け違いか、別の装備を item でまとめたか）
+      const kindsByItem = new Map();
+      claims.forEach((cl, j) => {
+        if (cl.item === undefined || cl.v.kind === undefined) return;
+        if (!kindsByItem.has(cl.item)) kindsByItem.set(cl.item, new Map());
+        kindsByItem.get(cl.item).set(cl.v.kind, j);
+      });
+      for (const [item, kinds] of kindsByItem) {
+        if (kinds.size > 1) {
+          warn('classes', `/${i}/${field.replace('.', '/')}/${[...kinds.values()][1]}/v/kind`,
+            `同じ item「${item}」の claim で種類（kind）が違う：${[...kinds.keys()].join('・')}`);
+        }
+      }
+      // 選択の組：積み方（option）が 2 つ以上ある
+      for (const [choice, opts] of choiceOptions(claims)) {
+        if (opts.size < 2) {
+          const j = claims.findIndex((x) => x.choice === choice);
+          err('classes', `/${i}/${field.replace('.', '/')}/${j}/choice`, `選択の組「${choice}」に積み方（option）が 1 つしかない（「A または B」の両方を option に分ける）`);
+        }
+      }
     }
   });
 
