@@ -2,7 +2,7 @@
 // 使い方：node scripts/check.mjs [データの置き場 ...]（省略時は data と examples）
 // GitHub Actions の中では誤りを ::error 注釈でも出す。
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, relative, dirname } from 'node:path';
+import { join, relative, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 
@@ -40,6 +40,10 @@ export function loadData(dir) {
   const data = {};
   const files = {};
   const errors = [];
+  if (!existsSync(dir)) {
+    errors.push({ file: dir, path: '', message: 'データの置き場が無い' });
+    return { data, files, errors };
+  }
   for (const [kind, { file }] of Object.entries(KINDS)) {
     let path = join(dir, file);
     // 艦種の語彙は全体で 1 つ。置き場に無ければ data/ のものを使う
@@ -281,7 +285,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const inActions = process.env.GITHUB_ACTIONS === 'true';
   let failed = false;
   for (const d of dirs) {
-    const { errors, warnings } = checkDir(join(ROOT, d));
+    const { errors, warnings } = checkDir(resolve(ROOT, d));
     for (const w of warnings) {
       console.warn(`注意 ${w.file}${w.path}：${w.message}`);
       if (inActions) console.log(`::warning file=${w.file}::${escapeAnnotation(`${w.path} ${w.message}`)}`);

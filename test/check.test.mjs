@@ -182,3 +182,8 @@ test('注意：使われていない出典は誤りでなく注意', () => {
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.message.includes('UNUSED')));
 });
+
+test('置き場が無ければ誤りにする（空として通さない）', () => {
+  const { errors } = checkDir(join(ROOT, 'no-such-dir'));
+  assert.ok(errors.some((e) => e.message.includes('置き場が無い')));
+});
