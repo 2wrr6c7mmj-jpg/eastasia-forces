@@ -403,6 +403,72 @@ test('移管：移管先があるのに status に transferred が無いと弾�
   expectError(d, 'status に transferred が無い');
 });
 
+// ---- 艦級の状態と個艦の状態 ----
+
+test('状態：就役中の個艦がいるのに艦級が building なら弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').status = [{ v: 'building', src: ['WE-001'], conf: 'high' }];
+  expectError(d, '艦級の status と食い違う');
+});
+
+test('状態：就役中の個艦がいるのに艦級が retired なら弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').status = [{ v: 'retired', src: ['WE-001'], conf: 'high' }];
+  expectError(d, '艦級の status と食い違う');
+});
+
+test('状態：艦級の active が to で終わっていれば、いまの status として数えない', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-001').status = [
+    { v: 'active', to: '2020', src: ['WE-001'], conf: 'high' },
+    { v: 'retired', from: '2020', src: ['WE-001'], conf: 'high' },
+  ];
+  expectError(d, '艦級の status と食い違う');
+});
+
+test('状態：建造中の個艦がいるのに艦級が planned なら弾く', () => {
+  const d = examples();
+  row(d.classes, 'CN-cls-004').status = [{ v: 'planned', src: ['WE-004'], conf: 'low' }];
+  expectError(d, '艦級の status と食い違う');
+});
+
+test('状態：建造中の個艦と艦級の building は通す（004 型 1 番艦）', () => {
+  expectNoError(examples());
+});
+
+test('状態：移管・退役の印がある艦は数えない（056 型の大同）', () => {
+  const d = examples();
+  const s = row(d.ships, 'CN-ship-580-datong');
+  s.status = [
+    { v: 'active', from: '2013-05-18', src: ['WZ-056'], conf: 'medium' },
+    ...s.status,
+  ];
+  row(d.classes, 'CN-cls-056').status = [{ v: 'transferred', src: ['WE-056'], conf: 'high' }];
+  expectNoError(d);
+});
+
+test('状態：艦級が出典で割れていれば、合う候補が 1 つあれば通す', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').class.push({ v: 'CN-cls-004', src: ['WE-004'], conf: 'low' });
+  expectNoError(d);
+  row(d.ships, 'CN-ship-16').class.shift();
+  expectError(d, '艦級の status と食い違う');
+});
+
+test('状態：data/ の就役中の個艦は、どれも艦級の status が active', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  const byId = new Map(data.classes.map((c) => [c.id, c]));
+  for (const s of data.ships) {
+    const st = s.status ?? [];
+    if (st.some((c) => c.v === 'retired' || c.v === 'transferred')) continue;
+    if (!st.some((c) => c.v === 'active' && !c.to)) continue;
+    for (const c of s.class) {
+      const cls = byId.get(c.v);
+      assert.ok(cls.status.some((x) => x.v === 'active' && !x.to), `${s.id} は就役中なのに ${c.v} が active でない`);
+    }
+  }
+});
+
 // ---- 艦番号の重なり ----
 
 test('艦番号：期間が分かっていて重なれば弾く', () => {

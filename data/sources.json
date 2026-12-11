@@ -27,6 +27,15 @@
     "license": "CC BY-SA 4.0"
   },
   {
+    "id": "WZ-002",
+    "kind": "web",
+    "title": "中 WP「山东号航空母舰」",
+    "url": "https://zh.wikipedia.org/wiki/山东号航空母舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
     "id": "WE-002",
     "kind": "web",
     "title": "英 WP「Chinese aircraft carrier Shandong」",
@@ -60,6 +69,15 @@
     "url": "https://en.wikipedia.org/wiki/Type_075_landing_helicopter_dock",
     "retrieved": "2026-12-10",
     "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-075",
+    "kind": "web",
+    "title": "中 WP「075型两栖攻击舰」",
+    "url": "https://zh.wikipedia.org/wiki/075型两栖攻击舰",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
     "license": "CC BY-SA 4.0"
   },
   {
@@ -314,6 +332,16 @@
     "retrieved": "2026-12-10",
     "lang": "zh",
     "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "N-GMW1206",
+    "kind": "web",
+    "title": "光明網 2026-12-06（183 艦の命名・航展での公開）",
+    "url": "https://m.gmw.cn/2026-12/06/content_1304592382.htm",
+    "retrieved": "2026-12-10",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "検索結果の抜粋で確認"
   },
   {
     "id": "N-CSIS004",

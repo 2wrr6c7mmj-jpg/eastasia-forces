@@ -387,6 +387,34 @@ export function checkData(data, files = {}, options = {}) {
     if (!transferred && s.transferred_to) err('ships', `/${i}/transferred_to`, 'transferred_to があるのに status に transferred が無い');
   });
 
+  // 15b. 艦級の status と個艦のいまの状態が食い違わない。
+  //      いまの状態は to の無い claim の値。退役・移管の印がある艦は数えない（期間の端が分からないことがある）。
+  //      - 就役中の個艦がいるのに、艦級のいまの status に active が無い（building・trials・retired など）
+  //      - 建造中・艤装中・試験中の個艦がいるのに、艦級のいまの status が planned だけ
+  //      個艦の艦級が出典で割れていれば、どの候補とも食い違うときだけ誤りにする
+  const STATUS_JA = { planned: '計画', building: '建造中', fitting_out: '艤装中', trials: '試験中', active: '就役', reserve: '予備役', retired: '退役', transferred: '移管' };
+  const nowValues = (claims) => new Set((claims ?? []).filter((c) => !c.to).map((c) => c.v));
+  data.ships.forEach((s, i) => {
+    const cs = s.status ?? [];
+    if (cs.some((c) => c.v === 'retired' || c.v === 'transferred')) return;
+    const now = nowValues(cs);
+    const building = ['building', 'fitting_out', 'trials'].find((v) => now.has(v));
+    if (!now.has('active') && !building) return;
+    const clash = [];
+    for (const c of s.class ?? []) {
+      const cls = rowsById.get(c.v);
+      if (!cls || !cls.status) return; // 状態の無い艦級とは比べない
+      const clsNow = nowValues(cls.status);
+      if (!clsNow.size) return;
+      if (now.has('active') && !clsNow.has('active')) clash.push(`${c.v}（${[...clsNow].join('・')}）`);
+      else if (!now.has('active') && [...clsNow].every((v) => v === 'planned')) clash.push(`${c.v}（${[...clsNow].join('・')}）`);
+      else return; // 合う候補がある
+    }
+    if (!clash.length) return;
+    const what = now.has('active') ? STATUS_JA.active : STATUS_JA[building];
+    err('ships', `/${i}/status`, `艦級の status と食い違う：${s.id} は${what}なのに、艦級 ${clash.join('、')}の status が合わない`);
+  });
+
   // 16. 同じ国で同じ艦番号を別の艦が同じ時期に使っていない。
   //     hull_numbers は古い順。番号の期間が無ければ次のように端を補う：
   //     - 始まり：最初の番号は艦の進水・就役・状態の from。2 つ目からは前の番号の to（無ければ分からない）
