@@ -19,3 +19,64 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+
+  # main への push で、試験が通ったときだけ Cloudflare Pages へ直接アップロードする。
+  # 鍵（secrets の CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が無ければ、公開を飛ばして成功で終える。
+  # 鍵は job 全体でなく、有無を見る工程と Cloudflare に触れる工程の env にだけ渡す。
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    env:
+      PAGES_PROJECT: eastasia-forces
+      # wrangler は package.json に足さず、版を固定して npx で呼ぶ
+      WRANGLER: wrangler@4.173.1
+    steps:
+      - name: 鍵の有無
+        id: keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID が無いので公開を飛ばす"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.keys.outputs.ok == 'true'
+      - uses: actions/setup-node@v6
+        if: steps.keys.outputs.ok == 'true'
+        with:
+          node-version: 22
+      - name: 出力の組み立て
+        if: steps.keys.outputs.ok == 'true'
+        run: node scripts/build-site.mjs dist
+      - name: Pages のプロジェクトが無ければ作る
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # 名前の完全一致で見る（API の頁はプロジェクト名そのものを引く）
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT")
+          if [ "$code" = "200" ]; then
+            echo "プロジェクト $PAGES_PROJECT はある"
+          elif [ "$code" = "404" ]; then
+            npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main
+          else
+            echo "::error::プロジェクトの有無を確かめられない（HTTP $code）"
+            exit 1
+          fi
+      - name: 公開
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes "$WRANGLER" pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true

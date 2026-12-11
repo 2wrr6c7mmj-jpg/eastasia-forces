@@ -937,12 +937,14 @@ test('建造所が kind の無い場所を指すと注意', () => {
 /** 内部の部署名（数字か漢数字の後に「部」。間の空白も見る）。「一部」はふつうの言葉なので見ない */
 const DEPT_NAME_RE = /[0-9０-９二三四五六七八九][ 　]*部/;
 
-test('公開の文書・見本・スキーマ・データ・スクリプト・試験（試験の名前を含む）に内部の部署名（〇部）が無い', () => {
+test('公開の文書・見本・スキーマ・データ・スクリプト・試験（試験の名前を含む）・画面に内部の部署名（〇部）が無い', () => {
   const list = (dir, ext) => readdirSync(join(ROOT, dir), { recursive: true })
     .filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`);
   const files = ['README.md', 'CLAUDE.md', 'data/README.md',
     ...list('examples', '.json'), ...list('schema', '.json'), ...list('data', '.json'),
-    ...list('scripts', '.mjs'), ...list('test', '.mjs')];
+    ...list('scripts', '.mjs'), ...list('test', '.mjs'),
+    ...list('site', '.js'), ...list('site', '.html'), ...list('site', '.css'), 'site/_headers',
+    ...list('.github/workflows', '.yml')];
   for (const f of files) {
     const text = readFileSync(join(ROOT, f), 'utf8');
     const hit = text.split('\n').findIndex((l) => DEPT_NAME_RE.test(l));
