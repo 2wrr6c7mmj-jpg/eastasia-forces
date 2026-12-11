@@ -72,6 +72,8 @@ export function buildDb(raw) {
   db.placeChildren = new Map();
   for (const p of raw.places) for (const v of new Set((p.part_of ?? []).map((x) => x.v))) push(db.placeChildren, v, p);
 
+  // 取り込めた写真の一覧（写真の ID → img/ の道筋）。無ければどの写真も「読み込めません」
+  db.imgFiles = new Map(Object.entries(raw.imgFiles ?? {}));
   db.mediaFor = new Map();
   for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
 

@@ -88,6 +88,8 @@ function targetText(t) {
 }
 const fRangeT = (unit) => (v, c) => `${esc(numQual(numText(v.value, unit), c.qualifier))} <span class="tgt">${esc(targetText(v.target))}</span>`;
 const fBand = (v) => esc(`${v.band} 帯（${v.system === 'nato' ? 'NATO' : 'IEEE'}）`);
+/** 中国名の読み（鷹撃＝インジー、Yīngjī） */
+const fReading = (v) => `${esc(v.of)}＝${esc(v.kana)} <span class="lbl">${esc(v.pinyin)}</span>`;
 const fName = (v) => `${esc(v.name)} <span class="lbl">${esc(NAME_KIND_JA[v.kind] ?? v.kind)}</span>`;
 
 // ---- 探す文字 ----
@@ -97,13 +99,13 @@ function claimTexts(claims) {
 }
 function classText(db, c) {
   const hulls = (db.shipsByClass.get(c.id) ?? []).map((s) => (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' ')).join(' ');
-  return norm([c.id, claimTexts(c.name_ja), claimTexts(c.name_local), claimTexts(c.name_nato), hulls].join(' '));
+  return norm([c.id, claimTexts(c.name_ja), claimTexts(c.name_local), claimTexts(c.name_nato), claimTexts(c.name_nato_ja), hulls].join(' '));
 }
 function shipText(s) {
-  return norm([s.id, (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' '), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana)].join(' '));
+  return norm([s.id, (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' '), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana), claimTexts(s.name_pinyin)].join(' '));
 }
 function eqText(e) {
-  return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names)].join(' '));
+  return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names), (e.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' '));
 }
 const matches = (text, q) => !q || norm(q).split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 
@@ -251,6 +253,7 @@ function cls(db, route) {
       claimsRow('艦種', c.type, { fmt: typeF }),
       claimsRow('型式', c.name_local, { fmt: fText }),
       claimsRow('NATO 名', c.name_nato, { fmt: fText }),
+      claimsRow('NATO 名（カタカナ）', c.name_nato_ja, { fmt: fText }),
       claimsRow('状態', c.status, { fmt: fStatus, qualOn: 'from' }),
       claimsRow('派生の元', c.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
@@ -264,7 +267,7 @@ function cls(db, route) {
     sec('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : ''),
     sec('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : ''),
     sec('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : ''),
-    sec('写真', galleryHtml(db.mediaFor.get(c.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(c.id), db.imgFiles)),
     sec(`個艦 ${ships.length}`, ships.length ? shipRows(db, ships, { showClass: false }) : ''),
   ]);
   return { title: nameOf(db, c.id), html };
@@ -321,6 +324,7 @@ function ship(db, route) {
       claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db), qualOn: 'from' }),
       claimsRow('艦名', s.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('読み', s.name_ja_kana, { fmt: fText, qualOn: 'from' }),
+      claimsRow('ピンイン', s.name_pinyin, { fmt: fText, qualOn: 'from' }),
       claimsRow('現地名', s.name_local, { fmt: fText, qualOn: 'from' }),
       claimsRow('ローマ字', s.name_latin, { fmt: fText, qualOn: 'from' }),
       claimsRow('艦級', s.class, { fmt: ref }),
@@ -334,7 +338,7 @@ function ship(db, route) {
       claimsRow('就役', s.commissioned, { fmt: fDate }),
       claimsRow('退役', s.decommissioned, { fmt: fDate }),
     ]) + rowNote(s.note)),
-    sec('写真', galleryHtml(db.mediaFor.get(s.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(s.id), db.imgFiles)),
   ]);
   return { title: nameOf(db, s.id), html };
 }
@@ -418,6 +422,7 @@ function eq(db, route) {
       claimsRow('種類', e.kind, { fmt: fk }),
       claimsRow('名前', e.name_ja, { fmt: fText }),
       claimsRow('別名', e.names, { fmt: fName, list: true }),
+      claimsRow('中国名の読み', e.name_reading, { fmt: fReading, list: true }),
       claimsRow('派生の元', e.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
       claimsRow('射撃管制レーダー', e.fire_control_radar, { fmt: fRef(db) }),
@@ -425,7 +430,7 @@ function eq(db, route) {
     ]) + rowNote(e.note)),
     sec('性能', (labels.length ? `<p class="ns-note">${labels.map((l) => `<span class="chip chip-ns">${esc(l)}</span>`).join('')}<span>の札の値は艦載型の数字ではない</span></p>` : '') + kv(perfRows)),
     sec(`載せている艦級 ${byCls.size}`, usersHtml),
-    sec('写真', galleryHtml(db.mediaFor.get(e.id))),
+    sec('写真', galleryHtml(db.mediaFor.get(e.id), db.imgFiles)),
   ]);
   return { title: nameOf(db, e.id), html };
 }
@@ -572,14 +577,15 @@ function about() {
     sec('利用条件', `<p>データの多くは Wikipedia の記事を元に変更して作成しました（値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています）。Wikipedia を元にしたデータは ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します。元の記事は各値の出典の記号からたどれます。著作者は各記事の履歴で示されます。</p>
 <p>Wikipedia 以外の出典の利用条件は、出典の頁に書いています。運営の推定・まとめは出典の種類を「推定・まとめ」にしています。</p>
 <p>データの JSON：<a href="data/classes.json">classes</a>・<a href="data/ships.json">ships</a>・<a href="data/equipment.json">equipment</a>・<a href="data/units.json">units</a>・<a href="data/places.json">places</a>・<a href="data/sources.json">sources</a>・<a href="data/media.json">media</a></p>`),
-    sec('写真', `<p>写真は参考です。画像はこのサイトに置かず、Wikimedia Commons から読みます。データの利用条件でなく、写真ごとの利用条件で使えます。</p>
+    sec('写真', `<p>写真は参考です。Wikimedia Commons の写真を縮小して、このサイトから出しています。データの利用条件でなく、写真ごとの利用条件で使えます。</p>
 <ul class="plain">
 <li>写真の下に作者の表示（credit）、利用条件（条文への link）、元の頁への link を出します</li>
 <li>CC の 3.0 以前の写真は題（ファイル名）も出します</li>
 <li>縮小のほかは加工せず、切り抜きません。透かしは消しません</li>
+<li>写真を押すと Commons の写真の頁が開きます。読み込めない写真は、画像の代わりにその旨を出します（作者の表示と元の頁への link は残します）</li>
 <li>「写っている物」を開くと、確度・根拠・目視の有無が見られます</li>
 </ul>`),
-    sec('外部への通信', `<p>写真を読むときだけ upload.wikimedia.org に接続します。ほかの外部のスクリプト・フォント・計測は使いません。</p>`),
+    sec('外部への通信', `<p>写真は公開のときに取り込んで、このサイトから出します。閲覧のときに Wikimedia などの外部には接続しません。外部のスクリプト・フォント・計測も使いません。外部への接続は、利用条件・元の頁・出典の link を押したときだけです。</p>`),
   ]);
   return { title: 'このサイトについて', html };
 }

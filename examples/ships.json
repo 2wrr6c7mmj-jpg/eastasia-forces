@@ -82,12 +82,22 @@
     ],
     "name_ja_kana": [
       {
-        "v": "りょうねい",
+        "v": "リャオニン",
         "src": [
-          "EST-OPS"
+          "OPS-KANA"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Liáoníng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -193,6 +203,26 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_ja_kana": [
+      {
+        "v": "フージエン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Fújiàn",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "builder": [
       {
         "v": "CN-place-jiangnan",
@@ -273,6 +303,26 @@
         ],
         "conf": "high",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "フーベイ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Húběi",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -372,6 +422,26 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_ja_kana": [
+      {
+        "v": "イーウー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Yìwū",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "note": "旧番号 518 は 054B 型の連雲港が再使用。改番の日が分からないので重なりは注意になる"
   },
   {
@@ -406,6 +476,26 @@
         ],
         "conf": "low",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "リエンユンガン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Liányúngǎng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -525,12 +615,22 @@
     ],
     "name_ja_kana": [
       {
-        "v": "パオトウ",
+        "v": "バオトウ",
         "src": [
-          "EST-OPS"
+          "OPS-KANA"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Bāotóu",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -651,6 +751,26 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_ja_kana": [
+      {
+        "v": "アンチン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Ānqìng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "status": [
       {
         "v": "transferred",
@@ -713,6 +833,26 @@
         ],
         "conf": "high",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ウーフー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Wúhú",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -781,6 +921,26 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ダートン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Dàtóng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "builder": [
@@ -878,6 +1038,27 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_ja_kana": [
+      {
+        "v": "オルドス",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "慣用の読み（モンゴル語の地名）。規則の形は「オーアルドゥオスー」"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "È'ěrduōsī",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
     "builder": [
       {
         "v": "CN-place-huangpu",
@@ -952,6 +1133,27 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "チャンシンダオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Chángxīngdǎo",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "長は cháng"
       }
     ],
     "note": "艦番号に接頭辞（北救）の付く艦。ID は番号の後に艦名"

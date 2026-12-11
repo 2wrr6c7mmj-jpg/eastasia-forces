@@ -42,8 +42,12 @@
         "$ref": "defs.schema.json#/$defs/textClaims"
       },
       "name_ja_kana": {
-        "description": "艦名の読み（かな）",
-        "$ref": "defs.schema.json#/$defs/textClaims"
+        "description": "艦名の読み（カタカナ。中国語の読みをピンインから写す）。name_ja の claim と同じ数・同じ順・同じ role と期間で並べる。慣用の読みのある地名は慣用の形の claim 1 つにし、note を「慣用」で始めて規則の形を書く",
+        "$ref": "defs.schema.json#/$defs/kanaNameClaims"
+      },
+      "name_pinyin": {
+        "description": "艦名のピンイン（声調記号つき）。name_ja の claim と同じ順・同じ role・期間で並べる",
+        "$ref": "defs.schema.json#/$defs/pinyinClaims"
       },
       "status": {
         "description": "状態の履歴（from / to）",

@@ -59,6 +59,20 @@
         "note": "性能が別に書かれていない派生は別の行にしない"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {

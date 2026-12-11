@@ -92,6 +92,32 @@
         "note": "HQ-9C（弾道弾の終末迎撃用）の艦載型。性能の出典が無いので別の行を立てない"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "of": "紅旗",
+          "kana": "ホンチー",
+          "pinyin": "Hóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -370,6 +396,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -587,6 +627,32 @@
         "note": "ロシアの Shtil-1 の弾を国産化したものとされる"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "of": "紅旗",
+          "kana": "ホンチー",
+          "pinyin": "Hóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -757,6 +823,32 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "改良型（2025-09 公開）"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "of": "紅旗",
+          "kana": "ホンチー",
+          "pinyin": "Hóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -1017,6 +1109,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "フランスの R-440 Crotale を逆設計"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海紅旗",
+          "kana": "ハイホンチー",
+          "pinyin": "Hǎihóngqí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -1663,6 +1769,20 @@
         "note": "似る、またはその写しと米国は見る"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_nmi": [
         {
@@ -1962,6 +2082,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "launch": [
         {
@@ -2028,6 +2162,20 @@
         },
         "src": [
           "WE-YJ18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
         ],
         "conf": "medium",
         "asof": "2026-12-11"
@@ -2117,6 +2265,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "小型の輸出型"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -2283,6 +2445,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -2399,6 +2575,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -2466,6 +2656,20 @@
         },
         "src": [
           "WE-YJ19"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
         ],
         "conf": "medium",
         "asof": "2026-12-11"
@@ -2577,6 +2781,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "岸基型"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -2860,6 +3078,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "WE-054 は「YJ-83（C-803）」と書く"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -3157,6 +3389,20 @@
         "note": "2003 年以後は売り込みなし"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -3303,6 +3549,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -3388,6 +3648,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -3457,6 +3731,20 @@
         },
         "src": [
           "WE-YJ8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
         ],
         "conf": "medium",
         "asof": "2026-12-11"
@@ -3543,6 +3831,20 @@
         },
         "src": [
           "WE-YJ62"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "鷹撃",
+          "kana": "インジー",
+          "pinyin": "Yīngjī"
+        },
+        "src": [
+          "OPS-KANA"
         ],
         "conf": "medium",
         "asof": "2026-12-11"
@@ -3818,6 +4120,21 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "空中発射"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "長剣",
+          "kana": "チャンジエン",
+          "pinyin": "Chángjiàn"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "長は cháng"
       }
     ],
     "perf": {
@@ -4177,6 +4494,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "巨浪",
+          "kana": "ジューラン",
+          "pinyin": "Jùlàng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -4303,6 +4634,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "巨浪",
+          "kana": "ジューラン",
+          "pinyin": "Jùlàng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -4352,6 +4697,20 @@
         },
         "src": [
           "WE-JL2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "巨浪",
+          "kana": "ジューラン",
+          "pinyin": "Jùlàng"
+        },
+        "src": [
+          "OPS-KANA"
         ],
         "conf": "medium",
         "asof": "2026-12-11"
@@ -4542,6 +4901,20 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "巨浪",
+          "kana": "ジューラン",
+          "pinyin": "Jùlàng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "range_km": [
         {
@@ -4674,6 +5047,21 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -4756,6 +5144,21 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "長纓",
+          "kana": "チャンイン",
+          "pinyin": "Chángyīng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "長は cháng"
+      }
+    ],
     "perf": {
       "category": [
         {
@@ -4827,6 +5230,21 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
       }
     ],
     "note": "WZ-055 が 055 の VLS 発射の対潜の弾として書く名。性能の出典は見つからなかった"
@@ -5194,6 +5612,21 @@
         "note": "WE-CY1 は ET52C を Yu-7 の輸出型と書く"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
+      }
+    ],
     "perf": {
       "diameter_mm": [
         {
@@ -5399,6 +5832,21 @@
         "note": "熱動力 声・線 連導 反潜魚雷"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
+      }
+    ],
     "perf": {
       "diameter_mm": [
         {
@@ -5516,6 +5964,21 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
+      }
+    ],
     "perf": {
       "guidance": [
         {
@@ -5566,6 +6029,21 @@
         "asof": "2026-12-10"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
+      }
+    ],
     "note": "性能の出典は見つからなかった。英 WP の「Yu-9 torpedo」は魚-6 の頁への転送で、魚-9 の独自の数字は無い"
   },
   {
@@ -5590,6 +6068,21 @@
         ],
         "conf": "medium",
         "asof": "2026-12-11"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "魚",
+          "kana": "ユー",
+          "pinyin": "Yú"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11",
+        "note": "魚は yú。規則（yu＝ユー）どおり「ユー」"
       }
     ],
     "note": "WE-039A は SCMP の記事（ビデオで称賛）で挙げるだけ。性能の出典は見つからなかった"
@@ -6479,8 +6972,9 @@
         "src": [
           "WE-T730"
         ],
-        "conf": "medium",
-        "asof": "2026-12-11"
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "英 WP の英語名 Golden Shield を漢字に訳し戻した字とみられる。中国の資料でこの字の名を確かめていない"
       },
       {
         "v": {
@@ -6493,6 +6987,21 @@
         "conf": "low",
         "asof": "2026-12-11",
         "note": "Navy Recognition 2013 の記事名（WE-T730 の脚注）。H/PJ-14 の名は小艦の単装 30 mm 砲と読める使い方もあり、081A・082II の H/PJ-14（と 075 の WE の H/PJ-14）とは結び付けない"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "金盾",
+          "kana": "ジンドゥン",
+          "pinyin": "Jīndùn"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-11",
+        "note": "中国名「金盾」は英語名から訳し戻した字とみられ、確かめていない（名前の確度に合わせて low）"
       }
     ],
     "perf": {
@@ -7303,6 +7812,20 @@
         "note": "NATO・米国防総省の名"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海之星",
+          "kana": "ハイジーシン",
+          "pinyin": "Hǎizhīxīng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "band": [
         {
@@ -7754,6 +8277,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "ロシアの Fregat MAE-3 との関係は不明。同じもの・逆設計とする出典と、ロシアより進んでいるとする出典がある（WE-T382 経由）"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海鷹",
+          "kana": "ハイイン",
+          "pinyin": "Hǎiyīng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {
@@ -8441,6 +8978,32 @@
         "asof": "2026-12-11"
       }
     ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海鷹",
+          "kana": "ハイイン",
+          "pinyin": "Hǎiyīng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      },
+      {
+        "v": {
+          "of": "神眼",
+          "kana": "シェンイエン",
+          "pinyin": "Shényǎn"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
+      }
+    ],
     "perf": {
       "band": [
         {
@@ -8757,6 +9320,20 @@
         "conf": "medium",
         "asof": "2026-12-11",
         "note": "S 帯の可能性"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "海鷗",
+          "kana": "ハイオウ",
+          "pinyin": "Hǎi'ōu"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-11"
       }
     ],
     "perf": {

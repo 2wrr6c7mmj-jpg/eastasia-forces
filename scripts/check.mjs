@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_DIR = join(ROOT, 'schema');
@@ -43,6 +44,7 @@ export const LIST_FIELDS = new Set([
   'classes/specs/range',
   'units/mission',
   'equipment/names',
+  'equipment/name_reading',
 ]);
 
 /** 履歴の項目（from / to で期間ごとの値） */
@@ -179,7 +181,18 @@ export const LENGTH_BEAM_RATIO = { min: 1.5, max: 15 };
 /** 排水量（t）÷ 全長（m）³ の範囲（外れれば注意）。いまの data は 0.0015〜0.0103 */
 export const DISPLACEMENT_LENGTH_RATIO = { min: 0.0007, max: 0.015 };
 /** 運営の推定の出典（これだけに拠る claim は high にしない）。まとめ（ZH-MISC など）や観測（EST-OBS）は含めない */
-export const ESTIMATE_SOURCES = ['EST-OPS'];
+export const ESTIMATE_SOURCES = ['EST-OPS', 'OPS-KANA'];
+/** 運営の転写（ピンイン準拠）。この出典の読みはピンインから規則どおりに写したものでなければならない */
+export const KANA_SOURCE = 'OPS-KANA';
+/** 慣用の読みを使ってよい地名（艦名 → 慣用のカタカナ）。ここに無い艦名は規則の形 */
+export const CUSTOM_READINGS = {
+  '青島': 'チンタオ', '哈爾浜': 'ハルビン', '廈門': 'アモイ', '斉斉哈爾': 'チチハル', '烏魯木斉': 'ウルムチ',
+  '呼和浩特': 'フフホト', '拉薩': 'ラサ', '日喀則': 'シガツェ', '鄂爾多斯': 'オルドス', '巴彦淖爾': 'バヤンノール',
+};
+/** 装備の中国名の系統名（name_reading の of）。名前の頭が「系統名」か「系統名-」の形 */
+export const READING_SERIES = ['海紅旗', '紅旗', '鷹撃', '長剣', '巨浪', '魚', '長纓', '金盾', '海之星', '海鷹', '神眼', '海鷗'];
+/** これだけに拠る claim を high にしない出典（古い版で、いまの URL からは消えた。控えで読んだ） */
+export const NO_HIGH_SOURCES = ['MOD-WP2018'];
 /** 出力：MW でこれより大きい値、kW・hp などでこれより小さい値は単位の書き違い */
 export const POWER_MW_MAX = 1000;
 export const POWER_SMALL_MIN = 100;
@@ -1158,7 +1171,9 @@ export function checkData(data, files = {}, options = {}) {
     data[kind].forEach((row, i) => {
       walk(row, `/${i}`, kind, (node, ptr) => {
         if (!isClaim(node) || node.conf !== 'high') return;
-        if (node.src.every((x) => ESTIMATE_SOURCES.includes(x))) {
+        if (node.src.every((x) => NO_HIGH_SOURCES.includes(x))) {
+          err(kind, `${ptr}/conf`, `控えでしか読めない出典（${node.src.join('・')}）だけに拠る claim を high にしている`);
+        } else if (node.src.every((x) => ESTIMATE_SOURCES.includes(x))) {
           err(kind, `${ptr}/conf`, `運営の推定（${node.src.join('・')}）だけに拠る claim を high にしている（推定は元データの確度のまま）`);
         } else if (node.note?.includes('推定')) {
           warn(kind, `${ptr}/conf`, `note に「推定」とあるのに確度が high（元データの確度より上げていないか）：${JSON.stringify(node.v)}`);
@@ -1166,6 +1181,9 @@ export function checkData(data, files = {}, options = {}) {
       });
     });
   }
+
+  // 19b. 名前の読み（README の「名前の読み」）
+  checkReadings(data, err, warn);
 
   // 20. 参考写真（media.json）
   checkMedia(data, ids, rowsById, now, options, err, warn);
@@ -1176,6 +1194,125 @@ export function checkData(data, files = {}, options = {}) {
   });
 
   return { errors, warnings };
+}
+
+const periodKey = (c) => JSON.stringify([c.role ?? null, c.from ?? null, c.to ?? null]);
+
+/**
+ * 名前の読み：
+ * - 個艦の name_ja_kana・name_pinyin は name_ja と同じ数・同じ順・同じ role と期間で並ぶ
+ * - ピンインが音節に分けられ、音節の数が艦名の漢字の数と合う
+ * - 運営の転写（OPS-KANA）の読みは、ピンインから規則どおりに写した形。慣用の形にするときは note を「慣用」で始め、規則の形を「」で書く
+ * - 装備の name_reading は、読む部分（of）が name_ja か names の名の頭にあり、カタカナとピンインが合う
+ * - 艦級の name_nato_ja があるのに name_nato が無ければ注意
+ */
+function checkReadings(data, err, warn) {
+  const RANK = { low: 0, medium: 1, high: 2 };
+  // 読みの出典は運営の転写だけ。確度は元の名前の確度を超えない
+  const checkMeta = (kind, ptr, c, nameConf, name) => {
+    if (c.src.some((x) => x !== KANA_SOURCE)) err(kind, `${ptr}/src`, `読みの出典は運営の転写（${KANA_SOURCE}）だけ：${c.src.join('・')}`);
+    if (nameConf && RANK[c.conf] > RANK[nameConf]) err(kind, `${ptr}/conf`, `読みの確度（${c.conf}）が名前「${name}」の確度（${nameConf}）を超える`);
+  };
+  const checkKana = (kind, ptr, kana, pinyin, claimNote, name) => {
+    const rule = pinyinToKana(pinyin);
+    if (rule === null) return;
+    const custom = CUSTOM_READINGS[name];
+    if (custom !== undefined) {
+      if (kana !== custom) err(kind, ptr, `「${name}」は慣用の読みの表で「${custom}」：「${kana}」`);
+      else if (!(claimNote?.startsWith('慣用') && claimNote.includes(`「${rule}」`))) err(kind, ptr, `慣用の読み「${custom}」の note は「慣用」で始め、規則の形「${rule}」を書く`);
+      return;
+    }
+    if (kana === rule) return;
+    err(kind, ptr, claimNote?.startsWith('慣用')
+      ? `「${name}」は慣用の読みの表（CUSTOM_READINGS）に無いので、規則の形「${rule}」にする：「${kana}」`
+      : `運営の転写の読みが、ピンイン ${JSON.stringify(pinyin)} を規則で写した「${rule}」と違う：「${kana}」`);
+  };
+  const checkPinyin = (kind, ptr, pinyin, name) => {
+    if (!splitPinyin(pinyin)) {
+      err(kind, ptr, `ピンインを音節に分けられない：${JSON.stringify(pinyin)}（声調記号は 1 音節に 1 つ。母音で始まる 2 つ目からの音節の前にアポストロフィ）`);
+      return false;
+    }
+    const n = syllableCount(pinyin);
+    const h = hanziCount(name);
+    if (n !== h) {
+      err(kind, ptr, `ピンイン ${JSON.stringify(pinyin)} の音節の数（${n}）が「${name}」の漢字の数（${h}）と合わない`);
+      return false;
+    }
+    return true;
+  };
+  data.ships.forEach((s, i) => {
+    const names = s.name_ja ?? [];
+    for (const key of ['name_ja_kana', 'name_pinyin']) {
+      const cs = s[key];
+      if (!cs) {
+        // 読みの規則（ピンインからの転写）はいまは中国の艦名だけ。台湾・韓国・北朝鮮の漢字の艦名の読みは後で足す
+        if (names.length && s.country === 'CN') warn('ships', `/${i}`, `艦名（name_ja）があるのに ${key} が無い`);
+        continue;
+      }
+      if (!names.length) {
+        err('ships', `/${i}/${key}`, `艦名（name_ja）が無いのに ${key} がある`);
+        continue;
+      }
+      if (cs.length !== names.length) {
+        err('ships', `/${i}/${key}`, `${key} の claim の数（${cs.length}）が name_ja の数（${names.length}）と違う（同じ順・同じ role と期間で並べる）`);
+        continue;
+      }
+      cs.forEach((c, j) => {
+        checkMeta('ships', `/${i}/${key}/${j}`, c, names[j].conf, names[j].v);
+        if (periodKey(c) !== periodKey(names[j])) {
+          err('ships', `/${i}/${key}/${j}`, `${key} の role・期間が name_ja の ${j} 番目（${JSON.stringify(names[j].v)}）と違う`);
+        }
+      });
+    }
+    const kana = s.name_ja_kana;
+    const pin = s.name_pinyin;
+    if (!pin || pin.length !== names.length) return;
+    pin.forEach((p, j) => {
+      const ok = checkPinyin('ships', `/${i}/name_pinyin/${j}/v`, p.v, names[j].v);
+      if (ok && kana?.length === names.length) {
+        const k = kana[j];
+        checkKana('ships', `/${i}/name_ja_kana/${j}/v`, k.v, p.v, k.note, names[j].v);
+      }
+    });
+  });
+  data.equipment.forEach((e, i) => {
+    const labels = [...(e.name_ja ?? []).map((c) => [c.v, c.conf]), ...(e.names ?? []).map((c) => [c.v.name, c.conf])];
+    (e.name_reading ?? []).forEach((c, j) => {
+      const { of, kana, pinyin } = c.v;
+      const ptr = `/${i}/name_reading/${j}/v`;
+      if (!READING_SERIES.includes(of)) {
+        err('equipment', `${ptr}/of`, `読む部分「${of}」が系統名の表（READING_SERIES）に無い`);
+      }
+      const hits = labels.filter(([l]) => l === of || l.startsWith(`${of}-`));
+      if (!hits.length) {
+        err('equipment', `${ptr}/of`, `読む部分「${of}」が name_ja・names のどの名の頭の系統名（「${of}」か「${of}-…」）にも無い`);
+      } else {
+        const best = hits.map(([, cf]) => cf).sort((a, b) => RANK[b] - RANK[a])[0];
+        checkMeta('equipment', `/${i}/name_reading/${j}`, c, best, of);
+      }
+      if (checkPinyin('equipment', `${ptr}/pinyin`, pinyin, of)) {
+        checkKana('equipment', `${ptr}/kana`, kana, pinyin, c.note, of);
+      }
+    });
+  });
+  data.classes.forEach((c, i) => {
+    if (c.name_nato_ja && !c.name_nato) warn('classes', `/${i}/name_nato_ja`, 'NATO 名のカタカナがあるのに name_nato（ラテン文字）が無い');
+    (c.name_nato_ja ?? []).forEach((k, j) => {
+      const ptr = `/${i}/name_nato_ja/${j}`;
+      // 統幕・白書の表記を high にするのは出典が 2 つ以上のとき（1 件だけ・白書だけは medium）
+      if (k.conf === 'high' && k.src.length < 2) err('classes', `${ptr}/conf`, `NATO 名のカタカナを high にするのは出典が 2 つ以上のとき（1 件だけなら medium）：${k.src.join('・')}`);
+      // 運営の転写は NATO 名を規則で写した形。統幕の形に倣った形は note を「倣った形」で始め、規則の形を書く
+      if (!k.src.every((x) => x === KANA_SOURCE)) return;
+      const rules = (c.name_nato ?? []).map((n) => natoToKana(n.v));
+      if (!rules.length || rules.includes(null)) {
+        err('classes', `${ptr}/v`, `運営の転写の NATO 名のカタカナに、規則で写せる name_nato が無い`);
+        return;
+      }
+      if (rules.includes(k.v)) return;
+      if (k.note?.startsWith('倣った形') && rules.some((r) => k.note.includes(`「${r}」`))) return;
+      err('classes', `${ptr}/v`, `運営の転写の NATO 名のカタカナが、規則で写した「${rules.join('」「')}」と違う：「${k.v}」（統幕の形に倣ったなら note を「倣った形」で始め、規則の形を書く）`);
+    });
+  });
 }
 
 /** Commons の URL の名（%xx を戻し、_ を空白にする） */
