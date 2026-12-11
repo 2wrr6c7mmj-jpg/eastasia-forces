@@ -69,7 +69,7 @@
         "src": [
           "OPS-KANA"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-11"
       }
     ],

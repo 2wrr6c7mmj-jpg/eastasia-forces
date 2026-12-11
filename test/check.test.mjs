@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE } from '../scripts/check.mjs';
-import { pinyinToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
+import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = '2026-12-11';
@@ -2890,8 +2890,9 @@ test('data/：艦級の NATO 名のカタカナ（統幕・白書を先頭に。
   assert.deepEqual(clsOf(d, 'CN-cls-072A').name_nato_ja.map((c) => c.v), ['ユーチンⅡ', 'ユーティンⅡ']);
   assert.deepEqual(clsOf(d, 'CN-cls-072III').name_nato_ja.map((c) => c.v), ['ユーチンⅠ', 'ユーティンⅠ']);
   assert.deepEqual(clsOf(d, 'CN-cls-908').name_nato_ja.map((c) => c.v), ['フースー', 'フス']);
-  // 統幕・白書が無く、PDF を確かめられなかった出典だけに拠るものは low
-  assert.equal(clsOf(d, 'CN-cls-051').name_nato_ja[0].conf, 'low');
+  // 平成30年版白書（控えで確かめた）だけに拠る 051 は medium
+  assert.equal(clsOf(d, 'CN-cls-051').name_nato_ja[0].conf, 'medium');
+  assert.deepEqual(clsOf(d, 'CN-cls-051').name_nato_ja[0].src, ['MOD-WP2018']);
   // name_nato の無かった 4 艦級に足した
   for (const id of ['CN-cls-001', 'CN-cls-002', 'CN-cls-051', 'CN-cls-053H2G']) assert.ok(clsOf(d, id).name_nato, id);
   // 運営の転写（OPS-KANA）だけの claim は high にしない
@@ -2952,22 +2953,47 @@ test('読み：ピンインの形が崩れていれば弾く（音節に分け�
   expectError(d, '形が違う');
 });
 
-test('読み：運営の転写のカタカナがピンインの規則の形と違えば弾く。慣用は note に「慣用」と規則の形を書けば通す', () => {
-  let d = examples();
+test('読み：運営の転写のカタカナがピンインの規則の形と違えば弾く', () => {
+  const d = examples();
   shipOf(d, 'CN-ship-16').name_ja_kana[0].v = 'リャオネイ';
   expectError(d, '規則で写した「リャオニン」と違う');
-  d = examples();
-  shipOf(d, 'CN-ship-16').name_ja_kana[0].note = '慣用の読み';
+});
+
+test('読み：慣用の読みは表（CUSTOM_READINGS）の地名だけ。表の形と、note の「慣用」と規則の形がそろわなければ弾く', () => {
+  let d = examples();
   shipOf(d, 'CN-ship-16').name_ja_kana[0].v = 'リアオニン';
-  expectError(d, '規則で写した「リャオニン」と違う');
-  d = examples();
   shipOf(d, 'CN-ship-16').name_ja_kana[0].note = '慣用の読み。規則の形は「リャオニン」';
-  shipOf(d, 'CN-ship-16').name_ja_kana[0].v = 'リアオニン';
-  expectNoError(d);
-  // 運営の転写でない出典の読みは規則に縛らない
+  expectError(d, '「遼寧」は慣用の読みの表（CUSTOM_READINGS）に無い');
   d = examples();
-  shipOf(d, 'CN-ship-16').name_ja_kana[0] = { v: 'リアオニン', src: ['EX-1'], conf: 'low' };
-  expectNoError(d);
+  shipOf(d, 'CN-ship-580-ordos').name_ja_kana[0].v = 'オルドース';
+  expectError(d, '「鄂爾多斯」は慣用の読みの表で「オルドス」');
+  d = examples();
+  shipOf(d, 'CN-ship-580-ordos').name_ja_kana[0].note = '慣用の読み';
+  expectError(d, '慣用の読み「オルドス」の note は「慣用」で始め、規則の形「オーアルドゥオスー」を書く');
+  d = examples();
+  shipOf(d, 'CN-ship-580-ordos').name_ja_kana[0].v = 'オーアルドゥオスー';
+  expectError(d, '「鄂爾多斯」は慣用の読みの表で「オルドス」');
+});
+
+test('読み：読みの出典は運営の転写（OPS-KANA）だけ', () => {
+  let d = examples();
+  shipOf(d, 'CN-ship-16').name_ja_kana[0].src = ['EX-1'];
+  expectError(d, '読みの出典は運営の転写（OPS-KANA）だけ：EX-1');
+  d = examples();
+  shipOf(d, 'CN-ship-16').name_pinyin[0].src = ['OPS-KANA', 'WE-001'];
+  expectError(d, '読みの出典は運営の転写（OPS-KANA）だけ');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').name_reading[0].src = ['EX-1'];
+  expectError(d, '読みの出典は運営の転写（OPS-KANA）だけ');
+});
+
+test('読み：読みの確度は名前の確度を超えない', () => {
+  let d = examples();
+  shipOf(d, 'CN-ship-16').name_ja[0].conf = 'low';
+  expectError(d, '読みの確度（medium）が名前「遼寧」の確度（low）を超える');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').name_reading[0].conf = 'medium';
+  expectError(d, '読みの確度（medium）が名前「海紅旗」の確度（low）を超える');
 });
 
 test('読み：name_ja_kana・name_pinyin が name_ja と数・role・期間で並ばなければ弾く', () => {
@@ -2994,7 +3020,11 @@ test('読み：運営の転写（OPS-KANA）だけの claim を high にする�
 test('読み：装備の読む部分が名前に無い・読みが規則と違う・形が崩れていれば弾く', () => {
   let d = examples();
   eqRow(d, 'CN-eq-HHQ-9').name_reading[0].v.of = '鷹撃';
-  expectError(d, '読む部分「鷹撃」が name_ja・names のどの名の頭にも無い');
+  expectError(d, '読む部分「鷹撃」が name_ja・names のどの名の頭の系統名');
+  d = examples();
+  eqRow(d, 'CN-eq-HHQ-9').name_reading[0].v = { of: '海', kana: 'ハイ', pinyin: 'Hǎi' };
+  expectError(d, '読む部分「海」が系統名の表（READING_SERIES）に無い');
+  expectError(d, '読む部分「海」が name_ja・names のどの名の頭の系統名');
   d = examples();
   eqRow(d, 'CN-eq-HHQ-9').name_reading[0].v.kana = 'ハイホンキ';
   expectError(d, '規則で写した「ハイホンチー」と違う');
@@ -3007,4 +3037,96 @@ test('読み：NATO 名のカタカナがあるのに name_nato が無ければ�
   const d = examples();
   delete clsOf(d, 'CN-cls-052D').name_nato;
   assert.ok(check(d).warnings.some((w) => w.message.includes('NATO 名のカタカナがあるのに name_nato')));
+});
+
+// ---- 段階 13a の審査の直し ----
+
+test('data/：001 の name_nato「Kuznetsov」は low で、NATO 名と明記した文でないと note に書く', () => {
+  const n = clsOf(dataNow(), 'CN-cls-001').name_nato[0];
+  assert.equal(n.v, 'Kuznetsov');
+  assert.equal(n.conf, 'low');
+  assert.match(n.note, /NATO 名と明記した文ではない（英 WP の情報欄の艦級名/);
+});
+
+test('慣用の読みの持ち方の説明が、データ（claim 1 つ・note を「慣用」で始める）と合う', () => {
+  const ops = dataNow().sources.find((x) => x.id === 'OPS-KANA');
+  assert.ok(!ops.note.includes('role'), ops.note);
+  assert.match(ops.note, /note を「慣用」で始め/);
+  const sch = JSON.parse(readFileSync(join(ROOT, 'schema', 'ships.schema.json'), 'utf8')).items.properties.name_ja_kana.description;
+  assert.ok(!sch.includes('role「慣用」'), sch);
+  assert.match(sch, /note を「慣用」で始め/);
+  // データにも role「慣用」は無い
+  for (const s of dataNow().ships) for (const c of s.name_ja_kana ?? []) assert.notEqual(c.role, '慣用', s.id);
+});
+
+test('読み：d・t の iao はディアオ・ティアオ。ピンインに無い音節（do・hi・fe・bia）は分けられない', () => {
+  assert.equal(pinyinToKana('Diāo'), 'ディアオ');
+  assert.equal(pinyinToKana('Tiáo'), 'ティアオ');
+  assert.equal(pinyinToKana('Diàoyú'), 'ディアオユー');
+  for (const bad of ['Do', 'Hi', 'Fe', 'Bia', 'Kiang', 'Zhia']) assert.equal(splitPinyin(bad), null, bad);
+  for (const ok of ['Lo', 'Yo', 'Dia', 'Rua', 'Lüè']) assert.ok(splitPinyin(ok), ok);
+});
+
+test('読み：運営の転写の NATO 名のカタカナは NATO 名を規則で写した形。倣った形は note で示す', () => {
+  assert.equal(natoToKana('Jiangkai III'), 'ジャンカイⅢ');
+  assert.equal(natoToKana('Wuhu-B'), 'ウーフーB');
+  assert.equal(natoToKana('Dahua-II'), 'ダーホアⅡ');
+  let d = examples();
+  clsOf(d, 'CN-cls-925').name_nato_ja[0].v = 'ダジャン';
+  expectError(d, '規則で写した「ダージャン」と違う：「ダジャン」');
+  d = examples();
+  clsOf(d, 'CN-cls-925').name_nato_ja[0].v = 'ダジャン';
+  clsOf(d, 'CN-cls-925').name_nato_ja[0].note = '倣った形（統幕の書き方に合わせた）。規則の形は「ダージャン」';
+  expectNoError(d);
+  d = examples();
+  clsOf(d, 'CN-cls-925').name_nato_ja[0].v = 'ダジャン';
+  clsOf(d, 'CN-cls-925').name_nato_ja[0].note = '倣った形';
+  expectError(d, '規則で写した「ダージャン」と違う');
+  d = examples();
+  delete clsOf(d, 'CN-cls-925').name_nato;
+  expectError(d, '規則で写せる name_nato が無い');
+  // data の倣った形（072III・908）は note で通っている
+  const dd = dataNow();
+  assert.match(clsOf(dd, 'CN-cls-072III').name_nato_ja[0].note, /^倣った形.*「ユーティンⅠ」/);
+  assert.match(clsOf(dd, 'CN-cls-908').name_nato_ja[1].note, /^倣った形.*「フースー」/);
+});
+
+test('読み：控えでしか読めない出典（MOD-WP2018）だけに拠る claim を high にすると弾く', () => {
+  const d = examples();
+  d.sources.push({ id: 'MOD-WP2018', kind: 'print', title: '白書', retrieved: '2026-12-11' });
+  clsOf(d, 'CN-cls-052D').name_nato_ja[0] = { v: 'ルーヤンⅢ', src: ['MOD-WP2018'], conf: 'high' };
+  expectError(d, '控えでしか読めない出典（MOD-WP2018）だけに拠る claim を high にしている');
+});
+
+test('読み：NATO 名のカタカナを出典 1 つで high にすると弾く（統幕の発表 1 件だけ・白書だけは medium）', () => {
+  const d = examples();
+  clsOf(d, 'CN-cls-052D').name_nato_ja[0].conf = 'high';
+  expectError(d, 'NATO 名のカタカナを high にするのは出典が 2 つ以上のとき');
+  const dd = dataNow();
+  for (const id of ['CN-cls-904A', 'CN-cls-927-dakai', 'CN-cls-076']) assert.equal(clsOf(dd, id).name_nato_ja[0].conf, 'medium', id);
+});
+
+test('data/：1130 型の中国名「金盾」は訳し戻しとみて、名前と読みを low に', () => {
+  const e = eqRow(dataNow(), 'CN-eq-1130');
+  const n = e.names.find((x) => x.v.name === '金盾');
+  assert.equal(n.conf, 'low');
+  assert.match(n.note, /Golden Shield/);
+  assert.equal(e.name_reading[0].conf, 'low');
+});
+
+test('data/：056A の艦種の注記は 056 と同じ。FFL の訳は「小型フリゲート」', () => {
+  const d = dataNow();
+  assert.equal(clsOf(d, 'CN-cls-056A').type[0].note, clsOf(d, 'CN-cls-056').type[0].note);
+  assert.ok(!clsOf(d, 'CN-cls-056A').type[0].note.includes('導弾護衛艦'));
+  const ffl = d.shipTypes.find((t) => t.code === 'FFL');
+  assert.equal(ffl.name_ja, '小型フリゲート');
+  assert.equal(ffl.name_en, 'Corvette');
+  assert.deepEqual(ffl.local_names, { CN: { zh: '轻型护卫舰' } });
+});
+
+test('data/：055 の CG の注記に CMSI の報告（出典にできなかったこと）、962 の asof、平成30年版白書の控え', () => {
+  const d = dataNow();
+  assert.match(clsOf(d, 'CN-cls-055').type.find((t) => t.v === 'CG').note, /China Maritime Report No\. 5/);
+  assert.equal(shipOf(d, 'CN-ship-962').name_ja[0].asof, '2026-12-11');
+  assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
 });

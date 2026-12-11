@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { pinyinToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
+import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_DIR = join(ROOT, 'schema');
@@ -169,6 +169,15 @@ export const DISPLACEMENT_LENGTH_RATIO = { min: 0.0007, max: 0.015 };
 export const ESTIMATE_SOURCES = ['EST-OPS', 'OPS-KANA'];
 /** 運営の転写（ピンイン準拠）。この出典の読みはピンインから規則どおりに写したものでなければならない */
 export const KANA_SOURCE = 'OPS-KANA';
+/** 慣用の読みを使ってよい地名（艦名 → 慣用のカタカナ）。ここに無い艦名は規則の形 */
+export const CUSTOM_READINGS = {
+  '青島': 'チンタオ', '哈爾浜': 'ハルビン', '廈門': 'アモイ', '斉斉哈爾': 'チチハル', '烏魯木斉': 'ウルムチ',
+  '呼和浩特': 'フフホト', '拉薩': 'ラサ', '日喀則': 'シガツェ', '鄂爾多斯': 'オルドス', '巴彦淖爾': 'バヤンノール',
+};
+/** 装備の中国名の系統名（name_reading の of）。名前の頭が「系統名」か「系統名-」の形 */
+export const READING_SERIES = ['海紅旗', '紅旗', '鷹撃', '長剣', '巨浪', '魚', '長纓', '金盾', '海之星', '海鷹', '神眼', '海鷗'];
+/** これだけに拠る claim を high にしない出典（古い版で、いまの URL からは消えた。控えで読んだ） */
+export const NO_HIGH_SOURCES = ['MOD-WP2018'];
 /** 出力：MW でこれより大きい値、kW・hp などでこれより小さい値は単位の書き違い */
 export const POWER_MW_MAX = 1000;
 export const POWER_SMALL_MIN = 100;
@@ -1147,7 +1156,9 @@ export function checkData(data, files = {}, options = {}) {
     data[kind].forEach((row, i) => {
       walk(row, `/${i}`, kind, (node, ptr) => {
         if (!isClaim(node) || node.conf !== 'high') return;
-        if (node.src.every((x) => ESTIMATE_SOURCES.includes(x))) {
+        if (node.src.every((x) => NO_HIGH_SOURCES.includes(x))) {
+          err(kind, `${ptr}/conf`, `控えでしか読めない出典（${node.src.join('・')}）だけに拠る claim を high にしている`);
+        } else if (node.src.every((x) => ESTIMATE_SOURCES.includes(x))) {
           err(kind, `${ptr}/conf`, `運営の推定（${node.src.join('・')}）だけに拠る claim を high にしている（推定は元データの確度のまま）`);
         } else if (node.note?.includes('推定')) {
           warn(kind, `${ptr}/conf`, `note に「推定」とあるのに確度が high（元データの確度より上げていないか）：${JSON.stringify(node.v)}`);
@@ -1181,12 +1192,25 @@ const periodKey = (c) => JSON.stringify([c.role ?? null, c.from ?? null, c.to ??
  * - 艦級の name_nato_ja があるのに name_nato が無ければ注意
  */
 function checkReadings(data, err, warn) {
-  const checkKana = (kind, ptr, kana, pinyin, claimNote, useRule) => {
+  const RANK = { low: 0, medium: 1, high: 2 };
+  // 読みの出典は運営の転写だけ。確度は元の名前の確度を超えない
+  const checkMeta = (kind, ptr, c, nameConf, name) => {
+    if (c.src.some((x) => x !== KANA_SOURCE)) err(kind, `${ptr}/src`, `読みの出典は運営の転写（${KANA_SOURCE}）だけ：${c.src.join('・')}`);
+    if (nameConf && RANK[c.conf] > RANK[nameConf]) err(kind, `${ptr}/conf`, `読みの確度（${c.conf}）が名前「${name}」の確度（${nameConf}）を超える`);
+  };
+  const checkKana = (kind, ptr, kana, pinyin, claimNote, name) => {
     const rule = pinyinToKana(pinyin);
-    if (rule === null || !useRule) return;
+    if (rule === null) return;
+    const custom = CUSTOM_READINGS[name];
+    if (custom !== undefined) {
+      if (kana !== custom) err(kind, ptr, `「${name}」は慣用の読みの表で「${custom}」：「${kana}」`);
+      else if (!(claimNote?.startsWith('慣用') && claimNote.includes(`「${rule}」`))) err(kind, ptr, `慣用の読み「${custom}」の note は「慣用」で始め、規則の形「${rule}」を書く`);
+      return;
+    }
     if (kana === rule) return;
-    if (claimNote?.startsWith('慣用') && claimNote.includes(`「${rule}」`)) return;
-    err(kind, ptr, `運営の転写の読みが、ピンイン ${JSON.stringify(pinyin)} を規則で写した「${rule}」と違う：「${kana}」（慣用の形なら note を「慣用」で始め、規則の形「${rule}」を書く）`);
+    err(kind, ptr, claimNote?.startsWith('慣用')
+      ? `「${name}」は慣用の読みの表（CUSTOM_READINGS）に無いので、規則の形「${rule}」にする：「${kana}」`
+      : `運営の転写の読みが、ピンイン ${JSON.stringify(pinyin)} を規則で写した「${rule}」と違う：「${kana}」`);
   };
   const checkPinyin = (kind, ptr, pinyin, name) => {
     if (!splitPinyin(pinyin)) {
@@ -1218,6 +1242,7 @@ function checkReadings(data, err, warn) {
         continue;
       }
       cs.forEach((c, j) => {
+        checkMeta('ships', `/${i}/${key}/${j}`, c, names[j].conf, names[j].v);
         if (periodKey(c) !== periodKey(names[j])) {
           err('ships', `/${i}/${key}/${j}`, `${key} の role・期間が name_ja の ${j} 番目（${JSON.stringify(names[j].v)}）と違う`);
         }
@@ -1230,25 +1255,47 @@ function checkReadings(data, err, warn) {
       const ok = checkPinyin('ships', `/${i}/name_pinyin/${j}/v`, p.v, names[j].v);
       if (ok && kana?.length === names.length) {
         const k = kana[j];
-        checkKana('ships', `/${i}/name_ja_kana/${j}/v`, k.v, p.v, k.note, k.src.includes(KANA_SOURCE));
+        checkKana('ships', `/${i}/name_ja_kana/${j}/v`, k.v, p.v, k.note, names[j].v);
       }
     });
   });
   data.equipment.forEach((e, i) => {
-    const labels = [...(e.name_ja ?? []).map((c) => c.v), ...(e.names ?? []).map((c) => c.v.name)];
+    const labels = [...(e.name_ja ?? []).map((c) => [c.v, c.conf]), ...(e.names ?? []).map((c) => [c.v.name, c.conf])];
     (e.name_reading ?? []).forEach((c, j) => {
       const { of, kana, pinyin } = c.v;
       const ptr = `/${i}/name_reading/${j}/v`;
-      if (!labels.some((l) => l.startsWith(of))) {
-        err('equipment', `${ptr}/of`, `読む部分「${of}」が name_ja・names のどの名の頭にも無い`);
+      if (!READING_SERIES.includes(of)) {
+        err('equipment', `${ptr}/of`, `読む部分「${of}」が系統名の表（READING_SERIES）に無い`);
+      }
+      const hits = labels.filter(([l]) => l === of || l.startsWith(`${of}-`));
+      if (!hits.length) {
+        err('equipment', `${ptr}/of`, `読む部分「${of}」が name_ja・names のどの名の頭の系統名（「${of}」か「${of}-…」）にも無い`);
+      } else {
+        const best = hits.map(([, cf]) => cf).sort((a, b) => RANK[b] - RANK[a])[0];
+        checkMeta('equipment', `/${i}/name_reading/${j}`, c, best, of);
       }
       if (checkPinyin('equipment', `${ptr}/pinyin`, pinyin, of)) {
-        checkKana('equipment', `${ptr}/kana`, kana, pinyin, c.note, c.src.includes(KANA_SOURCE));
+        checkKana('equipment', `${ptr}/kana`, kana, pinyin, c.note, of);
       }
     });
   });
   data.classes.forEach((c, i) => {
     if (c.name_nato_ja && !c.name_nato) warn('classes', `/${i}/name_nato_ja`, 'NATO 名のカタカナがあるのに name_nato（ラテン文字）が無い');
+    (c.name_nato_ja ?? []).forEach((k, j) => {
+      const ptr = `/${i}/name_nato_ja/${j}`;
+      // 統幕・白書の表記を high にするのは出典が 2 つ以上のとき（1 件だけ・白書だけは medium）
+      if (k.conf === 'high' && k.src.length < 2) err('classes', `${ptr}/conf`, `NATO 名のカタカナを high にするのは出典が 2 つ以上のとき（1 件だけなら medium）：${k.src.join('・')}`);
+      // 運営の転写は NATO 名を規則で写した形。統幕の形に倣った形は note を「倣った形」で始め、規則の形を書く
+      if (!k.src.every((x) => x === KANA_SOURCE)) return;
+      const rules = (c.name_nato ?? []).map((n) => natoToKana(n.v));
+      if (!rules.length || rules.includes(null)) {
+        err('classes', `${ptr}/v`, `運営の転写の NATO 名のカタカナに、規則で写せる name_nato が無い`);
+        return;
+      }
+      if (rules.includes(k.v)) return;
+      if (k.note?.startsWith('倣った形') && rules.some((r) => k.note.includes(`「${r}」`))) return;
+      err('classes', `${ptr}/v`, `運営の転写の NATO 名のカタカナが、規則で写した「${rules.join('」「')}」と違う：「${k.v}」（統幕の形に倣ったなら note を「倣った形」で始め、規則の形を書く）`);
+    });
   });
 }
 
