@@ -3,7 +3,7 @@ import { esc, extLink, join } from './html.js';
 import { SITE_NAME } from './config.js';
 import { hashOf, hrefOf } from './route.js';
 import {
-  renderClaims, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
+  renderClaims, rangeCompatible, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
 } from './claims.js';
 import {
   STATUS_JA, STATUS_ORDER, SERVICE_JA, PLACE_KIND_JA, EQ_KIND_JA, EQ_GROUPS, NAME_KIND_JA, CAPACITY_KIND_JA,
@@ -389,18 +389,27 @@ function eq(db, route) {
       const claims = e.perf?.[k];
       if (!claims) return [label, ''];
       const fmt = shape === 'range' ? fRangeT(unit) : shape === 'band' ? fBand : shape === 'date' ? fDate : shape === 'num' ? fNum(unit) : fText;
-      return claimsRow(unit && shape !== 'range' && shape !== 'num' ? `${label}（${unit}）` : label, claims, { fmt });
+      return claimsRow(unit && shape !== 'range' && shape !== 'num' ? `${label}（${unit}）` : label, claims, { fmt, compatible: shape === 'range' ? rangeCompatible : undefined });
     }),
     ...Object.keys(e.perf ?? {}).filter((k) => !known.has(k)).map((k) => claimsRow(k, e.perf[k], { fmt: (v) => esc(JSON.stringify(v)) })),
   ];
-  const users = db.eqUsedBy.get(e.id) ?? [];
+  // 載せている艦級：この装備を指す claim と、同じ item のまとまり（割れの相手）をごと出す
   const byCls = new Map();
-  for (const u of users) {
-    if (!byCls.has(u.cls.id)) byCls.set(u.cls.id, []);
-    byCls.get(u.cls.id).push(u.claim);
+  for (const u of db.eqUsedBy.get(e.id) ?? []) {
+    if (!byCls.has(u.cls.id)) byCls.set(u.cls.id, new Map());
+    const fields = byCls.get(u.cls.id);
+    const all = u.field === 'armament' ? u.cls.armament : u.cls.sensors[u.field.slice('sensors.'.length)];
+    const group = u.claim.item !== undefined ? all.filter((x) => x.item === u.claim.item) : [u.claim];
+    if (!fields.has(u.field)) fields.set(u.field, new Set());
+    for (const x of group) fields.get(u.field).add(x);
   }
   const gear = fGear(db);
-  const usersHtml = [...byCls].map(([id, claims]) => `<div class="user"><div class="user-h">${link(db, id)}</div>${renderClaims(claims, { fmt: (v, c) => gear(v, { ...c, equipment: [] }), list: true })}</div>`).join('');
+  const noSelf = (v, c) => gear(v, { ...c, equipment: (c.equipment ?? []).filter((x) => x !== e.id) });
+  const usersHtml = [...byCls].map(([id, fields]) => `<div class="user"><div class="user-h">${link(db, id)}</div>${
+    [...fields.values()].map((set) => {
+      const all = [...set];
+      return renderClaims(all, { fmt: noSelf, list: true });
+    }).join('')}</div>`).join('');
   const fcUsers = db.eqFcUsers.get(e.id) ?? [];
   const variants = db.eqVariants.get(e.id) ?? [];
   const html = join([
@@ -546,8 +555,8 @@ function about() {
   const html = join([
     head('このサイトについて'),
     sec('読み方', `<dl class="kv legend">
-<dt>確度</dt><dd><span class="cf cf-high">高</span> 公式・メーカー・複数の出典が一致 <span class="cf cf-medium">中</span> 信頼できる二次資料 <span class="cf cf-low">低</span> 推定・出どころ不明・出典の中で割れる</dd>
-<dt>出典</dt><dd><a class="src" href="${hashOf('sources')}">WE-055</a> のような記号。押すと出典の頁</dd>
+<dt>確度</dt><dd><span class="cf cf-high">高</span> 公式・メーカー・輸出元の数字 <span class="cf cf-medium">中</span> 信頼できる二次資料（Wikipedia を含む） <span class="cf cf-low">低</span> 推定・出どころの分からない数字・「主張」「要出典」と書かれた数字・Wikipedia の中で割れる数字</dd>
+<dt>出典</dt><dd><a class="src" href="${hashOf('sources')}">WE-055</a> のような記号。指すと記事名、押すと出典の頁（記事名・URL・取得日・利用条件）</dd>
 <dt>時点</dt><dd><span class="asof">2026-12-10</span> その情報の時点</dd>
 <dt>割れ</dt><dd><span class="split-badge">割れ</span> 出典どうしで値が違う。片方に寄せず両方を並べる</dd>
 <dt>役目</dt><dd><span class="chip">甲板</span> 同じ項目で両方正しい値（全長と甲板長、改装前と改装後など）</dd>

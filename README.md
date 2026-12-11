@@ -392,12 +392,14 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 
 値の見せ方：
 
-- どの値にも確度の印（高・中・低）と出典の記号（出典の頁への link）を添え、`asof` があれば時点を、`note` は「注」に畳んで出します
+- どの値にも確度の印（高・中・低）と出典の記号（出典の頁への link。`title` に記事名）を添え、`asof` があれば時点を、`note` は「注」に畳んで出します
 - まとまりの読み方は `scripts/check.mjs` の `claimGroups` と同じです（`site/js/claims.js` に同じ関数を置き、試験で data の全項目の結果を突き合わせます）。割れたまとまりは赤い線と「割れ」の印で、値を並べます
 - `role` は札、一覧の項目の `item` はまとまりの名、`choice`・`option` は「いずれか 1 つ」の組で出します
 - 数の `qualifier` は「約・以上・以下」、日付は「頃・以後・以前」、幅は「a〜b」、期間は「A から B まで」です。数は丸めません
 - 履歴の項目の `qualifier` は期間の始まり（`from`）に、装備の一覧では数に掛けて出します
 - 所属の値は、部隊のツリーの上下にある値どうしを割れにしません（`unitCompatible` と同じ読み方）
+- 射程・探知距離は、目標の前提（`target`）が同じ値どうしだけを比べ、前提の違う値は割れにしません
+- 装備の頁の「載せている艦級」は、その装備を指す claim と同じ `item` のまとまりごと出し、割れていれば「割れ」の印を付けます
 - 装備の性能の `role` に「陸上型」「輸出型」「空中発射型」があれば、目立つ札で出します
 - 写真は Wikimedia の URL から読み（一覧・頁とも 330px の縮小）、どの写真にも `credit`・利用条件の名前（条文への link）・元の頁への link を出します。CC の 3.0 以前は題（ファイル名）も出します。切り抜かず（`object-fit: contain`）、写っている物の確度・根拠・目視の有無は「写っている物」に畳みます
 
@@ -415,7 +417,9 @@ GitHub Actions（`.github/workflows/check.yml`）で、main への push のと�
 - 出力は `node scripts/build-site.mjs dist` で組みます。`site/` の中身と `data/` の JSON（空白を除くだけで値は変えない）・`data/README.md` を `dist/` にまとめます。`index.html` の `{{SITE_NAME}}` は `site/js/config.js` のサイト名に置き換えます。いまの出力は 23 ファイル・約 920 KiB（データの JSON は gzip で約 90 KiB）なので、データは分けずに最初にすべて読みます
 - Pages のプロジェクト名は `eastasia-forces`（公開先は https://eastasia-forces.pages.dev/ ）で、ワークフローに書いています。プロジェクトが無ければ `wrangler pages project create` で作ります
 - アップロードは `npx wrangler pages deploy` です。wrangler は package.json に足さず、版を固定して npx で呼びます（試験の依存を増やさないため）
-- 鍵は repository secrets の `CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集の権限）と `CLOUDFLARE_ACCOUNT_ID` から読みます。どちらかが無ければ公開を飛ばし、成功で終えます
+- 鍵は repository secrets の `CLOUDFLARE_API_TOKEN`（Cloudflare Pages の編集の権限）と `CLOUDFLARE_ACCOUNT_ID` から読みます。鍵は有無を見る工程と Cloudflare に触れる工程の env にだけ渡します。どちらかが無ければ公開を飛ばし、成功で終えます
+- プロジェクトの有無は Cloudflare の API でプロジェクト名の完全一致で見ます
+- `/data/*` には `Access-Control-Allow-Origin: *` を付けます。データをほかのサイトや道具から使えるようにするためです
 - `site/_headers` の CSP で、画像は自分と `upload.wikimedia.org` だけ、スクリプト・スタイル・フォントは自分だけにしています。外部のスクリプト・フォント・計測は使いません
 
 ## 試験
@@ -480,7 +484,7 @@ GitHub Actions の中では、誤り・注意を注釈でも出し、最後に�
 
 データの多くは Wikipedia を元にします。Wikipedia の文章は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) で公開されています。Wikipedia を元にしたデータは、次の決まりで CC BY-SA 4.0 として公開します。
 
-- **出典の表示**：元にした記事は `sources.json` に記事名・URL・取得日を記録し、各値の `src` からたどれるようにします。画面では値ごとに記事名と記事への link を出します。著作者は記事の履歴（記事の URL から開ける）で示します
+- **出典の表示**：元にした記事は `sources.json` に記事名・URL・取得日を記録し、各値の `src` からたどれるようにします。画面では値ごとに出典の記号を出し、記号に記事名を添え（`title`）、記号を押すと出典の頁で記事名・記事への link・取得日・利用条件を出します。著作者は記事の履歴（記事の URL から開ける）で示します
 - **ライセンスへの link**：データを出す画面と、データのファイルを配る場所に、CC BY-SA 4.0 の本文（https://creativecommons.org/licenses/by-sa/4.0/ ）への link を置きます
 - **変更したことの表示**：記事の文章をそのままは載せません。値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています。このことを、画面とデータの置き場に「Wikipedia の記事を元に変更して作成」と明記します
 - **同じライセンス**：Wikipedia を元にしたデータは CC BY-SA 4.0 で公開します

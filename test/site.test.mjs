@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
 import { parseHash, hashOf, hrefOf } from '../site/js/route.js';
 import {
-  claimGroups, choiceOptions, renderClaims, fmtN, numText, numQual, dateText, dateQual, periodText,
+  claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
 import { buildDb, DATA_FILES } from '../site/js/db.js';
@@ -182,8 +182,8 @@ test('選択の組：choice/option は「いずれか 1 つ」で並べ、割れ
 test('どの値にも確度と出典の記号を添える。時点と注も出す', () => {
   const html = renderClaims([c(180, { src: ['WE-055', 'WZ-055'], conf: 'high', asof: '2026-12-10', note: '甲板 <注>' })], { fmt });
   assert.match(html, /class="cf cf-high"/);
-  assert.match(html, /href="#\/source\/WE-055">WE-055</);
-  assert.match(html, /href="#\/source\/WZ-055">WZ-055</);
+  assert.match(html, /href="#\/source\/WE-055"( title="[^"]*")?>WE-055</);
+  assert.match(html, /href="#\/source\/WZ-055"( title="[^"]*")?>WZ-055</);
   assert.match(html, /class="asof">2026-12-10</);
   assert.match(html, /<details class="note"><summary>注<\/summary><span>甲板 &lt;注&gt;<\/span>/);
 });
@@ -379,4 +379,150 @@ test('内部の部署名の確かめが効く', () => {
   const bu = '部';
   for (const s of [`3${bu}が作る`, '司令部の決め', '依頼書', '作戦・運用部']) assert.ok(INTERNAL_RE.test(s), s);
   for (const s of [`第3${bu}隊`, '部隊', `45${bu}品`]) assert.ok(!INTERNAL_RE.test(s), s);
+});
+
+// ---- 審査の直し ----
+
+test('射程・探知距離：目標の前提が違う値は割れにしない。同じ前提で値が違えば割れ', () => {
+  const f = (v) => esc(String(v.value));
+  const o = { fmt: f, compatible: rangeCompatible };
+  const diff = renderClaims([c({ value: 350, target: { rcs_m2: 4 } }), c({ value: 100, target: { type: 'ステルス機', rcs_m2: 0.1 } }), c({ value: 300, target: null })], o);
+  assert.equal(countOf(diff, 'split-badge'), 0);
+  const same = renderClaims([c({ value: 120, target: null }), c({ value: 125, target: null }, { src: ['S2'] })], o);
+  assert.equal(countOf(same, 'split-badge'), 1);
+  // 517 型：RCS 4 m² の 350 km とステルス機の 100 km と前提なしの 300 km 以上
+  const html = page('#/eq/CN-eq-517').html;
+  assert.equal(countOf(html, 'split-badge'), 0);
+  assert.match(html, /RCS 4 m²/);
+  assert.match(html, /ステルス機・RCS 0.1 m²/);
+});
+
+test('射程・探知距離：data のどの装備でも、割れの印は同じ前提の値どうしにだけ付く', () => {
+  for (const e of db().equipment) {
+    for (const k of ['range_km', 'range_nmi', 'range_m', 'detection_range_km', 'tracking_range_km']) {
+      const claims = e.perf?.[k];
+      if (!claims) continue;
+      const html = renderClaims(claims, { fmt: (v) => esc(String(v.value)), compatible: rangeCompatible });
+      const expected = claimGroups(claims, { compatible: rangeCompatible }).filter((g) => g.split).length;
+      assert.equal(countOf(html, 'split-badge'), expected, `${e.id} ${k}`);
+      for (const g of claimGroups(claims, { compatible: rangeCompatible }).filter((x) => x.split)) {
+        for (const [a, b] of g.conflicts) assert.deepEqual(a.target, b.target, `${e.id} ${k}`);
+      }
+    }
+  }
+});
+
+test('装備の頁の「載せている艦級」は、同じ item のまとまりごと出し、割れの印と艦級へのリンクを付ける', () => {
+  const html = page('#/eq/CN-eq-H-PJ-26').html;
+  const users = html.slice(html.indexOf('載せている艦級'));
+  const i = users.indexOf('href="#/class/CN-cls-071"');
+  assert.ok(i >= 0, '071 の艦級へのリンクが無い');
+  const block = users.slice(i, users.indexOf('<div class="user">', i) === -1 ? undefined : users.indexOf('<div class="user">', i));
+  assert.match(block, /AK-176/); // WE の claim（相手の装備を指す）も出る
+  assert.match(block, /H\/PJ-26/);
+  assert.equal(countOf(block, 'split-badge'), 1);
+  assert.match(block, /href="#\/eq\/RU-eq-AK-176"/); // 相手の装備へのリンク
+  assert.ok(!block.includes('href="#/eq/CN-eq-H-PJ-26"'), '自分へのリンクは出さない');
+});
+
+test('装備の頁：装備の行の claim の数だけ確度の印がある（載せている艦級より前）', () => {
+  const claimsIn = (node) => {
+    if (Array.isArray(node)) return node.reduce((a, x) => a + claimsIn(x), 0);
+    if (node && typeof node === 'object') return 'v' in node && Array.isArray(node.src) ? 1 : Object.values(node).reduce((a, x) => a + claimsIn(x), 0);
+    return 0;
+  };
+  for (const e of db().equipment) {
+    const html = page(hrefOf(e.id)).html;
+    const cut = html.indexOf('<h2>載せている艦級');
+    const head = cut < 0 ? html : html.slice(0, cut);
+    // 写真の「写っている物」の確度の印は除く
+    assert.equal(countOf(head, 'class="cf cf-') - countOf(head, '<figure class="photo">'), claimsIn(e), e.id);
+  }
+});
+
+test('出典の記号に記事名を title で付ける', () => {
+  const s = db().sources.find((x) => x.id === 'WE-055');
+  assert.ok(page('#/class/CN-cls-055').html.includes(`href="#/source/WE-055" title="${esc(s.title)}">WE-055<`));
+});
+
+test('読み方の確度の説明は README の決まりに合う', () => {
+  const html = page('#/about').html;
+  assert.match(html, /公式・メーカー・輸出元の数字/);
+  assert.match(html, /信頼できる二次資料（Wikipedia を含む）/);
+  assert.match(html, /推定・出どころの分からない数字/);
+  assert.ok(!html.includes('複数の出典が一致'));
+});
+
+test('見た目：出典と注の押せる範囲は 32px 以上、値の欄ははみ出さない、ナビは右端をぼかす', () => {
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  const rule = (sel) => {
+    const i = css.indexOf(`${sel} {`);
+    assert.ok(i >= 0, `${sel} の規則が無い`);
+    return css.slice(i, css.indexOf('}', i));
+  };
+  const hit = rule('.src::after, .note > summary::after');
+  assert.ok(Number(/height:\s*(\d+)px/.exec(hit)[1]) >= 32);
+  assert.ok(Number(/min-width:\s*(\d+)px/.exec(hit)[1]) >= 32);
+  assert.match(rule('.kv > dd'), /overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.nav \{[^}]*mask-image:\s*linear-gradient/);
+});
+
+// XSS：データの文字に HTML を入れても、生のまま出ない
+const XSS = '"><img src=x onerror=alert(1)><script>alert(2)</script>';
+function poison(node, key = '') {
+  if (Array.isArray(node)) return node.map((x) => poison(x, key));
+  if (node && typeof node === 'object') return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, poison(v, k)]));
+  // 参照（ID・出典の記号）と URL は形が決まっているので変えない（変えると頁が引けない）
+  if (typeof node !== 'string') return node;
+  if (/^[A-Z]{2}-[a-z]+-/.test(node) || ['id', 'src', 'conflicts_with', 'depicts', 'ship', 'equipment', 'code'].includes(key)) return node;
+  if (/^https?:\/\//.test(node)) return `${node}?${XSS}`;
+  return node + XSS;
+}
+test('XSS：データに HTML を入れても、どの頁にも生のまま出ない', () => {
+  const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
+  const bad = buildDb(poison(raw));
+  try {
+    const hashes = ['#/', '#/classes', '#/ships', '#/eq', '#/places', '#/units', '#/sources', '#/about', '#/search?q=a',
+      ...[...bad.byId.keys()].map(hrefOf), ...bad.sources.map((s) => hrefOf(s.id))];
+    for (const h of hashes) {
+      const { html } = render(bad, parseHash(h));
+      assert.ok(!html.includes('<img src=x') && !html.includes('<script>'), `${h} に生の HTML`);
+    }
+    // 絞り込みの文字も
+    for (const [k, fn] of Object.entries(RESULTS)) assert.ok(!fn(bad, { q: XSS }).includes('<img src=x'), k);
+    assert.ok(!render(bad, parseHash(`#/ships?q=${encodeURIComponent(XSS)}`)).html.includes('<img src=x'));
+  } finally {
+    buildDb(raw); // 出典の記事名を元に戻す
+  }
+});
+
+test('XSS の試験が効く（esc を外すと拾う）', () => {
+  assert.ok(`<span>${'a' + XSS}</span>`.includes('<img src=x'));
+  assert.ok(!esc('a' + XSS).includes('<img src=x'));
+});
+
+test('公開の工程は check のあと、main への push だけで動き、鍵は工程の env にだけ渡す', () => {
+  const wf = readFileSync(join(ROOT, '.github/workflows/check.yml'), 'utf8');
+  const deploy = wf.slice(wf.indexOf('\n  deploy:'));
+  assert.match(deploy, /\n    needs: check\n/);
+  assert.match(deploy, /\n    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\n/);
+  assert.match(deploy, /PAGES_PROJECT: eastasia-forces/);
+  assert.match(deploy, /wrangler@\d+\.\d+\.\d+/);
+  // job 全体の env（steps: より前）に鍵が無い
+  const jobHead = deploy.slice(0, deploy.indexOf('\n    steps:'));
+  assert.ok(!/secrets\./.test(jobHead), 'job 全体の env に鍵がある');
+  // 鍵を渡す工程は、有無を見る工程と Cloudflare に触れる工程だけ
+  const steps = deploy.split('\n      - ').slice(1);
+  const withKeys = steps.filter((s) => s.includes('secrets.')).map((s) => /name: (.+)/.exec(s)?.[1]);
+  assert.deepEqual(withKeys, ['鍵の有無', 'Pages のプロジェクトが無ければ作る', '公開']);
+  // プロジェクトの有無は名前の完全一致（grep の語の一致は使わない）
+  assert.ok(!/grep -qw/.test(deploy));
+  assert.match(deploy, /pages\/projects\/\$PAGES_PROJECT/);
+  // check は push と pull_request の両方で動く
+  assert.match(wf, /on:\n  push:\n    branches: \[main\]\n  pull_request:/);
+});
+
+test('/data/* は他から読める（CORS）', () => {
+  const h = readFileSync(join(ROOT, 'site/_headers'), 'utf8');
+  assert.match(h, /\/data\/\*\n  Access-Control-Allow-Origin: \*/);
 });

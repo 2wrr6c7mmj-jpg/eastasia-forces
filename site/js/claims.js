@@ -110,9 +110,23 @@ export function confBadge(conf) {
   return `<span class="cf cf-${esc(conf)}" title="確度 ${esc(CONF_JA[conf] ?? conf)}">${esc(CONF_JA[conf] ?? conf)}</span>`;
 }
 
-/** 出典の記号（出典の頁への link） */
+// 出典の記号 → 記事名（buildDb が入れる）。記号の title に出す
+let sourceTitles = new Map();
+export function setSourceTitles(map) {
+  sourceTitles = map;
+}
+
+/** 出典の記号（出典の頁への link。title に記事名） */
 export function srcLinks(src) {
-  return (src ?? []).map((s) => `<a class="src" href="${hashOf('source', s)}">${esc(s)}</a>`).join('');
+  return (src ?? []).map((s) => {
+    const t = sourceTitles.get(s);
+    return `<a class="src" href="${hashOf('source', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
+  }).join('');
+}
+
+/** 射程・探知距離：目標の前提（target）が違う値は割れでなく、前提ごとの値 */
+export function rangeCompatible(a, b) {
+  return JSON.stringify(a?.target ?? null) !== JSON.stringify(b?.target ?? null) || JSON.stringify(a) === JSON.stringify(b);
 }
 
 /** 補足（畳む） */

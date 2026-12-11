@@ -1,5 +1,5 @@
 // 読み込んだデータから、画面で引く索引を作る。
-import { firstValue } from './claims.js';
+import { firstValue, setSourceTitles } from './claims.js';
 
 /** 読み込むファイル（data/ からの道筋） */
 export const DATA_FILES = {
@@ -33,6 +33,7 @@ export function buildDb(raw) {
   db.byId = new Map();
   for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) for (const r of raw[k]) db.byId.set(r.id, r);
   db.sourceById = new Map(raw.sources.map((s) => [s.id, s]));
+  setSourceTitles(new Map(raw.sources.map((s) => [s.id, s.title])));
   db.typeByCode = new Map(raw.shipTypes.map((t) => [t.code, t]));
 
   db.shipsByClass = new Map();

@@ -47,6 +47,8 @@ a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visibl
   background: var(--bg); position: sticky; top: 48px; z-index: 9;
 }
 .nav::-webkit-scrollbar { display: none; }
+/* 横に送れることが分かるよう、右端を薄くぼかす */
+.nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 20px; }
 .nav a {
   flex: none; padding: 10px 14px; color: var(--muted); font-size: 14px; border-bottom: 2px solid transparent;
 }
@@ -118,7 +120,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 /* 値の表 */
 .kv { display: grid; grid-template-columns: 1fr; margin: 0; border-top: 1px solid var(--line); }
 .kv > dt { font: 11px/1.4 var(--mono); color: var(--dim); letter-spacing: .06em; padding: 8px 2px 0; }
-.kv > dd { margin: 0; padding: 2px 2px 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+.kv > dd { margin: 0; padding: 2px 2px 8px; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .claims { display: flex; flex-direction: column; gap: 4px; }
 .g { padding: 2px 0; }
 .g + .g { border-top: 1px dashed var(--line); padding-top: 5px; }
@@ -135,6 +137,9 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .cf-medium { color: var(--amber); border-color: var(--amber); }
 .cf-low { color: var(--dim); border-color: var(--dim); border-style: dashed; }
 .src { font-size: 11px; color: var(--cyan); opacity: .85; padding: 0 2px; }
+/* 押せる範囲を 32px 以上に（見た目の大きさは変えない） */
+.src, .note > summary { position: relative; }
+.src::after, .note > summary::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 34px; min-width: 32px; transform: translateY(-50%); }
 .asof { font-size: 10px; color: var(--dim); }
 .chip { display: inline-block; font-size: 11px; line-height: 18px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); }
 .chip-ns { color: #1b1404; background: var(--amber); border-color: var(--amber); font-weight: 700; }
