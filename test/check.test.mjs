@@ -922,12 +922,6 @@ test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうし
   expectError(d, '艦番号 121 を');
 });
 
-test('旧名：note が旧名なのに role が無ければ弾く（遼寧の Varyag）', () => {
-  const d = examples();
-  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').role;
-  expectError(d, 'role: "旧名" が無い');
-});
-
 test('旧名：role が旧名なら、改名の日が分からず to が無くても通す（キロ級 371）', () => {
   const d = examples();
   delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').to;
@@ -1008,4 +1002,102 @@ test('4b：053H2G の艦名の確度は、054A の行の note が組にした 53
   assert.equal(row(d.ships, 'CN-ship-539-anqing').name_ja[0].conf, 'medium');
   assert.equal(row(d.ships, 'CN-ship-541-huaibei').name_ja[0].conf, 'medium');
   assert.equal(row(d.ships, 'CN-ship-540-huainan').name_ja[0].conf, 'low');
+});
+
+// ---- 確かめの穴（qualifier・幅・conflicts_with・旧名） ----
+
+const anqingWithCommission = (d) => {
+  const s = row(d.ships, 'CN-ship-539-anqing');
+  s.commissioned = [{ v: '1992', src: ['WE-053H2G'], conf: 'low' }];
+  return s;
+};
+
+test('conflicts_with：互いに指していても、2 つの番号の claim に共通の出典があれば誤り', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-052D'], conf: 'low', conflicts_with: ['CN-ship-133'] }];
+  row(d.ships, 'CN-ship-133').hull_numbers[0].conflicts_with = ['CN-ship-641'];
+  expectError(d, '同じ出典の中の重なりは conflicts_with があっても誤り');
+});
+
+test('conflicts_with：data/ の 891 の両方に同じ出典を付けると誤り', () => {
+  const d = dataRows();
+  row(d.ships, 'CN-ship-891-dianshanhu').hull_numbers[0].src.push('WE-LIST');
+  expectError(d, '艦番号 891 を');
+});
+
+test('conflicts_with：同じ艦番号を持たない個艦を指せば誤り', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').hull_numbers[0].conflicts_with = ['CN-ship-16'];
+  expectError(d, 'conflicts_with の先が同じ艦番号 133 を持たない');
+});
+
+test('conflicts_with：接頭辞が違えば同じ番号とみなさない（北救121 と 052D 121）', () => {
+  const d = dataRows();
+  row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].conflicts_with = ['CN-ship-121'];
+  expectError(d, 'conflicts_with の先が同じ艦番号 北救121 を持たない');
+});
+
+test('qualifier：退役の from が min（以後）で、新しい艦の進水より後なら、どこを取っても重なるので誤り', () => {
+  const d = examples();
+  Object.assign(anqingWithCommission(d).status[0], { from: '2017', qualifier: 'min' });
+  expectError(d, '艦番号 539');
+});
+
+test('qualifier：退役の from が max（以前）なら早い側が分からないので、重なりうるだけの注意', () => {
+  const d = examples();
+  Object.assign(anqingWithCommission(d).status[0], { from: '2017', qualifier: 'max' });
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('艦番号 539')), JSON.stringify(warnings));
+});
+
+test('qualifier：approx（頃）は前後 1 年の余裕を取る（幅の中で重なりうれば注意、外なら通す）', () => {
+  const d = examples();
+  Object.assign(anqingWithCommission(d).status[0], { from: '2016', qualifier: 'approx' });
+  let r = check(d);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => w.message.includes('艦番号 539')));
+  Object.assign(row(d.ships, 'CN-ship-539-anqing').status[0], { from: '2014' });
+  r = check(d);
+  assert.deepEqual(r.errors, []);
+  assert.ok(!r.warnings.some((w) => w.message.includes('艦番号 539')));
+});
+
+test('qualifier：from・to の幅 {min, max} と qualifier を併せて使えば誤り', () => {
+  const d = examples();
+  Object.assign(row(d.ships, 'CN-ship-539-anqing').status[0], { from: { min: '2014', max: '2015' }, qualifier: 'max' });
+  expectError(d, '幅 {min, max} と qualifier を併せて使わない');
+});
+
+test('状態：同じ幅で受け渡す（active の to と retired の from が同じ {min, max}）なら期間の重なりにしない', () => {
+  const d = examples();
+  const R = { min: '2020', max: '2021' };
+  row(d.ships, 'CN-ship-16').status = [
+    { v: 'active', from: '2012-09-25', to: R, src: ['WE-001'], conf: 'low' },
+    { v: 'retired', from: R, src: ['WE-001'], conf: 'low' },
+  ];
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('期間が重なる')));
+  row(d.ships, 'CN-ship-16').status[1].from = { min: '2019', max: '2021' };
+  assert.ok(check(d).warnings.some((w) => w.message.includes('期間が重なる')));
+});
+
+test('旧名：role: "旧名" を名前の項目でない所（状態）に使えば誤り', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').status[0].role = '旧名';
+  expectError(d, 'role: "旧名" は名前の項目でだけ使う');
+});
+
+test('旧名：note に「旧名」とあっても、判定は role でする（note だけなら誤りにも注意にもしない）', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').role;
+  expectNoError(d);
+});
+
+test('旧名：期間の無い旧名が 2 つ以上あり値が違えば注意、期間があれば通す', () => {
+  const d = examples();
+  const names = row(d.ships, 'CN-ship-16').name_latin;
+  for (const c of names) if (c.role === '旧名') { delete c.from; delete c.to; }
+  assert.ok(check(d).warnings.some((w) => w.message.includes('旧名が 2 つ以上')));
+  const ok = examples();
+  assert.ok(!check(ok).warnings.some((w) => w.message.includes('旧名が 2 つ以上')));
 });
