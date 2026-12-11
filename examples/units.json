@@ -1,5 +1,30 @@
 [
   {
+    "id": "CN-unit-cmc",
+    "country": "CN",
+    "service": "joint",
+    "echelon": [
+      {
+        "v": "中央軍事委員会",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中央軍事委員会",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ]
+  },
+  {
     "id": "CN-unit-eastern-tc",
     "country": "CN",
     "service": "joint",
@@ -26,6 +51,16 @@
     "name_local": [
       {
         "v": "东部战区",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-11"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-cmc",
         "src": [
           "EX-1"
         ],

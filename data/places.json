@@ -49,6 +49,16 @@
         "asof": "2026-11-12"
       }
     ],
+    "part_of": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
     "name_ja": [
       {
         "v": "青島・古鎮口（楡池）",
@@ -91,6 +101,16 @@
     "kind": [
       {
         "v": "naval_base",
+        "src": [
+          "ZW-NTN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-qingdao",
         "src": [
           "ZW-NTN"
         ],
@@ -353,6 +373,16 @@
         "asof": "2026-11-12"
       }
     ],
+    "part_of": [
+      {
+        "v": "CN-place-ningbo",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
     "name_ja": [
       {
         "v": "寧波・大榭島",
@@ -395,6 +425,16 @@
     "kind": [
       {
         "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-ningbo",
         "src": [
           "ZW-ETN"
         ],
@@ -564,6 +604,16 @@
     "kind": [
       {
         "v": "naval_base",
+        "src": [
+          "ZW-ETN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-shanghai",
         "src": [
           "ZW-ETN"
         ],
@@ -817,6 +867,16 @@
         "asof": "2026-11-12"
       }
     ],
+    "part_of": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
     "name_ja": [
       {
         "v": "湛江・徐聞",
@@ -888,6 +948,16 @@
         "asof": "2026-11-12"
       }
     ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
     "name_ja": [
       {
         "v": "三亜・楡林",
@@ -937,6 +1007,16 @@
         "asof": "2026-11-12"
       }
     ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
     "name_ja": [
       {
         "v": "三亜・亜龍湾",
@@ -966,6 +1046,16 @@
     "kind": [
       {
         "v": "naval_base",
+        "src": [
+          "ZW-STN"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      }
+    ],
+    "part_of": [
+      {
+        "v": "CN-place-sanya",
         "src": [
           "ZW-STN"
         ],

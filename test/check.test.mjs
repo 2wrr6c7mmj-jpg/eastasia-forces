@@ -457,7 +457,8 @@ test('所属：同じ出典で、所属の戦区と母港の戦区が違えば�
   const d = examples();
   // 別の戦区と、そこを駐屯地にする部隊を足す
   d.units.push({ id: 'CN-unit-southern-tc', country: 'CN', service: 'joint',
-    echelon: [{ v: '戦区', src: ['EX-1'], conf: 'low' }], name_ja: [{ v: '南部戦区', src: ['EX-1'], conf: 'low' }] });
+    echelon: [{ v: '戦区', src: ['EX-1'], conf: 'low' }], name_ja: [{ v: '南部戦区', src: ['EX-1'], conf: 'low' }],
+    parent: [{ v: 'CN-unit-cmc', src: ['EX-1'], conf: 'low' }] });
   d.places.push({ ...structuredClone(row(d.places, 'CN-place-example-base')), id: 'CN-place-example-south' });
   d.units.push({ id: 'CN-unit-ssf', country: 'CN', service: 'navy',
     echelon: [{ v: '艦隊', src: ['EX-1'], conf: 'low' }], name_ja: [{ v: '南部戦区海軍', src: ['EX-1'], conf: 'low' }],
@@ -473,12 +474,14 @@ test('所属：同じ出典で、所属の戦区と母港の戦区が違えば�
   assert.ok(!check(d).warnings.some((w) => w.message.includes('戦区') && w.message.includes('が違う')));
 });
 
-test('部隊：最上位でない部隊に上の部隊が無ければ弾き、最上位（戦区）は通す', () => {
-  const d = examples();
-  delete row(d.units, 'CN-unit-esf-dd3').parent;
-  expectError(d, '上の部隊（parent）が無い');
+test('部隊：最上位の部隊（ID で決める）のほかに上の部隊が無ければ弾く', () => {
+  for (const id of ['CN-unit-esf-dd3', 'CN-unit-eastern-tc']) {
+    const d = examples();
+    delete row(d.units, id).parent;
+    expectError(d, `上の部隊（parent）が無い：${id}`);
+  }
   const d2 = examples();
-  assert.ok(!row(d2.units, 'CN-unit-eastern-tc').parent);
+  assert.ok(!row(d2.units, 'CN-unit-cmc').parent);
   expectNoError(d2);
 });
 
@@ -487,15 +490,70 @@ test('所属：所属の確度が同じ出典の母港の確度を超えれば�
   const s = row(d.ships, 'CN-ship-133');
   s.unit = [{ v: 'CN-unit-esf-dd3', src: ['EX-1'], conf: 'medium' }];
   s.homeport = [{ v: 'CN-place-example-base', src: ['EX-1'], conf: 'low' }];
-  expectError(d, '所属の確度（medium）が同じ出典の母港の確度（low）を超える');
+  expectError(d, '所属の確度（medium）が同じ出典（EX-1）の母港の確度（low）を超える');
   s.homeport[0].conf = 'medium';
+  expectNoError(d);
+  // 出典が 1 つでも重なれば比べる（記号の完全一致だけで比べない）
+  s.unit[0].src = ['EX-1', 'WE-052D'];
+  s.homeport[0] = { v: 'CN-place-example-base', src: ['EX-1', 'EST-OPS'], conf: 'low' };
+  expectError(d, '母港の確度（low）を超える');
+  s.homeport[0].src = ['EST-OPS'];
   expectNoError(d);
 });
 
-test('場所：座標の出典が analysis でなければ弾く', () => {
+test('所属：集約の地名（三亜）の母港も、中の場所から戦区をたどる（北部の 101 の母港を三亜にすると注意）', () => {
+  const d = dataRows();
+  const s = row(d.ships, 'CN-ship-101');
+  const before = check(d).warnings.filter((w) => w.message.includes('戦区') && w.message.includes('が違う')).length;
+  s.homeport[0].v = 'CN-place-sanya';
+  const ws = check(d).warnings.filter((w) => w.message.includes('戦区') && w.message.includes('が違う'));
+  assert.equal(before, 0);
+  assert.ok(ws.some((w) => w.message.includes('CN-place-sanya')), JSON.stringify(ws));
+  // 含む場所（part_of）を外すと三亜の戦区が分からず、注意も出ない
+  for (const p of d.places) delete p.part_of;
+  assert.ok(!check(d).warnings.some((w) => w.message.includes('CN-place-sanya')));
+});
+
+test('場所：含む場所（part_of）の輪・自分自身・別の国・参照の先が無いと弾く', () => {
   const d = examples();
-  row(d.places, 'CN-place-example-base').coords[0].src = ['EX-1'];
-  expectError(d, '座標の出典は analysis');
+  row(d.places, 'CN-place-example-base').part_of = [{ v: 'CN-place-example-pier', src: ['EX-1'], conf: 'low' }];
+  expectError(d, '場所の含む関係が輪になる');
+  const d2 = examples();
+  row(d2.places, 'CN-place-example-pier').part_of[0].v = 'CN-place-example-pier';
+  expectError(d2, '含む場所が自分自身');
+  const d3 = examples();
+  row(d3.places, 'CN-place-example-pier').part_of[0].v = 'UA-place-mykolaiv';
+  expectError(d3, '含む場所が別の国');
+  const d4 = examples();
+  row(d4.places, 'CN-place-example-pier').part_of[0].v = 'CN-place-nowhere';
+  expectError(d4, '参照の先が無い：CN-place-nowhere');
+});
+
+test('5：data/ の同じ値の所属の claim は、出典をまとめるとき確度をそろえる（886・887・795・797 の戦区）', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const id of ['CN-ship-886', 'CN-ship-887', 'CN-ship-795', 'CN-ship-797']) {
+    const s = data.ships.find((x) => x.id === id);
+    for (const c of s.unit) {
+      if (c.src.some((x) => /^W[EZ]-/.test(x)) && c.src.includes('WP-EN-202611')) assert.fail(`${id} の ${c.v} に英語版 WP と艦級の頁がまとまっている`);
+    }
+    assert.ok(s.unit.some((c) => c.src.some((x) => /^WZ-/.test(x)) && c.conf === 'low'), id);
+  }
+});
+
+test('5：data/ の推定の支隊（885・888・961・962・907 の第 3 支隊）は EST-OPS・low', () => {
+  const { data } = loadData(join(ROOT, 'data'));
+  for (const n of ['885', '888', '961', '962', '907']) {
+    const c = data.ships.find((x) => x.id === `CN-ship-${n}`).unit.find((x) => x.v === 'CN-unit-stn-css3');
+    assert.deepEqual([c.src, c.conf], [['EST-OPS'], 'low'], n);
+  }
+});
+
+test('場所：座標の出典が運営の観測（EST-OBS）でなければ弾く（analysis の EST-OPS でも弾く）', () => {
+  for (const x of ['EX-1', 'EST-OPS']) {
+    const d = examples();
+    row(d.places, 'CN-place-example-base').coords[0].src = [x];
+    expectError(d, '座標の出典は運営の観測');
+  }
 });
 
 test('5：data/ の「港は CK」の 9 隻は母港を持たず、所属に戦区海軍がある', () => {

@@ -577,23 +577,24 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-stn-ls6",
-        "src": [
-          "NN-MISC",
-          "CM-MISC"
-        ],
-        "conf": "low",
-        "asof": "2026-11-12"
-      },
-      {
         "v": "CN-unit-stn",
         "src": [
+          "NN-MISC",
+          "CM-MISC",
           "WP-EN-202611",
           "WZ-075"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-ls6",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
       }
     ],
     "homeport": [
@@ -721,23 +722,24 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-stn-ls6",
-        "src": [
-          "CM-HQ20260423",
-          "CM-MISC"
-        ],
-        "conf": "low",
-        "asof": "2026-11-12"
-      },
-      {
         "v": "CN-unit-stn",
         "src": [
+          "CM-HQ20260423",
+          "CM-MISC",
           "WP-EN-202611",
           "WZ-071"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-ls6",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。人民海軍は南部戦区海軍某支隊と書く（番号は書かない）"
       }
     ],
     "homeport": [
@@ -1279,8 +1281,7 @@
         "src": [
           "NN-MISC",
           "ZW-NTN",
-          "CM-HQ202601",
-          "WZ-055"
+          "CM-HQ202601"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -1293,6 +1294,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-ntn-dd1",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -1362,8 +1371,7 @@
         "v": "CN-unit-ntn-dd1",
         "src": [
           "NN-MISC",
-          "ZW-NTN",
-          "WZ-055"
+          "ZW-NTN"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -1376,6 +1384,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-ntn-dd1",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -1529,8 +1545,7 @@
         "v": "CN-unit-ntn-dd1",
         "src": [
           "NN-MISC",
-          "ZW-NTN",
-          "WZ-055"
+          "ZW-NTN"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -1543,6 +1558,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-ntn-dd1",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -1712,8 +1735,7 @@
         "v": "CN-unit-ntn-dd1",
         "src": [
           "NN-MISC",
-          "ZW-NTN",
-          "WZ-055"
+          "ZW-NTN"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -1726,6 +1748,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-ntn-dd1",
+        "src": [
+          "WZ-055"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -4668,11 +4698,18 @@
         "v": "CN-unit-ntn-dd10",
         "src": [
           "AR-2025-052DM",
-          "ZH-MISC",
-          "WZ-052D"
+          "ZH-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-ntn-dd10",
+        "src": [
+          "WZ-052D"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -6270,22 +6307,23 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-ntn-dd1",
-        "src": [
-          "CM-PAPER20260828"
-        ],
-        "conf": "low",
-        "asof": "2026-11-12"
-      },
-      {
         "v": "CN-unit-ntn",
         "src": [
+          "CM-PAPER20260828",
           "WP-EN-202611",
           "WE-052"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-ntn-dd1",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
       }
     ],
     "homeport": [
@@ -9627,8 +9665,7 @@
         "v": "CN-unit-etn-ff16",
         "src": [
           "ZW-ETN",
-          "TX-MISC",
-          "WZ-054A"
+          "TX-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -9641,6 +9678,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-etn-ff16",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -9710,8 +9755,7 @@
         "v": "CN-unit-etn-ff16",
         "src": [
           "ZW-ETN",
-          "TX-MISC",
-          "WZ-054A"
+          "TX-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -9724,6 +9768,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-etn-ff16",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -9991,8 +10043,7 @@
         "v": "CN-unit-stn-ff19",
         "src": [
           "ZW-STN",
-          "TX-MISC",
-          "WZ-054A"
+          "TX-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -10005,6 +10056,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-stn-ff19",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -10074,8 +10133,7 @@
         "v": "CN-unit-stn-ff19",
         "src": [
           "ZW-STN",
-          "TX-MISC",
-          "WZ-054A"
+          "TX-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -10088,6 +10146,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-stn-ff19",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -10476,8 +10542,7 @@
         "v": "CN-unit-stn-ff19",
         "src": [
           "ZW-STN",
-          "TX-MISC",
-          "WZ-054A"
+          "TX-MISC"
         ],
         "conf": "medium",
         "asof": "2026-11-12"
@@ -10490,6 +10555,14 @@
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-stn-ff19",
+        "src": [
+          "WZ-054A"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -15501,12 +15574,19 @@
       {
         "v": "CN-unit-ntn",
         "src": [
-          "WP-EN-202611",
-          "WE-056"
+          "WP-EN-202611"
         ],
         "conf": "low",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -15801,8 +15881,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "WP-EN-202611",
-          "WE-056"
+          "WP-EN-202611"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -15815,6 +15894,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定。他の支隊の艦を除いた残りから当てた"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -15878,8 +15965,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "WP-EN-202611",
-          "WE-056"
+          "WP-EN-202611"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -15892,6 +15978,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定。他の支隊の艦を除いた残りから当てた"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-056"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -23662,8 +23756,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "ZW-ETN",
-          "WZ-073A"
+          "ZW-ETN"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -23676,6 +23769,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -23739,8 +23840,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "ZW-ETN",
-          "WZ-073A"
+          "ZW-ETN"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -23753,6 +23853,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -23816,8 +23924,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "ZW-ETN",
-          "WZ-073A"
+          "ZW-ETN"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -23830,6 +23937,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -23893,8 +24008,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "ZW-ETN",
-          "WZ-073A"
+          "ZW-ETN"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -23907,6 +24021,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -23970,8 +24092,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -23984,6 +24105,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -24047,8 +24176,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -24061,6 +24189,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -24124,8 +24260,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -24138,6 +24273,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -24201,8 +24344,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -24215,6 +24357,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -24278,8 +24428,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -24292,6 +24441,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -24355,8 +24512,7 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-SSF",
-          "WZ-073A"
+          "WP-EN-SSF"
         ],
         "conf": "low",
         "asof": "2026-11-12"
@@ -24369,6 +24525,14 @@
         "conf": "low",
         "asof": "2026-11-12",
         "note": "推定（元データは「支隊と港は推定」とする）"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-073A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -26245,12 +26409,22 @@
     ],
     "unit": [
       {
+        "v": "CN-unit-ntn",
+        "src": [
+          "CM-XH20250808",
+          "WZ-901"
+        ],
+        "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
         "v": "CN-unit-ntn-css1",
         "src": [
-          "CM-XH20250808"
+          "EST-OPS"
         ],
         "conf": "low",
-        "asof": "2026-11-12"
+        "asof": "2026-11-12",
+        "note": "推定。人民海軍は北部戦区海軍某支隊と書く（番号は書かない）"
       },
       {
         "v": "CN-unit-stn",
@@ -26455,12 +26629,38 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "WP-EN-202611",
-          "WZ-903"
+          "WP-EN-202611"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-etn-css2",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ],
     "note": "建造所と日付が出典で割れる"
@@ -26527,12 +26727,38 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-202611",
-          "WZ-903"
+          "WP-EN-202611"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ],
     "note": "建造所と日付が出典で割れる"
@@ -26594,8 +26820,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-ntn-css1",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -26665,8 +26910,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-etn-css2",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -26737,8 +27001,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-ntn-css1",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -26809,8 +27092,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-etn-css2",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhoushan",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -26878,11 +27180,31 @@
         "v": "CN-unit-stn",
         "src": [
           "WP-EN-202611",
+          "CM-GC20260812",
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。観察者網は南部戦区某作戦支援艦支隊と書く（番号は書かない）"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -26953,8 +27275,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -27025,8 +27366,27 @@
           "WZ-903"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-ntn-css1",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-qingdao",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -27081,13 +27441,30 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-stn-css3",
+        "v": "CN-unit-stn",
         "src": [
           "NN-202603-903",
           "CDB-202602"
         ],
-        "conf": "low",
+        "conf": "medium",
         "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -27154,13 +27531,30 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-stn-css3",
+        "v": "CN-unit-stn",
         "src": [
           "CM-HQ20260423",
           "NN-MISC"
         ],
-        "conf": "low",
+        "conf": "medium",
         "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-903"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [
@@ -27308,8 +27702,27 @@
           "WP-EN-202611"
         ],
         "conf": "low",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。元データは支隊を書くが、支隊の番号を名指しする出典が無い"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ],
     "note": "就役の日は元データで不明"
@@ -27436,8 +27849,27 @@
           "WP-EN-202611"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。作戦支援艦第3支隊（湛江赤坎）に補給艦が集まる（中国語版 WP・知乎）ので当てた"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ],
     "note": "就役の日は元データで不明"
@@ -27495,8 +27927,27 @@
           "WE-904"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。作戦支援艦第3支隊（湛江赤坎）に補給艦が集まる（中国語版 WP・知乎）ので当てた"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -27553,8 +28004,27 @@
           "WE-904"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。作戦支援艦第3支隊（湛江赤坎）に補給艦が集まる（中国語版 WP・知乎）ので当てた"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -27648,8 +28118,27 @@
           "WE-908"
         ],
         "conf": "medium",
+        "asof": "2026-11-12"
+      },
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
         "asof": "2026-11-12",
-        "note": "英語版 WP は艦隊（戦区）までを書く"
+        "note": "推定。作戦支援艦第3支隊（湛江赤坎）に補給艦が集まる（中国語版 WP・知乎）ので当てた"
+      }
+    ],
+    "homeport": [
+      {
+        "v": "CN-place-zhanjiang",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-11-12",
+        "note": "推定した支隊の駐屯地"
       }
     ]
   },
@@ -27776,10 +28265,17 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WZ-920",
-          "WZ-926"
+          "WZ-920"
         ],
         "conf": "medium",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-926"
+        ],
+        "conf": "low",
         "asof": "2026-12-10"
       }
     ],
@@ -28924,8 +29420,7 @@
       {
         "v": "CN-unit-etn",
         "src": [
-          "WP-EN-202611",
-          "WZ-815"
+          "WP-EN-202611"
         ],
         "conf": "medium",
         "asof": "2026-11-12",
@@ -28935,6 +29430,14 @@
         "v": "CN-unit-stn",
         "src": [
           "WE-815"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
+      },
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WZ-815"
         ],
         "conf": "low",
         "asof": "2026-12-10"
@@ -29211,12 +29714,19 @@
       {
         "v": "CN-unit-stn",
         "src": [
-          "WP-EN-202611",
-          "WZ-815"
+          "WP-EN-202611"
         ],
         "conf": "medium",
         "asof": "2026-11-12",
         "note": "英語版 WP は艦隊（戦区）までを書く"
+      },
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WZ-815"
+        ],
+        "conf": "low",
+        "asof": "2026-12-10"
       }
     ],
     "homeport": [

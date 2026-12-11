@@ -54,6 +54,7 @@ const REF_FIELDS = {
   classes: { variant_of: 'classes', builders: 'places' },
   ships: { class: 'classes', unit: 'units', homeport: 'places', builder: 'places' },
   units: { parent: 'units', garrison: 'places' },
+  places: { part_of: 'places' },
 };
 
 // 順序が決まっている日付（前 ≦ 後）
@@ -104,8 +105,10 @@ export function loadData(dir) {
 
 const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 
-/** parent を持たなくてよい最上位の部隊の階層名 */
-export const TOP_ECHELONS = ['軍種', '戦区'];
+/** parent を持たなくてよい最上位の部隊（ID で決める）：中央軍事委員会と、軍種の部隊（いまは海軍） */
+export const TOP_UNITS = ['CN-unit-cmc', 'CN-unit-plan'];
+/** 場所の座標に使える出典（運営の観測） */
+export const COORD_SOURCES = ['EST-OBS'];
 const CONF_RANK = { low: 0, medium: 1, high: 2 };
 
 /** 名前の項目（name_ja・name_latin など）で使える role */
@@ -426,7 +429,7 @@ export function checkData(data, files = {}, options = {}) {
   }
 
   // 13b. 個艦の所属（unit）の部隊は同じ国で、軍種が個艦と同じか統合（joint）。母港は同じ国の場所。
-  //      部隊の上の部隊（parent）は同じ国で、自分自身を指さない。最上位（TOP_ECHELONS）でない部隊は parent を持つ
+  //      部隊の上の部隊（parent）は同じ国で、自分自身を指さない。最上位（TOP_UNITS）でない部隊は parent を持つ
   data.ships.forEach((s, i) => {
     (s.unit ?? []).forEach((c, j) => {
       const u = rowsById.get(c.v);
@@ -441,11 +444,12 @@ export function checkData(data, files = {}, options = {}) {
       if (!p || ids.get(c.v) !== 'places') return;
       if (p.country !== s.country) err('ships', `/${i}/homeport/${j}/v`, `母港が別の国の場所：${c.v}（${p.country}）、個艦は ${s.country}`);
     });
-    // 所属の確度は、同じ出典の母港の確度を超えない
+    // 所属の確度は、出典を共にする母港の claim の確度を超えない（出典が 1 つでも重なれば比べる）
     for (const [j, u] of (s.unit ?? []).entries()) {
       for (const p of s.homeport ?? []) {
-        if (JSON.stringify([...u.src].sort()) === JSON.stringify([...p.src].sort()) && CONF_RANK[u.conf] > CONF_RANK[p.conf]) {
-          err('ships', `/${i}/unit/${j}/conf`, `所属の確度（${u.conf}）が同じ出典の母港の確度（${p.conf}）を超える：${u.v}`);
+        const shared = u.src.filter((x) => p.src.includes(x));
+        if (shared.length && CONF_RANK[u.conf] > CONF_RANK[p.conf]) {
+          err('ships', `/${i}/unit/${j}/conf`, `所属の確度（${u.conf}）が同じ出典（${shared.join('・')}）の母港の確度（${p.conf}）を超える：${u.v}`);
         }
       }
     }
@@ -457,21 +461,47 @@ export function checkData(data, files = {}, options = {}) {
       if (!p || ids.get(c.v) !== 'units') return;
       if (p.country !== u.country) err('units', `/${i}/parent/${j}/v`, `上の部隊が別の国：${c.v}（${p.country}）、部隊は ${u.country}`);
     });
-    if (!u.parent?.length && !u.echelon.some((e) => TOP_ECHELONS.includes(e.v))) {
-      err('units', `/${i}`, `上の部隊（parent）が無い：${u.id}（最上位の階層名 ${TOP_ECHELONS.join('・')} でない部隊は parent を持つ）`);
+    if (!u.parent?.length && !TOP_UNITS.includes(u.id)) {
+      err('units', `/${i}`, `上の部隊（parent）が無い：${u.id}（最上位の部隊 ${TOP_UNITS.join('・')} のほかは parent を持つ）`);
     }
+  });
+  data.places.forEach((p, i) => {
+    (p.part_of ?? []).forEach((c, j) => {
+      if (c.v === p.id) { err('places', `/${i}/part_of/${j}/v`, '含む場所が自分自身を指している'); return; }
+      const q = rowsById.get(c.v);
+      if (q && ids.get(c.v) === 'places' && q.country !== p.country) {
+        err('places', `/${i}/part_of/${j}/v`, `含む場所が別の国：${c.v}（${q.country}）、場所は ${p.country}`);
+      }
+    });
   });
 
   // 13c. 所属の部隊（上をたどる）の戦区と、母港を駐屯地にする部隊の戦区が違えば注意（同じ出典の claim どうし）。
   //      戦区は、階層名に「戦区」を含む部隊（自分か上の部隊）
   const theatersOf = (id) => new Set([id, ...unitAncestors(data.units, id)]
     .filter((x) => rowsById.get(x)?.echelon?.some((e) => e.v.includes('戦区'))));
-  const placeTheaters = new Map();
+  // 場所の戦区：その場所・含む場所（part_of の上）・含まれる場所（下）を駐屯地にする部隊の戦区。
+  // 「三亜」のような集約の地名は、中の楡林・亜龍湾・龍坡から戦区をたどる
+  const garrisonTheaters = new Map();
   for (const u of data.units) {
     for (const g of u.garrison ?? []) {
-      if (!placeTheaters.has(g.v)) placeTheaters.set(g.v, new Set());
-      for (const t of theatersOf(u.id)) placeTheaters.get(g.v).add(t);
+      if (!garrisonTheaters.has(g.v)) garrisonTheaters.set(g.v, new Set());
+      for (const t of theatersOf(u.id)) garrisonTheaters.get(g.v).add(t);
     }
+  }
+  const placeUp = new Map(data.places.map((p) => [p.id, (p.part_of ?? []).map((c) => c.v)]));
+  const placeDown = new Map();
+  for (const [id, ups] of placeUp) for (const up of ups) placeDown.set(up, [...(placeDown.get(up) ?? []), id]);
+  const reach = (id, next) => {
+    const seen = new Set([id]);
+    const stack = [id];
+    while (stack.length) for (const n of next.get(stack.pop()) ?? []) if (!seen.has(n)) { seen.add(n); stack.push(n); }
+    return seen;
+  };
+  const placeTheaters = new Map();
+  for (const p of data.places) {
+    const ts = new Set();
+    for (const x of [...reach(p.id, placeUp), ...reach(p.id, placeDown)]) for (const t of garrisonTheaters.get(x) ?? []) ts.add(t);
+    placeTheaters.set(p.id, ts);
   }
   data.ships.forEach((s, i) => {
     for (const [j, u] of (s.unit ?? []).entries()) {
@@ -486,13 +516,13 @@ export function checkData(data, files = {}, options = {}) {
     }
   });
 
-  // 13d. 場所の座標の出典は運営の観測など analysis の出典
+  // 13d. 場所の座標の出典は運営の観測（COORD_SOURCES）
   const sourceKind = new Map(data.sources.map((x) => [x.id, x.kind]));
   data.places.forEach((p, i) => {
     (p.coords ?? []).forEach((c, j) => {
       for (const x of c.src) {
-        if (sourceKind.has(x) && sourceKind.get(x) !== 'analysis') {
-          err('places', `/${i}/coords/${j}/src`, `座標の出典は analysis（運営の観測）にする：${x} は ${sourceKind.get(x)}`);
+        if (!COORD_SOURCES.includes(x)) {
+          err('places', `/${i}/coords/${j}/src`, `座標の出典は運営の観測（${COORD_SOURCES.join('・')}）にする：${x}${sourceKind.has(x) ? `（${sourceKind.get(x)}）` : ''}`);
         }
       }
     });
@@ -517,6 +547,7 @@ export function checkData(data, files = {}, options = {}) {
   };
   findCycles('units', 'parent', '部隊の上下関係');
   findCycles('classes', 'variant_of', '艦級の派生の関係');
+  findCycles('places', 'part_of', '場所の含む関係');
 
   // 15. 個艦：起工 ≦ 進水 ≦ 就役 ≦ 退役。移管と移管先がそろう
   data.ships.forEach((s, i) => {

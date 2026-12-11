@@ -25,6 +25,10 @@
       "kind": {
         "$ref": "defs.schema.json#/$defs/placeKindClaims"
       },
+      "part_of": {
+        "description": "その場所を含む場所（例：楡林・亜龍湾・龍坡 → 三亜）。集約の地名から中の場所をたどるのに使う",
+        "$ref": "defs.schema.json#/$defs/placeRefClaims"
+      },
       "name_ja": {
         "$ref": "defs.schema.json#/$defs/textClaims"
       },
