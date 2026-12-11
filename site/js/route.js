@@ -1,9 +1,13 @@
 // URL の # の読み方と組み方。
-// 形：#/<頁>[/<ID>][?鍵=値&...]（例：#/class/CN-cls-055、#/ships?class=CN-cls-055&q=南）
+// 形：#/<頁>[/<ID>][?鍵=値&...]（例：#/book/CN-cls-055、#/find?by=type&type=DDG）
+// 長い頁は #/book（飛ぶ先の ID は #/book/<ID>）、条件で絞る画面は #/find?by=…。
+// 前の形（#/class/<ID>・#/ship/<ID>・#/eq/<ID>・#/source/<ID> と一覧の頁）は長い頁・絞る画面に読み替える
 
 /** 頁の名 → ID を取るか */
 export const PAGES = {
   '': false,
+  book: 'optional',
+  find: false,
   classes: false,
   class: true,
   ships: false,
@@ -45,6 +49,11 @@ export function parseHash(hash) {
   if (needs === true && !id) return { page: 'notfound', id, params };
   if (needs === false && id) return { page: 'notfound', id, params };
   if (page === '') page = 'home';
+  // 前の形の読み替え
+  if (['class', 'ship', 'source'].includes(page) || (page === 'eq' && id)) return { page: 'book', id, params: {} };
+  if (['classes', 'ships', 'sources', 'eq'].includes(page)) return { page: 'book', id: null, params: {} };
+  if (page === 'places') return { page: 'find', id: null, params: { by: 'base' } };
+  if (page === 'units') return { page: 'find', id: null, params: { by: 'unit' } };
   return { page, id, params };
 }
 
@@ -60,19 +69,28 @@ export function hashOf(page, id = null, params = {}) {
 
 /** 行の ID → その頁の # */
 export function hrefOf(id) {
-  if (/^[A-Z]{2}-cls-/.test(id)) return hashOf('class', id);
-  if (/^[A-Z]{2}-ship-/.test(id)) return hashOf('ship', id);
-  if (/^[A-Z]{2}-eq-/.test(id)) return hashOf('eq', id);
   if (/^[A-Z]{2}-unit-/.test(id)) return hashOf('unit', id);
   if (/^[A-Z]{2}-place-/.test(id)) return hashOf('place', id);
-  return hashOf('source', id);
+  return hashOf('book', id); // 艦級・個艦・装備・出典は長い頁の節・行
 }
 
-/** 1 つ上の頁（戻る履歴が無いときの行き先）。個々の頁はその一覧、それ以外は最初の頁。最初の頁は null */
-const UP_OF = { class: 'classes', ship: 'ships', eq: 'eq', place: 'places', unit: 'units', source: 'sources' };
+/**
+ * 1 つ上の頁（戻る履歴が無いときの行き先）。最初の頁は null。
+ * 絞る画面は 1 つ前の条件（最後の条件を外す）、部隊・場所の頁はその探し方、それ以外（長い頁など）は最初の頁
+ */
+const FIND_STEPS = { type: ['type', 'cls'], class: ['cls'], hull: ['n'], base: ['th', 'base'], unit: ['unit'] };
 export function upOf(route) {
   if (!route || route.page === 'home') return null;
-  if (route.id && UP_OF[route.page]) return hashOf(UP_OF[route.page]);
+  if (route.page === 'find') {
+    const keys = FIND_STEPS[route.params.by] ?? [];
+    const set = keys.filter((k) => route.params[k]);
+    if (!set.length) return hashOf('home');
+    const params = { by: route.params.by };
+    for (const k of set.slice(0, -1)) params[k] = route.params[k];
+    return hashOf('find', null, params);
+  }
+  if (route.page === 'unit') return hashOf('find', null, { by: 'unit', unit: route.id });
+  if (route.page === 'place') return hashOf('find', null, { by: 'base' });
   return hashOf('home');
 }
 

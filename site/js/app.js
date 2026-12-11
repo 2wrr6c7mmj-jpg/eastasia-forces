@@ -1,34 +1,112 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
+// 長い頁（#/book）は骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
 import { parseHash, hashOf, upOf } from './route.js';
 import { createBackNav } from './back.js';
-import { buildDb, DATA_FILES } from './db.js';
+import { buildDb, DATA_FILES, nameOf } from './db.js';
 import { render, RESULTS } from './views.js';
+import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
+import { onTipClick, closeTips } from './tips.js';
 
 const main = document.getElementById('main');
 const back = document.querySelector('.tback');
 let db = null;
+let observer = null;
+/** 飛んだ直後の飛ぶ先（この要素の位置を保つ。読む人が動かしたら外す） */
+let pin = null;
+const unpin = () => { pin = null; };
+for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEventListener(ev, unpin, { passive: true });
 
 // 戻るボタン（このサイトの中で進んだ数を履歴の state に持つ。site/js/back.js）
 const nav = createBackNav(window);
 
-/** ナビの今の頁の印 */
-const NAV_OF = { class: 'classes', ship: 'ships', place: 'places', unit: 'units', source: 'sources' };
+// ---- 長い頁：見えてきた所から描く ----
+
+/** 節の中身を描く。描く前に画面より上にあった節なら、伸びた分だけ送って見ている所を動かさない */
+function fill(el) {
+  if (!el || el.dataset.filled) return;
+  const ref = pin && pin.isConnected && !el.contains(pin) ? pin : null;
+  const refTop = ref?.getBoundingClientRect().top;
+  const above = el.getBoundingClientRect().top < 0;
+  const before = el.offsetHeight;
+  el.innerHTML = bookBody(db, el.dataset.fill);
+  el.dataset.filled = '1';
+  el.style.minHeight = '';
+  observer?.unobserve(el);
+  if (ref) window.scrollBy(0, ref.getBoundingClientRect().top - refTop);
+  else if (above) window.scrollBy(0, el.offsetHeight - before);
+}
+/** 個艦の行の中身（開いたときに描く） */
+function fillShip(details) {
+  const box = details?.querySelector('.bk-sbody');
+  if (!box || box.dataset.filled) return;
+  box.innerHTML = shipBody(db, box.dataset.ship);
+  box.dataset.filled = '1';
+}
+
+function setupBook() {
+  observer?.disconnect();
+  const bodies = main.querySelectorAll('.bk-body[data-fill]');
+  for (const el of bodies) el.style.minHeight = `${el.dataset.est}px`;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) fill(en.target);
+    }, { rootMargin: '800px 0px' });
+    for (const el of bodies) observer.observe(el);
+  } else {
+    for (const el of bodies) fill(el);
+  }
+}
+
+/** 本の中の ID へ飛ぶ（節を先に描き、個艦なら行を開く） */
+function jump(id) {
+  const loc = locate(db, id);
+  if (!loc) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (loc.sec) fill(main.querySelector(`.bk-body[data-fill="${CSS.escape(loc.sec)}"]`));
+  const el = document.getElementById(loc.row);
+  if (!el) return;
+  if (el.tagName === 'DETAILS') {
+    el.open = true;
+    fillShip(el);
+  }
+  el.scrollIntoView({ block: 'start' });
+  pin = el;
+  el.classList.add('hit');
+  setTimeout(() => el.classList.remove('hit'), 1600);
+}
 
 function draw() {
   const route = parseHash(location.hash);
-  const { title, html } = render(db, route);
-  main.innerHTML = html;
-  document.title = title ? `${title}｜${SITE_NAME}` : SITE_NAME;
-  const cur = NAV_OF[route.page] ?? route.page;
-  for (const a of document.querySelectorAll('.nav a')) a.classList.toggle('on', a.dataset.p === cur);
-  if (back) {
-    const up = upOf(route);
-    back.hidden = !up; // 最初の頁では出さない
-    if (up) back.setAttribute('href', up);
+  closeTips(document);
+  if (route.page === 'book' && main.dataset.view === 'book') {
+    document.title = route.id ? `${nameOf(db, route.id)}｜${SITE_NAME}` : SITE_NAME;
+    if (route.id) jump(route.id);
+    else window.scrollTo(0, 0);
+    setBack(route);
+    return;
   }
+  const r = render(db, route);
+  main.innerHTML = r.html;
+  main.dataset.view = r.book ? 'book' : route.page;
+  document.title = r.title ? `${r.title}｜${SITE_NAME}` : SITE_NAME;
+  setBack(route);
   window.scrollTo(0, 0);
+  if (r.book) {
+    setupBook();
+    if (r.jump) jump(r.jump);
+  } else {
+    observer?.disconnect();
+  }
+}
+function setBack(route) {
+  if (!back) return;
+  const up = upOf(route);
+  back.hidden = !up; // 最初の頁では出さない
+  if (up) back.setAttribute('href', up);
 }
 
 /** 絞り込みを # に書き、結果だけを描き直す（入力の場所を保つ） */
@@ -52,6 +130,19 @@ main.addEventListener('error', (ev) => {
   const a = img.closest('a.ph');
   if (a) a.outerHTML = missingHtml();
 }, true);
+
+// 個艦の行を開いたら中身を描く（toggle は伝わらないので捕まえる側で聞く）
+main.addEventListener('toggle', (ev) => {
+  if (ev.target?.classList?.contains('bk-ship') && ev.target.open) fillShip(ev.target);
+}, true);
+
+// 艦種の記号の訳
+document.addEventListener('click', (ev) => {
+  if (onTipClick(document, ev.target)) ev.preventDefault();
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') closeTips(document);
+});
 
 back?.addEventListener('click', (ev) => {
   if (nav.onClick()) ev.preventDefault();

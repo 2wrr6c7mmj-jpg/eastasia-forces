@@ -120,7 +120,7 @@ export function setSourceTitles(map) {
 export function srcLinks(src) {
   return (src ?? []).map((s) => {
     const t = sourceTitles.get(s);
-    return `<a class="src" href="${hashOf('source', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
+    return `<a class="src" href="${hashOf('book', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
   }).join('');
 }
 
