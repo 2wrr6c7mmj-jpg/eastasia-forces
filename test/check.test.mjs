@@ -583,20 +583,6 @@ test('艦番号：現役の 2 隻が同じ番号なら、始まりが分から�
   expectError(d, 'どちらも現役');
 });
 
-test('艦番号：現役の 2 隻の同じ番号でも、共通の出典が無ければ出典どうしの割れとして注意（891〜894）', () => {
-  const d = examples();
-  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low' }];
-  const { errors, warnings } = check(d);
-  assert.deepEqual(errors, []);
-  assert.ok(warnings.some((w) => w.message.includes('出典どうしの割れ')), JSON.stringify(warnings));
-});
-
-test('艦番号：data/ の 891 で同じ出典を両方に付けると、現役どうしの重なりとして弾く', () => {
-  const d = structuredClone(loadData(join(ROOT, 'data')).data);
-  row(d.ships, 'CN-ship-891-dianshanhu').hull_numbers[0].src.push('WE-LIST');
-  expectError(d, '艦番号 891 を');
-});
-
 test('日付の幅：福建の起工（2015-03〜2016-02）を通す', () => {
   const d = examples();
   assert.deepEqual(row(d.ships, 'CN-ship-18').laid_down[0].v, { min: '2015-03', max: '2016-02' });
@@ -773,26 +759,6 @@ test('予備役：予備役と退役が出典で割れる艦級（091）は誤�
 
 const dataRows = () => structuredClone(loadData(join(ROOT, 'data')).data);
 
-test('旧名：to の無い旧名を弾く（遼寧の Varyag）', () => {
-  const d = examples();
-  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').to;
-  expectError(d, '旧名に to が無い');
-});
-
-test('旧名：data/ の 956 型の旧名から to を消すと弾く（杭州の Vazhny）', () => {
-  const d = dataRows();
-  delete row(d.ships, 'CN-ship-136').name_latin[0].to;
-  expectError(d, '旧名に to が無い');
-});
-
-test('旧名：data/ の旧名はどれも to で終わる', () => {
-  for (const s of dataRows().ships) {
-    for (const c of s.name_latin ?? []) {
-      if (c.note?.startsWith('旧名')) assert.ok(c.to, `${s.id} の ${c.v} に to が無い`);
-    }
-  }
-});
-
 test('052DL：3 次の 5 隻は 052D と 052DL の割れとして持つ', () => {
   const d = dataRows();
   for (const id of ['CN-ship-165-zhanjiang', 'CN-ship-133-baotou', 'CN-ship-163-jiaozuo', 'CN-ship-134-shaoxing', 'CN-ship-157']) {
@@ -871,24 +837,6 @@ test('4b：925 型の北救121 は接頭辞で 052D 型の 121 と分かれる',
   assert.ok(!warnings.some((w) => /艦番号 (北救)?121 /.test(w.message)), JSON.stringify(warnings));
 });
 
-test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうしで重なる（出典が違うので注意、同じなら誤り）', () => {
-  const d = data4b();
-  const h = row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0];
-  delete h.prefix;
-  assert.ok(check(d).warnings.some((w) => w.message.includes('艦番号 121 を')));
-  h.src.push('WE-052D');
-  expectError(d, '艦番号 121 を');
-});
-
-test('4b：091 型 403〜405 は予備役（WE-LIST）と退役（WZ）の割れ', () => {
-  const d = data4b();
-  for (const id of ['CN-ship-403', 'CN-ship-404', 'CN-ship-405']) {
-    const st = row(d.ships, id).status;
-    assert.ok(st.some((c) => c.v === 'reserve' && c.src.includes('WE-LIST')), id);
-    assert.ok(st.some((c) => c.v === 'retired' && c.src.includes('WZ-091')), id);
-  }
-});
-
 test('4b：051 系の旧艦は ID が番号だけで、艦名は note が番号と組にしたもの（131・164・165）だけ', () => {
   const d = data4b();
   const old = d.ships.filter((s) => s.class[0].v === 'CN-cls-051');
@@ -905,4 +853,159 @@ test('4b：艇名（長征〇号など）の確度は行の確度より一段低
   const d = data4b();
   assert.equal(row(d.ships, 'CN-ship-411').name_ja[0].conf, 'low'); // 行は medium
   assert.equal(row(d.ships, 'CN-ship-368').name_ja[0].conf, 'medium'); // 行は high
+});
+
+// ---- 審査の指摘（段階 4b） ----
+
+test('艦番号：現役の 2 隻の同じ番号は、出典が違っても誤り（conflicts_with が無ければ）', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low' }];
+  expectError(d, 'どちらも現役');
+});
+
+test('艦番号：互いに conflicts_with で指していれば、現役どうしの重なりを注意に下げる', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low', conflicts_with: ['CN-ship-133'] }];
+  row(d.ships, 'CN-ship-133').hull_numbers[0].conflicts_with = ['CN-ship-641'];
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.message.includes('conflicts_with で示した')), JSON.stringify(warnings));
+});
+
+test('艦番号：conflicts_with が片方だけなら誤り', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-641').hull_numbers = [{ v: '133', src: ['WE-056'], conf: 'low', conflicts_with: ['CN-ship-133'] }];
+  expectError(d, 'どちらも現役');
+});
+
+test('艦番号：conflicts_with の先が無い個艦・自分自身なら弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-133').hull_numbers[0].conflicts_with = ['CN-ship-999'];
+  expectError(d, 'conflicts_with の先が個艦に無い');
+  row(d.ships, 'CN-ship-133').hull_numbers[0].conflicts_with = ['CN-ship-133'];
+  expectError(d, 'conflicts_with が自分自身');
+});
+
+test('艦番号：data/ の 891〜894 は conflicts_with で互いを指し、注意になる', () => {
+  const d = dataRows();
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  for (const h of ['891', '892', '893', '894']) {
+    assert.ok(warnings.some((w) => w.message.includes(`艦番号 ${h} を`) && w.message.includes('conflicts_with')), h);
+  }
+});
+
+test('艦番号：data/ の 891 の conflicts_with を片方消すと弾く', () => {
+  const d = dataRows();
+  delete row(d.ships, 'CN-ship-891-dianshanhu').hull_numbers[0].conflicts_with;
+  expectError(d, '艦番号 891 を');
+});
+
+for (const [id, to, needle] of [
+  ['CN-ship-101', '172', '艦番号 172 を'],
+  ['CN-ship-321', '330', '艦番号 330 を'],
+  ['CN-ship-941', '911', '艦番号 911 を'],
+  ['CN-ship-704', '705', '艦番号 705 を'],
+  ['CN-ship-3111', '3128', '艦番号 3128 を'],
+]) {
+  test(`艦番号：艦級をまたぐ打ち間違い（${id.replace('CN-ship-', '')}→${to}）は出典が違っても弾く`, () => {
+    const d = dataRows();
+    const hs = row(d.ships, id).hull_numbers;
+    hs[hs.length - 1].v = to;
+    expectError(d, needle);
+  });
+}
+
+test('4b：接頭辞を消すと北救121 と 052D 型の 121 が現役どうしで重なって弾く', () => {
+  const d = dataRows();
+  delete row(d.ships, 'CN-ship-121-changxingdao').hull_numbers[0].prefix;
+  expectError(d, '艦番号 121 を');
+});
+
+test('旧名：note が旧名なのに role が無ければ弾く（遼寧の Varyag）', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').role;
+  expectError(d, 'role: "旧名" が無い');
+});
+
+test('旧名：role が旧名なら、改名の日が分からず to が無くても通す（キロ級 371）', () => {
+  const d = examples();
+  delete row(d.ships, 'CN-ship-16').name_latin.find((c) => c.v === 'Varyag').to;
+  expectNoError(d);
+  assert.equal(row(dataRows().ships, 'CN-ship-371').name_ja[0].role, '旧名');
+});
+
+test('旧名：role が旧名の艇名は割れとして読まない（371）', () => {
+  const names = row(dataRows().ships, 'CN-ship-371').name_ja;
+  assert.ok(!claimGroups(names).some((g) => g.split));
+});
+
+test('旧名：data/ の旧名はどれも role が旧名', () => {
+  for (const s of dataRows().ships) {
+    for (const key of ['name_latin', 'name_ja']) {
+      for (const c of s[key] ?? []) if (c.note?.startsWith('旧名')) assert.equal(c.role, '旧名', `${s.id} の ${c.v}`);
+    }
+  }
+});
+
+test('期間の幅：from の幅 {min, max} を通し、min が max より後なら弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').status[0].from = { min: '2012', max: '2013' };
+  expectNoError(d);
+  row(d.ships, 'CN-ship-16').status[0].from = { min: '2014', max: '2013' };
+  expectError(d, '日付の幅の min');
+});
+
+test('期間の幅：from の幅のありえない日付を弾く', () => {
+  const d = examples();
+  row(d.ships, 'CN-ship-16').status[0].from = { min: '2012-02-30', max: '2013' };
+  expectError(d, 'ありえない日付');
+});
+
+test('期間の幅：退役の幅（051 系 2007〜2020）より後に就役した艦とは重ならない（105）、幅の中なら注意（131）', () => {
+  const { errors, warnings } = check(dataRows());
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('艦番号 105 を')));
+  assert.ok(warnings.some((w) => w.message.includes('艦番号 131 を')));
+});
+
+test('期間の幅：退役の幅のどこを取っても重なれば弾く', () => {
+  const d = dataRows();
+  row(d.ships, 'CN-ship-131').status[0].from = { min: '2019', max: '2020' }; // 太原は 2018 就役
+  expectError(d, '艦番号 131 を');
+});
+
+test('4b：091 型 403〜405 は就役（WE）と退役（WZ）の割れで、reserve を個艦に置かない', () => {
+  const d = dataRows();
+  for (const id of ['CN-ship-403', 'CN-ship-404', 'CN-ship-405']) {
+    const st = row(d.ships, id).status;
+    assert.ok(!st.some((c) => c.v === 'reserve'), id);
+    assert.ok(st.some((c) => c.v === 'active' && c.src.includes('WE-091')), id);
+    assert.ok(st.some((c) => c.v === 'retired' && c.src.includes('WZ-091')), id);
+  }
+});
+
+test('4b：建造順の分からない 039C の艇は入れない', () => {
+  assert.ok(!dataRows().ships.some((s) => s.id.startsWith('CN-ship-039C-')));
+});
+
+test('4b：636A の 9 隻は艦級・艦番号・艦名とも low', () => {
+  const ships = dataRows().ships.filter((s) => s.class[0].v === 'CN-cls-636A');
+  assert.equal(ships.length, 9);
+  for (const s of ships) for (const k of ['class', 'hull_numbers', 'name_ja']) assert.equal(s[k][0].conf, 'low', `${s.id} ${k}`);
+});
+
+test('4b：884 の旧番号は接頭辞（南運）付き、302・506 の就役は 1980 年代の幅', () => {
+  const d = dataRows();
+  assert.equal(row(d.ships, 'CN-ship-884').hull_numbers[0].prefix, '南運');
+  for (const id of ['CN-ship-302-chongmingdao', 'CN-ship-506-yongxingdao']) {
+    assert.deepEqual(row(d.ships, id).status[0].from, { min: '1980', max: '1989' });
+  }
+});
+
+test('4b：053H2G の艦名の確度は、054A の行の note が組にした 539・541 は medium、消去法の 540 は low', () => {
+  const d = dataRows();
+  assert.equal(row(d.ships, 'CN-ship-539-anqing').name_ja[0].conf, 'medium');
+  assert.equal(row(d.ships, 'CN-ship-541-huaibei').name_ja[0].conf, 'medium');
+  assert.equal(row(d.ships, 'CN-ship-540-huainan').name_ja[0].conf, 'low');
 });

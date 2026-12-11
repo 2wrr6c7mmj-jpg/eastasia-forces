@@ -26,6 +26,30 @@
       "type": "string",
       "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
     },
+    "periodDate": {
+      "description": "期間の端。日付か、幅 {min, max}（例：退役 2007〜2020）",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/partialDate"
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/partialDate"
+            },
+            "max": {
+              "$ref": "#/$defs/partialDate"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "fullDate": {
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
@@ -133,12 +157,12 @@
           "$ref": "#/$defs/partialDate"
         },
         "from": {
-          "description": "当てはまり始めた時（含む）",
-          "$ref": "#/$defs/partialDate"
+          "description": "当てはまり始めた時（含む）。日が幅でしか分からなければ {min, max}",
+          "$ref": "#/$defs/periodDate"
         },
         "to": {
-          "description": "当てはまらなくなった時（含まない）",
-          "$ref": "#/$defs/partialDate"
+          "description": "当てはまらなくなった時（含まない）。日が幅でしか分からなければ {min, max}",
+          "$ref": "#/$defs/periodDate"
         },
         "item": {
           "description": "一覧の項目で、同じ 1 項目を指す claim に付ける共通の名。同じ item の claim どうしは 1 項目の割れ",
@@ -233,6 +257,15 @@
         "properties": {
           "v": {
             "$ref": "#/$defs/hullNumber"
+          },
+          "conflicts_with": {
+            "description": "出典どうしで同じ艦番号を当てている相手の個艦の ID。両方が互いを指しているときだけ、現役どうしの重なりを注意に下げる",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/shipId"
+            }
           },
           "prefix": {
             "description": "艦番号の前に付く文字（925 型の「北救」121・「南救」506 など。漢字可）。重なりの確かめは prefix と番号の組で見る",
