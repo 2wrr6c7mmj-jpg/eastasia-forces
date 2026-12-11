@@ -1,0 +1,76 @@
+[
+  {
+    "id": "CN-img-cls-054A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-054A",
+      "CN-ship-539-wuhu"
+    ],
+    "caption": "054A型（架空の見本）",
+    "basis": "架空の見本：写真の艦番号「539」と撮影の年（2019 年。旧 053H2G の 539 とは別艦）",
+    "conf": "high",
+    "commons_file": "Example frigate 539 (fictional).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Example_frigate_539_(fictional).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Example_frigate_539_%28fictional%29.jpg",
+    "width": 4000,
+    "height": 2000,
+    "author": "架空の作者",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：架空の作者 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-HHQ-9-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-9"
+    ],
+    "caption": "海紅旗-9 の発射機（架空の見本）",
+    "basis": "架空の見本：発表文の説明による（縮小画像の目視は未確認）",
+    "conf": "medium",
+    "page_url": "https://www.example.org/press/20261201.html",
+    "image_url": "https://www.example.org/press/20261201.jpg",
+    "author": "防衛省統合幕僚監部",
+    "date": "2026-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.example.org/press/20261201.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.example.org/press/20261201.pdf",
+    "retrieved": "2026-12-11",
+    "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）"
+  },
+  {
+    "id": "CN-img-eq-346A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-346A"
+    ],
+    "caption": "346A型（架空の見本。撮影日は分からないので置かない）",
+    "basis": "架空の見本：米海軍の写真の説明による",
+    "conf": "medium",
+    "commons_file": "Example radar (fictional).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Example_radar_(fictional).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Example_radar_%28fictional%29.jpg",
+    "author": "U.S. Navy（架空の撮影者）",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy（架空の撮影者）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 000000-N-XX000-000）",
+    "retrieved": "2026-12-11"
+  }
+]

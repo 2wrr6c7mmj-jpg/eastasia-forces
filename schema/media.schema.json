@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "media.schema.json",
+  "title": "参考写真",
+  "description": "艦級・装備・個艦の参考写真。1 行 1 枚。画像そのものはリポジトリに入れず、URL で参照する。表示するときは credit と利用条件（名前と条文への link）を必ず出す",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "country",
+      "depicts",
+      "basis",
+      "conf",
+      "page_url",
+      "image_url",
+      "author",
+      "license",
+      "credit",
+      "modification",
+      "retrieved"
+    ],
+    "properties": {
+      "id": {
+        "description": "<国>-img-<短い名>（例：CN-img-cls-052D-1）。国は depicts の最初の行の国",
+        "type": "string",
+        "pattern": "^[A-Z]{2}-img-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$"
+      },
+      "country": {
+        "description": "ISO 3166-1 の 2 文字。ID の頭と同じ",
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "depicts": {
+        "description": "写っている物の ID（艦級・装備・個艦）。個艦は艦番号が読めて ships.json と合うときだけ",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}-(cls|eq|ship)-\\S+$"
+        }
+      },
+      "caption": {
+        "description": "写っている物の説明（日本語）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "basis": {
+        "description": "depicts の根拠（発表文・説明・艦番号など）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "conf": {
+        "description": "depicts の確度",
+        "$ref": "defs.schema.json#/$defs/conf"
+      },
+      "commons_file": {
+        "description": "Wikimedia Commons のファイル名（「File:」を除く）。Commons の写真のときだけ",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "page_url": {
+        "description": "写真の頁（Commons ならファイルの頁）",
+        "$ref": "#/$defs/url"
+      },
+      "image_url": {
+        "description": "画像そのものの URL",
+        "$ref": "#/$defs/url"
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "author": {
+        "description": "作者（撮影者・著作者）。名の無いときはそう書く",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "date": {
+        "description": "撮影日。分かる細かさまで（YYYY・YYYY-MM・YYYY-MM-DD）。分からなければ置かない",
+        "$ref": "defs.schema.json#/$defs/partialDate"
+      },
+      "license": {
+        "description": "利用条件",
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "url"
+        ],
+        "properties": {
+          "code": {
+            "description": "利用条件の記号（許可リストは scripts/check.mjs の MEDIA_LICENSES）",
+            "type": "string",
+            "pattern": "^\\S+$"
+          },
+          "name": {
+            "description": "利用条件の名前（版を含む）",
+            "$ref": "defs.schema.json#/$defs/text"
+          },
+          "url": {
+            "description": "利用条件の条文の URL",
+            "$ref": "#/$defs/url"
+          }
+        },
+        "additionalProperties": false
+      },
+      "credit": {
+        "description": "画面に出す表示の文（作者・利用条件の名前。統幕の写真は「出典：防衛省統合幕僚監部ウェブサイト（PDF の URL）、PDL1.0（規約の URL）」）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "modification": {
+        "description": "改変の条件（加工したら書く・透かしを消さない・同じ利用条件で出すなど）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "origin_url": {
+        "description": "元の出典の URL（統幕の PDF など）",
+        "$ref": "#/$defs/url"
+      },
+      "origin": {
+        "description": "元の出典の説明（Own work・米海軍の画像 ID など）",
+        "$ref": "defs.schema.json#/$defs/text"
+      },
+      "retrieved": {
+        "description": "写真の頁を読んだ日",
+        "$ref": "defs.schema.json#/$defs/fullDate"
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
+    },
+    "additionalProperties": false
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "pattern": "^https?://\\S+$"
+    }
+  }
+}

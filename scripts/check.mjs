@@ -20,6 +20,7 @@ export const KINDS = {
   places: { file: 'places.json', schema: 'places.schema.json' },
   events: { file: 'events.json', schema: 'events.schema.json' },
   equipment: { file: 'equipment.json', schema: 'equipment.schema.json' },
+  media: { file: 'media.json', schema: 'media.schema.json' },
 };
 
 const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events', 'equipment'];
@@ -187,6 +188,29 @@ export function equipmentLists(c) {
   for (const [k, v] of Object.entries(c.sensors ?? {})) out.push([`sensors.${k}`, v]);
   return out;
 }
+
+/**
+ * 写真の利用条件の許可リスト（media.json の license.code → 条文の URL の形と、credit に書く名前）。
+ * これ以外の利用条件は誤り。CC の版は記号・URL・credit でそろえる
+ */
+export const MEDIA_LICENSES = {
+  'PD-USGov': { url: /^https:\/\/www\.law\.cornell\.edu\/uscode\/text\/17\/105$/, label: 'パブリックドメイン' },
+  'PD-self': { url: /^https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+$/, label: 'パブリックドメイン' },
+  'CC0-1.0': { url: /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/(deed\.[a-z-]+)?$/, label: 'CC0' },
+  'PDL-1.0': { url: /^https:\/\/www\.digital\.go\.jp\/resources\/open_data\/public_data_license_v1\.0$/, label: 'PDL1.0' },
+  'GSTOU-2.0': { url: /^https:\/\/www\.(kantei|digital)\.go\.jp\/\S+$/, label: '政府標準利用規約（第2.0版）' },
+  'OGL-UK-3.0': { url: /^https:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/, label: 'Open Government Licence v3.0' },
+};
+for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
+  const re = v.replace('.', '\\.');
+  MEDIA_LICENSES[`CC-BY-${v}`] = { url: new RegExp(`^https://creativecommons\\.org/licenses/by/${re}/(deed\\.[a-z-]+)?$`), label: `CC BY ${v}` };
+  MEDIA_LICENSES[`CC-BY-SA-${v}`] = { url: new RegExp(`^https://creativecommons\\.org/licenses/by-sa/${re}/(deed\\.[a-z-]+)?$`), label: `CC BY-SA ${v}` };
+}
+/** Commons のファイルの頁と画像の URL の頭 */
+const COMMONS_PAGE = 'https://commons.wikimedia.org/wiki/File:';
+const COMMONS_UPLOAD_RE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)$/;
+/** 写真の depicts が指してよい行の種類 */
+const MEDIA_DEPICT_KINDS = ['classes', 'equipment', 'ships'];
 
 /** 名前の項目（name_ja・name_latin など）で使える role */
 export const NAME_ROLES = ['旧名'];
@@ -1128,12 +1152,124 @@ export function checkData(data, files = {}, options = {}) {
     });
   }
 
+  // 20. 参考写真（media.json）
+  checkMedia(data, ids, rowsById, now, options, err, warn);
+
   // 注意：使われていない出典
   data.sources.forEach((s, i) => {
     if (!usedSources.has(s.id)) warn('sources', `/${i}`, `どこからも使われていない出典：${s.id}`);
   });
 
   return { errors, warnings };
+}
+
+/** Commons の URL の名（%xx を戻し、_ を空白にする） */
+function commonsName(s) {
+  try {
+    return decodeURIComponent(s).replace(/_/g, ' ');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 20. 参考写真：ID・depicts の参照・個艦と艦級の組・利用条件の許可リストと版・credit・
+ *     Commons の名と URL・重なり・日付・目視の未確認と確度
+ */
+function checkMedia(data, ids, rowsById, now, options, err) {
+  const seenPage = new Map();
+  const seenFile = new Map();
+  data.media.forEach((m, i) => {
+    // ID は全体で重ならず、頭の国が country と合う
+    if (ids.has(m.id)) err('media', `/${i}/id`, `ID が重なる：${m.id}`);
+    ids.set(m.id, 'media');
+    const prefix = m.id.split('-')[0];
+    if (prefix !== m.country) err('media', `/${i}/id`, `ID の国（${prefix}）が country（${m.country}）と違う`);
+    if (options.publish && /(^|-)example(-|$)/i.test(m.id)) err('media', `/${i}/id`, `公開データに見本の ID がある：${m.id}`);
+
+    // depicts：参照の先があり、艦級・装備・個艦のどれか。国はどれかと合う
+    const kinds = [];
+    m.depicts.forEach((id, j) => {
+      if (!ids.has(id)) { err('media', `/${i}/depicts/${j}`, `写っている物の参照の先が無い：${id}`); return; }
+      const k = ids.get(id);
+      if (!MEDIA_DEPICT_KINDS.includes(k)) { err('media', `/${i}/depicts/${j}`, `写っている物は艦級・装備・個艦を指す：${id} は ${k}`); return; }
+      kinds.push([id, k]);
+    });
+    if (kinds.length && !kinds.some(([id]) => rowsById.get(id).country === m.country)) {
+      err('media', `/${i}/country`, `country（${m.country}）が写っている物のどの国とも合わない`);
+    }
+    // 艦級と個艦を両方指すなら、個艦の艦級（claim のどれか）が指した艦級のどれかと合う
+    const classes = kinds.filter(([, k]) => k === 'classes').map(([id]) => id);
+    if (classes.length) {
+      kinds.filter(([, k]) => k === 'ships').forEach(([id]) => {
+        const own = (rowsById.get(id).class ?? []).map((c) => c.v);
+        if (!own.some((c) => classes.includes(c))) {
+          err('media', `/${i}/depicts/${m.depicts.indexOf(id)}`, `個艦 ${id} の艦級（${own.join('・') || 'なし'}）が写真の艦級（${classes.join('・')}）と合わない`);
+        }
+      });
+    }
+
+    // 利用条件：許可リストにあり、条文の URL が記号（版）と合う。credit に利用条件の名前（版を含む）がある
+    const lic = MEDIA_LICENSES[m.license.code];
+    if (!lic) {
+      err('media', `/${i}/license/code`, `許可リストに無い利用条件：${m.license.code}（許可：${Object.keys(MEDIA_LICENSES).join('・')}）`);
+    } else {
+      if (!lic.url.test(m.license.url)) err('media', `/${i}/license/url`, `利用条件の URL が ${m.license.code} の条文と合わない：${m.license.url}`);
+      if (!m.credit.includes(lic.label)) err('media', `/${i}/credit`, `credit に利用条件の名前（${lic.label}）が無い`);
+      const ver = /^CC-BY(?:-SA)?-([0-9.]+)$/.exec(m.license.code)?.[1];
+      if (ver) {
+        if (!m.license.name.includes(lic.label)) err('media', `/${i}/license/name`, `利用条件の名前が記号の版と合わない：${m.license.name}（${lic.label}）`);
+        for (const x of m.credit.matchAll(/CC BY(-SA)? ([0-9.]+)/g)) {
+          if (x[0] !== lic.label) err('media', `/${i}/credit`, `credit の利用条件の版が記号と合わない：${x[0]}（${lic.label}）`);
+        }
+      }
+      if (m.license.code === 'PD-self' && m.license.url !== m.page_url) {
+        err('media', `/${i}/license/url`, 'PD-self の利用条件の URL は、PD の表示のある写真の頁（page_url）にする');
+      }
+      // 公共データ利用規約：元の頁（統幕の PDF など）の URL と規約の URL を credit に書く
+      if (m.license.code === 'PDL-1.0') {
+        if (!m.origin_url) err('media', `/${i}`, 'PDL1.0 の写真に元の出典の URL（origin_url）が無い');
+        else if (!m.credit.startsWith('出典：') || !m.credit.includes(`（${m.origin_url}）`) || !m.credit.includes(`PDL1.0（${m.license.url}）`)) {
+          err('media', `/${i}/credit`, 'PDL1.0 の credit は「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形にする');
+        }
+      }
+    }
+
+    // Commons：ファイルの頁と画像の URL がファイル名と合う
+    if (m.commons_file !== undefined) {
+      if (!m.page_url.startsWith(COMMONS_PAGE) || commonsName(m.page_url.slice(COMMONS_PAGE.length)) !== m.commons_file) {
+        err('media', `/${i}/page_url`, `Commons の頁の URL がファイル名と合わない：${m.commons_file}`);
+      }
+      const up = COMMONS_UPLOAD_RE.exec(m.image_url);
+      if (!up || commonsName(up[1]) !== m.commons_file) err('media', `/${i}/image_url`, `Commons の画像の URL がファイル名と合わない：${m.commons_file}`);
+      if (seenFile.has(m.commons_file)) err('media', `/${i}/commons_file`, `同じ写真の行が重なる：${m.commons_file}（${seenFile.get(m.commons_file)} と 1 行にまとめ、depicts に並べる）`);
+      seenFile.set(m.commons_file, m.id);
+    }
+    if (seenPage.has(m.page_url)) err('media', `/${i}/page_url`, `同じ頁の写真の行が重なる：${m.page_url}（${seenPage.get(m.page_url)}）`);
+    seenPage.set(m.page_url, m.id);
+    if (options.publish) {
+      for (const key of ['page_url', 'image_url', 'origin_url']) {
+        if (m[key] && EXAMPLE_HOST_RE.test(m[key])) err('media', `/${i}/${key}`, `公開データに見本の URL がある：${m[key]}`);
+      }
+    }
+
+    // 日付：暦として正しく、未来でない
+    if (m.date !== undefined) {
+      if (!isRealDate(m.date)) err('media', `/${i}/date`, `ありえない日付：${m.date}`);
+      else if (lowerBound(m.date) > now) err('media', `/${i}/date`, `撮影日が未来：${m.date}`);
+    }
+    if (!isRealDate(m.retrieved)) err('media', `/${i}/retrieved`, `ありえない日付：${m.retrieved}`);
+    else if (m.retrieved > now) err('media', `/${i}/retrieved`, `未来の日付：${m.retrieved}`);
+
+    // 目視が未確認の写真を high にしない（1 段下げるか low）
+    if (m.conf === 'high' && [m.basis, m.note].some((t) => t?.includes('目視は未確認'))) {
+      err('media', `/${i}/conf`, '目視は未確認の写真を high にしている（1 段下げるか low にする）');
+    }
+    // 透かしのある写真は、改変の条件に透かしを消さないことを書く
+    if ([m.basis, m.note].some((t) => t?.includes('透かし')) && !m.modification.includes('透かし')) {
+      err('media', `/${i}/modification`, '透かしのある写真の改変の条件に、透かしを消さないことが無い');
+    }
+  });
 }
 
 /** 置き場 1 つぶんを読んで確かめる */

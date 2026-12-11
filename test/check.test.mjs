@@ -2490,3 +2490,226 @@ test('9：data/ の SJD-9 は同じ系の数字を値にせず note に書く。
   assert.ok(hpj14.note.includes('081A・082II の H/PJ-14'));
   for (const k of ['081A', '082II']) assert.ok(cls(data, k).armament.every((x) => !x.equipment?.includes('CN-eq-1130')), k);
 });
+
+// ---- 参考写真（media.json） ----
+
+const media = (d, id) => row(d.media, id);
+const loadPublished = () => structuredClone(loadData(join(ROOT, 'data')).data);
+
+test('写真：depicts の参照の先が無ければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').depicts.push('CN-cls-999');
+  expectError(d, '写っている物の参照の先が無い：CN-cls-999');
+});
+
+test('写真：depicts が艦級・装備・個艦でない行（部隊・場所）を指せば弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').depicts.push(d.units[0].id);
+  expectError(d, '形が違う');
+});
+
+test('写真：depicts の個艦の艦級が、写真の艦級と合わなければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').depicts = ['CN-cls-052D', 'CN-ship-539-wuhu'];
+  expectError(d, '個艦 CN-ship-539-wuhu の艦級');
+});
+
+test('写真：ID が重なる・ID の国が country と違う・どの写っている物の国とも合わなければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-eq-HHQ-9-1').id = 'CN-img-cls-054A-1';
+  expectError(d, 'ID が重なる：CN-img-cls-054A-1');
+  const e = examples();
+  media(e, 'CN-img-eq-HHQ-9-1').country = 'RU';
+  expectError(e, 'ID の国（CN）が country（RU）と違う');
+  const f = examples();
+  const m = media(f, 'CN-img-eq-HHQ-9-1');
+  m.id = 'RU-img-eq-HHQ-9-1';
+  m.country = 'RU';
+  expectError(f, 'country（RU）が写っている物のどの国とも合わない');
+});
+
+test('写真：許可リストに無い利用条件を弾く（CC BY-NC・GFDL・OGL v2・台湾の條款など）', () => {
+  for (const code of ['CC-BY-NC-4.0', 'GFDL', 'OGL-UK-2.0', 'GODL-India', 'Taiwan-OGDL-1.0', 'CC-BY-SA']) {
+    const d = examples();
+    media(d, 'CN-img-cls-054A-1').license.code = code;
+    expectError(d, `許可リストに無い利用条件：${code}`);
+  }
+});
+
+test('写真：許可リストの利用条件（PD・CC0・CC BY・CC BY-SA・PDL1.0・政府標準利用規約 2.0・OGL v3）を通す', () => {
+  const cases = [
+    ['CC0-1.0', 'CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/', '写真：架空の作者 ／ CC0（Wikimedia Commons）'],
+    ['CC-BY-4.0', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '写真：架空の作者 ／ CC BY 4.0（Wikimedia Commons）'],
+    ['CC-BY-SA-3.0', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', '写真：架空の作者 ／ CC BY-SA 3.0（Wikimedia Commons）'],
+    ['GSTOU-2.0', '政府標準利用規約（第2.0版）', 'https://www.kantei.go.jp/jp/singi/it2/densi/kettei/gl2_betten_1.pdf', '出典：架空の省ウェブサイト、政府標準利用規約（第2.0版）'],
+    ['OGL-UK-3.0', 'Open Government Licence v3.0', 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', '写真：架空の作者 ／ Open Government Licence v3.0'],
+  ];
+  for (const [code, name, url, credit] of cases) {
+    const d = examples();
+    const m = media(d, 'CN-img-cls-054A-1');
+    m.license = { code, name, url };
+    m.credit = credit;
+    expectNoError(d);
+  }
+});
+
+test('写真：利用条件の URL が記号（版）と合わなければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').license.url = 'https://creativecommons.org/licenses/by-sa/3.0/';
+  expectError(d, '利用条件の URL が CC-BY-SA-4.0 の条文と合わない');
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').license.url = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+  expectError(e, '利用条件の URL が CC-BY-SA-4.0 の条文と合わない');
+});
+
+test('写真：BY-SA の版が名前・credit と合わなければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').license.name = 'CC BY-SA 3.0';
+  expectError(d, '利用条件の名前が記号の版と合わない');
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').credit = '写真：架空の作者 ／ CC BY-SA 4.0（元は CC BY-SA 3.0）';
+  expectError(e, 'credit の利用条件の版が記号と合わない：CC BY-SA 3.0');
+  const f = examples();
+  media(f, 'CN-img-cls-054A-1').credit = '写真：架空の作者 ／ CC BY-SA（Wikimedia Commons）';
+  expectError(f, 'credit に利用条件の名前（CC BY-SA 4.0）が無い');
+});
+
+test('写真：credit・作者・利用条件の URL・改変の条件が無ければ弾く', () => {
+  for (const key of ['credit', 'author', 'modification', 'basis', 'conf']) {
+    const d = examples();
+    delete media(d, 'CN-img-cls-054A-1')[key];
+    expectError(d, `形が違う：must have required property '${key}'`);
+  }
+  const d = examples();
+  delete media(d, 'CN-img-cls-054A-1').license.url;
+  expectError(d, "形が違う：must have required property 'url'");
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').credit = '';
+  expectError(e, '形が違う');
+});
+
+test('写真：PDL1.0 は元の URL を持ち、credit を「出典：…（元の URL）、PDL1.0（規約の URL）」の形にする', () => {
+  const d = examples();
+  delete media(d, 'CN-img-eq-HHQ-9-1').origin_url;
+  expectError(d, 'PDL1.0 の写真に元の出典の URL（origin_url）が無い');
+  const e = examples();
+  media(e, 'CN-img-eq-HHQ-9-1').credit = '写真：防衛省統合幕僚監部 ／ PDL1.0';
+  expectError(e, 'PDL1.0 の credit は');
+});
+
+test('写真：PD-self の利用条件の URL は写真の頁', () => {
+  const d = examples();
+  const m = media(d, 'CN-img-eq-346A-1');
+  m.license = { code: 'PD-self', name: 'パブリックドメイン（作者が PD として公開）', url: 'https://commons.wikimedia.org/wiki/File:Other.jpg' };
+  expectError(d, 'PD-self の利用条件の URL は');
+  m.license.url = m.page_url;
+  expectNoError(d);
+});
+
+test('写真：Commons の頁・画像の URL がファイル名と合わなければ弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').page_url = 'https://commons.wikimedia.org/wiki/File:Example_frigate_540_(fictional).jpg';
+  expectError(d, 'Commons の頁の URL がファイル名と合わない');
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').image_url = 'https://upload.wikimedia.org/wikipedia/commons/0/00/Other.jpg';
+  expectError(e, 'Commons の画像の URL がファイル名と合わない');
+});
+
+test('写真：同じ写真を 2 行にすれば弾く（1 行にまとめて depicts に並べる）', () => {
+  const d = examples();
+  const copy = structuredClone(media(d, 'CN-img-cls-054A-1'));
+  copy.id = 'CN-img-cls-054A-2';
+  d.media.push(copy);
+  expectError(d, '同じ写真の行が重なる');
+});
+
+test('写真：撮影日がありえない・未来なら弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').date = '2019-02-30';
+  expectError(d, 'ありえない日付：2019-02-30');
+  const e = examples();
+  media(e, 'CN-img-cls-054A-1').date = '2027-01';
+  expectError(e, '撮影日が未来');
+  const f = examples();
+  media(f, 'CN-img-cls-054A-1').date = '1994/05/01';
+  expectError(f, '形が違う');
+});
+
+test('写真：目視は未確認の写真を high にすれば弾く', () => {
+  const d = examples();
+  media(d, 'CN-img-eq-HHQ-9-1').conf = 'high';
+  expectError(d, '目視は未確認の写真を high にしている');
+});
+
+test('写真：透かしのある写真は改変の条件に透かしを書く', () => {
+  const d = examples();
+  media(d, 'CN-img-cls-054A-1').note = '画像に撮影者の透かしがある';
+  expectError(d, '透かしのある写真の改変の条件に');
+});
+
+test('写真：公開データに見本の ID・URL があれば弾く', () => {
+  const d = loadPublished();
+  d.media.push(structuredClone(examples().media.find((m) => m.id === 'CN-img-eq-HHQ-9-1')));
+  d.media.at(-1).id = 'CN-img-example-1';
+  expectError(d, '公開データに見本の ID がある', { publish: true });
+  expectError(d, '公開データに見本の URL がある', { publish: true });
+});
+
+test('10：data/ の写真は 2 部の選んだ 97 枚で、艦級 39・装備 22 に付く', () => {
+  const d = loadPublished();
+  assert.equal(d.media.length, 97);
+  const kindOf = (id) => id.split('-')[1];
+  const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
+  const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
+  assert.equal(cls.size, 39);
+  assert.equal(eq.size, 22);
+});
+
+test('10：data/ の写真は迷ったもの（使わない写真）を含まない', () => {
+  const d = loadPublished();
+  const files = new Set(d.media.map((m) => m.commons_file));
+  for (const f of ['LHD Sichuan.jpg', 'YJ-12 cropped.jpg', 'HQ-10 PLANS Suqian.jpg', 'PLANS Liaoning (CV-16) 20210404.jpg',
+    'People\'s Liberation Army Navy warship 793.jpg', 'PLANS Changbai Mountain (LPD-989) 20150826 2.jpg', 'Type 364 radar.jpg']) {
+    assert.ok(!files.has(f), f);
+  }
+});
+
+test('10：data/ の目視は未確認の 18 枚は high でなく note に残す。HHQ-9 の陸上型は low', () => {
+  const d = loadPublished();
+  const unseen = d.media.filter((m) => m.basis.includes('目視は未確認'));
+  assert.equal(unseen.length, 18);
+  for (const m of unseen) {
+    assert.notEqual(m.conf, 'high', m.id);
+    assert.ok(m.note?.includes('目視は未確認'), m.id);
+  }
+  const hq9 = media(d, 'CN-img-eq-HHQ-9-1');
+  assert.equal(hq9.conf, 'low');
+  assert.ok(hq9.note.includes('陸上型'));
+});
+
+test('10：data/ の食い違い 2 件（360 型の三明（523）、MR-750 の Fregat-MA）は個艦・装備を決めず note に書く', () => {
+  const d = loadPublished();
+  const t360 = d.media.find((m) => m.commons_file === 'Type 360 radar.jpg');
+  assert.deepEqual(t360.depicts, ['CN-eq-360']);
+  assert.ok(t360.note.includes('食い違い') && t360.note.includes('523'));
+  for (const m of d.media.filter((x) => x.depicts.includes('RU-eq-MR-750'))) {
+    assert.deepEqual(m.depicts, ['RU-eq-MR-750']);
+    assert.ok(m.note.includes('食い違い') && m.note.includes('Fregat-MA'), m.id);
+  }
+});
+
+test('10：data/ の統幕の写真は「出典：防衛省統合幕僚監部ウェブサイト（元の URL）、PDL1.0（規約の URL）」', () => {
+  const d = loadPublished();
+  const js = d.media.filter((m) => m.author === '防衛省統合幕僚監部');
+  assert.ok(js.length > 0);
+  for (const m of js) {
+    assert.equal(m.license.code, 'PDL-1.0', m.id);
+    assert.equal(m.credit, `出典：防衛省統合幕僚監部ウェブサイト（${m.origin_url}）、PDL1.0（${m.license.url}）`, m.id);
+  }
+});
+
+test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の条件に透かしを消さないことを書く', () => {
+  const d = loadPublished();
+  const m = d.media.find((x) => x.author === 'Vitaly V. Kuzmin');
+  assert.ok(m.modification.includes('透かし'));
+});
