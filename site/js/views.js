@@ -1,6 +1,7 @@
 // 頁ごとの HTML。どれも (db, route) → { title, html } の純な関数（node の試験でも回せる）。
 // 最初の画面と絞る画面は finder.js、長い頁は book.js。ここは検索・部隊・場所・読み方の頁。
 import { esc, extLink, join } from './html.js';
+import { SISTER_SITES } from './config.js';
 import { hashOf, hrefOf } from './route.js';
 import { firstValue, withSourceCountry } from './claims.js';
 import { PLACE_KIND_JA } from './labels.js';
@@ -124,7 +125,8 @@ function about() {
 <li>写真を押すと Commons の写真の頁が開きます。読み込めない写真は、画像の代わりにその旨を出します（作者の表示と元の頁への link は残します）</li>
 <li>「写っている物」を開くと、確度・根拠・目視の有無が見られます</li>
 </ul>`),
-    sec('外部への通信', `<p>写真は公開のときに取り込んで、このサイトから出します。閲覧のときに Wikimedia などの外部には接続しません。外部のスクリプト・フォント・計測も使いません。外部への接続は、利用条件・元の頁・出典の link を押したときだけです。</p>`),
+    sec('外部への通信', `<p>写真は公開のときに取り込んで、このサイトから出します。閲覧のときに Wikimedia などの外部には接続しません。外部のスクリプト・フォント・計測も使いません。外部への接続は、利用条件・元の頁・出典・関連サイトの link を押したときだけです。</p>`),
+    sec('関連サイト', `<ul class="plain">${SISTER_SITES.map((x) => `<li>${extLink(x.url, x.name)}：${esc(x.desc)}</li>`).join('')}</ul>`),
   ]);
   return { title: 'このサイトについて', html };
 }

@@ -1,10 +1,10 @@
 // 最初の画面（国の選択と 5 つの探し方）と、条件の札を押して絞る画面（#/find?by=…）。
 // 札を押すほど条件が足され、最後は長い頁（#/book/<ID>）の節・行へ飛ぶ。
 // どの画面も選んだ国（routeCountry。国を選ぶまでは中国）の分だけを出す。
-import { esc, join } from './html.js';
+import { esc, join, extLink } from './html.js';
 import { hashOf, routeCountry, countryParams } from './route.js';
 import { currentValues, firstValue, fmtN } from './claims.js';
-import { SITE_NAME } from './config.js';
+import { SITE_NAME, SISTER_SITES } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, collator } from './parts.js';
@@ -122,7 +122,7 @@ ${ctys}
 <nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}</nav>
 <p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>
 <form class="filters gsearch small" data-go="search" role="search">${searchBox('', '文字で探す（055、南昌、HHQ-9）')}</form>
-<p class="foot-note"><a href="${hashOf('about')}">読み方</a></p>`;
+<p class="foot-note"><a href="${hashOf('about')}">読み方</a>${SISTER_SITES.map((x) => `<span class="sep">｜</span>${extLink(x.url, `${x.name} ↗`)}`).join('')}</p>`;
   return { title: '', html };
 }
 
