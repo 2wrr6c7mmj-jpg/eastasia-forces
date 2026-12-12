@@ -39,12 +39,20 @@ a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visibl
   height: 48px; padding: 0 12px; background: rgba(6, 10, 15, .94); border-bottom: 1px solid var(--line);
   backdrop-filter: blur(6px);
 }
-.brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; margin-right: auto; color: var(--text); font-weight: 700; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand > span { overflow: hidden; text-overflow: ellipsis; }
 .brand:hover { text-decoration: none; }
 .mark { width: 18px; height: 18px; color: var(--cyan); flex: none; }
-.tsearch { margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); }
+/* 関連サイト（同じ運営の地図のサイト）。狭い画面では短い名前にする */
+.tsite { flex: none; display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tsite:hover { text-decoration: none; color: var(--text); }
+.tsite .tx { color: var(--dim); }
+.tsite .tl { display: none; }
+@media (min-width: 720px) { .tsite .tl { display: inline; } .tsite .ts { display: none; } }
+@media (max-width: 400px) { .top { gap: 6px; } .tsite { padding: 0 5px; font-size: 11px; } }
+.tsearch { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); }
 .tsearch svg { width: 16px; height: 16px; }
-.tback { display: flex; align-items: center; justify-content: center; gap: 2px; min-width: 36px; height: 36px; padding: 0 8px 0 4px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tback { flex: none; display: flex; align-items: center; justify-content: center; gap: 2px; min-width: 36px; height: 36px; padding: 0 8px 0 4px; border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .tback:hover, .tsearch:hover { text-decoration: none; color: var(--text); }
 .tback svg { width: 16px; height: 16px; flex: none; }
 .tback[hidden] { display: none; }

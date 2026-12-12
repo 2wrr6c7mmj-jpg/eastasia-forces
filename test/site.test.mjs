@@ -21,7 +21,7 @@ import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
-import { SITE_NAME } from '../site/js/config.js';
+import { SITE_NAME, SISTER_SITES } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
 import { buildSite, parseArgs } from '../scripts/build-site.mjs';
 import { resolve as resolvePath } from 'node:path';
@@ -429,7 +429,7 @@ test('戻る：ヘッダーの右上、検索ボタンの隣に置き、押せ�
   const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
   const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
   const tags = [...header.matchAll(/<a class="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tags, ['brand', 'tsearch', 'tback']);
+  assert.deepEqual(tags, ['brand', 'tsite', 'tsite', 'tsearch', 'tback']);
   assert.match(header, /<a class="tback"[^>]*aria-label="戻る"[^>]*hidden>/);
   assert.match(header, /戻る<\/span><\/a>/);
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
@@ -438,7 +438,7 @@ test('戻る：ヘッダーの右上、検索ボタンの隣に置き、押せ�
   assert.ok(px('height') >= 32, `高さ ${px('height')}px`);
   assert.ok(px('min-width') >= 32, `幅 ${px('min-width')}px`);
   assert.match(css, /\.tback\[hidden\] \{ display: none; \}/); // display の指定で hidden が効かなくならない
-  assert.match(css, /\.tsearch \{ margin-left: auto;/); // 検索と戻るが右に寄る
+  assert.match(/\.brand \{([^}]+)\}/.exec(css)[1], /margin-right: auto;/); // 関連サイト・検索・戻るが右に寄る
 });
 
 // ---- 写真 ----
@@ -861,7 +861,9 @@ test('出力の組み立て：site/ と data/ を 1 つにまとめ、データ�
     assert.ok(!index.includes('{{SITE_NAME}}'));
     assert.ok(index.includes(`<title>${SITE_NAME}</title>`));
     assert.ok(!/<script(?![^>]*\bsrc=)/.test(index), 'インラインのスクリプト');
-    assert.ok(!/(src|href)="https?:/.test(index), '外部のスクリプト・フォント');
+    // 外から読み込むもの（スクリプト・CSS・フォント・画像）は置かない。上の帯の関連サイトへの <a> は読み込まないので除く
+    assert.ok(!/\bsrc="https?:/.test(index) && !/<link\b[^>]*\bhref="https?:/.test(index), '外部のスクリプト・フォント');
+    assert.ok(!/<a\b(?![^>]*\bclass="tsite")[^>]*\bhref="https?:/.test(index), '関連サイト以外の外への link');
     // site/ の JS が読むファイルはすべて出力にある
     for (const f of filesUnder(join(dist, 'js'))) {
       for (const [, dep] of readFileSync(f, 'utf8').matchAll(/from '(\.[^']+)'/g)) assert.ok(existsSync(join(dirname(f), dep)), `${relative(dist, f)} → ${dep}`);
@@ -1732,4 +1734,20 @@ test('関連サイト：最初の画面の下と「このサイトについて�
     }
   }
   assert.match(page('#/about').html, /出典・関連サイトの link を押したときだけ/);
+});
+
+test('関連サイト：上の帯に、東アジア情勢観測と NOTAM Watch への link を新しいタブで出し、狭い画面では短い名前にする', () => {
+  const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
+  const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
+  const links = [...header.matchAll(/<a class="tsite" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="([^"（]+)（新しいタブ）"><span class="tl">([^<]+)<\/span><span class="ts">([^<]+)<\/span><span class="tx">↗<\/span><\/a>/g)];
+  assert.deepEqual(links.map((m) => m[1]), SISTER_SITES.map((x) => x.url));
+  assert.deepEqual(links.map((m) => m[2]), SISTER_SITES.map((x) => x.name));
+  assert.deepEqual(links.map((m) => m[3]), SISTER_SITES.map((x) => x.name));
+  assert.deepEqual(links.map((m) => m[4]), ['情勢観測', 'NOTAM']);
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(css, /\.tsite \.tl \{ display: none; \}/);
+  assert.match(css, /@media \(min-width: 720px\) \{ \.tsite \.tl \{ display: inline; \} \.tsite \.ts \{ display: none; \} \}/);
+  // 狭い画面では名前の方が縮み、ボタンは縮まない
+  assert.match(/\.brand \{([^}]+)\}/.exec(css)[1], /min-width: 0;/);
+  for (const c of ['tsite', 'tsearch', 'tback']) assert.match(new RegExp(`\\.${c} \\{([^}]+)\\}`).exec(css)[1], /flex: none;/, c);
 });
