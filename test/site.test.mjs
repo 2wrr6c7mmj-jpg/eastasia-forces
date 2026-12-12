@@ -6,15 +6,16 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
-import { parseHash, hashOf, hrefOf, upOf, backAction } from '../site/js/route.js';
+import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry } from '../site/js/route.js';
+import { COUNTRIES, COUNTRY_CODES } from '../site/js/labels.js';
 import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
-import { buildDb, DATA_FILES } from '../site/js/db.js';
+import { buildDb, DATA_FILES, countryScope } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId } from '../site/js/book.js';
-import { FIND_PATHS, baseIndex } from '../site/js/finder.js';
+import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
@@ -39,22 +40,32 @@ function db() {
 const page = (hash, d = db()) => {
   const route = parseHash(hash);
   const r = render(d, route);
-  return r.book && route.id ? { ...r, html: itemHtml(d, route.id) } : r;
+  return r.book && route.id ? { ...r, html: itemHtml(d, route.id, r.country) } : r;
+};
+/** 絞る画面の #（国の問いは by の次。画面の札と同じ並び） */
+const findHash = (country, params) => {
+  const { by, ...rest } = params;
+  return hashOf('find', null, { by, ...countryParams(country), ...rest });
 };
 const countOf = (s, needle) => s.split(needle).length - 1;
-/** 絞る画面のどの段も（5 つの探し方の、選べる札をすべて） */
+/** 絞る画面のどの段も（どの国でも、5 つの探し方の、選べる札をすべて） */
 function findHashes(d) {
-  const out = ['#/find?by=type', '#/find?by=class', '#/find?by=hull', '#/find?by=base', '#/find?by=unit', '#/find?by=nope'];
-  for (const g of bookOrder(d)) {
-    out.push(hashOf('find', null, { by: 'type', type: g.code }));
-    for (const c of g.classes) out.push(hashOf('find', null, { by: 'type', type: g.code, cls: c.id }), hashOf('find', null, { by: 'class', cls: c.id }));
+  const out = ['#/find?by=nope'];
+  for (const country of COUNTRY_CODES) {
+    const f = (params) => findHash(country, params);
+    for (const by of ['type', 'class', 'hull', 'base', 'unit']) out.push(f({ by }));
+    for (const g of bookOrder(d, country)) {
+      out.push(f({ by: 'type', type: g.code }));
+      for (const c of g.classes) out.push(f({ by: 'type', type: g.code, cls: c.id }), f({ by: 'class', cls: c.id }));
+    }
+    for (const n of ['1', '10', '101', '5', '9', '99999']) out.push(f({ by: 'hull', n }));
+    for (const [th, bases] of baseIndex(d, country)) {
+      const thp = th === ALL_BASES ? {} : { th };
+      if (th !== ALL_BASES) out.push(f({ by: 'base', th }));
+      for (const base of bases.keys()) out.push(f({ by: 'base', ...thp, base }));
+    }
+    for (const u of d.units.filter((x) => x.country === country)) out.push(f({ by: 'unit', unit: u.id }));
   }
-  for (const n of ['1', '10', '101', '5', '9', '99999']) out.push(hashOf('find', null, { by: 'hull', n }));
-  for (const [th, bases] of baseIndex(d)) {
-    out.push(hashOf('find', null, { by: 'base', th }));
-    for (const base of bases.keys()) out.push(hashOf('find', null, { by: 'base', th, base }));
-  }
-  for (const u of d.units) out.push(hashOf('find', null, { by: 'unit', unit: u.id }));
   return out;
 }
 const c = (v, extra = {}) => ({ v, src: ['S1'], conf: 'medium', ...extra });
@@ -1200,22 +1211,34 @@ test('長い頁：艦種の順（CV → … → CG → DDG → FFG → FFL → �
   const sk = render(d, parseHash('#/book')).html;
   const i = (s) => sk.indexOf(s);
   assert.ok(i('id="type-CV"') < i('id="type-DDG"') && i('id="type-DDG"') < i('id="part-eq"') && i('id="part-eq"') < i('id="part-src"'));
-  // どの艦級・装備も節があり、見出しと # の印を持つ
-  for (const c of d.classes) assert.ok(sk.includes(`<section class="bk-cls" id="${c.id}"><h3 class="bk-h"><a class="anchor" href="#/book/${c.id}"`), c.id);
-  for (const e of d.equipment) assert.ok(sk.includes(`<section class="bk-eq" id="${e.id}"><h3 class="bk-h"><a class="anchor" href="#/book/${e.id}"`), e.id);
+  // どの国の長い頁でも、その国のどの艦級・装備も節があり、見出しと # の印を持つ
+  for (const country of COUNTRY_CODES) {
+    const html = render(d, parseHash(`#/book?country=${country}`)).html;
+    const scope = countryScope(d, country);
+    for (const c of scope.classes) assert.ok(html.includes(`<section class="bk-cls" id="${c.id}"><h3 class="bk-h"><a class="anchor" href="#/book/${c.id}"`), c.id);
+    for (const e of scope.equipment) assert.ok(html.includes(`<section class="bk-eq" id="${e.id}"><h3 class="bk-h"><a class="anchor" href="${esc(bookHref(e.id, country))}"`), e.id);
+  }
+  // どの艦級・装備もどこかの国の頁にある
+  for (const c of d.classes) assert.ok(COUNTRY_CODES.includes(c.country), c.id);
+  for (const e of d.equipment) assert.ok([...d.eqCountries.get(e.id)].some((x) => COUNTRY_CODES.includes(x)), e.id);
 });
 
 test('長い頁：500 隻を一度に描かない。骨組みには個艦の行も値（確度の印）も無い', () => {
   const d = db();
-  const sk = render(d, parseHash('#/book')).html;
-  assert.equal(countOf(sk, 'class="bk-ship"'), 0);
-  assert.equal(countOf(sk, 'class="cf cf-'), 0);
-  assert.equal(countOf(sk, '<figure'), 0);
-  assert.ok(sk.length < 200_000, `骨組みが大きい：${sk.length}`);
-  // 中身は節ごとに描く（場所取りの高さの見込みを持つ。style 属性は使わない）
-  assert.equal(countOf(sk, 'data-fill='), d.classes.length + d.equipment.length + 1);
-  assert.equal(countOf(sk, 'data-est='), d.classes.length + d.equipment.length + 1);
-  assert.equal(countOf(sk, 'data-estw='), d.classes.length + d.equipment.length + 1);
+  // 長い頁は国ごと。どの国の骨組みも小さい
+  for (const country of COUNTRY_CODES) {
+    const sk = render(d, parseHash(`#/book?country=${country}`)).html;
+    assert.equal(countOf(sk, 'class="bk-ship"'), 0, country);
+    assert.equal(countOf(sk, 'class="cf cf-'), 0, country);
+    assert.equal(countOf(sk, '<figure'), 0, country);
+    assert.ok(sk.length < 200_000, `${country} の骨組みが大きい：${sk.length}`);
+    // 中身は節ごとに描く（場所取りの高さの見込みを持つ。style 属性は使わない）
+    const scope = countryScope(d, country);
+    const n = scope.classes.length + scope.equipment.length + 1;
+    assert.equal(countOf(sk, 'data-fill='), n, country);
+    assert.equal(countOf(sk, 'data-est='), n, country);
+    assert.equal(countOf(sk, 'data-estw='), n, country);
+  }
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /new IntersectionObserver/);
   assert.match(app, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: ref\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) window\.scrollBy\(0, d\);/);
@@ -1227,27 +1250,35 @@ test('長い頁：500 隻を一度に描かない。骨組みには個艦の行�
 
 test('長い頁：見えた所から描いても、どの節・行の # も引ける（飛ぶ先の節の中身に行がある）', () => {
   const d = db();
-  const sk = render(d, parseHash('#/book')).html;
-  const ids = [...d.classes, ...d.ships, ...d.equipment].map((r) => r.id).concat(d.sources.map((s) => s.id), bookOrder(d).map((g) => `type-${g.code}`), ['part-eq', 'part-src', 'top']);
-  for (const id of ids) {
-    const loc = locate(d, id);
-    assert.ok(loc, `${id} の飛ぶ先が無い`);
-    const where = loc.sec ? bookBody(d, loc.sec) : sk;
-    // 飛ぶ先の要素：節は骨組みに、行は節の中身に
-    const has = sk.includes(`id="${esc(loc.row)}"`) || where.includes(`id="${esc(loc.row)}"`);
-    assert.ok(has, `${id} の要素（${loc.row}）が無い`);
-    if (loc.sec && loc.sec !== loc.row) assert.ok(sk.includes(`data-fill="${esc(loc.sec)}"`), `${id} の節（${loc.sec}）が骨組みに無い`);
-    assert.equal(elementId(d, id), loc.row === `s-${id}` ? `s-${id}` : (d.byId.has(id) ? id : elementId(d, id)));
-  }
-  // 骨組み・どの節の中身にある # の印と link も、どれも引ける
-  const all = [sk, ...d.classes.map((c) => bookBody(d, c.id)), ...d.equipment.map((e) => bookBody(d, e.id)), bookBody(d, 'part-src')];
-  for (const html of all) {
-    for (const h of hrefsIn(html)) {
-      const r = parseHash(h);
-      assert.notEqual(r.page, 'notfound', h);
-      if (r.page === 'book' && r.id) assert.ok(locate(d, r.id), h);
+  const found = new Set();
+  for (const country of COUNTRY_CODES) {
+    const sk = render(d, parseHash(`#/book?country=${country}`)).html;
+    const scope = countryScope(d, country);
+    const ids = [...scope.classes, ...scope.ships, ...scope.equipment].map((r) => r.id).concat(scope.sources.map((s) => s.id), bookOrder(d, country).map((g) => `type-${g.code}`), [...(scope.equipment.length ? ['part-eq'] : []), 'part-src', 'top']);
+    for (const id of ids) {
+      const loc = locate(d, id, country);
+      assert.ok(loc, `${country}：${id} の飛ぶ先が無い`);
+      const where = loc.sec ? bookBody(d, loc.sec, country) : sk;
+      // 飛ぶ先の要素：節は骨組みに、行は節の中身に
+      const has = sk.includes(`id="${esc(loc.row)}"`) || where.includes(`id="${esc(loc.row)}"`);
+      assert.ok(has, `${country}：${id} の要素（${loc.row}）が無い`);
+      if (loc.sec && loc.sec !== loc.row) assert.ok(sk.includes(`data-fill="${esc(loc.sec)}"`), `${country}：${id} の節（${loc.sec}）が骨組みに無い`);
+      assert.equal(elementId(d, id), loc.row === `s-${id}` ? `s-${id}` : (d.byId.has(id) ? id : elementId(d, id)));
+      found.add(id);
+    }
+    // 骨組み・どの節の中身にある # の印と link も、どれも引ける（国の問いのある link はその国の頁で）
+    const all = [sk, ...scope.classes.map((c) => bookBody(d, c.id, country)), ...scope.equipment.map((e) => bookBody(d, e.id, country)), bookBody(d, 'part-src', country), ...scope.ships.map((s) => shipBody(d, s.id))];
+    for (const html of all) {
+      for (const h of hrefsIn(html)) {
+        const r = parseHash(h);
+        assert.notEqual(r.page, 'notfound', h);
+        if (r.page === 'book' && r.id) assert.ok(locate(d, r.id, routeCountry(r)), `${country}：${h}`);
+      }
     }
   }
+  // どの行・出典も、どこかの国の頁に飛ぶ先がある。行の ID だけの # はその行の国の頁へ
+  for (const r of [...d.classes, ...d.ships, ...d.equipment, ...d.sources]) assert.ok(found.has(r.id), r.id);
+  for (const r of [...d.classes, ...d.ships]) assert.ok(locate(d, r.id), r.id);
 });
 
 test('写真は各節（艦級・個艦・装備）の見出しのすぐ下、一番上', () => {
@@ -1303,7 +1334,7 @@ test('条件の画面：艦番号は数字の入力か桁の札で絞り、ど�
     const cur = hs.filter((c) => c.to === undefined);
     const num = (cur[cur.length - 1] ?? hs[hs.length - 1])?.v;
     if (!num) continue;
-    const h = page(hashOf('find', null, { by: 'hull', n: num })).html;
+    const h = page(findHash(s.country, { by: 'hull', n: num })).html;
     assert.ok(hrefsIn(h).includes(`#/book/${s.id}`), `${num} → ${s.id}`);
   }
   assert.match(page('#/find?by=hull&n=99999').html, /該当なし|0 隻/);
@@ -1314,13 +1345,19 @@ test('条件の画面：基地は戦区 → 基地 → 艦、部隊は木を辿�
   const idx = baseIndex(d);
   assert.ok(idx.has('CN-unit-ntn') && idx.has('CN-unit-etn') && idx.has('CN-unit-stn'));
   const seen = new Set();
-  for (const [th, bases] of idx) {
-    assert.ok(hrefsIn(page('#/find?by=base').html).includes(hashOf('find', null, { by: 'base', th })), th);
-    const h1 = page(hashOf('find', null, { by: 'base', th })).html;
-    for (const [base, ships] of bases) {
-      assert.ok(hrefsIn(h1).includes(hashOf('find', null, { by: 'base', th, base })), base);
-      const h2 = page(hashOf('find', null, { by: 'base', th, base })).html;
-      for (const s of ships) { assert.ok(hrefsIn(h2).includes(`#/book/${s.id}`), `${base} → ${s.id}`); seen.add(s.id); }
+  for (const country of COUNTRY_CODES) {
+    const f = (params) => findHash(country, params);
+    for (const [th, bases] of baseIndex(d, country)) {
+      // 中国は戦区 → 基地、ほかの国は戦区の段を飛ばして基地から
+      const thp = th === ALL_BASES ? {} : { th };
+      assert.equal(th === ALL_BASES, country !== 'CN', `${country} ${th}`);
+      if (th !== ALL_BASES) assert.ok(hrefsIn(page(f({ by: 'base' })).html).includes(f({ by: 'base', th })), th);
+      const h1 = page(f({ by: 'base', ...thp })).html;
+      for (const [base, ships] of bases) {
+        assert.ok(hrefsIn(h1).includes(f({ by: 'base', ...thp, base })), base);
+        const h2 = page(f({ by: 'base', ...thp, base })).html;
+        for (const s of ships) { assert.ok(hrefsIn(h2).includes(`#/book/${s.id}`), `${base} → ${s.id}`); seen.add(s.id); }
+      }
     }
   }
   // 母港のある艦はどれも、どこかの基地から引ける
@@ -1330,9 +1367,9 @@ test('条件の画面：基地は戦区 → 基地 → 艦、部隊は木を辿�
   assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-ntn').html).includes('#/find?by=unit&unit=CN-unit-ntn-dd1'));
   const leaf = page('#/find?by=unit&unit=CN-unit-ntn-dd1').html;
   for (const s of d.shipsByUnit.get('CN-unit-ntn-dd1')) assert.ok(hrefsIn(leaf).includes(`#/book/${s.id}`), s.id);
-  // 所属のある艦はどれも、その部隊の画面から引ける
+  // 所属のある艦はどれも、その部隊の画面から引ける（どの国でも）
   for (const [u, ships] of d.shipsByUnit) {
-    const h = page(hashOf('find', null, { by: 'unit', unit: u })).html;
+    const h = page(findHash(d.byId.get(u).country, { by: 'unit', unit: u })).html;
     for (const s of ships) assert.ok(hrefsIn(h).includes(`#/book/${s.id}`), `${u} → ${s.id}`);
   }
 });
@@ -1343,7 +1380,7 @@ test('条件の画面：どの札の行き先も読める頁で、長い頁の�
     for (const x of hrefsIn(page(h).html)) {
       const r = parseHash(x);
       assert.notEqual(r.page, 'notfound', `${h} → ${x}`);
-      if (r.page === 'book' && r.id) assert.ok(locate(d, r.id), `${h} → ${x}`);
+      if (r.page === 'book' && r.id) assert.ok(locate(d, r.id, routeCountry(r)), `${h} → ${x}`);
     }
   }
 });
@@ -1360,13 +1397,16 @@ const idsIn = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 
 test('長い頁：骨組み・全節の中身・全個艦の中身を描いても、同じ id は 2 度出ない', () => {
   const d = db();
-  const all = [render(d, parseHash('#/book')).html, ...d.classes.map((c) => bookBody(d, c.id)), ...d.equipment.map((e) => bookBody(d, e.id)), bookBody(d, 'part-src'), ...d.ships.map((s) => shipBody(d, s.id))];
-  const seen = new Map();
-  for (const html of all) for (const id of idsIn(html)) seen.set(id, (seen.get(id) ?? 0) + 1);
-  const dup = [...seen].filter(([, n]) => n > 1).map(([id]) => id);
-  assert.deepEqual(dup, []);
-  // どの個艦も行はちょうど 1 つ
-  for (const s of d.ships) assert.equal(seen.get(s.id), 1, s.id);
+  for (const country of COUNTRY_CODES) {
+    const scope = countryScope(d, country);
+    const all = [render(d, parseHash(`#/book?country=${country}`)).html, ...scope.classes.map((c) => bookBody(d, c.id, country)), ...scope.equipment.map((e) => bookBody(d, e.id, country)), bookBody(d, 'part-src', country), ...scope.ships.map((s) => shipBody(d, s.id))];
+    const seen = new Map();
+    for (const html of all) for (const id of idsIn(html)) seen.set(id, (seen.get(id) ?? 0) + 1);
+    const dup = [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+    assert.deepEqual(dup, [], country);
+    // その国のどの個艦も行はちょうど 1 つ
+    for (const s of scope.ships) assert.equal(seen.get(s.id), 1, s.id);
+  }
 });
 
 test('長い頁：艦級が割れる個艦は、先頭の艦級の節に行、もう一方には id の無い link の行', () => {
@@ -1489,4 +1529,193 @@ test('絞る画面：見出しと先頭の条件の札の文言が重ならな�
   assert.ok(!sk.includes('aria-label="この場所への link"'));
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   for (const sel of ['.srcs ', '.tiles', '.tile ', 'data-list="classes"', 'data-list="sources"']) assert.ok(!css.includes(sel), `${sel} が残っている`);
+});
+
+// ---- 国の選択 ----
+
+test('国：URL の問い country で持ち、無ければ行の ID の国、それも無ければ中国', () => {
+  assert.deepEqual(COUNTRIES.map((c) => c.code), ['CN', 'JP', 'TW', 'KR', 'KP', 'RU', 'US']); // README の「国と範囲」の表の順
+  const rc = (h) => routeCountry(parseHash(h));
+  assert.equal(rc('#/'), 'CN');
+  assert.equal(rc('#/?country=JP'), 'JP');
+  assert.equal(rc('#/?country=XX'), 'CN'); // 表に無い国は中国
+  assert.equal(rc('#/?country=UA'), 'CN');
+  assert.equal(rc('#/book'), 'CN');
+  assert.equal(rc('#/book?country=US'), 'US');
+  assert.equal(rc('#/book/JP-ship-179-maya'), 'JP'); // 行の ID の国
+  assert.equal(rc('#/book/JP-ship-179-maya?country=CN'), 'JP'); // 行の ID の国が先
+  assert.equal(rc('#/book/CN-eq-HHQ-9'), 'CN'); // 装備の ID は国を決めない
+  assert.equal(rc('#/book/JP-WE-izumo?country=JP'), 'JP'); // 出典は問いの国
+  assert.equal(rc('#/find?by=class&cls=KR-cls-KDX-III'), 'KR');
+  assert.equal(rc('#/find?by=unit&unit=US-unit-c7f'), 'US');
+  assert.equal(rc('#/find?by=base&base=JP-place-yokosuka'), 'JP');
+  assert.equal(rc('#/find?by=hull&country=RU&n=5'), 'RU');
+  assert.equal(rc('#/unit/KP-unit-esf'), 'KP');
+  assert.equal(rc('#/place/UA-place-x'), 'CN');
+  assert.equal(idCountry('RU-eq-AK-130'), null);
+  // 組み方：中国は問いを付けない。行の ID の # は国を付けない
+  assert.deepEqual(countryParams('CN'), {});
+  assert.deepEqual(countryParams('JP'), { country: 'JP' });
+  assert.deepEqual(countryParams('XX'), {});
+  assert.equal(bookHref('JP-ship-179-maya', 'JP'), '#/book/JP-ship-179-maya');
+  assert.equal(bookHref('type-DDG', 'JP'), '#/book/type-DDG?country=JP');
+  assert.equal(bookHref('part-src', 'CN'), '#/book/part-src');
+  assert.equal(bookHref('JP-WE-izumo', 'JP'), '#/book/JP-WE-izumo?country=JP');
+  assert.deepEqual(parseHash('#/book/top?country=JP'), { page: 'book', id: 'top', params: { country: 'JP' } });
+  assert.deepEqual(parseHash(hashOf('home', null, { country: 'KP' })), { page: 'home', id: null, params: { country: 'KP' } });
+});
+
+test('国：最初の画面で国を選べ、国ごとの隻数が分かる。既定は中国', () => {
+  const d = db();
+  const cty = (html) => /<nav class="ctys" aria-label="国">([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
+  for (const country of COUNTRY_CODES) {
+    const html = page(country === 'CN' ? '#/' : `#/?country=${country}`).html;
+    const nav = cty(html);
+    // 7 か国が表の順に並び、どれも件数（隻）と、その国の最初の画面への link を持つ
+    const links = [...nav.matchAll(/<a class="cty" href="([^"]*)"( aria-current="true")?>([^<]+)<span class="fn">([\d,]+) 隻<\/span><\/a>/g)];
+    assert.deepEqual(links.map((m) => m[3]), COUNTRIES.map((c) => c.name), country);
+    for (const [i, c] of COUNTRIES.entries()) {
+      assert.equal(links[i][1], c.code === 'CN' ? '#/' : `#/?country=${c.code}`);
+      assert.equal(Number(links[i][4].replace(/,/g, '')), countryScope(d, c.code).ships.length, c.code);
+    }
+    // 選んだ国は 1 つだけ印が付く
+    assert.deepEqual(links.filter((m) => m[2]).map((m) => m[3]), [COUNTRIES.find((c) => c.code === country).name]);
+    // 探し方・通して読む link はその国のまま
+    for (const h of hrefsIn(html).filter((x) => x.startsWith('#/find') || x.startsWith('#/book'))) assert.equal(routeCountry(parseHash(h)), country, `${country}：${h}`);
+    // 艦級・個艦の数
+    const scope = countryScope(d, country);
+    assert.ok(html.includes(`艦級 ${scope.classes.length}・個艦 ${scope.ships.length.toLocaleString('en-US')}`), country);
+  }
+  // 国の問いの無い最初の画面は中国
+  assert.match(cty(page('#/').html), /<a class="cty" href="#\/" aria-current="true">中国</);
+  // 探し方は国にあるものだけ（韓国は母港の記載が無いので「基地から」を出さない）
+  assert.deepEqual(pathsFor(d, 'CN').map(([k]) => k), ['type', 'class', 'hull', 'base', 'unit']);
+  assert.ok(!pathsFor(d, 'KR').some(([k]) => k === 'base'));
+  assert.ok(!page('#/?country=KR').html.includes('by=base'));
+  assert.match(page('#/find?by=base&country=KR').html, /母港の記載のある艦はありません/);
+});
+
+test('国：長い頁と絞る画面は選んだ国の分だけを出す', () => {
+  const d = db();
+  for (const country of COUNTRY_CODES) {
+    const scope = countryScope(d, country);
+    const others = d.classes.filter((c) => c.country !== country);
+    // 長い頁：その国の艦級だけ。見出しの上に国の範囲の名
+    const sk = render(d, parseHash(`#/book?country=${country}`)).html;
+    for (const c of others) assert.ok(!sk.includes(`id="${c.id}"`), `${country} の頁に ${c.id}`);
+    assert.ok(sk.includes(`<div class="kicker">${COUNTRIES.find((c) => c.code === country).title}</div>`), country);
+    assert.equal(sk.includes('id="part-eq"'), scope.equipment.length > 0, country);
+    // 絞る画面：どの段の個艦の札も、その国の個艦だけ
+    const own = new Set(scope.ships.map((s) => s.id));
+    for (const h of findHashes(d).filter((x) => routeCountry(parseHash(x)) === country && !x.includes('by=nope'))) {
+      const html = page(h).html;
+      for (const x of hrefsIn(html)) {
+        const r = parseHash(x);
+        if (r.page === 'book' && /-ship-/.test(r.id ?? '')) assert.ok(own.has(r.id), `${h} → ${x}`);
+        if (r.page === 'find') assert.equal(routeCountry(r), country, `${h} → ${x}`);
+      }
+      assert.ok(html.includes(`<div class="kicker">${COUNTRIES.find((c) => c.code === country).title}</div>`), h);
+    }
+    // 艦級からと艦種記号から：その国のどの艦級・個艦にも行ける
+    for (const c of scope.classes) {
+      assert.ok(hrefsIn(page(findHash(country, { by: 'class' })).html).includes(findHash(country, { by: 'class', cls: c.id })), c.id);
+      const h = page(findHash(country, { by: 'class', cls: c.id })).html;
+      for (const s of d.shipsByClass.get(c.id) ?? []) assert.ok(hrefsIn(h).includes(`#/book/${s.id}`), s.id);
+    }
+  }
+  // 中国の長い頁にほかの国の艦級は無く、国の問いの無い長い頁は中国
+  assert.ok(!render(d, parseHash('#/book')).html.includes('id="JP-cls-mogami"'));
+  assert.equal(render(d, parseHash('#/book')).country, 'CN');
+  assert.equal(render(d, parseHash('#/book/JP-ship-179-maya')).country, 'JP');
+  // 部隊から：その国の最上位の部隊から（日本は海上自衛隊 → 自衛艦隊 …）
+  const ju = page('#/find?by=unit&country=JP').html;
+  assert.ok(hrefsIn(ju).includes('#/find?by=unit&country=JP&unit=JP-unit-sdf'));
+  assert.ok(!hrefsIn(ju).some((h) => h.includes('CN-unit')));
+  // 艦番号から：国を隠した入力で持ち、打つたびの絞り込みもその国
+  assert.match(page('#/find?by=hull&country=JP').html, /<input type="hidden" name="country" value="JP" data-f>/);
+  assert.ok(!page('#/find?by=hull').html.includes('name="country"'));
+  assert.ok(hrefsIn(RESULTS.find(d, { by: 'hull', country: 'JP', n: '179' })).includes('#/book/JP-ship-179-maya'));
+  assert.ok(!hrefsIn(RESULTS.find(d, { by: 'hull', n: '179' })).includes('#/book/JP-ship-179-maya'));
+  // 基地から：ほかの国は戦区の段が無い
+  const jb = page('#/find?by=base&country=JP').html;
+  assert.ok(!jb.includes('戦区'));
+  assert.ok(hrefsIn(jb).includes('#/find?by=base&country=JP&base=JP-place-yokosuka'));
+  assert.match(page('#/find?by=base').html, /<h2>戦区<\/h2>/); // 中国は変えない
+});
+
+test('国：戻るの行き先にも選んだ国を付ける', () => {
+  const up = (h) => upOf(parseHash(h));
+  assert.equal(up('#/?country=JP'), null);
+  assert.equal(up('#/book?country=JP'), '#/?country=JP');
+  assert.equal(up('#/book/JP-ship-179-maya'), '#/?country=JP');
+  assert.equal(up('#/book/CN-ship-101'), '#/');
+  assert.equal(up('#/find?by=type&country=JP'), '#/?country=JP');
+  assert.equal(up('#/find?by=type&country=JP&type=DDG&cls=JP-cls-maya'), '#/find?by=type&country=JP&type=DDG');
+  assert.equal(up('#/find?by=class&cls=JP-cls-maya'), '#/find?by=class&country=JP'); // ID から分かる国も付ける
+  assert.equal(up('#/find?by=base&country=JP&base=JP-place-yokosuka'), '#/find?by=base&country=JP');
+  assert.equal(up('#/unit/JP-unit-sdf'), '#/find?by=unit&country=JP&unit=JP-unit-sdf');
+  assert.equal(up('#/place/JP-place-yokosuka'), '#/find?by=base&country=JP');
+  assert.equal(up('#/search?q=x'), '#/');
+  // 押し続けると国の最初の画面まで上がる
+  const { w, press } = navOn('#/find?by=type&country=US&type=DDG&cls=US-cls-DDG51');
+  press();
+  assert.equal(w.location.hash, '#/find?by=type&country=US&type=DDG');
+  press();
+  press();
+  assert.equal(w.location.hash, '#/?country=US');
+  press();
+  assert.equal(w.location.hash, '#/?country=US');
+});
+
+test('国：出典の記号は、その国の長い頁の巻末へ飛ぶ。国が変われば長い頁を描き直す', () => {
+  const d = db();
+  const maya = shipBody(d, 'JP-ship-179-maya');
+  const srcs = [...maya.matchAll(/<a class="src" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(srcs.length > 0);
+  for (const h of srcs) {
+    assert.match(h, /\?country=JP$/);
+    assert.ok(locate(d, parseHash(h).id, 'JP'), h);
+  }
+  // 中国の出典の記号は国を付けない（前と同じ URL）
+  for (const [, h] of shipBody(d, 'CN-ship-101').matchAll(/<a class="src" href="([^"]+)"/g)) assert.ok(!h.includes('country='), h);
+  // 部隊の頁も部隊の国の巻末へ
+  for (const [, h] of page('#/unit/US-unit-c7f').html.matchAll(/<a class="src" href="([^"]+)"/g)) assert.ok(locate(d, parseHash(h).id, 'US'), h);
+  // 巻末の出典はその国の行が使うもの
+  const jpSrc = bookBody(d, 'part-src', 'JP');
+  assert.ok(jpSrc.includes('id="s-JP-WE-izumo"'));
+  assert.ok(!jpSrc.includes('id="s-WE-055"'));
+  assert.equal(locate(d, 'WE-055', 'JP'), null);
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /route\.page === 'book' && main\.dataset\.view === 'book' && bookCountry === routeCountry\(route\)/);
+  assert.match(app, /bookBody\(db, el\.dataset\.fill, bookCountry\)/);
+  assert.match(app, /locate\(db, id, bookCountry\)/);
+});
+
+test('名前の形：ほかの国の個艦と艦級（README の「名前の出し方」）', () => {
+  const d = db();
+  const r = (id) => d.byId.get(id);
+  assert.equal(shipLabel(d, r('JP-ship-179-maya')), 'DDG 179 まや'); // 英字の接頭辞は空白を挟む
+  assert.equal(shipLabel(d, r('US-ship-65-benfold')), 'DDG 65 ベンフォルド');
+  assert.equal(shipLabel(d, r('TW-ship-1801-keelung')), 'DDG 1801 基隆');
+  assert.equal(shipLabel(d, r('RU-ship-550-aleksandrnevskiy')), 'K-550 アレクサンドル・ネフスキー'); // ロシアの潜水艦は「-」
+  assert.equal(shipLabel(d, r('KP-ship-51')), '51 崔賢'); // 接頭辞の無い番号は番号だけ
+  assert.equal(shipLabel(d, r('RU-ship-564-admiraltributs')), '564 アドミラル・トリブツ');
+  assert.equal(shipLabel(d, r('RU-ship-vladivostok')), 'ウラジオストク'); // 番号が無ければ艦名だけ
+  assert.equal(shipLabel(d, r('KP-ship-choehyon-3')), '崔賢級 3番艦'); // 番号も艦名も無ければ艦級の名と建造順
+  assert.equal(shipLabel(d, r('KR-ship-832-jeju')), 'FFG 832 Jeju'); // 艦名の無い艦はローマ字
+  assert.equal(classLabel(r('JP-cls-mogami')), 'もがみ型');
+  assert.equal(classLabel(r('KR-cls-KDX-III')), '世宗大王級'); // 自国の文字でなく日本語の名前
+  assert.equal(classLabel(r('US-cls-DDG51')), 'アーレイ・バーク級');
+  // 中国の形は変えない
+  assert.equal(shipLabel(d, r('CN-ship-101')), 'DDG-101 南昌（ナンチャン）');
+  assert.equal(shipLabel(d, r('CN-ship-121-changxingdao')), '北救121 長興島（チャンシンダオ）');
+  // 個艦の行の艦番号の履歴も同じ書き方
+  assert.match(shipBody(d, 'JP-ship-179-maya'), /<span class="hull">DDG 179<\/span>/);
+  assert.match(shipBody(d, 'RU-ship-550-aleksandrnevskiy'), /<span class="hull">K-550<\/span>/);
+  // 文字の検索は画面の形でも引ける
+  assert.ok(hrefsIn(RESULTS.search(d, { q: 'DDG 179' })).includes('#/book/JP-ship-179-maya'));
+  assert.ok(hrefsIn(RESULTS.search(d, { q: 'K-550' })).includes('#/book/RU-ship-550-aleksandrnevskiy'));
+  // どの国のどの個艦・艦級も見出しを持つ（ID のままにならない）
+  for (const s of d.ships) assert.notEqual(shipLabel(d, s), s.id, s.id);
+  for (const c of d.classes) assert.notEqual(classLabel(c), c.id, c.id);
 });

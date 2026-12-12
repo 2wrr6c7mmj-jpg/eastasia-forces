@@ -1,5 +1,6 @@
 // 見出しの名前の形（README の「名前の出し方」）。
 // 艦級「レンハイ級（055型）」、個艦「DDG-101 南昌（ナンチャン）」、装備「YJ-82 鷹撃-82（インジー）」。
+// ほかの国は艦級「もがみ型」、個艦「DDH 183 いずも」「K-550 アレクサンドル・ネフスキー」「51 崔賢」「崔賢級 3番艦」。
 import { esc } from './html.js';
 import { firstValue } from './claims.js';
 
@@ -12,8 +13,12 @@ function currentIndex(claims) {
 /** 艦級の艦種の記号（role の無い先頭の claim） */
 export const primaryType = (c) => firstValue(c?.type);
 
-/** 艦級の名の部分：{ nato: 'レンハイ', local: '055型' } */
+/**
+ * 艦級の名の部分：{ nato: 'レンハイ', local: '055型' }。
+ * 中国以外は日本語の名前（もがみ型・世宗大王級・ニミッツ級）。name_local は自国の文字なので見出しに使わない
+ */
 export function classParts(c) {
+  if (c.country && c.country !== 'CN') return { nato: firstValue(c.name_nato_ja), local: firstValue(c.name_ja) ?? firstValue(c.name_local) ?? c.id };
   return { nato: firstValue(c.name_nato_ja), local: firstValue(c.name_local) ?? firstValue(c.name_ja) ?? c.id };
 }
 /** 艦級の名（文字）：レンハイ級（055型）。NATO 名のカタカナが無ければ型式だけ */
@@ -31,8 +36,9 @@ function currentHull(s) {
 
 /**
  * 個艦の名の部分。
- * code：艦種の記号（接頭辞のある艦・番号の無い艦では null）、number：「121」「101」、prefix：「北救」、
- * lead：番号の無い艦の頭（艦級の型式）、name：艦名、kana：読み、order：番号も艦名も無い艦の建造順
+ * code：艦種の記号（中国の接頭辞の無い番号だけ）、number：「121」「101」、prefix：「北救」「DDH」、country：国、
+ * lead：番号の無い艦の頭（中国は艦級の型式、ほかの国は艦名も無いときの艦級の名）、name：艦名、kana：読み、
+ * order：番号も艦名も無い艦の建造順
  */
 export function shipParts(db, s) {
   const cls = db.byId.get(firstValue(s.class));
@@ -41,25 +47,39 @@ export function shipParts(db, s) {
   const name = s.name_ja?.[ni]?.v ?? firstValue(s.name_latin) ?? null;
   const kana = s.name_ja ? s.name_ja_kana?.[ni]?.v ?? null : null;
   const local = cls ? classParts(cls).local : null;
-  const out = { code: null, number: null, prefix: null, lead: null, name, kana, order: null, cls };
+  const cn = !s.country || s.country === 'CN';
+  const out = { code: null, number: null, prefix: null, country: s.country ?? 'CN', lead: null, name, kana, order: null, cls };
   if (h) {
     out.number = h.v;
     if (h.prefix) out.prefix = h.prefix;
-    else out.code = cls ? primaryType(cls) ?? null : null;
+    else if (cn) out.code = cls ? primaryType(cls) ?? null : null; // 艦種の記号を付けるのは中国だけ
   } else {
-    out.lead = local;
+    if (cn || !name) out.lead = local; // ほかの国は艦名があれば艦名だけ
     if (!name) out.order = /-(\d+)$/.exec(s.id)?.[1] ?? null;
   }
   return out;
 }
 
-/** 番号の部分（文字）：DDG-101・北救121・093B型・004型 */
+/**
+ * 接頭辞と番号（文字）。漢字の接頭辞は続け（北救121）、英字は空白を挟む（DDH 183）。
+ * ロシアの潜水艦の K・B は「-」を挟む（K-550）
+ */
+export function hullNumberText(country, prefix, number) {
+  if (!prefix) return String(number);
+  if (/^[A-Za-z]/.test(prefix)) return `${prefix}${country === 'RU' ? '-' : ' '}${number}`;
+  return `${prefix}${number}`;
+}
+
+/** 番号の部分（文字）：DDG-101・北救121・DDH 183・K-550・51・093B型・004型 */
 export function hullText(p) {
-  if (p.number !== null) return p.prefix ? `${p.prefix}${p.number}` : p.code ? `${p.code}-${p.number}` : p.number;
+  if (p.number !== null) return p.prefix ? hullNumberText(p.country, p.prefix, p.number) : p.code ? `${p.code}-${p.number}` : p.number;
   return p.lead ?? '';
 }
 
-/** 個艦の名（文字）：DDG-101 南昌（ナンチャン）・北救121 長興島（チャンシンダオ）・093B型 長征3号（…）・004型 1番艦 */
+/**
+ * 個艦の名（文字）：DDG-101 南昌（ナンチャン）・北救121 長興島（チャンシンダオ）・093B型 長征3号（…）・004型 1番艦・
+ * DDH 183 いずも・K-550 アレクサンドル・ネフスキー・ウラジオストク・崔賢級 3番艦
+ */
 export function shipLabel(db, s) {
   const p = shipParts(db, s);
   const head = hullText(p);
@@ -80,7 +100,7 @@ export function typeCodeHtml(db, code) {
 export function shipLabelHtml(db, s) {
   const p = shipParts(db, s);
   let head;
-  if (p.number !== null) head = p.prefix ? `<span class="hull">${esc(p.prefix + p.number)}</span>` : p.code ? `<span class="hull">${typeCodeHtml(db, p.code)}-${esc(p.number)}</span>` : `<span class="hull">${esc(p.number)}</span>`;
+  if (p.number !== null) head = p.prefix ? `<span class="hull">${esc(hullNumberText(p.country, p.prefix, p.number))}</span>` : p.code ? `<span class="hull">${typeCodeHtml(db, p.code)}-${esc(p.number)}</span>` : `<span class="hull">${esc(p.number)}</span>`;
   else head = p.lead ? `<span class="hull">${esc(p.lead)}</span>` : '';
   const nm = p.name ? `<span class="nm">${esc(p.name)}</span>${p.kana ? `<span class="kana">（${esc(p.kana)}）</span>` : ''}` : p.order ? `<span class="nm">${esc(p.order)}番艦</span>` : '';
   return [head, nm].filter(Boolean).join(' ') || esc(s.id);

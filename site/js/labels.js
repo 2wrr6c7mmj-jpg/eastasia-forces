@@ -146,3 +146,20 @@ export const PERF_FIELDS = [
   ['ioc', '配備', null, 'date'],
   ['developer', '開発', null, 'text'],
 ];
+
+/**
+ * 国（README の「国と範囲」の表の順）。name は国の名、title は頁の見出しの上に出す範囲の名
+ * 国を選ぶまでは中国（DEFAULT_COUNTRY）。中国の URL には country を付けない
+ */
+export const COUNTRIES = [
+  { code: 'CN', name: '中国', title: '中国海軍' },
+  { code: 'JP', name: '日本', title: '海上自衛隊' },
+  { code: 'TW', name: '台湾', title: '中華民国海軍' },
+  { code: 'KR', name: '韓国', title: '大韓民国海軍' },
+  { code: 'KP', name: '北朝鮮', title: '朝鮮人民軍海軍' },
+  { code: 'RU', name: 'ロシア', title: 'ロシア太平洋艦隊' },
+  { code: 'US', name: '米国', title: '米太平洋艦隊' },
+];
+export const COUNTRY_CODES = COUNTRIES.map((c) => c.code);
+export const DEFAULT_COUNTRY = 'CN';
+export const countryInfo = (code) => COUNTRIES.find((c) => c.code === code) ?? COUNTRIES[0];

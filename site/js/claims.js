@@ -1,7 +1,7 @@
 // claim の読み方と値の整形。README の「claim が 2 つ以上あるとき」の読み方どおりに見せる。
 import { esc, join } from './html.js';
 import { CONF_JA } from './labels.js';
-import { hashOf } from './route.js';
+import { bookHref } from './route.js';
 
 /** 艦載型でない数字の札（scripts/check.mjs と同じ。試験で突き合わせる） */
 export const NON_SHIPBORNE_LABELS = ['陸上型', '輸出型', '空中発射型'];
@@ -116,11 +116,24 @@ export function setSourceTitles(map) {
   sourceTitles = map;
 }
 
+// 出典の記号の飛ぶ先の国（その国の長い頁の巻末の出典）。頁の中身を描く関数が withSourceCountry で決める
+let sourceCountry = 'CN';
+/** 出典の記号の飛ぶ先を country の長い頁にして fn を描く（描き終えたら戻す） */
+export function withSourceCountry(country, fn) {
+  const before = sourceCountry;
+  sourceCountry = country || 'CN';
+  try {
+    return fn();
+  } finally {
+    sourceCountry = before;
+  }
+}
+
 /** 出典の記号（長い頁の巻末の出典の、その行への link。title に記事名） */
 export function srcLinks(src) {
   return (src ?? []).map((s) => {
     const t = sourceTitles.get(s);
-    return `<a class="src" href="${hashOf('book', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
+    return `<a class="src" href="${bookHref(s, sourceCountry)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
   }).join('');
 }
 

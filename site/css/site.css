@@ -176,6 +176,12 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .plain { padding-left: 1.2em; color: var(--muted); font-size: 14px; }
 
 /* 最初の画面：5 つの探し方 */
+/* 国の選択：件数つきの札を折り返して並べる */
+.ctys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.cty { flex: none; display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 8px 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; font-size: 14px; white-space: nowrap; }
+.cty:hover { border-color: var(--cyan); text-decoration: none; }
+.cty .fn { font: 11px var(--mono); color: var(--dim); }
+.cty[aria-current] { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dark); }
 .paths { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 4px 0 14px; }
 .path { display: flex; flex-direction: column; gap: 2px; padding: 14px 14px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; }
 .path:hover { border-color: var(--cyan); text-decoration: none; }
