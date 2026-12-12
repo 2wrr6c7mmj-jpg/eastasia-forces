@@ -1,11 +1,11 @@
 // 最初の画面（国の選択と 5 つの探し方）と、条件の札を押して絞る画面（#/find?by=…）。
 // 札を押すほど条件が足され、最後は長い頁（#/book/<ID>）の節・行へ飛ぶ。
 // どの画面も選んだ国（routeCountry。国を選ぶまでは中国）の分だけを出す。
-import { esc, join, extLink } from './html.js';
+import { esc, join } from './html.js';
 import { hashOf, routeCountry, countryParams } from './route.js';
 import { currentValues, firstValue, fmtN } from './claims.js';
 import { SITE_NAME, SISTER_SITES } from './config.js';
-import { COUNTRIES, DEFAULT_COUNTRY, countryInfo } from './labels.js';
+import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, collator } from './parts.js';
 import { bookOrder, bookHref } from './book.js';
@@ -117,12 +117,13 @@ export function home(db, route = { params: {} }) {
   const n = countryCounts(db, country);
   const ctys = `<nav class="ctys" aria-label="国">${COUNTRIES.map((c) => `<a class="cty" href="${esc(hashOf('home', null, countryParams(c.code)))}"${c.code === country ? ' aria-current="true"' : ''}>${esc(c.name)}<span class="fn">${fmtN(countryCounts(db, c.code).ships)} 隻</span></a>`).join('')}</nav>`;
   const counts = [`艦級 ${fmtN(n.classes)}`, `個艦 ${fmtN(n.ships)}`, n.equipment ? `装備 ${fmtN(n.equipment)}` : ''].filter(Boolean).join('・');
-  const html = `${head(esc(SITE_NAME), '東アジアの海軍の艦艇・装備。値ごとに出典と確度')}
+  // 題の下：使い方と、ほかのサイト（新しいタブ）
+  const links = `<nav class="homelinks" aria-label="案内"><a href="${hashOf('guide')}">使い方</a>${SISTER_SITES.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}<span class="ext" aria-hidden="true">↗</span></a>`).join('')}</nav>`;
+  const html = `<header class="ph-head"><h1>${esc(SITE_NAME)}</h1>${links}</header>
 ${ctys}
 <nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}</nav>
 <p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>
-<form class="filters gsearch small" data-go="search" role="search">${searchBox('', '文字で探す（055、南昌、HHQ-9）')}</form>
-<p class="foot-note"><a href="${hashOf('about')}">読み方</a>${SISTER_SITES.map((x) => `<span class="sep">｜</span>${extLink(x.url, `${x.name} ↗`)}`).join('')}</p>`;
+<form class="filters gsearch small" data-go="search" role="search">${searchBox('', '文字で探す（055、南昌、HHQ-9）')}</form>`;
   return { title: '', html };
 }
 
@@ -147,9 +148,7 @@ function byType(db, p, country) {
   const order = bookOrder(db, country).filter((g) => db.typeByCode.has(g.code));
   const href = (params) => findHref({ by: 'type', ...params }, country);
   const g = order.find((x) => x.code === p.type);
-  if (!g) {
-    return { body: step('艦種記号', `<div class="fchips">${order.map((x) => fchip(href({ type: x.code }), `<span class="mono">${esc(x.code)}</span> ${esc(x.ja)}`, x.classes.length)).join('')}</div>`) };
-  }
+  if (!g) return { body: typeList(db, order, href) };
   const conds = [cond(`<span class="mono">${esc(g.code)}</span> ${esc(g.ja)}`, href({}))];
   const c = g.classes.find((x) => x.id === p.cls);
   if (!c) {
@@ -163,6 +162,17 @@ function byType(db, p, country) {
   }
   conds.push(cond(esc(classLabel(c)), href({ type: g.code })));
   return { conds, body: classEnd(db, c) };
+}
+
+/** 艦種のまとまりの隻数（艦級が割れる個艦は 1 隻に数える） */
+export const typeShipCount = (db, g) => new Set(g.classes.flatMap((c) => (db.shipsByClass.get(c.id) ?? []).map((s) => s.id))).size;
+
+/** 艦種記号の一覧：区分（戦闘艦艇・補助艦艇）の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順 */
+export function typeList(db, order, href) {
+  return Object.entries(CATEGORY_JA).map(([cat, title]) => {
+    const rows = order.filter((g) => db.typeByCode.get(g.code)?.category === cat);
+    return step(title, rows.length ? `<div class="tlist">${rows.map((g) => `<a class="trow" href="${href({ type: g.code })}"><span class="tc">${esc(g.code)}</span><span class="tn">${esc(g.ja)}</span><span class="tk">${fmtN(typeShipCount(db, g))} 隻</span></a>`).join('')}</div>` : '');
+  }).join('');
 }
 
 /** 艦級を選んだ後：艦級の節へ・個艦の札 */

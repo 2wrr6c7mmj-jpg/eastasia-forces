@@ -14,14 +14,14 @@ import {
 } from '../site/js/claims.js';
 import { buildDb, DATA_FILES, countryScope } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
-import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId } from '../site/js/book.js';
-import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor } from '../site/js/finder.js';
+import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId, shipGearClaims, homeClass as homeClassOf } from '../site/js/book.js';
+import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
-import { SITE_NAME, SISTER_SITES } from '../site/js/config.js';
+import { SITE_NAME } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
 import { buildSite, parseArgs } from '../scripts/build-site.mjs';
 import { resolve as resolvePath } from 'node:path';
@@ -252,7 +252,9 @@ test('艦級の節・個艦の行：claim の数だけ確度の印がある', ()
   for (const r of [...db().classes, ...db().ships]) {
     const html = page(hrefOf(r.id)).html;
     const photos = (db().mediaFor.get(r.id) ?? []).length;
-    assert.equal(countOf(html, 'class="cf cf-') - photos, claimsIn(r), r.id);
+    // 個艦の行：ピンインは出さず、艦級の兵装・装備（武装・搭載機器・搭載機）を添える
+    const expected = /-ship-/.test(r.id) ? claimsIn(r) - (r.name_pinyin?.length ?? 0) + claimsIn(shipGearClaims(db().byId.get(homeClassOf(r)))) : claimsIn(r);
+    assert.equal(countOf(html, 'class="cf cf-') - photos, expected, r.id);
   }
 });
 
@@ -281,7 +283,7 @@ test('個艦の頁：艦番号の履歴と接頭辞、旧名', () => {
 
 test('どの頁も描け、未定義の値が漏れない（長い頁は骨組みとどの節・行の中身も）', () => {
   const d = db();
-  const hashes = ['#/', '#/book', '#/about', '#/search?q=055', ...findHashes(d),
+  const hashes = ['#/', '#/book', '#/about', '#/guide', '#/search?q=055', ...findHashes(d),
     ...[...d.byId.keys()].map(hrefOf), ...d.sources.map((s) => hrefOf(s.id))];
   for (const h of hashes) {
     const { html, title } = page(h);
@@ -308,7 +310,7 @@ test('文字の検索（小さく残す）：艦級・個艦・装備を名前�
 test('戻る：履歴が無ければ 1 つ上の画面。絞る画面は最後の条件を外した画面、長い頁などは最初の画面。最初の画面では出さない', () => {
   const up = (h) => upOf(parseHash(h));
   // 長い頁（どこへ飛んだ後でも）は最初の画面（条件の画面）へ
-  for (const h of ['#/book', '#/book/CN-cls-055', '#/book/CN-ship-101', '#/class/CN-cls-055', '#/about', '#/search', '#/nope', '#/find?by=type']) assert.equal(up(h), '#/', h);
+  for (const h of ['#/book', '#/book/CN-cls-055', '#/book/CN-ship-101', '#/class/CN-cls-055', '#/about', '#/guide', '#/search', '#/nope', '#/find?by=type']) assert.equal(up(h), '#/', h);
   // 絞る画面は最後の条件を外した画面へ
   assert.equal(up('#/find?by=type&type=DDG&cls=CN-cls-055'), '#/find?by=type&type=DDG');
   assert.equal(up('#/find?by=type&type=DDG'), '#/find?by=type');
@@ -927,7 +929,7 @@ test('内部の部署名が出力に入っていない（画面の文言・コ�
     rmSync(out, { recursive: true, force: true });
   }
   // 描いた頁の固定の文言（データの値を除いた部分）
-  for (const h of ['#/', '#/about', '#/classes', '#/ships', '#/eq', '#/places', '#/units', '#/sources']) {
+  for (const h of ['#/', '#/about', '#/guide', '#/classes', '#/ships', '#/eq', '#/places', '#/units', '#/sources']) {
     const html = page(h).html.replace(/<details class="note">.*?<\/details>/gs, '');
     const m = INTERNAL_RE.exec(html.replace(/<a [^>]*>[^<]*<\/a>/g, ''));
     assert.equal(m, null, `${h} に「${m?.[0]}」`);
@@ -1005,8 +1007,8 @@ test('出典の記号に記事名を title で付ける', () => {
   assert.ok(page('#/book/CN-cls-055').html.includes(`href="#/book/WE-055" title="${esc(s.title)}">WE-055<`));
 });
 
-test('読み方の確度の説明は README の決まりに合う', () => {
-  const html = page('#/about').html;
+test('使い方の確度の説明は README の決まりに合う', () => {
+  const html = page('#/guide').html;
   assert.match(html, /公式・メーカー・輸出元の数字/);
   assert.match(html, /信頼できる二次資料（Wikipedia を含む）/);
   assert.match(html, /推定・出どころの分からない数字/);
@@ -1047,7 +1049,7 @@ test('XSS：データに HTML を入れても、どの頁にも生のまま出�
   const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
   const bad = buildDb(poison(raw));
   try {
-    const hashes = ['#/', '#/book', '#/about', '#/search?q=a', ...findHashes(bad),
+    const hashes = ['#/', '#/book', '#/about', '#/guide', '#/search?q=a', ...findHashes(bad),
       ...[...bad.byId.keys()].map(hrefOf), ...bad.sources.map((s) => hrefOf(s.id))];
     for (const h of hashes) {
       const { html } = page(h, bad);
@@ -1200,16 +1202,17 @@ test('艦種の記号の訳：押すと開き、もう一度押すか外を押�
   assert.match(app, /Escape/);
 });
 
-test('長い頁：艦種の順は中国の頁が土台。中国に無い艦種は近い艦種の隣（CVN → CV、DDH → DDG → DD、SSBN → SSGN → SSN）、巻末に装備編と出典', () => {
+test('長い頁：艦種は戦闘艦艇（空母 → 水上戦闘艦 → 哨戒艇 → 機雷戦艦艇 → 潜水艦）→ 補助艦艇（揚陸艦艇 → その他）の順、巻末に装備編と出典', () => {
   const d = db();
   const codes = bookOrder(d).map((g) => g.code);
   const vocab = d.shipTypes.map((t) => t.code);
-  // 中国の頁の順（2026-12-12 時点）。ここに並ぶ艦種の前後はこの順のまま
-  const cn = ['CV', 'LHD', 'LPD', 'LST', 'LSM', 'LCAC', 'CG', 'DDG', 'FFG', 'FFL', 'PG', 'PTG', 'PC', 'MCM', 'MSO', 'MSC', 'SSBN', 'SSN', 'SSK', 'SSB', 'AOE', 'AOR', 'AFS', 'AS', 'ASR', 'AGI', 'AGS', 'AGOS', 'AGM', 'AH', 'ATF', 'AX'];
-  assert.deepEqual(vocab.filter((c) => cn.includes(c)), cn, '中国の頁の順');
   assert.equal(codes[0], 'CV', '既定は中国の頁');
   const at = (c) => vocab.indexOf(c);
-  for (const [x, y] of [['CVN', 'CV'], ['CVM', 'LHA'], ['LHA', 'LHD'], ['CG', 'DDH'], ['DDH', 'DDG'], ['DDG', 'DD'], ['DD', 'FFG'], ['SSBN', 'SSGN'], ['SSGN', 'SSN']]) assert.equal(at(y), at(x) + 1, `${x} → ${y}`);
+  const combat = ['CVN', 'CV', 'CVM', 'CG', 'DDH', 'DDG', 'DD', 'FFG', 'FF', 'DE', 'LCS', 'FFL', 'OPV', 'PG', 'PTG', 'PT', 'PC', 'PB', 'ML', 'MMC', 'MST', 'MCM', 'MHC', 'MSO', 'MSC', 'SSBN', 'SSGN', 'SSN', 'SSK', 'SSB', 'SSM'];
+  assert.deepEqual(vocab.slice(0, combat.length), combat, '戦闘艦艇が先');
+  const amph = ['LHA', 'LHD', 'LPH', 'LPD', 'LSD', 'LCC', 'ESB', 'LST', 'LSM', 'LCU', 'LCAC', 'LCM', 'LCP'];
+  assert.deepEqual(vocab.slice(combat.length, combat.length + amph.length), amph, '補助艦艇は揚陸艦艇から');
+  assert.ok(at('LCP') < at('AOE'));
   assert.deepEqual(codes.filter((c) => vocab.includes(c)), vocab.filter((c) => codes.includes(c)), '語彙の順');
   // 055 は DDG の節に入る（記号は role の無い先頭）
   assert.ok(bookOrder(d).find((g) => g.code === 'DDG').classes.some((c) => c.id === 'CN-cls-055'));
@@ -1725,25 +1728,149 @@ test('名前の形：ほかの国の個艦と艦級（README の「名前の出�
   for (const c of d.classes) assert.notEqual(classLabel(c), c.id, c.id);
 });
 
-test('関連サイト：最初の画面の下と「このサイトについて」に、東アジア情勢観測と NOTAM Watch への link を新しいタブで出す', () => {
-  const sites = [['東アジア情勢観測', 'https://observatory-watch.pages.dev/'], ['NOTAM Watch', 'https://notam-watch.pages.dev/']];
-  for (const h of ['#/', '#/about']) {
-    const html = page(h).html;
-    for (const [name, url] of sites) {
-      assert.match(html, new RegExp(`<a href="${url.replace(/[.]/g, '\\.')}" target="_blank" rel="noopener noreferrer">${name}`), `${h} に ${name} への link が無い`);
+// ---- 画面の直し（スマホで見た指摘） ----
+
+import { CATEGORY_JA } from '../site/js/labels.js';
+import { SISTER_SITES } from '../site/js/config.js';
+
+test('艦種記号から：戦闘艦艇・補助艦艇の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順', () => {
+  const d = db();
+  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇']);
+  const vocab = d.shipTypes.map((t) => t.code);
+  for (const country of COUNTRY_CODES) {
+    const html = page(findHash(country, { by: 'type' })).html;
+    assert.ok(!html.includes('class="fchip'), `${country}：札の並びが残っている`);
+    const order = bookOrder(d, country).filter((g) => d.typeByCode.has(g.code));
+    const seen = [];
+    for (const [cat, title] of Object.entries(CATEGORY_JA)) {
+      const groups = order.filter((g) => d.typeByCode.get(g.code).category === cat);
+      const i = html.indexOf(`<h2>${title}</h2>`);
+      if (!groups.length) { assert.equal(i, -1, `${country} ${title}`); continue; }
+      assert.ok(i >= 0, `${country}：${title} の見出しが無い`);
+      const block = html.slice(i, html.indexOf('</section>', i));
+      const rows = [...block.matchAll(/<a class="trow" href="([^"]+)"><span class="tc">([^<]+)<\/span><span class="tn">([^<]+)<\/span><span class="tk">([^<]+)<\/span><\/a>/g)];
+      assert.deepEqual(rows.map((m) => m[2]), groups.map((g) => g.code), `${country} ${title}：並び`);
+      rows.forEach((m, k) => {
+        const g = groups[k];
+        assert.equal(m[1].replaceAll('&amp;', '&'), findHash(country, { by: 'type', type: g.code }));
+        assert.equal(m[3], g.ja);
+        assert.equal(m[4], `${typeShipCount(d, g)} 隻`);
+      });
+      seen.push(...rows.map((m) => m[2]));
     }
+    // 戦闘艦艇が先、語彙の順、その国の艦種をすべて
+    assert.deepEqual(seen, vocab.filter((c) => seen.includes(c)), country);
+    assert.equal(seen.length, order.length, country);
+    if (seen.length && html.includes('<h2>補助艦艇</h2>')) assert.ok(html.indexOf('<h2>戦闘艦艇</h2>') < html.indexOf('<h2>補助艦艇</h2>'), country);
   }
-  assert.match(page('#/about').html, /出典・関連サイトの link を押したときだけ/);
+  // 隻数は艦級が割れる個艦を 1 隻に数える
+  const ddg = bookOrder(d, 'CN').find((g) => g.code === 'DDG');
+  const ids = new Set(ddg.classes.flatMap((c) => (d.shipsByClass.get(c.id) ?? []).map((s) => s.id)));
+  assert.equal(typeShipCount(d, ddg), ids.size);
+  // 記号の幅をそろえ、隻数は右寄せ
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(css, /\.trow \{[^}]*grid-template-columns: 4\.4em minmax\(0, 1fr\) auto/);
+  assert.match(css, /\.trow \.tk \{[^}]*text-align: right/);
+});
+
+/** 個艦の中身の欄の名前（順に。写真の「写っている物」の欄は除く） */
+const dtsOf = (html) => [...html.slice(html.indexOf('<dl class="kv">')).matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]);
+const SHIP_ROWS = ['艦級', '艦番号', '艦名', '現地名', 'ローマ字', '所属', '母港', '兵装・装備', '状態', '移管先', '建造所', '起工', '進水', '就役', '退役'];
+
+test('個艦の中身：艦級 → 艦番号 → 艦名（読みは同じ行）→ 所属 → 母港 → 兵装・装備 → 状態 → 補足。ピンインは出さない', () => {
+  const d = db();
+  const withGear = new Set();
+  for (const s of d.ships) {
+    const html = shipBody(d, s.id);
+    const dts = dtsOf(html);
+    assert.ok(!dts.includes('ピンイン') && !dts.includes('読み'), s.id);
+    assert.deepEqual(dts, SHIP_ROWS.filter((k) => dts.includes(k)), `${s.id}：並び ${dts.join('→')}`);
+    if (s.class?.length) assert.equal(dts[0], '艦級', s.id);
+    // ピンインの値は画面に出さない（データには残す）
+    for (const p of s.name_pinyin ?? []) assert.ok(!html.includes(esc(p.v)), `${s.id}：${p.v}`);
+    // 艦名の行に読みを括弧で添え、読みの印も並べる
+    if (s.name_ja_kana?.length) {
+      const dd = html.slice(html.indexOf('<dt>艦名</dt>'), html.indexOf('</dd>', html.indexOf('<dt>艦名</dt>')));
+      assert.ok(dd.includes(`${esc(s.name_ja[0].v)}<span class="kana">（${esc(s.name_ja_kana[0].v)}）</span>`), s.id);
+      assert.equal(countOf(dd, 'class="cf cf-'), s.name_ja.length + s.name_ja_kana.length, s.id);
+    }
+    // 兵装・装備は艦級の値（印つき）。補足は最後
+    const cls = d.byId.get(homeClassOf(s));
+    const gear = shipGearClaims(cls);
+    assert.equal(dts.includes('兵装・装備'), gear.length > 0, s.id);
+    if (gear.length) withGear.add(s.country);
+    if (s.note) assert.ok(html.trimEnd().endsWith('</details>') && html.lastIndexOf('<summary>補足</summary>') > html.lastIndexOf('</dl>'), s.id);
+  }
+  // どの国にも兵装・装備の出る個艦がある
+  assert.deepEqual([...withGear].sort(), [...COUNTRY_CODES].sort());
+  // 太原：艦級 → 艦番号 → 艦名（タイユエン）→ 所属 → 母港 → 兵装・装備 → 状態
+  const t = shipBody(d, 'CN-ship-131-taiyuan');
+  assert.deepEqual(dtsOf(t), ['艦級', '艦番号', '艦名', '所属', '母港', '兵装・装備', '状態']);
+  assert.match(t, /太原<span class="kana">（タイユエン）<\/span>/);
+  assert.ok(!t.includes('Tàiyuán'));
+  const g = t.slice(t.indexOf('<dt>兵装・装備</dt>'), t.indexOf('<dt>状態</dt>'));
+  for (const h of ['武装', 'レーダー']) assert.ok(g.includes(`<div class="gear-h">${h}</div>`), h);
+  assert.ok(g.includes('href="#/book/CN-eq-HHQ-9"'));
+  assert.ok(g.includes('class="cf cf-'));
+  // 搭載機のある艦級は搭載機も添える
+  const cv16 = d.ships.find((s) => s.id.startsWith('CN-ship-16'));
+  assert.ok(shipBody(d, cv16.id).includes('<div class="gear-h">搭載機</div>'), cv16.id);
+});
+
+test('長い頁の区切り：艦級の節の見出しは帯、節どうしは間を空け、開いた個艦は背景と左の線でまとめる', () => {
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  const rule = (sel) => {
+    const i = css.indexOf(`${sel} {`);
+    assert.ok(i >= 0, `${sel} の規則が無い`);
+    return css.slice(i, css.indexOf('}', i));
+  };
+  assert.match(rule('.bk-cls, .bk-eq'), /margin: 36px 0 0/);
+  assert.match(rule('.bk-cls > .bk-h, .bk-eq > .bk-h'), /background: var\(--panel-2\)/);
+  assert.match(rule('.bk-cls > .bk-h, .bk-eq > .bk-h'), /box-shadow: inset 3px 0 0 var\(--cyan\)/);
+  assert.match(rule('.bk-ship'), /border-bottom: 1px solid var\(--line-2\)/);
+  const open = rule('.bk-ship[open]');
+  assert.match(open, /background: var\(--panel\)/);
+  assert.match(open, /box-shadow: inset 3px 0 0 var\(--cyan\)/);
+  assert.match(open, /margin: 8px 0 12px/);
+  assert.match(rule('.bk-ship[open] > summary'), /border-bottom: 1px solid var\(--line-2\)/);
+});
+
+test('最初の画面：題の下は説明の文でなく、使い方とほかの 2 つのサイトへの link', () => {
+  assert.deepEqual(SISTER_SITES, [['NOTAM Watch', 'https://notam-watch.pages.dev/'], ['東アジア情勢観測', 'https://observatory-watch.pages.dev/']]);
+  for (const country of COUNTRY_CODES) {
+    const html = page(hashOf('home', null, countryParams(country))).html;
+    assert.ok(!html.includes('値ごとに出典と確度'), country);
+    assert.ok(!html.includes('class="sub"'), country);
+    const head = html.slice(0, html.indexOf('</header>'));
+    assert.match(head, /<nav class="homelinks" aria-label="案内"><a href="#\/guide">使い方<\/a>/);
+    for (const [name, url] of SISTER_SITES) assert.ok(head.includes(`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}<span class="ext" aria-hidden="true">↗</span></a>`), name);
+  }
+});
+
+test('使い方の頁：国・探し方・長い頁・確度・出典・注と補足・写真・利用条件を書き、前の読み方の URL はここへ', () => {
+  assert.deepEqual(parseHash('#/guide'), { page: 'guide', id: null, params: {} });
+  assert.equal(parseHash('#/about').page, 'guide');
+  assert.equal(canonicalHash('#/about'), '#/guide');
+  assert.equal(canonicalHash('#/guide'), null);
+  assert.equal(upOf(parseHash('#/guide')), '#/');
+  const { html, title } = page('#/guide');
+  assert.equal(title, '使い方');
+  for (const h of ['国を選ぶ', '探す', '長い頁', '値の印', '写真', '利用条件']) assert.ok(html.includes(`<h2>${h}</h2>`), h);
+  for (const w of ['cf cf-high">高', 'cf cf-medium">中', 'cf cf-low">低', 'class="src"', 'note-mark">注', 'note-mark">補足', 'credit', 'CC BY-SA 4.0', '戦闘艦艇', '補助艦艇']) assert.ok(html.includes(w), w);
+  for (const c of COUNTRIES) assert.ok(html.includes(c.name), c.name);
+  // 裏方・保険の言い回しを書かない
+  const text = html.replace(/<[^>]+>/g, '');
+  for (const w of ['GitHub', 'リポジトリ', 'JSON', '.json', 'data/', 'ではありません', 'とは限りません', '非公式', '参考情報', '保証']) assert.ok(!text.includes(w), w);
 });
 
 test('関連サイト：上の帯に、東アジア情勢観測と NOTAM Watch への link を新しいタブで出し、狭い画面では短い名前にする', () => {
   const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
   const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
   const links = [...header.matchAll(/<a class="tsite" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="([^"（]+)（新しいタブ）"><span class="tl">([^<]+)<\/span><span class="ts">([^<]+)<\/span><span class="tx">↗<\/span><\/a>/g)];
-  assert.deepEqual(links.map((m) => m[1]), SISTER_SITES.map((x) => x.url));
-  assert.deepEqual(links.map((m) => m[2]), SISTER_SITES.map((x) => x.name));
-  assert.deepEqual(links.map((m) => m[3]), SISTER_SITES.map((x) => x.name));
-  assert.deepEqual(links.map((m) => m[4]), ['情勢観測', 'NOTAM']);
+  assert.deepEqual(links.map((m) => m[1]), SISTER_SITES.map(([, url]) => url));
+  assert.deepEqual(links.map((m) => m[2]), SISTER_SITES.map(([name]) => name));
+  assert.deepEqual(links.map((m) => m[3]), SISTER_SITES.map(([name]) => name));
+  assert.deepEqual(links.map((m) => m[4]), ['NOTAM', '情勢観測']);
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   assert.match(css, /\.tsite \.tl \{ display: none; \}/);
   assert.match(css, /@media \(min-width: 720px\) \{ \.tsite \.tl \{ display: inline; \} \.tsite \.ts \{ display: none; \} \}/);

@@ -2756,14 +2756,26 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の写真は調べて選んだ 96 枚で、艦級 39・装備 21 に付く', () => {
-  const d = loadPublished();
+test('10：data/ の中国の写真は調べて選んだ 86 枚で、ロシアの装備の写真 10 枚と合わせて艦級 39・装備 21 に付く', () => {
+  const all = loadPublished();
+  const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
   assert.equal(d.media.length, 96);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
   assert.equal(cls.size, 39);
   assert.equal(eq.size, 21);
+});
+
+test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台湾・ロシア・北朝鮮の写真はどれも目視済みで、国ごとの艦級に付く', () => {
+  const d = loadPublished();
+  const want = { JP: 42, US: 22, KR: 26, TW: 22, RU: 26, KP: 11 };
+  for (const [country, n] of Object.entries(want)) {
+    const rows = d.media.filter((m) => m.country === country && m.id.startsWith(`${country}-img-cls-`));
+    for (const m of rows) assert.equal(m.visually_checked, true, m.id);
+    const cls = new Set(rows.flatMap((m) => m.depicts.filter((x) => x.startsWith(`${country}-cls-`))));
+    assert.equal(cls.size, n, country);
+  }
 });
 
 test('10：data/ の写真は迷ったもの（使わない写真）を含まない', () => {
@@ -2818,7 +2830,8 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
 });
 
 test('10：data/ の個艦は、写真で読んだ艦番号のある 48 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
-  const d = loadPublished();
+  const all = loadPublished();
+  const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
   assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 48);
   for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
     'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
@@ -3135,4 +3148,25 @@ test('data/：055 の CG の注記に CMSI の報告（出典にできなかっ�
   assert.match(clsOf(d, 'CN-cls-055').type.find((t) => t.v === 'CG').note, /China Maritime Report No\. 5/);
   assert.equal(shipOf(d, 'CN-ship-962').name_ja[0].asof, '2026-12-11');
   assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
+});
+
+test('艦種の区分：どの艦種も区分（戦闘艦艇・補助艦艇）を持ち、戦闘艦艇がすべて先', () => {
+  const d = dataNow();
+  const cats = d.shipTypes.map((t) => t.category);
+  assert.equal(cats.indexOf('auxiliary'), d.shipTypes.findIndex((t) => t.code === 'LHA'), '補助艦艇は LHA から');
+  assert.equal(cats.lastIndexOf('combatant'), d.shipTypes.findIndex((t) => t.code === 'SSM'), '戦闘艦艇は SSM まで');
+  // 区分の無い艦種・知らない区分は形の誤り
+  const none = dataNow();
+  delete none.shipTypes.find((t) => t.code === 'DDG').category;
+  expectError(none, "形が違う：must have required property 'category'");
+  const other = dataNow();
+  other.shipTypes.find((t) => t.code === 'DDG').category = 'support';
+  expectError(other, '形が違う：must be equal to one of the allowed values');
+  // 補助艦艇の後に戦闘艦艇があれば誤り
+  const late = dataNow();
+  late.shipTypes.push({ ...late.shipTypes.find((t) => t.code === 'DDG'), code: 'DDX' });
+  expectError(late, '戦闘艦艇の DDX が補助艦艇（LHA から）の後にある');
+  const ok = dataNow();
+  ok.shipTypes.push({ ...ok.shipTypes.find((t) => t.code === 'AX'), code: 'AXX' });
+  expectNoError(ok);
 });
