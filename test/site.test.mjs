@@ -1722,3 +1722,14 @@ test('名前の形：ほかの国の個艦と艦級（README の「名前の出�
   for (const s of d.ships) assert.notEqual(shipLabel(d, s), s.id, s.id);
   for (const c of d.classes) assert.notEqual(classLabel(c), c.id, c.id);
 });
+
+test('関連サイト：最初の画面の下と「このサイトについて」に、東アジア情勢観測と NOTAM Watch への link を新しいタブで出す', () => {
+  const sites = [['東アジア情勢観測', 'https://observatory-watch.pages.dev/'], ['NOTAM Watch', 'https://notam-watch.pages.dev/']];
+  for (const h of ['#/', '#/about']) {
+    const html = page(h).html;
+    for (const [name, url] of sites) {
+      assert.match(html, new RegExp(`<a href="${url.replace(/[.]/g, '\\.')}" target="_blank" rel="noopener noreferrer">${name}`), `${h} に ${name} への link が無い`);
+    }
+  }
+  assert.match(page('#/about').html, /出典・関連サイトの link を押したときだけ/);
+});
