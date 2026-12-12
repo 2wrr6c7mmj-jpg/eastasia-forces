@@ -1,7 +1,7 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
-// 長い頁（#/book）は骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
+// 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
-import { parseHash, hashOf, upOf, canonicalHash } from './route.js';
+import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
 import { scrollDelta, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf } from './db.js';
@@ -14,6 +14,8 @@ const main = document.getElementById('main');
 const back = document.querySelector('.tback');
 let db = null;
 let observer = null;
+/** 描いている長い頁の国 */
+let bookCountry = null;
 /** 飛んだ直後の飛ぶ先（この要素の位置を保つ。読む人が動かしたら外す） */
 let pin = null;
 const unpin = () => { pin = null; };
@@ -31,7 +33,7 @@ function fill(el) {
   const refTopBefore = ref?.getBoundingClientRect().top;
   const top = el.getBoundingClientRect().top;
   const heightBefore = el.offsetHeight;
-  el.innerHTML = bookBody(db, el.dataset.fill);
+  el.innerHTML = bookBody(db, el.dataset.fill, bookCountry);
   el.dataset.filled = '1';
   el.style.minHeight = '';
   observer?.unobserve(el);
@@ -62,7 +64,7 @@ function setupBook() {
 
 /** 本の中の ID へ飛ぶ（節を先に描き、個艦なら行を開く） */
 function jump(id) {
-  const loc = locate(db, id);
+  const loc = locate(db, id, bookCountry);
   if (!loc) {
     window.scrollTo(0, 0);
     return;
@@ -86,7 +88,8 @@ function draw() {
   if (canon) history.replaceState(history.state, '', canon);
   const route = parseHash(location.hash);
   closeTips(document);
-  if (route.page === 'book' && main.dataset.view === 'book') {
+  // 同じ国の長い頁の中の行き来は描き直さず、飛ぶだけ
+  if (route.page === 'book' && main.dataset.view === 'book' && bookCountry === routeCountry(route)) {
     document.title = route.id ? `${nameOf(db, route.id)}｜${SITE_NAME}` : SITE_NAME;
     if (route.id) jump(route.id);
     else window.scrollTo(0, 0);
@@ -96,6 +99,7 @@ function draw() {
   const r = render(db, route);
   main.innerHTML = r.html;
   main.dataset.view = r.book ? 'book' : route.page;
+  bookCountry = r.book ? r.country : null;
   document.title = r.title ? `${r.title}｜${SITE_NAME}` : SITE_NAME;
   setBack(route);
   window.scrollTo(0, 0);

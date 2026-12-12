@@ -1,22 +1,22 @@
 // 1 本の長い頁（本）。艦種の順 → 艦級の節（写真・諸元・武装・個艦の行）→ 巻末の装備編と出典。
 // どの節・行にも # の印（#/book/<ID>）がある。節の中身は見えてきた所から描く（app.js が bookBody で埋める）。
 // 飛ぶ先は locate で節と行を引き、その節を先に描いてから飛ぶ。
+// 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
-import { hashOf } from './route.js';
-import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel } from './claims.js';
-import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS } from './labels.js';
-import { unitCompatible, nameOf } from './db.js';
+import { bookHref, idCountry, routeCountry } from './route.js';
+import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry } from './claims.js';
+import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
+import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
 } from './parts.js';
-import { primaryType, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, eqLabel } from './names.js';
+import { primaryType, classParts, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, eqLabel } from './names.js';
 
-/** 本の中の飛ぶ先の # */
-export const bookHref = (id) => hashOf('book', id);
-/** # の印（節・行への link） */
-const anchor = (id) => `<a class="anchor" href="${bookHref(id)}" aria-label="この場所へのリンク">#</a>`;
+export { bookHref };
+/** # の印（節・行への link。country は長い頁の国） */
+const anchor = (id, country) => `<a class="anchor" href="${esc(bookHref(id, country))}" aria-label="この場所へのリンク">#</a>`;
 
 /** 要素の id。出典は行の ID と重ならないよう s- を付ける */
 export function elementId(db, id) {
@@ -24,15 +24,16 @@ export function elementId(db, id) {
 }
 
 const OTHER = '_other';
-/** 艦級の並び：艦種（語彙の順。role の無い先頭の記号）→ 型式（数の順） */
-export function bookOrder(db) {
+/** 国の艦級の並び：艦種（語彙の順。role の無い先頭の記号）→ 型式（数の順） */
+export function bookOrder(db, country = DEFAULT_COUNTRY) {
   const groups = new Map(db.shipTypes.map((t) => [t.code, []]));
   groups.set(OTHER, []);
-  for (const c of db.classes) {
+  for (const c of countryScope(db, country).classes) {
     const code = primaryType(c);
     (groups.has(code) ? groups.get(code) : groups.get(OTHER)).push(c);
   }
-  const local = (c) => String(firstValue(c.name_local) ?? c.id).replace(/型$/, ''); // 052型 → 052B型 → 052D型 の順
+  // 052型 → 052B型 → 052D型 の順。中国以外は見出しの名の順
+  const local = (c) => String((c.country === 'CN' ? firstValue(c.name_local) : classParts(c).local) ?? c.id).replace(/型$/, '');
   return [...groups].filter(([, l]) => l.length).map(([code, list]) => ({
     code,
     ja: code === OTHER ? '艦種の記載なし' : db.typeByCode.get(code)?.name_ja ?? code,
@@ -42,29 +43,32 @@ export function bookOrder(db) {
 
 const EQ_ORDER = Object.keys(EQ_KIND_JA);
 /** 装備編の並び：種類の順 → 名前 */
-export function eqOrder(db) {
+export function eqOrder(db, country = DEFAULT_COUNTRY) {
   const rank = (e) => {
     const i = EQ_ORDER.indexOf(firstValue(e.kind));
     return i < 0 ? 999 : i;
   };
-  return [...db.equipment].sort((a, b) => rank(a) - rank(b) || collator.compare(eqLabel(a), eqLabel(b)));
+  return [...countryScope(db, country).equipment].sort((a, b) => rank(a) - rank(b) || collator.compare(eqLabel(a), eqLabel(b)));
 }
 
 /**
  * 飛ぶ先：ID（艦級・個艦・装備・出典、または type-XXX・part-eq・part-src）→ { sec: 描く節の id, row: 開く行の要素の id }
- * 見つからなければ null
+ * country の長い頁に無ければ null（行の ID は ID の国の頁にある）
  */
-export function locate(db, id) {
+export function locate(db, id, country = idCountry(id) ?? DEFAULT_COUNTRY) {
   if (!id) return null;
-  if (/^type-/.test(id) || id === 'part-eq' || id === 'part-src' || id === 'top') return { sec: null, row: id };
+  const scope = countryScope(db, country);
+  if (id === 'top' || id === 'part-src') return { sec: null, row: id };
+  if (id === 'part-eq') return scope.equipment.length ? { sec: null, row: id } : null;
+  if (/^type-/.test(id)) return bookOrder(db, country).some((g) => `type-${g.code}` === id) ? { sec: null, row: id } : null;
   const r = db.byId.get(id);
-  if (r && /-cls-/.test(id)) return { sec: id, row: id };
-  if (r && /-eq-/.test(id)) return { sec: id, row: id };
+  if (r && /-cls-/.test(id)) return r.country === country ? { sec: id, row: id } : null;
+  if (r && /-eq-/.test(id)) return db.eqCountries.get(id)?.has(country) ? { sec: id, row: id } : null;
   if (r && /-ship-/.test(id)) {
-    const cls = homeClass(r);
-    return db.byId.has(cls) ? { sec: cls, row: id } : null;
+    const cls = db.byId.get(homeClass(r));
+    return cls && cls.country === country ? { sec: cls.id, row: id } : null;
   }
-  if (db.sourceById.has(id)) return { sec: 'part-src', row: `s-${id}` };
+  if (db.sourceById.has(id)) return db.srcCountries.get(id)?.has(country) ? { sec: 'part-src', row: `s-${id}` } : null;
   return null;
 }
 
@@ -97,41 +101,48 @@ const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
 function classHead(db, c) {
   const n = (db.shipsByClass.get(c.id) ?? []).length;
-  return `<h3 class="bk-h">${anchor(c.id)}<span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span></h3>`;
+  return `<h3 class="bk-h">${anchor(c.id, c.country)}<span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span></h3>`;
 }
 
-/** 本の骨組みの HTML */
-export function bookSkeleton(db) {
-  const order = bookOrder(db);
-  const toc = `<nav class="toc" aria-label="目次">${order.map((g) => `<a class="toc-a" href="${bookHref(`type-${g.code}`)}"><span class="mono">${esc(g.code === OTHER ? '—' : g.code)}</span><span class="toc-n">${g.classes.length}</span></a>`).join('')}<a class="toc-a" href="${bookHref('part-eq')}">装備編</a><a class="toc-a" href="${bookHref('part-src')}">出典</a></nav>`;
+/** 国の本の骨組みの HTML */
+export function bookSkeleton(db, country = DEFAULT_COUNTRY) {
+  const scope = countryScope(db, country);
+  const order = bookOrder(db, country);
+  const eqList = eqOrder(db, country);
+  const href = (id) => esc(bookHref(id, country));
+  const an = (id) => anchor(id, country);
+  const toc = `<nav class="toc" aria-label="目次">${order.map((g) => `<a class="toc-a" href="${href(`type-${g.code}`)}"><span class="mono">${esc(g.code === OTHER ? '—' : g.code)}</span><span class="toc-n">${g.classes.length}</span></a>`).join('')}${eqList.length ? `<a class="toc-a" href="${href('part-eq')}">装備編</a>` : ''}<a class="toc-a" href="${href('part-src')}">出典</a></nav>`;
   const parts = order.map((g) => `<section class="bk-type" id="type-${esc(g.code)}">
-<h2 class="bk-th">${anchor(`type-${g.code}`)}${g.code === OTHER ? '' : typeCodeHtml(db, g.code)}<span class="bk-tja">${esc(g.ja)}</span><span class="bk-n">${g.classes.length} 艦級</span></h2>
+<h2 class="bk-th">${an(`type-${g.code}`)}${g.code === OTHER ? '' : typeCodeHtml(db, g.code)}<span class="bk-tja">${esc(g.ja)}</span><span class="bk-n">${g.classes.length} 艦級</span></h2>
 ${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db, c)}<div class="bk-body" data-fill="${esc(c.id)}" ${estAttr(estimate(db, c))}></div></section>`).join('\n')}
 </section>`);
-  const eqs = eqOrder(db).map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${anchor(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
+  const eqs = eqList.map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${an(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
+  const n = scope.sources.length;
   return `<div class="book" id="top">
-<header class="ph-head"><div class="kicker">中国海軍</div><h1>艦艇と装備</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に装備編と出典。どの節・行にも # の印</div></header>
+<header class="ph-head"><div class="kicker">${esc(countryInfo(country).title)}</div><h1>${eqList.length ? '艦艇と装備' : '艦艇'}</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に${eqList.length ? '装備編と' : ''}出典。どの節・行にも # の印</div></header>
 ${toc}
 ${parts.join('\n')}
-<section class="bk-part" id="part-eq"><h2 class="bk-th">${anchor('part-eq')}<span class="bk-tja">装備編</span><span class="bk-n">${db.equipment.length}</span></h2>
+${eqList.length ? `<section class="bk-part" id="part-eq"><h2 class="bk-th">${an('part-eq')}<span class="bk-tja">装備編</span><span class="bk-n">${eqList.length}</span></h2>
 ${eqs.join('\n')}
-</section>
-<section class="bk-part" id="part-src"><h2 class="bk-th">${anchor('part-src')}<span class="bk-tja">出典</span><span class="bk-n">${db.sources.length}</span></h2>
-<div class="bk-body" data-fill="part-src" ${estAttr([db.sources.length * EST.src.narrow, db.sources.length * EST.src.wide])}></div>
+</section>` : ''}
+<section class="bk-part" id="part-src"><h2 class="bk-th">${an('part-src')}<span class="bk-tja">出典</span><span class="bk-n">${n}</span></h2>
+<div class="bk-body" data-fill="part-src" ${estAttr([n * EST.src.narrow, n * EST.src.wide])}></div>
 </section>
 </div>`;
 }
 
 // ---- 節の中身 ----
 
-/** 節の中身の HTML（艦級・装備・出典）。無ければ空 */
-export function bookBody(db, id) {
-  if (id === 'part-src') return sourcesBody(db);
-  const r = db.byId.get(id);
-  if (!r) return '';
-  if (/-cls-/.test(id)) return classBody(db, r);
-  if (/-eq-/.test(id)) return eqBody(db, r);
-  return '';
+/** 国の本の節の中身の HTML（艦級・装備・出典）。無ければ空。出典の記号はその国の巻末へ飛ぶ */
+export function bookBody(db, id, country = idCountry(id) ?? DEFAULT_COUNTRY) {
+  return withSourceCountry(country, () => {
+    if (id === 'part-src') return sourcesBody(db, country);
+    const r = db.byId.get(id);
+    if (!r) return '';
+    if (/-cls-/.test(id)) return classBody(db, r);
+    if (/-eq-/.test(id)) return eqBody(db, r, country);
+    return '';
+  });
 }
 
 /** 個艦の行を置く艦級（艦級が出典で割れていれば、見出しの先頭の艦級。飛ぶ先の locate と同じ） */
@@ -146,14 +157,14 @@ export function shipLinkHtml(db, s) {
 /** 個艦の行（押すと開く。中身は開いたときに shipBody で描く） */
 export function shipRowHtml(db, s) {
   const st = currentValues(s.status);
-  return `<details class="bk-ship" id="${esc(s.id)}"${st.length && !st.includes('active') ? ' data-inactive' : ''}><summary><span class="bk-sname">${shipLabelHtml(db, s)}</span><span class="bk-meta">${statusesHtml(s.status)}</span>${anchor(s.id)}</summary><div class="bk-sbody" data-ship="${esc(s.id)}"></div></details>`;
+  return `<details class="bk-ship" id="${esc(s.id)}"${st.length && !st.includes('active') ? ' data-inactive' : ''}><summary><span class="bk-sname">${shipLabelHtml(db, s)}</span><span class="bk-meta">${statusesHtml(s.status)}</span>${anchor(s.id, s.country)}</summary><div class="bk-sbody" data-ship="${esc(s.id)}"></div></details>`;
 }
 
 function classBody(db, c) {
   const typeF = (v) => esc(`${v} ${db.typeByCode.get(v)?.name_ja ?? ''}`);
   const variants = db.classVariants.get(c.id) ?? [];
   const ships = db.shipsByClass.get(c.id) ?? [];
-  const gear = fGear(db);
+  const gear = fGear(db, c.country);
   const specs = SPEC_FIELDS.map(([k, label, unit]) => {
     const claims = c.specs?.[k];
     if (!claims) return [label, ''];
@@ -190,11 +201,14 @@ function classBody(db, c) {
 export function shipBody(db, id) {
   const s = db.byId.get(id);
   if (!s) return '';
+  return withSourceCountry(s.country, () => shipKv(db, s));
+}
+function shipKv(db, s) {
   const ref = fRef(db);
   return join([
     galleryHtml(db.mediaFor.get(s.id), db.imgFiles),
     kv([
-      claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db), qualOn: 'from' }),
+      claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db, s.country), qualOn: 'from' }),
       claimsRow('艦名', s.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('読み', s.name_ja_kana, { fmt: fText, qualOn: 'from' }),
       claimsRow('ピンイン', s.name_pinyin, { fmt: fText, qualOn: 'from' }),
@@ -214,7 +228,7 @@ export function shipBody(db, id) {
   ]);
 }
 
-function eqBody(db, e) {
+function eqBody(db, e, country) {
   const fk = (v) => esc(EQ_KIND_JA[v] ?? v);
   const perfClaims = Object.values(e.perf ?? {}).flat();
   const labels = [...new Set(perfClaims.map((c) => nonShipborneLabel(c.role)).filter(Boolean))];
@@ -238,7 +252,7 @@ function eqBody(db, e) {
     if (!fields.has(u.field)) fields.set(u.field, new Set());
     for (const x of group) fields.get(u.field).add(x);
   }
-  const gear = fGear(db);
+  const gear = fGear(db, country);
   const noSelf = (v, c) => gear(v, { ...c, equipment: (c.equipment ?? []).filter((x) => x !== e.id) });
   const usersHtml = [...byCls].map(([id, fields]) => `<div class="user"><div class="user-h">${link(db, id)}</div>${
     [...fields.values()].map((set) => renderClaims([...set], { fmt: noSelf, list: true })).join('')}</div>`).join('');
@@ -252,21 +266,21 @@ function eqBody(db, e) {
       claimsRow('名前', e.name_ja, { fmt: fText }),
       claimsRow('別名', e.names, { fmt: fName, list: true }),
       claimsRow('中国名の読み', e.name_reading, { fmt: fReading, list: true }),
-      claimsRow('派生の元', e.variant_of, { fmt: fRef(db) }),
-      ['派生', variants.map((v) => link(db, v.id)).join('・')],
-      claimsRow('射撃管制レーダー', e.fire_control_radar, { fmt: fRef(db) }),
-      ['組む砲', fcUsers.map((v) => link(db, v.id)).join('・')],
+      claimsRow('派生の元', e.variant_of, { fmt: fRef(db, country) }),
+      ['派生', variants.map((v) => link(db, v.id, country)).join('・')],
+      claimsRow('射撃管制レーダー', e.fire_control_radar, { fmt: fRef(db, country) }),
+      ['組む砲', fcUsers.map((v) => link(db, v.id, country)).join('・')],
     ]) + rowNote(e.note)),
     sec('性能', kv(perfRows)),
     sec(`載せている艦級 ${byCls.size}`, usersHtml),
   ]);
 }
 
-function sourcesBody(db) {
-  return `<div class="bk-srcs">${db.sources.map((s) => {
+function sourcesBody(db, country) {
+  return `<div class="bk-srcs">${countryScope(db, country).sources.map((s) => {
     const uses = db.srcUses.get(s.id)?.size ?? 0;
     return `<div class="bk-src" id="s-${esc(s.id)}">
-<div class="bk-src-h">${anchor(s.id)}<span class="mono">${esc(s.id)}</span><span class="lbl">${esc(SOURCE_KIND_JA[s.kind] ?? s.kind)}</span></div>
+<div class="bk-src-h">${anchor(s.id, country)}<span class="mono">${esc(s.id)}</span><span class="lbl">${esc(SOURCE_KIND_JA[s.kind] ?? s.kind)}</span></div>
 <div class="bk-src-t">${s.url ? extLink(s.url, s.title) : esc(s.title)}</div>
 <div class="bk-src-m">取得 ${esc(s.retrieved)}${s.revision ? `・版 ${esc(s.revision)}` : ''}${s.lang ? `・${esc(s.lang)}` : ''}${uses ? `・${uses} 行で使用` : ''}</div>
 ${s.license ? `<div class="bk-src-m">利用条件：${esc(s.license)}</div>` : ''}
@@ -275,18 +289,19 @@ ${s.note ? `<details class="note"><summary>注</summary><span>${esc(s.note)}</sp
   }).join('')}</div>`;
 }
 
-/** 本の頁。飛ぶ先（jump）は app.js が描いた後に locate で引く */
+/** 本の頁（国は routeCountry）。飛ぶ先（jump）は app.js が描いた後に locate で引く */
 export function book(db, route) {
   const id = route.id ?? null;
-  const title = id ? (db.byId.has(id) ? nameOf(db, id) : id) : '艦艇と装備';
-  return { title, html: bookSkeleton(db), jump: id, book: true };
+  const country = routeCountry(route);
+  const title = id ? (db.byId.has(id) ? nameOf(db, id) : id) : `${countryInfo(country).title}の艦艇`;
+  return { title, html: bookSkeleton(db, country), jump: id, book: true, country };
 }
 
 
 /** 1 つの行の中身（艦級・装備は節の中身、個艦は開いたときの中身、出典は出典の節）。試験と検索の確かめに使う */
-export function itemHtml(db, id) {
-  const loc = locate(db, id);
+export function itemHtml(db, id, country = idCountry(id) ?? DEFAULT_COUNTRY) {
+  const loc = locate(db, id, country);
   if (!loc) return '';
   if (/-ship-/.test(id)) return shipBody(db, id);
-  return bookBody(db, loc.sec);
+  return bookBody(db, loc.sec, country);
 }

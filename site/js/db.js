@@ -1,6 +1,7 @@
 // 読み込んだデータから、画面で引く索引を作る。
 import { firstValue, setSourceTitles } from './claims.js';
 import { classLabel, shipLabel, eqLabel } from './names.js';
+import { COUNTRY_CODES, DEFAULT_COUNTRY } from './labels.js';
 
 /** 読み込むファイル（data/ からの道筋） */
 export const DATA_FILES = {
@@ -78,6 +79,21 @@ export function buildDb(raw) {
   db.mediaFor = new Map();
   for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
 
+  // 装備 → 長い頁に載せる国（載せている艦級の国。どの艦級にも載らなければ、派生・組む砲の相手の国、
+  // それも無ければ装備の国。「国と範囲」に無い国の装備は中国）
+  const usedIn = (e) => new Set((db.eqUsedBy.get(e.id) ?? []).map((u) => u.cls.country));
+  db.eqCountries = new Map();
+  for (const e of raw.equipment) {
+    let cs = usedIn(e);
+    if (!cs.size) {
+      const rel = [...(e.variant_of ?? []), ...(e.fire_control_radar ?? [])].map((x) => db.byId.get(x.v))
+        .concat(db.eqVariants.get(e.id) ?? [], db.eqFcUsers.get(e.id) ?? []).filter(Boolean);
+      cs = new Set(rel.flatMap((x) => [...usedIn(x)]));
+    }
+    if (!cs.size) cs.add(COUNTRY_CODES.includes(e.country) ? e.country : DEFAULT_COUNTRY);
+    db.eqCountries.set(e.id, cs);
+  }
+
   // 出典 → その出典を使う行の ID
   db.srcUses = new Map();
   for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) {
@@ -90,7 +106,35 @@ export function buildDb(raw) {
       });
     }
   }
+  // 出典 → 巻末に載せる国（使う行の国。装備は載せる国、「国と範囲」に無い国の行と、どの行も使わない出典は中国）
+  db.srcCountries = new Map();
+  for (const s of raw.sources) {
+    const cs = new Set();
+    for (const id of db.srcUses.get(s.id) ?? []) {
+      if (/-eq-/.test(id)) for (const c of db.eqCountries.get(id) ?? []) cs.add(c);
+      else cs.add(rowCountry(db.byId.get(id)));
+    }
+    if (!cs.size) cs.add(DEFAULT_COUNTRY);
+    db.srcCountries.set(s.id, cs);
+  }
   return db;
+}
+
+/** 行の国（「国と範囲」に無い国の行は中国。遼寧を起工したウクライナの造船所など） */
+export const rowCountry = (r) => (COUNTRY_CODES.includes(r?.country) ? r.country : DEFAULT_COUNTRY);
+
+/** 国の長い頁に載せるもの：艦級・装備・出典（それぞれ data の並び） */
+export function countryScope(db, country) {
+  db._scope ??= new Map();
+  if (!db._scope.has(country)) {
+    db._scope.set(country, {
+      classes: db.classes.filter((c) => c.country === country),
+      ships: db.ships.filter((s) => s.country === country),
+      equipment: db.equipment.filter((e) => db.eqCountries.get(e.id)?.has(country)),
+      sources: db.sources.filter((s) => db.srcCountries.get(s.id)?.has(country)),
+    });
+  }
+  return db._scope.get(country);
 }
 
 /** 下の部隊を自分を含めてすべて */

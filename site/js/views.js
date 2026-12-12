@@ -2,9 +2,9 @@
 // 最初の画面と絞る画面は finder.js、長い頁は book.js。ここは検索・部隊・場所・読み方の頁。
 import { esc, extLink, join } from './html.js';
 import { hashOf, hrefOf } from './route.js';
-import { firstValue } from './claims.js';
+import { firstValue, withSourceCountry } from './claims.js';
 import { PLACE_KIND_JA } from './labels.js';
-import { nameOf, unitDescendants, placeDescendants, unitPath } from './db.js';
+import { nameOf, unitDescendants, placeDescendants, unitPath, rowCountry } from './db.js';
 import {
   link, sec, kv, claimsRow, head, rowNote, norm, count, searchBox, filterForm, fText, fRef,
   claimTexts, classText, shipText, eqText, matches, sortClasses, shipRows, classRows, eqRows,
@@ -36,10 +36,13 @@ function searchResults(db, params) {
   ]);
 }
 
-// 場所
+// 場所（出典の記号は場所の国の長い頁の巻末へ）
 function place(db, route) {
   const pl = db.byId.get(route.id);
   if (!pl || !/-place-/.test(pl.id)) return notfound();
+  return withSourceCountry(rowCountry(pl), () => placeHtml(db, pl));
+}
+function placeHtml(db, pl) {
   const ids = placeDescendants(db, pl.id);
   const ships = [...new Map([...ids].flatMap((id) => db.shipsByPort.get(id) ?? []).map((s) => [s.id, s])).values()];
   const units = [...new Map([...ids].flatMap((id) => db.unitsByPlace.get(id) ?? []).map((u) => [u.id, u])).values()];
@@ -61,10 +64,13 @@ function place(db, route) {
   return { title: nameOf(db, pl.id), html };
 }
 
-// 部隊
+// 部隊（出典の記号は部隊の国の長い頁の巻末へ）
 function unit(db, route) {
   const u = db.byId.get(route.id);
   if (!u || !/-unit-/.test(u.id)) return notfound();
+  return withSourceCountry(rowCountry(u), () => unitHtml(db, u));
+}
+function unitHtml(db, u) {
   const ids = unitDescendants(db, u.id);
   const ships = [...new Map([...ids].flatMap((id) => db.shipsByUnit.get(id) ?? []).map((s) => [s.id, s])).values()];
   const kids = db.unitChildren.get(u.id) ?? [];

@@ -6,11 +6,12 @@ import {
 } from './claims.js';
 import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA } from './labels.js';
 import { nameOf, unitPath, shipHull } from './db.js';
-import { shipParts, hullText } from './names.js';
+import { shipParts, hullText, hullNumberText } from './names.js';
 
 // ---- 小さな部品 ----
 
-export const link = (db, id) => (db.byId.has(id) ? `<a href="${hrefOf(id)}">${esc(nameOf(db, id))}</a>` : `<span class="mono">${esc(id)}</span>`);
+/** 行への link。country は長い頁の国（装備・出典の飛ぶ先をその国の頁にする） */
+export const link = (db, id, country) => (db.byId.has(id) ? `<a href="${hrefOf(id, country)}">${esc(nameOf(db, id))}</a>` : `<span class="mono">${esc(id)}</span>`);
 export const sec = (title, body, cls = '') => (body ? `<section class="sec${cls ? ` ${cls}` : ''}"><h2>${esc(title)}</h2>${body}</section>` : '');
 export const kv = (rows) => {
   const rs = rows.filter(([, v]) => v);
@@ -38,7 +39,7 @@ export const filterForm = (list, fields) => `<form class="filters" data-list="${
 export const fText = (v) => esc(v);
 export const fNum = (unit) => (v, c) => esc(numQual(numText(v, unit), c.qualifier));
 export const fDate = (v, c) => esc(dateQual(dateText(v), c.qualifier));
-export const fRef = (db) => (v) => link(db, v);
+export const fRef = (db, country) => (v) => link(db, v, country);
 export const fStatus = (v) => statusHtml(v);
 export const fPower = (v, c) => esc(numQual(numText(v.value, v.unit), c.qualifier));
 export function fRange(v, c) {
@@ -47,8 +48,8 @@ export function fRange(v, c) {
 }
 export const countText = (n, c) => `×${numQual(numText(n), c.qualifier)}`;
 
-/** 武装・搭載機器・搭載機・発艦・舟艇の 1 項目 */
-export const fGear = (db) => (v, c) => {
+/** 武装・搭載機器・搭載機・発艦・舟艇の 1 項目（country は長い頁の国。装備への link をその国の頁にする） */
+export const fGear = (db, country) => (v, c) => {
   const parts = [];
   if (v.section) parts.push(`<span class="sect">${esc(v.section)}</span>`);
   parts.push(`<span class="nm">${esc(v.name)}${v.designation ? `<span class="des">（${esc(v.designation)}）</span>` : ''}</span>`);
@@ -60,7 +61,7 @@ export const fGear = (db) => (v, c) => {
   if (v.rounds !== undefined) nums.push(`${numText(v.rounds)} 発`);
   if (v.count === undefined && c.qualifier) nums.push(numQual('', c.qualifier).trim());
   if (nums.length) parts.push(`<span class="n">${esc(nums.join(' '))}</span>`);
-  for (const e of c.equipment ?? []) parts.push(`<a class="eqlink" href="${hrefOf(e)}">${esc(nameOf(db, e))}</a>`);
+  for (const e of c.equipment ?? []) parts.push(`<a class="eqlink" href="${hrefOf(e, country)}">${esc(nameOf(db, e))}</a>`);
   return parts.join(' ');
 };
 export function fCapacity(v, c) {
@@ -69,8 +70,9 @@ export function fCapacity(v, c) {
   if (v.tonnage_t !== undefined) nums.push(numQual(numText(v.tonnage_t, 't'), v.count === undefined ? c.qualifier : undefined));
   return `<span class="sect">${esc(CAPACITY_KIND_JA[v.kind] ?? v.kind)}</span> <span class="nm">${esc(v.name)}</span> <span class="n">${esc(nums.join(' '))}</span>`;
 }
-export const fHull = (db) => (v, c) => {
-  let s = `<span class="hull">${esc((c.prefix ?? '') + v)}</span>`;
+/** 艦番号（country は個艦の国。接頭辞の書き方が国で違う） */
+export const fHull = (db, country) => (v, c) => {
+  let s = `<span class="hull">${esc(hullNumberText(country ?? 'CN', c.prefix, v))}</span>`;
   if (c.conflicts_with?.length) s += ` <span class="lbl">同じ番号：</span>${c.conflicts_with.map((id) => link(db, id)).join('・')}`;
   return s;
 };
@@ -93,12 +95,14 @@ export const fName = (v) => `${esc(v.name)} <span class="lbl">${esc(NAME_KIND_JA
 export function claimTexts(claims) {
   return (claims ?? []).map((c) => (typeof c.v === 'string' ? c.v : c.v?.name ?? '')).join(' ');
 }
+/** 艦番号の探す文字：接頭辞を続けた形と、画面の形（DDH 183・K-550） */
+const hullWords = (s) => (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v} ${hullNumberText(s.country ?? 'CN', h.prefix, h.v)}`).join(' ');
 export function classText(db, c) {
-  const hulls = (db.shipsByClass.get(c.id) ?? []).map((s) => (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' ')).join(' ');
+  const hulls = (db.shipsByClass.get(c.id) ?? []).map(hullWords).join(' ');
   return norm([c.id, claimTexts(c.name_ja), claimTexts(c.name_local), claimTexts(c.name_nato), claimTexts(c.name_nato_ja), hulls].join(' '));
 }
 export function shipText(s) {
-  return norm([s.id, (s.hull_numbers ?? []).map((h) => `${h.prefix ?? ''}${h.v}`).join(' '), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana), claimTexts(s.name_pinyin)].join(' '));
+  return norm([s.id, hullWords(s), claimTexts(s.name_ja), claimTexts(s.name_latin), claimTexts(s.name_local), claimTexts(s.name_ja_kana), claimTexts(s.name_pinyin)].join(' '));
 }
 export function eqText(e) {
   return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names), (e.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' '));

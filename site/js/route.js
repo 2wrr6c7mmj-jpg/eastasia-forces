@@ -2,6 +2,8 @@
 // 形：#/<頁>[/<ID>][?鍵=値&...]（例：#/book/CN-cls-055、#/find?by=type&type=DDG）
 // 長い頁は #/book（飛ぶ先の ID は #/book/<ID>）、条件で絞る画面は #/find?by=…。
 // 前の形（#/class/<ID>・#/ship/<ID>・#/eq/<ID>・#/source/<ID> と一覧の頁）は長い頁・絞る画面に読み替える
+// 国は問いの country（例 #/?country=JP・#/book?country=JP・#/find?by=type&country=JP）。無ければ行の ID の国、それも無ければ中国
+import { COUNTRY_CODES, DEFAULT_COUNTRY } from './labels.js';
 
 /** 頁の名 → ID を取るか */
 export const PAGES = {
@@ -88,30 +90,58 @@ export function hashOf(page, id = null, params = {}) {
   return qs ? `${s}?${qs}` : s;
 }
 
-/** 行の ID → その頁の # */
-export function hrefOf(id) {
+// ---- 国 ----
+
+/** 行の ID の国（艦級・個艦・部隊・場所の ID の頭。「国と範囲」の国だけ）。装備・出典などは null */
+export function idCountry(id) {
+  const m = /^([A-Z]{2})-(cls|ship|unit|place)-/.exec(String(id ?? ''));
+  return m && COUNTRY_CODES.includes(m[1]) ? m[1] : null;
+}
+/** 頁の国：行の ID（飛ぶ先・艦級・部隊・基地・戦区）の国 → 問いの country → 中国 */
+export function routeCountry(route) {
+  const p = route?.params ?? {};
+  for (const id of [route?.id, p.cls, p.unit, p.base, p.th]) {
+    const c = idCountry(id);
+    if (c) return c;
+  }
+  return COUNTRY_CODES.includes(p.country) ? p.country : DEFAULT_COUNTRY;
+}
+/** URL に付ける国の問い（中国は付けない） */
+export const countryParams = (country) => (country && country !== DEFAULT_COUNTRY && COUNTRY_CODES.includes(country) ? { country } : {});
+
+/** 長い頁の飛ぶ先の #。行の ID は国が ID で分かるので country を付けない。出典・艦種の節などは国を付ける */
+export function bookHref(id, country = DEFAULT_COUNTRY) {
+  return hashOf('book', id, idCountry(id) ? {} : countryParams(country));
+}
+
+/** 行の ID → その頁の #（country は長い頁の国） */
+export function hrefOf(id, country = DEFAULT_COUNTRY) {
   if (/^[A-Z]{2}-unit-/.test(id)) return hashOf('unit', id);
   if (/^[A-Z]{2}-place-/.test(id)) return hashOf('place', id);
-  return hashOf('book', id); // 艦級・個艦・装備・出典は長い頁の節・行
+  return bookHref(id, country); // 艦級・個艦・装備・出典は長い頁の節・行
 }
 
 /**
  * 1 つ上の頁（戻る履歴が無いときの行き先）。最初の頁は null。
- * 絞る画面は 1 つ前の条件（最後の条件を外す）、部隊・場所の頁はその探し方、それ以外（長い頁など）は最初の頁
+ * 絞る画面は 1 つ前の条件（最後の条件を外す）、部隊・場所の頁はその探し方、それ以外（長い頁など）は最初の頁。
+ * 中国以外の国の画面なら、行き先にもその国を付ける
  */
 const FIND_STEPS = { type: ['type', 'cls'], class: ['cls'], hull: ['n'], base: ['th', 'base'], unit: ['unit'] };
 export function upOf(route) {
   if (!route || route.page === 'home') return null;
+  // 選んだ国は上の画面にも付ける（検索・読み方は国を持たない）
+  const cp = countryParams(routeCountry(route));
   if (route.page === 'find') {
     const keys = FIND_STEPS[route.params.by] ?? [];
     const set = keys.filter((k) => route.params[k]);
-    if (!set.length) return hashOf('home');
-    const params = { by: route.params.by };
+    if (!set.length) return hashOf('home', null, cp);
+    const params = { by: route.params.by, ...cp };
     for (const k of set.slice(0, -1)) params[k] = route.params[k];
     return hashOf('find', null, params);
   }
-  if (route.page === 'unit') return hashOf('find', null, { by: 'unit', unit: route.id });
-  if (route.page === 'place') return hashOf('find', null, { by: 'base' });
+  if (route.page === 'unit') return hashOf('find', null, { by: 'unit', ...cp, unit: route.id });
+  if (route.page === 'place') return hashOf('find', null, { by: 'base', ...cp });
+  if (route.page === 'book') return hashOf('home', null, cp);
   return hashOf('home');
 }
 
