@@ -446,7 +446,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 | --- | --- |
 | `site/index.html` | 枠（上の帯：サイト名・検索・戻る） |
 | `site/css/site.css` | 見た目（スマホを先に、720px 以上で PC の並び） |
-| `site/js/config.js` | 設定。サイト名（`SITE_NAME`）はここだけで変える。最初の画面から link するほかのサイト（`SISTER_SITES`） |
+| `site/js/config.js` | 設定。サイト名（`SITE_NAME`）はここだけで変える。上の帯から link するほかのサイト（`SISTER_SITES`） |
 | `site/js/labels.js` | 記号 → 画面の日本語（状態・装備の種類など）と国（`COUNTRIES`：「国と範囲」の表の国の名と、見出しの上に出す範囲の名） |
 | `site/js/route.js` | URL の `#` の読み方と組み方、戻るボタンの行き先 |
 | `site/js/claims.js` | claim の読み方（割れ・role・item・choice/option）と値の整形（幅・qualifier・期間・札） |

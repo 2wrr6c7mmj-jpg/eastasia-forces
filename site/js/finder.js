@@ -4,7 +4,7 @@
 import { esc, join } from './html.js';
 import { hashOf, routeCountry, countryParams } from './route.js';
 import { currentValues, firstValue, fmtN } from './claims.js';
-import { SITE_NAME, SISTER_SITES } from './config.js';
+import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, collator } from './parts.js';
@@ -117,8 +117,8 @@ export function home(db, route = { params: {} }) {
   const n = countryCounts(db, country);
   const ctys = `<nav class="ctys" aria-label="国">${COUNTRIES.map((c) => `<a class="cty" href="${esc(hashOf('home', null, countryParams(c.code)))}"${c.code === country ? ' aria-current="true"' : ''}>${esc(c.name)}<span class="fn">${fmtN(countryCounts(db, c.code).ships)} 隻</span></a>`).join('')}</nav>`;
   const counts = [`艦級 ${fmtN(n.classes)}`, `個艦 ${fmtN(n.ships)}`, n.equipment ? `装備 ${fmtN(n.equipment)}` : ''].filter(Boolean).join('・');
-  // 題の下：使い方と、ほかのサイト（新しいタブ）
-  const links = `<nav class="homelinks" aria-label="案内"><a href="${hashOf('guide')}">使い方</a>${SISTER_SITES.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}<span class="ext" aria-hidden="true">↗</span></a>`).join('')}</nav>`;
+  // 題の下：使い方（ほかのサイトへの link は上の帯だけに置く）
+  const links = `<nav class="homelinks" aria-label="案内"><a href="${hashOf('guide')}">使い方</a></nav>`;
   const html = `<header class="ph-head"><h1>${esc(SITE_NAME)}</h1>${links}</header>
 ${ctys}
 <nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}</nav>
