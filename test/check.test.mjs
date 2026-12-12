@@ -3136,3 +3136,24 @@ test('data/：055 の CG の注記に CMSI の報告（出典にできなかっ�
   assert.equal(shipOf(d, 'CN-ship-962').name_ja[0].asof, '2026-12-11');
   assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
 });
+
+test('艦種の区分：どの艦種も区分（戦闘艦艇・補助艦艇）を持ち、戦闘艦艇がすべて先', () => {
+  const d = dataNow();
+  const cats = d.shipTypes.map((t) => t.category);
+  assert.equal(cats.indexOf('auxiliary'), d.shipTypes.findIndex((t) => t.code === 'LHA'), '補助艦艇は LHA から');
+  assert.equal(cats.lastIndexOf('combatant'), d.shipTypes.findIndex((t) => t.code === 'SSM'), '戦闘艦艇は SSM まで');
+  // 区分の無い艦種・知らない区分は形の誤り
+  const none = dataNow();
+  delete none.shipTypes.find((t) => t.code === 'DDG').category;
+  expectError(none, "形が違う：must have required property 'category'");
+  const other = dataNow();
+  other.shipTypes.find((t) => t.code === 'DDG').category = 'support';
+  expectError(other, '形が違う：must be equal to one of the allowed values');
+  // 補助艦艇の後に戦闘艦艇があれば誤り
+  const late = dataNow();
+  late.shipTypes.push({ ...late.shipTypes.find((t) => t.code === 'DDG'), code: 'DDX' });
+  expectError(late, '戦闘艦艇の DDX が補助艦艇（LHA から）の後にある');
+  const ok = dataNow();
+  ok.shipTypes.push({ ...ok.shipTypes.find((t) => t.code === 'AX'), code: 'AXX' });
+  expectNoError(ok);
+});
