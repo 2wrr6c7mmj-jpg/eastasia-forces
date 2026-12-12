@@ -2960,5 +2960,4850 @@
     "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
     "origin": "Own work",
     "retrieved": "2026-12-11"
+  },
+  {
+    "id": "JP-img-cls-izumo-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-izumo",
+      "JP-ship-183-izumo"
+    ],
+    "caption": "いずも型（いずも）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「183」。2017 年の姿で、F-35B 向けの改修の前",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-183-izumo",
+        "number": "183"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Izumo (DDH-183).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Izumo_%28DDH-183%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/JS_Izumo_%28DDH-183%29.jpg",
+    "width": 4280,
+    "height": 2000,
+    "author": "海上自衛隊",
+    "date": "2017-05-07",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "http://www.mod.go.jp/msdf/formal/gallery/ships/dd/izumo/183.html",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hyuga-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hyuga"
+    ],
+    "caption": "ひゅうが型",
+    "basis": "統合幕僚監部の写真（2025 年の自衛隊統合演習）。真横からの全体。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Hyūga（DDH-181）participating in the SDF Joint Exercise 2025（FTX）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Hy%C5%ABga%EF%BC%88DDH-181%EF%BC%89participating_in_the_SDF_Joint_Exercise_2025%EF%BC%88FTX%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/JS_Hy%C5%ABga%EF%BC%88DDH-181%EF%BC%89participating_in_the_SDF_Joint_Exercise_2025%EF%BC%88FTX%EF%BC%89.jpg",
+    "width": 6000,
+    "height": 4000,
+    "author": "統合幕僚監部",
+    "date": "2025-10-20",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：統合幕僚監部 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/js/photo/training/photo-jx202.html",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-181-hyuga）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-kongo-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-kongo",
+      "JP-ship-175-myoko"
+    ],
+    "caption": "こんごう型（みょうこう）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「175」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-175-myoko",
+        "number": "175"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Myōkō(DDG-175).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_My%C5%8Dk%C5%8D%28DDG-175%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/JS_My%C5%8Dk%C5%8D%28DDG-175%29.jpg",
+    "width": 3600,
+    "height": 2400,
+    "author": "海上自衛隊",
+    "date": "2021-05-04",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/ddg/kongou/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-atago-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-atago",
+      "JP-ship-177-atago"
+    ],
+    "caption": "あたご型（あたご）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「177」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-177-atago",
+        "number": "177"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Atago(DDG-177).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Atago%28DDG-177%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JS_Atago%28DDG-177%29.jpg",
+    "width": 4256,
+    "height": 2832,
+    "author": "海上自衛隊",
+    "date": "2012-10-04",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/ddg/atago/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-maya-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-maya",
+      "JP-ship-180-haguro"
+    ],
+    "caption": "まや型（はぐろ）",
+    "basis": "海上自衛隊（佐世保地方隊）の写真。はぐろの佐世保初入港。真横、艦番号「180」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-180-haguro",
+        "number": "180"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Haguro（DDG-180）entering JMSDF Sasebo Naval Base for the first time.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Haguro%EF%BC%88DDG-180%EF%BC%89entering_JMSDF_Sasebo_Naval_Base_for_the_first_time.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/JS_Haguro%EF%BC%88DDG-180%EF%BC%89entering_JMSDF_Sasebo_Naval_Base_for_the_first_time.jpg",
+    "width": 1500,
+    "height": 1000,
+    "author": "海上自衛隊",
+    "date": "2021-04-05",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/sasebo/3_active/3_active.html#last_year",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-mogami-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-mogami"
+    ],
+    "caption": "もがみ型",
+    "basis": "海上自衛隊の国際観艦式 2022 の写真。真横からの全体。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Mogami（FFM-1）under review at the International Fleet Review 2022.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Mogami%EF%BC%88FFM-1%EF%BC%89under_review_at_the_International_Fleet_Review_2022.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/JS_Mogami%EF%BC%88FFM-1%EF%BC%89under_review_at_the_International_Fleet_Review_2022.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2022-11-06",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/ifr2022/gallery.html#ifr2022-39",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-1-mogami）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-murasame-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-murasame",
+      "JP-ship-108-akebono"
+    ],
+    "caption": "むらさめ型（あけぼの）",
+    "basis": "海上自衛隊の写真（2025-11）。艦番号「108」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-108-akebono",
+        "number": "108"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Akebono（DD-108）turning to starboard.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Akebono%EF%BC%88DD-108%EF%BC%89turning_to_starboard.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/JS_Akebono%EF%BC%88DD-108%EF%BC%89turning_to_starboard.jpg",
+    "width": 2000,
+    "height": 1332,
+    "author": "海上自衛隊",
+    "date": "2025-11",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/jmp/#202511-12",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-takanami-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-takanami",
+      "JP-ship-111-onami"
+    ],
+    "caption": "たかなみ型（おおなみ）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「111」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-111-onami",
+        "number": "111"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "DD-111 Onami.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:DD-111_Onami.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/DD-111_Onami.jpg",
+    "width": 3008,
+    "height": 2000,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/dd/takanami/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-akizuki-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-akizuki",
+      "JP-ship-118-fuyuzuki"
+    ],
+    "caption": "あきづき型（ふゆづき）",
+    "basis": "海上自衛隊の写真（2026 年のインド太平洋方面派遣、舞鶴の出港）。艦首寄りから、艦番号「118」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-118-fuyuzuki",
+        "number": "118"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Fuyuzuki（DD-118）departs from JMSDF Maizuru Base for 2026 Indo-Pacific Deployment.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Fuyuzuki%EF%BC%88DD-118%EF%BC%89departs_from_JMSDF_Maizuru_Base_for_2026_Indo-Pacific_Deployment.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/JS_Fuyuzuki%EF%BC%88DD-118%EF%BC%89departs_from_JMSDF_Maizuru_Base_for_2026_Indo-Pacific_Deployment.jpg",
+    "width": 2000,
+    "height": 1428,
+    "author": "海上自衛隊",
+    "date": "2026-06-09",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/operation/cooperate/IPD26/#IPD2607-9",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-asahi-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-asahi",
+      "JP-ship-119-asahi"
+    ],
+    "caption": "あさひ型（あさひ）",
+    "basis": "海上自衛隊の写真（2022 年の日米共同訓練、奥に米空母）。艦番号「119」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-119-asahi",
+        "number": "119"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Asahi（DD-119）and USS Ronald Reagan（CVN-76）during Japan-U.S. Bilateral Exercise.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Asahi%EF%BC%88DD-119%EF%BC%89and_USS_Ronald_Reagan%EF%BC%88CVN-76%EF%BC%89during_Japan-U.S._Bilateral_Exercise.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/JS_Asahi%EF%BC%88DD-119%EF%BC%89and_USS_Ronald_Reagan%EF%BC%88CVN-76%EF%BC%89during_Japan-U.S._Bilateral_Exercise.jpg",
+    "width": 1200,
+    "height": 800,
+    "author": "海上自衛隊",
+    "date": "2022-10-10",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/sf/news/2022/10/1011-02.html#sf001-2",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-asahi-2",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-asahi",
+      "JP-ship-120-shiranui"
+    ],
+    "caption": "あさひ型（しらぬい）",
+    "basis": "三菱重工長崎の岸壁（2017-11、就役前の艤装中）。艦番号「120」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-120-shiranui",
+        "number": "120"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Shiranui(DD-120) left front view at Mitsubishi Heavy Industries Nagasaki Shipyard November 25, 2017 02.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Shiranui%28DD-120%29_left_front_view_at_Mitsubishi_Heavy_Industries_Nagasaki_Shipyard_November_25,_2017_02.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/JS_Shiranui%28DD-120%29_left_front_view_at_Mitsubishi_Heavy_Industries_Nagasaki_Shipyard_November_25,_2017_02.jpg",
+    "width": 6000,
+    "height": 3376,
+    "author": "Hunini",
+    "date": "2017-11-25",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-asagiri-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-asagiri",
+      "JP-ship-156-setogiri"
+    ],
+    "caption": "あさぎり型（せとぎり）",
+    "basis": "海上自衛隊の写真（2021 年の英補給艦との訓練）。艦番号「156」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-156-setogiri",
+        "number": "156"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Setogiri（DD-156）＆RFA Tidespring（A136）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Setogiri%EF%BC%88DD-156%EF%BC%89%EF%BC%86RFA_Tidespring%EF%BC%88A136%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/JS_Setogiri%EF%BC%88DD-156%EF%BC%89%EF%BC%86RFA_Tidespring%EF%BC%88A136%EF%BC%89.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2021-07-12",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/sf/news/07/0713.html#sf001-4",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-abukuma-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-abukuma",
+      "JP-ship-233-chikuma"
+    ],
+    "caption": "あぶくま型（ちくま）",
+    "basis": "海上自衛隊の艦艇の頁の写真（撮影日の記載なし）。艦番号「233」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-233-chikuma",
+        "number": "233"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Chikuma (DE-233).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Chikuma_%28DE-233%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/JS_Chikuma_%28DE-233%29.jpg",
+    "width": 2079,
+    "height": 1452,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "http://www.mod.go.jp/msdf/formal/gallery/ships/dd/abukuma/229.html",
+    "retrieved": "2026-12-12",
+    "note": "撮影日は Commons に無い。古い写真で、今の装備と違うところがありうる"
+  },
+  {
+    "id": "JP-img-cls-soryu-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-soryu",
+      "JP-ship-512-toryu"
+    ],
+    "caption": "そうりゅう型（とうりゅう）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦橋の艦番号「512」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-512-toryu",
+        "number": "512"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Toryu（SS-512）1.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Toryu%EF%BC%88SS-512%EF%BC%891.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/JS_Toryu%EF%BC%88SS-512%EF%BC%891.jpg",
+    "width": 3500,
+    "height": 2333,
+    "author": "海上自衛隊",
+    "date": "2021-10-22",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/ss/souryu/#512",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-taigei-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-taigei",
+      "JP-ship-516-raigei"
+    ],
+    "caption": "たいげい型（らいげい）",
+    "basis": "神戸港（2025-03、引き渡し前の航行）。艦橋の艦番号「516」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-516-raigei",
+        "number": "516"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Raigei (SS-516) sailing in Port of Kobe March 6, 2025 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Raigei_%28SS-516%29_sailing_in_Port_of_Kobe_March_6,_2025_01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/JS_Raigei_%28SS-516%29_sailing_in_Port_of_Kobe_March_6,_2025_01.jpg",
+    "width": 7749,
+    "height": 4359,
+    "author": "Hunini",
+    "date": "2025-03-06",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-oyashio-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-oyashio"
+    ],
+    "caption": "おやしお型",
+    "basis": "米海軍の RIMPAC 2010 の写真。説明に Oyashio-class submarine J.S. Mochishio (SS 600)。横からの全体。艦番号は写っていない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 100621-N-8539M-604 The Japan Maritime Self-Defense Force Oyashio-class submarine J.S. Mochishio (SS 600) arrives at Joint Base Pearl Harbor-Hickam to support Rim of the Pacific (RIMPAC) exercises.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100621-N-8539M-604_The_Japan_Maritime_Self-Defense_Force_Oyashio-class_submarine_J.S._Mochishio_%28SS_600%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_exercises.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/US_Navy_100621-N-8539M-604_The_Japan_Maritime_Self-Defense_Force_Oyashio-class_submarine_J.S._Mochishio_%28SS_600%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_exercises.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class N. Brett Morton",
+    "date": "2010-06-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class N. Brett Morton）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100621-N-8539M-604）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-600-mochishio）は depicts に入れない：艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-osumi-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-osumi"
+    ],
+    "caption": "おおすみ型",
+    "basis": "海上自衛隊の写真（2026 年のインド太平洋方面派遣の出港）。真横からの全体。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Shimokita（LST-4002）departs for Indo-Pacific Deployment 2026 -02.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Shimokita%EF%BC%88LST-4002%EF%BC%89departs_for_Indo-Pacific_Deployment_2026_-02.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/JS_Shimokita%EF%BC%88LST-4002%EF%BC%89departs_for_Indo-Pacific_Deployment_2026_-02.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2026-04-13",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/operation/cooperate/IPD26/img/01/04.jpg",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-4002-shimokita）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-hayabusa-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hayabusa",
+      "JP-ship-825-wakataka"
+    ],
+    "caption": "はやぶさ型（わかたか）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「825」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-825-wakataka",
+        "number": "825"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Wakataka(PG-825) 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Wakataka%28PG-825%29_01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/JS_Wakataka%28PG-825%29_01.jpg",
+    "width": 2102,
+    "height": 1500,
+    "author": "海上自衛隊",
+    "date": "2021-05-01",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/pg/hayabusa/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-uraga-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-uraga"
+    ],
+    "caption": "うらが型",
+    "basis": "海上自衛隊の写真（2023 年、細島港）。うらが型 2 隻が艦首を並べる。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Uraga（MST-463） and JS Bungo（MST-464） entered Hososhima Port.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Uraga%EF%BC%88MST-463%EF%BC%89_and_JS_Bungo%EF%BC%88MST-464%EF%BC%89_entered_Hososhima_Port.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/JS_Uraga%EF%BC%88MST-463%EF%BC%89_and_JS_Bungo%EF%BC%88MST-464%EF%BC%89_entered_Hososhima_Port.jpg",
+    "width": 1400,
+    "height": 933,
+    "author": "海上自衛隊",
+    "date": "2023-11-26",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/mf/05hg/05hg.html",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-463-uraga・JP-ship-464-bungo）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-awaji-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-awaji",
+      "JP-ship-306-etajima"
+    ],
+    "caption": "あわじ型",
+    "basis": "海上自衛隊の写真（2023 年、大湊）。左に艦番号「306」、中央にひらしま型、右のあわじ型の艦番号は「304」と読める（題は 305 ひらど）",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-306-etajima",
+        "number": "306"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Etajima（MSO-306）, JS Hirashima（MSC-601） and JS Hirado（MSO-305） from the left while anchored at JMSDF Ominato Naval Base.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Etajima%EF%BC%88MSO-306%EF%BC%89,_JS_Hirashima%EF%BC%88MSC-601%EF%BC%89_and_JS_Hirado%EF%BC%88MSO-305%EF%BC%89_from_the_left_while_anchored_at_JMSDF_Ominato_Naval_Base.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/JS_Etajima%EF%BC%88MSO-306%EF%BC%89,_JS_Hirashima%EF%BC%88MSC-601%EF%BC%89_and_JS_Hirado%EF%BC%88MSO-305%EF%BC%89_from_the_left_while_anchored_at_JMSDF_Ominato_Naval_Base.jpg",
+    "width": 1000,
+    "height": 666,
+    "author": "海上自衛隊",
+    "date": "2023-07-14",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/mf/05mu/05mu.html",
+    "retrieved": "2026-12-12",
+    "note": "右の艦は depicts に入れない：題（305 ひらど）と写真の艦番号（304 と読める）が合わない。中央のひらしま型（JP-ship-601-hirashima）も、縮小では艦番号が読めないので入れない"
+  },
+  {
+    "id": "JP-img-cls-sugashima-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-sugashima",
+      "JP-ship-688-aishima"
+    ],
+    "caption": "すがしま型（あいしま）",
+    "basis": "真横からの全体（2024-07）。艦番号「688」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-688-aishima",
+        "number": "688"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS AISHIMA（MSC-688）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_AISHIMA%EF%BC%88MSC-688%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/JS_AISHIMA%EF%BC%88MSC-688%EF%BC%89.jpg",
+    "width": 4032,
+    "height": 3024,
+    "author": "Sengoku2501",
+    "date": "2024-07-27",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Sengoku2501 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hirashima-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hirashima",
+      "JP-ship-601-hirashima"
+    ],
+    "caption": "ひらしま型（ひらしま）",
+    "basis": "海上自衛隊の艦艇の頁の写真（撮影日の記載なし）。艦番号「601」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-601-hirashima",
+        "number": "601"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Hirashima（MSC-601）-01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Hirashima%EF%BC%88MSC-601%EF%BC%89-01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/JS_Hirashima%EF%BC%88MSC-601%EF%BC%89-01.jpg",
+    "width": 4256,
+    "height": 2832,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/msc/hirashima/#601-2",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-enoshima-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-enoshima",
+      "JP-ship-606-hatsushima"
+    ],
+    "caption": "えのしま型（はつしま）",
+    "basis": "海上自衛隊の艦艇の頁の写真。艦番号「606」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-606-hatsushima",
+        "number": "606"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Hatsushima（MSC-606）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Hatsushima%EF%BC%88MSC-606%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/JS_Hatsushima%EF%BC%88MSC-606%EF%BC%89.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2021-06-04",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/msc/enoshima/#606-1",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hibiki-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hibiki"
+    ],
+    "caption": "ひびき型",
+    "basis": "海上自衛隊の写真（2026-03、びんごの引き渡し）。双胴の船体の全体。艦番号は写っていない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "The commissioned JS Bingo（AOS-5204）-01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_commissioned_JS_Bingo%EF%BC%88AOS-5204%EF%BC%89-01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/The_commissioned_JS_Bingo%EF%BC%88AOS-5204%EF%BC%89-01.jpg",
+    "width": 1280,
+    "height": 853,
+    "author": "海上自衛隊",
+    "date": "2026-03-06",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/operation/hikiwatashi/r7/#bingo-9",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-5204-bingo）は depicts に入れない：艦は Commons の題による（艦番号が写っていない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-towada-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-towada",
+      "JP-ship-422-towada"
+    ],
+    "caption": "とわだ型（とわだ）",
+    "basis": "海上自衛隊の艦艇の頁の写真（撮影日の記載なし）。艦番号「422」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-422-towada",
+        "number": "422"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Towada（AOE-422）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Towada%EF%BC%88AOE-422%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/JS_Towada%EF%BC%88AOE-422%EF%BC%89.jpg",
+    "width": 4256,
+    "height": 2832,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/aoe/towada/#422-5",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-mashu-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-mashu",
+      "JP-ship-426-omi"
+    ],
+    "caption": "ましゅう型（おうみ）",
+    "basis": "海上自衛隊の艦艇の頁の写真（撮影日の記載なし）。艦番号「426」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-426-omi",
+        "number": "426"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Oumi（AOE-426）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Oumi%EF%BC%88AOE-426%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/JS_Oumi%EF%BC%88AOE-426%EF%BC%89.jpg",
+    "width": 3024,
+    "height": 2016,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/aoe/masyuu/#426-3",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hatakaze-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hatakaze",
+      "JP-ship-3521-shimakaze"
+    ],
+    "caption": "はたかぜ型（しまかぜ）",
+    "basis": "海上自衛隊の写真（2022 年の遠洋練習航海）。練習艦への種別変更の後の姿で、艦番号「3521」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-3521-shimakaze",
+        "number": "3521"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Shimakaze（TV-3521）sailing at sea.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Shimakaze%EF%BC%88TV-3521%EF%BC%89sailing_at_sea.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/JS_Shimakaze%EF%BC%88TV-3521%EF%BC%89sailing_at_sea.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2022-07",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/operation/training/enyo/2022/#19-18",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-kashima-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-kashima"
+    ],
+    "caption": "かしま型",
+    "basis": "海上自衛隊（呉地方隊）の写真（2026-05、呉の出港）。真横からの全体。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Kashima（TV-3508）departing from JMSDF Kure Base.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Kashima%EF%BC%88TV-3508%EF%BC%89departing_from_JMSDF_Kure_Base.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/JS_Kashima%EF%BC%88TV-3508%EF%BC%89departing_from_JMSDF_Kure_Base.jpg",
+    "width": 4128,
+    "height": 2752,
+    "author": "海上自衛隊",
+    "date": "2026-05-04",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/kure/gallery/krh/images//e-004/014.JPG",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-3508-kashima）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-asuka-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-asuka",
+      "JP-ship-6102-asuka"
+    ],
+    "caption": "あすか型（あすか）",
+    "basis": "横須賀の岸壁（2021-10）。艦番号「6102」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-6102-asuka",
+        "number": "6102"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ASE-6102 211016a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ASE-6102_211016a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/ASE-6102_211016a.jpg",
+    "width": 3400,
+    "height": 2420,
+    "author": "江戸村のとくぞう",
+    "date": "2021-10-16",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：江戸村のとくぞう ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-kurobe-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-kurobe",
+      "JP-ship-4202-kurobe"
+    ],
+    "caption": "くろべ型（くろべ）",
+    "basis": "呉港の錨泊（2014-09）。真横、艦番号「4202」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-4202-kurobe",
+        "number": "4202"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Kurobe (ATS-4202) at Port of Kure 20140915.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Kurobe_%28ATS-4202%29_at_Port_of_Kure_20140915.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/JS_Kurobe_%28ATS-4202%29_at_Port_of_Kure_20140915.JPG",
+    "width": 4240,
+    "height": 2400,
+    "author": "Hunini",
+    "date": "2014-09-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-tenryu-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-tenryu",
+      "JP-ship-4203-tenryu"
+    ],
+    "caption": "てんりゅう型（てんりゅう）",
+    "basis": "岸壁の真横（2016-04）。艦番号「4203」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-4203-tenryu",
+        "number": "4203"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ATS-4203 Tenryū.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ATS-4203_Tenry%C5%AB.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/ATS-4203_Tenry%C5%AB.jpg",
+    "width": 4608,
+    "height": 3456,
+    "author": "Yokohama1998",
+    "date": "2016-04-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Yokohama1998 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-chihaya-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-chihaya",
+      "JP-ship-403-chihaya"
+    ],
+    "caption": "ちはや型（ちはや）",
+    "basis": "岸壁の艦首寄り（2013-02、長崎）。艦番号「403」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-403-chihaya",
+        "number": "403"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JSChihayaASR-403.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JSChihayaASR-403.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/JSChihayaASR-403.JPG",
+    "width": 2592,
+    "height": 1728,
+    "author": "Luck-one",
+    "date": "2013-02-23",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Luck-one ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-chiyoda-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-chiyoda",
+      "JP-ship-404-chiyoda"
+    ],
+    "caption": "ちよだ型（ちよだ）",
+    "basis": "川崎重工神戸の岸壁（2017-11、就役前の艤装中）。真横、艦番号「404」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-404-chiyoda",
+        "number": "404"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Chiyoda(ASR-404) left side view at Kawasaki Heavy Industries Kobe Shipyard November 11, 2017.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Chiyoda%28ASR-404%29_left_side_view_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_November_11,_2017.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/JS_Chiyoda%28ASR-404%29_left_side_view_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_November_11,_2017.jpg",
+    "width": 6000,
+    "height": 3376,
+    "author": "Hunini",
+    "date": "2017-11-11",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hashidate-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hashidate",
+      "JP-ship-91-hashidate"
+    ],
+    "caption": "はしだて型（はしだて）",
+    "basis": "海上自衛隊の艦艇の頁の写真（撮影日の記載なし）。艦番号「91」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-91-hashidate",
+        "number": "91"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ASY-91 はしだて (4).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ASY-91_%E3%81%AF%E3%81%97%E3%81%A0%E3%81%A6_%284%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/ASY-91_%E3%81%AF%E3%81%97%E3%81%A0%E3%81%A6_%284%29.jpg",
+    "width": 2102,
+    "height": 1479,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "http://www.mod.go.jp/msdf/formal/gallery/ships/asy/hashidate/91.html",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-muroto-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-muroto",
+      "JP-ship-483-muroto"
+    ],
+    "caption": "むろと型（むろと）",
+    "basis": "Flickr（CC BY 2.0）。岸壁の艦首寄り（2017-09）。艦番号「483」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-483-muroto",
+        "number": "483"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Muroto (ARC-483) in 2017 (2).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Muroto_%28ARC-483%29_in_2017_%282%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/JS_Muroto_%28ARC-483%29_in_2017_%282%29.jpg",
+    "width": 4000,
+    "height": 3000,
+    "author": "liveinvain",
+    "date": "2017-09-25",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：liveinvain ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/152416472@N05/36653979703/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-shirase-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-shirase"
+    ],
+    "caption": "しらせ型",
+    "basis": "海上自衛隊の艦艇の頁の写真（2023-01、南極の氷上を上から）。縮小では艦番号は読めない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS\"Shirase\"(AGB-5003) 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS%22Shirase%22%28AGB-5003%29_01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/JS%22Shirase%22%28AGB-5003%29_01.jpg",
+    "width": 2784,
+    "height": 1848,
+    "author": "海上自衛隊",
+    "date": "2023-01-24",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/agb/shirase/",
+    "retrieved": "2026-12-12",
+    "note": "個艦（JP-ship-5003-shirase）は depicts に入れない：艦は Commons の題による（縮小では艦番号が読めない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "JP-img-cls-nichinan-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-nichinan",
+      "JP-ship-5105-nichinan"
+    ],
+    "caption": "にちなん型（にちなん）",
+    "basis": "海上自衛隊（海洋業務・対潜支援群）の頁の写真（撮影日の記載なし）。艦番号「5105」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-5105-nichinan",
+        "number": "5105"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Nichinan（AGS-5105）.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Nichinan%EF%BC%88AGS-5105%EF%BC%89.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/JS_Nichinan%EF%BC%88AGS-5105%EF%BC%89.jpg",
+    "width": 806,
+    "height": 600,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/oac/top/articles/5105.html",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-shonan-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-shonan",
+      "JP-ship-5106-shonan"
+    ],
+    "caption": "しょうなん型（しょうなん）",
+    "basis": "海上自衛隊の艦艇の頁の写真（2010-03）。艦番号「5106」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-5106-shonan",
+        "number": "5106"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Syōnan (AGS-5106) 03.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Sy%C5%8Dnan_%28AGS-5106%29_03.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/JS_Sy%C5%8Dnan_%28AGS-5106%29_03.jpg",
+    "width": 4256,
+    "height": 2832,
+    "author": "海上自衛隊",
+    "date": "2010-03",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/equipment/ships/ags/syounan/#5106-1",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-akashi-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-akashi",
+      "JP-ship-5107-akashi"
+    ],
+    "caption": "あかし型（あかし）",
+    "basis": "海上自衛隊の写真（2026-03、引き渡しと出港）。艦番号「5107」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-5107-akashi",
+        "number": "5107"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Akashi（AGS-5107）is commissioned and leaves the shipyard-01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Akashi%EF%BC%88AGS-5107%EF%BC%89is_commissioned_and_leaves_the_shipyard-01.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/JS_Akashi%EF%BC%88AGS-5107%EF%BC%89is_commissioned_and_leaves_the_shipyard-01.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2026-03-09",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/operation/hikiwatashi/r7/#akashi-11",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-hiuchi-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-hiuchi",
+      "JP-ship-4305-enshu"
+    ],
+    "caption": "ひうち型（えんしゅう）",
+    "basis": "海上自衛隊（横須賀地方隊）の写真（撮影日の記載なし）。艦番号「4305」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-4305-enshu",
+        "number": "4305"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Enshū（AMS-4305）sailing on the ocean.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Ensh%C5%AB%EF%BC%88AMS-4305%EF%BC%89sailing_on_the_ocean.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/JS_Ensh%C5%AB%EF%BC%88AMS-4305%EF%BC%89sailing_on_the_ocean.jpg",
+    "width": 1500,
+    "height": 996,
+    "author": "海上自衛隊",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/yokosuka/butai/img/ensyu/4305int.jpg",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-sakura-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-sakura",
+      "JP-ship-901-sakura"
+    ],
+    "caption": "さくら型（さくら）",
+    "basis": "JMU 横浜の岸壁（2026-08、引き渡し前の艤装中）。真横、艦番号「901」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-901-sakura",
+        "number": "901"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Sakura (OPV-901) at JMU Yokohama Shipyard August 22, 2026.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Sakura_%28OPV-901%29_at_JMU_Yokohama_Shipyard_August_22,_2026.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/JS_Sakura_%28OPV-901%29_at_JMU_Yokohama_Shipyard_August_22,_2026.jpg",
+    "width": 4799,
+    "height": 2699,
+    "author": "Hunini",
+    "date": "2026-08-22",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "就役前の写真"
+  },
+  {
+    "id": "JP-img-cls-lcac-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-lcac",
+      "JP-ship-2102"
+    ],
+    "caption": "エアクッション艇1号型",
+    "basis": "米海兵隊の写真（2026-03、沖縄のキン・ブルー訓練場への揚陸）。艇の番号「2102」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-2102",
+        "number": "2102"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JMSDF LCAC Landings at Kin Blue Training Area (9560313).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JMSDF_LCAC_Landings_at_Kin_Blue_Training_Area_%289560313%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/JMSDF_LCAC_Landings_at_Kin_Blue_Training_Area_%289560313%29.jpg",
+    "width": 5472,
+    "height": 3078,
+    "author": "U.S. Marine Corps photo by Lance Cpl. Eadan Avramidis",
+    "date": "2026-03-04",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Marine Corps／U.S. DoD（U.S. Marine Corps photo by Lance Cpl. Eadan Avramidis）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "DVIDS の画像（ID 9560313）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "JP-img-cls-lcu-1",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-lcu",
+      "JP-ship-2002"
+    ],
+    "caption": "輸送艇1号型",
+    "basis": "横須賀の岸壁（2019-10）。艇の前半（艇首の扉）だけ。艇の番号「2002」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-2002",
+        "number": "2002"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Bow ramp of JS LC-02 (LCU-2002) left rear view at JMSDF Yokosuka Naval Base October 18, 2019.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bow_ramp_of_JS_LC-02_%28LCU-2002%29_left_rear_view_at_JMSDF_Yokosuka_Naval_Base_October_18,_2019.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bow_ramp_of_JS_LC-02_%28LCU-2002%29_left_rear_view_at_JMSDF_Yokosuka_Naval_Base_October_18,_2019.jpg",
+    "width": 5568,
+    "height": 3712,
+    "author": "Hunini",
+    "date": "2019-10-18",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "艇の全体は写っていない。全体の写真は Commons に艇尾からのもの（JS LC-02 (LCU-2002) behind view …）しか見つからず、番号が読めるこちらを選んだ"
+  },
+  {
+    "id": "US-img-cls-CVN68-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-CVN68"
+    ],
+    "caption": "ニミッツ級",
+    "basis": "米海軍の写真（2015-05 太平洋）。説明に USS Carl Vinson (CVN-70)。艦橋・斜め飛行甲板の艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Carl Vinson (CVN-70) underway in the Pacific Ocean on 31 May 2015.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Carl_Vinson_%28CVN-70%29_underway_in_the_Pacific_Ocean_on_31_May_2015.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/USS_Carl_Vinson_%28CVN-70%29_underway_in_the_Pacific_Ocean_on_31_May_2015.JPG",
+    "width": 3451,
+    "height": 2301,
+    "author": "U.S. Navy Photo by Mass Communication Specialist 3rd Class Eric Coffer",
+    "date": "2015-05-31",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy Photo by Mass Communication Specialist 3rd Class Eric Coffer）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-70-carlvinson）は depicts に入れない：写真の向きで艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-CG47-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-CG47",
+      "US-ship-59-princeton"
+    ],
+    "caption": "タイコンデロガ級（プリンストン）",
+    "basis": "米海軍の RIMPAC 2012 の写真。説明に USS Princeton (CG 59)。艦番号「59」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-59-princeton",
+        "number": "59"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Flickr - Official U.S. Navy Imagery - USS Princeton is underway..jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_USS_Princeton_is_underway..jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Flickr_-_Official_U.S._Navy_Imagery_-_USS_Princeton_is_underway..jpg",
+    "width": 4220,
+    "height": 2848,
+    "author": "MC3 Eva-Marie Ramsaran/U.S. Navy",
+    "date": "2012-07-18",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（MC3 Eva-Marie Ramsaran/U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 120718-N-WA347-097。米海軍の Flickr）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-DDG51-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-DDG51",
+      "US-ship-54-curtiswilbur"
+    ],
+    "caption": "アーレイ・バーク級（カーティス・ウィルバー）",
+    "basis": "米海軍の写真（2005-08 太平洋）。説明に USS Curtis Wilbur (DDG 54)。艦番号「54」。後部にヘリ格納庫の無いフライト I の艦型",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-54-curtiswilbur",
+        "number": "54"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 050805-N-6106R-013 The guided missile destroyer USS Curtis Wilbur (DDG 54) underway in the Pacific Ocean.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_050805-N-6106R-013_The_guided_missile_destroyer_USS_Curtis_Wilbur_%28DDG_54%29_underway_in_the_Pacific_Ocean.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/US_Navy_050805-N-6106R-013_The_guided_missile_destroyer_USS_Curtis_Wilbur_%28DDG_54%29_underway_in_the_Pacific_Ocean.jpg",
+    "width": 3008,
+    "height": 2000,
+    "author": "U.S. Navy photo by Photographer's Mate Airman Stephen W. Rowe",
+    "date": "2005-08-05",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Photographer's Mate Airman Stephen W. Rowe）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 050805-N-6106R-013）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-DDG51-IIA-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-DDG51-IIA",
+      "US-ship-97-halsey"
+    ],
+    "caption": "アーレイ・バーク級フライトIIA（ハルゼー）",
+    "basis": "米海軍の写真（2013-02 パールハーバー入港）。説明に USS Halsey (DDG 97)。艦番号「97」。後部にヘリ格納庫のあるフライト IIA の艦型",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-97-halsey",
+        "number": "97"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "The guided missile destroyer USS Halsey (DDG 97) arrives at Joint Base Pearl Harbor-Hickam, Hawaii 130214-N-WF272-012.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_guided_missile_destroyer_USS_Halsey_%28DDG_97%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam%2C_Hawaii_130214-N-WF272-012.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/The_guided_missile_destroyer_USS_Halsey_%28DDG_97%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam%2C_Hawaii_130214-N-WF272-012.jpg",
+    "width": 3000,
+    "height": 1859,
+    "author": "MC3 Diana N. Quinlan",
+    "date": "2013-02-14",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（MC3 Diana N. Quinlan）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 130214-N-WF272-012）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-DDG51-III-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-DDG51-III",
+      "US-ship-125-jackhlucas"
+    ],
+    "caption": "アーレイ・バーク級フライトIII（ジャック・H・ルーカス）",
+    "basis": "米海軍の写真（2023-10 サンディエゴ初入港）。説明に USS Jack H Lucas (DDG 125)。艦番号「125」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-125-jackhlucas",
+        "number": "125"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Jack H Lucas (DDG-125) arrives at Naval Base San Diego for the first time - 1.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Jack_H_Lucas_%28DDG-125%29_arrives_at_Naval_Base_San_Diego_for_the_first_time_-_1.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/USS_Jack_H_Lucas_%28DDG-125%29_arrives_at_Naval_Base_San_Diego_for_the_first_time_-_1.jpg",
+    "width": 1000,
+    "height": 667,
+    "author": "Mass Communication Specialist 2nd Class Mikal Chapman",
+    "date": "2023-10-25",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Mass Communication Specialist 2nd Class Mikal Chapman）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 231025-N-SL036-2035）",
+    "retrieved": "2026-12-12",
+    "note": "元の画像の幅は 1000px"
+  },
+  {
+    "id": "US-img-cls-DDG1000-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-DDG1000",
+      "US-ship-1001-michaelmonsoor"
+    ],
+    "caption": "ズムウォルト級（マイケル・モンスーア）",
+    "basis": "米海軍の写真（2021-04 太平洋の無人システムの演習）。説明に USS Michael Monsoor (DDG 1001)。艦番号「1001」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-1001-michaelmonsoor",
+        "number": "1001"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "210421-N-FC670-1062.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:210421-N-FC670-1062.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/210421-N-FC670-1062.jpg",
+    "width": 1526,
+    "height": 978,
+    "author": "Chief Mass Communication Specialist Shannon Renfroe",
+    "date": "2021-04-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Chief Mass Communication Specialist Shannon Renfroe）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 210421-N-FC670-1062）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-DDG1000-2",
+    "country": "US",
+    "depicts": [
+      "US-cls-DDG1000",
+      "US-ship-1000-zumwalt"
+    ],
+    "caption": "ズムウォルト級（ズムウォルト）",
+    "basis": "米海軍の写真（2016-04 受領前の試験）。説明に USS Zumwalt (DDG 1000)。艦番号「1000」。就役前の姿",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-1000-zumwalt",
+        "number": "1000"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Zumwalt (DDG 1000).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Zumwalt_%28DDG_1000%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/USS_Zumwalt_%28DDG_1000%29.jpg",
+    "width": 5736,
+    "height": 3824,
+    "author": "National Museum of the U.S. Navy",
+    "date": "2016-04-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（National Museum of the U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 160421-N-YE579-005。米海軍国立博物館の Flickr 経由）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LCS2-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LCS2",
+      "US-ship-18-charleston"
+    ],
+    "caption": "インディペンデンス級（チャールストン）",
+    "basis": "米海軍の写真（2019-04 サンディエゴ湾）。説明に USS Charleston (LCS-18)。艦番号「18」。三胴の艦型",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-18-charleston",
+        "number": "18"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Charleston (LCS-18) underway in San Diego Bay on 19 April 2019 (190419-N-KG738-1051).JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Charleston_%28LCS-18%29_underway_in_San_Diego_Bay_on_19_April_2019_%28190419-N-KG738-1051%29.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/USS_Charleston_%28LCS-18%29_underway_in_San_Diego_Bay_on_19_April_2019_%28190419-N-KG738-1051%29.JPG",
+    "width": 5520,
+    "height": 3649,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Woody S. Paschall",
+    "date": "2019-04-19",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Woody S. Paschall）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 190419-N-KG738-1051）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LHA6-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LHA6",
+      "US-ship-6-america"
+    ],
+    "caption": "アメリカ級（アメリカ）",
+    "basis": "米海軍の写真（2018-11、F-35B を載せた姿）。題に USS America (LHA-6)。艦橋と飛行甲板の艦番号「6」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-6-america",
+        "number": "6"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS America (LHA-6) F-35B loaded.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_America_%28LHA-6%29_F-35B_loaded.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/USS_America_%28LHA-6%29_F-35B_loaded.jpg",
+    "width": 5567,
+    "height": 4027,
+    "author": "US Navy",
+    "date": "2018-11-19",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（US Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LHD1-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LHD1"
+    ],
+    "caption": "ワスプ級",
+    "basis": "米海軍の写真（2011-08 インド洋）。説明に USS Boxer (LHD 4)。全通飛行甲板と艦橋の艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 110818-N-ZS026-035 The USS Boxer steams across the Indian Ocean.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_110818-N-ZS026-035_The_USS_Boxer_steams_across_the_Indian_Ocean.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/US_Navy_110818-N-ZS026-035_The_USS_Boxer_steams_across_the_Indian_Ocean.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Trevor Welsh",
+    "date": "2011-08-18",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 3rd Class Trevor Welsh）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 110818-N-ZS026-035）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-4-boxer）は depicts に入れない：縮小では艦橋の艦番号が読み切れない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-LPD17-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LPD17",
+      "US-ship-18-neworleans"
+    ],
+    "caption": "サン・アントニオ級（ニューオーリンズ）",
+    "basis": "米海軍の写真（2009-07 南シナ海）。説明に USS New Orleans (LPD 18)。艦番号「18」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-18-neworleans",
+        "number": "18"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 090702-N-4774B-029 Amphibious transport dock ship USS New Orleans (LPD 18) conducts operations in preparation for an underway replenishment.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_090702-N-4774B-029_Amphibious_transport_dock_ship_USS_New_Orleans_%28LPD_18%29_conducts_operations_in_preparation_for_an_underway_replenishment.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/US_Navy_090702-N-4774B-029_Amphibious_transport_dock_ship_USS_New_Orleans_%28LPD_18%29_conducts_operations_in_preparation_for_an_underway_replenishment.jpg",
+    "width": 2100,
+    "height": 1365,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Daniel Barker",
+    "date": "2009-07-02",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Daniel Barker）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 090702-N-4774B-029）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LSD41-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LSD41",
+      "US-ship-48-ashland"
+    ],
+    "caption": "ホイッドビー・アイランド級（アッシュランド）",
+    "basis": "米海軍の写真（2005-09 クレタ島スダ湾）。説明に USS Ashland (LSD 48)。艦番号「48」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-48-ashland",
+        "number": "48"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 050901-N-0780F-003 The dock landing ship USS Ashland (LSD 48) and embarked elements of 26th Marine Expeditionary Unit (MEU), arrive in Souda Harbor.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_050901-N-0780F-003_The_dock_landing_ship_USS_Ashland_%28LSD_48%29_and_embarked_elements_of_26th_Marine_Expeditionary_Unit_%28MEU%29%2C_arrive_in_Souda_Harbor.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/US_Navy_050901-N-0780F-003_The_dock_landing_ship_USS_Ashland_%28LSD_48%29_and_embarked_elements_of_26th_Marine_Expeditionary_Unit_%28MEU%29%2C_arrive_in_Souda_Harbor.jpg",
+    "width": 2258,
+    "height": 1500,
+    "author": "U.S. Navy photo by Paul Farley",
+    "date": "2005-09-01",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Paul Farley）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 050901-N-0780F-003）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LSD49-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LSD49",
+      "US-ship-52-pearlharbor"
+    ],
+    "caption": "ハーパーズ・フェリー級（パール・ハーバー）",
+    "basis": "米海軍の写真（2007-06 太平洋）。説明に USS Pearl Harbor (LSD 52)。艦番号「52」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-52-pearlharbor",
+        "number": "52"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 070620-N-8861F-061 The dock landing ship USS Pearl Harbor (LSD 52) operates in the Pacific Ocean in support of UNITAS Pacific 2007 which supports Partnership of the Americas (POA) 2007.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_070620-N-8861F-061_The_dock_landing_ship_USS_Pearl_Harbor_%28LSD_52%29_operates_in_the_Pacific_Ocean_in_support_of_UNITAS_Pacific_2007_which_supports_Partnership_of_the_Americas_%28POA%29_2007.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/US_Navy_070620-N-8861F-061_The_dock_landing_ship_USS_Pearl_Harbor_%28LSD_52%29_operates_in_the_Pacific_Ocean_in_support_of_UNITAS_Pacific_2007_which_supports_Partnership_of_the_Americas_%28POA%29_2007.jpg",
+    "width": 2100,
+    "height": 1395,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Lenny M. Francioni",
+    "date": "2007-06-20",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Lenny M. Francioni）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 070620-N-8861F-061）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-LCC19-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-LCC19"
+    ],
+    "caption": "ブルー・リッジ級",
+    "basis": "米海軍の写真（2012-05 南シナ海）。説明に第7艦隊旗艦 USS Blue Ridge (LCC 19)。平らな上甲板にアンテナの並ぶ艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Blue Ridge 2012.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_2012.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Blue_Ridge_2012.jpg",
+    "width": 3607,
+    "height": 2400,
+    "author": "Mass Communication Specialist 2nd Class Jason Behnke",
+    "date": "2012-05-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Mass Communication Specialist 2nd Class Jason Behnke）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 120521-N-KS651-173）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-19-blueridge）は depicts に入れない：縮小では艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-ESB3-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-ESB3",
+      "US-ship-5-miguelkeith"
+    ],
+    "caption": "ルイス・B・プラー級（ミゲル・キース）",
+    "basis": "米海軍の写真（2021-08 太平洋）。説明に USS Miguel Keith (ESB-5)。艦首の艦番号「5」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-5-miguelkeith",
+        "number": "5"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Miguel Keith (ESB-5) underway in the Pacific Ocean on 19 August 2021 (210819-N-WY048-2631).JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Miguel_Keith_%28ESB-5%29_underway_in_the_Pacific_Ocean_on_19_August_2021_%28210819-N-WY048-2631%29.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/USS_Miguel_Keith_%28ESB-5%29_underway_in_the_Pacific_Ocean_on_19_August_2021_%28210819-N-WY048-2631%29.JPG",
+    "width": 5568,
+    "height": 3712,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Hector Carrera",
+    "date": "2021-08-19",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Hector Carrera）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 210819-N-WY048-2631）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-AS39-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-AS39",
+      "US-ship-39-emorysland"
+    ],
+    "caption": "エモリー・S・ランド級（エモリー・S・ランド）",
+    "basis": "米海軍の写真（2010-07 グアム・アプラ港）。説明に USS Emory S. Land (AS 39)。艦番号「39」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-39-emorysland",
+        "number": "39"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 100723-N-2531C-001 The submarine tender USS Emory S. Land (AS 39) transits through Apra Harbor after a port visit to Naval Base Guam.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100723-N-2531C-001_The_submarine_tender_USS_Emory_S._Land_%28AS_39%29_transits_through_Apra_Harbor_after_a_port_visit_to_Naval_Base_Guam.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/US_Navy_100723-N-2531C-001_The_submarine_tender_USS_Emory_S._Land_%28AS_39%29_transits_through_Apra_Harbor_after_a_port_visit_to_Naval_Base_Guam.jpg",
+    "width": 4288,
+    "height": 2848,
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Samantha A. Crosson",
+    "date": "2010-07-23",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 3rd Class Samantha A. Crosson）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100723-N-2531C-001）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-MCM1-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-MCM1",
+      "US-ship-9-pioneer"
+    ],
+    "caption": "アベンジャー級（パイオニア）",
+    "basis": "米海軍の RIMPAC 2010 の写真（パールハーバー出港）。説明に USS Pioneer (MCM 9)。艦番号「9」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-9-pioneer",
+        "number": "9"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 100707-N-6854D-014 USS Pioneer (MCM 9) departs Joint Base Pearl Harbor-Hickam to support Rim of the Pacific (RIMPAC) 2010 exercises.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100707-N-6854D-014_USS_Pioneer_%28MCM_9%29_departs_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_2010_exercises.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/US_Navy_100707-N-6854D-014_USS_Pioneer_%28MCM_9%29_departs_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_2010_exercises.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Jon Dasbach",
+    "date": "2010-07-07",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Jon Dasbach）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100707-N-6854D-014）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "US-img-cls-SSN774-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSN774"
+    ],
+    "caption": "ヴァージニア級",
+    "basis": "米海軍の写真（2014-11 パールハーバー入港）。題に USS Mississippi (SSN-782)。セイルの根元に整形材のある艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Mississippi (SSN-782) arrives at Pearl Harbor in November 2014.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Mississippi_%28SSN-782%29_arrives_at_Pearl_Harbor_in_November_2014.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/USS_Mississippi_%28SSN-782%29_arrives_at_Pearl_Harbor_in_November_2014.JPG",
+    "width": 6738,
+    "height": 4813,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Steven Khor",
+    "date": "2014-11-25",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Steven Khor）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-782-mississippi）は depicts に入れない：写真で艦番号が読めない。艦は Commons の題による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-SSN688-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSN688"
+    ],
+    "caption": "ロサンゼルス級",
+    "basis": "米海軍の写真（2006-02 南カリフォルニア沖）。説明に Los Angeles 級の USS Asheville (SSN 758)。ロサンゼルス級の艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 060215-N-9500T-045 The Los Angeles-class fast attack submarine USS Asheville (SSN 758), gets underway in preparation of conducting high-speed surface drills off the coast of Southern California.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_060215-N-9500T-045_The_Los_Angeles-class_fast_attack_submarine_USS_Asheville_%28SSN_758%29%2C_gets_underway_in_preparation_of_conducting_high-speed_surface_drills_off_the_coast_of_Southern_California.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/US_Navy_060215-N-9500T-045_The_Los_Angeles-class_fast_attack_submarine_USS_Asheville_%28SSN_758%29%2C_gets_underway_in_preparation_of_conducting_high-speed_surface_drills_off_the_coast_of_Southern_California.jpg",
+    "width": 3000,
+    "height": 2400,
+    "author": "U.S. Navy photo by Photographer’s Mate 2nd Class Scott Taylor",
+    "date": "2006-02-15",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Photographer’s Mate 2nd Class Scott Taylor）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 060215-N-9500T-045）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-758-asheville）は depicts に入れない：写真で艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-SSN21-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSN21"
+    ],
+    "caption": "シーウルフ級",
+    "basis": "米海軍の写真（2016-12）。説明に Seawolf 級の USS Connecticut (SSN 22)。セイルの根元に整形材のある太い船体",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Connecticut SSN 22.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Connecticut_SSN_22.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/USS_Connecticut_SSN_22.jpg",
+    "width": 3000,
+    "height": 2000,
+    "author": "U.S. Navy photo by Thiep Van Nguyen II",
+    "date": "2016-12",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Thiep Van Nguyen II）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（DVIDS 3064885）",
+    "retrieved": "2026-12-12",
+    "note": "撮影日は Commons の欄が 2016-12-13、説明が 2016-12-15 で食い違うので年月だけにした。個艦（US-ship-22-connecticut）は depicts に入れない：写真で艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-SSN23-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSN23"
+    ],
+    "caption": "シーウルフ級（ジミー・カーター）",
+    "basis": "米海軍の写真（2017-09）。説明に USS Jimmy Carter (SSN 23)。艦首側からの写真で、延長された船体の中央部は写っていない。シーウルフ級の艦型は合う",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "USS Jimmy Carter SSN 23.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Jimmy_Carter_SSN_23.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/USS_Jimmy_Carter_SSN_23.jpg",
+    "width": 4288,
+    "height": 2848,
+    "author": "Lt.Cmdr. Michael Smith",
+    "date": "2017-09",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Lt.Cmdr. Michael Smith）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（DVIDS 3754946）",
+    "retrieved": "2026-12-12",
+    "note": "撮影日は Commons の欄が 2017-09-10、説明が 2017-09-11 で食い違うので年月だけにした。ジミー・カーターとシーウルフ級の他の艦の違い（延長部）が写真で確かめられないので確度を medium にした。個艦（US-ship-23-jimmycarter）は depicts に入れない：写真で艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-SSBN726-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSBN726"
+    ],
+    "caption": "オハイオ級",
+    "basis": "米海軍の写真（2005-10）。題に USS Louisiana (SSBN-743)。セイルの後ろに長いミサイル甲板の続く艦型",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Louisiana (SSBN-743).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Louisiana_%28SSBN-743%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/USS_Louisiana_%28SSBN-743%29.jpg",
+    "width": 2840,
+    "height": 2040,
+    "author": "U.S. Navy photo by Mr. Brian Nokell",
+    "date": "2005-10-12",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mr. Brian Nokell）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-743-louisiana）は depicts に入れない：写真で艦番号が読めない。艦は Commons の題による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "US-img-cls-SSGN726-1",
+    "country": "US",
+    "depicts": [
+      "US-cls-SSGN726"
+    ],
+    "caption": "オハイオ級（巡航ミサイル原潜）",
+    "basis": "米海軍の写真（2015-07 東京湾）。説明に USS Michigan (SSGN 727)。オハイオ級の長い船体",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS Michigan (SSGN 727) transits Tokyo Bay 150706-N-ED185-161.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Michigan_%28SSGN_727%29_transits_Tokyo_Bay_150706-N-ED185-161.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/USS_Michigan_%28SSGN_727%29_transits_Tokyo_Bay_150706-N-ED185-161.jpg",
+    "width": 3253,
+    "height": 2324,
+    "author": "Petty Officer 2nd Class Brian Reynolds",
+    "date": "2015-07-06",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Petty Officer 2nd Class Brian Reynolds）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 150706-N-ED185-161）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（US-ship-727-michigan）は depicts に入れない：写真で艦番号が読めない。艦は米海軍の説明による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-KDX-III-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KDX-III",
+      "KR-ship-991-sejongthegreat"
+    ],
+    "caption": "世宗大王級",
+    "basis": "米海軍の RIMPAC 2010 の写真。真横の姿。艦番号「991」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-991-sejongthegreat",
+        "number": "991"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS Sejong the Great (DDG-991), broadside view in July 2010.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_Sejong_the_Great_(DDG-991),_broadside_view_in_July_2010.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/ROKS_Sejong_the_Great_%28DDG-991%29%2C_broadside_view_in_July_2010.jpg",
+    "width": 1933,
+    "height": 845,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Brandon Raile",
+    "date": "2010-07-07",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Brandon Raile）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100707-N-0260R-039）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-KDX-III-B2-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KDX-III-B2",
+      "KR-ship-995-jeongjothegreat"
+    ],
+    "caption": "世宗大王級 Batch-II",
+    "basis": "米海軍の RIMPAC 2026 の写真。説明に Jeongjo The Great。艦番号「995」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-995-jeongjothegreat",
+        "number": "995"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "260708-N-ZS023-1153 ROKS Jeongjo The Great departs Pearl Harbor to begin RIMPAC 2026 sea phase.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:260708-N-ZS023-1153_ROKS_Jeongjo_The_Great_departs_Pearl_Harbor_to_begin_RIMPAC_2026_sea_phase.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/260708-N-ZS023-1153_ROKS_Jeongjo_The_Great_departs_Pearl_Harbor_to_begin_RIMPAC_2026_sea_phase.jpg",
+    "width": 4048,
+    "height": 2699,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Vance Hand",
+    "date": "2026-07-08",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Vance Hand）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 260708-N-ZS023-1153）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-KDX-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KDX-II",
+      "KR-ship-978-wanggeon"
+    ],
+    "caption": "忠武公李舜臣級",
+    "basis": "米海軍の RIMPAC 2014 の写真。艦番号「978」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-978-wanggeon",
+        "number": "978"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "RIMPAC 2014 140520-N-WF272-015.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:RIMPAC_2014_140520-N-WF272-015.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/RIMPAC_2014_140520-N-WF272-015.jpg",
+    "width": 3000,
+    "height": 1911,
+    "author": "Petty Officer 3rd Class Diana Quinlan",
+    "date": "2014-05-20",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Petty Officer 3rd Class Diana Quinlan）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 140520-N-WF272-015）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-KDX-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KDX-I",
+      "KR-ship-973-yangmanchoon"
+    ],
+    "caption": "広開土大王級",
+    "basis": "米海軍の写真（ロサンゼルス港への入港）。説明に Yangmanchoon (DDH 973)。艦番号「973」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-973-yangmanchoon",
+        "number": "973"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 100725-N-8951S-016 The Republic of Korea destroyer ROKS Yangmanchoon (DDH 973) prepares to dock at the Port of Los Angeles.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100725-N-8951S-016_The_Republic_of_Korea_destroyer_ROKS_Yangmanchoon_(DDH_973)_prepares_to_dock_at_the_Port_of_Los_Angeles.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/US_Navy_100725-N-8951S-016_The_Republic_of_Korea_destroyer_ROKS_Yangmanchoon_%28DDH_973%29_prepares_to_dock_at_the_Port_of_Los_Angeles.jpg",
+    "width": 3216,
+    "height": 2136,
+    "author": "U.S. Navy photo by Gregg Smith",
+    "date": "2010-07-25",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Gregg Smith）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100725-N-8951S-016）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-KSS-III-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KSS-III"
+    ],
+    "caption": "島山安昌浩級",
+    "basis": "米海軍の RIMPAC 2026 の写真。説明に Dosan Ahn Chang-ho (SS-083)。浮上した大型の司令塔の艇体が写る",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "260621-N-DP708-1007 ROKS Dosan ahn Chang-ho (SS-083) arrives at Pearl Harbor-Hickam for RIMPAC 2026.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:260621-N-DP708-1007_ROKS_Dosan_ahn_Chang-ho_(SS-083)_arrives_at_Pearl_Harbor-Hickam_for_RIMPAC_2026.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/260621-N-DP708-1007_ROKS_Dosan_ahn_Chang-ho_%28SS-083%29_arrives_at_Pearl_Harbor-Hickam_for_RIMPAC_2026.jpg",
+    "width": 4826,
+    "height": 3217,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Analice Baker",
+    "date": "2026-06-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Analice Baker）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 260621-N-DP708-1007）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-083-dosanahnchangho）は depicts に入れない：写真で艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-KSS-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KSS-II"
+    ],
+    "caption": "孫元一級",
+    "basis": "米海軍の RIMPAC 2024 の写真。説明に Lee Beom-seok (SS-081)。214 型の艇形が写る",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS Lee Beom-seok (SS-081) arrives at Joint Base Pearl Harbor-Hickam during RIMPAC 2024.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_Lee_Beom-seok_(SS-081)_arrives_at_Joint_Base_Pearl_Harbor-Hickam_during_RIMPAC_2024.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/ROKS_Lee_Beom-seok_%28SS-081%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam_during_RIMPAC_2024.jpg",
+    "width": 7425,
+    "height": 4950,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Scott Barnes",
+    "date": "2024-07-30",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Scott Barnes）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（DVIDS 8559661）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-081-leebeomseok）は depicts に入れない：写真で艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-KSS-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-KSS-I"
+    ],
+    "caption": "張保皐級",
+    "basis": "米海軍の RIMPAC 2010 の写真（上から）。説明に Lee Eokgi (SS 071)。209 型の艇形",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 100706-N-9500T-534 ROKS Lee Eokgi (SS 071) transits on the surface after departing Pearl Harbor to participate in Rim of the Pacific (RIMPAC) 2010 exercises.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100706-N-9500T-534_ROKS_Lee_Eokgi_(SS_071)_transits_on_the_surface_after_departing_Pearl_Harbor_to_participate_in_Rim_of_the_Pacific_(RIMPAC)_2010_exercises.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/US_Navy_100706-N-9500T-534_ROKS_Lee_Eokgi_%28SS_071%29_transits_on_the_surface_after_departing_Pearl_Harbor_to_participate_in_Rim_of_the_Pacific_%28RIMPAC%29_2010_exercises.jpg",
+    "width": 2982,
+    "height": 1969,
+    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Scott Taylor",
+    "date": "2010-07-06",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 1st Class Scott Taylor）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 100706-N-9500T-534）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-071-yieokgi）は depicts に入れない：写真で艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-FFX-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-FFX-I",
+      "KR-ship-812-gyeonggi"
+    ],
+    "caption": "仁川級",
+    "basis": "米海軍の写真。説明に Incheon-class frigate Gyung gi (FFG 812)。艦番号「812」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-812-gyeonggi",
+        "number": "812"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Republic of Korea Navy Incheon-class frigate ROKS Gyung gi (FFG 812).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Navy_Incheon-class_frigate_ROKS_Gyung_gi_(FFG_812).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Republic_of_Korea_Navy_Incheon-class_frigate_ROKS_Gyung_gi_%28FFG_812%29.jpg",
+    "width": 799,
+    "height": 533,
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Kelsey J. Hockenberger",
+    "date": "2017-11-12",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 3rd Class Kelsey J. Hockenberger）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 171112-N-VR594-0192）",
+    "retrieved": "2026-12-12",
+    "note": "元の画像が小さい（799×533）"
+  },
+  {
+    "id": "KR-img-cls-FFX-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-FFX-II",
+      "KR-ship-823-daejeon"
+    ],
+    "caption": "大邱級",
+    "basis": "米海軍の RIMPAC 2026 の写真。説明に Daejeon (FFG 823)。艦番号「823」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-823-daejeon",
+        "number": "823"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "260708-N-SC393-7249 Korean ship ROKS Daejeon (FFG 823) departs for the sea phase of RIMPAC 2026.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:260708-N-SC393-7249_Korean_ship_ROKS_Daejeon_(FFG_823)_departs_for_the_sea_phase_of_RIMPAC_2026.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/260708-N-SC393-7249_Korean_ship_ROKS_Daejeon_%28FFG_823%29_departs_for_the_sea_phase_of_RIMPAC_2026.jpg",
+    "width": 6000,
+    "height": 4000,
+    "author": "U.S. Navy photo by Mass Communications Specialists Seaman Nathan Cahall",
+    "date": "2026-07-08",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communications Specialists Seaman Nathan Cahall）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 260708-N-SC393-7249）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-ulsan-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-ulsan",
+      "KR-ship-959-busan"
+    ],
+    "caption": "蔚山級",
+    "basis": "米海軍の写真（上空から）。題に Busan (FF-959)。艦番号「959」（薄い）",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-959-busan",
+        "number": "959"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Korean frigate Busan (FF-959) in May 2014.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Korean_frigate_Busan_(FF-959)_in_May_2014.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Korean_frigate_Busan_%28FF-959%29_in_May_2014.JPG",
+    "width": 912,
+    "height": 684,
+    "author": "U.S. Navy photo by Naval Aircrewman (Tactical Helicopter) 3rd Class Marco Gilio",
+    "date": "2014-05-31",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Naval Aircrewman (Tactical Helicopter) 3rd Class Marco Gilio）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-pohang-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-pohang"
+    ],
+    "caption": "浦項級",
+    "basis": "米海軍の写真。真横の浦項級の艦形。ファイル名に PCC-783",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PCC-783.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PCC-783.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/PCC-783.jpg",
+    "width": 938,
+    "height": 298,
+    "author": "Mass Communication Specialist 2nd Class Corey Truax",
+    "date": "2007-03-29",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Mass Communication Specialist 2nd Class Corey Truax）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-783-sinseong）は depicts に入れない：縮小では艦番号が読めず、艦はファイル名による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-PKG-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-PKG"
+    ],
+    "caption": "尹永夏級",
+    "basis": "米海軍の写真。説明に Han Sanggook (PKG-712)。真横の艦形（逆光）",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS Han Sanggook (PKG-712) off Korea on 22 March 2016 (160322-N-GW139-328).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_Han_Sanggook_(PKG-712)_off_Korea_on_22_March_2016_(160322-N-GW139-328).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/ROKS_Han_Sanggook_%28PKG-712%29_off_Korea_on_22_March_2016_%28160322-N-GW139-328%29.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Eric Coffer",
+    "date": "2016-03-22",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 3rd Class Eric Coffer）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 160322-N-GW139-328）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-712-hansanggook）は depicts に入れない：逆光で艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-PKM-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-PKM"
+    ],
+    "caption": "チャムスリ級",
+    "basis": "西帰浦港での係留。艦番号「279」と PKM の艇形",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS PKM-279 in Seogwipo Harbor 20140606.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_PKM-279_in_Seogwipo_Harbor_20140606.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/ROKS_PKM-279_in_Seogwipo_Harbor_20140606.JPG",
+    "width": 4240,
+    "height": 2400,
+    "author": "Hunini",
+    "date": "2014-06-06",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "艦番号 279 は読めたが、ships.json にチャムスリ級の個艦の行が無いので depicts に入れない"
+  },
+  {
+    "id": "KR-img-cls-LPH-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-LPH",
+      "KR-ship-6111-dokdo"
+    ],
+    "caption": "独島級",
+    "basis": "米海軍の写真。説明に Dokdo (LPH 6111)。艦番号「6111」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-6111-dokdo",
+        "number": "6111"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS Dokdo (LPH 6111) underway in March 2014.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_Dokdo_(LPH_6111)_underway_in_March_2014.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/ROKS_Dokdo_%28LPH_6111%29_underway_in_March_2014.JPG",
+    "width": 7500,
+    "height": 5100,
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Michael Achterling",
+    "date": "2014-03-27",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Mass Communication Specialist 2nd Class Michael Achterling）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-LST-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-LST-II"
+    ],
+    "caption": "天王峰級",
+    "basis": "作者の題に No Jeok Bong。天王峰級の艦形（横から）",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "ROKS No Jeok Bong.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_No_Jeok_Bong.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/ROKS_No_Jeok_Bong.jpg",
+    "width": 4485,
+    "height": 2990,
+    "author": "Z3144228",
+    "date": "2023-05-25",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Z3144228 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "個艦（KR-ship-689-nojeokbong）は depicts に入れない：縮小では艦番号が読めず、艦は題による。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-LST-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-LST-I",
+      "KR-ship-685-seonginbong"
+    ],
+    "caption": "孤隼峰級",
+    "basis": "米海軍の写真。説明に Seongin Bong (LST 685)。艦番号「685」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-685-seonginbong",
+        "number": "685"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Seongin Bong (LST 685), 2010.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Seongin_Bong_(LST_685),_2010.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Seongin_Bong_%28LST_685%29%2C_2010.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "Geronimo Aquino, U.S. Navy",
+    "date": "2010-02-03",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Geronimo Aquino, U.S. Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-LSF-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-LSF-II",
+      "KR-ship-631-solgae631"
+    ],
+    "caption": "ソルゲ 631 級",
+    "basis": "米海軍の写真。説明に LSF 631。艦番号「631」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-631-solgae631",
+        "number": "631"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Republic of Korea's LSF 631 operations 150329-N-EI510-039.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea%27s_LSF_631_operations_150329-N-EI510-039.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Republic_of_Korea%27s_LSF_631_operations_150329-N-EI510-039.jpg",
+    "width": 4394,
+    "height": 3139,
+    "author": "Seaman Scott Barnes",
+    "date": "2015-03-29",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Seaman Scott Barnes）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 150329-N-EI510-039）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-LSF-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-LSF-I",
+      "KR-ship-623-solgae623"
+    ],
+    "caption": "ソルゲ 621 級",
+    "basis": "韓国国防部の Flickr の写真（海兵第 2 師団の訓練）。ムレナ E 型のエアクッション艇。艦番号「623」。画像に国防部の透かしがある",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-623-solgae623",
+        "number": "623"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "2011.4.7 해병2사단 적국지도발대비훈련 (7633940020).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2011.4.7_%ED%95%B4%EB%B3%912%EC%82%AC%EB%8B%A8_%EC%A0%81%EA%B5%AD%EC%A7%80%EB%8F%84%EB%B0%9C%EB%8C%80%EB%B9%84%ED%9B%88%EB%A0%A8_(7633940020).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/2011.4.7_%ED%95%B4%EB%B3%912%EC%82%AC%EB%8B%A8_%EC%A0%81%EA%B5%AD%EC%A7%80%EB%8F%84%EB%B0%9C%EB%8C%80%EB%B9%84%ED%9B%88%EB%A0%A8_%287633940020%29.jpg",
+    "width": 2953,
+    "height": 1580,
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "date": "2011-04-07",
+    "license": {
+      "code": "CC-BY-SA-2.0",
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "credit": "写真：대한민국 국군 Republic of Korea Armed Forces ／ CC BY-SA 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 2.0（または互換の新しい版）で出す。画像の透かし（「Republic of Korea MND Defense Media Agency」と Flickr の頁の URL）を消さない",
+    "origin_url": "https://www.flickr.com/photos/kormnd/7633940020",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-MLS-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-MLS",
+      "KR-ship-560-wonsan"
+    ],
+    "caption": "元山級",
+    "basis": "米海軍の写真（真珠湾への入港）。説明に Won San (MLS 560)。艦番号「560」。手前に出迎えの人が写る",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-560-wonsan",
+        "number": "560"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 041014-N-3019M-003 Family members and guests wave to Sailors aboard the Republic of Korea Ship ROKS Won San (MLS 560) as she enters Pearl Harbor, Hawaii, for a three-day port visit.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_041014-N-3019M-003_Family_members_and_guests_wave_to_Sailors_aboard_the_Republic_of_Korea_Ship_ROKS_Won_San_(MLS_560)_as_she_enters_Pearl_Harbor,_Hawaii,_for_a_three-day_port_visit.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/US_Navy_041014-N-3019M-003_Family_members_and_guests_wave_to_Sailors_aboard_the_Republic_of_Korea_Ship_ROKS_Won_San_%28MLS_560%29_as_she_enters_Pearl_Harbor%2C_Hawaii%2C_for_a_three-day_port_visit.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Journalist Seaman Ryan C. McGinley",
+    "date": "2004-10-14",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Journalist Seaman Ryan C. McGinley）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 041014-N-3019M-003）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-MSH-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-MSH",
+      "KR-ship-572-ongjin",
+      "KR-cls-MHC",
+      "KR-ship-563-goryeong"
+    ],
+    "caption": "襄陽級",
+    "basis": "韓国海軍の Flickr の写真（仁川上陸作戦の記念行事）。手前の掃海艦に艦番号「572」、奥の掃討艇に「563」。画像に海軍の透かしがある",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-572-ongjin",
+        "number": "572"
+      },
+      {
+        "ship": "KR-ship-563-goryeong",
+        "number": "563"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "2012. 9. 인천상륙작전 전승행사 Rep. of Korea Navy 62th Anniversary of Incheon Landing Operation (7998836744).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2012._9._%EC%9D%B8%EC%B2%9C%EC%83%81%EB%A5%99%EC%9E%91%EC%A0%84_%EC%A0%84%EC%8A%B9%ED%96%89%EC%82%AC_Rep._of_Korea_Navy_62th_Anniversary_of_Incheon_Landing_Operation_(7998836744).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/2012._9._%EC%9D%B8%EC%B2%9C%EC%83%81%EB%A5%99%EC%9E%91%EC%A0%84_%EC%A0%84%EC%8A%B9%ED%96%89%EC%82%AC_Rep._of_Korea_Navy_62th_Anniversary_of_Incheon_Landing_Operation_%287998836744%29.jpg",
+    "width": 2000,
+    "height": 1119,
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "date": "2012-09",
+    "license": {
+      "code": "CC-BY-SA-2.0",
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "credit": "写真：대한민국 국군 Republic of Korea Armed Forces ／ CC BY-SA 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 2.0（または互換の新しい版）で出す。画像の透かし（「Republic of Korea Navy」と Flickr の頁の URL）を消さない",
+    "origin_url": "https://www.flickr.com/photos/kormnd/7998836744",
+    "retrieved": "2026-12-12",
+    "note": "撮影日は題の 2012-09 による（画像の埋め込みの日付 2009-02-21 は題と合わない）"
+  },
+  {
+    "id": "KR-img-cls-MHC-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-MHC",
+      "KR-ship-565-gimpo"
+    ],
+    "caption": "江景級",
+    "basis": "韓国海軍の Flickr の写真（韓米の機雷戦訓練）。真横の江景級（逆光）。艦番号「565」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-565-gimpo",
+        "number": "565"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "2013. 11. 한미 연합 기뢰전 훈련 Republic of Korea Navy (10917252424).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2013._11._%ED%95%9C%EB%AF%B8_%EC%97%B0%ED%95%A9_%EA%B8%B0%EB%A2%B0%EC%A0%84_%ED%9B%88%EB%A0%A8_Republic_of_Korea_Navy_(10917252424).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/2013._11._%ED%95%9C%EB%AF%B8_%EC%97%B0%ED%95%A9_%EA%B8%B0%EB%A2%B0%EC%A0%84_%ED%9B%88%EB%A0%A8_Republic_of_Korea_Navy_%2810917252424%29.jpg",
+    "width": 2639,
+    "height": 1485,
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "date": "2013-11-12",
+    "license": {
+      "code": "CC-BY-SA-2.0",
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "credit": "写真：대한민국 국군 Republic of Korea Armed Forces ／ CC BY-SA 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 2.0（または互換の新しい版）で出す",
+    "origin_url": "https://www.flickr.com/photos/kormnd/10917252424",
+    "retrieved": "2026-12-12",
+    "note": "奥の艦は縮小では艦番号が読めないので depicts に入れない"
+  },
+  {
+    "id": "KR-img-cls-ATH-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-ATH"
+    ],
+    "caption": "閑山島級",
+    "basis": "米海軍の写真（韓米の PASSEX）。画面の右手前に小さく閑山島級の艦形",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "U.S. and ROK Navy Conduct PASSEX (8023125).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:U.S._and_ROK_Navy_Conduct_PASSEX_(8023125).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/U.S._and_ROK_Navy_Conduct_PASSEX_%288023125%29.jpg",
+    "width": 3600,
+    "height": 2245,
+    "author": "U.S. Navy photo by Petty Officer 1st Class Chris Williamson",
+    "date": "2023-09-13",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Petty Officer 1st Class Chris Williamson）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（DVIDS 8023125）",
+    "retrieved": "2026-12-12",
+    "note": "艦が画面の中で小さい。個艦（KR-ship-81-hansando）は depicts に入れない：写真で艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "KR-img-cls-AOE-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-AOE-II",
+      "KR-ship-51-soyang"
+    ],
+    "caption": "昭陽級",
+    "basis": "海上自衛隊の国際観艦式 2022 の写真。題に Soyang (AOE-51)。艦番号「51」",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-51-soyang",
+        "number": "51"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROKS Soyang (AOE-51) participating in the International Fleet Review 2022.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROKS_Soyang_(AOE-51)_participating_in_the_International_Fleet_Review_2022.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/ROKS_Soyang_%28AOE-51%29_participating_in_the_International_Fleet_Review_2022.jpg",
+    "width": 2000,
+    "height": 1333,
+    "author": "海上自衛隊",
+    "date": "2022-11-06",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：海上自衛隊 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.mod.go.jp/msdf/ifr2022/gallery.html",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-AOE-I-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-AOE-I",
+      "KR-ship-59-hwacheon"
+    ],
+    "caption": "天池級",
+    "basis": "米海軍の写真（韓米の PASSEX）。艦番号「59」の天池級。奥に米海軍の駆逐艦（112）",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-59-hwacheon",
+        "number": "59"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "U.S. and ROK Navy Conduct PASSEX (8023137).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:U.S._and_ROK_Navy_Conduct_PASSEX_(8023137).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/U.S._and_ROK_Navy_Conduct_PASSEX_%288023137%29.jpg",
+    "width": 6129,
+    "height": 4086,
+    "author": "U.S. Navy photo by Petty Officer 1st Class Andre Richard",
+    "date": "2023-09-13",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Petty Officer 1st Class Andre Richard）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（DVIDS 8023137）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-ATS-II-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-ATS-II",
+      "KR-ship-31-tongyeong"
+    ],
+    "caption": "統営級",
+    "basis": "韓国海軍の Flickr の写真（統営の進水式、船台の上の真横の姿）。艦番号「31」。就役前の姿。画像に海軍の透かしがある",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-31-tongyeong",
+        "number": "31"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "2012. 9. 통영함 진수식 Rep. of Korea Navy Launching ceremoney of ATS2 (7998812649).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2012._9._%ED%86%B5%EC%98%81%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Rep._of_Korea_Navy_Launching_ceremoney_of_ATS2_(7998812649).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/2012._9._%ED%86%B5%EC%98%81%ED%95%A8_%EC%A7%84%EC%88%98%EC%8B%9D_Rep._of_Korea_Navy_Launching_ceremoney_of_ATS2_%287998812649%29.jpg",
+    "width": 2000,
+    "height": 775,
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "date": "2012-09-04",
+    "license": {
+      "code": "CC-BY-SA-2.0",
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "credit": "写真：대한민국 국군 Republic of Korea Armed Forces ／ CC BY-SA 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 2.0（または互換の新しい版）で出す。画像の透かし（「Republic of Korea Navy」と Flickr の頁の URL）を消さない",
+    "origin_url": "https://www.flickr.com/photos/kormnd/7998812649",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KR-img-cls-ASR-1",
+    "country": "KR",
+    "depicts": [
+      "KR-cls-ASR",
+      "KR-ship-21-cheonghaejin"
+    ],
+    "caption": "清海鎮級",
+    "basis": "韓国国防部の Flickr の写真（2014 年 4 月の救助作業）。艦番号「21」の舷側の一部だけが写る。説明に청해진함（清海鎮）",
+    "hull_numbers_read": [
+      {
+        "ship": "KR-ship-21-cheonghaejin",
+        "number": "21"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "2014.4 세월호 구조 작전 (13956410506).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2014.4_%EC%84%B8%EC%9B%94%ED%98%B8_%EA%B5%AC%EC%A1%B0_%EC%9E%91%EC%A0%84_(13956410506).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/2014.4_%EC%84%B8%EC%9B%94%ED%98%B8_%EA%B5%AC%EC%A1%B0_%EC%9E%91%EC%A0%84_%2813956410506%29.jpg",
+    "width": 4724,
+    "height": 2862,
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "date": "2014-04-19",
+    "license": {
+      "code": "CC-BY-SA-2.0",
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "credit": "写真：대한민국 국군 Republic of Korea Armed Forces ／ CC BY-SA 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 2.0（または互換の新しい版）で出す",
+    "origin_url": "https://www.flickr.com/photos/kormnd/13956410506",
+    "retrieved": "2026-12-12",
+    "note": "艦の全体は写っていない（艦首寄りの舷側の近接）。Flickr の説明の撮影者は国防日報の記者"
+  },
+  {
+    "id": "TW-img-cls-keelung-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-keelung",
+      "TW-ship-1801-keelung"
+    ],
+    "caption": "基隆級（基隆）",
+    "basis": "作者の説明が「中華民國海軍基隆軍艦」。写真の艦番号「1801」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1801-keelung",
+        "number": "1801"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCS Keelung(DDG-1801).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCS_Keelung%28DDG-1801%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/ROCS_Keelung%28DDG-1801%29.jpg",
+    "width": 4512,
+    "height": 3008,
+    "author": "玄 史生",
+    "date": "2018-08-25",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄 史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/137596559@N07/30426537328/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-chengkung-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-chengkung",
+      "TW-ship-1109-changchien"
+    ],
+    "caption": "成功級（張騫）",
+    "basis": "作者の説明が「中華民國海軍張騫軍艦」。写真の艦番号「1109」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1109-changchien",
+        "number": "1109"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCS PFG2-1109.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCS_PFG2-1109.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/ROCS_PFG2-1109.jpg",
+    "width": 4000,
+    "height": 3000,
+    "author": "玄 史生",
+    "date": "2018-08-25",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄 史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/137596559@N07/44247872142/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-perry-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-perry",
+      "TW-ship-1112-mingchuan"
+    ],
+    "caption": "オリバー・ハザード・ペリー級（銘伝）",
+    "basis": "作者の説明が「基隆の一般公開、銘傳軍艦の左舷」。写真の艦番号「1112」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1112-mingchuan",
+        "number": "1112"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN PFG-1112 left side in Keelung 20190928b.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_PFG-1112_left_side_in_Keelung_20190928b.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/ROCN_PFG-1112_left_side_in_Keelung_20190928b.jpg",
+    "width": 4608,
+    "height": 2592,
+    "author": "Solomon203",
+    "date": "2019-09-28",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Solomon203 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-kangding-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-kangding",
+      "TW-ship-1203-sining"
+    ],
+    "caption": "康定級（西寧）",
+    "basis": "作者の説明が「康定級巡防艦西寧（PFG-1203）、基隆港で満艦飾」。写真の艦番号「1203」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1203-sining",
+        "number": "1203"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN Si Ning (PFG-1203) Shipped in Keelung Naval Pier 20150316a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_Si_Ning_%28PFG-1203%29_Shipped_in_Keelung_Naval_Pier_20150316a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/ROCN_Si_Ning_%28PFG-1203%29_Shipped_in_Keelung_Naval_Pier_20150316a.jpg",
+    "width": 4896,
+    "height": 3264,
+    "author": "玄史生",
+    "date": "2015-03-16",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-chiyang-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-chiyang",
+      "TW-ship-938-ningyang"
+    ],
+    "caption": "済陽級（寧陽）",
+    "basis": "作者の説明が「中正軍港に停泊する巡防艦寧陽」。写真の艦番号「938」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-938-ningyang",
+        "number": "938"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Ning Yang Shipped in Zhongzheng Naval Base 20130504a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ning_Yang_Shipped_in_Zhongzheng_Naval_Base_20130504a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Ning_Yang_Shipped_in_Zhongzheng_Naval_Base_20130504a.jpg",
+    "width": 4000,
+    "height": 3000,
+    "author": "玄史生",
+    "date": "2013-05-04",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：玄史生 ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-tuochiang-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-tuochiang",
+      "TW-ship-619-tachiang"
+    ],
+    "caption": "沱江級（塔江）",
+    "basis": "総統府の写真。説明に「ROCS Ta Chiang (PGG-619)」（塔江の就役式）。写真の艦首の艦番号「619」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-619-tachiang",
+        "number": "619"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "09.09 總統主持「海軍塔江軍艦成軍暨快速布雷艇交艇典禮」.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:09.09_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E6%B5%B7%E8%BB%8D%E5%A1%94%E6%B1%9F%E8%BB%8D%E8%89%A6%E6%88%90%E8%BB%8D%E6%9A%A8%E5%BF%AB%E9%80%9F%E5%B8%83%E9%9B%B7%E8%89%87%E4%BA%A4%E8%89%87%E5%85%B8%E7%A6%AE%E3%80%8D.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/09.09_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E6%B5%B7%E8%BB%8D%E5%A1%94%E6%B1%9F%E8%BB%8D%E8%89%A6%E6%88%90%E8%BB%8D%E6%9A%A8%E5%BF%AB%E9%80%9F%E5%B8%83%E9%9B%B7%E8%89%87%E4%BA%A4%E8%89%87%E5%85%B8%E7%A6%AE%E3%80%8D.jpg",
+    "width": 2048,
+    "height": 1365,
+    "author": "總統府",
+    "date": "2021-09-08",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：總統府（中華民國總統府、Flickr） ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/presidentialoffice/51438852588/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-jinchiang-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-jinchiang"
+    ],
+    "caption": "錦江級（新江）",
+    "basis": "作者の説明が「中正軍港の一般公開、移動する新江軍艦（PGG-606）の右舷」。写真の艦番号「606」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PGG-606右側.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PGG-606%E5%8F%B3%E5%81%B4.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/PGG-606%E5%8F%B3%E5%81%B4.jpg",
+    "width": 4896,
+    "height": 3264,
+    "author": "玄史生",
+    "date": "2018-08-25",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/137596559@N07/44314869161/",
+    "retrieved": "2026-12-12",
+    "note": "個艦は depicts に入れない：艦番号「606」の新江は退役した同型艦で、当方のデータ（ships.json）に無い。いまの錦江級は 610 の 1 隻だけ。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "TW-img-cls-kh6-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-kh6",
+      "TW-ship-61-kh6"
+    ],
+    "caption": "光華六号",
+    "basis": "作者の説明が「基隆港を出る光華六號飛彈快艇 FACG 61」。写真の艦番号「61」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-61-kh6",
+        "number": "61"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN FACG 61 Leaving Keelung Harbour 20150316b.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_FACG_61_Leaving_Keelung_Harbour_20150316b.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/ROCN_FACG_61_Leaving_Keelung_Harbour_20150316b.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "玄史生",
+    "date": "2015-03-16",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-hailung-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-hailung",
+      "TW-ship-794-haihu"
+    ],
+    "caption": "剣龍級（海虎）",
+    "basis": "総統府の写真。説明に「海虎軍艦に登る」（右奥は磐石）。写真のセイルの艦番号「794」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-794-haihu",
+        "number": "794"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "03.22 總統出席「海軍106年敦睦支隊啟航歡送暨潛艦國造設計啟動及合作備忘錄簽署」，登上海虎軍艦向海軍官兵揮手致意 (32740836384).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:03.22_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E6%B5%B7%E8%BB%8D106%E5%B9%B4%E6%95%A6%E7%9D%A6%E6%94%AF%E9%9A%8A%E5%95%9F%E8%88%AA%E6%AD%A1%E9%80%81%E6%9A%A8%E6%BD%9B%E8%89%A6%E5%9C%8B%E9%80%A0%E8%A8%AD%E8%A8%88%E5%95%9F%E5%8B%95%E5%8F%8A%E5%90%88%E4%BD%9C%E5%82%99%E5%BF%98%E9%8C%84%E7%B0%BD%E7%BD%B2%E3%80%8D%EF%BC%8C%E7%99%BB%E4%B8%8A%E6%B5%B7%E8%99%8E%E8%BB%8D%E8%89%A6%E5%90%91%E6%B5%B7%E8%BB%8D%E5%AE%98%E5%85%B5%E6%8F%AE%E6%89%8B%E8%87%B4%E6%84%8F_%2832740836384%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/03.22_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E6%B5%B7%E8%BB%8D106%E5%B9%B4%E6%95%A6%E7%9D%A6%E6%94%AF%E9%9A%8A%E5%95%9F%E8%88%AA%E6%AD%A1%E9%80%81%E6%9A%A8%E6%BD%9B%E8%89%A6%E5%9C%8B%E9%80%A0%E8%A8%AD%E8%A8%88%E5%95%9F%E5%8B%95%E5%8F%8A%E5%90%88%E4%BD%9C%E5%82%99%E5%BF%98%E9%8C%84%E7%B0%BD%E7%BD%B2%E3%80%8D%EF%BC%8C%E7%99%BB%E4%B8%8A%E6%B5%B7%E8%99%8E%E8%BB%8D%E8%89%A6%E5%90%91%E6%B5%B7%E8%BB%8D%E5%AE%98%E5%85%B5%E6%8F%AE%E6%89%8B%E8%87%B4%E6%84%8F_%2832740836384%29.jpg",
+    "width": 5760,
+    "height": 3840,
+    "author": "總統府",
+    "date": "2017-03-21",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：總統府（中華民國總統府、Flickr） ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/presidentialoffice/32740836384/",
+    "retrieved": "2026-12-12",
+    "note": "セイルの上に人物（総統）が写る"
+  },
+  {
+    "id": "TW-img-cls-haikun-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-haikun"
+    ],
+    "caption": "海鯤級",
+    "basis": "総統府の写真。題が「潛艦國造原型艦命名暨下水典禮」（2023-09-28 の命名・進水式）。造船所の建屋の中の艦の側面と艦尾。艦番号は写っていない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "09.28 總統主持「潛艦國造原型艦命名暨下水典禮」 - Flickr id 53217947207.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:09.28_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E6%BD%9B%E8%89%A6%E5%9C%8B%E9%80%A0%E5%8E%9F%E5%9E%8B%E8%89%A6%E5%91%BD%E5%90%8D%E6%9A%A8%E4%B8%8B%E6%B0%B4%E5%85%B8%E7%A6%AE%E3%80%8D_-_Flickr_id_53217947207.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/09.28_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E6%BD%9B%E8%89%A6%E5%9C%8B%E9%80%A0%E5%8E%9F%E5%9E%8B%E8%89%A6%E5%91%BD%E5%90%8D%E6%9A%A8%E4%B8%8B%E6%B0%B4%E5%85%B8%E7%A6%AE%E3%80%8D_-_Flickr_id_53217947207.jpg",
+    "width": 2048,
+    "height": 1134,
+    "author": "Taiwan Presidential Office",
+    "date": "2023-09-28",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：Taiwan Presidential Office（中華民國總統府、Flickr） ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/40092099@N04/53217947207/",
+    "retrieved": "2026-12-12",
+    "note": "個艦（TW-ship-711-haikun）は depicts に入れない：艦は式典の題による（艦番号は写っていない）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。手前に式典の人物が写る。進水式の時点の姿で、就役前"
+  },
+  {
+    "id": "TW-img-cls-haishih-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-haishih",
+      "TW-ship-791-haishih"
+    ],
+    "caption": "Hai Shih（海獅）",
+    "basis": "作者の説明が「基隆の一般公開、海獅軍艦（SS-791）の左舷」。写真のセイルの艦番号「791」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-791-haishih",
+        "number": "791"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN SS-791 left side in Keelung 20190928a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_SS-791_left_side_in_Keelung_20190928a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/ROCN_SS-791_left_side_in_Keelung_20190928a.jpg",
+    "width": 3400,
+    "height": 2550,
+    "author": "Solomon203",
+    "date": "2019-09-28",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Solomon203 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-panshih-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-panshih",
+      "TW-ship-532-panshi"
+    ],
+    "caption": "磐石級（磐石）",
+    "basis": "作者の説明が「2018 年の中正軍港の一般公開の磐石軍艦」。写真の艦番号「532」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-532-panshi",
+        "number": "532"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "磐石軍艦.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E7%A3%90%E7%9F%B3%E8%BB%8D%E8%89%A6.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/%E7%A3%90%E7%9F%B3%E8%BB%8D%E8%89%A6.jpg",
+    "width": 4896,
+    "height": 3264,
+    "author": "玄 史生",
+    "date": "2018-08-25",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄 史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/137596559@N07/43396331595/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-wuyi-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-wuyi",
+      "TW-ship-530-wuyi"
+    ],
+    "caption": "武夷",
+    "basis": "作者の説明が「中華民國海軍武夷軍艦、高雄港新濱碼頭に停泊」。写真の艦番号「530」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-530-wuyi",
+        "number": "530"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROC NAVY Wu-yi (AOE-530) in Port of Kaohsiung, Taiwan.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROC_NAVY_Wu-yi_%28AOE-530%29_in_Port_of_Kaohsiung%2C_Taiwan.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/ROC_NAVY_Wu-yi_%28AOE-530%29_in_Port_of_Kaohsiung%2C_Taiwan.JPG",
+    "width": 4000,
+    "height": 3000,
+    "author": "SSR2000",
+    "date": "2013-07-25",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：SSR2000 ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-yushan-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-yushan",
+      "TW-ship-1401-yushan"
+    ],
+    "caption": "玉山級（玉山）",
+    "basis": "作者の説明が「玉山軍艦（LPD-1401）の艦尾のドック」（2025 年の一般公開）。写真の舷側の艦番号「1401」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1401-yushan",
+        "number": "1401"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "114年全民國防知性之旅 玉山軍艦(LPD-1401)艦尾塢艙.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:114%E5%B9%B4%E5%85%A8%E6%B0%91%E5%9C%8B%E9%98%B2%E7%9F%A5%E6%80%A7%E4%B9%8B%E6%97%85_%E7%8E%89%E5%B1%B1%E8%BB%8D%E8%89%A6%28LPD-1401%29%E8%89%A6%E5%B0%BE%E5%A1%A2%E8%89%99.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/114%E5%B9%B4%E5%85%A8%E6%B0%91%E5%9C%8B%E9%98%B2%E7%9F%A5%E6%80%A7%E4%B9%8B%E6%97%85_%E7%8E%89%E5%B1%B1%E8%BB%8D%E8%89%A6%28LPD-1401%29%E8%89%A6%E5%B0%BE%E5%A1%A2%E8%89%99.jpg",
+    "width": 4032,
+    "height": 3024,
+    "author": "Miao870714",
+    "date": "2025-11-22",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Miao870714 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "艦尾の斜め後ろから、開いたウェルドックを写す。艦の全体は写っていない"
+  },
+  {
+    "id": "TW-img-cls-yungfeng-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-yungfeng",
+      "TW-ship-1302-yungchia"
+    ],
+    "caption": "永豊級（永嘉）",
+    "basis": "作者の説明が「左営軍港の一般公開、永豐級獵雷艦永嘉（MHC-1302）」。写真の艦番号「1302」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1302-yungchia",
+        "number": "1302"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN Yung Chia (MHC-1302) Shipped at No.7 East Pier, Zuoying Naval Base 20161112a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_Yung_Chia_%28MHC-1302%29_Shipped_at_No.7_East_Pier%2C_Zuoying_Naval_Base_20161112a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/ROCN_Yung_Chia_%28MHC-1302%29_Shipped_at_No.7_East_Pier%2C_Zuoying_Naval_Base_20161112a.jpg",
+    "width": 4896,
+    "height": 3264,
+    "author": "玄史生",
+    "date": "2016-11-12",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-yungjin-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-yungjin",
+      "TW-ship-1310-yungjin"
+    ],
+    "caption": "Yung Jin（永靖）",
+    "basis": "作者の説明が「中正軍港に停泊する永靖級獵雷艦永靖（MHC-1310）」。写真の艦番号「1310」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1310-yungjin",
+        "number": "1310"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN Yung Jin (MHC-1310) Shipped in Zhongzheng Naval Base 20130504a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_Yung_Jin_%28MHC-1310%29_Shipped_in_Zhongzheng_Naval_Base_20130504a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/ROCN_Yung_Jin_%28MHC-1310%29_Shipped_in_Zhongzheng_Naval_Base_20130504a.jpg",
+    "width": 3893,
+    "height": 2848,
+    "author": "玄史生",
+    "date": "2013-05-04",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：玄史生 ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-chungho-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-chungho",
+      "TW-ship-232-chungho"
+    ],
+    "caption": "Chung He（中和）",
+    "basis": "作者の説明が「中和級戰車登陸艦中和軍艦（LST-232）、高雄港に停泊」。写真の艦番号「232」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-232-chungho",
+        "number": "232"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN LST-232 at Port of Kaohsiung 20161217.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_LST-232_at_Port_of_Kaohsiung_20161217.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/ROCN_LST-232_at_Port_of_Kaohsiung_20161217.jpg",
+    "width": 4496,
+    "height": 3000,
+    "author": "Master COCO",
+    "date": "2016-12-17",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：Master COCO ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://www.flickr.com/photos/coco-master/30902531693/",
+    "retrieved": "2026-12-12",
+    "note": "艦首の斜め前から。手前にぼけた物が写る"
+  },
+  {
+    "id": "TW-img-cls-chunghai-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-chunghai",
+      "TW-ship-218-chungchie",
+      "TW-ship-227-chungming"
+    ],
+    "caption": "Chung Hai",
+    "basis": "総統府の写真（2017 年の漢光 33 号演習）。艦首の扉を開いて戦車を揚げる戦車揚陸艦 2 隻。写真の艦番号「218」と「227」。説明に艦名は無い",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-218-chungchie",
+        "number": "218"
+      },
+      {
+        "ship": "TW-ship-227-chungming",
+        "number": "227"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "05.25 總統視導漢光33號演習 34039387754 74491cd520 o.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:05.25_%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%B0%8E%E6%BC%A2%E5%85%8933%E8%99%9F%E6%BC%94%E7%BF%92_34039387754_74491cd520_o.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/05.25_%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%B0%8E%E6%BC%A2%E5%85%8933%E8%99%9F%E6%BC%94%E7%BF%92_34039387754_74491cd520_o.jpg",
+    "width": 2048,
+    "height": 1365,
+    "author": "總統府",
+    "date": "2017-05-25",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：總統府（中華民國總統府、Flickr） ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/presidentialoffice/34039387754/",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-takuan-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-takuan",
+      "TW-ship-1601-takuan"
+    ],
+    "caption": "Da-Quan（達観）",
+    "basis": "作者の説明が「左営軍港に停泊する海洋測量艦達觀（AGS-1601）、2015 年の一般公開」。写真の艦尾の艦番号「1601」と艦首の「TA KUAN」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-1601-takuan",
+        "number": "1601"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN Ta Kuan (AGS-1601) Shipped at Zuoying Naval Base 20151024a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_Ta_Kuan_%28AGS-1601%29_Shipped_at_Zuoying_Naval_Base_20151024a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/ROCN_Ta_Kuan_%28AGS-1601%29_Shipped_at_Zuoying_Naval_Base_20151024a.jpg",
+    "width": 4596,
+    "height": 2585,
+    "author": "玄史生",
+    "date": "2015-10-24",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-minjiang-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-minjiang"
+    ],
+    "caption": "Min Jiang",
+    "basis": "総統府の写真。題が「快速布雷艇首艇交艇典禮」（2020-12-14、快速布雷艇の 1 番艇の引き渡し式）。岸壁に着いた艇の艦首の斜め前。艦番号は読めない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "12.15 總統出席「高效能艦艇後續艦首艦命名、下水暨快速布雷艇首艇交艇典禮」- 50721841919.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:12.15_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E9%AB%98%E6%95%88%E8%83%BD%E8%89%A6%E8%89%87%E5%BE%8C%E7%BA%8C%E8%89%A6%E9%A6%96%E8%89%A6%E5%91%BD%E5%90%8D%E3%80%81%E4%B8%8B%E6%B0%B4%E6%9A%A8%E5%BF%AB%E9%80%9F%E5%B8%83%E9%9B%B7%E8%89%87%E9%A6%96%E8%89%87%E4%BA%A4%E8%89%87%E5%85%B8%E7%A6%AE%E3%80%8D-_50721841919.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/12.15_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E9%AB%98%E6%95%88%E8%83%BD%E8%89%A6%E8%89%87%E5%BE%8C%E7%BA%8C%E8%89%A6%E9%A6%96%E8%89%A6%E5%91%BD%E5%90%8D%E3%80%81%E4%B8%8B%E6%B0%B4%E6%9A%A8%E5%BF%AB%E9%80%9F%E5%B8%83%E9%9B%B7%E8%89%87%E9%A6%96%E8%89%87%E4%BA%A4%E8%89%87%E5%85%B8%E7%A6%AE%E3%80%8D-_50721841919.jpg",
+    "width": 2048,
+    "height": 1365,
+    "author": "總統府",
+    "date": "2020-12-14",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：總統府（中華民國總統府、Flickr） ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/presidentialoffice/50721927632/",
+    "retrieved": "2026-12-12",
+    "note": "個艦（TW-ship-1-minjiang など）は depicts に入れない：艦番号が読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。艦級は式典の題（快速布雷艇）による"
+  },
+  {
+    "id": "TW-img-cls-lcu1610-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-lcu1610",
+      "TW-ship-481-hecyun2"
+    ],
+    "caption": "Ho Zhi（合群）",
+    "basis": "作者の説明が「左営軍港の一般公開、通用登陸艇合群（LCU-481）の右舷」。写真の艦番号「481」",
+    "hull_numbers_read": [
+      {
+        "ship": "TW-ship-481-hecyun2",
+        "number": "481"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "ROCN Ho Chion (LCU-481) Shipped in Dong Teng Pier, Zuoying Naval Base 20141123a.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ROCN_Ho_Chion_%28LCU-481%29_Shipped_in_Dong_Teng_Pier%2C_Zuoying_Naval_Base_20141123a.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/ROCN_Ho_Chion_%28LCU-481%29_Shipped_in_Dong_Teng_Pier%2C_Zuoying_Naval_Base_20141123a.jpg",
+    "width": 4928,
+    "height": 3264,
+    "author": "玄史生",
+    "date": "2014-11-23",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：玄史生 ／ CC0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "TW-img-cls-hsuhai-1",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-hsuhai"
+    ],
+    "caption": "Hsu Hai（米海軍の時代のペンサコーラ）",
+    "basis": "米海軍の写真。説明に「USS Pensacola (LSD-38)」。写真の艦番号「38」（米海軍の番号）。台湾へ移る前の姿",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "USS Pensacola (LSD-38) transiting the Atlantic Ocean on 12 August 1988.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_Pensacola_%28LSD-38%29_transiting_the_Atlantic_Ocean_on_12_August_1988.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/USS_Pensacola_%28LSD-38%29_transiting_the_Atlantic_Ocean_on_12_August_1988.jpg",
+    "width": 2683,
+    "height": 1717,
+    "author": "PH2 Lipski, United States Navy",
+    "date": "1988-08-12",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy（PH2 Lipski, United States Navy）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国立公文書館の画像（NARA 6442943）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（TW-ship-193-hsuhai）は depicts に入れない：写真は米海軍の時代で、艦番号「38」は台湾の番号（193）と違う。台湾での改装の前の姿。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-cls-955-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-955"
+    ],
+    "caption": "ボレイ級",
+    "basis": "ロシア国防省の写真（2016 年、ヴィリュチンスクへの到着）。題に「ウラジーミル・モノマフ」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Прибытие РПКСН «Владимир Мономах» на в Вилючинске.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B8%D0%B1%D1%8B%D1%82%D0%B8%D0%B5_%D0%A0%D0%9F%D0%9A%D0%A1%D0%9D_%C2%AB%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%85%C2%BB_%D0%BD%D0%B0_%D0%B2_%D0%92%D0%B8%D0%BB%D1%8E%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B5.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%D0%9F%D1%80%D0%B8%D0%B1%D1%8B%D1%82%D0%B8%D0%B5_%D0%A0%D0%9F%D0%9A%D0%A1%D0%9D_%C2%AB%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%85%C2%BB_%D0%BD%D0%B0_%D0%B2_%D0%92%D0%B8%D0%BB%D1%8E%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B5.png",
+    "width": 1101,
+    "height": 717,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2016-09-26",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://xn--80ahclcogc6ci4h.xn--90anlfbebar6i.xn--p1ai/multimedia/photo/gallery.htm?id=32734@cmsPhotoGallery",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-551-vladimirmonomakh）は depicts に入れない：艦は題による。写真に艦番号は無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-cls-955A-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-955A"
+    ],
+    "caption": "ボレイA級",
+    "basis": "ロシア国防省の写真（2023 年、太平洋艦隊へ移ってカムチャツカに着いたところ）。説明に Generalissimus Suvorov",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Russian Navy SSBN Generalissimus Suvorov.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Russian_Navy_SSBN_Generalissimus_Suvorov.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Russian_Navy_SSBN_Generalissimus_Suvorov.jpg",
+    "width": 550,
+    "height": 390,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2023-10-16",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://function.mil.ru/news_page/country/more.htm?id=12482196@egNews",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-553-generalissimussuvorov）は depicts に入れない：艦は説明による。写真に艦番号は無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。縮小画像は 550 px と小さい"
+  },
+  {
+    "id": "RU-img-cls-949A-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-949A"
+    ],
+    "caption": "オスカーII級",
+    "basis": "ウラジオストクの海軍記念日の予行（2008）。艦橋に艦名「ОМСК」",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "АПЛ Омск. Парад ВМФ Владивосток 2008.07.25.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%9F%D0%9B_%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/%D0%90%D0%9F%D0%9B_%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.jpg",
+    "width": 1200,
+    "height": 753,
+    "author": "Alex omen",
+    "date": "2008-07-25",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Alex omen ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-186-omsk）は depicts に入れない：写真で読めるのは艦名で、艦番号ではない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-cls-885M-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-885M"
+    ],
+    "caption": "ヤーセンM級",
+    "basis": "ロシア国防省の写真（2021 年、北方艦隊の基地に着いた「カザン」）。太平洋艦隊の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "The nuclear submarine Kazan has arrived at a permanent base in the Northern Fleet. May 2021.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_nuclear_submarine_Kazan_has_arrived_at_a_permanent_base_in_the_Northern_Fleet._May_2021.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/The_nuclear_submarine_Kazan_has_arrived_at_a_permanent_base_in_the_Northern_Fleet._May_2021.png",
+    "width": 875,
+    "height": 617,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2021-06-02",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://xn--80ahclcogc6ci4h.xn--90anlfbebar6i.xn--p1ai/multimedia/photo/gallery.htm?id=94178@cmsPhotoGallery",
+    "retrieved": "2026-12-12",
+    "note": "写っているのは北方艦隊の K-561 カザン（同じ 885M 型）。太平洋艦隊の艇の写真は利用条件の明らかなものが見つからなかった。Commons の頁には Mil.ru の表示と CC BY-SA 4.0 の表示が並ぶ。ここでは Mil.ru（CC BY 4.0）で表示する"
+  },
+  {
+    "id": "RU-img-cls-971-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-971"
+    ],
+    "caption": "アクラ級",
+    "basis": "ウラジオストクの海軍記念日の予行（2008）。作者の説明が K-419「クズバス」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "К-419 Кузбасс. Парад ВМФ Владивосток 2008.07.25.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9A-419_%D0%9A%D1%83%D0%B7%D0%B1%D0%B0%D1%81%D1%81._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/%D0%9A-419_%D0%9A%D1%83%D0%B7%D0%B1%D0%B0%D1%81%D1%81._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.JPG",
+    "width": 1200,
+    "height": 800,
+    "author": "Alex omen",
+    "date": "2008-07-25",
+    "license": {
+      "code": "CC-BY-3.0",
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "credit": "写真：Alex omen ／ CC BY 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-419-kuzbass）は depicts に入れない：艦は作者の説明による。写真に艦番号は無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-cls-877-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-877"
+    ],
+    "caption": "キロ級（877 型）",
+    "basis": "ロシア国防省の写真（2017 年、修理と近代化を終えた艇の出迎え）。艦橋の前の札に艦名「コムソモリスク・ナ・アムーレ」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Торжественная церемония встречи дизельной подводной лодки «Комсомольск-на-Амуре» после проведенного ремонта и модернизации.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D1%80%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F_%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8_%D0%B4%D0%B8%D0%B7%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D0%B4%D0%B2%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9_%D0%BB%D0%BE%D0%B4%D0%BA%D0%B8_%C2%AB%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA-%D0%BD%D0%B0-%D0%90%D0%BC%D1%83%D1%80%D0%B5%C2%BB_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0_%D0%B8_%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/%D0%A2%D0%BE%D1%80%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F_%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8_%D0%B4%D0%B8%D0%B7%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D0%B4%D0%B2%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9_%D0%BB%D0%BE%D0%B4%D0%BA%D0%B8_%C2%AB%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA-%D0%BD%D0%B0-%D0%90%D0%BC%D1%83%D1%80%D0%B5%C2%BB_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0_%D0%B8_%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.png",
+    "width": 1072,
+    "height": 739,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2017-01-27",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://xn--80ahclcogc6ci4h.xn--90anlfbebar6i.xn--p1ai/multimedia/photo/gallery.htm?id=35126@cmsPhotoGallery",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-187-komsomolsknaamure）は depicts に入れない：写真で読めるのは札の艦名で、艦番号ではない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。奥にもう 1 隻の潜水艦が写る"
+  },
+  {
+    "id": "RU-img-cls-636-3-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-636.3"
+    ],
+    "caption": "改キロ級（636.3 型）",
+    "basis": "ロシア国防省の写真（2023 年の海軍記念日の観艦式）。艦橋に艦名「УФА」。真横から",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Russian Navy Submarine Ufa.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Russian_Navy_Submarine_Ufa.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Russian_Navy_Submarine_Ufa.jpg",
+    "width": 1200,
+    "height": 800,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2023-07-23",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://xn--80ahclcogc6ci4h.xn--90anlfbebar6i.xn--p1ai/multimedia/photo/gallery.htm?id=126408@cmsPhotoGallery",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-588-ufa）は depicts に入れない：写真で読めるのは艦名で、艦番号ではない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。撮影はサンクトペテルブルク沖（太平洋艦隊へ回航する前）"
+  },
+  {
+    "id": "RU-img-cls-1164-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1164",
+      "RU-ship-011-varyag"
+    ],
+    "caption": "スラヴァ級（ヴァリャーグ）",
+    "basis": "統幕の発表（スラバ級ミサイル巡洋艦）と写真の艦番号「011」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-011-varyag",
+        "number": "011"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Varyag 011 20150715.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Varyag_011_20150715.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Varyag_011_20150715.png",
+    "width": 1500,
+    "height": 396,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-07-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150710_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150710_05.pdf",
+    "retrieved": "2026-12-12",
+    "note": "撮影日は発表の本文（7 月 9 日の確認）による。Commons の日付（2015-07-15）は登録の日"
+  },
+  {
+    "id": "RU-img-cls-1155-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1155",
+      "RU-ship-564-admiraltributs"
+    ],
+    "caption": "ウダロイ級（アドミラル・トリブツ）",
+    "basis": "統幕の発表（ウダロイⅠ級駆逐艦）と写真の艦番号「564」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-564-admiraltributs",
+        "number": "564"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Admiral Tributs 564 2021Oct.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Admiral_Tributs_564_2021Oct.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Admiral_Tributs_564_2021Oct.png",
+    "width": 1403,
+    "height": 488,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-10-22",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-20380-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-20380",
+      "RU-ship-339-aldartsydenzhapov"
+    ],
+    "caption": "ステレグシチー級（ゲローイ・ロシースコイ・フェジェラーツィイ・アルダル・ツィデンジャポフ）",
+    "basis": "統幕の発表（ステレグシチー級フリゲート）と写真の艦番号「339」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-339-aldartsydenzhapov",
+        "number": "339"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Steregushchiy-class corvette 339 2021Oct.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Steregushchiy-class_corvette_339_2021Oct.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Steregushchiy-class_corvette_339_2021Oct.png",
+    "width": 1403,
+    "height": 576,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-10-22",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-20385-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-20385",
+      "RU-ship-337-gremyashchiy"
+    ],
+    "caption": "グレミャーシチー級（グレミャーシチー）",
+    "basis": "ブルネイのムアラ港での一般公開（2025-12-10）。写真の艦番号「337」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-337-gremyashchiy",
+        "number": "337"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Russian corvette Gremyashchiy in Brunei - 50.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Russian_corvette_Gremyashchiy_in_Brunei_-_50.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Russian_corvette_Gremyashchiy_in_Brunei_-_50.jpg",
+    "width": 6960,
+    "height": 4640,
+    "author": "Yu Chu Chin",
+    "date": "2025-12-10",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Yu Chu Chin ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "岸壁から斜め前方を撮ったもの。艦番号の下半分に柵が重なるが、3 桁は読める"
+  },
+  {
+    "id": "RU-img-cls-12341-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-12341",
+      "RU-ship-423-smerch"
+    ],
+    "caption": "ナヌチカIII級（スメルチ）",
+    "basis": "統幕の発表（P-3C の撮影、2019-07-15）と写真の艦番号「423」。近代化の後で、ウラン（3M24）の 4 連装発射機を積む",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-423-smerch",
+        "number": "423"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Russian corvette Smerch (423), after upgrades (2019).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Russian_corvette_Smerch_(423)%2C_after_upgrades_(2019).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Russian_corvette_Smerch_%28423%29%2C_after_upgrades_%282019%29.jpg",
+    "width": 2500,
+    "height": 1048,
+    "author": "防衛省統合幕僚監部",
+    "date": "2019-07-15",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190716_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190716_01.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-12411-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-12411",
+      "RU-ship-940-r11"
+    ],
+    "caption": "タランタルIII級（R-11）",
+    "basis": "統幕の発表（タランタルⅢ級ミサイル護衛哨戒艇）と写真の艦番号「940」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-940-r11",
+        "number": "940"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "R-11 940 20130812.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:R-11_940_20130812.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/R-11_940_20130812.png",
+    "width": 731,
+    "height": 287,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-08-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130814.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130814.pdf",
+    "retrieved": "2026-12-12",
+    "note": "画像は 731 px と小さい"
+  },
+  {
+    "id": "RU-img-cls-1124-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1124",
+      "RU-ship-369-kholmsk"
+    ],
+    "caption": "グリシャ級（ホルムスク）",
+    "basis": "統幕の発表（グリシャⅢ級小型フリゲート）と写真の艦番号「369」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-369-kholmsk",
+        "number": "369"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Grisha class corvettes 369 20140820.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Grisha_class_corvettes_369_20140820.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Grisha_class_corvettes_369_20140820.png",
+    "width": 1500,
+    "height": 571,
+    "author": "防衛省統合幕僚監部",
+    "date": "2014-08-20",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2014/p20140821_1.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2014/p20140821_1.pdf",
+    "retrieved": "2026-12-12",
+    "note": "統幕の表記はグリシャⅢ級。NATO 名のグリシャⅠ／Ⅲ級が 1124 型、グリシャⅤ級が 1124M 型（Commons の分類も同じ）"
+  },
+  {
+    "id": "RU-img-cls-1124M-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1124M",
+      "RU-ship-375-mpk82"
+    ],
+    "caption": "グリシャIII／V級（1124M 型）（MPK-82）",
+    "basis": "統幕の発表（グリシャⅤ級小型フリゲート）と写真の艦番号「375」。後部に単装砲",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-375-mpk82",
+        "number": "375"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Grisha class corvettes 375 20140820.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Grisha_class_corvettes_375_20140820.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Grisha_class_corvettes_375_20140820.png",
+    "width": 1500,
+    "height": 585,
+    "author": "防衛省統合幕僚監部",
+    "date": "2014-08-20",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2014/p20140821_1.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2014/p20140821_1.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-775-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-775",
+      "RU-ship-066-oslyabya"
+    ],
+    "caption": "ロプーチャ級（オスリャービャ）",
+    "basis": "統幕の発表（ロプチャーⅠ級戦車揚陸艦）と写真の艦番号「066」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-066-oslyabya",
+        "number": "066"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Oslyabya 066 20130923.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Oslyabya_066_20130923.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Oslyabya_066_20130923.png",
+    "width": 1471,
+    "height": 538,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-09-23",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130924.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130924.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-775M-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-775M",
+      "RU-ship-077-peresvet"
+    ],
+    "caption": "ロプーチャII級（775M 型）（ペレスヴェト）",
+    "basis": "米海軍の写真（1996 年、ウラジオストク沖の米露の演習 Cooperation From the Sea '96）。写真の艦番号「077」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-077-peresvet",
+        "number": "077"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Russian Ropucha II Class landing craft.JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Russian_Ropucha_II_Class_landing_craft.JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Russian_Ropucha_II_Class_landing_craft.JPEG",
+    "width": 1624,
+    "height": 998,
+    "author": "Jeff Viano, U.S. Navy",
+    "date": "1996-08-16",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy（Jeff Viano）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（VIRIN 960816-N-3149V-003）",
+    "retrieved": "2026-12-12",
+    "note": "1996 年の写真で古い。同じ画像が「Defense.gov News Photo 960816-N-3149V-003.jpg」としても Commons にある"
+  },
+  {
+    "id": "RU-img-cls-1171-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1171",
+      "RU-ship-081-nikolaivilkov"
+    ],
+    "caption": "タピール級（ニコライ・ヴィリコフ）",
+    "basis": "統幕の発表（アリゲーターⅣ級戦車揚陸艦）と写真の艦番号「081」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-081-nikolaivilkov",
+        "number": "081"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Nikolay Vilkov 081 20130923.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nikolay_Vilkov_081_20130923.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nikolay_Vilkov_081_20130923.png",
+    "width": 1458,
+    "height": 509,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-09-23",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130924.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130924.pdf",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "RU-img-cls-266M-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-266M"
+    ],
+    "caption": "ナチャ級",
+    "basis": "セヴァストポリの岸壁の「イワン・ゴルベツ」（2005）。艦番号「911」。作者の説明が 266M 型",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "IvanGolubets2005Sevastopol.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:IvanGolubets2005Sevastopol.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/IvanGolubets2005Sevastopol.jpg",
+    "width": 1280,
+    "height": 960,
+    "author": "Vyacheslav Argenberg",
+    "date": "2005-08-30",
+    "license": {
+      "code": "CC-BY-2.0",
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "credit": "写真：Vyacheslav Argenberg ／ CC BY 2.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "https://www.flickr.com/photos/argenberg/178930408/",
+    "retrieved": "2026-12-12",
+    "note": "写っているのは黒海艦隊の艦。右奥に同型の 909、左に別の艦が写る。1 枚目の CC0 の表示が確かめにくいときの控え"
+  },
+  {
+    "id": "RU-img-cls-12700-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-12700"
+    ],
+    "caption": "アレクサンドリト級",
+    "basis": "ロシア国防省の写真（2016 年、バルト艦隊に入った 1 番艦「アレクサンドル・オブホフ」）。艦番号「507」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "«Александр Обухов».jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%C2%AB%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9E%D0%B1%D1%83%D1%85%D0%BE%D0%B2%C2%BB.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/%C2%AB%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9E%D0%B1%D1%83%D1%85%D0%BE%D0%B2%C2%BB.jpg",
+    "width": 900,
+    "height": 600,
+    "author": "Ministry of Defence of the Russian Federation",
+    "date": "2016-12-09",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：Ministry of Defence of the Russian Federation（ロシア連邦国防省、mil.ru） ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "origin_url": "http://function.mil.ru/news_page/country/more.htm?id=12106018@egNews",
+    "retrieved": "2026-12-12",
+    "note": "写っているのはバルト艦隊の 1 番艦（同じ 12700 型）で、太平洋艦隊の艦ではない"
+  },
+  {
+    "id": "RU-img-cls-1265-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1265"
+    ],
+    "caption": "ソーニャ級",
+    "basis": "統幕の発表（ソニア級沿岸掃海艇）。艦番号「553」。Commons の題に BT-245",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "BT-245 553 20130812.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:BT-245_553_20130812.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/BT-245_553_20130812.png",
+    "width": 720,
+    "height": 293,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-08-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130814.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130814.pdf",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-bt245）は depicts に入れない：写真の艦番号「553」は ships.json に無い（BT-245 は艦番号の記載が無い）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。画像は 720 px と小さい"
+  },
+  {
+    "id": "RU-img-cls-864-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-864",
+      "RU-ship-208-kurily"
+    ],
+    "caption": "ヴィシニャ級（クリル）",
+    "basis": "統幕の発表（ヴィシニャ級情報収集艦、艦番号「２０８」）と写真の艦番号「ССВ-208」",
+    "hull_numbers_read": [
+      {
+        "ship": "RU-ship-208-kurily",
+        "number": "208"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Meridian class medium intelligence ship 208 20230804.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Meridian_class_medium_intelligence_ship_208_20230804.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Meridian_class_medium_intelligence_ship_208_20230804.png",
+    "width": 687,
+    "height": 266,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-08-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230807_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230807_01.pdf",
+    "retrieved": "2026-12-12",
+    "note": "Commons の題は Meridian class だが、発表の表記はヴィシニャ級で、写真もヴィシニャ級（前後に大きなレドーム 2 基）。画像は 687 px と小さい"
+  },
+  {
+    "id": "RU-img-cls-1826-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1826"
+    ],
+    "caption": "バルザム級",
+    "basis": "米国防総省の写真（1991 年、ハワイ近海）。真横から。艦番号「ССВ-493」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Balzam class near Hawaii 1991 (side view).JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Balzam_class_near_Hawaii_1991_(side_view).JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Balzam_class_near_Hawaii_1991_%28side_view%29.JPEG",
+    "width": 2793,
+    "height": 1890,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1991",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（VIRIN DN-SC-91-10257）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.defenseimagery.mil",
+    "origin": "米国防総省の画像（VIRIN DN-SC-91-10257）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-80-pribaltika）は depicts に入れない：写真の艦番号「493」は ships.json に無い（Commons の分類は「アジア」）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。1991 年の写真で古い"
+  },
+  {
+    "id": "RU-img-cls-320-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-320"
+    ],
+    "caption": "オビ級",
+    "basis": "統幕の発表（オビ級病院船）。Commons の題に IRTYSH",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "IRTYSH 20130923.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:IRTYSH_20130923.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/IRTYSH_20130923.png",
+    "width": 1474,
+    "height": 412,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-09-23",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130924.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130924.pdf",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-irtysh）は depicts に入れない：艦は Commons の題による。写真に艦番号は無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
+  },
+  {
+    "id": "RU-img-cls-1559V-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-1559V"
+    ],
+    "caption": "ボリス・チリキン級",
+    "basis": "統幕の発表（ボリスチリキン級補給艦）。Commons の題に BORIS BUTOMA",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "BORIS BUTOMA 20130812.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:BORIS_BUTOMA_20130812.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/BORIS_BUTOMA_20130812.png",
+    "width": 720,
+    "height": 226,
+    "author": "防衛省統合幕僚監部",
+    "date": "2013-08-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130814.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130814.pdf",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-borisbutoma）は depicts に入れない：艦は Commons の題による。写真に艦番号は無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。画像は 720 px と小さい"
+  },
+  {
+    "id": "RU-img-cls-dubna-1",
+    "country": "RU",
+    "depicts": [
+      "RU-cls-dubna"
+    ],
+    "caption": "ドゥブナ級",
+    "basis": "米国防総省の写真（1994 年）。説明に太平洋艦隊のドゥブナ級補給油槽船 Pechenga。上空から右舷を撮ったもの",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Medium ocean tanker \"Pechenga\" in 1994.JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Medium_ocean_tanker_%22Pechenga%22_in_1994.JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Medium_ocean_tanker_%22Pechenga%22_in_1994.JPEG",
+    "width": 2780,
+    "height": 1005,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1994",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（VIRIN DN-SC-97-01623）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "http://www.defenseimagery.mil",
+    "origin": "米国防総省の画像（VIRIN DN-SC-97-01623）",
+    "retrieved": "2026-12-12",
+    "note": "個艦（RU-ship-pechenga）は depicts に入れない：艦は米国防総省の説明による。写真で艦番号は読めない。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる。1994 年の写真で古い"
+  },
+  {
+    "id": "KP-img-cls-najin-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-najin",
+      "KP-ship-531"
+    ],
+    "caption": "羅津級",
+    "basis": "米国防総省の 1993 年の空中写真。説明に「NAJIN class corvette 531」。艦番号「531」",
+    "hull_numbers_read": [
+      {
+        "ship": "KP-ship-531",
+        "number": "531"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "North Korean Navy corvette.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_corvette.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/North_Korean_Navy_corvette.jpg",
+    "width": 2390,
+    "height": 1650,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1993-05-01",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（DN-SC-94-01224）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国防総省の画像（DN-SC-94-01224）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KP-img-cls-sariwon-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-sariwon",
+      "KP-ship-671"
+    ],
+    "caption": "沙里院級",
+    "basis": "米国防総省の 1993 年の空中写真。艦番号「671」は ships.json の沙里院級の 671 と合う。米国防総省の説明は 1938 年にソ連海軍向けに造られた T 級の哨戒艦とする",
+    "hull_numbers_read": [
+      {
+        "ship": "KP-ship-671",
+        "number": "671"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "North Korean Navy ship.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_ship.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/North_Korean_Navy_ship.jpg",
+    "width": 2400,
+    "height": 1620,
+    "author": "米国防総省（撮影者の名は Commons に無い）",
+    "date": "1993-05-01",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. DoD（DN-SC-94-01225）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国防総省の画像（DN-SC-94-01225）",
+    "retrieved": "2026-12-12",
+    "note": "艦級が食い違う：米国防総省の説明は「T-Class patrol combatant」（1938 年建造、1950 年代半ばに移管。当方のフーガス級に当たる）で、当方は 671 を英 WP に拠って沙里院級とする。沙里院級はこの型を元にした艦で、写真だけでは見分けていない"
+  },
+  {
+    "id": "KP-img-cls-sango-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-sango"
+    ],
+    "caption": "サンオ型",
+    "basis": "1996 年に江陵の沖で座礁した艦。江陵の統一公園で陸に揚げて展示。作者の説明が Sang-O 級",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Gangneung sub 8990.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gangneung_sub_8990.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gangneung_sub_8990.jpg",
+    "width": 4272,
+    "height": 2848,
+    "author": "Idobi",
+    "date": "2012-09-30",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Idobi ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "展示の艦で、1996 年に捕獲された時の姿"
+  },
+  {
+    "id": "KP-img-cls-taechong-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-taechong"
+    ],
+    "caption": "テチョン級（識別図）",
+    "basis": "米海兵隊情報部（MCIA）の『North Korea Country Handbook』（1997）の識別図。図の説明は「TAECHONG I/II patrol craft」。写真でなく線画",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "TAECHONG PC.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:TAECHONG_PC.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/TAECHONG_PC.jpg",
+    "width": 450,
+    "height": 360,
+    "author": "Marine Corps Intelligence Activity（米海兵隊情報部）",
+    "date": "1997",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "図：U.S. Marine Corps Intelligence Activity（North Korea Country Handbook, 1997）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://fas.org/nuke/guide/dprk/nkor.pdf",
+    "origin": "米海兵隊情報部『North Korea Country Handbook』（1997）",
+    "retrieved": "2026-12-12",
+    "note": "写真でなく側面と影絵の識別図"
+  },
+  {
+    "id": "KP-img-cls-nampo-lcpa-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-nampo-lcpa"
+    ],
+    "caption": "南浦型（識別図）",
+    "basis": "米海兵隊情報部（MCIA）の『North Korea Country Handbook』（1997）の識別図。図の題は「NAMPO LCP」。写真でなく線画",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Nampo LCP Landing Craft.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Nampo_LCP_Landing_Craft.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Nampo_LCP_Landing_Craft.png",
+    "width": 419,
+    "height": 351,
+    "author": "Marine Corps Intelligence Activity（米海兵隊情報部）",
+    "date": "1997",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "図：U.S. Marine Corps Intelligence Activity（North Korea Country Handbook, 1997）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin_url": "https://fas.org/nuke/guide/dprk/nkor.pdf",
+    "origin": "米海兵隊情報部『North Korea Country Handbook』（1997）",
+    "retrieved": "2026-12-12",
+    "note": "写真でなく側面と影絵の識別図"
+  },
+  {
+    "id": "KP-img-cls-romeo-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-romeo"
+    ],
+    "caption": "ロメオ型（中国海軍の艦）",
+    "basis": "米海軍の 1989 年の写真。説明に「Chinese navy Romeo class submarine」。中国海軍の艦（艦番号 250）で、北朝鮮の艦ではない。司令塔の周りだけが写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Chinese Romeo class submarine.JPEG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chinese_Romeo_class_submarine.JPEG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Chinese_Romeo_class_submarine.JPEG",
+    "width": 1880,
+    "height": 2810,
+    "author": "PH1 Mike Flynn",
+    "date": "1989-05-19",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（PH1 Mike Flynn）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国防総省の画像（DN-ST-89-08256）",
+    "retrieved": "2026-12-12",
+    "note": "中国海軍の 033 型（ロメオ級）。人物が写るので、宣伝に使うと見える使い方をしない"
+  },
+  {
+    "id": "KP-img-cls-osa-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-osa"
+    ],
+    "caption": "オーサ型（ソ連海軍の艇）",
+    "basis": "米海軍の 1983 年の写真。説明に「Soviet Osa I Class fast attack craft-missile」。ソ連海軍の艇を艦首から写したもので、北朝鮮の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Project205-1983.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Project205-1983.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Project205-1983.jpg",
+    "width": 3000,
+    "height": 2339,
+    "author": "PH2 Beech",
+    "date": "1983-10-26",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（PH2 Beech）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米国防総省の画像（DN-SN-84-01771）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KP-img-cls-huangfeng-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-huangfeng"
+    ],
+    "caption": "黄峰級（中国海軍の艇）",
+    "basis": "青島の海軍博物館で展示の 3101 号。説明は 6621 型導弾艇。Commons では 021 型の分類に入る。中国海軍の艇で、北朝鮮の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "青岛海军博物馆3101号导弹艇.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B2%9B%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%863101%E5%8F%B7%E5%AF%BC%E5%BC%B9%E8%89%87.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/%E9%9D%92%E5%B2%9B%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%863101%E5%8F%B7%E5%AF%BC%E5%BC%B9%E8%89%87.jpg",
+    "width": 2960,
+    "height": 1973,
+    "author": "---=XEON=---（切り出し：StefanTsingtauer）",
+    "date": "2015-08-22",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：---=XEON=---（切り出し：StefanTsingtauer） ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Commons の「Qingdao Naval Museum 2015 - panoramio.jpg」から切り出し（元は Panoramio）",
+    "retrieved": "2026-12-12",
+    "note": "展示の艇"
+  },
+  {
+    "id": "KP-img-cls-komar-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-komar"
+    ],
+    "caption": "コマール型（エジプト海軍の艇）",
+    "basis": "1976 年のスエズ湾。作者の説明（ヘブライ語）は、イスラエル海軍のサール 2 型がエジプトのコマール型に付き添うところ。コマール型は右奥の小さく写る艇で、北朝鮮の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Saar2Komar1976.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Saar2Komar1976.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Saar2Komar1976.jpg",
+    "width": 1478,
+    "height": 861,
+    "author": "ניר מאור",
+    "date": "1976",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：ניר מאור ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-12",
+    "note": "手前の大きな艇はイスラエル海軍のサール 2 型で、この艦級ではない"
+  },
+  {
+    "id": "KP-img-cls-hainan-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-hainan"
+    ],
+    "caption": "ハイナン級（中国海軍の艇）",
+    "basis": "作者の説明が「Hainan-class patrol craft of China」。艦番号 695 の中国海軍の艇（2 隻が横付け）で、北朝鮮の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PLANavyGunBoat695.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PLANavyGunBoat695.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/PLANavyGunBoat695.jpg",
+    "width": 750,
+    "height": 241,
+    "author": "Lukacs",
+    "date": "2006-08-27",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Lukacs ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work（Commons の頁は作者を Lukacs と書く）",
+    "retrieved": "2026-12-12"
+  },
+  {
+    "id": "KP-img-cls-shanghai2-1",
+    "country": "KP",
+    "depicts": [
+      "KP-cls-shanghai2"
+    ],
+    "caption": "シャンハイII級（中国海軍の艇）",
+    "basis": "作者の説明が「611 艇は 62 級護衛艇」。展示の中国海軍の艇で、北朝鮮の艇ではない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "中国人民解放军海军611艇.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E6%B5%B7%E5%86%9B611%E8%89%87.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E6%B5%B7%E5%86%9B611%E8%89%87.jpg",
+    "width": 1920,
+    "height": 1080,
+    "author": "Zzkak47",
+    "date": "2011-12-10",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Zzkak47 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-12",
+    "note": "艦番号 611 は中国海軍の番号で、北朝鮮の沙里院級の 611（KP-ship-611）とは別の艇"
   }
 ]

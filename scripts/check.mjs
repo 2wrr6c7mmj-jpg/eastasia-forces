@@ -451,11 +451,14 @@ export function checkData(data, files = {}, options = {}) {
     else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
   });
 
-  // 3. 艦種の記号が重ならない
+  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）がすべて先で、補助艦艇（auxiliary）が後
   const typeCodes = new Set();
+  let auxFrom = null;
   data.shipTypes.forEach((t, i) => {
     if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
     typeCodes.add(t.code);
+    if (t.category === 'auxiliary' && auxFrom === null) auxFrom = t.code;
+    if (t.category === 'combatant' && auxFrom !== null) err('shipTypes', `/${i}/category`, `戦闘艦艇の ${t.code} が補助艦艇（${auxFrom} から）の後にある`);
   });
 
   // 4. ID が全体で重ならず、接頭辞の国が country と合う

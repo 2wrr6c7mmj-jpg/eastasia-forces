@@ -5,9 +5,13 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["code", "name_ja", "name_en"],
+    "required": ["code", "category", "name_ja", "name_en"],
     "properties": {
       "code": { "$ref": "defs.schema.json#/$defs/shipTypeCode" },
+      "category": {
+        "description": "区分：combatant＝戦闘艦艇、auxiliary＝補助艦艇（揚陸艦艇を含む）。並びは戦闘艦艇がすべて先",
+        "enum": ["combatant", "auxiliary"]
+      },
       "name_ja": { "type": "string", "minLength": 1 },
       "name_en": { "type": "string", "minLength": 1 },
       "local_names": {
