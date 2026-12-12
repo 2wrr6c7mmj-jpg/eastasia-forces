@@ -1862,15 +1862,15 @@ test('長い頁の区切り：艦級の節の見出しは帯、節どうしは�
   assert.match(rule('.bk-ship[open] > summary'), /border-bottom: 1px solid var\(--line-2\)/);
 });
 
-test('最初の画面：題の下は説明の文でなく、使い方とほかの 2 つのサイトへの link', () => {
+test('最初の画面：題の下は説明の文でなく使い方の link。ほかの 2 つのサイトへの link は上の帯だけで、題の下に重ねない（2026-12-13）', () => {
   assert.deepEqual(SISTER_SITES, [['NOTAM Watch', 'https://notam-watch.pages.dev/'], ['東アジア情勢観測', 'https://observatory-watch.pages.dev/']]);
   for (const country of COUNTRY_CODES) {
     const html = page(hashOf('home', null, countryParams(country))).html;
     assert.ok(!html.includes('値ごとに出典と確度'), country);
     assert.ok(!html.includes('class="sub"'), country);
     const head = html.slice(0, html.indexOf('</header>'));
-    assert.match(head, /<nav class="homelinks" aria-label="案内"><a href="#\/guide">使い方<\/a>/);
-    for (const [name, url] of SISTER_SITES) assert.ok(head.includes(`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}<span class="ext" aria-hidden="true">↗</span></a>`), name);
+    assert.match(head, /<nav class="homelinks" aria-label="案内"><a href="#\/guide">使い方<\/a><\/nav>/);
+    for (const [, url] of SISTER_SITES) assert.ok(!html.includes(url), `${country}：${url}`);
   }
 });
 
