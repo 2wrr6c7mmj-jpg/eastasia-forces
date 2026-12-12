@@ -1198,16 +1198,17 @@ test('艦種の記号の訳：押すと開き、もう一度押すか外を押�
   assert.match(app, /Escape/);
 });
 
-test('長い頁：艦種の順は中国の頁が土台。中国に無い艦種は近い艦種の隣（CVN → CV、DDH → DDG → DD、SSBN → SSGN → SSN）、巻末に装備編と出典', () => {
+test('長い頁：艦種は戦闘艦艇（空母 → 水上戦闘艦 → 哨戒艇 → 機雷戦艦艇 → 潜水艦）→ 補助艦艇（揚陸艦艇 → その他）の順、巻末に装備編と出典', () => {
   const d = db();
   const codes = bookOrder(d).map((g) => g.code);
   const vocab = d.shipTypes.map((t) => t.code);
-  // 中国の頁の順（2026-12-12 時点）。ここに並ぶ艦種の前後はこの順のまま
-  const cn = ['CV', 'LHD', 'LPD', 'LST', 'LSM', 'LCAC', 'CG', 'DDG', 'FFG', 'FFL', 'PG', 'PTG', 'PC', 'MCM', 'MSO', 'MSC', 'SSBN', 'SSN', 'SSK', 'SSB', 'AOE', 'AOR', 'AFS', 'AS', 'ASR', 'AGI', 'AGS', 'AGOS', 'AGM', 'AH', 'ATF', 'AX'];
-  assert.deepEqual(vocab.filter((c) => cn.includes(c)), cn, '中国の頁の順');
   assert.equal(codes[0], 'CV', '既定は中国の頁');
   const at = (c) => vocab.indexOf(c);
-  for (const [x, y] of [['CVN', 'CV'], ['CVM', 'LHA'], ['LHA', 'LHD'], ['CG', 'DDH'], ['DDH', 'DDG'], ['DDG', 'DD'], ['DD', 'FFG'], ['SSBN', 'SSGN'], ['SSGN', 'SSN']]) assert.equal(at(y), at(x) + 1, `${x} → ${y}`);
+  const combat = ['CVN', 'CV', 'CVM', 'CG', 'DDH', 'DDG', 'DD', 'FFG', 'FF', 'DE', 'LCS', 'FFL', 'OPV', 'PG', 'PTG', 'PT', 'PC', 'PB', 'ML', 'MMC', 'MST', 'MCM', 'MHC', 'MSO', 'MSC', 'SSBN', 'SSGN', 'SSN', 'SSK', 'SSB', 'SSM'];
+  assert.deepEqual(vocab.slice(0, combat.length), combat, '戦闘艦艇が先');
+  const amph = ['LHA', 'LHD', 'LPH', 'LPD', 'LSD', 'LCC', 'ESB', 'LST', 'LSM', 'LCU', 'LCAC', 'LCM', 'LCP'];
+  assert.deepEqual(vocab.slice(combat.length, combat.length + amph.length), amph, '補助艦艇は揚陸艦艇から');
+  assert.ok(at('LCP') < at('AOE'));
   assert.deepEqual(codes.filter((c) => vocab.includes(c)), vocab.filter((c) => codes.includes(c)), '語彙の順');
   // 055 は DDG の節に入る（記号は role の無い先頭）
   assert.ok(bookOrder(d).find((g) => g.code === 'DDG').classes.some((c) => c.id === 'CN-cls-055'));
