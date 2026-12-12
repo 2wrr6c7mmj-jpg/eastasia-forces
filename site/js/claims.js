@@ -170,22 +170,23 @@ export function roleChip(role) {
  * @param {boolean} [o.list] 一覧の項目（item・choice/option を使う）
  * @param {'v'|'from'} [o.qualOn] qualifier の掛かる先。履歴の項目は from
  * @param {Function} [o.compatible] 割れにしない値の組
+ * @param {(cs:object[]) => {v?:string, meta?:string}} [o.extra] 1 行（同じ値の claim）に添える HTML：v は値の後、meta は印の後
  */
-export function renderClaims(claims, { fmt, list = false, qualOn = 'v', compatible } = {}) {
+export function renderClaims(claims, { fmt, list = false, qualOn = 'v', compatible, extra } = {}) {
   if (!claims || claims.length === 0) return '<span class="none">—</span>';
   const plain = list ? claims.filter((c) => c.choice === undefined) : claims;
   const groups = claimGroups(plain, { list, compatible });
-  const out = groups.map((g) => groupHtml(g, { fmt, list, qualOn }));
+  const out = groups.map((g) => groupHtml(g, { fmt, list, qualOn, extra }));
   if (list) {
     for (const [choice, opts] of choiceOptions(claims)) {
-      const rows = [...opts].map(([opt, cs]) => `<div class="opt"><div class="gh"><span class="chip chip-opt">${esc(opt)}</span></div>${cs.map((c) => rowHtml([c], fmt(c.v, c), qualOn)).join('')}</div>`);
+      const rows = [...opts].map(([opt, cs]) => `<div class="opt"><div class="gh"><span class="chip chip-opt">${esc(opt)}</span></div>${cs.map((c) => rowHtml([c], fmt(c.v, c), qualOn, extra)).join('')}</div>`);
       out.push(`<div class="g choice"><div class="gh"><span class="chip chip-choice">${esc(choice)}</span><span class="lbl">いずれか 1 つ</span></div>${rows.join('<div class="or">または</div>')}</div>`);
     }
   }
   return `<div class="claims">${out.join('')}</div>`;
 }
 
-function groupHtml(g, { fmt, list, qualOn }) {
+function groupHtml(g, { fmt, list, qualOn, extra }) {
   // 同じ値（と qualifier）の claim は 1 行にまとめ、印を並べる
   const rows = new Map();
   for (const c of g.claims) {
@@ -198,15 +199,16 @@ function groupHtml(g, { fmt, list, qualOn }) {
     roleChip(g.role),
     g.split ? '<span class="split-badge" title="出典で値が割れる">割れ</span>' : '',
   ]);
-  const body = [...rows.values()].map((cs) => rowHtml(cs, fmt(cs[0].v, cs[0]), qualOn)).join('');
+  const body = [...rows.values()].map((cs) => rowHtml(cs, fmt(cs[0].v, cs[0]), qualOn, extra)).join('');
   return `<div class="g${g.split ? ' split' : ''}">${head ? `<div class="gh">${head}</div>` : ''}${body}</div>`;
 }
 
-function rowHtml(cs, valueHtml, qualOn) {
+function rowHtml(cs, valueHtml, qualOn, extra) {
   // 期間は claim ごと（同じまとまりなら同じ）
   const c0 = cs[0];
   const period = periodText(c0.from, c0.to, qualOn === 'from' ? c0.qualifier : undefined);
-  return `<div class="cv"><span class="v">${valueHtml}</span>${period ? `<span class="per">${esc(period)}</span>` : ''}${cs.map(metaHtml).join('')}</div>`;
+  const x = extra ? extra(cs) : {};
+  return `<div class="cv"><span class="v">${valueHtml}${x.v ?? ''}</span>${period ? `<span class="per">${esc(period)}</span>` : ''}${cs.map(metaHtml).join('')}${x.meta ?? ''}</div>`;
 }
 
 /** 履歴の項目のいまの値（to の無い claim の v。重ならないように） */

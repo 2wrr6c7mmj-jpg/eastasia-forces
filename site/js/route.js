@@ -22,7 +22,8 @@ export const PAGES = {
   sources: false,
   source: true,
   search: false,
-  about: false,
+  guide: false,
+  about: false, // 前の形：使い方へ
 };
 
 /**
@@ -67,6 +68,7 @@ const LEGACY = {
       : { page: 'book', id: null, params: {} }),
   places: () => ({ page: 'find', id: null, params: { by: 'base' } }),
   units: () => ({ page: 'find', id: null, params: { by: 'unit' } }),
+  about: () => ({ page: 'guide', id: null, params: {} }), // 読み方は使い方の頁にまとめた
 };
 
 /** 前の形の # なら今の形の #（開いたら replaceState で書き直す）。今の形・読めない形なら null */
@@ -129,7 +131,7 @@ export function hrefOf(id, country = DEFAULT_COUNTRY) {
 const FIND_STEPS = { type: ['type', 'cls'], class: ['cls'], hull: ['n'], base: ['th', 'base'], unit: ['unit'] };
 export function upOf(route) {
   if (!route || route.page === 'home') return null;
-  // 選んだ国は上の画面にも付ける（検索・読み方は国を持たない）
+  // 選んだ国は上の画面にも付ける（検索・使い方は国を持たない）
   const cp = countryParams(routeCountry(route));
   if (route.page === 'find') {
     const keys = FIND_STEPS[route.params.by] ?? [];

@@ -170,7 +170,11 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .basis dt { color: var(--dim); }
 .basis dd { margin: 0; color: var(--muted); }
 
-.foot-note { color: var(--dim); font-size: 12px; margin-top: 16px; }
+.note-mark { font-size: 10px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 2px; padding: 0 4px; }
+/* 最初の画面の題の下：使い方とほかのサイト */
+.homelinks { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 13px; }
+.homelinks a { display: inline-flex; align-items: center; min-height: 32px; }
+.homelinks .ext { font-size: 11px; margin-left: 2px; color: var(--dim); }
 .legend > dd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .sec p { color: var(--muted); font-size: 14px; }
 .plain { padding-left: 1.2em; color: var(--muted); font-size: 14px; }
@@ -203,6 +207,14 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .fchip .fn { font: 11px var(--mono); color: var(--dim); }
 .fchip.off { color: var(--muted); border-style: dashed; }
 .fgo { border-color: var(--cyan); color: var(--cyan); }
+/* 艦種記号の一覧：1 行 1 艦種。記号の幅をそろえ、隻数は右寄せ */
+.tlist { border-top: 1px solid var(--line); max-width: 560px; }
+.trow { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto 1em; gap: 10px; align-items: center; min-height: 44px; padding: 6px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
+.trow:hover { background: var(--panel); text-decoration: none; }
+.trow::after { content: "›"; color: var(--dim); text-align: right; }
+.trow .tc { font: 600 14px var(--mono); color: var(--cyan); letter-spacing: .02em; }
+.trow .tn { min-width: 0; font-size: 14px; }
+.trow .tk { font: 12px var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
 .fgo .go { font-family: var(--mono); }
 .fgo-row { margin: 10px 0; }
 .fgroup { margin: 0 0 10px; }
@@ -213,7 +225,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .hull-in { display: flex; gap: 6px; }
 .hull-in input { flex: 1; min-width: 0; }
 .hull-in button { flex: none; min-width: 64px; height: 38px; padding: 0 12px; border: 1px solid var(--cyan); background: var(--cyan-dark); color: var(--cyan); font: 14px var(--jp); border-radius: 2px; }
-.bk-shiplink { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 44px; padding: 4px 2px 4px 1.4em; border-bottom: 1px solid var(--line); color: var(--muted); }
+.bk-shiplink { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 44px; padding: 4px 2px 4px 1.4em; border-bottom: 1px solid var(--line-2); color: var(--muted); }
 .bk-shiplink .bk-sname { color: var(--text); }
 
 /* 艦種の記号（押すと訳） */
@@ -232,8 +244,11 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .bk-th .tcode { font-size: 18px; font-weight: 700; }
 .bk-tja { font-weight: 700; }
 .bk-n { font: 11px var(--mono); color: var(--dim); }
-.bk-cls, .bk-eq { border-bottom: 1px solid var(--line); padding: 8px 0 4px; }
+/* 艦級・装備の節：前の節との間を空け、見出しを帯にして始まりを示す */
+.bk-cls, .bk-eq { margin: 36px 0 0; padding: 0 0 4px; }
+.bk-th + .bk-cls, .bk-th + .bk-eq { margin-top: 12px; }
 .bk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 6px 0 8px; font-size: 17px; line-height: 1.4; }
+.bk-cls > .bk-h, .bk-eq > .bk-h { margin: 0 0 12px; padding: 8px 10px 8px 8px; background: var(--panel-2); border-top: 1px solid var(--line-2); box-shadow: inset 3px 0 0 var(--cyan); }
 .bk-h .local, .bk-h .kana { font-weight: 400; color: var(--muted); font-size: 14px; }
 .bk-h .des-h { font-family: var(--mono); color: var(--cyan); }
 .bk-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; font-weight: 400; }
@@ -243,8 +258,11 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .hit { outline: 1px solid var(--cyan); outline-offset: 2px; }
 .bk-body, .bk-sbody { display: flow-root; }
 .bk-body > .gallery, .bk-sbody > .gallery { margin: 0 0 10px; }
-.bk-ships { border-top: 1px solid var(--line); }
-.bk-ship { border-bottom: 1px solid var(--line); }
+/* 個艦の行：行どうしは線で区切り、開いた行は背景と左の線で 1 隻分をまとめる */
+.bk-ships { border-top: 1px solid var(--line-2); }
+.bk-ship { border-bottom: 1px solid var(--line-2); }
+.bk-ship[open] { margin: 8px 0 12px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: inset 3px 0 0 var(--cyan); }
+.bk-ship[open] > summary { border-bottom: 1px solid var(--line-2); padding-left: 8px; }
 .bk-ship > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 44px; padding: 4px 2px; cursor: pointer; list-style: none; }
 .bk-ship > summary::-webkit-details-marker { display: none; }
 .bk-ship > summary::before { content: "▸"; color: var(--dim); font-size: 11px; width: 1em; }
@@ -255,7 +273,11 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .bk-sname .nm { font-weight: 600; }
 .bk-sname .kana { color: var(--muted); font-size: 13px; }
 .bk-ship .anchor { margin-left: auto; }
-.bk-sbody { padding: 4px 0 12px 16px; }
+.bk-sbody { padding: 6px 10px 12px 14px; }
+/* 個艦の兵装・装備（艦級の値）。武装・搭載機器・搭載機ごとに小さな見出し */
+.gears { display: flex; flex-direction: column; gap: 6px; }
+.gear + .gear { border-top: 1px dashed var(--line); padding-top: 6px; }
+.gear-h { font-size: 12px; color: var(--muted); margin: 0 0 2px; }
 .bk-src { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .bk-src-h { display: flex; gap: 8px; align-items: baseline; }
 .bk-src-t { overflow-wrap: anywhere; }

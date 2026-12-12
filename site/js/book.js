@@ -4,7 +4,7 @@
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry } from './route.js';
-import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry } from './claims.js';
+import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml } from './claims.js';
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
@@ -203,22 +203,60 @@ export function shipBody(db, id) {
   if (!s) return '';
   return withSourceCountry(s.country, () => shipKv(db, s));
 }
+
+/**
+ * 艦名と読みを 1 行に：「太原（タイユエン）」。読みは艦名と同じ位置の claim（name_ja_kana は name_ja と同じ数・同じ順）。
+ * 印は艦名のものの後に「読み」の印を並べる
+ */
+export function shipNameHtml(s) {
+  if (!s.name_ja?.length) return '';
+  const kanaOf = (cs) => {
+    const ks = [...new Set(cs.map((c) => s.name_ja_kana?.[s.name_ja.indexOf(c)]).filter(Boolean))];
+    if (!ks.length) return {};
+    const vals = [...new Set(ks.map((k) => k.v))];
+    return {
+      v: `<span class="kana">（${esc(vals.join('／'))}）</span>`,
+      meta: `<span class="lbl">読み</span>${ks.map(metaHtml).join('')}`,
+    };
+  };
+  return renderClaims(s.name_ja, { fmt: fText, qualOn: 'from', extra: kanaOf });
+}
+
+/** 艦級の武装・搭載機器・搭載機（個艦の行に出す。値と印は艦級の節と同じ） */
+const GEAR_FIELDS = [
+  ['武装', (c) => c.armament],
+  ['レーダー', (c) => c.sensors?.radar],
+  ['ソナー', (c) => c.sensors?.sonar],
+  ['電子戦', (c) => c.sensors?.ew],
+  ['射撃管制', (c) => c.sensors?.fire_control],
+  ['搭載機', (c) => c.aircraft],
+];
+/** 艦級の兵装・装備の claim（個艦の行に出す分。試験で数える） */
+export const shipGearClaims = (cls) => GEAR_FIELDS.flatMap(([, get]) => (cls ? get(cls) ?? [] : []));
+export function shipGearHtml(db, cls) {
+  if (!cls) return '';
+  const gear = fGear(db, cls.country);
+  const parts = GEAR_FIELDS.map(([label, get]) => [label, get(cls)]).filter(([, cs]) => cs?.length)
+    .map(([label, cs]) => `<div class="gear"><div class="gear-h">${esc(label)}</div>${renderClaims(cs, { fmt: gear, list: true })}</div>`);
+  return parts.length ? `<div class="gears">${parts.join('')}</div>` : '';
+}
+
+/** 並び：艦級 → 艦番号 → 艦名（読み）→ 所属 → 母港 → 兵装・装備 → 状態 → 日付など → 補足 */
 function shipKv(db, s) {
   const ref = fRef(db);
   return join([
     galleryHtml(db.mediaFor.get(s.id), db.imgFiles),
     kv([
+      claimsRow('艦級', s.class, { fmt: ref }),
       claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db, s.country), qualOn: 'from' }),
-      claimsRow('艦名', s.name_ja, { fmt: fText, qualOn: 'from' }),
-      claimsRow('読み', s.name_ja_kana, { fmt: fText, qualOn: 'from' }),
-      claimsRow('ピンイン', s.name_pinyin, { fmt: fText, qualOn: 'from' }),
+      ['艦名', shipNameHtml(s)],
       claimsRow('現地名', s.name_local, { fmt: fText, qualOn: 'from' }),
       claimsRow('ローマ字', s.name_latin, { fmt: fText, qualOn: 'from' }),
       claimsRow('所属', s.unit, { fmt: ref, qualOn: 'from', compatible: unitCompatible(db) }),
       claimsRow('母港', s.homeport, { fmt: ref, qualOn: 'from' }),
+      ['兵装・装備', shipGearHtml(db, db.byId.get(homeClass(s)))],
       claimsRow('状態', s.status, { fmt: fStatus, qualOn: 'from' }),
       claimsRow('移管先', s.transferred_to, { fmt: fTransfer, qualOn: 'from' }),
-      claimsRow('艦級', s.class, { fmt: ref }),
       claimsRow('建造所', s.builder, { fmt: ref }),
       claimsRow('起工', s.laid_down, { fmt: fDate }),
       claimsRow('進水', s.launched, { fmt: fDate }),

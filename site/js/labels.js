@@ -2,6 +2,9 @@
 
 export const CONF_JA = { high: '高', medium: '中', low: '低' };
 
+/** 艦種の区分（語彙の category）。並びもこの順 */
+export const CATEGORY_JA = { combatant: '戦闘艦艇', auxiliary: '補助艦艇' };
+
 export const STATUS_JA = {
   planned: '計画',
   building: '建造中',
