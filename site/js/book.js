@@ -205,22 +205,49 @@ export function shipBody(db, id) {
 }
 
 /**
- * 艦名と読みを 1 行に：「太原（タイユエン）」。読みは艦名と同じ位置の claim（name_ja_kana は name_ja と同じ数・同じ順）。
- * 印は艦名のものの後に「読み」の印を並べる
+ * 艦名と読みを 1 行に：「太原（タイユエン）」「世宗大王（세종대왕・Sejong the Great）」「もがみ（Mogami）」。
+ * 読みは中国の艦名なら name_ja_kana（name_ja と同じ数・同じ順）。読みの無い国は、同じ期間・同じ role の
+ * 現地名とローマ字を括弧に入れる（艦名と同じ文字は省き、印だけ並べる）。括弧に入れた claim は used に入れ、現地名・ローマ字の行には出さない。
+ * 印は艦名のものの後に「読み」「現地名」「ローマ字」の印を並べる
  */
-export function shipNameHtml(s) {
-  if (!s.name_ja?.length) return '';
-  const kanaOf = (cs) => {
-    const ks = [...new Set(cs.map((c) => s.name_ja_kana?.[s.name_ja.indexOf(c)]).filter(Boolean))];
-    if (!ks.length) return {};
-    const vals = [...new Set(ks.map((k) => k.v))];
+const sameSpan = (a, b) => (a.role ?? '') === (b.role ?? '') && JSON.stringify(a.to ?? null) === JSON.stringify(b.to ?? null);
+export function shipNameParts(s) {
+  const used = new Set();
+  if (!s.name_ja?.length) return { html: '', used };
+  const hasKana = !!s.name_ja_kana?.length;
+  const extra = (cs) => {
+    if (hasKana) {
+      const ks = [...new Set(cs.map((c) => s.name_ja_kana?.[s.name_ja.indexOf(c)]).filter(Boolean))];
+      if (!ks.length) return {};
+      const vals = [...new Set(ks.map((k) => k.v))];
+      return {
+        v: `<span class="kana">（${esc(vals.join('／'))}）</span>`,
+        meta: `<span class="lbl">読み</span>${ks.map(metaHtml).join('')}`,
+      };
+    }
+    const c0 = cs[0];
+    const shown = new Set([String(c0.v)]);
+    const vals = [];
+    const metas = [];
+    for (const [key, label] of [['name_local', '現地名'], ['name_latin', 'ローマ字']]) {
+      const hit = (s[key] ?? []).filter((x) => !used.has(x) && sameSpan(x, c0));
+      if (!hit.length) continue;
+      hit.forEach((x) => used.add(x));
+      const fresh = [...new Set(hit.map((x) => String(x.v)))].filter((v) => !shown.has(v));
+      fresh.forEach((v) => shown.add(v));
+      if (fresh.length) vals.push(fresh.join('／'));
+      // 艦名と同じ値でも印は残す（どの claim にも確度の印）
+      metas.push(`<span class="lbl">${label}</span>${hit.map(metaHtml).join('')}`);
+    }
     return {
-      v: `<span class="kana">（${esc(vals.join('／'))}）</span>`,
-      meta: `<span class="lbl">読み</span>${ks.map(metaHtml).join('')}`,
+      v: vals.length ? `<span class="kana">（${esc(vals.join('・'))}）</span>` : '',
+      meta: metas.join(''),
     };
   };
-  return renderClaims(s.name_ja, { fmt: fText, qualOn: 'from', extra: kanaOf });
+  const html = renderClaims(s.name_ja, { fmt: fText, qualOn: 'from', extra });
+  return { html, used };
 }
+export const shipNameHtml = (s) => shipNameParts(s).html;
 
 /** 艦級の武装・搭載機器・搭載機（個艦の行に出す。値と印は艦級の節と同じ） */
 const GEAR_FIELDS = [
@@ -244,14 +271,15 @@ export function shipGearHtml(db, cls) {
 /** 並び：艦級 → 艦番号 → 艦名（読み）→ 所属 → 母港 → 兵装・装備 → 状態 → 日付など → 補足 */
 function shipKv(db, s) {
   const ref = fRef(db);
+  const name = shipNameParts(s);
   return join([
     galleryHtml(db.mediaFor.get(s.id), db.imgFiles),
     kv([
       claimsRow('艦級', s.class, { fmt: ref }),
       claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db, s.country), qualOn: 'from' }),
-      ['艦名', shipNameHtml(s)],
-      claimsRow('現地名', s.name_local, { fmt: fText, qualOn: 'from' }),
-      claimsRow('ローマ字', s.name_latin, { fmt: fText, qualOn: 'from' }),
+      ['艦名', name.html],
+      claimsRow('現地名', s.name_local?.filter((c) => !name.used.has(c)), { fmt: fText, qualOn: 'from' }),
+      claimsRow('ローマ字', s.name_latin?.filter((c) => !name.used.has(c)), { fmt: fText, qualOn: 'from' }),
       claimsRow('所属', s.unit, { fmt: ref, qualOn: 'from', compatible: unitCompatible(db) }),
       claimsRow('母港', s.homeport, { fmt: ref, qualOn: 'from' }),
       ['兵装・装備', shipGearHtml(db, db.byId.get(homeClass(s)))],

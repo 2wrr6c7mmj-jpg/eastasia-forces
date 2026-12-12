@@ -1817,6 +1817,33 @@ test('個艦の中身：艦級 → 艦番号 → 艦名（読みは同じ行）�
   assert.ok(shipBody(d, cv16.id).includes('<div class="gear-h">搭載機</div>'), cv16.id);
 });
 
+test('個艦の中身（2026-12-12）：中国以外の国も艦名と読み方を 1 行に。現地名とローマ字は艦名の括弧に入れ、同じ値の行を重ねない', () => {
+  const d = db();
+  const nameDd = (html) => html.slice(html.indexOf('<dt>艦名</dt>'), html.indexOf('</dd>', html.indexOf('<dt>艦名</dt>')));
+  // 韓国：世宗大王（세종대왕・Sejong the Great）
+  const kr = shipBody(d, d.ships.find((s) => s.country === 'KR' && s.name_ja?.[0]?.v === '世宗大王').id);
+  assert.match(nameDd(kr), /世宗大王<span class="kana">（세종대왕・Sejong the Great）<\/span>/);
+  assert.ok(!dtsOf(kr).includes('現地名') && !dtsOf(kr).includes('ローマ字'));
+  // 日本：もがみ（Mogami）。現地名は艦名と同じなので括弧に入れない
+  const jp = shipBody(d, d.ships.find((s) => s.country === 'JP' && s.name_ja?.[0]?.v === 'もがみ').id);
+  assert.match(nameDd(jp), /もがみ<span class="kana">（Mogami）<\/span>/);
+  // 米国：ニミッツ（Nimitz）。現地名とローマ字が同じなら 1 つ
+  const us = shipBody(d, d.ships.find((s) => s.country === 'US' && s.name_ja?.[0]?.v === 'ニミッツ').id);
+  assert.match(nameDd(us), /ニミッツ<span class="kana">（Nimitz）<\/span>/);
+  // 台湾：基隆（Kee Lung）。旧名の USS … はローマ字の行に残す
+  const tw = shipBody(d, 'TW-ship-1801-keelung');
+  assert.match(nameDd(tw), /基隆<span class="kana">（Kee Lung）<\/span>/);
+  assert.deepEqual(dtsOf(tw).filter((k) => k === '現地名' || k === 'ローマ字'), ['ローマ字']);
+  assert.ok(tw.slice(tw.indexOf('<dt>ローマ字</dt>')).includes('USS Scott'));
+  // どの国のどの艦も、括弧に入れた値の印は艦名の行に並び、出典の印は減らない
+  for (const s of d.ships.filter((x) => x.country !== 'CN')) {
+    const html = shipBody(d, s.id);
+    const all = [...(s.name_ja ?? []), ...(s.name_local ?? []), ...(s.name_latin ?? [])].length;
+    const dl = html.slice(html.indexOf('<dt>艦名</dt>'), html.indexOf('<dt>所属</dt>') > 0 ? html.indexOf('<dt>所属</dt>') : undefined);
+    if (s.name_ja?.length) assert.ok(countOf(dl, 'class="cf cf-') >= all, `${s.id}：印 ${countOf(dl, 'class="cf cf-')} < ${all}`);
+  }
+});
+
 test('長い頁の区切り：艦級の節の見出しは帯、節どうしは間を空け、開いた個艦は背景と左の線でまとめる', () => {
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   const rule = (sel) => {
