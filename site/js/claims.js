@@ -116,11 +116,11 @@ export function setSourceTitles(map) {
   sourceTitles = map;
 }
 
-/** 出典の記号（出典の頁への link。title に記事名） */
+/** 出典の記号（長い頁の巻末の出典の、その行への link。title に記事名） */
 export function srcLinks(src) {
   return (src ?? []).map((s) => {
     const t = sourceTitles.get(s);
-    return `<a class="src" href="${hashOf('source', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
+    return `<a class="src" href="${hashOf('book', s)}"${t ? ` title="${esc(t)}"` : ''}>${esc(s)}</a>`;
   }).join('');
 }
 
