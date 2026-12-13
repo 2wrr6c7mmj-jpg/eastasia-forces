@@ -108,7 +108,7 @@
     "file": "sources/shipbucket/8403.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 743 Huangyan、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 743 Huangyan、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-037IS.json"
   },
@@ -180,7 +180,7 @@
     "file": "sources/shipbucket/1718.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Jinan、1971 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Jinan、1971 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-051.json"
   },
@@ -213,7 +213,7 @@
     "file": "sources/shipbucket/10426.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Shijiazhung、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた",
+   "note": "Shipbucket の図（Shijiazhung、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-051C.json"
   },
@@ -2040,7 +2040,7 @@
     "file": "sources/shipbucket/11379.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（USS Bunker Hill、2023 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
+   "note": "Shipbucket の図（USS Bunker Hill、2023 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true,
    "geom": "geom/US-cls-CG47.json"
   },
@@ -2058,7 +2058,7 @@
     "file": "sources/shipbucket/7737.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nimitz、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。元の図には上から見た図（平面図）も描かれているが、側面図だけを使った。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Nimitz、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。元の図には上から見た図（平面図）も描かれているが、側面図だけを使った。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-CVN68.json"
   },
@@ -2344,7 +2344,7 @@
     "file": "sources/shipbucket/7087.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Providence、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Providence、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-SSN688.json"
   },

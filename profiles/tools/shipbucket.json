@@ -3,7 +3,8 @@
   "id": 9171
  },
  "CN-cls-037IS": {
-  "id": 8403
+  "id": 8403,
+  "flags": true
  },
  "CN-cls-039": {
   "id": 1733
@@ -15,10 +16,12 @@
   "id": 1731
  },
  "CN-cls-051": {
-  "id": 1718
+  "id": 1718,
+  "flags": true
  },
  "CN-cls-051C": {
-  "id": 10426
+  "id": 10426,
+  "flags": true
  },
  "CN-cls-052B": {
   "id": 1727
@@ -111,7 +114,8 @@
   "thin": true
  },
  "KP-cls-yono": {
-  "id": 380
+  "id": 380,
+  "thin": true
  },
  "KR-cls-FFX-I": {
   "id": 714,
@@ -236,7 +240,8 @@
     1,
     0.45
    ]
-  ]
+  ],
+  "flags": true
  },
  "US-cls-DDG1000": {
   "id": 8033
@@ -293,7 +298,8 @@
   "id": 7078
  },
  "US-cls-SSN688": {
-  "id": 7087
+  "id": 7087,
+  "flags": true
  },
  "US-cls-SSN774": {
   "id": 8173
