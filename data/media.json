@@ -7929,5 +7929,39 @@
     "modification": "可（条件なし）。加工したら書くとよい",
     "retrieved": "2026-12-14",
     "origin": "米海軍の画像"
+  },
+  {
+    "id": "JP-img-cls-maya-2",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-maya",
+      "JP-ship-179-maya"
+    ],
+    "caption": "まや型（まや）",
+    "basis": "神戸港での写真（2020-11-23）。右舷を真横に近い角度から（題は「右前方」）。艦番号「179」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-179-maya",
+        "number": "179"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Maya(DDG-179) right front view at Port of Kobe November 23, 2020 04.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/JS_Maya%28DDG-179%29_right_front_view_at_Port_of_Kobe_November_23%2C_2020_04.jpg",
+    "width": 5276,
+    "height": 2969,
+    "author": "Hunini",
+    "date": "2020-11-23",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work（撮影者の自作）",
+    "retrieved": "2026-12-14"
   }
 ]

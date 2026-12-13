@@ -923,6 +923,22 @@
    "credit_in_svg": true
   },
   {
+   "class": "JP-cls-maya",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-maya-2",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+    "author": "Hunini",
+    "date": "2020-11-23",
+    "license": "CC-BY-SA-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員も外形に含まれる。Shipbucket のまや型の図は作者が「壊れた図」としていたので使っていない"
+  },
+  {
    "class": "JP-cls-mogami",
    "method": "auto",
    "source": {
@@ -2278,10 +2294,6 @@
   },
   {
    "class": "JP-cls-mashu",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-maya",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {

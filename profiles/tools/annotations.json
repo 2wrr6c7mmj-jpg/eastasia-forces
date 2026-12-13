@@ -1033,5 +1033,21 @@
   "bow": "left",
   "bg_boxes_pct": [],
   "segment": "rembg"
+ },
+ "JP-cls-maya": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-maya-2",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg"
+  },
+  "rect_pct": [
+   2,
+   8,
+   97,
+   41
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
  }
 }
