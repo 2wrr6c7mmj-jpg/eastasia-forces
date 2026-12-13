@@ -444,8 +444,10 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 
 | ファイル | 中身 |
 | --- | --- |
-| `site/index.html` | 枠（上の帯：サイト名・検索・戻る） |
-| `site/css/site.css` | 見た目（スマホを先に、720px 以上で PC の並び） |
+| `site/index.html` | 枠（上の帯：サイト名・表示の設定・検索・戻る） |
+| `site/css/site.css` | 見た目（スマホを先に、720px 以上で PC の並び）。色は先頭の段（`--t-*`。黒の地、青みの無い灰の面・線・文字、水色の強調）から取る |
+| `site/js/display-theme.js` | 見る人が選んだ背景と強調の色を、最初の描画の前に当てる（head で読む普通の script。保存はこのブラウザの localStorage の `eastasia-forces-display-theme-v1`。読めない・壊れているときは既定）。色の一覧と名前は NOTAM Watch・東アジア情勢観測と同じ |
+| `site/js/display.js` | 上の帯の入口から開く表示の設定の枠（背景 6 色・強調の色 9 色） |
 | `site/js/config.js` | 設定。サイト名（`SITE_NAME`）はここだけで変える。上の帯から link するほかのサイト（`SISTER_SITES`） |
 | `site/js/labels.js` | 記号 → 画面の日本語（状態・装備の種類など）と国（`COUNTRIES`：「国と範囲」の表の国の名と、見出しの上に出す範囲の名） |
 | `site/js/route.js` | URL の `#` の読み方と組み方、戻るボタンの行き先 |
