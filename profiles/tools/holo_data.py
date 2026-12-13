@@ -184,6 +184,9 @@ def main():
             skipped.append([cid, 'classes.json に無い']); continue
         sp = c.get('specs') or {}
         L = v(sp.get('length_m'))
+        gp = os.path.join(PROF, 'geom', cid + '.json')
+        if not L and os.path.exists(gp):
+            L = json.load(open(gp, encoding='utf-8')).get('length_m')   # Shipbucket の縮尺で図から測った全長
         if not L:
             skipped.append([cid, '全長が無く縮尺が決まらない']); continue
         d = parse_svg(svg_path)
