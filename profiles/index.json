@@ -333,18 +333,18 @@
   },
   {
    "class": "CN-cls-054B",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf",
-    "image_index": 0,
-    "date": "2026-05-19",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "JIANGKAI III FFG"
    },
-   "side": "port",
-   "note": "054B型（艦番号は読めず）。ONI の 2024 年版の図との重なり（IoU）は 0.764 で基準の 0.80 を下回るが、ガイドの図が就役前（2024-04）のものなので写真の図を残した",
-   "credit_in_svg": true
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。前の図は写真（防衛省統合幕僚監部、2026-05-19）から自動で切り出したが、写真が真横から撮られておらず（ONI の図との重なり IoU 0.764、艦尾の舷の高さなどがずれる）、真横から取れないので ONI の図に置き換えた。ガイド（2024-04）は就役前の図"
   },
   {
    "class": "CN-cls-055",
@@ -379,33 +379,33 @@
   },
   {
    "class": "CN-cls-056A",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20210901_01.pdf",
-    "image_index": 0,
-    "date": "2021-09-01",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "JIANGDAO FFL"
    },
-   "side": "port",
-   "note": "649 広元",
-   "credit_in_svg": true
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。前の図は写真（防衛省統合幕僚監部、2021-09-01）から自動で切り出したが、写真が真横から撮られておらず（ONI の図との重なり IoU 0.818、艦尾の舷の高さなどがずれる）、真横から取れないので ONI の図に置き換えた。ガイドは 056 型と 056A 型を分けず JIANGDAO FFL の 1 図"
   },
   {
    "class": "CN-cls-071",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
-    "image_index": 0,
-    "date": "2015-06-10",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUZHAO LPD"
    },
-   "side": "starboard",
-   "note": "071型。やや上から撮った写真で、高さは正確でない",
-   "credit_in_svg": true
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。前の図は写真（防衛省統合幕僚監部、2015-06-10）から自動で切り出したが、写真が真横から撮られておらず（ONI の図との重なり IoU 0.875、艦尾の舷の高さなどがずれる）、真横から取れないので ONI の図に置き換えた"
   },
   {
    "class": "CN-cls-072A",
@@ -769,6 +769,38 @@
    "note": "Shipbucket の図（No. 366（Project 636）、1997 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。図は Project 636。中国の 877EKM 型の艇とは細部が違う"
   },
   {
+   "class": "JP-cls-akizuki",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-akizuki-2",
+    "page": "https://commons.wikimedia.org/wiki/File:DD-115_Akizuki_at_the_Sagami_Bay.jpg",
+    "author": "PhantomII.Rider",
+    "date": "2012-10-11",
+    "license": "CC-BY-SA-4.0"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くと艦尾の乗員・旗は、艦の構造と重なるので残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
+  },
+  {
+   "class": "JP-cls-asagiri",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-asagiri-2",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_%22Asagiri%22_DD-151.jpg",
+    "author": "Sengoku2501",
+    "date": "2024-08-02",
+    "license": "CC-BY-SA-4.0"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。背景の山と重なるマストの細部は欠けているところがある"
+  },
+  {
    "class": "JP-cls-asahi",
    "method": "shipbucket",
    "source": {
@@ -841,7 +873,23 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hyūga (DDH-181)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Hyūga (DDH-181)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+  },
+  {
+   "class": "JP-cls-izumo",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-izumo-1",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Izumo_%28DDH-183%29.jpg",
+    "author": "海上自衛隊",
+    "date": "2017-05-07",
+    "license": "CC-BY-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板上のヘリコプターと、写真で後ろに重なっていた別の護衛艦のマストなどは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-kongo",
@@ -875,6 +923,38 @@
    "credit_in_svg": true
   },
   {
+   "class": "JP-cls-maya",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-maya-2",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+    "author": "Hunini",
+    "date": "2020-11-23",
+    "license": "CC-BY-SA-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。Shipbucket のまや型の図は作者が「壊れた図」としていたので使っていない。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
+  },
+  {
+   "class": "JP-cls-mogami",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-mogami-1",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Mogami%EF%BC%88FFM-1%EF%BC%89under_review_at_the_International_Fleet_Review_2022.jpg",
+    "author": "海上自衛隊",
+    "date": "2022-11-06",
+    "license": "CC-BY-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分・艦尾の旗は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
+  },
+  {
    "class": "JP-cls-murasame",
    "method": "shipbucket",
    "source": {
@@ -887,7 +967,7 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Murasame (DD-101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプターは船体と接しているので外形に含まれる"
+   "note": "Shipbucket の図（Murasame (DD-101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-muroto",
@@ -916,7 +996,8 @@
     "license": "CC-BY-4.0"
    },
    "side": "starboard",
-   "note": "おおすみ型（甲板のヘリも写真のまま）"
+   "note": "おおすみ型。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true
   },
   {
    "class": "JP-cls-oyashio",
@@ -1223,7 +1304,7 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Dokdo (LPH-6111)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Dokdo (LPH-6111)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "KR-cls-MHC",
@@ -1331,18 +1412,18 @@
   },
   {
    "class": "RU-cls-1155",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2014/p20141212_03.pdf",
-    "image_index": 0,
-    "date": "2014-12-12",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2019-07-12",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "UDALOY I DD"
    },
-   "side": "starboard",
-   "note": "543 マルシャル・シャポシニコフ",
-   "credit_in_svg": true
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。前の図は写真（防衛省統合幕僚監部、2014-12-12）から自動で切り出したが、写真が真横から撮られておらず（ONI の図との重なり IoU 0.806、艦尾の舷の高さなどがずれる）、真横から取れないので ONI の図に置き換えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "RU-cls-1164",
@@ -1357,7 +1438,7 @@
     "label": "SLAVA CG"
    },
    "bow": "right",
-   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.724 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプターを含む"
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.724 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "RU-cls-12341",
@@ -1434,7 +1515,7 @@
     "label": "STEREGUSHCHIY I FF"
    },
    "bow": "right",
-   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.762 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプターを含む"
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.762 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "RU-cls-20385",
@@ -1710,6 +1791,22 @@
    "note": "Shipbucket の図（Kuang Hua VI (FACG-60)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図が小さい（全長 約 220px）"
   },
   {
+   "class": "TW-cls-perry",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "TW-img-cls-perry-2",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg",
+    "author": "US Navy",
+    "date": "2005-06-25",
+    "license": "PD-USGov"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。米海軍のペリー級（長船体型）の写真。台湾のペリー級（成功級とは別の、米国から引き渡された艦）と同じ艦級"
+  },
+  {
    "class": "TW-cls-tuochiang",
    "method": "shipbucket",
    "source": {
@@ -1768,7 +1865,22 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nimitz (CVN-68)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Nimitz (CVN-68)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+  },
+  {
+   "class": "US-cls-DDG1000",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8033",
+    "authors": "Miklania, M.Morris, K.W. Vestergaard",
+    "depicts": "Zumwalt (DDG-1000)",
+    "year": 2019,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Zumwalt (DDG-1000)、2019 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "US-cls-DDG51",
@@ -1828,7 +1940,7 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Lewis B. Puller (ESB-3)、2017 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（Lewis B. Puller (ESB-3)、2017 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "US-cls-LCC19",
@@ -1863,6 +1975,22 @@
    "credit_in_svg": true
   },
   {
+   "class": "US-cls-LHA6",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "US-img-cls-LHA6-2",
+    "page": "https://commons.wikimedia.org/wiki/File:USS_America_(LHA_6)_off_the_coast_of_San_Diego.JPG",
+    "author": "US Navy",
+    "date": "2015-02-19",
+    "license": "PD-USGov"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+  },
+  {
    "class": "US-cls-LPD17",
    "method": "shipbucket",
    "source": {
@@ -1875,7 +2003,7 @@
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（San Antonio (LPD-17)、2006 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（San Antonio (LPD-17)、2006 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "US-cls-LSD41",
@@ -2114,14 +2242,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-akizuki",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-asagiri",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
    "class": "JP-cls-asev",
    "reason": "データベースに写真が無い"
   },
@@ -2162,10 +2282,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-izumo",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "JP-cls-kashima",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
@@ -2179,14 +2295,6 @@
   },
   {
    "class": "JP-cls-mashu",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-maya",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-mogami",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2363,7 +2471,7 @@
   },
   {
    "class": "KR-cls-KSS-I",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+   "reason": "航走中の写真で、艇首の波が切り出しに混ざり艦の長さと向きが確かでないので外した。浮上して停まった真横の写真を探す"
   },
   {
    "class": "KR-cls-KSS-III",
@@ -2474,10 +2582,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-perry",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "TW-cls-takuan",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
@@ -2495,14 +2599,6 @@
   },
   {
    "class": "TW-cls-yushan",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-DDG1000",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "US-cls-LHA6",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {

@@ -7805,5 +7805,163 @@
     "origin": "Own work",
     "retrieved": "2026-12-12",
     "note": "艦番号 611 は中国海軍の番号で、北朝鮮の沙里院級の 611（KP-ship-611）とは別の艇"
+  },
+  {
+    "id": "JP-img-cls-akizuki-2",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-akizuki",
+      "JP-ship-115-akizuki"
+    ],
+    "caption": "あきづき型（あきづき）",
+    "basis": "2012 年の自衛隊観艦式の予行の写真（相模湾）。左舷を真横から。艦番号「115」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-115-akizuki",
+        "number": "115"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "DD-115 Akizuki at the Sagami Bay.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:DD-115_Akizuki_at_the_Sagami_Bay.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/DD-115_Akizuki_at_the_Sagami_Bay.jpg",
+    "width": 4190,
+    "height": 2788,
+    "author": "PhantomII.Rider",
+    "date": "2012-10-11",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：PhantomII.Rider ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-14",
+    "origin": "Own work（撮影者の自作）"
+  },
+  {
+    "id": "JP-img-cls-asagiri-2",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-asagiri"
+    ],
+    "caption": "あさぎり型（あさぎり）",
+    "basis": "舞鶴港に入る写真（2024-08）。左舷を真横に近い角度から。艦番号「151」",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS \"Asagiri\" DD-151.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_%22Asagiri%22_DD-151.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/JS_%22Asagiri%22_DD-151.jpg",
+    "width": 3845,
+    "height": 2884,
+    "author": "Sengoku2501",
+    "date": "2024-08-02",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Sengoku2501 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-14",
+    "origin": "Own work（撮影者の自作）",
+    "note": "個艦は depicts に入れない：艦番号 151 のあさぎりは個艦のデータにまだ無い"
+  },
+  {
+    "id": "TW-img-cls-perry-2",
+    "country": "TW",
+    "depicts": [
+      "TW-cls-perry"
+    ],
+    "caption": "オリバー・ハザード・ペリー級（米海軍のホーズ）",
+    "basis": "米海軍の写真（2005-06）。題に USS Hawes (FFG 53)。台湾が受け取ったペリー級と同じ長船体型。艦番号「53」",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 050625-N-5526M-004 The Oliver Hazard Perry-class frigate USS Hawes (FFG 53) underway while participating in Operation Inspired Siren.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_%28FFG_53%29_underway_while_participating_in_Operation_Inspired_Siren.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "US Navy",
+    "date": "2005-06-25",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "retrieved": "2026-12-14",
+    "origin": "米海軍の画像",
+    "note": "個艦は depicts に入れない：写っているのは米艦のホーズ（FFG-53）で、台湾の個艦ではない。台湾が受け取った艦と同じ長船体型"
+  },
+  {
+    "id": "US-img-cls-LHA6-2",
+    "country": "US",
+    "depicts": [
+      "US-cls-LHA6",
+      "US-ship-6-america"
+    ],
+    "caption": "アメリカ級（アメリカ）",
+    "basis": "米海軍の写真（2015-02、サンディエゴ沖）。題に USS America (LHA 6)。艦首の艦番号「6」",
+    "hull_numbers_read": [
+      {
+        "ship": "US-ship-6-america",
+        "number": "6"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "USS America (LHA 6) off the coast of San Diego.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:USS_America_(LHA_6)_off_the_coast_of_San_Diego.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/USS_America_%28LHA_6%29_off_the_coast_of_San_Diego.JPG",
+    "width": 2100,
+    "height": 1350,
+    "author": "US Navy",
+    "date": "2015-02-19",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "retrieved": "2026-12-14",
+    "origin": "米海軍の画像"
+  },
+  {
+    "id": "JP-img-cls-maya-2",
+    "country": "JP",
+    "depicts": [
+      "JP-cls-maya",
+      "JP-ship-179-maya"
+    ],
+    "caption": "まや型（まや）",
+    "basis": "神戸港での写真（2020-11-23）。右舷を真横に近い角度から（題は「右前方」）。艦番号「179」",
+    "hull_numbers_read": [
+      {
+        "ship": "JP-ship-179-maya",
+        "number": "179"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "JS Maya(DDG-179) right front view at Port of Kobe November 23, 2020 04.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/JS_Maya%28DDG-179%29_right_front_view_at_Port_of_Kobe_November_23%2C_2020_04.jpg",
+    "width": 5276,
+    "height": 2969,
+    "author": "Hunini",
+    "date": "2020-11-23",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Hunini ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work（撮影者の自作）",
+    "retrieved": "2026-12-14"
   }
 ]
