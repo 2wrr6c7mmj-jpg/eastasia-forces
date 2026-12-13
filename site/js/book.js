@@ -1,4 +1,4 @@
-// 1 本の長い頁（本）。艦種の順 → 艦級の節（写真・諸元・武装・個艦の行）→ 巻末の装備編と出典。
+// 1 本の長い頁（本）。艦種の順 → 艦級の節（側面図・写真・諸元・武装・個艦の行）→ 巻末の装備編と出典。
 // どの節・行にも # の印（#/book/<ID>）がある。節の中身は見えてきた所から描く（app.js が bookBody で埋める）。
 // 飛ぶ先は locate で節と行を引き、その節を先に描いてから飛ぶ。
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
@@ -8,6 +8,7 @@ import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneL
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
+import { profileHtml } from './profile.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
@@ -88,14 +89,18 @@ export const EST = {
   cls: { narrow: [150, 47, 64, 222], wide: [178, 45, 47, 84] },
   eq: { narrow: [190, 0, 61, 198], wide: [143, 0, 51, 113] },
   src: { narrow: 122, wide: 108 },
+  // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行（幅 375px と 1280px で測った）
+  prof: { narrow: [349, 85], wide: [718, 67] },
 };
 export function estimate(db, r) {
   const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
   const ships = (db.shipsByClass.get(r.id) ?? []).length;
   const claims = claimCount(r);
   const photos = (db.mediaFor.get(r.id) ?? []).length;
-  const f = ([a, b, c, d]) => Math.round(a + b * ships + c * claims + d * photos);
-  return [f(k.narrow), f(k.wide)];
+  const p = db.profiles?.get(r.id);
+  const prof = ([w, extra]) => (p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
+  const f = ([a, b, c, d], pr) => Math.round(a + b * ships + c * claims + d * photos + prof(pr));
+  return [f(k.narrow, EST.prof.narrow), f(k.wide, EST.prof.wide)];
 }
 const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
@@ -174,6 +179,7 @@ function classBody(db, c) {
   const sensors = [['radar', 'レーダー'], ['sonar', 'ソナー'], ['ew', '電子戦'], ['fire_control', '射撃管制']]
     .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true }));
   return join([
+    profileHtml(c.id, db.profiles?.get(c.id), nameOf(db, c.id)),
     galleryHtml(db.mediaFor.get(c.id), db.imgFiles),
     sec('概要', kv([
       claimsRow('名前', c.name_ja, { fmt: fText }),

@@ -3,6 +3,7 @@
 使い方: python3 profiles/tools/holo_data.py
 - 座標は m。原点は艦の中央・水線、x は艦首が +、y は上が +
 - 外形は間引く（Shipbucket の画素の段差や写真の切り出しのぎざぎざを落とす）
+- 全長が無い艦級は geom/ の測った全長（Shipbucket の縮尺）を使い、est に「全長」を記す
 - 全幅・喫水が無い艦級は全長から推定し、est に記す
 """
 import json, math, os, re
@@ -184,6 +185,11 @@ def main():
             skipped.append([cid, 'classes.json に無い']); continue
         sp = c.get('specs') or {}
         L = v(sp.get('length_m'))
+        L_est = False
+        gp = os.path.join(PROF, 'geom', cid + '.json')
+        if not L and os.path.exists(gp):
+            L = json.load(open(gp, encoding='utf-8')).get('length_m')   # Shipbucket の縮尺で図から測った全長
+            L_est = bool(L)
         if not L:
             skipped.append([cid, '全長が無く縮尺が決まらない']); continue
         d = parse_svg(svg_path)
@@ -214,7 +220,7 @@ def main():
                 continue
             holes.append(simplify_ring(hp, eps * .5) if len(hp) > 8 else hp)
         lines = [rdp([m(p) for p in ln], eps * .5) for ln in d['lines']]
-        B = v(sp.get('beam_m')); T = v(sp.get('draft_m')); est = []
+        B = v(sp.get('beam_m')); T = v(sp.get('draft_m')); est = ['全長'] if L_est else []
         if not B:
             B = round(L * (.1 if sub else .12), 1); est.append('全幅')
         if not T:
