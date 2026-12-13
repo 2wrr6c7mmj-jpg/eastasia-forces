@@ -46,6 +46,21 @@
    "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。双胴の船体の下の線もガイドの図のまま"
   },
   {
+   "class": "CN-cls-035B",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/9171",
+    "authors": "Thesketchydude13",
+    "depicts": "No. 309",
+    "year": 2003,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（No. 309、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
    "class": "CN-cls-037IG",
    "method": "oni",
    "source": {
@@ -134,6 +149,21 @@
    },
    "side": "starboard",
    "note": "Shipbucket の図（No. 321、2001 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "CN-cls-051",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1718",
+    "authors": "Gollevainen",
+    "depicts": "105 Jinan",
+    "year": 1971,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（105 Jinan、1971 年の姿）から外形を描いた。図は作者の作で、写真ではない。就役時の姿"
   },
   {
    "class": "CN-cls-051B",
@@ -753,6 +783,21 @@
    "note": "Shipbucket の図（Atago (DDG-177)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "JP-cls-hatakaze",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4602",
+    "authors": "Ian Roberts, Hood, Colosseum",
+    "depicts": "Hatakaze (DDG-171)",
+    "year": 2000,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Hatakaze (DDG-171)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図に水面下が描かれていないので、図の下端を水線とした"
+  },
+  {
    "class": "JP-cls-hayabusa",
    "method": "shipbucket",
    "source": {
@@ -783,6 +828,21 @@
    "note": "Shipbucket の図（Hyūga (DDH-181)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "JP-cls-kongo",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4603",
+    "authors": "J. Scholtens, acelanceloet",
+    "depicts": "Kongō (DDG-173)",
+    "year": 1993,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Kongō (DDG-173)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+  },
+  {
    "class": "JP-cls-kurobe",
    "method": "auto",
    "source": {
@@ -796,6 +856,21 @@
    "side": "port",
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+  },
+  {
+   "class": "JP-cls-murasame",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/11281",
+    "authors": "Gunship",
+    "depicts": "Murasame (DD-101)",
+    "year": 1993,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Murasame (DD-101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプターは船体と接しているので外形に含まれる"
   },
   {
    "class": "JP-cls-muroto",
@@ -824,6 +899,21 @@
    },
    "side": "starboard",
    "note": "おおすみ型（甲板のヘリも写真のまま）"
+  },
+  {
+   "class": "JP-cls-oyashio",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4515",
+    "authors": "Darth Panda",
+    "depicts": "Oyashio (SS-590)",
+    "year": 1998,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Oyashio (SS-590)、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
   },
   {
    "class": "JP-cls-shirase",
@@ -886,6 +976,21 @@
    "note": "Shipbucket の図（Takanami (DD-110)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "KP-cls-hainan",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8400",
+    "authors": "HomeSniper",
+    "depicts": "689 Xinghua（中国の 037 型）",
+    "year": 1964,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（689 Xinghua（中国の 037 型）、1964 年の姿）から外形を描いた。図は作者の作で、写真ではない。北朝鮮のハイナン級は中国の 037 型と同じ設計なので、中国の艦の図を使った"
+  },
+  {
    "class": "KP-cls-najin",
    "method": "auto",
    "source": {
@@ -901,6 +1006,36 @@
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない"
   },
   {
+   "class": "KP-cls-nongo",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/376",
+    "authors": "ALVAMA",
+    "depicts": "Nongo SES-B",
+    "year": 2012,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Nongo SES-B、2012 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図の題は「Pr. SES-B」。農漁級の型の 1 つ"
+  },
+  {
+   "class": "KP-cls-sango",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/377",
+    "authors": "ALVAMA",
+    "depicts": "Sang-O",
+    "year": 1991,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Sang-O、1991 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
    "class": "KP-cls-sariwon",
    "method": "auto",
    "source": {
@@ -914,6 +1049,36 @@
    "side": "port",
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない"
+  },
+  {
+   "class": "KP-cls-shanghai2",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8395",
+    "authors": "HomeSniper",
+    "depicts": "No. 663（中国の 062 型）",
+    "year": 1962,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（No. 663（中国の 062 型）、1962 年の姿）から外形を描いた。図は作者の作で、写真ではない。北朝鮮のシャンハイ II 級は中国の 062 型と同じ設計なので、中国の艦の図を使った"
+  },
+  {
+   "class": "KP-cls-yono",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/380",
+    "authors": "ALVAMA",
+    "depicts": "Yono",
+    "year": 1965,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Yono、1965 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。原図の年（1965）は実際の就役期と合わない。図の形だけを使った"
   },
   {
    "class": "KR-cls-AOE-I",
@@ -1124,6 +1289,36 @@
    "note": "Shipbucket の図（Ulsan (FF-951)、1980 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "RU-cls-1124",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5334",
+    "authors": "Gollevainen",
+    "depicts": "MPK-147",
+    "year": 1970,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（MPK-147、1970 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+  },
+  {
+   "class": "RU-cls-1124M",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5336",
+    "authors": "Gollevainen",
+    "depicts": "MPK-64",
+    "year": 1982,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（MPK-64、1982 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図は 1124ME（Grisha V）"
+  },
+  {
    "class": "RU-cls-1155",
    "method": "auto",
    "source": {
@@ -1258,6 +1453,96 @@
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
   },
   {
+   "class": "RU-cls-775",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5001",
+    "authors": "Eswube",
+    "depicts": "BDK-14",
+    "year": 1974,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（BDK-14、1974 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図の題は「BDK Pr. 775-I/-II」"
+  },
+  {
+   "class": "RU-cls-877",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5218",
+    "authors": "Gollevainen",
+    "depicts": "B-248",
+    "year": 1980,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（B-248、1980 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "RU-cls-885M",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/9072",
+    "authors": "Darth Panda",
+    "depicts": "K-581 Kazan",
+    "year": 2021,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（K-581 Kazan、2021 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "RU-cls-949A",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5250",
+    "authors": "Darth Panda, BB1987",
+    "depicts": "K-148",
+    "year": 1986,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（K-148、1986 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "RU-cls-955",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5237",
+    "authors": "MihoshiK",
+    "depicts": "K-535 Yury Dolgorukiy",
+    "year": 2012,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（K-535 Yury Dolgorukiy、2012 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "RU-cls-955A",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8177",
+    "authors": "Darth Panda",
+    "depicts": "K-549 Knyaz Vladimir",
+    "year": 2019,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（K-549 Knyaz Vladimir、2019 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
    "class": "RU-cls-971",
    "method": "auto",
    "source": {
@@ -1301,6 +1586,21 @@
    },
    "side": "starboard",
    "note": "Shipbucket の図（Cheng Kung (PFG-1101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+  },
+  {
+   "class": "TW-cls-chiyang",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/796",
+    "authors": "MConrads, Ian Roberts, Colosseum",
+    "depicts": "Chih Yang (FF-932)",
+    "year": 1993,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Chih Yang (FF-932)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
    "class": "TW-cls-hailung",
@@ -1348,6 +1648,21 @@
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
   },
   {
+   "class": "TW-cls-jinchiang",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/802",
+    "authors": "Darth Panda",
+    "depicts": "Ching Chiang (PG-602)",
+    "year": 1994,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Ching Chiang (PG-602)、1994 年の姿）から外形を描いた。図は作者の作で、写真ではない。就役時の姿（後の対艦ミサイルの搭載は描かれていない）"
+  },
+  {
    "class": "TW-cls-kangding",
    "method": "shipbucket",
    "source": {
@@ -1376,6 +1691,21 @@
    },
    "side": "starboard",
    "note": "Shipbucket の図（Kee Lung (DDG-1801)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+  },
+  {
+   "class": "TW-cls-kh6",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/805",
+    "authors": "Darth Panda",
+    "depicts": "Kuang Hua VI (FACG-60)",
+    "year": 2003,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Kuang Hua VI (FACG-60)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図が小さい（全長 約 220px）"
   },
   {
    "class": "TW-cls-tuochiang",
@@ -1677,10 +2007,6 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-051",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
    "class": "CN-cls-054AG",
    "reason": "データベースに写真が無い"
   },
@@ -1718,10 +2044,6 @@
   },
   {
    "class": "CN-cls-039C",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-035B",
    "reason": "データベースに写真が無い"
   },
   {
@@ -1785,15 +2107,7 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-kongo",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "JP-cls-maya",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-murasame",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -1810,10 +2124,6 @@
   },
   {
    "class": "JP-cls-taigei",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-oyashio",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -1842,10 +2152,6 @@
   },
   {
    "class": "JP-cls-mashu",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-hatakaze",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -1906,18 +2212,6 @@
   },
   {
    "class": "TW-cls-perry",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "TW-cls-chiyang",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "TW-cls-jinchiang",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "TW-cls-kh6",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2085,19 +2379,7 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "KP-cls-sango",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "KP-cls-sango2",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-yono",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-nongo",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2125,20 +2407,12 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-hainan",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "KP-cls-taechong",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
    "class": "KP-cls-so1",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-shanghai2",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
    "class": "KP-cls-chongjin",
@@ -2179,38 +2453,6 @@
   {
    "class": "KP-cls-kowan",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "RU-cls-955",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-955A",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-949A",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-885M",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-877",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-1124",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "RU-cls-1124M",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "RU-cls-775",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "RU-cls-775M",
