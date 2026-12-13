@@ -773,12 +773,11 @@
    "method": "auto",
    "source": {
     "kind": "commons",
-    "file": "File:DD-115 Akizuki at the Sagami Bay.jpg",
+    "media": "JP-img-cls-akizuki-2",
     "page": "https://commons.wikimedia.org/wiki/File:DD-115_Akizuki_at_the_Sagami_Bay.jpg",
     "author": "PhantomII.Rider",
     "date": "2012-10-11",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license": "CC-BY-SA-4.0"
    },
    "side": "port",
    "segment": "rembg",
@@ -790,12 +789,11 @@
    "method": "auto",
    "source": {
     "kind": "commons",
-    "file": "File:JS \"Asagiri\" DD-151.jpg",
+    "media": "JP-img-cls-asagiri-2",
     "page": "https://commons.wikimedia.org/wiki/File:JS_%22Asagiri%22_DD-151.jpg",
     "author": "Sengoku2501",
-    "date": "2024-08-02 16:08:04",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "date": "2024-08-02",
+    "license": "CC-BY-SA-4.0"
    },
    "side": "port",
    "segment": "rembg",
@@ -1260,23 +1258,6 @@
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
    "credit_in_svg": true
-  },
-  {
-   "class": "KR-cls-KSS-I",
-   "method": "auto",
-   "source": {
-    "kind": "commons",
-    "file": "File:ROKS Jangbogo SS-61.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:ROKS_Jangbogo_SS-61.jpg",
-    "author": "U. S. Navy photo by Photographer's Mate 1st Class David A. Levy",
-    "date": "2004-07-06",
-    "license": "Public domain",
-    "license_url": ""
-   },
-   "side": "port",
-   "segment": "rembg",
-   "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。航走中の写真で、艇首の波は外形から除いた"
   },
   {
    "class": "KR-cls-KSS-II",
@@ -1797,12 +1778,11 @@
    "method": "auto",
    "source": {
     "kind": "commons",
-    "file": "File:US Navy 050625-N-5526M-004 The Oliver Hazard Perry-class frigate USS Hawes (FFG 53) underway while participating in Operation Inspired Siren.jpg",
+    "media": "TW-img-cls-perry-2",
     "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg",
-    "author": "U.S. Navy photo by Photographer’s Mate 1st Class Robert R. McRill",
+    "author": "U.S. Navy（Photographer’s Mate 1st Class Robert R. McRill）",
     "date": "2005-06-25",
-    "license": "Public domain",
-    "license_url": ""
+    "license": "PD-USGov"
    },
    "side": "port",
    "segment": "rembg",
@@ -1982,12 +1962,11 @@
    "method": "auto",
    "source": {
     "kind": "commons",
-    "file": "File:USS America (LHA 6) off the coast of San Diego.JPG",
+    "media": "US-img-cls-LHA6-2",
     "page": "https://commons.wikimedia.org/wiki/File:USS_America_(LHA_6)_off_the_coast_of_San_Diego.JPG",
-    "author": "Mass Communication Specialist 2nd Class Jonathan A. Colon",
-    "date": "2015-02-19 18:07:40",
-    "license": "Public domain",
-    "license_url": ""
+    "author": "U.S. Navy（Mass Communication Specialist 2nd Class Jonathan A. Colon）",
+    "date": "2015-02-19",
+    "license": "PD-USGov"
    },
    "side": "port",
    "segment": "rembg",
@@ -2476,6 +2455,10 @@
   {
    "class": "KR-cls-FFX-III",
    "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-KSS-I",
+   "reason": "航走中の写真で、艇首の波が切り出しに混ざり艦の長さと向きが確かでないので外した。浮上して停まった真横の写真を探す"
   },
   {
    "class": "KR-cls-KSS-III",

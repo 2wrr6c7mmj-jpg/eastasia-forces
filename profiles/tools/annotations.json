@@ -1018,22 +1018,6 @@
   "bg_boxes_pct": [],
   "segment": "rembg"
  },
- "KR-cls-KSS-I": {
-  "source": {
-   "kind": "commons",
-   "file": "File:ROKS Jangbogo SS-61.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:ROKS_Jangbogo_SS-61.jpg"
-  },
-  "rect_pct": [
-   13,
-   24,
-   91,
-   44
-  ],
-  "bow": "left",
-  "bg_boxes_pct": [],
-  "segment": "rembg"
- },
  "US-cls-LHA6": {
   "source": {
    "kind": "commons",
