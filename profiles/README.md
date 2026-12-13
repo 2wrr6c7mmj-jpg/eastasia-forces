@@ -26,7 +26,7 @@
 
 ## 立体用の外形（`geom/`）
 
-Shipbucket の図から描いた艦級は、`geom/<艦級>.json` に実寸（m）の外形も出した。艦尾を x=0、水線を z=0、艦首は +x。水面上（`above`）、外形の内側の穴（`holes`）、水面下（`below`、潜水艦は無し）。縮尺（`m_per_px`）は全長を水面上の外形の長さに合わせた値。上から見た形（幅）は持っていないので、立体にするときは `data/classes.json` の幅と合わせる
+Shipbucket の図から描いた艦級は、`geom/<艦級>.json` に実寸（m）の外形も出した。艦尾を x=0、水線を z=0、艦首は +x。水面上（`above`）、外形の内側の穴（`holes`）、水面下（`below`、潜水艦は無し）。縮尺（`m_per_px`）は全長を水面上の外形の長さに合わせた値。全長が無い 6 艦級は Shipbucket の決まった縮尺（2 画素＝1 フィート、1 画素 0.1524 m）で図から測った（`length_from`）。元の図の大きさ（画素）は `sources/shipbucket/index.json` の `width_px`・`height_px`。上から見た形（幅）は持っていないので、立体にするときは `data/classes.json` の幅と合わせる
 
 撮った舷（`side`）は写真のまま（左右を反転しない）。艦首が右なら右舷（`starboard`）。
 

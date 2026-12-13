@@ -10,7 +10,8 @@ shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省
   省略すると、潜水艦は sub、ほかは赤・緑の船底を探し、無ければ下端
 - 外形の内側の白いすき間（クレーンの腕と甲板の間、マストの格子など）は、面積 30 画素以上なら穴として抜く
 - geom/<艦級>.json：艦尾を x=0、水線を z=0 とした実寸（m）の外形。水面上（above）・穴（holes）・水面下（below、潜水艦は無し）。
-  縮尺は data/classes.json の全長を、水面上の外形の長さに合わせた値。立体を作るときの元にする
+  縮尺は data/classes.json の全長を、水面上の外形の長さに合わせた値。全長が無い艦級は Shipbucket の縮尺（2 画素＝1 フィート）で測る
+  （全長のある艦級で確かめると、縮尺で測った長さは全長と 5% 以内で合う）。立体を作るときの元にする
 """
 import json, os, sys
 import cv2, numpy as np
@@ -21,6 +22,7 @@ sys.path.insert(0, HERE)
 import render
 
 SRC = os.path.join(HERE, '..', 'sources', 'shipbucket')
+SB_M_PER_PX = 0.1524   # Shipbucket の縮尺：2 画素＝1 フィート
 CONF = json.load(open(os.path.join(HERE, 'shipbucket.json')))
 META = {d['id']: d for d in json.load(open(os.path.join(SRC, 'index.json')))['drawings']}
 SUB = {c['id'] for c in json.load(open(os.path.join(HERE, '..', '..', 'data', 'classes.json')))
@@ -112,11 +114,12 @@ def write(cid, e):
     svg = render.svg(pts(e['outer']), parts, e['x0'], e['x1'], e['yt'], e['wl'], L)
     svg = svg.replace('</svg>', credit(cid) + '\n</svg>')
     open(os.path.join(HERE, '..', 'svg', f'{cid}.svg'), 'w').write(svg)
-    s = (L / (e['x1'] - e['x0'])) if L else None
+    # 全長が無い艦級は、Shipbucket の決まった縮尺（2 画素＝1 フィート＝0.3048 m、1 画素 0.1524 m）で測る
+    s = (L / (e['x1'] - e['x0'])) if L else SB_M_PER_PX
     if s:
         tm = lambda p: [[round((x - e['x0']) * s, 2), round((e['wl'] - y) * s, 2)] for x, y in p]
         d = META[CONF[cid]['id']]
-        g = dict(cls=cid, length_m=L, m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
+        g = dict(cls=cid, length_m=L or round((e['x1'] - e['x0']) * s, 1), length_from='data/classes.json' if L else 'Shipbucket の縮尺（1 画素 0.1524 m）で図から測った値', m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
                  above=tm(e['outer']), holes=[tm(h) for h in e['holes']],
                  below=tm(e['below']) if e['below'] is not None else None,
                  source=dict(kind='shipbucket', drawing=d['page'], authors=d['authors'], depicts=d['ship'], year=d['year'],
