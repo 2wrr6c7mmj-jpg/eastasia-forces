@@ -1408,6 +1408,96 @@
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真"
   },
   {
+   "class": "US-cls-CG47",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/11379",
+    "authors": "Verplant",
+    "depicts": "Bunker Hill (CG-52)",
+    "year": 2023,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Bunker Hill (CG-52)、2023 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
+   "class": "US-cls-CVN68",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7737",
+    "authors": "Paul_541",
+    "depicts": "Nimitz (CVN-68)",
+    "year": 2008,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Nimitz (CVN-68)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+  },
+  {
+   "class": "US-cls-DDG51",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7400",
+    "authors": "MihoshiK, Vossiej",
+    "depicts": "Arleigh Burke (DDG-51)",
+    "year": 2000,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Arleigh Burke (DDG-51)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
+   "class": "US-cls-DDG51-IIA",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7405",
+    "authors": "MihoshiK",
+    "depicts": "Pinckney (DDG-91)",
+    "year": 2004,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Pinckney (DDG-91)、2004 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
+   "class": "US-cls-DDG51-III",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/11380",
+    "authors": "Verplant",
+    "depicts": "Jack H. Lucas (DDG-125)",
+    "year": 2024,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Jack H. Lucas (DDG-125)、2024 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
+   "class": "US-cls-ESB3",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/9616",
+    "authors": "Schlemm",
+    "depicts": "Lewis B. Puller (ESB-3)",
+    "year": 2017,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Lewis B. Puller (ESB-3)、2017 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
    "class": "US-cls-LCC19",
    "method": "auto",
    "source": {
@@ -1438,6 +1528,36 @@
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。細いマストの一部が欠けている"
   },
   {
+   "class": "US-cls-LPD17",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7190",
+    "authors": "Jezza",
+    "depicts": "San Antonio (LPD-17)",
+    "year": 2006,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（San Antonio (LPD-17)、2006 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
+   "class": "US-cls-LSD41",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7193",
+    "authors": "Vossiej",
+    "depicts": "Whidbey Island (LSD-41)",
+    "year": 1985,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Whidbey Island (LSD-41)、1985 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+  },
+  {
    "class": "US-cls-LSD49",
    "method": "auto",
    "source": {
@@ -1466,6 +1586,81 @@
    "side": "port",
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+  },
+  {
+   "class": "US-cls-SSBN726",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7092",
+    "authors": "wzw007323",
+    "depicts": "Ohio (SSBN-726)",
+    "year": 1981,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Ohio (SSBN-726)、1981 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "US-cls-SSN21",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7077",
+    "authors": "Darth Panda, MihoshiK",
+    "depicts": "Seawolf (SSN-21)",
+    "year": 1997,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Seawolf (SSN-21)、1997 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "US-cls-SSN23",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7078",
+    "authors": "Darth Panda, MihoshiK",
+    "depicts": "Jimmy Carter (SSN-23)",
+    "year": 2005,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Jimmy Carter (SSN-23)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "US-cls-SSN688",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7087",
+    "authors": "Darth Panda",
+    "depicts": "Providence (SSN-719)",
+    "year": 2000,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Providence (SSN-719)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+  },
+  {
+   "class": "US-cls-SSN774",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8173",
+    "authors": "Darth Panda",
+    "depicts": "Virginia (SSN-774)",
+    "year": 2004,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Virginia (SSN-774)、2004 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
   }
  ],
  "skipped": [
@@ -2046,26 +2241,6 @@
    "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
-   "class": "US-cls-CVN68",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-CG47",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "US-cls-DDG51",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-DDG51-IIA",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-DDG51-III",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "US-cls-DDG1000",
    "reason": "取得できた写真が真横でない、または別の物が写っている"
   },
@@ -2075,38 +2250,6 @@
   },
   {
    "class": "US-cls-LHD1",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-LPD17",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-LSD41",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-ESB3",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-SSN774",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-SSN688",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-SSN21",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "US-cls-SSN23",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "US-cls-SSBN726",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
