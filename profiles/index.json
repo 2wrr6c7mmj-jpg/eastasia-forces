@@ -1,0 +1,1264 @@
+{
+ "asof": "2026-12-14",
+ "drawn": [
+  {
+   "class": "CN-cls-001",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf",
+    "image_index": 2,
+    "date": "2021-04-27",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "16 遼寧。やや上から撮った写真で、高さは正確でない"
+  },
+  {
+   "class": "CN-cls-051C",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf",
+    "image_index": 0,
+    "date": "2015-08-17",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "115 瀋陽"
+  },
+  {
+   "class": "CN-cls-052",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20160127_01.pdf",
+    "image_index": 0,
+    "date": "2016-01-27",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "112 哈爾浜"
+  },
+  {
+   "class": "CN-cls-052B",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "image_index": 1,
+    "date": "2015-06-10",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "169 武漢"
+  },
+  {
+   "class": "CN-cls-052C",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20161225_01.pdf",
+    "image_index": 1,
+    "date": "2016-12-25",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "151 鄭州"
+  },
+  {
+   "class": "CN-cls-052D",
+   "method": "hand",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211018_02.pdf",
+    "date": "2021-10-18",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0",
+    "note": "Commons の縮小版（幅 960px）からなぞった"
+   },
+   "side": "starboard",
+   "note": "172 昆明"
+  },
+  {
+   "class": "CN-cls-053H3",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf",
+    "image_index": 1,
+    "date": "2019-08-19",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "564 宜昌"
+  },
+  {
+   "class": "CN-cls-054A",
+   "method": "hand",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf",
+    "date": "2020-04-28",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "port",
+   "note": "598 日照"
+  },
+  {
+   "class": "CN-cls-054B",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf",
+    "image_index": 0,
+    "date": "2026-05-19",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "port",
+   "note": "054B型（艦番号は読めず）"
+  },
+  {
+   "class": "CN-cls-055",
+   "method": "hand",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211018_02.pdf",
+    "date": "2021-10-18",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0",
+    "note": "Commons の縮小版（幅 960px）からなぞった"
+   },
+   "side": "starboard",
+   "note": "101 南昌"
+  },
+  {
+   "class": "CN-cls-056A",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20210901_01.pdf",
+    "image_index": 0,
+    "date": "2021-09-01",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "port",
+   "note": "649 広元"
+  },
+  {
+   "class": "CN-cls-071",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "image_index": 0,
+    "date": "2015-06-10",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "071型。やや上から撮った写真で、高さは正確でない"
+  },
+  {
+   "class": "CN-cls-081",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2009/p20090404_02.pdf",
+    "image_index": 0,
+    "date": "2009-04-04",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "805。やや上から撮った写真で、高さは正確でない"
+  },
+  {
+   "class": "CN-cls-815A",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20210825_06.pdf",
+    "image_index": 3,
+    "date": "2021-08-25",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "799"
+  },
+  {
+   "class": "CN-cls-903A",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20161225_01.pdf",
+    "image_index": 6,
+    "date": "2016-12-25",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "966 高郵湖"
+  },
+  {
+   "class": "CN-cls-920",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf",
+    "image_index": 0,
+    "date": "2016-06-17",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "866 岱山島"
+  },
+  {
+   "class": "CN-cls-956EM",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf",
+    "image_index": 1,
+    "date": "2015-08-17",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "138 泰州"
+  },
+  {
+   "class": "JP-cls-osumi",
+   "method": "auto",
+   "source": {
+    "kind": "commons_source",
+    "commons_file": "JS Shimokita（LST-4002）departs for Indo-Pacific Deployment 2026 -02.jpg",
+    "url": "https://www.mod.go.jp/msdf/operation/cooperate/IPD26/img/01/04.jpg",
+    "author": "海上自衛隊",
+    "license": "CC-BY-4.0"
+   },
+   "side": "starboard",
+   "note": "おおすみ型（甲板のヘリも写真のまま）"
+  },
+  {
+   "class": "KR-cls-PKG",
+   "method": "auto",
+   "source": {
+    "kind": "commons_source",
+    "commons_file": "ROKS Han Sanggook (PKG-712) off Korea on 22 March 2016 (160322-N-GW139-328).jpg",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1603/2481005/1000w_q95.jpg",
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Eric Coffer",
+    "license": "PD-USGov"
+   },
+   "side": "port",
+   "note": "尹永夏級"
+  },
+  {
+   "class": "RU-cls-1155",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2014/p20141212_03.pdf",
+    "image_index": 0,
+    "date": "2014-12-12",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "543 マルシャル・シャポシニコフ"
+  },
+  {
+   "class": "RU-cls-1164",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2014/p20141212_03.pdf",
+    "image_index": 1,
+    "date": "2014-12-12",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "starboard",
+   "note": "011 ワリャーグ"
+  },
+  {
+   "class": "RU-cls-20380",
+   "method": "auto",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+    "image_index": 8,
+    "date": "2021-10-22",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "port",
+   "note": "339 アルダル・ツィデンジャポフ"
+  }
+ ],
+ "skipped": [
+  {
+   "class": "CN-cls-002",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）／写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-003",
+   "reason": "統幕の写真はあるが、水面への映り込みで船体の下端を決められない"
+  },
+  {
+   "class": "CN-cls-004",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-075",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）／写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-076",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-052DL",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-051B",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "CN-cls-956E",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-051",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "CN-cls-054AG",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-054",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-053H2G",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "CN-cls-056",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-094",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-094A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-096",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-093",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-093A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-093B",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-095",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-091",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-092",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039A",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-039B",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039C",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039G",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-035B",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-kilo",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-032",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-072A",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-072III",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-073A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-074A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-074",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-726",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-726A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-901",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-903",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）／写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-904",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-904A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-904B",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-908",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-926",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-925",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-927-dakai",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-927-dongjian",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-815",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "CN-cls-909",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-909A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-910",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-636A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-081A",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-082II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-082",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-082I",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-022",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-037II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "CN-cls-037IG",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-037IS",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "JP-cls-mogami",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-izumo",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hyuga",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "JP-cls-kongo",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-atago",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-maya",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-murasame",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-takanami",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-akizuki",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-asahi",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "JP-cls-asagiri",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "JP-cls-abukuma",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-soryu",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-taigei",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-oyashio",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hayabusa",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-uraga",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-awaji",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-sugashima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hirashima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-enoshima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hibiki",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-towada",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-mashu",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hatakaze",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-kashima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-asuka",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-kurobe",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-tenryu",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-chihaya",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-chiyoda",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hashidate",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-muroto",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-shirase",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-nichinan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-shonan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-akashi",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-hiuchi",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-sakura",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "JP-cls-asev",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "JP-cls-lcac",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "JP-cls-lcu",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-keelung",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-chengkung",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-perry",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-kangding",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-chiyang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-tuochiang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-jinchiang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-kh6",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-hailung",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-haishih",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-haikun",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yungfeng",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yungjin",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-minjiang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yushan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-hsuhai",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-chungho",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-chunghai",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-wuyi",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-panshih",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-dawu",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "TW-cls-takuan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-lcu1610",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KDX-III",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KDX-III-B2",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-KDX-II",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-KDX-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KSS-III",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KSS-III-B2",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-KSS-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KSS-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-FFX-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-FFX-II",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-FFX-III",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-ulsan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-pohang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-PKMR",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-PKM",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LPH",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LST-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LST-I",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-LSF-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LSF-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-MLS-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-MLS",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-MSH",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-MHC",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-ATH",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-AOE-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-AOE-I",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-ATS-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-ASR-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-ASR",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-AGS-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-AGS-I",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-LCU",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-LCU-L",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-choehyon",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-najin",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-amnok",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-nampo-corvette",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-sariwon",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-fugas",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-sinpo",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-sinpo-c",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-8700t",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-romeo",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-sango",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-sango2",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-yono",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-nongo",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-soju",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-osa",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-huangfeng",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-komar",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-sinhung",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-daedong",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-hainan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-taechong",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-so1",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-shanghai2",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-chongjin",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-chaho",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-sinpo-pc",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-kongbang",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-nampo-lcpa",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-hanchon",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-hungnam",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-hantae",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-yukto",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-kowan",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "RU-cls-955",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-955A",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-949A",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-885M",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-971",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-877",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-636.3",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-20385",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-12341",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-12411",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1124",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1124M",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-775",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-775M",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-1171",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-266M",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-12700",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-1265",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-864",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1826",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "RU-cls-320",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1559V",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-dubna",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-CVN68",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-CG47",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "US-cls-DDG51",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-DDG51-IIA",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-DDG51-III",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-DDG1000",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "US-cls-LCS2",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LHA6",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LHD1",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LPD17",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LSD41",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LSD49",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-LCC19",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-ESB3",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-AS39",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-MCM1",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-SSN774",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-SSN688",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-SSN21",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "US-cls-SSN23",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "US-cls-SSBN726",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "US-cls-SSGN726",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  }
+ ]
+}
