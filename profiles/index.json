@@ -13,7 +13,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "16 遼寧。やや上から撮った写真で、高さは正確でない"
+   "note": "16 遼寧。やや上から撮った写真で、高さは正確でない",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-003",
@@ -192,7 +193,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "115 瀋陽"
+   "note": "115 瀋陽",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-052",
@@ -221,7 +223,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "169 武漢"
+   "note": "169 武漢",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-052C",
@@ -235,7 +238,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "151 鄭州"
+   "note": "151 鄭州",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-052D",
@@ -249,7 +253,8 @@
     "note": "Commons の縮小版（幅 960px）からなぞった"
    },
    "side": "starboard",
-   "note": "172 昆明"
+   "note": "172 昆明",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-052DL",
@@ -279,7 +284,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-053H3",
@@ -322,7 +328,8 @@
     "license": "PDL-1.0"
    },
    "side": "port",
-   "note": "598 日照"
+   "note": "598 日照",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-054B",
@@ -336,7 +343,8 @@
     "license": "PDL-1.0"
    },
    "side": "port",
-   "note": "054B型（艦番号は読めず）"
+   "note": "054B型（艦番号は読めず）。ONI の 2024 年版の図との重なり（IoU）は 0.764 で基準の 0.80 を下回るが、ガイドの図が就役前（2024-04）のものなので写真の図を残した",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-055",
@@ -350,7 +358,8 @@
     "note": "Commons の縮小版（幅 960px）からなぞった"
    },
    "side": "starboard",
-   "note": "101 南昌"
+   "note": "101 南昌",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-056",
@@ -365,7 +374,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。056 型は全艦が海警へ移管済み"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。056 型は全艦が海警へ移管済み",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-056A",
@@ -379,7 +389,8 @@
     "license": "PDL-1.0"
    },
    "side": "port",
-   "note": "649 広元"
+   "note": "649 広元",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-071",
@@ -393,7 +404,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "071型。やや上から撮った写真で、高さは正確でない"
+   "note": "071型。やや上から撮った写真で、高さは正確でない",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-072A",
@@ -497,7 +509,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "805。やや上から撮った写真で、高さは正確でない"
+   "note": "805。やや上から撮った写真で、高さは正確でない",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-082",
@@ -586,7 +599,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "799"
+   "note": "799",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-901",
@@ -616,7 +630,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-903A",
@@ -660,7 +675,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "866 岱山島"
+   "note": "866 岱山島",
+   "credit_in_svg": true
   },
   {
    "class": "CN-cls-925",
@@ -855,7 +871,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "JP-cls-murasame",
@@ -885,7 +902,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。メインマストの上部は背景と混ざって切り出せず、欠けている"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。メインマストの上部は背景と混ざって切り出せず、欠けている",
+   "credit_in_svg": true
   },
   {
    "class": "JP-cls-osumi",
@@ -958,7 +976,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "JP-cls-takanami",
@@ -1003,7 +1022,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない",
+   "credit_in_svg": true
   },
   {
    "class": "KP-cls-nongo",
@@ -1034,21 +1054,6 @@
    },
    "side": "starboard",
    "note": "Shipbucket の図（Sang-O、1991 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
-  },
-  {
-   "class": "KP-cls-sariwon",
-   "method": "auto",
-   "source": {
-    "kind": "commons",
-    "media": "KP-img-cls-sariwon-1",
-    "page": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_ship.jpg",
-    "author": "米国防総省（撮影者の名は Commons に無い）",
-    "date": "1993-05-01",
-    "license": "PD-USGov"
-   },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない"
   },
   {
    "class": "KP-cls-shanghai2",
@@ -1093,7 +1098,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-FFX-I",
@@ -1123,7 +1129,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-KDX-I",
@@ -1153,7 +1160,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜め・近くから撮った写真で、遠近の歪みがある"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜め・近くから撮った写真で、遠近の歪みがある",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-KDX-III",
@@ -1168,7 +1176,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-KDX-III-B2",
@@ -1183,7 +1192,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-KSS-II",
@@ -1271,7 +1281,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。元の写真の解像度が低い（幅 938px）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。元の写真の解像度が低い（幅 938px）",
+   "credit_in_svg": true
   },
   {
    "class": "KR-cls-ulsan",
@@ -1330,7 +1341,8 @@
     "license": "PDL-1.0"
    },
    "side": "starboard",
-   "note": "543 マルシャル・シャポシニコフ"
+   "note": "543 マルシャル・シャポシニコフ",
+   "credit_in_svg": true
   },
   {
    "class": "RU-cls-1164",
@@ -1390,7 +1402,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真",
+   "credit_in_svg": true
   },
   {
    "class": "RU-cls-1826",
@@ -1405,7 +1418,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "RU-cls-20380",
@@ -1435,7 +1449,7 @@
     "label": "STEREGUCHSHIY III FFG"
    },
    "bow": "right",
-   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。元の画像の解像度が低い（幅 約 430px）"
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。元の画像の解像度が低い（幅 約 430px）。見出しの綴り（STEREGUCHSHIY III）はガイドの表記のまま"
   },
   {
    "class": "RU-cls-636.3",
@@ -1450,7 +1464,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "RU-cls-775",
@@ -1555,22 +1570,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。艦尾の垂直舵の上端は切り出せていない"
-  },
-  {
-   "class": "RU-cls-dubna",
-   "method": "auto",
-   "source": {
-    "kind": "commons",
-    "media": "RU-img-cls-dubna-1",
-    "page": "https://commons.wikimedia.org/wiki/File:Medium_ocean_tanker_%22Pechenga%22_in_1994.JPEG",
-    "author": "米国防総省（撮影者の名は Commons に無い）",
-    "date": "1994",
-    "license": "PD-USGov"
-   },
-   "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや上から撮った写真で、高さが正確でない"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。艦尾の垂直舵の上端は切り出せていない",
+   "credit_in_svg": true
   },
   {
    "class": "TW-cls-chengkung",
@@ -1645,7 +1646,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "TW-cls-jinchiang",
@@ -1735,7 +1737,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真",
+   "credit_in_svg": true
   },
   {
    "class": "US-cls-CG47",
@@ -1840,7 +1843,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "US-cls-LCS2",
@@ -1855,7 +1859,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。細いマストの一部が欠けている"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。細いマストの一部が欠けている",
+   "credit_in_svg": true
   },
   {
    "class": "US-cls-LPD17",
@@ -1900,7 +1905,8 @@
    },
    "side": "starboard",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "US-cls-MCM1",
@@ -1915,7 +1921,8 @@
    },
    "side": "port",
    "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "credit_in_svg": true
   },
   {
    "class": "US-cls-SSBN726",
@@ -2003,7 +2010,15 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-076",
+   "class": "CN-cls-032",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039B",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-039C",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2011,15 +2026,15 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-094",
+   "class": "CN-cls-076",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-094A",
+   "class": "CN-cls-081A",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-096",
+   "class": "CN-cls-082I",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2035,19 +2050,19 @@
    "reason": "データベースに写真が無い"
   },
   {
+   "class": "CN-cls-094",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-094A",
+   "reason": "データベースに写真が無い"
+  },
+  {
    "class": "CN-cls-095",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-039B",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-039C",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-032",
+   "class": "CN-cls-096",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2057,6 +2072,10 @@
   {
    "class": "CN-cls-726A",
    "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "CN-cls-815",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "CN-cls-904",
@@ -2071,14 +2090,6 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-927-dongjian",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-815",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
    "class": "CN-cls-909",
    "reason": "データベースに写真が無い"
   },
@@ -2091,23 +2102,15 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-081A",
+   "class": "CN-cls-927-dongjian",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-082I",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "JP-cls-mogami",
+   "class": "JP-cls-abukuma",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-izumo",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-maya",
+   "class": "JP-cls-akashi",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2119,51 +2122,15 @@
    "reason": "取得できた写真が真横でない、または別の物が写っている"
   },
   {
-   "class": "JP-cls-abukuma",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-taigei",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-uraga",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-awaji",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-hirashima",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-enoshima",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-hibiki",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-towada",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-mashu",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-kashima",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+   "class": "JP-cls-asev",
+   "reason": "データベースに写真が無い"
   },
   {
    "class": "JP-cls-asuka",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-tenryu",
+   "class": "JP-cls-awaji",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2175,19 +2142,19 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
+   "class": "JP-cls-enoshima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
    "class": "JP-cls-hashidate",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-nichinan",
+   "class": "JP-cls-hibiki",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-shonan",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-akashi",
+   "class": "JP-cls-hirashima",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2195,12 +2162,12 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-sakura",
+   "class": "JP-cls-izumo",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-asev",
-   "reason": "データベースに写真が無い"
+   "class": "JP-cls-kashima",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
    "class": "JP-cls-lcac",
@@ -2211,143 +2178,47 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-perry",
+   "class": "JP-cls-mashu",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-haikun",
+   "class": "JP-cls-maya",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-yungfeng",
+   "class": "JP-cls-mogami",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-yungjin",
+   "class": "JP-cls-nichinan",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-minjiang",
+   "class": "JP-cls-sakura",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-yushan",
+   "class": "JP-cls-shonan",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-chungho",
+   "class": "JP-cls-taigei",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-chunghai",
+   "class": "JP-cls-tenryu",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-wuyi",
+   "class": "JP-cls-towada",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-panshih",
+   "class": "JP-cls-uraga",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-dawu",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "TW-cls-takuan",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "TW-cls-lcu1610",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-KSS-III",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-KSS-III-B2",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-KSS-I",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-FFX-III",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-PKMR",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-PKM",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-LST-II",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-LST-I",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "KR-cls-LSF-II",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-LSF-I",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-MLS-II",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-MLS",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-ATH",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "KR-cls-AOE-II",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-ATS-II",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-ASR-II",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-ASR",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KR-cls-AGS-II",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-AGS-I",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-LCU",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KR-cls-LCU-L",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-choehyon",
+   "class": "KP-cls-8700t",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2355,11 +2226,79 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-nampo-corvette",
+   "class": "KP-cls-chaho",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-choehyon",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-chongjin",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-daedong",
    "reason": "データベースに写真が無い"
   },
   {
    "class": "KP-cls-fugas",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-hanchon",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-hantae",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-huangfeng",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-hungnam",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-komar",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-kongbang",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-kowan",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-nampo-corvette",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-nampo-lcpa",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-osa",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-romeo",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KP-cls-sango2",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KP-cls-sariwon",
+   "reason": "写真から切り出した図が壊れていた（背景や航跡が混ざり、船体が水線から浮いた）ので外した。別の写真か図を探す"
+  },
+  {
+   "class": "KP-cls-sinhung",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2371,15 +2310,11 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-8700t",
+   "class": "KP-cls-sinpo-pc",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-romeo",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-sango2",
+   "class": "KP-cls-so1",
    "reason": "データベースに写真が無い"
   },
   {
@@ -2387,79 +2322,107 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-osa",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-huangfeng",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-komar",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-sinhung",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-daedong",
-   "reason": "データベースに写真が無い"
-  },
-  {
    "class": "KP-cls-taechong",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-so1",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-chongjin",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-chaho",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-sinpo-pc",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-kongbang",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-nampo-lcpa",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "KP-cls-hanchon",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-hungnam",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "KP-cls-hantae",
-   "reason": "データベースに写真が無い"
   },
   {
    "class": "KP-cls-yukto",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KP-cls-kowan",
+   "class": "KR-cls-AGS-I",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "RU-cls-775M",
+   "class": "KR-cls-AGS-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-AOE-II",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
+   "class": "KR-cls-ASR",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-ASR-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-ATH",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-ATS-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-FFX-III",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-KSS-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KSS-III",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-KSS-III-B2",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-LCU",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-LCU-L",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-LSF-I",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LSF-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-LST-I",
+   "reason": "取得できた写真が真横でない、または別の物が写っている"
+  },
+  {
+   "class": "KR-cls-LST-II",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-MLS",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-MLS-II",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "KR-cls-PKM",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "KR-cls-PKMR",
+   "reason": "データベースに写真が無い"
+  },
+  {
    "class": "RU-cls-1171",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1265",
+   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-1559V",
    "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
@@ -2467,20 +2430,72 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "RU-cls-1265",
+   "class": "RU-cls-320",
    "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+  },
+  {
+   "class": "RU-cls-775M",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
    "class": "RU-cls-864",
    "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
-   "class": "RU-cls-320",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+   "class": "RU-cls-dubna",
+   "reason": "写真から切り出した図が壊れていた（背景や航跡が混ざり、船体が水線から浮いた）ので外した。別の写真か図を探す"
   },
   {
-   "class": "RU-cls-1559V",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
+   "class": "TW-cls-chunghai",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-chungho",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-dawu",
+   "reason": "データベースに写真が無い"
+  },
+  {
+   "class": "TW-cls-haikun",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-lcu1610",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-minjiang",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-panshih",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-perry",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-takuan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-wuyi",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yungfeng",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yungjin",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
+  },
+  {
+   "class": "TW-cls-yushan",
+   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
    "class": "US-cls-DDG1000",
