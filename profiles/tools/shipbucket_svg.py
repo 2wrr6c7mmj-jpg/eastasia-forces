@@ -4,11 +4,13 @@
     python3 shipbucket_svg.py CN-cls-055 # 1 艦級だけ
     python3 shipbucket_svg.py --preview out.jpg   # 元の図に外形と水線を重ねた確かめの画像だけ
 
-shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省略で自動）, "flip": 艦首が左の図なら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
+shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省略で自動）, "flags": 旗を消すなら true, "thin": 張り線を落とすなら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
 - 白地（透明は白とみなす）でない画素の一番大きい塊を艦とする。図の上 15%（縮尺・題）と右下の隅（透かし）は捨てる
 - 水線（wl）：red＝赤い船底の上端、green＝緑の船底、dark＝濃い灰の船底、bottom＝図の下端、sub＝潜水艦（艇体の全体）。
   省略すると、潜水艦は sub、ほかは赤・緑の船底を探し、無ければ下端
-- 外形の内側の白いすき間（クレーンの腕と甲板の間、マストの格子など）は、面積 30 画素以上なら穴として抜く
+- 外形の内側のすき間（クレーンの腕と甲板の間、マストの格子など）は、地の白（3 色とも 250 以上）で面積 150 画素以上なら穴として抜く
+  （白や淡い灰の塗装、艦番号の文字は抜かない）。図の右下の透かしは艦と離れた塊なので、一番大きい塊を取るときに落ちる
+- 艦首・艦尾の外に出た旗や旗竿は、船体（水面上の下 3 割）の前後端より外を切る。マストの旗などは shipbucket.json の mask で消す
 - geom/<艦級>.json：艦尾を x=0、水線を z=0 とした実寸（m）の外形。水面上（above）・穴（holes）・水面下（below、潜水艦は無し）。
   縮尺は data/classes.json の全長を、水面上の外形の長さに合わせた値。全長が無い艦級は Shipbucket の縮尺（2 画素＝1 フィート）で測る
   （全長のある艦級で確かめると、縮尺で測った長さは全長と 5% 以内で合う）。立体を作るときの元にする
@@ -51,10 +53,23 @@ def extract(cid):
     H, W = a.shape[:2]
     m = ((255 - a.min(2)) > 45).astype(np.uint8)
     m[:int(H * 0.15), :] = 0
-    m[int(H * 0.93):, int(W * 0.85):] = 0
     for x0, y0, x1, y1 in c.get('mask', []):
         m[int(H * y0):int(H * y1), int(W * x0):int(W * x1)] = 0
+    if c.get('flags'):
+        # 旗：あざやかな赤・青の小さい塊（外接の箱が 600 画素以下）を、その箱ごと消す
+        hsv = cv2.cvtColor(a, cv2.COLOR_BGR2HSV)
+        hh, ss, vv = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+        col = (((hh < 8) | (hh > 170) | ((hh > 100) & (hh < 130))) & (ss > 120) & (vv > 80)).astype(np.uint8)
+        col = cv2.dilate(col, np.ones((3, 3), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(col)
+        for j in range(1, n):
+            x, y, w, h, ar = st[j]
+            if w * h <= 600 and w >= 4 and h >= 3:
+                m[y:y + h + 1, x:x + w + 1] = 0
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((2, 2), np.uint8))
+    if c.get('thin'):
+        # 張り線（1 画素の空中線）を落とす
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     m = biggest(m)
     ys, xs = np.where(m > 0)
     b, g, r = [a[:, :, i].astype(int) for i in range(3)]
@@ -85,11 +100,23 @@ def extract(cid):
     full = m.copy()
     m[wl + 1:, :] = 0
     m = biggest(m)
+    ys2, _ = np.where(m > 0)
+    band = m[wl - max(2, int((wl - ys2.min()) * 0.3)):wl + 1]
+    hx = np.where(band.any(0))[0]
+    m[:, :hx.min()] = 0; m[:, hx.max() + 1:] = 0     # 艦首・艦尾の外の旗・旗竿
+    m = biggest(m)
     cs, hier = cv2.findContours(m * 255, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
     k = max(range(len(cs)), key=lambda i: cv2.contourArea(cs[i]) if hier[0][i][3] < 0 else -1)
     outer = cv2.approxPolyDP(cs[k], 0.8, True)[:, 0, :]
-    holes = [cv2.approxPolyDP(cs[i], 0.8, True)[:, 0, :] for i in range(len(cs))
-             if hier[0][i][3] == k and cv2.contourArea(cs[i]) >= 30]
+    white = (a.min(2) >= 250)
+    holes = []
+    for i in range(len(cs)):
+        if hier[0][i][3] != k or cv2.contourArea(cs[i]) < 150:
+            continue
+        hm = np.zeros(m.shape, np.uint8); cv2.drawContours(hm, cs, i, 1, -1)
+        inner = (hm > 0) & (m == 0)
+        if inner.sum() and white[inner].mean() > 0.95:   # 地の白だけ（白や淡い灰の塗装、艦番号の文字は抜かない）
+            holes.append(cv2.approxPolyDP(cs[i], 0.8, True)[:, 0, :])
     below = None
     if mode != 'sub':
         bm = full.copy(); bm[:wl + 1, :] = 0
@@ -119,7 +146,7 @@ def write(cid, e):
     if s:
         tm = lambda p: [[round((x - e['x0']) * s, 2), round((e['wl'] - y) * s, 2)] for x, y in p]
         d = META[CONF[cid]['id']]
-        g = dict(cls=cid, length_m=L or round((e['x1'] - e['x0']) * s, 1), length_from='data/classes.json' if L else 'Shipbucket の縮尺（1 画素 0.1524 m）で図から測った値', m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
+        g = dict(cls=cid, px_origin=[e['x0'], e['wl']], length_m=L or round((e['x1'] - e['x0']) * s, 1), length_from='data/classes.json' if L else 'Shipbucket の縮尺（1 画素 0.1524 m）で図から測った値', m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
                  above=tm(e['outer']), holes=[tm(h) for h in e['holes']],
                  below=tm(e['below']) if e['below'] is not None else None,
                  source=dict(kind='shipbucket', drawing=d['page'], authors=d['authors'], depicts=d['ship'], year=d['year'],

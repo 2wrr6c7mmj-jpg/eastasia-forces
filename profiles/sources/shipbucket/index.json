@@ -3,7 +3,7 @@
  "license": "CC-BY-NC-4.0",
  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
  "retrieved": "2026-12-14",
- "note": "元の図そのまま（変更なし）。作者と図のページは各行。非営利でだけ使える。corrupted: true は、作者が図の中に「Corrupted drawing, do not use」と書いた図（使わない）",
+ "note": "元の図そのまま（変更なし）。作者と図のページは各行。非営利でだけ使える。corrupted: true は、作者が図の中に「Corrupted drawing, do not use」と書いた図（使わない）。authors は図のページと図の中の表記を合わせた名（authors_page は図のページの表記）",
  "drawings": [
   {
    "id": 372,
@@ -167,11 +167,12 @@
    "cls": "Dokdo",
    "ship": "Dokdo",
    "year": 2007,
-   "authors": "MC Spoilt B'stard",
+   "authors": "MC Spoilt B'stard, acelanceloet",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/710",
    "width_px": 1620,
-   "height_px": 420
+   "height_px": 420,
+   "authors_page": "MC Spoilt B'stard"
   },
   {
    "id": 711,
@@ -203,11 +204,12 @@
    "cls": "KDX-III Sejong the Great",
    "ship": "Sejong the Great",
    "year": 2008,
-   "authors": "MihoshiK",
+   "authors": "MihoshiK, Vossiej, Karle94",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/713",
    "width_px": 1150,
-   "height_px": 420
+   "height_px": 420,
+   "authors_page": "MihoshiK"
   },
   {
    "id": 714,
@@ -287,11 +289,12 @@
    "cls": "Knox",
    "ship": "Chih Yang",
    "year": 1993,
-   "authors": "MConrads, Ian Roberts",
+   "authors": "MConrads, Ian Roberts, Colosseum",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/796",
    "width_px": 1000,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "MConrads, Ian Roberts"
   },
   {
    "id": 797,
@@ -312,11 +315,12 @@
    "cls": "Kang Ding (La Fayette)",
    "ship": "Kang Ding",
    "year": 1996,
-   "authors": "MConrads",
+   "authors": "MConrads, PolluxDeltaSeven, Clonecommander6464",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/798",
    "width_px": 1000,
-   "height_px": 700
+   "height_px": 700,
+   "authors_page": "MConrads"
   },
   {
    "id": 799,
@@ -828,11 +832,12 @@
    "cls": "Sōryū",
    "ship": "Sōryū",
    "year": 2009,
-   "authors": "Darth Panda",
+   "authors": "Darth Panda, MihoshiK",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/4516",
    "width_px": 1000,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Darth Panda"
   },
   {
    "id": 4588,
@@ -927,11 +932,12 @@
    "cls": "Hatakaze",
    "ship": "Hatakaze",
    "year": 2000,
-   "authors": "Ian Roberts, Hood",
+   "authors": "Ian Roberts, Colosseum, Hood",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/4602",
    "width_px": 1150,
-   "height_px": 330
+   "height_px": 330,
+   "authors_page": "Ian Roberts, Hood"
   },
   {
    "id": 4603,
@@ -939,11 +945,12 @@
    "cls": "Kongō",
    "ship": "Kongō",
    "year": 1993,
-   "authors": "J. Scholtens",
+   "authors": "J. Scholtens, acelanceloet",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/4603",
    "width_px": 1250,
-   "height_px": 470
+   "height_px": 470,
+   "authors_page": "J. Scholtens"
   },
   {
    "id": 4604,
@@ -951,11 +958,12 @@
    "cls": "Atago",
    "ship": "Atago",
    "year": 2007,
-   "authors": "MConrads",
+   "authors": "MConrads, Acelanceloet, BB1987",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/4604",
    "width_px": 1250,
-   "height_px": 470
+   "height_px": 470,
+   "authors_page": "MConrads"
   },
   {
    "id": 4608,
@@ -1179,11 +1187,12 @@
    "cls": "Project 949A Antey (Oscar II)",
    "ship": "K-148",
    "year": 1986,
-   "authors": "Darth Panda",
+   "authors": "Darth Panda, BB1987",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/5250",
    "width_px": 1150,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Darth Panda"
   },
   {
    "id": 5301,
@@ -1551,11 +1560,12 @@
    "cls": "Seawolf",
    "ship": "Seawolf",
    "year": 1997,
-   "authors": "Darth Panda",
+   "authors": "Darth Panda, MihoshiK",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/7077",
    "width_px": 1000,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Darth Panda"
   },
   {
    "id": 7078,
@@ -1563,11 +1573,12 @@
    "cls": "Seawolf (modified)",
    "ship": "Jimmy Carter",
    "year": 2005,
-   "authors": "Darth Panda",
+   "authors": "Darth Panda, MihoshiK",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/7078",
    "width_px": 1000,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Darth Panda"
   },
   {
    "id": 7086,
@@ -1696,11 +1707,12 @@
    "cls": "Arleigh Burke",
    "ship": "Arleigh Burke",
    "year": 2000,
-   "authors": "MihoshiK",
+   "authors": "MihoshiK, Vossiej",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/7400",
    "width_px": 1250,
-   "height_px": 420
+   "height_px": 420,
+   "authors_page": "MihoshiK"
   },
   {
    "id": 7401,
@@ -1889,11 +1901,12 @@
    "cls": "Zumwalt",
    "ship": "Zumwalt",
    "year": 2019,
-   "authors": "Miklania",
+   "authors": "Miklania, M.Morris",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/8033",
    "width_px": 1350,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Miklania"
   },
   {
    "id": 8119,
@@ -1925,11 +1938,12 @@
    "cls": "Virginia",
    "ship": "Virginia",
    "year": 2004,
-   "authors": "Darth Panda",
+   "authors": "Darth Panda, MihoshiK",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/8173",
    "width_px": 1000,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Darth Panda"
   },
   {
    "id": 8177,
@@ -2335,11 +2349,12 @@
    "cls": "Asahi",
    "ship": "Asahi",
    "year": 2017,
-   "authors": "Richelieu180",
+   "authors": "Richelieu180, Gunship",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/9812",
    "width_px": 1150,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Richelieu180"
   },
   {
    "id": 9813,
@@ -2672,11 +2687,12 @@
    "cls": "Type 052D (Luyang III)",
    "ship": "Hefei",
    "year": 2021,
-   "authors": "Illuminati",
+   "authors": "IlluminatiStalin",
    "views": "Starboard Elevation",
    "page": "https://shipbucket.com/drawings/10797",
    "width_px": 1150,
-   "height_px": 385
+   "height_px": 385,
+   "authors_page": "Illuminati"
   },
   {
    "id": 10798,

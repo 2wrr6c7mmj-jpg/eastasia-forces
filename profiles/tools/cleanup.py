@@ -8,7 +8,7 @@ cleanup.json の各艦級：
   開いて消えた細い部分のうち、列ごとに、甲板（開いた外形の上端）のすぐ上に続く高さが crew_h_m（既定 2.5 m）より低いものを除く
   （乗員の列・手すり・低い旗竿が消える。マストのように高いものは残る）
 - "deck": [[x0, x1], ...] … ヘリコプター・航空機（または甲板に並ぶ乗員・旗）の載っている範囲だけ（全長に対する割合）を書き、甲板より上を切る。
-  甲板の高さは、範囲のすぐ外の両側の外形の上端（低い方）。範囲に "low" を添えると、範囲の中の外形の上端の低い方から 4 分の 1 の高さ（乗員の間から見える甲板）。艦橋・マスト・クレーンなど艦の一部は範囲に入れない
+  甲板の高さは、範囲のすぐ外の両側の外形の上端（低い方）。範囲に "z", 高さ（m）を添えると水線からその高さを甲板とし、"low" を添えると、範囲の中の外形の上端の低い方から 4 分の 1 の高さ（乗員の間から見える甲板）。艦橋・マスト・クレーンなど艦の一部は範囲に入れない
 - "drop_parts": [[x0, x1, z0, z1], ...] … 全長の割合 x0〜x1、水線からの高さ z0〜z1 m に収まり、幅・高さとも part_m（既定 3 m）未満の小さい細部の線を消す（外形の内側に写った乗員の姿など。甲板の縁や窓の列のような長い線は残る）
 - "crew" の範囲に砲を入れない（砲塔の斜めの前面が細く低い部分と見なされ、砲身が切り離されて捨てられる）
 範囲は図を 5% ごとの目盛りで見て、機体・乗員の端を読んで決めた。艦の一部を削っていないかは --preview で確かめる
@@ -62,7 +62,10 @@ def clean(cid, P):
             t = [np.where(m[:, x] > 0)[0].min() for x in range(max(x0, lo), min(x1, hi) + 1) if m[:, x].max() > 0]
             if t:
                 side.append(int(np.median(t)))
-        if len(r) > 2 and r[2] == 'low':
+        if len(r) > 3 and r[2] == 'z':
+            # 甲板の高さを水線からの m で決める（範囲の端に甲板が見えない所）
+            side = [int(wl - r[3] * ppm)]
+        elif len(r) > 2 and r[2] == 'low':
             # 乗員の間から甲板が見えている範囲：範囲の中の外形の上端の低い方から 4 分の 1 の高さを甲板とする
             side = [int(np.percentile([np.where(m[:, x] > 0)[0].min() for x in range(xa, xb + 1) if m[:, x].max() > 0], 75))]
         if not side:
@@ -142,6 +145,18 @@ def main():
             svg = svg.replace('</svg>', credit[0] + '\n</svg>')
         svg = svg.replace('<svg ', '<svg data-cleaned="1" ', 1)
         open(os.path.join(HERE, '..', 'svg', f'{cid}.svg'), 'w').write(svg)
+        # 立体用の外形（geom/）も同じ除き方に合わせる
+        gp = os.path.join(HERE, '..', 'geom', f'{cid}.json')
+        if os.path.exists(gp):
+            g = json.load(open(gp))
+            if g.get('px_origin'):
+                gx, gw, sc = g['px_origin'][0], g['px_origin'][1], g['m_per_px']
+                tm = lambda pts: [[round((x - gx) * sc, 2), round((gw - y) * sc, 2)] for x, y in pts]
+                g['above'] = tm(Q)
+                g['holes'] = [tm([[float(v) for v in q.split(',')] for q in re.search(r'points="([^"]+)"', p).group(1).split()])
+                              for p in parts if 'class="k"' in p]
+                g['cleaned'] = '甲板上のヘリコプター・航空機・乗員を除いた（tools/cleanup.py）'
+                json.dump(g, open(gp, 'w'), ensure_ascii=False, separators=(',', ':'))
     if prev:
         cv2.imwrite(sys.argv[sys.argv.index('--preview') + 1], np.vstack(tiles), [cv2.IMWRITE_JPEG_QUALITY, 85])
 

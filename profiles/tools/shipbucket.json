@@ -61,10 +61,12 @@
  },
  "JP-cls-hayabusa": {
   "id": 4226,
-  "wl": "dark"
+  "wl": "dark",
+  "flags": true
  },
  "JP-cls-hyuga": {
-  "id": 4608
+  "id": 4608,
+  "flags": true
  },
  "JP-cls-kongo": {
   "id": 4603
@@ -76,17 +78,20 @@
   "id": 4236
  },
  "JP-cls-oyashio": {
-  "id": 4515
+  "id": 4515,
+  "thin": true
  },
  "JP-cls-shirase": {
   "id": 7918,
   "wl": "dark"
  },
  "JP-cls-soryu": {
-  "id": 4516
+  "id": 4516,
+  "flags": true
  },
  "JP-cls-sugashima": {
-  "id": 4237
+  "id": 4237,
+  "flags": true
  },
  "JP-cls-takanami": {
   "id": 11282
@@ -98,19 +103,23 @@
   "id": 372
  },
  "KP-cls-nongo": {
-  "id": 376
+  "id": 376,
+  "flags": true
  },
  "KP-cls-sango": {
-  "id": 377
+  "id": 377,
+  "thin": true
  },
  "KP-cls-yono": {
   "id": 380
  },
  "KR-cls-FFX-I": {
-  "id": 714
+  "id": 714,
+  "flags": true
  },
  "KR-cls-KDX-I": {
-  "id": 711
+  "id": 711,
+  "flags": true
  },
  "KR-cls-KDX-II": {
   "id": 712
@@ -176,7 +185,8 @@
   "id": 809
  },
  "TW-cls-haishih": {
-  "id": 808
+  "id": 808,
+  "thin": true
  },
  "TW-cls-jinchiang": {
   "id": 802
@@ -208,7 +218,8 @@
   "id": 6990
  },
  "US-cls-CG47": {
-  "id": 11379
+  "id": 11379,
+  "flags": true
  },
  "US-cls-CVN68": {
   "id": 7737,
@@ -237,7 +248,8 @@
   "id": 7405
  },
  "US-cls-DDG51-III": {
-  "id": 11380
+  "id": 11380,
+  "flags": true
  },
  "US-cls-ESB3": {
   "id": 9616
@@ -264,13 +276,15 @@
   "id": 7193
  },
  "US-cls-LSD49": {
-  "id": 9009
+  "id": 9009,
+  "flags": true
  },
  "US-cls-MCM1": {
   "id": 7120
  },
  "US-cls-SSBN726": {
-  "id": 7092
+  "id": 7092,
+  "flags": true
  },
  "US-cls-SSN21": {
   "id": 7077
