@@ -1853,11 +1853,11 @@ test('長い頁の区切り：艦級の節の見出しは帯、節どうしは�
   };
   assert.match(rule('.bk-cls, .bk-eq'), /margin: 36px 0 0/);
   assert.match(rule('.bk-cls > .bk-h, .bk-eq > .bk-h'), /background: var\(--panel-2\)/);
-  assert.match(rule('.bk-cls > .bk-h, .bk-eq > .bk-h'), /box-shadow: inset 3px 0 0 var\(--cyan\)/);
+  assert.match(rule('.bk-cls > .bk-h, .bk-eq > .bk-h'), /box-shadow: inset 3px 0 0 var\(--accent\)/);
   assert.match(rule('.bk-ship'), /border-bottom: 1px solid var\(--line-2\)/);
   const open = rule('.bk-ship[open]');
   assert.match(open, /background: var\(--panel\)/);
-  assert.match(open, /box-shadow: inset 3px 0 0 var\(--cyan\)/);
+  assert.match(open, /box-shadow: inset 3px 0 0 var\(--accent\)/);
   assert.match(open, /margin: 8px 0 12px/);
   assert.match(rule('.bk-ship[open] > summary'), /border-bottom: 1px solid var\(--line-2\)/);
 });
