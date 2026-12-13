@@ -213,32 +213,34 @@
   },
   {
    "class": "CN-cls-052B",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
-    "image_index": 1,
-    "date": "2015-06-10",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1727",
+    "authors": "1143M",
+    "depicts": "Guangzhou (168)",
+    "year": 2016,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "169 武漢",
+   "note": "Shipbucket の図（Guangzhou (168)、2016 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
    "class": "CN-cls-052C",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20161225_01.pdf",
-    "image_index": 1,
-    "date": "2016-12-25",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1728",
+    "authors": "MConrads",
+    "depicts": "Lanzhou (170)",
+    "year": 2005,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "151 鄭州",
+   "note": "Shipbucket の図（Lanzhou (170)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -273,18 +275,18 @@
   },
   {
    "class": "CN-cls-053H2G",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "CN-img-cls-053H2G-2",
-    "page": "https://commons.wikimedia.org/wiki/File:PLANS_Huainan_(FFG-540)_20121019.jpg",
-    "author": "Charles W Clark",
-    "date": "2012-10-19",
-    "license": "CC-BY-2.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1710",
+    "authors": "ALVAMA",
+    "depicts": "Anqing (539)",
+    "year": 1992,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "note": "Shipbucket の図（Anqing (539)、1992 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -319,16 +321,18 @@
   },
   {
    "class": "CN-cls-054A",
-   "method": "hand",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf",
-    "date": "2020-04-28",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/10436",
+    "authors": "HomeSniper",
+    "depicts": "Zhoushan (529)",
+    "year": 2008,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "note": "598 日照",
+   "side": "starboard",
+   "note": "Shipbucket の図（Zhoushan (529)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -348,33 +352,34 @@
   },
   {
    "class": "CN-cls-055",
-   "method": "hand",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211018_02.pdf",
-    "date": "2021-10-18",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0",
-    "note": "Commons の縮小版（幅 960px）からなぞった"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1729",
+    "authors": "1143M",
+    "depicts": "Nanchang (101)",
+    "year": 2018,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "101 南昌",
+   "note": "Shipbucket の図（Nanchang (101)、2018 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
    "class": "CN-cls-056",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "CN-img-cls-056-1",
-    "page": "https://commons.wikimedia.org/wiki/File:596_Huizhou.jpg",
-    "author": "trey333",
-    "date": "2019-11-28",
-    "license": "CC-BY-SA-4.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/10417",
+    "authors": "HomeSniper",
+    "depicts": "Bengbu (582)",
+    "year": 2013,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。056 型は全艦が海警へ移管済み",
+   "side": "starboard",
+   "note": "Shipbucket の図（Bengbu (582)、2013 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
@@ -987,16 +992,18 @@
   },
   {
    "class": "JP-cls-osumi",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons_source",
-    "commons_file": "JS Shimokita（LST-4002）departs for Indo-Pacific Deployment 2026 -02.jpg",
-    "url": "https://www.mod.go.jp/msdf/operation/cooperate/IPD26/img/01/04.jpg",
-    "author": "海上自衛隊",
-    "license": "CC-BY-4.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4236",
+    "authors": "Crazyhorse",
+    "depicts": "Ōsumi (LST-4001)",
+    "year": 1998,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "note": "おおすみ型。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Ōsumi (LST-4001)、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -1092,18 +1099,18 @@
   },
   {
    "class": "KP-cls-najin",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "KP-img-cls-najin-1",
-    "page": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_corvette.jpg",
-    "author": "米国防総省（撮影者の名は Commons に無い）",
-    "date": "1993-05-01",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/372",
+    "authors": "ALVAMA",
+    "depicts": "Najin (531)",
+    "year": 1993,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。上空から斜めに撮った写真で、高さが正確でない",
+   "side": "starboard",
+   "note": "Shipbucket の図（Najin (531)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
@@ -1230,34 +1237,34 @@
   },
   {
    "class": "KR-cls-KDX-II",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "KR-img-cls-KDX-II-1",
-    "page": "https://commons.wikimedia.org/wiki/File:RIMPAC_2014_140520-N-WF272-015.jpg",
-    "author": "Petty Officer 3rd Class Diana Quinlan",
-    "date": "2014-05-20",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/712",
+    "authors": "MConrads",
+    "depicts": "Chungmugong Yi Sun-sin (DDH-975)",
+    "year": 2003,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜め・近くから撮った写真で、遠近の歪みがある",
+   "note": "Shipbucket の図（Chungmugong Yi Sun-sin (DDH-975)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
    "class": "KR-cls-KDX-III",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "KR-img-cls-KDX-III-1",
-    "page": "https://commons.wikimedia.org/wiki/File:ROKS_Sejong_the_Great_(DDG-991),_broadside_view_in_July_2010.jpg",
-    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Brandon Raile",
-    "date": "2010-07-07",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/713",
+    "authors": "MihoshiK, Vossiej, Karle94",
+    "depicts": "Sejong the Great (DDG-991)",
+    "year": 2008,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "side": "starboard",
+   "note": "Shipbucket の図（Sejong the Great (DDG-991)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -1351,18 +1358,18 @@
   },
   {
    "class": "KR-cls-pohang",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "KR-img-cls-pohang-1",
-    "page": "https://commons.wikimedia.org/wiki/File:PCC-783.jpg",
-    "author": "Mass Communication Specialist 2nd Class Corey Truax",
-    "date": "2007-03-29",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/718",
+    "authors": "Darth Panda",
+    "depicts": "Cheonan (PCC-772)",
+    "year": 1989,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。元の写真の解像度が低い（幅 938px）",
+   "note": "Shipbucket の図（Cheonan (PCC-772)、1989 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。図は同型艦天安（PCC-772）",
    "credit_in_svg": true
   },
   {
@@ -1472,18 +1479,18 @@
   },
   {
    "class": "RU-cls-12700",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "RU-img-cls-12700-1",
-    "page": "https://commons.wikimedia.org/wiki/File:%C2%AB%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9E%D0%B1%D1%83%D1%85%D0%BE%D0%B2%C2%BB.jpg",
-    "author": "Ministry of Defence of the Russian Federation",
-    "date": "2016-12-09",
-    "license": "CC-BY-4.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5034",
+    "authors": "Darth Panda",
+    "depicts": "Aleksandr Obukhov",
+    "year": 2016,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真",
+   "note": "Shipbucket の図（Aleksandr Obukhov、2016 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
@@ -1640,18 +1647,18 @@
   },
   {
    "class": "RU-cls-971",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "RU-img-cls-971-1",
-    "page": "https://commons.wikimedia.org/wiki/File:%D0%9A-419_%D0%9A%D1%83%D0%B7%D0%B1%D0%B0%D1%81%D1%81._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.JPG",
-    "author": "Alex omen",
-    "date": "2008-07-25",
-    "license": "CC-BY-3.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5229",
+    "authors": "Darth Panda",
+    "depicts": "K-335 Gepard（971M）",
+    "year": 2001,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。艦尾の垂直舵の上端は切り出せていない",
+   "side": "starboard",
+   "note": "Shipbucket の図（K-335 Gepard（971M）、2001 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
@@ -1792,19 +1799,19 @@
   },
   {
    "class": "TW-cls-perry",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "TW-img-cls-perry-2",
-    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg",
-    "author": "US Navy",
-    "date": "2005-06-25",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/797",
+    "authors": "MConrads, Colosseum",
+    "depicts": "Cheng Kung (PFG-1101)",
+    "year": 1993,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。米海軍のペリー級（長船体型）の写真。台湾のペリー級（成功級とは別の、米国から引き渡された艦）と同じ艦級"
+   "side": "starboard",
+   "note": "Shipbucket の図（Cheng Kung (PFG-1101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true
   },
   {
    "class": "TW-cls-tuochiang",
@@ -1823,18 +1830,18 @@
   },
   {
    "class": "US-cls-AS39",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "US-img-cls-AS39-1",
-    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100723-N-2531C-001_The_submarine_tender_USS_Emory_S._Land_%28AS_39%29_transits_through_Apra_Harbor_after_a_port_visit_to_Naval_Base_Guam.jpg",
-    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Samantha A. Crosson",
-    "date": "2010-07-23",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/6990",
+    "authors": "Jezza",
+    "depicts": "Emory S. Land (AS-39)",
+    "year": 1979,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。やや斜めから撮った写真",
+   "side": "starboard",
+   "note": "Shipbucket の図（Emory S. Land (AS-39)、1979 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
@@ -1944,34 +1951,34 @@
   },
   {
    "class": "US-cls-LCC19",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "US-img-cls-LCC19-1",
-    "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_2012.jpg",
-    "author": "Mass Communication Specialist 2nd Class Jason Behnke",
-    "date": "2012-05-21",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7162",
+    "authors": "Radome",
+    "depicts": "Mount Whitney (LCC-20)",
+    "year": 2011,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "note": "Shipbucket の図（Mount Whitney (LCC-20)、2011 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。図は同型艦マウント・ホイットニー（LCC-20）",
    "credit_in_svg": true
   },
   {
    "class": "US-cls-LCS2",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "US-img-cls-LCS2-1",
-    "page": "https://commons.wikimedia.org/wiki/File:USS_Charleston_%28LCS-18%29_underway_in_San_Diego_Bay_on_19_April_2019_%28190419-N-KG738-1051%29.JPG",
-    "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Woody S. Paschall",
-    "date": "2019-04-19",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7305",
+    "authors": "Darth Panda",
+    "depicts": "Independence (LCS-2)",
+    "year": 2010,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。細いマストの一部が欠けている",
+   "side": "starboard",
+   "note": "Shipbucket の図（Independence (LCS-2)、2010 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
    "credit_in_svg": true
   },
   {
@@ -2022,34 +2029,34 @@
   },
   {
    "class": "US-cls-LSD49",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "US-img-cls-LSD49-1",
-    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070620-N-8861F-061_The_dock_landing_ship_USS_Pearl_Harbor_%28LSD_52%29_operates_in_the_Pacific_Ocean_in_support_of_UNITAS_Pacific_2007_which_supports_Partnership_of_the_Americas_%28POA%29_2007.jpg",
-    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Lenny M. Francioni",
-    "date": "2007-06-20",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/9009",
+    "authors": "Minepagan",
+    "depicts": "Harpers Ferry (LSD-49)",
+    "year": 2008,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "note": "Shipbucket の図（Harpers Ferry (LSD-49)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
    "class": "US-cls-MCM1",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "US-img-cls-MCM1-1",
-    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100707-N-6854D-014_USS_Pioneer_%28MCM_9%29_departs_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_2010_exercises.jpg",
-    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Jon Dasbach",
-    "date": "2010-07-07",
-    "license": "PD-USGov"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7120",
+    "authors": "Darth Panda",
+    "depicts": "Avenger (MCM-1)",
+    "year": 1987,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
    },
-   "side": "port",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
+   "side": "starboard",
+   "note": "Shipbucket の図（Avenger (MCM-1)、1987 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
    "credit_in_svg": true
   },
   {
