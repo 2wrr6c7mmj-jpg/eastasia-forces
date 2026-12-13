@@ -844,6 +844,22 @@
    "note": "Shipbucket の図（Hyūga (DDH-181)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "JP-cls-izumo",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-izumo-1",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Izumo_%28DDH-183%29.jpg",
+    "author": "海上自衛隊",
+    "date": "2017-05-07",
+    "license": "CC-BY-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
+  },
+  {
    "class": "JP-cls-kongo",
    "method": "shipbucket",
    "source": {
@@ -873,6 +889,22 @@
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
    "credit_in_svg": true
+  },
+  {
+   "class": "JP-cls-mogami",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "media": "JP-img-cls-mogami-1",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_Mogami%EF%BC%88FFM-1%EF%BC%89under_review_at_the_International_Fleet_Review_2022.jpg",
+    "author": "海上自衛隊",
+    "date": "2022-11-06",
+    "license": "CC-BY-4.0"
+   },
+   "side": "starboard",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。前甲板に並ぶ乗員と艦尾の旗も外形に含まれる"
   },
   {
    "class": "JP-cls-murasame",
@@ -1771,6 +1803,21 @@
    "note": "Shipbucket の図（Nimitz (CVN-68)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない"
   },
   {
+   "class": "US-cls-DDG1000",
+   "method": "shipbucket",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/8033",
+    "authors": "Miklania, M.Morris, K.W. Vestergaard",
+    "depicts": "Zumwalt (DDG-1000)",
+    "year": 2019,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   },
+   "side": "starboard",
+   "note": "Shipbucket の図（Zumwalt (DDG-1000)、2019 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは甲板上にあり外形に含まれる"
+  },
+  {
    "class": "US-cls-DDG51",
    "method": "shipbucket",
    "source": {
@@ -2162,10 +2209,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-izumo",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "JP-cls-kashima",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
@@ -2183,10 +2226,6 @@
   },
   {
    "class": "JP-cls-maya",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-mogami",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
@@ -2496,10 +2535,6 @@
   {
    "class": "TW-cls-yushan",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-DDG1000",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
   },
   {
    "class": "US-cls-LHA6",

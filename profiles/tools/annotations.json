@@ -937,5 +937,37 @@
   "bow": "left",
   "bg_boxes_pct": [],
   "segment": "rembg"
+ },
+ "JP-cls-izumo": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-izumo-1",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_Izumo_%28DDH-183%29.jpg"
+  },
+  "rect_pct": [
+   0.5,
+   4,
+   99.5,
+   29
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "JP-cls-mogami": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-mogami-1",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_Mogami%EF%BC%88FFM-1%EF%BC%89under_review_at_the_International_Fleet_Review_2022.jpg"
+  },
+  "rect_pct": [
+   8,
+   10,
+   92,
+   48
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
  }
 }
