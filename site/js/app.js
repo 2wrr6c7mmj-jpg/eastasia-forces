@@ -9,8 +9,10 @@ import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
+import { setupDisplay } from './display.js';
 
 const main = document.getElementById('main');
+setupDisplay();
 const back = document.querySelector('.tback');
 let db = null;
 let observer = null;
