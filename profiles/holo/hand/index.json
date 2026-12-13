@@ -1,0 +1,34 @@
+{
+ "note": "立体は「手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI」の順で側面図を選ぶ（所有者の判断、2026-12-14）。profiles/svg では Shipbucket の図に替えた艦級のうち、手描きの図があるものをここに残し、立体だけはこちらを使う。",
+ "drawn": [
+  {
+   "class": "CN-cls-054A",
+   "method": "hand",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf",
+    "date": "2020-04-28",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0"
+   },
+   "side": "port",
+   "note": "598 日照",
+   "credit_in_svg": true
+  },
+  {
+   "class": "CN-cls-055",
+   "method": "hand",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211018_02.pdf",
+    "date": "2021-10-18",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0",
+    "note": "Commons の縮小版（幅 960px）からなぞった"
+   },
+   "side": "starboard",
+   "note": "101 南昌",
+   "credit_in_svg": true
+  }
+ ]
+}
