@@ -1,0 +1,21 @@
+# 側面図の作業用：艦級ごとに Commons を検索して写真の候補を取る（probe 枝だけ、読み取り専用、artifact に置く）
+name: probe-commons-search
+on:
+  push:
+    branches: ['probe/commons-photos']
+    paths: ['probe/search_queries.json', 'probe/search_photos.py']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 probe/search_photos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commons-search
+          path: out/
+          retention-days: 7
+          compression-level: 0
