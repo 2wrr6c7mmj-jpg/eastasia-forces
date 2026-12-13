@@ -1,6 +1,6 @@
 import json, os, re, sys
 
-C={c['id']:c for c in json.load(open('os.path.join(os.path.dirname(__file__),'../../data/classes.json')'))}
+C={c['id']:c for c in json.load(open(os.path.join(os.path.dirname(__file__),'../../data/classes.json')))}
 def v(x): return x[0]['v'] if isinstance(x,list) and x else x
 def length(cid):
     L=v(C[cid].get('specs',{}).get('length_m')) if C[cid].get('specs') else None

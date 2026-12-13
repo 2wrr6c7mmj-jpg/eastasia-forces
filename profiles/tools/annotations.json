@@ -539,5 +539,403 @@
   "bg_boxes_pct": [],
   "dark": false,
   "fg_seeds_pct": []
+ },
+ "CN-cls-053H2G": {
+  "source": {
+   "kind": "commons",
+   "media": "CN-img-cls-053H2G-2",
+   "page": "https://commons.wikimedia.org/wiki/File:PLANS_Huainan_(FFG-540)_20121019.jpg"
+  },
+  "rect_pct": [
+   4,
+   16,
+   85,
+   39
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "CN-cls-056": {
+  "source": {
+   "kind": "commons",
+   "media": "CN-img-cls-056-1",
+   "page": "https://commons.wikimedia.org/wiki/File:596_Huizhou.jpg"
+  },
+  "rect_pct": [
+   9,
+   41,
+   86,
+   60
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "CN-cls-903": {
+  "source": {
+   "kind": "commons",
+   "media": "CN-img-cls-903-2",
+   "page": "https://commons.wikimedia.org/wiki/File:PLANS_Qiandao_Lake_(AFS-886)_20151103_2.jpg"
+  },
+  "rect_pct": [
+   28,
+   23,
+   84,
+   39
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "JP-cls-sugashima": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-sugashima-1",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_AISHIMA%EF%BC%88MSC-688%EF%BC%89.jpg"
+  },
+  "rect_pct": [
+   5,
+   16,
+   87,
+   56
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "JP-cls-kurobe": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-kurobe-1",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_Kurobe_%28ATS-4202%29_at_Port_of_Kure_20140915.JPG"
+  },
+  "rect_pct": [
+   6,
+   10,
+   93,
+   40
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "JP-cls-muroto": {
+  "source": {
+   "kind": "commons",
+   "media": "JP-img-cls-muroto-1",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_Muroto_%28ARC-483%29_in_2017_%282%29.jpg"
+  },
+  "rect_pct": [
+   10,
+   13,
+   91,
+   53
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-LCS2": {
+  "source": {
+   "kind": "commons",
+   "media": "US-img-cls-LCS2-1",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_Charleston_%28LCS-18%29_underway_in_San_Diego_Bay_on_19_April_2019_%28190419-N-KG738-1051%29.JPG"
+  },
+  "rect_pct": [
+   7,
+   16,
+   99.8,
+   50
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-LSD49": {
+  "source": {
+   "kind": "commons",
+   "media": "US-img-cls-LSD49-1",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070620-N-8861F-061_The_dock_landing_ship_USS_Pearl_Harbor_%28LSD_52%29_operates_in_the_Pacific_Ocean_in_support_of_UNITAS_Pacific_2007_which_supports_Partnership_of_the_Americas_%28POA%29_2007.jpg"
+  },
+  "rect_pct": [
+   1,
+   11,
+   84,
+   49
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-LCC19": {
+  "source": {
+   "kind": "commons",
+   "media": "US-img-cls-LCC19-1",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_2012.jpg"
+  },
+  "rect_pct": [
+   9,
+   18,
+   91,
+   40
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-AS39": {
+  "source": {
+   "kind": "commons",
+   "media": "US-img-cls-AS39-1",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100723-N-2531C-001_The_submarine_tender_USS_Emory_S._Land_%28AS_39%29_transits_through_Apra_Harbor_after_a_port_visit_to_Naval_Base_Guam.jpg"
+  },
+  "rect_pct": [
+   9,
+   9,
+   96,
+   44
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-MCM1": {
+  "source": {
+   "kind": "commons",
+   "media": "US-img-cls-MCM1-1",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_100707-N-6854D-014_USS_Pioneer_%28MCM_9%29_departs_Joint_Base_Pearl_Harbor-Hickam_to_support_Rim_of_the_Pacific_%28RIMPAC%29_2010_exercises.jpg"
+  },
+  "rect_pct": [
+   15,
+   9,
+   93,
+   60
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-KDX-III": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-KDX-III-1",
+   "page": "https://commons.wikimedia.org/wiki/File:ROKS_Sejong_the_Great_(DDG-991),_broadside_view_in_July_2010.jpg"
+  },
+  "rect_pct": [
+   1,
+   4,
+   99,
+   35
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-KDX-III-B2": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-KDX-III-B2-1",
+   "page": "https://commons.wikimedia.org/wiki/File:260708-N-ZS023-1153_ROKS_Jeongjo_The_Great_departs_Pearl_Harbor_to_begin_RIMPAC_2026_sea_phase.jpg"
+  },
+  "rect_pct": [
+   29,
+   27,
+   77,
+   49
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-KDX-II": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-KDX-II-1",
+   "page": "https://commons.wikimedia.org/wiki/File:RIMPAC_2014_140520-N-WF272-015.jpg"
+  },
+  "rect_pct": [
+   1,
+   6,
+   90,
+   54
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-FFX-II": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-FFX-II-1",
+   "page": "https://commons.wikimedia.org/wiki/File:260708-N-SC393-7249_Korean_ship_ROKS_Daejeon_(FFG_823)_departs_for_the_sea_phase_of_RIMPAC_2026.jpg"
+  },
+  "rect_pct": [
+   27,
+   32,
+   91,
+   57
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "TW-cls-hsuhai": {
+  "source": {
+   "kind": "commons",
+   "media": "TW-img-cls-hsuhai-1",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_Pensacola_%28LSD-38%29_transiting_the_Atlantic_Ocean_on_12_August_1988.jpg"
+  },
+  "rect_pct": [
+   4,
+   19,
+   95,
+   47
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "RU-cls-971": {
+  "source": {
+   "kind": "commons",
+   "media": "RU-img-cls-971-1",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9A-419_%D0%9A%D1%83%D0%B7%D0%B1%D0%B0%D1%81%D1%81._%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%92%D0%9C%D0%A4_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_2008.07.25.JPG"
+  },
+  "rect_pct": [
+   12,
+   14,
+   97,
+   40
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "RU-cls-636.3": {
+  "source": {
+   "kind": "commons",
+   "media": "RU-img-cls-636-3-1",
+   "page": "https://commons.wikimedia.org/wiki/File:Russian_Navy_Submarine_Ufa.jpg"
+  },
+  "rect_pct": [
+   10,
+   10,
+   98,
+   47
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [
+   [
+    19.5,
+    27,
+    23,
+    38
+   ],
+   [
+    77.5,
+    26,
+    82.5,
+    39.5
+   ]
+  ],
+  "segment": "rembg"
+ },
+ "RU-cls-12700": {
+  "source": {
+   "kind": "commons",
+   "media": "RU-img-cls-12700-1",
+   "page": "https://commons.wikimedia.org/wiki/File:%C2%AB%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9E%D0%B1%D1%83%D1%85%D0%BE%D0%B2%C2%BB.jpg"
+  },
+  "rect_pct": [
+   7,
+   13,
+   91,
+   53
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "RU-cls-1826": {
+  "source": {
+   "kind": "commons",
+   "media": "RU-img-cls-1826-1",
+   "page": "https://commons.wikimedia.org/wiki/File:Balzam_class_near_Hawaii_1991_(side_view).JPEG"
+  },
+  "rect_pct": [
+   2,
+   17,
+   99.5,
+   51
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "RU-cls-dubna": {
+  "source": {
+   "kind": "commons",
+   "media": "RU-img-cls-dubna-1",
+   "page": "https://commons.wikimedia.org/wiki/File:Medium_ocean_tanker_%22Pechenga%22_in_1994.JPEG"
+  },
+  "rect_pct": [
+   0.2,
+   7,
+   99,
+   32
+  ],
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KP-cls-najin": {
+  "source": {
+   "kind": "commons",
+   "media": "KP-img-cls-najin-1",
+   "page": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_corvette.jpg"
+  },
+  "rect_pct": [
+   2,
+   24,
+   99,
+   47
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-pohang": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-pohang-1",
+   "page": "https://commons.wikimedia.org/wiki/File:PCC-783.jpg"
+  },
+  "rect_pct": "whole-width",
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-AOE-I": {
+  "source": {
+   "kind": "commons",
+   "media": "KR-img-cls-AOE-I-1",
+   "page": "https://commons.wikimedia.org/wiki/File:U.S._and_ROK_Navy_Conduct_PASSEX_(8023137).jpg"
+  },
+  "rect_pct": "whole-width",
+  "bow": "right",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KP-cls-sariwon": {
+  "source": {
+   "kind": "commons",
+   "media": "KP-img-cls-sariwon-1",
+   "page": "https://commons.wikimedia.org/wiki/File:North_Korean_Navy_ship.jpg"
+  },
+  "rect_pct": "whole-width",
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
  }
 }
