@@ -769,6 +769,40 @@
    "note": "Shipbucket の図（No. 366（Project 636）、1997 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。図は Project 636。中国の 877EKM 型の艇とは細部が違う"
   },
   {
+   "class": "JP-cls-akizuki",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "file": "File:DD-115 Akizuki at the Sagami Bay.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DD-115_Akizuki_at_the_Sagami_Bay.jpg",
+    "author": "PhantomII.Rider",
+    "date": "2012-10-11",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。前甲板から艦尾まで並ぶ乗員（登舷礼）も外形に含まれる"
+  },
+  {
+   "class": "JP-cls-asagiri",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "file": "File:JS \"Asagiri\" DD-151.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:JS_%22Asagiri%22_DD-151.jpg",
+    "author": "Sengoku2501",
+    "date": "2024-08-02 16:08:04",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。背景の山と重なるマストの細部は欠けているところがある"
+  },
+  {
    "class": "JP-cls-asahi",
    "method": "shipbucket",
    "source": {
@@ -1226,6 +1260,23 @@
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
    "credit_in_svg": true
+  },
+  {
+   "class": "KR-cls-KSS-I",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "file": "File:ROKS Jangbogo SS-61.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ROKS_Jangbogo_SS-61.jpg",
+    "author": "U. S. Navy photo by Photographer's Mate 1st Class David A. Levy",
+    "date": "2004-07-06",
+    "license": "Public domain",
+    "license_url": ""
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。航走中の写真で、艇首の波は外形から除いた"
   },
   {
    "class": "KR-cls-KSS-II",
@@ -1742,6 +1793,23 @@
    "note": "Shipbucket の図（Kuang Hua VI (FACG-60)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図が小さい（全長 約 220px）"
   },
   {
+   "class": "TW-cls-perry",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "file": "File:US Navy 050625-N-5526M-004 The Oliver Hazard Perry-class frigate USS Hawes (FFG 53) underway while participating in Operation Inspired Siren.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg",
+    "author": "U.S. Navy photo by Photographer’s Mate 1st Class Robert R. McRill",
+    "date": "2005-06-25",
+    "license": "Public domain",
+    "license_url": ""
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。米海軍のペリー級（長船体型）の写真。台湾のペリー級（成功級とは別の、米国から引き渡された艦）と同じ艦級"
+  },
+  {
    "class": "TW-cls-tuochiang",
    "method": "shipbucket",
    "source": {
@@ -1908,6 +1976,23 @@
    "segment": "rembg",
    "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。細いマストの一部が欠けている",
    "credit_in_svg": true
+  },
+  {
+   "class": "US-cls-LHA6",
+   "method": "auto",
+   "source": {
+    "kind": "commons",
+    "file": "File:USS America (LHA 6) off the coast of San Diego.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:USS_America_(LHA_6)_off_the_coast_of_San_Diego.JPG",
+    "author": "Mass Communication Specialist 2nd Class Jonathan A. Colon",
+    "date": "2015-02-19 18:07:40",
+    "license": "Public domain",
+    "license_url": ""
+   },
+   "side": "port",
+   "segment": "rembg",
+   "credit_in_svg": true,
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた"
   },
   {
    "class": "US-cls-LPD17",
@@ -2161,14 +2246,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "JP-cls-akizuki",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "JP-cls-asagiri",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
    "class": "JP-cls-asev",
    "reason": "データベースに写真が無い"
   },
@@ -2401,10 +2478,6 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "KR-cls-KSS-I",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "KR-cls-KSS-III",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
@@ -2513,10 +2586,6 @@
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "TW-cls-perry",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "TW-cls-takuan",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
@@ -2534,10 +2603,6 @@
   },
   {
    "class": "TW-cls-yushan",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "US-cls-LHA6",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {

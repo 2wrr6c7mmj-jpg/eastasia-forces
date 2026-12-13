@@ -969,5 +969,85 @@
   "bow": "right",
   "bg_boxes_pct": [],
   "segment": "rembg"
+ },
+ "JP-cls-akizuki": {
+  "source": {
+   "kind": "commons",
+   "file": "File:DD-115 Akizuki at the Sagami Bay.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:DD-115_Akizuki_at_the_Sagami_Bay.jpg"
+  },
+  "rect_pct": [
+   8,
+   15,
+   93,
+   46
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "JP-cls-asagiri": {
+  "source": {
+   "kind": "commons",
+   "file": "File:JS \"Asagiri\" DD-151.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:JS_%22Asagiri%22_DD-151.jpg"
+  },
+  "rect_pct": [
+   3,
+   25,
+   98,
+   58
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "TW-cls-perry": {
+  "source": {
+   "kind": "commons",
+   "file": "File:US Navy 050625-N-5526M-004 The Oliver Hazard Perry-class frigate USS Hawes (FFG 53) underway while participating in Operation Inspired Siren.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050625-N-5526M-004_The_Oliver_Hazard_Perry-class_frigate_USS_Hawes_(FFG_53)_underway_while_participating_in_Operation_Inspired_Siren.jpg"
+  },
+  "rect_pct": [
+   4,
+   16,
+   91,
+   41
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "KR-cls-KSS-I": {
+  "source": {
+   "kind": "commons",
+   "file": "File:ROKS Jangbogo SS-61.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ROKS_Jangbogo_SS-61.jpg"
+  },
+  "rect_pct": [
+   13,
+   24,
+   91,
+   44
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
+ },
+ "US-cls-LHA6": {
+  "source": {
+   "kind": "commons",
+   "file": "File:USS America (LHA 6) off the coast of San Diego.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_America_(LHA_6)_off_the_coast_of_San_Diego.JPG"
+  },
+  "rect_pct": [
+   2,
+   16,
+   98,
+   38
+  ],
+  "bow": "left",
+  "bg_boxes_pct": [],
+  "segment": "rembg"
  }
 }
