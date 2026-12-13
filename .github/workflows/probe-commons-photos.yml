@@ -1,0 +1,24 @@
+# 側面図の作業用の読み取り専用の取得（probe 枝だけ）。写真を成果物（artifact）に置く。main には入れない
+name: probe-commons-photos
+
+on:
+  push:
+    branches: ['probe/commons-photos']
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: 写真を取る
+        run: python3 probe/fetch_photos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commons-photos
+          path: out/
+          retention-days: 7
+          compression-level: 0
