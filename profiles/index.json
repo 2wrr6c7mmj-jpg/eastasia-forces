@@ -782,7 +782,7 @@
    "side": "port",
    "segment": "rembg",
    "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くと艦尾の乗員・旗は、艦の構造と重なるので残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-asagiri",
