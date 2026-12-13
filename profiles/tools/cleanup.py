@@ -6,10 +6,11 @@
 cleanup.json の各艦級：
 - "crew": [[x0, x1], ...] … 写真から描いた図で、その範囲（全長に対する割合、図の左端 0・右端 1）の甲板に立つ乗員を除く。外形を太さ crew_m（既定 2.2 m）の正方形で開き、
   開いて消えた細い部分のうち、列ごとに、甲板（開いた外形の上端）のすぐ上に続く高さが crew_h_m（既定 2.5 m）より低いものを除く
-  （乗員の列・手すり・低い旗竿が消える。マストのように高いもの、砲身のように宙に出たものは残る）
+  （乗員の列・手すり・低い旗竿が消える。マストのように高いものは残る）
 - "deck": [[x0, x1], ...] … ヘリコプター・航空機（または甲板に並ぶ乗員・旗）の載っている範囲だけ（全長に対する割合）を書き、甲板より上を切る。
   甲板の高さは、範囲のすぐ外の両側の外形の上端（低い方）。範囲に "low" を添えると、範囲の中の外形の上端の低い方から 4 分の 1 の高さ（乗員の間から見える甲板）。艦橋・マスト・クレーンなど艦の一部は範囲に入れない
-- "drop_parts": [[x0, x1, z0, z1], ...] … 全長の割合 x0〜x1、水線からの高さ z0〜z1 m に収まる細部の線を消す（外形の内側に写った乗員の姿など）
+- "drop_parts": [[x0, x1, z0, z1], ...] … 全長の割合 x0〜x1、水線からの高さ z0〜z1 m に収まり、幅・高さとも part_m（既定 3 m）未満の小さい細部の線を消す（外形の内側に写った乗員の姿など。甲板の縁や窓の列のような長い線は残る）
+- "crew" の範囲に砲を入れない（砲塔の斜めの前面が細く低い部分と見なされ、砲身が切り離されて捨てられる）
 範囲は図を 5% ごとの目盛りで見て、機体・乗員の端を読んで決めた。艦の一部を削っていないかは --preview で確かめる
 """
 import json, os, re, sys
@@ -117,16 +118,18 @@ def main():
             ok = [0 <= int(y - off[1]) < out.shape[0] and 0 <= int(x - off[0]) < out.shape[1] and out[int(y - off[1]), int(x - off[0])] > 0 for x, y in pts]
             if np.mean(ok) < 0.5:
                 return False
-            # 切った範囲の中で、切った線から 4 m 下までに掛かる細部の線（乗員や機体の輪郭の残り）は除く
             xs_ = np.array([x - off[0] for x, y in pts]); ys_ = np.array([y - off[1] for x, y in pts])
+            # 切った範囲の中で、切った線より上に掛かる細部の線（機体・乗員の輪郭の残り）は除く。線より下の線（舷側の窓など）は残す
             for xa, xb, deck in clean.cuts:
-                if np.mean((xs_ >= xa) & (xs_ <= xb)) >= 0.5 and ys_.min() < deck + 4 * clean.ppm:
+                if np.mean((xs_ >= xa) & (xs_ <= xb)) >= 0.5 and ys_.min() < deck - int(clean.ppm * 0.4):
                     return False
-            # drop_parts の範囲にある低い細部（高さ part_h_m 未満。外形の中に写った乗員の姿など）は除く
+            # drop_parts の範囲で、水線からの高さ z0〜z1 m に収まり、幅も高さも part_m（既定 3 m）未満の小さい細部（外形の中に写った乗員の姿など）は除く
+            pm = CONF[cid].get('part_m', 3.0) * clean.ppm
             for a, b, z0, z1 in CONF[cid].get('drop_parts', []):
                 xa = off_x0 + a * (off_x1 - off_x0); xb = off_x0 + b * (off_x1 - off_x0)
                 ztop, zbot = (off_wl - ys_.min()) / clean.ppm, (off_wl - ys_.max()) / clean.ppm
-                if np.mean((xs_ >= xa) & (xs_ <= xb)) >= 0.5 and zbot >= z0 and ztop <= z1:
+                small = (xs_.max() - xs_.min()) < pm and (ys_.max() - ys_.min()) < pm
+                if small and np.mean((xs_ >= xa) & (xs_ <= xb)) >= 0.5 and zbot >= z0 and ztop <= z1:
                     return False
             return True
         _, off = to_mask(P)

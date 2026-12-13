@@ -40,8 +40,16 @@ def mask(imgs, cid):
     m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     # 水線の高さに続く長さの線（艦首の下に出る細い横線）を除く：下の帯だけ縦に開く
     band = max(12, m.shape[0] // 25)
-    v = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((max(5, k - 2), 1), np.uint8))
+    # 図の下端の外を 0 として開く（既定の端の扱いでは、下端に接した細い線が残る）
+    v = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((max(5, k - 2), 1), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0)
     m[-band:] = np.minimum(m[-band:], v[-band:])
+    # 艦首・艦尾の先で、下の帯の中にしか無い列（水線に沿って前後へ伸びる長さの線）を端から除く（054B の艦首で残った）
+    above = (m[:-band] > 0).any(0)
+    for cols in (range(m.shape[1]), range(m.shape[1] - 1, -1, -1)):
+        for x in cols:
+            if above[x]:
+                break
+            m[:, x] = 0
     ys, xs = np.where(m > 0)
     return m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 

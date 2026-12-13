@@ -14,7 +14,18 @@
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="1020,762 1020,764 1029,763"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="1221,783 1228,784 1231,786 1237,784 1245,784 1251,786 1257,785 1256,783"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="1606,852 1602,855 1604,858 1606,858"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="374,860 360,860 360,873 365,871 364,868 361,867 362,866 374,865"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="380,860 380,866 385,865 386,869 390,868 393,865 403,869 405,868 406,870 404,872 410,871 408,869 408,867 410,866 410,861 408,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="422,861 422,865 433,865 436,868 436,860 424,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="442,860 442,871 445,874 449,871 449,867 446,867 446,865 453,865 454,867 452,868 452,871 457,872 452,874 458,874 459,860"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="464,872 468,873 473,869 474,874 480,864 482,865 483,869 484,866 489,864 493,859 466,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="495,859 496,874 504,874 505,859"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="623,859 622,873 625,871 623,869 625,866 626,868 632,868 635,872 635,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="666,860 666,862 671,861 671,864 674,865 678,863 682,864 681,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="688,860 688,872 695,874 696,871 699,869 700,872 704,870 702,861 703,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="711,864 714,862 717,865 719,861 723,865 723,860 728,860 732,864 732,862 736,859 712,859"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="743,859 738,859 738,866 741,864 741,861"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="796,859 796,863 798,863 799,860 802,861 801,866 803,863 807,863 808,865 812,865 813,863 816,863 817,865 819,865 820,863 826,863 826,859"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="865,863 862,864 858,868 858,870 860,870"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="870,862 942,864 942,862"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="945,862 961,863 962,865 966,865 970,869 971,873 976,873 976,870 979,869 979,865 981,866 981,868 983,867 981,864 976,862"/>
@@ -22,10 +33,12 @@
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="903,869 903,872 901,874 905,874 908,871 910,875 912,869 911,867 908,869 907,867"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="945,873 947,875 957,874 959,876 961,873 963,875 961,870 954,869 951,866 946,869"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="1264,867 1266,869 1265,871 1269,870 1269,867"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="422,868 422,872 427,874 427,868"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="877,869 870,870 866,875 877,874"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="914,874 916,874 917,872 922,872 923,868 914,868"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="937,869 934,870 934,874 937,874"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="940,869 940,874 943,874 941,872 942,869"/>
+<polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="368,870 371,872 369,875 373,874 373,872"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="965,878 963,879 962,889 961,887 958,887 957,891 953,896 939,899 939,901 945,901 948,899 954,900 953,898 956,894 957,896 963,897"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="975,882 974,887 982,888 978,885 979,883"/>
 <polygon fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6" vector-effect="non-scaling-stroke" points="859,886 857,886 857,895 860,891 858,889"/>
@@ -63,4 +76,5 @@
 <line x1="889.3" y1="280.31123139377536" x2="889.3" y2="277.31123139377536" stroke="#4f8796"/>
 <line x1="944.1" y1="280.31123139377536" x2="944.1" y2="277.31123139377536" stroke="#4f8796"/>
 <text x="988.0" y="302.31123139377536" font-size="9" fill="#6f8791" text-anchor="end">全長 178 m</text>
+<text x="8" y="10" font-size="8" fill="#6f8791">原写真：海上自衛隊（CC BY 4.0）を元に外形を描いた</text>
 </svg>

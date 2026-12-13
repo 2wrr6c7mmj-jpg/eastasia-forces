@@ -782,7 +782,7 @@
    "side": "port",
    "segment": "rembg",
    "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-asagiri",
@@ -889,7 +889,7 @@
    "side": "starboard",
    "segment": "rembg",
    "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板上のヘリコプターと、写真で後ろに重なっていた別の護衛艦のマストなどは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-kongo",
@@ -936,7 +936,7 @@
    "side": "starboard",
    "segment": "rembg",
    "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。Shipbucket のまや型の図は作者が「壊れた図」としていたので使っていない。甲板に並ぶ乗員は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。Shipbucket のまや型の図は作者が「壊れた図」としていたので使っていない。甲板に並ぶ乗員の大部分は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-mogami",
@@ -952,7 +952,7 @@
    "side": "starboard",
    "segment": "rembg",
    "credit_in_svg": true,
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員・艦尾の旗は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた。甲板に並ぶ乗員の大部分・艦尾の旗は外形から除いた（砲の近くなど、艦の構造と重なる所の乗員は残した）（tools/cleanup.py、範囲は tools/cleanup.json）"
   },
   {
    "class": "JP-cls-murasame",
@@ -996,7 +996,8 @@
     "license": "CC-BY-4.0"
    },
    "side": "starboard",
-   "note": "おおすみ型。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "おおすみ型。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true
   },
   {
    "class": "JP-cls-oyashio",
