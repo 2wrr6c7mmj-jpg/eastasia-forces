@@ -56,10 +56,13 @@
     "depicts": "No. 309",
     "year": 2003,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/9171.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 309、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（No. 309、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-035B.json"
   },
   {
    "class": "CN-cls-037IG",
@@ -101,10 +104,13 @@
     "depicts": "No. 743 Huangyan",
     "year": 1982,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/8403.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 743 Huangyan、1982 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（No. 743 Huangyan、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-037IS.json"
   },
   {
    "class": "CN-cls-039",
@@ -116,10 +122,13 @@
     "depicts": "No. 320",
     "year": 1998,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1733.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 320、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（No. 320、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-039.json"
   },
   {
    "class": "CN-cls-039A",
@@ -131,10 +140,13 @@
     "depicts": "No. 330",
     "year": 2006,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1732.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 330、2006 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（No. 330、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-039A.json"
   },
   {
    "class": "CN-cls-039G",
@@ -146,10 +158,13 @@
     "depicts": "No. 321",
     "year": 2001,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1731.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 321、2001 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（No. 321、2001 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-039G.json"
   },
   {
    "class": "CN-cls-051",
@@ -158,13 +173,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1718",
     "authors": "Gollevainen",
-    "depicts": "105 Jinan",
+    "depicts": "Jinan",
     "year": 1971,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1718.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（105 Jinan、1971 年の姿）から外形を描いた。図は作者の作で、写真ではない。就役時の姿"
+   "note": "Shipbucket の図（Jinan、1971 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-051.json"
   },
   {
    "class": "CN-cls-051B",
@@ -183,18 +201,21 @@
   },
   {
    "class": "CN-cls-051C",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf",
-    "image_index": 0,
-    "date": "2015-08-17",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/10426",
+    "authors": "HomeSniper",
+    "depicts": "Shijiazhung",
+    "year": 2007,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/10426.png"
    },
    "side": "starboard",
-   "note": "115 瀋陽",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Shijiazhung、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-051C.json"
   },
   {
    "class": "CN-cls-052",
@@ -218,14 +239,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1727",
     "authors": "1143M",
-    "depicts": "Guangzhou (168)",
+    "depicts": "Guangzhou",
     "year": 2016,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1727.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Guangzhou (168)、2016 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Guangzhou、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-052B.json"
   },
   {
    "class": "CN-cls-052C",
@@ -234,29 +257,34 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1728",
     "authors": "MConrads",
-    "depicts": "Lanzhou (170)",
+    "depicts": "Lanzhou",
     "year": 2005,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1728.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Lanzhou (170)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Lanzhou、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-052C.json"
   },
   {
    "class": "CN-cls-052D",
-   "method": "hand",
+   "method": "shipbucket",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211018_02.pdf",
-    "date": "2021-10-18",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0",
-    "note": "Commons の縮小版（幅 960px）からなぞった"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/10797",
+    "authors": "Illuminati",
+    "depicts": "Hefei",
+    "year": 2021,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/10797.png"
    },
    "side": "starboard",
-   "note": "172 昆明",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Hefei、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-052D.json"
   },
   {
    "class": "CN-cls-052DL",
@@ -280,14 +308,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1710",
     "authors": "ALVAMA",
-    "depicts": "Anqing (539)",
+    "depicts": "Anqing",
     "year": 1992,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1710.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Anqing (539)、1992 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Anqing、1992 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-053H2G.json"
   },
   {
    "class": "CN-cls-053H3",
@@ -326,14 +356,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/10436",
     "authors": "HomeSniper",
-    "depicts": "Zhoushan (529)",
+    "depicts": "Zhoushan",
     "year": 2008,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/10436.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Zhoushan (529)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Zhoushan、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-054A.json"
   },
   {
    "class": "CN-cls-054B",
@@ -357,14 +389,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1729",
     "authors": "1143M",
-    "depicts": "Nanchang (101)",
+    "depicts": "Nanchang",
     "year": 2018,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1729.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nanchang (101)、2018 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Nanchang、2018 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-055.json"
   },
   {
    "class": "CN-cls-056",
@@ -373,14 +407,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/10417",
     "authors": "HomeSniper",
-    "depicts": "Bengbu (582)",
+    "depicts": "Bengbu",
     "year": 2013,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/10417.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Bengbu (582)、2013 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Bengbu、2013 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-056.json"
   },
   {
    "class": "CN-cls-056A",
@@ -557,10 +593,13 @@
     "depicts": "No. 401",
     "year": 1974,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1730.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 401、1974 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。1 番艇の就役時の姿で、後の改装は反映していない"
+   "note": "Shipbucket の図（No. 401、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-091.json"
   },
   {
    "class": "CN-cls-092",
@@ -569,13 +608,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1738",
     "authors": "Darth Panda",
-    "depicts": "No. 406（092A 型の改装後）",
+    "depicts": "No. 406",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1738.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 406（092A 型の改装後）、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。図は改装後の 092A 型の姿"
+   "note": "Shipbucket の図（No. 406、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-092.json"
   },
   {
    "class": "CN-cls-636A",
@@ -765,13 +807,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/1735",
     "authors": "Gollevainen",
-    "depicts": "No. 366（Project 636）",
+    "depicts": "No. 366",
     "year": 1997,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1735.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 366（Project 636）、1997 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。図は Project 636。中国の 877EKM 型の艇とは細部が違う"
+   "note": "Shipbucket の図（No. 366、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-kilo.json"
   },
   {
    "class": "JP-cls-akizuki",
@@ -811,14 +856,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/9812",
-    "authors": "Richelieu180, Gunship",
-    "depicts": "Asahi (DD-119)",
+    "authors": "Richelieu180",
+    "depicts": "Asahi",
     "year": 2017,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/9812.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Asahi (DD-119)、2017 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Asahi、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-asahi.json"
   },
   {
    "class": "JP-cls-atago",
@@ -826,14 +874,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4604",
-    "authors": "MConrads, J. Scholtens, BB1987",
-    "depicts": "Atago (DDG-177)",
+    "authors": "MConrads",
+    "depicts": "Atago",
     "year": 2007,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4604.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Atago (DDG-177)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Atago、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-atago.json"
   },
   {
    "class": "JP-cls-hatakaze",
@@ -841,14 +892,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4602",
-    "authors": "Ian Roberts, Hood, Colosseum",
-    "depicts": "Hatakaze (DDG-171)",
+    "authors": "Ian Roberts, Hood",
+    "depicts": "Hatakaze",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4602.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hatakaze (DDG-171)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図に水面下が描かれていないので、図の下端を水線とした"
+   "note": "Shipbucket の図（Hatakaze、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-hatakaze.json"
   },
   {
    "class": "JP-cls-hayabusa",
@@ -857,13 +911,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4226",
     "authors": "Darth Panda",
-    "depicts": "Hayabusa (PG-824)",
+    "depicts": "Hayabusa",
     "year": 2002,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4226.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hayabusa (PG-824)、2002 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Hayabusa、2002 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-hayabusa.json"
   },
   {
    "class": "JP-cls-hyuga",
@@ -872,13 +929,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4608",
     "authors": "Crazyhorse",
-    "depicts": "Hyūga (DDH-181)",
+    "depicts": "Hyūga",
     "year": 2009,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4608.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hyūga (DDH-181)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Hyūga、2009 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-hyuga.json"
   },
   {
    "class": "JP-cls-izumo",
@@ -902,14 +962,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4603",
-    "authors": "J. Scholtens, acelanceloet",
-    "depicts": "Kongō (DDG-173)",
+    "authors": "J. Scholtens",
+    "depicts": "Kongō",
     "year": 1993,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4603.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kongō (DDG-173)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Kongō、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-kongo.json"
   },
   {
    "class": "JP-cls-kurobe",
@@ -966,13 +1029,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/11281",
     "authors": "Gunship",
-    "depicts": "Murasame (DD-101)",
+    "depicts": "Murasame",
     "year": 1993,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/11281.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Murasame (DD-101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Murasame、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-murasame.json"
   },
   {
    "class": "JP-cls-muroto",
@@ -997,14 +1063,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4236",
     "authors": "Crazyhorse",
-    "depicts": "Ōsumi (LST-4001)",
+    "depicts": "Ōsumi",
     "year": 1998,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4236.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ōsumi (LST-4001)、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Ōsumi、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-osumi.json"
   },
   {
    "class": "JP-cls-oyashio",
@@ -1013,13 +1081,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4515",
     "authors": "Darth Panda",
-    "depicts": "Oyashio (SS-590)",
+    "depicts": "Oyashio",
     "year": 1998,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4515.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Oyashio (SS-590)、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Oyashio、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-oyashio.json"
   },
   {
    "class": "JP-cls-shirase",
@@ -1028,13 +1099,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7918",
     "authors": "Gunship",
-    "depicts": "Shirase (AGB-5003)",
+    "depicts": "Shirase",
     "year": 2009,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7918.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Shirase (AGB-5003)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Shirase、2009 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-shirase.json"
   },
   {
    "class": "JP-cls-soryu",
@@ -1042,30 +1116,35 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/4516",
-    "authors": "Darth Panda, MihoshiK",
-    "depicts": "Sōryū (SS-501)",
+    "authors": "Darth Panda",
+    "depicts": "Sōryū",
     "year": 2009,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4516.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Sōryū (SS-501)、2009 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Sōryū、2009 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-soryu.json"
   },
   {
    "class": "JP-cls-sugashima",
-   "method": "auto",
+   "method": "shipbucket",
    "source": {
-    "kind": "commons",
-    "media": "JP-img-cls-sugashima-1",
-    "page": "https://commons.wikimedia.org/wiki/File:JS_AISHIMA%EF%BC%88MSC-688%EF%BC%89.jpg",
-    "author": "Sengoku2501",
-    "date": "2024-07-27",
-    "license": "CC-BY-SA-4.0"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4237",
+    "authors": "Darth Panda",
+    "depicts": "Toyoshima",
+    "year": 2002,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4237.png"
    },
    "side": "starboard",
-   "segment": "rembg",
-   "note": "輪郭の切り出しは背景除去のモデル（rembg、isnet-general-use）で行い、写真に重ねて目で確かめた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Toyoshima、2002 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-sugashima.json"
   },
   {
    "class": "JP-cls-takanami",
@@ -1074,13 +1153,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/11282",
     "authors": "Gunship",
-    "depicts": "Takanami (DD-110)",
+    "depicts": "Takanami",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/11282.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Takanami (DD-110)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Takanami、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/JP-cls-takanami.json"
   },
   {
    "class": "KP-cls-hainan",
@@ -1089,13 +1171,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/8400",
     "authors": "HomeSniper",
-    "depicts": "689 Xinghua（中国の 037 型）",
+    "depicts": "No. 689 Xinghua",
     "year": 1964,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/8400.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（689 Xinghua（中国の 037 型）、1964 年の姿）から外形を描いた。図は作者の作で、写真ではない。北朝鮮のハイナン級は中国の 037 型と同じ設計なので、中国の艦の図を使った"
+   "note": "Shipbucket の図（No. 689 Xinghua、1964 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KP-cls-hainan.json"
   },
   {
    "class": "KP-cls-najin",
@@ -1104,14 +1189,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/372",
     "authors": "ALVAMA",
-    "depicts": "Najin (531)",
+    "depicts": "Najin",
     "year": 1993,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/372.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Najin (531)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Najin、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KP-cls-najin.json"
   },
   {
    "class": "KP-cls-nongo",
@@ -1123,10 +1210,13 @@
     "depicts": "Nongo SES-B",
     "year": 2012,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/376.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nongo SES-B、2012 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図の題は「Pr. SES-B」。農漁級の型の 1 つ"
+   "note": "Shipbucket の図（Nongo SES-B、2012 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KP-cls-nongo.json"
   },
   {
    "class": "KP-cls-sango",
@@ -1138,10 +1228,13 @@
     "depicts": "Sang-O",
     "year": 1991,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/377.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Sang-O、1991 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Sang-O、1991 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KP-cls-sango.json"
   },
   {
    "class": "KP-cls-shanghai2",
@@ -1168,10 +1261,13 @@
     "depicts": "Yono",
     "year": 1965,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/380.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Yono、1965 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。原図の年（1965）は実際の就役期と合わない。図の形だけを使った"
+   "note": "Shipbucket の図（Yono、1965 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KP-cls-yono.json"
   },
   {
    "class": "KR-cls-AOE-I",
@@ -1196,13 +1292,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/714",
     "authors": "Darth Panda",
-    "depicts": "Incheon (FFG-811)",
+    "depicts": "Incheon",
     "year": 2013,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/714.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Incheon (FFG-811)、2013 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Incheon、2013 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-FFX-I.json"
   },
   {
    "class": "KR-cls-FFX-II",
@@ -1227,13 +1326,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/711",
     "authors": "Darth Panda",
-    "depicts": "Gwanggaeto the Great (DDH-971)",
+    "depicts": "Gwanggaeto the Great",
     "year": 1998,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/711.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Gwanggaeto the Great (DDH-971)、1998 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Gwanggaeto the Great、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-KDX-I.json"
   },
   {
    "class": "KR-cls-KDX-II",
@@ -1242,14 +1344,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/712",
     "authors": "MConrads",
-    "depicts": "Chungmugong Yi Sun-sin (DDH-975)",
+    "depicts": "Chungmugong Yi Sun-sin",
     "year": 2003,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/712.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Chungmugong Yi Sun-sin (DDH-975)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Chungmugong Yi Sun-sin、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-KDX-II.json"
   },
   {
    "class": "KR-cls-KDX-III",
@@ -1257,15 +1361,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/713",
-    "authors": "MihoshiK, Vossiej, Karle94",
-    "depicts": "Sejong the Great (DDG-991)",
+    "authors": "MihoshiK",
+    "depicts": "Sejong the Great",
     "year": 2008,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/713.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Sejong the Great (DDG-991)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Sejong the Great、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-KDX-III.json"
   },
   {
    "class": "KR-cls-KDX-III-B2",
@@ -1290,13 +1396,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/707",
     "authors": "Enrr",
-    "depicts": "Son Won-il (SS-072)",
+    "depicts": "Son Won-il",
     "year": 2007,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/707.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Son Won-il (SS-072)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Son Won-il、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-KSS-II.json"
   },
   {
    "class": "KR-cls-LPH",
@@ -1304,14 +1413,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/710",
-    "authors": "MC Spoilt B'stard, J. Scholtens",
-    "depicts": "Dokdo (LPH-6111)",
+    "authors": "MC Spoilt B'stard",
+    "depicts": "Dokdo",
     "year": 2007,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/710.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Dokdo (LPH-6111)、2007 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Dokdo、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-LPH.json"
   },
   {
    "class": "KR-cls-MHC",
@@ -1320,13 +1432,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/709",
     "authors": "MConrads",
-    "depicts": "Ganggyeong (MHC-561)",
+    "depicts": "Ganggyeong",
     "year": 1986,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/709.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ganggyeong (MHC-561)、1986 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Ganggyeong、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-MHC.json"
   },
   {
    "class": "KR-cls-MSH",
@@ -1335,13 +1450,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/708",
     "authors": "MConrads",
-    "depicts": "Yangyang (MHC-571)",
+    "depicts": "Yangyang",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/708.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Yangyang (MHC-571)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Yangyang、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-MSH.json"
   },
   {
    "class": "KR-cls-PKG",
@@ -1363,14 +1481,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/718",
     "authors": "Darth Panda",
-    "depicts": "Cheonan (PCC-772)",
+    "depicts": "Cheonan",
     "year": 1989,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/718.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Cheonan (PCC-772)、1989 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。図は同型艦天安（PCC-772）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Cheonan、1989 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦の天安（PCC-772、1989 年の姿。2010 年に沈没）。いま残る艦（Batch-V・VI の 782・783・785）とは Batch が違う。Shipbucket に現役の Batch の図は無い",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-pohang.json"
   },
   {
    "class": "KR-cls-ulsan",
@@ -1379,13 +1499,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/715",
     "authors": "Darth Panda",
-    "depicts": "Ulsan (FF-951)",
+    "depicts": "Ulsan",
     "year": 1980,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/715.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ulsan (FF-951)、1980 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Ulsan、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/KR-cls-ulsan.json"
   },
   {
    "class": "RU-cls-1124",
@@ -1397,10 +1520,13 @@
     "depicts": "MPK-147",
     "year": 1970,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5334.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（MPK-147、1970 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（MPK-147、1970 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-1124.json"
   },
   {
    "class": "RU-cls-1124M",
@@ -1412,10 +1538,13 @@
     "depicts": "MPK-64",
     "year": 1982,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5336.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（MPK-64、1982 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図は 1124ME（Grisha V）"
+   "note": "Shipbucket の図（MPK-64、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-1124M.json"
   },
   {
    "class": "RU-cls-1155",
@@ -1487,11 +1616,13 @@
     "depicts": "Aleksandr Obukhov",
     "year": 2016,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5034.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Aleksandr Obukhov、2016 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Aleksandr Obukhov、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-12700.json"
   },
   {
    "class": "RU-cls-1826",
@@ -1565,10 +1696,13 @@
     "depicts": "BDK-14",
     "year": 1974,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5001.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（BDK-14、1974 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図の題は「BDK Pr. 775-I/-II」"
+   "note": "Shipbucket の図（BDK-14、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-775.json"
   },
   {
    "class": "RU-cls-877",
@@ -1580,10 +1714,13 @@
     "depicts": "B-248",
     "year": 1980,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5218.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（B-248、1980 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（B-248、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-877.json"
   },
   {
    "class": "RU-cls-885M",
@@ -1595,10 +1732,13 @@
     "depicts": "K-581 Kazan",
     "year": 2021,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/9072.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-581 Kazan、2021 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（K-581 Kazan、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-885M.json"
   },
   {
    "class": "RU-cls-949A",
@@ -1606,14 +1746,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/5250",
-    "authors": "Darth Panda, BB1987",
+    "authors": "Darth Panda",
     "depicts": "K-148",
     "year": 1986,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5250.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-148、1986 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（K-148、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-949A.json"
   },
   {
    "class": "RU-cls-955",
@@ -1625,10 +1768,13 @@
     "depicts": "K-535 Yury Dolgorukiy",
     "year": 2012,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5237.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-535 Yury Dolgorukiy、2012 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（K-535 Yury Dolgorukiy、2012 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-955.json"
   },
   {
    "class": "RU-cls-955A",
@@ -1640,26 +1786,31 @@
     "depicts": "K-549 Knyaz Vladimir",
     "year": 2019,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/8177.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-549 Knyaz Vladimir、2019 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（K-549 Knyaz Vladimir、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-955A.json"
   },
   {
    "class": "RU-cls-971",
    "method": "shipbucket",
    "source": {
     "kind": "shipbucket",
-    "drawing": "https://shipbucket.com/drawings/5229",
+    "drawing": "https://shipbucket.com/drawings/5228",
     "authors": "Darth Panda",
-    "depicts": "K-335 Gepard（971M）",
-    "year": 2001,
+    "depicts": "K-284",
+    "year": 1984,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5228.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-335 Gepard（971M）、2001 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（K-284、1984 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は K-284（アクラ I 型、971 型の 1 番艦）の 1984 年の姿。太平洋艦隊の艇と同じ 971 型",
+   "credit_in_svg": true,
+   "geom": "geom/RU-cls-971.json"
   },
   {
    "class": "TW-cls-chengkung",
@@ -1667,14 +1818,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/797",
-    "authors": "MConrads, Ian Roberts",
-    "depicts": "Cheng Kung (PFG-1101)",
+    "authors": "MConrads, Colosseum",
+    "depicts": "Cheng Kung",
     "year": 1993,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/797.gif"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Cheng Kung (PFG-1101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Cheng Kung、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-chengkung.json"
   },
   {
    "class": "TW-cls-chiyang",
@@ -1682,14 +1836,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/796",
-    "authors": "MConrads, Ian Roberts, Colosseum",
-    "depicts": "Chih Yang (FF-932)",
+    "authors": "MConrads, Ian Roberts",
+    "depicts": "Chih Yang",
     "year": 1993,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/796.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Chih Yang (FF-932)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Chih Yang、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-chiyang.json"
   },
   {
    "class": "TW-cls-hailung",
@@ -1698,13 +1855,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/809",
     "authors": "MihoshiK",
-    "depicts": "Hai Lung (SS-793)",
+    "depicts": "Hai Lung",
     "year": 1987,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/809.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hai Lung (SS-793)、1987 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Hai Lung、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-hailung.json"
   },
   {
    "class": "TW-cls-haishih",
@@ -1713,13 +1873,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/808",
     "authors": "Darth Panda",
-    "depicts": "Hai Shih (SS-791)",
+    "depicts": "Hai Shih",
     "year": 1973,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/808.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hai Shih (SS-791)、1973 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）。アンテナの張り線も外形に入っている"
+   "note": "Shipbucket の図（Hai Shih、1973 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-haishih.json"
   },
   {
    "class": "TW-cls-hsuhai",
@@ -1744,13 +1907,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/802",
     "authors": "Darth Panda",
-    "depicts": "Ching Chiang (PG-602)",
+    "depicts": "Ching Chiang",
     "year": 1994,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/802.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ching Chiang (PG-602)、1994 年の姿）から外形を描いた。図は作者の作で、写真ではない。就役時の姿（後の対艦ミサイルの搭載は描かれていない）"
+   "note": "Shipbucket の図（Ching Chiang、1994 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-jinchiang.json"
   },
   {
    "class": "TW-cls-kangding",
@@ -1758,14 +1924,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/798",
-    "authors": "MConrads, PolluxDeltaSeven, Seanan L.",
-    "depicts": "Kang Ding (FFG-1202)",
+    "authors": "MConrads",
+    "depicts": "Kang Ding",
     "year": 1996,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/798.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kang Ding (FFG-1202)、1996 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Kang Ding、1996 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-kangding.json"
   },
   {
    "class": "TW-cls-keelung",
@@ -1774,13 +1943,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/795",
     "authors": "MihoshiK",
-    "depicts": "Kee Lung (DDG-1801)",
+    "depicts": "Kee Lung",
     "year": 2005,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/795.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kee Lung (DDG-1801)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Kee Lung、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。後部の甲板のヘリは、下の構造物と分けられないので外形に残した",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-keelung.json"
   },
   {
    "class": "TW-cls-kh6",
@@ -1789,29 +1961,34 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/805",
     "authors": "Darth Panda",
-    "depicts": "Kuang Hua VI (FACG-60)",
+    "depicts": "FACG-60 Kuang Hua VI",
     "year": 2003,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/805.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kuang Hua VI (FACG-60)、2003 年の姿）から外形を描いた。図は作者の作で、写真ではない。原図が小さい（全長 約 220px）"
+   "note": "Shipbucket の図（FACG-60 Kuang Hua VI、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-kh6.json"
   },
   {
    "class": "TW-cls-perry",
    "method": "shipbucket",
    "source": {
     "kind": "shipbucket",
-    "drawing": "https://shipbucket.com/drawings/797",
-    "authors": "MConrads, Colosseum",
-    "depicts": "Cheng Kung (PFG-1101)",
-    "year": 1993,
+    "drawing": "https://shipbucket.com/drawings/6776",
+    "authors": "J. Scholtens",
+    "depicts": "Rodney M. Davis",
+    "year": 2005,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/6776.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Cheng Kung (PFG-1101)、1993 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Rodney M. Davis、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は米海軍のロドニー・M・デイヴィス（FFG-60）の 2005 年の姿。台湾が米海軍から買った 2 隻（もとテイラー FFG-50・ゲイリー FFG-51）と同じ長船体型。台湾で建てた成功級（TW-cls-chengkung）とは別の図。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-perry.json"
   },
   {
    "class": "TW-cls-tuochiang",
@@ -1820,13 +1997,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/806",
     "authors": "Darth Panda",
-    "depicts": "Tuo Chiang (PG-618)",
+    "depicts": "Tuo Chiang",
     "year": 2014,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/806.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Tuo Chiang (PG-618)、2014 年の姿）から外形を描いた。図は作者の作で、写真ではない"
+   "note": "Shipbucket の図（Tuo Chiang、2014 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/TW-cls-tuochiang.json"
   },
   {
    "class": "US-cls-AS39",
@@ -1835,14 +2015,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/6990",
     "authors": "Jezza",
-    "depicts": "Emory S. Land (AS-39)",
+    "depicts": "Emory S. Land",
     "year": 1979,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/6990.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Emory S. Land (AS-39)、1979 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Emory S. Land、1979 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-AS39.json"
   },
   {
    "class": "US-cls-CG47",
@@ -1851,13 +2033,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/11379",
     "authors": "Verplant",
-    "depicts": "Bunker Hill (CG-52)",
+    "depicts": "USS Bunker Hill",
     "year": 2023,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/11379.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Bunker Hill (CG-52)、2023 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（USS Bunker Hill、2023 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-CG47.json"
   },
   {
    "class": "US-cls-CVN68",
@@ -1866,13 +2051,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7737",
     "authors": "Paul_541",
-    "depicts": "Nimitz (CVN-68)",
+    "depicts": "Nimitz",
     "year": 2008,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7737.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nimitz (CVN-68)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Nimitz、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。元の図には上から見た図（平面図）も描かれているが、側面図だけを使った。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-CVN68.json"
   },
   {
    "class": "US-cls-DDG1000",
@@ -1880,14 +2068,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/8033",
-    "authors": "Miklania, M.Morris, K.W. Vestergaard",
-    "depicts": "Zumwalt (DDG-1000)",
+    "authors": "Miklania",
+    "depicts": "Zumwalt",
     "year": 2019,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/8033.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Zumwalt (DDG-1000)、2019 年の姿）から外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Zumwalt、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-DDG1000.json"
   },
   {
    "class": "US-cls-DDG51",
@@ -1895,14 +2086,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7400",
-    "authors": "MihoshiK, Vossiej",
-    "depicts": "Arleigh Burke (DDG-51)",
+    "authors": "MihoshiK",
+    "depicts": "Arleigh Burke",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7400.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Arleigh Burke (DDG-51)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（Arleigh Burke、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-DDG51.json"
   },
   {
    "class": "US-cls-DDG51-IIA",
@@ -1911,13 +2105,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7405",
     "authors": "MihoshiK",
-    "depicts": "Pinckney (DDG-91)",
+    "depicts": "Pinckney",
     "year": 2004,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7405.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Pinckney (DDG-91)、2004 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（Pinckney、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-DDG51-IIA.json"
   },
   {
    "class": "US-cls-DDG51-III",
@@ -1926,13 +2123,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/11380",
     "authors": "Verplant",
-    "depicts": "Jack H. Lucas (DDG-125)",
+    "depicts": "Arleigh Burke Flight III",
     "year": 2024,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/11380.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Jack H. Lucas (DDG-125)、2024 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（Arleigh Burke Flight III、2024 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-DDG51-III.json"
   },
   {
    "class": "US-cls-ESB3",
@@ -1941,13 +2141,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/9616",
     "authors": "Schlemm",
-    "depicts": "Lewis B. Puller (ESB-3)",
+    "depicts": "Lewis B. Puller",
     "year": 2017,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/9616.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Lewis B. Puller (ESB-3)、2017 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（Lewis B. Puller、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-ESB3.json"
   },
   {
    "class": "US-cls-LCC19",
@@ -1956,14 +2159,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7162",
     "authors": "Radome",
-    "depicts": "Mount Whitney (LCC-20)",
+    "depicts": "Mount Whitney",
     "year": 2011,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7162.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Mount Whitney (LCC-20)、2011 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。図は同型艦マウント・ホイットニー（LCC-20）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Mount Whitney、2011 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦マウント・ホイットニー（LCC-20）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-LCC19.json"
   },
   {
    "class": "US-cls-LCS2",
@@ -1972,14 +2177,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7305",
     "authors": "Darth Panda",
-    "depicts": "Independence (LCS-2)",
+    "depicts": "Independence",
     "year": 2010,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7305.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Independence (LCS-2)、2010 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた。甲板上のヘリコプターは外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Independence、2010 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-LCS2.json"
   },
   {
    "class": "US-cls-LHA6",
@@ -2004,13 +2211,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7190",
     "authors": "Jezza",
-    "depicts": "San Antonio (LPD-17)",
+    "depicts": "San Antonio",
     "year": 2006,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7190.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（San Antonio (LPD-17)、2006 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）"
+   "note": "Shipbucket の図（San Antonio、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-LPD17.json"
   },
   {
    "class": "US-cls-LSD41",
@@ -2019,13 +2229,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7193",
     "authors": "Vossiej",
-    "depicts": "Whidbey Island (LSD-41)",
+    "depicts": "Whidbey Island",
     "year": 1985,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7193.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Whidbey Island (LSD-41)、1985 年の姿）から外形を描いた。図は作者の作で、写真ではない。図に描かれた艦載ヘリは艦から離れているので外形に含めていない"
+   "note": "Shipbucket の図（Whidbey Island、1985 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-LSD41.json"
   },
   {
    "class": "US-cls-LSD49",
@@ -2034,14 +2247,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/9009",
     "authors": "Minepagan",
-    "depicts": "Harpers Ferry (LSD-49)",
+    "depicts": "Harpers Ferry",
     "year": 2008,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/9009.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Harpers Ferry (LSD-49)、2008 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Harpers Ferry、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-LSD49.json"
   },
   {
    "class": "US-cls-MCM1",
@@ -2050,14 +2265,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7120",
     "authors": "Darth Panda",
-    "depicts": "Avenger (MCM-1)",
+    "depicts": "Avenger",
     "year": 1987,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7120.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Avenger (MCM-1)、1987 年の姿）から外形を描いた。図は作者の作で、写真ではない。前は写真から自動で切り出した図だったが、写真の撮った角度や切り出しの誤りが入るので、同じ縮尺で描かれた Shipbucket の図に替えた",
-   "credit_in_svg": true
+   "note": "Shipbucket の図（Avenger、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-MCM1.json"
   },
   {
    "class": "US-cls-SSBN726",
@@ -2066,13 +2283,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7092",
     "authors": "wzw007323",
-    "depicts": "Ohio (SSBN-726)",
+    "depicts": "Ohio",
     "year": 1981,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7092.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ohio (SSBN-726)、1981 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Ohio、1981 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-SSBN726.json"
   },
   {
    "class": "US-cls-SSN21",
@@ -2080,14 +2300,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7077",
-    "authors": "Darth Panda, MihoshiK",
-    "depicts": "Seawolf (SSN-21)",
+    "authors": "Darth Panda",
+    "depicts": "Seawolf",
     "year": 1997,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7077.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Seawolf (SSN-21)、1997 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Seawolf、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-SSN21.json"
   },
   {
    "class": "US-cls-SSN23",
@@ -2095,14 +2318,17 @@
    "source": {
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7078",
-    "authors": "Darth Panda, MihoshiK",
-    "depicts": "Jimmy Carter (SSN-23)",
+    "authors": "Darth Panda",
+    "depicts": "Jimmy Carter",
     "year": 2005,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7078.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Jimmy Carter (SSN-23)、2005 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Jimmy Carter、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-SSN23.json"
   },
   {
    "class": "US-cls-SSN688",
@@ -2111,13 +2337,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/7087",
     "authors": "Darth Panda",
-    "depicts": "Providence (SSN-719)",
+    "depicts": "Providence",
     "year": 2000,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7087.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Providence (SSN-719)、2000 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Providence、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-SSN688.json"
   },
   {
    "class": "US-cls-SSN774",
@@ -2126,13 +2355,16 @@
     "kind": "shipbucket",
     "drawing": "https://shipbucket.com/drawings/8173",
     "authors": "Darth Panda",
-    "depicts": "Virginia (SSN-774)",
+    "depicts": "Virginia",
     "year": 2004,
     "license": "CC-BY-NC-4.0",
-    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/8173.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Virginia (SSN-774)、2004 年の姿）から外形を描いた。図は作者の作で、写真ではない。潜水艦は水面下を含む艇体の全体を描いた（Shipbucket の図のまま）"
+   "note": "Shipbucket の図（Virginia、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "credit_in_svg": true,
+   "geom": "geom/US-cls-SSN774.json"
   }
  ],
  "skipped": [
