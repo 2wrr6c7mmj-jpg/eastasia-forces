@@ -16,6 +16,81 @@
    "note": "16 遼寧。やや上から撮った写真で、高さは正確でない"
   },
   {
+   "class": "CN-cls-003",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "FUJIAN CV"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-022",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "HOUBEI PTG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。双胴の船体の下の線もガイドの図のまま"
+  },
+  {
+   "class": "CN-cls-037IG",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "HOUXIN PGG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-037II",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "HOUJIAN PGG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-051B",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "LUHAI DDG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
    "class": "CN-cls-051C",
    "method": "auto",
    "source": {
@@ -31,17 +106,18 @@
   },
   {
    "class": "CN-cls-052",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20160127_01.pdf",
-    "image_index": 0,
-    "date": "2016-01-27",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "LUHU DD"
    },
-   "side": "starboard",
-   "note": "112 哈爾浜"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.716 と低く、背景の混入や切り出しの誤りが見られたので置き換えた"
   },
   {
    "class": "CN-cls-052B",
@@ -86,18 +162,49 @@
    "note": "172 昆明"
   },
   {
-   "class": "CN-cls-053H3",
-   "method": "auto",
+   "class": "CN-cls-052DL",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf",
-    "image_index": 1,
-    "date": "2019-08-19",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "LUYANG III MOD DDG"
    },
-   "side": "starboard",
-   "note": "564 宜昌"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-053H3",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "JIANGWEI II FF"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.756 と低く、背景の混入や切り出しの誤りが見られたので置き換えた"
+  },
+  {
+   "class": "CN-cls-054",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "JIANGKAI I FF"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
   },
   {
    "class": "CN-cls-054A",
@@ -169,6 +276,96 @@
    "note": "071型。やや上から撮った写真で、高さは正確でない"
   },
   {
+   "class": "CN-cls-072A",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUTING II LST"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-072III",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUTING I LST"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-073A",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUNSHU LSM"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-074",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUHAI / YUHAI MOD LSM"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。ガイドの見出しは YUHAI / YUHAI MOD（両方の共通の図）"
+  },
+  {
+   "class": "CN-cls-074A",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUBEI LCU"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-075",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "YUSHEN LHA"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
    "class": "CN-cls-081",
    "method": "auto",
    "source": {
@@ -181,6 +378,51 @@
    },
    "side": "starboard",
    "note": "805。やや上から撮った写真で、高さは正確でない"
+  },
+  {
+   "class": "CN-cls-082",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "WOSAO I MSC"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-082II",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "WOZANG MHS"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-636A",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "SHUPANG AGS"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
   },
   {
    "class": "CN-cls-815A",
@@ -197,18 +439,49 @@
    "note": "799"
   },
   {
-   "class": "CN-cls-903A",
-   "method": "auto",
+   "class": "CN-cls-901",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2016/p20161225_01.pdf",
-    "image_index": 6,
-    "date": "2016-12-25",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "FUYU AOE"
    },
-   "side": "starboard",
-   "note": "966 高郵湖"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-903A",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "FUCHI AOR"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.582 と低く、背景の混入や切り出しの誤りが見られたので置き換えた"
+  },
+  {
+   "class": "CN-cls-908",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "FUSU AOR"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
   },
   {
    "class": "CN-cls-920",
@@ -225,18 +498,79 @@
    "note": "866 岱山島"
   },
   {
-   "class": "CN-cls-956EM",
-   "method": "auto",
+   "class": "CN-cls-925",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf",
-    "image_index": 1,
-    "date": "2015-08-17",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "DAJIANG ASR"
    },
-   "side": "starboard",
-   "note": "138 泰州"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-926",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "DALAO ASR"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-927-dakai",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "DAKAI ASR"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-956E",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "SOVREMENNYY III DDG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "CN-cls-956EM",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "SOVREMENNYY II DDG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.793 と低く、背景の混入や切り出しの誤りが見られたので置き換えた"
   },
   {
    "class": "JP-cls-osumi",
@@ -280,31 +614,78 @@
   },
   {
    "class": "RU-cls-1164",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2014/p20141212_03.pdf",
-    "image_index": 1,
-    "date": "2014-12-12",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2019-07-12",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "SLAVA CG"
    },
-   "side": "starboard",
-   "note": "011 ワリャーグ"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.724 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプターを含む"
+  },
+  {
+   "class": "RU-cls-12341",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2019-07-12",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "NANUCHKA III PGG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
+  },
+  {
+   "class": "RU-cls-12411",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2019-07-12",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "TARANTUL III PGG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた"
   },
   {
    "class": "RU-cls-20380",
-   "method": "auto",
+   "method": "oni",
    "source": {
-    "kind": "jso_pdf",
-    "pdf": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
-    "image_index": 8,
-    "date": "2021-10-22",
-    "author": "防衛省統合幕僚監部",
-    "license": "PDL-1.0"
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2019-07-12",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "STEREGUSHCHIY I FF"
    },
-   "side": "port",
-   "note": "339 アルダル・ツィデンジャポフ"
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。写真から自動で切り出した前の図は、ONI の図との重なり（IoU）が 0.762 と低く、背景の混入や切り出しの誤りが見られたので置き換えた。甲板上のヘリコプターを含む"
+  },
+  {
+   "class": "RU-cls-20385",
+   "method": "oni",
+   "source": {
+    "kind": "oni_guide",
+    "title": "Russian Federation Navy Surface Combatant Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2021-01-30",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+    "license": "PD-USGov",
+    "label": "STEREGUCHSHIY III FFG"
+   },
+   "bow": "right",
+   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。元の画像の解像度が低い（幅 約 430px）"
   }
  ],
  "skipped": [
@@ -313,32 +694,12 @@
    "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）／写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
   },
   {
-   "class": "CN-cls-003",
-   "reason": "統幕の写真はあるが、水面への映り込みで船体の下端を決められない"
-  },
-  {
    "class": "CN-cls-004",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-075",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）／写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "CN-cls-076",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-052DL",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "CN-cls-051B",
-   "reason": "取得できた写真が真横でない、または別の物が写っている"
-  },
-  {
-   "class": "CN-cls-956E",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "CN-cls-051",
@@ -347,10 +708,6 @@
   {
    "class": "CN-cls-054AG",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-054",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "CN-cls-053H2G",
@@ -429,36 +786,12 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-072A",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "CN-cls-072III",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-073A",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-074A",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-074",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
    "class": "CN-cls-726",
    "reason": "データベースに写真が無い"
   },
   {
    "class": "CN-cls-726A",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-901",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "CN-cls-903",
@@ -475,22 +808,6 @@
   {
    "class": "CN-cls-904B",
    "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-908",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-926",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "CN-cls-925",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "CN-cls-927-dakai",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "CN-cls-927-dongjian",
@@ -513,35 +830,11 @@
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-636A",
-   "reason": "データベースに写真が無い"
-  },
-  {
    "class": "CN-cls-081A",
    "reason": "データベースに写真が無い"
   },
   {
-   "class": "CN-cls-082II",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-082",
-   "reason": "データベースに写真が無い"
-  },
-  {
    "class": "CN-cls-082I",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-022",
-   "reason": "データベースに写真が無い"
-  },
-  {
-   "class": "CN-cls-037II",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "CN-cls-037IG",
    "reason": "データベースに写真が無い"
   },
   {
@@ -1107,18 +1400,6 @@
   {
    "class": "RU-cls-636.3",
    "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-20385",
-   "reason": "写真の元ファイルを取得できない（Commons の画像サーバーが自動取得を断る）"
-  },
-  {
-   "class": "RU-cls-12341",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
-  },
-  {
-   "class": "RU-cls-12411",
-   "reason": "統幕の元写真に、この艦級を真横から写したものが見つからない（斜め・遠い・判別できない）"
   },
   {
    "class": "RU-cls-1124",

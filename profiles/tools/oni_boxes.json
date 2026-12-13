@@ -1,0 +1,430 @@
+{
+ "posters": {
+  "plan2024": {
+   "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+   "author": "U.S. Office of Naval Intelligence",
+   "date": "2024-04",
+   "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+   "license": "PD-USGov",
+   "note": "ONI の頁の PDF（1 頁、300 dpi の画像 1 枚、10800×14462）。"
+  },
+  "ru2019": {
+   "title": "Russian Federation Navy 2019 Recognition and Identification Guide",
+   "author": "U.S. Office of Naval Intelligence",
+   "date": "2019-07-12",
+   "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+   "license": "PD-USGov",
+   "note": "PDF（1 頁、画像 1 枚、19410×12571）"
+  },
+  "ru2021": {
+   "title": "Russian Federation Navy Surface Combatant Recognition and Identification Guide",
+   "author": "U.S. Office of Naval Intelligence",
+   "date": "2021-01-30",
+   "page": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
+   "license": "PD-USGov",
+   "note": "PDF（1 頁、画像 1 枚、4044×2620。解像度が低い）"
+  }
+ },
+ "classes": {
+  "CN-cls-003": {
+   "poster": "plan2024",
+   "label": "FUJIAN CV",
+   "box_px": [
+    2872,
+    1792,
+    1936,
+    368
+   ]
+  },
+  "CN-cls-022": {
+   "poster": "plan2024",
+   "label": "HOUBEI PTG",
+   "box_px": [
+    3896,
+    4112,
+    768,
+    288
+   ]
+  },
+  "CN-cls-037IG": {
+   "poster": "plan2024",
+   "label": "HOUXIN PGG",
+   "box_px": [
+    3776,
+    4848,
+    1024,
+    184
+   ]
+  },
+  "CN-cls-037II": {
+   "poster": "plan2024",
+   "label": "HOUJIAN PGG",
+   "box_px": [
+    3768,
+    5336,
+    1032,
+    280
+   ]
+  },
+  "CN-cls-051B": {
+   "poster": "plan2024",
+   "label": "LUHAI DDG",
+   "box_px": [
+    480,
+    5128,
+    1136,
+    208
+   ]
+  },
+  "CN-cls-052": {
+   "poster": "plan2024",
+   "label": "LUHU DD",
+   "box_px": [
+    504,
+    6664,
+    1056,
+    208
+   ]
+  },
+  "CN-cls-052B": {
+   "poster": "plan2024",
+   "label": "LUYANG I DDG",
+   "box_px": [
+    480,
+    4136,
+    1136,
+    216
+   ]
+  },
+  "CN-cls-052C": {
+   "poster": "plan2024",
+   "label": "LUYANG II DDG",
+   "box_px": [
+    472,
+    3656,
+    1064,
+    216
+   ]
+  },
+  "CN-cls-052D": {
+   "poster": "plan2024",
+   "label": "LUYANG III DDG",
+   "box_px": [
+    432,
+    3120,
+    1128,
+    216
+   ]
+  },
+  "CN-cls-052DL": {
+   "poster": "plan2024",
+   "label": "LUYANG III MOD DDG",
+   "box_px": [
+    456,
+    2400,
+    1960,
+    416
+   ]
+  },
+  "CN-cls-053H3": {
+   "poster": "plan2024",
+   "label": "JIANGWEI II FF",
+   "box_px": [
+    2208,
+    5928,
+    1032,
+    160
+   ]
+  },
+  "CN-cls-054": {
+   "poster": "plan2024",
+   "label": "JIANGKAI I FF",
+   "box_px": [
+    2184,
+    4904,
+    1056,
+    200
+   ]
+  },
+  "CN-cls-054A": {
+   "poster": "plan2024",
+   "label": "JIANGKAI II FFG",
+   "box_px": [
+    2184,
+    4168,
+    1080,
+    232
+   ]
+  },
+  "CN-cls-054B": {
+   "poster": "plan2024",
+   "label": "JIANGKAI III FFG",
+   "box_px": [
+    2208,
+    3160,
+    1088,
+    192
+   ]
+  },
+  "CN-cls-055": {
+   "poster": "plan2024",
+   "label": "RENHAI CG",
+   "box_px": [
+    432,
+    1736,
+    2056,
+    392
+   ]
+  },
+  "CN-cls-056A": {
+   "poster": "plan2024",
+   "label": "JIANGDAO FFL",
+   "box_px": [
+    3776,
+    3168,
+    1032,
+    208
+   ]
+  },
+  "CN-cls-071": {
+   "poster": "plan2024",
+   "label": "YUZHAO LPD",
+   "box_px": [
+    512,
+    8240,
+    1936,
+    408
+   ]
+  },
+  "CN-cls-072A": {
+   "poster": "plan2024",
+   "label": "YUTING II LST",
+   "box_px": [
+    480,
+    9016,
+    1152,
+    248
+   ]
+  },
+  "CN-cls-072III": {
+   "poster": "plan2024",
+   "label": "YUTING I LST",
+   "box_px": [
+    480,
+    9704,
+    1088,
+    232
+   ]
+  },
+  "CN-cls-073A": {
+   "poster": "plan2024",
+   "label": "YUNSHU LSM",
+   "box_px": [
+    2208,
+    9008,
+    1080,
+    288
+   ]
+  },
+  "CN-cls-074": {
+   "poster": "plan2024",
+   "label": "YUHAI / YUHAI MOD LSM",
+   "box_px": [
+    2176,
+    10272,
+    1104,
+    256
+   ]
+  },
+  "CN-cls-074A": {
+   "poster": "plan2024",
+   "label": "YUBEI LCU",
+   "box_px": [
+    3736,
+    9008,
+    1080,
+    280
+   ]
+  },
+  "CN-cls-075": {
+   "poster": "plan2024",
+   "label": "YUSHEN LHA",
+   "box_px": [
+    520,
+    7368,
+    2008,
+    568
+   ]
+  },
+  "CN-cls-082": {
+   "poster": "plan2024",
+   "label": "WOSAO I MSC",
+   "box_px": [
+    376,
+    11928,
+    1064,
+    320
+   ]
+  },
+  "CN-cls-082II": {
+   "poster": "plan2024",
+   "label": "WOZANG MHS",
+   "box_px": [
+    3640,
+    11336,
+    1176,
+    312
+   ]
+  },
+  "CN-cls-636A": {
+   "poster": "plan2024",
+   "label": "SHUPANG AGS",
+   "box_px": [
+    5688,
+    6168,
+    1192,
+    240
+   ]
+  },
+  "CN-cls-901": {
+   "poster": "plan2024",
+   "label": "FUYU AOE",
+   "box_px": [
+    8152,
+    1832,
+    1984,
+    368
+   ]
+  },
+  "CN-cls-903A": {
+   "poster": "plan2024",
+   "label": "FUCHI AOR",
+   "box_px": [
+    5720,
+    1856,
+    2040,
+    336
+   ]
+  },
+  "CN-cls-908": {
+   "poster": "plan2024",
+   "label": "FUSU AOR",
+   "box_px": [
+    5744,
+    2464,
+    1056,
+    208
+   ]
+  },
+  "CN-cls-925": {
+   "poster": "plan2024",
+   "label": "DAJIANG ASR",
+   "box_px": [
+    5696,
+    7736,
+    1072,
+    184
+   ]
+  },
+  "CN-cls-926": {
+   "poster": "plan2024",
+   "label": "DALAO ASR",
+   "box_px": [
+    8232,
+    7016,
+    2016,
+    392
+   ]
+  },
+  "CN-cls-927-dakai": {
+   "poster": "plan2024",
+   "label": "DAKAI ASR",
+   "box_px": [
+    5656,
+    6904,
+    1968,
+    496
+   ]
+  },
+  "CN-cls-956E": {
+   "poster": "plan2024",
+   "label": "SOVREMENNYY III DDG",
+   "box_px": [
+    472,
+    6136,
+    1144,
+    200
+   ]
+  },
+  "CN-cls-956EM": {
+   "poster": "plan2024",
+   "label": "SOVREMENNYY II DDG",
+   "box_px": [
+    472,
+    5640,
+    1064,
+    200
+   ]
+  },
+  "RU-cls-1155": {
+   "poster": "ru2019",
+   "label": "UDALOY I DD",
+   "box_px": [
+    5241,
+    4464,
+    2157,
+    561
+   ]
+  },
+  "RU-cls-1164": {
+   "poster": "ru2019",
+   "label": "SLAVA CG",
+   "box_px": [
+    474,
+    4615,
+    2135,
+    518
+   ]
+  },
+  "RU-cls-12341": {
+   "poster": "ru2019",
+   "label": "NANUCHKA III PGG",
+   "box_px": [
+    5241,
+    8476,
+    1866,
+    604
+   ]
+  },
+  "RU-cls-12411": {
+   "poster": "ru2019",
+   "label": "TARANTUL III PGG",
+   "box_px": [
+    10028,
+    8314,
+    1876,
+    744
+   ]
+  },
+  "RU-cls-20380": {
+   "poster": "ru2019",
+   "label": "STEREGUSHCHIY I FF",
+   "box_px": [
+    10028,
+    4141,
+    2221,
+    647
+   ]
+  },
+  "RU-cls-20385": {
+   "poster": "ru2021",
+   "label": "STEREGUCHSHIY III FFG",
+   "box_px": [
+    2053,
+    845,
+    445,
+    130
+   ]
+  }
+ }
+}
