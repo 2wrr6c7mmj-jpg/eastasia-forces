@@ -30,21 +30,24 @@ export function profileHtml(cls, p, name) {
 }
 
 /** 拡大の枠の中身 */
+export const PROFILE_TITLE_ID = 'prof-title';
 export function profileDialogHtml(p, name) {
-  return `<div class="prof-dh"><h2>${esc(name)}　側面図</h2><button type="button" class="prof-x">閉じる ×</button></div>
+  return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　側面図</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <p class="prof-hint">図は横に送って見られます</p>
 <div class="prof-big">${profileSvg(p, `${name}の側面図`)}</div>
 <div class="prof-dc">${profileCreditHtml(p)}</div>`;
 }
 
-/** 枠 → 開いたボタン（閉じたらそこへ戻る） */
-const opener = new WeakMap();
+/** 枠ごとの状態：開いたボタン（閉じたらそこへ戻る）・積んだ履歴・閉じ方 */
+const state = new WeakMap();
 
 /**
- * 拡大の枠を開く。fig は押された .prof、db は索引（図の一覧）、nameOf は艦級の名前。
- * 閉じるのは「閉じる」・Esc・枠の外（背景）を押したとき。閉じたら押したボタンへ戻る。
+ * 拡大の枠を開く。fig は押された .prof、db は索引（図の一覧）、nameOf は艦級の名前、win は window（history）。
+ * 開くときに履歴を 1 つ積む（URL は変えない）。スマホの「戻る」でその履歴が戻ると枠を閉じ、頁は変わらない。
+ * 「閉じる」・Esc・枠の外（背景）で閉じたときは、積んだ履歴を戻して消す。
+ * 閉じたら押したボタンへ戻る（頁が描き直されてボタンが無ければ、どこにも移さない）。
  */
-export function openProfile(doc, fig, db, nameOf) {
+export function openProfile(doc, fig, db, nameOf, win) {
   const cls = fig.dataset.prof;
   const p = db.profiles.get(cls);
   if (!p) return null;
@@ -52,18 +55,29 @@ export function openProfile(doc, fig, db, nameOf) {
   if (!dlg) {
     dlg = doc.createElement('dialog');
     dlg.className = 'prof-dlg';
-    dlg.setAttribute('aria-label', '側面図');
+    dlg.setAttribute('aria-labelledby', PROFILE_TITLE_ID);
     doc.body.appendChild(dlg);
     dlg.addEventListener('click', (e) => {
       // 枠の外（::backdrop）を押すと、押した所は dialog そのものになる
       if (e.target === dlg || e.target.closest('.prof-x')) dlg.close();
     });
     dlg.addEventListener('close', () => {
+      const st = state.get(dlg) ?? {};
+      state.delete(dlg);
       dlg.innerHTML = '';
-      opener.get(dlg)?.focus?.();
+      // 自分で閉じたときだけ、積んだ履歴を戻す（戻る・# の変化で閉じたときは、履歴はもう動いている）
+      if (st.pushed && !st.byHistory) st.win?.history?.back();
+      const b = st.opener;
+      if (b && b.isConnected !== false && doc.contains?.(b) !== false) b.focus?.();
     });
   }
-  opener.set(dlg, fig.querySelector('.prof-open'));
+  if (dlg.open) return dlg;
+  const st = { opener: fig.querySelector('.prof-open'), win, pushed: false, byHistory: false };
+  if (win?.history?.pushState) {
+    win.history.pushState({ ...(win.history.state ?? {}), eafProf: cls }, '');
+    st.pushed = true;
+  }
+  state.set(dlg, st);
   dlg.dataset.prof = cls;
   dlg.innerHTML = profileDialogHtml(p, nameOf(cls));
   dlg.showModal();
@@ -72,4 +86,17 @@ export function openProfile(doc, fig, db, nameOf) {
   big.scrollLeft = (big.scrollWidth - big.clientWidth) / 2;
   dlg.querySelector('.prof-x').focus();
   return dlg;
+}
+
+/**
+ * 履歴が動いたとき（戻る＝popstate、# の変化＝hashchange）に開いている枠を閉じる。
+ * 履歴は戻さない（もう動いている）。閉じたら true
+ */
+export function closeProfileByHistory(doc) {
+  const dlg = doc.querySelector('dialog.prof-dlg');
+  if (!dlg?.open) return false;
+  const st = state.get(dlg);
+  if (st) st.byHistory = true;
+  dlg.close();
+  return true;
 }

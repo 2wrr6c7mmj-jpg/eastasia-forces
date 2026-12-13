@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, mkdtempSync, rmSync, existsSync, cpSync, writeFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { tmpdir } from 'node:os';
 import {
   buildProfiles, transformSvg, profileCredit, creditInSvg, sourcePage, svgSize, profilePath,
@@ -11,7 +12,7 @@ import {
 } from '../scripts/profiles.mjs';
 import { buildSite } from '../scripts/build-site.mjs';
 import { PROFILE_INDEX as SITE_PROFILE_INDEX } from '../site/js/config.js';
-import { profileHtml, profileDialogHtml, openProfile, isLocalProfile } from '../site/js/profile.js';
+import { profileHtml, profileDialogHtml, openProfile, closeProfileByHistory, isLocalProfile, PROFILE_TITLE_ID } from '../site/js/profile.js';
 import { buildDb, DATA_FILES, nameOf } from '../site/js/db.js';
 import { bookBody, estimate } from '../site/js/book.js';
 
@@ -87,8 +88,38 @@ test('側面図の色：背景は透明、外形の線と面は currentColor（�
     assert.ok(!/#061219|#5fe3f2|#4f8796|#1f4250|#6f8791|rgba\(63,208,224/.test(s), `${path} に元の青い色が残る`);
   }
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
-  assert.match(css, /\.prof-open \{[^}]*color: var\(--accent\)/, '図に強調の色が当たらない');
-  assert.match(css, /\.prof-big \{[^}]*color: var\(--accent\)/, '拡大の図に強調の色が当たらない');
+  // 外形は、面の上で読めるよう補正した強調の色（--accent-text）
+  assert.match(css, /\.prof-open \{[^}]*color: var\(--accent-text\)/, '図に補正した強調の色が当たらない');
+  assert.match(css, /\.prof-big \{[^}]*color: var\(--accent-text\)/, '拡大の図に補正した強調の色が当たらない');
+});
+
+test('側面図の色：どの背景・強調の色の設定でも、外形（--accent-text）は稜線（#6a6a70）より明るく、面の上で読める', () => {
+  const window = { localStorage: { getItem: () => null, setItem() {} }, dispatchEvent() {} };
+  const document = { documentElement: { style: { setProperty() {} }, setAttribute() {} }, querySelector: () => null };
+  vm.runInNewContext(readFileSync(join(ROOT, 'site/js/display-theme.js'), 'utf8'), { window, document, CustomEvent: class {}, JSON, Math, Object, parseInt });
+  const theme = window.EastasiaForcesDisplayTheme;
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => {
+    const v = rgb(h).map((x) => x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const ridge = '#6a6a70';
+  assert.ok(ALLOWED_COLORS.has(ridge));
+  let n = 0;
+  for (const b of theme.BACKGROUNDS) {
+    for (const a of theme.ACCENTS) {
+      const t = theme.tokens({ bg: b.id, accent: a.id });
+      const line = t['accent-text'];
+      assert.ok(lum(line) > lum(ridge), `${b.id}・${a.id}：外形 ${line} が稜線より暗い`);
+      assert.ok(ratio(line, ridge) >= 1.4, `${b.id}・${a.id}：外形と稜線の差が小さい`);
+      for (const g of [t.bg, t.surface]) assert.ok(ratio(line, g) >= 4.5, `${b.id}・${a.id}：外形 ${line} が ${g} の上で読めない`);
+      n++;
+    }
+  }
+  assert.equal(n, 54);
+  // 強調の色そのまま（補正なし）の「灰」は稜線より暗い：補正した色を使う理由
+  assert.ok(lum('#4A515B') < lum(ridge));
 });
 
 test('側面図の出典：図の左上の文字は残し、画面にも同じ文を利用条件と元の頁の link と出す', () => {
@@ -112,6 +143,11 @@ test('側面図の出典：図の左上の文字は残し、画面にも同じ�
     if (row.source.license === 'PD-USGov') assert.match(p.credit, /パブリックドメイン/, row.class);
     if (row.source.license === 'PDL-1.0') assert.match(p.credit, /PDL1\.0/, row.class);
     if (row.method === 'oni') assert.match(p.credit, /Office of Naval Intelligence/, row.class);
+    // 文に index.json の作者と利用条件の名が入る
+    const author = row.source.authors ?? row.source.author;
+    assert.ok(author && p.credit.includes(author), `${row.class}：出典の文に作者「${author}」が無い`);
+    const licWord = { 'CC-BY-NC-4.0': 'CC BY-NC 4.0', 'CC-BY-SA-4.0': 'CC BY-SA 4.0', 'CC-BY-4.0': 'CC BY 4.0', 'CC-BY-2.0': 'CC BY 2.0', 'PDL-1.0': 'PDL1.0', 'PD-USGov': 'パブリックドメイン' }[row.source.license];
+    assert.ok(licWord && p.credit.includes(licWord), `${row.class}：出典の文に利用条件「${licWord}」が無い`);
     const html = profileHtml(row.class, p, 'X');
     assert.ok(html.includes(`<div class="prof-credit">`), row.class);
     assert.ok(html.includes(`href="${p.license.url}"`) && html.includes(`href="${p.page}"`.replaceAll('&', '&amp;')), `${row.class} の link が無い`);
@@ -144,6 +180,10 @@ test('崩れた図は組み立てで止める（色・スクリプト・外へ�
     assert.throws(() => buildProfiles(tmp, classIds), /2 つある/);
     writeFileSync(join(tmp, 'profiles/index.json'), JSON.stringify({ ...idx, drawn: [{ ...idx.drawn[0], source: { ...idx.drawn[0].source, license: 'ARR' } }] }));
     assert.throws(() => buildProfiles(tmp, classIds), /利用条件/);
+    writeFileSync(join(tmp, 'profiles/index.json'), JSON.stringify({ ...idx, drawn: [{ ...idx.drawn[0], source: { kind: 'shipbucket', drawing: 'http://shipbucket.com/drawings/1', license: 'CC-BY-NC-4.0' } }] }));
+    assert.throws(() => buildProfiles(tmp, classIds), /元の頁の URL が https/);
+    writeFileSync(join(tmp, 'profiles/index.json'), JSON.stringify({ ...idx, drawn: [{ ...idx.drawn[0], source: { kind: 'jso_pdf', license: 'PDL-1.0' } }] }));
+    assert.throws(() => buildProfiles(tmp, classIds), /元の頁の URL が https/);
     writeFileSync(join(tmp, 'profiles/index.json'), JSON.stringify(idx));
     writeFileSync(join(tmp, 'profiles/svg', `${drawn[0].class}.svg`), SVG('<line stroke="#123456"/>'));
     assert.throws(() => buildProfiles(tmp, classIds), /決まりの外の色/);
@@ -198,18 +238,18 @@ test('側面図：崩れた一覧の行（外の URL・上の階層・大きさ�
   }
 });
 
-test('拡大の枠：押すと開き、閉じる・Esc（dialog の既定）・枠の外を押すと閉じ、押したボタンへ戻る', () => {
-  const d = db();
-  // 小さな DOM の代わり
+/** 小さな DOM と履歴の代わり。popstate は history.back() の後に呼ぶ（ブラウザでは非同期） */
+function fakePage() {
   const listeners = {};
   let focused = null;
-  const el = (cls) => ({ cls, scrollWidth: 960, clientWidth: 357, scrollLeft: 0, focus() { focused = this; } });
+  const el = (cls) => ({ cls, isConnected: true, scrollWidth: 960, clientWidth: 357, scrollLeft: 0, focus() { focused = this; } });
   const big = el('prof-big');
   const x = el('prof-x');
+  const attrs = {};
   const dlg = {
     open: false, dataset: {}, innerHTML: '', className: '',
-    setAttribute() {}, addEventListener: (k, f) => { listeners[k] = f; },
-    showModal() { this.open = true; }, close() { this.open = false; listeners.close?.(); },
+    setAttribute: (k, v) => { attrs[k] = v; }, addEventListener: (k, f) => { listeners[k] = f; },
+    showModal() { this.open = true; }, close() { if (!this.open) return; this.open = false; listeners.close?.(); },
     querySelector: (sel) => (sel === '.prof-big' ? big : sel === '.prof-x' ? x : null),
   };
   let appended = 0;
@@ -217,33 +257,122 @@ test('拡大の枠：押すと開き、閉じる・Esc（dialog の既定）・�
     querySelector: (sel) => (sel === 'dialog.prof-dlg' && appended ? dlg : null),
     createElement: (tag) => { assert.equal(tag, 'dialog'); return dlg; },
     body: { appendChild: () => { appended++; } },
+    contains: (n) => n.isConnected,
+  };
+  // 履歴：entries と位置。pushState で積み、back で 1 つ戻る（URL は同じなので hashchange は無い）
+  const hist = { entries: [{ state: { eafDepth: 2 } }], i: 0, backs: 0 };
+  const win = {
+    history: {
+      get state() { return hist.entries[hist.i].state; },
+      pushState(state) { hist.entries = hist.entries.slice(0, hist.i + 1).concat({ state }); hist.i++; },
+      back() { hist.backs++; if (hist.i > 0) hist.i--; },
+    },
   };
   const btn = el('prof-open');
-  const fig = { dataset: { prof: 'CN-cls-055' }, querySelector: (sel) => (sel === '.prof-open' ? btn : null) };
-  assert.equal(openProfile(doc, fig, d, (id) => nameOf(d, id)), dlg);
-  assert.ok(dlg.open);
-  assert.ok(dlg.innerHTML.includes('<div class="prof-big">') && dlg.innerHTML.includes('側面図') && dlg.innerHTML.includes('prof-credit'));
-  assert.ok(dlg.innerHTML.includes(nameOf(d, 'CN-cls-055')));
-  assert.equal(big.scrollLeft, (960 - 357) / 2, '横に送れる箱の真ん中から見せる');
-  assert.equal(focused, x, '開いたら閉じるボタンへ');
+  const fig = (cls = 'CN-cls-055') => ({ dataset: { prof: cls }, querySelector: (sel) => (sel === '.prof-open' ? btn : null) });
+  return { listeners, dlg, doc, win, hist, btn, x, big, attrs, fig, focused: () => focused, appended: () => appended };
+}
+
+test('拡大の枠：押すと開き、閉じる・Esc（dialog の既定）・枠の外を押すと閉じ、押したボタンへ戻る', () => {
+  const d = db();
+  const f = fakePage();
+  const open = () => openProfile(f.doc, f.fig(), d, (id) => nameOf(d, id), f.win);
+  assert.equal(open(), f.dlg);
+  assert.ok(f.dlg.open);
+  assert.equal(f.attrs['aria-labelledby'], PROFILE_TITLE_ID, '枠の名前は見出しを指す');
+  assert.ok(f.dlg.innerHTML.includes(`<h2 id="${PROFILE_TITLE_ID}">`));
+  assert.ok(f.dlg.innerHTML.includes('<div class="prof-big">') && f.dlg.innerHTML.includes('側面図') && f.dlg.innerHTML.includes('prof-credit'));
+  assert.ok(f.dlg.innerHTML.includes(nameOf(d, 'CN-cls-055')));
+  assert.equal(f.big.scrollLeft, (960 - 357) / 2, '横に送れる箱の真ん中から見せる');
+  assert.equal(f.focused(), f.x, '開いたら閉じるボタンへ');
   // 枠の中を押しても閉じない
-  listeners.click({ target: { closest: () => null } });
-  assert.ok(dlg.open);
+  f.listeners.click({ target: { closest: () => null } });
+  assert.ok(f.dlg.open);
   // 枠の外（::backdrop。押した所は dialog そのもの）
-  listeners.click({ target: dlg });
-  assert.ok(!dlg.open);
-  assert.equal(focused, btn, '閉じたら押したボタンへ戻る');
-  assert.equal(dlg.innerHTML, '');
+  f.listeners.click({ target: f.dlg });
+  assert.ok(!f.dlg.open);
+  assert.equal(f.focused(), f.btn, '閉じたら押したボタンへ戻る');
+  assert.equal(f.dlg.innerHTML, '');
   // 閉じるボタン。2 度目は枠を作り直さない
-  openProfile(doc, fig, d, (id) => nameOf(d, id));
-  assert.equal(appended, 1);
-  listeners.click({ target: { closest: (sel) => (sel === '.prof-x' ? x : null) } });
-  assert.ok(!dlg.open);
+  open();
+  assert.equal(f.appended(), 1);
+  f.listeners.click({ target: { closest: (sel) => (sel === '.prof-x' ? f.x : null) } });
+  assert.ok(!f.dlg.open);
+  // Esc（dialog の既定で close が来る）
+  open();
+  f.dlg.close();
+  assert.ok(!f.dlg.open);
   // 図の無い艦級は開かない
-  assert.equal(openProfile(doc, { dataset: { prof: 'CN-cls-nope' }, querySelector: () => btn }, d, () => ''), null);
+  assert.equal(openProfile(f.doc, f.fig('CN-cls-nope'), d, () => '', f.win), null);
 });
 
-test('見た目：側面図は押せる（拡大の印）、狭い画面の拡大は画面より広く出して横に送る、閉じるボタンは 36px 以上', () => {
+test('拡大の枠：開くと履歴を 1 つ積み、戻る（popstate）で枠だけ閉じて頁は変わらない。自分で閉じたら積んだ履歴を戻す', () => {
+  const d = db();
+  const f = fakePage();
+  const open = () => openProfile(f.doc, f.fig(), d, (id) => nameOf(d, id), f.win);
+  // 開くと積む（前の state の深さは残す）
+  open();
+  assert.equal(f.hist.entries.length, 2);
+  assert.equal(f.hist.i, 1);
+  assert.deepEqual(f.win.history.state, { eafDepth: 2, eafProf: 'CN-cls-055' });
+  // スマホの戻る：履歴が 1 つ戻り、popstate で枠を閉じる。履歴はさらに戻さない
+  f.hist.i--; // ブラウザが戻した
+  assert.equal(closeProfileByHistory(f.doc), true);
+  assert.ok(!f.dlg.open);
+  assert.equal(f.hist.backs, 0, '戻るで閉じたのに、さらに履歴を戻した');
+  assert.equal(f.hist.i, 0);
+  assert.equal(f.focused(), f.btn);
+  // 閉じているときの popstate・hashchange は何もしない
+  assert.equal(closeProfileByHistory(f.doc), false);
+  assert.equal(f.hist.backs, 0);
+  // 閉じるボタン・枠の外・Esc：積んだ履歴を 1 つ戻して消す（その後の popstate は枠が閉じているので何もしない）
+  for (const shut of [() => f.listeners.click({ target: f.dlg }), () => f.dlg.close()]) {
+    const before = f.hist.backs;
+    open();
+    assert.equal(f.hist.i, 1);
+    shut();
+    assert.equal(f.hist.backs, before + 1);
+    assert.equal(f.hist.i, 0);
+    assert.equal(closeProfileByHistory(f.doc), false);
+  }
+  // # が変わったとき（hashchange）も閉じ、履歴は戻さない
+  open();
+  const backs = f.hist.backs;
+  assert.equal(closeProfileByHistory(f.doc), true);
+  assert.ok(!f.dlg.open);
+  assert.equal(f.hist.backs, backs);
+  // 開いている枠をもう一度開いても積み増さない
+  f.hist.entries = [{ state: {} }]; f.hist.i = 0;
+  open();
+  open();
+  assert.equal(f.hist.entries.length, 2);
+  f.dlg.close();
+  // 履歴の無い環境（win を渡さない）でも開け閉めできる
+  openProfile(f.doc, f.fig(), d, (id) => nameOf(d, id));
+  f.dlg.close();
+  assert.ok(!f.dlg.open);
+  // 画面の側：popstate と hashchange で枠を閉じる
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /addEventListener\('popstate', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
+  assert.match(app, /addEventListener\('hashchange', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
+  assert.match(app, /openProfile\(document, fig, db, \(id\) => nameOf\(db, id\), window\)/);
+});
+
+test('拡大の枠：閉じたときに押したボタンが頁から消えていれば（頁を描き直した）、どこにもフォーカスを移さず止まらない', () => {
+  const d = db();
+  const f = fakePage();
+  openProfile(f.doc, f.fig(), d, (id) => nameOf(d, id), f.win);
+  assert.equal(f.focused(), f.x);
+  f.btn.isConnected = false; // # が変わって頁が描き直された
+  assert.doesNotThrow(() => closeProfileByHistory(f.doc));
+  assert.ok(!f.dlg.open);
+  assert.equal(f.focused(), f.x, '消えたボタンにフォーカスを移した');
+  // ボタンの無い図（fig にボタンが無い）でも止まらない
+  openProfile(f.doc, { dataset: { prof: 'CN-cls-055' }, querySelector: () => null }, d, (id) => nameOf(d, id), f.win);
+  assert.doesNotThrow(() => f.dlg.close());
+});
+
+test('見た目：側面図は押せる（拡大の印）、狭い画面の拡大は画面より広く出して横に送る、閉じるボタンは 44px 以上', () => {
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   const rule = (sel) => {
     const i = css.indexOf(`${sel} {`);
@@ -256,8 +385,23 @@ test('見た目：側面図は押せる（拡大の印）、狭い画面の拡�
   assert.match(rule('.prof-big .prof-svg'), /width: max\(100%, 960px\)/);
   assert.match(rule('.prof-dlg'), /width: min\(1400px, calc\(100vw - 16px\)\)/);
   assert.match(rule('.prof-dlg'), /max-height: calc\(100dvh - 16px\)/);
-  assert.ok(Number(/min-height: (\d+)px/.exec(rule('.prof-x'))[1]) >= 36);
+  assert.ok(Number(/min-height: (\d+)px/.exec(rule('.prof-x'))[1]) >= 44);
   assert.match(rule('.prof-credit'), /overflow-wrap: anywhere/);
   // 出典の文字は 12px（図の中の文字は小さいので、読める大きさで添える）
   assert.match(rule('.prof figcaption, .prof-dc'), /font-size: 12px/);
+});
+
+test('立体のデータ（holo/ships.json）：全長の無い艦級は図から測った全長を使い、est に「全長」を記す（画面に推定と出る）', () => {
+  const raw = readJson('profiles/holo/ships.json');
+  const ships = raw.ships ?? raw;
+  const classes = new Map(readJson('data/classes.json').map((c) => [c.id, c]));
+  let n = 0;
+  for (const s of ships) {
+    const hasL = (classes.get(s.id)?.specs?.length_m ?? []).length > 0;
+    assert.equal(s.est.includes('全長'), !hasL, `${s.id}：全長の推定の印が合わない`);
+    if (!hasL) n++;
+  }
+  assert.ok(n > 0);
+  const html = readFileSync(join(ROOT, 'profiles/holo/index.html'), 'utf8');
+  assert.ok(html.includes("['全長',s.L+' m'+e('全長')]"), '画面の全長に推定の印が無い');
 });

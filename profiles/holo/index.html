@@ -390,7 +390,7 @@ function show(s){
   $('name').textContent=s.name+(s.type?'　'+s.type:'');
   $('sub').textContent=[s.nato,s.id].filter(Boolean).join('　／　');
   const e=k=>s.est.includes(k)?'（推定）':'';
-  $('dl').innerHTML=[['全長',s.L+' m'],['全幅',s.B+' m'+e('全幅')],['喫水',s.T+' m'+e('喫水')],['排水量',s.disp?fmt(s.disp)+' t':'—'],['速力',s.speed?s.speed+' kn':'—'],['乗員',fmt(s.crew)]]
+  $('dl').innerHTML=[['全長',s.L+' m'+e('全長')],['全幅',s.B+' m'+e('全幅')],['喫水',s.T+' m'+e('喫水')],['排水量',s.disp?fmt(s.disp)+' t':'—'],['速力',s.speed?s.speed+' kn':'—'],['乗員',fmt(s.crew)]]
     .map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   const how={hand:'写真から手でなぞった側面図',auto:'写真から切り出した側面図',oni:'ONI のシルエットから作った側面図',shipbucket:'Shipbucket の図から作った側面図'}[s.method]||'';
   $('src').innerHTML=esc(s.credit.text)+'。'+(s.credit.links||[]).filter(l=>l[1]).map(l=>` <a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')+

@@ -10,7 +10,7 @@ import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
-import { openProfile } from './profile.js';
+import { openProfile, closeProfileByHistory } from './profile.js';
 
 const main = document.getElementById('main');
 setupDisplay();
@@ -150,7 +150,11 @@ main.addEventListener('toggle', (ev) => {
 // 艦級の側面図：押すと拡大の枠で開く
 main.addEventListener('click', (ev) => {
   const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
-  if (fig && db) openProfile(document, fig, db, (id) => nameOf(db, id));
+  if (fig && db) openProfile(document, fig, db, (id) => nameOf(db, id), window);
+});
+// 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま
+window.addEventListener('popstate', () => {
+  closeProfileByHistory(document);
 });
 
 // 艦種の記号の訳
@@ -202,6 +206,7 @@ async function boot() {
   }
   nav.boot();
   window.addEventListener('hashchange', () => {
+    closeProfileByHistory(document); // 頁が変わるなら、開いている側面図の枠は閉じる
     nav.onHashChange();
     draw();
   });

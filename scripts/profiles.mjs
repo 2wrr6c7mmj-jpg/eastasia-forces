@@ -110,8 +110,11 @@ export function buildProfiles(root, classIds) {
     const code = row.source.license;
     const lic = PROFILE_LICENSES[code];
     if (!lic) throw new Error(`${row.class}：利用条件 ${code} の名前と URL が無い`);
+    const page = sourcePage(row.source);
+    if (!/^https:\/\/[^\s"<>]+$/.test(page ?? '')) throw new Error(`${row.class}：元の頁の URL が https で始まらない（${page}）`);
+    if (!/^https:\/\/[^\s"<>]+$/.test(lic.url)) throw new Error(`${row.class}：利用条件の URL が https で始まらない（${lic.url}）`);
     const pageLabel = ['shipbucket', 'oni_guide'].includes(row.source.kind) ? '原図' : '原写真';
-    index[row.class] = { svg: path, ...svgSize(svg), credit, page: sourcePage(row.source), page_label: pageLabel, license: { code, ...lic } };
+    index[row.class] = { svg: path, ...svgSize(svg), credit, page, page_label: pageLabel, license: { code, ...lic } };
   }
   return { files, index };
 }
