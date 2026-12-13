@@ -58,6 +58,7 @@ a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visibl
   height: 48px; padding: 0 12px; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--line);
   backdrop-filter: blur(6px);
 }
+@supports not (background: color-mix(in srgb, red, red)) { .top { background: var(--bg); } }
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; margin-right: auto; color: var(--text); font-weight: 700; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand > span { overflow: hidden; text-overflow: ellipsis; }
 .brand:hover { text-decoration: none; }
@@ -173,10 +174,10 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .per { font: 12px var(--mono); color: var(--muted); }
 .meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 11px; }
 .cf { display: inline-block; min-width: 1.6em; text-align: center; font: 600 10px/16px var(--jp); border-radius: 2px; border: 1px solid; }
-.cf-high { color: var(--on-accent); background: var(--accent); border-color: var(--accent-text); }
+.cf-high { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .cf-medium { color: var(--amber); border-color: var(--amber); }
 .cf-low { color: var(--dim); border-color: var(--dim); border-style: dashed; }
-.src { font-size: 11px; color: var(--accent-text); opacity: .85; padding: 0 2px; }
+.src { font-size: 11px; color: var(--accent-text); padding: 0 2px; }
 /* 押せる範囲を 32px 以上に（見た目の大きさは変えない） */
 .src, .note > summary { position: relative; }
 .src::after, .note > summary::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 34px; min-width: 32px; transform: translateY(-50%); }
@@ -195,7 +196,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .note { display: inline; }
 .note > summary { display: inline; cursor: pointer; list-style: none; font-size: 10px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 2px; padding: 0 4px; }
 .note > summary::-webkit-details-marker { display: none; }
-.note[open] > summary { color: var(--accent-text); border-color: var(--accent-text); }
+.note[open] > summary { color: var(--accent-text); border-color: var(--accent); }
 .note > span { display: block; margin: 4px 0 2px; padding: 4px 8px; font-size: 12px; color: var(--muted); background: var(--panel); border-left: 1px solid var(--line-2); }
 .rownote { display: block; margin-top: 8px; }
 .ns-note { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -232,12 +233,12 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 /* 国の選択：件数つきの札を折り返して並べる */
 .ctys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .cty { flex: none; display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 8px 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; font-size: 14px; white-space: nowrap; }
-.cty:hover { border-color: var(--accent-text); text-decoration: none; }
+.cty:hover { border-color: var(--accent); text-decoration: none; }
 .cty .fn { font: 11px var(--mono); color: var(--dim); }
-.cty[aria-current] { border-color: var(--accent-text); color: var(--accent-text); background: var(--accent-face); }
+.cty[aria-current] { border-color: var(--accent); color: var(--accent-text); background: var(--accent-face); }
 .paths { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 4px 0 14px; }
 .path { display: flex; flex-direction: column; gap: 2px; padding: 14px 14px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; }
-.path:hover { border-color: var(--accent-text); text-decoration: none; }
+.path:hover { border-color: var(--accent); text-decoration: none; }
 .path .t { font-size: 17px; font-weight: 700; }
 .path .ex { font-size: 12px; color: var(--muted); }
 .readall { font-size: 13px; color: var(--dim); }
@@ -252,10 +253,10 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .fstep h2 { margin: 0 0 8px; font: 600 12px/1.6 var(--mono); color: var(--muted); letter-spacing: .1em; padding-left: 8px; border-left: 2px solid var(--accent); }
 .fchips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; font-size: 14px; }
-.fchip:hover { border-color: var(--accent-text); text-decoration: none; }
+.fchip:hover { border-color: var(--accent); text-decoration: none; }
 .fchip .fn { font: 11px var(--mono); color: var(--dim); }
 .fchip.off { color: var(--muted); border-style: dashed; }
-.fgo { border-color: var(--accent-text); color: var(--accent-text); }
+.fgo { border-color: var(--accent); color: var(--accent-text); }
 /* 艦種記号の一覧：1 行 1 艦種。記号の幅をそろえ、隻数は右寄せ */
 .tlist { border-top: 1px solid var(--line); max-width: 560px; }
 .trow { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto 1em; gap: 10px; align-items: center; min-height: 44px; padding: 6px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
@@ -286,7 +287,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 /* 長い頁 */
 .toc { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
 .toc-a { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 2px; font-size: 13px; color: var(--text); }
-.toc-a:hover { border-color: var(--accent-text); text-decoration: none; }
+.toc-a:hover { border-color: var(--accent); text-decoration: none; }
 .toc-n { font: 10px var(--mono); color: var(--dim); }
 .bk-type, .bk-part { margin: 28px 0 0; }
 .bk-th { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; padding: 8px 0; border-bottom: 2px solid var(--accent); font-size: 18px; }

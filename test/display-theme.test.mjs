@@ -107,3 +107,11 @@ test('色のプリセット：紺がかった面・青緑の線・青白い文�
   assert.doesNotMatch(css, /var\(--cyan/, '強調の色は --accent（線・枠）と --accent-text（文字）から取る');
   assert.doesNotMatch(css, /radial-gradient|text-shadow|drop-shadow/);
 });
+
+test('色のプリセット：強調の文字に opacity を掛けない（補正は 4.5:1 ちょうどまでなので、薄めると割れる）。枠は選んだ色のまま', () => {
+  const css = read('site/css/site.css');
+  for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    if (/(?:^|[;\s])color: var\(--accent-text\)/.test(m[2])) assert.doesNotMatch(m[2], /opacity/, m[1].trim());
+  }
+  assert.doesNotMatch(css, /border(?:-[a-z]+)?(?:-color)?: [^;}]*var\(--accent-text\)/, '枠に補正した文字の色を使っている');
+});
