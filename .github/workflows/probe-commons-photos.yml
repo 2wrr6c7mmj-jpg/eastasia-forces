@@ -4,6 +4,7 @@ name: probe-commons-photos
 on:
   push:
     branches: ['probe/commons-photos']
+    paths: ['probe/photo-ids.txt', 'probe/fetch_photos.py']
 
 permissions:
   contents: read

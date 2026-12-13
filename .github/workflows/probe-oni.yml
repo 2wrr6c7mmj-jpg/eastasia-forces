@@ -1,0 +1,24 @@
+# 側面図の照らし合わせ用に ONI の識別ガイドを取る（probe 枝だけ、読み取り専用、artifact に置く）
+name: probe-oni
+
+on:
+  push:
+    branches: ['probe/commons-photos']
+    paths: ['probe/fetch_oni.py']
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: ONI の資料を取る
+        run: python3 probe/fetch_oni.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oni
+          path: out/
+          retention-days: 7
