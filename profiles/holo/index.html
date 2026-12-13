@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艦級のホログラム</title>
+<meta name="claude:search" content="東アジアの海軍の艦級を、側面図から起こした立体で回して見るページ。ブリーフィング画面を下地に、走査線や色ずれのある古いSF風のホログラムで描き、露・中・朝は赤、日・米・韓は青、それ以外は緑で表示する。艦級の一覧から選び、諸元・装備・側面図の出典を確かめられる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090c;--ink:#e9eef2;--mute:#8d99a4;--line:#d5dde4;--side:#e8463b;--amber:#ffb648}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#07090c;color:var(--ink);font:15px/1.5 'Noto Sans JP',sans-serif;overflow:hidden}
+.n{font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#ov{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+#ov path{fill:none}
+.brk{stroke:var(--side);stroke-width:2}
+.lead{stroke:rgba(213,221,228,.75);stroke-width:1}
+.tag{position:fixed;left:0;top:0;pointer-events:none;padding:2px 8px 3px;border-left:1px solid var(--amber);white-space:nowrap;background:rgba(7,9,12,.72);font-size:12px;color:var(--amber)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none}
+</style>
+<div id="stage"></div>
+<svg id="ov"></svg>
+<div id="cartag" class="tag">乗用車（目安）全長 4.5 m</div>
+<div id="load" class="n">読み込み中</div>
+
+<style>
+header{position:fixed;left:24px;top:20px;max-width:calc(100% - 340px);pointer-events:none}
+header .k{display:inline-block;padding:1px 8px;border:1px solid var(--side);color:var(--side);font-size:12px;font-weight:500;letter-spacing:.1em}
+header h1{margin:8px 0 0;font-size:clamp(26px,4.6vw,42px);line-height:1.05;font-weight:700;letter-spacing:.02em}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+#hud{position:fixed;right:24px;top:22px;text-align:right;font-size:13px;color:var(--mute);line-height:1.7;pointer-events:none}
+#hud b{color:#fff;font-weight:500;font-size:17px;margin-left:6px}
+</style>
+<header>
+  <span class="k" id="side">—</span>
+  <h1 id="name">　</h1>
+  <p class="n" id="sub">　</p>
+</header>
+<div id="hud" class="n">方位<b id="brg">---</b><br>仰角<b id="elv">--</b></div>
+
+<style>
+#spec{position:fixed;left:24px;bottom:22px;width:min(300px,calc(100% - 48px));border-top:1px solid var(--line);padding-top:8px;max-height:calc(100% - 150px);overflow:auto}
+#spec summary{cursor:pointer;color:var(--mute);font-size:12px;letter-spacing:.1em;list-style:none;min-height:24px}
+#spec summary::-webkit-details-marker{display:none}
+#spec dl{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:14px}
+#spec dt,#spec dd{margin:0;padding:3px 0;border-bottom:1px solid rgba(213,221,228,.12)}
+#spec dt{color:var(--mute);padding-right:16px}
+#spec dd{color:#fff;text-align:right}
+#spec p{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--mute)}
+#spec a{color:#c9d6e0}
+#arm{position:fixed;right:24px;top:96px;width:min(300px,40%);margin:0;padding:8px 0 0;list-style:none;border-top:1px solid var(--line);font-size:13px;line-height:1.45;transition:opacity .3s}
+#arm li{padding:3px 0;border-bottom:1px solid rgba(213,221,228,.12)}
+#arm li.t{color:var(--mute);font-size:12px;letter-spacing:.1em;border:0}
+#ctl{position:fixed;right:24px;bottom:22px;display:flex;gap:8px;z-index:5}
+#ctl button{min-height:44px;min-width:72px;padding:0 14px;background:rgba(7,9,12,.6);color:var(--mute);border:1px solid rgba(213,221,228,.35);font-weight:500;font-size:14px;cursor:pointer}
+#ctl button[aria-pressed=true]{color:#fff;border-color:var(--line)}
+#ctl button:focus-visible,#list button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#list{position:fixed;inset:0;z-index:4;background:rgba(5,7,10,.94);display:none;overflow:auto;padding:20px 24px 90px}
+#list.on{display:block}
+#list input{width:min(420px,100%);min-height:44px;padding:0 12px;background:#0c1117;border:1px solid rgba(213,221,228,.35);color:#fff;font-size:16px}
+#list h2{margin:20px 0 6px;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.1em}
+#list .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+#list .g button{min-height:44px;padding:4px 10px;text-align:left;background:#0c1117;color:#e9eef2;border:1px solid rgba(213,221,228,.18);cursor:pointer;line-height:1.25}
+#list .g button small{display:block;color:var(--mute);font-size:11px}
+#list .g button[aria-current=true]{border-color:#fff}
+@media(max-width:700px){
+  header{left:14px;top:12px;max-width:calc(100% - 28px)}
+  #hud{display:none}
+  #spec{left:14px;right:14px;bottom:70px;width:auto;max-height:45%;background:rgba(7,9,12,.9);padding:6px 10px}
+  #spec:not([open]){width:auto;right:auto}
+  #arm{left:14px;right:14px;top:auto;bottom:70px;width:auto;max-height:40%;overflow:auto;background:rgba(7,9,12,.92);padding:6px 10px}
+  #ctl{left:14px;right:14px;bottom:14px}
+  #ctl button{flex:1;min-width:0;padding:0 6px}
+  #list{padding:14px 14px 90px}
+}
+</style>
+<details id="spec">
+  <summary>諸元・出典</summary>
+  <dl class="n" id="dl"></dl>
+  <p id="src"></p>
+</details>
+<ul id="arm"></ul>
+<nav id="ctl" aria-label="表示の切り替え">
+  <button id="t-list" aria-pressed="false">艦級</button>
+  <button id="t-rot" aria-pressed="true">回転</button>
+  <button id="t-tag" aria-pressed="false">装備</button>
+</nav>
+<div id="list" role="dialog" aria-label="艦級の一覧">
+  <input id="q" type="search" placeholder="艦級名・NATO 名・番号で探す" aria-label="艦級を探す">
+  <div id="groups"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegmentsGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineMaterial.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegments2.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SMALL=innerWidth<=700;
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+// 国で色を分ける：露・中・朝は赤、日・米・韓は青、それ以外は緑
+const CN_NAME={CN:'中国海軍',RU:'ロシア海軍',KP:'北朝鮮海軍',JP:'海上自衛隊',US:'米海軍',KR:'韓国海軍',TW:'台湾海軍'};
+const SIDE={CN:'red',RU:'red',KP:'red',JP:'blue',US:'blue',KR:'blue'};
+const TINT={red:[1,.34,.3],blue:[.38,.82,1],green:[.42,1,.58]};
+const CSS={red:'#ff5a4e',blue:'#5fd0ff',green:'#6dff9e'};
+
+// ---- 描画と、古い SF の画面のような後処理 ----
+const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(SMALL?1:Math.min(devicePixelRatio,1.25));
+renderer.localClippingEnabled=true;
+stage.appendChild(renderer.domElement);
+const rt=new THREE.WebGLRenderTarget(4,4,{samples:0});const RS=SMALL?.7:.8;
+const post=new THREE.ShaderMaterial({
+  uniforms:{tS:{value:rt.texture},uTint:{value:new THREE.Vector3(1,1,1)},uMono:{value:1},uT:{value:0},uGl:{value:0},uGY:{value:.5},uRes:{value:new THREE.Vector2(1,1)},uPR:{value:1}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform sampler2D tS;uniform vec3 uTint;uniform float uMono,uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
+    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    vec4 S(vec2 u){return texture2D(tS,u);}
+    vec3 M(vec3 c){return mix(c,vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.25,uMono);}
+    void main(){
+      vec2 c=vUv-.5;vec2 uv=.5+c*(1.+.035*dot(c,c));
+      float tear=step(abs(uv.y-uGY),.03)*uGl;uv.x+=tear*.03*sin(uT*90.);float tear2=step(abs(uv.y-fract(uGY+.37)),.012)*uGl;uv.x-=tear2*.02;
+      uv.x+=(h(vec2(floor(uv.y*uRes.y/(2.*uPR)),floor(uT*30.)))-.5)*.0026*(1.+uGl*4.);
+      float ca=(.0016+uGl*.004);
+      vec4 a=S(uv+vec2(ca,0.)),b=S(uv),d=S(uv-vec2(ca,0.));
+      vec3 bg=mix(vec3(.027,.035,.047),vec3(.067,.094,.129),smoothstep(0.,1.,vUv.y));
+      vec3 col=mix(bg,M(vec3(a.r,b.g,d.b)),vec3(a.a,b.a,d.a));
+      col+=M((a.rgb*a.a+d.rgb*d.a)*.5)*.22;
+      vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.13;
+      col*=.84+.16*sin(gl_FragCoord.y/uPR*3.14159);
+      col*=.86+.14*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
+      col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.08+uGl*.06);
+      col*=1.-.55*dot(c,c);
+      gl_FragColor=vec4(col,1.);}`,
+  depthTest:false,depthWrite:false});
+const postScene=new THREE.Scene(),postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),post));
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,.5,6000);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.2;controls.rotateSpeed=.9;controls.maxPolarAngle=Math.PI*.495;
+scene.add(new THREE.HemisphereLight(0xdfe8f0,0x05070a,.42));
+{const d=new THREE.DirectionalLight(0xffffff,1.35);d.position.set(70,110,95);scene.add(d);
+ const d2=new THREE.DirectionalLight(0x8fa3b5,.45);d2.position.set(-90,40,-70);scene.add(d2)}
+
+// 海面：暗い面で水線より下を沈め、細い格子を置く
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(8000,8000),new THREE.MeshBasicMaterial({color:0x0a0e13,transparent:true,opacity:.86,depthWrite:false}));
+sea.rotation.x=-Math.PI/2;sea.renderOrder=10;scene.add(sea);
+let gridObj=null;
+function makeGrid(L){
+  if(gridObj){scene.remove(gridObj);gridObj.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+  const step=L>120?10:L>50?5:2,R=step*36,gp=[],gc=[];
+  const push=(a,b,w)=>{gp.push(...a,...b);const ca=w*Math.max(0,1-Math.hypot(a[0],a[2])/R),cb=w*Math.max(0,1-Math.hypot(b[0],b[2])/R);gc.push(ca,ca,ca,cb,cb,cb)};
+  for(let v=-R;v<=R;v+=step){const w=Math.round(v/step)%5===0?.2:.07;
+    for(let u=-R;u<R;u+=step){push([v,.05,u],[v,.05,u+step],w);push([u,.05,v],[u+step,.05,v],w)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(gc,3));
+  const grid=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}));grid.renderOrder=11;
+  const r=L*.72,rp=[];
+  for(let i=0;i<240;i++){const a=i/240*Math.PI*2,b=(i+1)/240*Math.PI*2;rp.push(Math.cos(a)*r,.06,Math.sin(a)*r,Math.cos(b)*r,.06,Math.sin(b)*r)}
+  for(let d=0;d<360;d+=10){const a=d*Math.PI/180,l=(d%90===0?.05:.022)*L;rp.push(Math.cos(a)*r,.06,Math.sin(a)*r,Math.cos(a)*(r+l),.06,Math.sin(a)*(r+l))}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));
+  const ring=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xd5dde4,transparent:true,opacity:.28,depthWrite:false}));ring.renderOrder=11;
+  gridObj=new THREE.Group();gridObj.add(grid,ring);scene.add(gridObj);
+}
+
+// ================= 側面図から立体を起こす =================
+const clipL=new THREE.Plane(new THREE.Vector3(-1,0,0),-1e4),clipF=new THREE.Plane(new THREE.Vector3(-1,0,0),-1e4);
+let fatMats=[],cur=null;
+
+function fillMat(car){
+  const m=new THREE.MeshPhongMaterial({color:car?0x6b4a14:0x414b54,emissive:car?0x1a1000:0x0a0d10,specular:0x111111,shininess:8,flatShading:true,side:THREE.DoubleSide,
+    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,clippingPlanes:[clipF]});
+  m.onBeforeCompile=sh=>{
+    sh.uniforms.uH={value:m.userData.H||14};
+    sh.vertexShader='varying float vWy;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
+    sh.fragmentShader='uniform float uH;varying float vWy;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb*=mix(.45,1.08,smoothstep(-.5,uH,vWy));\n#include <dithering_fragment>')};
+  return m;
+}
+
+// 多角形の縦の切り口・横の切り口
+function vHits(P,x){const ys=[];for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=[P[j],P[i]];if((a[0]<=x)!==(b[0]<=x)){ys.push(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))}}return ys}
+function hRuns(P,y){const xs=[];for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=[P[j],P[i]];if((a[1]<=y)!==(b[1]<=y)){xs.push(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]))}}xs.sort((p,q)=>p-q);const r=[];for(let k=0;k+1<xs.length;k+=2)r.push([xs[k],xs[k+1]]);return r}
+function clipRect(P,x0,x1,y0,y1){ // Sutherland–Hodgman
+  const edges=[[p=>p[0]>=x0,(a,b)=>[x0,a[1]+(b[1]-a[1])*(x0-a[0])/(b[0]-a[0])]],[p=>p[0]<=x1,(a,b)=>[x1,a[1]+(b[1]-a[1])*(x1-a[0])/(b[0]-a[0])]],
+    [p=>p[1]>=y0,(a,b)=>[a[0]+(b[0]-a[0])*(y0-a[1])/(b[1]-a[1]),y0]],[p=>p[1]<=y1,(a,b)=>[a[0]+(b[0]-a[0])*(y1-a[1])/(b[1]-a[1]),y1]]];
+  let out=P;
+  for(const[ins,cut]of edges){const inp=out;out=[];if(!inp.length)break;
+    for(let i=0;i<inp.length;i++){const cur=inp[i],prev=inp[(i+inp.length-1)%inp.length];
+      if(ins(cur)){if(!ins(prev))out.push(cut(prev,cur));out.push(cur)}else if(ins(prev))out.push(cut(prev,cur))}}
+  return out;
+}
+const minFilter=(a,w)=>a.map((_,i)=>{let m=1e9;for(let k=Math.max(0,i-w);k<=Math.min(a.length-1,i+w);k++)m=Math.min(m,a[k]);return m});
+const smooth=(a,w)=>a.map((_,i)=>{let s=0,n=0;for(let k=Math.max(0,i-w);k<=Math.min(a.length-1,i+w);k++){s+=a[k];n++}return s/n});
+
+function build(s){
+  const L=s.L,B=s.B,T=s.T,P=s.outline,hb=B/2;
+  const G=new THREE.Group();
+  const buckets={b:[],m:[],d:[],a:[]};
+  const seg=(k,a,b)=>buckets[k].push(a.x,a.y,a.z,b.x,b.y,b.z);
+  const poly=(k,pts,closed)=>{for(let i=0;i+1<pts.length;i++)seg(k,pts[i],pts[i+1]);if(closed&&pts.length>2)seg(k,pts[pts.length-1],pts[0])};
+  const fill=fillMat(false);
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  const xa=Math.min(...xs),xb=Math.max(...xs),H=Math.max(...ys),ylo=Math.min(...ys);
+  fill.userData.H=Math.max(6,H*.6);
+
+  // 上の輪郭（各 x での一番高い所）と下の輪郭
+  const N=360,dx=(xb-xa)/N,X0=[],TOP=[],BOT=[];
+  for(let i=0;i<=N;i++){const x=xa+i*dx,h=vHits(P,Math.min(xb-1e-4,Math.max(xa+1e-4,x)));X0.push(x);TOP.push(h.length?Math.max(...h):0);BOT.push(h.length?Math.min(...h):0)}
+  const at=(arr,x)=>{const f=(x-xa)/dx,i=Math.max(0,Math.min(N-1,Math.floor(f))),u=Math.min(1,Math.max(0,f-i));return arr[i]*(1-u)+arr[i+1]*u};
+  const scanX=(y,end)=>{const r=hRuns(P,y);if(!r.length)return null;return end>0?Math.max(...r.map(q=>q[1])):Math.min(...r.map(q=>q[0]))};
+
+  let DECK;
+  if(s.sub){
+    // 潜水艦：艇体の上の線（司令塔を除く）
+    // 司令塔の長さより広い窓で最小値を取り、両端は上の輪郭に戻す
+    const mf=minFilter(TOP,Math.round(N*.13));
+    DECK=smooth(mf,Math.round(N*.03)).map((v,i)=>Math.min(v,TOP[i]));
+  }else{
+    // 甲板の線：狭い窓の最小値（上部構造を外す）と、艦尾・艦首の甲板を結んだ線の低い方
+    const mf=minFilter(TOP,Math.round(N*.06));
+    const band=(a,b)=>Math.min(...TOP.slice(Math.round(N*a),Math.round(N*b)+1).filter(v=>v>.3));
+    const ds=band(.02,.16),db=band(.72,.95);
+    DECK=mf.map((v,i)=>{const u=i/N,ref=ds+(db-ds)*u+1.2;return Math.max(Math.min(v,ref,TOP[i]),.6)});
+    DECK=smooth(DECK,Math.round(N*.012)).map((v,i)=>Math.min(v,TOP[i]));
+  }
+  const deckAt=x=>at(DECK,x);
+
+  // ---- 船体 ----
+  const hullMesh=(pos,idx)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,fill);G.add(m);return m};
+  let halfAt; // (x,y) → 舷側の z
+  if(!s.sub){
+    const wlS=scanX(.15,-1)??xa+L*.02,wlB=scanX(.15,1)??xb-L*.05;
+    const half=(x,a,b)=>{const u0=(x-a)/(b-a);let h=hb*(.86+.14*Math.min(1,u0/.18));const t0=.58;if(u0>t0){const u=Math.min(1,(u0-t0)/(1-t0));h*=Math.pow(1-u*u,.8)}return Math.max(h,0)};
+    const lev=[
+      {y:x=>deckAt(x),f:1,a:xa,b:xb},
+      {y:x=>deckAt(x)*.45,f:.98,a:(xa+wlS)/2,b:(xb+wlB)/2},
+      {y:()=>0,f:.9,a:wlS,b:wlB},
+      {y:()=>-T*.55,f:.72,a:wlS+L*.02,b:wlB-L*.03},
+      {y:()=>-T,f:0,a:wlS+L*.05,b:wlB-L*.06}];
+    const pt=(Lv,x,sd)=>{const c=Math.min(Lv.b,Math.max(Lv.a,x));return new THREE.Vector3(c,Lv.y(c),sd*Lv.f*half(c,Lv.a,Lv.b))};
+    const S=[];for(let i=0;i<=140;i++)S.push(xa+(xb-xa)*i/140);
+    const pos=[],idx=[];let n=0;const add=v=>{pos.push(v.x,v.y,v.z);return n++};
+    for(const sd of[1,-1])for(let j=0;j<lev.length-1;j++){let pr=null;for(const x of S){const a=add(pt(lev[j],x,sd)),b=add(pt(lev[j+1],x,sd));if(pr)idx.push(pr[0],pr[1],a,pr[1],b,a);pr=[a,b]}}
+    {let pr=null;for(const x of S){const a=add(pt(lev[0],x,1)),b=add(pt(lev[0],x,-1));if(pr)idx.push(pr[0],pr[1],a,pr[1],b,a);pr=[a,b]}}
+    const ring=[...lev.map(Lv=>pt(Lv,xa,1)),...lev.slice().reverse().map(Lv=>pt(Lv,xa,-1))];
+    {const c=add(new THREE.Vector3(xa,0,0)),r0=n;ring.forEach(v=>add(v));for(let i=0;i<ring.length;i++)idx.push(c,r0+i,r0+(i+1)%ring.length)}
+    hullMesh(pos,idx);
+    for(const sd of[1,-1])lev.forEach((Lv,j)=>poly(j<1||j===2?'b':j===1?'m':'d',S.map(x=>pt(Lv,x,sd))));
+    const nsec=Math.max(8,Math.round(L/10));
+    for(let i=0;i<=nsec;i++){const x=xa+(xb-xa)*i/nsec;
+      for(const sd of[1,-1]){const p=lev.map(Lv=>pt(Lv,x,sd));poly('m',p.slice(0,3));poly('d',p.slice(2))}
+      seg('d',pt(lev[0],x,1),pt(lev[0],x,-1))}
+    poly('b',ring,true);
+    halfAt=(x,y)=>{const ps=lev.map(Lv=>pt(Lv,x,1));for(let i=0;i<ps.length-1;i++){const a=ps[i],b=ps[i+1];if(y<=a.y&&y>=b.y){const u=(a.y-y)/((a.y-b.y)||1);return a.z+(b.z-a.z)*u}}return ps[0].z};
+    G.userData.hullHalf=x=>half(Math.min(xb,Math.max(xa,x)),xa,xb);
+  }else{
+    // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う
+    const full=ylo<-.5,K=14,S=[];for(let i=0;i<=120;i++)S.push(xa+(xb-xa)*i/120);
+    const sec=x=>{const top=deckAt(x),bot=full?Math.min(at(BOT,x),top-.2):top-B;const ry=Math.max(.05,(top-bot)/2),rz=Math.min(hb,ry*1.08),yc=(top+bot)/2;return{ry,rz,yc}};
+    const pos=[],idx=[];
+    S.forEach((x,i)=>{const{ry,rz,yc}=sec(x);const u=(x-xa)/(xb-xa),k=Math.min(1,Math.pow(Math.min(u/.06,(1-u)/.1,1),.6));
+      for(let j=0;j<K;j++){const a=j/K*Math.PI*2;pos.push(x,yc+Math.cos(a)*ry*k,Math.sin(a)*rz*k)}});
+    for(let i=0;i<S.length-1;i++)for(let j=0;j<K;j++){const a=i*K+j,b=i*K+(j+1)%K,c=a+K,d=b+K;idx.push(a,c,b,b,c,d)}
+    hullMesh(pos,idx);
+    const V=(i,j)=>new THREE.Vector3(pos[(i*K+j)*3],pos[(i*K+j)*3+1],pos[(i*K+j)*3+2]);
+    for(let j=0;j<K;j+=2)poly(j%(K/2)===0?'b':'m',S.map((_,i)=>V(i,j)));
+    for(let i=0;i<S.length;i+=6){const r=[];for(let j=0;j<K;j++)r.push(V(i,j));poly('d',r,true)}
+    halfAt=(x,y)=>{const{ry,rz,yc}=sec(x);const t=Math.max(-1,Math.min(1,(y-yc)/ry));return rz*Math.sqrt(1-t*t)};
+    G.userData.hullHalf=x=>sec(x).rz;
+  }
+
+  // ---- 上部構造：甲板より上を高さの帯に分け、上下に続く区間を 1 本の柱にまとめて押し出す ----
+  const blocks=[];
+  const Dmin=Math.min(...DECK),bh=Math.max(1.2,L*.009),q=hb*.12;
+  const stacks=[],open=[];
+  for(let y0=Dmin;y0<H-.1;y0+=bh){
+    const y1=Math.min(H,y0+bh),ym=(y0+y1)/2;
+    let runs=[];for(const yy of[y0+.08,ym,y1-.08])runs.push(...hRuns(P,yy));
+    runs.sort((p,q)=>p[0]-q[0]);const merged=[];for(const r of runs){const l=merged[merged.length-1];if(l&&r[0]<=l[1]+.05)l[1]=Math.max(l[1],r[1]);else merged.push([...r])}
+    const next=[];
+    for(const[ra,rb]of merged){
+      let any=false;for(let x=ra;x<=rb;x+=Math.max(.3,(rb-ra)/20))if(deckAt(x)<y1-.25){any=true;break}
+      if(!any||rb-ra<.25)continue;
+      const len=rb-ra,rel=Math.max(0,ym-deckAt((ra+rb)/2));
+      let hw=s.sub?Math.min(len*.32,hb*.38):Math.min(hb*(.8-.38*Math.min(1,rel/(L*.12))),Math.max(.3,len*.48));
+      hw=Math.max(.3,Math.round(hw/q)*q);
+      // 下の帯の柱と x が大きく重なり、幅の段が同じなら継ぐ
+      let st=open.find(o=>!o.used&&o.hw===hw&&Math.min(rb,o.rb)-Math.max(ra,o.ra)>.6*Math.min(len,o.rb-o.ra));
+      if(st){st.used=true;st.ra=Math.min(st.ra,ra);st.rb=Math.max(st.rb,rb);st.y1=y1;next.push(st)}
+      else{st={ra,rb,hw,y0:y0===Dmin?Math.min(...[ra,(ra+rb)/2,rb].map(deckAt))-.4:y0,y1,used:true};stacks.push(st);next.push(st)}
+    }
+    open.length=0;next.forEach(o=>{o.used=false;open.push(o)});
+  }
+  for(const st of stacks){
+    let{ra,rb,hw,y0:bottom,y1}=st;
+    let hmin=1e9;for(let x=ra;x<=rb;x+=Math.max(.3,(rb-ra)/10))hmin=Math.min(hmin,G.userData.hullHalf(x));
+    if(!s.sub)hw=Math.min(hw,Math.max(.3,hmin*.96));
+    const C=clipRect(P,ra-.02,rb+.02,bottom,y1);if(C.length<3)continue;
+    const g=new THREE.ExtrudeGeometry(new THREE.Shape(C.map(p=>new THREE.Vector2(p[0],p[1]))),{depth:hw*2,bevelEnabled:false});g.translate(0,0,-hw);
+    const taper=s.sub?.15:.07,pp=g.attributes.position;
+    for(let i=0;i<pp.count;i++)pp.setZ(i,pp.getZ(i)*(1-taper*(pp.getY(i)-bottom)/((y1-bottom)||1)));
+    g.computeVertexNormals();G.add(new THREE.Mesh(g,fill));
+    const eg=new THREE.EdgesGeometry(g,14),ep=eg.attributes.position;
+    for(let i=0;i<ep.count;i+=2)seg('b',new THREE.Vector3().fromBufferAttribute(ep,i),new THREE.Vector3().fromBufferAttribute(ep,i+1));
+    blocks.push({ra,rb,y0:bottom,y1,hw,taper});
+  }
+  const wallZ=(x,y)=>{let z=null;for(const k of blocks)if(x>=k.ra&&x<=k.rb&&y>=k.y0&&y<=k.y1){const v=k.hw*(1-k.taper*(y-k.y0)/((k.y1-k.y0)||1));if(z===null||v>z)z=v}return z};
+  const zAt=(x,y)=>{const w=wallZ(x,y);return w!==null&&(y>deckAt(x)+.1||s.sub)?w:halfAt(x,y)};
+
+  // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
+  const dark=new THREE.MeshBasicMaterial({color:0x07090c,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,clippingPlanes:[clipF]});
+  for(const h of s.holes){
+    const cx=h.reduce((a,p)=>a+p[0],0)/h.length,cy=h.reduce((a,p)=>a+p[1],0)/h.length;if(cy<0)continue;
+    const z=zAt(cx,cy)+.05;
+    for(const sd of[1,-1]){
+      const m=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(h.map(p=>new THREE.Vector2(p[0],p[1])))),dark);m.position.z=sd*z;m.userData.noSlice=true;G.add(m);
+      poly('m',h.map(p=>new THREE.Vector3(p[0],p[1],sd*(z+.02))),true);
+    }
+  }
+  for(const ln of s.lines)for(const sd of[1,-1])poly('m',ln.map(p=>new THREE.Vector3(p[0],p[1],sd*(zAt(p[0],p[1])+.04))));
+
+  // ---- 大きさの目安：乗用車（右舷の横の海面）----
+  const carPos=new THREE.Vector3(0,0,(s.sub?hb:hb)+Math.max(6,L*.06));
+  {
+    const sh=new THREE.Shape([[-2.25,.35],[-2.25,.8],[-1.35,.95],[-.75,1.45],[.85,1.45],[1.5,.97],[2.25,.85],[2.25,.35]].map(([x,y])=>new THREE.Vector2(x,y)));
+    const g=new THREE.ExtrudeGeometry(sh,{depth:1.8,bevelEnabled:false});g.translate(0,0,-.9);
+    const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)*(1-.22*Math.max(0,p.getY(i)-.9)/.55));
+    g.translate(carPos.x,carPos.y,carPos.z);
+    const m=new THREE.Mesh(g,fillMat(true));m.userData.car=true;G.add(m);
+    const eg=new THREE.EdgesGeometry(g,12),ep=eg.attributes.position;
+    for(let i=0;i<ep.count;i+=2)seg('a',new THREE.Vector3().fromBufferAttribute(ep,i),new THREE.Vector3().fromBufferAttribute(ep,i+1));
+  }
+
+  // ---- 面の上の細い線：側面は水平の輪切り、甲板は横の輪切り ----
+  const sl={w:[],a:[]};
+  {
+    const A=new THREE.Vector3(),Bv=new THREE.Vector3(),Cv=new THREE.Vector3(),nn=new THREE.Vector3();
+    const sy=Math.max(.3,Math.min(.6,L*.0035)),sx=Math.max(.7,L*.0075);
+    const cut=(vs,ax,step,arr)=>{const v=vs.map(p=>p.getComponent(ax)),lo=Math.min(...v),hi=Math.max(...v);
+      for(let c=Math.ceil(lo/step)*step;c<hi;c+=step){const q=[];for(let e=0;e<3;e++){const dp=v[e]-c,dq=v[(e+1)%3]-c;if((dp<0)!==(dq<0))q.push(vs[e].clone().lerp(vs[(e+1)%3],dp/(dp-dq)))}
+        if(q.length===2)arr.push(q[0].x,q[0].y,q[0].z,q[1].x,q[1].y,q[1].z)}};
+    G.children.forEach(o=>{if(!o.isMesh||o.userData.noSlice)return;const arr=o.userData.car?sl.a:sl.w;
+      const g=o.geometry,p=g.attributes.position,ix=g.index,tri=ix?ix.count/3:p.count/3;
+      for(let t=0;t<tri;t++){const ia=ix?ix.getX(3*t):3*t,ib=ix?ix.getX(3*t+1):3*t+1,ic=ix?ix.getX(3*t+2):3*t+2;
+        A.fromBufferAttribute(p,ia);Bv.fromBufferAttribute(p,ib);Cv.fromBufferAttribute(p,ic);
+        nn.subVectors(Bv,A).cross(Cv.clone().sub(A));if(nn.lengthSq()<1e-10)continue;nn.normalize();
+        if(Math.abs(nn.y)<.7)cut([A.clone(),Bv.clone(),Cv.clone()],1,sy,arr);else cut([A.clone(),Bv.clone(),Cv.clone()],0,sx,arr)}});
+  }
+
+  // ---- 線を画面上の幅を持つ線にまとめる ----
+  const mats=[];
+  const addLines=(arr,col,w,op)=>{if(!arr.length)return;const g=new THREE.LineSegmentsGeometry();g.setPositions(arr);
+    const m=new THREE.LineMaterial({color:col,linewidth:w,transparent:true,opacity:op,clippingPlanes:[col===0xffb648&&op<.5?clipF:clipL]});m.userData.op=op;mats.push(m);
+    const o=new THREE.LineSegments2(g,m);o.renderOrder=2;G.add(o)};
+  addLines(buckets.b,0xf2f6f9,1.4,1);addLines(buckets.m,0xd5dde4,1,.55);addLines(buckets.d,0xd5dde4,.8,.3);addLines(buckets.a,0xffb648,1.2,1);
+  addLines(sl.w,0xdfe8ef,.8,.42);addLines(sl.a,0xffb648,.8,.42);
+  return{G,mats,H,L,B:hb*2,carPos,xa,xb};
+}
+
+// ================= 画面の部品 =================
+let SHIPS=[],showArm=false,autoRot=!reduce,intro=false,T0=0,glAt=2,glEnd=0;
+const svg=$('ov'),NS='http://www.w3.org/2000/svg',brk=document.createElementNS(NS,'path');brk.setAttribute('class','brk');svg.appendChild(brk);
+const carLead=document.createElementNS(NS,'path');carLead.setAttribute('class','lead');carLead.style.stroke='var(--amber)';svg.appendChild(carLead);
+const cartag=$('cartag');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v==null?'—':typeof v==='number'?v.toLocaleString('ja-JP'):String(v);
+const hashOf=id=>id.replace(/\./g,'_');
+
+function show(s){
+  if(cur){scene.remove(cur.G);cur.G.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+  cur=build(s);cur.s=s;scene.add(cur.G);fatMats=cur.mats;setRes();makeGrid(s.L);
+  const side=SIDE[s.country]||'green',tint=TINT[side];
+  post.uniforms.uTint.value.set(...tint);document.documentElement.style.setProperty('--side',CSS[side]);
+  $('side').textContent=CN_NAME[s.country]||s.country;
+  $('name').textContent=s.name+(s.type?'　'+s.type:'');
+  $('sub').textContent=[s.nato,s.id].filter(Boolean).join('　／　');
+  const e=k=>s.est.includes(k)?'（推定）':'';
+  $('dl').innerHTML=[['全長',s.L+' m'],['全幅',s.B+' m'+e('全幅')],['喫水',s.T+' m'+e('喫水')],['排水量',s.disp?fmt(s.disp)+' t':'—'],['速力',s.speed?s.speed+' kn':'—'],['乗員',fmt(s.crew)]]
+    .map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const how={hand:'写真から手でなぞった側面図',auto:'写真から切り出した側面図',oni:'ONI のシルエットから作った側面図',shipbucket:'Shipbucket の図から作った側面図'}[s.method]||'';
+  $('src').innerHTML=esc(s.credit.text)+'。'+(s.credit.links||[]).filter(l=>l[1]).map(l=>` <a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')+
+    `<br>立体は${esc(how)}と全長・全幅・喫水から起こした推定で、幅・断面・上部構造の奥行きは概略。`+(s.credit.nc?' この艦級の立体は Shipbucket の図をもとに手を加えたもので、非営利でのみ使える。':'');
+  $('arm').innerHTML='<li class="t">装備</li>'+(s.arm.length?s.arm.map(a=>`<li>${esc(a)}</li>`).join(''):'<li>データなし</li>');
+  // カメラと立ち上げ
+  const k=Math.max(s.L,40)/180;ISO.set(158,60,172).multiplyScalar(k);FROM.set(30,430,60).multiplyScalar(k);
+  controls.target.set(0,Math.max(2,cur.H*.3),0);controls.minDistance=s.L*.35;controls.maxDistance=s.L*4;
+  intro=!reduce;T0=performance.now();resize();
+  if(reduce)camera.position.copy(controls.target).add(ISO.clone().multiplyScalar(distF));
+  document.querySelectorAll('#groups button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===s.id));
+  if(location.hash.slice(1)!==hashOf(s.id))history.replaceState(null,'','#'+hashOf(s.id));
+}
+function listUI(){
+  const q=$('q').value.trim().toLowerCase(),by={};
+  for(const s of SHIPS){if(q&&!(s.name+' '+s.nato+' '+s.id+' '+s.type).toLowerCase().includes(q))continue;(by[s.country]=by[s.country]||[]).push(s)}
+  $('groups').innerHTML=Object.keys(by).map(c=>`<h2>${esc(CN_NAME[c]||c)}（${by[c].length}）</h2><div class="g">`+
+    by[c].map(s=>`<button data-id="${esc(s.id)}" aria-current="${cur&&cur.s.id===s.id}">${esc(s.name)}<small>${esc([s.type,s.nato].filter(Boolean).join('・'))}</small></button>`).join('')+'</div>').join('');
+}
+$('groups').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const s=SHIPS.find(x=>x.id===b.dataset.id);if(s){show(s);toggleList(false)}});
+$('q').addEventListener('input',listUI);
+function toggleList(v){$('list').classList.toggle('on',v);$('t-list').setAttribute('aria-pressed',v);if(v){listUI();setTimeout(()=>$('q').focus(),0)}}
+$('t-list').addEventListener('click',()=>toggleList(!$('list').classList.contains('on')));
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleList(false)});
+function setRot(v){autoRot=v;$('t-rot').setAttribute('aria-pressed',v)}
+$('t-rot').addEventListener('click',()=>setRot(!autoRot));
+function setArm(v){showArm=v;$('t-tag').setAttribute('aria-pressed',v);$('arm').style.opacity=v?1:0;$('arm').style.pointerEvents=v?'auto':'none'}
+$('t-tag').addEventListener('click',()=>setArm(!showArm));setArm(!SMALL);
+controls.addEventListener('start',()=>{intro=false;setRot(false)});
+if(reduce)setRot(false);
+addEventListener('hashchange',()=>{const s=SHIPS.find(x=>hashOf(x.id)===location.hash.slice(1));if(s&&(!cur||cur.s!==s))show(s)});
+
+// 画面の大きさ
+const ISO=new THREE.Vector3(),FROM=new THREE.Vector3();
+let distF=1;
+function setRes(){const w=stage.clientWidth,h=stage.clientHeight;fatMats.forEach(m=>m.resolution.set(w,h))}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const pr=renderer.getPixelRatio();rt.setSize(Math.round(w*pr*RS),Math.round(h*pr*RS));post.uniforms.uRes.value.set(w*pr,h*pr);post.uniforms.uPR.value=pr;
+  camera.fov=w<h?40:30;camera.updateProjectionMatrix();
+  const f=Math.max(1,Math.tan((w<=700?20:24)*Math.PI/180)/(Math.tan(camera.fov*Math.PI/360)*camera.aspect));
+  if(!intro&&cur){const p=camera.position.clone().sub(controls.target).multiplyScalar(f/distF);camera.position.copy(controls.target).add(p)}
+  distF=f;setRes()}
+new ResizeObserver(resize).observe(stage);
+
+// 毎フレーム
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=v=>Math.max(0,Math.min(1,v));
+const brg=$('brg'),elv=$('elv');
+function overlay(w,h){
+  if(!cur)return;
+  const t=reduce?99:(performance.now()-T0)/1000,k=ease(clamp((t-2.1)/.35));
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const x of[cur.xa,cur.xb])for(const y of[-.5,cur.H])for(const z of[-cur.B/2,cur.B/2]){const p=new THREE.Vector3(x,y,z).project(camera);const sx=(p.x+1)/2*w,sy=(1-p.y)/2*h;x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy)}
+  const pad=14,cx=(x0+x1)/2,cy=(y0+y1)/2,sc=1+(1-k)*.35;
+  x0=cx+(x0-pad-cx)*sc;x1=cx+(x1+pad-cx)*sc;y0=cy+(y0-pad-cy)*sc;y1=cy+(y1+pad-cy)*sc;
+  const Lb=Math.min(22,(x1-x0)/5);
+  brk.setAttribute('d',`M${x0},${y0+Lb}V${y0}H${x0+Lb}M${x1-Lb},${y0}H${x1}V${y0+Lb}M${x1},${y1-Lb}V${y1}H${x1-Lb}M${x0+Lb},${y1}H${x0}V${y1-Lb}`);brk.style.opacity=k;
+  const p=cur.carPos.clone().add(new THREE.Vector3(0,1.5,0)).project(camera),px=(p.x+1)/2*w,py=(1-p.y)/2*h,on=p.z<1&&Math.abs(p.x)<1.05&&Math.abs(p.y)<1.05;
+  const tx=Math.min(w-200,px+24),ty=Math.min(h-120,py+30);
+  cartag.style.transform=`translate(${tx}px,${ty}px)`;carLead.setAttribute('d',`M${px},${py}L${tx},${ty+9}`);
+  const a=on?clamp((t-2.4)/.3):0;cartag.style.opacity=a;carLead.style.opacity=a;
+}
+function frame(){
+  const now=performance.now(),t=reduce?99:(now-T0)/1000;
+  if(cur){
+    const half=cur.L/2*1.06;
+    clipL.constant=-half+2*half*ease(clamp((t-.5)/1.3));if(t>1.8)clipL.constant=1e5;
+    clipF.constant=-half+2*half*ease(clamp((t-.9)/1.3));if(t>2.2)clipF.constant=1e5;
+    if(t>glAt){glEnd=t+.08+Math.random()*.25;glAt=t+.8+Math.random()*2.2;post.uniforms.uGY.value=.2+Math.random()*.6}
+    const gl=t<glEnd&&!reduce;
+    fatMats.forEach(m=>m.opacity=m.userData.op*(gl?.4+Math.random()*.6:.82+Math.random()*.18));
+    post.uniforms.uT.value=t;post.uniforms.uGl.value=gl?1:0;
+    if(intro){const u=ease(clamp(t/2.8));const to=controls.target.clone().add(ISO.clone().multiplyScalar(distF));camera.position.lerpVectors(controls.target.clone().add(FROM),to,u);if(u>=1)intro=false}
+    else if(autoRot){const p=camera.position.clone().sub(controls.target);p.applyAxisAngle(new THREE.Vector3(0,1,0),.0025);camera.position.copy(controls.target).add(p)}
+    controls.update();
+  }
+  renderer.setClearColor(0,0);renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,camera);
+  renderer.setRenderTarget(null);renderer.render(postScene,postCam);
+  overlay(stage.clientWidth,stage.clientHeight);
+  const p=camera.position.clone().sub(controls.target);
+  brg.textContent=String(Math.round((Math.atan2(p.z,p.x)*180/Math.PI+360)%360)).padStart(3,'0');
+  elv.textContent=Math.round(Math.atan2(p.y,Math.hypot(p.x,p.z))*180/Math.PI);
+  requestAnimationFrame(frame);
+}
+
+// 読み込み
+resize();requestAnimationFrame(frame);
+fetch('ships.json').then(async r=>{
+  const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent='読み込み中 '+(total?Math.round(got/total*100)+'%':Math.round(got/1024)+' KB')}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  SHIPS=JSON.parse(new TextDecoder().decode(buf));$('load').remove();
+  const s=SHIPS.find(x=>hashOf(x.id)===location.hash.slice(1))||SHIPS.find(x=>x.id==='CN-cls-055')||SHIPS[0];
+  show(s);
+}).catch(e=>{$('load').textContent='データを読み込めなかった：'+e.message});
+}
+</script>
+</body>
+</html>
