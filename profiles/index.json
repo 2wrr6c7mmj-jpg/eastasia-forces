@@ -60,7 +60,7 @@
     "file": "sources/shipbucket/9171.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 309、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 309、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-035B.json"
   },
@@ -126,7 +126,7 @@
     "file": "sources/shipbucket/1733.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 320、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 320、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-039.json"
   },
@@ -144,7 +144,7 @@
     "file": "sources/shipbucket/1732.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 330、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 330、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-039A.json"
   },
@@ -162,7 +162,7 @@
     "file": "sources/shipbucket/1731.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 321、2001 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 321、2001 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-039G.json"
   },
@@ -246,7 +246,7 @@
     "file": "sources/shipbucket/1727.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Guangzhou、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Guangzhou、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-052B.json"
   },
@@ -264,7 +264,7 @@
     "file": "sources/shipbucket/1728.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Lanzhou、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Lanzhou、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-052C.json"
   },
@@ -282,7 +282,7 @@
     "file": "sources/shipbucket/10797.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hefei、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Hefei、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。前は写真から手で描いた図だったが、写真の撮った角度や切り出しの誤りが入るので Shipbucket の図に替えた。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-052D.json"
   },
@@ -315,7 +315,7 @@
     "file": "sources/shipbucket/1710.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Anqing、1992 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Anqing、1992 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-053H2G.json"
   },
@@ -363,7 +363,7 @@
     "file": "sources/shipbucket/10436.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Zhoushan、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Zhoushan、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-054A.json"
   },
@@ -396,7 +396,7 @@
     "file": "sources/shipbucket/1729.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Nanchang、2018 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Nanchang、2018 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-055.json"
   },
@@ -414,7 +414,7 @@
     "file": "sources/shipbucket/10417.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Bengbu、2013 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Bengbu、2013 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-056.json"
   },
@@ -597,7 +597,7 @@
     "file": "sources/shipbucket/1730.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 401、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 401、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-091.json"
   },
@@ -615,7 +615,7 @@
     "file": "sources/shipbucket/1738.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 406、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は改装後の 092A 型（406）",
+   "note": "Shipbucket の図（No. 406、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は改装後の 092A 型（406）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-092.json"
   },
@@ -814,7 +814,7 @@
     "file": "sources/shipbucket/1735.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 366、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（No. 366、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-kilo.json"
   },
@@ -864,7 +864,7 @@
     "file": "sources/shipbucket/9812.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Asahi、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Asahi、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-asahi.json"
   },
@@ -882,7 +882,7 @@
     "file": "sources/shipbucket/4604.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Atago、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Atago、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-atago.json"
   },
@@ -900,7 +900,7 @@
     "file": "sources/shipbucket/4602.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hatakaze、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Hatakaze、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-hatakaze.json"
   },
@@ -970,7 +970,7 @@
     "file": "sources/shipbucket/4603.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kongō、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Kongō、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-kongo.json"
   },
@@ -1036,7 +1036,7 @@
     "file": "sources/shipbucket/11281.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Murasame、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Murasame、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-murasame.json"
   },
@@ -1070,7 +1070,7 @@
     "file": "sources/shipbucket/4236.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ōsumi、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Ōsumi、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-osumi.json"
   },
@@ -1088,7 +1088,7 @@
     "file": "sources/shipbucket/4515.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Oyashio、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Oyashio、1998 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-oyashio.json"
   },
@@ -1106,7 +1106,7 @@
     "file": "sources/shipbucket/7918.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Shirase、2009 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Shirase、2009 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-shirase.json"
   },
@@ -1160,7 +1160,7 @@
     "file": "sources/shipbucket/11282.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Takanami、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Takanami、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/JP-cls-takanami.json"
   },
@@ -1178,7 +1178,7 @@
     "file": "sources/shipbucket/8400.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（No. 689 Xinghua、1964 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は中国の 037 型（689 興化）。北朝鮮の艦は同型の輸出・国産の艦",
+   "note": "Shipbucket の図（No. 689 Xinghua、1964 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は中国の 037 型（689 興化）。北朝鮮の艦は同型の輸出・国産の艦。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KP-cls-hainan.json"
   },
@@ -1196,7 +1196,7 @@
     "file": "sources/shipbucket/372.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Najin、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Najin、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KP-cls-najin.json"
   },
@@ -1232,7 +1232,7 @@
     "file": "sources/shipbucket/377.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Sang-O、1991 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Sang-O、1991 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KP-cls-sango.json"
   },
@@ -1265,7 +1265,7 @@
     "file": "sources/shipbucket/380.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Yono、1965 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の艇は元の縮尺で約 29 m あり、data/classes.json の全長（20〜22 m）より長い。全長に合わせて縮めて描いたので、図と全長のどちらかを確かめる必要がある",
+   "note": "Shipbucket の図（Yono、1965 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の艇は元の縮尺で約 29 m あり、data/classes.json の全長（20〜22 m）より長い。全長に合わせて縮めて描いたので、図と全長のどちらかを確かめる必要がある。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KP-cls-yono.json"
   },
@@ -1351,7 +1351,7 @@
     "file": "sources/shipbucket/712.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Chungmugong Yi Sun-sin、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Chungmugong Yi Sun-sin、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-KDX-II.json"
   },
@@ -1369,7 +1369,7 @@
     "file": "sources/shipbucket/713.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Sejong the Great、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Sejong the Great、2008 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-KDX-III.json"
   },
@@ -1403,7 +1403,7 @@
     "file": "sources/shipbucket/707.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Son Won-il、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Son Won-il、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-KSS-II.json"
   },
@@ -1421,7 +1421,7 @@
     "file": "sources/shipbucket/710.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Dokdo、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Dokdo、2007 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-LPH.json"
   },
@@ -1439,7 +1439,7 @@
     "file": "sources/shipbucket/709.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ganggyeong、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Ganggyeong、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-MHC.json"
   },
@@ -1457,7 +1457,7 @@
     "file": "sources/shipbucket/708.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Yangyang、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Yangyang、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-MSH.json"
   },
@@ -1488,7 +1488,7 @@
     "file": "sources/shipbucket/718.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Cheonan、1989 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦の天安（PCC-772、1989 年の姿。2010 年に沈没）。いま残る艦（Batch-V・VI の 782・783・785）とは Batch が違う。Shipbucket に現役の Batch の図は無い",
+   "note": "Shipbucket の図（Cheonan、1989 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦の天安（PCC-772、1989 年の姿。2010 年に沈没）。いま残る艦（Batch-V・VI の 782・783・785）とは Batch が違う。Shipbucket に現役の Batch の図は無い。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-pohang.json"
   },
@@ -1506,7 +1506,7 @@
     "file": "sources/shipbucket/715.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ulsan、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は蔚山級の後期の艦（Ulsan Class II の表記）",
+   "note": "Shipbucket の図（Ulsan、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は蔚山級の後期の艦（Ulsan Class II の表記）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/KR-cls-ulsan.json"
   },
@@ -1524,7 +1524,7 @@
     "file": "sources/shipbucket/5334.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（MPK-147、1970 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（MPK-147、1970 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-1124.json"
   },
@@ -1542,7 +1542,7 @@
     "file": "sources/shipbucket/5336.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（MPK-64、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（MPK-64、1982 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-1124M.json"
   },
@@ -1620,7 +1620,7 @@
     "file": "sources/shipbucket/5034.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Aleksandr Obukhov、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Aleksandr Obukhov、2016 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-12700.json"
   },
@@ -1700,7 +1700,7 @@
     "file": "sources/shipbucket/5001.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（BDK-14、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（BDK-14、1974 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-775.json"
   },
@@ -1718,7 +1718,7 @@
     "file": "sources/shipbucket/5218.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（B-248、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（B-248、1980 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-877.json"
   },
@@ -1736,7 +1736,7 @@
     "file": "sources/shipbucket/9072.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-581 Kazan、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（K-581 Kazan、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-885M.json"
   },
@@ -1754,7 +1754,7 @@
     "file": "sources/shipbucket/5250.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-148、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（K-148、1986 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-949A.json"
   },
@@ -1772,7 +1772,7 @@
     "file": "sources/shipbucket/5237.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-535 Yury Dolgorukiy、2012 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（K-535 Yury Dolgorukiy、2012 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-955.json"
   },
@@ -1790,7 +1790,7 @@
     "file": "sources/shipbucket/8177.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-549 Knyaz Vladimir、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（K-549 Knyaz Vladimir、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-955A.json"
   },
@@ -1808,7 +1808,7 @@
     "file": "sources/shipbucket/5228.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（K-284、1984 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は K-284（アクラ I 型、971 型の 1 番艦）の 1984 年の姿。太平洋艦隊の艇と同じ 971 型",
+   "note": "Shipbucket の図（K-284、1984 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は K-284（アクラ I 型、971 型の 1 番艦）の 1984 年の姿。太平洋艦隊の艇と同じ 971 型。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/RU-cls-971.json"
   },
@@ -1826,7 +1826,7 @@
     "file": "sources/shipbucket/797.gif"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Cheng Kung、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Cheng Kung、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-chengkung.json"
   },
@@ -1844,7 +1844,7 @@
     "file": "sources/shipbucket/796.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Chih Yang、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Chih Yang、1993 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-chiyang.json"
   },
@@ -1862,7 +1862,7 @@
     "file": "sources/shipbucket/809.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hai Lung、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Hai Lung、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-hailung.json"
   },
@@ -1880,7 +1880,7 @@
     "file": "sources/shipbucket/808.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Hai Shih、1973 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Hai Shih、1973 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-haishih.json"
   },
@@ -1914,7 +1914,7 @@
     "file": "sources/shipbucket/802.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Ching Chiang、1994 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Ching Chiang、1994 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-jinchiang.json"
   },
@@ -1932,7 +1932,7 @@
     "file": "sources/shipbucket/798.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kang Ding、1996 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Kang Ding、1996 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-kangding.json"
   },
@@ -1950,7 +1950,7 @@
     "file": "sources/shipbucket/795.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Kee Lung、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。後部の甲板のヘリは、図の中で格納庫の構造と重なって分けられないので外形に残した",
+   "note": "Shipbucket の図（Kee Lung、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。後部の甲板のヘリは、図の中で格納庫の構造と重なって分けられないので外形に残した。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-keelung.json"
   },
@@ -1968,7 +1968,7 @@
     "file": "sources/shipbucket/805.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（FACG-60 Kuang Hua VI、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（FACG-60 Kuang Hua VI、2003 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-kh6.json"
   },
@@ -1986,7 +1986,7 @@
     "file": "sources/shipbucket/6776.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Rodney M. Davis、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は米海軍のロドニー・M・デイヴィス（FFG-60）の 2005 年の姿。台湾が米海軍から買った 2 隻（もとテイラー FFG-50・ゲイリー FFG-51）と同じ長船体型。台湾で建てた成功級（TW-cls-chengkung）とは別の図。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Rodney M. Davis、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は米海軍のロドニー・M・デイヴィス（FFG-60）の 2005 年の姿。台湾が米海軍から買った 2 隻（もとテイラー FFG-50・ゲイリー FFG-51）と同じ長船体型。台湾で建てた成功級（TW-cls-chengkung）とは別の図。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-perry.json"
   },
@@ -2004,7 +2004,7 @@
     "file": "sources/shipbucket/806.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Tuo Chiang、2014 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。双胴船なので、艦首の下に片側の船首の先が細く出る",
+   "note": "Shipbucket の図（Tuo Chiang、2014 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。双胴船なので、艦首の下に片側の船首の先が細く出る。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/TW-cls-tuochiang.json"
   },
@@ -2022,7 +2022,7 @@
     "file": "sources/shipbucket/6990.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Emory S. Land、1979 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Emory S. Land、1979 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-AS39.json"
   },
@@ -2076,7 +2076,7 @@
     "file": "sources/shipbucket/8033.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Zumwalt、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Zumwalt、2019 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-DDG1000.json"
   },
@@ -2094,7 +2094,7 @@
     "file": "sources/shipbucket/7400.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Arleigh Burke、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Arleigh Burke、2000 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-DDG51.json"
   },
@@ -2112,7 +2112,7 @@
     "file": "sources/shipbucket/7405.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Pinckney、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Pinckney、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-DDG51-IIA.json"
   },
@@ -2148,7 +2148,7 @@
     "file": "sources/shipbucket/9616.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Lewis B. Puller、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Lewis B. Puller、2017 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-ESB3.json"
   },
@@ -2166,7 +2166,7 @@
     "file": "sources/shipbucket/7162.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Mount Whitney、2011 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦マウント・ホイットニー（LCC-20）",
+   "note": "Shipbucket の図（Mount Whitney、2011 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図は同型艦マウント・ホイットニー（LCC-20）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-LCC19.json"
   },
@@ -2184,7 +2184,7 @@
     "file": "sources/shipbucket/7305.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Independence、2010 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（Independence、2010 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-LCS2.json"
   },
@@ -2218,7 +2218,7 @@
     "file": "sources/shipbucket/7190.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（San Antonio、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）",
+   "note": "Shipbucket の図（San Antonio、2006 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。甲板上のヘリコプター・航空機は外形から除いた（tools/cleanup.py、範囲は tools/cleanup.json）。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-LPD17.json"
   },
@@ -2236,7 +2236,7 @@
     "file": "sources/shipbucket/7193.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Whidbey Island、1985 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Whidbey Island、1985 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-LSD41.json"
   },
@@ -2272,7 +2272,7 @@
     "file": "sources/shipbucket/7120.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Avenger、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Avenger、1987 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-MCM1.json"
   },
@@ -2308,7 +2308,7 @@
     "file": "sources/shipbucket/7077.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Seawolf、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Seawolf、1997 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-SSN21.json"
   },
@@ -2326,7 +2326,7 @@
     "file": "sources/shipbucket/7078.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Jimmy Carter、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Jimmy Carter、2005 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-SSN23.json"
   },
@@ -2362,7 +2362,7 @@
     "file": "sources/shipbucket/8173.png"
    },
    "side": "starboard",
-   "note": "Shipbucket の図（Virginia、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない",
+   "note": "Shipbucket の図（Virginia、2004 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた",
    "credit_in_svg": true,
    "geom": "geom/US-cls-SSN774.json"
   }

@@ -4,13 +4,13 @@
     python3 shipbucket_svg.py CN-cls-055 # 1 艦級だけ
     python3 shipbucket_svg.py --preview out.jpg   # 元の図に外形と水線を重ねた確かめの画像だけ
 
-shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省略で自動）, "flags": 旗を消すなら true, "thin": 張り線を落とすなら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
+shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省略で自動）, "flags": 旗を消さないなら false（既定は消す）, "thin": 張り線を落とすなら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
 - 地の白（3 色とも 245 以上。透明は白とみなす）でない画素の一番大きい塊を艦とする。図の上 15%（縮尺・題）は捨てる
 - 水線（wl）：red＝赤い船底の上端、green＝緑の船底、dark＝濃い灰の船底、bottom＝図の下端、sub＝潜水艦（艇体の全体）。
   省略すると、潜水艦は sub、ほかは赤・緑の船底を探し、無ければ下端
 - 外形の内側のすき間（クレーンの腕と甲板の間、マストの格子など）は、中の 8 割以上が地の白（3 色とも 250 以上）で面積 150 画素以上なら穴として抜く
   （白や淡い灰の塗装、艦番号の文字は抜かない）。図の右下の透かしは艦と離れた塊なので、一番大きい塊を取るときに落ちる
-- 艦首・艦尾の外に出た旗や旗竿は、船体（水面上の下 3 割）の前後端より外を切る。マストの旗は shipbucket.json の flags で消す（mask は艦章など任意の範囲を消す）
+- 艦首・艦尾の外に出た旗や旗竿は、船体（水面上の下 3 割）の前後端より外を切る。マストの旗は、外に突き出したあざやかな赤・青の小さい塊として消す（flags、既定で全艦級）（mask は艦章など任意の範囲を消す）
 - geom/<艦級>.json：艦尾を x=0、水線を z=0 とした実寸（m）の外形。水面上（above）・穴（holes）・水面下（below、潜水艦は無し）。
   縮尺は data/classes.json の全長を、水面上の外形の長さに合わせた値。全長が無い艦級は Shipbucket の縮尺（2 画素＝1 フィート）で測る
   （全長のある艦級で確かめると、縮尺で測った長さは全長と 5% 以内で合う）。立体を作るときの元にする
@@ -55,17 +55,26 @@ def extract(cid):
     m[:int(H * 0.15), :] = 0
     for x0, y0, x1, y1 in c.get('mask', []):
         m[int(H * y0):int(H * y1), int(W * x0):int(W * x1)] = 0
-    if c.get('flags'):
-        # 旗：あざやかな赤・青の小さい塊（外接の箱が 600 画素以下）を、その箱ごと消す
+    if c.get('flags', True):
+        # 旗：あざやかな赤・青の小さい塊のうち、まわりの 4 割以上が外の地（図の縁とつながる白）に接して突き出しているものだけを、その画素ごと消す
+        # （救命浮環・窓・台座のように艦の中にある色は残る）
         hsv = cv2.cvtColor(a, cv2.COLOR_BGR2HSV)
         hh, ss, vv = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
         col = (((hh < 8) | (hh > 170) | ((hh > 100) & (hh < 130))) & (ss > 120) & (vv > 80)).astype(np.uint8)
-        col = cv2.dilate(col, np.ones((3, 3), np.uint8))
+        col = cv2.morphologyEx(col, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        bg = (m == 0).astype(np.uint8)
+        nb, lb, _, _ = cv2.connectedComponentsWithStats(bg)
+        edge = set(np.unique(np.concatenate([lb[0], lb[-1], lb[:, 0], lb[:, -1]])))
+        outside = np.isin(lb, list(edge)) & (bg > 0)
         n, lab, st, _ = cv2.connectedComponentsWithStats(col)
         for j in range(1, n):
             x, y, w, h, ar = st[j]
-            if w * h <= 600 and w >= 4 and h >= 3:
-                m[y:y + h + 1, x:x + w + 1] = 0
+            if w * h > 600 or w < 4 or h < 3:
+                continue
+            cm = (lab == j).astype(np.uint8)
+            ring = cv2.dilate(cm, np.ones((3, 3), np.uint8)) - cm
+            if ring.sum() and outside[ring > 0].mean() >= 0.4:
+                m[cv2.dilate(cm, np.ones((3, 3), np.uint8)) > 0] = 0
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((2, 2), np.uint8))
     if c.get('thin'):
         # 張り線（1 画素の空中線）を落とす
