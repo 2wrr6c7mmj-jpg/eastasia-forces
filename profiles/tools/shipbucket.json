@@ -1,0 +1,331 @@
+{
+ "CN-cls-035B": {
+  "id": 9171
+ },
+ "CN-cls-037IS": {
+  "id": 8403
+ },
+ "CN-cls-039": {
+  "id": 1733
+ },
+ "CN-cls-039A": {
+  "id": 1732
+ },
+ "CN-cls-039G": {
+  "id": 1731
+ },
+ "CN-cls-051": {
+  "id": 1718
+ },
+ "CN-cls-051C": {
+  "id": 10426
+ },
+ "CN-cls-052B": {
+  "id": 1727
+ },
+ "CN-cls-052C": {
+  "id": 1728
+ },
+ "CN-cls-052D": {
+  "id": 10797
+ },
+ "CN-cls-053H2G": {
+  "id": 1710
+ },
+ "CN-cls-054A": {
+  "id": 10436
+ },
+ "CN-cls-055": {
+  "id": 1729
+ },
+ "CN-cls-056": {
+  "id": 10417
+ },
+ "CN-cls-091": {
+  "id": 1730
+ },
+ "CN-cls-092": {
+  "id": 1738
+ },
+ "CN-cls-kilo": {
+  "id": 1735
+ },
+ "JP-cls-asahi": {
+  "id": 9812
+ },
+ "JP-cls-atago": {
+  "id": 4604
+ },
+ "JP-cls-hatakaze": {
+  "id": 4602
+ },
+ "JP-cls-hayabusa": {
+  "id": 4226,
+  "wl": "dark"
+ },
+ "JP-cls-hyuga": {
+  "id": 4608,
+  "mask": [
+   [
+    0.015,
+    0.52,
+    0.036,
+    0.6
+   ]
+  ]
+ },
+ "JP-cls-kongo": {
+  "id": 4603
+ },
+ "JP-cls-murasame": {
+  "id": 11281
+ },
+ "JP-cls-osumi": {
+  "id": 4236
+ },
+ "JP-cls-oyashio": {
+  "id": 4515,
+  "thin": true
+ },
+ "JP-cls-shirase": {
+  "id": 7918,
+  "wl": "dark"
+ },
+ "JP-cls-soryu": {
+  "id": 4516,
+  "mask": [
+   [
+    0.145,
+    0.7,
+    0.175,
+    0.762
+   ]
+  ]
+ },
+ "JP-cls-sugashima": {
+  "id": 4237
+ },
+ "JP-cls-takanami": {
+  "id": 11282
+ },
+ "KP-cls-hainan": {
+  "id": 8400
+ },
+ "KP-cls-najin": {
+  "id": 372
+ },
+ "KP-cls-nongo": {
+  "id": 376
+ },
+ "KP-cls-sango": {
+  "id": 377,
+  "thin": true
+ },
+ "KP-cls-yono": {
+  "id": 380,
+  "thin": true
+ },
+ "KR-cls-FFX-I": {
+  "id": 714
+ },
+ "KR-cls-KDX-I": {
+  "id": 711
+ },
+ "KR-cls-KDX-II": {
+  "id": 712
+ },
+ "KR-cls-KDX-III": {
+  "id": 713
+ },
+ "KR-cls-KSS-II": {
+  "id": 707
+ },
+ "KR-cls-LPH": {
+  "id": 710
+ },
+ "KR-cls-MHC": {
+  "id": 709
+ },
+ "KR-cls-MSH": {
+  "id": 708
+ },
+ "KR-cls-pohang": {
+  "id": 718
+ },
+ "KR-cls-ulsan": {
+  "id": 715
+ },
+ "RU-cls-1124": {
+  "id": 5334
+ },
+ "RU-cls-1124M": {
+  "id": 5336
+ },
+ "RU-cls-12700": {
+  "id": 5034,
+  "mask": [
+   [
+    0.185,
+    0.455,
+    0.206,
+    0.506
+   ]
+  ]
+ },
+ "RU-cls-775": {
+  "id": 5001
+ },
+ "RU-cls-877": {
+  "id": 5218
+ },
+ "RU-cls-885M": {
+  "id": 9072,
+  "mask": [
+   [
+    0.574,
+    0.624,
+    0.597,
+    0.666
+   ]
+  ]
+ },
+ "RU-cls-949A": {
+  "id": 5250
+ },
+ "RU-cls-955": {
+  "id": 5237
+ },
+ "RU-cls-955A": {
+  "id": 8177
+ },
+ "RU-cls-971": {
+  "id": 5228
+ },
+ "TW-cls-chengkung": {
+  "id": 797
+ },
+ "TW-cls-chiyang": {
+  "id": 796
+ },
+ "TW-cls-hailung": {
+  "id": 809
+ },
+ "TW-cls-haishih": {
+  "id": 808,
+  "thin": true
+ },
+ "TW-cls-jinchiang": {
+  "id": 802
+ },
+ "TW-cls-kangding": {
+  "id": 798,
+  "mask": [
+   [
+    0,
+    0.55,
+    1,
+    1
+   ]
+  ]
+ },
+ "TW-cls-keelung": {
+  "id": 795
+ },
+ "TW-cls-kh6": {
+  "id": 805
+ },
+ "TW-cls-perry": {
+  "id": 6776
+ },
+ "TW-cls-tuochiang": {
+  "id": 806
+ },
+ "US-cls-AS39": {
+  "id": 6990
+ },
+ "US-cls-CG47": {
+  "id": 11379
+ },
+ "US-cls-CVN68": {
+  "id": 7737,
+  "mask": [
+   [
+    0,
+    0.6,
+    1,
+    1
+   ],
+   [
+    0.85,
+    0,
+    1,
+    0.45
+   ]
+  ]
+ },
+ "US-cls-DDG1000": {
+  "id": 8033
+ },
+ "US-cls-DDG51": {
+  "id": 7400
+ },
+ "US-cls-DDG51-IIA": {
+  "id": 7405
+ },
+ "US-cls-DDG51-III": {
+  "id": 11380
+ },
+ "US-cls-ESB3": {
+  "id": 9616
+ },
+ "US-cls-LCC19": {
+  "id": 7162,
+  "mask": [
+   [
+    0.85,
+    0,
+    1,
+    0.6
+   ]
+  ]
+ },
+ "US-cls-LCS2": {
+  "id": 7305,
+  "wl": "dark"
+ },
+ "US-cls-LPD17": {
+  "id": 7190,
+  "mask": [
+   [
+    0.679,
+    0.328,
+    0.696,
+    0.367
+   ]
+  ]
+ },
+ "US-cls-LSD41": {
+  "id": 7193
+ },
+ "US-cls-LSD49": {
+  "id": 9009
+ },
+ "US-cls-MCM1": {
+  "id": 7120
+ },
+ "US-cls-SSBN726": {
+  "id": 7092
+ },
+ "US-cls-SSN21": {
+  "id": 7077
+ },
+ "US-cls-SSN23": {
+  "id": 7078
+ },
+ "US-cls-SSN688": {
+  "id": 7087
+ },
+ "US-cls-SSN774": {
+  "id": 8173
+ }
+}
