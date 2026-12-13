@@ -30,7 +30,7 @@ for cid, queries in Q.items():
     n = 0
     for q in queries:
         try:
-            r = api(action='query', generator='search', gsrsearch=q + ' filetype:bitmap', gsrnamespace=6, gsrlimit=8,
+            r = api(action='query', generator='search', gsrsearch=q + ' filetype:bitmap', gsrnamespace=6, gsrlimit=20,
                     prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1600)
         except Exception as e:
             print(f'::warning::検索の失敗 {cid} {q} {e}'); continue
@@ -56,7 +56,7 @@ for cid, queries in Q.items():
                              license=lic, license_url=strip(md.get('LicenseUrl', {}).get('value')),
                              author=strip(md.get('Artist', {}).get('value'))[:200], date=strip(md.get('DateTimeOriginal', {}).get('value'))[:40],
                              desc=strip(md.get('ImageDescription', {}).get('value'))[:300]))
-            if n >= 6: break
-        if n >= 6: break
+            if n >= 30: break
+        if n >= 30: break
 json.dump(rows, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
 print(f'::notice::候補 {len(rows)} 枚')
