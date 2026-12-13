@@ -13,3 +13,9 @@
 
 /img-files.json
   Cache-Control: public, max-age=0, must-revalidate
+
+/profiles/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/profiles.json
+  Cache-Control: public, max-age=0, must-revalidate

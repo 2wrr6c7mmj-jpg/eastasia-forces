@@ -1,6 +1,6 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
-import { SITE_NAME, DATA_BASE, IMG_INDEX } from './config.js';
+import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX } from './config.js';
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
 import { scrollDelta, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
@@ -10,6 +10,7 @@ import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
+import { openProfile } from './profile.js';
 
 const main = document.getElementById('main');
 setupDisplay();
@@ -146,6 +147,12 @@ main.addEventListener('toggle', (ev) => {
   if (ev.target?.classList?.contains('bk-ship') && ev.target.open) fillShip(ev.target);
 }, true);
 
+// 艦級の側面図：押すと拡大の枠で開く
+main.addEventListener('click', (ev) => {
+  const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
+  if (fig && db) openProfile(document, fig, db, (id) => nameOf(db, id));
+});
+
 // 艦種の記号の訳
 document.addEventListener('click', (ev) => {
   if (onTipClick(document, ev.target)) {
@@ -187,8 +194,8 @@ async function boot() {
       return [k, await res.json()];
     }));
     // 取り込めた写真の一覧。読めなくても頁は描く（写真は「読み込めません」になる）
-    const imgFiles = await fetch(IMG_INDEX).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    db = buildDb({ ...Object.fromEntries(entries), imgFiles });
+    const [imgFiles, profiles] = await Promise.all([IMG_INDEX, PROFILE_INDEX].map((f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
+    db = buildDb({ ...Object.fromEntries(entries), imgFiles, profiles });
   } catch (e) {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;

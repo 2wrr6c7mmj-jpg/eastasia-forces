@@ -76,6 +76,8 @@ export function buildDb(raw) {
 
   // 取り込めた写真の一覧（写真の ID → img/ の道筋）。無ければどの写真も「読み込めません」
   db.imgFiles = new Map(Object.entries(raw.imgFiles ?? {}));
+  // 艦級の側面図の一覧（艦級の ID → 図）。無ければ側面図を出さない
+  db.profiles = new Map(Object.entries(raw.profiles ?? {}));
   db.mediaFor = new Map();
   for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
 
