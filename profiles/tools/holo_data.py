@@ -157,9 +157,28 @@ def arm_lines(c):
     return out[:14]
 
 
+HAND_DIR = os.path.join(PROF, 'holo', 'hand')
+
+
+def entries():
+    """立体に使う側面図を選ぶ。手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI（所有者の判断、2026-12-14）。
+    profiles/svg では Shipbucket に替えた艦級でも、手描きの図が holo/hand/ にあれば立体はそちらを使う。"""
+    hand = {}
+    hi = os.path.join(HAND_DIR, 'index.json')
+    if os.path.exists(hi):
+        for e in json.load(open(hi, encoding='utf-8'))['drawn']:
+            hand[e['class']] = (e, os.path.join(HAND_DIR, e['class'] + '.svg'))
+    for e in IDX['drawn']:
+        if e['class'] in hand and e['method'] != 'hand':
+            yield hand.pop(e['class'])
+        else:
+            yield e, os.path.join(PROF, 'svg', e['class'] + '.svg')
+    yield from hand.values()
+
+
 def main():
     ships, skipped = [], []
-    for e in IDX['drawn']:
+    for e, svg_path in entries():
         cid = e['class']; c = C.get(cid)
         if not c:
             skipped.append([cid, 'classes.json に無い']); continue
@@ -167,7 +186,7 @@ def main():
         L = v(sp.get('length_m'))
         if not L:
             skipped.append([cid, '全長が無く縮尺が決まらない']); continue
-        d = parse_svg(os.path.join(PROF, 'svg', cid + '.svg'))
+        d = parse_svg(svg_path)
         if d['wl'] is None or not d['outline']:
             skipped.append([cid, '水線か外形が読めない']); continue
         k = L / W_INNER
