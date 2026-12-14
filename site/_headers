@@ -19,3 +19,12 @@
 
 /profiles.json
   Cache-Control: public, max-age=0, must-revalidate
+
+/holo/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/holo.json
+  Cache-Control: public, max-age=0, must-revalidate

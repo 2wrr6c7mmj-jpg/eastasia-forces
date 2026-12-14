@@ -54,6 +54,11 @@ jobs:
         if: steps.keys.outputs.ok == 'true'
         with:
           node-version: 22
+          cache: npm
+      # 立体を描く道具（npm の three、版を固定）を出力に入れるので、dependencies だけを入れる（試験用の ajv は入れない）
+      - name: 描く道具を入れる
+        if: steps.keys.outputs.ok == 'true'
+        run: npm ci --omit=dev
       # 写真の縮小は Actions のキャッシュに残し、前回の分を戻して足りない分だけ取り込む。
       # 鍵は media.json の取り込みに関わる部分（写真の ID・画像の URL・幅）の hash
       - name: 写真のキャッシュの鍵

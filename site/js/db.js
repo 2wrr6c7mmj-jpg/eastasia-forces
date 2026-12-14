@@ -78,6 +78,9 @@ export function buildDb(raw) {
   db.imgFiles = new Map(Object.entries(raw.imgFiles ?? {}));
   // 艦級の側面図の一覧（艦級の ID → 図）。無ければ側面図を出さない
   db.profiles = new Map(Object.entries(raw.profiles ?? {}));
+  // 艦級の立体の一覧（艦級の ID → データ・出典）と描く道具の道筋。立体のある艦級は側面図の代わりに立体を出す
+  db.holo = new Map(Object.entries(raw.holo?.classes ?? {}));
+  db.holoThree = raw.holo?.three ?? null;
   db.mediaFor = new Map();
   for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
 

@@ -6,7 +6,7 @@
 
 - 静的なサイト。JSON を置くだけにする。D1・Worker・サーバーは使わない。
 - 公開は Cloudflare Pages（プロジェクト `eastasia-forces`、https://eastasia-forces.pages.dev/）への直接アップロード。main への push で試験が通ったときだけ `.github/workflows/check.yml` の deploy が出す。画面は `site/`（README の「画面」「公開」の節）。
-- 依存は少なく。いまの依存は `ajv` だけ（試験用）。足すときは理由を PR に書く。
+- 依存は少なく。いまの依存は `ajv`（試験用）と `three`（立体の描画、0.147.0 に固定）。足すときは理由を PR に書く。
 - 試験は手元と GitHub Actions で同じコマンド：`npm ci && npm test`。push の前に手元で通す。
 
 ## データ

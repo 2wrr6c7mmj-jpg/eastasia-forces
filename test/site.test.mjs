@@ -26,6 +26,7 @@ import { esc } from '../site/js/html.js';
 import { buildSite, parseArgs } from '../scripts/build-site.mjs';
 import { resolve as resolvePath } from 'node:path';
 import { buildProfiles } from '../scripts/profiles.mjs';
+import { buildHolo } from '../scripts/holo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -33,8 +34,8 @@ let dbCache;
 function db() {
   if (!dbCache) {
     const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
-    // 公開の出力と同じく、側面図の一覧（profiles.json）も読む
-    dbCache = buildDb({ ...raw, profiles: buildProfiles(ROOT).index });
+    // 公開の出力と同じく、側面図の一覧（profiles.json）と立体の一覧（holo.json）も読む
+    dbCache = buildDb({ ...raw, profiles: buildProfiles(ROOT).index, holo: buildHolo(ROOT).index });
   }
   return dbCache;
 }
@@ -1251,7 +1252,10 @@ test('長い頁：500 隻を一度に描かない。骨組みには個艦の行�
   }
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /new IntersectionObserver/);
-  assert.match(app, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: ref\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) window\.scrollBy\(0, d\);/);
+  // 描いて伸びた分は 1 度だけ送る（site/js/scroll.js の fillKeepingScroll が scrollDelta で送る）
+  assert.match(app, /fillKeepingScroll\(el, bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{\n\s+ref: pin,/);
+  const scroll = readFileSync(join(ROOT, 'site/js/scroll.js'), 'utf8');
+  assert.match(scroll, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: r\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) win\.scrollBy\(0, d\);\n\s+after\?\.\(el\);/);
   assert.match(readFileSync(join(ROOT, 'site/css/site.css'), 'utf8'), /overflow-anchor: none/); // ブラウザの自動の詰めと二重にしない
   // 飛ぶときは、その節を先に描いてから飛ぶ
   const jumpFn = app.slice(app.indexOf('function jump('), app.indexOf('function draw('));
@@ -1291,13 +1295,16 @@ test('長い頁：見えた所から描いても、どの節・行の # も引�
   for (const r of [...d.classes, ...d.ships]) assert.ok(locate(d, r.id), r.id);
 });
 
-test('写真は各節（艦級・個艦・装備）の見出しのすぐ下、一番上（艦級の側面図があれば、そのすぐ下）', () => {
+test('写真は各節（艦級・個艦・装備）の見出しのすぐ下、一番上（艦級の立体か側面図があれば、そのすぐ下）', () => {
   const d = db();
   let n = 0;
   for (const [id, list] of d.mediaFor) {
     if (!d.byId.has(id) || !list.length) continue;
     let body = /-ship-/.test(id) ? shipBody(d, id) : bookBody(d, id);
-    if (d.profiles.has(id)) {
+    if (d.holo.has(id)) {
+      assert.ok(body.startsWith(`<figure class="holo" data-holo="${id}">`), `${id} の立体が一番上に無い`);
+      body = body.slice(body.indexOf('</figure>') + '</figure>'.length);
+    } else if (d.profiles.has(id)) {
       assert.ok(body.startsWith(`<figure class="prof" data-prof="${id}">`), `${id} の側面図が一番上に無い`);
       body = body.slice(body.indexOf('</figure>') + '</figure>'.length);
     }
@@ -1888,7 +1895,7 @@ test('使い方の頁：国・探し方・長い頁・確度・出典・注と�
   assert.equal(upOf(parseHash('#/guide')), '#/');
   const { html, title } = page('#/guide');
   assert.equal(title, '使い方');
-  for (const h of ['国を選ぶ', '探す', '長い頁', '値の印', '写真', '側面図', '利用条件']) assert.ok(html.includes(`<h2>${h}</h2>`), h);
+  for (const h of ['国を選ぶ', '探す', '長い頁', '値の印', '写真', '立体と側面図', '利用条件']) assert.ok(html.includes(`<h2>${h}</h2>`), h);
   for (const w of ['cf cf-high">高', 'cf cf-medium">中', 'cf cf-low">低', 'class="src"', 'note-mark">注', 'note-mark">補足', 'credit', 'CC BY-SA 4.0', '戦闘艦艇', '補助艦艇']) assert.ok(html.includes(w), w);
   for (const c of COUNTRIES) assert.ok(html.includes(c.name), c.name);
   // 裏方・保険の言い回しを書かない
