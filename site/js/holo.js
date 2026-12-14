@@ -458,7 +458,8 @@ export async function mountHoloDialog(dlg, cls) {
   let intro = !reduce;
   const setRot = (v) => { autoRot = v; rotBtn?.setAttribute('aria-pressed', String(v)); };
   setRot(autoRot);
-  rotBtn?.addEventListener('click', () => setRot(!autoRot));
+  // 枠を組み直す（描き場が戻った）ときに前の受け手を残さないよう、受け手は 1 つだけ（onclick を置き換える）
+  if (rotBtn) rotBtn.onclick = () => setRot(!autoRot);
   let v, data;
   try {
     [v, data] = await Promise.all([viewer(), loadData(h.data)]);

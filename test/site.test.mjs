@@ -1252,7 +1252,10 @@ test('長い頁：500 隻を一度に描かない。骨組みには個艦の行�
   }
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /new IntersectionObserver/);
-  assert.match(app, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: ref\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) window\.scrollBy\(0, d\);/);
+  // 描いて伸びた分は 1 度だけ送る（site/js/scroll.js の fillKeepingScroll が scrollDelta で送る）
+  assert.match(app, /fillKeepingScroll\(el, bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{\n\s+ref: pin,/);
+  const scroll = readFileSync(join(ROOT, 'site/js/scroll.js'), 'utf8');
+  assert.match(scroll, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: r\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) win\.scrollBy\(0, d\);\n\s+after\?\.\(el\);/);
   assert.match(readFileSync(join(ROOT, 'site/css/site.css'), 'utf8'), /overflow-anchor: none/); // ブラウザの自動の詰めと二重にしない
   // 飛ぶときは、その節を先に描いてから飛ぶ
   const jumpFn = app.slice(app.indexOf('function jump('), app.indexOf('function draw('));

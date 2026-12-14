@@ -14,7 +14,8 @@ import { buildSite } from '../scripts/build-site.mjs';
 import { HOLO_INDEX as SITE_HOLO_INDEX } from '../site/js/config.js';
 import { holoHtml, holoDialogHtml, isLocalHolo, openProfile, closeProfileByHistory, INLINE_RATIO } from '../site/js/profile.js';
 import { buildHolo as buildShape, holoTint, HOLO_SIDE } from '../site/js/holo-geom.js';
-import { justDragged, loadThree, hasWebGL, replaceKeepingScroll, setupHolo, onContextLost, onContextRestored, _state } from '../site/js/holo.js';
+import { justDragged, loadThree, hasWebGL, replaceKeepingScroll, setupHolo, onContextLost, onContextRestored, mountHoloDialog, _state } from '../site/js/holo.js';
+import { fillKeepingScroll } from '../site/js/scroll.js';
 import { buildDb, DATA_FILES, nameOf } from '../site/js/db.js';
 import { bookBody, estimate, EST, holoEstimate } from '../site/js/book.js';
 
@@ -198,7 +199,7 @@ test('配信：立体のデータと道具は長くキャッシュし、一覧�
   assert.ok(deploy.indexOf('npm ci --omit=dev') > 0 && deploy.indexOf('npm ci --omit=dev') < deploy.indexOf('build-site.mjs'), '公開の job が描く道具を入れない');
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /HOLO_INDEX/, '画面が立体の一覧を読まない');
-  assert.match(app, /observeHolos\(el\)/, '描いた節の立体を見張らない');
+  assert.match(app, /after: observeHolos/, '描いた節の立体を見張らない');
   assert.match(app, /openProfile\(document, hfig, db, \(id\) => nameOf\(db, id\), window, holoHooks\)/, '立体を押しても拡大しない');
   assert.match(app, /!justDragged\(hfig\)/, 'なぞった直後に拡大が開く');
 });
@@ -254,9 +255,12 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   assert.ok(w1 - w0 > 400);
   // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights.json）と見込みのずれは 25px まで
   const measured = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights.json'), 'utf8'));
+  // 測った後に足した艦級・消えた艦級は飛ばす（測り直しは profiles/tools/holo_heights.mjs）
   for (const [w, k, fig] of [['375', EST.holo.narrow, 349], ['1280', EST.holo.wide, 718]]) {
-    assert.equal(Object.keys(measured[w]).length, ships.length);
-    for (const [id, px] of Object.entries(measured[w])) {
+    const ids = Object.keys(measured[w]).filter((id) => d.holo.has(id));
+    assert.ok(ids.length >= 100, `${w}px の測った艦級が少ない（${ids.length}）。測り直す`);
+    for (const id of ids) {
+      const px = measured[w][id];
       const est = holoEstimate(d.holo.get(id), k) - fig * INLINE_RATIO;
       assert.ok(Math.abs(est - px) <= 25, `${w}px の ${id}：見込み ${est.toFixed(0)}・実測 ${px}`);
     }
@@ -465,4 +469,36 @@ test('描き場が失われたら描くのを止め、戻ったら描き場と�
   assert.match(js, /'webglcontextlost', \(ev\) => \{ ev\.preventDefault\(\); onContextLost\(v\); \}/);
   assert.match(js, /'webglcontextrestored', \(\) => onContextRestored\(v\)/);
   assert.match(js, /while \(ctx\.queue\.length && !ctx\.dialog && !ctx\.lost\)/);
+});
+
+test('節を描く中で立体を側面図に替えても、送りは中身を替えた分と差し替えた分の 1 回ずつで、2 重にならない', () => {
+  // 画面より上の節：場所取り 500px → 描くと 800px → 立体を側面図に替えると 643px（側面図の側が -157px 送る）
+  const scrolled = [];
+  const win = { scrollBy: (x, y) => scrolled.push(y) };
+  let h = 500;
+  const el = { getBoundingClientRect: () => ({ top: -2000 }), get offsetHeight() { return h; }, contains: () => false, set innerHTML(v) { h = 800; }, dataset: {}, style: {} };
+  const after = () => { h = 643; win.scrollBy(0, -157); };
+  fillKeepingScroll(el, '<div></div>', win, { prepare: () => { el.dataset.filled = '1'; }, after });
+  assert.deepEqual(scrolled, [300, -157]);
+  assert.equal(scrolled.reduce((a, b) => a + b, 0), 643 - 500, '送りの合計が高さの差と合わない');
+  assert.equal(el.dataset.filled, '1');
+  // 画面の側：fill は fillKeepingScroll で描き、立体を見張るのは送った後（after）
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  const fill = app.slice(app.indexOf('function fill(el)'), app.indexOf('function fillShip'));
+  assert.match(fill, /fillKeepingScroll\(el, bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{/);
+  assert.match(fill, /after: observeHolos/);
+  assert.ok(!/scrollBy|observeHolos\(el\)/.test(fill), 'fill の中で送るか、送る前に立体を見張っている');
+});
+
+test('拡大の枠を組み直しても「自動で回す」のボタンの受け手は 1 つ', () => {
+  fakeEnv();
+  const btn = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, remove() {}, onclick: null };
+  const dlg = { querySelector: (sel) => (sel === '.holo-rot' ? btn : sel === '.holo-stage' ? { innerHTML: '' } : null) };
+  mountHoloDialog(dlg, 'CN-cls-055');
+  mountHoloDialog(dlg, 'CN-cls-055'); // 描き場が戻って組み直した
+  const before = btn.attrs['aria-pressed'];
+  btn.onclick();
+  assert.notEqual(btn.attrs['aria-pressed'], before, '押しても切り替わらない（受け手が 2 つ）');
+  const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
+  assert.ok(!/rotBtn\?\.addEventListener/.test(js), '受け手を足し続ける');
 });

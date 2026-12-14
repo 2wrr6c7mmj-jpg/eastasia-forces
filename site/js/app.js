@@ -2,7 +2,7 @@
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX } from './config.js';
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
-import { scrollDelta, estimateFor } from './scroll.js';
+import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf } from './db.js';
 import { render, RESULTS } from './views.js';
@@ -33,17 +33,16 @@ const nav = createBackNav(window);
 /** 節の中身を描く。描く前に画面より上にあった節なら、伸びた分だけ送って見ている所を動かさない */
 function fill(el) {
   if (!el || el.dataset.filled) return;
-  const ref = pin && pin.isConnected && !el.contains(pin) ? pin : null;
-  const refTopBefore = ref?.getBoundingClientRect().top;
-  const top = el.getBoundingClientRect().top;
-  const heightBefore = el.offsetHeight;
-  el.innerHTML = bookBody(db, el.dataset.fill, bookCountry);
-  el.dataset.filled = '1';
-  el.style.minHeight = '';
-  observer?.unobserve(el);
-  observeHolos(el);
-  const d = scrollDelta({ refTopBefore, refTopAfter: ref?.getBoundingClientRect().top, top, heightBefore, heightAfter: el.offsetHeight });
-  if (d) window.scrollBy(0, d);
+  // 立体を見張り始めるのは送った後（WebGL の無い端末では、その場で側面図に替えて、替えた分を自分で送る）
+  fillKeepingScroll(el, bookBody(db, el.dataset.fill, bookCountry), window, {
+    ref: pin,
+    prepare: () => {
+      el.dataset.filled = '1';
+      el.style.minHeight = '';
+      observer?.unobserve(el);
+    },
+    after: observeHolos,
+  });
 }
 /** 個艦の行の中身（開いたときに描く） */
 function fillShip(details) {
