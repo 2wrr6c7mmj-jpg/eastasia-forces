@@ -184,8 +184,11 @@ def load_plan(cid, L):
             for key in ('half', 'port', 'stbd'):
                 if key in o:
                     o[key] = [[round(x * k, 2), z] for x, z in o[key]]
-            if 'x' in o:
-                o['x'] = [round(v * k, 2) for v in o['x']]
+            for key in ('x', 'tip'):
+                if key in o:
+                    o[key] = [round(v * k, 2) for v in o[key]]
+            if 'profile' in o:
+                o['profile'] = [[round(x * k, 2), y] for x, y in o['profile']]
             if 'profile_dx' in o:
                 o['profile_dx'] = round(o['profile_dx'] * k, 2)
             c = o.get('conf')
@@ -203,6 +206,7 @@ def load_plan(cid, L):
         plan = {**{kk: v for kk, v in base.items() if kk not in ('checks', 'sources', 'note')},
                 'class': cid, 'length_m': plan.get('length_m') or round(base['length_m'] * k, 2),
                 'hull': hull, 'decks': [sx(d) for d in base.get('decks', [])], 'blocks': [sx(b) for b in base.get('blocks', [])],
+                **{key: [sx(o) for o in base[key]] for key in ('fins', 'clear') if key in base},
                 'sources': srcs, 'checks': plan.get('checks', []), 'from': fr, **({'note': plan['note']} if 'note' in plan else {})}
     if plan.get('class') != cid:
         raise SystemExit(f'{path}：class が {cid} でない')

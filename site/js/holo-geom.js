@@ -119,7 +119,9 @@ export function buildHolo(THREE, s, clip = {}) {
   const xa = Math.min(...xs), xb = Math.max(...xs), H = Math.max(...ys), ylo = Math.min(...ys);
   fill.userData.H = Math.max(6, H * 0.6);
 
-  const { N, dx, TOP, BOT, DECK, at } = deckLine(P, s.sub);
+  const dl0 = deckLine(P, s.sub);
+  const { N, dx, TOP, BOT, at } = dl0;
+  let DECK = dl0.DECK;
   const scanX = (y, end) => { const r = hRuns(P, y); if (!r.length) return null; return end > 0 ? Math.max(...r.map((q) => q[1])) : Math.min(...r.map((q) => q[0])); };
   const deckAt = (x) => at(DECK, x);
   // ---- 平面のデータ（艦尾からの m）を立体の x に写す ----
@@ -133,6 +135,16 @@ export function buildHolo(THREE, s, clip = {}) {
     const x0 = Math.min(S[0][0], Pp[0][0]), x1 = Math.max(S[S.length - 1][0], Pp[Pp.length - 1][0]);
     return { zs: (x) => lerpT(S, x), zp: (x) => lerpT(Pp, x), x0, x1 };
   };
+  // 潜水艦の平面：ブロック（帆・甲板の上の膨らみ）の x の範囲では、艇体の上の線をブロックの前後の外の高さを結んだ線まで下げる
+  // （側面図の艇体の上の線は帆より長い膨らみを含むので、そのままだと膨らみが艇体の楕円になる）。ブロックが膨らみを平面の幅で持つ
+  if (plan && s.sub) {
+    DECK = DECK.slice();
+    for (const bk of plan.blocks || []) {
+      const iL = Math.max(0, Math.floor((PX(bk.x[0]) - xa) / dx) - 1), iR = Math.min(N, Math.ceil((PX(bk.x[1]) - xa) / dx) + 1);
+      const vL = DECK[iL], vR = DECK[iR];
+      for (let i = iL + 1; i < iR; i++) DECK[i] = Math.min(DECK[i], vL + ((vR - vL) * (i - iL)) / ((iR - iL) || 1));
+    }
+  }
 
   // ---- 船体 ----
   const hullMesh = (pos, idx) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, fill); G.add(m); return m; };
@@ -191,20 +203,27 @@ export function buildHolo(THREE, s, clip = {}) {
     halfAt = (x, y, sd) => { const ps = lev.map((Lv) => { const v = pt(Lv, x, sd); v.z *= sd; return v; }); for (let i = 0; i < ps.length - 1; i++) { const a = ps[i], b = ps[i + 1]; if (y <= a.y && y >= b.y) { const u = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * u; } } return ps[0].z; };
     hullHalf = hp ? (x) => Math.max(0.3, (hp.zs(x) - hp.zp(x)) / 2) : (x) => half(Math.min(xb, Math.max(xa, x)), xa, xb);
   } else {
-    // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う
+    // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う。
+    // 平面のデータがあれば、断面の幅は平面の半幅（hull.deck の half）、形は超楕円（section_n。2 が楕円）
     const full = ylo < -0.5, K = 14, S = []; for (let i = 0; i <= 120; i++) S.push(xa + ((xb - xa) * i) / 120);
-    const sec = (x) => { const top = deckAt(x), bot = full ? Math.min(at(BOT, x), top - 0.2) : top - B; const ry = Math.max(0.05, (top - bot) / 2), rz = Math.min(hb, ry * 1.08), yc = (top + bot) / 2; return { ry, rz, yc }; };
+    const hp = plan && plan.hull ? sides(plan.hull.deck) : null;
+    const sn = (plan && plan.hull && plan.hull.section_n) || 2, se = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / sn);
+    const sec = (x) => { const top = deckAt(x), bot = full ? Math.min(at(BOT, x), top - 0.2) : top - B; const ry = Math.max(0.05, (top - bot) / 2), rz = hp ? Math.max(0.05, (hp.zs(x) - hp.zp(x)) / 2) : Math.min(hb, ry * 1.08), yc = (top + bot) / 2; return { ry, rz, yc }; };
     const pos = [], idx = [];
     S.forEach((x) => {
       const { ry, rz, yc } = sec(x); const u = (x - xa) / (xb - xa), k = Math.min(1, Math.pow(Math.min(u / 0.06, (1 - u) / 0.1, 1), 0.6));
-      for (let j = 0; j < K; j++) { const a = (j / K) * Math.PI * 2; pos.push(x, yc + Math.cos(a) * ry * k, Math.sin(a) * rz * k); }
+      // 平面のある艇は、艇首・艇尾の細まりも平面の半幅が持つ（k は高さだけに掛ける）
+      if (hp) for (let j = 0; j < K; j++) { const a = (j / K) * Math.PI * 2; pos.push(x, yc + se(Math.cos(a)) * ry * k, se(Math.sin(a)) * rz); }
+      else for (let j = 0; j < K; j++) { const a = (j / K) * Math.PI * 2; pos.push(x, yc + Math.cos(a) * ry * k, Math.sin(a) * rz * k); }
     });
     for (let i = 0; i < S.length - 1; i++) for (let j = 0; j < K; j++) { const a = i * K + j, b = i * K + ((j + 1) % K), c = a + K, d = b + K; idx.push(a, c, b, b, c, d); }
     hullMesh(pos, idx);
     const V = (i, j) => new THREE.Vector3(pos[(i * K + j) * 3], pos[(i * K + j) * 3 + 1], pos[(i * K + j) * 3 + 2]);
     for (let j = 0; j < K; j += 2) poly(j % (K / 2) === 0 ? 'b' : 'm', S.map((_, i) => V(i, j)));
     for (let i = 0; i < S.length; i += 6) { const r = []; for (let j = 0; j < K; j++) r.push(V(i, j)); poly('d', r, true); }
-    halfAt = (x, y) => { const { ry, rz, yc } = sec(x); const t = Math.max(-1, Math.min(1, (y - yc) / ry)); return rz * Math.sqrt(1 - t * t); };
+    halfAt = hp
+      ? (x, y) => { const { ry, rz, yc } = sec(x); const t = Math.min(1, Math.abs((y - yc) / ry)); return rz * Math.pow(1 - Math.pow(t, sn), 1 / sn); }
+      : (x, y) => { const { ry, rz, yc } = sec(x); const t = Math.max(-1, Math.min(1, (y - yc) / ry)); return rz * Math.sqrt(1 - t * t); };
     hullHalf = (x) => sec(x).rz;
   }
 
@@ -251,6 +270,20 @@ export function buildHolo(THREE, s, clip = {}) {
       for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
       eg.dispose();
       covered.push({ x0: sd.x0, x1: sd.x1, y0: y0 - 0.5, y1: y1 + 0.5, deck: true });
+    }
+    // 潜舵（潜水艦の帆・艇体から左右に出る板）：根元は中心線、先は ±span。y は板の中心の高さ（実際の高さ）、厚さ t
+    for (const fn of plan.fins || []) {
+      const t = fn.t || 0.4, tip = fn.tip || fn.x;
+      for (const sd of [1, -1]) {
+        const ring = [[PX(fn.x[0]), 0], [PX(fn.x[1]), 0], [PX(tip[1]), sd * fn.span], [PX(tip[0]), sd * fn.span]];
+        const g = new THREE.ExtrudeGeometry(new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, z))), { depth: t, bevelEnabled: false });
+        const pp = g.attributes.position;
+        for (let i = 0; i < pp.count; i++) { const a = pp.getX(i), b = pp.getY(i), c = pp.getZ(i); pp.setXYZ(i, a, fn.y - t / 2 + c, b); }
+        g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+        const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+        for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+        eg.dispose();
+      }
     }
   }
   const Dmin = Math.min(...DECK), bh = Math.max(1.2, L * 0.009), q = hb * 0.12;
