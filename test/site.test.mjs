@@ -939,6 +939,19 @@ test('内部の部署名が出力に入っていない（画面の文言・コ�
   }
 });
 
+test('内部の部署名がコードとコメントに入っていない（scripts・site・profiles/tools・profiles/plan）', () => {
+  const files = [
+    ...['scripts', 'site'].flatMap((d) => filesUnder(join(ROOT, d))),
+    ...filesUnder(join(ROOT, 'profiles/tools')).filter((f) => /\.(py|mjs|js)$/.test(f)),
+    ...filesUnder(join(ROOT, 'profiles/plan')),
+  ].filter((f) => /\.(mjs|js|py|json|css|html)$/.test(f));
+  assert.ok(files.length > 20);
+  for (const f of files) {
+    const m = INTERNAL_RE.exec(readFileSync(f, 'utf8'));
+    assert.equal(m, null, `${relative(ROOT, f)} に「${m?.[0]}」`);
+  }
+});
+
 test('内部の部署名の確かめが効く', () => {
   // 試験の文そのものが確かめに掛からないよう、数字と「部」を分けて書く
   const bu = '部';

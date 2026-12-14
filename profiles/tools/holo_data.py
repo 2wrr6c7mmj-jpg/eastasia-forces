@@ -5,6 +5,7 @@
 - 外形は間引く（Shipbucket の画素の段差や写真の切り出しのぎざぎざを落とす）
 - 全長が無い艦級は geom/ の測った全長（Shipbucket の縮尺）を使い、est に「全長」を記す
 - 全幅・喫水が無い艦級は全長から推定し、est に記す
+- plan/<艦級>.json（主甲板より上の平面と幅。衛星画像・写真で測った値）があれば、その艦級に plan として付ける
 """
 import json, math, os, re
 
@@ -159,10 +160,57 @@ def arm_lines(c):
 
 
 HAND_DIR = os.path.join(PROF, 'holo', 'hand')
+PLAN_DIR = os.path.join(PROF, 'plan')
+CONF_DOWN = {'A': 'B', 'B': 'C', 'C': 'C'}
+
+
+def load_plan(cid, L):
+    """艦級の平面のデータ（plan/<艦級>.json）を読む。無ければ None。
+    from（{class, scale: "length"}）があれば、その艦級の平面を全長の比で伸ばして使い、確度を 1 段下げる。
+    自分の側に書いた sources・checks・note はそのまま残す（流用でも写真での確かめは自分の艦級の写真で行う）"""
+    path = os.path.join(PLAN_DIR, cid + '.json')
+    if not os.path.exists(path):
+        return None
+    plan = json.load(open(path, encoding='utf-8'))
+    fr = plan.get('from')
+    if fr:
+        base = json.load(open(os.path.join(PLAN_DIR, fr['class'] + '.json'), encoding='utf-8'))
+        if base.get('from'):
+            raise SystemExit(f'{cid}：流用元 {fr["class"]} も流用（from）している。元の平面を指す')
+        k = (plan.get('length_m') or L) / base['length_m']
+
+        def sx(o):
+            o = json.loads(json.dumps(o))
+            for key in ('half', 'port', 'stbd'):
+                if key in o:
+                    o[key] = [[round(x * k, 2), z] for x, z in o[key]]
+            if 'x' in o:
+                o['x'] = [round(v * k, 2) for v in o['x']]
+            if 'profile_dx' in o:
+                o['profile_dx'] = round(o['profile_dx'] * k, 2)
+            c = o.get('conf')
+            if isinstance(c, str):
+                o['conf'] = CONF_DOWN[c]
+            elif isinstance(c, dict):
+                o['conf'] = {kk: CONF_DOWN[v] for kk, v in c.items()}
+            return o
+        hull = sx(base['hull'])
+        for w in ('deck', 'wl'):
+            if w in hull:
+                hull[w] = sx(hull[w])
+        own = {r['id'] for r in plan.get('sources', [])}
+        srcs = plan.get('sources', []) + [r for r in base['sources'] if r['id'] not in own and r['kind'] != 'photo']
+        plan = {**{kk: v for kk, v in base.items() if kk not in ('checks', 'sources', 'note')},
+                'class': cid, 'length_m': plan.get('length_m') or round(base['length_m'] * k, 2),
+                'hull': hull, 'decks': [sx(d) for d in base.get('decks', [])], 'blocks': [sx(b) for b in base.get('blocks', [])],
+                'sources': srcs, 'checks': plan.get('checks', []), 'from': fr, **({'note': plan['note']} if 'note' in plan else {})}
+    if plan.get('class') != cid:
+        raise SystemExit(f'{path}：class が {cid} でない')
+    return plan
 
 
 def entries():
-    """立体に使う側面図を選ぶ。手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI（所有者の判断、2026-12-14）。
+    """立体に使う側面図を選ぶ。手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI（2026-12-14 に決めた順）。
     profiles/svg では Shipbucket に替えた艦級でも、手描きの図が holo/hand/ にあれば立体はそちらを使う。"""
     hand = {}
     hi = os.path.join(HAND_DIR, 'index.json')
@@ -235,6 +283,9 @@ def main():
             'outline': out, 'holes': holes[:160], 'lines': lines[:80],
             'arm': arm_lines(c), 'credit': credit(e), 'note': e.get('note', ''),
         })
+        plan = load_plan(cid, L)
+        if plan:
+            ships[-1]['plan'] = plan
     order = {'CN': 0, 'RU': 1, 'KP': 2, 'JP': 3, 'US': 4, 'KR': 5, 'TW': 6}
     ships.sort(key=lambda s: (order.get(s['country'], 9), s['id']))
     os.makedirs(os.path.join(PROF, 'holo'), exist_ok=True)

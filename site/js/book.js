@@ -8,7 +8,7 @@ import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneL
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
-import { profileHtml, holoHtml, holoNoteHtml, INLINE_RATIO } from './profile.js';
+import { profileHtml, holoHtml, holoNoteHtml, holoPlanHtml, INLINE_RATIO } from './profile.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
@@ -92,14 +92,14 @@ export const EST = {
   // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行（幅 375px と 1280px で測った）
   prof: { narrow: [349, 85], wide: [718, 67] },
   // 立体：[絵の幅, 間, 1 行の高さ, 1 行の字数（全角）]。高さは 絵の幅 × 9/16 ＋ 間 ＋ 出典の文・利用条件・注記の行数 × 1 行の高さ
-  // （全 132 艦級を幅 375px と 1280px で描いて測った値に合わせた。ずれは 375px で 20px まで）
-  holo: { narrow: [349, 32, 19.1, 27.4], wide: [718, 71, 8.6, 58] },
+  // （全 132 艦級を幅 375px と 1280px で描いて測った値に合わせた。平面の出典の行を足した 2026-12-14 に合わせ直した。ずれは 20px まで）
+  holo: { narrow: [349, 30.5, 19.87, 30.2], wide: [718, 53.2, 8.76, 31] },
 };
 /** 文の幅（全角 1、半角 0.55） */
 const textWidth = (s) => [...String(s ?? '')].reduce((a, c) => a + (c.charCodeAt(0) < 0x2000 ? 0.55 : 1), 0);
-/** 立体の高さの見込み（絵 ＋ 出典の文・利用条件・注記） */
+/** 立体の高さの見込み（絵 ＋ 出典の文・利用条件・平面の出典・注記） */
 export function holoEstimate(h, [w, gap, lineH, perLine]) {
-  const texts = [h.credit, `${h.page_label ?? ''}｜${h.license?.name ?? ''}`, holoNoteHtml(h).replace(/<[^>]+>/g, '')];
+  const texts = [h.credit, `${h.page_label ?? ''}｜${h.license?.name ?? ''}`, holoPlanHtml(h).replace(/<[^>]+>/g, ''), holoNoteHtml(h).replace(/<[^>]+>/g, '')].filter(Boolean);
   const lines = texts.reduce((a, t) => a + Math.ceil(textWidth(t) / perLine), 0);
   return w * INLINE_RATIO + gap + lines * lineH;
 }
