@@ -8,7 +8,7 @@ import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneL
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
-import { profileHtml } from './profile.js';
+import { profileHtml, holoHtml, INLINE_RATIO } from './profile.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
@@ -91,6 +91,8 @@ export const EST = {
   src: { narrow: 122, wide: 108 },
   // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行（幅 375px と 1280px で測った）
   prof: { narrow: [349, 85], wide: [718, 67] },
+  // 立体：[絵の幅, 出典の行・注記と間]。高さは 絵の幅 × 9/16 ＋ 出典の行と注記（幅 375px と 1280px で測った。Shipbucket の図は非営利の注記の分だけ長い）
+  holo: { narrow: [349, 170], wide: [718, 110] },
 };
 export function estimate(db, r) {
   const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
@@ -98,9 +100,10 @@ export function estimate(db, r) {
   const claims = claimCount(r);
   const photos = (db.mediaFor.get(r.id) ?? []).length;
   const p = db.profiles?.get(r.id);
-  const prof = ([w, extra]) => (p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
-  const f = ([a, b, c, d], pr) => Math.round(a + b * ships + c * claims + d * photos + prof(pr));
-  return [f(k.narrow, EST.prof.narrow), f(k.wide, EST.prof.wide)];
+  const h = db.holo?.get(r.id);
+  const prof = ([w, extra], [hw, hextra]) => (h ? hw * INLINE_RATIO + hextra : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
+  const f = ([a, b, c, d], pr, ho) => Math.round(a + b * ships + c * claims + d * photos + prof(pr, ho));
+  return [f(k.narrow, EST.prof.narrow, EST.holo.narrow), f(k.wide, EST.prof.wide, EST.holo.wide)];
 }
 const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
@@ -165,6 +168,12 @@ export function shipRowHtml(db, s) {
   return `<details class="bk-ship" id="${esc(s.id)}"${st.length && !st.includes('active') ? ' data-inactive' : ''}><summary><span class="bk-sname">${shipLabelHtml(db, s)}</span><span class="bk-meta">${statusesHtml(s.status)}</span>${anchor(s.id, s.country)}</summary><div class="bk-sbody" data-ship="${esc(s.id)}"></div></details>`;
 }
 
+/** 艦級の節の一番上の図：立体があれば立体、無ければ側面図 */
+export function figureHtml(db, id) {
+  const name = nameOf(db, id);
+  return holoHtml(id, db.holo?.get(id), name) || profileHtml(id, db.profiles?.get(id), name);
+}
+
 function classBody(db, c) {
   const typeF = (v) => esc(`${v} ${db.typeByCode.get(v)?.name_ja ?? ''}`);
   const variants = db.classVariants.get(c.id) ?? [];
@@ -179,7 +188,7 @@ function classBody(db, c) {
   const sensors = [['radar', 'レーダー'], ['sonar', 'ソナー'], ['ew', '電子戦'], ['fire_control', '射撃管制']]
     .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true }));
   return join([
-    profileHtml(c.id, db.profiles?.get(c.id), nameOf(db, c.id)),
+    figureHtml(db, c.id),
     galleryHtml(db.mediaFor.get(c.id), db.imgFiles),
     sec('概要', kv([
       claimsRow('名前', c.name_ja, { fmt: fText }),

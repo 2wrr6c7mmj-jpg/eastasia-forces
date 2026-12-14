@@ -1,6 +1,6 @@
 # 艦級の側面図
 
-写真から写し取った艦級の側面図（SVG）。`data/` の外に置き、公開の出力では `scripts/profiles.mjs` が `drawn` の全艦級の図を色をサイトに合わせて直して `profiles/` に置き、画面は艦級の節の写真の上に出す（押すと拡大。README の「画面」）。図に新しい色を使うときは `scripts/profiles.mjs` の `COLOR_MAP` に足す（表に無い色があると組み立てが止まる）。
+写真から写し取った艦級の側面図（SVG）。`data/` の外に置き、公開の出力では `scripts/profiles.mjs` が `drawn` の全艦級の図を色をサイトに合わせて直して `profiles/` に置き、画面は艦級の節の写真の上に出す（押すと拡大。立体のある艦級は立体を出し、側面図は立体の無い艦級と WebGL の無い端末で使う。README の「画面」）。図に新しい色を使うときは `scripts/profiles.mjs` の `COLOR_MAP` に足す（表に無い色があると組み立てが止まる）。
 
 - `svg/<艦級の ID>.svg`：側面図。水線を水平に直し、全長（`data/classes.json` の `length_m`。幅なら大きい方）で縮尺を合わせた。全長が無い艦級は縮尺を付けない
 - `index.json`：描けた艦級（`drawn`）の元の写真・撮った舷・描き方と、描けなかった艦級（`skipped`）の理由
@@ -69,7 +69,7 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 
 ## 立体（ホログラム）
 
-`holo/` に、側面図から起こした立体を回して見る画面（`holo/index.html`）と、そのデータ（`holo/ships.json`）を置いた。まだサイトには組み込んでいない。
+`holo/` に、側面図から起こした立体を回して見る画面（`holo/index.html`）と、そのデータ（`holo/ships.json`）を置いた。サイトでは、艦級の節の写真の上に側面図の代わりに立体を出す（`scripts/holo.mjs` が艦級ごとのデータに分け、`site/js/holo.js` が描く。形の組み方は `site/js/holo-geom.js` で、`holo/index.html` と同じ。README の「画面」）。`holo_data.py` で `ships.json` を作り直したら、組み立てと試験（`npm test`）で崩れを確かめる。
 
 - データは `tools/holo_data.py` で作る：`python3 profiles/tools/holo_data.py`。`svg/` の外形・開口・線を、水線と全長（`data/classes.json`）から m に直し、艦首を +x にそろえて間引く。全長の無い艦級は、Shipbucket の図から作った `geom/` の全長（Shipbucket の決まった縮尺で測った値）を使い、`est` に「全長」を記す（画面には「（推定）」と出る）。`geom/` も無い艦級は縮尺が決まらないので飛ばす（実行のたびに一覧を出す）。全幅・喫水が無ければ全長から推定し、`est` に記す
 - 画面は、甲板の線（上の輪郭の狭い範囲の最小値）で船体と上部構造に分け、上部構造は高さの帯ごとに区間を押し出して上下に継ぐ。幅は全幅と区間の長さから推定する。潜水艦は楕円の断面をつなぐ。開口と線は両舷の壁に貼る

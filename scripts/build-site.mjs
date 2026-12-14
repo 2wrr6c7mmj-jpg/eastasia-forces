@@ -4,6 +4,8 @@
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
 // - profiles/ の側面図（index.json の drawn）を profiles/<艦級>.<hash>.svg に、一覧を profiles.json に置く（scripts/profiles.mjs）。
 //   色はサイトの色の段に合わせて直す。出典の文字は図に残す
+// - profiles/holo/ の立体のデータを艦級ごとに holo/<艦級>.<hash>.json に、一覧を holo.json に、
+//   描く道具（npm の three）を vendor/three.<hash>.js に置く（scripts/holo.mjs）
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
 //   取り込めた写真の一覧は img-files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs';
@@ -11,6 +13,7 @@ import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchImages, writeImgIndex, warningLine } from './fetch-images.mjs';
 import { buildProfiles, PROFILE_INDEX } from './profiles.mjs';
+import { buildHolo, HOLO_INDEX } from './holo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,6 +58,9 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   const profiles = buildProfiles(root, classIds);
   for (const f of profiles.files) put(f.path, f.buf);
   put(PROFILE_INDEX, JSON.stringify(profiles.index));
+  const holo = buildHolo(root, classIds);
+  for (const f of holo.files) put(f.path, f.buf);
+  put(HOLO_INDEX, JSON.stringify(holo.index));
   let imgFiles = {};
   let failedImages = [];
   if (images) {

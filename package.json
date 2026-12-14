@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "ajv": "8.20.0"
+  },
+  "dependencies": {
+    "three": "0.147.0"
   }
 }

@@ -11,6 +11,7 @@ import {
   PROFILE_INDEX, PROFILE_DIR, PROFILE_ROOT_ID, ALLOWED_COLORS, PROFILE_LICENSES,
 } from '../scripts/profiles.mjs';
 import { buildSite } from '../scripts/build-site.mjs';
+import { buildHolo } from '../scripts/holo.mjs';
 import { PROFILE_INDEX as SITE_PROFILE_INDEX } from '../site/js/config.js';
 import { profileHtml, profileDialogHtml, openProfile, closeProfileByHistory, isLocalProfile, PROFILE_TITLE_ID } from '../site/js/profile.js';
 import { buildDb, DATA_FILES, nameOf } from '../site/js/db.js';
@@ -26,7 +27,7 @@ let dbCache;
 function db() {
   if (!dbCache) {
     const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
-    dbCache = buildDb({ ...raw, profiles: built().index });
+    dbCache = buildDb({ ...raw, profiles: built().index, holo: buildHolo(ROOT, classIds).index });
   }
   return dbCache;
 }
@@ -192,12 +193,14 @@ test('崩れた図は組み立てで止める（色・スクリプト・外へ�
   }
 });
 
-test('艦級の節：側面図は写真の上（節の一番上）。描いた艦級の全部に出し、描いていない艦級には出さない', () => {
+test('艦級の節：立体の無い描いた艦級には側面図を写真の上（節の一番上）に出し、描いていない艦級には出さない', () => {
   const d = db();
   let n = 0;
   for (const c of d.classes) {
     const body = bookBody(d, c.id);
-    if (d.profiles.has(c.id)) {
+    if (d.holo.has(c.id)) {
+      assert.ok(!body.includes('class="prof"'), `${c.id} に立体と側面図が両方ある`);
+    } else if (d.profiles.has(c.id)) {
       assert.ok(body.startsWith(`<figure class="prof" data-prof="${c.id}">`), `${c.id} の側面図が一番上に無い`);
       const gal = body.indexOf('<div class="gallery">');
       if (gal >= 0) assert.ok(gal > body.indexOf('</figure>'), `${c.id} の側面図が写真の上に無い`);
@@ -205,16 +208,20 @@ test('艦級の節：側面図は写真の上（節の一番上）。描いた�
       assert.ok(body.includes(`aria-label="側面図を拡大：${nameOf(d, c.id)}"`), c.id);
       n++;
     } else {
-      assert.ok(!body.includes('class="prof"'), `${c.id} に図が無いのに側面図の枠がある`);
+      assert.ok(!body.includes('class="prof"') && !body.includes('class="holo"'), `${c.id} に図が無いのに図の枠がある`);
     }
   }
-  assert.equal(n, drawn.length);
-  // 図の無い一覧（profiles.json が読めない）でも節は描ける
+  assert.equal(n, drawn.filter((r) => !d.holo.has(r.class)).length);
+  assert.ok(n > 0);
+  // 立体の一覧が読めないときは、描いた艦級の全部に側面図を出す
   const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
+  const profOnly = buildDb({ ...raw, profiles: built().index });
+  for (const row of drawn) assert.ok(bookBody(profOnly, row.class).startsWith(`<figure class="prof" data-prof="${row.class}">`), row.class);
+  // 図の無い一覧（profiles.json が読めない）でも節は描ける
   const bare = buildDb(raw);
   assert.ok(!bookBody(bare, 'CN-cls-055').includes('class="prof"'));
   // 見込みの高さは側面図の分だけ高い
-  const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
+  const [n1, w1] = estimate(profOnly, profOnly.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
   assert.ok(n1 > n0 + 100 && w1 > w0 + 150, `${n1} ${n0} ${w1} ${w0}`);
 });

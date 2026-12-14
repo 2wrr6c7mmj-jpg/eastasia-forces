@@ -6,6 +6,8 @@ export const DATA_BASE = 'data/';
 export const IMG_INDEX = 'img-files.json';
 // 艦級の側面図の一覧（公開の出力の profiles.json。艦級の ID → 図の道筋・大きさ・出典。図の差し替えがすぐ出るよう profiles/ の外に置く）
 export const PROFILE_INDEX = 'profiles.json';
+// 艦級の立体の一覧（公開の出力の holo.json。艦級の ID → データの道筋・出典と、描く道具の道筋。holo/ の外に置く）
+export const HOLO_INDEX = 'holo.json';
 // 上の帯から link するほかのサイト：[名前, URL]
 export const SISTER_SITES = [
   ['NOTAM Watch', 'https://notam-watch.pages.dev/'],

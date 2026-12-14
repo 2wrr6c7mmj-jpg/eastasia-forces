@@ -1,6 +1,6 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
-import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX } from './config.js';
+import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX } from './config.js';
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
 import { scrollDelta, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
@@ -11,6 +11,7 @@ import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
 import { openProfile, closeProfileByHistory } from './profile.js';
+import { setupHolo, observeHolos, resetHolo, justDragged, holoHooks } from './holo.js';
 
 const main = document.getElementById('main');
 setupDisplay();
@@ -40,6 +41,7 @@ function fill(el) {
   el.dataset.filled = '1';
   el.style.minHeight = '';
   observer?.unobserve(el);
+  observeHolos(el);
   const d = scrollDelta({ refTopBefore, refTopAfter: ref?.getBoundingClientRect().top, top, heightBefore, heightAfter: el.offsetHeight });
   if (d) window.scrollBy(0, d);
 }
@@ -53,6 +55,7 @@ function fillShip(details) {
 
 function setupBook() {
   observer?.disconnect();
+  resetHolo();
   const bodies = main.querySelectorAll('.bk-body[data-fill]');
   for (const el of bodies) el.style.minHeight = `${estimateFor(el.dataset, window.innerWidth)}px`;
   if ('IntersectionObserver' in window) {
@@ -147,10 +150,12 @@ main.addEventListener('toggle', (ev) => {
   if (ev.target?.classList?.contains('bk-ship') && ev.target.open) fillShip(ev.target);
 }, true);
 
-// 艦級の側面図：押すと拡大の枠で開く
+// 艦級の側面図・立体：押すと拡大の枠で開く（立体を横になぞった直後の click は開かない）
 main.addEventListener('click', (ev) => {
   const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
   if (fig && db) openProfile(document, fig, db, (id) => nameOf(db, id), window);
+  const hfig = ev.target.closest?.('.holo-open')?.closest('.holo');
+  if (hfig && db && !justDragged(hfig)) openProfile(document, hfig, db, (id) => nameOf(db, id), window, holoHooks);
 });
 // 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま
 window.addEventListener('popstate', () => {
@@ -198,12 +203,13 @@ async function boot() {
       return [k, await res.json()];
     }));
     // 取り込めた写真の一覧。読めなくても頁は描く（写真は「読み込めません」になる）
-    const [imgFiles, profiles] = await Promise.all([IMG_INDEX, PROFILE_INDEX].map((f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
-    db = buildDb({ ...Object.fromEntries(entries), imgFiles, profiles });
+    const [imgFiles, profiles, holo] = await Promise.all([IMG_INDEX, PROFILE_INDEX, HOLO_INDEX].map((f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
+    db = buildDb({ ...Object.fromEntries(entries), imgFiles, profiles, holo });
   } catch (e) {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;
   }
+  setupHolo({ db, nameOf: (id) => nameOf(db, id), root: main });
   nav.boot();
   window.addEventListener('hashchange', () => {
     closeProfileByHistory(document); // 頁が変わるなら、開いている側面図の枠は閉じる

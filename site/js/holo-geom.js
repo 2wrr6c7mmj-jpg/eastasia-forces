@@ -1,0 +1,272 @@
+// 側面図から艦級の立体を起こす（profiles/holo/index.html の作り方を、サイトで使える形にしたもの）。
+// THREE（three.js の名前空間）を引数で受け取る。DOM に触れないので、node でも同じ形を組める（試験）。
+// s は立体のデータ（holo/<艦級>.<hash>.json）：L・B・T（m）、sub（潜水艦）、outline（外形）・holes（開口）・lines（線）。
+// 座標は m で、原点は艦の中央・水線、x は艦首が +、y は上が +。
+
+/** 国で色を分ける：露・中・朝は赤、日・米・韓は青、それ以外は緑 */
+export const HOLO_SIDE = { CN: 'red', RU: 'red', KP: 'red', JP: 'blue', US: 'blue', KR: 'blue' };
+export const HOLO_TINT = { red: [1, 0.34, 0.3], blue: [0.38, 0.82, 1], green: [0.42, 1, 0.58] };
+export const holoTint = (country) => HOLO_TINT[HOLO_SIDE[country] ?? 'green'];
+
+/** 大きさの目安の乗用車（全長 4.5 m） */
+export const CAR_LENGTH = 4.5;
+
+function fillMat(THREE, car, clip) {
+  const m = new THREE.MeshPhongMaterial({
+    color: car ? 0x6b4a14 : 0x414b54, emissive: car ? 0x1a1000 : 0x0a0d10, specular: 0x111111, shininess: 8, flatShading: true, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, clippingPlanes: clip ? [clip] : [],
+  });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uH = { value: m.userData.H || 14 };
+    sh.vertexShader = 'varying float vWy;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
+    sh.fragmentShader = 'uniform float uH;varying float vWy;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor.rgb*=mix(.45,1.08,smoothstep(-.5,uH,vWy));\n#include <dithering_fragment>');
+  };
+  return m;
+}
+
+// 多角形の縦の切り口・横の切り口
+function vHits(P, x) {
+  const ys = [];
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const a = P[j], b = P[i];
+    if ((a[0] <= x) !== (b[0] <= x)) ys.push(a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]));
+  }
+  return ys;
+}
+function hRuns(P, y) {
+  const xs = [];
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const a = P[j], b = P[i];
+    if ((a[1] <= y) !== (b[1] <= y)) xs.push(a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]));
+  }
+  xs.sort((p, q) => p - q);
+  const r = [];
+  for (let k = 0; k + 1 < xs.length; k += 2) r.push([xs[k], xs[k + 1]]);
+  return r;
+}
+function clipRect(P, x0, x1, y0, y1) { // Sutherland–Hodgman
+  const edges = [
+    [(p) => p[0] >= x0, (a, b) => [x0, a[1] + ((b[1] - a[1]) * (x0 - a[0])) / (b[0] - a[0])]],
+    [(p) => p[0] <= x1, (a, b) => [x1, a[1] + ((b[1] - a[1]) * (x1 - a[0])) / (b[0] - a[0])]],
+    [(p) => p[1] >= y0, (a, b) => [a[0] + ((b[0] - a[0]) * (y0 - a[1])) / (b[1] - a[1]), y0]],
+    [(p) => p[1] <= y1, (a, b) => [a[0] + ((b[0] - a[0]) * (y1 - a[1])) / (b[1] - a[1]), y1]],
+  ];
+  let out = P;
+  for (const [ins, cut] of edges) {
+    const inp = out;
+    out = [];
+    if (!inp.length) break;
+    for (let i = 0; i < inp.length; i++) {
+      const cur = inp[i], prev = inp[(i + inp.length - 1) % inp.length];
+      if (ins(cur)) { if (!ins(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (ins(prev)) out.push(cut(prev, cur));
+    }
+  }
+  return out;
+}
+const minFilter = (a, w) => a.map((_, i) => { let m = 1e9; for (let k = Math.max(0, i - w); k <= Math.min(a.length - 1, i + w); k++) m = Math.min(m, a[k]); return m; });
+const smooth = (a, w) => a.map((_, i) => { let s = 0, n = 0; for (let k = Math.max(0, i - w); k <= Math.min(a.length - 1, i + w); k++) { s += a[k]; n++; } return s / n; });
+
+/**
+ * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
+ * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
+ */
+export function buildHolo(THREE, s, clip = {}) {
+  const L = s.L, B = s.B, T = s.T, P = s.outline, hb = B / 2;
+  const G = new THREE.Group();
+  const buckets = { b: [], m: [], d: [], a: [] };
+  const seg = (k, a, b) => buckets[k].push(a.x, a.y, a.z, b.x, b.y, b.z);
+  const poly = (k, pts, closed) => { for (let i = 0; i + 1 < pts.length; i++) seg(k, pts[i], pts[i + 1]); if (closed && pts.length > 2) seg(k, pts[pts.length - 1], pts[0]); };
+  const fill = fillMat(THREE, false, clip.fill);
+  const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+  const xa = Math.min(...xs), xb = Math.max(...xs), H = Math.max(...ys), ylo = Math.min(...ys);
+  fill.userData.H = Math.max(6, H * 0.6);
+
+  // 上の輪郭（各 x での一番高い所）と下の輪郭
+  const N = 360, dx = (xb - xa) / N, TOP = [], BOT = [];
+  for (let i = 0; i <= N; i++) {
+    const x = xa + i * dx, h = vHits(P, Math.min(xb - 1e-4, Math.max(xa + 1e-4, x)));
+    TOP.push(h.length ? Math.max(...h) : 0);
+    BOT.push(h.length ? Math.min(...h) : 0);
+  }
+  const at = (arr, x) => { const f = (x - xa) / dx, i = Math.max(0, Math.min(N - 1, Math.floor(f))), u = Math.min(1, Math.max(0, f - i)); return arr[i] * (1 - u) + arr[i + 1] * u; };
+  const scanX = (y, end) => { const r = hRuns(P, y); if (!r.length) return null; return end > 0 ? Math.max(...r.map((q) => q[1])) : Math.min(...r.map((q) => q[0])); };
+
+  let DECK;
+  if (s.sub) {
+    // 潜水艦：艇体の上の線（司令塔を除く）。司令塔の長さより広い窓で最小値を取り、両端は上の輪郭に戻す
+    const mf = minFilter(TOP, Math.round(N * 0.13));
+    DECK = smooth(mf, Math.round(N * 0.03)).map((v, i) => Math.min(v, TOP[i]));
+  } else {
+    // 甲板の線：狭い窓の最小値（上部構造を外す）と、艦尾・艦首の甲板を結んだ線の低い方
+    const mf = minFilter(TOP, Math.round(N * 0.06));
+    const band = (a, b) => { const v = TOP.slice(Math.round(N * a), Math.round(N * b) + 1).filter((t) => t > 0.3); return v.length ? Math.min(...v) : 0.6; };
+    const ds = band(0.02, 0.16), db = band(0.72, 0.95);
+    DECK = mf.map((v, i) => { const u = i / N, ref = ds + (db - ds) * u + 1.2; return Math.max(Math.min(v, ref, TOP[i]), 0.6); });
+    DECK = smooth(DECK, Math.round(N * 0.012)).map((v, i) => Math.min(v, TOP[i]));
+  }
+  const deckAt = (x) => at(DECK, x);
+
+  // ---- 船体 ----
+  const hullMesh = (pos, idx) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, fill); G.add(m); return m; };
+  let halfAt; // (x,y) → 舷側の z
+  let hullHalf;
+  if (!s.sub) {
+    const wlS = scanX(0.15, -1) ?? xa + L * 0.02, wlB = scanX(0.15, 1) ?? xb - L * 0.05;
+    const half = (x, a, b) => { const u0 = (x - a) / (b - a); let h = hb * (0.86 + 0.14 * Math.min(1, u0 / 0.18)); const t0 = 0.58; if (u0 > t0) { const u = Math.min(1, (u0 - t0) / (1 - t0)); h *= Math.pow(1 - u * u, 0.8); } return Math.max(h, 0); };
+    const lev = [
+      { y: (x) => deckAt(x), f: 1, a: xa, b: xb },
+      { y: (x) => deckAt(x) * 0.45, f: 0.98, a: (xa + wlS) / 2, b: (xb + wlB) / 2 },
+      { y: () => 0, f: 0.9, a: wlS, b: wlB },
+      { y: () => -T * 0.55, f: 0.72, a: wlS + L * 0.02, b: wlB - L * 0.03 },
+      { y: () => -T, f: 0, a: wlS + L * 0.05, b: wlB - L * 0.06 },
+    ];
+    const pt = (Lv, x, sd) => { const c = Math.min(Lv.b, Math.max(Lv.a, x)); return new THREE.Vector3(c, Lv.y(c), sd * Lv.f * half(c, Lv.a, Lv.b)); };
+    const S = []; for (let i = 0; i <= 140; i++) S.push(xa + ((xb - xa) * i) / 140);
+    const pos = [], idx = []; let n = 0; const add = (v) => { pos.push(v.x, v.y, v.z); return n++; };
+    for (const sd of [1, -1]) for (let j = 0; j < lev.length - 1; j++) { let pr = null; for (const x of S) { const a = add(pt(lev[j], x, sd)), b = add(pt(lev[j + 1], x, sd)); if (pr) idx.push(pr[0], pr[1], a, pr[1], b, a); pr = [a, b]; } }
+    { let pr = null; for (const x of S) { const a = add(pt(lev[0], x, 1)), b = add(pt(lev[0], x, -1)); if (pr) idx.push(pr[0], pr[1], a, pr[1], b, a); pr = [a, b]; } }
+    const ring = [...lev.map((Lv) => pt(Lv, xa, 1)), ...lev.slice().reverse().map((Lv) => pt(Lv, xa, -1))];
+    { const c = add(new THREE.Vector3(xa, 0, 0)), r0 = n; ring.forEach((v) => add(v)); for (let i = 0; i < ring.length; i++) idx.push(c, r0 + i, r0 + ((i + 1) % ring.length)); }
+    hullMesh(pos, idx);
+    for (const sd of [1, -1]) lev.forEach((Lv, j) => poly(j < 1 || j === 2 ? 'b' : j === 1 ? 'm' : 'd', S.map((x) => pt(Lv, x, sd))));
+    const nsec = Math.max(8, Math.round(L / 10));
+    for (let i = 0; i <= nsec; i++) {
+      const x = xa + ((xb - xa) * i) / nsec;
+      for (const sd of [1, -1]) { const p = lev.map((Lv) => pt(Lv, x, sd)); poly('m', p.slice(0, 3)); poly('d', p.slice(2)); }
+      seg('d', pt(lev[0], x, 1), pt(lev[0], x, -1));
+    }
+    poly('b', ring, true);
+    halfAt = (x, y) => { const ps = lev.map((Lv) => pt(Lv, x, 1)); for (let i = 0; i < ps.length - 1; i++) { const a = ps[i], b = ps[i + 1]; if (y <= a.y && y >= b.y) { const u = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * u; } } return ps[0].z; };
+    hullHalf = (x) => half(Math.min(xb, Math.max(xa, x)), xa, xb);
+  } else {
+    // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う
+    const full = ylo < -0.5, K = 14, S = []; for (let i = 0; i <= 120; i++) S.push(xa + ((xb - xa) * i) / 120);
+    const sec = (x) => { const top = deckAt(x), bot = full ? Math.min(at(BOT, x), top - 0.2) : top - B; const ry = Math.max(0.05, (top - bot) / 2), rz = Math.min(hb, ry * 1.08), yc = (top + bot) / 2; return { ry, rz, yc }; };
+    const pos = [], idx = [];
+    S.forEach((x) => {
+      const { ry, rz, yc } = sec(x); const u = (x - xa) / (xb - xa), k = Math.min(1, Math.pow(Math.min(u / 0.06, (1 - u) / 0.1, 1), 0.6));
+      for (let j = 0; j < K; j++) { const a = (j / K) * Math.PI * 2; pos.push(x, yc + Math.cos(a) * ry * k, Math.sin(a) * rz * k); }
+    });
+    for (let i = 0; i < S.length - 1; i++) for (let j = 0; j < K; j++) { const a = i * K + j, b = i * K + ((j + 1) % K), c = a + K, d = b + K; idx.push(a, c, b, b, c, d); }
+    hullMesh(pos, idx);
+    const V = (i, j) => new THREE.Vector3(pos[(i * K + j) * 3], pos[(i * K + j) * 3 + 1], pos[(i * K + j) * 3 + 2]);
+    for (let j = 0; j < K; j += 2) poly(j % (K / 2) === 0 ? 'b' : 'm', S.map((_, i) => V(i, j)));
+    for (let i = 0; i < S.length; i += 6) { const r = []; for (let j = 0; j < K; j++) r.push(V(i, j)); poly('d', r, true); }
+    halfAt = (x, y) => { const { ry, rz, yc } = sec(x); const t = Math.max(-1, Math.min(1, (y - yc) / ry)); return rz * Math.sqrt(1 - t * t); };
+    hullHalf = (x) => sec(x).rz;
+  }
+
+  // ---- 上部構造：甲板より上を高さの帯に分け、上下に続く区間を 1 本の柱にまとめて押し出す ----
+  const blocks = [];
+  const Dmin = Math.min(...DECK), bh = Math.max(1.2, L * 0.009), q = hb * 0.12;
+  const stacks = [], open = [];
+  for (let y0 = Dmin; y0 < H - 0.1; y0 += bh) {
+    const y1 = Math.min(H, y0 + bh), ym = (y0 + y1) / 2;
+    const runs = []; for (const yy of [y0 + 0.08, ym, y1 - 0.08]) runs.push(...hRuns(P, yy));
+    runs.sort((p, r) => p[0] - r[0]);
+    const merged = []; for (const r of runs) { const l = merged[merged.length - 1]; if (l && r[0] <= l[1] + 0.05) l[1] = Math.max(l[1], r[1]); else merged.push([...r]); }
+    const next = [];
+    for (const [ra, rb] of merged) {
+      let any = false; for (let x = ra; x <= rb; x += Math.max(0.3, (rb - ra) / 20)) if (deckAt(x) < y1 - 0.25) { any = true; break; }
+      if (!any || rb - ra < 0.25) continue;
+      const len = rb - ra, rel = Math.max(0, ym - deckAt((ra + rb) / 2));
+      let hw = s.sub ? Math.min(len * 0.32, hb * 0.38) : Math.min(hb * (0.8 - 0.38 * Math.min(1, rel / (L * 0.12))), Math.max(0.3, len * 0.48));
+      hw = Math.max(0.3, Math.round(hw / q) * q);
+      // 下の帯の柱と x が大きく重なり、幅の段が同じなら継ぐ
+      let st = open.find((o) => !o.used && o.hw === hw && Math.min(rb, o.rb) - Math.max(ra, o.ra) > 0.6 * Math.min(len, o.rb - o.ra));
+      if (st) { st.used = true; st.ra = Math.min(st.ra, ra); st.rb = Math.max(st.rb, rb); st.y1 = y1; next.push(st); } else { st = { ra, rb, hw, y0: y0 === Dmin ? Math.min(...[ra, (ra + rb) / 2, rb].map(deckAt)) - 0.4 : y0, y1, used: true }; stacks.push(st); next.push(st); }
+    }
+    open.length = 0; next.forEach((o) => { o.used = false; open.push(o); });
+  }
+  for (const st of stacks) {
+    const { ra, rb, y0: bottom, y1 } = st;
+    let hw = st.hw;
+    let hmin = 1e9; for (let x = ra; x <= rb; x += Math.max(0.3, (rb - ra) / 10)) hmin = Math.min(hmin, hullHalf(x));
+    if (!s.sub) hw = Math.min(hw, Math.max(0.3, hmin * 0.96));
+    const C = clipRect(P, ra - 0.02, rb + 0.02, bottom, y1); if (C.length < 3) continue;
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(C.map((p) => new THREE.Vector2(p[0], p[1]))), { depth: hw * 2, bevelEnabled: false }); g.translate(0, 0, -hw);
+    const taper = s.sub ? 0.15 : 0.07, pp = g.attributes.position;
+    for (let i = 0; i < pp.count; i++) pp.setZ(i, pp.getZ(i) * (1 - (taper * (pp.getY(i) - bottom)) / ((y1 - bottom) || 1)));
+    g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+    const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+    for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+    eg.dispose();
+    blocks.push({ ra, rb, y0: bottom, y1, hw, taper });
+  }
+  const wallZ = (x, y) => { let z = null; for (const k of blocks) if (x >= k.ra && x <= k.rb && y >= k.y0 && y <= k.y1) { const v = k.hw * (1 - (k.taper * (y - k.y0)) / ((k.y1 - k.y0) || 1)); if (z === null || v > z) z = v; } return z; };
+  const zAt = (x, y) => { const w = wallZ(x, y); return w !== null && (y > deckAt(x) + 0.1 || s.sub) ? w : halfAt(x, y); };
+
+  // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
+  const dark = new THREE.MeshBasicMaterial({ color: 0x07090c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, clippingPlanes: clip.fill ? [clip.fill] : [] });
+  for (const h of s.holes) {
+    if (h.length < 3) continue;
+    const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0) continue;
+    const z = zAt(cx, cy) + 0.05;
+    const hg = new THREE.ShapeGeometry(new THREE.Shape(h.map((p) => new THREE.Vector2(p[0], p[1]))));
+    for (const sd of [1, -1]) {
+      const m = new THREE.Mesh(hg, dark); m.position.z = sd * z; m.userData.noSlice = true; G.add(m);
+      poly('m', h.map((p) => new THREE.Vector3(p[0], p[1], sd * (z + 0.02))), true);
+    }
+  }
+  for (const ln of s.lines) for (const sd of [1, -1]) poly('m', ln.map((p) => new THREE.Vector3(p[0], p[1], sd * (zAt(p[0], p[1]) + 0.04))));
+
+  // ---- 大きさの目安：乗用車（右舷の横の海面）----
+  const carPos = new THREE.Vector3(0, 0, hb + Math.max(6, L * 0.06));
+  {
+    const sh = new THREE.Shape([[-2.25, 0.35], [-2.25, 0.8], [-1.35, 0.95], [-0.75, 1.45], [0.85, 1.45], [1.5, 0.97], [2.25, 0.85], [2.25, 0.35]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 1.8, bevelEnabled: false }); g.translate(0, 0, -0.9);
+    const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * (1 - (0.22 * Math.max(0, p.getY(i) - 0.9)) / 0.55));
+    g.translate(carPos.x, carPos.y, carPos.z);
+    const m = new THREE.Mesh(g, fillMat(THREE, true, clip.fill)); m.userData.car = true; G.add(m);
+    const eg = new THREE.EdgesGeometry(g, 12), ep = eg.attributes.position;
+    for (let i = 0; i < ep.count; i += 2) seg('a', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+    eg.dispose();
+  }
+
+  // ---- 面の上の細い線：側面は水平の輪切り、甲板は横の輪切り ----
+  const sl = { w: [], a: [] };
+  {
+    const A = new THREE.Vector3(), Bv = new THREE.Vector3(), Cv = new THREE.Vector3(), nn = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+    const sy = Math.max(0.3, Math.min(0.6, L * 0.0035)), sx = Math.max(0.7, L * 0.0075);
+    const vs = [A, Bv, Cv];
+    const cut = (ax, step, arr) => {
+      const v = vs.map((p) => p.getComponent(ax)), lo = Math.min(...v), hi = Math.max(...v);
+      for (let c = Math.ceil(lo / step) * step; c < hi; c += step) {
+        const qq = [];
+        for (let e = 0; e < 3; e++) { const dp = v[e] - c, dq = v[(e + 1) % 3] - c; if ((dp < 0) !== (dq < 0)) qq.push(vs[e].clone().lerp(vs[(e + 1) % 3], dp / (dp - dq))); }
+        if (qq.length === 2) arr.push(qq[0].x, qq[0].y, qq[0].z, qq[1].x, qq[1].y, qq[1].z);
+      }
+    };
+    G.children.forEach((o) => {
+      if (!o.isMesh || o.userData.noSlice) return; const arr = o.userData.car ? sl.a : sl.w;
+      const g = o.geometry, p = g.attributes.position, ix = g.index, tri = ix ? ix.count / 3 : p.count / 3;
+      for (let t = 0; t < tri; t++) {
+        const ia = ix ? ix.getX(3 * t) : 3 * t, ib = ix ? ix.getX(3 * t + 1) : 3 * t + 1, ic = ix ? ix.getX(3 * t + 2) : 3 * t + 2;
+        A.fromBufferAttribute(p, ia); Bv.fromBufferAttribute(p, ib); Cv.fromBufferAttribute(p, ic);
+        nn.crossVectors(e1.subVectors(Bv, A), e2.subVectors(Cv, A)); if (nn.lengthSq() < 1e-10) continue; nn.normalize();
+        if (Math.abs(nn.y) < 0.7) cut(1, sy, arr); else cut(0, sx, arr);
+      }
+    });
+  }
+
+  // ---- 線を画面上の幅を持つ線にまとめる ----
+  const mats = [];
+  const segs = {};
+  const addLines = (name, arr, col, w, op, lineClip) => {
+    segs[name] = arr.length / 6;
+    if (!arr.length || !THREE.LineSegmentsGeometry) return;
+    const g = new THREE.LineSegmentsGeometry(); g.setPositions(arr);
+    const m = new THREE.LineMaterial({ color: col, linewidth: w, transparent: true, opacity: op, clippingPlanes: lineClip ? [lineClip] : [] }); m.userData.op = op; mats.push(m);
+    const o = new THREE.LineSegments2(g, m); o.renderOrder = 2; G.add(o);
+  };
+  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
+  addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
+  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb };
+}
+
+/** 組んだ立体を捨てる（形と材質） */
+export function disposeHolo(built) {
+  const mats = new Set();
+  built?.G.traverse((o) => { o.geometry?.dispose(); if (o.material) mats.add(o.material); });
+  for (const m of mats) m.dispose();
+}

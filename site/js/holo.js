@@ -1,0 +1,478 @@
+// 艦級の立体（ホログラム）を描く。艦級の節の写真の上（js/profile.js の holoHtml）と、押すと開く拡大の枠に出す。
+// - 描く道具（three.js）は、最初の立体が見えてきたときに 1 度だけ読む（公開の出力の vendor/three.<hash>.js。外の CDN は使わない）
+// - データは艦級ごとの小さな JSON（holo/<艦級>.<hash>.json）で、見えてきた節の分だけ読む
+// - WebGL の描き場は 1 つだけ作り、節の立体は描いた絵を節の canvas に写す（節がいくつあっても WebGL の数は増えない）。
+//   見えなくなった節の canvas は空にしてメモリを返し、また見えたら描き直す
+// - 節の立体は横になぞると回る（縦のなぞりは頁の送り）。押すと拡大の枠で開き、指で回す・2 本指で拡大縮小する
+// - 動きを減らす設定（prefers-reduced-motion）では、立ち上げの動き・自動の回転・ちらつきを出さない
+// - 描けない端末（WebGL が無い・道具を読めない）では、側面図があれば側面図に替える
+import { buildHolo, disposeHolo, holoTint } from './holo-geom.js';
+import { profileHtml, profileSvg, INLINE_RATIO } from './profile.js';
+
+/** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
+export const KEEP_BUILT = 4;
+/** 斜め上から見る向き（艦の長さ 180 m のときの位置） */
+const ISO = [158, 60, 172];
+/** 横になぞったときの回り方（1 px あたりの角度） */
+export const DRAG_RAD_PER_PX = 0.012;
+/** 矢印キー 1 回の回り方 */
+export const KEY_RAD = Math.PI / 12;
+/** なぞりと見なす動きの大きさ（px） */
+export const DRAG_SLOP = 8;
+
+const reduced = (win) => !!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const saveData = (win) => !!win.navigator?.connection?.saveData;
+
+// ---- 読み込み ----
+let threeP = null;
+/** 描く道具を読む（1 度だけ。読めなければ失敗のまま） */
+export function loadThree(src, doc = document, win = window) {
+  if (win.THREE?.LineSegments2) return Promise.resolve(win.THREE);
+  threeP ??= new Promise((res, rej) => {
+    if (!/^vendor\/three\.[0-9a-f]{8}\.js$/.test(src ?? '')) { rej(new Error('描く道具の道筋が不正')); return; }
+    const s = doc.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => (win.THREE?.LineSegments2 ? res(win.THREE) : rej(new Error('描く道具を読めない')));
+    s.onerror = () => rej(new Error('描く道具を読めない'));
+    doc.head.appendChild(s);
+  });
+  return threeP;
+}
+const dataP = new Map();
+function loadData(path) {
+  if (!dataP.has(path)) {
+    const p = fetch(path).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+    p.catch(() => dataP.delete(path)); // 読めなかったら次に見えたとき読み直す
+    dataP.set(path, p);
+  }
+  return dataP.get(path);
+}
+
+// ---- 描き場（1 つだけ） ----
+const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec4 S(vec2 u){return texture2D(tS,u);}
+vec3 M(vec3 c){return vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.25;}
+void main(){
+  vec2 c=vUv-.5;vec2 uv=.5+c*(1.+.035*dot(c,c));
+  float tear=step(abs(uv.y-uGY),.03)*uGl;uv.x+=tear*.03*sin(uT*90.);float tear2=step(abs(uv.y-fract(uGY+.37)),.012)*uGl;uv.x-=tear2*.02;
+  uv.x+=(h(vec2(floor(uv.y*uRes.y/(2.*uPR)),floor(uT*30.)))-.5)*.0026*(1.+uGl*4.);
+  float ca=(.0016+uGl*.004);
+  vec4 a=S(uv+vec2(ca,0.)),b=S(uv),d=S(uv-vec2(ca,0.));
+  vec3 bg=mix(vec3(.027,.035,.047),vec3(.067,.094,.129),smoothstep(0.,1.,vUv.y));
+  vec3 col=mix(bg,M(vec3(a.r,b.g,d.b)),vec3(a.a,b.a,d.a));
+  col+=M((a.rgb*a.a+d.rgb*d.a)*.5)*.22;
+  vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.13;
+  col*=.84+.16*sin(gl_FragCoord.y/uPR*3.14159);
+  col*=.86+.14*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
+  col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.08+uGl*.06);
+  col*=1.-.55*dot(c,c);
+  gl_FragColor=vec4(col,1.);}`;
+
+class Viewer {
+  constructor(THREE) {
+    this.T = THREE;
+    const r = new THREE.WebGLRenderer({ antialias: false, alpha: false, preserveDrawingBuffer: true });
+    r.localClippingEnabled = true;
+    this.renderer = r;
+    this.rt = new THREE.WebGLRenderTarget(4, 4);
+    this.post = new THREE.ShaderMaterial({
+      uniforms: { tS: { value: this.rt.texture }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uT: { value: 3 }, uGl: { value: 0 }, uGY: { value: 0.5 }, uRes: { value: new THREE.Vector2(1, 1) }, uPR: { value: 1 } },
+      vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader: POST_FS, depthTest: false, depthWrite: false,
+    });
+    this.postScene = new THREE.Scene();
+    this.postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.post));
+    const scene = new THREE.Scene();
+    this.scene = scene;
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 6000);
+    scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x05070a, 0.42));
+    const d = new THREE.DirectionalLight(0xffffff, 1.35); d.position.set(70, 110, 95); scene.add(d);
+    const d2 = new THREE.DirectionalLight(0x8fa3b5, 0.45); d2.position.set(-90, 40, -70); scene.add(d2);
+    // 海面：暗い面で水線より下を沈める
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.MeshBasicMaterial({ color: 0x0a0e13, transparent: true, opacity: 0.86, depthWrite: false }));
+    sea.rotation.x = -Math.PI / 2; sea.renderOrder = 10; scene.add(sea);
+    // 立ち上げで艦尾から描き出す切り口（ふだんは切らない）
+    this.clip = { line: new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e5), fill: new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e5) };
+    this.built = new Map();
+    this.cur = null;
+    this.grid = null;
+    this.size = '';
+    this.target = new THREE.Vector3();
+  }
+
+  /** 艦級の立体を場に置く（組んだものは KEEP_BUILT まで覚える） */
+  use(cls, data, country) {
+    let b = this.built.get(cls);
+    if (b) this.built.delete(cls);
+    else b = buildHolo(this.T, data, this.clip);
+    this.built.set(cls, b);
+    for (const [k, old] of this.built) {
+      if (this.built.size <= KEEP_BUILT) break;
+      if (old === b) continue;
+      if (old === this.cur) { this.scene.remove(old.G); this.cur = null; }
+      disposeHolo(old);
+      this.built.delete(k);
+    }
+    if (this.cur !== b) {
+      if (this.cur) this.scene.remove(this.cur.G);
+      this.scene.add(b.G);
+      this.cur = b;
+      this.makeGrid(b.L);
+    }
+    this.post.uniforms.uTint.value.set(...holoTint(country));
+    this.target.set(0, Math.max(2, b.H * 0.3), 0);
+    return b;
+  }
+
+  /** 足元の格子と方位の輪（艦の長さに合わせる） */
+  makeGrid(L) {
+    const THREE = this.T;
+    if (this.grid) { this.scene.remove(this.grid); this.grid.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); }
+    const step = L > 120 ? 10 : L > 50 ? 5 : 2, R = step * 36, gp = [], gc = [];
+    const push = (a, b, w) => { gp.push(...a, ...b); const ca = w * Math.max(0, 1 - Math.hypot(a[0], a[2]) / R), cb = w * Math.max(0, 1 - Math.hypot(b[0], b[2]) / R); gc.push(ca, ca, ca, cb, cb, cb); };
+    for (let v = -R; v <= R; v += step) {
+      const w = Math.round(v / step) % 5 === 0 ? 0.2 : 0.07;
+      for (let u = -R; u < R; u += step) { push([v, 0.05, u], [v, 0.05, u + step], w); push([u, 0.05, v], [u + step, 0.05, v], w); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(gc, 3));
+    const grid = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false })); grid.renderOrder = 11;
+    const r = L * 0.72, rp = [];
+    for (let i = 0; i < 240; i++) { const a = (i / 240) * Math.PI * 2, b = ((i + 1) / 240) * Math.PI * 2; rp.push(Math.cos(a) * r, 0.06, Math.sin(a) * r, Math.cos(b) * r, 0.06, Math.sin(b) * r); }
+    for (let d = 0; d < 360; d += 10) { const a = (d * Math.PI) / 180, l = (d % 90 === 0 ? 0.05 : 0.022) * L; rp.push(Math.cos(a) * r, 0.06, Math.sin(a) * r, Math.cos(a) * (r + l), 0.06, Math.sin(a) * (r + l)); }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3));
+    const ring = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xd5dde4, transparent: true, opacity: 0.28, depthWrite: false })); ring.renderOrder = 11;
+    this.grid = new THREE.Group(); this.grid.add(grid, ring); this.scene.add(this.grid);
+  }
+
+  /** 描く大きさ（CSS の px と画素の比） */
+  setSize(w, h, pr) {
+    const key = `${w}x${h}@${pr}`;
+    if (this.size !== key) {
+      this.size = key;
+      this.renderer.setPixelRatio(pr);
+      this.renderer.setSize(w, h, false);
+      this.rt.setSize(Math.max(1, Math.round(w * pr * 0.8)), Math.max(1, Math.round(h * pr * 0.8)));
+      this.post.uniforms.uRes.value.set(w * pr, h * pr);
+      this.post.uniforms.uPR.value = pr;
+      this.camera.aspect = w / h;
+      this.camera.fov = w < h ? 40 : 30;
+      this.camera.updateProjectionMatrix();
+    }
+    for (const m of this.cur?.mats ?? []) m.resolution.set(w, h);
+  }
+
+  /** 艦の全長が画面に収まる、斜め上からの位置（az は縦の軸まわりの角度） */
+  isoPosition(az, out = new this.T.Vector3()) {
+    const b = this.cur;
+    const k = Math.max(b.L, 40) / 180;
+    const cam = this.camera;
+    const f = Math.max(1, Math.tan(((cam.aspect < 1.2 ? 20 : 24) * Math.PI) / 180) / (Math.tan((cam.fov * Math.PI) / 360) * cam.aspect));
+    out.set(ISO[0] * k * f, ISO[1] * k * f, ISO[2] * k * f).applyAxisAngle(new this.T.Vector3(0, 1, 0), az);
+    return out.add(this.target);
+  }
+
+  /** 1 枚描く。t は時刻（秒、走査線とちらつきの種）、gl はちらつきの強さ */
+  render(t = 3, gl = 0) {
+    const r = this.renderer;
+    this.post.uniforms.uT.value = t;
+    this.post.uniforms.uGl.value = gl;
+    r.setClearColor(0, 0);
+    r.setRenderTarget(this.rt); r.clear(); r.render(this.scene, this.camera);
+    r.setRenderTarget(null); r.render(this.postScene, this.postCam);
+  }
+}
+
+// ---- 画面との繋ぎ ----
+let ctx = null; // { db, nameOf, doc, win, viewer, failed, io, queue, busy, dialog }
+
+/** 立体を使う準備（起動のとき 1 度）。db は索引、nameOf は艦級の名前 */
+export function setupHolo({ db, nameOf, doc = document, win = window, root }) {
+  ctx = { db, nameOf, doc, win, viewer: null, failed: false, io: null, queue: [], running: false, dialog: null, drag: null };
+  root.addEventListener('pointerdown', onPointerDown);
+  root.addEventListener('pointermove', onPointerMove);
+  root.addEventListener('pointerup', onPointerUp);
+  root.addEventListener('pointercancel', onPointerUp);
+  root.addEventListener('keydown', onKey);
+  if ('IntersectionObserver' in win) {
+    ctx.io = new win.IntersectionObserver((entries) => {
+      for (const en of entries) {
+        const fig = en.target;
+        fig.holoVisible = en.isIntersecting;
+        if (en.isIntersecting) enqueue(fig);
+        else freeCanvas(fig);
+      }
+    }, { rootMargin: '600px 0px' });
+  }
+}
+
+/** 頁が描き直されたら、前の頁の節の立体を見張るのをやめる */
+export function resetHolo() {
+  if (!ctx) return;
+  ctx.io?.disconnect();
+  ctx.queue.length = 0;
+}
+
+/** 描いた節の中の立体を見張り始める（見えてきたら描く） */
+export function observeHolos(el) {
+  if (!ctx || !ctx.db.holo?.size) return;
+  for (const fig of el.querySelectorAll('figure.holo')) {
+    if (fig.dataset.hobs) continue;
+    fig.dataset.hobs = '1';
+    if (ctx.failed) { fallback(fig); continue; }
+    if (ctx.io) ctx.io.observe(fig);
+    else enqueue(fig);
+  }
+}
+
+/** 見えなくなった節の canvas を空にする（描いた絵のメモリを返す） */
+function freeCanvas(fig) {
+  const cv = fig.querySelector('canvas.holo-cv');
+  if (cv && fig.dataset.drawn) { cv.width = 0; cv.height = 0; delete fig.dataset.drawn; }
+}
+
+function enqueue(fig) {
+  if (fig.dataset.drawn || ctx.queue.includes(fig)) return;
+  if (saveData(ctx.win) && !ctx.viewer) { setMsg(fig, 'データ節約の設定のため、押すと立体を読み込みます'); return; }
+  ctx.queue.push(fig);
+  pump();
+}
+
+/** 描く道具と描き場を用意する（失敗したら以後は側面図に替える） */
+async function viewer() {
+  if (ctx.viewer) return ctx.viewer;
+  try {
+    const THREE = await loadThree(ctx.db.holoThree, ctx.doc, ctx.win);
+    ctx.viewer ??= new Viewer(THREE);
+    return ctx.viewer;
+  } catch (e) {
+    ctx.failed = true;
+    for (const fig of ctx.doc.querySelectorAll('figure.holo')) fallback(fig);
+    ctx.queue.length = 0;
+    throw e;
+  }
+}
+
+/** 節の立体を 1 つずつ描く（頁の送りを止めないよう、1 つごとに間を空ける） */
+async function pump() {
+  if (ctx.running) return;
+  ctx.running = true;
+  try {
+    while (ctx.queue.length && !ctx.dialog) {
+      const fig = ctx.queue.shift();
+      if (!fig.isConnected || fig.dataset.drawn || fig.holoVisible === false) continue;
+      try {
+        await drawInline(fig);
+      } catch {
+        if (ctx.failed) break;
+        setMsg(fig, '立体を読み込めません');
+      }
+      await new Promise((r) => setTimeout(r, 16));
+    }
+  } finally {
+    ctx.running = false;
+  }
+}
+
+function setMsg(fig, text) {
+  const m = fig.querySelector('.holo-msg');
+  if (m) { m.textContent = text; m.hidden = !text; }
+}
+
+/** 節の立体を描く（描き場で描いて、節の canvas に写す） */
+async function drawInline(fig) {
+  const cls = fig.dataset.holo;
+  const h = ctx.db.holo.get(cls);
+  const cv = fig.querySelector('canvas.holo-cv');
+  if (!h || !cv) return;
+  const [v, data] = await Promise.all([viewer(), loadData(h.data)]);
+  if (ctx.dialog || !fig.isConnected) { ctx.queue.push(fig); return; }
+  paint(fig, v, cls, data);
+}
+
+function paint(fig, v, cls, data) {
+  const cv = fig.querySelector('canvas.holo-cv');
+  const w = Math.max(1, Math.round(cv.clientWidth || cv.parentElement?.clientWidth || 360));
+  const hh = Math.max(1, Math.round(w * INLINE_RATIO));
+  const pr = Math.min(ctx.win.devicePixelRatio || 1, 2);
+  v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
+  v.setSize(w, hh, pr);
+  v.camera.position.copy(v.isoPosition(Number(fig.dataset.az) || 0));
+  v.camera.lookAt(v.target);
+  v.render(3, 0);
+  if (cv.width !== Math.round(w * pr)) cv.width = Math.round(w * pr);
+  if (cv.height !== Math.round(hh * pr)) cv.height = Math.round(hh * pr);
+  cv.getContext('2d').drawImage(v.renderer.domElement, 0, 0, cv.width, cv.height);
+  fig.holoData = data;
+  fig.dataset.drawn = '1';
+  setMsg(fig, '');
+}
+
+/** 回した節の立体を描き直す（次のコマで 1 度だけ） */
+function redraw(fig) {
+  if (fig.holoPending) return;
+  fig.holoPending = true;
+  ctx.win.requestAnimationFrame(() => {
+    fig.holoPending = false;
+    if (ctx.viewer && fig.holoData && !ctx.dialog && fig.isConnected) paint(fig, ctx.viewer, fig.dataset.holo, fig.holoData);
+  });
+}
+
+// ---- 節の立体：横になぞると回る（縦のなぞりは頁の送り。CSS の touch-action: pan-y）----
+function onPointerDown(ev) {
+  const btn = ev.target.closest?.('.holo-open');
+  if (!btn || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  const fig = btn.closest('figure.holo');
+  ctx.drag = { fig, id: ev.pointerId, x: ev.clientX, y: ev.clientY, az: Number(fig.dataset.az) || 0, moved: false };
+}
+function onPointerMove(ev) {
+  const d = ctx.drag;
+  if (!d || ev.pointerId !== d.id) return;
+  const dx = ev.clientX - d.x, dy = ev.clientY - d.y;
+  if (!d.moved) {
+    if (Math.abs(dx) < DRAG_SLOP || Math.abs(dx) < Math.abs(dy)) return;
+    d.moved = true;
+    ev.target.setPointerCapture?.(ev.pointerId);
+  }
+  d.fig.dataset.az = String(d.az + dx * DRAG_RAD_PER_PX);
+  redraw(d.fig);
+}
+function onPointerUp(ev) {
+  const d = ctx.drag;
+  if (!d || ev.pointerId !== d.id) return;
+  if (d.moved) d.fig.holoDragEnd = Date.now();
+  ctx.drag = null;
+}
+function onKey(ev) {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const fig = ev.target.closest?.('.holo-open')?.closest('figure.holo');
+  if (!fig) return;
+  ev.preventDefault();
+  fig.dataset.az = String((Number(fig.dataset.az) || 0) + (ev.key === 'ArrowLeft' ? -KEY_RAD : KEY_RAD));
+  redraw(fig);
+}
+
+/** なぞった直後の「押した」は拡大にしない（なぞり終わりに click が来るため） */
+export function justDragged(fig, now = Date.now()) {
+  return !!fig.holoDragEnd && now - fig.holoDragEnd < 400;
+}
+
+/** 描けない端末：側面図があれば側面図に替え、無ければ断りを出す */
+function fallback(fig) {
+  const cls = fig.dataset.holo;
+  const p = ctx.db.profiles?.get(cls);
+  const html = p ? profileHtml(cls, p, ctx.nameOf(cls)) : '';
+  if (html) fig.outerHTML = html;
+  else setMsg(fig, 'この端末では立体を表示できません');
+}
+
+// ---- 拡大の枠 ----
+
+/** 枠の中に立体を出す（js/profile.js の openProfile が呼ぶ） */
+export async function mountHoloDialog(dlg, cls) {
+  if (!ctx) return;
+  const stage = dlg.querySelector('.holo-stage');
+  const h = ctx.db.holo.get(cls);
+  const st = { dlg, stop: false, raf: 0, ro: null, controls: null };
+  ctx.dialog = st;
+  const rotBtn = dlg.querySelector('.holo-rot');
+  const reduce = reduced(ctx.win);
+  let autoRot = !reduce;
+  let intro = !reduce;
+  const setRot = (v) => { autoRot = v; rotBtn?.setAttribute('aria-pressed', String(v)); };
+  setRot(autoRot);
+  rotBtn?.addEventListener('click', () => setRot(!autoRot));
+  let v, data;
+  try {
+    [v, data] = await Promise.all([viewer(), loadData(h.data)]);
+  } catch {
+    if (st.stop) return;
+    const p = ctx.db.profiles?.get(cls);
+    stage.innerHTML = `<p class="holo-msg">この端末では立体を表示できません</p>${p ? `<div class="prof-big">${profileSvg(p, `${ctx.nameOf(cls)}の側面図`)}</div>` : ''}`;
+    rotBtn?.remove();
+    return;
+  }
+  if (st.stop || ctx.dialog !== st) return;
+  const THREE = v.T;
+  const b = v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
+  stage.textContent = '';
+  const canvas = v.renderer.domElement;
+  canvas.className = 'holo-gl';
+  stage.appendChild(canvas);
+  const size = () => {
+    const w = Math.max(1, stage.clientWidth), hh = Math.max(1, stage.clientHeight);
+    v.setSize(w, hh, Math.min(ctx.win.devicePixelRatio || 1, 2));
+  };
+  size();
+  const controls = new THREE.OrbitControls(v.camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.2; controls.rotateSpeed = 0.9; controls.enablePan = false;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.minDistance = b.L * 0.35; controls.maxDistance = b.L * 4;
+  controls.target.copy(v.target);
+  controls.addEventListener('start', () => { intro = false; setRot(false); });
+  st.controls = controls;
+  if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(size); st.ro.observe(stage); }
+  // 立ち上げ：上から降りてきて、艦尾から描き出す（動きを減らす設定では、すぐ斜め上から）
+  const iso = v.isoPosition(0);
+  const from = v.target.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(Math.max(b.L, 40) / 180));
+  v.camera.position.copy(reduce ? iso : from);
+  const T0 = ctx.win.performance.now();
+  let glAt = 2, glEnd = 0;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const up = new THREE.Vector3(0, 1, 0);
+  const frame = () => {
+    if (st.stop) return;
+    const t = reduce ? 99 : (ctx.win.performance.now() - T0) / 1000;
+    const half = (b.L / 2) * 1.06;
+    v.clip.line.constant = t > 1.8 ? 1e5 : -half + 2 * half * ease(clamp((t - 0.5) / 1.3));
+    v.clip.fill.constant = t > 2.2 ? 1e5 : -half + 2 * half * ease(clamp((t - 0.9) / 1.3));
+    let gl = 0;
+    if (!reduce) {
+      if (t > glAt) { glEnd = t + 0.08 + Math.random() * 0.25; glAt = t + 0.8 + Math.random() * 2.2; v.post.uniforms.uGY.value = 0.2 + Math.random() * 0.6; }
+      gl = t < glEnd ? 1 : 0;
+      for (const m of b.mats) m.opacity = m.userData.op * (gl ? 0.4 + Math.random() * 0.6 : 0.82 + Math.random() * 0.18);
+    }
+    if (intro) {
+      const u = ease(clamp(t / 2.8));
+      v.camera.position.lerpVectors(from, iso, u);
+      if (u >= 1) intro = false;
+    } else if (autoRot) {
+      v.camera.position.sub(controls.target).applyAxisAngle(up, 0.0025).add(controls.target);
+    }
+    controls.update();
+    v.render(t, gl);
+    st.raf = ctx.win.requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+/** 枠を閉じたら立体を片づける（節の立体の描き直しを続ける） */
+export function unmountHoloDialog() {
+  const st = ctx?.dialog;
+  if (!st) return;
+  st.stop = true;
+  ctx.win.cancelAnimationFrame?.(st.raf);
+  st.ro?.disconnect();
+  st.controls?.dispose();
+  const v = ctx.viewer;
+  if (v) {
+    v.clip.line.constant = 1e5;
+    v.clip.fill.constant = 1e5;
+    for (const m of v.cur?.mats ?? []) m.opacity = m.userData.op;
+    v.renderer.domElement.remove();
+    v.size = '';
+  }
+  ctx.dialog = null;
+  // データ節約で待たせていた節も、道具が読めたので描く
+  for (const fig of ctx.doc.querySelectorAll('figure.holo')) if (fig.holoVisible && !fig.dataset.drawn) enqueue(fig);
+  pump();
+}
+
+/** 拡大の枠の繋ぎ（js/profile.js の openProfile に渡す） */
+export const holoHooks = { mount: mountHoloDialog, unmount: unmountHoloDialog };
+
+/** 試験用：中の状態を見る */
+export const _state = () => ctx;

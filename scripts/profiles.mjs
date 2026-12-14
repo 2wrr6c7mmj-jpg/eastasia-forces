@@ -91,6 +91,21 @@ export function svgSize(svg) {
 export const profilePath = (cls, buf) => `${PROFILE_DIR}/${cls}.${createHash('sha256').update(buf).digest('hex').slice(0, 8)}.svg`;
 
 /**
+ * 図の出典の文・元の頁・利用条件（側面図と立体で同じ形）。名前と URL の分からない利用条件、https でない URL は止める
+ */
+export function profileMeta(row, svg) {
+  const credit = profileCredit(row, svg);
+  const code = row.source.license;
+  const lic = PROFILE_LICENSES[code];
+  if (!lic) throw new Error(`${row.class}：利用条件 ${code} の名前と URL が無い`);
+  const page = sourcePage(row.source);
+  if (!/^https:\/\/[^\s"<>]+$/.test(page ?? '')) throw new Error(`${row.class}：元の頁の URL が https で始まらない（${page}）`);
+  if (!/^https:\/\/[^\s"<>]+$/.test(lic.url)) throw new Error(`${row.class}：利用条件の URL が https で始まらない（${lic.url}）`);
+  const pageLabel = ['shipbucket', 'oni_guide'].includes(row.source.kind) ? '原図' : '原写真';
+  return { credit, page, page_label: pageLabel, license: { code, ...lic } };
+}
+
+/**
  * 公開の出力に入れる側面図と一覧を組む。
  * 返り値：files（{path, buf} の配列）と index（艦級の ID → {svg, w, h, credit, page, page_label, license}）
  */
@@ -102,19 +117,12 @@ export function buildProfiles(root, classIds) {
     if (index[row.class]) throw new Error(`${row.class}：側面図が 2 つある`);
     if (classIds && !classIds.has(row.class)) throw new Error(`${row.class}：data/classes.json に無い艦級`);
     const raw = readFileSync(join(root, 'profiles/svg', `${row.class}.svg`), 'utf8');
-    const credit = profileCredit(row, raw);
+    const meta = profileMeta(row, raw);
     const svg = transformSvg(raw, row.class);
     const buf = Buffer.from(svg);
     const path = profilePath(row.class, buf);
     files.push({ path, buf });
-    const code = row.source.license;
-    const lic = PROFILE_LICENSES[code];
-    if (!lic) throw new Error(`${row.class}：利用条件 ${code} の名前と URL が無い`);
-    const page = sourcePage(row.source);
-    if (!/^https:\/\/[^\s"<>]+$/.test(page ?? '')) throw new Error(`${row.class}：元の頁の URL が https で始まらない（${page}）`);
-    if (!/^https:\/\/[^\s"<>]+$/.test(lic.url)) throw new Error(`${row.class}：利用条件の URL が https で始まらない（${lic.url}）`);
-    const pageLabel = ['shipbucket', 'oni_guide'].includes(row.source.kind) ? '原図' : '原写真';
-    index[row.class] = { svg: path, ...svgSize(svg), credit, page, page_label: pageLabel, license: { code, ...lic } };
+    index[row.class] = { svg: path, ...svgSize(svg), ...meta };
   }
   return { files, index };
 }

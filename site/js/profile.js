@@ -1,7 +1,11 @@
-// 艦級の側面図。艦級の節の写真の上に出し、押すと拡大の枠（dialog）で大きく見せる。
+// 艦級の側面図と立体（ホログラム）。艦級の節の写真の上に出し、押すと拡大の枠（dialog）で大きく見せる。
+// 立体のデータがある艦級は立体（描くのは js/holo.js）、無い艦級は側面図。
 // 図は公開の出力の profiles/<艦級>.<hash>.svg を <use> で読む（外形の線と面は currentColor なので、強調の色が当たる）。
 // 図の左上の出典の文字は小さいので、同じ文を読める大きさで下に添え、元の図・写真の頁と利用条件の条文へ link する。
 import { esc, extLink } from './html.js';
+
+/** 拡大の枠の見出しの id */
+export const PROFILE_TITLE_ID = 'prof-title';
 
 /** 公開の出力に置いた側面図の道筋か（profiles/ の下の svg だけ。外部の URL は使わない） */
 export const isLocalProfile = (p) => typeof p === 'string' && /^profiles\/[A-Za-z0-9][A-Za-z0-9._-]*\.[0-9a-f]{8}\.svg$/.test(p);
@@ -29,8 +33,39 @@ export function profileHtml(cls, p, name) {
 </figure>`;
 }
 
+/** 節の立体の絵の縦横比（高さ ÷ 幅。CSS の .holo-open の aspect-ratio 16 / 9 と同じ） */
+export const INLINE_RATIO = 9 / 16;
+
+/** 公開の出力に置いた立体のデータの道筋か（holo/ の下の json だけ） */
+export const isLocalHolo = (p) => typeof p === 'string' && /^holo\/[A-Za-z0-9][A-Za-z0-9._-]*\.[0-9a-f]{8}\.json$/.test(p);
+
+/** 立体の注記：推定であること・データに無く推定した値・非営利の条件 */
+export function holoNoteHtml(h) {
+  const est = (h.est ?? []).filter((e) => typeof e === 'string');
+  return `<div class="holo-note">立体は側面図と全長・全幅・喫水から起こした推定で、幅・断面・上部構造の奥行きは概略です${est.length ? `（${esc(est.join('・'))}はデータに無く、推定）` : ''}。${h.nc ? 'Shipbucket の図に手を加えたもので、非営利でのみ使えます。' : ''}</div>`;
+}
+
+/**
+ * 艦級の節の立体（横になぞると回り、押すと拡大）。h は holo.json の classes の 1 行。
+ * 中身（canvas）は見えてきたときに js/holo.js が描く。データが無い・道筋が崩れているときは何も出さない。
+ */
+export function holoHtml(cls, h, name) {
+  if (!h || !isLocalHolo(h.data) || !h.credit) return '';
+  return `<figure class="holo" data-holo="${esc(cls)}">
+<button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">拡大</span><span class="holo-tip" aria-hidden="true">横になぞると回る</span></button>
+<figcaption>${profileCreditHtml(h)}${holoNoteHtml(h)}</figcaption>
+</figure>`;
+}
+
+/** 立体の拡大の枠の中身（描く所は js/holo.js が埋める） */
+export function holoDialogHtml(h, name) {
+  return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
+<div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
+<div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。橙の小さな形は大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
+<div class="prof-dc">${profileCreditHtml(h)}${holoNoteHtml(h)}</div>`;
+}
+
 /** 拡大の枠の中身 */
-export const PROFILE_TITLE_ID = 'prof-title';
 export function profileDialogHtml(p, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　側面図</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <p class="prof-hint">図は横に送って見られます</p>
@@ -42,14 +77,16 @@ export function profileDialogHtml(p, name) {
 const state = new WeakMap();
 
 /**
- * 拡大の枠を開く。fig は押された .prof、db は索引（図の一覧）、nameOf は艦級の名前、win は window（history）。
+ * 拡大の枠を開く。fig は押された .prof か .holo、db は索引（図の一覧）、nameOf は艦級の名前、win は window（history）。
+ * 立体（.holo）は、枠を開いたら hooks.mount(枠, 艦級)、閉じたら hooks.unmount(枠) を呼ぶ（描くのは js/holo.js）。
  * 開くときに履歴を 1 つ積む（URL は変えない）。スマホの「戻る」でその履歴が戻ると枠を閉じ、頁は変わらない。
  * 「閉じる」・Esc・枠の外（背景）で閉じたときは、積んだ履歴を戻して消す。
  * 閉じたら押したボタンへ戻る（頁が描き直されてボタンが無ければ、どこにも移さない）。
  */
-export function openProfile(doc, fig, db, nameOf, win) {
-  const cls = fig.dataset.prof;
-  const p = db.profiles.get(cls);
+export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
+  const holo = fig.dataset.holo;
+  const cls = holo ?? fig.dataset.prof;
+  const p = holo ? db.holo?.get(cls) : db.profiles.get(cls);
   if (!p) return null;
   let dlg = doc.querySelector('dialog.prof-dlg');
   if (!dlg) {
@@ -64,6 +101,8 @@ export function openProfile(doc, fig, db, nameOf, win) {
     dlg.addEventListener('close', () => {
       const st = state.get(dlg) ?? {};
       state.delete(dlg);
+      if (st.holo) st.hooks?.unmount?.(dlg);
+      dlg.classList?.remove('holo-dlg');
       dlg.innerHTML = '';
       // 自分で閉じたときだけ、積んだ履歴を戻す（戻る・# の変化で閉じたときは、履歴はもう動いている）
       if (st.pushed && !st.byHistory) st.win?.history?.back();
@@ -72,18 +111,23 @@ export function openProfile(doc, fig, db, nameOf, win) {
     });
   }
   if (dlg.open) return dlg;
-  const st = { opener: fig.querySelector('.prof-open'), win, pushed: false, byHistory: false };
+  const st = { opener: fig.querySelector(holo ? '.holo-open' : '.prof-open'), win, pushed: false, byHistory: false, holo: !!holo, hooks };
   if (win?.history?.pushState) {
     win.history.pushState({ ...(win.history.state ?? {}), eafProf: cls }, '');
     st.pushed = true;
   }
   state.set(dlg, st);
   dlg.dataset.prof = cls;
-  dlg.innerHTML = profileDialogHtml(p, nameOf(cls));
+  dlg.innerHTML = holo ? holoDialogHtml(p, nameOf(cls)) : profileDialogHtml(p, nameOf(cls));
+  dlg.classList?.toggle('holo-dlg', !!holo);
   dlg.showModal();
-  // 狭い画面では図を画面より広く出すので、横に送れる箱の真ん中から見せる
-  const big = dlg.querySelector('.prof-big');
-  big.scrollLeft = (big.scrollWidth - big.clientWidth) / 2;
+  if (holo) {
+    hooks.mount?.(dlg, cls);
+  } else {
+    // 狭い画面では図を画面より広く出すので、横に送れる箱の真ん中から見せる
+    const big = dlg.querySelector('.prof-big');
+    big.scrollLeft = (big.scrollWidth - big.clientWidth) / 2;
+  }
   dlg.querySelector('.prof-x').focus();
   return dlg;
 }
