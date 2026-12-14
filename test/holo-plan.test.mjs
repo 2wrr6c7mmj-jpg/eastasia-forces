@@ -563,9 +563,11 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     assert.ok(holoEstimate(h, EST.holo.narrow) > holoEstimate({ ...h, plan: undefined }, EST.holo.narrow), id);
   }
   // 平面の無い艦級は行を出さない
-  const none = classes['CN-cls-052D'];
-  assert.equal(holoPlanHtml(none), '');
-  assert.ok(!holoHtml('CN-cls-052D', none, 'X').includes('holo-plan'));
+  // 例は平面の無い艦級から選ぶ（艦級に平面を足しても試験を書き換えない）
+  const noneId = ships.map((s) => s.id).sort().find((id) => !plans.includes(id));
+  const none = classes[noneId];
+  assert.equal(holoPlanHtml(none), '', noneId);
+  assert.ok(!holoHtml(noneId, none, 'X').includes('holo-plan'), noneId);
   // 崩れた行：外の URL でない link は捨て、文字は esc を通す
   const evil = { ...classes['CN-cls-055'], plan: { text: '<img src=x onerror=alert(1)>', links: [['写真1', 'javascript:alert(1)'], ['写真2', 'https://example.com/a?b=1&c=2']] } };
   const html = holoPlanHtml(evil);
