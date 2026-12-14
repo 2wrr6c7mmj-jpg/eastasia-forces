@@ -12,7 +12,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { profileMeta } from './profiles.mjs';
-import { deckLine } from '../site/js/holo-geom.js';
+import { deckLine, HOLO_PLAN_GEOM } from '../site/js/holo-geom.js';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -119,8 +119,8 @@ export function planShapeOf(plan) {
   if (plan.fins?.length) g.fins = plan.fins.map((f) => pick(f, ['x', 'y', 'span', 'tip', 't']));
   return g;
 }
-/** 形の hash（平面の形と側面図の外形。holo_fit.py が checks に書く） */
-export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline])).digest('hex').slice(0, 12);
+/** 形の hash（平面の形・側面図の外形・組み立ての仕組みの版。holo_fit.py が checks に書く。仕組みが変われば測り直しを求める） */
+export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline, HOLO_PLAN_GEOM])).digest('hex').slice(0, 12);
 
 /** 平面の外形（half と center、か port と stbd の [艦尾からの m, z] の並び）を確かめ、x → [左舷の z, 右舷の z] と x の範囲を返す */
 function planOutline(o, where, Lm, fail) {
