@@ -38,8 +38,8 @@ const built = () => (cache ??= buildHolo(ROOT, classIds));
 const ship = (id) => ships.find((s) => s.id === id);
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
 
-test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ（3 艦級：055・003・ひゅうが）', () => {
-  assert.deepEqual(plans.sort(), ['CN-cls-003', 'CN-cls-055', 'JP-cls-hyuga']);
+test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ（4 艦級：055・003・ひゅうが・まや）', () => {
+  assert.deepEqual(plans.sort(), ['CN-cls-003', 'CN-cls-055', 'JP-cls-hyuga', 'JP-cls-maya']);
   assert.deepEqual(ships.filter((s) => s.plan).map((s) => s.id).sort(), plans.sort());
   const { classes } = built().index;
   for (const s of ships) assert.equal(!!classes[s.id].plan, !!s.plan, s.id);
