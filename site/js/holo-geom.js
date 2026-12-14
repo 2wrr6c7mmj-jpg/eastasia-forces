@@ -71,7 +71,9 @@ const smooth = (a, w) => a.map((_, i) => { let s = 0, n = 0; for (let k = Math.m
  * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
  */
 export function buildHolo(THREE, s, clip = {}) {
-  const L = s.L, B = s.B, T = s.T, P = s.outline, hb = B / 2;
+  const L = s.L, T = s.T, P = s.outline, plan = s.plan || null;
+  // 平面のデータがあれば、船体の幅は船体の幅（hull_beam）を使う（空母の全幅は飛行甲板の幅で、船体は細い）
+  const B = (plan && plan.hull_beam) || s.B, hb = B / 2;
   const G = new THREE.Group();
   const buckets = { b: [], m: [], d: [], a: [] };
   const seg = (k, a, b) => buckets[k].push(a.x, a.y, a.z, b.x, b.y, b.z);
@@ -105,22 +107,58 @@ export function buildHolo(THREE, s, clip = {}) {
     DECK = smooth(DECK, Math.round(N * 0.012)).map((v, i) => Math.min(v, TOP[i]));
   }
   const deckAt = (x) => at(DECK, x);
+  // ---- 平面のデータ（艦尾からの m）を立体の x に写す ----
+  const lerpT = (tab, x) => { if (!tab || !tab.length) return null; if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [x0, v0] = tab[i - 1], [x1, v1] = tab[i]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); } return tab[tab.length - 1][1]; };
+  const PX = plan ? (xs) => xa + (xs * (xb - xa)) / (plan.length_m || (xb - xa)) : null; // 艦尾からの m → 立体の x
+  const IPX = plan ? (x) => ((x - xa) * (plan.length_m || (xb - xa))) / (xb - xa) : null;
+  /** 平面の外形（half か port・stbd）→ {zp(x), zs(x), x0, x1}。x は立体の x */
+  const sides = (o) => {
+    if (!o) return null;
+    const c = o.center || 0, map = (t) => t.map(([x, v]) => [PX(x), v]);
+    const S = o.half ? map(o.half.map(([x, h]) => [x, c + h])) : map(o.stbd), Pp = o.half ? map(o.half.map(([x, h]) => [x, c - h])) : map(o.port);
+    const x0 = Math.min(S[0][0], Pp[0][0]), x1 = Math.max(S[S.length - 1][0], Pp[Pp.length - 1][0]);
+    return { zs: (x) => lerpT(S, x), zp: (x) => lerpT(Pp, x), x0, x1 };
+  };
 
   // ---- 船体 ----
   const hullMesh = (pos, idx) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, fill); G.add(m); return m; };
-  let halfAt; // (x,y) → 舷側の z
+  let halfAt; // (x,y,sd) → 舷側の外向きの距離（sd×z）
   let hullHalf;
   if (!s.sub) {
     const wlS = scanX(0.15, -1) ?? xa + L * 0.02, wlB = scanX(0.15, 1) ?? xb - L * 0.05;
     const half = (x, a, b) => { const u0 = (x - a) / (b - a); let h = hb * (0.86 + 0.14 * Math.min(1, u0 / 0.18)); const t0 = 0.58; if (u0 > t0) { const u = Math.min(1, (u0 - t0) / (1 - t0)); h *= Math.pow(1 - u * u, 0.8); } return Math.max(h, 0); };
-    const lev = [
-      { y: (x) => deckAt(x), f: 1, a: xa, b: xb },
-      { y: (x) => deckAt(x) * 0.45, f: 0.98, a: (xa + wlS) / 2, b: (xb + wlB) / 2 },
-      { y: () => 0, f: 0.9, a: wlS, b: wlB },
-      { y: () => -T * 0.55, f: 0.72, a: wlS + L * 0.02, b: wlB - L * 0.03 },
-      { y: () => -T, f: 0, a: wlS + L * 0.05, b: wlB - L * 0.06 },
-    ];
-    const pt = (Lv, x, sd) => { const c = Math.min(Lv.b, Math.max(Lv.a, x)); return new THREE.Vector3(c, Lv.y(c), sd * Lv.f * half(c, Lv.a, Lv.b)); };
+    const hp = plan && plan.hull ? sides(plan.hull.deck) : null;
+    let lev, pt;
+    if (!hp) {
+      lev = [
+        { y: (x) => deckAt(x), f: 1, a: xa, b: xb },
+        { y: (x) => deckAt(x) * 0.45, f: 0.98, a: (xa + wlS) / 2, b: (xb + wlB) / 2 },
+        { y: () => 0, f: 0.9, a: wlS, b: wlB },
+        { y: () => -T * 0.55, f: 0.72, a: wlS + L * 0.02, b: wlB - L * 0.03 },
+        { y: () => -T, f: 0, a: wlS + L * 0.05, b: wlB - L * 0.06 },
+      ];
+      pt = (Lv, x, sd) => { const c = Math.min(Lv.b, Math.max(Lv.a, x)); return new THREE.Vector3(c, Lv.y(c), sd * Lv.f * half(c, Lv.a, Lv.b)); };
+    } else {
+      // 甲板の縁は平面のとおり。水線は舷の傾き（flare_deg、外へ開く角が +）で甲板の縁から内へ寄せ、艦首・艦尾は水線の長さに縮める
+      const tf = Math.tan(((plan.hull.flare_deg ?? 6) * Math.PI) / 180);
+      const a0 = Math.max(xa, hp.x0), b0 = Math.min(xb, hp.x1);
+      const wl = plan.hull.wl ? sides(plan.hull.wl) : null;
+      const remap = (x, a, b) => a0 + ((x - a) * (b0 - a0)) / ((b - a) || 1);
+      const deckZ = (x, sd) => (sd > 0 ? hp.zs(x) : hp.zp(x));
+      const inset = (x, sd, yy, a, b) => { const xx = remap(x, a, b); const zc = (hp.zs(xx) + hp.zp(xx)) / 2; const hw = Math.max(0, (deckZ(xx, sd) - zc) * sd - Math.max(0, deckAt(xx) - yy) * tf); return zc + sd * hw; };
+      const wlZ = (x, sd, a, b) => (wl ? (sd > 0 ? wl.zs(remap(x, a, b)) : wl.zp(remap(x, a, b))) : inset(x, sd, 0, a, b));
+      // 張り出す板（decks）の下では、船体の上の面を板の上より下に置く（船体の面が板から出ないように）
+      const caps = (plan.decks || []).map((dk) => ({ s: sides(dk), top: dk.y[1] - 0.05 })).filter((c) => c.s);
+      const topAt = (x) => { let y = deckAt(x); for (const c of caps) if (x >= c.s.x0 && x <= c.s.x1) y = Math.min(y, c.top); return y; };
+      lev = [
+        { y: (x) => topAt(x), a: a0, b: b0, z: (x, sd) => deckZ(x, sd) },
+        { y: (x) => deckAt(x) * 0.45, a: (a0 + wlS) / 2, b: (b0 + wlB) / 2, z: (x, sd, Lv) => { const d = deckZ(remap(x, Lv.a, Lv.b), sd), w = wlZ(x, sd, Lv.a, Lv.b); return w + (d - w) * 0.45; } },
+        { y: () => 0, a: wlS, b: wlB, z: (x, sd, Lv) => wlZ(x, sd, Lv.a, Lv.b) },
+        { y: () => -T * 0.55, a: wlS + L * 0.02, b: wlB - L * 0.03, z: (x, sd, Lv) => 0.8 * wlZ(x, sd, Lv.a, Lv.b) },
+        { y: () => -T, a: wlS + L * 0.05, b: wlB - L * 0.06, z: () => 0 },
+      ];
+      pt = (Lv, x, sd) => { const c = Math.min(Lv.b, Math.max(Lv.a, x)); return new THREE.Vector3(c, Lv.y(c), Lv.z(c, sd, Lv)); };
+    }
     const S = []; for (let i = 0; i <= 140; i++) S.push(xa + ((xb - xa) * i) / 140);
     const pos = [], idx = []; let n = 0; const add = (v) => { pos.push(v.x, v.y, v.z); return n++; };
     for (const sd of [1, -1]) for (let j = 0; j < lev.length - 1; j++) { let pr = null; for (const x of S) { const a = add(pt(lev[j], x, sd)), b = add(pt(lev[j + 1], x, sd)); if (pr) idx.push(pr[0], pr[1], a, pr[1], b, a); pr = [a, b]; } }
@@ -136,8 +174,8 @@ export function buildHolo(THREE, s, clip = {}) {
       seg('d', pt(lev[0], x, 1), pt(lev[0], x, -1));
     }
     poly('b', ring, true);
-    halfAt = (x, y) => { const ps = lev.map((Lv) => pt(Lv, x, 1)); for (let i = 0; i < ps.length - 1; i++) { const a = ps[i], b = ps[i + 1]; if (y <= a.y && y >= b.y) { const u = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * u; } } return ps[0].z; };
-    hullHalf = (x) => half(Math.min(xb, Math.max(xa, x)), xa, xb);
+    halfAt = (x, y, sd) => { const ps = lev.map((Lv) => { const v = pt(Lv, x, sd); v.z *= sd; return v; }); for (let i = 0; i < ps.length - 1; i++) { const a = ps[i], b = ps[i + 1]; if (y <= a.y && y >= b.y) { const u = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * u; } } return ps[0].z; };
+    hullHalf = hp ? (x) => Math.max(0.3, (hp.zs(x) - hp.zp(x)) / 2) : (x) => half(Math.min(xb, Math.max(xa, x)), xa, xb);
   } else {
     // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う
     const full = ylo < -0.5, K = 14, S = []; for (let i = 0; i <= 120; i++) S.push(xa + ((xb - xa) * i) / 120);
@@ -158,15 +196,71 @@ export function buildHolo(THREE, s, clip = {}) {
 
   // ---- 上部構造：甲板より上を高さの帯に分け、上下に続く区間を 1 本の柱にまとめて押し出す ----
   const blocks = [];
+  const covered = [];
+  if (plan) {
+    const tess = (C, step) => { const out = []; for (let i = 0; i < C.length; i++) { const a = C[i], b = C[(i + 1) % C.length]; const n = Math.max(1, Math.ceil(Math.abs(b[0] - a[0]) / step)); for (let k = 0; k < n; k++) out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); } return out; };
+    for (const bk of plan.blocks || []) {
+      const sd = sides(bk); if (!sd) continue;
+      const x0 = PX(bk.x[0]), x1 = PX(bk.x[1]);
+      // 側面図と平面（衛星画像）で前後がずれるとき（profile_dx、m）は、側面図の x0−dx〜x1−dx を切り出して平面の位置へ移す
+      const dx = bk.profile_dx ? PX(bk.profile_dx) - PX(0) : 0;
+      const y0 = bk.y && bk.y[0] != null ? bk.y[0] : Math.min(...[x0, (x0 + x1) / 2, x1].map((x) => deckAt(x - dx))) - 0.4;
+      const y1 = bk.y && bk.y[1] != null ? bk.y[1] : H;
+      const C = clipRect(P, x0 - dx, x1 - dx, y0, y1).map(([x, y]) => [x + dx, y]); if (C.length < 3) continue;
+      const cy0 = bk.y && bk.y[0] != null ? y0 : -1e9;
+      covered.push({ x0, x1, y0: cy0, y1 });
+      if (dx) covered.push({ x0: x0 - dx, x1: x1 - dx, y0: cy0, y1 });
+      const tl = Math.tan(((bk.slope_deg || 0) * Math.PI) / 180);
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(tess(C, 0.5).map((p) => new THREE.Vector2(p[0], p[1]))), { depth: 2, bevelEnabled: false }); g.translate(0, 0, -1);
+      const pp = g.attributes.position;
+      const zfun = (x, y, side) => { const zs = sd.zs(x), zp = sd.zp(x), zc = (zs + zp) / 2, h = Math.max(0.05, (zs - zp) / 2 - Math.max(0, y - y0) * tl); return zc + side * h; };
+      for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), y = pp.getY(i); pp.setZ(i, zfun(x, y, pp.getZ(i) > 0 ? 1 : -1)); }
+      g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+      const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+      for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+      eg.dispose();
+      blocks.push({ ra: x0, rb: x1, y0, y1, z: (x, y) => zfun(x, y, 1), zp: (x, y) => zfun(x, y, -1) });
+    }
+    for (const dk of plan.decks || []) {
+      const sd = sides(dk); if (!sd) continue;
+      const [y0, y1] = dk.y; const n = 120, ring = [];
+      for (let i = 0; i <= n; i++) { const x = sd.x0 + ((sd.x1 - sd.x0) * i) / n; ring.push([x, sd.zs(x)]); }
+      for (let i = n; i >= 0; i--) { const x = sd.x0 + ((sd.x1 - sd.x0) * i) / n; ring.push([x, sd.zp(x)]); }
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, z))), { depth: y1 - y0, bevelEnabled: false });
+      const pp = g.attributes.position;
+      for (let i = 0; i < pp.count; i++) { const a = pp.getX(i), b = pp.getY(i), c = pp.getZ(i); pp.setXYZ(i, a, y0 + c, b); }
+      g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+      const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+      for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+      eg.dispose();
+      covered.push({ x0: sd.x0, x1: sd.x1, y0: y0 - 0.5, y1: y1 + 0.5, deck: true });
+    }
+  }
   const Dmin = Math.min(...DECK), bh = Math.max(1.2, L * 0.009), q = hb * 0.12;
   const stacks = [], open = [];
   for (let y0 = Dmin; y0 < H - 0.1; y0 += bh) {
     const y1 = Math.min(H, y0 + bh), ym = (y0 + y1) / 2;
-    const runs = []; for (const yy of [y0 + 0.08, ym, y1 - 0.08]) runs.push(...hRuns(P, yy));
+    const runs = [];
+    for (const yy of [y0 + 0.08, ym, y1 - 0.08]) {
+      let r = hRuns(P, yy);
+      // 張り出す板（decks）の高さ ±0.5 m の切り口は板が受け持つ（甲板の上に細い柱を作らない）
+      for (const c of covered) {
+        if (!c.deck || yy < c.y0 || yy > c.y1) continue;
+        const nx = []; for (const [a, b] of r) { if (b <= c.x0 || a >= c.x1) { nx.push([a, b]); continue; } if (a < c.x0) nx.push([a, c.x0]); if (b > c.x1) nx.push([c.x1, b]); } r = nx;
+      }
+      runs.push(...r);
+    }
     runs.sort((p, r) => p[0] - r[0]);
     const merged = []; for (const r of runs) { const l = merged[merged.length - 1]; if (l && r[0] <= l[1] + 0.05) l[1] = Math.max(l[1], r[1]); else merged.push([...r]); }
     const next = [];
-    for (const [ra, rb] of merged) {
+    // 平面のデータのブロックが覆う x を除く（帯 y0〜y1 に掛かるブロックだけ）。
+    // 張り出す板（decks）の高さ ±0.5 m に真ん中が入る帯も、板が受け持つので自動の上部構造を作らない
+    let pieces = merged;
+    for (const c of covered) {
+      if (c.deck ? ym < c.y0 || ym > c.y1 : y1 <= c.y0 + 0.3 || y0 >= c.y1 - 0.3) continue;
+      const nx = []; for (const [a, b] of pieces) { if (b <= c.x0 || a >= c.x1) { nx.push([a, b]); continue; } if (a < c.x0) nx.push([a, c.x0]); if (b > c.x1) nx.push([c.x1, b]); } pieces = nx;
+    }
+    for (const [ra, rb] of pieces) {
       let any = false; for (let x = ra; x <= rb; x += Math.max(0.3, (rb - ra) / 20)) if (deckAt(x) < y1 - 0.25) { any = true; break; }
       if (!any || rb - ra < 0.25) continue;
       const len = rb - ra, rel = Math.max(0, ym - deckAt((ra + rb) / 2));
@@ -193,22 +287,23 @@ export function buildHolo(THREE, s, clip = {}) {
     eg.dispose();
     blocks.push({ ra, rb, y0: bottom, y1, hw, taper });
   }
-  const wallZ = (x, y) => { let z = null; for (const k of blocks) if (x >= k.ra && x <= k.rb && y >= k.y0 && y <= k.y1) { const v = k.hw * (1 - (k.taper * (y - k.y0)) / ((k.y1 - k.y0) || 1)); if (z === null || v > z) z = v; } return z; };
-  const zAt = (x, y) => { const w = wallZ(x, y); return w !== null && (y > deckAt(x) + 0.1 || s.sub) ? w : halfAt(x, y); };
+  // 壁の z（sd は舷：右舷 +1・左舷 −1）。返すのは「舷の外向きの距離」sd×z。平面のブロックは右舷寄せの面にも貼れる
+  const wallZ = (x, y, sd) => { let z = null; for (const k of blocks) if (x >= k.ra && x <= k.rb && y >= k.y0 && y <= k.y1) { const v = k.z ? sd * (sd > 0 ? k.z(x, y) : k.zp(x, y)) : k.hw * (1 - (k.taper * (y - k.y0)) / ((k.y1 - k.y0) || 1)); if (z === null || v > z) z = v; } return z; };
+  const zAt = (x, y, sd) => { const w = wallZ(x, y, sd); return w !== null && (y > deckAt(x) + 0.1 || s.sub) ? w : halfAt(x, y, sd); };
 
   // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
   const dark = new THREE.MeshBasicMaterial({ color: 0x07090c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, clippingPlanes: clip.fill ? [clip.fill] : [] });
   for (const h of s.holes) {
     if (h.length < 3) continue;
     const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0) continue;
-    const z = zAt(cx, cy) + 0.05;
     const hg = new THREE.ShapeGeometry(new THREE.Shape(h.map((p) => new THREE.Vector2(p[0], p[1]))));
     for (const sd of [1, -1]) {
+      const z = zAt(cx, cy, sd) + 0.05;
       const m = new THREE.Mesh(hg, dark); m.position.z = sd * z; m.userData.noSlice = true; G.add(m);
       poly('m', h.map((p) => new THREE.Vector3(p[0], p[1], sd * (z + 0.02))), true);
     }
   }
-  for (const ln of s.lines) for (const sd of [1, -1]) poly('m', ln.map((p) => new THREE.Vector3(p[0], p[1], sd * (zAt(p[0], p[1]) + 0.04))));
+  for (const ln of s.lines) for (const sd of [1, -1]) poly('m', ln.map((p) => new THREE.Vector3(p[0], p[1], sd * (zAt(p[0], p[1], sd) + 0.04))));
 
   // ---- 大きさの目安：乗用車（右舷の横の海面）----
   const carPos = new THREE.Vector3(0, 0, hb + Math.max(6, L * 0.06));
@@ -261,7 +356,8 @@ export function buildHolo(THREE, s, clip = {}) {
   };
   addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
   addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
-  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb };
+  // auto：自動で作った上部構造の柱（x・y の範囲）。平面のデータの試験で、張り出す板の高さに柱が無いことを見る
+  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })) };
 }
 
 /** 組んだ立体を捨てる（形と材質） */

@@ -77,3 +77,24 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - 色は国で分ける：露・中・朝は赤、日・米・韓は青、それ以外は緑
 - 画面には、側面図の元（作者・利用条件）と、幅・断面・上部構造の奥行きが推定であることを出す。Shipbucket の図から起こした立体は CC BY-NC 4.0 の図に手を加えたもので、非営利でのみ使える
 - 手元で見るとき：`profiles/holo/` で `python3 -m http.server` を動かして開く（`ships.json` を読み込むため、ファイルを直接開くと動かない）
+
+### 平面のデータ（plan/、主甲板より上の幅と平面の形）
+
+側面図だけでは左右の幅（z）が全部推定になる（右舷寄りのアイランドが中央に立つ・空母の船体が飛行甲板の幅の楕円になる・傾いた側面が出ない）。`plan/<艦級>.json` に、衛星画像で測った甲板の縁・上部構造の屋根の平面と、写真で決めた傾きを艦級ごとに持ち、立体は「側面図の押し出し」と「平面」の重なりで組む（設計：艦級の立体の作り直し 2026-12-14）。`plan/` の無い艦級は今までと一字も変わらない（`test/holo-plan.test.mjs` が三角形と線の数を `test/fixtures/holo-noplan-counts.json` と比べる）。
+
+- 座標：x は艦尾からの m（`length_m` を側面図の全長に比で写す）、z は右舷が +、y は側面図と同じ（水線 0）
+- `hull`：`deck`（甲板の縁。`half`［＋`center`］か `port`・`stbd` の `[x, z]` の並び）・`wl`（水線。無ければ `flare_deg` で甲板の縁から内へ寄せる）・`flare_deg`。`hull_beam` は船体の幅（空母で全幅＝飛行甲板の幅と違うとき）
+- `decks`：張り出す板（飛行甲板・スポンソン）を `y` の範囲で押し出す。板の高さ ±0.5 m の帯には自動の上部構造を作らない
+- `blocks`：上部構造。側面図を `x`・`y` の範囲で切り、平面（`half`・`center` か `port`・`stbd`）で左右を決め、`slope_deg` で上へ細める。ブロックの覆わない所（細いマスト・砲・小物）は今の自動のまま。側面図と衛星画像で前後がずれるときは `profile_dx`（m、全長の 2% まで。1% を超えたら側面図を直す候補として note に書く）
+- 値ごとに `src`（`sources` の id）と `conf`（A：衛星画像の縁がはっきり／B：影や隣の艦で一部推定／C：推定・流用）。割れたら並べず、採った方と理由を `note` に書く（公開データでないので claim の配列にしない）
+- `sources`：`satellite`（名前・場所 `where`・解像度 `gsd_m`・扱い `terms`。画像は保存・公開せず、読み取った値だけを持つ。画面には「Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元」と出す）・`photo`（名前・https の URL・利用条件）・`analysis`・`drawing`
+- `checks`：写真ごとの確かめ。写真は向きの違う 3 枚以上。向きは点（`keypoints`：平面の座標 `at` と写真の画素 `px`、6 点以上）で決め（PnP）、`iou`・`upper_iou`（新）と `old_iou`・`old_upper_iou`（平面なしの旧）を `tools/holo_fit.py check --write` で書く
+- 流用：`from: {class, scale: "length"}` で別の艦級の平面を全長の比で伸ばして使う（`holo_data.py` が展開し、確度を 1 段下げる）。写真での確かめは流用先の艦級の写真で行う
+- 組み立て（`scripts/holo.mjs` の `holoPlan`）は、未知の鍵・x の範囲の逆・半幅の負・port>stbd・出典を指さない src・決まりの外の確度・3 枚未満の写真・点で決めていない向き・全長と 5% を超えて違う `length_m` を止める。画面に送るのは形だけ（出典・点・注記は送らない）
+
+確かめの道具（`npm test` とは別。Python 3・opencv・numpy・scipy、影絵の切り出しに rembg）：
+
+- `node tools/holo_export.mjs <艦級> <old|new> <出力.json>`：立体を組んで三角形と目印の点を書き出す
+- `python3 profiles/tools/holo_fit.py points <艦級>`：向きを決める点の候補（側面図の点）
+- `python3 profiles/tools/holo_fit.py mask <写真> <影絵.png>`：写真から艦の影絵を切り出す（隣の艦や航跡が入ったら手で消す）
+- `python3 profiles/tools/holo_fit.py check <艦級> --photos <置き場> --out <絵の置き場> [--write]`：写真（`<置き場>/<艦級>/<出典の id>.jpg`、影絵は `_mask.png`。リポジトリに入れない）ごとに点から向きを決め、旧・新の影絵の重なりを測り、写真・旧・新を重ねた絵を書く

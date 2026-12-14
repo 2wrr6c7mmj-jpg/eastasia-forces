@@ -1,0 +1,22 @@
+{
+ "class": "JP-cls-hyuga",
+ "length_m": 197,
+ "hull_beam": 33,
+ "sources": [
+  {"id": "S1", "kind": "satellite", "name": "Esri World Imagery Wayback（版 3692、2026-11-18 の公開）", "where": "舞鶴 北吸の岸壁", "gsd_m": 0.486, "terms": "Esri World Imagery から甲板・屋根の縁を読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"},
+  {"id": "P1", "kind": "photo", "name": "統合幕僚監部の写真（自衛隊統合演習 2025、DDH-181、艦首左・やや後ろ）", "url": "https://commons.wikimedia.org/wiki/File:JS_Hy%C5%ABga%EF%BC%88DDH-181%EF%BC%89participating_in_the_SDF_Joint_Exercise_2025%EF%BC%88FTX%EF%BC%89.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "media": "JP-img-cls-hyuga-1", "date": "2025-10-20", "view": {"az_deg": 231.3, "el_deg": 6.0}},
+  {"id": "P2", "kind": "photo", "name": "海上自衛隊の報道発表（2018-12-05）の写真（ひゅうが 181、艦首左・斜め前上）", "url": "https://www.mod.go.jp/msdf/release/201812/20181205.pdf", "license": "政府標準利用規約（第2.0版）", "date": "2018-12-05", "view": {"az_deg": 292.7, "el_deg": 13.8}},
+  {"id": "P3", "kind": "photo", "name": "海上自衛隊の報道発表（2020-12-18）の写真（ひゅうが 181、艦首右・真横）", "url": "https://www.mod.go.jp/msdf/release/202012/20201218.pdf", "license": "政府標準利用規約（第2.0版）", "date": "2020-12-18", "view": {"az_deg": 77.5, "el_deg": 4.8}},
+  {"id": "EST", "kind": "analysis", "name": "運営の推定"}
+ ],
+ "hull": {"deck": {"half": [[0, 16], [160, 16.5], [170, 13.7], [185, 9], [192, 6], [197, 0.5]]}, "flare_deg": 9, "src": ["S1", "EST"], "conf": {"deck": "B", "flare_deg": "C"}, "note": "甲板の縁は衛星画像。自動の縁取りは岸壁と影に漏れて ±19 m になったので、目で直して ±16.5 m。舷の傾きは推定"},
+ "decks": [],
+ "blocks": [
+  {"name": "艦橋（アイランド）", "x": [66, 120], "half": [[66, 6.5], [120, 6.5]], "center": 10, "slope_deg": 6, "src": ["S1"], "conf": "B", "note": "右舷の縁に寄せた。左舷側に影"}
+ ],
+ "checks": [
+  {"photo": "P1", "size": [1920, 1280], "keypoints": [{"what": "艦首の先", "at": [197, 14.47, 0], "px": [194, 846]}, {"what": "艦首の水線", "at": [184.7, 0, 0], "px": [300, 990]}, {"what": "飛行甲板の艦尾の左舷の隅", "at": [2, 15.78, -16], "px": [1800, 810]}, {"what": "艦尾の水線", "at": [6, 0, 0], "px": [1797, 1008]}, {"what": "マストの先", "at": [110.7, 48.2, 10], "px": [853, 430]}, {"what": "アイランドの後端の上（左舷の面）", "at": [69, 28.4, 3.5], "px": [1219, 695]}, {"what": "アイランドの前端の甲板の所（左舷の面）", "at": [121.8, 15.78, 3.5], "px": [761, 822]}], "pose": "keypoints", "hint": {"az_deg": 250, "el_deg": 5}, "iou": 0.826, "upper_iou": 0.612, "old_iou": 0.801, "old_upper_iou": 0.548, "reproj_px": 24.2},
+  {"photo": "P2", "size": [1336, 891], "keypoints": [{"what": "艦首の先", "at": [197, 14.47, 0], "px": [258, 480]}, {"what": "艦首の水線", "at": [184.7, 0, 0], "px": [350, 583]}, {"what": "飛行甲板の艦尾の左舷の隅", "at": [2, 15.78, -16], "px": [1176, 462]}, {"what": "飛行甲板の艦尾の右舷の隅", "at": [2, 15.78, 16], "px": [1168, 451]}, {"what": "艦尾の水線", "at": [6, 0, 0], "px": [1160, 513]}, {"what": "マストの先", "at": [110.7, 48.2, 10], "px": [722, 284]}, {"what": "アイランドの後端の上（左舷の面）", "at": [69, 28.4, 3.5], "px": [904, 393]}, {"what": "アイランドの前端の甲板の所（左舷の面）", "at": [121.8, 15.78, 3.5], "px": [673, 465]}], "pose": "keypoints", "hint": {"az_deg": 300, "el_deg": 8}, "iou": 0.818, "upper_iou": 0.681, "old_iou": 0.814, "old_upper_iou": 0.671, "reproj_px": 20.1},
+  {"photo": "P3", "size": [1786, 1021], "keypoints": [{"what": "艦首の先", "at": [197, 14.47, 0], "px": [892, 539]}, {"what": "艦首の水線", "at": [184.7, 0, 0], "px": [845, 598]}, {"what": "飛行甲板の艦尾の右舷の隅", "at": [2, 15.78, 16], "px": [85, 552]}, {"what": "艦尾の水線", "at": [6, 0, 0], "px": [100, 603]}, {"what": "マストの先", "at": [110.7, 48.2, 10], "px": [514, 398]}, {"what": "アイランドの後端の上（右舷の面）", "at": [69, 28.4, 16.5], "px": [339, 493]}, {"what": "アイランドの前端の甲板の所（右舷の面）", "at": [121.8, 15.78, 16.5], "px": [560, 533]}], "pose": "keypoints", "hint": {"az_deg": 80, "el_deg": 5}, "iou": 0.841, "upper_iou": 0.586, "old_iou": 0.82, "old_upper_iou": 0.53, "reproj_px": 6.9}
+ ]
+}

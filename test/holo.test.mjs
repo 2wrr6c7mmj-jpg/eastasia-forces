@@ -60,7 +60,7 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     assert.equal(h.data, holoPath(s.id, f.buf), `${s.id} の名前の hash が中身と合わない`);
     assert.ok(f.buf.length <= HOLO_MAX_BYTES, s.id);
     const geo = JSON.parse(f.buf);
-    assert.deepEqual(Object.keys(geo).sort(), ['B', 'L', 'T', 'holes', 'lines', 'outline', 'sub']);
+    assert.deepEqual(Object.keys(geo).sort(), ['B', 'L', 'T', 'holes', 'lines', 'outline', ...(s.plan ? ['plan'] : []), 'sub']);
     assert.deepEqual(geo.outline, JSON.parse(JSON.stringify(s.outline)));
   }
   assert.match(index.three, new RegExp(`^${VENDOR_DIR}/three\\.[0-9a-f]{8}\\.js$`));
@@ -110,7 +110,8 @@ test('立体の出典：立体に使った図の作者と利用条件・元の�
     assert.deepEqual(h.est, s.est, s.id);
     const html = holoHtml(s.id, h, 'X');
     assert.ok(html.includes(`href="${h.license.url}"`) && html.includes(`href="${h.page.replaceAll('&', '&amp;')}"`), `${s.id} の link が無い`);
-    assert.ok(html.includes('立体は側面図と全長・全幅・喫水から起こした推定'), s.id);
+    assert.ok(html.includes('立体は側面図と全長・全幅・喫水から起こし'), s.id);
+    assert.equal(html.includes('holo-plan'), !!s.plan, `${s.id}：平面の出典の行は平面のデータのある艦級だけ`);
     assert.equal(html.includes('非営利でのみ使えます'), h.nc, s.id);
     for (const e of s.est) assert.ok(html.includes(e), `${s.id}：推定の印 ${e} が無い`);
   }
@@ -250,8 +251,8 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 196 ＋ 108 = 304px。見込みは 20px 以内
-  assert.ok(Math.abs(n1 - n0 - 304) <= 20, `055 の見込み ${n1 - n0}`);
+  // 055（375px）は実際に描くと 196 ＋ 206 = 402px（平面の出典の行を含む）。見込みは 20px 以内
+  assert.ok(Math.abs(n1 - n0 - 402) <= 20, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 400);
   // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights.json）と見込みのずれは 25px まで
   const measured = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights.json'), 'utf8'));

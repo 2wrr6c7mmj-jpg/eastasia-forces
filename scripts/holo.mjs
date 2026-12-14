@@ -4,6 +4,8 @@
 // - 一覧（holo.json）は、艦級の ID → データの道筋・出典の文・元の頁・利用条件・推定の印と、描く道具（three.js）の道筋
 // - 描く道具は npm の three（版を固定）の build/three.min.js と、使う追加の部品（examples/js）を 1 つにつないで
 //   vendor/three.<hash>.js に置く。CSP は 'self' だけなので、外の CDN からは読まない
+// - 平面のデータ（profiles/plan/、holo_data.py が ships.json の plan に付ける）がある艦級は、holoPlan で確かめて形だけを送り、
+//   一覧に平面の出典の行（衛星画像の提供元・写真の枚数・確度）を足す
 // - 出典の文は側面図と同じ形（図の左上の文字、無ければ index.json から組む）。立体に使った図の出典を出す
 //   （055・054A は手描きの図 profiles/holo/hand/ から起こしたので、そちらの出典）
 import { readFileSync, existsSync } from 'node:fs';
@@ -40,6 +42,176 @@ export const holoPath = (cls, buf) => `${HOLO_DIR}/${cls}.${hash8(buf)}.json`;
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const isPt = (p) => Array.isArray(p) && p.length === 2 && num(p[0]) && num(p[1]) && Math.abs(p[0]) < 1000 && Math.abs(p[1]) < 1000;
 
+/** 平面のデータ（profiles/plan/<艦級>.json）の出典の種類 */
+export const PLAN_SOURCE_KINDS = new Set(['satellite', 'photo', 'analysis', 'drawing']);
+/** 確度（A：衛星画像の縁がはっきり／B：影や隣の艦で一部推定／C：推定・流用） */
+export const PLAN_CONF = new Set(['A', 'B', 'C']);
+/** 衛星画像の出典の表示（Esri World Imagery の利用条件：Esri とすべての画像の提供元を表示する。司令部の確認 2026-12-14） */
+export const PLAN_SAT_CREDIT = 'Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元';
+/** 写真と重ねた確かめの最少の枚数（設計 §5.2） */
+export const PLAN_MIN_PHOTOS = 3;
+
+const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'checks', 'note', 'from', 'photo_shortage']);
+const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
+const META_KEYS = ['name', 'src', 'conf', 'note'];
+const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'src', 'conf', 'note']);
+const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
+const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx']);
+const OUTLINE_KEYS = new Set(SHAPE_KEYS);
+const SOURCE_KEYS = {
+  satellite: new Set(['id', 'kind', 'name', 'where', 'gsd_m', 'date', 'terms']),
+  photo: new Set(['id', 'kind', 'name', 'url', 'license', 'license_url', 'media', 'date', 'view']),
+  analysis: new Set(['id', 'kind', 'name']),
+  drawing: new Set(['id', 'kind', 'name', 'url', 'license']),
+};
+const CHECK_KEYS = new Set(['photo', 'size', 'hint', 'keypoints', 'iou', 'upper_iou', 'old_iou', 'old_upper_iou', 'reproj_px', 'pose']);
+const badShortage = (v) => v !== undefined && (typeof v !== 'string' || !v.trim());
+const isHttps = (u) => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u);
+const unknownKey = (o, keys) => Object.keys(o).find((k) => !keys.has(k));
+
+/** 平面の外形（half と center、か port と stbd の [艦尾からの m, z] の並び）を確かめ、x → [左舷の z, 右舷の z] を返す */
+function planOutline(o, where, Lm, fail) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) fail(`${where} が平面の外形でない`);
+  const half = o.half !== undefined, ps = o.port !== undefined || o.stbd !== undefined;
+  if (half === ps) fail(`${where}：half か port・stbd のどちらか一方で書く`);
+  if (o.center !== undefined && (!half || !num(o.center))) fail(`${where}：center は half と書く数`);
+  const tab = (t, name) => {
+    if (!Array.isArray(t) || t.length < 2 || !t.every((p) => Array.isArray(p) && p.length === 2 && num(p[0]) && num(p[1]))) fail(`${where}.${name} が [x, z] の 2 点以上の並びでない`);
+    for (let i = 0; i < t.length; i++) {
+      if (t[i][0] < -Lm * 0.01 || t[i][0] > Lm * 1.01) fail(`${where}.${name}：x ${t[i][0]} が 0〜全長 ${Lm} m の外`);
+      if (i && t[i][0] < t[i - 1][0]) fail(`${where}.${name}：x が艦尾から艦首へ並んでいない（${t[i - 1][0]} → ${t[i][0]}）`);
+      if (Math.abs(t[i][1]) > 200) fail(`${where}.${name}：z ${t[i][1]} が大きすぎる`);
+    }
+    return t;
+  };
+  const lerp = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const [x0, v0] = t[i - 1], [x1, v1] = t[i]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); } return t[t.length - 1][1]; };
+  if (half) {
+    const h = tab(o.half, 'half');
+    if (h.some((p) => p[1] < 0)) fail(`${where}.half：半幅が負`);
+    const c = o.center ?? 0;
+    return (x) => [c - lerp(h, x), c + lerp(h, x)];
+  }
+  const p = tab(o.port, 'port'), st = tab(o.stbd, 'stbd');
+  for (const x of [...p, ...st].map((q) => q[0])) if (lerp(p, x) > lerp(st, x) + 1e-9) fail(`${where}：x ${x} で左舷の z（${lerp(p, x)}）が右舷の z（${lerp(st, x)}）より大きい（port>stbd）`);
+  return (x) => [lerp(p, x), lerp(st, x)];
+}
+
+/**
+ * 平面のデータを確かめる（崩れていれば止める）。s は立体のデータ（id・L・B）。
+ * 返り値：geo（立体を組むのに要る分だけ）と meta（画面の出典の行に出す文と link・写真の枚数・確度）
+ */
+export function holoPlan(plan, s) {
+  const id = s?.id ?? '?';
+  const fail = (m) => { throw new Error(`${id}：平面（plan）：${m}`); };
+  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) fail('オブジェクトでない');
+  const uk = unknownKey(plan, PLAN_KEYS); if (uk) fail(`未知の鍵 ${uk}`);
+  if (plan.class !== id) fail(`class（${plan.class}）が艦級と違う`);
+  const Lm = plan.length_m;
+  if (!num(Lm) || Lm <= 0 || Math.abs(Lm - s.L) > s.L * 0.05) fail(`length_m（${Lm}）が全長 ${s.L} m から 5% を超えて離れる`);
+  if (plan.hull_beam !== undefined && (!num(plan.hull_beam) || plan.hull_beam <= 0 || plan.hull_beam > s.B * 1.05)) fail(`hull_beam（${plan.hull_beam}）が全幅 ${s.B} m までの正の数でない`);
+  // 出典
+  if (!Array.isArray(plan.sources) || !plan.sources.length) fail('sources が無い');
+  const src = new Map();
+  for (const r of plan.sources) {
+    if (!r || typeof r.id !== 'string' || !r.id) fail('出典に id が無い');
+    if (src.has(r.id)) fail(`出典 ${r.id} が 2 つある`);
+    if (!PLAN_SOURCE_KINDS.has(r.kind)) fail(`出典 ${r.id} の種類 ${r.kind} が分からない`);
+    const k = unknownKey(r, SOURCE_KEYS[r.kind]); if (k) fail(`出典 ${r.id} に未知の鍵 ${k}`);
+    if (typeof r.name !== 'string' || !r.name) fail(`出典 ${r.id} に名前が無い`);
+    if (r.kind === 'satellite' && (typeof r.where !== 'string' || !num(r.gsd_m) || typeof r.terms !== 'string')) fail(`衛星画像の出典 ${r.id} に場所（where）・解像度（gsd_m）・扱い（terms）が無い`);
+    if (r.kind === 'photo' && (!isHttps(r.url) || typeof r.license !== 'string' || !r.license)) fail(`写真の出典 ${r.id} に https の URL と利用条件が無い`);
+    if (r.license_url !== undefined && !isHttps(r.license_url)) fail(`出典 ${r.id} の利用条件の URL が https でない`);
+    src.set(r.id, r);
+  }
+  const confs = [];
+  const meta = (o, where) => {
+    if (!Array.isArray(o.src) || !o.src.length || !o.src.every((x) => src.has(x))) fail(`${where} の src が出典を指さない`);
+    const c = o.conf;
+    const cs = typeof c === 'string' ? [c] : c && typeof c === 'object' && !Array.isArray(c) ? Object.values(c) : [];
+    if (!cs.length || !cs.every((v) => PLAN_CONF.has(v))) fail(`${where} の確度（conf）が A・B・C でない`);
+    confs.push(...cs);
+    if (o.name !== undefined && typeof o.name !== 'string') fail(`${where} の name が文字でない`);
+    if (o.note !== undefined && typeof o.note !== 'string') fail(`${where} の note が文字でない`);
+  };
+  const shape = (o) => Object.fromEntries(SHAPE_KEYS.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+  // 船体
+  const h = plan.hull;
+  if (!h || typeof h !== 'object') fail('hull が無い');
+  { const k = unknownKey(h, HULL_KEYS); if (k) fail(`hull に未知の鍵 ${k}`); }
+  for (const w of ['deck', 'wl']) if (h[w] !== undefined) { const k = unknownKey(h[w], OUTLINE_KEYS); if (k) fail(`hull.${w} に未知の鍵 ${k}`); }
+  planOutline(h.deck, 'hull.deck', Lm, fail);
+  if (h.wl !== undefined) planOutline(h.wl, 'hull.wl', Lm, fail);
+  if (h.flare_deg !== undefined && (!num(h.flare_deg) || h.flare_deg < -10 || h.flare_deg > 30)) fail(`hull.flare_deg（${h.flare_deg}）が −10〜30 の外`);
+  meta(h, 'hull');
+  const geo = { length_m: Lm, hull: { deck: shape(h.deck) } };
+  if (plan.hull_beam !== undefined) geo.hull_beam = plan.hull_beam;
+  if (h.wl !== undefined) geo.hull.wl = shape(h.wl);
+  if (h.flare_deg !== undefined) geo.hull.flare_deg = h.flare_deg;
+  // 張り出す板
+  const decks = plan.decks ?? [];
+  if (!Array.isArray(decks)) fail('decks が並びでない');
+  geo.decks = decks.map((d, i) => {
+    const w = `decks[${i}]`;
+    const k = unknownKey(d, DECK_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+    planOutline(d, w, Lm, fail);
+    if (!Array.isArray(d.y) || d.y.length !== 2 || !num(d.y[0]) || !num(d.y[1]) || d.y[0] >= d.y[1]) fail(`${w}.y が [下, 上] の数でない`);
+    meta(d, w);
+    return { y: d.y, ...shape(d) };
+  });
+  // 上部構造のブロック
+  const blocks = plan.blocks ?? [];
+  if (!Array.isArray(blocks)) fail('blocks が並びでない');
+  geo.blocks = blocks.map((b, i) => {
+    const w = `blocks[${i}]`;
+    const k = unknownKey(b, BLOCK_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+    if (!Array.isArray(b.x) || b.x.length !== 2 || !num(b.x[0]) || !num(b.x[1]) || b.x[0] >= b.x[1]) fail(`${w}.x が [艦尾側, 艦首側] の範囲でない（x の範囲の逆）`);
+    if (b.x[0] < -Lm * 0.01 || b.x[1] > Lm * 1.01) fail(`${w}.x が 0〜全長の外`);
+    if (b.y !== undefined) {
+      if (!Array.isArray(b.y) || b.y.length !== 2 || !b.y.every((v) => v === null || num(v))) fail(`${w}.y が [下か null, 上か null] でない`);
+      if (num(b.y[0]) && num(b.y[1]) && b.y[0] >= b.y[1]) fail(`${w}.y の下が上より高い`);
+    }
+    if (b.slope_deg !== undefined && (!num(b.slope_deg) || b.slope_deg < 0 || b.slope_deg > 45)) fail(`${w}.slope_deg が 0〜45 の外`);
+    if (b.profile_dx !== undefined && (!num(b.profile_dx) || Math.abs(b.profile_dx) > Lm * 0.02)) fail(`${w}.profile_dx が全長の 2% を超える（側面図を直す）`);
+    planOutline(b, w, Lm, fail);
+    meta(b, w);
+    const g = { x: b.x, ...shape(b) };
+    for (const kk of ['y', 'slope_deg', 'profile_dx']) if (b[kk] !== undefined) g[kk] = b[kk];
+    return g;
+  });
+  // 写真との確かめ
+  const checks = plan.checks ?? [];
+  if (!Array.isArray(checks)) fail('checks が並びでない');
+  const photos = [...src.values()].filter((r) => r.kind === 'photo');
+  const seen = new Set();
+  for (const c of checks) {
+    const k = unknownKey(c, CHECK_KEYS); if (k) fail(`checks に未知の鍵 ${k}`);
+    if (src.get(c.photo)?.kind !== 'photo') fail(`checks の photo（${c.photo}）が写真の出典を指さない`);
+    if (seen.has(c.photo)) fail(`写真 ${c.photo} の確かめが 2 つある`);
+    seen.add(c.photo);
+    for (const kk of ['iou', 'upper_iou', 'old_iou', 'old_upper_iou']) if (!num(c[kk]) || c[kk] < 0 || c[kk] > 1) fail(`写真 ${c.photo} の ${kk} が 0〜1 の数でない`);
+    if (c.pose !== 'keypoints') fail(`写真 ${c.photo} の向きが点（keypoints）で決めたものでない`);
+    if (!Array.isArray(c.keypoints) || c.keypoints.length < 6) fail(`写真 ${c.photo} の点が 6 個より少ない`);
+  }
+  for (const r of photos) if (!seen.has(r.id)) fail(`写真 ${r.id} の確かめ（checks）が無い`);
+  // 向きの違う写真が 3 枚に足りないときは、理由（photo_shortage）を書いたときだけ通し、画面にも足りないと出す（設計 §8.1）
+  if (badShortage(plan.photo_shortage)) fail('photo_shortage は理由の文');
+  if (!photos.length || (photos.length < PLAN_MIN_PHOTOS && !plan.photo_shortage)) fail(`写真の確かめが ${photos.length} 枚（${PLAN_MIN_PHOTOS} 枚以上。足りなければ理由を photo_shortage に書く）`);
+  if (plan.from !== undefined && !(plan.from && typeof plan.from.class === 'string')) fail('from が艦級を指さない');
+  // 画面の出典の行
+  const order = ['A', 'B', 'C'];
+  const lo = order[Math.min(...confs.map((c) => order.indexOf(c)))], hi = order[Math.max(...confs.map((c) => order.indexOf(c)))];
+  const kinds = [...src.values()];
+  const from = [];
+  if (kinds.some((r) => r.kind === 'satellite')) from.push(`衛星画像（${PLAN_SAT_CREDIT}）`);
+  for (const r of kinds.filter((x) => x.kind === 'drawing')) from.push(r.name);
+  if (!from.length) from.push('運営の推定');
+  const lic = [...new Set(photos.map((r) => r.license))];
+  const short = photos.length < PLAN_MIN_PHOTOS ? '（向きの違う写真が足りず、確かめは不十分）' : '';
+  const text = `平面と幅：${from.join('・')}で測った値${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。写真 ${photos.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${lo === hi ? lo : `${lo}〜${hi}`}`;
+  const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
+  return { geo, meta: { text, links, photos: photos.length, conf: lo === hi ? lo : `${lo}〜${hi}`, sat: kinds.some((r) => r.kind === 'satellite') } };
+}
+
 /** 1 艦級の立体のデータを確かめ、画面に要る分だけにする。崩れていれば止める */
 export function holoGeometry(s) {
   const id = s?.id ?? '?';
@@ -55,7 +227,12 @@ export function holoGeometry(s) {
   }
   if (!Array.isArray(s.est) || !s.est.every((e) => HOLO_EST.has(e))) throw new Error(`${id}：est に決まりの外の語がある`);
   if (!HOLO_METHODS.has(s.method)) throw new Error(`${id}：描き方 ${s.method} が分からない`);
-  return { L: s.L, B: s.B, T: s.T, sub: s.sub, outline: s.outline, holes: s.holes, lines: s.lines };
+  const geo = { L: s.L, B: s.B, T: s.T, sub: s.sub, outline: s.outline, holes: s.holes, lines: s.lines };
+  if (s.plan !== undefined) {
+    if (s.sub) throw new Error(`${id}：潜水艦の平面（plan）はまだ組めない`);
+    geo.plan = holoPlan(s.plan, s).geo;
+  }
+  return geo;
 }
 
 /** 描く道具を 1 つのファイルにつなぐ（頭に three.js の利用条件の全文を置く） */
@@ -100,6 +277,7 @@ export function buildHolo(root, classIds) {
     const path = holoPath(id, buf);
     files.push({ path, buf });
     classes[id] = { data: path, ...meta, nc: row.source.license === 'CC-BY-NC-4.0', est: s.est };
+    if (s.plan !== undefined) classes[id].plan = holoPlan(s.plan, s).meta;
   }
   const three = threeBundle(root);
   files.push(three);
