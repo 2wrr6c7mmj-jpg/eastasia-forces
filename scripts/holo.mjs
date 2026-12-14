@@ -49,6 +49,10 @@ export const PLAN_SOURCE_KINDS = new Set(['satellite', 'photo', 'analysis', 'dra
 export const PLAN_CONF = new Set(['A', 'B', 'C']);
 /** 衛星画像の出典の表示（Esri World Imagery の利用条件：Esri とすべての画像の提供元を表示する。2026-12-14 に確かめた） */
 export const PLAN_SAT_CREDIT = 'Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元';
+/** 張り出す板（decks）の上の高さと、倍率を掛けた側面図の甲板の高さの差の上限（m）。板の高さ ±0.5 m には自動の柱を作らないので、ずれると甲板の上に細い板が出る */
+export const PLAN_DECK_TOL = 0.5;
+/** 潜水艦の艇体の断面（超楕円の指数 section_n）の幅。2 が楕円、大きいほど角張る */
+export const PLAN_SECTION_N = [2, 6];
 /** 写真と重ねた確かめの最少の枚数（設計 §5.2） */
 export const PLAN_MIN_PHOTOS = 3;
 /** 写真の向きを決める点の最少の数（profiles/tools/holo_fit.py の MIN_KEYPOINTS と同じ） */
@@ -58,21 +62,23 @@ export const PLAN_FOV_DEG = [3, 60];
 /** 点のずれ（reproj_px）の上限：写真の幅の 2% */
 export const PLAN_MAX_REPROJ = 0.02;
 
-const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'clear', 'checks', 'note', 'from', 'photo_shortage', 'y_scale']);
+const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'fins', 'clear', 'checks', 'note', 'from', 'photo_shortage', 'y_scale']);
 const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
 const META_KEYS = ['name', 'src', 'conf', 'note'];
-const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'src', 'conf', 'note']);
+const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'src', 'conf', 'note']);
 const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
 const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile']);
 const CLEAR_KEYS = new Set(['x', 'y', 'src', 'conf', 'note']);
+const FIN_KEYS = new Set([...META_KEYS, 'x', 'y', 'span', 'tip', 't']);
 const Y_SCALE_KEYS = new Set(['v', 'src', 'conf', 'note']);
 const OUTLINE_KEYS = new Set(SHAPE_KEYS);
 /** conf を項目ごとに書くときに使える鍵（その行が持つ値の名前） */
 const CONF_KEYS = {
-  hull: new Set(['deck', 'wl', 'flare_deg']),
+  hull: new Set(['deck', 'wl', 'flare_deg', 'section_n']),
   deck: new Set(['outline', 'y']),
   block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile']),
   clear: new Set(['x', 'y']),
+  fin: new Set(['x', 'y', 'span', 'tip', 't']),
   y_scale: new Set(['v']),
 };
 const SOURCE_KEYS = {
@@ -105,11 +111,12 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undef
 export function planShapeOf(plan) {
   const g = { length_m: plan.length_m };
   if (plan.hull_beam !== undefined) g.hull_beam = plan.hull_beam;
-  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg']) };
+  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n']) };
   if (plan.y_scale !== undefined) g.y_scale = plan.y_scale.v;
   g.decks = (plan.decks ?? []).map((d) => pick(d, ['y', ...SHAPE_KEYS]));
   g.blocks = (plan.blocks ?? []).map((b) => pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']));
   if (plan.clear?.length) g.clear = plan.clear.map((c) => pick(c, ['x', 'y']));
+  if (plan.fins?.length) g.fins = plan.fins.map((f) => pick(f, ['x', 'y', 'span', 'tip', 't']));
   return g;
 }
 /** 形の hash（平面の形と側面図の外形。holo_fit.py が checks に書く） */
@@ -202,6 +209,11 @@ export function holoPlan(plan, s, ctx = {}) {
     if (Math.abs(y.v - 1) < 0.03) fail(`y_scale.v（${y.v}）が 1 との差 3% 未満（点の読みの揺れの内なので掛けない）`);
     meta(y, 'y_scale', 'y_scale');
   }
+  // 倍率を掛けた側面図の甲板の線（張り出す板の高さ・clear の下限と比べる。plan の高さは実際の高さ）
+  const ysc = plan.y_scale?.v ?? 1;
+  const dl = deckLine(s.outline.map(([x, y]) => [x, y * ysc]), s.sub);
+  const deckAt = (x) => dl.deckAt(dl.xa + (x * (dl.xb - dl.xa)) / Lm);
+  const sub = s.sub === true;
   // 船体
   const h = plan.hull;
   if (!h || typeof h !== 'object') fail('hull が無い');
@@ -211,15 +223,29 @@ export function holoPlan(plan, s, ctx = {}) {
   if (hull.x0 > Lm * 0.01 || hull.x1 < Lm * 0.99) fail(`hull.deck が全長を覆わない（x ${hull.x0}〜${hull.x1}、全長 ${Lm} m）`);
   if (h.wl !== undefined) planOutline(h.wl, 'hull.wl', Lm, fail);
   if (h.flare_deg !== undefined && (!num(h.flare_deg) || h.flare_deg < -10 || h.flare_deg > 30)) fail(`hull.flare_deg（${h.flare_deg}）が −10〜30 の外`);
+  if (sub) {
+    // 潜水艦：hull.deck は艇体の平面（上から見た一番広い所の縁）。左右対称の half だけ（断面は円・楕円に近い）
+    if (h.deck.half === undefined || (h.deck.center !== undefined && h.deck.center !== 0)) fail('潜水艦の hull.deck は艇体の半幅 half だけで書く（port・stbd・center は使わない）');
+    for (const k of ['wl', 'flare_deg']) if (h[k] !== undefined) fail(`潜水艦の hull に ${k} は使わない（断面は section_n）`);
+    if (h.section_n !== undefined && (!num(h.section_n) || h.section_n < PLAN_SECTION_N[0] || h.section_n > PLAN_SECTION_N[1])) fail(`hull.section_n（${h.section_n}）が ${PLAN_SECTION_N[0]}〜${PLAN_SECTION_N[1]} の外`);
+  } else if (h.section_n !== undefined) fail('hull.section_n は潜水艦だけ');
   meta(h, 'hull', 'hull');
   // 張り出す板
   const decks = plan.decks ?? [];
   if (!Array.isArray(decks)) fail('decks が並びでない');
+  if (sub && decks.length) fail('潜水艦は decks を持たない（潜舵は fins、甲板の上の膨らみは blocks）');
   const deckOutlines = decks.map((d, i) => {
     const w = `decks[${i}]`;
     const k = unknownKey(d, DECK_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
     const o = planOutline(d, w, Lm, fail);
     if (!Array.isArray(d.y) || d.y.length !== 2 || !num(d.y[0]) || !num(d.y[1]) || d.y[0] >= d.y[1]) fail(`${w}.y が [下, 上] の数でない`);
+    // 板の上（実際の高さ）は、倍率を掛けた側面図の甲板（その x の範囲の甲板の線の中央値）と ±0.5 m で合わせる。
+    // 板の高さ ±0.5 m には自動の柱を作らないので、ずれると側面図の甲板が板の上に細い板として残る
+    const xs0 = Math.max(0, o.x0), xs1 = Math.min(Lm, o.x1), ds = [];
+    for (let t = 0; t <= 40; t++) ds.push(deckAt(xs0 + ((xs1 - xs0) * t) / 40));
+    ds.sort((a, b) => a - b);
+    const dm = ds[20];
+    if (Math.abs(d.y[1] - dm) > PLAN_DECK_TOL) fail(`${w}.y の上 ${d.y[1]} が、倍率（y_scale ${ysc}）を掛けた側面図の甲板 ${dm.toFixed(2)} m と ±${PLAN_DECK_TOL} m で合わない（板の高さは実際の高さで書く）`);
     meta(d, w, 'deck');
     return o;
   });
@@ -256,10 +282,23 @@ export function holoPlan(plan, s, ctx = {}) {
     }
     meta(b, w, 'block');
   });
+  // 潜舵（潜水艦の帆・艇体から左右に出る板）。根元は中心線、x は根元の [艦尾側, 艦首側]、tip は先の x の範囲（無ければ根元と同じ）、
+  // y は板の中心の高さ（実際の高さ）、span は中心線から先までの z、t は厚さ
+  const fins = plan.fins ?? [];
+  if (!Array.isArray(fins)) fail('fins が並びでない');
+  if (fins.length && !sub) fail('fins（潜舵）は潜水艦だけ');
+  fins.forEach((f, i) => {
+    const w = `fins[${i}]`;
+    const k = unknownKey(f, FIN_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+    const rng = (r) => Array.isArray(r) && r.length === 2 && num(r[0]) && num(r[1]) && r[0] < r[1] && r[0] >= -Lm * 0.01 && r[1] <= Lm * 1.01;
+    if (!rng(f.x)) fail(`${w}.x が 0〜全長の中の [艦尾側, 艦首側] でない`);
+    if (f.tip !== undefined && !rng(f.tip)) fail(`${w}.tip が 0〜全長の中の [艦尾側, 艦首側] でない`);
+    if (!num(f.y) || f.y < -s.T - 2 || f.y > 60) fail(`${w}.y（${f.y}）が板の中心の高さでない`);
+    if (!num(f.span) || f.span <= 0 || f.span > s.B) fail(`${w}.span（${f.span}）が 0 より大きく全幅 ${s.B} m までの数でない`);
+    if (f.t !== undefined && (!num(f.t) || f.t <= 0 || f.t > 2)) fail(`${w}.t（${f.t}）が 0〜2 m の外`);
+    meta(f, w, 'fin');
+  });
   // 甲板の上に何も無い範囲
-  const ysc = plan.y_scale?.v ?? 1;
-  const dl = deckLine(s.outline.map(([x, y]) => [x, y * ysc]), s.sub);
-  const deckAt = (x) => dl.deckAt(dl.xa + (x * (dl.xb - dl.xa)) / Lm);
   const clear = plan.clear ?? [];
   if (!Array.isArray(clear)) fail('clear が並びでない');
   clear.forEach((c, i) => {
@@ -358,7 +397,6 @@ export function holoGeometry(s, ctx = {}) {
   if (!HOLO_METHODS.has(s.method)) throw new Error(`${id}：描き方 ${s.method} が分からない`);
   const geo = { L: s.L, B: s.B, T: s.T, sub: s.sub, outline: s.outline, holes: s.holes, lines: s.lines };
   if (s.plan !== undefined) {
-    if (s.sub) throw new Error(`${id}：潜水艦の平面（plan）はまだ組めない`);
     geo.plan = holoPlan(s.plan, s, ctx).geo;
   }
   return geo;
