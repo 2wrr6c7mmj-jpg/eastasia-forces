@@ -8,6 +8,8 @@
       写真から艦の影絵を切り出す（rembg の isnet-general-use。一番大きい塊だけ残す）。もやや隣の艦で崩れたら手で直す
   python3 profiles/tools/holo_fit.py points <艦級>
       向きを決める点の候補（艦尾からの m・高さ・右舷が + の z）を出す
+  python3 profiles/tools/holo_fit.py yscale <艦級> --photos <写真の置き場>
+      写真ごとに向きと一緒に側面図の高さの倍率を解く。profile の上の点（写真から読んだ実際の高さ）には倍率を掛けず、解にも使わない
   python3 profiles/tools/holo_fit.py check <艦級> --photos <写真の置き場> [--out <絵の置き場>] [--write]
       plan の checks の各写真について、点から向きを決め、旧・新の立体の影絵を同じ向きで写真の影絵と比べる。
       写真は <置き場>/<艦級>/<出典の id>.jpg、影絵は同じ名の _mask.png（写真・影絵はリポジトリに入れない）。
@@ -236,11 +238,34 @@ def cmd_points(a):
     print('  ' + ' '.join(f'{model_to_plan(d, [x, 0, 0])[0]:.0f}:{y:.1f}' for x, y in d['top'][::2]))
 
 
-def y_scale_of(cls):
-    """ships.json の plan（holo_data.py で展開したもの）の側面図の高さの倍率"""
+def ships_plan(cls):
+    """ships.json の plan（holo_data.py で展開したもの）"""
     ships = json.load(open(os.path.join(ROOT, 'profiles/holo/ships.json'), encoding='utf-8'))
-    p = next((x.get('plan') for x in ships if x['id'] == cls), None) or {}
-    return (p.get('y_scale') or {}).get('v', 1.0)
+    return next((x.get('plan') for x in ships if x['id'] == cls), None) or {}
+
+
+def y_scale_of(cls):
+    """ships.json の plan の側面図の高さの倍率"""
+    return (ships_plan(cls).get('y_scale') or {}).get('v', 1.0)
+
+
+#: 点が profile の上と見なす距離（m）
+PROFILE_TOL = 0.3
+
+
+def on_profile(plan, at):
+    """点（at の x・高さ）が、plan のブロックの profile（写真から読んだ側面の形。実際の高さで書く）の上か中にあるか。
+    profile の範囲は側面図を使わないので、そこの点の高さは実際の高さとして扱い、y_scale を掛けない"""
+    for b in plan.get('blocks', []):
+        pr = b.get('profile')
+        if pr and cv2.pointPolygonTest(np.array(pr, np.float32).reshape(-1, 1, 2), (float(at[0]), float(at[1])), True) >= -PROFILE_TOL:
+            return True
+    return False
+
+
+def kp_y(plan, at, ysc):
+    """点の at の高さを実際の高さにする：側面図の点は倍率を掛け、profile の上の点はそのまま"""
+    return at[1] if on_profile(plan, at) else at[1] * ysc
 
 
 def load_check(cls, pid, photos):
@@ -259,6 +284,7 @@ def cmd_yscale(a):
     holo_data()
     d = export(a.cls, 'new')
     plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json'), encoding='utf-8'))
+    sp = ships_plan(a.cls)
     out = []
     for ck in plan.get('checks', []):
         img = cv2.imread(os.path.join(a.photos, a.cls, f'{ck["photo"]}.jpg'))
@@ -266,9 +292,11 @@ def cmd_yscale(a):
             continue
         H0, W0 = img.shape[:2]
         kp = ck['keypoints']
-        ys = np.array([p['at'][1] for p in kp], float)
-        if np.ptp(ys) < 8:
-            print(f'{ck["photo"]}：点の高さの幅が {np.ptp(ys):.1f} m しかなく、倍率が決まらない（マストの先・煙突の上などを足す）', file=sys.stderr)
+        # profile の上の点（写真から読んだ実際の高さ）には倍率を掛けない。倍率を解くのは側面図の点だけ
+        fixed = np.array([on_profile(sp, p['at']) for p in kp])
+        ys = np.array([p['at'][1] for p, f in zip(kp, fixed) if not f], float)
+        if ys.size < 2 or np.ptp(ys) < 8:
+            print(f'{ck["photo"]}：側面図の点（profile の上の点を除く）の高さの幅が {np.ptp(ys) if ys.size else 0:.1f} m しかなく、倍率が決まらない（マストの先・煙突の上などを足す）', file=sys.stderr)
             continue
         flo, fhi = f_range(W0)
         base = np.array([plan_to_model(d, p['at']) for p in kp])
@@ -276,14 +304,14 @@ def cmd_yscale(a):
         K, rv, tv, _ = solve_pose(base, pix, (W0 / 2, H0 / 2), (flo, fhi), ck.get('hint'))
 
         def res(q):
-            o = base.copy(); o[:, 1] *= q[7]
+            o = base.copy(); o[~fixed, 1] *= q[7]
             Kq = np.array([[math.exp(q[6]), 0, W0 / 2], [0, math.exp(q[6]), H0 / 2], [0, 0, 1.]])
             return (project(o, Kq, q[:3], q[3:6]) - pix).ravel()
 
         q0 = np.r_[rv, tv, math.log(K[0, 0]), 1.0]
         q = least_squares(res, q0, bounds=([-np.inf] * 6 + [math.log(flo), 0.5], [np.inf] * 6 + [math.log(fhi), 1.6]), method='trf').x
         e0 = float(np.linalg.norm(res(q0).reshape(-1, 2), axis=1).mean()); e1 = float(np.linalg.norm(res(q).reshape(-1, 2), axis=1).mean())
-        out.append({'photo': ck['photo'], 'y_scale': round(float(q[7]), 3), 'reproj_px_at_1': round(e0, 1), 'reproj_px': round(e1, 1)})
+        out.append({'photo': ck['photo'], 'y_scale': round(float(q[7]), 3), 'reproj_px_at_1': round(e0, 1), 'reproj_px': round(e1, 1), 'profile_points': int(fixed.sum())})
         print(json.dumps(out[-1], ensure_ascii=False))
     if out:
         v = [o['y_scale'] for o in out]
@@ -333,7 +361,12 @@ def candidates(cls):
             else:
                 faces = [(float(np.interp(xx, np.array(b['stbd'])[:, 0], np.array(b['stbd'])[:, 1])), '右舷'), (float(np.interp(xx, np.array(b['port'])[:, 0], np.array(b['port'])[:, 1])), '左舷')]
             end = '後端' if x == b['x'][0] else '前端'
-            yt = top(xx) if not (b.get('y') and b['y'][1] is not None) else min(top(xx), b['y'][1])
+            if b.get('profile'):
+                # profile のあるブロックは側面図でなく profile の上の縁（実際の高さ。点の高さに倍率を掛けない）
+                pr = np.array(b['profile'], float)
+                yt = max([y0 + (y1 - y0) * (xx - x0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(pr, np.roll(pr, -1, 0)) if (x0 <= xx) != (x1 <= xx)] or [top(xx)])
+            else:
+                yt = top(xx) if not (b.get('y') and b['y'][1] is not None) else min(top(xx), b['y'][1])
             for z, nm in faces:
                 c.append([f'{b.get("name", f"ブロック{i}")}の{end}の上（{nm}の面）', [x, round(yt, 2), round(z, 1)], '平面＋側面図'])
                 c.append([f'{b.get("name", f"ブロック{i}")}の{end}の甲板の所（{nm}の面）', [x, round(deck(xx), 2), round(z, 1)], '平面＋側面図'])
@@ -373,7 +406,8 @@ def cmd_suggest(a):
     plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json'), encoding='utf-8'))
     ck = next((c for c in plan.get('checks', []) if c['photo'] == a.photo), {})
     ysc = y_scale_of(a.cls)
-    to3 = lambda at: plan_to_model(d, [at[0], at[1] * ysc, at[2]])
+    sp = ships_plan(a.cls)
+    to3 = lambda at: plan_to_model(d, [at[0], kp_y(sp, at, ysc), at[2]])
     kp = ck.get('keypoints', [])
     hint = ck.get('hint') or {'az_deg': float(a.az), 'el_deg': float(a.el)} if (ck.get('hint') or a.az is not None) else None
     if len(kp) >= 4:
@@ -408,7 +442,7 @@ def cmd_suggest(a):
     tx = lambda x: int(10 * sc + x * sc); ty = lambda y: int(hh - 10 - (y + 4) * sc)
     cv2.fillPoly(sheet, [np.array([[tx(x), ty(y * ysc)] for x, y in zip(X, P[:, 1])], np.int32)], (210, 210, 210))
     for i, (nm, at, _) in enumerate(cand):
-        q = (tx(at[0]), ty(at[1] * ysc))
+        q = (tx(at[0]), ty(kp_y(sp, at, ysc)))
         cv2.circle(sheet, q, 4, (0, 0, 255) if at[2] >= 0 else (255, 0, 0), -1)
         cv2.putText(sheet, str(i), (q[0] + 4, q[1] - 4), 0, .5, (0, 0, 0), 1)
     os.makedirs(a.out, exist_ok=True)
@@ -432,8 +466,9 @@ def cmd_check(a):
     plan = json.load(open(plan_path, encoding='utf-8'))
     src = {s['id']: s for s in plan['sources']}
     old, new = export(a.cls, 'old'), export(a.cls, 'new')
-    # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする
+    # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)
+    sp = ships_plan(a.cls)
     To, Tn = clip_water(old['T']), clip_water(new['T'])
     results = []
     for ck in plan.get('checks', []):
@@ -452,7 +487,7 @@ def cmd_check(a):
         kp = ck['keypoints']
         if len(kp) < MIN_KEYPOINTS:
             raise SystemExit(f'{pid}：点が {len(kp)} 個（{MIN_KEYPOINTS} 個以上要る）')
-        obj = [plan_to_model(new, [p['at'][0], p['at'][1] * ysc, p['at'][2]]) for p in kp]
+        obj = [plan_to_model(new, [p['at'][0], kp_y(sp, p['at'], ysc), p['at'][2]]) for p in kp]
         pix = [p['px'] for p in kp]
         # 艦の周りを切り出して WORK 幅にそろえる（数は切り出しの中で測る）
         ys, xs = np.where(M)
