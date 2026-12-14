@@ -14,9 +14,9 @@ import { buildSite } from '../scripts/build-site.mjs';
 import { HOLO_INDEX as SITE_HOLO_INDEX } from '../site/js/config.js';
 import { holoHtml, holoDialogHtml, isLocalHolo, openProfile, closeProfileByHistory, INLINE_RATIO } from '../site/js/profile.js';
 import { buildHolo as buildShape, holoTint, HOLO_SIDE } from '../site/js/holo-geom.js';
-import { justDragged, loadThree } from '../site/js/holo.js';
+import { justDragged, loadThree, hasWebGL, replaceKeepingScroll, setupHolo, onContextLost, onContextRestored, _state } from '../site/js/holo.js';
 import { buildDb, DATA_FILES, nameOf } from '../site/js/db.js';
-import { bookBody, estimate, EST } from '../site/js/book.js';
+import { bookBody, estimate, EST, holoEstimate } from '../site/js/book.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -249,8 +249,18 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  assert.equal(n1 - n0, Math.round(EST.holo.narrow[0] * INLINE_RATIO + EST.holo.narrow[1]));
+  // 055（375px）は実際に描くと 196 ＋ 108 = 304px。見込みは 20px 以内
+  assert.ok(Math.abs(n1 - n0 - 304) <= 20, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 400);
+  // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights.json）と見込みのずれは 25px まで
+  const measured = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights.json'), 'utf8'));
+  for (const [w, k, fig] of [['375', EST.holo.narrow, 349], ['1280', EST.holo.wide, 718]]) {
+    assert.equal(Object.keys(measured[w]).length, ships.length);
+    for (const [id, px] of Object.entries(measured[w])) {
+      const est = holoEstimate(d.holo.get(id), k) - fig * INLINE_RATIO;
+      assert.ok(Math.abs(est - px) <= 25, `${w}px の ${id}：見込み ${est.toFixed(0)}・実測 ${px}`);
+    }
+  }
 });
 
 test('立体：崩れた一覧の行（外の URL・上の階層・出典の無い行）は出さず、文字は esc を通す', () => {
@@ -341,4 +351,118 @@ test('見た目と動き：節の立体は縦のなぞりで頁を送り、横�
   const views = readFileSync(join(ROOT, 'site/js/views.js'), 'utf8');
   assert.match(views, /sec\('立体と側面図'/);
   assert.match(views, /横になぞる/);
+});
+
+test('乗用車の文：絵は艦と同じ国の色なので、色（橙）で書かない', () => {
+  const h = built().index.classes['CN-cls-055'];
+  const dlg = holoDialogHtml(h, '055');
+  assert.ok(!dlg.includes('橙') && dlg.includes('乗用車（全長 4.5 m）'));
+  const views = readFileSync(join(ROOT, 'site/js/views.js'), 'utf8');
+  assert.ok(!views.includes('橙'), '使い方の頁に橙の乗用車');
+  // 後処理は絵の全部を国の色にする（乗用車だけ別の色にはならない）
+  const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
+  assert.match(js, /vec3 M\(vec3 c\)\{return vec3\(dot\(c,vec3\(\.3,\.59,\.11\)\)\)\*uTint/);
+});
+
+test('WebGL の無い端末：道具を読む前に確かめ、側面図に替えたら高さの差を送り直す', () => {
+  const doc = (ctxs) => ({ createElement: () => ({ getContext: (k) => ctxs[k] ?? null }) });
+  assert.equal(hasWebGL(doc({ webgl2: {} })), true);
+  assert.equal(hasWebGL(doc({ webgl: {} })), true);
+  assert.equal(hasWebGL(doc({})), false);
+  assert.equal(hasWebGL({ createElement: () => { throw new Error('x'); } }), false);
+  const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
+  const i = js.indexOf('if (!hasWebGL(ctx.doc))');
+  assert.ok(i > 0 && i < js.indexOf('await loadThree(ctx.db.holoThree'), '道具を読んでから WebGL を確かめている');
+  assert.ok(!/outerHTML/.test(js), '高さを送り直さずに差し替えている');
+  // 差し替え：画面より上の要素は縮んだ分だけ上へ送る。見えている要素では送らない。飛ぶ先があればその位置を保つ
+  const make = (top, height) => {
+    const scrolled = [];
+    const next = { offsetHeight: 200 };
+    const el = { getBoundingClientRect: () => ({ top }), offsetHeight: height, contains: () => false, replaceWith(n) { this.replaced = n; } };
+    const d = { createElement: () => ({ set innerHTML(v) { this.html = v; }, content: { firstElementChild: next } }) };
+    const win = { scrollBy: (x, y) => scrolled.push(y) };
+    return { el, d, win, scrolled, next };
+  };
+  let t = make(-500, 300);
+  assert.equal(replaceKeepingScroll(t.el, '<figure></figure>', t.d, t.win), t.next);
+  assert.equal(t.el.replaced, t.next);
+  assert.deepEqual(t.scrolled, [-100]);
+  t = make(100, 300);
+  replaceKeepingScroll(t.el, '<figure></figure>', t.d, t.win);
+  assert.deepEqual(t.scrolled, []);
+  t = make(-500, 300);
+  let refTop = 50;
+  const ref = { isConnected: true, getBoundingClientRect: () => ({ top: refTop }) };
+  t.el.replaceWith = () => { refTop = -30; };
+  replaceKeepingScroll(t.el, '<figure></figure>', t.d, t.win, ref);
+  assert.deepEqual(t.scrolled, [-80], '飛ぶ先の位置を保たない');
+  // 画面は飛ぶ先（pin）を渡す
+  assert.match(readFileSync(join(ROOT, 'site/js/app.js'), 'utf8'), /setupHolo\(\{ db, nameOf: \(id\) => nameOf\(db, id\), root: main, pin: \(\) => pin \}\)/);
+});
+
+/** 小さな画面の代わり（setupHolo に渡す） */
+function fakeEnv(figs = []) {
+  const on = {};
+  const root = { addEventListener: (k, f) => { on[k] = f; } };
+  const win = { requestAnimationFrame: () => 0, cancelAnimationFrame() {}, navigator: {}, devicePixelRatio: 1 };
+  const doc = {
+    createElement: () => ({ getContext: () => null }),
+    querySelectorAll: (sel) => figs.filter((f) => (sel.includes('[data-drawn]') ? f.dataset.drawn : true)),
+  };
+  const db = { holo: new Map([['CN-cls-055', { data: 'holo/CN-cls-055.12345678.json' }]]), profiles: new Map(), holoThree: 'vendor/three.12345678.js' };
+  setupHolo({ db, nameOf: (id) => id, doc, win, root });
+  return { on, root, win, doc };
+}
+
+test('節の立体のなぞり：横に動かすと回り、マウスのボタンが頁の外で離れていたら（buttons が 0）なぞりを捨てる', () => {
+  const env = fakeEnv();
+  const fig = { dataset: {} };
+  const btn = { closest: () => fig };
+  const target = { closest: (sel) => (sel === '.holo-open' ? btn : null), setPointerCapture() {} };
+  env.on.pointerdown({ target, pointerType: 'mouse', button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 1, pointerId: 1, clientX: 4, clientY: 0 });
+  assert.equal(fig.dataset.az, undefined, '小さな動きで回った');
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 1, pointerId: 1, clientX: 30, clientY: 2 });
+  assert.equal(Number(fig.dataset.az).toFixed(2), '0.36');
+  // 頁の外でボタンを離した：pointerup は来ず、次の pointermove の buttons が 0
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 0, pointerId: 1, clientX: 60, clientY: 2 });
+  assert.equal(_state().drag, null, 'なぞりが残っている');
+  assert.ok(fig.holoDragEnd, 'なぞり終わりの印が無い');
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 0, pointerId: 1, clientX: 200, clientY: 2 });
+  assert.equal(Number(fig.dataset.az).toFixed(2), '0.36', 'ボタンを離した後も回る');
+  // 縦の動きは頁の送り（回さない）
+  const fig2 = { dataset: {} };
+  const t2 = { closest: (sel) => (sel === '.holo-open' ? { closest: () => fig2 } : null) };
+  env.on.pointerdown({ target: t2, pointerType: 'touch', pointerId: 2, clientX: 0, clientY: 0 });
+  env.on.pointermove({ target: t2, pointerType: 'touch', buttons: 0, pointerId: 2, clientX: 5, clientY: 40 });
+  assert.equal(fig2.dataset.az, undefined);
+  assert.ok(_state().drag, 'タッチのなぞりを buttons で捨てた');
+});
+
+test('描き場が失われたら描くのを止め、戻ったら描き場と描いた印を捨てて描き直す', async () => {
+  const fig = { dataset: { holo: 'CN-cls-055', drawn: '1' }, holoVisible: true, isConnected: true, querySelector: (sel) => (sel === 'canvas.holo-cv' ? {} : null) };
+  const away = { dataset: { holo: 'CN-cls-055', drawn: '1' }, holoVisible: false, isConnected: true, querySelector: () => null };
+  fakeEnv([fig, away]);
+  const st = _state();
+  let disposed = 0;
+  const v = { renderer: { domElement: { remove() {} }, dispose() { disposed++; } } };
+  st.viewer = v;
+  onContextLost({ renderer: {} }); // 別の描き場の知らせは聞かない
+  assert.equal(st.lost, false);
+  onContextLost(v);
+  assert.equal(st.lost, true);
+  assert.equal(fig.dataset.drawn, undefined, '描いた印を捨てない');
+  assert.equal(away.dataset.drawn, undefined);
+  assert.equal(st.viewer, v, '戻る前に描き場を捨てた');
+  onContextRestored(v);
+  assert.equal(st.lost, false);
+  assert.equal(disposed, 1, '前の描き場を捨てない');
+  assert.notEqual(st.viewer, v);
+  // 見えている節は描き直しに回る（この偽の端末は WebGL が無いので、描き直しは失敗して断りに替わる）
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(st.failed, true, '見えている節を描き直さない');
+  const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
+  assert.match(js, /'webglcontextlost', \(ev\) => \{ ev\.preventDefault\(\); onContextLost\(v\); \}/);
+  assert.match(js, /'webglcontextrestored', \(\) => onContextRestored\(v\)/);
+  assert.match(js, /while \(ctx\.queue\.length && !ctx\.dialog && !ctx\.lost\)/);
 });

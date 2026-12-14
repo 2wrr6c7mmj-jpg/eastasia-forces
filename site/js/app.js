@@ -209,7 +209,7 @@ async function boot() {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;
   }
-  setupHolo({ db, nameOf: (id) => nameOf(db, id), root: main });
+  setupHolo({ db, nameOf: (id) => nameOf(db, id), root: main, pin: () => pin });
   nav.boot();
   window.addEventListener('hashchange', () => {
     closeProfileByHistory(document); // 頁が変わるなら、開いている側面図の枠は閉じる

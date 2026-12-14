@@ -5,9 +5,12 @@
 //   見えなくなった節の canvas は空にしてメモリを返し、また見えたら描き直す
 // - 節の立体は横になぞると回る（縦のなぞりは頁の送り）。押すと拡大の枠で開き、指で回す・2 本指で拡大縮小する
 // - 動きを減らす設定（prefers-reduced-motion）では、立ち上げの動き・自動の回転・ちらつきを出さない
-// - 描けない端末（WebGL が無い・道具を読めない）では、側面図があれば側面図に替える
+// - 描けない端末（WebGL が無い・道具を読めない）では、側面図があれば側面図に替える。WebGL の有無は道具を読む前に確かめる。
+//   替えて高さが変わった分は、長い頁の節を描いたときと同じ決まり（js/scroll.js の scrollDelta）で送り直し、見ている所を動かさない
+// - WebGL の描き場が失われたら（webglcontextlost）描くのを止め、戻ったら（webglcontextrestored）描き場と描いた印を捨てて描き直す
 import { buildHolo, disposeHolo, holoTint } from './holo-geom.js';
 import { profileHtml, profileSvg, INLINE_RATIO } from './profile.js';
+import { scrollDelta } from './scroll.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
 export const KEEP_BUILT = 4;
@@ -24,6 +27,16 @@ const reduced = (win) => !!win.matchMedia?.('(prefers-reduced-motion: reduce)').
 const saveData = (win) => !!win.navigator?.connection?.saveData;
 
 // ---- 読み込み ----
+/** この端末で WebGL を使えるか（道具を読む前に確かめる） */
+export function hasWebGL(doc = document) {
+  try {
+    const c = doc.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
 let threeP = null;
 /** 描く道具を読む（1 度だけ。読めなければ失敗のまま） */
 export function loadThree(src, doc = document, win = window) {
@@ -189,8 +202,8 @@ class Viewer {
 let ctx = null; // { db, nameOf, doc, win, viewer, failed, io, queue, busy, dialog }
 
 /** 立体を使う準備（起動のとき 1 度）。db は索引、nameOf は艦級の名前 */
-export function setupHolo({ db, nameOf, doc = document, win = window, root }) {
-  ctx = { db, nameOf, doc, win, viewer: null, failed: false, io: null, queue: [], running: false, dialog: null, drag: null };
+export function setupHolo({ db, nameOf, doc = document, win = window, root, pin = () => null }) {
+  ctx = { db, nameOf, doc, win, pin, viewer: null, failed: false, lost: false, io: null, queue: [], running: false, dialog: null, drag: null };
   root.addEventListener('pointerdown', onPointerDown);
   root.addEventListener('pointermove', onPointerMove);
   root.addEventListener('pointerup', onPointerUp);
@@ -235,7 +248,7 @@ function freeCanvas(fig) {
 
 function enqueue(fig) {
   if (fig.dataset.drawn || ctx.queue.includes(fig)) return;
-  if (saveData(ctx.win) && !ctx.viewer) { setMsg(fig, 'データ節約の設定のため、押すと立体を読み込みます'); return; }
+  if (saveData(ctx.win) && !ctx.viewer && !ctx.win.THREE?.LineSegments2) { setMsg(fig, 'データ節約の設定のため、押すと立体を読み込みます'); return; }
   ctx.queue.push(fig);
   pump();
 }
@@ -244,8 +257,15 @@ function enqueue(fig) {
 async function viewer() {
   if (ctx.viewer) return ctx.viewer;
   try {
+    if (!hasWebGL(ctx.doc)) throw new Error('WebGL を使えない');
     const THREE = await loadThree(ctx.db.holoThree, ctx.doc, ctx.win);
-    ctx.viewer ??= new Viewer(THREE);
+    if (!ctx.viewer) {
+      const v = new Viewer(THREE);
+      const cv = v.renderer.domElement;
+      cv.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); onContextLost(v); });
+      cv.addEventListener('webglcontextrestored', () => onContextRestored(v));
+      ctx.viewer = v;
+    }
     return ctx.viewer;
   } catch (e) {
     ctx.failed = true;
@@ -260,7 +280,7 @@ async function pump() {
   if (ctx.running) return;
   ctx.running = true;
   try {
-    while (ctx.queue.length && !ctx.dialog) {
+    while (ctx.queue.length && !ctx.dialog && !ctx.lost) {
       const fig = ctx.queue.shift();
       if (!fig.isConnected || fig.dataset.drawn || fig.holoVisible === false) continue;
       try {
@@ -288,7 +308,7 @@ async function drawInline(fig) {
   const cv = fig.querySelector('canvas.holo-cv');
   if (!h || !cv) return;
   const [v, data] = await Promise.all([viewer(), loadData(h.data)]);
-  if (ctx.dialog || !fig.isConnected) { ctx.queue.push(fig); return; }
+  if (ctx.dialog || ctx.lost || v !== ctx.viewer || !fig.isConnected) { ctx.queue.push(fig); return; }
   paint(fig, v, cls, data);
 }
 
@@ -316,7 +336,7 @@ function redraw(fig) {
   fig.holoPending = true;
   ctx.win.requestAnimationFrame(() => {
     fig.holoPending = false;
-    if (ctx.viewer && fig.holoData && !ctx.dialog && fig.isConnected) paint(fig, ctx.viewer, fig.dataset.holo, fig.holoData);
+    if (ctx.viewer && !ctx.lost && fig.holoData && !ctx.dialog && fig.isConnected) paint(fig, ctx.viewer, fig.dataset.holo, fig.holoData);
   });
 }
 
@@ -330,6 +350,12 @@ function onPointerDown(ev) {
 function onPointerMove(ev) {
   const d = ctx.drag;
   if (!d || ev.pointerId !== d.id) return;
+  // マウスのボタンを頁の外で離すと pointerup が来ないので、ボタンが離れていたらなぞりを捨てる
+  if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+    if (d.moved) d.fig.holoDragEnd = Date.now();
+    ctx.drag = null;
+    return;
+  }
   const dx = ev.clientX - d.x, dy = ev.clientY - d.y;
   if (!d.moved) {
     if (Math.abs(dx) < DRAG_SLOP || Math.abs(dx) < Math.abs(dy)) return;
@@ -364,8 +390,57 @@ function fallback(fig) {
   const cls = fig.dataset.holo;
   const p = ctx.db.profiles?.get(cls);
   const html = p ? profileHtml(cls, p, ctx.nameOf(cls)) : '';
-  if (html) fig.outerHTML = html;
+  if (html) replaceKeepingScroll(fig, html, ctx.doc, ctx.win, ctx.pin());
   else setMsg(fig, 'この端末では立体を表示できません');
+}
+
+/**
+ * el を html に替え、高さが変わった分を送り直して見ている所を動かさない（長い頁の節を描いたときと同じ決まり）。
+ * 飛んだ直後の飛ぶ先（ref）があればその位置を保ち、無ければ画面より上の要素の分だけ送る。替えた要素を返す
+ */
+export function replaceKeepingScroll(el, html, doc, win, ref = null) {
+  const r = ref && ref.isConnected && !el.contains(ref) ? ref : null;
+  const refTopBefore = r?.getBoundingClientRect().top;
+  const top = el.getBoundingClientRect().top;
+  const heightBefore = el.offsetHeight;
+  const t = doc.createElement('template');
+  t.innerHTML = html.trim();
+  const next = t.content.firstElementChild;
+  el.replaceWith(next);
+  const d = scrollDelta({ refTopBefore, refTopAfter: r?.getBoundingClientRect().top, top, heightBefore, heightAfter: next.offsetHeight });
+  if (d) win.scrollBy(0, d);
+  return next;
+}
+
+// ---- 描き場が失われたとき ----
+
+/** 描き場が失われた：描くのを止め、描いた印を捨てる（節の絵は残る。戻ったら描き直す） */
+export function onContextLost(v) {
+  if (!ctx || ctx.viewer !== v) return;
+  ctx.lost = true;
+  for (const fig of ctx.doc.querySelectorAll('figure.holo[data-drawn]')) delete fig.dataset.drawn;
+  if (ctx.dialog) ctx.win.cancelAnimationFrame?.(ctx.dialog.raf);
+}
+
+/** 描き場が戻った：前の描き場と組んだ立体を捨て、見えている節と開いている枠を新しい描き場で描き直す */
+export function onContextRestored(v) {
+  if (!ctx || ctx.viewer !== v) return;
+  ctx.viewer = null;
+  ctx.lost = false;
+  v.renderer.domElement.remove?.();
+  try { v.renderer.dispose(); } catch { /* 捨てるだけ */ }
+  const st = ctx.dialog;
+  if (st) {
+    st.stop = true;
+    st.ro?.disconnect();
+    st.controls?.dispose();
+    ctx.dialog = null;
+    mountHoloDialog(st.dlg, st.cls);
+  }
+  for (const fig of ctx.doc.querySelectorAll('figure.holo')) {
+    delete fig.dataset.drawn;
+    if (fig.holoVisible !== false) enqueue(fig);
+  }
 }
 
 // ---- 拡大の枠 ----
@@ -375,7 +450,7 @@ export async function mountHoloDialog(dlg, cls) {
   if (!ctx) return;
   const stage = dlg.querySelector('.holo-stage');
   const h = ctx.db.holo.get(cls);
-  const st = { dlg, stop: false, raf: 0, ro: null, controls: null };
+  const st = { dlg, cls, stop: false, raf: 0, ro: null, controls: null };
   ctx.dialog = st;
   const rotBtn = dlg.querySelector('.holo-rot');
   const reduce = reduced(ctx.win);
@@ -424,7 +499,7 @@ export async function mountHoloDialog(dlg, cls) {
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const up = new THREE.Vector3(0, 1, 0);
   const frame = () => {
-    if (st.stop) return;
+    if (st.stop || ctx.lost) return;
     const t = reduce ? 99 : (ctx.win.performance.now() - T0) / 1000;
     const half = (b.L / 2) * 1.06;
     v.clip.line.constant = t > 1.8 ? 1e5 : -half + 2 * half * ease(clamp((t - 0.5) / 1.3));

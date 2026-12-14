@@ -61,7 +61,7 @@ export function holoHtml(cls, h, name) {
 export function holoDialogHtml(h, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
-<div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。橙の小さな形は大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
+<div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。艦の右舷の横の小さな形は、大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
 <div class="prof-dc">${profileCreditHtml(h)}${holoNoteHtml(h)}</div>`;
 }
 

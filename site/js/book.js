@@ -8,7 +8,7 @@ import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneL
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
-import { profileHtml, holoHtml, INLINE_RATIO } from './profile.js';
+import { profileHtml, holoHtml, holoNoteHtml, INLINE_RATIO } from './profile.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
@@ -91,9 +91,18 @@ export const EST = {
   src: { narrow: 122, wide: 108 },
   // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行（幅 375px と 1280px で測った）
   prof: { narrow: [349, 85], wide: [718, 67] },
-  // 立体：[絵の幅, 出典の行・注記と間]。高さは 絵の幅 × 9/16 ＋ 出典の行と注記（幅 375px と 1280px で測った。Shipbucket の図は非営利の注記の分だけ長い）
-  holo: { narrow: [349, 170], wide: [718, 110] },
+  // 立体：[絵の幅, 間, 1 行の高さ, 1 行の字数（全角）]。高さは 絵の幅 × 9/16 ＋ 間 ＋ 出典の文・利用条件・注記の行数 × 1 行の高さ
+  // （全 132 艦級を幅 375px と 1280px で描いて測った値に合わせた。ずれは 375px で 20px まで）
+  holo: { narrow: [349, 32, 19.1, 27.4], wide: [718, 71, 8.6, 58] },
 };
+/** 文の幅（全角 1、半角 0.55） */
+const textWidth = (s) => [...String(s ?? '')].reduce((a, c) => a + (c.charCodeAt(0) < 0x2000 ? 0.55 : 1), 0);
+/** 立体の高さの見込み（絵 ＋ 出典の文・利用条件・注記） */
+export function holoEstimate(h, [w, gap, lineH, perLine]) {
+  const texts = [h.credit, `${h.page_label ?? ''}｜${h.license?.name ?? ''}`, holoNoteHtml(h).replace(/<[^>]+>/g, '')];
+  const lines = texts.reduce((a, t) => a + Math.ceil(textWidth(t) / perLine), 0);
+  return w * INLINE_RATIO + gap + lines * lineH;
+}
 export function estimate(db, r) {
   const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
   const ships = (db.shipsByClass.get(r.id) ?? []).length;
@@ -101,7 +110,7 @@ export function estimate(db, r) {
   const photos = (db.mediaFor.get(r.id) ?? []).length;
   const p = db.profiles?.get(r.id);
   const h = db.holo?.get(r.id);
-  const prof = ([w, extra], [hw, hextra]) => (h ? hw * INLINE_RATIO + hextra : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
+  const prof = ([w, extra], ho) => (h ? holoEstimate(h, ho) : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
   const f = ([a, b, c, d], pr, ho) => Math.round(a + b * ships + c * claims + d * photos + prof(pr, ho));
   return [f(k.narrow, EST.prof.narrow, EST.holo.narrow), f(k.wide, EST.prof.wide, EST.holo.wide)];
 }
