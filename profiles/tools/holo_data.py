@@ -203,7 +203,9 @@ def load_plan(cid, L):
                 hull[w] = sx(hull[w])
         own = {r['id'] for r in plan.get('sources', [])}
         srcs = plan.get('sources', []) + [r for r in base['sources'] if r['id'] not in own and r['kind'] != 'photo']
-        plan = {**{kk: v for kk, v in base.items() if kk not in ('checks', 'sources', 'note')},
+        # 写真不足（photo_shortage）と側面図の高さの倍率（y_scale）は流用元の写真・側面図のことなので引き継がず、自分の側に書いたものを使う
+        plan = {**{kk: v for kk, v in base.items() if kk not in ('checks', 'sources', 'note', 'photo_shortage', 'y_scale')},
+                **{kk: plan[kk] for kk in ('photo_shortage', 'y_scale') if kk in plan},
                 'class': cid, 'length_m': plan.get('length_m') or round(base['length_m'] * k, 2),
                 'hull': hull, 'decks': [sx(d) for d in base.get('decks', [])], 'blocks': [sx(b) for b in base.get('blocks', [])],
                 **{key: [sx(o) for o in base[key]] for key in ('fins', 'clear') if key in base},
