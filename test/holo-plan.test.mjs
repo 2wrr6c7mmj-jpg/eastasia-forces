@@ -8,8 +8,8 @@ import { readFileSync, readdirSync, mkdtempSync, cpSync, mkdirSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
-import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG } from '../scripts/holo.mjs';
-import { buildHolo as buildShape } from '../site/js/holo-geom.js';
+import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL } from '../scripts/holo.mjs';
+import { buildHolo as buildShape, deckLine } from '../site/js/holo-geom.js';
 import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
 import { holoDigest } from './holo-digest.mjs';
@@ -40,6 +40,47 @@ let cache;
 const built = () => (cache ??= buildHolo(ROOT, classIds));
 const ship = (id) => ships.find((s) => s.id === id);
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
+/** 組んだ立体の面を x で切り、高さ y の線と交わる z の範囲（面が無ければ [Infinity, -Infinity]） */
+function zAt(b, x, y) {
+  const T = THREE();
+  let lo = Infinity, hi = -Infinity;
+  const v = new T.Vector3(), w = new T.Vector3(), u = new T.Vector3();
+  b.G.traverse((o) => {
+    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice) return;
+    const p = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : p.count;
+    for (let i = 0; i < n; i += 3) {
+      const P = [0, 1, 2].map((k) => (k === 0 ? v : k === 1 ? w : u).fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).clone());
+      const pts = [];
+      for (let k = 0; k < 3; k++) { const a = P[k], c = P[(k + 1) % 3]; if ((a.x - x) * (c.x - x) < 0) pts.push(a.clone().lerp(c, (x - a.x) / (c.x - a.x))); }
+      if (pts.length !== 2) continue;
+      const [a, c] = pts;
+      if ((a.y - y) * (c.y - y) > 0 || a.y === c.y) continue;
+      const z = a.z + ((c.z - a.z) * (y - a.y)) / (c.y - a.y);
+      lo = Math.min(lo, z); hi = Math.max(hi, z);
+    }
+  });
+  return [lo, hi];
+}
+/**
+ * 試験用の潜水艦の平面（RU-cls-955。値は架空で、データには入れない）。出典と写真の確かめはひゅうがの plan を借り、形の hash だけ付け直す
+ */
+function subPlan(id = 'RU-cls-955') {
+  const s = ship(id);
+  const h = ship('JP-cls-hyuga').plan;
+  const p = {
+    class: id, length_m: s.L,
+    sources: structuredClone(h.sources),
+    hull: { deck: { half: [[0, 1], [12, 5], [40, 6.75], [150, 6.75], [170, 0.5]] }, src: ['S1'], conf: 'B' },
+    blocks: [
+      { name: '帆', x: [106, 127], half: [[106, 1.5], [127, 1.5]], src: ['S1'], conf: 'B' },
+      { name: 'ミサイル区画の膨らみ', x: [40, 100], half: [[40, 4], [100, 4]], src: ['S1'], conf: 'C' },
+    ],
+    fins: [{ name: '帆の潜舵', x: [114, 120], tip: [115, 118], y: 24, span: 5.5, t: 0.5, src: ['S1'], conf: 'C' }],
+    checks: structuredClone(h.checks).map((c) => { delete c.shape_from; return c; }),
+  };
+  const rehash = (q) => { const sh = planShapeHash(q, s.outline); for (const c of q.checks) c.shape = sh; return q; };
+  return { s, p: rehash(p), rehash };
+}
 
 test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ', () => {
   // plan の一覧は profiles/plan/ から読む（艦級を足すときに試験を書き換えない）
@@ -53,7 +94,7 @@ test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ',
     const geo = JSON.parse(f.buf);
     assert.ok(geo.plan, id);
     // 画面に送るのは形だけ（出典・確かめの点・注記は送らない）
-    assert.deepEqual(Object.keys(geo.plan).sort().filter((k) => !['hull_beam', 'clear'].includes(k)), ['blocks', 'decks', 'hull', 'length_m']);
+    assert.deepEqual(Object.keys(geo.plan).sort().filter((k) => !['hull_beam', 'clear', 'y_scale', 'fins'].includes(k)), ['blocks', 'decks', 'hull', 'length_m']);
     assert.ok(!JSON.stringify(geo.plan).includes('keypoints') && !JSON.stringify(geo.plan).includes('"src"'), id);
   }
 });
@@ -74,15 +115,18 @@ test('平面の無い艦級：形の座標（0.001 m に丸めた digest）と�
   // test/fixtures/holo-noplan-digest.json は平面を入れる前の holo-geom.js（PR #33 の main）で組んだ形。
   // 側面図を作り直した艦級は入力の hash が変わるので比べない（100 艦級以上は比べる）
   const fx = readJson('test/fixtures/holo-noplan-digest.json');
-  let n = 0;
+  let n = 0, nSub = 0;
   for (const s of ships) {
     const geo = holoGeometry(without(s));
     const f = fx[s.id];
     if (!f || f.input !== createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16)) continue;
     assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest }, s.id);
     n++;
+    if (s.sub) nSub++;
   }
   assert.ok(n >= 100, `比べた艦級が ${n}`);
+  // 潜水艦も平面が無ければ今までと同じ（潜水艦の平面の組み立てを足しても変わらない）
+  assert.ok(nSub >= 20, `比べた潜水艦が ${nSub}`);
   // 平面のある艦級も、平面を外せば今までと同じ
   for (const id of plans) {
     const geo = holoGeometry(without(ship(id)));
@@ -98,26 +142,6 @@ test('平面の無い艦級：形の座標（0.001 m に丸めた digest）と�
 
 test('平面のある艦級：船体の幅・右舷寄せのアイランド・張り出す板は平面のとおりで、甲板の高さに自動の細い板を作らない', () => {
   const T = THREE();
-  const zAt = (b, x, y) => {
-    // x・y を通る面の z の範囲（三角形を x で切り、y の線との交わり）
-    let lo = Infinity, hi = -Infinity;
-    const v = new T.Vector3(), w = new T.Vector3(), u = new T.Vector3();
-    b.G.traverse((o) => {
-      if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice) return;
-      const p = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : p.count;
-      for (let i = 0; i < n; i += 3) {
-        const P = [0, 1, 2].map((k) => (k === 0 ? v : k === 1 ? w : u).fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).clone());
-        const pts = [];
-        for (let k = 0; k < 3; k++) { const a = P[k], c = P[(k + 1) % 3]; if ((a.x - x) * (c.x - x) < 0) pts.push(a.clone().lerp(c, (x - a.x) / (c.x - a.x))); }
-        if (pts.length !== 2) continue;
-        const [a, c] = pts;
-        if ((a.y - y) * (c.y - y) > 0 || a.y === c.y) continue;
-        const z = a.z + ((c.z - a.z) * (y - a.y)) / (c.y - a.y);
-        lo = Math.min(lo, z); hi = Math.max(hi, z);
-      }
-    });
-    return [lo, hi];
-  };
   const mk = (id) => { const s = ship(id); const geo = holoGeometry(s); const b = buildShape(T, geo); const PX = (xs) => b.xa + (xs * (b.xb - b.xa)) / geo.plan.length_m; return { b, geo, PX }; };
   // ひゅうが：アイランドは右舷の縁（衛星画像 z +3.5〜+16.5）。旧は中央（±11.7）
   {
@@ -155,6 +179,14 @@ test('平面のある艦級：船体の幅・右舷寄せのアイランド・�
     assert.deepEqual(plate(b), [], '飛行甲板の高さに自動の細い板がある');
     const old = buildShape(T, holoGeometry(without(ship('CN-cls-003'))));
     assert.ok(plate(old).length > 0, '旧の組み立てに甲板の細い板が無い（試験が何も見ていない）');
+    // 高さの倍率（y_scale）を掛けたら、板の高さも倍率を掛けた側面図の甲板に合わせる（holoPlan が ±0.5 m で確かめる）。
+    // 合わせないと、板の高さ ±0.5 m の外に側面図の甲板が残り、甲板の上の細い板がまた出る
+    const ys = 1.084;
+    const top = +(dk.y[1] * ys).toFixed(2);
+    const plateAt = (bb) => bb.auto.filter((a) => a.rb > x0 && a.ra < x1 && a.y0 < top + 0.5 && a.rb - a.ra > 10);
+    const scaled = { ...geo.plan, y_scale: ys, decks: [{ ...dk, y: [+(dk.y[0] * ys).toFixed(2), top] }] };
+    assert.deepEqual(plateAt(buildShape(T, { ...geo, plan: scaled })), [], '倍率に合わせた板の高さで甲板の細い板が出た');
+    assert.ok(plateAt(buildShape(T, { ...geo, plan: { ...geo.plan, y_scale: ys } })).length > 0, '倍率だけ掛けて板の高さが合わないときに細い板が出ない（試験が何も見ていない）');
   }
   // 055：格納庫の幅（衛星画像 ±9.4、旧 ±6.9）
   {
@@ -323,9 +355,17 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
   bad((p) => { p.checks[0].iou = 1.2; }, /0〜1/);
   bad((p) => { p.checks[0].photo = 'S1'; }, /写真の出典を指さない/);
   bad((p) => { p.decks = [{ name: 'x', y: [20, 16], half: [[0, 1], [10, 1]], src: ['S1'], conf: 'B' }]; }, /decks\[0\]\.y/);
-  // 潜水艦の平面はまだ組めない
-  const sub = ships.find((x) => x.sub);
-  assert.throws(() => holoGeometry({ ...sub, plan: { class: sub.id } }), /潜水艦/);
+  // 張り出す板の上（実際の高さ）は、倍率を掛けた側面図の甲板と ±0.5 m で合う
+  {
+    const f = ship('CN-cls-003');
+    const badF = (fn, re) => { const p = structuredClone(f.plan); fn(p); assert.throws(() => holoPlan(p, f), re); };
+    assert.doesNotThrow(() => holoPlan(structuredClone(f.plan), f));
+    badF((p) => { p.decks[0].y = [16.8, 20.6 + PLAN_DECK_TOL + 0.2]; }, /decks\[0\]\.y の上 21\.3 が、倍率（y_scale 1）を掛けた側面図の甲板 20\.\d\d m と ±0\.5 m で合わない/);
+    badF((p) => { p.y_scale = { v: 1.084, src: ['P1'], conf: 'B' }; }, /decks\[0\]\.y の上 20\.6 が、倍率（y_scale 1\.084）を掛けた側面図の甲板 22\.\d\d m/);
+    // 板の高さを倍率に合わせれば、板の確かめは通る（あとは形を測り直していないことだけで止まる）
+    badF((p) => { p.y_scale = { v: 1.084, src: ['P1'], conf: 'B' }; p.decks[0].y = [18.21, 22.33]; }, /今の形で測ったものでない/);
+    badF((p) => { p.decks[0].y = [16.8, 20.3]; p.checks[0].shape = 'x'; }, /今の形で測ったものでない/);
+  }
   // 組み立て（ships.json から）でも止まる
   const tmp = mkdtempSync(join(tmpdir(), 'eaf-plan-bad-'));
   try {
@@ -336,6 +376,104 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
     list.find((x) => x.id === 'JP-cls-hyuga').plan.blocks[0].half[1][1] = -2;
     writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(list));
     assert.throws(() => buildHolo(tmp, classIds), /JP-cls-hyuga：平面（plan）：.*半幅が負/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('潜水艦の平面：艇体の幅（断面は楕円か超楕円）・帆の位置と幅・潜舵・甲板の上の膨らみを平面のとおりに組み、崩れを止める', () => {
+  const T = THREE();
+  const { s, p, rehash } = subPlan();
+  assert.doesNotThrow(() => holoPlan(structuredClone(p), s));
+  const geo = holoGeometry({ ...s, plan: p });
+  assert.deepEqual(geo.plan.fins, [{ x: [114, 120], y: 24, span: 5.5, tip: [115, 118], t: 0.5 }]);
+  assert.ok(!JSON.stringify(geo.plan).includes('"src"'));
+  const b = buildShape(T, geo), old = buildShape(T, holoGeometry(without(s)));
+  const PX = (xs) => b.xa + (xs * (b.xb - b.xa)) / p.length_m;
+  const widest = (bb, x) => { let w = [Infinity, -Infinity]; for (let y = -12; y < 30; y += 0.25) { const [lo, hi] = zAt(bb, x, y); if (hi > w[1]) w = [lo, hi]; } return w; };
+  // 艇体の幅は平面の半幅（x=20 m で 12→40 m の 5→6.75 の間の 5.5）
+  {
+    const [lo, hi] = widest(b, PX(20));
+    assert.ok(Math.abs(hi - 5.5) < 0.3 && Math.abs(lo + 5.5) < 0.3, `艇体の幅 ${lo}〜${hi}`);
+    assert.ok(Math.abs(widest(old, PX(20))[1] - 5.5) > 0.5, '旧も同じ幅（試験が何も見ていない）');
+  }
+  // 帆は平面の幅（±1.5）。旧は自動の幅
+  {
+    const [lo, hi] = zAt(b, PX(116), 19);
+    assert.ok(hi > 1.2 && hi < 1.7 && lo < -1.2 && lo > -1.7, `帆の幅 ${lo}〜${hi}`);
+    assert.ok(zAt(old, PX(116), 19)[1] > 2, '旧の帆も細い（試験が何も見ていない）');
+  }
+  // 潜舵：高さ 24 m で左右に ±5.5 m（帆の前後の外には無い）
+  {
+    const [lo, hi] = zAt(b, PX(116.5), 24);
+    assert.ok(Math.abs(hi - 5.5) < 0.2 && Math.abs(lo + 5.5) < 0.2, `潜舵 ${lo}〜${hi}`);
+    assert.ok(zAt(b, PX(116.5), 25)[1] < 2, '潜舵の厚さが板より厚い');
+    assert.ok(zAt(old, PX(116.5), 24)[1] < 3, '旧にも潜舵がある（試験が何も見ていない）');
+  }
+  // 甲板の上の膨らみ（ミサイル区画）は平面の幅（±4）で、艇体の楕円の上に乗る（旧は艇体の楕円の頂で細い）
+  {
+    const top = deckLine(s.outline, true).deckAt(PX(70));
+    const [lo, hi] = zAt(b, PX(70), top - 0.3);
+    assert.ok(hi > 3.6 && hi < 4.1 && lo < -3.6 && lo > -4.1, `膨らみの幅 ${lo}〜${hi}`);
+    assert.ok(zAt(old, PX(70), top - 0.3)[1] < 3, '旧の膨らみも幅がある（試験が何も見ていない）');
+  }
+  // 断面の形：section_n を大きくすると角張り、艇体の上の方が広くなる
+  {
+    const q = structuredClone(p); q.hull.section_n = 4;
+    assert.doesNotThrow(() => holoPlan(rehash(q), s));
+    const b4 = buildShape(T, holoGeometry({ ...s, plan: q }));
+    const y = deckLine(s.outline, true).deckAt(PX(145)) - 1.5;
+    assert.ok(zAt(b4, PX(145), y)[1] > zAt(b, PX(145), y)[1] + 0.3, '超楕円が楕円より広くない');
+  }
+  // 崩れ
+  const bad = (fn, re, ss = s) => { const q = structuredClone(p); fn(q); assert.throws(() => holoPlan(q, ss), re); assert.throws(() => holoGeometry({ ...ss, plan: q }), re); };
+  bad((q) => { q.hull.deck = { port: [[0, -6], [170, -6]], stbd: [[0, 6], [170, 6]] }; }, /潜水艦の hull\.deck は艇体の半幅 half/);
+  bad((q) => { q.hull.deck.center = 1; }, /潜水艦の hull\.deck は艇体の半幅 half/);
+  bad((q) => { q.hull.flare_deg = 4; }, /潜水艦の hull に flare_deg は使わない/);
+  bad((q) => { q.hull.wl = { half: [[0, 1], [170, 1]] }; }, /潜水艦の hull に wl は使わない/);
+  bad((q) => { q.hull.section_n = 9; }, /section_n（9）が 2〜6 の外/);
+  bad((q) => { q.hull.section_n = '4'; }, /section_n/);
+  bad((q) => { q.decks = [{ name: 'x', y: [14, 15], half: [[0, 1], [10, 1]], src: ['S1'], conf: 'B' }]; }, /潜水艦は decks を持たない/);
+  bad((q) => { q.fins[0].x = [120, 114]; }, /fins\[0\]\.x が/);
+  bad((q) => { q.fins[0].x = [160, 175]; }, /fins\[0\]\.x が/);
+  bad((q) => { q.fins[0].tip = [118, 115]; }, /fins\[0\]\.tip/);
+  bad((q) => { q.fins[0].y = 100; }, /fins\[0\]\.y/);
+  bad((q) => { delete q.fins[0].y; }, /fins\[0\]\.y/);
+  bad((q) => { q.fins[0].span = 0; }, /fins\[0\]\.span/);
+  bad((q) => { q.fins[0].span = 40; }, /fins\[0\]\.span/);
+  bad((q) => { q.fins[0].t = 5; }, /fins\[0\]\.t/);
+  bad((q) => { q.fins[0].wing = 1; }, /fins\[0\] に未知の鍵 wing/);
+  bad((q) => { q.fins[0].src = ['S9']; }, /fins\[0\] の src が出典を指さない/);
+  bad((q) => { q.fins[0].conf = { span: 'B', chord: 'C' }; }, /fins\[0\] の conf に無い項目 chord/);
+  bad((q) => { q.fins = {}; }, /fins が並びでない/);
+  bad((q) => { q.blocks[0].half = [[106, 9], [127, 9]]; }, /blocks\[0\].*船体の幅.*の外に出る/);
+  // 潜舵・艇体の断面・膨らみの形を直したら測り直す
+  bad((q) => { q.fins[0].span = 6; }, /今の形で測ったものでない/);
+  bad((q) => { q.hull.section_n = 3; }, /今の形で測ったものでない/);
+  bad((q) => { q.blocks[1].half[0][1] = 3.5; }, /今の形で測ったものでない/);
+  // 潜舵・断面は潜水艦だけ
+  {
+    const h = ship('JP-cls-hyuga');
+    for (const [fn, re] of [[(q) => { q.fins = structuredClone(p.fins); }, /fins（潜舵）は潜水艦だけ/], [(q) => { q.hull.section_n = 3; }, /section_n は潜水艦だけ/]]) {
+      const q = structuredClone(h.plan); fn(q); assert.throws(() => holoPlan(q, h), re);
+    }
+  }
+  // 組み立て（ships.json から）でも、潜水艦の平面が組めて出力に形が入る
+  const tmp = mkdtempSync(join(tmpdir(), 'eaf-plan-sub-'));
+  try {
+    cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
+    mkdirSync(join(tmp, 'node_modules'), { recursive: true });
+    cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
+    const list = structuredClone(ships);
+    list.find((x) => x.id === s.id).plan = p;
+    writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(list));
+    const out = buildHolo(tmp, classIds);
+    const g = JSON.parse(out.files.find((x) => x.path === out.index.classes[s.id].data).buf);
+    assert.deepEqual(g.plan.fins, geo.plan.fins);
+    assert.match(out.index.classes[s.id].plan.text, /写真 4 枚/);
+    list.find((x) => x.id === s.id).plan.fins[0].span = -1;
+    writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(list));
+    assert.throws(() => buildHolo(tmp, classIds), /RU-cls-955：平面（plan）：fins\[0\]\.span/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
