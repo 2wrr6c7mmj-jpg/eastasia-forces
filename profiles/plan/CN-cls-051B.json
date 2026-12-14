@@ -1,0 +1,17 @@
+{
+ "class": "CN-cls-051B",
+ "length_m": 153.0,
+ "from": {"class": "CN-cls-052", "scale": "length"},
+ "blocks": [],
+ "sources": [
+  {"id": "P1", "kind": "photo", "name": "Commons「Chinese destroyer Shenzhen DDG167」（米海軍、艦番号 167、グアム、艦首右・やや上）", "url": "https://commons.wikimedia.org/wiki/File:Chinese_destroyer_Shenzhen_DDG167.jpg", "license": "パブリックドメイン（米国政府の著作物）", "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Navy", "date": "2003-10-22", "media": "CN-img-cls-051B-1", "view": {"az_deg": 62.6, "el_deg": 0.3}},
+  {"id": "P2", "kind": "photo", "name": "Commons「US Navy 031022-N-6346B-045 … Shenzhen (DDG 167) into Apra Harbor, Guam」（米海軍、艦番号 167、艦首左・斜め上）", "url": "https://commons.wikimedia.org/wiki/File:US_Navy_031022-N-6346B-045_The_guided_missile_cruiser_USS_Chancellorsville_(CG_62)_leads_the_People%27s_Liberation_Army_Navy_(PLAN)_guided_missile_destroyer_Shenzhen_(DDG_167)_into_Apra_Harbor,_Guam.jpg", "license": "パブリックドメイン（米国政府の著作物）", "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Navy", "date": "2003-10-22", "view": {"az_deg": 277.5, "el_deg": 8.6}},
+  {"id": "EST", "kind": "analysis", "name": "運営の推定"}
+ ],
+ "checks": [
+  {"photo": "P1", "size": [1920, 1371], "hint": {"az_deg": 90, "el_deg": 8}, "keypoints": [{"what": "艦首の先", "at": [153.0, 8.11, 0.0], "px": [1603, 705]}, {"what": "マストの先", "at": [89.39, 31.87, 0.0], "px": [983, 446]}, {"what": "前の主砲の上", "at": [126.5, 11.0, 0.0], "px": [1330, 665]}, {"what": "格納庫の後ろの上の隅（右舷）", "at": [21.7, 10.5, 6.4], "px": [370, 611]}, {"what": "艦尾の甲板の右舷の隅", "at": [0.0, 5.88, 7.4], "px": [202, 688]}, {"what": "艦首の水線", "at": [146.2, 0.0, 0.0], "px": [1522, 794]}, {"what": "艦尾の水線", "at": [1.0, 0.0, 0.0], "px": [207, 745]}, {"what": "格納庫の後ろの甲板の所（右舷）", "at": [21.7, 5.9, 6.4], "px": [371, 689]}], "iou": 0.806, "upper_iou": 0.742, "old_iou": 0.806, "old_upper_iou": 0.741, "reproj_px": 14.2, "max_px": 28.8, "delta_upper": [0.001, 0.005], "sign_stable": true, "f_px": 6381, "fov_deg": 17.1, "pose": "keypoints", "shape": "b3c33ead401b"},
+  {"photo": "P2", "size": [1920, 1371], "hint": {"az_deg": 280, "el_deg": 20}, "keypoints": [{"what": "艦首の先", "at": [153.0, 8.11, 0.0], "px": [229, 802]}, {"what": "艦首の水線", "at": [146.2, 0.0, 0.0], "px": [302, 862]}, {"what": "マストの先", "at": [89.39, 31.87, 0.0], "px": [732, 587]}, {"what": "前の主砲の上", "at": [126.5, 11.0, 0.0], "px": [450, 761]}, {"what": "格納庫の後ろの上の隅（左舷）", "at": [21.7, 10.5, -6.4], "px": [1255, 722]}, {"what": "艦尾の甲板の左舷の隅", "at": [0.0, 5.88, -7.4], "px": [1392, 757]}, {"what": "艦尾の甲板の右舷の隅", "at": [0.0, 5.88, 7.4], "px": [1394, 740]}, {"what": "艦尾の水線", "at": [1.0, 0.0, 0.0], "px": [1380, 795]}], "iou": 0.669, "upper_iou": 0.688, "old_iou": 0.664, "old_upper_iou": 0.681, "reproj_px": 10.0, "max_px": 17.9, "delta_upper": [0.007, 0.009], "sign_stable": true, "f_px": 3552, "fov_deg": 30.2, "pose": "keypoints", "shape": "b3c33ead401b"}
+ ],
+ "photo_shortage": "Commons の候補で艦の全体が写るのは 2003 年のグアム寄港の写真 3 枚と 2007 年の東京の 1 枚。右舷のやや上（P1）と左舷の斜め上（P2）は使えたが、艦首左・斜め前の近くからの 1 枚（File:Shenzhen_(DDG_167).jpg）は点のずれが 50 px を超えて向きが決まらず（ONI の図は縮尺が合わず、近くからの写真で崩れが大きい）、東京の 1 枚は岸壁と人で影絵が切れない。統幕の写真（斜め上・斜め後上）が要る",
+ "note": "衛星画像で 167 深圳を見分けられなかったので、平面は 052 型（同じ系列で配置の近い艦級、衛星画像の 112）を全長の比で流用した（確度を 1 段下げる）。側面図は ONI の識別ガイド（2024、改装後）で、写真は改装前の 2003 年。側面図の高さの倍率は写真ごとに 1.19・1.04 と割れて掛けない"
+}
