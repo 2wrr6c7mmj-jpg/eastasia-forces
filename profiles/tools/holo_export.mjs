@@ -35,7 +35,8 @@ if (which === 'new') {
     plan = s0.plan;
     if (!plan) { console.error(`${cid}：ships.json に plan が無い（python3 profiles/tools/holo_data.py を回す）`); process.exit(1); }
   }
-  s.plan = plan;
+  // ships.json の plan の y_scale は {v, src, conf} の物。組み立てには数で渡す（画面に送る holoPlan と同じ）
+  s.plan = plan.y_scale && typeof plan.y_scale === 'object' ? { ...plan, y_scale: plan.y_scale.v } : plan;
 }
 const b = buildHolo(THREE, s);
 const tris = [];

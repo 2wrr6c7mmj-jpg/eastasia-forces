@@ -9,6 +9,17 @@ export const HOLO_TINT = { red: [1, 0.34, 0.3], blue: [0.38, 0.82, 1], green: [0
 export const holoTint = (country) => HOLO_TINT[HOLO_SIDE[country] ?? 'green'];
 
 /** 大きさの目安の乗用車（全長 4.5 m） */
+/**
+ * 平面のデータから立体を組む仕組みの版。組み方を変えたら上げる（plan の形の hash に入るので、checks の測り直しが要る）。
+ * 2：ブロックを平面の表の x の折れ目で縦に切ってから面を張る（1 は側面の形を丸ごと押し出し、折れ目で大きな三角の面が出た）
+ */
+export const HOLO_PLAN_GEOM = 2;
+/** plan の y_scale を数にする（数か {v} の物。無い・数でなければ 1） */
+export function planYScale(plan) {
+  const y = plan ? plan.y_scale : undefined;
+  const v = y && typeof y === 'object' ? y.v : y;
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 1;
+}
 export const CAR_LENGTH = 4.5;
 
 function fillMat(THREE, car, clip) {
@@ -63,6 +74,16 @@ function clipRect(P, x0, x1, y0, y1) { // Sutherland–Hodgman
   }
   return out;
 }
+/** 多角形を 1 次の関数 f の符号で切る（sg=1 は f≥0 の側、−1 は f≤0 の側） */
+function clipHalf(P, f, sg) {
+  const out = [];
+  for (let i = 0; i < P.length; i++) {
+    const cur = P[i], prev = P[(i + P.length - 1) % P.length], fc = sg * f(cur), fp = sg * f(prev);
+    const cut = () => { const t = fp / (fp - fc); return [prev[0] + (cur[0] - prev[0]) * t, prev[1] + (cur[1] - prev[1]) * t]; };
+    if (fc >= 0) { if (fp < 0) out.push(cut()); out.push(cur); } else if (fp >= 0) out.push(cut());
+  }
+  return out;
+}
 const minFilter = (a, w) => a.map((_, i) => { let m = 1e9; for (let k = Math.max(0, i - w); k <= Math.min(a.length - 1, i + w); k++) m = Math.min(m, a[k]); return m; });
 const smooth = (a, w) => a.map((_, i) => { let s = 0, n = 0; for (let k = Math.max(0, i - w); k <= Math.min(a.length - 1, i + w); k++) { s += a[k]; n++; } return s / n; });
 
@@ -105,7 +126,8 @@ export function deckLine(P, sub) {
 export function buildHolo(THREE, s, clip = {}) {
   const plan = s.plan || null;
   // 側面図の高さの倍率（plan の y_scale）：図の縮尺が写真と合わない艦級は、外形・開口・線の高さに掛ける
-  const ysc = plan && plan.y_scale ? plan.y_scale : 1;
+  // 画面には数で届く（scripts/holo.mjs の holoPlan）。道具は ships.json の plan（{v, src, conf} の物）を渡すことがあるので、物なら v を使う
+  const ysc = planYScale(plan);
   const sy = (pts) => (ysc === 1 ? pts : pts.map(([x, y]) => [x, y * ysc]));
   const L = s.L, T = s.T, P = sy(s.outline), HOLES = s.holes.map(sy), LINES = s.lines.map(sy);
   // 平面のデータがあれば、船体の幅は船体の幅（hull_beam）を使う（空母の全幅は飛行甲板の幅で、船体は細い）
@@ -133,7 +155,7 @@ export function buildHolo(THREE, s, clip = {}) {
     const c = o.center || 0, map = (t) => t.map(([x, v]) => [PX(x), v]);
     const S = o.half ? map(o.half.map(([x, h]) => [x, c + h])) : map(o.stbd), Pp = o.half ? map(o.half.map(([x, h]) => [x, c - h])) : map(o.port);
     const x0 = Math.min(S[0][0], Pp[0][0]), x1 = Math.max(S[S.length - 1][0], Pp[Pp.length - 1][0]);
-    return { zs: (x) => lerpT(S, x), zp: (x) => lerpT(Pp, x), x0, x1 };
+    return { zs: (x) => lerpT(S, x), zp: (x) => lerpT(Pp, x), x0, x1, tab: [...S, ...Pp] };
   };
   // 潜水艦の平面：ブロック（帆・甲板の上の膨らみ）の x の範囲では、艇体の上の線をブロックの前後の外の高さを結んだ線まで下げる
   // （側面図の艇体の上の線は帆より長い膨らみを含むので、そのままだと膨らみが艇体の楕円になる）。ブロックが膨らみを平面の幅で持つ
@@ -245,11 +267,44 @@ export function buildHolo(THREE, s, clip = {}) {
       covered.push({ x0, x1, y0: cy0, y1 });
       if (dx) covered.push({ x0: x0 - dx, x1: x1 - dx, y0: cy0, y1 });
       const tl = Math.tan(((bk.slope_deg || 0) * Math.PI) / 180);
-      const g = new THREE.ExtrudeGeometry(new THREE.Shape(tess(C, 0.5).map((p) => new THREE.Vector2(p[0], p[1]))), { depth: 2, bevelEnabled: false }); g.translate(0, 0, -1);
-      const pp = g.attributes.position;
       const zfun = (x, y, side) => { const zs = sd.zs(x), zp = sd.zp(x), zc = (zs + zp) / 2, h = Math.max(0.05, (zs - zp) / 2 - Math.max(0, y - y0) * tl); return zc + side * h; };
-      for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), y = pp.getY(i); pp.setZ(i, zfun(x, y, pp.getZ(i) > 0 ? 1 : -1)); }
-      g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+      // 平面の表の x の折れ目で側面の形を縦に切り、区間ごとに面を張る（区間の中では z が x・y の 1 次なので、面は平面の表の z に乗る）。
+      // 傾き（slope）で幅が下限（0.05 m）に潰れる高さでも横に切る。切り口には壁を作らない（壁は側面の形の縁だけ）
+      const cxa = Math.min(...C.map((p) => p[0])), cxb = Math.max(...C.map((p) => p[0]));
+      const cuts = [...new Set([...sd.tab.map((q) => q[0]), cxa, cxb])].filter((x) => x >= cxa - 1e-9 && x <= cxb + 1e-9).sort((a, b) => a - b);
+      // 側面の形の縁を 0.5 m ごとと折れ目で細かくする（面と縁の壁が同じ頂点を持ち、隙間ができない）
+      const E = [];
+      for (let i = 0; i < C.length; i++) {
+        const p = C[i], q = C[(i + 1) % C.length]; const ts = [0];
+        const n = Math.max(1, Math.ceil(Math.abs(q[0] - p[0]) / 0.5)); for (let k = 1; k < n; k++) ts.push(k / n);
+        if (Math.abs(q[0] - p[0]) > 1e-9) for (const x of cuts) { const t = (x - p[0]) / (q[0] - p[0]); if (t > 1e-6 && t < 1 - 1e-6) ts.push(t); }
+        ts.sort((u, v) => u - v); for (const t of ts) E.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+      }
+      const pos = [];
+      const tri = (a, b, c, side) => { for (const [x, y] of side > 0 ? [a, b, c] : [a, c, b]) pos.push(x, y, zfun(x, y, side)); };
+      for (let k = 0; k + 1 < cuts.length; k++) {
+        const a = cuts[k], b = cuts[k + 1]; if (b - a < 1e-6) continue;
+        // 傾きで幅が下限に潰れる線（区間の中では直線）の上と下に分ける
+        let parts = [clipRect(E, a, b, -1e9, 1e9)];
+        if (tl > 0) {
+          const ya = y0 + ((sd.zs(a) - sd.zp(a)) / 2 - 0.05) / tl, yb = y0 + ((sd.zs(b) - sd.zp(b)) / 2 - 0.05) / tl;
+          const f = (q) => q[1] - (ya + ((yb - ya) * (q[0] - a)) / (b - a));
+          parts = [clipHalf(parts[0], f, 1), clipHalf(parts[0], f, -1)];
+        }
+        for (const Q of parts) {
+          if (Q.length < 3) continue;
+          const tris = THREE.ShapeUtils.triangulateShape(Q.map((p) => new THREE.Vector2(p[0], p[1])), []);
+          for (const [i0, i1, i2] of tris) for (const side of [1, -1]) tri(Q[i0], Q[i1], Q[i2], side);
+        }
+      }
+      // 縁の壁：表と裏をつなぐ
+      for (let i = 0; i < E.length; i++) {
+        const [x1_, y1_] = E[i], [x2_, y2_] = E[(i + 1) % E.length];
+        pos.push(x1_, y1_, zfun(x1_, y1_, 1), x2_, y2_, zfun(x2_, y2_, 1), x2_, y2_, zfun(x2_, y2_, -1));
+        pos.push(x1_, y1_, zfun(x1_, y1_, 1), x2_, y2_, zfun(x2_, y2_, -1), x1_, y1_, zfun(x1_, y1_, -1));
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.computeVertexNormals(); { const m = new THREE.Mesh(g, fill); m.userData.planBlock = { name: bk.name, z: zfun, cuts }; G.add(m); }
       const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
       for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
       eg.dispose();
