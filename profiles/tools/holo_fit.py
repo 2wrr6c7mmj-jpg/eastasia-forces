@@ -527,8 +527,10 @@ def cmd_check(a):
             mo, mn = render_mask(To, Kk, rvk, tvk, (Wc, Hc)), render_mask(Tn, Kk, rvk, tvk, (Wc, Hc))
             deltas.append(iou(mn & upk, Mc & upk) - iou(mo & upk, Mc & upk))
         deltas.append(r['new']['upper_iou'] - r['old']['upper_iou'])
-        r['delta_upper'] = [round(min(deltas), 3), round(max(deltas), 3)]
-        r['sign_stable'] = bool(min(deltas) > 0 or max(deltas) < 0)
+        lo, hi = round(min(deltas), 3) + 0.0, round(max(deltas), 3) + 0.0  # + 0.0 で -0.0 を 0.0 にする
+        r['delta_upper'] = [lo, hi]
+        # 符号は書いた（0.001 に丸めた）幅で決める。組み立ての確かめ（scripts/holo.mjs）と同じ。丸めて 0 になる差は符号を持たない
+        r['sign_stable'] = bool(lo > 0 or hi < 0)
         if r['max_px'] > W0 * 0.02:
             print(f'{pid}：一番悪い点のずれ {r["max_px"]} px が写真の幅の 2% を超える（組み立てで止まる）。点を読み直す', file=sys.stderr)
         r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(f_px), fov_deg=round(fov, 1))

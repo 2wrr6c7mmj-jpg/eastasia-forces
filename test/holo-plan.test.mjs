@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, mkdtempSync, cpSync, mkdirSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL } from '../scripts/holo.mjs';
 import { buildHolo as buildShape, deckLine } from '../site/js/holo-geom.js';
 import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
@@ -193,6 +194,64 @@ test('平面のある艦級：船体の幅・右舷寄せのアイランド・�
     const { b, PX } = mk('CN-cls-055');
     const [lo, hi] = zAt(b, PX(40), 8);
     assert.ok(hi > 8.6 && hi < 9.6 && lo < -8.6 && lo > -9.6, `055 の格納庫 ${lo}〜${hi}`);
+  }
+});
+
+test('平面のブロック：平面の表の x の折れ目で区間に切って面を張り、面（三角）は平面の表の z に乗る（折れ目をまたぐ大きな三角の面を出さない）', () => {
+  const T = THREE();
+  // 三角の重心の z が、ブロックの z（平面の表の半幅と傾き）と合うかを見る。表と裏をつなぐ縁の壁は除く
+  const offSurface = (b) => {
+    let n = 0, worst = 0, cuts = 0;
+    b.G.traverse((o) => {
+      const pb = o.userData.planBlock; if (!o.isMesh || !pb) return;
+      n++; cuts += pb.cuts.length;
+      const p = o.geometry.attributes.position;
+      for (let i = 0; i < p.count; i += 3) {
+        const V = [0, 1, 2].map((k) => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)]);
+        const side = V.map(([x, y, z]) => (Math.abs(z - pb.z(x, y, 1)) < Math.abs(z - pb.z(x, y, -1)) ? 1 : -1));
+        if (side[0] !== side[1] || side[1] !== side[2]) continue;
+        const c = [0, 1, 2].map((k) => (V[0][k] + V[1][k] + V[2][k]) / 3);
+        worst = Math.max(worst, Math.abs(c[2] - pb.z(c[0], c[1], side[0])));
+      }
+    });
+    return { n, worst, cuts };
+  };
+  for (const id of plans) {
+    const s = ship(id); if (!s.plan.blocks?.length || s.sub) continue;
+    const { n, worst } = offSurface(buildShape(T, holoGeometry(s)));
+    assert.ok(n > 0, id);
+    assert.ok(worst < 0.01, `${id}：ブロックの面が平面の表の z から ${worst.toFixed(3)} m 離れる（折れ目をまたぐ三角）`);
+  }
+  // 半幅が大きく折れるブロック（6 m → 1 m → 6 m）でも面は表に乗り、折れ目で区間に切る
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const bk = geo.plan.blocks.find((b) => !b.profile && (b.half || b.stbd));
+  const [a, c] = bk.x, m = (a + c) / 2;
+  const folded = { ...geo, plan: { ...geo.plan, blocks: [{ ...bk, half: [[a, 6], [m, 1], [c, 6]], center: 0, port: undefined, stbd: undefined, slope_deg: 10 }] } };
+  const r = offSurface(buildShape(T, folded));
+  assert.equal(r.n, 1);
+  assert.ok(r.worst < 0.01, `折れたブロックの面が ${r.worst.toFixed(3)} m 離れる`);
+  assert.ok(r.cuts >= 3, '折れ目で区間に切っていない');
+});
+
+test('高さの倍率（y_scale）：組み立ては数でも {v, src, conf} の物でも同じ形にし、道具（holo_export.mjs）も物の倍率で座標を NaN にしない', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const flat = (b) => { const out = []; b.G.traverse((o) => { if (o.isMesh) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) out.push(p.getX(i), p.getY(i), p.getZ(i)); } }); return out; };
+  const byNum = flat(buildShape(T, { ...geo, plan: { ...geo.plan, y_scale: 0.9 } }));
+  const byObj = flat(buildShape(T, { ...geo, plan: { ...geo.plan, y_scale: { v: 0.9, src: ['P2'], conf: 'B' } } }));
+  assert.ok(byObj.every(Number.isFinite), '物の y_scale で座標が NaN');
+  assert.deepEqual(byObj, byNum);
+  assert.notDeepEqual(byNum, flat(buildShape(T, geo)));
+  // 道具：ships.json の plan の形（物の y_scale）を平面のファイルとして渡して書き出す
+  const tmp = mkdtempSync(join(tmpdir(), 'eaf-ysc-'));
+  try {
+    const planFile = join(tmp, 'plan.json');
+    writeFileSync(planFile, JSON.stringify({ ...s.plan, y_scale: { v: 0.9, src: ['P2'], conf: 'B' } }));
+    execFileSync(process.execPath, [join(ROOT, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', join(tmp, 'o.json'), planFile], { cwd: ROOT });
+    const tris = JSON.parse(readFileSync(join(tmp, 'o.json'), 'utf8')).tris;
+    assert.ok(tris.length > 1000 && tris.every((v) => v !== null && Number.isFinite(v)), '道具の書き出しに NaN がある');
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
 });
 
@@ -504,9 +563,11 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     assert.ok(holoEstimate(h, EST.holo.narrow) > holoEstimate({ ...h, plan: undefined }, EST.holo.narrow), id);
   }
   // 平面の無い艦級は行を出さない
-  const none = classes['CN-cls-052D'];
-  assert.equal(holoPlanHtml(none), '');
-  assert.ok(!holoHtml('CN-cls-052D', none, 'X').includes('holo-plan'));
+  // 例は平面の無い艦級から選ぶ（艦級に平面を足しても試験を書き換えない）
+  const noneId = ships.map((s) => s.id).sort().find((id) => !plans.includes(id));
+  const none = classes[noneId];
+  assert.equal(holoPlanHtml(none), '', noneId);
+  assert.ok(!holoHtml(noneId, none, 'X').includes('holo-plan'), noneId);
   // 崩れた行：外の URL でない link は捨て、文字は esc を通す
   const evil = { ...classes['CN-cls-055'], plan: { text: '<img src=x onerror=alert(1)>', links: [['写真1', 'javascript:alert(1)'], ['写真2', 'https://example.com/a?b=1&c=2']] } };
   const html = holoPlanHtml(evil);
