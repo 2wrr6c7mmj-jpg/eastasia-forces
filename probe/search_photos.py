@@ -56,7 +56,7 @@ for cid, queries in Q.items():
                              license=lic, license_url=strip(md.get('LicenseUrl', {}).get('value')),
                              author=strip(md.get('Artist', {}).get('value'))[:200], date=strip(md.get('DateTimeOriginal', {}).get('value'))[:40],
                              desc=strip(md.get('ImageDescription', {}).get('value'))[:300]))
-            if n >= 30: break
-        if n >= 30: break
+            if n >= 15: break
+        if n >= 15: break
 json.dump(rows, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
 print(f'::notice::候補 {len(rows)} 枚')

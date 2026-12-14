@@ -1,13 +1,559 @@
 {
+ "CN-cls-001": [
+  "Kuznetsov class",
+  "001型 CV",
+  "Liaoning 16"
+ ],
+ "CN-cls-003": [
+  "003型 CV",
+  "Fujian 18"
+ ],
+ "CN-cls-022": [
+  "Houbei class",
+  "022型 PTG"
+ ],
+ "CN-cls-035B": [
+  "Ming class",
+  "035B型 SSK"
+ ],
+ "CN-cls-037IG": [
+  "Houxin class",
+  "037IG型 PTG"
+ ],
+ "CN-cls-037II": [
+  "Houjian class",
+  "037II型 PTG",
+  "Yangjiang 770",
+  "Shunde 771",
+  "Nanhai 772",
+  "Panyu 773"
+ ],
+ "CN-cls-037IS": [
+  "Haiqing class",
+  "037IS型 PC"
+ ],
+ "CN-cls-039": [
+  "Song class",
+  "039型 SSK",
+  "Changcheng 202 320"
+ ],
+ "CN-cls-039A": [
+  "Yuan class",
+  "039A型 SSK"
+ ],
+ "CN-cls-039G": [
+  "Song class",
+  "039G型 SSK",
+  "Changcheng 203 321",
+  "Changcheng 204 322",
+  "Changcheng 205 323",
+  "Changcheng 206 324"
+ ],
+ "CN-cls-051": [
+  "Luda class",
+  "051型 DDG"
+ ],
+ "CN-cls-051B": [
+  "Luhai class",
+  "051B型 DDG",
+  "Shenzhen 167"
+ ],
+ "CN-cls-051C": [
+  "Luzhou class",
+  "051C型 DDG",
+  "Shenyang 115",
+  "Shijiazhuang 116"
+ ],
+ "CN-cls-052": [
+  "Luhu class",
+  "052型 DDG",
+  "Qingdao 113",
+  "Ha'erbin 112"
+ ],
+ "CN-cls-052B": [
+  "Luyang I class",
+  "052B型 DDG",
+  "Guangzhou 168",
+  "Wuhan 169"
+ ],
+ "CN-cls-052C": [
+  "Luyang II class",
+  "052C型 DDG",
+  "Lanzhou 170",
+  "Haikou 171",
+  "Changchun 150",
+  "Zhengzhou 151"
+ ],
+ "CN-cls-052D": [
+  "Luyang III class",
+  "052D型 DDG",
+  "Kunming 172",
+  "Changsha 173",
+  "Hefei 174",
+  "Yinchuan 175"
+ ],
+ "CN-cls-052DL": [
+  "Luyang III class",
+  "052DL型 DDG",
+  "Zibo 156",
+  "Tangshan 122",
+  "Suzhou 132",
+  "Nanning 162"
+ ],
+ "CN-cls-053H2G": [
+  "Jiangwei I class",
+  "053H2G型 FFG",
+  "Anqing 539",
+  "Huainan 540",
+  "Huaibei 541",
+  "Tongling 542"
+ ],
+ "CN-cls-053H3": [
+  "Jiangwei II class",
+  "053H3型 FFG",
+  "Jiaxing 521",
+  "Lianyungang 522",
+  "Putian 523",
+  "Sanming 524"
+ ],
+ "CN-cls-054": [
+  "Jiangkai I class",
+  "054型 FFG",
+  "Ma'anshan 525",
+  "Wenzhou 526"
+ ],
+ "CN-cls-054A": [
+  "Jiangkai II class",
+  "054A型 FFG",
+  "Zhoushan 529",
+  "Xuzhou 530",
+  "Hengyang 568",
+  "Huangshan 570"
+ ],
+ "CN-cls-054B": [
+  "Jiangkai III class",
+  "054B型 FFG",
+  "Luohe 545",
+  "Qinzhou 555",
+  "Lianyungang 518"
+ ],
+ "CN-cls-055": [
+  "Renhai class",
+  "055型 DDG",
+  "Nanchang 101",
+  "Lasa 102",
+  "Dalian 105",
+  "Anshan 103"
+ ],
+ "CN-cls-056": [
+  "Jiangdao class",
+  "056型 FFL",
+  "Bengbu 582",
+  "Huizhou 596",
+  "Meizhou 584",
+  "Datong 580"
+ ],
+ "CN-cls-071": [
+  "Yuzhao class",
+  "071型 LPD",
+  "Kunlunshan 998",
+  "Jinggangshan 999",
+  "Changbaishan 989",
+  "Yimengshan 988"
+ ],
+ "CN-cls-072A": [
+  "Yuting II class",
+  "072A型 LST",
+  "Tianzhushan 911",
+  "Daqingshan 912",
+  "Baxianshan 913",
+  "Huadingshan 992"
+ ],
+ "CN-cls-072III": [
+  "Yuting I class",
+  "072III型 LST",
+  "Danxiashan 934",
+  "Xuefengshan 935",
+  "Haiyangshan 936"
+ ],
+ "CN-cls-073A": [
+  "Yunshu class",
+  "073A型 LSM",
+  "Shengshan 941",
+  "Lushan 942",
+  "Yushan 943",
+  "Mengshan 944"
+ ],
+ "CN-cls-074": [
+  "Yuhai class",
+  "074型 LSM"
+ ],
+ "CN-cls-074A": [
+  "Yubei class",
+  "074A型 LSM"
+ ],
+ "CN-cls-075": [
+  "Yushen class",
+  "075型 LHD",
+  "Hainan 31",
+  "Guangxi 32",
+  "Anhui 33",
+  "Hubei 34"
+ ],
+ "CN-cls-081": [
+  "Wochi class",
+  "081型 MSO",
+  "Zhangjiagang 805",
+  "Jingjiang 810",
+  "Liuyang 839",
+  "Luxi 840"
+ ],
+ "CN-cls-082": [
+  "Wosao class",
+  "082型 MSC"
+ ],
+ "CN-cls-091": [
+  "Han class",
+  "091型 SSN",
+  "Changzheng 1 Hao 401",
+  "Changzheng 2 Hao 402",
+  "Changzheng 3 Hao 403",
+  "Changzheng 4 Hao 404"
+ ],
+ "CN-cls-092": [
+  "Xia class",
+  "092型 SSBN",
+  "Changzheng 6 Hao 406"
+ ],
+ "CN-cls-901": [
+  "Fuyu class",
+  "901型 AOE",
+  "Hulunhu 965",
+  "Chaganhu 967"
+ ],
+ "CN-cls-903": [
+  "Fuchi class",
+  "903型 AOR",
+  "Qiandaohu 886",
+  "Weishanhu 887"
+ ],
+ "CN-cls-908": [
+  "Fusu class",
+  "908型 AOR",
+  "Qinghaihu 885"
+ ],
+ "CN-cls-920": [
+  "Anwei class",
+  "920型 AH",
+  "Daishandao 866",
+  "Silufangzhou 867",
+  "Jixiangfangzhou 868"
+ ],
+ "CN-cls-925": [
+  "Dajiang class",
+  "925型 ASR",
+  "Changxingdao 121",
+  "Chongmingdao 302",
+  "Yongxingdao 506"
+ ],
+ "CN-cls-926": [
+  "Dalao class",
+  "926型 AS",
+  "Haiyangdao 864",
+  "Liugongdao 865",
+  "Changdao 867"
+ ],
+ "CN-cls-956E": [
+  "Sovremenny class",
+  "956E型 DDG",
+  "Hangzhou 136",
+  "Fuzhou 137"
+ ],
+ "CN-cls-kilo": [
+  "Kilo class",
+  "基洛级 SSK",
+  "Yuanzheng 64 Hao 364",
+  "Yuanzheng 65 Hao 365",
+  "Yuanzheng 66 Hao 366",
+  "Yuanzheng 67 Hao 367"
+ ],
+ "RU-cls-1124": [
+  "Grisha I class",
+  "1124 FFL"
+ ],
+ "RU-cls-1124M": [
+  "1124M FFL"
+ ],
+ "RU-cls-1155": [
+  "Udaloy class",
+  "1155 DDG"
+ ],
+ "RU-cls-1164": [
+  "Атлант CG"
+ ],
+ "RU-cls-12341": [
+  "Nanuchka III class",
+  "12341 FFL"
+ ],
+ "RU-cls-12411": [
+  "Tarantul III class",
+  "Молния PTG"
+ ],
+ "RU-cls-12700": [
+  "12700 MCM"
+ ],
+ "RU-cls-1826": [
+  "Balzam class",
+  "1826 AGI"
+ ],
+ "RU-cls-20380": [
+  "Стерегущий FFL"
+ ],
+ "RU-cls-20385": [
+  "Гремящий FFL"
+ ],
+ "RU-cls-636.3": [
+  "Improved Kilo class",
+  "636.3 SSK"
+ ],
+ "RU-cls-775": [
+  "Ropucha I class",
+  "775 LST"
+ ],
+ "RU-cls-877": [
+  "Kilo class",
+  "877 SSK"
+ ],
+ "RU-cls-885M": [
+  "Severodvinsk class",
+  "Ясень SSGN"
+ ],
+ "RU-cls-949A": [
+  "Oscar II class",
+  "949A SSGN"
+ ],
+ "RU-cls-955": [
+  "Dolgorukiy class",
+  "Борей SSBN"
+ ],
+ "RU-cls-955A": [
+  "955A SSBN"
+ ],
+ "RU-cls-971": [
+  "Akula class",
+  "Щука-Б SSN"
+ ],
+ "KP-cls-hainan": [
+  "Hainan class",
+  "하이난급 PC"
+ ],
+ "KP-cls-najin": [
+  "나진급 FFG"
+ ],
+ "KP-cls-nongo": [
+  "농어급 PTG"
+ ],
+ "KP-cls-sango": [
+  "Sang-O class",
+  "상어급 SSK"
+ ],
+ "KP-cls-yono": [
+  "Yono class",
+  "연어급 SSM"
+ ],
+ "JP-cls-akizuki": [
+  "あきづき型 DD"
+ ],
+ "JP-cls-asagiri": [
+  "あさぎり型 DD"
+ ],
+ "JP-cls-asahi": [
+  "あさひ型 DD"
+ ],
+ "JP-cls-atago": [
+  "あたご型 DDG"
+ ],
+ "JP-cls-hatakaze": [
+  "はたかぜ型 DDG"
+ ],
+ "JP-cls-hayabusa": [
+  "はやぶさ型 PTG"
+ ],
+ "JP-cls-hyuga": [
+  "ひゅうが型 DDH"
+ ],
+ "JP-cls-izumo": [
+  "いずも型 DDH"
+ ],
+ "JP-cls-kongo": [
+  "こんごう型 DDG"
+ ],
+ "JP-cls-kurobe": [
+  "くろべ型 ATS"
+ ],
  "JP-cls-maya": [
-  "JS Maya DDG-179",
-  "JS Haguro DDG-180",
-  "Maya-class destroyer",
-  "まや 護衛艦",
-  "はぐろ 護衛艦",
-  "DDG-179",
-  "DDG-180",
-  "JS Haguro",
-  "JS Maya underway"
+  "まや型 DDG"
+ ],
+ "JP-cls-mogami": [
+  "もがみ型 FFG"
+ ],
+ "JP-cls-murasame": [
+  "むらさめ型 DD"
+ ],
+ "JP-cls-muroto": [
+  "むろと型 ARC"
+ ],
+ "JP-cls-osumi": [
+  "おおすみ型 LST"
+ ],
+ "JP-cls-oyashio": [
+  "おやしお型 SSK"
+ ],
+ "JP-cls-shirase": [
+  "しらせ型 AGB"
+ ],
+ "JP-cls-soryu": [
+  "そうりゅう型 SSK"
+ ],
+ "JP-cls-sugashima": [
+  "すがしま型 MSC"
+ ],
+ "JP-cls-takanami": [
+  "たかなみ型 DD"
+ ],
+ "US-cls-AS39": [
+  "Emory S. Land class AS"
+ ],
+ "US-cls-CG47": [
+  "Ticonderoga class CG"
+ ],
+ "US-cls-CVN68": [
+  "Nimitz class CVN"
+ ],
+ "US-cls-DDG1000": [
+  "Zumwalt class DDG"
+ ],
+ "US-cls-DDG51": [
+  "Arleigh Burke class DDG"
+ ],
+ "US-cls-DDG51-IIA": [
+  "Arleigh Burke class Flight IIA DDG"
+ ],
+ "US-cls-DDG51-III": [
+  "Arleigh Burke class Flight III DDG"
+ ],
+ "US-cls-ESB3": [
+  "Lewis B. Puller class ESB"
+ ],
+ "US-cls-LCC19": [
+  "Blue Ridge class LCC"
+ ],
+ "US-cls-LCS2": [
+  "Independence class LCS"
+ ],
+ "US-cls-LHA6": [
+  "America class LHA"
+ ],
+ "US-cls-LPD17": [
+  "San Antonio class LPD"
+ ],
+ "US-cls-LSD41": [
+  "Whidbey Island class LSD"
+ ],
+ "US-cls-LSD49": [
+  "Harpers Ferry class LSD"
+ ],
+ "US-cls-MCM1": [
+  "Avenger class MCM"
+ ],
+ "US-cls-SSBN726": [
+  "Ohio class SSBN"
+ ],
+ "US-cls-SSN21": [
+  "Seawolf class SSN"
+ ],
+ "US-cls-SSN23": [
+  "Seawolf class (Jimmy Carter) SSN"
+ ],
+ "US-cls-SSN688": [
+  "Los Angeles class SSN"
+ ],
+ "US-cls-SSN774": [
+  "Virginia class SSN"
+ ],
+ "KR-cls-AOE-I": [
+  "천지급 AOE"
+ ],
+ "KR-cls-FFX-I": [
+  "인천급 FFG"
+ ],
+ "KR-cls-FFX-II": [
+  "대구급 FFG"
+ ],
+ "KR-cls-KDX-I": [
+  "광개토대왕급 DDH"
+ ],
+ "KR-cls-KDX-II": [
+  "충무공이순신급 DDH"
+ ],
+ "KR-cls-KDX-III": [
+  "세종대왕급 DDG"
+ ],
+ "KR-cls-KDX-III-B2": [
+  "세종대왕급 Batch-II DDG"
+ ],
+ "KR-cls-KSS-II": [
+  "손원일급 SSK"
+ ],
+ "KR-cls-LPH": [
+  "독도급 LPH"
+ ],
+ "KR-cls-MHC": [
+  "강경급 MHC"
+ ],
+ "KR-cls-MSH": [
+  "양양급 MCM"
+ ],
+ "KR-cls-PKG": [
+  "윤영하급 PTG"
+ ],
+ "KR-cls-pohang": [
+  "포항급 FFL"
+ ],
+ "KR-cls-ulsan": [
+  "울산급 FF"
+ ],
+ "TW-cls-chengkung": [
+  "成功級 FFG"
+ ],
+ "TW-cls-chiyang": [
+  "濟陽級 FFG"
+ ],
+ "TW-cls-hailung": [
+  "劍龍級 SSK"
+ ],
+ "TW-cls-haishih": [
+  "Hai Shih SSK"
+ ],
+ "TW-cls-hsuhai": [
+  "Hsu Hai LSD"
+ ],
+ "TW-cls-jinchiang": [
+  "錦江級 FFL"
+ ],
+ "TW-cls-kangding": [
+  "康定級 FFG"
+ ],
+ "TW-cls-keelung": [
+  "基隆級 DDG"
+ ],
+ "TW-cls-kh6": [
+  "光六 PTG"
+ ],
+ "TW-cls-perry": [
+  "派里級 FFG"
+ ],
+ "TW-cls-tuochiang": [
+  "沱江級 FFL"
  ]
 }
