@@ -67,22 +67,12 @@ const minFilter = (a, w) => a.map((_, i) => { let m = 1e9; for (let k = Math.max
 const smooth = (a, w) => a.map((_, i) => { let s = 0, n = 0; for (let k = Math.max(0, i - w); k <= Math.min(a.length - 1, i + w); k++) { s += a[k]; n++; } return s / n; });
 
 /**
- * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
- * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
+ * 側面図の外形 P から、上の輪郭・下の輪郭と甲板の線（上部構造を外した線）を出す。x は 360 に分けた並び。
+ * 立体を組むときと、平面のデータの確かめ（clear が甲板より上か）で同じものを使う
  */
-export function buildHolo(THREE, s, clip = {}) {
-  const L = s.L, T = s.T, P = s.outline, plan = s.plan || null;
-  // 平面のデータがあれば、船体の幅は船体の幅（hull_beam）を使う（空母の全幅は飛行甲板の幅で、船体は細い）
-  const B = (plan && plan.hull_beam) || s.B, hb = B / 2;
-  const G = new THREE.Group();
-  const buckets = { b: [], m: [], d: [], a: [] };
-  const seg = (k, a, b) => buckets[k].push(a.x, a.y, a.z, b.x, b.y, b.z);
-  const poly = (k, pts, closed) => { for (let i = 0; i + 1 < pts.length; i++) seg(k, pts[i], pts[i + 1]); if (closed && pts.length > 2) seg(k, pts[pts.length - 1], pts[0]); };
-  const fill = fillMat(THREE, false, clip.fill);
-  const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
-  const xa = Math.min(...xs), xb = Math.max(...xs), H = Math.max(...ys), ylo = Math.min(...ys);
-  fill.userData.H = Math.max(6, H * 0.6);
-
+export function deckLine(P, sub) {
+  const xs = P.map((p) => p[0]);
+  const xa = Math.min(...xs), xb = Math.max(...xs);
   // 上の輪郭（各 x での一番高い所）と下の輪郭
   const N = 360, dx = (xb - xa) / N, TOP = [], BOT = [];
   for (let i = 0; i <= N; i++) {
@@ -91,10 +81,9 @@ export function buildHolo(THREE, s, clip = {}) {
     BOT.push(h.length ? Math.min(...h) : 0);
   }
   const at = (arr, x) => { const f = (x - xa) / dx, i = Math.max(0, Math.min(N - 1, Math.floor(f))), u = Math.min(1, Math.max(0, f - i)); return arr[i] * (1 - u) + arr[i + 1] * u; };
-  const scanX = (y, end) => { const r = hRuns(P, y); if (!r.length) return null; return end > 0 ? Math.max(...r.map((q) => q[1])) : Math.min(...r.map((q) => q[0])); };
 
   let DECK;
-  if (s.sub) {
+  if (sub) {
     // 潜水艦：艇体の上の線（司令塔を除く）。司令塔の長さより広い窓で最小値を取り、両端は上の輪郭に戻す
     const mf = minFilter(TOP, Math.round(N * 0.13));
     DECK = smooth(mf, Math.round(N * 0.03)).map((v, i) => Math.min(v, TOP[i]));
@@ -106,6 +95,32 @@ export function buildHolo(THREE, s, clip = {}) {
     DECK = mf.map((v, i) => { const u = i / N, ref = ds + (db - ds) * u + 1.2; return Math.max(Math.min(v, ref, TOP[i]), 0.6); });
     DECK = smooth(DECK, Math.round(N * 0.012)).map((v, i) => Math.min(v, TOP[i]));
   }
+  return { N, dx, xa, xb, TOP, BOT, DECK, at, deckAt: (x) => at(DECK, x) };
+}
+
+/**
+ * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
+ * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
+ */
+export function buildHolo(THREE, s, clip = {}) {
+  const plan = s.plan || null;
+  // 側面図の高さの倍率（plan の y_scale）：図の縮尺が写真と合わない艦級は、外形・開口・線の高さに掛ける
+  const ysc = plan && plan.y_scale ? plan.y_scale : 1;
+  const sy = (pts) => (ysc === 1 ? pts : pts.map(([x, y]) => [x, y * ysc]));
+  const L = s.L, T = s.T, P = sy(s.outline), HOLES = s.holes.map(sy), LINES = s.lines.map(sy);
+  // 平面のデータがあれば、船体の幅は船体の幅（hull_beam）を使う（空母の全幅は飛行甲板の幅で、船体は細い）
+  const B = (plan && plan.hull_beam) || s.B, hb = B / 2;
+  const G = new THREE.Group();
+  const buckets = { b: [], m: [], d: [], a: [] };
+  const seg = (k, a, b) => buckets[k].push(a.x, a.y, a.z, b.x, b.y, b.z);
+  const poly = (k, pts, closed) => { for (let i = 0; i + 1 < pts.length; i++) seg(k, pts[i], pts[i + 1]); if (closed && pts.length > 2) seg(k, pts[pts.length - 1], pts[0]); };
+  const fill = fillMat(THREE, false, clip.fill);
+  const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+  const xa = Math.min(...xs), xb = Math.max(...xs), H = Math.max(...ys), ylo = Math.min(...ys);
+  fill.userData.H = Math.max(6, H * 0.6);
+
+  const { N, dx, TOP, BOT, DECK, at } = deckLine(P, s.sub);
+  const scanX = (y, end) => { const r = hRuns(P, y); if (!r.length) return null; return end > 0 ? Math.max(...r.map((q) => q[1])) : Math.min(...r.map((q) => q[0])); };
   const deckAt = (x) => at(DECK, x);
   // ---- 平面のデータ（艦尾からの m）を立体の x に写す ----
   const lerpT = (tab, x) => { if (!tab || !tab.length) return null; if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [x0, v0] = tab[i - 1], [x1, v1] = tab[i]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); } return tab[tab.length - 1][1]; };
@@ -296,7 +311,7 @@ export function buildHolo(THREE, s, clip = {}) {
   // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
   const dark = new THREE.MeshBasicMaterial({ color: 0x07090c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, clippingPlanes: clip.fill ? [clip.fill] : [] });
   const cleared = (x, y) => covered.some((c) => c.clear && x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1);
-  for (const h of s.holes) {
+  for (const h of HOLES) {
     if (h.length < 3) continue;
     const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0 || h.some((p) => cleared(p[0], p[1]))) continue;
     const hg = new THREE.ShapeGeometry(new THREE.Shape(h.map((p) => new THREE.Vector2(p[0], p[1]))));
@@ -307,7 +322,7 @@ export function buildHolo(THREE, s, clip = {}) {
     }
   }
   // clear に掛かる開口と線の区間は貼らない（側面図のその部分は使わない）
-  for (const ln of s.lines) for (const sd of [1, -1]) for (let i = 0; i + 1 < ln.length; i++) {
+  for (const ln of LINES) for (const sd of [1, -1]) for (let i = 0; i + 1 < ln.length; i++) {
     const [a, c] = [ln[i], ln[i + 1]];
     if (covered.length && (cleared(a[0], a[1]) || cleared(c[0], c[1]))) continue;
     seg('m', new THREE.Vector3(a[0], a[1], sd * (zAt(a[0], a[1], sd) + 0.04)), new THREE.Vector3(c[0], c[1], sd * (zAt(c[0], c[1], sd) + 0.04)));

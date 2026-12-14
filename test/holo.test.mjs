@@ -254,8 +254,13 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   // 055（375px）は実際に描くと 196 ＋ 206 = 402px（平面の出典の行を含む）。見込みは 20px 以内
   assert.ok(Math.abs(n1 - n0 - 402) <= 20, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 400);
-  // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights.json）と見込みのずれは 25px まで
-  const measured = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights.json'), 'utf8'));
+  // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで
+  // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）
+  const measured = { 375: {}, 1280: {} };
+  for (const f of readdirSync(join(ROOT, 'test/holo-heights'))) {
+    const v = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights', f), 'utf8'));
+    for (const w of ['375', '1280']) measured[w][f.replace(/\.json$/, '')] = v[w];
+  }
   // 測った後に足した艦級・消えた艦級は飛ばす（測り直しは profiles/tools/holo_heights.mjs）
   for (const [w, k, fig] of [['375', EST.holo.narrow, 349], ['1280', EST.holo.wide, 718]]) {
     const ids = Object.keys(measured[w]).filter((id) => d.holo.has(id));

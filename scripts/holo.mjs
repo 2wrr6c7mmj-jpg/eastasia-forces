@@ -12,6 +12,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { profileMeta } from './profiles.mjs';
+import { deckLine } from '../site/js/holo-geom.js';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -57,13 +58,14 @@ export const PLAN_FOV_DEG = [3, 60];
 /** 点のずれ（reproj_px）の上限：写真の幅の 2% */
 export const PLAN_MAX_REPROJ = 0.02;
 
-const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'clear', 'checks', 'note', 'from', 'photo_shortage']);
+const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'clear', 'checks', 'note', 'from', 'photo_shortage', 'y_scale']);
 const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
 const META_KEYS = ['name', 'src', 'conf', 'note'];
 const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'src', 'conf', 'note']);
 const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
 const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile']);
 const CLEAR_KEYS = new Set(['x', 'y', 'src', 'conf', 'note']);
+const Y_SCALE_KEYS = new Set(['v', 'src', 'conf', 'note']);
 const OUTLINE_KEYS = new Set(SHAPE_KEYS);
 /** conf を項目ごとに書くときに使える鍵（その行が持つ値の名前） */
 const CONF_KEYS = {
@@ -71,6 +73,7 @@ const CONF_KEYS = {
   deck: new Set(['outline', 'y']),
   block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile']),
   clear: new Set(['x', 'y']),
+  y_scale: new Set(['v']),
 };
 const SOURCE_KEYS = {
   satellite: new Set(['id', 'kind', 'name', 'where', 'gsd_m', 'date', 'terms']),
@@ -78,10 +81,21 @@ const SOURCE_KEYS = {
   analysis: new Set(['id', 'kind', 'name']),
   drawing: new Set(['id', 'kind', 'name', 'url', 'license']),
 };
-const CHECK_KEYS = new Set(['photo', 'size', 'hint', 'keypoints', 'iou', 'upper_iou', 'old_iou', 'old_upper_iou', 'reproj_px', 'f_px', 'fov_deg', 'pose', 'shape']);
+const CHECK_KEYS = new Set(['photo', 'size', 'hint', 'keypoints', 'iou', 'upper_iou', 'old_iou', 'old_upper_iou', 'reproj_px', 'max_px', 'delta_upper', 'sign_stable', 'f_px', 'fov_deg', 'pose', 'shape', 'shape_from']);
 const badShortage = (v) => v !== undefined && (typeof v !== 'string' || !v.trim());
 const isHttps = (u) => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u);
 const unknownKey = (o, keys) => Object.keys(o).find((k) => !keys.has(k));
+/** 多角形の辺どうしが（隣り合う辺を除いて）交わるか */
+function selfCross(P) {
+  const n = P.length;
+  const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const hit = (p1, p2, q1, q2) => cr(p1, p2, q1) * cr(p1, p2, q2) < 0 && cr(q1, q2, p1) * cr(q1, q2, p2) < 0;
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
+    if (i === 0 && j === n - 1) continue;
+    if (hit(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) return true;
+  }
+  return false;
+}
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undefined).map((k) => [k, o[k]]));
 
 /**
@@ -92,6 +106,7 @@ export function planShapeOf(plan) {
   const g = { length_m: plan.length_m };
   if (plan.hull_beam !== undefined) g.hull_beam = plan.hull_beam;
   g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg']) };
+  if (plan.y_scale !== undefined) g.y_scale = plan.y_scale.v;
   g.decks = (plan.decks ?? []).map((d) => pick(d, ['y', ...SHAPE_KEYS]));
   g.blocks = (plan.blocks ?? []).map((b) => pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']));
   if (plan.clear?.length) g.clear = plan.clear.map((c) => pick(c, ['x', 'y']));
@@ -178,6 +193,15 @@ export function holoPlan(plan, s, ctx = {}) {
     if (o.name !== undefined && typeof o.name !== 'string') fail(`${where} の name が文字でない`);
     if (o.note !== undefined && typeof o.note !== 'string') fail(`${where} の note が文字でない`);
   };
+  // 側面図の高さの倍率（写真の点から holo_fit.py yscale で求める）
+  if (plan.y_scale !== undefined) {
+    const y = plan.y_scale;
+    if (!y || typeof y !== 'object' || Array.isArray(y)) fail('y_scale が {v, src, conf} でない');
+    const k = unknownKey(y, Y_SCALE_KEYS); if (k) fail(`y_scale に未知の鍵 ${k}`);
+    if (!num(y.v) || y.v < 0.6 || y.v > 1.5) fail(`y_scale.v（${y.v}）が 0.6〜1.5 の外`);
+    if (Math.abs(y.v - 1) < 0.03) fail(`y_scale.v（${y.v}）が 1 との差 3% 未満（点の読みの揺れの内なので掛けない）`);
+    meta(y, 'y_scale', 'y_scale');
+  }
   // 船体
   const h = plan.hull;
   if (!h || typeof h !== 'object') fail('hull が無い');
@@ -219,6 +243,10 @@ export function holoPlan(plan, s, ctx = {}) {
       if (b.profile_dx !== undefined) fail(`${w}：profile と profile_dx は併せて使わない`);
       if (!Array.isArray(b.profile) || b.profile.length < 3 || !b.profile.every((p) => Array.isArray(p) && p.length === 2 && num(p[0]) && num(p[1]))) fail(`${w}.profile が [x, 高さ] の 3 点以上の多角形でない`);
       if (b.profile.some(([x, y]) => x < b.x[0] - 0.01 || x > b.x[1] + 0.01 || y < 0 || y > 200)) fail(`${w}.profile がブロックの x の範囲の外か、高さが 0〜200 の外`);
+      const ys = b.profile.map((p) => p[1]);
+      if (b.y && num(b.y[1]) && Math.max(...ys) > b.y[1] + 0.01) fail(`${w}.profile の高さ ${Math.max(...ys)} がブロックの y の上限 ${b.y[1]} を超える`);
+      if (b.y && num(b.y[0]) && Math.min(...ys) < b.y[0] - 0.01) fail(`${w}.profile の高さ ${Math.min(...ys)} がブロックの y の下限 ${b.y[0]} より低い`);
+      if (selfCross(b.profile)) fail(`${w}.profile が自分と交わる`);
     }
     const o = planOutline(b, w, Lm, fail);
     for (let t = 0; t <= 20; t++) {
@@ -229,6 +257,9 @@ export function holoPlan(plan, s, ctx = {}) {
     meta(b, w, 'block');
   });
   // 甲板の上に何も無い範囲
+  const ysc = plan.y_scale?.v ?? 1;
+  const dl = deckLine(s.outline.map(([x, y]) => [x, y * ysc]), s.sub);
+  const deckAt = (x) => dl.deckAt(dl.xa + (x * (dl.xb - dl.xa)) / Lm);
   const clear = plan.clear ?? [];
   if (!Array.isArray(clear)) fail('clear が並びでない');
   clear.forEach((c, i) => {
@@ -236,6 +267,11 @@ export function holoPlan(plan, s, ctx = {}) {
     const k = unknownKey(c, CLEAR_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
     if (!Array.isArray(c.x) || c.x.length !== 2 || !num(c.x[0]) || !num(c.x[1]) || c.x[0] >= c.x[1] || c.x[0] < -Lm * 0.01 || c.x[1] > Lm * 1.01) fail(`${w}.x が 0〜全長の中の [艦尾側, 艦首側] でない`);
     if (!Array.isArray(c.y) || c.y.length !== 2 || !num(c.y[0]) || !num(c.y[1]) || c.y[0] >= c.y[1]) fail(`${w}.y が [下, 上] の数でない`);
+    // 下限は甲板より上（側面図の甲板の線。船体を消さない）
+    for (let t = 0; t <= 20; t++) {
+      const x = c.x[0] + ((c.x[1] - c.x[0]) * t) / 20, d = deckAt(x);
+      if (c.y[0] < d - 0.05) fail(`${w}.y の下限 ${c.y[0]} が x ${x.toFixed(1)} の甲板（${d.toFixed(2)} m）より下`);
+    }
     meta(c, w, 'clear');
   });
   if (plan.from !== undefined && (!plan.from || typeof plan.from.class !== 'string' || !/^[A-Z]{2}-cls-[A-Za-z0-9._-]+$/.test(plan.from.class) || (ctx.classIds && !ctx.classIds.has(plan.from.class)) || plan.from.class === id)) fail(`from が別の艦級を指さない（${plan.from?.class}）`);
@@ -245,6 +281,7 @@ export function holoPlan(plan, s, ctx = {}) {
   const photos = [...src.values()].filter((r) => r.kind === 'photo');
   const shape = planShapeHash(plan, s.outline);
   const seen = new Set();
+  let shapeBad = null;
   for (const c of checks) {
     const w = `写真 ${c.photo}`;
     const k = unknownKey(c, CHECK_KEYS); if (k) fail(`checks に未知の鍵 ${k}`);
@@ -266,17 +303,27 @@ export function holoPlan(plan, s, ctx = {}) {
     if (spread(c.keypoints.map((p) => p.at[0])) < Lm * 0.5) fail(`${w} の点が艦の前後に散らばっていない（全長の半分より狭い）`);
     if (spread(c.keypoints.map((p) => p.px[0])) < 1 && spread(c.keypoints.map((p) => p.px[1])) < 1) fail(`${w} の点が写真の上で全部同じ所にある`);
     if (!num(c.reproj_px) || c.reproj_px < 0 || c.reproj_px > W * PLAN_MAX_REPROJ) fail(`${w} の点のずれ（reproj_px ${c.reproj_px}）が写真の幅の ${PLAN_MAX_REPROJ * 100}% を超える`);
+    if (!num(c.max_px) || c.max_px < c.reproj_px || c.max_px > W * PLAN_MAX_REPROJ) fail(`${w} の一番悪い点のずれ（max_px ${c.max_px}）が無いか、写真の幅の ${PLAN_MAX_REPROJ * 100}% を超える（点を読み直す）`);
+    if (c.shape_from !== undefined && c.shape_from !== true) fail(`${w} の shape_from は true だけ`);
+    if (!Array.isArray(c.delta_upper) || c.delta_upper.length !== 2 || !c.delta_upper.every(num) || c.delta_upper[0] > c.delta_upper[1] || typeof c.sign_stable !== 'boolean' || c.sign_stable !== (c.delta_upper[0] > 0 || c.delta_upper[1] < 0)) fail(`${w} の焦点を変えた新−旧の差の幅（delta_upper・sign_stable）が無いか合わない`);
     if (!num(c.f_px) || !num(c.fov_deg) || c.fov_deg < PLAN_FOV_DEG[0] - 0.05 || c.fov_deg > PLAN_FOV_DEG[1] + 0.05) fail(`${w} の焦点距離（f_px・fov_deg）が無いか、画角が ${PLAN_FOV_DEG[0]}〜${PLAN_FOV_DEG[1]}° の外`);
     if (Math.abs(2 * Math.atan(W / 2 / c.f_px) * 180 / Math.PI - c.fov_deg) > 0.2) fail(`${w} の f_px と fov_deg が合わない`);
     if (!src.get(c.photo).view) fail(`${w} の出典に向き（view）が無い（holo_fit.py check --write）`);
-    if (c.shape !== shape) fail(`${w} の数は今の形で測ったものでない（shape ${c.shape} ≠ ${shape}）。holo_fit.py check --write で測り直す`);
+    if (c.shape !== shape) shapeBad ??= `${w} の数は今の形で測ったものでない（shape ${c.shape} ≠ ${shape}）。holo_fit.py check --write で測り直す`;
   }
   for (const r of photos) if (!seen.has(r.id)) fail(`写真 ${r.id} の確かめ（checks）が無い`);
+  // 形（profile）を読んだ写真は、その形の確かめに数えない
+  const shapeFrom = new Set(checks.filter((c) => c.shape_from).map((c) => c.photo));
+  if (shapeFrom.size && !blocks.some((b) => b.profile)) fail('shape_from の写真があるのに、写真から読んだ形（profile）が無い');
+  if (blocks.some((b) => b.profile) && !shapeFrom.size) fail('profile を読んだ写真を checks の shape_from で示す');
+  const verify = photos.filter((r) => !shapeFrom.has(r.id));
   // 向きの違う写真が 3 枚に足りないときは、理由（photo_shortage）を書いたときだけ通し、画面にも足りないと出す（設計 §8.1）
   if (badShortage(plan.photo_shortage)) fail('photo_shortage は理由の文');
-  const enough = photos.length >= PLAN_MIN_PHOTOS && viewsSpread(photos.map((r) => r.view));
-  if (!photos.length || (!enough && !plan.photo_shortage)) fail(`写真の確かめが ${photos.length} 枚で、向きの違う ${PLAN_MIN_PHOTOS} 枚（両舷か、仰角 10° 以上の斜め上を含む）に足りない（足りなければ理由を photo_shortage に書く）`);
+  const enough = verify.length >= PLAN_MIN_PHOTOS && viewsSpread(verify.map((r) => r.view));
+  if (!verify.length || (!enough && !plan.photo_shortage)) fail(`写真の確かめが ${verify.length} 枚（形を読んだ写真を除く）で、向きの違う ${PLAN_MIN_PHOTOS} 枚（両舷か、仰角 10° 以上の斜め上を含む）に足りない（足りなければ理由を photo_shortage に書く）`);
   if (enough && plan.photo_shortage) fail('写真が足りているのに photo_shortage がある');
+  // 形の hash の食い違いは、ほかの崩れを先に知らせてから止める
+  if (shapeBad) fail(shapeBad);
   // 画面の出典の行
   const order = ['A', 'B', 'C'];
   const lo = order[Math.min(...confs.map((c) => order.indexOf(c)))], hi = order[Math.max(...confs.map((c) => order.indexOf(c)))];
@@ -288,9 +335,10 @@ export function holoPlan(plan, s, ctx = {}) {
   const lic = [...new Set(photos.map((r) => r.license))];
   const short = enough ? '' : '（向きの違う写真が足りず、確かめは不十分）';
   const conf = lo === hi ? lo : `${lo}〜${hi}`;
-  const text = `平面と幅：${from.join('・')}で測った値${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。写真 ${photos.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
+  const read = shapeFrom.size ? `側面の一部の形は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
+  const text = `平面と幅：${from.join('・')}で測った値${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
   const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
-  return { geo: planShapeOf(plan), meta: { text, links, photos: photos.length, conf, sat: kinds.some((r) => r.kind === 'satellite') } };
+  return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, conf, sat: kinds.some((r) => r.kind === 'satellite') } };
 }
 
 /** 1 艦級の立体のデータを確かめ、画面に要る分だけにする。崩れていれば止める */

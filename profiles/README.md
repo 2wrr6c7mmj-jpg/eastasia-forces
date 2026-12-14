@@ -90,7 +90,11 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - 値ごとに `src`（`sources` の id）と `conf`（A：衛星画像の縁がはっきり／B：影や隣の艦で一部推定／C：推定・流用）。割れたら並べず、採った方と理由を `note` に書く（公開データでないので claim の配列にしない）
 - `sources`：`satellite`（名前・場所 `where`・解像度 `gsd_m`・扱い `terms`。画像は保存・公開せず、読み取った値だけを持つ。画面には「Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元」と出す）・`photo`（名前・https の URL・利用条件）・`analysis`・`drawing`
 - `checks`：写真ごとの確かめ。写真は向きの違う 3 枚以上（両舷から撮った写真があるか、仰角 10° 以上の斜め上の写真を 1 枚以上。方位と仰角は出典の `view`）。向きは点（`keypoints`：平面の座標 `at` と写真の画素 `px`、8 点以上、艦の前後に全長の半分以上散らす）で決め（PnP。焦点距離は水平の画角 3〜40° の幅の中で探し、主点は写真の中央）、`iou`・`upper_iou`（新）と `old_iou`・`old_upper_iou`（平面なしの旧）・点のずれ `reproj_px`（写真の幅の 2% まで）・焦点距離 `f_px`・画角 `fov_deg`・形の hash `shape`（平面の形と側面図の外形。形を直したら測り直さないと組み立てが止まる）を `profiles/tools/holo_fit.py check --write` で書く
-- 写真が足りない艦級は `photo_shortage` に理由を書く（試験の一覧 `SHORTAGE_OK` に載せた艦級だけ。画面に「確かめは不十分」と出る）
+- 形（`profile`）を読んだ写真は、checks に `shape_from: true` を付ける。その写真は確かめの枚数・向きの散らばり・平均・良し悪しの判断に入れない（形を読んだ写真で同じ形を確かめない）。`profile` があるのに `shape_from` の写真が無い・その逆は止まる
+- checks には一番悪い点のずれ `max_px`（写真の幅の 2% を超えたら止まる）と、焦点距離を 0.8〜1.25 倍に変えて解き直したときの新−旧の上部の差の幅 `delta_upper`・符号が保てるか `sign_stable` も書く。符号の保てない写真は、良くなった・悪くなったの判断に使わない
+- `y_scale`（`{v, src, conf, note}`）：側面図の高さの倍率。図の縮尺が写真と合わない艦級（ONI の図など）で、外形・開口・線の高さに掛ける。`holo_fit.py yscale` で写真の点から最小二乗で求め、写真ごとの値の中央値を使う（1 との差が 3% 未満なら掛けない。0.6〜1.5）。点の `at` の高さは側面図の高さ（`points` の値）のまま書き、道具が倍率を掛ける。ほかの高さ（`decks`・`blocks` の `y`・`profile`・`clear`）は実際の高さ
+- `clear` の下限は側面図の甲板の線より上（船体を消さない）。`profile` は自分と交わらず、ブロックの `y` の範囲の中
+- 写真が足りない艦級は `photo_shortage` に理由を書く（`test/plan-shortage/<艦級>.txt` に認めた理由を置いた艦級だけ。画面に「確かめは不十分」と出る）
 - 流用：`from: {class, scale: "length"}` で別の艦級の平面を全長の比で伸ばして使う（`holo_data.py` が展開し、確度を 1 段下げる）。写真での確かめは流用先の艦級の写真で行う
 - 組み立て（`scripts/holo.mjs` の `holoPlan`）は、未知の鍵（conf の項目も）・x の範囲の逆・半幅の負・port>stbd・全長を覆わない甲板・船体の外に出るブロック・出典を指さない src・決まりの外の確度・足りない写真と向きの散らばり・崩れた点（数・at・px・散らばり）・size・hint・点のずれ・画角の外の焦点距離・形の hash の食い違い・全長と 5% を超えて違う `length_m`・無い艦級を指す `from`・media.json に無い `media` を止める。画面に送るのは形だけ（出典・点・注記は送らない）
 
@@ -99,4 +103,6 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - `node profiles/tools/holo_export.mjs <艦級> <old|new> <出力.json>`：立体を組んで三角形と目印の点を書き出す
 - `python3 profiles/tools/holo_fit.py points <艦級>`：向きを決める点の候補（側面図の点）
 - `python3 profiles/tools/holo_fit.py mask <写真> <影絵.png>`：写真から艦の影絵を切り出す（隣の艦や航跡が入ったら手で消す）
+- `python3 profiles/tools/holo_fit.py suggest <艦級> <写真の id> --photos <置き場>`：点の候補（側面図の端・甲板の両隅・一番高い所・ブロックの前後の端）に番号を付けた下敷きと、写真の上の予想の位置を描き、候補の座標と予想の画素を出す。checks にその写真の点が 4 個以上あればそれで向きを解き、無ければ hint（か `--az`・`--el`）と影絵の大きさから当たりを付ける。読み取りは予想を直すだけになる
+- `python3 profiles/tools/holo_fit.py yscale <艦級> --photos <置き場>`：写真ごとに向きと一緒に側面図の高さの倍率を解き、中央値と幅を出す
 - `python3 profiles/tools/holo_fit.py check <艦級> --photos <置き場> --out <絵の置き場> [--write]`：写真（`<置き場>/<艦級>/<出典の id>.jpg`、影絵は `_mask.png`。リポジトリに入れない）ごとに点から向きを決め、旧・新の影絵の重なりを測り、写真・旧・新を重ねた絵を書く

@@ -89,10 +89,13 @@ def look_at(eye, target):
     return cv2.Rodrigues(R)[0].ravel(), -R @ eye
 
 
-#: 写真の水平の画角の幅（度）。望遠の空撮でも 3° より狭くはならず、40° より広い写真は使わない（歪みが大きい）
+#: 写真の水平の画角の幅（度）。3° より狭い望遠はほぼ平行投影で区別が付かず、60° より広い写真は使わない
+#: （ヘリから近くで撮った写真は 45〜57° ある。上限に張り付くときは点の読み違いを疑う）
 FOV_DEG = (3.0, 60.0)
 #: 向きを決める点の最少の数
-MIN_KEYPOINTS = int(os.environ.get("HOLO_MIN_KP", 8))
+MIN_KEYPOINTS = 8
+#: 新−旧の差の幅を見るときに焦点距離に掛ける倍率
+SENS_F = (0.8, 0.9, 1.1, 1.25)
 
 
 def f_range(width):
@@ -233,6 +236,191 @@ def cmd_points(a):
     print('  ' + ' '.join(f'{model_to_plan(d, [x, 0, 0])[0]:.0f}:{y:.1f}' for x, y in d['top'][::2]))
 
 
+def y_scale_of(cls):
+    """ships.json の plan（holo_data.py で展開したもの）の側面図の高さの倍率"""
+    ships = json.load(open(os.path.join(ROOT, 'profiles/holo/ships.json'), encoding='utf-8'))
+    p = next((x.get('plan') for x in ships if x['id'] == cls), None) or {}
+    return (p.get('y_scale') or {}).get('v', 1.0)
+
+
+def load_check(cls, pid, photos):
+    """plan の checks の 1 枚と、写真・影絵の大きさ"""
+    plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{cls}.json'), encoding='utf-8'))
+    ck = next(c for c in plan['checks'] if c['photo'] == pid)
+    img = cv2.imread(os.path.join(photos, cls, f'{pid}.jpg'))
+    if img is None:
+        raise SystemExit(f'{pid}：写真が無い')
+    return plan, ck, img
+
+
+def cmd_yscale(a):
+    """写真の点から、側面図の高さの倍率を最小二乗で求める（写真ごとに向き・焦点距離と一緒に解く）。
+    点の at の高さは側面図の高さとして扱う。艦の前後の長さは衛星画像と全長で決まっているので、高さだけを伸び縮みさせる"""
+    holo_data()
+    d = export(a.cls, 'new')
+    plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json'), encoding='utf-8'))
+    out = []
+    for ck in plan.get('checks', []):
+        img = cv2.imread(os.path.join(a.photos, a.cls, f'{ck["photo"]}.jpg'))
+        if img is None:
+            continue
+        H0, W0 = img.shape[:2]
+        kp = ck['keypoints']
+        ys = np.array([p['at'][1] for p in kp], float)
+        if np.ptp(ys) < 8:
+            print(f'{ck["photo"]}：点の高さの幅が {np.ptp(ys):.1f} m しかなく、倍率が決まらない（マストの先・煙突の上などを足す）', file=sys.stderr)
+            continue
+        flo, fhi = f_range(W0)
+        base = np.array([plan_to_model(d, p['at']) for p in kp])
+        pix = np.array([p['px'] for p in kp], float)
+        K, rv, tv, _ = solve_pose(base, pix, (W0 / 2, H0 / 2), (flo, fhi), ck.get('hint'))
+
+        def res(q):
+            o = base.copy(); o[:, 1] *= q[7]
+            Kq = np.array([[math.exp(q[6]), 0, W0 / 2], [0, math.exp(q[6]), H0 / 2], [0, 0, 1.]])
+            return (project(o, Kq, q[:3], q[3:6]) - pix).ravel()
+
+        q0 = np.r_[rv, tv, math.log(K[0, 0]), 1.0]
+        q = least_squares(res, q0, bounds=([-np.inf] * 6 + [math.log(flo), 0.5], [np.inf] * 6 + [math.log(fhi), 1.6]), method='trf').x
+        e0 = float(np.linalg.norm(res(q0).reshape(-1, 2), axis=1).mean()); e1 = float(np.linalg.norm(res(q).reshape(-1, 2), axis=1).mean())
+        out.append({'photo': ck['photo'], 'y_scale': round(float(q[7]), 3), 'reproj_px_at_1': round(e0, 1), 'reproj_px': round(e1, 1)})
+        print(json.dumps(out[-1], ensure_ascii=False))
+    if out:
+        v = [o['y_scale'] for o in out]
+        med = float(np.median(v))
+        print(json.dumps({'class': a.cls, 'photos': len(v), 'median': round(med, 3), 'spread': round(max(v) - min(v), 3),
+                          'advice': ('y_scale を {"v": %.3f} にする候補（写真ごとの値の幅が 0.05 を超えるなら点を見直す）' % med) if abs(med - 1) >= 0.03 else '1 との差が 3% 未満：掛けない'},
+                         ensure_ascii=False))
+
+
+def candidates(cls):
+    """点の候補（平面の座標：艦尾からの m・側面図の高さ・z）。側面図の端と一番高い所、甲板の両隅、
+    plan のブロックの前後の端（甲板の所と上の所、両舷の面）。名前・座標・確かさ（平面で z が決まるか）"""
+    d = export(cls, 'new')
+    ships = json.load(open(os.path.join(ROOT, 'profiles/holo/ships.json'), encoding='utf-8'))
+    s = next(x for x in ships if x['id'] == cls)
+    plan = s.get('plan') or {}
+    Lm = plan.get('length_m') or (d['xb'] - d['xa'])
+    P = np.array(s['outline'], float)
+    X = (P[:, 0] - d['xa']) * Lm / (d['xb'] - d['xa'])
+    top = lambda x: max([y for (x0, y0), (x1, y1) in zip(np.c_[X, P[:, 1]], np.roll(np.c_[X, P[:, 1]], -1, 0))
+                         if (x0 <= x) != (x1 <= x) for y in [y0 + (y1 - y0) * (x - x0) / (x1 - x0)]] or [0])
+    deck = lambda x: float(np.interp(x, [model_to_plan(d, [q[0], 0, 0])[0] for q in d['deck']], [q[1] for q in d['deck']]))
+    half = lambda o, x: None
+    hd = (plan.get('hull') or {}).get('deck') or {}
+    def hull_half(x):
+        if 'half' in hd:
+            t = np.array(hd['half']); return float(np.interp(x, t[:, 0], t[:, 1]))
+        if 'stbd' in hd:
+            a_, b_ = np.array(hd['port']), np.array(hd['stbd']); return float((np.interp(x, b_[:, 0], b_[:, 1]) - np.interp(x, a_[:, 0], a_[:, 1])) / 2)
+        return d['B'] / 2
+    c = []
+    bow = model_to_plan(d, d['points']['bow_tip']); hi = model_to_plan(d, d['points']['highest'])
+    wl = X[np.abs(P[:, 1]) < 0.05]
+    c.append(['艦首の先', [round(bow[0], 1), round(bow[1], 2), 0], 'z=0'])
+    if wl.size:
+        c.append(['艦首の水線', [round(float(wl.max()), 1), 0, 0], 'z=0'])
+        c.append(['艦尾の水線', [round(float(wl.min()), 1), 0, 0], 'z=0（斜め後ろからは舷の角を使う）'])
+    for sd, nm in ((1, '右舷'), (-1, '左舷')):
+        c.append([f'艦尾の甲板の{nm}の隅', [0.0, round(deck(0.5), 2), round(sd * hull_half(0), 1)], '平面'])
+    c.append(['一番高い所（マストの先）', [round(hi[0], 1), round(hi[1], 2), 0], 'z はマストの位置（右舷寄せのアイランドなら center）'])
+    for i, b in enumerate(plan.get('blocks', [])):
+        for x in b['x']:
+            xx = min(max(x, b['x'][0] + 0.3), b['x'][1] - 0.3)
+            if 'half' in b:
+                t = np.array(b['half']); h = float(np.interp(xx, t[:, 0], t[:, 1])); zc = b.get('center', 0)
+                faces = [(zc + h, '右舷'), (zc - h, '左舷')]
+            else:
+                faces = [(float(np.interp(xx, np.array(b['stbd'])[:, 0], np.array(b['stbd'])[:, 1])), '右舷'), (float(np.interp(xx, np.array(b['port'])[:, 0], np.array(b['port'])[:, 1])), '左舷')]
+            end = '後端' if x == b['x'][0] else '前端'
+            yt = top(xx) if not (b.get('y') and b['y'][1] is not None) else min(top(xx), b['y'][1])
+            for z, nm in faces:
+                c.append([f'{b.get("name", f"ブロック{i}")}の{end}の上（{nm}の面）', [x, round(yt, 2), round(z, 1)], '平面＋側面図'])
+                c.append([f'{b.get("name", f"ブロック{i}")}の{end}の甲板の所（{nm}の面）', [x, round(deck(xx), 2), round(z, 1)], '平面＋側面図'])
+    return d, s, c
+
+
+def guess_pose(obj_bow_stern, M, hint, size):
+    """点が 4 個に足りないときの当たり：hint の向きから見て、艦首と艦尾が影絵の左右の端に来るカメラ"""
+    W, H = size
+    f = W / (2 * math.tan(math.radians(10)))
+    ys, xs = np.where(M)
+    span = obj_bow_stern[0] - obj_bow_stern[1]
+    c = (obj_bow_stern[0] + obj_bow_stern[1]) / 2
+    az, el = math.radians(hint['az_deg']), math.radians(hint['el_deg'])
+    dirv = np.array([math.cos(el) * math.cos(az), math.sin(el), math.cos(el) * math.sin(az)])
+    proj = abs(math.sin(az)) * np.linalg.norm(span) + 1e-6
+    D = f * proj / max(1, xs.max() - xs.min())
+    rv, tv = look_at(c + dirv * D, c)
+    K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.]])
+    q = project(np.array([c]), K, rv, tv)[0]
+    K[0, 2] += (xs.min() + xs.max()) / 2 - q[0]; K[1, 2] += np.percentile(ys, 70) - q[1]
+    return K, rv, tv
+
+
+def cmd_suggest(a):
+    """点の候補を番号付きで描いた下敷き（側面図）と、写真の上に候補の写る所の予想を描く。
+    plan の checks にその写真の点が 4 個以上あれば、それで向きを解いて残りの候補を写す（読み取りは「直す」だけになる）。
+    4 個に足りなければ hint と影絵の大きさから当たりを付ける（ずれが大きいので、艦首・艦尾・マストの先を先に読む）"""
+    holo_data()
+    d, s, cand = candidates(a.cls)
+    img = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}.jpg'))
+    M = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}_mask.png'), 0)
+    if img is None or M is None:
+        raise SystemExit('写真か影絵が無い')
+    M = largest(M > 127)
+    H0, W0 = M.shape
+    plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json'), encoding='utf-8'))
+    ck = next((c for c in plan.get('checks', []) if c['photo'] == a.photo), {})
+    ysc = y_scale_of(a.cls)
+    to3 = lambda at: plan_to_model(d, [at[0], at[1] * ysc, at[2]])
+    kp = ck.get('keypoints', [])
+    hint = ck.get('hint') or {'az_deg': float(a.az), 'el_deg': float(a.el)} if (ck.get('hint') or a.az is not None) else None
+    if len(kp) >= 4:
+        K, rv, tv, err = solve_pose([to3(p['at']) for p in kp], [p['px'] for p in kp], (W0 / 2, H0 / 2), f_range(W0), hint)
+        how = f'読んだ点 {len(kp)} 個から向きを解いた（点のずれ {err:.1f} px）'
+    else:
+        if not hint:
+            raise SystemExit('点が 4 個に足りないときは checks の hint か --az・--el を与える')
+        K, rv, tv = guess_pose(np.array([to3(cand[0][1]), to3([0, cand[0][1][1], 0])]), M, hint, (W0, H0))
+        how = 'hint と影絵の大きさからの当たり（ずれが大きい。艦首・艦尾・マストの先を先に読んで checks に書き、もう一度）'
+    uv = project(np.array([to3(c[1]) for c in cand]), K, rv, tv)
+    out = img.copy()
+    for x in range(0, W0, 50):
+        cv2.line(out, (x, 0), (x, H0), (0, 200, 0) if x % 250 else (0, 255, 255), 1)
+        if x % 250 == 0: cv2.putText(out, str(x), (x + 2, 14), 0, .45, (0, 255, 255), 1)
+    for y in range(0, H0, 50):
+        cv2.line(out, (0, y), (W0, y), (0, 200, 0) if y % 250 else (0, 255, 255), 1)
+        if y % 250 == 0: cv2.putText(out, str(y), (2, y - 2), 0, .45, (0, 255, 255), 1)
+    for i, (u, v) in enumerate(uv):
+        if 0 <= u < W0 and 0 <= v < H0:
+            cv2.drawMarker(out, (int(u), int(v)), (0, 0, 255), cv2.MARKER_CROSS, 14, 2)
+            cv2.putText(out, str(i), (int(u) + 5, int(v) - 5), 0, .6, (0, 0, 0), 3); cv2.putText(out, str(i), (int(u) + 5, int(v) - 5), 0, .6, (255, 255, 255), 1)
+    for p in kp:
+        cv2.circle(out, tuple(int(v) for v in p['px']), 6, (0, 255, 255), 2)
+    # 下敷き：側面図に候補の番号
+    Lm = d.get('length_m') or (d['xb'] - d['xa'])
+    sc = W0 / (Lm + 20)
+    P = np.array(s['outline'], float); X = (P[:, 0] - d['xa']) * Lm / (d['xb'] - d['xa'])
+    Ymax = P[:, 1].max() * ysc
+    hh = int((Ymax + 8) * sc) + 20
+    sheet = np.full((hh, W0, 3), 255, np.uint8)
+    tx = lambda x: int(10 * sc + x * sc); ty = lambda y: int(hh - 10 - (y + 4) * sc)
+    cv2.fillPoly(sheet, [np.array([[tx(x), ty(y * ysc)] for x, y in zip(X, P[:, 1])], np.int32)], (210, 210, 210))
+    for i, (nm, at, _) in enumerate(cand):
+        q = (tx(at[0]), ty(at[1] * ysc))
+        cv2.circle(sheet, q, 4, (0, 0, 255) if at[2] >= 0 else (255, 0, 0), -1)
+        cv2.putText(sheet, str(i), (q[0] + 4, q[1] - 4), 0, .5, (0, 0, 0), 1)
+    os.makedirs(a.out, exist_ok=True)
+    path = os.path.join(a.out, f'suggest_{a.cls}_{a.photo}.jpg')
+    cv2.imwrite(path, np.vstack([sheet, out]), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    print(how)
+    print(f'下敷きと予想：{path}（下敷きの赤は右舷・青は左舷の面の点）')
+    rows = [{'n': i, 'what': nm, 'at': at, 'px_guess': [int(round(u)), int(round(v))], 'z_from': why}
+            for i, ((nm, at, why), (u, v)) in enumerate(zip(cand, uv)) if 0 <= u < W0 and 0 <= v < H0]
+    print(json.dumps(rows, ensure_ascii=False, indent=0))
+
+
 def holo_data():
     """plan/ を ships.json に付け直す（export が ships.json の plan で組むため）"""
     subprocess.run([sys.executable, os.path.join(HERE, 'holo_data.py')], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -244,6 +432,8 @@ def cmd_check(a):
     plan = json.load(open(plan_path, encoding='utf-8'))
     src = {s['id']: s for s in plan['sources']}
     old, new = export(a.cls, 'old'), export(a.cls, 'new')
+    # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする
+    ysc = y_scale_of(a.cls)
     To, Tn = clip_water(old['T']), clip_water(new['T'])
     results = []
     for ck in plan.get('checks', []):
@@ -262,7 +452,7 @@ def cmd_check(a):
         kp = ck['keypoints']
         if len(kp) < MIN_KEYPOINTS:
             raise SystemExit(f'{pid}：点が {len(kp)} 個（{MIN_KEYPOINTS} 個以上要る）')
-        obj = [plan_to_model(new, p['at']) for p in kp]
+        obj = [plan_to_model(new, [p['at'][0], p['at'][1] * ysc, p['at'][2]]) for p in kp]
         pix = [p['px'] for p in kp]
         # 艦の周りを切り出して WORK 幅にそろえる（数は切り出しの中で測る）
         ys, xs = np.where(M)
@@ -287,6 +477,25 @@ def cmd_check(a):
         az, el = view_of(rv, tv)
         res_px = np.linalg.norm(project(obj, K, rv, tv) - np.asarray(pixc), axis=1) / sc
         r['worst'] = [[kp[i]['what'], round(float(res_px[i]), 1)] for i in np.argsort(-res_px)[:3]]
+        r['max_px'] = round(float(res_px.max()), 1)
+        # 焦点距離を変えて（0.8〜1.25 倍、画角の幅の中）向きを解き直し、新−旧の上部の差の幅を見る。
+        # 符号が保てない写真（差が焦点の決め方で正にも負にもなる）は、良くなった・悪くなったの判断に使わない
+        deltas = []
+        for k in SENS_F:
+            fk = min(max(K[0, 0] * k, flo * sc * 1.0001), fhi * sc * 0.9999)
+            try:
+                Kk, rvk, tvk, _ = solve_pose(obj, pixc, ((W0 / 2 - x0) * sc, (H0 / 2 - y0) * sc), (fk * 0.999, fk * 1.001), ck.get('hint'))
+            except RuntimeError:
+                continue  # この焦点では hint に合う向きが無い
+            rk = deck_rows(new, Kk, rvk, tvk, Wc)
+            upk = np.arange(Hc)[:, None] < (rk[None, :] - 2)
+            mo, mn = render_mask(To, Kk, rvk, tvk, (Wc, Hc)), render_mask(Tn, Kk, rvk, tvk, (Wc, Hc))
+            deltas.append(iou(mn & upk, Mc & upk) - iou(mo & upk, Mc & upk))
+        deltas.append(r['new']['upper_iou'] - r['old']['upper_iou'])
+        r['delta_upper'] = [round(min(deltas), 3), round(max(deltas), 3)]
+        r['sign_stable'] = bool(min(deltas) > 0 or max(deltas) < 0)
+        if r['max_px'] > W0 * 0.02:
+            print(f'{pid}：一番悪い点のずれ {r["max_px"]} px が写真の幅の 2% を超える（組み立てで止まる）。点を読み直す', file=sys.stderr)
         r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(f_px), fov_deg=round(fov, 1))
         if at_edge:
             print(f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す', file=sys.stderr)
@@ -294,7 +503,7 @@ def cmd_check(a):
         print(json.dumps(r, ensure_ascii=False))
         if a.write:
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
-                      reproj_px=r['reproj_px'], f_px=r['f_px'], fov_deg=r['fov_deg'], pose='keypoints', shape=new['shape'])
+                      reproj_px=r['reproj_px'], max_px=r['max_px'], delta_upper=r['delta_upper'], sign_stable=r['sign_stable'], f_px=r['f_px'], fov_deg=r['fov_deg'], pose='keypoints', shape=new['shape'])
             src[pid].setdefault('view', {}).update(r['view'])
         if a.out:
             os.makedirs(a.out, exist_ok=True)
@@ -317,6 +526,12 @@ def cmd_check(a):
                 cv2.putText(mix, t, (8, 26), 0, .8, (0, 0, 0), 4); cv2.putText(mix, t, (8, 26), 0, .8, (255, 255, 255), 1)
                 panels.append(mix)
             cv2.imwrite(os.path.join(a.out, f'cmp_{a.cls}_{pid}.jpg'), np.vstack(panels), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    # 形（profile）を読んだ写真（checks の shape_from）は、その形の確かめの平均から外す
+    shape_from = {c['photo'] for c in plan.get('checks', []) if c.get('shape_from')}
+    for r in results:
+        if r['photo'] in shape_from:
+            r['shape_from'] = True
+    results = [r for r in results if r['photo'] not in shape_from]
     if results:
         n = len(results)
         mo = sum(r['old']['upper_iou'] for r in results) / n; mn = sum(r['new']['upper_iou'] for r in results) / n
@@ -352,6 +567,9 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     m = sub.add_parser('mask'); m.add_argument('photo'); m.add_argument('mask'); m.set_defaults(fn=cmd_mask)
     p = sub.add_parser('points'); p.add_argument('cls'); p.set_defaults(fn=cmd_points)
+    g = sub.add_parser('suggest'); g.add_argument('cls'); g.add_argument('photo'); g.add_argument('--photos', required=True)
+    g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.set_defaults(fn=cmd_suggest)
+    y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
     c.add_argument('--out'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
     a = ap.parse_args(); a.fn(a)

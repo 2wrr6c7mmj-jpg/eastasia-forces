@@ -18,8 +18,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const ships = readJson('profiles/holo/ships.json');
 const classIds = new Set(readJson('data/classes.json').map((c) => c.id));
-/** 向きの違う写真が 3 枚に足りなくても、理由（photo_shortage）を書けば入れてよい艦級（増やすときは理由を PR に書く） */
-const SHORTAGE_OK = ['CN-cls-003'];
+/**
+ * 向きの違う写真が 3 枚に足りなくても、理由（photo_shortage）を書けば入れてよい艦級。
+ * test/plan-shortage/<艦級>.txt に認めた理由を書く（艦級ごとのファイルなので、束ごとの枝で衝突しない。足すときは理由を PR に書く）
+ */
+const SHORTAGE_OK = readdirSync(join(ROOT, 'test/plan-shortage')).filter((f) => f.endsWith('.txt')).map((f) => f.replace(/\.txt$/, ''));
 const plans = readdirSync(join(ROOT, 'profiles/plan')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
 let threeCache;
 function THREE() {
@@ -38,8 +41,10 @@ const built = () => (cache ??= buildHolo(ROOT, classIds));
 const ship = (id) => ships.find((s) => s.id === id);
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
 
-test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ（3 艦級：055・003・ひゅうが）', () => {
-  assert.deepEqual(plans.sort(), ['CN-cls-003', 'CN-cls-055', 'JP-cls-hyuga']);
+test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ', () => {
+  // plan の一覧は profiles/plan/ から読む（艦級を足すときに試験を書き換えない）
+  for (const id of ['CN-cls-003', 'CN-cls-055', 'JP-cls-hyuga']) assert.ok(plans.includes(id), id);
+  for (const id of SHORTAGE_OK) assert.ok(plans.includes(id) && readFileSync(join(ROOT, 'test/plan-shortage', `${id}.txt`), 'utf8').trim(), `${id}：写真不足を認めた艦級に plan か理由が無い`);
   assert.deepEqual(ships.filter((s) => s.plan).map((s) => s.id).sort(), plans.sort());
   const { classes } = built().index;
   for (const s of ships) assert.equal(!!classes[s.id].plan, !!s.plan, s.id);
@@ -50,6 +55,18 @@ test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ�
     // 画面に送るのは形だけ（出典・確かめの点・注記は送らない）
     assert.deepEqual(Object.keys(geo.plan).sort().filter((k) => !['hull_beam', 'clear'].includes(k)), ['blocks', 'decks', 'hull', 'length_m']);
     assert.ok(!JSON.stringify(geo.plan).includes('keypoints') && !JSON.stringify(geo.plan).includes('"src"'), id);
+  }
+});
+
+test('平面：profiles/plan のファイルと ships.json の plan は同じ（holo_data.py の回し忘れ・手で ships.json を直したのを止める）', () => {
+  for (const id of plans) {
+    const file = readJson(`profiles/plan/${id}.json`);
+    const inShips = ship(id).plan;
+    if (file.from) {
+      // 流用は holo_data.py が元の平面を展開する。自分の側に書いた出典・確かめ・流用の指しは同じ
+      assert.deepEqual(inShips.from, file.from, id);
+      assert.deepEqual(inShips.checks, file.checks, id);
+    } else assert.deepEqual(inShips, file, `${id}：ships.json の plan が profiles/plan と違う（python3 profiles/tools/holo_data.py）`);
   }
 });
 
@@ -153,9 +170,13 @@ test('平面の確かめ：写真は 3 枚以上（足りなければ理由）�
     const photos = p.sources.filter((r) => r.kind === 'photo');
     // 写真が足りない艦級は、一覧（SHORTAGE_OK）に載せ、理由を photo_shortage に書いたときだけ通す
     assert.equal(!!p.photo_shortage, SHORTAGE_OK.includes(id), `${id}：photo_shortage は一覧の艦級だけ`);
+    // 形（profile）を読んだ写真（shape_from）は、確かめの枚数・平均・良し悪しの判断に入れない
+    const from = new Set(p.checks.filter((c) => c.shape_from).map((c) => c.photo));
+    assert.equal(from.size > 0, p.blocks.some((b) => b.profile), `${id}：profile と shape_from は対`);
+    const verify = photos.filter((r) => !from.has(r.id));
     if (!p.photo_shortage) {
-      assert.ok(photos.length >= PLAN_MIN_PHOTOS, id);
-      assert.ok(viewsSpread(photos.map((r) => r.view)), `${id}：写真の向きが散らばっていない`);
+      assert.ok(verify.length >= PLAN_MIN_PHOTOS, id);
+      assert.ok(viewsSpread(verify.map((r) => r.view)), `${id}：写真の向きが散らばっていない`);
     }
     assert.equal(p.checks.length, photos.length, id);
     const shape = planShapeHash(ship(id).plan, ship(id).outline);
@@ -164,10 +185,17 @@ test('平面の確かめ：写真は 3 枚以上（足りなければ理由）�
       assert.ok(c.keypoints.length >= PLAN_MIN_KEYPOINTS, `${id} ${c.photo}`);
       assert.equal(c.shape, shape, `${id} ${c.photo}：数を測った形が今の形と違う（holo_fit.py check --write）`);
       assert.ok(c.fov_deg >= PLAN_FOV_DEG[0] - 0.05 && c.fov_deg <= PLAN_FOV_DEG[1] + 0.05, `${id} ${c.photo}：画角 ${c.fov_deg}`);
+      assert.ok(c.max_px <= c.size[0] * 0.02, `${id} ${c.photo}：一番悪い点のずれ ${c.max_px} px`);
+      if (from.has(c.photo)) continue;
       assert.ok(c.iou >= c.old_iou - 0.005, `${id} ${c.photo}：全体の重なりが旧より悪い（${c.old_iou} → ${c.iou}）`);
-      assert.ok(c.upper_iou >= c.old_upper_iou - 0.005, `${id} ${c.photo}：上部の重なりが旧より悪い（${c.old_upper_iou} → ${c.upper_iou}）`);
+      // 焦点を変えると新−旧の符号が変わる写真は、良くなった・悪くなったの判断に使わない（どの焦点でも差が −0.005 を下回らないことだけ見る）
+      if (c.sign_stable) assert.ok(c.delta_upper[0] > 0, `${id} ${c.photo}：どの焦点でも上部の重なりが旧より悪い（${c.delta_upper}）`);
+      else assert.ok(c.upper_iou >= c.old_upper_iou - 0.005, `${id} ${c.photo}：上部の重なりが旧より悪い（${c.old_upper_iou} → ${c.upper_iou}）`);
     }
-    const mean = p.checks.reduce((a, c) => a + c.upper_iou, 0) / p.checks.length;
+    // 符号の保てる写真が 1 枚以上あり、そのどれでも良くなった（写真の足りない艦級を除く）
+    if (!p.photo_shortage) assert.ok(p.checks.some((c) => !from.has(c.photo) && c.sign_stable), `${id}：符号の保てる写真が無い（良し悪しが言えない）`);
+    const vc = p.checks.filter((c) => !from.has(c.photo));
+    const mean = vc.reduce((a, c) => a + c.upper_iou, 0) / vc.length;
     if (!p.photo_shortage) assert.ok(mean >= 0.6, `${id}：上部の重なりの平均 ${mean}`);
     // 衛星画像の出典は、画像を保存・公開しない扱いを書く
     for (const r of p.sources.filter((x) => x.kind === 'satellite')) assert.match(r.terms, /保存・公開しない/, id);
@@ -212,6 +240,7 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
     assert.match(holoPlan(p, s).meta.text, /写真 2 枚.*確かめは不十分/);
     p.sources = p.sources.filter((r) => r.kind !== 'photo'); p.checks = [];
     for (const o of [p.hull, ...p.blocks, ...(p.clear ?? [])]) o.src = o.src.filter((x) => !/^P\d/.test(x)).concat('S1');
+    for (const b of p.blocks) delete b.profile;
     assert.throws(() => holoPlan(p, s), /写真の確かめが 0 枚/);
   }
   bad((p) => { p.checks[0].pose = 'silhouette'; }, /点（keypoints）/);
@@ -240,7 +269,7 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
   bad((p) => { p.checks[0].fov_deg = 115; }, /画角/);
   bad((p) => { p.checks[0].f_px = 9.7e6; }, /f_px と fov_deg が合わない/);
   bad((p) => { delete p.checks[0].f_px; }, /焦点距離/);
-  bad((p) => { delete p.sources.find((r) => r.id === 'P1').view; }, /向き（view）が無い/);
+  bad((p) => { delete p.sources.find((r) => r.id === 'P4').view; }, /向き（view）が無い/);
   // 向きの散らばり：全部が片舷の低い所から（仰角 10° 未満）なら足りない
   bad((p) => { for (const r of p.sources.filter((x) => x.kind === 'photo')) r.view = { az_deg: 270, el_deg: 5 }; }, /向きの違う 3 枚/);
   assert.ok(viewsSpread([{ az_deg: 90, el_deg: 2 }, { az_deg: 270, el_deg: 2 }]));
@@ -252,7 +281,8 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
   bad((p) => { delete p.sources.find((r) => r.id === 'P2').license_url; }, /利用条件/);
   const ctx = { classIds, mediaIds: new Set(readJson('data/media.json').map((m) => m.id)) };
   assert.doesNotThrow(() => holoPlan(structuredClone(P), s, ctx));
-  { const p = structuredClone(P); p.sources.find((r) => r.id === 'P1').media = 'JP-img-cls-hyuga-99'; assert.throws(() => holoPlan(p, s, ctx), /media.*media\.json に無い/); }
+  { const p = structuredClone(P); p.sources.find((r) => r.id === 'P4').media = 'JP-img-cls-hyuga-99'; assert.throws(() => holoPlan(p, s, ctx), /media.*media\.json に無い/); }
+  { const p = structuredClone(P); p.sources.find((r) => r.id === 'P4').media = 'JP-img-cls-hyuga-1'; assert.doesNotThrow(() => holoPlan(p, s, ctx)); }
   { const p = structuredClone(P); p.from = { class: 'JP-cls-nope', scale: 'length' }; assert.throws(() => holoPlan(p, s, ctx), /from が別の艦級を指さない/); }
   { const p = structuredClone(P); p.from = { scale: 'length' }; assert.throws(() => holoPlan(p, s, ctx), /from/); }
   // clear・profile の崩れ
@@ -261,6 +291,35 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
   bad((p) => { p.blocks[0].profile = [[66, 15], [70, 30]]; }, /3 点以上の多角形/);
   bad((p) => { p.blocks[0].profile.push([150, 20]); }, /profile がブロックの x の範囲の外/);
   bad((p) => { p.blocks[0].profile_dx = 2; }, /profile と profile_dx は併せて使わない/);
+  // 側面図の高さの倍率（y_scale）
+  bad((p) => { p.y_scale = 0.8; }, /y_scale が \{v, src, conf\} でない/);
+  bad((p) => { p.y_scale = { v: 0.4, src: ['P2'], conf: 'B' }; }, /0\.6〜1\.5 の外/);
+  bad((p) => { p.y_scale = { v: 1.02, src: ['P2'], conf: 'B' }; }, /3% 未満/);
+  bad((p) => { p.y_scale = { v: 0.8, src: ['P2'], conf: 'B', how: 'x' }; }, /y_scale に未知の鍵 how/);
+  bad((p) => { p.y_scale = { v: 0.8, src: ['P9'], conf: 'B' }; }, /y_scale の src/);
+  bad((p) => { p.y_scale = { v: 0.8, src: ['P2'], conf: { v: 'Z' } }; }, /y_scale の確度/);
+  // 倍率は形の一部（数を測り直さないと止まる）で、組むと高さが倍率どおりに変わる
+  bad((p) => { p.y_scale = { v: 0.8, src: ['P2'], conf: 'B' }; }, /今の形で測ったものでない/);
+  {
+    const base = holoGeometry(without(s));
+    const shape = holoPlan(structuredClone(P), s).geo;
+    const b1 = buildShape(THREE(), { ...base, plan: shape }), b2 = buildShape(THREE(), { ...base, plan: { ...shape, y_scale: 0.8 } });
+    assert.ok(Math.abs(b2.H - b1.H * 0.8) < 1e-6, `倍率を掛けた高さ ${b2.H}`);
+  }
+  // 一番悪い点のずれ・形を読んだ写真の印・焦点を変えた差の幅
+  bad((p) => { p.checks[0].max_px = 40; }, /一番悪い点のずれ/);
+  bad((p) => { delete p.checks[0].max_px; }, /一番悪い点のずれ/);
+  bad((p) => { p.checks[0].max_px = p.checks[0].reproj_px - 1; }, /一番悪い点のずれ/);
+  bad((p) => { for (const c of p.checks) delete c.shape_from; }, /profile を読んだ写真を checks の shape_from で示す/);
+  bad((p) => { delete p.blocks[0].profile; p.blocks[0].y = [null, 33]; }, /shape_from の写真があるのに/);
+  bad((p) => { p.checks[0].shape_from = 'yes'; }, /shape_from は true だけ/);
+  bad((p) => { p.checks[0].shape_from = true; }, /写真の確かめが 2 枚/);
+  bad((p) => { delete p.checks[0].delta_upper; }, /差の幅/);
+  bad((p) => { p.checks[0].sign_stable = !p.checks[0].sign_stable; }, /差の幅/);
+  // clear の下限は甲板より上・profile の自己交差と y の範囲
+  bad((p) => { p.clear[0].y = [10, 32]; }, /clear\[0\]\.y の下限 10 が .* の甲板/);
+  bad((p) => { const q = p.blocks[0].profile; [q[1], q[2]] = [q[2], q[1]]; }, /自分と交わる/);
+  bad((p) => { p.blocks[0].y = [null, 30]; }, /ブロックの y の上限 30 を超える/);
   bad((p) => { p.checks[0].iou = 1.2; }, /0〜1/);
   bad((p) => { p.checks[0].photo = 'S1'; }, /写真の出典を指さない/);
   bad((p) => { p.decks = [{ name: 'x', y: [20, 16], half: [[0, 1], [10, 1]], src: ['S1'], conf: 'B' }]; }, /decks\[0\]\.y/);
@@ -288,16 +347,19 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     const h = classes[id];
     const p = readJson(`profiles/plan/${id}.json`);
     const n = p.sources.filter((r) => r.kind === 'photo').length;
-    assert.equal(h.plan.photos, n, id);
+    assert.equal(h.plan.photos, n - p.checks.filter((c) => c.shape_from).length, id);
     assert.ok(h.plan.text.includes(PLAN_SAT_CREDIT), `${id}：衛星画像の提供元の表示が無い`);
-    assert.ok(h.plan.text.includes(`写真 ${n} 枚`), id);
-    assert.equal(h.plan.text.includes('確かめは不十分'), n < PLAN_MIN_PHOTOS, id);
+    assert.ok(h.plan.text.includes(`写真 ${h.plan.photos} 枚`), id);
+    assert.equal(h.plan.text.includes('確かめは不十分'), !!p.photo_shortage, id);
     assert.match(h.plan.text, /確度 [ABC](〜[ABC])?$/, id);
     for (const html of [holoHtml(id, h, 'X'), holoDialogHtml(h, 'X')]) {
       assert.ok(html.includes('class="holo-plan"'), id);
       assert.ok(html.includes('Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元'), id);
       for (const r of p.sources.filter((x) => x.kind === 'photo')) assert.ok(html.includes(`href="${r.url.replaceAll('&', '&amp;')}"`), `${id}：写真 ${r.id} の link が無い`);
-      assert.ok(html.includes('衛星画像で測った平面と幅で組んで写真と重ねて確かめた推定です。舷や上部構造の側面の傾き・断面・細部は推定'), id);
+      const read = readJson(`profiles/plan/${id}.json`).blocks.some((b) => b.profile);
+      assert.ok(html.includes(read ? '衛星画像で測った平面と幅に、写真から読んだ一部の側面の形を足して組み、写真と重ねて確かめた推定です' : '衛星画像で測った平面と幅で組んで写真と重ねて確かめた推定です'), id);
+      assert.ok(html.includes('舷や上部構造の側面の傾き・断面・細部は推定'), id);
+      assert.equal(h.plan.text.includes('側面の一部の形は別の写真'), read, id);
       assert.ok(!/写真で(測|決め)/.test(html), `${id}：写真は確かめに使っただけ`);
     }
     // 高さの見込みに平面の出典の行も入る
