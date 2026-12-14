@@ -80,21 +80,23 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 
 ### 平面のデータ（plan/、主甲板より上の幅と平面の形）
 
-側面図だけでは左右の幅（z）が全部推定になる（右舷寄りのアイランドが中央に立つ・空母の船体が飛行甲板の幅の楕円になる・傾いた側面が出ない）。`plan/<艦級>.json` に、衛星画像で測った甲板の縁・上部構造の屋根の平面と、写真で決めた傾きを艦級ごとに持ち、立体は「側面図の押し出し」と「平面」の重なりで組む（設計：艦級の立体の作り直し 2026-12-14）。`plan/` の無い艦級は今までと一字も変わらない（`test/holo-plan.test.mjs` が三角形と線の数を `test/fixtures/holo-noplan-counts.json` と比べる）。
+側面図だけでは左右の幅（z）が全部推定になる（右舷寄りのアイランドが中央に立つ・空母の船体が飛行甲板の幅の楕円になる・傾いた側面が出ない）。`plan/<艦級>.json` に、衛星画像で測った甲板の縁・上部構造の屋根の平面と、推定した舷と側面の傾き（`flare_deg`・`slope_deg`）を艦級ごとに持ち（写真は形を決めるのでなく、重ねて確かめるのに使う）、立体は「側面図の押し出し」と「平面」の重なりで組む（設計：艦級の立体の作り直し 2026-12-14）。`plan/` の無い艦級は今までと一字も変わらない（`test/holo-plan.test.mjs` が形の座標の digest を `test/fixtures/holo-noplan-digest.json` と比べる）。
 
 - 座標：x は艦尾からの m（`length_m` を側面図の全長に比で写す）、z は右舷が +、y は側面図と同じ（水線 0）
 - `hull`：`deck`（甲板の縁。`half`［＋`center`］か `port`・`stbd` の `[x, z]` の並び）・`wl`（水線。無ければ `flare_deg` で甲板の縁から内へ寄せる）・`flare_deg`。`hull_beam` は船体の幅（空母で全幅＝飛行甲板の幅と違うとき）
 - `decks`：張り出す板（飛行甲板・スポンソン）を `y` の範囲で押し出す。板の高さ ±0.5 m の帯には自動の上部構造を作らない
-- `blocks`：上部構造。側面図を `x`・`y` の範囲で切り、平面（`half`・`center` か `port`・`stbd`）で左右を決め、`slope_deg` で上へ細める。ブロックの覆わない所（細いマスト・砲・小物）は今の自動のまま。側面図と衛星画像で前後がずれるときは `profile_dx`（m、全長の 2% まで。1% を超えたら側面図を直す候補として note に書く）
+- `blocks`：上部構造。側面図を `x`・`y` の範囲で切り、平面（`half`・`center` か `port`・`stbd`）で左右を決め、`slope_deg` で上へ細める。ブロックの覆わない所（細いマスト・砲・小物）は今の自動のまま。側面図と衛星画像で前後がずれるときは `profile_dx`（m、全長の 2% まで。1% を超えたら側面図を直す候補として note に書く）。側面図の形そのものが実艦と合わないときは `profile`（`[艦尾からの m, 高さ]` の多角形、ブロックの x の範囲の中）で側面の形を上書きする（`profile_dx` とは併せない）。ブロックの平面は船体（と張り出す板）の幅の外に出せない
+- `clear`：甲板の上に何も無い範囲（`{x: [艦尾側, 艦首側], y: [下, 上]}`）。側面図のこの部分からは自動の上部構造・開口・線を作らない（側面図の甲板の縁の手すり・畳んだアンテナが板のように立つのを消す）
 - 値ごとに `src`（`sources` の id）と `conf`（A：衛星画像の縁がはっきり／B：影や隣の艦で一部推定／C：推定・流用）。割れたら並べず、採った方と理由を `note` に書く（公開データでないので claim の配列にしない）
 - `sources`：`satellite`（名前・場所 `where`・解像度 `gsd_m`・扱い `terms`。画像は保存・公開せず、読み取った値だけを持つ。画面には「Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元」と出す）・`photo`（名前・https の URL・利用条件）・`analysis`・`drawing`
-- `checks`：写真ごとの確かめ。写真は向きの違う 3 枚以上。向きは点（`keypoints`：平面の座標 `at` と写真の画素 `px`、6 点以上）で決め（PnP）、`iou`・`upper_iou`（新）と `old_iou`・`old_upper_iou`（平面なしの旧）を `tools/holo_fit.py check --write` で書く
+- `checks`：写真ごとの確かめ。写真は向きの違う 3 枚以上（両舷から撮った写真があるか、仰角 10° 以上の斜め上の写真を 1 枚以上。方位と仰角は出典の `view`）。向きは点（`keypoints`：平面の座標 `at` と写真の画素 `px`、8 点以上、艦の前後に全長の半分以上散らす）で決め（PnP。焦点距離は水平の画角 3〜40° の幅の中で探し、主点は写真の中央）、`iou`・`upper_iou`（新）と `old_iou`・`old_upper_iou`（平面なしの旧）・点のずれ `reproj_px`（写真の幅の 2% まで）・焦点距離 `f_px`・画角 `fov_deg`・形の hash `shape`（平面の形と側面図の外形。形を直したら測り直さないと組み立てが止まる）を `profiles/tools/holo_fit.py check --write` で書く
+- 写真が足りない艦級は `photo_shortage` に理由を書く（試験の一覧 `SHORTAGE_OK` に載せた艦級だけ。画面に「確かめは不十分」と出る）
 - 流用：`from: {class, scale: "length"}` で別の艦級の平面を全長の比で伸ばして使う（`holo_data.py` が展開し、確度を 1 段下げる）。写真での確かめは流用先の艦級の写真で行う
-- 組み立て（`scripts/holo.mjs` の `holoPlan`）は、未知の鍵・x の範囲の逆・半幅の負・port>stbd・出典を指さない src・決まりの外の確度・3 枚未満の写真・点で決めていない向き・全長と 5% を超えて違う `length_m` を止める。画面に送るのは形だけ（出典・点・注記は送らない）
+- 組み立て（`scripts/holo.mjs` の `holoPlan`）は、未知の鍵（conf の項目も）・x の範囲の逆・半幅の負・port>stbd・全長を覆わない甲板・船体の外に出るブロック・出典を指さない src・決まりの外の確度・足りない写真と向きの散らばり・崩れた点（数・at・px・散らばり）・size・hint・点のずれ・画角の外の焦点距離・形の hash の食い違い・全長と 5% を超えて違う `length_m`・無い艦級を指す `from`・media.json に無い `media` を止める。画面に送るのは形だけ（出典・点・注記は送らない）
 
 確かめの道具（`npm test` とは別。Python 3・opencv・numpy・scipy、影絵の切り出しに rembg）：
 
-- `node tools/holo_export.mjs <艦級> <old|new> <出力.json>`：立体を組んで三角形と目印の点を書き出す
+- `node profiles/tools/holo_export.mjs <艦級> <old|new> <出力.json>`：立体を組んで三角形と目印の点を書き出す
 - `python3 profiles/tools/holo_fit.py points <艦級>`：向きを決める点の候補（側面図の点）
 - `python3 profiles/tools/holo_fit.py mask <写真> <影絵.png>`：写真から艦の影絵を切り出す（隣の艦や航跡が入ったら手で消す）
 - `python3 profiles/tools/holo_fit.py check <艦級> --photos <置き場> --out <絵の置き場> [--write]`：写真（`<置き場>/<艦級>/<出典の id>.jpg`、影絵は `_mask.png`。リポジトリに入れない）ごとに点から向きを決め、旧・新の影絵の重なりを測り、写真・旧・新を重ねた絵を書く

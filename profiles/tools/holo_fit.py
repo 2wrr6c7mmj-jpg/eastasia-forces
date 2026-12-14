@@ -89,55 +89,66 @@ def look_at(eye, target):
     return cv2.Rodrigues(R)[0].ravel(), -R @ eye
 
 
-def solve_pose(obj, img, size, hint=None):
-    """点の組（立体の座標・写真の画素）から、回転・位置・焦点距離を決める。主点は写真の中央に置く。
+#: 写真の水平の画角の幅（度）。望遠の空撮でも 3° より狭くはならず、40° より広い写真は使わない（歪みが大きい）
+FOV_DEG = (3.0, 60.0)
+#: 向きを決める点の最少の数
+MIN_KEYPOINTS = int(os.environ.get("HOLO_MIN_KP", 8))
+
+
+def f_range(width):
+    """写真の幅（画素）と画角の幅から、焦点距離（画素）の下限・上限"""
+    lo = width / (2 * math.tan(math.radians(FOV_DEG[1]) / 2))
+    hi = width / (2 * math.tan(math.radians(FOV_DEG[0]) / 2))
+    return lo, hi
+
+
+def solve_pose(obj, img, center, frange, hint=None):
+    """点の組（立体の座標・写真の画素）から、回転・位置・焦点距離を決める。
+    center は主点（写真の元の大きさの中央を、切り出しの座標に写したもの）、frange は焦点距離の下限・上限（画素）。
+    焦点距離は幅の中だけで探す（幅が無いと、点の誤差を吸って画角 115° や 0.0001° に潰れる）。
     hint（{az_deg, el_deg}：写真を見て分かるおおよその向き）があれば、そこから解き始め、
     仰角が負（水面の下から見る）・方位が hint から 60° を超えて離れる解を捨てる（点が片舷だけのときの鏡の解を除く）"""
-    W, H = size
+    cx, cy = center
+    flo, fhi = frange
     obj = np.asarray(obj, float); img = np.asarray(img, float)
     span = np.ptp(obj[:, 0]) or 1
     px = np.ptp(img[:, 0]) or 1
+    Kf = lambda f: np.array([[f, 0, cx], [0, f, cy], [0, 0, 1.]])
+    bad = lambda rv, tv: hint is not None and (lambda a, e: e < 0 or abs((a - hint['az_deg'] + 180) % 360 - 180) > 60)(*view_of(np.ravel(rv), np.ravel(tv)))
+
+    def res(q):
+        return (project(obj, Kf(math.exp(q[6])), q[:3], q[3:6]) - img).ravel()
+
+    lb = [-np.inf] * 6 + [math.log(flo)]
+    ub = [np.inf] * 6 + [math.log(fhi)]
     best = None
-    for f in np.geomspace(0.5 * W, 40 * W, 36):
-        K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.]])
+    for f in np.geomspace(flo, fhi, 24):
+        K = Kf(f)
         starts = []
         ok, rv, tv = cv2.solvePnP(obj, img, K, None, flags=cv2.SOLVEPNP_SQPNP)
         if ok:
             starts.append((rv, tv))
         if hint:
             az, el = math.radians(hint['az_deg']), math.radians(hint['el_deg'])
-            D = f * span / px
             c = obj.mean(0)
-            eye = c + D * np.array([math.cos(el) * math.cos(az), math.sin(el), math.cos(el) * math.sin(az)])
+            eye = c + f * span / px * np.array([math.cos(el) * math.cos(az), math.sin(el), math.cos(el) * math.sin(az)])
             rv0, tv0 = look_at(eye, c)
             starts.append((rv0.reshape(3, 1).copy(), tv0.reshape(3, 1).copy()))
         for rv, tv in starts:
             ok, rv, tv = cv2.solvePnP(obj, img, K, None, rv, tv, True, flags=cv2.SOLVEPNP_ITERATIVE)
-            if not ok or tv[2] <= 0:
+            if not ok or tv[2] <= 0 or bad(rv, tv):
                 continue
-            if hint:
-                a2, e2 = view_of(rv.ravel(), tv.ravel())
-                if e2 < 0 or abs((a2 - hint['az_deg'] + 180) % 360 - 180) > 60:
-                    continue
-            err = np.linalg.norm(project(obj, K, rv, tv) - img, axis=1).mean()
+            q0 = np.r_[rv.ravel(), tv.ravel(), math.log(f)]
+            q = least_squares(res, q0, bounds=(lb, ub), method='trf').x
+            if q[5] <= 0 or bad(q[:3], q[3:6]):
+                q = q0
+            err = float(np.linalg.norm(res(q).reshape(-1, 2), axis=1).mean())
             if best is None or err < best[0]:
-                best = (err, f, rv.ravel(), tv.ravel())
+                best = (err, q)
     if best is None:
         raise RuntimeError('向きが決まらない（点の数か取り方、hint を見直す）')
-    _, f, rv, tv = best
-
-    def res(q):
-        K = np.array([[math.exp(q[6]), 0, W / 2], [0, math.exp(q[6]), H / 2], [0, 0, 1.]])
-        return (project(obj, K, q[:3], q[3:6]) - img).ravel()
-
-    q = least_squares(res, np.r_[rv, tv, math.log(f)], method='lm').x
-    if hint:
-        a2, e2 = view_of(q[:3], q[3:6])
-        if e2 < 0 or abs((a2 - hint['az_deg'] + 180) % 360 - 180) > 60:
-            q = np.r_[rv, tv, math.log(f)]  # 詰めで鏡の解へ跳んだら、詰める前の解を使う
-    f = math.exp(q[6]); K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.]])
-    err = float(np.linalg.norm(res(q).reshape(-1, 2), axis=1).mean())
-    return K, q[:3], q[3:6], err
+    err, q = best
+    return Kf(math.exp(q[6])), q[:3], q[3:6], err
 
 
 def view_of(rvec, tvec):
@@ -222,7 +233,13 @@ def cmd_points(a):
     print('  ' + ' '.join(f'{model_to_plan(d, [x, 0, 0])[0]:.0f}:{y:.1f}' for x, y in d['top'][::2]))
 
 
+def holo_data():
+    """plan/ を ships.json に付け直す（export が ships.json の plan で組むため）"""
+    subprocess.run([sys.executable, os.path.join(HERE, 'holo_data.py')], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+
+
 def cmd_check(a):
+    holo_data()
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
     plan = json.load(open(plan_path, encoding='utf-8'))
     src = {s['id']: s for s in plan['sources']}
@@ -243,8 +260,8 @@ def cmd_check(a):
         if ck.get('size') and list(ck['size']) != [W0, H0]:
             raise SystemExit(f'{pid}：写真の大きさ {W0}x{H0} が checks の size {ck["size"]} と違う（点の画素がずれる）')
         kp = ck['keypoints']
-        if len(kp) < 6:
-            raise SystemExit(f'{pid}：点が {len(kp)} 個（6 個以上要る）')
+        if len(kp) < MIN_KEYPOINTS:
+            raise SystemExit(f'{pid}：点が {len(kp)} 個（{MIN_KEYPOINTS} 個以上要る）')
         obj = [plan_to_model(new, p['at']) for p in kp]
         pix = [p['px'] for p in kp]
         # 艦の周りを切り出して WORK 幅にそろえる（数は切り出しの中で測る）
@@ -255,7 +272,11 @@ def cmd_check(a):
         sc = WORK / (x1 - x0)
         Wc, Hc = WORK, int(round((y1 - y0) * sc))
         pixc = [[(u - x0) * sc, (v - y0) * sc] for u, v in pix]
-        K, rv, tv, err = solve_pose(obj, pixc, (Wc, Hc), ck.get('hint'))
+        flo, fhi = f_range(W0)
+        K, rv, tv, err = solve_pose(obj, pixc, ((W0 / 2 - x0) * sc, (H0 / 2 - y0) * sc), (flo * sc, fhi * sc), ck.get('hint'))
+        f_px = K[0, 0] / sc
+        fov = math.degrees(2 * math.atan(W0 / 2 / f_px))
+        at_edge = f_px < flo * 1.01 or f_px > fhi * 0.99
         Mc = cv2.resize(M[y0:y1, x0:x1].astype(np.uint8), (Wc, Hc), interpolation=cv2.INTER_NEAREST) > 0
         rows = deck_rows(new, K, rv, tv, Wc)
         up = np.arange(Hc)[:, None] < (rows[None, :] - 2)
@@ -264,12 +285,16 @@ def cmd_check(a):
             m = render_mask(T, K, rv, tv, (Wc, Hc))
             r[name] = {'iou': round(iou(m, Mc), 3), 'upper_iou': round(iou(m & up, Mc & up), 3)}
         az, el = view_of(rv, tv)
-        r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(K[0, 0] / sc))
+        res_px = np.linalg.norm(project(obj, K, rv, tv) - np.asarray(pixc), axis=1) / sc
+        r['worst'] = [[kp[i]['what'], round(float(res_px[i]), 1)] for i in np.argsort(-res_px)[:3]]
+        r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(f_px), fov_deg=round(fov, 1))
+        if at_edge:
+            print(f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す', file=sys.stderr)
         results.append(r)
         print(json.dumps(r, ensure_ascii=False))
         if a.write:
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
-                      reproj_px=r['reproj_px'], pose='keypoints')
+                      reproj_px=r['reproj_px'], f_px=r['f_px'], fov_deg=r['fov_deg'], pose='keypoints', shape=new['shape'])
             src[pid].setdefault('view', {}).update(r['view'])
         if a.out:
             os.makedirs(a.out, exist_ok=True)
@@ -302,6 +327,7 @@ def cmd_check(a):
     if a.write:
         with open(plan_path, 'w', encoding='utf-8') as f:
             f.write(dump_plan(plan))
+        holo_data()
 
 
 def dump_plan(plan):

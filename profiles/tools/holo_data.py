@@ -210,7 +210,7 @@ def load_plan(cid, L):
 
 
 def entries():
-    """立体に使う側面図を選ぶ。手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI（所有者の判断、2026-12-14）。
+    """立体に使う側面図を選ぶ。手描き ＞ Shipbucket ＞ 写真の切り出し ＞ ONI（2026-12-14 に決めた順）。
     profiles/svg では Shipbucket に替えた艦級でも、手描きの図が holo/hand/ にあれば立体はそちらを使う。"""
     hand = {}
     hi = os.path.join(HAND_DIR, 'index.json')

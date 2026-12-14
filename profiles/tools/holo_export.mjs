@@ -1,13 +1,14 @@
 // 艦級の立体を組んで、三角形と目印の点を JSON に書き出す（写真と重ねて確かめる holo_fit.py が読む。npm test とは別）。
 // 使い方: node profiles/tools/holo_export.mjs <艦級> <old|new> <出力.json> [平面.json]
-// - old は平面のデータ（plan）を付けずに組む（今の形）。new は profiles/plan/<艦級>.json（か引数の平面）を付けて組む
+// - old は平面のデータ（plan）を付けずに組む（今の形）。new は ships.json の plan（holo_data.py で plan/ から付けたもの。か引数の平面）を付けて組む
+// - shape は平面の形と側面図の外形の hash（plan の checks に書き、組み立てで今の形と突き合わせる）
 // - 座標は立体のもの（m、原点は艦の中央・水線、x は艦首が +、y は上が +、z は右舷が +）
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { threeBundle } from '../../scripts/holo.mjs';
+import { threeBundle, planShapeHash } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -26,9 +27,14 @@ const s = structuredClone(s0);
 delete s.plan;
 let plan = null;
 if (which === 'new') {
-  const p = planArg || join(ROOT, 'profiles/plan', `${cid}.json`);
-  if (!existsSync(p)) { console.error(`${p} が無い`); process.exit(1); }
-  plan = JSON.parse(readFileSync(p, 'utf8'));
+  // 平面は ships.json の plan（holo_data.py が plan/ から付け、流用 from を展開したもの）。引数があればそちら
+  if (planArg) {
+    if (!existsSync(planArg)) { console.error(`${planArg} が無い`); process.exit(1); }
+    plan = JSON.parse(readFileSync(planArg, 'utf8'));
+  } else {
+    plan = s0.plan;
+    if (!plan) { console.error(`${cid}：ships.json に plan が無い（python3 profiles/tools/holo_data.py を回す）`); process.exit(1); }
+  }
   s.plan = plan;
 }
 const b = buildHolo(THREE, s);
@@ -51,5 +57,5 @@ const top = P.reduce((m, p) => (p[1] > m[1] ? p : m));
 const deck = []; for (let i = 0; i <= 60; i++) { const x = xa + ((xb - xa) * i) / 60; deck.push([+x.toFixed(2), +topAt(Math.min(xb - 1e-3, Math.max(xa + 1e-3, x))).toFixed(2)]); }
 const deckLine = b.deck.map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
 const points = { bow_tip: [bow[0], bow[1], 0], stern_top: [stern[0], stern[1], 0], highest: [top[0], top[1], 0] };
-writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, points, top: deck, deck: deckLine, tris }));
+writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, tris }));
 console.log(cid, which, '三角形', tris.length / 9, '線', JSON.stringify(b.segs));

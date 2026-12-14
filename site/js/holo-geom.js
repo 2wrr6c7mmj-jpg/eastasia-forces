@@ -110,7 +110,6 @@ export function buildHolo(THREE, s, clip = {}) {
   // ---- 平面のデータ（艦尾からの m）を立体の x に写す ----
   const lerpT = (tab, x) => { if (!tab || !tab.length) return null; if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [x0, v0] = tab[i - 1], [x1, v1] = tab[i]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); } return tab[tab.length - 1][1]; };
   const PX = plan ? (xs) => xa + (xs * (xb - xa)) / (plan.length_m || (xb - xa)) : null; // 艦尾からの m → 立体の x
-  const IPX = plan ? (x) => ((x - xa) * (plan.length_m || (xb - xa))) / (xb - xa) : null;
   /** 平面の外形（half か port・stbd）→ {zp(x), zs(x), x0, x1}。x は立体の x */
   const sides = (o) => {
     if (!o) return null;
@@ -206,7 +205,8 @@ export function buildHolo(THREE, s, clip = {}) {
       const dx = bk.profile_dx ? PX(bk.profile_dx) - PX(0) : 0;
       const y0 = bk.y && bk.y[0] != null ? bk.y[0] : Math.min(...[x0, (x0 + x1) / 2, x1].map((x) => deckAt(x - dx))) - 0.4;
       const y1 = bk.y && bk.y[1] != null ? bk.y[1] : H;
-      const C = clipRect(P, x0 - dx, x1 - dx, y0, y1).map(([x, y]) => [x + dx, y]); if (C.length < 3) continue;
+      // 側面の形は側面図を切り出す。側面図の形が実艦と合わないときは、plan の profile（[艦尾からの m, 高さ] の多角形）で上書きする
+      const C = bk.profile ? bk.profile.map(([x, y]) => [PX(x), y]) : clipRect(P, x0 - dx, x1 - dx, y0, y1).map(([x, y]) => [x + dx, y]); if (C.length < 3) continue;
       const cy0 = bk.y && bk.y[0] != null ? y0 : -1e9;
       covered.push({ x0, x1, y0: cy0, y1 });
       if (dx) covered.push({ x0: x0 - dx, x1: x1 - dx, y0: cy0, y1 });
@@ -221,6 +221,8 @@ export function buildHolo(THREE, s, clip = {}) {
       eg.dispose();
       blocks.push({ ra: x0, rb: x1, y0, y1, z: (x, y) => zfun(x, y, 1), zp: (x, y) => zfun(x, y, -1) });
     }
+    // 甲板の上に何も無い範囲（clear）：側面図のこの x・y の部分は使わない（自動の上部構造・開口・線を作らない）
+    for (const c of plan.clear || []) covered.push({ x0: PX(c.x[0]), x1: PX(c.x[1]), y0: c.y[0], y1: c.y[1], clear: true });
     for (const dk of plan.decks || []) {
       const sd = sides(dk); if (!sd) continue;
       const [y0, y1] = dk.y; const n = 120, ring = [];
@@ -293,9 +295,10 @@ export function buildHolo(THREE, s, clip = {}) {
 
   // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
   const dark = new THREE.MeshBasicMaterial({ color: 0x07090c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, clippingPlanes: clip.fill ? [clip.fill] : [] });
+  const cleared = (x, y) => covered.some((c) => c.clear && x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1);
   for (const h of s.holes) {
     if (h.length < 3) continue;
-    const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0) continue;
+    const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0 || h.some((p) => cleared(p[0], p[1]))) continue;
     const hg = new THREE.ShapeGeometry(new THREE.Shape(h.map((p) => new THREE.Vector2(p[0], p[1]))));
     for (const sd of [1, -1]) {
       const z = zAt(cx, cy, sd) + 0.05;
@@ -303,7 +306,12 @@ export function buildHolo(THREE, s, clip = {}) {
       poly('m', h.map((p) => new THREE.Vector3(p[0], p[1], sd * (z + 0.02))), true);
     }
   }
-  for (const ln of s.lines) for (const sd of [1, -1]) poly('m', ln.map((p) => new THREE.Vector3(p[0], p[1], sd * (zAt(p[0], p[1], sd) + 0.04))));
+  // clear に掛かる開口と線の区間は貼らない（側面図のその部分は使わない）
+  for (const ln of s.lines) for (const sd of [1, -1]) for (let i = 0; i + 1 < ln.length; i++) {
+    const [a, c] = [ln[i], ln[i + 1]];
+    if (covered.length && (cleared(a[0], a[1]) || cleared(c[0], c[1]))) continue;
+    seg('m', new THREE.Vector3(a[0], a[1], sd * (zAt(a[0], a[1], sd) + 0.04)), new THREE.Vector3(c[0], c[1], sd * (zAt(c[0], c[1], sd) + 0.04)));
+  }
 
   // ---- 大きさの目安：乗用車（右舷の横の海面）----
   const carPos = new THREE.Vector3(0, 0, hb + Math.max(6, L * 0.06));
