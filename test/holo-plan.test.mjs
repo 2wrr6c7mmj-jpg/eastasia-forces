@@ -39,7 +39,7 @@ const ship = (id) => ships.find((s) => s.id === id);
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
 
 test('平面：plan/ の艦級だけが ships.json と出力に plan を持つ', () => {
-  assert.deepEqual(plans.sort(), ['CN-cls-003', 'CN-cls-052DL', 'CN-cls-054A', 'CN-cls-055', 'JP-cls-hyuga']);
+  assert.deepEqual(plans.sort(), ['CN-cls-003', 'CN-cls-052D', 'CN-cls-052DL', 'CN-cls-054A', 'CN-cls-055', 'JP-cls-hyuga']);
   assert.deepEqual(ships.filter((s) => s.plan).map((s) => s.id).sort(), plans.sort());
   const { classes } = built().index;
   for (const s of ships) assert.equal(!!classes[s.id].plan, !!s.plan, s.id);
@@ -304,9 +304,10 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     assert.ok(holoEstimate(h, EST.holo.narrow) > holoEstimate({ ...h, plan: undefined }, EST.holo.narrow), id);
   }
   // 平面の無い艦級は行を出さない
-  const none = classes['CN-cls-052D'];
+  const noneId = Object.keys(classes).find((id) => !plans.includes(id));
+  const none = classes[noneId];
   assert.equal(holoPlanHtml(none), '');
-  assert.ok(!holoHtml('CN-cls-052D', none, 'X').includes('holo-plan'));
+  assert.ok(!holoHtml(noneId, none, 'X').includes('holo-plan'));
   // 崩れた行：外の URL でない link は捨て、文字は esc を通す
   const evil = { ...classes['CN-cls-055'], plan: { text: '<img src=x onerror=alert(1)>', links: [['写真1', 'javascript:alert(1)'], ['写真2', 'https://example.com/a?b=1&c=2']] } };
   const html = holoPlanHtml(evil);
