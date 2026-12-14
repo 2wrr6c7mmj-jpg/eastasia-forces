@@ -97,3 +97,79 @@ test('配置：高さ（y）が null なら、その位置の真下の面へ落�
   assert.throws(() => placeParts([{ part: 'gen-a', at: [10, null, 2] }], parts, { X: (x) => x }), /高さ/);
   assert.throws(() => placeParts([{ part: 'gen-x', at: [10, 1, 2] }], parts, { X: (x) => x }), /部品/);
 });
+
+// ---- 組み立て（buildHolo）に部品を置く ----
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { threeBundle } from '../scripts/holo.mjs';
+import { buildHolo as buildShape } from '../site/js/holo-geom.js';
+import { holoDigest } from './holo-digest.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ships = JSON.parse(readFileSync(join(ROOT, 'profiles/holo/ships.json'), 'utf8'));
+let threeCache;
+function THREE() {
+  if (!threeCache) { const ctx = {}; ctx.globalThis = ctx; ctx.self = ctx; vm.createContext(ctx); vm.runInContext(threeBundle(ROOT).buf.toString('utf8'), ctx); threeCache = ctx.THREE; }
+  return threeCache;
+}
+const ship = (id) => structuredClone(ships.find((s) => s.id === id));
+const partMeshes = (b) => { const o = []; b.G.traverse((m) => { if (m.isMesh && m.userData.part) o.push(m); }); return o; };
+
+test('部品を置く：高さを書かない部品は甲板の上に載り、囲みの中の側面図の柱を作らない（二重に出さない）。右舷は z が +', () => {
+  const T = THREE();
+  // 平面の無い艦級（052C）で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える
+  const s0 = ship('CN-cls-052C');
+  const b0 = buildShape(T, s0);
+  assert.equal(b0.parts.length, 0);
+  const low = Math.min(...b0.auto.map((a) => a.y0));
+  const st = b0.auto.filter((a) => a.rb - a.ra > 3 && a.rb - a.ra < 15 && a.y0 > low + 1).sort((p, q) => q.ra - p.ra)[0];
+  assert.ok(st, '試験に使う柱がある');
+  const xm = (st.ra + st.rb) / 2, len = st.rb - st.ra + 2;
+  const over = (a, box) => a.ra < xm && a.rb > xm && Math.min(a.y1, box[1]) - Math.max(a.y0, box[0]) > 0.5;
+  assert.ok(b0.auto.some((a) => over(a, [st.y0, st.y0 + 6])), '部品が無ければ柱がある');
+  const s = ship('CN-cls-052C');
+  s.parts = { 'gen-t': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [len, 6, 4] }] }, 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  // 1 つ目は高さを書く（柱の上の段）。2 つ目は書かない（船体の上の面へ落ちる。側面図から作る柱には落ちない）
+  s.fit = { mounts: [{ part: 'gen-t', at: [xm - b0.xa, st.y0, 0] }, { part: 'gen-s', at: [8, null, 3] }] };
+  const b = buildShape(T, s);
+  assert.equal(b.parts.length, 2);
+  const [p, q] = b.parts;
+  near(p.at[0], xm, 1e-6, '立体の x（艦尾からの m を写す）');
+  assert.equal(p.at[1], st.y0);
+  // 囲みの中に側面図の柱が残らない。囲みより下の柱（下の段）は残る
+  assert.deepEqual(b.auto.filter((a) => over(a, [p.bbox[0][1], p.bbox[1][1]])), []);
+  assert.ok(b.auto.some((a) => a.ra < xm && a.rb > xm && a.y1 <= st.y0 + 0.01), '下の段の柱は残る');
+  const deckY = b.deck[Math.round(((q.at[0] - b.xa) / (b.xb - b.xa)) * (b.deck.length - 1))];
+  near(q.at[1], deckY, 0.3, '高さを書かない部品の底は甲板');
+  // 部品の面は部品の印を持ち、右舷に置いた物は z が +
+  const ms = partMeshes(b);
+  assert.deepEqual(ms.map((m) => m.userData.part).sort(), ['gen-s', 'gen-t']);
+  const sm = ms.find((m) => m.userData.part === 'gen-s');
+  assert.equal(sm.geometry.attributes.position.count, 36);
+  assert.ok(q.at[2] === 3 && sm.geometry.attributes.position.getZ(0) > 2);
+  // 部品の稜線が線に入る（箱 1 つで稜線 12 本。面の上の細い線は部品に引かない）
+  // 薄い物（高さ 0.5 m 未満）は囲みを取らないので、側面図の柱は変わらず、増えるのは部品の稜線だけ
+  const s1 = ship('CN-cls-052C'); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
+  const b1 = buildShape(T, s1);
+  assert.equal(b1.segs.b, b0.segs.b + 12);
+  assert.equal(b1.segs.sw, b0.segs.sw);
+});
+
+test('部品を置く：配置が空・部品が無い艦級の形は今までと同じ。船体の外で高さを決められない配置は止める', () => {
+  const T = THREE();
+  for (const id of ['CN-cls-052C', 'CN-cls-055']) {
+    const a = holoDigest(buildShape(T, ship(id)));
+    const s = ship(id); s.parts = {}; s.fit = { mounts: [] };
+    assert.deepEqual(holoDigest(buildShape(T, s)), a, id);
+  }
+  const s = ship('CN-cls-055');
+  s.parts = { 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  s.fit = { mounts: [{ part: 'gen-s', at: [90, null, 60] }] };
+  assert.throws(() => buildShape(T, s), /面が無く/);
+  // 平面のある艦級：ブロックの屋根に落ちる（格納庫 x 26〜52 の上は甲板より高い）
+  s.fit = { mounts: [{ part: 'gen-s', at: [40, null, 0] }, { part: 'gen-s', at: [10, null, 0] }] };
+  const b = buildShape(T, s);
+  assert.ok(b.parts[0].at[1] > b.parts[1].at[1] + 3, `格納庫の上 ${b.parts[0].at[1]} は艦尾の甲板 ${b.parts[1].at[1]} より高い`);
+});
