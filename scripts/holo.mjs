@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
-import { deckLine, HOLO_PLAN_GEOM } from '../site/js/holo-geom.js';
+import { deckLine, HOLO_PLAN_GEOM, HULL_FORMS } from '../site/js/holo-geom.js';
 import { partGeometry, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
 
@@ -68,18 +68,19 @@ export const PLAN_MAX_REPROJ = 0.02;
 const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'fins', 'clear', 'checks', 'note', 'from', 'photo_shortage', 'y_scale']);
 const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
 const META_KEYS = ['name', 'src', 'conf', 'note'];
-const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'src', 'conf', 'note']);
+const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'form', 'knuckle', 'src', 'conf', 'note']);
 const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
-const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile']);
+const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']);
+const LEVEL_KEYS = new Set([...SHAPE_KEYS, 'y']);
 const CLEAR_KEYS = new Set(['x', 'y', 'src', 'conf', 'note']);
 const FIN_KEYS = new Set([...META_KEYS, 'x', 'y', 'span', 'tip', 't']);
 const Y_SCALE_KEYS = new Set(['v', 'src', 'conf', 'note']);
 const OUTLINE_KEYS = new Set(SHAPE_KEYS);
 /** conf を項目ごとに書くときに使える鍵（その行が持つ値の名前） */
 const CONF_KEYS = {
-  hull: new Set(['deck', 'wl', 'flare_deg', 'section_n']),
+  hull: new Set(['deck', 'wl', 'flare_deg', 'section_n', 'form', 'knuckle']),
   deck: new Set(['outline', 'y']),
-  block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile']),
+  block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']),
   clear: new Set(['x', 'y']),
   fin: new Set(['x', 'y', 'span', 'tip', 't']),
   y_scale: new Set(['v']),
@@ -90,7 +91,7 @@ const SOURCE_KEYS = {
   analysis: new Set(['id', 'kind', 'name']),
   drawing: new Set(['id', 'kind', 'name', 'url', 'license']),
 };
-const CHECK_KEYS = new Set(['photo', 'size', 'hint', 'keypoints', 'iou', 'upper_iou', 'old_iou', 'old_upper_iou', 'reproj_px', 'max_px', 'delta_upper', 'sign_stable', 'f_px', 'fov_deg', 'pose', 'shape', 'shape_from']);
+const CHECK_KEYS = new Set(['contour_m', 'old_contour_m', 'photo', 'size', 'hint', 'keypoints', 'iou', 'upper_iou', 'old_iou', 'old_upper_iou', 'reproj_px', 'max_px', 'delta_upper', 'sign_stable', 'f_px', 'fov_deg', 'pose', 'shape', 'shape_from']);
 const badShortage = (v) => v !== undefined && (typeof v !== 'string' || !v.trim());
 const isHttps = (u) => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u);
 const unknownKey = (o, keys) => Object.keys(o).find((k) => !keys.has(k));
@@ -114,16 +115,17 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undef
 export function planShapeOf(plan) {
   const g = { length_m: plan.length_m };
   if (plan.hull_beam !== undefined) g.hull_beam = plan.hull_beam;
-  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n']) };
+  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n', 'form', 'knuckle']) };
   if (plan.y_scale !== undefined) g.y_scale = plan.y_scale.v;
   g.decks = (plan.decks ?? []).map((d) => pick(d, ['y', ...SHAPE_KEYS]));
-  g.blocks = (plan.blocks ?? []).map((b) => pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']));
+  g.blocks = (plan.blocks ?? []).map((b) => ({ ...pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']), ...(b.levels ? { levels: b.levels.map((l) => pick(l, ['y', ...SHAPE_KEYS])) } : {}) }));
   if (plan.clear?.length) g.clear = plan.clear.map((c) => pick(c, ['x', 'y']));
   if (plan.fins?.length) g.fins = plan.fins.map((f) => pick(f, ['x', 'y', 'span', 'tip', 't']));
   return g;
 }
 /** 形の hash（平面の形・側面図の外形・組み立ての仕組みの版。holo_fit.py が checks に書く。仕組みが変われば測り直しを求める） */
-export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline, HOLO_PLAN_GEOM])).digest('hex').slice(0, 12);
+// 船体の型を書いた艦級は、型の表（HULL_FORMS）の値も入れる（表を直したら、その型の艦級だけ測り直しを求める）
+export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline, HOLO_PLAN_GEOM, ...(plan.hull?.form ? [HULL_FORMS[plan.hull.form] ?? null] : [])])).digest('hex').slice(0, 12);
 
 /** 平面の外形（half と center、か port と stbd の [艦尾からの m, z] の並び）を確かめ、x → [左舷の z, 右舷の z] と x の範囲を返す */
 function planOutline(o, where, Lm, fail) {
@@ -237,7 +239,20 @@ export function holoPlan(plan, s, ctx = {}) {
     if (h.deck.half === undefined || (h.deck.center !== undefined && h.deck.center !== 0)) fail('潜水艦の hull.deck は艇体の半幅 half だけで書く（port・stbd・center は使わない）');
     for (const k of ['wl', 'flare_deg']) if (h[k] !== undefined) fail(`潜水艦の hull に ${k} は使わない（断面は section_n）`);
     if (h.section_n !== undefined && (!num(h.section_n) || h.section_n < PLAN_SECTION_N[0] || h.section_n > PLAN_SECTION_N[1])) fail(`hull.section_n（${h.section_n}）が ${PLAN_SECTION_N[0]}〜${PLAN_SECTION_N[1]} の外`);
+    if (h.form !== undefined) fail('潜水艦の hull に form は使わない（断面は section_n）');
   } else if (h.section_n !== undefined) fail('hull.section_n は潜水艦だけ');
+  if (h.knuckle !== undefined) {
+    // 舷の折れ：y は折れの高さ（数か、[艦尾からの m, 高さ] の表）、in_deg は折れより上の内への傾き
+    const kn = h.knuckle;
+    if (h.form === undefined) fail('hull.knuckle は hull.form（船体の型）と書く');
+    if (!kn || typeof kn !== 'object' || Array.isArray(kn)) fail('hull.knuckle が {y, in_deg} でない');
+    const k = Object.keys(kn).find((kk) => kk !== 'y' && kk !== 'in_deg'); if (k) fail(`hull.knuckle に未知の鍵 ${k}`);
+    const tabOk = Array.isArray(kn.y) && kn.y.length >= 2 && kn.y.every((q, i) => Array.isArray(q) && q.length === 2 && num(q[0]) && num(q[1]) && q[1] > 0 && q[1] < 60 && q[0] >= -Lm * 0.01 && q[0] <= Lm * 1.01 && (!i || q[0] > kn.y[i - 1][0]));
+    if (!(num(kn.y) && kn.y > 0 && kn.y < 60) && !tabOk) fail('hull.knuckle.y が高さ（数）か、艦尾から艦首へ並ぶ [x, 高さ] の表でない');
+    if (!num(kn.in_deg) || kn.in_deg < 0 || kn.in_deg > 30) fail(`hull.knuckle.in_deg（${kn.in_deg}）が 0〜30 の外`);
+  }
+  if (h.form !== undefined && h.flare_deg !== undefined && (h.flare_deg < 0 || h.flare_deg > 16)) fail(`hull.flare_deg（${h.flare_deg}）が、船体の型と書くときの 0〜16 の外（型の表が艦首で 3.5 倍まで開く）`);
+  if (h.form !== undefined && !Object.hasOwn(HULL_FORMS, h.form)) fail(`hull.form（${h.form}）が船体の型（${Object.keys(HULL_FORMS).join('・')}）に無い`);
   meta(h, 'hull', 'hull');
   // 張り出す板
   const decks = plan.decks ?? [];
@@ -283,11 +298,34 @@ export function holoPlan(plan, s, ctx = {}) {
       if (b.y && num(b.y[0]) && Math.min(...ys) < b.y[0] - 0.01) fail(`${w}.profile の高さ ${Math.min(...ys)} がブロックの y の下限 ${b.y[0]} より低い`);
       if (selfCross(b.profile)) fail(`${w}.profile が自分と交わる`);
     }
-    const o = planOutline(b, w, Lm, fail);
-    for (let t = 0; t <= 20; t++) {
-      const x = b.x[0] + ((b.x[1] - b.x[0]) * t) / 20;
-      const [lo, hi] = o.at(x), [wlo, whi] = width(x);
-      if (lo < wlo - 0.5 || hi > whi + 0.5) fail(`${w}：x ${x.toFixed(1)} で z ${lo.toFixed(1)}〜${hi.toFixed(1)} が船体の幅 ${wlo.toFixed(1)}〜${whi.toFixed(1)} の外に出る`);
+    const inHull = (o, x0, x1, ww) => {
+      for (let t = 0; t <= 20; t++) {
+        const x = x0 + ((x1 - x0) * t) / 20;
+        const [lo, hi] = o.at(x), [wlo, whi] = width(x);
+        if (lo < wlo - 0.5 || hi > whi + 0.5) fail(`${ww}：x ${x.toFixed(1)} で z ${lo.toFixed(1)}〜${hi.toFixed(1)} が船体の幅 ${wlo.toFixed(1)}〜${whi.toFixed(1)} の外に出る`);
+      }
+    };
+    if (b.levels !== undefined) {
+      // 段：高さごとの平面（下から上へ）。形は段だけで決まるので、ブロックの平面・傾き・側面の形・y とは併せて書かない
+      for (const k of [...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']) if (b[k] !== undefined) fail(`${w}：levels と ${k} は併せて使わない（形は段で書く）`);
+      if (!Array.isArray(b.levels) || b.levels.length < 2 || b.levels.length > 12) fail(`${w}.levels が 2〜12 段の並びでない`);
+      let lo = Infinity, hi = -Infinity;
+      b.levels.forEach((l, j) => {
+        const wl = `${w}.levels[${j}]`;
+        if (!l || typeof l !== 'object' || Array.isArray(l)) fail(`${wl} が段でない`);
+        const k2 = unknownKey(l, LEVEL_KEYS); if (k2) fail(`${wl} に未知の鍵 ${k2}`);
+        if (!num(l.y) || l.y < 0 || l.y > 200) fail(`${wl}.y が 0〜200 の高さでない`);
+        if (j && l.y <= b.levels[j - 1].y) fail(`${wl}.y（${l.y}）が下の段（${b.levels[j - 1].y}）より高くない`);
+        const o = planOutline(l, wl, Lm, fail);
+        if (o.x1 - o.x0 < 0.05) fail(`${wl}：前後の長さが無い`);
+        if (o.x0 < b.x[0] - 0.01 || o.x1 > b.x[1] + 0.01) fail(`${wl}：x ${o.x0}〜${o.x1} がブロックの x の範囲 ${b.x[0]}〜${b.x[1]} の外`);
+        lo = Math.min(lo, o.x0); hi = Math.max(hi, o.x1);
+        inHull(o, o.x0, o.x1, wl);
+      });
+      if (Math.abs(lo - b.x[0]) > 0.01 || Math.abs(hi - b.x[1]) > 0.01) fail(`${w}.x（${b.x[0]}〜${b.x[1]}）が段の前後の範囲（${lo}〜${hi}）と合わない`);
+    } else {
+      const o = planOutline(b, w, Lm, fail);
+      inHull(o, b.x[0], b.x[1], w);
     }
     meta(b, w, 'block');
   });
@@ -352,6 +390,7 @@ export function holoPlan(plan, s, ctx = {}) {
     if (spread(c.keypoints.map((p) => p.px[0])) < 1 && spread(c.keypoints.map((p) => p.px[1])) < 1) fail(`${w} の点が写真の上で全部同じ所にある`);
     if (!num(c.reproj_px) || c.reproj_px < 0 || c.reproj_px > W * PLAN_MAX_REPROJ) fail(`${w} の点のずれ（reproj_px ${c.reproj_px}）が写真の幅の ${PLAN_MAX_REPROJ * 100}% を超える`);
     if (!num(c.max_px) || c.max_px < c.reproj_px || c.max_px > W * PLAN_MAX_REPROJ) fail(`${w} の一番悪い点のずれ（max_px ${c.max_px}）が無いか、写真の幅の ${PLAN_MAX_REPROJ * 100}% を超える（点を読み直す）`);
+    for (const kk of ['contour_m', 'old_contour_m']) if (c[kk] !== undefined && (!num(c[kk]) || c[kk] < 0 || c[kk] > 50)) fail(`${w} の ${kk}（輪郭のずれ、m）が 0〜50 の数でない`);
     if (c.shape_from !== undefined && c.shape_from !== true) fail(`${w} の shape_from は true だけ`);
     if (!Array.isArray(c.delta_upper) || c.delta_upper.length !== 2 || !c.delta_upper.every(num) || c.delta_upper[0] > c.delta_upper[1] || typeof c.sign_stable !== 'boolean' || c.sign_stable !== (c.delta_upper[0] > 0 || c.delta_upper[1] < 0)) fail(`${w} の焦点を変えた新−旧の差の幅（delta_upper・sign_stable）が無いか合わない`);
     if (!num(c.f_px) || !num(c.fov_deg) || c.fov_deg < PLAN_FOV_DEG[0] - 0.05 || c.fov_deg > PLAN_FOV_DEG[1] + 0.05) fail(`${w} の焦点距離（f_px・fov_deg）が無いか、画角が ${PLAN_FOV_DEG[0]}〜${PLAN_FOV_DEG[1]}° の外`);
@@ -362,8 +401,12 @@ export function holoPlan(plan, s, ctx = {}) {
   for (const r of photos) if (!seen.has(r.id)) fail(`写真 ${r.id} の確かめ（checks）が無い`);
   // 形（profile）を読んだ写真は、その形の確かめに数えない
   const shapeFrom = new Set(checks.filter((c) => c.shape_from).map((c) => c.photo));
-  if (shapeFrom.size && !blocks.some((b) => b.profile)) fail('shape_from の写真があるのに、写真から読んだ形（profile）が無い');
-  if (blocks.some((b) => b.profile) && !shapeFrom.size) fail('profile を読んだ写真を checks の shape_from で示す');
+  // 段（levels）の前後と高さも写真から読むので、同じ扱い
+  const readShape = blocks.some((b) => b.profile || b.levels);
+  if (shapeFrom.size && !readShape) fail('shape_from の写真があるのに、写真から読んだ形（profile・levels）が無い');
+  if (readShape && !shapeFrom.size) fail('profile・levels を読んだ写真を checks の shape_from で示す');
+  // 段の出典に挙げた写真は形を読んだ写真。確かめに数えない印（shape_from）が無ければ止める
+  blocks.forEach((b, i) => { if (b.levels) for (const id of b.src) if (src.get(id)?.kind === 'photo' && !shapeFrom.has(id)) fail(`blocks[${i}]（段）の出典の写真 ${id} に shape_from が無い（形を読んだ写真は確かめに数えない）`); });
   const verify = photos.filter((r) => !shapeFrom.has(r.id));
   // 向きの違う写真が 3 枚に足りないときは、理由（photo_shortage）を書いたときだけ通し、画面にも足りないと出す（設計 §8.1）
   if (badShortage(plan.photo_shortage)) fail('photo_shortage は理由の文');
@@ -383,10 +426,13 @@ export function holoPlan(plan, s, ctx = {}) {
   const lic = [...new Set(photos.map((r) => r.license))];
   const short = enough ? '' : '（向きの違う写真が足りず、確かめは不十分）';
   const conf = lo === hi ? lo : `${lo}〜${hi}`;
-  const read = shapeFrom.size ? `側面の一部の形は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
-  const text = `平面と幅：${from.join('・')}で測った値${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
+  const lv = blocks.some((b) => b.levels);
+  const read = shapeFrom.size ? `${lv ? '上部構造の高さと前後' : '側面の一部の形'}は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
+  // 段の艦級：出典に運営の推定を持つブロックがあれば、幅の一部が推定であることを行に出す
+  const estW = lv && blocks.some((b) => b.src.some((id) => src.get(id)?.kind === 'analysis')) ? '（衛星画像で読めない幅は推定）' : '';
+  const text = `平面と幅：${from.join('・')}で測った値${estW}${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
   const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
-  return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, conf, sat: kinds.some((r) => r.kind === 'satellite') } };
+  return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, ...(lv ? { levels: true } : {}), conf, sat: kinds.some((r) => r.kind === 'satellite') } };
 }
 
 /** 1 艦級の立体のデータを確かめ、画面に要る分だけにする。崩れていれば止める */

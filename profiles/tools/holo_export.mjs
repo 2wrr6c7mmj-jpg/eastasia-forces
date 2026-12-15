@@ -39,7 +39,8 @@ if (which === 'new') {
   // ships.json の plan の y_scale は {v, src, conf} の物。組み立てには数で渡す（画面に送る holoPlan と同じ）
   s.plan = plan.y_scale && typeof plan.y_scale === 'object' ? { ...plan, y_scale: plan.y_scale.v } : plan;
 }
-if (which === 'new') {
+// HOLO_PARTS=0 なら部品を置かない（holo_fit.py check --no-parts。数が下がった理由が上部構造の形か部品の位置かを切り分ける）
+if (which === 'new' && process.env.HOLO_PARTS !== '0') {
   const fit = readFit(ROOT, cid);
   if (fit) { const f = holoFit(fit, s0, loadParts(ROOT)); s.fit = f.geo; s.parts = f.parts; }
 }

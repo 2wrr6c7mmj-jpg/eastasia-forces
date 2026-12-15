@@ -232,7 +232,7 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   const under = (bb) => bb.auto.filter((a) => a.ra < X(155) && a.rb > X(157) && a.y0 < 8).length;
   assert.ok(under(buildShape(T, bare)) > 0 && under(b) === under(buildShape(T, bare)), '砲身の下の柱');
   // 高さは写真の値と合う（機関砲の上の端 14.3 m、ドームの中心 前 12.6・後 17.5 m）
-  const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.0, 1e-9); near(ciws.bbox[1][1], 14.3, 0.05, '機関砲の上の端');
+  const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.2, 1e-6); near(ciws.bbox[1][1], 14.5, 0.05, '機関砲の上の端'); // 台の屋根は 10.2 m（段）。#40 のときは側面図の 10.0 m に置き、上の端は 14.3 m だった
   const ram = by('CN-eq-HHQ-10')[0]; near(ram.at[1], 10.6, 0.3, 'HHQ-10 の底は格納庫の屋根');
   near((ram.bbox[0][0] + ram.bbox[1][0]) / 2, ram.at[0], 0.01, 'HHQ-10 の箱は台の真上');
   const domes = by('gen-satcom-dome-2m3').sort((p, q) => q.at[0] - p.at[0]); assert.equal(domes.length, 2);
@@ -248,8 +248,10 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
     const top = Math.max(...[0.1, 0.3, 0.5, 0.7, 0.9].map((u) => topAt(X(x0 + (x1 - x0) * u))));
     assert.ok(v.bbox[0][1] > top && v.bbox[0][1] < top + 0.3, `${id}：線の高さ ${v.bbox[0][1]} は甲板 ${top} のすぐ上`);
   }
-  const blocks = ship('CN-cls-055').plan.blocks.map((k) => k.x);
-  assert.ok(blocks.every(([a, c]) => c <= 52.0 || a >= 60.6), '後ろの区画は平面のブロックと重ならない');
+  // 後ろの区画（52.0〜60.6 m）と前後が重なる平面のブロックは、区画の載る甲板（屋根が区画の線より低い段のブロック）だけ
+  const aftY = by('gen-055-vls-aft')[0].bbox[0][1];
+  const over = ship('CN-cls-055').plan.blocks.filter((k) => !(k.x[1] <= 52.0 || k.x[0] >= 60.6));
+  assert.ok(over.length >= 1 && over.every((k) => k.levels && k.levels.at(-1).y <= aftY + 1e-6), '後ろの区画が平面のブロックに埋まる');
 });
 
 test('部品を置く：clear: false の部品は側面図の柱を消さない。潜水艦にも置ける', () => {
