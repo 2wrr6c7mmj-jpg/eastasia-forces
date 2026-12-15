@@ -768,28 +768,45 @@ export function holoPlanBuild(THREE, geo, plan, id = '?') {
  * 壁に貼る板（板と線だけの部品。レーダーの面など）が、壁の面のすぐ外にあることを確かめる：
  * 置かれた板の表の真ん中と 4 隅（縁から少し内）から壁へ当てて、WALL_PANEL_GAP の間で当たること。
  * 壁から浮いた板・壁に埋まった板・壁と向きの違う板・壁の縁からはみ出した板・形の内側に内向きに置いた板を止める。高さは配置に書く（落とす先が壁の途中になるので）。
- * geo は画面に送る立体のデータ（fit・parts を含む）。返り値：確かめた板の数
+ * geo は画面に送る立体のデータ（fit・parts を含む）。返り値：確かめた板の数。
+ * 見つけた問題を止めずに全部集める版は holoWallPanelProblems（道具 holo_fit.py check の警告が使う。式も閾値もこの確かめと同じ）
  */
 export function holoWallPanels(THREE, geo, id = '?') {
-  const fail = (m) => { throw new Error(`${id}：配置（fit）：${m}`); };
+  const r = holoWallPanelProblems(THREE, geo);
+  if (r.problems.length) throw new Error(`${id}：配置（fit）：${r.problems[0]}`);
+  return r.n;
+}
+
+/**
+ * holoWallPanels の確かめを、最初の問題で止めずに最後まで行い、問題の文（「${id}：配置（fit）：」の後ろの部分）を全部返す。
+ * 返り値：{n: 確かめた板の数（問題のある板も数える）, problems: [文…]}。1 枚の板につき、表の点の問題は最初の 1 点だけ
+ */
+export function holoWallPanelProblems(THREE, geo) {
+  const problems = [], fail = (m) => problems.push(m);
   const mounts = (geo.fit?.mounts ?? []).filter((m) => wallPanelPart(geo.parts?.[m.part]));
-  if (!mounts.length) return 0;
-  for (const m of mounts) if (!m.at || m.at[1] === null) fail(`壁に貼る板（${m.part}）は位置（at）に高さを書く（並び・高さ null では置かない）`);
+  if (!mounts.length) return { n: 0, problems };
+  const placeable = mounts.filter((m) => {
+    const ok = m.at && m.at[1] !== null;
+    if (!ok) fail(`壁に貼る板（${m.part}）は位置（at）に高さを書く（並び・高さ null では置かない）`);
+    return ok;
+  });
+  if (problems.length) return { n: 0, problems }; // 高さの無い板があると、置く先が決まらず後の確かめに進めない
   const b = buildShape(THREE, geo);
-  if (b.partErrors.length) fail(`置けない部品がある（${b.partErrors[0]}）`);
+  if (b.partErrors.length) { disposeHolo(b); fail(`置けない部品がある（${b.partErrors[0]}）`); return { n: 0, problems }; }
   b.G.updateMatrixWorld(true);
   const walls = []; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part) walls.push(o); });
   const Lf = geo.fit.length_m || geo.plan?.length_m || (b.xb - b.xa), X = (x) => b.xa + (x * (b.xb - b.xa)) / Lf;
   const ray = new THREE.Raycaster(), V3 = (a, i) => new THREE.Vector3(a[i], a[i + 1], a[i + 2]);
   let n = 0;
-  for (const m of mounts) {
+  for (const m of placeable) {
     // 板を 1 枚ずつ置いて見る。実際に置かれた頂点から確かめ、配置の数から点を作り直さない。
     // 板の表の真ん中（形の at）も一緒に置いて、表と裏を見分ける（長さ 0 の線として置く）
     for (const sh of geo.parts[m.part].shapes.filter((s) => s.kind === 'panel')) {
       for (const pl of placeParts([m], { [m.part]: { shapes: [sh, { kind: 'wire', pts: [sh.at, sh.at] }] } }, { X })) {
         const V = []; for (let i = 0; i < pl.pos.length; i += 3) { const v = V3(pl.pos, i); if (!V.some((q) => q.distanceTo(v) < 1e-6)) V.push(v); }
         const where = `${m.part}（艦尾から ${m.at[0]} m・高さ ${m.at[1]} m・z ${+pl.at[2].toFixed(2)}）`;
-        if (V.length !== 8) fail(`壁に貼る板 ${where} の角が 8 つでない（大きさか厚さが 0）`);
+        n++;
+        if (V.length !== 8) { fail(`壁に貼る板 ${where} の角が 8 つでない（大きさか厚さが 0）`); continue; }
         // 板の法線：一番広い三角形の法線（板は厚さの向きがいちばん薄い）。表は、板の中心から見て表の真ん中の側
         let nrm = null, area = 0;
         for (let i = 0; i < pl.pos.length; i += 9) { const a = V3(pl.pos, i), c = V3(pl.pos, i + 3).sub(a).cross(V3(pl.pos, i + 6).sub(a)); if (c.length() > area) { area = c.length(); nrm = c.normalize(); } }
@@ -799,18 +816,17 @@ export function holoWallPanels(THREE, geo, id = '?') {
         for (const p of [mid, ...front.map((v) => mid.clone().lerp(v, 0.96))]) {
           ray.set(p.clone().addScaledVector(nrm, 1), nrm.clone().negate());
           const hit = ray.intersectObjects(walls, false)[0], gap = hit ? hit.distance - 1 : Infinity;
-          if (!(gap > WALL_PANEL_GAP[0] && gap < WALL_PANEL_GAP[1])) fail(`壁に貼る板 ${where} の表の点が、壁の面から ${Number.isFinite(gap) ? gap.toFixed(2) : '∞'} m（${WALL_PANEL_GAP[0]}〜${WALL_PANEL_GAP[1]} m の間に置く。浮き・埋まり・向きの違い・壁の縁からのはみ出しを見る）`);
+          if (!(gap > WALL_PANEL_GAP[0] && gap < WALL_PANEL_GAP[1])) { fail(`壁に貼る板 ${where} の表の点が、壁の面から ${Number.isFinite(gap) ? gap.toFixed(2) : '∞'} m（${WALL_PANEL_GAP[0]}〜${WALL_PANEL_GAP[1]} m の間に置く。浮き・埋まり・向きの違い・壁の縁からのはみ出しを見る）`); break; }
         }
         // 板は形の外にあること（壁までの距離が合っていても）：表の真ん中から表の向きへ進んで、形の面を奇数回くぐるなら、板は形の中にある（壁の内側に、内向きに置いている）。
-        // 形の面は両面に当たるので、下の「壁までの距離」だけでは、壁の裏のすぐ内側に置いた内向きの板を見分けられない
+        // 形の面は両面に当たるので、上の「壁までの距離」だけでは、壁の裏のすぐ内側に置いた内向きの板を見分けられない
         ray.set(mid.clone().addScaledVector(nrm, 1e-3), nrm);
         if (ray.intersectObjects(walls, false).length % 2) fail(`壁に貼る板 ${where} が形の内側にある（表が内を向いている。向き（yaw）と位置を見る）`);
-        n++;
       }
     }
   }
   disposeHolo(b);
-  return n;
+  return { n, problems };
 }
 
 /** 艦級の配置のファイル（無ければ null） */

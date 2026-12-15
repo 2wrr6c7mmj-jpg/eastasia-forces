@@ -1,6 +1,6 @@
 """holo_checks.py（屋根と部品の根元・側面図の名残り・注に残った直す前の記述・PR の表）の試験。標準ライブラリだけ。
 test/holo-tools.test.mjs から回す。どれも知らせるだけの一覧なので、境目の両側で試す。"""
-import json, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'profiles', 'tools'))
@@ -109,6 +109,51 @@ class Table(unittest.TestCase):
     def test_md_table_escapes_pipe(self):
         t = hc.md_table(['a', 'b'], [['x|y', 1]])
         self.assertEqual(t.split('\n'), ['| a | b |', '|---|---|', '| x\\|y | 1 |'])
+
+
+class WallPanels(unittest.TestCase):
+    def test_lines_come_from_the_export_problems_and_none_means_quiet(self):
+        self.assertEqual(hc.wall_panel_lines('X', None), [])                      # 部品を置かない（HOLO_PARTS=0・配置なし）
+        self.assertEqual(hc.wall_panel_lines('X', {'n': 4, 'problems': []}), [])  # 問題なし
+        ls = hc.wall_panel_lines('X', {'n': 2, 'problems': ['壁に貼る板 A の表の点が、壁の面から 0.40 m（0.02〜0.35 m の間に置く）', '壁に貼る板 B が形の内側にある']})
+        self.assertEqual(len(ls), 2)
+        self.assertTrue(ls[0].startswith('X：壁に貼る板の確かめ：壁に貼る板 A') and '0.40 m' in ls[0] and 'npm test' in ls[0])
+
+    def test_threshold_in_the_message_is_the_assembly_s(self):
+        # 閾値は組み立て（scripts/holo.mjs の WALL_PANEL_GAP）の物。python に写さず、文はその式が作る。ここでは値が変わっていないことだけ固定する
+        with open(os.path.join(ROOT, 'scripts', 'holo.mjs'), encoding='utf-8') as f:
+            self.assertIn('export const WALL_PANEL_GAP = [0.02, 0.35];', f.read())
+
+
+class Summary(unittest.TestCase):
+    def log(self, **k):
+        buf = io.StringIO(); return hc.WarnLog(file=buf, **k), buf
+
+    def test_empty_log_says_none(self):
+        lg, _ = self.log()
+        self.assertEqual(lg.summary_lines(), ['警告の要約：なし'])
+
+    def test_groups_by_photo_then_kind_with_counts_and_one_line_each(self):
+        lg, buf = self.log()
+        lg.add('焦点距離が幅の端', 'P1', 'P1：焦点距離が幅の端（画角 60.0°）。点を見直す')
+        lg.add('部品のはみ出し', 'P2', 'P2：部品 1（a）の輪郭の 30% が影絵の外')
+        lg.add('部品のはみ出し', 'P2', 'P2：部品 3（b）の輪郭の 90% が影絵の外')
+        lg.add('側面図の名残り', None, 'X：側面図の名残り 3 個（見出し）\n  艦尾から 1〜2 m', 3, show=False)
+        lg.add('焦点距離が幅の端', 'P2', 'P2：焦点距離が幅の端（画角 5.0°）。点を見直す')
+        self.assertIn('焦点距離が幅の端（画角 60.0°）', buf.getvalue())        # show なら、すぐ標準エラーにも出る
+        self.assertNotIn('側面図の名残り', buf.getvalue())                       # show=False は出さない
+        out = lg.summary_lines()
+        self.assertEqual(out[0].split('（')[0], '警告の要約：7 件')
+        self.assertEqual([l for l in out if l.startswith('  [')],
+                         ['  [全体] 側面図の名残り 3 件', '  [P1] 焦点距離が幅の端 1 件', '  [P2] 部品のはみ出し 2 件', '  [P2] 焦点距離が幅の端 1 件'])
+        self.assertIn('      X：側面図の名残り 3 個（見出し）', out)              # 複数行の文は見出しの 1 行だけ
+        self.assertNotIn('      艦尾から 1〜2 m', out)
+        self.assertEqual(sum(1 for l in out if l.startswith('      P2：部品')), 2)  # 1 件ずつ 1 行
+
+    def test_kind_order_puts_heavy_kinds_first_within_a_photo(self):
+        lg, _ = self.log(order=['点のずれ', 'ブロック'])
+        lg.add('ブロック', 'P1', 'P1：b', show=False); lg.add('そのほか', 'P1', 'P1：o', show=False); lg.add('点のずれ', 'P1', 'P1：p', show=False)
+        self.assertEqual([l for l in lg.summary_lines() if l.startswith('  [')], ['  [P1] 点のずれ 1 件', '  [P1] ブロック 1 件', '  [P1] そのほか 1 件'])
 
 
 if __name__ == '__main__':

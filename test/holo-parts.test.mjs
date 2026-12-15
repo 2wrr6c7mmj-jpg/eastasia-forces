@@ -198,8 +198,9 @@ test('部品を置く：配置が空・部品が無い艦級の形は今まで�
 
 // ---- 部品と配置のデータ（profiles/parts・profiles/fit）の確かめと、公開の出力 ----
 import { readdirSync } from 'node:fs';
-import { buildHolo as buildOut, holoPart, holoFit, holoFitBuild, holoWallPanels, wallPanelPart, WALL_PANEL_GAP, loadParts, HOLO_MAX_TRIS, FIT_MAX_MOUNTS, PART_MAX_POINTS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
+import { buildHolo as buildOut, holoPart, holoFit, holoFitBuild, holoWallPanels, holoWallPanelProblems, wallPanelPart, WALL_PANEL_GAP, loadParts, HOLO_MAX_TRIS, FIT_MAX_MOUNTS, PART_MAX_POINTS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { holoPartsHtml } from '../site/js/profile.js';
 
@@ -325,7 +326,22 @@ test('壁に貼る板（板と線だけの部品）：配置のある全艦級�
   { const d = dataOf('CN-cls-055'); delete d.fit; delete d.parts; assert.equal(holoWallPanels(T, d, 'x'), 0); }
   { const d = dataOf('CN-cls-055'); d.fit.mounts = d.fit.mounts.filter((m) => m.part !== 'CN-eq-346B'); assert.equal(holoWallPanels(T, d, 'x'), 0); }
   // 055 の前の板（艦橋の前の斜めの面）を崩す
-  const bad = (f, re) => { const d = dataOf('CN-cls-055'); const m = d.fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110); f(m, d); assert.throws(() => holoWallPanels(T, d, 'CN-cls-055'), re); };
+  // 止めない版（holoWallPanelProblems。holo_fit.py check の警告が使う）は、止める版と同じ式・同じ閾値で、同じ最初の問題を返す
+  const bad = (f, re) => {
+    const d = dataOf('CN-cls-055'); const m = d.fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110); f(m, d);
+    let err; try { holoWallPanels(T, d, 'CN-cls-055'); } catch (e) { err = e; }
+    assert.match(err?.message ?? '', re);
+    const r = holoWallPanelProblems(T, d);
+    assert.ok(r.problems.length >= 1, '止まる配置は、問題の一覧にも出る');
+    assert.equal(err.message, `CN-cls-055：配置（fit）：${r.problems[0]}`);
+  };
+  // 問題が無い配置は、止める版の板の数と同じ数で問題が空
+  assert.deepEqual(holoWallPanelProblems(T, dataOf('CN-cls-055')), { n: 4, problems: [] });
+  assert.deepEqual(holoWallPanelProblems(T, { ...dataOf('CN-cls-055'), fit: undefined }), { n: 0, problems: [] });
+  // 止めずに全部集める：2 行の板を崩すと 2 件以上（鏡に置く分も数える）。止める版は最初の 1 件で止まる
+  { const d = dataOf('CN-cls-055'); const ms = d.fit.mounts.filter((q) => q.part === 'CN-eq-346B'); ms[0].at[2] += 0.8; ms[1].at[2] += 0.8;
+    const r = holoWallPanelProblems(T, d); assert.ok(r.problems.length >= 2, '最初で止まらず、崩した板を全部集める'); assert.equal(r.n, 4);
+    assert.throws(() => holoWallPanels(T, d, 'x'), (e) => e.message === `x：配置（fit）：${r.problems[0]}`); }
   bad((m) => { m.at[2] += 0.8; }, /CN-cls-055：配置（fit）：壁に貼る板 CN-eq-346B.+壁の面から (0\.[4-9]\d|1\.\d\d) m/); // 浮く
   bad((m) => { m.at[2] -= 0.6; }, /壁の面から (-0\.\d\d|∞) m|形の内側/); // 埋まる
   bad((m) => { m.tilt = 0; }, /壁の面から/); // 壁の傾きと合わない
@@ -348,10 +364,24 @@ test('壁に貼る板（板と線だけの部品）：配置のある全艦級�
     cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
     mkdirSync(join(tmp, 'node_modules'), { recursive: true });
     cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
+    cpSync(join(ROOT, 'scripts'), join(tmp, 'scripts'), { recursive: true });
+    cpSync(join(ROOT, 'site/js'), join(tmp, 'site/js'), { recursive: true });
     const fit = readJson('profiles/fit/CN-cls-055.json');
     fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110).at[2] += 0.8;
     writeFileSync(join(tmp, 'profiles/fit/CN-cls-055.json'), JSON.stringify(fit));
     assert.throws(() => buildOut(tmp, classIds), /CN-cls-055：配置（fit）：壁に貼る板 CN-eq-346B/);
+    // 道具（holo_export.mjs。check の警告のもと）は、同じ配置を止めずに問題として出す。文は組み立てが止めるときの文と同じ
+    const oj = join(tmp, 'e.json');
+    execFileSync('node', [join(tmp, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', oj], { cwd: tmp, stdio: 'pipe' });
+    const wp = JSON.parse(readFileSync(oj, 'utf8')).wall_panels;
+    assert.equal(wp.n, 4); assert.ok(wp.problems.length >= 1);
+    assert.throws(() => buildOut(tmp, classIds), (e) => e.message === `CN-cls-055：配置（fit）：${wp.problems[0]}`);
+    // 正しい配置では空。部品を外す（HOLO_PARTS=0）と null
+    writeFileSync(join(tmp, 'profiles/fit/CN-cls-055.json'), JSON.stringify(readJson('profiles/fit/CN-cls-055.json')));
+    execFileSync('node', [join(tmp, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', oj], { cwd: tmp, stdio: 'pipe' });
+    assert.deepEqual(JSON.parse(readFileSync(oj, 'utf8')).wall_panels, { n: 4, problems: [] });
+    execFileSync('node', [join(tmp, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', oj], { cwd: tmp, stdio: 'pipe', env: { ...process.env, HOLO_PARTS: '0' } });
+    assert.equal(JSON.parse(readFileSync(oj, 'utf8')).wall_panels, null);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
