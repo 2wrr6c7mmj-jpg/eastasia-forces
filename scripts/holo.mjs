@@ -411,7 +411,8 @@ export function holoPlan(plan, s, ctx = {}) {
   // 向きの違う写真が 3 枚に足りないときは、理由（photo_shortage）を書いたときだけ通し、画面にも足りないと出す（設計 §8.1）
   if (badShortage(plan.photo_shortage)) fail('photo_shortage は理由の文');
   const enough = verify.length >= PLAN_MIN_PHOTOS && viewsSpread(verify.map((r) => r.view));
-  if (!verify.length || (!enough && !plan.photo_shortage)) fail(`写真の確かめが ${verify.length} 枚（形を読んだ写真を除く）で、向きの違う ${PLAN_MIN_PHOTOS} 枚（両舷か、仰角 10° 以上の斜め上を含む）に足りない（足りなければ理由を photo_shortage に書く）`);
+  // 確かめの写真が 0 枚（どの写真も形を読むのに使った）でも、理由を書けば通す。写真が 1 枚も無ければ止める
+  if (!photos.length || (!enough && !plan.photo_shortage)) fail(`写真の確かめが ${verify.length} 枚（形を読んだ写真を除く）で、向きの違う ${PLAN_MIN_PHOTOS} 枚（両舷か、仰角 10° 以上の斜め上を含む）に足りない（足りなければ理由を photo_shortage に書く）`);
   if (enough && plan.photo_shortage) fail('写真が足りているのに photo_shortage がある');
   // 形の hash の食い違いは、ほかの崩れを先に知らせてから止める
   if (shapeBad) fail(shapeBad);
@@ -430,7 +431,11 @@ export function holoPlan(plan, s, ctx = {}) {
   const read = shapeFrom.size ? `${lv ? '上部構造の高さと前後' : '側面の一部の形'}は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
   // 段の艦級：出典に運営の推定を持つブロックがあれば、幅の一部が推定であることを行に出す
   const estW = lv && blocks.some((b) => b.src.some((id) => src.get(id)?.kind === 'analysis')) ? '（衛星画像で読めない幅は推定）' : '';
-  const text = `平面と幅：${from.join('・')}で測った値${estW}${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
+  // 確かめの写真が 0 枚の艦級は「確かめた」と書かない（写真はどれも形を読むのに使った）
+  const checked = verify.length
+    ? `${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}`
+    : `${lv ? '上部構造の形' : '側面の一部の形'}は写真 ${shapeFrom.size} 枚（${lic.join('・')}）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分（写真での確かめはできていない）`;
+  const text = `平面と幅：${from.join('・')}で測った値${estW}${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${checked}。確度 ${conf}`;
   const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
   return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, ...(lv ? { levels: true } : {}), conf, sat: kinds.some((r) => r.kind === 'satellite') } };
 }

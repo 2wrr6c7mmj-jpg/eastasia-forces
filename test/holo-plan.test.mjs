@@ -11,7 +11,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, triDist2, PLAN_POINT_TOL, PLAN_PROFILE_TOL } from '../scripts/holo.mjs';
 import { buildHolo as buildShape, deckLine, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
-import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
+import { holoHtml, holoDialogHtml, holoPlanHtml, holoNoteHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
 import { holoDigest } from './holo-digest.mjs';
 
@@ -341,6 +341,28 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
     for (const b of p.blocks) delete b.profile;
     assert.throws(() => holoPlan(p, s), /写真の確かめが 0 枚/);
   }
+  {
+    // 確かめの写真が 0 枚（どの写真も形を読むのに使った）：理由を書いてあれば通し、「確かめた」とは書かない。理由が無ければ止める
+    const s5 = ship('CN-cls-055'), p = structuredClone(s5.plan);
+    assert.ok(p.photo_shortage && p.checks.some((c) => !c.shape_from));
+    assert.match(holoPlan(structuredClone(p), s5).meta.text, /写真 \d+ 枚（.+）と重ねて確かめた（向きの違う写真が足りず、確かめは不十分）。確度/);
+    for (const c of p.checks) c.shape_from = true;
+    const m = holoPlan(structuredClone(p), s5).meta;
+    assert.equal(m.photos, 0);
+    assert.match(m.text, new RegExp(`上部構造の形は写真 ${p.checks.length} 枚（.+）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分（写真での確かめはできていない）。確度 [ABC]`));
+    assert.doesNotMatch(m.text, /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: m }), /重ねて確かめる写真はまだありません/);
+    assert.doesNotMatch(holoNoteHtml({ plan: m }), /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: { ...m, photos: 1 } }), /ほかの写真と重ねて確かめた/);
+    // 段でない艦級（側面の一部の形だけを写真から読んだ艦級）も、0 枚なら「確かめた」と書かない。写真から形を読んでいない平面は 0 枚にならない
+    const np = { text: 'x', shape_photos: 2, photos: 0 };
+    assert.match(holoNoteHtml({ plan: np }), /一部の側面の形を足して組んだ推定です。形を読んだ写真のほかに、重ねて確かめる写真はまだありません/);
+    assert.doesNotMatch(holoNoteHtml({ plan: np }), /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: { ...np, photos: 2 } }), /写真と重ねて確かめた推定/);
+    for (const k of [{ levels: true }, {}]) for (const n of [0, 1]) assert.equal(/重ねて確かめた/.test(holoNoteHtml({ plan: { text: 'x', shape_photos: 1, photos: n, ...k } })), n > 0);
+    delete p.photo_shortage;
+    assert.throws(() => holoPlan(p, s5), /写真の確かめが 0 枚/);
+  }
   bad((p) => { p.checks[0].pose = 'silhouette'; }, /点（keypoints）/);
   bad((p) => { p.checks[0].keypoints = p.checks[0].keypoints.slice(0, 7); }, /8 個より少ない/);
   // 平面の形を直したのに数を測り直していない
@@ -553,7 +575,8 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     const n = p.sources.filter((r) => r.kind === 'photo').length;
     assert.equal(h.plan.photos, n - p.checks.filter((c) => c.shape_from).length, id);
     assert.ok(h.plan.text.includes(PLAN_SAT_CREDIT), `${id}：衛星画像の提供元の表示が無い`);
-    assert.ok(h.plan.text.includes(`写真 ${h.plan.photos} 枚`), id);
+    assert.ok(h.plan.text.includes(h.plan.photos ? `写真 ${h.plan.photos} 枚` : '重ねて確かめる写真が無く'), id);
+    assert.equal(h.plan.text.includes('重ねて確かめた'), h.plan.photos > 0, `${id}：確かめの写真が無いのに「確かめた」と書いている`);
     assert.equal(h.plan.text.includes('確かめは不十分'), !!p.photo_shortage, id);
     assert.match(h.plan.text, /確度 [ABC](〜[ABC])?$/, id);
     for (const html of [holoHtml(id, h, 'X'), holoDialogHtml(h, 'X')]) {
