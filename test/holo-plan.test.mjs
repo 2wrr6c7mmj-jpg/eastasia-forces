@@ -892,6 +892,12 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
   assert.ok(Math.abs(g1([110, 20, 6], prof) - 1.7) < 0.01, 'profile の中の点に倍率を掛けている');
   assert.ok(Math.abs(g1([110, 21.25, 6], prof) - 2.95) < 0.01, 'profile の縁から 0.25 m の点に倍率を掛けている');
   assert.ok(Math.abs(g1([110, 21.35, 6], prof) - (21.35 * 1.1 - 18.3)) < 0.01, 'profile の縁から 0.35 m の点に倍率を掛けていない');
+  // 段（levels）のブロックの範囲（x の範囲と段の高さの範囲、外 0.3 m まで）の中の点も、実際の高さとして倍率を掛けない
+  const lvb = { y_scale: { v: 1.1 }, blocks: [...s.plan.blocks, { name: '試しの段', x: [105, 115], levels: [{ y: 19, half: [[105, 1], [115, 1]] }, { y: 21, half: [[105, 1], [115, 1]] }] }] };
+  assert.ok(Math.abs(g1([110, 20, 6], lvb) - 1.7) < 0.01, '段のブロックの範囲の中の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.25, 6], lvb) - 2.95) < 0.01, '段の高さの範囲の外 0.25 m の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.35, 6], lvb) - (21.35 * 1.1 - 18.3)) < 0.01, '段の高さの範囲の外 0.35 m の点に倍率を掛けていない');
+  assert.ok(Math.abs(g1([115.35, 20, 6], lvb) - g1([115.35, 20, 6], { y_scale: { v: 1.1 } })) < 1e-9, '段の x の範囲の外 0.35 m の点に倍率を掛けていない');
   // 舷の外に置く大きさの物差しの車は、面に数えない（車の中の点は、舷まで離れたまま）
   assert.ok(Math.abs(b0.carPos.z - probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) - 10.2) < 1.5 && probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) > 6, `車の中の点：${probe([s.plan.length_m / 2, 0.7, b0.carPos.z])}（車の z ${b0.carPos.z}）`);
   // 精密の見分け：型だけ・段だけでも精密
