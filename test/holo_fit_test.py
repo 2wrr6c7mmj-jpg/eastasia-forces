@@ -237,7 +237,7 @@ class SatProbe(unittest.TestCase):
         self.out = os.path.join(self.tmp.name, 'sat')
         self.saved = hf.subprocess.run
         self.addCleanup(lambda: setattr(hf.subprocess, 'run', self.saved))
-        self.calls, self.max_zoom, self.code_other = [], 18, '404'
+        self.calls, self.max_zoom, self.code_other, self.codes = [], 18, '404', {}
         hf.subprocess.run = self.fake
 
     def fake(self, args, **kw):
@@ -245,6 +245,8 @@ class SatProbe(unittest.TestCase):
         z = int(url.split('/tile/')[1].split('/')[1]); self.calls.append(z)
         if self.code_other == '000':
             return type('R', (), {'stdout': '000', 'stderr': 'Could not resolve host', 'returncode': 6})()
+        if z in self.codes:  # このズームだけ決まった番号を返す（403・429・500 など）
+            return type('R', (), {'stdout': self.codes[z], 'stderr': '', 'returncode': 0})()
         ok = z <= self.max_zoom
         if ok:
             cv2.imwrite(out, np.random.default_rng(len(self.calls)).integers(0, 255, (256, 256, 3), dtype=np.uint8))
@@ -276,6 +278,37 @@ class SatProbe(unittest.TestCase):
         self.code_other = '000'
         with self.assertRaises(SystemExit) as c: self.sat('19')
         self.assertNotIn('タイルが無い', str(c.exception)); self.assertIn('通信', str(c.exception)); self.assertEqual(self.calls, [19])
+
+    def test_http_errors_other_than_404_are_network_failures(self):
+        for code in ('403', '429', '500', '503'):
+            with self.subTest(code=code):
+                self.calls.clear(); self.codes = {19: code}
+                with self.assertRaises(SystemExit) as c: self.sat('19')
+                msg = str(c.exception)
+                self.assertNotIn('タイルが無い', msg); self.assertIn('通信の失敗', msg); self.assertIn(f'HTTP {code}', msg)
+                self.assertNotIn('見込み', msg); self.assertEqual(self.calls, [19])  # ズームを下げて調べない
+
+    def test_404_still_steps_down_beside_other_codes(self):
+        self.codes = {19: '404'}  # 404 は「タイルが無い」。番号を見分けても下げて調べる
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        self.assertIn('この版・ズームではタイルが無い', str(c.exception)); self.assertIn('見込みは 18', str(c.exception)); self.assertEqual(self.calls, [19, 18])
+
+    def test_network_failure_while_stepping_down_stops_without_a_guess(self):
+        self.max_zoom = 15; self.codes = {17: '429'}
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        msg = str(c.exception)
+        self.assertIn('ズーム 17 で通信の失敗', msg); self.assertIn('HTTP 429', msg); self.assertNotIn('見込みは', msg); self.assertNotIn('も取れない', msg)
+        self.assertEqual(self.calls, [19, 18, 17])  # 16・15 は調べない
+
+    def test_zoom_at_the_floor_does_not_step_below_it(self):
+        self.max_zoom = 3
+        with self.assertRaises(SystemExit) as c: self.sat(str(hf.SAT_ZOOM_FLOOR))
+        msg = str(c.exception)
+        self.assertIn(f'下限（{hf.SAT_ZOOM_FLOOR}）以下なので、下げて調べない', msg); self.assertNotIn('も取れない', msg)
+        self.assertEqual(self.calls, [hf.SAT_ZOOM_FLOOR])
+        self.calls.clear()
+        with self.assertRaises(SystemExit) as c: self.sat(str(hf.SAT_ZOOM_FLOOR + 1))  # 境目の上：下限の 1 枚だけ調べる
+        self.assertIn(f'ズーム {hf.SAT_ZOOM_FLOOR}〜{hf.SAT_ZOOM_FLOOR} も取れない', str(c.exception)); self.assertEqual(self.calls, [hf.SAT_ZOOM_FLOOR + 1, hf.SAT_ZOOM_FLOOR])
 
     def test_available_zoom_fetches_25_tiles_once_and_keeps_the_probe_tile(self):
         out, err = self.sat('18')
