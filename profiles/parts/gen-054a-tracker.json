@@ -1,0 +1,124 @@
+{
+ "id": "gen-054a-tracker",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 306.0,
+    "el_deg": 0.3
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "全体の高さ",
+   "v": 3.0,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "右舷の斜め上の写真（577）で 14.0〜17.0 m、左舷の写真（538）で 3.0 m"
+  },
+  {
+   "what": "台（円錐）の下の径",
+   "v": 1.9,
+   "bbox": "z",
+   "src": [
+    "P3"
+   ],
+   "conf": "C",
+   "note": "左舷の写真で約 1.9 m（右舷の写真では下が約 1.2 m に見える）"
+  },
+  {
+   "what": "頭（丸い部分）の径",
+   "v": 1.24,
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "両舷の写真で約 1.2 m"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 0.95,
+   "r1": 0.45,
+   "h": 1.8,
+   "n": 12
+  },
+  {
+   "kind": "lathe",
+   "at": [
+    0,
+    2.38,
+    0
+   ],
+   "prof": [
+    [
+     0.372,
+     -0.496
+    ],
+    [
+     0.541,
+     -0.303
+    ],
+    [
+     0.617,
+     -0.059
+    ],
+    [
+     0.588,
+     0.196
+    ],
+    [
+     0.459,
+     0.417
+    ],
+    [
+     0.251,
+     0.567
+    ],
+    [
+     0,
+     0.62
+    ]
+   ],
+   "n": 12
+  }
+ ],
+ "conf": "C",
+ "note": "上へ細まる台の上に丸い頭の載る機器（追尾のレーダーか光学の照準に見える。種類は写真で読めない）。頭の皿や窓は作らない。原点は台の下の中心"
+}
