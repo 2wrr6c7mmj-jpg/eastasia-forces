@@ -469,10 +469,6 @@ class Details(unittest.TestCase):
         self.assertIn('直す前の記述かもしれない', out); self.assertIn('Z.json:3', out); self.assertIn('「作らない」', out)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class OnProfile(unittest.TestCase):
     """y_scale を掛けない点：profile の中か縁から 0.3 m まで、段（levels）のブロックの x と段の高さの範囲の中か外 0.3 m まで（scripts/holo.mjs の onProfile と同じ）"""
     plan = {'blocks': [{'name': '段', 'x': [10, 20], 'levels': [{'y': 5, 'half': [[10, 1], [20, 1]]}, {'y': 9, 'half': [[12, 1], [20, 1]]}]},
@@ -488,3 +484,7 @@ class OnProfile(unittest.TestCase):
         self.assertEqual(hf.kp_y(self.plan, [15, 7, 0], 0.8), 7)
         self.assertAlmostEqual(hf.kp_y(self.plan, [0, 5, 0], 0.8), 4.0)
         self.assertEqual(hf.kp_y(self.plan, [35, 7, 0], 0.8), 7)
+
+
+if __name__ == '__main__':
+    unittest.main()
