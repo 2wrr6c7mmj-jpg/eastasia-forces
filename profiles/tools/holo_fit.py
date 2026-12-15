@@ -381,6 +381,21 @@ def candidates(cls):
         c.append([f'艦尾の甲板の{nm}の隅', [0.0, round(deck(0.5), 2), round(sd * hull_half(0), 1)], '平面'])
     c.append(['一番高い所（マストの先）', [round(hi[0], 1), round(hi[1], 2), 0], 'z はマストの位置（右舷寄せのアイランドなら center）'])
     for i, b in enumerate(plan.get('blocks', [])):
+        if b.get('levels'):
+            # 段のブロック：段ごとの前後の端の両舷の角（高さは段の y。段の前後の範囲は表の両端）
+            for j, lv in enumerate(b['levels']):
+                if 'half' in lv:
+                    t = np.array(lv['half'], float); zc = lv.get('center', b.get('center', 0))
+                    zs = lambda xx, t=t, zc=zc: [(zc + float(np.interp(xx, t[:, 0], t[:, 1])), '右舷'), (zc - float(np.interp(xx, t[:, 0], t[:, 1])), '左舷')]
+                    x0, x1 = float(t[0, 0]), float(t[-1, 0])
+                else:
+                    sb, pt = np.array(lv['stbd'], float), np.array(lv['port'], float)
+                    zs = lambda xx, sb=sb, pt=pt: [(float(np.interp(xx, sb[:, 0], sb[:, 1])), '右舷'), (float(np.interp(xx, pt[:, 0], pt[:, 1])), '左舷')]
+                    x0, x1 = float(max(sb[0, 0], pt[0, 0])), float(min(sb[-1, 0], pt[-1, 0]))
+                for x, end in ((x0, '後端'), (x1, '前端')):
+                    for z, nm in zs(x):
+                        c.append([f'{b.get("name", f"ブロック{i}")}の段 {j}（高さ {lv["y"]} m）の{end}の{nm}の角', [round(x, 1), lv['y'], round(z, 1)], '段'])
+            continue
         for x in b['x']:
             xx = min(max(x, b['x'][0] + 0.3), b['x'][1] - 0.3)
             if 'half' in b:
@@ -425,6 +440,9 @@ def cmd_suggest(a):
     4 個に足りなければ hint と影絵の大きさから当たりを付ける（ずれが大きいので、艦首・艦尾・マストの先を先に読む）"""
     holo_data()
     d, s, cand = candidates(a.cls)
+    if a.block:
+        # --block：名前にその文字を含むブロックの候補だけ（段のブロックは候補が多い）。先頭の艦首・水線・甲板の隅・マストは残す
+        cand = [c for c in cand if a.block in c[0] or c[0].startswith(('艦首', '艦尾', '一番高い'))]
     img = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}.jpg'))
     M = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}_mask.png'), 0)
     if img is None or M is None:
@@ -905,6 +923,40 @@ def cmd_check(a):
         holo_data()
 
 
+def cmd_at(a):
+    """写真の画素と、立体の座標（艦尾からの m・水線からの実際の高さ・z）を行き来する。段の前後と高さを読む・置く物の写る所を先に見るのに使う。
+    向きは plan の checks のその写真の点から解く（check と同じ解き方。点が古い・少ないと当てにならないので、先に点を読み直す）。
+    --px u,v …：その画素が、z = --z の縦の面（艦の前後に平行な面。右舷が +）の上にあるとして、艦尾からの m と高さを出す。
+                手前の舷の壁の上の物は、その壁の z を与える（z を 1 m 違えると、仰角 10° の写真で高さが約 0.18 m ずれる）
+    --m x,y,z …：その座標が写る画素を出す"""
+    holo_data()
+    new = export(a.cls, 'new', parts=False)
+    pp = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
+    if not os.path.exists(pp) or not any(c['photo'] == a.photo for c in json.load(open(pp, encoding='utf-8')).get('checks', [])):
+        raise SystemExit(f'{a.cls}：plan の checks に写真 {a.photo} が無い（向きを解けない）')
+    plan, ck, img = load_check(a.cls, a.photo, a.photos)
+    if len(ck.get('keypoints', [])) < 4:
+        raise SystemExit(f'{a.photo}：checks の点が 4 個に足りない（向きを解けない）')
+    M = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}_mask.png'), 0)
+    fr = solve_check(ck, new, ships_plan(a.cls), y_scale_of(a.cls), (img.shape[1], img.shape[0]), largest(M > 127) if M is not None else None)
+    K = full_K(fr)
+    pr = lambda q: project([plan_to_model(new, q)], K, fr['rv'], fr['tv'])[0]
+    nums = lambda t, n: [float(v) for v in t.split(',')] if len(t.split(',')) == n else (_ for _ in ()).throw(SystemExit(f'{t}：数が {n} 個でない'))
+    rows = []
+    z = float(a.z)
+    Lm = plan.get('length_m') or 100.0
+    for t in a.px or []:
+        u, v = nums(t, 2)
+        r = least_squares(lambda q: pr([q[0], q[1], z]) - np.array([u, v]), [Lm / 2, 8.0])
+        rows.append({'px': [u, v], 'z': z, 'x_m': round(float(r.x[0]), 2), 'y_m': round(float(r.x[1]), 2), 'miss_px': round(float(np.hypot(*r.fun)), 2)})
+    for t in a.m or []:
+        x, y, zz = nums(t, 3)
+        u, v = pr([x, y, zz])
+        rows.append({'m': [x, y, zz], 'px': [round(float(u), 1), round(float(v), 1)]})
+    print(f'向き：点 {len(ck["keypoints"])} 個、点のずれ {fr["err"]:.1f} px（枠の画素）', file=sys.stderr)
+    print(json.dumps(rows, ensure_ascii=False, indent=0))
+
+
 def dump_plan(plan):
     """plan を読みやすく書く（1 段目の鍵ごとに改行、並びは 1 行）"""
     lines = ['{']
@@ -928,7 +980,7 @@ def main():
     m = sub.add_parser('mask'); m.add_argument('photo'); m.add_argument('mask'); m.set_defaults(fn=cmd_mask)
     p = sub.add_parser('points'); p.add_argument('cls'); p.set_defaults(fn=cmd_points)
     g = sub.add_parser('suggest'); g.add_argument('cls'); g.add_argument('photo'); g.add_argument('--photos', required=True)
-    g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.set_defaults(fn=cmd_suggest)
+    g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.add_argument('--block'); g.set_defaults(fn=cmd_suggest)
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
     c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
@@ -937,6 +989,8 @@ def main():
     st = sub.add_parser('sat'); st.add_argument('cls'); st.add_argument('--lat', type=float, required=True); st.add_argument('--lon', type=float, required=True); st.add_argument('--out', required=True)
     st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
     st.add_argument('--crop'); st.add_argument('--ppm'); st.set_defaults(fn=cmd_sat)
+    at = sub.add_parser('at'); at.add_argument('cls'); at.add_argument('--photo', required=True); at.add_argument('--photos', required=True)
+    at.add_argument('--z', default='0'); at.add_argument('--px', nargs='*'); at.add_argument('--m', nargs='*'); at.set_defaults(fn=cmd_at)
     a = ap.parse_args(); a.fn(a)
 
 

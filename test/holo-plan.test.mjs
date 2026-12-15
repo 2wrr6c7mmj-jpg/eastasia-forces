@@ -11,7 +11,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, triDist2, PLAN_POINT_TOL, PLAN_PROFILE_TOL } from '../scripts/holo.mjs';
 import { buildHolo as buildShape, deckLine, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
-import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
+import { holoHtml, holoDialogHtml, holoPlanHtml, holoNoteHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
 import { holoDigest } from './holo-digest.mjs';
 
@@ -40,6 +40,13 @@ function THREE() {
 let cache;
 const built = () => (cache ??= buildHolo(ROOT, classIds));
 const ship = (id) => ships.find((s) => s.id === id);
+/**
+ * 前の作り（1 ブロック 1 平面・直線の船体。段も船体の型も無い）の艦級の写し（test/fixtures/holo-coarse-ships.json）。
+ * 052D 型・054A 型を精密にする前（2026-12-15）の ships.json の行をそのまま凍らせた物で、艦級を精密にしても、
+ * 前の作りの組み立てを見る試験が同じ入力で動き続ける。実物のデータの確かめではない（実物は ship で読む）
+ */
+const coarseShips = readJson('test/fixtures/holo-coarse-ships.json');
+const coarse = (id) => { const s = coarseShips.find((x) => x.id === id); assert.ok(s, `${id} の前の作りの写しが無い`); return structuredClone(s); };
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
 /** 組んだ立体の面を x で切り、高さ y の線と交わる z の範囲（面が無ければ [Infinity, -Infinity]） */
 function zAt(b, x, y) {
@@ -223,7 +230,7 @@ test('平面のブロック：平面の表の x の折れ目で区間に切っ�
     assert.ok(worst < 0.01, `${id}：ブロックの面が平面の表の z から ${worst.toFixed(3)} m 離れる（折れ目をまたぐ三角）`);
   }
   // 半幅が大きく折れるブロック（6 m → 1 m → 6 m）でも面は表に乗り、折れ目で区間に切る
-  const s = ship('CN-cls-003'), geo = holoGeometry(s); // 段（levels）でないブロックを持つ艦級
+  const s = coarse('CN-cls-054A'), geo = holoGeometry(s);
   const bk = geo.plan.blocks.find((b) => !b.profile && (b.half || b.stbd));
   const [a, c] = bk.x, m = (a + c) / 2;
   const folded = { ...geo, plan: { ...geo.plan, blocks: [{ ...bk, half: [[a, 6], [m, 1], [c, 6]], center: 0, port: undefined, stbd: undefined, slope_deg: 10 }] } };
@@ -333,6 +340,28 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
     for (const o of [p.hull, ...p.blocks, ...(p.clear ?? [])]) o.src = o.src.filter((x) => !/^P\d/.test(x)).concat('S1');
     for (const b of p.blocks) delete b.profile;
     assert.throws(() => holoPlan(p, s), /写真の確かめが 0 枚/);
+  }
+  {
+    // 確かめの写真が 0 枚（どの写真も形を読むのに使った）：理由を書いてあれば通し、「確かめた」とは書かない。理由が無ければ止める
+    const s5 = ship('CN-cls-055'), p = structuredClone(s5.plan);
+    assert.ok(p.photo_shortage && p.checks.some((c) => !c.shape_from));
+    assert.match(holoPlan(structuredClone(p), s5).meta.text, /写真 \d+ 枚（.+）と重ねて確かめた（向きの違う写真が足りず、確かめは不十分）。確度/);
+    for (const c of p.checks) c.shape_from = true;
+    const m = holoPlan(structuredClone(p), s5).meta;
+    assert.equal(m.photos, 0);
+    assert.match(m.text, new RegExp(`上部構造の形は写真 ${p.checks.length} 枚（.+）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分（写真での確かめはできていない）。確度 [ABC]`));
+    assert.doesNotMatch(m.text, /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: m }), /重ねて確かめる写真はまだありません/);
+    assert.doesNotMatch(holoNoteHtml({ plan: m }), /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: { ...m, photos: 1 } }), /ほかの写真と重ねて確かめた/);
+    // 段でない艦級（側面の一部の形だけを写真から読んだ艦級）も、0 枚なら「確かめた」と書かない。写真から形を読んでいない平面は 0 枚にならない
+    const np = { text: 'x', shape_photos: 2, photos: 0 };
+    assert.match(holoNoteHtml({ plan: np }), /一部の側面の形を足して組んだ推定です。形を読んだ写真のほかに、重ねて確かめる写真はまだありません/);
+    assert.doesNotMatch(holoNoteHtml({ plan: np }), /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: { ...np, photos: 2 } }), /写真と重ねて確かめた推定/);
+    for (const k of [{ levels: true }, {}]) for (const n of [0, 1]) assert.equal(/重ねて確かめた/.test(holoNoteHtml({ plan: { text: 'x', shape_photos: 1, photos: n, ...k } })), n > 0);
+    delete p.photo_shortage;
+    assert.throws(() => holoPlan(p, s5), /写真の確かめが 0 枚/);
   }
   bad((p) => { p.checks[0].pose = 'silhouette'; }, /点（keypoints）/);
   bad((p) => { p.checks[0].keypoints = p.checks[0].keypoints.slice(0, 7); }, /8 個より少ない/);
@@ -546,7 +575,8 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
     const n = p.sources.filter((r) => r.kind === 'photo').length;
     assert.equal(h.plan.photos, n - p.checks.filter((c) => c.shape_from).length, id);
     assert.ok(h.plan.text.includes(PLAN_SAT_CREDIT), `${id}：衛星画像の提供元の表示が無い`);
-    assert.ok(h.plan.text.includes(`写真 ${h.plan.photos} 枚`), id);
+    assert.ok(h.plan.text.includes(h.plan.photos ? `写真 ${h.plan.photos} 枚` : '重ねて確かめる写真が無く'), id);
+    assert.equal(h.plan.text.includes('重ねて確かめた'), h.plan.photos > 0, `${id}：確かめの写真が無いのに「確かめた」と書いている`);
     assert.equal(h.plan.text.includes('確かめは不十分'), !!p.photo_shortage, id);
     assert.match(h.plan.text, /確度 [ABC](〜[ABC])?$/, id);
     for (const html of [holoHtml(id, h, 'X'), holoDialogHtml(h, 'X')]) {
@@ -791,7 +821,7 @@ test('精密にした艦級（平面に船体の型か段を書いた艦級）�
   const fx = readJson('test/fixtures/holo-plan-digest.json');
   const ids = plans.filter((id) => planDetailed(ship(id).plan));
   assert.ok(ids.includes('CN-cls-055'), '055 型が精密にした艦級に入っていない');
-  assert.equal(planDetailed(ship('CN-cls-052D').plan), false);
+  assert.equal(planDetailed(coarse('CN-cls-052D').plan), false);
   assert.equal(planDetailed(undefined), false);
   for (const id of ids) {
     const f = fx[id];
@@ -857,7 +887,7 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
     assert.ok(Math.abs(d([4, 3, 0]) - 2.4) < 1e-12, '斜辺の外'); assert.ok(Math.abs(d([7, 0, 4]) - 5) < 1e-12); assert.ok(Math.abs(d([0, 6, 4]) - 5) < 1e-12);
     assert.ok(Math.abs(d([0.5, 1, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0]) - 1) < 1e-12, '一直線'); assert.ok(Math.abs(d([3, 4, 0], A, A, A) - 5) < 1e-12, '1 点'); }
   // 前の作り（側面図の押し出し）の艦級は、離れた点があっても止めない（精密にするときに点も読み直す）
-  const d = ship('CN-cls-052D'), dg = holoGeometry(d);
+  const d = coarse('CN-cls-052D'), dg = holoGeometry(d);
   assert.ok(planPointGaps(T, dg, d.plan).some((g) => g.gap > PLAN_POINT_TOL));
   assert.deepEqual(holoPlanBuild(T, dg, d.plan, d.id), { points: 0, max: 0 });
   // 型か段を書けば見る
