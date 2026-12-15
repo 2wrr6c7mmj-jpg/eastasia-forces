@@ -473,8 +473,8 @@ export const PART_MAX_POINTS = 64;
 const PART_ID = /^(?:[A-Z]{2}-eq-[A-Za-z0-9._-]+|gen-[a-z0-9-]+)$/;
 const PART_KEYS = new Set(['id', 'sources', 'dims', 'shapes', 'conf', 'note', 'borrowed_from', 'placeholder']);
 const FIT_KEYS = new Set(['class', 'length_m', 'sources', 'mounts', 'note']);
-const MOUNT_KEYS = new Set(['part', 'at', 'grid', 'y', 'yaw', 'mirror', 'clear', 'src', 'conf', 'note']);
-const MOUNT_SHAPE = ['part', 'at', 'grid', 'y', 'yaw', 'mirror', 'clear'];
+const MOUNT_KEYS = new Set(['part', 'at', 'grid', 'y', 'yaw', 'tilt', 'mirror', 'clear', 'src', 'conf', 'note']);
+const MOUNT_SHAPE = ['part', 'at', 'grid', 'y', 'yaw', 'tilt', 'mirror', 'clear'];
 const DIM_KEYS = new Set(['what', 'v', 'bbox', 'src', 'conf', 'note']);
 // 形の種類ごとの鍵（req は必須、opt は任意）。値は確かめの関数。表に無い鍵は止める
 const v3 = (v) => Array.isArray(v) && v.length === 3 && v.every(num);
@@ -597,10 +597,12 @@ export function holoFit(fit, s, parts, ctx = {}) {
       if (!g || unknownKey(g, new Set(['x', 'z', 'n'])) || !pair(g.x) || !pair(g.z) || !n || n > FIT_MAX_GRID || !inShip(g.x[0], g.z[0]) || !inShip(g.x[1], g.z[1])) fail(`${w} の並び（grid）が {x: [小, 大], z: [小, 大], n: [前後の数, 左右の数]}（船体の内、${FIT_MAX_GRID} 個まで）でない`);
       if (m.y === undefined || !okY(m.y)) fail(`${w} の並び（grid）に高さ（y。数か null）が無い`);
       if (m.mirror !== undefined) fail(`${w} の mirror は位置（at）のときだけ書く`);
+      if (m.tilt !== undefined) fail(`${w} の tilt は位置（at）のときだけ書く`);
     }
+    if (m.tilt !== undefined && (!num(m.tilt) || m.tilt < 0 || m.tilt > 60)) fail(`${w} の傾き（tilt）が 0〜60 の数（度）でない`);
     if (m.yaw !== undefined && (!num(m.yaw) || Math.abs(m.yaw) > 360)) fail(`${w} の向き（yaw）が数（度）でない`);
     if (m.clear !== undefined && typeof m.clear !== 'boolean') fail(`${w} の clear が真偽でない`);
-    const key = JSON.stringify([m.part, m.at ?? m.grid, m.y ?? null, m.yaw ?? 0]);
+    const key = JSON.stringify([m.part, m.at ?? m.grid, m.y ?? null, m.yaw ?? 0, m.tilt ?? 0]);
     if (seen.has(key)) fail(`${w} が前の行と同じ部品・同じ位置（重ねて置いている）`);
     seen.add(key);
     tris += parts.get(m.part).tris * (m.grid ? m.grid.n[0] * m.grid.n[1] : m.mirror && m.at[2] !== 0 ? 2 : 1);
