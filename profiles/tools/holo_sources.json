@@ -32,6 +32,9 @@
   {"id": "P4", "get": "mod_pdf", "pdf": "2012/p20121023", "image": "i-001", "size": [1324, 476]},
   {"id": "P5", "get": "mod_pdf", "pdf": "2023/p20231204_02", "image": "i-008", "size": [878, 247]}
  ],
+ "CN-cls-051C": [
+  {"id": "P1", "get": "mod_pdf", "pdf": "2013/p20130725", "image": "i-005", "size": [1539, 404]}
+ ],
  "JP-cls-hyuga": [
   {"id": "P4", "get": "commons", "file": "Helicopter_carrier_Hyūga_(16DDH).jpg", "width": 1920, "size": [1920, 1371]},
   {"id": "P5", "get": "commons", "file": "JS_Hyūga_off_the_coast_of_Kesennuma,_-26_March_2011_a.jpg", "width": 1920, "size": [1920, 1371]}
