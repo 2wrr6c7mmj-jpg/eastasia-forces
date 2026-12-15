@@ -47,6 +47,14 @@ export function holoPlanHtml(h) {
   return `<div class="holo-plan">${esc(p.text)}${links.length ? `<span class="sep">｜</span>${links.join('<span class="sep">｜</span>')}` : ''}</div>`;
 }
 
+/** 立体に置いた装備の形の出典の行（置いた種類の数・測った元・確度。h.parts は holo.json の行の parts） */
+export function holoPartsHtml(h) {
+  const p = h.parts;
+  if (!p || typeof p.text !== 'string') return '';
+  const links = (Array.isArray(p.links) ? p.links : []).filter((l) => Array.isArray(l) && /^https:\/\/[^\s"<>]+$/.test(l[1] ?? '')).map(([label, url]) => extLink(url, label));
+  return `<div class="holo-plan">${esc(p.text)}${links.length ? `<span class="sep">｜</span>${links.join('<span class="sep">｜</span>')}` : ''}</div>`;
+}
+
 /** 立体の注記：推定であること・データに無く推定した値・非営利の条件 */
 export function holoNoteHtml(h) {
   const est = (h.est ?? []).filter((e) => typeof e === 'string');
@@ -66,7 +74,7 @@ export function holoHtml(cls, h, name) {
   if (!h || !isLocalHolo(h.data) || !h.credit) return '';
   return `<figure class="holo" data-holo="${esc(cls)}">
 <button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">拡大</span><span class="holo-tip" aria-hidden="true">横になぞると回る</span></button>
-<figcaption>${profileCreditHtml(h)}${holoPlanHtml(h)}${holoNoteHtml(h)}</figcaption>
+<figcaption>${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}</figcaption>
 </figure>`;
 }
 
@@ -75,7 +83,7 @@ export function holoDialogHtml(h, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
 <div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。艦の右舷の横の小さな形は、大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
-<div class="prof-dc">${profileCreditHtml(h)}${holoPlanHtml(h)}${holoNoteHtml(h)}</div>`;
+<div class="prof-dc">${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}</div>`;
 }
 
 /** 拡大の枠の中身 */

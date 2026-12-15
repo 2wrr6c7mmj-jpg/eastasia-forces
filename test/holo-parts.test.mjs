@@ -173,3 +173,118 @@ test('部品を置く：配置が空・部品が無い艦級の形は今まで�
   const b = buildShape(T, s);
   assert.ok(b.parts[0].at[1] > b.parts[1].at[1] + 3, `格納庫の上 ${b.parts[0].at[1]} は艦尾の甲板 ${b.parts[1].at[1]} より高い`);
 });
+
+// ---- 部品と配置のデータ（profiles/parts・profiles/fit）の確かめと、公開の出力 ----
+import { readdirSync } from 'node:fs';
+import { buildHolo as buildOut, holoPart, holoFit, HOLO_MAX_TRIS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
+import { holoPartsHtml } from '../site/js/profile.js';
+
+const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const classIds = new Set(readJson('data/classes.json').map((c) => c.id));
+const equipmentIds = new Set(readJson('data/equipment.json').map((e) => e.id));
+const fits = readdirSync(join(ROOT, 'profiles/fit')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
+let outCache;
+const out = () => (outCache ??= buildOut(ROOT, classIds));
+const dataOf = (id) => JSON.parse(out().files.find((f) => f.path === out().index.classes[id].data).buf.toString('utf8'));
+
+test('部品と配置の出力：配置のある艦級だけが、使う部品の形と配置を立体のデータに持つ。部品は装備の ID か gen- で、三角形は上限まで', () => {
+  const T = THREE();
+  assert.ok(fits.includes('CN-cls-055'));
+  for (const [id, row] of Object.entries(out().index.classes)) {
+    const d = dataOf(id);
+    if (!fits.includes(id)) { assert.equal(d.fit, undefined, id); assert.equal(d.parts, undefined, id); assert.equal(row.parts, undefined, id); continue; }
+    const used = new Set(d.fit.mounts.map((m) => m.part));
+    assert.deepEqual(Object.keys(d.parts).sort(), [...used].sort(), `${id}：使う部品だけを送る`);
+    for (const pid of used) assert.ok(equipmentIds.has(pid) || pid.startsWith('gen-'), `${id}：${pid}`);
+    // 出典・確度・補足は画面に送らない（形と位置だけ）
+    for (const p of Object.values(d.parts)) assert.deepEqual(Object.keys(p), ['shapes']);
+    for (const m of d.fit.mounts) assert.ok(Object.keys(m).every((k) => ['part', 'at', 'grid', 'y', 'yaw', 'mirror'].includes(k)), JSON.stringify(m));
+    const b = buildShape(T, d);
+    let tris = 0; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+    assert.ok(tris <= HOLO_MAX_TRIS, `${id}：三角形 ${tris}`);
+    assert.ok(b.parts.length >= d.fit.mounts.length);
+    for (const p of b.parts) assert.ok(p.bbox.flat().every(Number.isFinite), `${id}：${p.id}`);
+    assert.equal(typeof row.parts.text, 'string');
+  }
+});
+
+test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 甲板、HHQ-10 は格納庫の屋根に載り、VLS は前 64・後ろ 48', () => {
+  const b = buildShape(THREE(), dataOf('CN-cls-055'));
+  const by = (id) => b.parts.filter((p) => p.id === id);
+  const X = (x) => b.xa + (x * (b.xb - b.xa)) / 179.5;
+  const gun = by('CN-eq-H-PJ-45'); assert.equal(gun.length, 1);
+  near(gun[0].at[0], X(149.6), 1e-6); near(gun[0].at[1], 7.7, 0.4, '主砲の底は甲板'); assert.equal(gun[0].at[2], 0);
+  assert.ok(gun[0].bbox[1][0] > X(158), '砲身は艦首の向き');
+  near(by('CN-eq-1130')[0].at[1], 10.0, 1e-9);
+  const ram = by('CN-eq-HHQ-10')[0]; near(ram.at[1], 10.6, 0.3, 'HHQ-10 の底は格納庫の屋根');
+  assert.ok(ram.bbox[0][0] < ram.at[0] - 1.5 && ram.bbox[1][0] < ram.at[0] + 2, '筒の口は艦尾の向き');
+  const cells = by('CN-eq-GJB-5860-2006'); assert.equal(cells.length, 112);
+  assert.equal(cells.filter((p) => p.at[0] > 0).length, 64);
+  assert.equal(by('gen-satcom-dome-2m3').length, 2);
+});
+
+test('崩れた部品は組み立てで止める（ID・未知の鍵・形・大きさ・出典・確度・寸法の根拠）', () => {
+  const base = readJson('profiles/parts/CN-eq-H-PJ-45.json');
+  const ctx = { equipmentIds };
+  assert.equal(holoPart(base, ctx).geo.shapes.length, base.shapes.length);
+  const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoPart(p, ctx), re); };
+  bad((p) => { p.id = 'CN-eq-nai'; }, /装備（data\/equipment.json）に無く/);
+  bad((p) => { p.id = 'Gen_x'; }, /ID/);
+  bad((p) => { p.extra = 1; }, /未知の鍵 extra/);
+  bad((p) => { p.shapes = []; }, /形/);
+  bad((p) => { p.shapes[0].kind = 'sphere'; }, /形の種類/);
+  bad((p) => { p.shapes[1].r = 'x'; }, /数でない/);
+  bad((p) => { delete p.shapes[1].b; }, /組めない|数でない/);
+  bad((p) => { p.shapes[2].b = [90, 3.8, 0]; }, /大きさ/);
+  bad((p) => { p.conf = 'D'; }, /確度/);
+  bad((p) => { delete p.sources; }, /sources/);
+  bad((p) => { p.sources[0].url = 'http://example.com/a.pdf'; }, /https/);
+  bad((p) => { p.dims[0].src = ['Z9']; }, /src/);
+  bad((p) => { delete p.dims[0].conf; }, /確度/);
+  bad((p) => { p.dims = []; }, /寸法/);
+  bad((p) => { p.placeholder = 'yes'; }, /placeholder/);
+  bad((p) => { p.borrowed_from = ''; }, /borrowed_from/);
+  // gen- の部品は装備に無くてよい。借りた形・単純な形の印は通る
+  const g = structuredClone(base); g.id = 'gen-test-part'; g.placeholder = true; g.borrowed_from = 'AK-130（ロシア）';
+  assert.deepEqual(holoPart(g, ctx).meta, { conf: 'B', guess: true });
+});
+
+test('崩れた配置は組み立てで止める（艦級・長さ・部品・位置・並び・未知の鍵・出典・確度）', () => {
+  const base = readJson('profiles/fit/CN-cls-055.json');
+  const s = ship('CN-cls-055');
+  const parts = new Map(readdirSync(join(ROOT, 'profiles/parts')).filter((f) => f.endsWith('.json')).map((f) => { const p = readJson(`profiles/parts/${f}`); return [p.id, holoPart(p, { equipmentIds })]; }));
+  const ok = holoFit(base, s, parts);
+  assert.equal(ok.geo.mounts.length, base.mounts.length);
+  assert.match(ok.meta.text, /^装備の形：5 種/);
+  assert.ok(ok.meta.text.includes(PLAN_SAT_CREDIT), '衛星画像の提供元を表示する');
+  const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoFit(p, s, parts), re); };
+  bad((p) => { p.class = 'CN-cls-052D'; }, /class/);
+  bad((p) => { p.length_m = 150; }, /length_m/);
+  bad((p) => { p.mounts = []; }, /mounts/);
+  bad((p) => { p.extra = 1; }, /未知の鍵 extra/);
+  bad((p) => { p.mounts[0].part = 'gen-nai'; }, /部品 gen-nai/);
+  bad((p) => { p.mounts[0].at = [200, null, 0]; }, /位置/);
+  bad((p) => { p.mounts[0].at = [100, null, 15]; }, /位置/);
+  bad((p) => { p.mounts[0].at = [100, 'a', 0]; }, /位置/);
+  bad((p) => { p.mounts[0].grid = { x: [1, 2], z: [0, 0], n: [1, 1] }; }, /どちらか/);
+  bad((p) => { delete p.mounts[0].at; }, /どちらか/);
+  bad((p) => { p.mounts[1].grid.n = [8, 0]; }, /並び/);
+  bad((p) => { p.mounts[1].grid.n = [40, 40]; }, /並び/);
+  bad((p) => { p.mounts[1].grid.x = [140, 130]; }, /並び/);
+  bad((p) => { p.mounts[0].yaw = 'left'; }, /yaw/);
+  bad((p) => { p.mounts[0].mirror = 1; }, /mirror/);
+  bad((p) => { p.mounts[0].scale = 2; }, /未知の鍵 scale/);
+  bad((p) => { p.mounts[0].src = ['Q']; }, /src/);
+  bad((p) => { delete p.mounts[0].conf; }, /確度/);
+  bad((p) => { p.sources[1].terms = '画像を保存する'; }, /保存・公開しない/);
+});
+
+test('画面の出典の行（装備の形）：置いた種類の数・推定の形の数・確度を出し、写真へ link する。文字は esc を通す', () => {
+  const row = out().index.classes['CN-cls-055'];
+  const html = holoPartsHtml(row);
+  assert.match(html, /^<div class="holo-plan">装備の形：5 種/);
+  assert.ok(html.includes('確度 B〜C'));
+  assert.ok(html.includes('href="https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf"'));
+  assert.equal(holoPartsHtml({}), '');
+  assert.equal(holoPartsHtml({ parts: { text: '<b>x</b>', links: [['写真1', 'javascript:alert(1)']] } }), '<div class="holo-plan">&lt;b&gt;x&lt;/b&gt;</div>');
+});
