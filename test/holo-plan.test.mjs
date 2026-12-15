@@ -349,11 +349,17 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
     for (const c of p.checks) c.shape_from = true;
     const m = holoPlan(structuredClone(p), s5).meta;
     assert.equal(m.photos, 0);
-    assert.match(m.text, new RegExp(`上部構造の高さと前後は写真 ${p.checks.length} 枚（.+）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分。確度 [ABC]`));
+    assert.match(m.text, new RegExp(`上部構造の形は写真 ${p.checks.length} 枚（.+）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分（写真での確かめはできていない）。確度 [ABC]`));
     assert.doesNotMatch(m.text, /重ねて確かめた/);
     assert.match(holoNoteHtml({ plan: m }), /重ねて確かめる写真はまだありません/);
     assert.doesNotMatch(holoNoteHtml({ plan: m }), /重ねて確かめた/);
     assert.match(holoNoteHtml({ plan: { ...m, photos: 1 } }), /ほかの写真と重ねて確かめた/);
+    // 段でない艦級（側面の一部の形だけを写真から読んだ艦級）も、0 枚なら「確かめた」と書かない。写真から形を読んでいない平面は 0 枚にならない
+    const np = { text: 'x', shape_photos: 2, photos: 0 };
+    assert.match(holoNoteHtml({ plan: np }), /一部の側面の形を足して組んだ推定です。形を読んだ写真のほかに、重ねて確かめる写真はまだありません/);
+    assert.doesNotMatch(holoNoteHtml({ plan: np }), /重ねて確かめた/);
+    assert.match(holoNoteHtml({ plan: { ...np, photos: 2 } }), /写真と重ねて確かめた推定/);
+    for (const k of [{ levels: true }, {}]) for (const n of [0, 1]) assert.equal(/重ねて確かめた/.test(holoNoteHtml({ plan: { text: 'x', shape_photos: 1, photos: n, ...k } })), n > 0);
     delete p.photo_shortage;
     assert.throws(() => holoPlan(p, s5), /写真の確かめが 0 枚/);
   }

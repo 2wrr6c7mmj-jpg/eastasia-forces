@@ -434,7 +434,7 @@ export function holoPlan(plan, s, ctx = {}) {
   // 確かめの写真が 0 枚の艦級は「確かめた」と書かない（写真はどれも形を読むのに使った）
   const checked = verify.length
     ? `${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}`
-    : `${lv ? '上部構造の高さと前後' : '側面の一部の形'}は写真 ${shapeFrom.size} 枚（${lic.join('・')}）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分`;
+    : `${lv ? '上部構造の形' : '側面の一部の形'}は写真 ${shapeFrom.size} 枚（${lic.join('・')}）から読んだ。形を読んだ写真のほかに重ねて確かめる写真が無く、確かめは不十分（写真での確かめはできていない）`;
   const text = `平面と幅：${from.join('・')}で測った値${estW}${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${checked}。確度 ${conf}`;
   const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
   return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, ...(lv ? { levels: true } : {}), conf, sat: kinds.some((r) => r.kind === 'satellite') } };
