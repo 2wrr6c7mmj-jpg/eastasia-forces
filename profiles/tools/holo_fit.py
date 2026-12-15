@@ -10,13 +10,13 @@
       向きを決める点の候補（艦尾からの m・高さ・右舷が + の z）を出す
   python3 profiles/tools/holo_fit.py yscale <艦級> --photos <写真の置き場>
       写真ごとに向きと一緒に側面図の高さの倍率を解く。profile の上の点（写真から読んだ実際の高さ）には倍率を掛けず、解にも使わない
-  python3 profiles/tools/holo_fit.py check <艦級> --photos <写真の置き場> [--out <絵の置き場>] [--parts] [--write]
+  python3 profiles/tools/holo_fit.py check <艦級> --photos <写真の置き場> [--out <絵の置き場>] [--no-parts] [--write]
       plan の checks の各写真について、点から向きを決め、旧・新の立体の影絵を同じ向きで写真の影絵と比べる。
       写真は <置き場>/<艦級>/<出典の id>.jpg、影絵は同じ名の _mask.png（写真・影絵はリポジトリに入れない）。
       --write で plan の checks の数（iou・upper_iou・old_iou・old_upper_iou・reproj_px）を書き直す。
       --out に、写真・旧・新を同じ向きで重ねた絵（cmp_*.jpg）、大きい重ね絵（big_*.jpg。上に読んだ点と立体の点の写り）、
       食い違いの絵（diff_*.jpg。立体だけの所が赤、写真だけの所が青。上が旧、下が新）を置く。
-      数は部品（装備の形）を外した形で測る。--parts は部品込みの形で絵を出す（部品の位置を目で見る。--write とは併せない）
+      数は画面と同じ形（部品込み）で測る。--no-parts は部品を外した形で測る（数が下がった理由が上部構造の形か部品の位置かを切り分ける。--write とは併せない）
 
 数:
   iou       水面より上の影絵の重なり（写真の影絵と立体の影絵の 交わり÷合わせ）
@@ -481,11 +481,11 @@ def cmd_check(a):
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
     plan = json.load(open(plan_path, encoding='utf-8'))
     src = {s['id']: s for s in plan['sources']}
-    # 数は部品（装備の形）を外した形で測る：写真の影絵は機関砲・ドームなどの小さい装備を拾わないことがあり、置いた部品が減点になる。
-    # 部品の位置は --parts の絵（big_*.jpg）で目で確かめる（--parts と --write は併せて使わない）
-    if a.parts and a.write:
-        raise SystemExit('--parts（部品込みの絵）と --write（数の書き込み）は併せて使わない')
-    old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=a.parts)
+    # 数は画面と同じ形（部品＝装備の形を置いた形）で測る。--no-parts は部品を外した形で測って絵を出す（数が下がったとき、
+    # 上部構造の形のせいか、部品の位置のせいかを切り分ける。書き込む数には使わないので --write とは併せない）
+    if a.no_parts and a.write:
+        raise SystemExit('--no-parts（部品を外した形）と --write（数の書き込み）は併せて使わない')
+    old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=not a.no_parts)
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)
     sp = ships_plan(a.cls)
@@ -565,6 +565,7 @@ def cmd_check(a):
         results.append(r)
         print(json.dumps(r, ensure_ascii=False))
         if a.write:
+            ck.pop('contour_m', None); ck.pop('old_contour_m', None)  # 輪郭が取れなかったときに古い数を残さない
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
                       **({'contour_m': r['new']['contour_m'], 'old_contour_m': r['old']['contour_m']} if 'contour_m' in r['new'] and 'contour_m' in r['old'] else {}),
                       reproj_px=r['reproj_px'], max_px=r['max_px'], delta_upper=r['delta_upper'], sign_stable=r['sign_stable'], f_px=r['f_px'], fov_deg=r['fov_deg'], pose='keypoints', shape=new['shape'])
@@ -661,7 +662,7 @@ def main():
     g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.set_defaults(fn=cmd_suggest)
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
-    c.add_argument('--out'); c.add_argument('--parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
+    c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
     a = ap.parse_args(); a.fn(a)
 
 

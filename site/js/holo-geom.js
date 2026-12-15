@@ -239,7 +239,7 @@ export function buildHolo(THREE, s, clip = {}) {
           if (x >= wlB) return 0;
           const c = Math.max(wlS, x);
           if (wl) return Math.max(0, (wl.zs(c) - wl.zp(c)) / 2);
-          return Math.max(0, dHalf(rm(c, wlS, wlB)) - Math.max(0, ref(c)) * Math.tan((tabAt(F.flare, uOf(c)) * fl0 * Math.PI) / 180));
+          return Math.max(0, dHalf(rm(c, wlS, wlB)) - Math.max(0, ref(c)) * Math.tan((Math.min(60, Math.max(0, tabAt(F.flare, uOf(c)) * fl0)) * Math.PI) / 180)); // 掛けた後の角は 0〜60° に切る
         };
         const full = ylo < -0.5;
         const keel = (x) => {

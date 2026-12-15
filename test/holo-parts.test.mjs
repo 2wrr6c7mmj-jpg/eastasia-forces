@@ -232,7 +232,7 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   const under = (bb) => bb.auto.filter((a) => a.ra < X(155) && a.rb > X(157) && a.y0 < 8).length;
   assert.ok(under(buildShape(T, bare)) > 0 && under(b) === under(buildShape(T, bare)), '砲身の下の柱');
   // 高さは写真の値と合う（機関砲の上の端 14.3 m、ドームの中心 前 12.6・後 17.5 m）
-  const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.2, 1e-6); near(ciws.bbox[1][1], 14.5, 0.05, '機関砲の上の端');
+  const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.2, 1e-6); near(ciws.bbox[1][1], 14.5, 0.05, '機関砲の上の端'); // 台の屋根は 10.2 m（段）。#40 のときは側面図の 10.0 m に置き、上の端は 14.3 m だった
   const ram = by('CN-eq-HHQ-10')[0]; near(ram.at[1], 10.6, 0.3, 'HHQ-10 の底は格納庫の屋根');
   near((ram.bbox[0][0] + ram.bbox[1][0]) / 2, ram.at[0], 0.01, 'HHQ-10 の箱は台の真上');
   const domes = by('gen-satcom-dome-2m3').sort((p, q) => q.at[0] - p.at[0]); assert.equal(domes.length, 2);

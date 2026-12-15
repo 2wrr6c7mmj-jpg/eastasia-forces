@@ -124,7 +124,8 @@ export function planShapeOf(plan) {
   return g;
 }
 /** 形の hash（平面の形・側面図の外形・組み立ての仕組みの版。holo_fit.py が checks に書く。仕組みが変われば測り直しを求める） */
-export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline, HOLO_PLAN_GEOM])).digest('hex').slice(0, 12);
+// 船体の型を書いた艦級は、型の表（HULL_FORMS）の値も入れる（表を直したら、その型の艦級だけ測り直しを求める）
+export const planShapeHash = (plan, outline) => createHash('sha256').update(JSON.stringify([planShapeOf(plan), outline, HOLO_PLAN_GEOM, ...(plan.hull?.form ? [HULL_FORMS[plan.hull.form] ?? null] : [])])).digest('hex').slice(0, 12);
 
 /** 平面の外形（half と center、か port と stbd の [艦尾からの m, z] の並び）を確かめ、x → [左舷の z, 右舷の z] と x の範囲を返す */
 function planOutline(o, where, Lm, fail) {
@@ -250,6 +251,7 @@ export function holoPlan(plan, s, ctx = {}) {
     if (!(num(kn.y) && kn.y > 0 && kn.y < 60) && !tabOk) fail('hull.knuckle.y が高さ（数）か、艦尾から艦首へ並ぶ [x, 高さ] の表でない');
     if (!num(kn.in_deg) || kn.in_deg < 0 || kn.in_deg > 30) fail(`hull.knuckle.in_deg（${kn.in_deg}）が 0〜30 の外`);
   }
+  if (h.form !== undefined && h.flare_deg !== undefined && (h.flare_deg < 0 || h.flare_deg > 16)) fail(`hull.flare_deg（${h.flare_deg}）が、船体の型と書くときの 0〜16 の外（型の表が艦首で 3.5 倍まで開く）`);
   if (h.form !== undefined && !Object.hasOwn(HULL_FORMS, h.form)) fail(`hull.form（${h.form}）が船体の型（${Object.keys(HULL_FORMS).join('・')}）に無い`);
   meta(h, 'hull', 'hull');
   // 張り出す板
@@ -403,6 +405,8 @@ export function holoPlan(plan, s, ctx = {}) {
   const readShape = blocks.some((b) => b.profile || b.levels);
   if (shapeFrom.size && !readShape) fail('shape_from の写真があるのに、写真から読んだ形（profile・levels）が無い');
   if (readShape && !shapeFrom.size) fail('profile・levels を読んだ写真を checks の shape_from で示す');
+  // 段の出典に挙げた写真は形を読んだ写真。確かめに数えない印（shape_from）が無ければ止める
+  blocks.forEach((b, i) => { if (b.levels) for (const id of b.src) if (src.get(id)?.kind === 'photo' && !shapeFrom.has(id)) fail(`blocks[${i}]（段）の出典の写真 ${id} に shape_from が無い（形を読んだ写真は確かめに数えない）`); });
   const verify = photos.filter((r) => !shapeFrom.has(r.id));
   // 向きの違う写真が 3 枚に足りないときは、理由（photo_shortage）を書いたときだけ通し、画面にも足りないと出す（設計 §8.1）
   if (badShortage(plan.photo_shortage)) fail('photo_shortage は理由の文');
@@ -422,10 +426,13 @@ export function holoPlan(plan, s, ctx = {}) {
   const lic = [...new Set(photos.map((r) => r.license))];
   const short = enough ? '' : '（向きの違う写真が足りず、確かめは不十分）';
   const conf = lo === hi ? lo : `${lo}〜${hi}`;
-  const read = shapeFrom.size ? `${blocks.some((b) => b.levels) ? '上部構造の段の前後と高さ' : '側面の一部の形'}は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
-  const text = `平面と幅：${from.join('・')}で測った値${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
+  const lv = blocks.some((b) => b.levels);
+  const read = shapeFrom.size ? `${lv ? '上部構造の高さと前後' : '側面の一部の形'}は別の写真 ${shapeFrom.size} 枚から読んだ。` : '';
+  // 段の艦級：出典に運営の推定を持つブロックがあれば、幅の一部が推定であることを行に出す
+  const estW = lv && blocks.some((b) => b.src.some((id) => src.get(id)?.kind === 'analysis')) ? '（衛星画像で読めない幅は推定）' : '';
+  const text = `平面と幅：${from.join('・')}で測った値${estW}${plan.from ? `（${plan.from.class} から全長の比で流用）` : ''}。${read}写真 ${verify.length} 枚（${lic.join('・')}）と重ねて確かめた${short}。確度 ${conf}`;
   const links = photos.map((r, i) => [`写真${i + 1}`, r.url]);
-  return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, conf, sat: kinds.some((r) => r.kind === 'satellite') } };
+  return { geo: planShapeOf(plan), meta: { text, links, photos: verify.length, shape_photos: shapeFrom.size, ...(lv ? { levels: true } : {}), conf, sat: kinds.some((r) => r.kind === 'satellite') } };
 }
 
 /** 1 艦級の立体のデータを確かめ、画面に要る分だけにする。崩れていれば止める */
