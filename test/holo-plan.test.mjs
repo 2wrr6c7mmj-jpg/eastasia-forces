@@ -718,7 +718,7 @@ test('精密にした艦級（平面に船体の型か段を書いた艦級）�
   const fx = readJson('test/fixtures/holo-plan-digest.json');
   const ids = plans.filter((id) => planDetailed(ship(id).plan));
   assert.ok(ids.includes('CN-cls-055'), '055 型が精密にした艦級に入っていない');
-  assert.equal(planDetailed(ship('CN-cls-052D').plan), false);
+  assert.equal(planDetailed(ship('CN-cls-054A').plan), false);
   assert.equal(planDetailed(undefined), false);
   for (const id of ids) {
     const f = fx[id];
@@ -784,7 +784,7 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
     assert.ok(Math.abs(d([4, 3, 0]) - 2.4) < 1e-12, '斜辺の外'); assert.ok(Math.abs(d([7, 0, 4]) - 5) < 1e-12); assert.ok(Math.abs(d([0, 6, 4]) - 5) < 1e-12);
     assert.ok(Math.abs(d([0.5, 1, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0]) - 1) < 1e-12, '一直線'); assert.ok(Math.abs(d([3, 4, 0], A, A, A) - 5) < 1e-12, '1 点'); }
   // 前の作り（側面図の押し出し）の艦級は、離れた点があっても止めない（精密にするときに点も読み直す）
-  const d = ship('CN-cls-052D'), dg = holoGeometry(d);
+  const d = ship('CN-cls-054A'), dg = holoGeometry(d);
   assert.ok(planPointGaps(T, dg, d.plan).some((g) => g.gap > PLAN_POINT_TOL));
   assert.deepEqual(holoPlanBuild(T, dg, d.plan, d.id), { points: 0, max: 0 });
   // 型か段を書けば見る
