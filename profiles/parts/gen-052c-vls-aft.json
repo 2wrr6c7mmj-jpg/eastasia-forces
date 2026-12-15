@@ -1,0 +1,89 @@
+{
+ "id": "gen-052c-vls-aft",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-06-12）の写真 i-642（艦番号 151、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150612_06.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-06-12"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-07-18）の写真 i-643（艦番号 150、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150718_01.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-07-18"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "蓋の径",
+   "v": 3.6,
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "C",
+   "note": "左舷の写真 2 枚で、前後に並ぶ丸い蓋の 1 つの写りから"
+  },
+  {
+   "what": "並びの前後",
+   "v": 7.6,
+   "bbox": "x",
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "格納庫の屋根の前寄りの蓋の並びは、艦尾から 27.0〜34.9 m（2 枚の写真）"
+  },
+  {
+   "what": "並びの左右",
+   "v": 3.6,
+   "bbox": "z",
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横に近い写真では左右の位置は読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    -2.0,
+    0,
+    0
+   ],
+   "r0": 1.8,
+   "r1": 1.8,
+   "h": 0.4,
+   "n": 16
+  },
+  {
+   "kind": "frustum",
+   "at": [
+    2.0,
+    0,
+    0
+   ],
+   "r0": 1.8,
+   "r1": 1.8,
+   "h": 0.4,
+   "n": 16
+  }
+ ],
+ "conf": "C",
+ "note": "格納庫の屋根の前寄りの、回転式の VLS（2 基）の丸い蓋。写真では前後に並んで見える（左右の位置は読めず、中心線に置いた）。原点は並びの真ん中の屋根の面"
+}

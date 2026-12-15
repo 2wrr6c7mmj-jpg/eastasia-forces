@@ -1,0 +1,101 @@
+{
+ "id": "CN-eq-346",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-06-12）の写真 i-642（艦番号 151、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150612_06.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-06-12"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-07-18）の写真 i-643（艦番号 150、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150718_01.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-07-18"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "面の幅",
+   "v": 5.0,
+   "bbox": "z",
+   "src": [
+    "P1",
+    "P2",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "左舷の写真 2 枚で、斜めの面の前後の写りが 3.1〜4.5 m。面が艦の軸に約 45° で付くとして（推定）、幅は約 4.4〜6.4 m。間の 5.0 m"
+  },
+  {
+   "what": "面の高さ（壁に沿った長さ）",
+   "v": 5.0,
+   "bbox": "y",
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "C",
+   "note": "左舷の写真 2 枚で、面の下の縁は 9.5〜10.2 m、上の縁は 14.5〜15.2 m"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "panel",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    5.0,
+    5.0
+   ],
+   "normal": {
+    "az": 0,
+    "el": 0
+   },
+   "t": 0.15
+  },
+  {
+   "kind": "wire",
+   "pts": [
+    [
+     0.03,
+     -2.5,
+     -2.5
+    ],
+    [
+     0.03,
+     2.5,
+     -2.5
+    ],
+    [
+     0.03,
+     2.5,
+     2.5
+    ],
+    [
+     0.03,
+     -2.5,
+     2.5
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "borrowed_from": "CN-eq-346A",
+ "conf": "C",
+ "note": "上部構造に埋め込んだ平らなアンテナの面 1 枚（板と縁の線）。形は 346A 型の部品と同じ作りで、大きさを写真に合わせた。素子や面の中の細部は写真で見分けられないので作らない。原点は面の表の真ん中、面は前（+x）を向く"
+}
