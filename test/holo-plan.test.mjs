@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
-import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, PLAN_POINT_TOL } from '../scripts/holo.mjs';
+import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, triDist2, PLAN_POINT_TOL, PLAN_PROFILE_TOL } from '../scripts/holo.mjs';
 import { buildHolo as buildShape, deckLine, HULL_FORMS } from '../site/js/holo-geom.js';
 import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
@@ -753,8 +753,36 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
     const p = structuredClone(s.plan); f(p.checks[0].keypoints);
     assert.throws(() => holoPlanBuild(T, geo, p, s.id), new RegExp(`CN-cls-055：平面（plan）：確かめの点「.+」（写真 ${p.checks[0].photo}）が形の面から 1\\.\\d\\d m 離れている`));
   }
-  // 0.4 m なら通る（幅は ${PLAN_POINT_TOL} m）
-  { const p = structuredClone(s.plan); p.checks[0].keypoints[top].at[1] += 0.4; assert.ok(holoPlanBuild(T, geo, p, s.id).max > 0.3); }
+  // 幅は 0.5 m：屋根の真上 0.45 m の点は通り、0.55 m の点は止まる。道具（holo_fit.py）の知らせも同じ値
+  assert.equal(PLAN_POINT_TOL, 0.5); assert.equal(PLAN_PROFILE_TOL, 0.3);
+  const one = (at, over = {}) => ({ ...s.plan, ...over, checks: [{ photo: 'X', keypoints: [{ what: '試し', at, px: [0, 0] }] }] });
+  assert.ok(Math.abs(holoPlanBuild(T, geo, one([110, 18.75, 6]), s.id).max - 0.45) < 0.005);
+  assert.throws(() => holoPlanBuild(T, geo, one([110, 18.85, 6]), s.id), /形の面から 0\.55 m 離れている（0\.5 m まで/);
+  { const py = readFileSync(join(ROOT, 'profiles/tools/holo_fit.py'), 'utf8');
+    assert.equal(Number(/^POINT_TOL = ([\d.]+)$/m.exec(py)[1]), PLAN_POINT_TOL); assert.equal(Number(/^PROFILE_TOL = ([\d.]+)$/m.exec(py)[1]), PLAN_PROFILE_TOL); }
+  // 前後：点の x は艦尾からの m（length_m）で、立体の長さ（側面図の長さ）へ比で写す。055 は 179.5 m と 180 m で違うので、艦首の先の 2 m 前の点は、比で写すと 2 m、そのまま足すと 0.5 m ずれる
+  const b0 = buildShape(T, geo);
+  assert.ok(Math.abs((b0.xb - b0.xa) - s.plan.length_m) > 0.3, '055 の立体の長さと length_m が同じ（この試しが効かない）');
+  const bowTip = s.plan.checks[0].keypoints.find((k) => k.what === '艦首の先').at;
+  assert.ok(probe(bowTip) < 0.1, `艦首の先：${probe(bowTip)}`);
+  assert.ok(Math.abs(probe([bowTip[0] + 2, bowTip[1], 0]) - 2) < 0.1, `艦首の先の 2 m 前：${probe([bowTip[0] + 2, bowTip[1], 0])}`);
+  // 高さ：側面図の点は y_scale を掛け、profile（写真から読んだ側面の形）の中か縁から 0.3 m までの点には掛けない（holo_fit.py の kp_y と同じ決まり）
+  const g1 = (at, over) => planPointGaps(T, geo, one(at, over))[0].gap;
+  assert.ok(Math.abs(g1([110, 20, 6], { y_scale: { v: 1.1 } }) - (22 - 18.3)) < 0.01);
+  assert.ok(Math.abs(g1([110, 20, 6], { y_scale: 1.1 }) - (22 - 18.3)) < 0.01);
+  const prof = { y_scale: { v: 1.1 }, blocks: [...s.plan.blocks, { name: '試しの形', profile: [[105, 19], [115, 19], [115, 21], [105, 21]] }] };
+  assert.ok(Math.abs(g1([110, 20, 6], prof) - 1.7) < 0.01, 'profile の中の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.25, 6], prof) - 2.95) < 0.01, 'profile の縁から 0.25 m の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.35, 6], prof) - (21.35 * 1.1 - 18.3)) < 0.01, 'profile の縁から 0.35 m の点に倍率を掛けていない');
+  // 舷の外に置く大きさの物差しの車は、面に数えない（車の中の点は、舷まで離れたまま）
+  assert.ok(Math.abs(b0.carPos.z - probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) - 10.2) < 1.5 && probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) > 6, `車の中の点：${probe([s.plan.length_m / 2, 0.7, b0.carPos.z])}（車の z ${b0.carPos.z}）`);
+  // 精密の見分け：型だけ・段だけでも精密
+  { const p = structuredClone(s.plan); delete p.hull.form; delete p.hull.knuckle; assert.equal(planDetailed(p), true, '段だけ'); for (const k of p.blocks) delete k.levels; assert.equal(planDetailed(p), false); p.hull.form = 'destroyer'; assert.equal(planDetailed(p), true, '型だけ'); }
+  // 点と三角形の距離：面の真上・辺の外・頂点の外・つぶれた三角形（一直線・1 点）
+  { const A = [0, 0, 0], B = [4, 0, 0], C = [0, 3, 0], d = (p, a = A, b = B, c = C) => Math.sqrt(triDist2(p, a, b, c));
+    assert.ok(Math.abs(d([1, 1, 2]) - 2) < 1e-12); assert.ok(Math.abs(d([2, -3, 0]) - 3) < 1e-12); assert.ok(Math.abs(d([-3, -4, 0]) - 5) < 1e-12);
+    assert.ok(Math.abs(d([4, 3, 0]) - 2.4) < 1e-12, '斜辺の外'); assert.ok(Math.abs(d([7, 0, 4]) - 5) < 1e-12); assert.ok(Math.abs(d([0, 6, 4]) - 5) < 1e-12);
+    assert.ok(Math.abs(d([0.5, 1, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0]) - 1) < 1e-12, '一直線'); assert.ok(Math.abs(d([3, 4, 0], A, A, A) - 5) < 1e-12, '1 点'); }
   // 前の作り（側面図の押し出し）の艦級は、離れた点があっても止めない（精密にするときに点も読み直す）
   const d = ship('CN-cls-052D'), dg = holoGeometry(d);
   assert.ok(planPointGaps(T, dg, d.plan).some((g) => g.gap > PLAN_POINT_TOL));
@@ -771,6 +799,12 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
     list.find((x) => x.id === 'CN-cls-055').plan.checks[0].keypoints[top].at[1] += 1.5;
     writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(list));
     assert.throws(() => buildHolo(tmp, classIds), /CN-cls-055：平面（plan）：確かめの点/);
+    // 画面と同じ形（部品込み）で測る：主砲の胴の囲みでは側面図の柱を作らないので、柱の上 0.3 m の点は、部品なしの形なら 0.30 m（通る）、部品込みなら 0.57 m（止まる）
+    assert.ok(Math.abs(probe([149.6, 8.3, 0]) - 0.3) < 0.02 && Math.abs(probe([149.6, 8.3, 0], d55) - 0.57) < 0.02, `${probe([149.6, 8.3, 0])}・${probe([149.6, 8.3, 0], d55)}`);
+    const l2 = structuredClone(ships);
+    l2.find((x) => x.id === 'CN-cls-055').plan.checks[0].keypoints[top].at = [149.6, 8.3, 0];
+    writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(l2));
+    assert.throws(() => buildHolo(tmp, classIds), /CN-cls-055：平面（plan）：確かめの点「.+」（写真 .+）が形の面から 0\.5[5-9] m 離れている/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

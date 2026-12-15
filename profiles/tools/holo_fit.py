@@ -14,7 +14,7 @@
       plan の checks の各写真について、点から向きを決め、旧・新の立体の影絵を同じ向きで写真の影絵と比べる。
       写真は <置き場>/<艦級>/<出典の id>.jpg、影絵は同じ名の _mask.png（写真・影絵はリポジトリに入れない）。
       --write で plan の checks の数（iou・upper_iou・old_iou・old_upper_iou・reproj_px）を書き直す。
-      --out に、写真・旧・新を同じ向きで重ねた絵（cmp_*.jpg）、大きい重ね絵（big_*.jpg。上に読んだ点と立体の点の写り）、
+      --out（リポジトリの外。中なら止まる）に、写真・旧・新を同じ向きで重ねた絵（cmp_*.jpg）、大きい重ね絵（big_*.jpg。上に読んだ点と立体の点の写り）、
       食い違いの絵（diff_*.jpg。立体だけの所が赤、写真だけの所が青。上が旧、下が新）を置く。
       数は画面と同じ形（部品込み）で測る。--no-parts は部品を外した形で測る（数が下がった理由が上部構造の形か部品の位置かを切り分ける。--write とは併せない）
       部品を置いた艦級は、置いた部品 1 つずつの輪郭と線を写真に写した絵（parts_*.jpg。全体と前後 3 分けの拡大、番号は配置の順）も置く。
@@ -26,7 +26,7 @@
   python3 profiles/tools/holo_fit.py sat <艦級> --lat <緯度> --lon <経度> --out <絵の置き場> [--version 20512] [--stern x,y --bow x,y] [--crop a,b] [--ppm n]
       衛星画像（Esri World Imagery Wayback）のタイル 5×5 枚を取って並べる。--stern・--bow が無ければ画素の目盛を付けて書く（艦尾と艦首の先を読む）。
       あれば艦の向きに回し、艦尾からの m と中心線からの m（右舷が +）の目盛を付けた平面図を書く（--crop で前後の範囲を拡大）。測った全長も出す。
-      画像は保存・公開しない（--out はリポジトリの外。使うのは、なぞった値と出典の表示だけ）
+      取ったタイルと絵は --out に残る（リポジトリの中なら止まる）。画像は公開しない・リポジトリに入れない（使うのは、なぞった値と出典の表示だけ）
 
 数:
   iou       水面より上の影絵の重なり（写真の影絵と立体の影絵の 交わり÷合わせ）
@@ -40,8 +40,8 @@ import cv2
 import numpy as np
 from scipy.optimize import least_squares
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.realpath(__file__))
+ROOT = os.path.realpath(os.path.join(HERE, '..', '..'))
 WORK = 1000  # 比べる解像度（写真の艦の切り出しの幅を 1000 px にそろえる）
 
 
@@ -648,7 +648,7 @@ SAT_URL = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imager
 def cmd_sat(a):
     """衛星画像（Esri World Imagery Wayback）のタイルを取り、艦の向きに回して、艦尾からの m と中心線からの m の目盛を付けた平面図を書く。
     --stern・--bow（並べた絵の上の画素）を書かなければ、並べた絵に画素の目盛を付けて書く（艦尾と艦首の画素を読むための絵）。
-    画像は保存・公開しない（置き場はリポジトリの外。なぞった値だけを、出典の表示と一緒に使う）"""
+    取ったタイルは置き場の tiles/ に残す（取り直さないため）。置き場はリポジトリの外。画像は公開しない（なぞった値だけを、出典の表示と一緒に使う）"""
     out = out_of_repo(a.out)
     z, n = int(a.zoom), int(a.tiles)
     N = 2 ** z
@@ -737,6 +737,8 @@ def cmd_check(a):
     # 上部構造の形のせいか、部品の位置のせいかを切り分ける。書き込む数には使わないので --write とは併せない）
     if a.no_parts and a.write:
         raise SystemExit('--no-parts（部品を外した形）と --write（数の書き込み）は併せて使わない')
+    if a.out:
+        a.out = out_of_repo(a.out)  # 写真を写した絵（cmp・big・diff・parts）をリポジトリの中に書かない
     old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=not a.no_parts)
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)

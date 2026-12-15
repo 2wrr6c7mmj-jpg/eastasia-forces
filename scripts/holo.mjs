@@ -687,7 +687,7 @@ function onProfile(plan, at) {
 }
 
 /** 点 p と三角形 a・b・c の一番近い距離の 2 乗（Ericson『Real-Time Collision Detection』5.1.5 の場合分け） */
-function triDist2(p, a, b, c) {
+export function triDist2(p, a, b, c) {
   const sub = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
   const d2 = (q) => { const e = sub(p, q); return dot(e, e); };
   const mix = (o, u, s, v, t) => [o[0] + u[0] * s + v[0] * t, o[1] + u[1] * s + v[1] * t, o[2] + u[2] * s + v[2] * t];
@@ -709,7 +709,7 @@ function triDist2(p, a, b, c) {
   return d2(mix(a, ab, vb / den, ac, vc / den));
 }
 
-/** 組んだ立体の面（船体・上部構造・側面図の柱。部品・搭載車両・切り口の板・線は除く）を、立体の座標の三角形の並びにする */
+/** 組んだ立体の面（船体・上部構造・側面図の柱）を、立体の座標の三角形の並びにする。部品・大きさの物差しの車・開口の印の板（壁の 0.05 m 外に貼る暗い板）・線は面に数えない */
 function surfaceTris(THREE, b) {
   b.G.updateMatrixWorld(true);
   const T = [], v = new THREE.Vector3();
@@ -762,7 +762,7 @@ export function holoPlanBuild(THREE, geo, plan, id = '?') {
 /**
  * 壁に貼る板（板と線だけの部品。レーダーの面など）が、壁の面のすぐ外にあることを確かめる：
  * 置かれた板の表の真ん中と 4 隅（縁から少し内）から壁へ当てて、WALL_PANEL_GAP の間で当たること。
- * 壁から浮いた板・壁に埋まった板・壁と向きの違う板・壁の縁からはみ出した板を止める。高さは配置に書く（落とす先が壁の途中になるので）。
+ * 壁から浮いた板・壁に埋まった板・壁と向きの違う板・壁の縁からはみ出した板・形の内側に内向きに置いた板を止める。高さは配置に書く（落とす先が壁の途中になるので）。
  * geo は画面に送る立体のデータ（fit・parts を含む）。返り値：確かめた板の数
  */
 export function holoWallPanels(THREE, geo, id = '?') {
@@ -783,7 +783,7 @@ export function holoWallPanels(THREE, geo, id = '?') {
     for (const sh of geo.parts[m.part].shapes.filter((s) => s.kind === 'panel')) {
       for (const pl of placeParts([m], { [m.part]: { shapes: [sh, { kind: 'wire', pts: [sh.at, sh.at] }] } }, { X })) {
         const V = []; for (let i = 0; i < pl.pos.length; i += 3) { const v = V3(pl.pos, i); if (!V.some((q) => q.distanceTo(v) < 1e-6)) V.push(v); }
-        const where = `${m.part}（艦尾から ${m.at[0]} m・高さ ${m.at[1]} m・z ${pl.at[2]}）`;
+        const where = `${m.part}（艦尾から ${m.at[0]} m・高さ ${m.at[1]} m・z ${+pl.at[2].toFixed(2)}）`;
         if (V.length !== 8) fail(`壁に貼る板 ${where} の角が 8 つでない（大きさか厚さが 0）`);
         // 板の法線：一番広い三角形の法線（板は厚さの向きがいちばん薄い）。表は、板の中心から見て表の真ん中の側
         let nrm = null, area = 0;
@@ -796,6 +796,10 @@ export function holoWallPanels(THREE, geo, id = '?') {
           const hit = ray.intersectObjects(walls, false)[0], gap = hit ? hit.distance - 1 : Infinity;
           if (!(gap > WALL_PANEL_GAP[0] && gap < WALL_PANEL_GAP[1])) fail(`壁に貼る板 ${where} の表の点が、壁の面から ${Number.isFinite(gap) ? gap.toFixed(2) : '∞'} m（${WALL_PANEL_GAP[0]}〜${WALL_PANEL_GAP[1]} m の間に置く。浮き・埋まり・向きの違い・壁の縁からのはみ出しを見る）`);
         }
+        // 板は形の外にあること（壁までの距離が合っていても）：表の真ん中から表の向きへ進んで、形の面を奇数回くぐるなら、板は形の中にある（壁の内側に、内向きに置いている）。
+        // 形の面は両面に当たるので、下の「壁までの距離」だけでは、壁の裏のすぐ内側に置いた内向きの板を見分けられない
+        ray.set(mid.clone().addScaledVector(nrm, 1e-3), nrm);
+        if (ray.intersectObjects(walls, false).length % 2) fail(`壁に貼る板 ${where} が形の内側にある（表が内を向いている。向き（yaw）と位置を見る）`);
         n++;
       }
     }

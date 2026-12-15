@@ -327,13 +327,21 @@ test('壁に貼る板（板と線だけの部品）：配置のある全艦級�
   // 055 の前の板（艦橋の前の斜めの面）を崩す
   const bad = (f, re) => { const d = dataOf('CN-cls-055'); const m = d.fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110); f(m, d); assert.throws(() => holoWallPanels(T, d, 'CN-cls-055'), re); };
   bad((m) => { m.at[2] += 0.8; }, /CN-cls-055：配置（fit）：壁に貼る板 CN-eq-346B.+壁の面から (0\.[4-9]\d|1\.\d\d) m/); // 浮く
-  bad((m) => { m.at[2] -= 0.6; }, /壁の面から (-\d|∞|0\.0[01])/); // 埋まる
+  bad((m) => { m.at[2] -= 0.6; }, /壁の面から (-0\.\d\d|∞) m|形の内側/); // 埋まる
   bad((m) => { m.tilt = 0; }, /壁の面から/); // 壁の傾きと合わない
   bad((m) => { m.yaw += 25; }, /壁の面から/); // 壁の向きと合わない
   bad((m) => { m.at[1] += 2.5; }, /壁の面から/); // 壁の上の縁からはみ出す
   bad((m) => { m.at[1] = null; }, /壁に貼る板（CN-eq-346B）は位置（at）に高さを書く/);
   bad((m, d) => { d.parts['CN-eq-346B'].shapes[0].size = [9, 4]; }, /壁の面から/); // 大きすぎて壁の縁からはみ出す
-  assert.ok(WALL_PANEL_GAP[0] > 0 && WALL_PANEL_GAP[1] < 0.5);
+  // 幅は 0.02〜0.35 m。中央の上部構造の右舷の壁（艦尾から 77 m・高さ 12.5 m で z 6.672、内へ 8.47° 傾く）に 1 m 角の板を、壁から g だけ外に置いて境目を見る
+  assert.deepEqual(WALL_PANEL_GAP, [0.02, 0.35]);
+  const wallZ = 7.0 - ((12.5 - 10.3) * 0.7) / 4.7, tilt = (Math.atan(0.7 / 4.7) * 180) / Math.PI;
+  const small = (z, yaw) => { const d = dataOf('CN-cls-055'); d.parts['gen-test-panel'] = { shapes: [{ kind: 'panel', at: [0, 0, 0], size: [1, 1], normal: { az: 0, el: 0 }, t: 0.1 }] }; d.fit.mounts = [{ part: 'gen-test-panel', at: [77, 12.5, z], yaw, tilt }]; return () => holoWallPanels(T, d, 'CN-cls-055'); };
+  assert.equal(small(wallZ + 0.05, 90)(), 1); assert.equal(small(wallZ + 0.3, 90)(), 1);
+  assert.throws(small(wallZ + 0.01, 90), /壁の面から 0\.01 m/); assert.throws(small(wallZ + 0.4, 90), /壁の面から 0\.40 m/);
+  assert.throws(small(wallZ - 0.17, 90), /壁の面から -0\.17 m/); // 壁に埋まる
+  // 壁の内側に、内向きに置いた板（壁の裏まで 0.17 m）：形の面は両面に当たるので、距離だけでは通ってしまう。形の内側にあることで止める
+  assert.throws(small(wallZ - 0.17, 270), /壁に貼る板 gen-test-panel.+が形の内側にある/);
   // 公開の出力の組み立て（profiles/fit から）でも止まる
   const tmp = mkdtempSync(join(tmpdir(), 'eaf-wall-'));
   try {
