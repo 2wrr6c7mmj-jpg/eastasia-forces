@@ -1,0 +1,162 @@
+{
+ "id": "CN-eq-730",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2018-04-20"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "全体の高さ（台の下から追尾レーダーの覆いの上まで）",
+   "v": 3.5,
+   "bbox": "y",
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "左舷の側面の写真（艦番号 119）で、01 甲板の台の上 9.8 m から上の端 13.3 m"
+  },
+  {
+   "what": "砲塔の前後（砲身を除く）",
+   "v": 2.4,
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "写真で艦尾から 105.1〜107.6 m"
+  },
+  {
+   "what": "砲塔の箱の高さ",
+   "v": 1.9,
+   "src": [
+    "P2"
+   ],
+   "conf": "B"
+  },
+  {
+   "what": "砲身の束の先（中心から）",
+   "v": 1.7,
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "写真で艦尾から 108.0 m"
+  },
+  {
+   "what": "追尾レーダーの覆い（白い筒）の径と高さ",
+   "v": 1.1,
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "径 約 1.1 m、高さ 約 1.4 m。砲塔の後ろ寄りに立つ"
+  },
+  {
+   "what": "砲塔の幅",
+   "v": 2.2,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横の写真では読めない（推定）"
+  },
+  {
+   "what": "台の径",
+   "v": 2.7,
+   "src": [
+    "P2",
+    "EST"
+   ],
+   "conf": "C"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 1.35,
+   "r1": 1.25,
+   "h": 0.2,
+   "n": 16
+  },
+  {
+   "kind": "box",
+   "at": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    2.4,
+    1.9,
+    2.2
+   ]
+  },
+  {
+   "kind": "tube",
+   "a": [
+    1.0,
+    1.15,
+    0
+   ],
+   "b": [
+    1.7,
+    1.15,
+    0
+   ],
+   "r": 0.2,
+   "n": 9
+  },
+  {
+   "kind": "frustum",
+   "at": [
+    -0.35,
+    2.1,
+    0
+   ],
+   "r0": 0.55,
+   "r1": 0.5,
+   "h": 1.4,
+   "n": 12
+  },
+  {
+   "kind": "box",
+   "at": [
+    0.6,
+    2.1,
+    0
+   ],
+   "size": [
+    0.45,
+    1.0,
+    0.5
+   ]
+  }
+ ],
+ "conf": "B",
+ "note": "原点は台の下の中心。前（+x）が砲身。砲塔の上の後ろ寄りの白い筒は追尾レーダーの覆い、前寄りの箱は光学の追尾の機器。砲身は 7 本の束を 1 本の筒にした"
+}
