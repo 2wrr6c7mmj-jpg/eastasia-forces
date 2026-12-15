@@ -72,6 +72,7 @@ test('資料の表：分かっている値（仕様）', () => {
   assert.deepEqual([c.P3.file, c.P3.width, c.P3.size], ['538_Yantai_.jpg', 1920, [1920, 1080]]);
 });
 
+// 試験のファイルは discover で読む（python 3.12 以前は、パスで渡すと test.<名前> として読み、標準ライブラリの test パッケージと当たって読めない）
 function py(args) {
   return spawnSync('python3', args, { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
 }
@@ -79,11 +80,11 @@ const hasPython = py(['--version']).status === 0;
 const hasCv2 = hasPython && py(['-c', 'import cv2, numpy, scipy']).status === 0;
 
 test('取得・表の形の試験（python3、標準ライブラリだけ。ネットワーク・pdfimages は使わない）', { skip: !hasPython && 'python3 が無い' }, () => {
-  const r = py(['-m', 'unittest', 'test/holo_sources_test.py']);
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_sources_test.py']);
   assert.equal(r.status, 0, r.stderr);
 });
 
 test('道具の試験：fetch の流れ・--span の絵の大きさ・部品のはみ出し・引数の誤り（python3・cv2・numpy・scipy が要る）', { skip: !hasCv2 && 'cv2・numpy・scipy が無い' }, () => {
-  const r = py(['-m', 'unittest', 'test/holo_fit_test.py']);
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_fit_test.py']);
   assert.equal(r.status, 0, r.stderr);
 });
