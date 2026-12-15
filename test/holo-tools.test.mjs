@@ -5,8 +5,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -84,7 +85,30 @@ test('取得・表の形の試験（python3、標準ライブラリだけ。ネ�
   assert.equal(r.status, 0, r.stderr);
 });
 
-test('道具の試験：fetch の流れ・--span の絵の大きさ・部品のはみ出し・引数の誤り（python3・cv2・numpy・scipy が要る）', { skip: !hasCv2 && 'cv2・numpy・scipy が無い' }, () => {
+test('道具の試験：fetch（--prepare を含む）の流れ・--span・--per-block の絵の大きさ・部品のはみ出し・ブロックごとの重なり・表の書き出し・引数の誤り（python3・cv2・numpy・scipy が要る）', { skip: !hasCv2 && 'cv2・numpy・scipy が無い' }, () => {
   const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_fit_test.py']);
   assert.equal(r.status, 0, r.stderr);
+});
+
+test('警告・一覧の試験：屋根と部品の根元・側面図の名残り・注に残った直す前の記述（python3、標準ライブラリだけ）', { skip: !hasPython && 'python3 が無い' }, () => {
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_checks_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('holo_export.mjs：高さを書いた部品の根元と真下の面（roof）・側面図の柱の幅（auto）を書き出す（052DL 型）', () => {
+  const out = join(mkdtempSync(join(tmpdir(), 'holo-export-')), 'e.json');
+  const run = spawnSync('node', ['profiles/tools/holo_export.mjs', 'CN-cls-052DL', 'new', out], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const d = JSON.parse(readFileSync(out, 'utf8'));
+  const fit = JSON.parse(readFileSync(join(ROOT, 'profiles/fit/CN-cls-052DL.json'), 'utf8'));
+  // 高さを書いた配置（null でない。壁に貼る板を除く）の数だけ入る。壁に貼る板が無い艦級でも、配置の数え方（mirror・grid）を合わせて見る
+  const per = (m) => (m.grid ? m.grid.n[0] * m.grid.n[1] : 1 + (m.mirror && m.at[2] !== 0 ? 1 : 0));
+  const explicit = fit.mounts.filter((m) => (m.grid ? m.y != null : m.at[1] !== null)).reduce((a, m) => a + per(m), 0);
+  assert.equal(d.roof_error, null);
+  assert.ok(d.roof.length > 0 && d.roof.length <= explicit, `roof ${d.roof.length} 件、高さを書いた配置 ${explicit}`);
+  for (const r of d.roof) {
+    assert.ok(Number.isInteger(r.mount) && r.mount < fit.mounts.length && typeof r.base === 'number' && (r.surface === null || typeof r.surface === 'number'));
+    assert.notEqual(fit.mounts[r.mount].at?.[1], null, '高さが null の配置（真下の面へ落とす物）は入れない');
+  }
+  assert.ok(d.auto.length > 0 && d.auto.every((a) => a.width > 0 && a.rb > a.ra && a.y1 > a.y0), '柱の幅が全部の柱に付く');
 });

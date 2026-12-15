@@ -112,7 +112,7 @@ class OutFrac(unittest.TestCase):
         self.assertIn('証拠にならない', buf.getvalue())
 
 
-class Fetch(unittest.TestCase):
+class FetchBase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         self.photos = os.path.join(self.tmp.name, 'photos'); self.sat = os.path.join(self.tmp.name, 'sat')
@@ -137,6 +137,8 @@ class Fetch(unittest.TestCase):
         self.net = FakeNet(commons=png(64, 32))
         hf.FETCHER = hs.Fetcher(run=self.net, sleep=clock.sleep, clock=clock.now)
 
+
+class Fetch(FetchBase):
     def test_fetch_places_photo_makes_mask_and_both_kinds_of_satellite_pictures(self):
         # PNG の中身は大きさの頭だけなので、変換は読めない。変換を差し替えず、JPEG を返す形で流れを見る
         self.net.commons = jpeg(64, 32)
@@ -176,6 +178,153 @@ class Fetch(unittest.TestCase):
     def test_existing_sat_command_names_are_unchanged(self):
         out, err = run_main('sat', 'CN-cls-052D', '--lat', '18.23075', '--lon', '109.67779', '--version', '48925', '--out', self.sat)
         self.assertTrue(os.path.exists(os.path.join(self.sat, 'sat_CN-cls-052D_mosaic.jpg')))
+
+
+class Prepare(FetchBase):
+    """fetch --prepare：写真・影絵・衛星画像を一度にそろえる。429 の行は飛ばして先へ進み、最後に報告する"""
+
+    def setUp(self):
+        super().setUp()
+        self.table['CN-cls-052D'] = [
+            {'id': 'P1', 'get': 'commons', 'file': 'a.jpg', 'width': 64, 'size': [64, 32]},
+            {'id': 'P2', 'get': 'commons', 'file': 'b.jpg', 'width': 64, 'size': [64, 32]},
+            {'id': 'P3', 'get': 'commons', 'file': 'c.jpg', 'width': 64, 'size': [64, 32]},
+            self.table['CN-cls-052D'][2]]
+        self.net.commons = jpeg(64, 32)
+        self.clock = Clock()
+
+        def mixed(args):
+            if args[0] == 'curl' and 'b.jpg' in args[-1]:
+                self.net.calls.append(list(args))
+                return type('R', (), {'stdout': '429', 'stderr': '', 'returncode': 0})()
+            return self.net(args)
+        hf.FETCHER = hs.Fetcher(run=mixed, sleep=self.clock.sleep, clock=self.clock.now)
+
+    def test_skips_the_429_row_keeps_going_and_reports(self):
+        out, err = run_main('fetch', 'CN-cls-052D', '--photos', self.photos, '--prepare')
+        d = os.path.join(self.photos, 'CN-cls-052D')
+        self.assertTrue(os.path.exists(os.path.join(d, 'P1.jpg'))); self.assertTrue(os.path.exists(os.path.join(d, 'P3.jpg')))
+        self.assertFalse(os.path.exists(os.path.join(d, 'P2.jpg')))
+        self.assertEqual(self.masks, [os.path.join(d, 'P1_mask.png'), os.path.join(d, 'P3_mask.png')])  # 飛ばした行の影絵は作らない
+        self.assertIn('P2：飛ばした', out); self.assertIn("飛ばした行 ['P2']", out); self.assertIn('--only P2', out)
+        self.assertEqual(len([u for u in self.net.urls() if 'commons' in u]), 3)  # 429 の後も残りの行を取る。取り直しはしない
+        self.assertTrue(all(w >= hs.COMMONS_GAP_S - 1e-6 for w in self.clock.slept) and len(self.clock.slept) == 2)  # 1 枚ごとに 20 秒あける
+        ua = {c[c.index('-A') + 1] for c in self.net.calls if c[0] == 'curl'}
+        self.assertEqual(ua, {hs.USER_AGENT})  # 名乗りは変えない
+
+    def test_sat_dir_defaults_next_to_photos_and_both_satellite_kinds_are_made(self):
+        run_main('fetch', 'CN-cls-052D', '--photos', self.photos, '--prepare', '--only', 'P1,S3')
+        self.assertTrue(os.path.exists(os.path.join(self.sat, 'sat_CN-cls-052D_S3_mosaic.jpg')))
+
+    def test_without_prepare_429_still_stops(self):
+        with self.assertRaisesRegex(SystemExit, '429 で止めた'):
+            run_main('fetch', 'CN-cls-052D', '--photos', self.photos)
+        self.assertEqual(self.masks, [])
+
+    def test_second_prepare_does_not_refetch_kept_rows(self):
+        run_main('fetch', 'CN-cls-052D', '--photos', self.photos, '--prepare', '--only', 'P1')
+        n = len(self.net.calls)
+        out, err = run_main('fetch', 'CN-cls-052D', '--photos', self.photos, '--prepare', '--only', 'P1')
+        self.assertEqual(len(self.net.calls), n); self.assertIn('既にある', out)
+
+
+class Details(unittest.TestCase):
+    """細部ごとの重なり・ブロックごとの絵・部品の写り・警告の一覧"""
+    PLAN = {'length_m': 100.0, 'blocks': [{'name': 'a', 'x': [10, 20], 'levels': [{'y': 5.0}, {'y': 9.0}]}, {'name': 'b', 'x': [40, 50]}]}
+
+    def test_block_rows(self):
+        r = hf.block_rows(self.PLAN, 20.0)
+        self.assertEqual([(b['i'], b['name'], b['x'], b['ymin'], b['ymax']) for b in r], [(0, 'a', [10, 20], 5.0, 9.0), (1, 'b', [40, 50], 0.0, 20.0)])
+
+    def test_block_region_cuts_by_x_and_iou_is_none_when_empty(self):
+        new = {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0}
+        K = np.array([[1000.0, 0, 500], [0, 1000.0, 300], [0, 0, 1.0]])
+        rv = np.zeros(3); tv = np.array([0.0, 0.0, 120.0])  # 正面から見る（x 方向が画面の横）
+        a = hf.block_region(new, K, rv, tv, (1000, 600), [10, 20], 0.01)
+        b = hf.block_region(new, K, rv, tv, (1000, 600), [40, 50], 0.01)
+        self.assertTrue(a.any() and b.any()); self.assertFalse((a & b).any())  # x の範囲の違う帯は重ならない
+        cols = np.where(a.any(0))[0]
+        self.assertAlmostEqual(cols.min(), 500 + 1000 * (-50 + 10) / 120, delta=3)  # 艦尾から 10 m = 立体の x -40（奥行き 120 m）
+        self.assertIsNone(hf.iou_or_none(np.zeros((4, 4), bool), np.zeros((4, 4), bool)))
+        self.assertEqual(hf.iou_or_none(a, a), 1.0)
+
+    def test_block_overlaps_only_count_inside_the_blocks_x_range(self):
+        new = {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0, 'B': 0.02, 'H': 10.0}
+        K = np.array([[1000.0, 0, 500], [0, 1000.0, 300], [0, 0, 1.0]]); rv = np.zeros(3); tv = np.array([0.0, 0.0, 120.0])
+        size = (1000, 600); up = np.ones((600, 1000), bool)
+        Mc = np.zeros((600, 1000), bool); Mc[200:400, 100:900] = True
+        mn = Mc.copy(); mn[:, 170:260] = False
+        mo = Mc.copy()
+        blocks = hf.block_rows({'blocks': [{'name': 'a', 'x': [10, 20]}, {'name': 'b', 'x': [60, 70]}]}, 10.0)
+        rows = hf.block_overlaps(blocks, new, K, rv, tv, size, up, Mc, mo, mn)
+        self.assertEqual(rows[0]['old'], 1.0); self.assertLess(rows[0]['new'], 0.9)  # 欠けた所を含むブロックだけ数が下がる
+        self.assertEqual((rows[1]['old'], rows[1]['new']), (1.0, 1.0))                # 欠けと関わらないブロックは変わらない（全体の数に薄まらない）
+        self.assertLess(hf.iou(mn & up, Mc & up), 1.0)
+
+    def test_block_picture_long_side_is_800(self):
+        img = np.zeros((3000, 4000, 3), np.uint8)
+        to_px = lambda x, y: np.array([100 + x * 20.0, 2000 - y * 20.0])
+        for n in (1, 2):
+            for sp in ((9.5, 20.5), (39.5, 50.5), (0, 150)):
+                big, box, k = hf.span_view(img, to_px, sp, 3.0, 11.0, n=n, max_px=hf.BLOCK_MAX)
+                h, w = big.shape[:2]
+                self.assertLessEqual(max(w, h * n), 800, (sp, n)); self.assertGreater(max(w, h * n), 700, (sp, n))  # 決まった大きさ（長辺 800 ほど）
+
+    def test_per_block_needs_out(self):
+        hf.holo_data, saved = (lambda: None), hf.holo_data
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                with self.assertRaisesRegex(SystemExit, '--out と一緒'):
+                    run_main('check', 'CN-cls-052D', '--photos', d, '--per-block')
+        finally:
+            hf.holo_data = saved
+
+    def test_parts_table_origin_and_bbox(self):
+        K = np.array([[1000.0, 0, 500], [0, 1000.0, 300], [0, 0, 1.0]]); rv = np.zeros(3); tv = np.array([0.0, 0.0, 100.0])
+        tri = [[-1, 0, 0], [1, 0, 0], [0, 2, 0]]
+        parts = [{'n': 3, 'id': 'p', 'at': [0, 0, 0], 'tris': [c for v in tri for c in v], 'wires': []},
+                 {'n': 4, 'id': 'w', 'at': [5, 0, 0], 'tris': [], 'wires': [5, 0, 0, 5, 4, 0]}]
+        rows = hf.parts_table(parts, K, rv, tv, (1000, 600), [{'n': 3, 'area_px': 20, 'out_frac': 0.5}])
+        self.assertEqual(rows[0]['origin_px'], [500.0, 300.0])
+        bb = rows[0]['bbox_px']; self.assertAlmostEqual(bb[2] - bb[0], 20, delta=2); self.assertAlmostEqual(bb[3] - bb[1], 20, delta=2)  # 2 m = 20 px
+        self.assertEqual((rows[0]['out_frac'], rows[1]['out_frac'], rows[1]['contours_px']), (0.5, None, []))
+        self.assertEqual(rows[1]['bbox_px'], [550.0, 300.0, 550.0, 340.0])
+
+    def test_tables_are_written_for_pr(self):
+        pr = {'photos': {'P1': {'size': [64, 32], 'parts': [{'n': 0, 'id': 'a|b', 'origin_px': [1.0, 2.0], 'bbox_px': [0.0, 0.0, 4.0, 6.0], 'contours_px': [[[0, 0], [4, 0], [4, 6]]], 'area_px': 12, 'out_frac': None}]}},
+              'blocks': {'P1': [{'i': 0, 'name': 'a', 'x': [1, 2], 'old': 0.8, 'new': 0.7}]}}
+        with tempfile.TemporaryDirectory() as d:
+            hf.write_tables(d, 'X', pr, {'lines': ['警告の文']}, [{'i': 0, 'name': 'a', 'x': [1, 2]}])
+            import json as J
+            j = J.load(open(os.path.join(d, 'parts_table_X.json'), encoding='utf-8'))
+            tsv = open(os.path.join(d, 'parts_table_X.tsv'), encoding='utf-8').read().splitlines()
+            md = open(os.path.join(d, 'pr_X.md'), encoding='utf-8').read()
+        self.assertEqual(j['photos']['P1']['parts'][0]['origin_px'], [1.0, 2.0])
+        self.assertEqual(tsv[1].split('\t')[:6], ['P1', '0', 'a|b', '1.0', '2.0', '0.0'])
+        self.assertIn('0.800→0.700 ←', md); self.assertIn('a\\|b', md); self.assertIn('警告の文', md)
+
+    def test_collect_warnings_lists_roof_leftovers_and_stays_quiet_otherwise(self):
+        new = {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0, 'deck': [[-50, 5.0], [50, 5.0]],
+               'roof': [{'n': 1, 'id': 'H', 'mount': 0, 'x_m': 3.0, 'z': 0, 'base': 10.1, 'surface': 12.0}],
+               'auto': [{'ra': -30.0, 'rb': -28.0, 'y0': 4.0, 'y1': 11.0, 'width': 2.0}]}
+        w = hf.collect_warnings('NOPE', self.PLAN, new)
+        txt = '\n'.join(w['lines'])
+        self.assertIn('1.90 m 埋まる', txt); self.assertIn('艦尾から 20〜22 m', txt)
+        self.assertEqual(len(w['roof']), 1); self.assertEqual(len(w['leftovers']), 1)
+        quiet = hf.collect_warnings('NOPE', {'blocks': [{'name': 'a'}]}, {**new, 'roof': [], 'auto': []})
+        self.assertEqual([l for l in quiet['lines'] if '埋まる' in l or '名残り' in l and '個' in l], [])
+
+    def test_leftovers_and_notes_subcommands(self):
+        saved = (hf.export, hf.holo_data)
+        hf.holo_data = lambda: None
+        hf.export = lambda cid, which, parts=True: {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0, 'deck': [[-50, 5.0], [50, 5.0]], 'auto': [{'ra': -30.0, 'rb': -28.0, 'y0': 4.0, 'y1': 11.0, 'width': 2.0}]}
+        try:
+            out, err = run_main('leftovers', 'CN-cls-052DL')
+            self.assertIn('側面図の名残り 1 個', out); self.assertIn('艦尾から 20〜22 m', out)
+        finally:
+            hf.export, hf.holo_data = saved
+        out, err = run_main('notes', 'CN-cls-054A')
+        self.assertIn('直す前の記述かもしれない', out)
 
 
 if __name__ == '__main__':

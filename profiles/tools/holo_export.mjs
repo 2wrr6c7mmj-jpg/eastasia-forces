@@ -6,12 +6,16 @@
 // - 座標は立体のもの（m、原点は艦の中央・水線、x は艦首が +、y は上が +、z は右舷が +）
 // - parts は置いた部品 1 つずつの三角形と線（写真に写して位置を確かめる。HOLO_PARTS=0 なら空）
 // - kp は確かめの点（plan の checks の keypoints）が形の面（部品そのものは数えない）から離れている距離（m）。精密にした艦級は 0.5 m を超えると組み立てが止まる
+// - auto は側面図の外形から自動で作った上部構造の柱（艦尾からの m・高さ・底の幅）。段（levels）にした艦級では、段にも甲板にも部品にも由来しない側面図の押し出しの名残り
+//   （holo_fit.py leftovers が一覧にする）。幅は柱の底の幅。ra・rb は立体の x なので、plan の m には holo_fit.py が直す
+// - roof は高さを書いた部品（壁に貼る板を除く）の根元（置いた高さ）と、真下の形の面（船体・平面のブロック・張り出す板。側面図の柱・部品は数えない）の高さ。
+//   at は配置の at（部品の根元）、mount は fit の mounts の番号。配置の高さが null の部品（真下の面へ落とす物）は入れない
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps } from '../../scripts/holo.mjs';
+import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps, wallPanelPart } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
 import { placeParts } from '../../site/js/holo-parts.js';
 
@@ -67,6 +71,41 @@ if (s.fit && s.parts && !b.partErrors.length) {
   const r3 = (a) => a.map((n) => +n.toFixed(3));
   placeParts(s.fit.mounts, s.parts, { X: (x) => b.xa + (x * (b.xb - b.xa)) / Lf, dropY }).forEach((q, i) => placedParts.push({ n: i, id: q.id, at: r3(q.at), tris: r3(q.pos), wires: r3(q.wires) }));
 }
+// 自動の柱（側面図の押し出し）：組んだ結果の auto と、柱の面（ExtrudeGeometry で、名前の付かない面のうち x・高さの範囲が合う物）を突き合わせて、底の幅を出す
+const stackMeshes = new Set();
+const cand = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !Object.keys(o.userData).length && o.geometry.type === 'ExtrudeGeometry');
+cand.forEach((o) => o.geometry.computeBoundingBox());
+const auto = b.auto.map((a) => {
+  // 柱の面は柱と同じ順に G へ足される。柱の範囲に収まる最初の面（柱の面は柱の外形で切るので、範囲より狭くなることがある）
+  const hit = cand.find((o) => { const bb = o.geometry.boundingBox; return !stackMeshes.has(o) && bb.min.x >= a.ra - 0.03 && bb.max.x <= a.rb + 0.03 && bb.min.y >= a.y0 - 0.03 && bb.max.y <= a.y1 + 0.03; });
+  if (hit) stackMeshes.add(hit);
+  const w = hit ? +(hit.geometry.boundingBox.max.z - hit.geometry.boundingBox.min.z).toFixed(2) : null;
+  return { ra: +a.ra.toFixed(3), rb: +a.rb.toFixed(3), y0: +a.y0.toFixed(3), y1: +a.y1.toFixed(3), width: w };
+});
+// 高さを書いた部品の根元と、真下の形の面（屋根）
+const roof = [];
+let roofError = null;
+if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.length) {
+  const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+  const targets = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part && !stackMeshes.has(o));
+  const below = (x, z) => { ray.set(new THREE.Vector3(x, b.H + 50, z), down); const hit = ray.intersectObjects(targets, false); return hit.length ? hit[0].point.y : null; };
+  const Lf = s.fit.length_m || plan?.length_m || (b.xb - b.xa);
+  const flags = [];
+  s.fit.mounts.forEach((m, i) => {
+    const explicit = m.grid ? m.y !== null && m.y !== undefined : m.at[1] !== null;
+    const n = m.grid ? m.grid.n[0] * m.grid.n[1] : 1 + (m.mirror && m.at[2] !== 0 ? 1 : 0);
+    for (let k = 0; k < n; k++) flags.push({ mount: i, explicit, panel: wallPanelPart(s.parts[m.part]) });
+  });
+  if (flags.length !== placedParts.length) roofError = `配置の行と置いた部品の数が合わない（${flags.length} と ${placedParts.length}）`;
+  else {
+    placedParts.forEach((q, i) => {
+      const f = flags[i];
+      if (!f.explicit || f.panel) return;
+      const y = below(q.at[0], q.at[2]);
+      roof.push({ n: q.n, id: q.id, mount: f.mount, x_m: +(((q.at[0] - b.xa) * Lf) / (b.xb - b.xa)).toFixed(2), z: q.at[2], base: q.at[1], surface: y === null ? null : +y.toFixed(3) });
+    });
+  }
+}
 // 側面図から決まる目印の点
 const P = s.outline;
 const xa = b.xa, xb = b.xb;
@@ -77,5 +116,5 @@ const top = P.reduce((m, p) => (p[1] > m[1] ? p : m));
 const deck = []; for (let i = 0; i <= 60; i++) { const x = xa + ((xb - xa) * i) / 60; deck.push([+x.toFixed(2), +topAt(Math.min(xb - 1e-3, Math.max(xa + 1e-3, x))).toFixed(2)]); }
 const deckLine = b.deck.map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
 const points = { bow_tip: [bow[0], bow[1], 0], stern_top: [stern[0], stern[1], 0], highest: [top[0], top[1], 0] };
-writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, tris }));
+writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, auto, roof, roof_error: roofError, tris }));
 console.log(cid, which, '三角形', tris.length / 9, '線', JSON.stringify(b.segs));

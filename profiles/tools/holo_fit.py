@@ -31,6 +31,11 @@
   python3 profiles/tools/holo_fit.py fetch <艦級> --photos <置き場> [--sat <置き場>] [--only P1,S2] [--pdf-dir <PDF の置き場>]
       資料の表（profiles/tools/holo_sources.json）のとおりに写真を取り、<置き場>/<艦級>/<id>.jpg と影絵（_mask.png）を置く。既にあって大きさが表と同じなら取らない。
       大きさが表と違えば何も置かずに止める。Commons は 1 枚ごとに 20 秒あけ、429 なら止める。--sat があれば衛星画像の行を sat と同じ絵（sat_<艦級>_<id>*.jpg）にする
+  python3 profiles/tools/holo_fit.py fetch <艦級> --photos <置き場> --prepare：写真・影絵・衛星画像を一度にそろえる（--sat の既定は <置き場の親>/sat。429 の行は飛ばして最後に報告）
+  python3 profiles/tools/holo_fit.py leftovers <艦級>：段にした艦級の、側面図の押し出しの名残りの柱（艦尾からの m・高さ・幅）を一覧にする（止めない）
+  python3 profiles/tools/holo_fit.py notes [<艦級>…]：plan・fit の note に残った「置いていない」「置かない」「作らない」を一覧にする（止めない）
+  check は標準エラーに、屋根と部品の根元の食い違い（0.3 m 超）・側面図の名残り・注の言い回し・ブロックごとの重なり（旧→新）を出す（どれも止めない）。
+  check --out は parts_table_<艦級>.json・.tsv（部品ごとの写した原点と輪郭 px）と pr_<艦級>.md（PR に貼る表）も書く。grid・check --out の --per-block は、ブロック 1 つずつを長辺 800 px ほどで切り出す
   grid・check --out の --span a,b [--ymin m] [--ymax m]：艦尾からの m の範囲と高さの範囲だけを、長辺 1600 px 以内で書く（grid_*_span.jpg・parts_*_span.jpg・diff_*_span.jpg）。丸ごとの絵は今のまま
   check は置いた部品ごとの out_frac（写した輪郭のうち写真の影絵の外に出る面積の割合）も標準エラーに表で出す。0.25 を超えたら知らせる（知らせるだけ）
 
@@ -44,6 +49,7 @@ import argparse, json, math, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import holo_sources as hs
+import holo_checks as hc
 
 import cv2
 import numpy as np
@@ -272,7 +278,10 @@ def cmd_fetch(a):
     only = [v for v in a.only.split(',') if v] if a.only else None
     rows = hs.entries(tbl, a.cls, only)
     photos = out_of_repo(a.photos)
-    sat = out_of_repo(a.sat) if a.sat else None
+    # --prepare：写真・影絵・衛星画像を一度にそろえる。衛星画像の置き場が無ければ <写真の置き場の親>/sat。429 の行は飛ばして最後に報告する
+    sat_arg = a.sat or (os.path.join(os.path.dirname(os.path.realpath(a.photos)), 'sat') if a.prepare else None)
+    sat = out_of_repo(sat_arg) if sat_arg else None
+    prepare = bool(a.prepare)
 
     def to_jpeg(data):
         im = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
@@ -281,19 +290,24 @@ def cmd_fetch(a):
         return cv2.imencode('.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes()
 
     try:
-        res = hs.fetch_photos(a.cls, photos, table=tbl, only=only, pdf_dir=a.pdf_dir, fetcher=FETCHER, convert=to_jpeg)
+        res = hs.fetch_photos(a.cls, photos, table=tbl, only=only, pdf_dir=a.pdf_dir, fetcher=FETCHER, convert=to_jpeg, skip_rate_limited=prepare)
     except hs.RateLimited as e:
         raise SystemExit(f'429 で止めた：{e}')
     except hs.FetchError as e:
         raise SystemExit(f'取るのを止めた：{e}')
+    report = []  # (id, 結果)
     for r in res:
+        if r['status'] == 'skipped':
+            report.append((r['id'], '飛ばした（429。写真も影絵も無い。間をあけて --only で取り直す）')); continue
         mask = os.path.join(photos, a.cls, f'{r["id"]}_mask.png')
         if r['status'] == 'kept' and os.path.exists(mask):
-            continue
+            report.append((r['id'], '写真・影絵とも既にある')); continue
         try:
             cmd_mask(argparse.Namespace(photo=r['path'], mask=mask))
+            report.append((r['id'], ('取った' if r['status'] == 'fetched' else '既にある') + '・影絵を作った'))
         except ImportError:
             print(f'{r["id"]}：影絵を作れない（rembg が無い。{mask} を別に用意するか、rembg を入れる）', file=sys.stderr)
+            report.append((r['id'], ('取った' if r['status'] == 'fetched' else '既にある') + '・影絵は作れない（rembg が無い）'))
     sats = [e for e in rows if e['get'] == 'esri']
     if sats and not sat:
         print(f'衛星画像 {[e["id"] for e in sats]} は --sat（置き場）が無いので飛ばした', file=sys.stderr)
@@ -302,6 +316,14 @@ def cmd_fetch(a):
         print(f'{e["id"]}：衛星画像（版 {e["version"]}）')
         make_sat(a.cls, e['lat'], e['lon'], sat, version=str(e['version']), zoom=str(e.get('zoom', hs.SAT_ZOOM)),
                  stern=xy(e['stern']) if 'stern' in e else None, bow=xy(e['bow']) if 'bow' in e else None, tag=f'_{e["id"]}')
+        report.append((e['id'], f'衛星画像の絵を {sat} に置いた'))
+    if prepare:
+        print(f'{a.cls}：準備の結果（写真 {photos}/{a.cls}、衛星画像 {sat}）')
+        for i, s in report:
+            print(f'  {i}：{s}')
+        skipped = [i for i, s in report if s.startswith('飛ばした')]
+        if skipped:
+            print(f'飛ばした行 {skipped}（Commons などが 429。名乗りは変えず、間をあけてから `fetch --prepare --only {",".join(skipped)}` で取り直す）')
 
 
 #: 取得の道具（試験では差し替える）
@@ -657,7 +679,35 @@ def parse_span(text):
     return a_, b_
 
 
-def span_view(img, to_px, span, ymin, ymax, n=1):
+#: ブロック 1 つずつの絵（--per-block）の長辺（px）
+BLOCK_MAX = 800
+#: ブロックの前後に足す余白（m）
+BLOCK_PAD_M = 0.5
+
+
+def block_rows(plan, H=None):
+    """plan のブロックごとの名前・艦尾からの m の範囲・高さの範囲（段なら段の高さの最小〜最大。無ければ 0〜H か 0〜30）"""
+    rows = []
+    for i, b in enumerate(plan.get('blocks', [])):
+        ys = [l['y'] for l in b.get('levels', []) if isinstance(l.get('y'), (int, float))]
+        rows.append({'i': i, 'name': b.get('name', f'block{i}'), 'x': list(b['x']), 'ymin': min(ys) if ys else 0.0, 'ymax': max(ys) if ys else float(H or 30)})
+    return rows
+
+
+def block_region(new, K, rv, tv, size, x, half, y=(-2.0, 60.0)):
+    """ブロックの x の範囲（艦尾からの m）で切った帯を写真に写した領域（x の範囲 × 高さ y × 左右 ±half の箱の 8 隅の凸包）"""
+    pts = [plan_to_model(new, [xx, yy, zz]) for xx in x for yy in y for zz in (-half, half)]
+    uv = project(pts, K, rv, tv)
+    m = np.zeros((size[1], size[0]), np.uint8)
+    cv2.fillConvexPoly(m, cv2.convexHull(np.round(uv).astype(np.int32)), 1)
+    return m > 0
+
+
+def iou_or_none(a, b):
+    return None if not (a | b).any() else round(iou(a, b), 3)
+
+
+def span_view(img, to_px, span, ymin, ymax, n=1, max_px=None):
     """艦尾からの m の範囲 span と高さの範囲 ymin〜ymax だけを写真から切り出し、長辺（n 枚縦に重ねる絵なら重ねた後の長辺）が
     SPAN_MAX px 以内になる倍率で拡大する。to_px(艦尾からの m, 高さ) は写真の元の画素。返り値：(拡大した絵, 切り出しの箱, 倍率)"""
     if not ymin < ymax:
@@ -669,7 +719,7 @@ def span_view(img, to_px, span, ymin, ymax, n=1):
     y0, y1 = int(max(0, q[:, 1].min() - m)), int(min(H0, q[:, 1].max() + m))
     if x1 - x0 < 8 or y1 - y0 < 8:
         raise SystemExit(f'--span {span[0]:g},{span[1]:g}（高さ {ymin:g}〜{ymax:g}）が写真の外')
-    k = min(SPAN_KMAX, SPAN_MAX / max(x1 - x0, (y1 - y0) * n))
+    k = min(SPAN_KMAX, (max_px or SPAN_MAX) / max(x1 - x0, (y1 - y0) * n))
     return cv2.resize(img[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC), (x0, y0, x1, y1), k
 
 
@@ -802,6 +852,18 @@ def cmd_grid(a):
         path = os.path.join(out, f'grid_{a.cls}_{a.photo}_span.jpg')
         cv2.imwrite(path, draw_scale(big, f, Lm, ymax, fine=True, xspan=sp), [cv2.IMWRITE_JPEG_QUALITY, 88])
         print(path, f'{k:.2f} 倍（艦尾から {sp[0]:g}〜{sp[1]:g} m・高さ {ymin:g}〜{ymax:g} m）')
+    if a.per_block:
+        for b in block_rows(plan, ymax):
+            sp = (max(0.0, b['x'][0] - BLOCK_PAD_M), min(Lm, b['x'][1] + BLOCK_PAD_M))
+            ymn, ymx = max(-2.0, b['ymin'] - 1.0), min(ymax, b['ymax'] + 1.5)
+            try:
+                big, box, k = span_view(img, to_px, sp, ymn, ymx, max_px=BLOCK_MAX)
+            except SystemExit as e:
+                print(f'ブロック {b["i"]}（{b["name"]}）：写真の外で飛ばした', file=sys.stderr); continue
+            f = lambda x, y, box=box, k=k: (np.asarray(to_px(x, y)) - [box[0], box[1]]) * k
+            path = os.path.join(out, f'grid_{a.cls}_{a.photo}_blk{b["i"]:02d}.jpg')
+            cv2.imwrite(path, draw_scale(big, f, Lm, ymx, fine=True, xspan=sp), [cv2.IMWRITE_JPEG_QUALITY, 88])
+            print(path, f'ブロック {b["i"]}（{b["name"]}）艦尾から {b["x"][0]:g}〜{b["x"][1]:g} m・{k:.2f} 倍')
 
 
 #: Esri World Imagery Wayback のタイルの置き場（版・ズーム・行・列）
@@ -899,6 +961,118 @@ def make_sat(cls, lat, lon, out, version='20512', zoom='19', tiles='5', stern=No
                       'note': '高い物は斜めに写る分だけずれる。甲板の面の物と屋根の縁の形に使う'}, ensure_ascii=False))
 
 
+def collect_warnings(cls, plan, new):
+    """知らせるだけの一覧（止めない）。返り値：{'lines': 標準エラーに出す文, 'roof': [...], 'leftovers': [...]|None, 'notes': [...]}"""
+    roof = hc.roof_findings(new.get('roof'))
+    lines = hc.roof_lines(cls, roof, os.path.join(ROOT, 'profiles/fit', f'{cls}.json'))
+    if new.get('roof_error'):
+        lines.append(f'{cls}：屋根の確かめを飛ばした（{new["roof_error"]}）')
+    left = hc.leftover_rows(new, plan)
+    if left:
+        lines += hc.leftover_lines(cls, left)
+    notes = hc.scan_notes(ROOT, cls)
+    if notes:
+        lines += hc.note_lines(cls, notes)
+    return {'lines': lines, 'roof': roof, 'leftovers': left, 'notes': notes}
+
+
+def block_overlaps(blocks, new, K, rv, tv, size, up, Mc, mo, mn):
+    """ブロックごとに、そのブロックの x の範囲で切った上部の重なり（旧→新）。up は甲板の線より上、Mc は写真の影絵、mo・mn は旧・新の影絵"""
+    half = new['B'] / 2
+    rows = []
+    for b in blocks:
+        reg = block_region(new, K, rv, tv, size, b['x'], half, (-2.0, new['H'] + 3)) & up
+        rows.append({'i': b['i'], 'name': b['name'], 'x': b['x'], 'old': iou_or_none(mo & reg, Mc & reg), 'new': iou_or_none(mn & reg, Mc & reg)})
+    return rows
+
+
+def print_block_rows(pid, rows):
+    print(f'{pid}：ブロックごとの上部の重なり（そのブロックの x の範囲で切った上部。旧→新。新が旧より悪い所に ←）', file=sys.stderr)
+    for r in rows:
+        o, n = r['old'], r['new']
+        mark = ' ←' if o is not None and n is not None and n < o else ''
+        f = lambda v: '-' if v is None else f'{v:.3f}'
+        print(f'  {r["i"]:>2}  x {r["x"][0]:g}〜{r["x"][1]:g}  {f(o)}→{f(n)}{mark}  {r["name"]}', file=sys.stderr)
+
+
+def parts_table(parts, K, rv, tv, size, fracs):
+    """置いた部品ごとに、写真の元の画素での原点（根元）と輪郭（面の影を輪郭に取り、線は外接の囲みだけ）"""
+    W, H = size
+    fr = {f['n']: f for f in fracs}
+    out = []
+    for q in parts:
+        T = np.array(q['tris'], float).reshape(-1, 3, 3)
+        u, v = project([q['at']], K, rv, tv)[0]
+        pts, cons = [], []
+        if len(T):
+            m = render_mask(T, K, rv, tv, (W, H), ss=1).astype(np.uint8)
+            cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for c in sorted(cs, key=cv2.contourArea, reverse=True)[:4]:
+                ap = cv2.approxPolyDP(c, 1.5, True).reshape(-1, 2)
+                cons.append([[int(a), int(b)] for a, b in ap[:48]]); pts += [(int(a), int(b)) for a, b in c.reshape(-1, 2)]
+        for sg in np.array(q['wires'], float).reshape(-1, 2, 3):
+            pts += [tuple(e) for e in project(sg, K, rv, tv)]
+        bb = [round(float(min(p[0] for p in pts)), 1), round(float(min(p[1] for p in pts)), 1), round(float(max(p[0] for p in pts)), 1), round(float(max(p[1] for p in pts)), 1)] if pts else None
+        f = fr.get(q['n'], {})
+        out.append({'n': q['n'], 'id': q['id'], 'origin_px': [round(float(u), 1), round(float(v), 1)], 'bbox_px': bb, 'contours_px': cons,
+                    'area_px': f.get('area_px'), 'out_frac': f.get('out_frac')})
+    return out
+
+
+def write_tables(outdir, cls, pr, warn, blocks):
+    """check --out の表：parts_table_<艦級>.json・.tsv（部品ごとの写した原点と輪郭 px）、pr_<艦級>.md（PR の本文に貼る表と警告）"""
+    if pr['photos']:
+        with open(os.path.join(outdir, f'parts_table_{cls}.json'), 'w', encoding='utf-8') as f:
+            json.dump({'class': cls, 'unit': '写真の元の画素', 'photos': pr['photos']}, f, ensure_ascii=False, indent=1)
+        rows = ['photo\tn\tid\torigin_u\torigin_v\tbbox_u0\tbbox_v0\tbbox_u1\tbbox_v1\tarea_px\tout_frac\tcontour']
+        for pid, d in pr['photos'].items():
+            for q in d['parts']:
+                bb = q['bbox_px'] or ['', '', '', '']
+                rows.append('\t'.join(str(v) for v in [pid, q['n'], q['id'], *q['origin_px'], *bb, q['area_px'] if q['area_px'] is not None else '',
+                                                    q['out_frac'] if q['out_frac'] is not None else '', ';'.join(' '.join(f'{u},{v}' for u, v in c) for c in q['contours_px'])]))
+        open(os.path.join(outdir, f'parts_table_{cls}.tsv'), 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
+    md = [f'<!-- check --out が書いた表（{cls}）。PR の本文に貼る -->']
+    for pid, d in pr['photos'].items():
+        md += ['', f'**{pid}：置いた部品の写り（写真 {d["size"][0]}×{d["size"][1]} px の元の画素。原点は根元、囲みは輪郭の外接）**', '',
+               hc.md_table(['番号', '部品', '原点 (u, v)', '囲み (u0, v0)–(u1, v1)', '幅×高さ', 'out_frac'],
+                           [[q['n'], q['id'], f'({q["origin_px"][0]:g}, {q["origin_px"][1]:g})',
+                             f'({q["bbox_px"][0]:g}, {q["bbox_px"][1]:g})–({q["bbox_px"][2]:g}, {q["bbox_px"][3]:g})' if q['bbox_px'] else '-',
+                             f'{q["bbox_px"][2] - q["bbox_px"][0]:.0f}×{q["bbox_px"][3] - q["bbox_px"][1]:.0f}' if q['bbox_px'] else '-',
+                             '-' if q['out_frac'] is None else q['out_frac']] for q in d['parts']])]
+    if pr['blocks']:
+        pids = list(pr['blocks'])
+        md += ['', '**ブロックごとの上部の重なり（旧→新。そのブロックの x の範囲で切った上部）**', '',
+               hc.md_table(['ブロック', 'x (m)'] + pids, [[f'{b["i"]} {b["name"]}', f'{b["x"][0]:g}〜{b["x"][1]:g}'] + [_cell(pr['blocks'][pid], b['i']) for pid in pids] for b in blocks])]
+    if warn['lines']:
+        md += ['', '**警告（止めない）**', ''] + ['- ' + l.strip() for l in warn['lines']]
+    open(os.path.join(outdir, f'pr_{cls}.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    print(f'表を書いた：{outdir}/pr_{cls}.md・parts_table_{cls}.json・.tsv', file=sys.stderr)
+
+
+def _cell(rows, i):
+    r = next((x for x in rows if x['i'] == i), None)
+    if r is None: return '-'
+    f = lambda v: '-' if v is None else f'{v:.3f}'
+    return f'{f(r["old"])}→{f(r["new"])}' + (' ←' if r['old'] is not None and r['new'] is not None and r['new'] < r['old'] else '')
+
+
+def cmd_leftovers(a):
+    """段にした艦級の、側面図の押し出しの名残り（段・甲板・船体・部品のどれにも由来せず、clear に掛からず残った柱）を一覧にする。知らせるだけ"""
+    holo_data()
+    plan = json.load(open(os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json'), encoding='utf-8'))
+    new = export(a.cls, 'new')
+    for l in hc.leftover_lines(a.cls, hc.leftover_rows(new, plan)):
+        print(l)
+
+
+def cmd_notes(a):
+    """plan・fit の note に残った直す前の記述（「置いていない」「置かない」「作らない」）を一覧にする。艦級を書かなければ plan・fit のある全艦級。知らせるだけ"""
+    classes = a.cls or sorted({f[:-5] for k in ('plan', 'fit') for f in os.listdir(os.path.join(ROOT, 'profiles', k)) if f.endswith('.json')})
+    for c in classes:
+        for l in hc.note_lines(c, hc.scan_notes(ROOT, c)):
+            print(l)
+
+
 def cmd_check(a):
     holo_data()
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
@@ -915,7 +1089,15 @@ def cmd_check(a):
         raise SystemExit('--span・--ymin・--ymax は絵（--out）の範囲を切る引数なので、--out と一緒に使う')
     if (a.ymin is not None or a.ymax is not None) and not span:
         raise SystemExit('--ymin・--ymax は --span と一緒に使う')
+    if a.per_block and not a.out:
+        raise SystemExit('--per-block は絵（--out）を切る引数なので、--out と一緒に使う')
     old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=not a.no_parts)
+    # 知らせるだけの一覧（止めない）：屋根と部品の根元の食い違い・側面図の名残り・注に残った直す前の記述
+    warn = collect_warnings(a.cls, plan, new)
+    for l in warn['lines']:
+        print(l, file=sys.stderr)
+    pr = {'photos': {}, 'blocks': {}}
+    blocks = block_rows(plan, new['H'])
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)
     sp = ships_plan(a.cls)
@@ -985,6 +1167,11 @@ def cmd_check(a):
         r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(f_px), fov_deg=round(fov, 1))
         if at_edge:
             print(f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す', file=sys.stderr)
+        # 細部ごとの重なり：ブロックごとに、そのブロックの x の範囲で切った上部の重なり（旧→新）
+        brow = block_overlaps(blocks, new, K, rv, tv, (Wc, Hc), up, Mc, render_mask(To, K, rv, tv, (Wc, Hc)), render_mask(Tn, K, rv, tv, (Wc, Hc)))
+        pr['blocks'][pid] = brow
+        if brow:
+            print_block_rows(pid, brow)
         results.append(r)
         print(json.dumps(r, ensure_ascii=False))
         # 置いた部品のはみ出し（新しい出力。標準エラーへ。上の数・--write の値には入れない）
@@ -1049,6 +1236,34 @@ def cmd_check(a):
                     Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
                     draw_parts(pb, new['parts'], Kv, rv, tv, bool(tail))
                     cv2.imwrite(os.path.join(a.out, f'parts_{a.cls}_{pid}{tail}.jpg'), pb, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            # 注に書く px の数：部品ごとの、写した原点と輪郭（写真の元の画素）。表で出す（手で数えて注に書かない）
+            if new.get('parts'):
+                pr['photos'][pid] = {'size': [W0, H0], 'parts': parts_table(new['parts'], full_K(fr), rv, tv, (W0, H0),
+                                                                              part_out_fracs(new['parts'], K, rv, tv, Mc, (Wc, Hc), lambda at: model_to_plan(new, at)[0]))}
+            # ブロック 1 つずつの絵（長辺 800 px ほど）：食い違いの絵（旧・新を縦に）と、部品の写り
+            if a.per_block:
+                Kf = full_K(fr); Lmm = plan.get('length_m') or (new['xb'] - new['xa'])
+                to_px = lambda x, y: project([plan_to_model(new, [x, y, 0])], Kf, rv, tv)[0]
+                for b in blocks:
+                    sp_ = (max(0.0, b['x'][0] - BLOCK_PAD_M), min(Lmm, b['x'][1] + BLOCK_PAD_M))
+                    ymn_, ymx_ = max(-2.0, b['ymin'] - 1.0), min(new['H'] + 2, b['ymax'] + 1.5)
+                    try:
+                        pb, box, kz = span_view(img, to_px, sp_, ymn_, ymx_, n=2, max_px=BLOCK_MAX)
+                    except SystemExit:
+                        print(f'{pid}：ブロック {b["i"]}（{b["name"]}）は写真の外で飛ばした', file=sys.stderr); continue
+                    Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
+                    Mv = cv2.resize(M[box[1]:box[3], box[0]:box[2]].astype(np.uint8), (ww, hh), interpolation=cv2.INTER_NEAREST) > 0
+                    dd = []
+                    for T in (To, Tn):
+                        mm = render_mask(T, Kv, rv, tv, (ww, hh))
+                        dimg = (pb * 0.5).astype(np.uint8)
+                        dimg[mm & ~Mv] = (60, 60, 255); dimg[Mv & ~mm] = (255, 120, 60)
+                        dd.append(dimg)
+                    cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}_blk{b["i"]:02d}.jpg'), np.vstack(dd), [cv2.IMWRITE_JPEG_QUALITY, 85])
+                    if new.get('parts'):
+                        pb2, box2, kz2 = span_view(img, to_px, sp_, ymn_, ymx_, max_px=BLOCK_MAX)
+                        draw_parts(pb2, new['parts'], view_K(Kf, box2, kz2), rv, tv, True)
+                        cv2.imwrite(os.path.join(a.out, f'parts_{a.cls}_{pid}_blk{b["i"]:02d}.jpg'), pb2, [cv2.IMWRITE_JPEG_QUALITY, 88])
             cv2.imwrite(os.path.join(a.out, f'big_{a.cls}_{pid}.jpg'), np.vstack([bb, mix]), [cv2.IMWRITE_JPEG_QUALITY, 85])
             cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}.jpg'), np.vstack(diffs), [cv2.IMWRITE_JPEG_QUALITY, 85])
             if span:
@@ -1088,6 +1303,8 @@ def cmd_check(a):
         worse = [r['photo'] for r in results if r['new']['upper_iou'] < r['old']['upper_iou'] or r['new']['iou'] < r['old']['iou']]
         print(json.dumps({'class': a.cls, 'photos': n, 'iou_old': round(fo, 3), 'iou_new': round(fn, 3),
                           'upper_old': round(mo, 3), 'upper_new': round(mn, 3), 'worse': worse}, ensure_ascii=False))
+    if a.out:
+        write_tables(a.out, a.cls, pr, warn, blocks)
     if a.write:
         with open(plan_path, 'w', encoding='utf-8') as f:
             f.write(dump_plan(plan))
@@ -1155,13 +1372,15 @@ def main():
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
     c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true')
-    c.add_argument('--span'); c.add_argument('--ymin'); c.add_argument('--ymax'); c.set_defaults(fn=cmd_check)
+    c.add_argument('--span'); c.add_argument('--ymin'); c.add_argument('--ymax'); c.add_argument('--per-block', action='store_true'); c.set_defaults(fn=cmd_check)
     gr = sub.add_parser('grid'); gr.add_argument('cls'); gr.add_argument('--photo', required=True); gr.add_argument('--photos', required=True); gr.add_argument('--out', required=True)
-    gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.add_argument('--span'); gr.add_argument('--ymin'); gr.set_defaults(fn=cmd_grid)
-    fe = sub.add_parser('fetch'); fe.add_argument('cls'); fe.add_argument('--photos', required=True); fe.add_argument('--sat'); fe.add_argument('--pdf-dir'); fe.add_argument('--only'); fe.set_defaults(fn=cmd_fetch)
+    gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.add_argument('--span'); gr.add_argument('--ymin'); gr.add_argument('--per-block', action='store_true'); gr.set_defaults(fn=cmd_grid)
+    fe = sub.add_parser('fetch'); fe.add_argument('cls'); fe.add_argument('--photos', required=True); fe.add_argument('--sat'); fe.add_argument('--pdf-dir'); fe.add_argument('--only'); fe.add_argument('--prepare', action='store_true'); fe.set_defaults(fn=cmd_fetch)
     st = sub.add_parser('sat'); st.add_argument('cls'); st.add_argument('--lat', type=float, required=True); st.add_argument('--lon', type=float, required=True); st.add_argument('--out', required=True)
     st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
     st.add_argument('--crop'); st.add_argument('--ppm'); st.set_defaults(fn=cmd_sat)
+    lf = sub.add_parser('leftovers'); lf.add_argument('cls'); lf.set_defaults(fn=cmd_leftovers)
+    nt = sub.add_parser('notes'); nt.add_argument('cls', nargs='*'); nt.set_defaults(fn=cmd_notes)
     at = sub.add_parser('at'); at.add_argument('cls'); at.add_argument('--photo', required=True); at.add_argument('--photos', required=True)
     at.add_argument('--z', default='0'); at.add_argument('--px', nargs='*'); at.add_argument('--m', nargs='*'); at.set_defaults(fn=cmd_at)
     a = ap.parse_args(); a.fn(a)

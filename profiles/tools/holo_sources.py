@@ -231,11 +231,12 @@ class Fetcher:
             return _read(f)
 
 
-def fetch_photos(cls, photos, *, table=None, only=None, pdf_dir=None, fetcher=None, convert=None, root=ROOT, log=print):
+def fetch_photos(cls, photos, *, table=None, only=None, pdf_dir=None, fetcher=None, convert=None, root=ROOT, log=print, skip_rate_limited=False):
     """表のとおりに写真を取り、<photos>/<cls>/<id>.jpg に置く（衛星画像の行は飛ばす。holo_fit.py が絵にする）。
     既にあって大きさが表と同じなら取らない。取った物の大きさが表と違えば何も置かずに止める。
     convert(bytes)→JPEG の bytes は PNG を JPEG にする関数（無ければ PNG は止める）。
-    返り値：[{'id', 'path', 'status': 'fetched'|'kept', 'size'}]。置き場がリポジトリの中なら何も取らずに止める"""
+    skip_rate_limited なら、429 を返された行は飛ばして先へ進む（止めない。名乗りは変えない・取り直さない）。飛ばした行は status 'skipped'（reason に文）で返す。
+    返り値：[{'id', 'path', 'status': 'fetched'|'kept'|'skipped', 'size'}]。置き場がリポジトリの中なら何も取らずに止める"""
     tbl = table if table is not None else load_table()
     rows = [e for e in entries(tbl, cls, only) if e['get'] != 'esri']
     out = out_of_repo(photos, root)
@@ -252,7 +253,13 @@ def fetch_photos(cls, photos, *, table=None, only=None, pdf_dir=None, fetcher=No
                 log(f'{e["id"]}：既にある（{want[0]}x{want[1]}）。取らない')
                 res.append({'id': e['id'], 'path': dest, 'status': 'kept', 'size': list(want)}); continue
             log(f'{e["id"]}：{dest} は大きさが表と違う（{have[:2] if have else "画像でない"}、表は {list(want)}）。取り直す')
-        data = fetcher.mod_pdf(e, pdf_dir) if e['get'] == 'mod_pdf' else fetcher.commons(e)
+        try:
+            data = fetcher.mod_pdf(e, pdf_dir) if e['get'] == 'mod_pdf' else fetcher.commons(e)
+        except RateLimited as ex:
+            if not skip_rate_limited:
+                raise
+            log(f'{e["id"]}：429 なので飛ばした（{ex}）')
+            res.append({'id': e['id'], 'path': dest, 'status': 'skipped', 'size': list(want), 'reason': str(ex)}); continue
         sz = image_size(data)
         if sz is None:
             raise FetchError(f'{e["id"]}：取った物が JPEG・PNG でない')
