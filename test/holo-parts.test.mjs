@@ -424,7 +424,7 @@ test('崩れた配置は組み立てで止める（艦級・長さ・部品・�
   const parts = new Map(readdirSync(join(ROOT, 'profiles/parts')).filter((f) => f.endsWith('.json')).map((f) => { const p = readJson(`profiles/parts/${f}`); return [p.id, holoPart(p, { equipmentIds })]; }));
   const ok = holoFit(base, s, parts);
   assert.equal(ok.geo.mounts.length, base.mounts.length);
-  assert.match(ok.meta.text, /^装備の形：9 種/);
+  assert.match(ok.meta.text, /^装備の形：10 種/);
   assert.ok(ok.meta.text.includes(PLAN_SAT_CREDIT), '衛星画像の提供元を表示する');
   const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoFit(p, s, parts), re); };
   bad((p) => { p.class = 'CN-cls-052D'; }, /class/);
@@ -469,7 +469,7 @@ test('崩れた配置は組み立てで止める（艦級・長さ・部品・�
 test('画面の出典の行（装備の形）：置いた種類の数・推定の形の数・確度を出し、写真へ link する。文字は esc を通す', () => {
   const row = out().index.classes['CN-cls-055'];
   const html = holoPartsHtml(row);
-  assert.match(html, /^<div class="holo-plan">装備の形：9 種/);
+  assert.match(html, /^<div class="holo-plan">装備の形：10 種/);
   assert.ok(html.includes('確度 B〜C'));
   assert.ok(html.includes('href="https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf"'));
   assert.equal(holoPartsHtml({}), '');

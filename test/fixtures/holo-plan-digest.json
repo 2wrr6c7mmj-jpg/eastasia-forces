@@ -52,30 +52,30 @@
   "digest": "e2d5b0aebf0132b7"
  },
  "CN-cls-054A": {
-  "input": "6d0bb2ed8edd14c2",
-  "tris": 6368,
+  "input": "8b52164c0c526978",
+  "tris": 7212,
   "segs": {
-   "b": 1241,
-   "m": 1284,
+   "b": 1929,
+   "m": 1282,
    "d": 1246,
    "a": 30,
-   "sw": 14696,
+   "sw": 15114,
    "sa": 48
   },
-  "digest": "518f06ea6f7823e9"
+  "digest": "7acdc8e76979ca4b"
  },
  "CN-cls-055": {
-  "input": "31caea682f208474",
-  "tris": 7342,
+  "input": "90658be16b48f3b5",
+  "tris": 7382,
   "segs": {
-   "b": 1683,
-   "m": 1456,
+   "b": 1696,
+   "m": 1454,
    "d": 1291,
    "a": 30,
-   "sw": 15105,
+   "sw": 15139,
    "sa": 32
   },
-  "digest": "767a2b26fc29d36f"
+  "digest": "9450c7c3a7c2411e"
  },
  "JP-cls-hyuga": {
   "input": "8c942d27688ef0f3",
