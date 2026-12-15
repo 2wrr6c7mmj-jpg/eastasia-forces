@@ -1,0 +1,109 @@
+{
+ "id": "CN-eq-346A",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2018-04-20"
+  },
+  {
+   "id": "S2",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 48925、2025-06-26 の公開）",
+   "where": "三亜・亜龍湾の西の桟橋（完成した 052D 型の艦、艦番号は読めない。測った全長 153.7 m）",
+   "gsd_m": 0.284,
+   "terms": "Esri World Imagery から屋根の縁の向きを読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "面の幅",
+   "v": 4.6,
+   "bbox": "z",
+   "src": [
+    "P2",
+    "P1",
+    "S2",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "艦橋の後ろの斜めの面の灰色の四角は、左舷の真横に近い写真で前後 3.4〜3.5 m に見える。面が斜め後ろ 45° を向くとして戻すと約 4.9 m。壁の縁に掛からないよう 4.6 m にした（推定）"
+  },
+  {
+   "what": "面の高さ（壁に沿った長さ）",
+   "v": 4.6,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "P1"
+   ],
+   "conf": "B",
+   "note": "中心線の面の目盛で、左舷の写真で 8.2〜12.8 m、右舷の写真で 7.9〜12.6 m（どちらも 4.6〜4.7 m）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "panel",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    4.6,
+    4.6
+   ],
+   "normal": {
+    "az": 0,
+    "el": 0
+   },
+   "t": 0.15
+  },
+  {
+   "kind": "wire",
+   "pts": [
+    [
+     0.03,
+     -2.3,
+     -2.3
+    ],
+    [
+     0.03,
+     2.3,
+     -2.3
+    ],
+    [
+     0.03,
+     2.3,
+     2.3
+    ],
+    [
+     0.03,
+     -2.3,
+     2.3
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "conf": "C",
+ "note": "上部構造に埋め込んだ平らなアンテナの面 1 枚（板と縁の線）。素子や面の中の細部は写真で見分けられないので作らない。原点は面の表の真ん中、面は前（+x）を向く。壁の傾きと向きは配置の tilt・yaw で付ける"
+}

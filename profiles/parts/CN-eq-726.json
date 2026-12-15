@@ -1,0 +1,90 @@
+{
+ "id": "CN-eq-726",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "筒の束の前後",
+   "v": 1.4,
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "左舷の側面の写真で、格納庫のわきに 2 基（艦尾から 31.4〜32.8 m と 27.7〜29.1 m）"
+  },
+  {
+   "what": "筒の束の高さ",
+   "v": 1.1,
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "写真の見かけの高さ 8.4〜9.5 m に、舷の側にある分の見下ろし角を戻して約 9.4〜10.5 m"
+  },
+  {
+   "what": "全体の高さ（台を含む）",
+   "v": 1.7,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "束の下は通路の床（平面のデータで 8.8 m）から約 0.6 m 上。台の形は読めない（推定）"
+  },
+  {
+   "what": "幅",
+   "v": 1.0,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横の写真では読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0.8,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "kind": "box",
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "size": [
+    1.4,
+    1.1,
+    1.0
+   ]
+  }
+ ],
+ "conf": "C",
+ "note": "多連装のデコイ発射機。筒の並びと傾きは写真で読み切れないので、大きさだけ合わせた箱にした（推定の形）",
+ "placeholder": true
+}

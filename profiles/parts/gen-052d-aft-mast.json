@@ -1,0 +1,101 @@
+{
+ "id": "gen-052d-aft-mast",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2018-04-20"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "塔の高さ",
+   "v": 3.5,
+   "bbox": "y",
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "左舷の側面の写真で、上の端 13.7 m。下は屋根（10.2 m）"
+  },
+  {
+   "what": "塔の下の前後",
+   "v": 3.4,
+   "bbox": "x",
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "写真で艦尾から 52.6〜56.0 m（左舷）、52.6〜55.8 m（右舷）"
+  },
+  {
+   "what": "塔の上の前後",
+   "v": 1.7,
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "写真で 53.7〜55.4 m"
+  },
+  {
+   "what": "塔の幅",
+   "v": 2.6,
+   "bbox": "z",
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横の写真では読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "prism",
+   "ring": [
+    [
+     -1.7,
+     -1.3
+    ],
+    [
+     1.7,
+     -1.3
+    ],
+    [
+     1.7,
+     1.3
+    ],
+    [
+     -1.7,
+     1.3
+    ]
+   ],
+   "y": [
+    0,
+    3.5
+   ],
+   "top": 0.5
+  }
+ ],
+ "conf": "B",
+ "note": "後ろの上部構造の屋根に立つ、上が細い四角い塔（対空レーダーの台）。原点は下の面の中心"
+}

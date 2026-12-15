@@ -1,0 +1,91 @@
+{
+ "id": "gen-dome-2m1",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2018-04-20"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "覆いの直径",
+   "v": 2.1,
+   "bbox": "z",
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "両舷の側面の写真で 2.0〜2.1 m"
+  },
+  {
+   "what": "屋根からの高さ",
+   "v": 1.8,
+   "bbox": "y",
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "C",
+   "note": "両舷の写真の見え方（手前の舷と向こうの舷の 1 対）から、頂上は約 12.0 m。屋根（10.2 m）からの高さにした"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "lathe",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "prof": [
+    [
+     0.7,
+     0
+    ],
+    [
+     1.0,
+     0.35
+    ],
+    [
+     1.05,
+     0.8
+    ],
+    [
+     0.85,
+     1.4
+    ],
+    [
+     0.4,
+     1.72
+    ],
+    [
+     0,
+     1.8
+    ]
+   ],
+   "n": 16
+  }
+ ],
+ "conf": "C",
+ "note": "衛星通信などのアンテナの白い丸い覆い（径 2.1 m）。台は屋根の縁に隠れて読めないので作らない。原点は屋根に接する下の中心"
+}
