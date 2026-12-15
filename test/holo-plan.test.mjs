@@ -949,3 +949,14 @@ test('道具（holo_export.mjs）：HOLO_PARTS=0 は部品を置かずに書き�
     assert.ok(w.kp.every((k) => typeof k.photo === 'string' && typeof k.what === 'string' && k.gap >= 0 && k.gap <= PLAN_POINT_TOL));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('052D：主砲の前から艦首の手前までの甲板の上に、側面図の細い板・砲身の高さの板を残さない（2026-12-16 のスマホの画面写真の指摘）', () => {
+  const T = THREE();
+  const s = ship('CN-cls-052D'), geo = holoGeometry(s);
+  const b = buildShape(T, geo), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  // 主砲（128.2 m）の前、131 m から艦首の先の 1.5 m の手前まで、甲板（約 8.0 m）より上の柱
+  const ahead = (bb) => bb.auto.filter((a) => a.rb > PX(131) && a.ra < PX(155.4) && a.y1 > 8.3);
+  assert.deepEqual(ahead(b), [], '主砲の前の甲板の上に側面図の柱が残っている');
+  const old = buildShape(T, holoGeometry(without(s)));
+  assert.ok(ahead(old).length > 0, '旧には主砲の前の柱がある（試験が何も見ていない）');
+});
