@@ -26,6 +26,13 @@
   {"id": "P4", "get": "mod_pdf", "pdf": "2021/p20210825_05", "image": "i-006", "size": [1433, 430]},
   {"id": "S1", "get": "esri", "lat": 31.34645, "lon": 121.7454, "version": 20512, "stern": [886, 356], "bow": [433, 785]}
  ],
+ "CN-cls-052C": [
+  {"id": "P1", "get": "mod_pdf", "pdf": "2015/p20150612_06", "image": "i-642", "size": [1246, 506]},
+  {"id": "P2", "get": "mod_pdf", "pdf": "2015/p20150718_01", "image": "i-643", "size": [1564, 478]},
+  {"id": "P3", "get": "mod_pdf", "pdf": "2022/p20220624_02", "image": "i-005", "size": [1404, 484]},
+  {"id": "P4", "get": "mod_pdf", "pdf": "2012/p20121023", "image": "i-001", "size": [1324, 476]},
+  {"id": "P5", "get": "mod_pdf", "pdf": "2023/p20231204_02", "image": "i-008", "size": [878, 247]}
+ ],
  "JP-cls-hyuga": [
   {"id": "P4", "get": "commons", "file": "Helicopter_carrier_Hyūga_(16DDH).jpg", "width": 1920, "size": [1920, 1371]},
   {"id": "P5", "get": "commons", "file": "JS_Hyūga_off_the_coast_of_Kesennuma,_-26_March_2011_a.jpg", "width": 1920, "size": [1920, 1371]}

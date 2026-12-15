@@ -83,6 +83,12 @@ class TableShape(unittest.TestCase):
     def test_good_table_has_no_errors(self):
         self.assertEqual(hs.validate_table(fixed(table())), [])
 
+    def test_pdf_without_number_is_accepted(self):
+        # 2012 年ごろの統幕の発表は名前に _<番号> が無い（2012/p20121023）
+        self.assertEqual(self.errs(lambda r: r[0].update(pdf='2012/p20121023')), [])
+        self.assertTrue(self.errs(lambda r: r[0].update(pdf='2012/p20121023_1')))
+        self.assertTrue(self.errs(lambda r: r[0].update(pdf='2013/p20121023')))
+
     def test_broken_tables_are_rejected(self):
         def img_bad(r): r[0]['image'] = '005'
         def no_size(r): del r[1]['size']

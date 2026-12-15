@@ -12,6 +12,19 @@
   },
   "digest": "302dff830f56a67b"
  },
+ "CN-cls-052C": {
+  "input": "ebc3c49938f5d6d7",
+  "tris": 7054,
+  "segs": {
+   "b": 1626,
+   "m": 1290,
+   "d": 1273,
+   "a": 30,
+   "sw": 17949,
+   "sa": 32
+  },
+  "digest": "148f597ec9b2467f"
+ },
  "CN-cls-052D": {
   "input": "7b4addd9ef14d6e7",
   "tris": 6972,

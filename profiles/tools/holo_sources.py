@@ -84,8 +84,8 @@ def validate_table(tbl):
             if 'note' in e and not isinstance(e['note'], str):
                 errs.append(f'{at}：note が文字でない')
             if kind == 'mod_pdf':
-                if not (isinstance(e['pdf'], str) and re.fullmatch(r'20\d\d/p20\d{6}_\d\d', e['pdf']) and e['pdf'][:4] == e['pdf'][6:10]):
-                    errs.append(f'{at}：pdf は <年>/p<年月日>_<番号>（例 2022/p20220620_01）で、年が日付と合う（{e["pdf"]!r}）')
+                if not (isinstance(e['pdf'], str) and re.fullmatch(r'20\d\d/p20\d{6}(_\d\d)?', e['pdf']) and e['pdf'][:4] == e['pdf'][6:10]):
+                    errs.append(f'{at}：pdf は <年>/p<年月日>_<番号>（例 2022/p20220620_01。番号の無い古い発表は <年>/p<年月日>）で、年が日付と合う（{e["pdf"]!r}）')
                 if not (isinstance(e['image'], str) and re.fullmatch(r'i-\d{3,}', e['image'])):
                     errs.append(f'{at}：image は i-<3 桁以上の番号>（pdfimages -j の名前。{e["image"]!r}）')
             if kind == 'commons':
