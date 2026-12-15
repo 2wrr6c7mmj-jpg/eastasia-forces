@@ -957,6 +957,11 @@ test('052D：主砲の前から艦首の手前までの甲板の上に、側面�
   // 主砲（128.2 m）の前、131 m から艦首の先の 1.5 m の手前まで、甲板（約 8.0 m）より上の柱
   const ahead = (bb) => bb.auto.filter((a) => a.rb > PX(131) && a.ra < PX(155.4) && a.y1 > 8.3);
   assert.deepEqual(ahead(b), [], '主砲の前の甲板の上に側面図の柱が残っている');
-  const old = buildShape(T, holoGeometry(without(s)));
-  assert.ok(ahead(old).length > 0, '旧には主砲の前の柱がある（試験が何も見ていない）');
+  // この 2 つの clear を外した平面（直す前の平面）では柱が残る
+  const pre = { ...geo, plan: { ...geo.plan, clear: geo.plan.clear.filter((c) => c.x[0] < 130) } };
+  assert.ok(ahead(buildShape(T, pre)).length > 0, '直す前の平面に主砲の前の柱が無い（試験が何も見ていない）');
+  // 艦首の先は、甲板の反りの高さ（約 10 m）までの柱だけ残し、その上（側面図の旗竿の名残り）は作らない
+  const tip = b.auto.filter((a) => a.rb > PX(155.5) && a.y1 > 10.2);
+  assert.deepEqual(tip, [], '艦首の先に約 10 m より高い側面図の柱が残っている');
+  assert.ok(b.auto.some((a) => a.rb > PX(155.5) && a.y1 > 9.2), '艦首の先の甲板の反りの高さの柱が無い（確かめの点「艦首の先」が乗らない）');
 });
