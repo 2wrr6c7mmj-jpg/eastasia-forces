@@ -344,18 +344,22 @@ export function buildHolo(THREE, s, clip = {}) {
     }
   }
   // ---- 部品（装備の形）：配置の x は艦尾からの m。高さを書かない物は、真下の面（船体の上の面・平面のブロック・張り出す板）へ落とす ----
-  // 置いた部品の囲みでは、側面図から柱・開口・線を作らない（部品と側面図の出っ張りを二重に出さない）。
-  // 側面図から作る柱はこの後に組むので、柱の上には落ちない（柱の上に置く物は高さを書く）
-  const placed = [];
+  // 置いた部品の胴（線・板・細い筒を除いた形）の囲みでは、側面図から柱・開口・線を作らない（部品と側面図の出っ張りを二重に出さない）。
+  // 砲身の下の甲板の物まで消さないよう、囲みは胴だけで取る。側面図は左右を持たないので、囲みは前後と高さだけで見る
+  // （舷側の小さい物が中心線の側の構造を消すときは、配置に clear: false を書く）。
+  // 側面図から作る柱はこの後に組むので、柱の上には落ちない（柱の上に置く物は高さを書く）。
+  // 置けない物（真下に面が無いなど）は飛ばして partErrors に積む（画面は残りを描く。公開の出力の組み立てはここを見て止める）
+  const placed = [], partErrors = [];
   if (s.fit && s.parts && s.fit.mounts && s.fit.mounts.length) {
     const Lf = s.fit.length_m || (plan && plan.length_m) || (xb - xa);
     G.updateMatrixWorld(true);
     const targets = G.children.filter((o) => o.isMesh), ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
     const dropY = (x, z) => { ray.set(new THREE.Vector3(x, H + 50, z), down); const hit = ray.intersectObjects(targets, false); return hit.length ? hit[0].point.y : NaN; };
-    for (const p of placeParts(s.fit.mounts, s.parts, { X: (x) => xa + (x * (xb - xa)) / Lf, dropY })) {
+    for (const p of placeParts(s.fit.mounts, s.parts, { X: (x) => xa + (x * (xb - xa)) / Lf, dropY, onError: (e) => partErrors.push(e.message) })) {
       placed.push(p);
-      // 薄い物（VLS の蓋など）は側面図に出っ張りが無いので、囲みを取らない
-      if (p.bbox[1][1] - p.bbox[0][1] >= 0.5) covered.push({ x0: p.bbox[0][0] - 0.3, x1: p.bbox[1][0] + 0.3, y0: p.bbox[0][1], y1: p.bbox[1][1] + 0.3, clear: true });
+      // 薄い物（甲板の標示など）は側面図に出っ張りが無いので、囲みを取らない
+      const c = p.core;
+      if (c && c[1][1] - c[0][1] >= 0.5) covered.push({ x0: c[0][0] - 0.3, x1: c[1][0] + 0.3, y0: c[0][1], y1: c[1][1] + 0.3, clear: true });
     }
   }
   const Dmin = Math.min(...DECK), bh = Math.max(1.2, L * 0.009), q = hb * 0.12;
@@ -501,7 +505,7 @@ export function buildHolo(THREE, s, clip = {}) {
   addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
   addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
   // auto：自動で作った上部構造の柱（x・y の範囲）。平面のデータの試験で、張り出す板の高さに柱が無いことを見る
-  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox }) => ({ id, at, bbox })) };
+  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox, core }) => ({ id, at, bbox, core })), partErrors };
 }
 
 /** 組んだ立体を捨てる（形と材質） */

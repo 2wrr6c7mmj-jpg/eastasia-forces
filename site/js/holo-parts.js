@@ -163,21 +163,25 @@ export function bboxOf(...arrs) {
   return [lo.map(z0), hi.map(z0)];
 }
 
+/** 細い筒（砲身・支柱）と見なす半径（m）。これより細い筒・線・板は、部品の「胴」に数えない */
+export const THIN_TUBE = 0.4;
 /**
  * 部品 1 つの形（部品の座標）。def.shapes は基本の形の並び。
- * 返り値：pos（三角形の頂点。9 個で 1 枚）・wires（線。6 個で 1 本）・bbox
+ * 返り値：pos（三角形の頂点。9 個で 1 枚）・wires（線。6 個で 1 本）・bbox・
+ * core（胴の点。線・板・細い筒を除く。置いた先で、側面図の同じ出っ張りを消す範囲を決めるのに使う）
  */
 export function partGeometry(def) {
   if (!def || !Array.isArray(def.shapes) || !def.shapes.length) throw new Error('部品に形が無い（shapes）');
-  const pos = [], wires = [];
+  const pos = [], wires = [], core = [];
   for (const s of def.shapes) {
     const f = s && PART_KINDS.has(s.kind) ? SHAPES[s.kind] : null;
     if (!f) throw new Error(`部品の形の種類（${s?.kind}）が分からない`);
     const g = f(s);
-    if (g.pos) for (const v of g.pos) pos.push(v);
+    const thin = s.kind === 'wire' || s.kind === 'panel' || (s.kind === 'tube' && Math.max(s.r, s.r1 ?? s.r) < THIN_TUBE);
+    if (g.pos) for (const v of g.pos) { pos.push(v); if (!thin) core.push(v); }
     if (g.wires) for (const v of g.wires) wires.push(v);
   }
-  return { pos, wires, bbox: bboxOf(pos, wires) };
+  return { pos, wires, core, bbox: bboxOf(pos, wires) };
 }
 
 /**
@@ -185,8 +189,9 @@ export function partGeometry(def) {
  * mounts：{part, at: [艦尾からの m, 高さか null, z], yaw?, mirror?} か {part, grid: {x: [a, b], z: [a, b], n: [nx, nz]}, y, yaw?}
  * - yaw（度）：0 で部品の前が艦首、90 で右舷。mirror：左舷（z の符号を変えた位置）にも同じ物を置く
  * - 高さが null なら o.dropY(立体の x, z) の高さへ落とす
- * o.X：艦尾からの m → 立体の x
- * 返り値：[{ id, at: [x, y, z], pos, wires, bbox }]
+ * - clear: false を書いた物は、側面図の出っ張りを消さない（舷側の小さい物が、中心線の側の構造まで消さないように）
+ * o.X：艦尾からの m → 立体の x。o.onError(誤り, 配置)：あれば、置けない物を飛ばして知らせる（無ければ投げる）
+ * 返り値：[{ id, at: [x, y, z], pos, wires, bbox, core（胴の囲み。無ければ null） }]
  */
 export function placeParts(mounts, parts, o = {}) {
   const X = o.X || ((x) => x), cache = new Map(), out = [];
@@ -197,7 +202,7 @@ export function placeParts(mounts, parts, o = {}) {
     }
     return cache.get(id);
   };
-  const put = (id, x, y, z, yaw, flip) => {
+  const put = (id, x, y, z, yaw, flip, clear) => {
     const g = geo(id);
     if (y === null || y === undefined) {
       if (!o.dropY) throw new Error(`${id}：高さ（y）が無く、落とす先も無い`);
@@ -210,18 +215,24 @@ export function placeParts(mounts, parts, o = {}) {
     // 左右を返すと面が裏返るので、頂点の順を入れ替えて外向きに戻す
     if (flip) for (let i = 0; i < pos.length; i += 9) for (let k = 0; k < 3; k++) { const t = pos[i + 3 + k]; pos[i + 3 + k] = pos[i + 6 + k]; pos[i + 6 + k] = t; }
     const wires = mapPos(g.wires, f);
-    out.push({ id, at: [x, y, z].map(z0), pos, wires, bbox: bboxOf(pos, wires) });
+    out.push({ id, at: [x, y, z].map(z0), pos, wires, bbox: bboxOf(pos, wires), core: clear && g.core.length ? bboxOf(mapPos(g.core, f)) : null });
   };
   for (const m of mounts || []) {
-    if (m.grid) {
-      const { x: [xa, xb], z: [za, zb], n: [nx, nz] } = m.grid;
-      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
-        put(m.part, X(nx > 1 ? xa + ((xb - xa) * i) / (nx - 1) : (xa + xb) / 2), m.y, nz > 1 ? za + ((zb - za) * j) / (nz - 1) : (za + zb) / 2, m.yaw, false);
+    try {
+      const clear = m.clear !== false;
+      if (m.grid) {
+        const { x: [xa, xb], z: [za, zb], n: [nx, nz] } = m.grid;
+        for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+          put(m.part, X(nx > 1 ? xa + ((xb - xa) * i) / (nx - 1) : (xa + xb) / 2), m.y, nz > 1 ? za + ((zb - za) * j) / (nz - 1) : (za + zb) / 2, m.yaw, false, clear);
+        }
+      } else {
+        const [x, y, z] = m.at;
+        put(m.part, X(x), y, z, m.yaw, false, clear);
+        if (m.mirror && z !== 0) put(m.part, X(x), y, -z, m.yaw, true, clear);
       }
-    } else {
-      const [x, y, z] = m.at;
-      put(m.part, X(x), y, z, m.yaw, false);
-      if (m.mirror && z !== 0) put(m.part, X(x), y, -z, m.yaw, true);
+    } catch (e) {
+      if (!o.onError) throw e;
+      o.onError(e, m);
     }
   }
   return out;
