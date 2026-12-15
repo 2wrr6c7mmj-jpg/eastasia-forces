@@ -931,6 +931,9 @@ def cmd_at(a):
     --m x,y,z …：その座標が写る画素を出す"""
     holo_data()
     new = export(a.cls, 'new', parts=False)
+    pp = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
+    if not os.path.exists(pp) or not any(c['photo'] == a.photo for c in json.load(open(pp, encoding='utf-8')).get('checks', [])):
+        raise SystemExit(f'{a.cls}：plan の checks に写真 {a.photo} が無い（向きを解けない）')
     plan, ck, img = load_check(a.cls, a.photo, a.photos)
     if len(ck.get('keypoints', [])) < 4:
         raise SystemExit(f'{a.photo}：checks の点が 4 個に足りない（向きを解けない）')
