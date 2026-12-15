@@ -1,0 +1,99 @@
+{
+  "id": "gen-052d-dome-3m4",
+  "sources": [
+    {
+      "id": "P1",
+      "kind": "photo",
+      "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+      "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "date": "2018-04-20",
+      "view": {
+        "az_deg": 89.7,
+        "el_deg": 18.4
+      }
+    },
+    {
+      "id": "P2",
+      "kind": "photo",
+      "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+      "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "date": "2020-04-28",
+      "view": {
+        "az_deg": 269.7,
+        "el_deg": 7.1
+      }
+    },
+    {
+      "id": "EST",
+      "kind": "analysis",
+      "name": "運営の推定"
+    }
+  ],
+  "dims": [
+    {
+      "what": "ドームの直径",
+      "v": 3.4,
+      "bbox": "z",
+      "src": [
+        "P1",
+        "P2"
+      ],
+      "conf": "C",
+      "note": "右舷・左舷の側面の写真で約 35 px（1 px 約 0.1 m）。見下ろし角で縦が縮むので C"
+    },
+    {
+      "what": "ドームの高さ",
+      "v": 3.4,
+      "bbox": "y",
+      "src": [
+        "P1",
+        "EST"
+      ],
+      "conf": "C",
+      "note": "球に近い丸屋根として直径と同じに置いた。写真では下の縁が屋根の機器に隠れる"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "lathe",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "prof": [
+        [
+          0.6,
+          0.0
+        ],
+        [
+          1.47,
+          0.85
+        ],
+        [
+          1.7,
+          1.7
+        ],
+        [
+          1.47,
+          2.55
+        ],
+        [
+          0.85,
+          3.15
+        ],
+        [
+          0.0,
+          3.4
+        ]
+      ],
+      "n": 16
+    }
+  ],
+  "conf": "C",
+  "note": "衛星通信のアンテナの覆い。原点は屋根に接する下の中心"
+}

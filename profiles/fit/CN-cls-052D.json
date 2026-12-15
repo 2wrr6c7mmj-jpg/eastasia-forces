@@ -1,0 +1,133 @@
+{
+ "class": "CN-cls-052D",
+ "length_m": 157.0,
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Xiamen (DDG-154) 20180420」（統合幕僚監部、艦番号 154、艦首右・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Xiamen_(DDG-154)_20180420.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2018-04-20"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Guiyang (DDG-119) 20200428」（統合幕僚監部、艦番号 119、艦首左・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Guiyang_(DDG-119)_20200428.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2020-04-28"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 20512、2025-10-23 の公開）",
+   "where": "上海・長興島 江南造船の艤装の泊地（052DL 型の艦。艦体の前半は 052D 型と同じとして、甲板の縁を艦首からの距離で写した）",
+   "gsd_m": 0.255,
+   "terms": "Esri World Imagery から装備の位置と上から見た大きさを読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "立体に使った側面図の甲板の高さ"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "mounts": [
+  {
+   "part": "CN-eq-H-PJ-45",
+   "at": [
+    128.2,
+    6.8,
+    0
+   ],
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "前後は右舷の側面の写真で砲塔の中心 128.4 m、左舷の側面の写真（別の艦）で 127.8 m。間の値に置いた。高さは砲塔の下の甲板（写真から 6.7〜6.9 m）"
+  },
+  {
+   "part": "CN-eq-1130",
+   "at": [
+    106.2,
+    9.8,
+    0
+   ],
+   "src": [
+    "P1",
+    "P2"
+   ],
+   "conf": "B",
+   "note": "艦橋の前の箱の上（台の下は両舷の写真で 9.8 m）。前後は両舷の側面の写真でどちらも 106.2 m"
+  },
+  {
+   "part": "gen-052d-vls-fwd",
+   "at": [
+    117.15,
+    6.85,
+    0
+   ],
+   "src": [
+    "P1",
+    "S1",
+    "D1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "前後は右舷の側面の写真（P1、見下ろし角 18°）（112.1〜122.2 m）。左右は衛星画像（052DL 型の艦）で中心線の両側に等しく置いた。高さは側面図の甲板"
+  },
+  {
+   "part": "gen-052d-vls-aft",
+   "at": [
+    42.9,
+    7.26,
+    0
+   ],
+   "src": [
+    "S1",
+    "P1",
+    "D1",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "格納庫と後ろの上部構造の間の暗い甲板（39.3〜46.8 m）の真ん中。区画の大きさは衛星画像（052DL 型の艦）。高さは側面図の甲板"
+  },
+  {
+   "part": "gen-whip-10m",
+   "at": [
+    83.8,
+    26.0,
+    0
+   ],
+   "src": [
+    "P1",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "統合マストの上の細い柱。前後は右舷の側面の写真（83.8 m）、根元は塔の上の高さ（先は約 36 m）。左右は読めず中心線に置いた（推定）"
+  },
+  {
+   "part": "gen-052d-dome-3m4",
+   "at": [
+    94.2,
+    16.4,
+    0
+   ],
+   "src": [
+    "P1",
+    "P2",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "艦橋の窓の階の屋根の上。前後は両舷の写真で 93.8〜94.6 m に揃う（左右は中心線と仮定。両舷に同じ位置で見えるため）。頂上は約 19.8 m（P2 の目盛の約 20 m と合う）"
+  }
+ ]
+}
