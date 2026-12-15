@@ -39,17 +39,17 @@
   "digest": "e2d5b0aebf0132b7"
  },
  "CN-cls-054A": {
-  "input": "234855ede340f1a9",
-  "tris": 6544,
+  "input": "8b52164c0c526978",
+  "tris": 7212,
   "segs": {
-   "b": 1323,
+   "b": 1929,
    "m": 1282,
    "d": 1246,
    "a": 30,
-   "sw": 15246,
+   "sw": 15114,
    "sa": 48
   },
-  "digest": "9e11b9b6a354aad5"
+  "digest": "7acdc8e76979ca4b"
  },
  "CN-cls-055": {
   "input": "90658be16b48f3b5",
