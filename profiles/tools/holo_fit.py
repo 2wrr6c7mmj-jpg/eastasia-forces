@@ -28,6 +28,12 @@
       あれば艦の向きに回し、艦尾からの m と中心線からの m（右舷が +）の目盛を付けた平面図を書く（--crop で前後の範囲を拡大）。測った全長も出す。
       取ったタイルと絵は --out に残る（リポジトリの中なら止まる）。画像は公開しない・リポジトリに入れない（使うのは、なぞった値と出典の表示だけ）
 
+  python3 profiles/tools/holo_fit.py fetch <艦級> --photos <置き場> [--sat <置き場>] [--only P1,S2] [--pdf-dir <PDF の置き場>]
+      資料の表（profiles/tools/holo_sources.json）のとおりに写真を取り、<置き場>/<艦級>/<id>.jpg と影絵（_mask.png）を置く。既にあって大きさが表と同じなら取らない。
+      大きさが表と違えば何も置かずに止める。Commons は 1 枚ごとに 20 秒あけ、429 なら止める。--sat があれば衛星画像の行を sat と同じ絵（sat_<艦級>_<id>*.jpg）にする
+  grid・check --out の --span a,b [--ymin m] [--ymax m]：艦尾からの m の範囲と高さの範囲だけを、長辺 1600 px 以内で書く（grid_*_span.jpg・parts_*_span.jpg・diff_*_span.jpg）。丸ごとの絵は今のまま
+  check は置いた部品ごとの out_frac（写した輪郭のうち写真の影絵の外に出る面積の割合）も標準エラーに表で出す。0.25 を超えたら知らせる（知らせるだけ）
+
 数:
   iou       水面より上の影絵の重なり（写真の影絵と立体の影絵の 交わり÷合わせ）
   upper_iou 甲板の線（中心線の甲板の高さを写真に写した線）より上だけの重なり。上部構造の形を見る
@@ -35,6 +41,9 @@
   reproj_px 点の写り（PnP の結果）と写真の上の点のずれの平均（画素）。大きければ点の取り違えを疑う
 """
 import argparse, json, math, os, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import holo_sources as hs
 
 import cv2
 import numpy as np
@@ -253,6 +262,50 @@ def cmd_mask(a):
     m = largest(np.array(out) > 127)
     cv2.imwrite(a.mask, (m * 255).astype(np.uint8))
     print(a.mask, int(m.sum()), '画素')
+
+
+def cmd_fetch(a):
+    """資料の表（holo_sources.json）のとおりに、写真を取って <置き場>/<艦級>/<id>.jpg に置き、影絵（_mask.png）を作る。
+    衛星画像の行は --sat の置き場に、sat と同じ絵（sat_<艦級>_<id>*.jpg）にする（艦尾・艦首の画素が表にあれば平面図、無ければ画素の目盛の絵）。
+    既にあって大きさが表と同じ写真は取らない。取った画像の大きさが表と違えば、何も置かずに止める。429 でも止める"""
+    tbl = hs.load_table()
+    only = [v for v in a.only.split(',') if v] if a.only else None
+    rows = hs.entries(tbl, a.cls, only)
+    photos = out_of_repo(a.photos)
+    sat = out_of_repo(a.sat) if a.sat else None
+
+    def to_jpeg(data):
+        im = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+        if im is None:
+            raise hs.FetchError('PNG が読めない')
+        return cv2.imencode('.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes()
+
+    try:
+        res = hs.fetch_photos(a.cls, photos, table=tbl, only=only, pdf_dir=a.pdf_dir, fetcher=FETCHER, convert=to_jpeg)
+    except hs.RateLimited as e:
+        raise SystemExit(f'429 で止めた：{e}')
+    except hs.FetchError as e:
+        raise SystemExit(f'取るのを止めた：{e}')
+    for r in res:
+        mask = os.path.join(photos, a.cls, f'{r["id"]}_mask.png')
+        if r['status'] == 'kept' and os.path.exists(mask):
+            continue
+        try:
+            cmd_mask(argparse.Namespace(photo=r['path'], mask=mask))
+        except ImportError:
+            print(f'{r["id"]}：影絵を作れない（rembg が無い。{mask} を別に用意するか、rembg を入れる）', file=sys.stderr)
+    sats = [e for e in rows if e['get'] == 'esri']
+    if sats and not sat:
+        print(f'衛星画像 {[e["id"] for e in sats]} は --sat（置き場）が無いので飛ばした', file=sys.stderr)
+    for e in sats if sat else []:
+        xy = lambda v: f'{v[0]:g},{v[1]:g}'
+        print(f'{e["id"]}：衛星画像（版 {e["version"]}）')
+        make_sat(a.cls, e['lat'], e['lon'], sat, version=str(e['version']), zoom=str(e.get('zoom', hs.SAT_ZOOM)),
+                 stern=xy(e['stern']) if 'stern' in e else None, bow=xy(e['bow']) if 'bow' in e else None, tag=f'_{e["id"]}')
+
+
+#: 取得の道具（試験では差し替える）
+FETCHER = hs.Fetcher()
 
 
 def cmd_points(a):
@@ -568,7 +621,88 @@ def put(img, text, org, scale=0.5, color=(0, 255, 255)):
     cv2.putText(img, text, org, 0, scale, (0, 0, 0), 3, cv2.LINE_AA); cv2.putText(img, text, org, 0, scale, color, 1, cv2.LINE_AA)
 
 
-def draw_scale(big, to_big, Lm, ymax, fine):
+def draw_parts(pb, parts, Kv, rv, tv, big):
+    """置いた部品 1 つずつの輪郭（黄）・線（水色）・番号を絵 pb に描く（parts_* の絵）。big は拡大の絵（番号の字を大きくする）"""
+    hh, ww = pb.shape[:2]
+    for q in parts:
+        T = np.array(q['tris'], float).reshape(-1, 3, 3)
+        if len(T):
+            cs, _ = cv2.findContours(render_mask(T, Kv, rv, tv, (ww, hh), ss=1).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(pb, cs, -1, (0, 255, 255), 1, cv2.LINE_AA)
+        for sg in np.array(q['wires'], float).reshape(-1, 2, 3):
+            e = project(sg, Kv, rv, tv)
+            cv2.line(pb, tuple(int(round(v)) for v in e[0]), tuple(int(round(v)) for v in e[1]), (255, 255, 0), 1, cv2.LINE_AA)
+        u, v = project([q['at']], Kv, rv, tv)[0]
+        if 0 <= u < ww and 0 <= v < hh:
+            put(pb, str(q['n']), (int(u) + 4, int(v) - 4), 0.5 if big else 0.4, (255, 255, 255))
+
+
+#: 範囲を切った絵（--span）の長辺の上限（px）と、拡大の倍率の上限
+SPAN_MAX = 1600
+SPAN_KMAX = 8.0
+#: 置いた部品の輪郭が写真の影絵の外に出る面積の割合で、知らせる境（浮き・位置のずれの見当。数は知らせるだけで、試験や組み立ては止めない）
+OUT_FRAC_WARN = 0.25
+#: 輪郭の面積がこの画素数に満たない部品（細いアンテナなど）は割合を測らない
+OUT_FRAC_MIN_PX = 20
+
+
+def parse_span(text):
+    """--span a,b（艦尾からの m）→ (a, b)"""
+    try:
+        a_, b_ = [float(v) for v in text.split(',')]
+    except ValueError:
+        raise SystemExit(f'--span {text}：a,b（艦尾からの m の 2 つの数）で書く')
+    if not a_ < b_:
+        raise SystemExit(f'--span {text}：a は b より小さく')
+    return a_, b_
+
+
+def span_view(img, to_px, span, ymin, ymax, n=1):
+    """艦尾からの m の範囲 span と高さの範囲 ymin〜ymax だけを写真から切り出し、長辺（n 枚縦に重ねる絵なら重ねた後の長辺）が
+    SPAN_MAX px 以内になる倍率で拡大する。to_px(艦尾からの m, 高さ) は写真の元の画素。返り値：(拡大した絵, 切り出しの箱, 倍率)"""
+    if not ymin < ymax:
+        raise SystemExit(f'--ymin {ymin:g} は --ymax {ymax:g} より小さく')
+    H0, W0 = img.shape[:2]
+    q = np.array([to_px(x, y) for x in np.linspace(span[0], span[1], 9) for y in (ymin, ymax)])
+    m = 0.02 * (q[:, 0].max() - q[:, 0].min()) + 6
+    x0, x1 = int(max(0, q[:, 0].min() - m)), int(min(W0, q[:, 0].max() + m))
+    y0, y1 = int(max(0, q[:, 1].min() - m)), int(min(H0, q[:, 1].max() + m))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        raise SystemExit(f'--span {span[0]:g},{span[1]:g}（高さ {ymin:g}〜{ymax:g}）が写真の外')
+    k = min(SPAN_KMAX, SPAN_MAX / max(x1 - x0, (y1 - y0) * n))
+    return cv2.resize(img[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC), (x0, y0, x1, y1), k
+
+
+def part_out_fracs(parts, K, rv, tv, Mc, size, Lm_of):
+    """置いた部品 1 つずつの輪郭を写真に写し、写真の影絵 Mc の外に出る面積の割合（out_frac）を出す。
+    枠（size）に入る輪郭だけを数える。面積が OUT_FRAC_MIN_PX に満たない（線だけの部品を含む）物の out_frac は None。
+    甲板の上で影の中に入る物は 0 になるので、0 は合っている証拠にならない（浮き・位置のずれを見つける目安）"""
+    rows = []
+    for q in parts:
+        T = np.array(q['tris'], float).reshape(-1, 3, 3)
+        area = out = 0
+        if len(T):
+            m = render_mask(T, K, rv, tv, size)
+            area, out = int(m.sum()), int((m & ~Mc).sum())
+        rows.append({'n': q['n'], 'id': q['id'], 'x_m': round(Lm_of(q['at']), 1), 'area_px': area, 'out_px': out,
+                     'out_frac': round(out / area, 3) if area >= OUT_FRAC_MIN_PX else None})
+    return rows
+
+
+def print_out_fracs(pid, rows, file=None):
+    file = file or sys.stderr
+    print(f'{pid}：部品のはみ出し（写した輪郭のうち写真の影絵の外に出る面積の割合 out_frac。甲板の上で影の中に入る物は 0 になるので、0 は合っている証拠にならない。'
+          f'面積 {OUT_FRAC_MIN_PX} px 未満は測らない）', file=file)
+    print('  番号  部品  艦尾から m  面積 px  out_frac', file=file)
+    for r in rows:
+        v = '-' if r['out_frac'] is None else f'{r["out_frac"]:.3f}' + (' ←' if r['out_frac'] > OUT_FRAC_WARN else '')
+        print(f'  {r["n"]:>4}  {r["id"]}  {r["x_m"]:>8.1f}  {r["area_px"]:>7}  {v}', file=file)
+    for r in rows:
+        if r['out_frac'] is not None and r['out_frac'] > OUT_FRAC_WARN:
+            print(f'{pid}：部品 {r["n"]}（{r["id"]}）の輪郭の {r["out_frac"]:.0%} が影絵の外（{OUT_FRAC_WARN} 超え。浮き・位置のずれの見当）', file=file)
+
+
+def draw_scale(big, to_big, Lm, ymax, fine, xspan=None):
     """艦尾からの m（縦の線）と水線からの高さ（横の線）の目盛を絵に重ねる。to_big(x, y) は絵の画素。
     5 m ごとに濃い線、10 m ごと（高さは 5 m ごと）に数字。fine なら 1 m ごとの薄い線も引く（拡大用）"""
     lay = big.copy()
@@ -593,6 +727,9 @@ def draw_scale(big, to_big, Lm, ymax, fine):
             if 0 <= u < Wb - 24:
                 put(out, str(int(x)), (u + 3, min(Hb - 4, max(14, v + 5))))
     cols = [x for x in xs if x % 10 == 0] if fine else sorted({0, int(round(Lm / 20)) * 10, int(Lm // 10) * 10})
+    if fine and xspan:  # 範囲を切った絵：範囲の中の 5 m ごと（長い範囲は 10 m ごと）に高さの数字
+        step = 5 if xspan[1] - xspan[0] <= 40 else 10
+        cols = [x for x in xs if x % step == 0 and xspan[0] <= x <= xspan[1]] or [int(round((xspan[0] + xspan[1]) / 2))]
     for x in cols:
         for y in range(1 if fine else 5, int(ymax) + 1, 1 if fine else 5):
             u, v = P(x, y)
@@ -603,11 +740,7 @@ def draw_scale(big, to_big, Lm, ymax, fine):
 
 def out_of_repo(path):
     """写真・衛星画像・それを写した絵はリポジトリに入れない。置き場がリポジトリの中なら止める"""
-    full = os.path.realpath(path)
-    if full == ROOT or full.startswith(ROOT + os.sep):
-        raise SystemExit(f'絵の置き場（{path}）がリポジトリの中（写真・衛星画像はリポジトリに入れない。/tmp などにする）')
-    os.makedirs(full, exist_ok=True)
-    return full
+    return hs.out_of_repo(path, ROOT)
 
 
 def cmd_grid(a):
@@ -615,6 +748,10 @@ def cmd_grid(a):
     plan の checks にその写真の点が 4 個以上あれば、点から解いた向きで目盛を写す（透視も入る。目盛は --z の面に置く）。
     点が無ければ --stern・--bow（水線の上の 2 点の画素）から、まっすぐな目盛を引く（透視を見ないので、艦の端で 1 m ほどずれる）"""
     out = out_of_repo(a.out)
+    if a.ymin is not None and not a.span:
+        raise SystemExit('--ymin は --span と一緒に使う（--span が無い絵は今までどおり）')
+    if a.span:
+        parse_span(a.span)
     img = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}.jpg'))
     if img is None:
         raise SystemExit(f'{a.photo}：写真が無い')
@@ -657,6 +794,14 @@ def cmd_grid(a):
         path = os.path.join(out, f'grid_{a.cls}_{a.photo}{tail}.jpg')
         cv2.imwrite(path, draw_scale(big, f, Lm, ymax, fine=bool(tail)), [cv2.IMWRITE_JPEG_QUALITY, 88])
         print(path, f'{k:.2f} 倍')
+    if a.span:
+        sp = parse_span(a.span)
+        ymin = float(a.ymin) if a.ymin is not None else -2.0
+        big, box, k = span_view(img, to_px, sp, ymin, ymax)
+        f = lambda x, y, box=box, k=k: (np.asarray(to_px(x, y)) - [box[0], box[1]]) * k
+        path = os.path.join(out, f'grid_{a.cls}_{a.photo}_span.jpg')
+        cv2.imwrite(path, draw_scale(big, f, Lm, ymax, fine=True, xspan=sp), [cv2.IMWRITE_JPEG_QUALITY, 88])
+        print(path, f'{k:.2f} 倍（艦尾から {sp[0]:g}〜{sp[1]:g} m・高さ {ymin:g}〜{ymax:g} m）')
 
 
 #: Esri World Imagery Wayback のタイルの置き場（版・ズーム・行・列）
@@ -667,7 +812,15 @@ def cmd_sat(a):
     """衛星画像（Esri World Imagery Wayback）のタイルを取り、艦の向きに回して、艦尾からの m と中心線からの m の目盛を付けた平面図を書く。
     --stern・--bow（並べた絵の上の画素）を書かなければ、並べた絵に画素の目盛を付けて書く（艦尾と艦首の画素を読むための絵）。
     取ったタイルは置き場の tiles/ に残す（取り直さないため）。置き場はリポジトリの外。画像は公開しない（なぞった値だけを、出典の表示と一緒に使う）"""
-    out = out_of_repo(a.out)
+    make_sat(a.cls, a.lat, a.lon, a.out, version=a.version, zoom=a.zoom, tiles=a.tiles, stern=a.stern, bow=a.bow, crop=a.crop, ppm=a.ppm)
+
+
+def make_sat(cls, lat, lon, out, version='20512', zoom='19', tiles='5', stern=None, bow=None, crop=None, ppm=None, tag=''):
+    """cmd_sat の本体（fetch からも使う）。tag は絵の名前の cls の後に入れる（同じ艦級の衛星画像が複数あるとき。既定は空で名前は今のまま）"""
+    class A: pass
+    a = A()
+    a.cls, a.lat, a.lon, a.version, a.zoom, a.tiles, a.stern, a.bow, a.crop, a.ppm = cls, lat, lon, version, zoom, tiles, stern, bow, crop, ppm
+    out = out_of_repo(out)
     z, n = int(a.zoom), int(a.tiles)
     N = 2 ** z
     tx = (a.lon + 180) / 360 * N
@@ -703,7 +856,7 @@ def cmd_sat(a):
             for w in range(0, n * 256, 250):
                 put(big, f'{v},{w}', (v * 2 + 3, w * 2 + 14), 0.45)
         cv2.drawMarker(big, (int(px0[0] * 2), int(px0[1] * 2)), (0, 0, 255), cv2.MARKER_CROSS, 24, 2)
-        path = os.path.join(out, f'sat_{a.cls}_mosaic.jpg')
+        path = os.path.join(out, f'sat_{a.cls}{tag}_mosaic.jpg')
         cv2.imwrite(path, big, [cv2.IMWRITE_JPEG_QUALITY, 90])
         print(path, '（目盛は並べた絵の画素。絵は 2 倍。艦尾と艦首の先の画素を読んで --stern x,y --bow x,y を付けてもう一度）')
         return
@@ -737,7 +890,7 @@ def cmd_sat(a):
     for zz in range(-int(zh // 5) * 5, int(zh) + 1, 5 if ppm < 16 else 1):
         for u in (4, Wo // 2, Wo - 34):
             put(img, f'{zz:+d}' if zz else '0', (u, V(zz) - 3), 0.5 if zz % 5 == 0 else 0.4, (255, 255, 0))
-    path = os.path.join(out, f'sat_{a.cls}' + (f'_{xa_:g}-{xb_:g}' if a.crop else '') + '.jpg')
+    path = os.path.join(out, f'sat_{a.cls}{tag}' + (f'_{xa_:g}-{xb_:g}' if a.crop else '') + '.jpg')
     cv2.imwrite(path, img, [cv2.IMWRITE_JPEG_QUALITY, 90])
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
     Lp = json.load(open(plan_path, encoding='utf-8')).get('length_m') if os.path.exists(plan_path) else None
@@ -757,6 +910,11 @@ def cmd_check(a):
         raise SystemExit('--no-parts（部品を外した形）と --write（数の書き込み）は併せて使わない')
     if a.out:
         a.out = out_of_repo(a.out)  # 写真を写した絵（cmp・big・diff・parts）をリポジトリの中に書かない
+    span = parse_span(a.span) if a.span else None
+    if (span or a.ymin is not None or a.ymax is not None) and not a.out:
+        raise SystemExit('--span・--ymin・--ymax は絵（--out）の範囲を切る引数なので、--out と一緒に使う')
+    if (a.ymin is not None or a.ymax is not None) and not span:
+        raise SystemExit('--ymin・--ymax は --span と一緒に使う')
     old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=not a.no_parts)
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)
@@ -829,6 +987,9 @@ def cmd_check(a):
             print(f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す', file=sys.stderr)
         results.append(r)
         print(json.dumps(r, ensure_ascii=False))
+        # 置いた部品のはみ出し（新しい出力。標準エラーへ。上の数・--write の値には入れない）
+        if new.get('parts'):
+            print_out_fracs(pid, part_out_fracs(new['parts'], K, rv, tv, Mc, (Wc, Hc), lambda at: model_to_plan(new, at)[0]))
         if a.write:
             ck.pop('contour_m', None); ck.pop('old_contour_m', None)  # 輪郭が取れなかったときに古い数を残さない
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
@@ -886,20 +1047,30 @@ def cmd_check(a):
                 to_px = lambda x, y: project([plan_to_model(new, [x, y, 0])], Kf, rv, tv)[0]
                 for tail, pb, box, kz in zoom_views(img, to_px, Lmm, new['H'] + 2):
                     Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
-                    for q in new['parts']:
-                        T = np.array(q['tris'], float).reshape(-1, 3, 3)
-                        if len(T):
-                            cs, _ = cv2.findContours(render_mask(T, Kv, rv, tv, (ww, hh), ss=1).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-                            cv2.drawContours(pb, cs, -1, (0, 255, 255), 1, cv2.LINE_AA)
-                        for sg in np.array(q['wires'], float).reshape(-1, 2, 3):
-                            e = project(sg, Kv, rv, tv)
-                            cv2.line(pb, tuple(int(round(v)) for v in e[0]), tuple(int(round(v)) for v in e[1]), (255, 255, 0), 1, cv2.LINE_AA)
-                        u, v = project([q['at']], Kv, rv, tv)[0]
-                        if 0 <= u < ww and 0 <= v < hh:
-                            put(pb, str(q['n']), (int(u) + 4, int(v) - 4), 0.5 if tail else 0.4, (255, 255, 255))
+                    draw_parts(pb, new['parts'], Kv, rv, tv, bool(tail))
                     cv2.imwrite(os.path.join(a.out, f'parts_{a.cls}_{pid}{tail}.jpg'), pb, [cv2.IMWRITE_JPEG_QUALITY, 88])
             cv2.imwrite(os.path.join(a.out, f'big_{a.cls}_{pid}.jpg'), np.vstack([bb, mix]), [cv2.IMWRITE_JPEG_QUALITY, 85])
             cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}.jpg'), np.vstack(diffs), [cv2.IMWRITE_JPEG_QUALITY, 85])
+            if span:
+                # 範囲を切った絵（--span）：その範囲だけを長辺 1600 px 以内で。丸ごとの絵は上のまま
+                Kf = full_K(fr); Lmm = plan.get('length_m') or (new['xb'] - new['xa'])
+                to_px = lambda x, y: project([plan_to_model(new, [x, y, 0])], Kf, rv, tv)[0]
+                ymn = float(a.ymin) if a.ymin is not None else -2.0
+                ymx = float(a.ymax) if a.ymax is not None else new['H'] + 2
+                if new.get('parts'):
+                    pb, box, kz = span_view(img, to_px, span, ymn, ymx)
+                    draw_parts(pb, new['parts'], view_K(Kf, box, kz), rv, tv, True)
+                    cv2.imwrite(os.path.join(a.out, f'parts_{a.cls}_{pid}_span.jpg'), pb, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                pb, box, kz = span_view(img, to_px, span, ymn, ymx, n=2)  # 旧・新の 2 枚を縦に重ねる
+                Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
+                Mv = cv2.resize(M[box[1]:box[3], box[0]:box[2]].astype(np.uint8), (ww, hh), interpolation=cv2.INTER_NEAREST) > 0
+                dd = []
+                for T in (To, Tn):
+                    mm = render_mask(T, Kv, rv, tv, (ww, hh))
+                    dimg = (pb * 0.5).astype(np.uint8)
+                    dimg[mm & ~Mv] = (60, 60, 255); dimg[Mv & ~mm] = (255, 120, 60)
+                    dd.append(dimg)
+                cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}_span.jpg'), np.vstack(dd), [cv2.IMWRITE_JPEG_QUALITY, 85])
     # 確かめの点が形の面（部品そのものは数えない）から離れている距離。精密にした艦級は 0.5 m を超えると組み立て（npm test・公開）が止まる
     far = sorted((k for k in new.get('kp', []) if k['gap'] > POINT_TOL and (not a.photo or k['photo'] == a.photo)), key=lambda k: -k['gap'])
     for k in far:
@@ -983,9 +1154,11 @@ def main():
     g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.add_argument('--block'); g.set_defaults(fn=cmd_suggest)
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
-    c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
+    c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true')
+    c.add_argument('--span'); c.add_argument('--ymin'); c.add_argument('--ymax'); c.set_defaults(fn=cmd_check)
     gr = sub.add_parser('grid'); gr.add_argument('cls'); gr.add_argument('--photo', required=True); gr.add_argument('--photos', required=True); gr.add_argument('--out', required=True)
-    gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.set_defaults(fn=cmd_grid)
+    gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.add_argument('--span'); gr.add_argument('--ymin'); gr.set_defaults(fn=cmd_grid)
+    fe = sub.add_parser('fetch'); fe.add_argument('cls'); fe.add_argument('--photos', required=True); fe.add_argument('--sat'); fe.add_argument('--pdf-dir'); fe.add_argument('--only'); fe.set_defaults(fn=cmd_fetch)
     st = sub.add_parser('sat'); st.add_argument('cls'); st.add_argument('--lat', type=float, required=True); st.add_argument('--lon', type=float, required=True); st.add_argument('--out', required=True)
     st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
     st.add_argument('--crop'); st.add_argument('--ppm'); st.set_defaults(fn=cmd_sat)
