@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
-import { deckLine, HOLO_PLAN_GEOM, HULL_FORMS } from '../site/js/holo-geom.js';
+import { deckLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
 
@@ -251,7 +251,7 @@ export function holoPlan(plan, s, ctx = {}) {
     if (!(num(kn.y) && kn.y > 0 && kn.y < 60) && !tabOk) fail('hull.knuckle.y が高さ（数）か、艦尾から艦首へ並ぶ [x, 高さ] の表でない');
     if (!num(kn.in_deg) || kn.in_deg < 0 || kn.in_deg > 30) fail(`hull.knuckle.in_deg（${kn.in_deg}）が 0〜30 の外`);
   }
-  if (h.form !== undefined && h.flare_deg !== undefined && (h.flare_deg < 0 || h.flare_deg > 16)) fail(`hull.flare_deg（${h.flare_deg}）が、船体の型と書くときの 0〜16 の外（型の表が艦首で 3.5 倍まで開く）`);
+  if (h.form !== undefined && Object.hasOwn(HULL_FORMS, h.form) && h.flare_deg !== undefined) { const mx = hullFlareMax(HULL_FORMS[h.form]); if (h.flare_deg < 0 || h.flare_deg > mx) fail(`hull.flare_deg（${h.flare_deg}）が、船体の型 ${h.form} と書くときの 0〜${mx} の外（型の表の比で艦首の角も開く。60° を超えると艦首の水線が潰れる）`); }
   if (h.form !== undefined && !Object.hasOwn(HULL_FORMS, h.form)) fail(`hull.form（${h.form}）が船体の型（${Object.keys(HULL_FORMS).join('・')}）に無い`);
   meta(h, 'hull', 'hull');
   // 張り出す板

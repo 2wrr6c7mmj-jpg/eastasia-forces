@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, triDist2, PLAN_POINT_TOL, PLAN_PROFILE_TOL } from '../scripts/holo.mjs';
-import { buildHolo as buildShape, deckLine, HULL_FORMS } from '../site/js/holo-geom.js';
+import { buildHolo as buildShape, deckLine, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
 import { holoDigest } from './holo-digest.mjs';
@@ -645,7 +645,11 @@ test('船体の型の表（HULL_FORMS）：どの型も同じ鍵を持ち、表�
       if (!(Array.isArray(t) && t.length >= 2 && t[0][0] === 0 && t.at(-1)[0] === 1)) return `${k} の両端`;
       if (!t.every(([x, v], i) => (i === 0 || x > t[i - 1][0]) && v >= lo && v <= hi)) return `${k} の値`;
     }
-    if (!(F.flare_mid > 0 && F.flare_mid <= 16)) return 'flare_mid';
+    // flare_mid は表の 0.4 の位置の角（README の表の「約 N°」と plan の flare_deg の基準）。艦首はその 2 倍以上に開き、断面も反る
+    const at = (t, u) => { for (let i = 1; i < t.length; i++) if (u <= t[i][0]) return t[i - 1][1] + ((t[i][1] - t[i - 1][1]) * (u - t[i - 1][0])) / (t[i][0] - t[i - 1][0]); return t.at(-1)[1]; };
+    if (!(F.flare_mid > 0 && F.flare_mid <= 16 && Math.abs(at(F.flare, 0.4) - F.flare_mid) < 0.01)) return 'flare_mid';
+    if (!(F.flare.at(-1)[1] >= 2 * F.flare_mid && F.flare.at(-1)[1] >= 20 && F.bow.at(-1)[1] >= 1.5 && F.bow[0][1] === 1)) return '艦首の開き';
+    if (!(hullFlareMax(F) >= F.flare_mid && (hullFlareMax(F) * Math.max(...F.flare.map((q) => q[1]))) / F.flare_mid <= 60)) return 'flare_deg の上限';
     if (!(F.run > 0 && F.entry > 0 && F.run + F.entry < 0.6)) return 'run・entry';
     return null;
   };
@@ -660,6 +664,10 @@ test('船体の型の表（HULL_FORMS）：どの型も同じ鍵を持ち、表�
   assert.equal(br((F) => { F.n[1][1] = 0.9; }), 'n の値');
   assert.equal(br((F) => { F.bow[2][0] = F.bow[1][0]; }), 'bow の値');
   assert.equal(br((F) => { F.flare_mid = 0; }), 'flare_mid');
+  assert.equal(br((F) => { F.flare_mid = 9; }), 'flare_mid');
+  assert.equal(br((F) => { F.flare.at(-1)[1] = 15; }), '艦首の開き');
+  assert.equal(br((F) => { for (const q of F.bow) q[1] = 1; }), '艦首の開き');
+  assert.deepEqual(Object.fromEntries(Object.entries(HULL_FORMS).map(([k, F]) => [k, hullFlareMax(F)])), { destroyer: 16, frigate: 16, carrier: 6, amphib: 6.9, auxiliary: 6.9, craft: 16 });
   assert.equal(br((F) => { F.run = 0.5; }), 'run・entry');
 });
 
@@ -755,7 +763,10 @@ test('崩れた船体の型・舷の折れ・段・輪郭のずれは組み立�
   bad((p) => { p.checks[0].old_contour_m = 60; }, /輪郭のずれ、m）が 0〜50 の数でない/);
   bad((p) => { p.hull.form = 'destroyer'; p.hull.knuckle = { y: 0, in_deg: 5 }; }, /hull\.knuckle\.y が高さ/);
   bad((p) => { p.hull.form = 'destroyer'; p.hull.knuckle = { y: 80, in_deg: 5 }; }, /hull\.knuckle\.y が高さ/);
-  bad((p) => { p.hull.form = 'destroyer'; p.hull.flare_deg = 20; }, /型と書くときの 0〜16 の外/);
+  bad((p) => { p.hull.form = 'destroyer'; p.hull.flare_deg = 20; }, /destroyer と書くときの 0〜16 の外/);
+  // 舷の立つ型は、艦首の角が 60° に届く手前まで（空母は 6°。6 は通り、6.1 は止まる）
+  bad((p) => { p.hull.form = 'carrier'; p.hull.flare_deg = 6.1; }, /carrier と書くときの 0〜6 の外/);
+  { const p = structuredClone(P); p.hull.form = 'carrier'; p.hull.flare_deg = 6; let m = ''; try { holoPlan(p, s); } catch (e) { m = e.message; } assert.doesNotMatch(m, /と書くときの/); }
   bad(lv((b) => { b.levels[1].y = 250; }), /levels\[1\]\.y が 0〜200 の高さでない/);
   bad(lv((b, x0) => { b.levels[1].port = [[x0, 5], [x0 + 0.01, 5]]; b.levels[1].stbd = [[x0, 15], [x0 + 0.01, 15]]; }), /前後の長さが無い/);
   // 潜水艦に船体の型は書けない（艇体の半幅だけの平面にして潜水艦として読ませる）
