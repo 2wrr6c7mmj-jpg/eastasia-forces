@@ -633,6 +633,68 @@ test('船体の型（hull.form）と舷の折れ：一番広い所は折れの�
   assert.ok(holoDigest(buildShape(T, geo)).tris <= 60000);
 });
 
+test('船体の型の表（HULL_FORMS）：どの型も同じ鍵を持ち、表は艦尾（0）から艦首（1）へ並び、値が組み立ての受け付ける範囲にある', () => {
+  const keys = Object.keys(HULL_FORMS.destroyer).sort();
+  assert.deepEqual(Object.keys(HULL_FORMS).sort(), ['amphib', 'auxiliary', 'carrier', 'craft', 'destroyer', 'frigate']);
+  const bad = (F) => {
+    if (JSON.stringify(Object.keys(F).sort()) !== JSON.stringify(keys)) return '鍵';
+    if (!(F.up.length >= 3 && F.up[0] === 1 && F.up.at(-1) === 0 && F.up.every((v, i) => i === 0 || v < F.up[i - 1]))) return 'up';
+    if (!(F.down.length >= 2 && F.down.at(-1) === 1 && F.down[0] > 0 && F.down.every((v, i) => i === 0 || v > F.down[i - 1]))) return 'down';
+    for (const [k, lo, hi] of [['flare', 0, 60], ['bow', 1, 3], ['n', 1, 8], ['tumble', 0, 1]]) {
+      const t = F[k];
+      if (!(Array.isArray(t) && t.length >= 2 && t[0][0] === 0 && t.at(-1)[0] === 1)) return `${k} の両端`;
+      if (!t.every(([x, v], i) => (i === 0 || x > t[i - 1][0]) && v >= lo && v <= hi)) return `${k} の値`;
+    }
+    if (!(F.flare_mid > 0 && F.flare_mid <= 16)) return 'flare_mid';
+    if (!(F.run > 0 && F.entry > 0 && F.run + F.entry < 0.6)) return 'run・entry';
+    return null;
+  };
+  for (const [name, F] of Object.entries(HULL_FORMS)) assert.equal(bad(F), null, name);
+  // 確かめそのものが崩れた表を弾く
+  const D = HULL_FORMS.destroyer, br = (f) => { const F = structuredClone(D); f(F); return bad(F); };
+  assert.equal(br((F) => { delete F.run; }), '鍵');
+  assert.equal(br((F) => { F.up = [1, 0.5, 0.6, 0]; }), 'up');
+  assert.equal(br((F) => { F.down = [0.5, 0.9]; }), 'down');
+  assert.equal(br((F) => { F.flare[0][0] = 0.1; }), 'flare の両端');
+  assert.equal(br((F) => { F.flare[2][1] = 61; }), 'flare の値');
+  assert.equal(br((F) => { F.n[1][1] = 0.9; }), 'n の値');
+  assert.equal(br((F) => { F.bow[2][0] = F.bow[1][0]; }), 'bow の値');
+  assert.equal(br((F) => { F.flare_mid = 0; }), 'flare_mid');
+  assert.equal(br((F) => { F.run = 0.5; }), 'run・entry');
+});
+
+test('船体の型ごとの形：同じ平面でも型で断面が変わる（舷の立ち方・水面下の箱形の度合い）。どの型でも水線は甲板の縁より広くならず、左右対称で、喫水より下に面が無い', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const { knuckle, flare_deg, wl: _wl, ...hull0 } = geo.plan.hull; // 折れ・舷の傾きの指定・水線の平面を外し、型の既定の傾きで組む
+  const X = 80, T8 = s.T * 0.8;
+  const r = {};
+  for (const form of Object.keys(HULL_FORMS)) {
+    const b = buildShape(T, { ...geo, parts: undefined, fit: undefined, plan: { ...geo.plan, blocks: [], hull: { ...hull0, form } } });
+    const PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+    const cut = (x, y) => zAt(b, PX(x), y), half = (x, y) => { const [lo, hi] = cut(x, y); return hi === -Infinity ? null : (hi - lo) / 2; };
+    const deckY = b.deck[Math.round((X / geo.plan.length_m) * (b.deck.length - 1))];
+    const dk = half(X, deckY - 0.15), wl = half(X, 0.3), lowv = half(X, -T8);
+    assert.ok(dk !== null && Math.abs(dk - 10.2) < 0.3, `${form}：甲板の縁の半幅 ${dk}（平面は 10.2）`);
+    assert.ok(wl !== null && wl <= dk + 1e-6 && wl > dk * 0.6, `${form}：水線の半幅 ${wl}（甲板 ${dk}）`);
+    assert.ok(lowv !== null && lowv < wl, `${form}：水面下 ${lowv} が水線 ${wl} より狭くない`);
+    assert.equal(half(X, -s.T - 0.5), null, `${form}：喫水より下に面がある`);
+    for (const x of [20, 80, 140]) { const [lo, hi] = cut(x, 2); assert.ok(Math.abs(lo + hi) < 1e-6, `${form}：${x} m で左右が違う`); }
+    // 艦首寄り（160 m）は水線の近くが甲板の近くより細い（どの型も艦首は開く）
+    assert.ok(half(160, 0.4) < half(160, deckY - 0.3) * 0.8, `${form}：艦首寄りで舷が開いていない`);
+    const pos = []; b.G.traverse((o) => { if (o.isMesh && o.geometry?.attributes?.position) pos.push(...o.geometry.attributes.position.array); });
+    assert.ok(pos.length > 0 && pos.every(Number.isFinite), `${form}：面の座標に数でない値`);
+    r[form] = { gap: dk - wl, box: lowv / wl, digest: holoDigest(b).digest };
+  }
+  assert.equal(new Set(Object.values(r).map((v) => v.digest)).size, Object.keys(HULL_FORMS).length, '形の同じ型がある');
+  // 中央の舷の立ち方（甲板の縁と水線の半幅の差）：小型艇 ＞ 駆逐艦 ＞ フリゲート ＞ 空母・揚陸艦・補助艦
+  assert.ok(r.craft.gap > r.destroyer.gap + 0.2 && r.destroyer.gap > r.frigate.gap + 0.05, JSON.stringify(r));
+  for (const f of ['carrier', 'amphib', 'auxiliary']) assert.ok(r[f].gap < r.frigate.gap - 0.2 && r[f].gap < 0.6, `${f}：舷が立っていない（${r[f].gap}）`);
+  // 水面下の箱形の度合い（喫水の 8 割の深さの半幅 ÷ 水線の半幅）：補助艦・揚陸艦・空母 ＞ 駆逐艦・フリゲート ＞ 小型艇
+  for (const f of ['carrier', 'amphib', 'auxiliary']) assert.ok(r[f].box > Math.max(r.destroyer.box, r.frigate.box) + 0.08, `${f}：箱形でない（${r[f].box}）`);
+  assert.ok(r.craft.box < Math.min(r.destroyer.box, r.frigate.box) - 0.08, `小型艇が V 字でない（${r.craft.box}）`);
+});
+
 test('上部構造の段（levels）：高さごとの平面を直線で結ぶ。段の前後の範囲が違えば前後の面が傾き、囲みの中に自動の柱を作らない', () => {
   const T = THREE();
   const s = ship('CN-cls-055'), geo = holoGeometry(s);
