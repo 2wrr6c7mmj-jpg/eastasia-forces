@@ -873,7 +873,7 @@ def cmd_grid(a):
 SAT_URL = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/{v}/{z}/{y}/{x}'
 
 
-#: タイルが無いとき、取れる最大のズームを探して下げていく下限（これより下は、艦の平面図に使える解像度でない）
+#: タイルが無い（404）とき、取れる最大のズームを探して下げていく下限。このズームまでは調べ、これより下は調べない（艦の平面図に使える解像度でない）
 SAT_ZOOM_FLOOR = 15
 
 
@@ -897,8 +897,10 @@ def tile_xy(lat, lon, z):
 
 def probe_center_tile(tdir, version, lat, lon, z, floor=SAT_ZOOM_FLOOR):
     """取り始める前に、指定の版・ズームで中心のタイル 1 枚が取れるかを確かめる（版によっては場所ごとにズーム 19 などが無く、5×5 枚を取ってから分かって手戻りになるため）。
-    取れれば None（中心のタイルは tdir に残り、取り直さない）。取れなければ、ズームを 1 つずつ下げて同じ場所の中心のタイルを調べ、取れた最大のズームを探す。
-    返り値：{'code': 指定のズームの HTTP の番号, 'err': curl の標準エラー, 'tile': 'z/y/x', 'max_zoom': 取れた最大のズーム か None, 'tried': [(ズーム, 番号)…]}"""
+    取れれば None（中心のタイルは tdir に残り、取り直さない）。HTTP 404 のときだけ「タイルが無い」と扱い、ズームを 1 つずつ下げて（floor まで。floor より下は調べない）同じ場所の中心のタイルを調べ、取れた最大のズームを探す。
+    404 でも 200 でもない番号（403・429・500 など）と、番号の無い失敗（curl の 000 など）は通信の失敗として、その時点で調べるのをやめる（タイルが無いのかは分からない）。
+    返り値：{'code': 指定のズームの HTTP の番号, 'err': curl の標準エラー, 'tile': 'z/y/x', 'max_zoom': 取れた最大のズーム か None, 'tried': [(ズーム, 番号)…],
+    'failed': 下げて調べる途中の通信の失敗 (ズーム, 番号, curl の標準エラー) か None}"""
     x, y = tile_xy(lat, lon, z)
     f = tile_path(tdir, version, z, y, x)
     if os.path.exists(f) and os.path.getsize(f) >= 500:
@@ -906,27 +908,37 @@ def probe_center_tile(tdir, version, lat, lon, z, floor=SAT_ZOOM_FLOOR):
     code, err = fetch_tile(version, z, y, x, f)
     if code == '200':
         return None
-    res = {'code': code, 'err': err, 'tile': f'{z}/{y}/{x}', 'max_zoom': None, 'tried': []}
-    if not code.isdigit() or int(code) < 400:
-        return res  # curl が通信できなかった（000 など）。タイルが無いのかは分からないので、ズームを下げて調べない
+    res = {'code': code, 'err': err, 'tile': f'{z}/{y}/{x}', 'max_zoom': None, 'tried': [], 'failed': None}
+    if code != '404':
+        return res  # 通信の失敗（000・403・429・500 など）。タイルが無いのかは分からないので、ズームを下げて調べない
     for zz in range(z - 1, floor - 1, -1):
         xx, yy = tile_xy(lat, lon, zz)
-        c, _ = fetch_tile(version, zz, yy, xx, tile_path(tdir, version, zz, yy, xx))
+        c, e = fetch_tile(version, zz, yy, xx, tile_path(tdir, version, zz, yy, xx))
         res['tried'].append((zz, c))
         if c == '200':
             res['max_zoom'] = zz
+            break
+        if c != '404':
+            res['failed'] = (zz, c, e)  # 下のズームの有無は分からない。見込みを出さずに止める
             break
     return res
 
 
 def probe_message(version, z, res, floor=SAT_ZOOM_FLOOR):
     """probe_center_tile が取れなかったときの止める文"""
-    if not res['code'].isdigit() or int(res['code']) < 400:
-        return f'版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（{res["code"]} {res["err"]}。通信を見直して取り直す）'
-    head = f'この版・ズームではタイルが無い：版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（HTTP {res["code"]}）。'
+    if res['code'] != '404':
+        how = f'HTTP {res["code"]}' if res['code'].isdigit() and res['code'] != '000' else f'{res["code"]} {res["err"]}'.strip()
+        return f'版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（通信の失敗：{how}。タイルの有無は分からない。通信を見直して取り直す）'
+    head = f'この版・ズームではタイルが無い：版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（HTTP 404）。'
     if res['max_zoom'] is not None:
         return head + f'取れる最大のズームの見込みは {res["max_zoom"]}（--zoom {res["max_zoom"]}。fetch の資料の表は zoom）。ズームを下げると 1 画素の m は大きくなる'
-    return head + f'ズーム {z - 1}〜{floor} も取れない（{"・".join(f"{zz}:{c}" for zz, c in res["tried"])}）。別の版（--version）か場所を試す'
+    if res.get('failed'):
+        zz, c, e = res['failed']
+        how = f'HTTP {c}' if c.isdigit() and c != '000' else f'{c} {e}'.strip()
+        return head + f'ズームを下げて調べる途中、ズーム {zz} で通信の失敗（{how}）。取れる最大のズームは分からない。通信を見直して取り直す'
+    if not res['tried']:
+        return head + f'ズーム {z} は下げて調べる下限（{floor}）以下なので、下げて調べない。別の版（--version）か場所を試す'
+    return head + f'ズーム {z - 1}〜{floor} も取れない（{"・".join(f"{zz}:{c}" for zz, c in res["tried"])}）。{floor} より下は調べない。別の版（--version）か場所を試す'
 
 
 def cmd_sat(a):
@@ -1469,7 +1481,7 @@ def main():
     gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.add_argument('--span'); gr.add_argument('--ymin'); gr.add_argument('--per-block', action='store_true'); gr.set_defaults(fn=cmd_grid)
     fe = sub.add_parser('fetch'); fe.add_argument('cls'); fe.add_argument('--photos', required=True); fe.add_argument('--sat'); fe.add_argument('--pdf-dir'); fe.add_argument('--only'); fe.add_argument('--prepare', action='store_true'); fe.set_defaults(fn=cmd_fetch)
     st = sub.add_parser('sat'); st.add_argument('cls'); st.add_argument('--lat', type=float, required=True); st.add_argument('--lon', type=float, required=True); st.add_argument('--out', required=True)
-    st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
+    st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19', help=f'ズーム（既定 19）。指定のズームの中心のタイルが 404 なら、1 つずつ下げて {SAT_ZOOM_FLOOR} まで（{SAT_ZOOM_FLOOR} を含み、それより下は調べない）取れる最大のズームを探す'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
     st.add_argument('--crop'); st.add_argument('--ppm'); st.set_defaults(fn=cmd_sat)
     lf = sub.add_parser('leftovers'); lf.add_argument('cls'); lf.set_defaults(fn=cmd_leftovers)
     nt = sub.add_parser('notes'); nt.add_argument('cls', nargs='*'); nt.set_defaults(fn=cmd_notes)
