@@ -276,7 +276,7 @@ test('崩れた配置は組み立てで止める（艦級・長さ・部品・�
   bad((p) => { p.mounts[0].scale = 2; }, /未知の鍵 scale/);
   bad((p) => { p.mounts[0].src = ['Q']; }, /src/);
   bad((p) => { delete p.mounts[0].conf; }, /確度/);
-  bad((p) => { p.sources[1].terms = '画像を保存する'; }, /保存・公開しない/);
+  bad((p) => { p.sources.find((r) => r.kind === 'satellite').terms = '画像を保存する'; }, /保存・公開しない/);
 });
 
 test('画面の出典の行（装備の形）：置いた種類の数・推定の形の数・確度を出し、写真へ link する。文字は esc を通す', () => {

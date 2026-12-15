@@ -531,7 +531,7 @@ export function holoFit(fit, s, parts, ctx = {}) {
   const lo = order[Math.min(...confs.map((c) => order.indexOf(c)))], hi = order[Math.max(...confs.map((c) => order.indexOf(c)))];
   const conf = lo === hi ? lo : `${lo}〜${hi}`;
   const guess = [...used.values()].filter((p) => p.meta.guess).length;
-  const text = `装備の形：${used.size} 種を、${from.join('・')}で測った大きさと位置で置いた推定${guess ? `（うち ${guess} 種は資料が少なく、似た装備から借りた形か単純な形）` : ''}。確度 ${conf}`;
+  const text = `装備の形：${used.size} 種。大きさと位置は${from.join('・')}から測った推定${guess ? `（うち ${guess} 種は資料が少なく、似た装備から借りた形か単純な形）` : ''}。確度 ${conf}`;
   const links = [...new Set(photos.map((r) => r.url))].map((u, i) => [`写真${i + 1}`, u]);
   return {
     geo: { length_m: Lm, mounts: fit.mounts.map((m) => pick(m, MOUNT_SHAPE)) },
