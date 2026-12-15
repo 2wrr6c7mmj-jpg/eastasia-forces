@@ -4,27 +4,27 @@
   {
    "id": "P1",
    "kind": "photo",
-   "name": "統合幕僚監部の報道発表（2026-07-27）の写真 i-004（艦番号 546、艦首右・斜め上）",
+   "name": "統合幕僚監部の報道発表（2026-07-27）の写真 i-004（艦番号 546、右舷・方位 95° の斜め上）",
    "url": "https://www.mod.go.jp/js/pdf/2026/p20260727_02.pdf",
    "license": "公共データ利用規約（第1.0版）（PDL1.0）",
    "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
    "date": "2026-07-27",
    "view": {
-    "az_deg": 94.9,
-    "el_deg": 12.1
+    "az_deg": 94.8,
+    "el_deg": 13.7
    }
   },
   {
    "id": "P3",
    "kind": "photo",
-   "name": "Commons「538 Yantai」（trey333、艦番号 538、艦首左・斜め前）",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
    "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "date": "2019-11-28",
    "view": {
-    "az_deg": 310.2,
-    "el_deg": 6.2
+    "az_deg": 306.0,
+    "el_deg": 0.3
    }
   },
   {
