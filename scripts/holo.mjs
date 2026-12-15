@@ -8,11 +8,14 @@
 //   一覧に平面の出典の行（衛星画像の提供元・写真の枚数・確度）を足す
 // - 出典の文は側面図と同じ形（図の左上の文字、無ければ index.json から組む）。立体に使った図の出典を出す
 //   （055・054A は手描きの図 profiles/holo/hand/ から起こしたので、そちらの出典）
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
 import { deckLine, HOLO_PLAN_GEOM } from '../site/js/holo-geom.js';
+import { partGeometry, PART_KINDS } from '../site/js/holo-parts.js';
+import { buildHolo as buildShape } from '../site/js/holo-geom.js';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -155,6 +158,26 @@ export function viewsSpread(views) {
   return (port && stbd) || views.some((v) => v.el_deg >= 10);
 }
 
+/** 出典の並び（平面・部品・配置で同じ形）を確かめて、id → 出典の表にする */
+function readSources(list, fail, ctx = {}) {
+  if (!Array.isArray(list) || !list.length) fail('sources が無い');
+  const src = new Map();
+  for (const r of list) {
+    if (!r || typeof r.id !== 'string' || !r.id) fail('出典に id が無い');
+    if (src.has(r.id)) fail(`出典 ${r.id} が 2 つある`);
+    if (!PLAN_SOURCE_KINDS.has(r.kind)) fail(`出典 ${r.id} の種類 ${r.kind} が分からない`);
+    const k = unknownKey(r, SOURCE_KEYS[r.kind]); if (k) fail(`出典 ${r.id} に未知の鍵 ${k}`);
+    if (typeof r.name !== 'string' || !r.name) fail(`出典 ${r.id} に名前が無い`);
+    if (r.kind === 'satellite' && (typeof r.where !== 'string' || !num(r.gsd_m) || typeof r.terms !== 'string')) fail(`衛星画像の出典 ${r.id} に場所（where）・解像度（gsd_m）・扱い（terms）が無い`);
+    if (r.kind === 'photo' && (!isHttps(r.url) || typeof r.license !== 'string' || !r.license || !isHttps(r.license_url))) fail(`写真の出典 ${r.id} に https の URL と利用条件（名前と https の URL）が無い`);
+    if (r.license_url !== undefined && !isHttps(r.license_url)) fail(`出典 ${r.id} の利用条件の URL が https でない`);
+    if (r.media !== undefined && (typeof r.media !== 'string' || (ctx.mediaIds && !ctx.mediaIds.has(r.media)))) fail(`写真の出典 ${r.id} の media（${r.media}）が data/media.json に無い`);
+    if (r.view !== undefined && (!num(r.view.az_deg) || r.view.az_deg < 0 || r.view.az_deg >= 360 || !num(r.view.el_deg) || r.view.el_deg < -5 || r.view.el_deg > 90)) fail(`写真の出典 ${r.id} の view が方位 0〜360・仰角 −5〜90 でない`);
+    src.set(r.id, r);
+  }
+  return src;
+}
+
 /**
  * 平面のデータを確かめる（崩れていれば止める）。s は立体のデータ（id・L・B・outline）。
  * ctx は { classIds, mediaIds }（あれば from・media の参照も確かめる）。
@@ -170,21 +193,7 @@ export function holoPlan(plan, s, ctx = {}) {
   if (!num(Lm) || Lm <= 0 || Math.abs(Lm - s.L) > s.L * 0.05) fail(`length_m（${Lm}）が全長 ${s.L} m から 5% を超えて離れる`);
   if (plan.hull_beam !== undefined && (!num(plan.hull_beam) || plan.hull_beam <= 0 || plan.hull_beam > s.B * 1.05)) fail(`hull_beam（${plan.hull_beam}）が全幅 ${s.B} m までの正の数でない`);
   // 出典
-  if (!Array.isArray(plan.sources) || !plan.sources.length) fail('sources が無い');
-  const src = new Map();
-  for (const r of plan.sources) {
-    if (!r || typeof r.id !== 'string' || !r.id) fail('出典に id が無い');
-    if (src.has(r.id)) fail(`出典 ${r.id} が 2 つある`);
-    if (!PLAN_SOURCE_KINDS.has(r.kind)) fail(`出典 ${r.id} の種類 ${r.kind} が分からない`);
-    const k = unknownKey(r, SOURCE_KEYS[r.kind]); if (k) fail(`出典 ${r.id} に未知の鍵 ${k}`);
-    if (typeof r.name !== 'string' || !r.name) fail(`出典 ${r.id} に名前が無い`);
-    if (r.kind === 'satellite' && (typeof r.where !== 'string' || !num(r.gsd_m) || typeof r.terms !== 'string')) fail(`衛星画像の出典 ${r.id} に場所（where）・解像度（gsd_m）・扱い（terms）が無い`);
-    if (r.kind === 'photo' && (!isHttps(r.url) || typeof r.license !== 'string' || !r.license || !isHttps(r.license_url))) fail(`写真の出典 ${r.id} に https の URL と利用条件（名前と https の URL）が無い`);
-    if (r.license_url !== undefined && !isHttps(r.license_url)) fail(`出典 ${r.id} の利用条件の URL が https でない`);
-    if (r.media !== undefined && (typeof r.media !== 'string' || (ctx.mediaIds && !ctx.mediaIds.has(r.media)))) fail(`写真の出典 ${r.id} の media（${r.media}）が data/media.json に無い`);
-    if (r.view !== undefined && (!num(r.view.az_deg) || r.view.az_deg < 0 || r.view.az_deg >= 360 || !num(r.view.el_deg) || r.view.el_deg < -5 || r.view.el_deg > 90)) fail(`写真の出典 ${r.id} の view が方位 0〜360・仰角 −5〜90 でない`);
-    src.set(r.id, r);
-  }
+  const src = readSources(plan.sources, fail, ctx);
   const confs = [];
   const meta = (o, where, kind) => {
     if (!Array.isArray(o.src) || !o.src.length || !o.src.every((x) => src.has(x))) fail(`${where} の src が出典を指さない`);
@@ -402,6 +411,211 @@ export function holoGeometry(s, ctx = {}) {
   return geo;
 }
 
+// ---- 部品（装備の形、profiles/parts/<id>.json）と配置（profiles/fit/<艦級>.json）----
+/** 1 艦級の三角形の上限（スマホで重くならないように） */
+export const HOLO_MAX_TRIS = 60000;
+/** 部品 1 つの大きさの上限（m） */
+export const PART_MAX_SIZE = 40;
+/** 並び（grid）で置ける数の上限 */
+export const FIT_MAX_GRID = 256;
+/** 1 艦級の配置の行の数の上限 */
+export const FIT_MAX_MOUNTS = 200;
+/** 1 艦級に置く部品の三角形の合計の上限（船体・上部構造と合わせて HOLO_MAX_TRIS に収まるように） */
+export const FIT_MAX_PART_TRIS = 30000;
+/** 部品の形 1 つの点の並び（poly・ring・prof・pts）の点の数の上限 */
+export const PART_MAX_POINTS = 64;
+const PART_ID = /^(?:[A-Z]{2}-eq-[A-Za-z0-9._-]+|gen-[a-z0-9-]+)$/;
+const PART_KEYS = new Set(['id', 'sources', 'dims', 'shapes', 'conf', 'note', 'borrowed_from', 'placeholder']);
+const FIT_KEYS = new Set(['class', 'length_m', 'sources', 'mounts', 'note']);
+const MOUNT_KEYS = new Set(['part', 'at', 'grid', 'y', 'yaw', 'mirror', 'clear', 'src', 'conf', 'note']);
+const MOUNT_SHAPE = ['part', 'at', 'grid', 'y', 'yaw', 'mirror', 'clear'];
+const DIM_KEYS = new Set(['what', 'v', 'bbox', 'src', 'conf', 'note']);
+// 形の種類ごとの鍵（req は必須、opt は任意）。値は確かめの関数。表に無い鍵は止める
+const v3 = (v) => Array.isArray(v) && v.length === 3 && v.every(num);
+const pos = (v) => num(v) && v > 0 && v <= 1000;
+const nonneg = (v) => num(v) && v >= 0 && v <= 1000;
+const pts = (d, min) => (v) => Array.isArray(v) && v.length >= min && v.length <= PART_MAX_POINTS && v.every((q) => Array.isArray(q) && q.length === d && q.every((x) => num(x) && Math.abs(x) <= 1000));
+const pair = (v) => Array.isArray(v) && v.length === 2 && v.every(num) && v[0] < v[1];
+const SHAPE_SPEC = {
+  box: { req: { at: v3, size: (v) => v3(v) && v.every(pos) }, opt: { yaw: num } },
+  frustum: { req: { at: v3, r0: nonneg, h: pos }, opt: { r1: nonneg, n: pos, axis: (v) => v === 'x' || v === 'y' || v === 'z' }, also: (s) => (s.r0 > 0 || (s.r1 ?? s.r0) > 0 ? '' : '半径が両方 0') },
+  lathe: { req: { at: v3, prof: (v) => pts(2, 2)(v) && v.every((q) => q[0] >= 0) }, opt: { n: pos }, also: (s) => (s.prof.some((q) => q[0] > 0) ? '' : '半径がすべて 0') },
+  extrude: { req: { poly: pts(2, 3), z: pair }, opt: { at: v3, taper: (v) => num(v) && v >= 0 && v <= 0.95 }, also: (s) => (selfCross(s.poly) ? '側面の形（poly）が自分と交わる' : '') },
+  prism: { req: { ring: pts(2, 3), y: pair }, opt: { at: v3, top: (v) => num(v) && v >= 0 && v <= 3 }, also: (s) => (selfCross(s.ring) ? '上から見た形（ring）が自分と交わる' : '') },
+  tube: { req: { a: v3, b: v3, r: pos }, opt: { r1: nonneg, n: pos }, also: (s) => (Math.hypot(s.a[0] - s.b[0], s.a[1] - s.b[1], s.a[2] - s.b[2]) > 1e-6 ? '' : '両端（a・b）が同じ点') },
+  panel: { req: { at: v3, size: (v) => Array.isArray(v) && v.length === 2 && v.every(pos) }, opt: { normal: (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).every((k) => k === 'az' || k === 'el') && Object.values(v).every(num), t: pos } },
+  wire: { req: { pts: pts(3, 2) }, opt: { closed: (v) => typeof v === 'boolean' } },
+};
+const satTerms = (src, fail) => { for (const r of src.values()) if (r.kind === 'satellite' && !r.terms.includes('保存・公開しない')) fail(`衛星画像の出典 ${r.id} の扱い（terms）に「画像は保存・公開しない」が無い`); };
+const allNums = (v) => (typeof v === 'number' ? Number.isFinite(v) && Math.abs(v) <= 1000 : Array.isArray(v) ? v.every(allNums) : v && typeof v === 'object' ? Object.values(v).every(allNums) : typeof v === 'boolean');
+
+/**
+ * 部品 1 つを確かめる。返り値：geo（画面に送る形だけ）・meta（確度と、借りた形・単純な形の印）・src（出典の表）
+ * ctx.equipmentIds：data/equipment.json の ID（装備の部品は装備に有ること。装備でない物は gen- で始める）
+ */
+export function holoPart(p, ctx = {}) {
+  const id = p?.id ?? '?';
+  const fail = (m) => { throw new Error(`部品 ${id}：${m}`); };
+  if (!p || typeof p !== 'object' || Array.isArray(p)) fail('オブジェクトでない');
+  if (typeof p.id !== 'string' || !PART_ID.test(p.id)) fail('ID が装備の ID（<国>-eq-…）でも gen-… でもない');
+  if (!p.id.startsWith('gen-') && ctx.equipmentIds && !ctx.equipmentIds.has(p.id)) fail('装備（data/equipment.json）に無く、gen- でも始まらない');
+  const uk = unknownKey(p, PART_KEYS); if (uk) fail(`未知の鍵 ${uk}`);
+  const src = readSources(p.sources, fail, ctx);
+  satTerms(src, fail);
+  if (!PLAN_CONF.has(p.conf)) fail('確度（conf）が A・B・C でない');
+  if (p.note !== undefined && typeof p.note !== 'string') fail('note が文字でない');
+  if (p.placeholder !== undefined && typeof p.placeholder !== 'boolean') fail('placeholder が真偽でない');
+  if (p.borrowed_from !== undefined && (typeof p.borrowed_from !== 'string' || !p.borrowed_from)) fail('borrowed_from が文字でない');
+  // 寸法の根拠
+  if (!Array.isArray(p.dims) || !p.dims.length) fail('寸法の根拠（dims）が無い');
+  p.dims.forEach((d, i) => {
+    const w = `dims[${i}]`;
+    if (!d || typeof d.what !== 'string' || !d.what) fail(`${w} に何の寸法か（what）が無い`);
+    const dk = unknownKey(d, DIM_KEYS); if (dk) fail(`${w} に未知の鍵 ${dk}`);
+    if (d.bbox !== undefined && (!['x', 'y', 'z'].includes(d.bbox) || !num(d.v))) fail(`${w} の bbox は x・y・z（部品の囲みのその向きの大きさが v と合うことを確かめる）で、v は数`);
+    if (!allNums(d.v) || typeof d.v === 'boolean') fail(`${w} の値（v）が数でない`);
+    if (!Array.isArray(d.src) || !d.src.length || !d.src.every((x) => src.has(x))) fail(`${w} の src が出典を指さない`);
+    if (!PLAN_CONF.has(d.conf)) fail(`${w} の確度（conf）が A・B・C でない`);
+    if (d.note !== undefined && typeof d.note !== 'string') fail(`${w} の note が文字でない`);
+  });
+  // 形
+  if (!Array.isArray(p.shapes) || !p.shapes.length) fail('形（shapes）が無い');
+  p.shapes.forEach((sh, i) => {
+    if (!sh || !PART_KINDS.has(sh.kind)) fail(`shapes[${i}] の形の種類（${sh?.kind}）が分からない`);
+    const spec = SHAPE_SPEC[sh.kind], w = `shapes[${i}]（${sh.kind}）`;
+    for (const k of Object.keys(sh)) if (k !== 'kind' && !spec.req[k] && !spec.opt[k]) fail(`${w} に未知の鍵 ${k}`);
+    for (const [k, ok] of Object.entries(spec.req)) if (sh[k] === undefined || !ok(sh[k])) fail(`${w} の ${k} が無いか、決まりの形・数でない`);
+    for (const [k, ok] of Object.entries(spec.opt)) if (sh[k] !== undefined && !ok(sh[k])) fail(`${w} の ${k} が決まりの形・数でない`);
+    const why = spec.also ? spec.also(sh) : ''; if (why) fail(`${w}：${why}`);
+  });
+  let g;
+  try { g = partGeometry(p); } catch (e) { fail(`形が組めない（${e.message}）`); }
+  if (![...g.pos, ...g.wires].every(Number.isFinite) || !(g.pos.length + g.wires.length)) fail('形が組めない（座標が数でない。形に要る値が欠けている）');
+  const size = Math.max(...g.bbox[1].map((v, k) => v - g.bbox[0][k]), ...g.bbox.flat().map(Math.abs));
+  if (size > PART_MAX_SIZE) fail(`大きさ（${size.toFixed(1)} m）が ${PART_MAX_SIZE} m を超える`);
+  // 寸法の根拠のうち、部品の囲みの大きさに当たる物（bbox）は形と突き合わせる（根拠の数と形が食い違わないように）
+  p.dims.forEach((d, i) => {
+    if (d.bbox === undefined) return;
+    const k = 'xyz'.indexOf(d.bbox), got = g.bbox[1][k] - g.bbox[0][k];
+    if (Math.abs(got - d.v) > 0.05) fail(`dims[${i}]（${d.what}）の値 ${d.v} が、形の囲みの ${d.bbox} の大きさ ${got.toFixed(2)} と合わない`);
+  });
+  return { geo: { shapes: p.shapes }, meta: { conf: p.conf, guess: Boolean(p.placeholder || p.borrowed_from) }, src, tris: g.pos.length / 9 };
+}
+
+/** profiles/parts/ の部品をすべて読んで確かめる（ファイルの名前は ID と同じ） */
+export function loadParts(root, ctx = {}) {
+  const dir = join(root, 'profiles/parts'), out = new Map();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+    const p = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    if (`${p?.id}.json` !== f) throw new Error(`部品のファイル ${f} の名前が ID（${p?.id}）と違う`);
+    out.set(p.id, holoPart(p, ctx));
+  }
+  return out;
+}
+
+/**
+ * 1 艦級の配置を確かめる。parts は loadParts の表。
+ * 返り値：geo（画面に送る位置だけ）・parts（使う部品の形）・meta（画面の出典の行）
+ */
+export function holoFit(fit, s, parts, ctx = {}) {
+  const id = s?.id ?? '?';
+  const fail = (m) => { throw new Error(`${id}：配置（fit）：${m}`); };
+  if (!fit || typeof fit !== 'object' || Array.isArray(fit)) fail('オブジェクトでない');
+  const uk = unknownKey(fit, FIT_KEYS); if (uk) fail(`未知の鍵 ${uk}`);
+  if (fit.class !== id) fail(`class（${fit.class}）が艦級と違う`);
+  const Lm = fit.length_m;
+  if (!num(Lm) || Lm <= 0 || Math.abs(Lm - s.L) > s.L * 0.05) fail(`length_m（${Lm}）が全長 ${s.L} m から 5% を超えて離れる`);
+  const src = readSources(fit.sources, fail, ctx);
+  satTerms(src, fail);
+  if (fit.note !== undefined && typeof fit.note !== 'string') fail('note が文字でない');
+  if (!Array.isArray(fit.mounts) || !fit.mounts.length) fail('mounts が無い');
+  if (fit.mounts.length > FIT_MAX_MOUNTS) fail(`mounts が ${fit.mounts.length} 行で、${FIT_MAX_MOUNTS} 行を超える`);
+  let tris = 0; const seen = new Set();
+  const zmax = s.B / 2 + 0.5, used = new Map(), confs = [];
+  const inShip = (x, z) => num(x) && num(z) && x >= 0 && x <= Lm && Math.abs(z) <= zmax;
+  const okY = (y) => y === null || (num(y) && y > -20 && y < 100);
+  fit.mounts.forEach((m, i) => {
+    const w = `mounts[${i}]`;
+    if (!m || typeof m !== 'object') fail(`${w} がオブジェクトでない`);
+    const k = unknownKey(m, MOUNT_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+    if (typeof m.part !== 'string' || !parts.has(m.part)) fail(`${w} の部品 ${m.part} が profiles/parts に無い`);
+    if ((m.at === undefined) === (m.grid === undefined)) fail(`${w} は位置（at）か並び（grid）のどちらか一方を書く`);
+    if (m.at !== undefined) {
+      if (!Array.isArray(m.at) || m.at.length !== 3 || !inShip(m.at[0], m.at[2]) || !okY(m.at[1])) fail(`${w} の位置（at）が [艦尾からの m（0〜${Lm}）, 高さか null, z（±${zmax} まで）] でない`);
+      if (m.y !== undefined) fail(`${w} の y は並び（grid）のときだけ書く`);
+      if (m.mirror !== undefined && typeof m.mirror !== 'boolean') fail(`${w} の mirror が真偽でない`);
+    } else {
+      const g = m.grid, pair = (v) => Array.isArray(v) && v.length === 2 && num(v[0]) && num(v[1]) && v[0] <= v[1];
+      const n = g && Array.isArray(g.n) && g.n.length === 2 && g.n.every((v) => Number.isInteger(v) && v >= 1) ? g.n[0] * g.n[1] : 0;
+      if (!g || unknownKey(g, new Set(['x', 'z', 'n'])) || !pair(g.x) || !pair(g.z) || !n || n > FIT_MAX_GRID || !inShip(g.x[0], g.z[0]) || !inShip(g.x[1], g.z[1])) fail(`${w} の並び（grid）が {x: [小, 大], z: [小, 大], n: [前後の数, 左右の数]}（船体の内、${FIT_MAX_GRID} 個まで）でない`);
+      if (m.y === undefined || !okY(m.y)) fail(`${w} の並び（grid）に高さ（y。数か null）が無い`);
+      if (m.mirror !== undefined) fail(`${w} の mirror は位置（at）のときだけ書く`);
+    }
+    if (m.yaw !== undefined && (!num(m.yaw) || Math.abs(m.yaw) > 360)) fail(`${w} の向き（yaw）が数（度）でない`);
+    if (m.clear !== undefined && typeof m.clear !== 'boolean') fail(`${w} の clear が真偽でない`);
+    const key = JSON.stringify([m.part, m.at ?? m.grid, m.y ?? null, m.yaw ?? 0]);
+    if (seen.has(key)) fail(`${w} が前の行と同じ部品・同じ位置（重ねて置いている）`);
+    seen.add(key);
+    tris += parts.get(m.part).tris * (m.grid ? m.grid.n[0] * m.grid.n[1] : m.mirror && m.at[2] !== 0 ? 2 : 1);
+    if (!Array.isArray(m.src) || !m.src.length || !m.src.every((x) => src.has(x))) fail(`${w} の src が出典を指さない`);
+    if (!PLAN_CONF.has(m.conf)) fail(`${w} の確度（conf）が A・B・C でない`);
+    if (m.note !== undefined && typeof m.note !== 'string') fail(`${w} の note が文字でない`);
+    used.set(m.part, parts.get(m.part)); confs.push(m.conf, parts.get(m.part).meta.conf);
+  });
+  if (tris > FIT_MAX_PART_TRIS) fail(`置く部品の三角形の合計が ${tris} 枚で、${FIT_MAX_PART_TRIS} 枚を超える`);
+  // 画面の出典の行：置いた種類の数・推定の形の数・測った元・確度
+  const all = [...src.values()]; for (const p of used.values()) all.push(...p.src.values());
+  const from = [];
+  if (all.some((r) => r.kind === 'satellite')) from.push(`衛星画像（${PLAN_SAT_CREDIT}）`);
+  const photos = [...new Map(all.filter((r) => r.kind === 'photo').map((r) => [`${r.url}|${r.name}`, r])).values()];
+  if (photos.length) from.push(`写真 ${photos.length} 枚（${[...new Set(photos.map((r) => r.license))].join('・')}）`);
+  if (all.some((r) => r.kind === 'drawing')) from.push('側面図');
+  if (!from.length) from.push('運営の推定');
+  const order = ['A', 'B', 'C'];
+  const lo = order[Math.min(...confs.map((c) => order.indexOf(c)))], hi = order[Math.max(...confs.map((c) => order.indexOf(c)))];
+  const conf = lo === hi ? lo : `${lo}〜${hi}`;
+  const guess = [...used.values()].filter((p) => p.meta.guess).length;
+  const text = `装備の形：${used.size} 種。大きさと位置は${from.join('・')}から測った推定${guess ? `（うち ${guess} 種は資料が少なく、似た装備から借りた形か単純な形）` : ''}。確度 ${conf}`;
+  const links = [...new Set(photos.map((r) => r.url))].map((u, i) => [`写真${i + 1}`, u]);
+  return {
+    geo: { length_m: Lm, mounts: fit.mounts.map((m) => pick(m, MOUNT_SHAPE)) },
+    parts: Object.fromEntries([...used].map(([k, p]) => [k, p.geo])),
+    meta: { text, links, kinds: used.size, guess, conf },
+  };
+}
+
+let threeCache;
+/** 描く道具（three.js）を node で読む（組み立ての確かめに使う） */
+export function nodeThree(root) {
+  if (!threeCache) { const c = {}; c.globalThis = c; c.self = c; vm.createContext(c); vm.runInContext(threeBundle(root).buf.toString('utf8'), c); threeCache = c.THREE; }
+  return threeCache;
+}
+/**
+ * 配置のある艦級の立体を、画面と同じ組み立てで実際に組んで確かめる：置けない部品（真下に面が無いなど）が無いこと・
+ * 座標が数であること・三角形が上限までであること。THREE は three.js（nodeThree）、geo は画面に送る立体のデータ
+ */
+export function holoFitBuild(THREE, geo, id = '?') {
+  const fail = (m) => { throw new Error(`${id}：配置（fit）：${m}`); };
+  let b;
+  try { b = buildShape(THREE, geo); } catch (e) { fail(`立体が組めない（${e.message}）`); }
+  if (b.partErrors.length) fail(`置けない部品がある（${b.partErrors[0]}）`);
+  let tris = 0, bad = false;
+  b.G.traverse((o) => {
+    const p = o.geometry?.attributes?.position;
+    if (o.isMesh && !o.isLineSegments2 && p) { tris += (o.geometry.index ? o.geometry.index.count : p.count) / 3; if (o.userData.part) for (let i = 0; i < p.array.length; i++) if (!Number.isFinite(p.array[i])) { bad = true; break; } }
+  });
+  if (bad || !b.parts.every((q) => q.bbox.flat().every(Number.isFinite))) fail('部品の座標に数でないものがある');
+  if (tris > HOLO_MAX_TRIS) fail(`三角形が ${tris} 枚で、${HOLO_MAX_TRIS} 枚を超える`);
+  return { tris, parts: b.parts.length };
+}
+
+/** 艦級の配置のファイル（無ければ null） */
+export function readFit(root, id) {
+  const f = join(root, 'profiles/fit', `${id}.json`);
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+}
+
 /** 描く道具を 1 つのファイルにつなぐ（頭に three.js の利用条件の全文を置く） */
 export function threeBundle(root) {
   const dir = join(root, 'node_modules/three');
@@ -422,6 +636,12 @@ export function buildHolo(root, classIds) {
   // 平面のデータの参照（流用の元の艦級・写真の media）を確かめる相手
   const mediaPath = join(root, 'data/media.json');
   const ctx = { classIds, mediaIds: existsSync(mediaPath) ? new Set(JSON.parse(readFileSync(mediaPath, 'utf8')).map((m) => m.id)) : null };
+  // 部品（装備の形）。装備の部品は data/equipment.json に有る ID
+  const eqPath = join(root, 'data/equipment.json');
+  ctx.equipmentIds = existsSync(eqPath) ? new Set(JSON.parse(readFileSync(eqPath, 'utf8')).map((e) => e.id)) : null;
+  const parts = loadParts(root, ctx);
+  const fitDir = join(root, 'profiles/fit');
+  const fitIds = new Set(existsSync(fitDir) ? readdirSync(fitDir).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')) : []);
   if (!Array.isArray(ships)) throw new Error('holo/ships.json が並びでない');
   const rows = new Map(JSON.parse(readFileSync(join(root, 'profiles/index.json'), 'utf8')).drawn.map((r) => [r.class, r]));
   const handIdx = join(root, 'profiles/holo/hand/index.json');
@@ -442,13 +662,21 @@ export function buildHolo(root, classIds) {
     if (row.method !== s.method && !(fromHand && row.method === 'hand')) throw new Error(`${id}：描き方が index.json（${row.method}）と立体（${s.method}）で違う`);
     const svg = readFileSync(join(root, fromHand ? 'profiles/holo/hand' : 'profiles/svg', `${id}.svg`), 'utf8');
     const meta = profileMeta(row, svg);
+    // 配置（profiles/fit/<艦級>.json）があれば、使う部品の形と位置を足す
+    let fitMeta = null;
+    if (fitIds.delete(id)) {
+      const f = holoFit(readFit(root, id), s, parts, ctx); geo.fit = f.geo; geo.parts = f.parts; fitMeta = f.meta;
+      holoFitBuild(nodeThree(root), geo, id);
+    }
     const buf = Buffer.from(JSON.stringify(geo));
     if (buf.length > HOLO_MAX_BYTES) throw new Error(`${id}：立体のデータが大きすぎる（${buf.length} バイト）`);
     const path = holoPath(id, buf);
     files.push({ path, buf });
     classes[id] = { data: path, ...meta, nc: row.source.license === 'CC-BY-NC-4.0', est: s.est };
     if (s.plan !== undefined) classes[id].plan = holoPlan(s.plan, s, ctx).meta;
+    if (fitMeta) classes[id].parts = fitMeta;
   }
+  if (fitIds.size) throw new Error(`配置（profiles/fit）に、立体の無い艦級がある（${[...fitIds].join('・')}）`);
   const three = threeBundle(root);
   files.push(three);
   return { files, index: { three: three.path, classes } };

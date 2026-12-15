@@ -1,0 +1,386 @@
+// 艦級の立体の部品（装備の形）と配置の試験：
+// 基本の形が閉じた立体になる・配置（向き・左右・並び）・部品の無い艦級は今の形のまま・崩れた部品と配置を弾く。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
+
+/** 三角形の並び（9 個で 1 枚）の符号付きの体積。閉じていて面が外を向いていれば、立体の体積 */
+function volume(pos) {
+  let v = 0;
+  for (let i = 0; i < pos.length; i += 9) {
+    const [ax, ay, az, bx, by, bz, cx, cy, cz] = pos.slice(i, i + 9);
+    v += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
+  }
+  return v;
+}
+const near = (a, b, tol, m) => assert.ok(Math.abs(a - b) <= tol, `${m ?? ''}：${a} が ${b} ±${tol} でない`);
+const box = (over = {}) => ({ shapes: [{ kind: 'box', at: [0, 0, 0], size: [4, 2, 3], ...over }] });
+
+test('部品の形：箱は三角形 12 枚で、底の中心が at、体積は大きさの積（面は外向き）', () => {
+  const g = partGeometry(box({ at: [1, 0.5, -2] }));
+  assert.equal(g.pos.length, 12 * 9);
+  near(volume(g.pos), 24, 1e-9, '体積');
+  assert.deepEqual(g.bbox, [[-1, 0.5, -3.5], [3, 2.5, -0.5]]);
+  assert.equal(g.wires.length, 0);
+});
+
+test('部品の形：円錐台・回転体・筒・多角形の柱・側面の押し出し・板は閉じた立体で、体積が式と合う', () => {
+  near(volume(partGeometry({ shapes: [{ kind: 'frustum', at: [0, 0, 0], r0: 1, r1: 1, h: 2, n: 64 }] }).pos), Math.PI * 2, 0.02, '円柱');
+  near(volume(partGeometry({ shapes: [{ kind: 'frustum', at: [0, 0, 0], r0: 2, r1: 1, h: 3, n: 64 }] }).pos), (Math.PI * 3 * (4 + 2 + 1)) / 3, 0.06, '円錐台');
+  // 横向きの円柱（軸は x）：x の範囲が h
+  const fx = partGeometry({ shapes: [{ kind: 'frustum', at: [1, 2, 3], r0: 0.5, r1: 0.5, h: 4, n: 16, axis: 'x' }] });
+  near(fx.bbox[0][0], 1, 1e-9); near(fx.bbox[1][0], 5, 1e-9); near(fx.bbox[1][1], 2.5, 1e-9);
+  // 回転体：半球に近い形（上が閉じる）
+  const prof = []; for (let i = 0; i <= 12; i++) { const a = (i / 12) * (Math.PI / 2); prof.push([Math.cos(a), Math.sin(a)]); }
+  near(volume(partGeometry({ shapes: [{ kind: 'lathe', at: [0, 0, 0], prof, n: 48 }] }).pos), (2 / 3) * Math.PI, 0.03, '半球');
+  // 筒：斜めに置いても体積は同じ
+  near(volume(partGeometry({ shapes: [{ kind: 'tube', a: [0, 0, 0], b: [3, 4, 0], r: 0.5, n: 48 }] }).pos), Math.PI * 0.25 * 5, 0.02, '筒');
+  // 多角形の柱（上から見た形、上を 0.5 倍に細める）：角錐台
+  const ring = [[-2, -2], [2, -2], [2, 2], [-2, 2]];
+  near(volume(partGeometry({ shapes: [{ kind: 'prism', ring, y: [0, 3], top: 0.5 }] }).pos), (3 * (16 + 8 + 4)) / 3, 1e-6, '角錐台');
+  // 側面の押し出し：凹んだ形（L 字）でも閉じる。面積 3 × 幅 2
+  const poly = [[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2]];
+  near(volume(partGeometry({ shapes: [{ kind: 'extrude', poly, z: [-1, 1] }] }).pos), 6, 1e-9, 'L 字');
+  // 向きが逆回りの多角形でも外向き
+  near(volume(partGeometry({ shapes: [{ kind: 'extrude', poly: poly.slice().reverse(), z: [-1, 1] }] }).pos), 6, 1e-9, 'L 字（逆回り）');
+  // 板：正面は法線の向き。右舷（az 90）を向く板は、表が at の z、裏が厚さの分だけ内側
+  const pn = partGeometry({ shapes: [{ kind: 'panel', at: [0, 5, 4], size: [3, 2], normal: { az: 90, el: 0 }, t: 0.2 }] });
+  near(volume(pn.pos), 1.2, 1e-9, '板');
+  near(pn.bbox[1][2], 4, 1e-9); near(pn.bbox[0][2], 3.8, 1e-9); near(pn.bbox[0][0], -1.5, 1e-9); near(pn.bbox[1][1], 6, 1e-9);
+  // 上を向いた板（el 90）は水平
+  const up = partGeometry({ shapes: [{ kind: 'panel', at: [0, 5, 0], size: [3, 2], normal: { az: 0, el: 90 }, t: 0.2 }] });
+  near(up.bbox[1][1], 5, 1e-9); near(up.bbox[0][1], 4.8, 1e-9);
+});
+
+test('部品の形：線（wire）は面を作らず、点を順に結ぶ（closed で閉じる）。未知の種類は止める', () => {
+  const g = partGeometry({ shapes: [{ kind: 'wire', pts: [[0, 0, 0], [0, 3, 0], [1, 3, 0]], closed: true }] });
+  assert.equal(g.pos.length, 0);
+  assert.equal(g.wires.length, 3 * 6);
+  assert.deepEqual(g.bbox, [[0, 0, 0], [1, 3, 0]]);
+  assert.throws(() => partGeometry({ shapes: [{ kind: 'sphere' }] }), /形の種類/);
+  assert.throws(() => partGeometry({ shapes: [] }), /形が無い/);
+  assert.deepEqual([...PART_KINDS].sort(), ['box', 'extrude', 'frustum', 'lathe', 'panel', 'prism', 'tube', 'wire']);
+});
+
+test('配置：x は艦尾からの m を立体の x に写し、yaw 90 で部品の前が右舷を向く。mirror は左舷にも同じ物（面は外向きのまま）', () => {
+  const parts = { 'gen-a': { shapes: [{ kind: 'box', at: [1, 0, 0], size: [2, 1, 1] }] } };
+  const X = (x) => x - 50;
+  const one = placeParts([{ part: 'gen-a', at: [60, 7, 3] }], parts, { X });
+  assert.equal(one.length, 1);
+  assert.deepEqual(one[0].at, [10, 7, 3]);
+  assert.deepEqual(one[0].bbox, [[10, 7, 2.5], [12, 8, 3.5]]);
+  const turned = placeParts([{ part: 'gen-a', at: [60, 7, 3], yaw: 90 }], parts, { X })[0];
+  near(turned.bbox[0][2], 3, 1e-9); near(turned.bbox[1][2], 5, 1e-9); near(turned.bbox[0][0], 9.5, 1e-9);
+  const pair = placeParts([{ part: 'gen-a', at: [60, 7, 3], yaw: 90, mirror: true }], parts, { X });
+  assert.equal(pair.length, 2);
+  near(pair[1].bbox[1][2], -3, 1e-9); near(pair[1].bbox[0][2], -5, 1e-9);
+  near(volume(pair[0].pos), 2, 1e-9); near(volume(pair[1].pos), 2, 1e-9, '左舷の体積（面の向き）');
+  assert.deepEqual(pair[1].at, [10, 7, -3]);
+  // 中心線の上（z=0）で mirror を書いても 1 つ
+  assert.equal(placeParts([{ part: 'gen-a', at: [60, 7, 0], mirror: true }], parts, { X }).length, 1);
+});
+
+test('配置：高さ（y）が null なら、その位置の真下の面へ落とす。並び（grid）は端を含めて等分', () => {
+  const parts = { 'gen-a': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  const seen = [];
+  const dropY = (x, z) => { seen.push([x, z]); return 5 + z; };
+  const a = placeParts([{ part: 'gen-a', at: [10, null, 2] }], parts, { X: (x) => x, dropY });
+  assert.deepEqual(a[0].at, [10, 7, 2]);
+  const g = placeParts([{ part: 'gen-a', grid: { x: [10, 16], z: [-2, 2], n: [4, 3] }, y: null }], parts, { X: (x) => x, dropY });
+  assert.equal(g.length, 12);
+  assert.deepEqual(g.map((p) => p.at[0]).filter((v, i, s) => s.indexOf(v) === i), [10, 12, 14, 16]);
+  assert.deepEqual(g.slice(0, 3).map((p) => p.at[2]), [-2, 0, 2]);
+  assert.deepEqual(g[0].at, [10, 3, -2]);
+  // 1 列だけの並びは範囲の中央
+  assert.deepEqual(placeParts([{ part: 'gen-a', grid: { x: [10, 16], z: [0, 0], n: [1, 1] }, y: 4 }], parts, { X: (x) => x })[0].at, [13, 4, 0]);
+  // 落とす先を渡さずに null は止める。無い部品も止める
+  assert.throws(() => placeParts([{ part: 'gen-a', at: [10, null, 2] }], parts, { X: (x) => x }), /高さ/);
+  assert.throws(() => placeParts([{ part: 'gen-x', at: [10, 1, 2] }], parts, { X: (x) => x }), /部品/);
+});
+
+// ---- 組み立て（buildHolo）に部品を置く ----
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { threeBundle } from '../scripts/holo.mjs';
+import { buildHolo as buildShape } from '../site/js/holo-geom.js';
+import { holoDigest } from './holo-digest.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ships = JSON.parse(readFileSync(join(ROOT, 'profiles/holo/ships.json'), 'utf8'));
+let threeCache;
+function THREE() {
+  if (!threeCache) { const ctx = {}; ctx.globalThis = ctx; ctx.self = ctx; vm.createContext(ctx); vm.runInContext(threeBundle(ROOT).buf.toString('utf8'), ctx); threeCache = ctx.THREE; }
+  return threeCache;
+}
+const ship = (id) => structuredClone(ships.find((s) => s.id === id));
+const partMeshes = (b) => { const o = []; b.G.traverse((m) => { if (m.isMesh && m.userData.part) o.push(m); }); return o; };
+
+test('部品を置く：高さを書かない部品は甲板の上に載り、囲みの中の側面図の柱を作らない（二重に出さない）。右舷は z が +', () => {
+  const T = THREE();
+  // 平面の無い艦級（052C）で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える
+  const s0 = ship('CN-cls-052C');
+  const b0 = buildShape(T, s0);
+  assert.equal(b0.parts.length, 0);
+  const low = Math.min(...b0.auto.map((a) => a.y0));
+  const st = b0.auto.filter((a) => a.rb - a.ra > 3 && a.rb - a.ra < 15 && a.y0 > low + 1).sort((p, q) => q.ra - p.ra)[0];
+  assert.ok(st, '試験に使う柱がある');
+  const xm = (st.ra + st.rb) / 2, len = st.rb - st.ra + 2;
+  const over = (a, box) => a.ra < xm && a.rb > xm && Math.min(a.y1, box[1]) - Math.max(a.y0, box[0]) > 0.5;
+  assert.ok(b0.auto.some((a) => over(a, [st.y0, st.y0 + 6])), '部品が無ければ柱がある');
+  const s = ship('CN-cls-052C');
+  s.parts = { 'gen-t': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [len, 6, 4] }] }, 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  // 1 つ目は高さを書く（柱の上の段）。2 つ目は書かない（船体の上の面へ落ちる。側面図から作る柱には落ちない）
+  s.fit = { mounts: [{ part: 'gen-t', at: [xm - b0.xa, st.y0, 0] }, { part: 'gen-s', at: [8, null, 3] }] };
+  const b = buildShape(T, s);
+  assert.equal(b.parts.length, 2);
+  const [p, q] = b.parts;
+  near(p.at[0], xm, 1e-6, '立体の x（艦尾からの m を写す）');
+  assert.equal(p.at[1], st.y0);
+  // 囲みの中に側面図の柱が残らない。囲みより下の柱（下の段）は残る
+  assert.deepEqual(b.auto.filter((a) => over(a, [p.bbox[0][1], p.bbox[1][1]])), []);
+  assert.ok(b.auto.some((a) => a.ra < xm && a.rb > xm && a.y1 <= st.y0 + 0.01), '下の段の柱は残る');
+  const deckY = b.deck[Math.round(((q.at[0] - b.xa) / (b.xb - b.xa)) * (b.deck.length - 1))];
+  near(q.at[1], deckY, 0.3, '高さを書かない部品の底は甲板');
+  // 部品の面は部品の印を持ち、右舷に置いた物は z が +
+  const ms = partMeshes(b);
+  assert.deepEqual(ms.map((m) => m.userData.part).sort(), ['gen-s', 'gen-t']);
+  const sm = ms.find((m) => m.userData.part === 'gen-s');
+  assert.equal(sm.geometry.attributes.position.count, 36);
+  assert.ok(q.at[2] === 3 && sm.geometry.attributes.position.getZ(0) > 2);
+  // 部品の稜線が線に入る（箱 1 つで稜線 12 本。面の上の細い線は部品に引かない）
+  // 薄い物（高さ 0.5 m 未満）は囲みを取らないので、側面図の柱は変わらず、増えるのは部品の稜線だけ
+  const s1 = ship('CN-cls-052C'); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
+  const b1 = buildShape(T, s1);
+  assert.equal(b1.segs.b, b0.segs.b + 12);
+  assert.equal(b1.segs.sw, b0.segs.sw);
+});
+
+test('部品を置く：配置が空・部品が無い艦級の形は今までと同じ。船体の外で高さを決められない配置は止める', () => {
+  const T = THREE();
+  for (const id of ['CN-cls-052C', 'CN-cls-055']) {
+    const a = holoDigest(buildShape(T, ship(id)));
+    const s = ship(id); s.parts = {}; s.fit = { mounts: [] };
+    assert.deepEqual(holoDigest(buildShape(T, s)), a, id);
+  }
+  const s = ship('CN-cls-055');
+  s.parts = { 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  s.fit = { mounts: [{ part: 'gen-s', at: [90, null, 60] }] };
+  // 置けない部品は飛ばして知らせる（画面は残りを描く。公開の出力の組み立てはこれを見て止める）
+  const be = buildShape(T, s);
+  assert.equal(be.parts.length, 0);
+  assert.equal(be.partErrors.length, 1);
+  assert.match(be.partErrors[0], /面が無く/);
+  assert.throws(() => holoFitBuild(T, s, 'CN-cls-055'), /置けない部品がある/);
+  assert.deepEqual(buildShape(T, ship('CN-cls-055')).partErrors, []);
+  // 平面のある艦級：ブロックの屋根に落ちる（格納庫 x 26〜52 の上は甲板より高い）
+  s.fit = { mounts: [{ part: 'gen-s', at: [40, null, 0] }, { part: 'gen-s', at: [10, null, 0] }] };
+  const b = buildShape(T, s);
+  assert.ok(b.parts[0].at[1] > b.parts[1].at[1] + 3, `格納庫の上 ${b.parts[0].at[1]} は艦尾の甲板 ${b.parts[1].at[1]} より高い`);
+});
+
+// ---- 部品と配置のデータ（profiles/parts・profiles/fit）の確かめと、公開の出力 ----
+import { readdirSync } from 'node:fs';
+import { buildHolo as buildOut, holoPart, holoFit, holoFitBuild, loadParts, HOLO_MAX_TRIS, FIT_MAX_MOUNTS, PART_MAX_POINTS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { holoPartsHtml } from '../site/js/profile.js';
+
+const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const classIds = new Set(readJson('data/classes.json').map((c) => c.id));
+const equipmentIds = new Set(readJson('data/equipment.json').map((e) => e.id));
+const fits = readdirSync(join(ROOT, 'profiles/fit')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
+let outCache;
+const out = () => (outCache ??= buildOut(ROOT, classIds));
+const dataOf = (id) => JSON.parse(out().files.find((f) => f.path === out().index.classes[id].data).buf.toString('utf8'));
+
+test('部品と配置の出力：配置のある艦級だけが、使う部品の形と配置を立体のデータに持つ。部品は装備の ID か gen- で、三角形は上限まで', () => {
+  const T = THREE();
+  assert.ok(fits.includes('CN-cls-055'));
+  for (const [id, row] of Object.entries(out().index.classes)) {
+    const d = dataOf(id);
+    if (!fits.includes(id)) { assert.equal(d.fit, undefined, id); assert.equal(d.parts, undefined, id); assert.equal(row.parts, undefined, id); continue; }
+    const used = new Set(d.fit.mounts.map((m) => m.part));
+    assert.deepEqual(Object.keys(d.parts).sort(), [...used].sort(), `${id}：使う部品だけを送る`);
+    for (const pid of used) assert.ok(equipmentIds.has(pid) || pid.startsWith('gen-'), `${id}：${pid}`);
+    // 出典・確度・補足は画面に送らない（形と位置だけ）
+    for (const p of Object.values(d.parts)) assert.deepEqual(Object.keys(p), ['shapes']);
+    for (const m of d.fit.mounts) assert.ok(Object.keys(m).every((k) => ['part', 'at', 'grid', 'y', 'yaw', 'mirror'].includes(k)), JSON.stringify(m));
+    const b = buildShape(T, d);
+    let tris = 0; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+    assert.ok(tris <= HOLO_MAX_TRIS, `${id}：三角形 ${tris}`);
+    assert.ok(b.parts.length >= d.fit.mounts.length);
+    for (const p of b.parts) assert.ok(p.bbox.flat().every(Number.isFinite), `${id}：${p.id}`);
+    assert.equal(typeof row.parts.text, 'string');
+  }
+});
+
+test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 甲板、HHQ-10 は格納庫の屋根に載る。VLS は区画の縁だけを線で描き、上部構造に埋まらない', () => {
+  const T = THREE();
+  const d = dataOf('CN-cls-055');
+  const b = buildShape(T, d);
+  assert.deepEqual(b.partErrors, []);
+  const by = (id) => b.parts.filter((p) => p.id === id);
+  const X = (x) => b.xa + (x * (b.xb - b.xa)) / 179.5;
+  const gun = by('CN-eq-H-PJ-45'); assert.equal(gun.length, 1);
+  near(gun[0].at[0], X(149.6), 1e-6); near(gun[0].at[1], 7.7, 0.4, '主砲の底は甲板'); assert.equal(gun[0].at[2], 0);
+  assert.ok(gun[0].bbox[1][0] > X(158), '砲身は艦首の向き');
+  // 囲みは胴（砲塔）だけ：砲身の下の甲板の柱は、部品を置く前と同じに残る
+  assert.ok(gun[0].core[1][0] < X(153.2), `胴の前の端 ${gun[0].core[1][0]}`);
+  const bare = structuredClone(d); delete bare.fit; delete bare.parts;
+  const under = (bb) => bb.auto.filter((a) => a.ra < X(155) && a.rb > X(157) && a.y0 < 8).length;
+  assert.ok(under(buildShape(T, bare)) > 0 && under(b) === under(buildShape(T, bare)), '砲身の下の柱');
+  // 高さは写真の値と合う（機関砲の上の端 14.3 m、ドームの中心 前 12.6・後 17.5 m）
+  const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.0, 1e-9); near(ciws.bbox[1][1], 14.3, 0.05, '機関砲の上の端');
+  const ram = by('CN-eq-HHQ-10')[0]; near(ram.at[1], 10.6, 0.3, 'HHQ-10 の底は格納庫の屋根');
+  near((ram.bbox[0][0] + ram.bbox[1][0]) / 2, ram.at[0], 0.01, 'HHQ-10 の箱は台の真上');
+  const domes = by('gen-satcom-dome-2m3').sort((p, q) => q.at[0] - p.at[0]); assert.equal(domes.length, 2);
+  near(domes[0].at[1] + 2.45, 12.6, 0.25, '前のドームの中心'); near(domes[0].at[2], 5.4, 1e-9);
+  near(domes[1].at[1] + 2.45, 17.5, 0.25, '後ろのドームの中心');
+  // VLS の区画の縁：線だけ（面なし）。後ろの区画は格納庫（〜52 m）と中央の上部構造（61 m〜）の間に収まり、甲板（側面図の上の線）のすぐ上
+  for (const [id, x0, x1] of [['gen-055-vls-fwd', 129.8, 140.1], ['gen-055-vls-aft', 52.0, 60.6]]) {
+    const v = by(id)[0];
+    near(v.bbox[0][0], X(x0), 0.05, id); near(v.bbox[1][0], X(x1), 0.05, id);
+    assert.equal(v.core, null, `${id} は線だけ`);
+    // 側面図の上の線（区画の中の 5 か所で一番高い所）
+    const P = d.outline, topAt = (x) => { let t = -1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[j], c = P[i]; if ((a[0] <= x) !== (c[0] <= x)) t = Math.max(t, a[1] + ((c[1] - a[1]) * (x - a[0])) / (c[0] - a[0])); } return t; };
+    const top = Math.max(...[0.1, 0.3, 0.5, 0.7, 0.9].map((u) => topAt(X(x0 + (x1 - x0) * u))));
+    assert.ok(v.bbox[0][1] > top && v.bbox[0][1] < top + 0.3, `${id}：線の高さ ${v.bbox[0][1]} は甲板 ${top} のすぐ上`);
+  }
+  const blocks = ship('CN-cls-055').plan.blocks.map((k) => k.x);
+  assert.ok(blocks.every(([a, c]) => c <= 52.0 || a >= 60.6), '後ろの区画は平面のブロックと重ならない');
+});
+
+test('部品を置く：clear: false の部品は側面図の柱を消さない。潜水艦にも置ける', () => {
+  const T = THREE();
+  const b0 = buildShape(T, ship('CN-cls-052C'));
+  const low = Math.min(...b0.auto.map((a) => a.y0));
+  const st = b0.auto.filter((a) => a.rb - a.ra > 3 && a.rb - a.ra < 15 && a.y0 > low + 1).sort((p, q) => q.ra - p.ra)[0];
+  const xm = (st.ra + st.rb) / 2;
+  const s = ship('CN-cls-052C');
+  s.parts = { 'gen-t': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [st.rb - st.ra + 2, 6, 1] }] } };
+  s.fit = { mounts: [{ part: 'gen-t', at: [xm - b0.xa, st.y0, 8], clear: false }] };
+  const b = buildShape(T, s);
+  assert.equal(b.parts[0].core, null);
+  assert.deepEqual(b.auto, b0.auto);
+  const sub = ship('CN-cls-035B');
+  sub.parts = { 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
+  sub.fit = { mounts: [{ part: 'gen-s', at: [sub.L / 2, null, 0] }] };
+  const bs = buildShape(T, sub);
+  assert.deepEqual(bs.partErrors, []);
+  assert.equal(bs.parts.length, 1);
+  assert.ok(bs.parts[0].at[1] > 0 && bs.parts[0].at[1] < bs.H, `艇体の上 ${bs.parts[0].at[1]}`);
+});
+
+test('崩れた部品は組み立てで止める（ID・未知の鍵・形・大きさ・出典・確度・寸法の根拠）', () => {
+  const base = readJson('profiles/parts/CN-eq-H-PJ-45.json');
+  const ctx = { equipmentIds };
+  assert.equal(holoPart(base, ctx).geo.shapes.length, base.shapes.length);
+  const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoPart(p, ctx), re); };
+  bad((p) => { p.id = 'CN-eq-nai'; }, /装備（data\/equipment.json）に無く/);
+  bad((p) => { p.id = 'Gen_x'; }, /ID/);
+  bad((p) => { p.extra = 1; }, /未知の鍵 extra/);
+  bad((p) => { p.shapes = []; }, /形/);
+  bad((p) => { p.shapes[0].kind = 'sphere'; }, /形の種類/);
+  bad((p) => { p.shapes[1].r = 'x'; }, /r が無いか、決まりの形・数でない/);
+  bad((p) => { delete p.shapes[1].b; }, /b が無いか/);
+  bad((p) => { delete p.shapes[1].r; }, /r が無いか/);
+  bad((p) => { p.shapes[1].r = -1; }, /r が無いか/);
+  bad((p) => { p.shapes[1].b = p.shapes[1].a; }, /同じ点/);
+  bad((p) => { p.shapes[1].radius = 1; }, /未知の鍵 radius/);
+  bad((p) => { p.shapes[1].yaw = 30; }, /未知の鍵 yaw/);
+  bad((p) => { p.shapes[0].taper = 5; }, /taper/);
+  bad((p) => { p.shapes[0].poly = [[0, 0], [2, 2], [2, 0], [0, 2]]; }, /自分と交わる/);
+  bad((p) => { p.shapes[0].poly = Array.from({ length: PART_MAX_POINTS + 1 }, (_, i) => [Math.cos(i), Math.sin(i)]); }, /poly が無いか/);
+  bad((p) => { p.shapes.push({ kind: 'wire', pts: [[0, 0], [1, 1], [2, 2]] }); }, /pts が無いか/);
+  bad((p) => { p.shapes.push({ kind: 'wire', pts: [[0, 0, 0], [1, 1, 1]], closed: 'false' }); }, /closed/);
+  bad((p) => { p.shapes.push({ kind: 'box', at: [0, 0, 0], size: [true, true, true] }); }, /size が無いか/);
+  bad((p) => { p.shapes.push({ kind: 'frustum', at: [0, 0, 0], r0: 0, h: 1 }); }, /半径が両方 0/);
+  bad((p) => { p.shapes.push({ kind: 'frustum', at: [0, 0, 0], r0: 1, h: 1, axis: 'w' }); }, /axis/);
+  bad((p) => { p.dims[0].zzz = 1; }, /未知の鍵 zzz/);
+  bad((p) => { p.dims[0].bbox = 'x'; }, /形の囲みの x の大きさ/);
+  bad((p) => { p.dims[0].bbox = 'w'; }, /bbox/);
+  bad((p) => { p.shapes[2].b = [90, 3.8, 0]; }, /大きさ/);
+  bad((p) => { p.conf = 'D'; }, /確度/);
+  bad((p) => { delete p.sources; }, /sources/);
+  bad((p) => { p.sources[0].url = 'http://example.com/a.pdf'; }, /https/);
+  bad((p) => { p.dims[0].src = ['Z9']; }, /src/);
+  bad((p) => { delete p.dims[0].conf; }, /確度/);
+  bad((p) => { p.dims = []; }, /寸法/);
+  bad((p) => { p.placeholder = 'yes'; }, /placeholder/);
+  bad((p) => { p.borrowed_from = ''; }, /borrowed_from/);
+  // gen- の部品は装備に無くてよい。借りた形・単純な形の印は通る
+  const g = structuredClone(base); g.id = 'gen-test-part'; g.placeholder = true; g.borrowed_from = 'AK-130（ロシア）';
+  assert.deepEqual(holoPart(g, ctx).meta, { conf: 'B', guess: true });
+});
+
+test('崩れた配置は組み立てで止める（艦級・長さ・部品・位置・並び・未知の鍵・出典・確度）', () => {
+  const base = readJson('profiles/fit/CN-cls-055.json');
+  const s = ship('CN-cls-055');
+  const parts = new Map(readdirSync(join(ROOT, 'profiles/parts')).filter((f) => f.endsWith('.json')).map((f) => { const p = readJson(`profiles/parts/${f}`); return [p.id, holoPart(p, { equipmentIds })]; }));
+  const ok = holoFit(base, s, parts);
+  assert.equal(ok.geo.mounts.length, base.mounts.length);
+  assert.match(ok.meta.text, /^装備の形：6 種/);
+  assert.ok(ok.meta.text.includes(PLAN_SAT_CREDIT), '衛星画像の提供元を表示する');
+  const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoFit(p, s, parts), re); };
+  bad((p) => { p.class = 'CN-cls-052D'; }, /class/);
+  bad((p) => { p.length_m = 150; }, /length_m/);
+  bad((p) => { p.mounts = []; }, /mounts/);
+  bad((p) => { p.extra = 1; }, /未知の鍵 extra/);
+  bad((p) => { p.mounts[0].part = 'gen-nai'; }, /部品 gen-nai/);
+  bad((p) => { p.mounts[0].at = [200, null, 0]; }, /位置/);
+  bad((p) => { p.mounts[0].at = [100, null, 15]; }, /位置/);
+  bad((p) => { p.mounts[0].at = [100, 'a', 0]; }, /位置/);
+  bad((p) => { p.mounts[0].grid = { x: [1, 2], z: [0, 0], n: [1, 1] }; }, /どちらか/);
+  bad((p) => { delete p.mounts[0].at; }, /どちらか/);
+  const grid = (g) => (p) => { delete p.mounts[0].at; p.mounts[0].grid = { x: [130, 140], z: [-5, 5], n: [8, 8], ...g }; p.mounts[0].y = 7.5; };
+  assert.equal(holoFit((() => { const p = structuredClone(base); grid({})(p); return p; })(), s, parts).geo.mounts[0].grid.n[0], 8);
+  bad(grid({ n: [8, 0] }), /並び/);
+  bad(grid({ n: [40, 40] }), /並び/);
+  bad(grid({ x: [140, 130] }), /並び/);
+  bad((p) => { grid({})(p); delete p.mounts[0].y; }, /高さ/);
+  // 重ねて置く・数が多すぎる・三角形が多すぎる配置
+  bad((p) => { p.mounts.push(structuredClone(p.mounts[0])); }, /同じ部品・同じ位置/);
+  bad((p) => { p.mounts = Array.from({ length: FIT_MAX_MOUNTS + 1 }, (_, i) => ({ ...p.mounts[0], at: [10 + i * 0.5, 7, 0] })); }, /行を超える/);
+  bad((p) => { p.mounts = Array.from({ length: 150 }, (_, i) => ({ part: 'gen-satcom-dome-2m3', grid: { x: [20, 150], z: [-8, 8], n: [16, 16] }, y: 5 + i * 0.01, src: ['EST'], conf: 'C' })); }, /三角形の合計/);
+  bad((p) => { p.mounts[0].clear = 'no'; }, /clear/);
+  bad((p) => { p.note = 5; }, /note/);
+  bad((p) => { p.mounts[0].yaw = 'left'; }, /yaw/);
+  bad((p) => { p.mounts[0].mirror = 1; }, /mirror/);
+  bad((p) => { p.mounts[0].scale = 2; }, /未知の鍵 scale/);
+  bad((p) => { p.mounts[0].src = ['Q']; }, /src/);
+  bad((p) => { delete p.mounts[0].conf; }, /確度/);
+  bad((p) => { p.sources.find((r) => r.kind === 'satellite').terms = '画像を保存する'; }, /保存・公開しない/);
+});
+
+test('画面の出典の行（装備の形）：置いた種類の数・推定の形の数・確度を出し、写真へ link する。文字は esc を通す', () => {
+  const row = out().index.classes['CN-cls-055'];
+  const html = holoPartsHtml(row);
+  assert.match(html, /^<div class="holo-plan">装備の形：6 種/);
+  assert.ok(html.includes('確度 B〜C'));
+  assert.ok(html.includes('href="https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf"'));
+  assert.equal(holoPartsHtml({}), '');
+  assert.equal(holoPartsHtml({ parts: { text: '<b>x</b>', links: [['写真1', 'javascript:alert(1)']] } }), '<div class="holo-plan">&lt;b&gt;x&lt;/b&gt;</div>');
+});
+
+test('部品のファイル：名前は ID と同じ（違えば止める）。実際に組む確かめは、艦首の細い所の真下に面の無い配置を止める', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'eaf-parts-'));
+  try {
+    mkdirSync(join(tmp, 'profiles/parts'), { recursive: true });
+    const p = readJson('profiles/parts/gen-satcom-dome-2m3.json');
+    writeFileSync(join(tmp, 'profiles/parts/gen-satcom-dome-2m3.json'), JSON.stringify(p));
+    assert.equal(loadParts(tmp).size, 1);
+    writeFileSync(join(tmp, 'profiles/parts/gen-other.json'), JSON.stringify(p));
+    assert.throws(() => loadParts(tmp), /名前が ID/);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  // 配置の確かめ（holoFit）は通るが、艦首の先の近くの舷側（船体の外）には落とせない
+  const s = ship('CN-cls-055');
+  const parts = new Map(readdirSync(join(ROOT, 'profiles/parts')).filter((f) => f.endsWith('.json')).map((f) => { const q = readJson(`profiles/parts/${f}`); return [q.id, holoPart(q, { equipmentIds })]; }));
+  const fit = readJson('profiles/fit/CN-cls-055.json');
+  fit.mounts.push({ part: 'gen-satcom-dome-2m3', at: [178, null, 10], src: ['EST'], conf: 'C' });
+  const f = holoFit(fit, s, parts);
+  const geo = { ...dataOf('CN-cls-055'), fit: f.geo, parts: f.parts };
+  assert.throws(() => holoFitBuild(THREE(), geo, 'CN-cls-055'), /置けない部品がある.*面が無く/);
+  assert.ok(holoFitBuild(THREE(), dataOf('CN-cls-055'), 'CN-cls-055').tris <= HOLO_MAX_TRIS);
+});

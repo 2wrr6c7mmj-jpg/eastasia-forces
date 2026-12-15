@@ -2,13 +2,14 @@
 // 使い方: node profiles/tools/holo_export.mjs <艦級> <old|new> <出力.json> [平面.json]
 // - old は平面のデータ（plan）を付けずに組む（今の形）。new は ships.json の plan（holo_data.py で plan/ から付けたもの。か引数の平面）を付けて組む
 // - shape は平面の形と側面図の外形の hash（plan の checks に書き、組み立てで今の形と突き合わせる）
+// - new は、配置（profiles/fit/<艦級>.json）があれば部品（profiles/parts/）も置く（画面と同じ形を写真と比べる）
 // - 座標は立体のもの（m、原点は艦の中央・水線、x は艦首が +、y は上が +、z は右舷が +）
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { threeBundle, planShapeHash } from '../../scripts/holo.mjs';
+import { threeBundle, planShapeHash, loadParts, readFit, holoFit } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -37,6 +38,10 @@ if (which === 'new') {
   }
   // ships.json の plan の y_scale は {v, src, conf} の物。組み立てには数で渡す（画面に送る holoPlan と同じ）
   s.plan = plan.y_scale && typeof plan.y_scale === 'object' ? { ...plan, y_scale: plan.y_scale.v } : plan;
+}
+if (which === 'new') {
+  const fit = readFit(ROOT, cid);
+  if (fit) { const f = holoFit(fit, s0, loadParts(ROOT)); s.fit = f.geo; s.parts = f.parts; }
 }
 const b = buildHolo(THREE, s);
 const tris = [];

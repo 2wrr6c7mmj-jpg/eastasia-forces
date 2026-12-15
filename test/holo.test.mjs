@@ -60,7 +60,9 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     assert.equal(h.data, holoPath(s.id, f.buf), `${s.id} の名前の hash が中身と合わない`);
     assert.ok(f.buf.length <= HOLO_MAX_BYTES, s.id);
     const geo = JSON.parse(f.buf);
-    assert.deepEqual(Object.keys(geo).sort(), ['B', 'L', 'T', 'holes', 'lines', 'outline', ...(s.plan ? ['plan'] : []), 'sub']);
+    // 配置（profiles/fit/<艦級>.json）のある艦級は、配置（fit）と使う部品の形（parts）も持つ
+    const fit = existsSync(join(ROOT, 'profiles/fit', `${s.id}.json`));
+    assert.deepEqual(Object.keys(geo).sort(), ['B', 'L', 'T', ...(fit ? ['fit'] : []), 'holes', 'lines', 'outline', ...(fit ? ['parts'] : []), ...(s.plan ? ['plan'] : []), 'sub']);
     assert.deepEqual(geo.outline, JSON.parse(JSON.stringify(s.outline)));
   }
   assert.match(index.three, new RegExp(`^${VENDOR_DIR}/three\\.[0-9a-f]{8}\\.js$`));
@@ -251,8 +253,8 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 196 ＋ 206 = 402px（平面の出典の行を含む）。見込みは 20px 以内
-  assert.ok(Math.abs(n1 - n0 - 402) <= 20, `055 の見込み ${n1 - n0}`);
+  // 055（375px）は実際に描くと 196 ＋ 285 = 481px（平面の出典の行と、装備の形の出典の行を含む）。見込みは 20px 以内
+  assert.ok(Math.abs(n1 - n0 - 481) <= 20, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 400);
   // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（平面のある艦級は 45px まで）
   // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）

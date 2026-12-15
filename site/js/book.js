@@ -8,7 +8,7 @@ import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneL
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope } from './db.js';
 import { galleryHtml } from './media.js';
-import { profileHtml, holoHtml, holoNoteHtml, holoPlanHtml, INLINE_RATIO } from './profile.js';
+import { profileHtml, holoHtml, holoNoteHtml, holoPlanHtml, holoPartsHtml, INLINE_RATIO } from './profile.js';
 import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
@@ -100,7 +100,7 @@ export const EST = {
 const textWidth = (s) => [...String(s ?? '')].reduce((a, c) => a + (c.charCodeAt(0) < 0x2000 ? 0.55 : 1), 0);
 /** 立体の高さの見込み（絵 ＋ 出典の文・利用条件・平面の出典・注記） */
 export function holoEstimate(h, [w, gap, lineH, perLine]) {
-  const texts = [h.credit, `${h.page_label ?? ''}｜${h.license?.name ?? ''}`, holoPlanHtml(h).replace(/<[^>]+>/g, ''), holoNoteHtml(h).replace(/<[^>]+>/g, '')].filter(Boolean);
+  const texts = [h.credit, `${h.page_label ?? ''}｜${h.license?.name ?? ''}`, holoPlanHtml(h).replace(/<[^>]+>/g, ''), holoPartsHtml(h).replace(/<[^>]+>/g, ''), holoNoteHtml(h).replace(/<[^>]+>/g, '')].filter(Boolean);
   const lines = texts.reduce((a, t) => a + Math.ceil(textWidth(t) / perLine), 0);
   return w * INLINE_RATIO + gap + lines * lineH;
 }
