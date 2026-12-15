@@ -11,12 +11,14 @@
 // - roof の on_part は根元の真下（x・z が囲みに入る）にある別の部品のうち、上端が根元以下の一番高い物、in_part は根元がその上端と下端の間にある別の部品（立つ・刺さる部品を浮きと誤らないため）
 // - roof は高さを書いた部品（壁に貼る板を除く）の根元（置いた高さ）と、真下の形の面（船体・平面のブロック・張り出す板。側面図の柱・部品は数えない）の高さ。
 //   at は配置の at（部品の根元）、mount は fit の mounts の番号。配置の高さが null の部品（真下の面へ落とす物）は入れない
+// - wall_panels は壁に貼る板（板と線だけの部品。レーダーの面など）の確かめ（組み立ての holoWallPanels と同じ関数 holoWallPanelProblems の結果。{n: 板の数, problems: [文…]}）。
+//   組み立てが止まる問題を、止めずに全部出す（holo_fit.py check が警告にする）。部品を置かない（HOLO_PARTS=0・配置が無い）ときは null
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps, wallPanelPart } from '../../scripts/holo.mjs';
+import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps, wallPanelPart, holoWallPanelProblems } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
 import { placeParts } from '../../site/js/holo-parts.js';
 
@@ -124,6 +126,8 @@ if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.l
     });
   }
 }
+// 壁に貼る板の確かめ（組み立てと同じ関数。配置のある艦級だけ）
+const wallPanels = which === 'new' && s.fit && s.parts ? holoWallPanelProblems(THREE, s) : null;
 // 側面図から決まる目印の点
 const P = s.outline;
 const xa = b.xa, xb = b.xb;
@@ -134,5 +138,5 @@ const top = P.reduce((m, p) => (p[1] > m[1] ? p : m));
 const deck = []; for (let i = 0; i <= 60; i++) { const x = xa + ((xb - xa) * i) / 60; deck.push([+x.toFixed(2), +topAt(Math.min(xb - 1e-3, Math.max(xa + 1e-3, x))).toFixed(2)]); }
 const deckLine = b.deck.map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
 const points = { bow_tip: [bow[0], bow[1], 0], stern_top: [stern[0], stern[1], 0], highest: [top[0], top[1], 0] };
-writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, auto, roof, roof_error: roofError, tris }));
+writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, auto, roof, roof_error: roofError, wall_panels: wallPanels, tris }));
 console.log(cid, which, '三角形', tris.length / 9, '線', JSON.stringify(b.segs));

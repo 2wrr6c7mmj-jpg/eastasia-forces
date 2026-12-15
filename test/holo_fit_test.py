@@ -228,6 +228,68 @@ class Prepare(FetchBase):
         self.assertEqual(len(self.net.calls), n); self.assertIn('既にある', out)
 
 
+class SatProbe(unittest.TestCase):
+    """sat：5×5 枚を取り始める前に、中心の 1 枚で版・ズームのタイルの有無を見る（ネットワークは使わず、subprocess.run を差し替える）"""
+    LAT, LON = 30.009, 122.064  # 舟山・定海。版 48925 はズーム 18 まで
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.out = os.path.join(self.tmp.name, 'sat')
+        self.saved = hf.subprocess.run
+        self.addCleanup(lambda: setattr(hf.subprocess, 'run', self.saved))
+        self.calls, self.max_zoom, self.code_other = [], 18, '404'
+        hf.subprocess.run = self.fake
+
+    def fake(self, args, **kw):
+        url, out = args[-1], args[args.index('-o') + 1]
+        z = int(url.split('/tile/')[1].split('/')[1]); self.calls.append(z)
+        if self.code_other == '000':
+            return type('R', (), {'stdout': '000', 'stderr': 'Could not resolve host', 'returncode': 6})()
+        ok = z <= self.max_zoom
+        if ok:
+            cv2.imwrite(out, np.random.default_rng(len(self.calls)).integers(0, 255, (256, 256, 3), dtype=np.uint8))
+        return type('R', (), {'stdout': '200' if ok else self.code_other, 'stderr': '', 'returncode': 0})()
+
+    def sat(self, zoom='19', version='48925'):
+        return run_main('sat', 'CN-cls-052D', '--lat', str(self.LAT), '--lon', str(self.LON), '--version', version, '--zoom', zoom, '--out', self.out)
+
+    def test_missing_zoom_stops_after_one_tile_and_names_the_best_zoom(self):
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        msg = str(c.exception)
+        self.assertIn('この版・ズームではタイルが無い', msg); self.assertIn('版 48925・ズーム 19', msg); self.assertIn('HTTP 404', msg)
+        self.assertIn('取れる最大のズームの見込みは 18', msg); self.assertIn('--zoom 18', msg)
+        self.assertEqual(self.calls, [19, 18])  # 25 枚を取らない。中心の 1 枚と、1 つ下のズームの 1 枚だけ
+        self.assertFalse(os.path.exists(os.path.join(self.out, 'sat_CN-cls-052D_mosaic.jpg')))
+        self.assertEqual([f for f in os.listdir(os.path.join(self.out, 'tiles')) if f.startswith('48925_19_')], [])  # 取れなかったタイルを残さない
+
+    def test_steps_down_one_zoom_at_a_time(self):
+        self.max_zoom = 16
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        self.assertIn('見込みは 16', str(c.exception)); self.assertEqual(self.calls, [19, 18, 17, 16])
+
+    def test_no_zoom_works_down_to_the_floor_and_says_so(self):
+        self.max_zoom = 3
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        self.assertIn(f'ズーム 18〜{hf.SAT_ZOOM_FLOOR} も取れない', str(c.exception)); self.assertEqual(self.calls, list(range(19, hf.SAT_ZOOM_FLOOR - 1, -1)))
+
+    def test_network_failure_is_not_reported_as_missing_tiles(self):
+        self.code_other = '000'
+        with self.assertRaises(SystemExit) as c: self.sat('19')
+        self.assertNotIn('タイルが無い', str(c.exception)); self.assertIn('通信', str(c.exception)); self.assertEqual(self.calls, [19])
+
+    def test_available_zoom_fetches_25_tiles_once_and_keeps_the_probe_tile(self):
+        out, err = self.sat('18')
+        self.assertEqual(len(self.calls), 25)  # 中心の 1 枚は確かめで取り、並べるときに取り直さない
+        self.assertTrue(os.path.exists(os.path.join(self.out, 'sat_CN-cls-052D_mosaic.jpg')))
+        n = len(self.calls); self.sat('18'); self.assertEqual(len(self.calls), n)  # 取ったタイルは取り直さない（確かめも取らない）
+
+    def test_cached_tiles_are_not_probed_or_fetched_again(self):
+        self.sat('18')
+        self.max_zoom = 0; self.calls.clear()  # 取り直せば 404 になる状態でも、残っているタイルで進む
+        self.sat('18')
+        self.assertEqual(self.calls, [])
+
+
 class Details(unittest.TestCase):
     """細部ごとの重なり・ブロックごとの絵・部品の写り・警告の一覧"""
     PLAN = {'length_m': 100.0, 'blocks': [{'name': 'a', 'x': [10, 20], 'levels': [{'y': 5.0}, {'y': 9.0}]}, {'name': 'b', 'x': [40, 50]}]}
@@ -313,6 +375,44 @@ class Details(unittest.TestCase):
         self.assertEqual(len(w['roof']), 1); self.assertEqual(len(w['leftovers']), 1)
         quiet = hf.collect_warnings('NOPE', {'blocks': [{'name': 'a'}]}, {**new, 'roof': [], 'auto': []})
         self.assertEqual([l for l in quiet['lines'] if '埋まる' in l or '名残り' in l and '個' in l], [])
+
+    def test_collect_warnings_items_and_wall_panels(self):
+        new = {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0, 'deck': [[-50, 5.0], [50, 5.0]], 'roof': [], 'auto': [],
+               'wall_panels': {'n': 2, 'problems': ['壁に貼る板 A の表の点が、壁の面から 0.40 m（0.02〜0.35 m の間に置く）']}}
+        w = hf.collect_warnings('NOPE', self.PLAN, new)
+        self.assertEqual([i[0] for i in w['items']], [hf.KIND_WALL])
+        self.assertIn('壁に貼る板の確かめ：壁に貼る板 A', '\n'.join(w['lines']))
+        quiet = hf.collect_warnings('NOPE', {'blocks': [{'name': 'a'}]}, {**new, 'wall_panels': {'n': 4, 'problems': []}})
+        self.assertEqual([i for i in quiet['items'] if i[0] == hf.KIND_WALL], [])
+        self.assertEqual(hf.collect_warnings('NOPE', {'blocks': [{'name': 'a'}]}, {**new, 'wall_panels': None})['wall'], [])
+
+    def test_out_fracs_and_block_rows_return_their_warnings_for_the_summary(self):
+        rows = [{'n': 1, 'id': 'b', 'x_m': 2.0, 'area_px': 1000, 'out_px': 251, 'out_frac': 0.251}]
+        self.assertEqual(len(hf.print_out_fracs('P9', rows, io.StringIO())), 1)
+        self.assertEqual(hf.print_out_fracs('P9', [{**rows[0], 'out_frac': 0.25}], io.StringIO()), [])
+        with redirect_stderr(io.StringIO()):
+            worse = hf.print_block_rows('P9', [{'i': 0, 'name': 'a', 'x': [1, 2], 'old': 0.9, 'new': 0.8}, {'i': 1, 'name': 'b', 'x': [3, 4], 'old': 0.8, 'new': 0.9}])
+        self.assertEqual(len(worse), 1); self.assertAlmostEqual(worse[0][0], 0.1); self.assertIn('ブロック 0', worse[0][1])
+
+    def test_check_ends_with_a_summary_of_the_warnings(self):
+        # 実物の plan と fit で check を回す代わりに、cmd_check の入口を差し替えて、最後に要約が出ることを見る（写真が無ければ警告は艦級ぜんたいのだけ）
+        saved = (hf.export, hf.holo_data, hf.ships_plan, hf.y_scale_of)
+        hf.holo_data = lambda: None
+        roof = [{'n': 1, 'id': 'H', 'mount': 0, 'x_m': 3.0, 'z': 0, 'base': 10.1, 'surface': 12.0}]
+        hf.export = lambda cid, which, parts=True: {'xa': -50.0, 'xb': 50.0, 'length_m': 100.0, 'H': 20.0, 'B': 10.0, 'deck': [[-50, 5.0], [50, 5.0]], 'roof': roof,
+                                                    'auto': [{'ra': -30.0, 'rb': -28.0, 'y0': 4.0, 'y1': 11.0, 'width': 2.0}], 'kp': [],
+                                                    'wall_panels': {'n': 1, 'problems': ['壁に貼る板 A が形の内側にある']}, 'T': np.zeros((0, 3, 3)), 'tris': [], 'parts': []}
+        hf.ships_plan = lambda c: None; hf.y_scale_of = lambda c: 1.0
+        plan_path = os.path.join(ROOT, 'profiles/plan/CN-cls-052DL.json')
+        self.assertTrue(os.path.exists(plan_path))
+        try:
+            out, err = run_main('check', 'CN-cls-052DL', '--photos', '/nonexistent')
+        finally:
+            hf.export, hf.holo_data, hf.ships_plan, hf.y_scale_of = saved
+        tail = err[err.index('警告の要約'):]
+        self.assertTrue(err.rstrip().endswith(tail.rstrip()))  # 要約は出力の最後
+        self.assertIn('[全体] 屋根と部品の根元の食い違い 1 件', tail); self.assertIn('[全体] 壁に貼る板の配置 1 件', tail)
+        self.assertIn('壁に貼る板の確かめ：壁に貼る板 A が形の内側にある', tail)
 
     def test_leftovers_and_notes_subcommands(self):
         saved = (hf.export, hf.holo_data)

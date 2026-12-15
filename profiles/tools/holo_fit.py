@@ -747,9 +747,12 @@ def print_out_fracs(pid, rows, file=None):
     for r in rows:
         v = '-' if r['out_frac'] is None else f'{r["out_frac"]:.3f}' + (' ←' if r['out_frac'] > OUT_FRAC_WARN else '')
         print(f'  {r["n"]:>4}  {r["id"]}  {r["x_m"]:>8.1f}  {r["area_px"]:>7}  {v}', file=file)
+    warns = []
     for r in rows:
         if r['out_frac'] is not None and r['out_frac'] > OUT_FRAC_WARN:
-            print(f'{pid}：部品 {r["n"]}（{r["id"]}）の輪郭の {r["out_frac"]:.0%} が影絵の外（{OUT_FRAC_WARN} 超え。浮き・位置のずれの見当）', file=file)
+            warns.append(f'{pid}：部品 {r["n"]}（{r["id"]}）の輪郭の {r["out_frac"]:.0%} が影絵の外（{OUT_FRAC_WARN} 超え。浮き・位置のずれの見当）')
+            print(warns[-1], file=file)
+    return warns
 
 
 def draw_scale(big, to_big, Lm, ymax, fine, xspan=None):
@@ -870,6 +873,62 @@ def cmd_grid(a):
 SAT_URL = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/{v}/{z}/{y}/{x}'
 
 
+#: タイルが無いとき、取れる最大のズームを探して下げていく下限（これより下は、艦の平面図に使える解像度でない）
+SAT_ZOOM_FLOOR = 15
+
+
+def tile_path(tdir, version, z, y, x):
+    return os.path.join(tdir, f'{version}_{z}_{y}_{x}.jpg')
+
+
+def fetch_tile(version, z, y, x, f):
+    """タイル 1 枚を f に取る（subprocess.run の curl。試験では subprocess.run を差し替える）。返り値：(HTTP の番号, curl の標準エラー)。200 でなければ f は残さない"""
+    r = subprocess.run(['curl', '-sS', '-L', '-m', '40', '-o', f, '-w', '%{http_code}', SAT_URL.format(v=version, z=z, y=y, x=x)], capture_output=True, text=True)
+    code = r.stdout.strip()
+    if code != '200' and os.path.exists(f):
+        os.remove(f)  # エラーの本文を、取れたタイルとして残さない
+    return code, r.stderr.strip()
+
+
+def tile_xy(lat, lon, z):
+    N = 2 ** z
+    return int((lon + 180) / 360 * N), int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * N)
+
+
+def probe_center_tile(tdir, version, lat, lon, z, floor=SAT_ZOOM_FLOOR):
+    """取り始める前に、指定の版・ズームで中心のタイル 1 枚が取れるかを確かめる（版によっては場所ごとにズーム 19 などが無く、5×5 枚を取ってから分かって手戻りになるため）。
+    取れれば None（中心のタイルは tdir に残り、取り直さない）。取れなければ、ズームを 1 つずつ下げて同じ場所の中心のタイルを調べ、取れた最大のズームを探す。
+    返り値：{'code': 指定のズームの HTTP の番号, 'err': curl の標準エラー, 'tile': 'z/y/x', 'max_zoom': 取れた最大のズーム か None, 'tried': [(ズーム, 番号)…]}"""
+    x, y = tile_xy(lat, lon, z)
+    f = tile_path(tdir, version, z, y, x)
+    if os.path.exists(f) and os.path.getsize(f) >= 500:
+        return None
+    code, err = fetch_tile(version, z, y, x, f)
+    if code == '200':
+        return None
+    res = {'code': code, 'err': err, 'tile': f'{z}/{y}/{x}', 'max_zoom': None, 'tried': []}
+    if not code.isdigit() or int(code) < 400:
+        return res  # curl が通信できなかった（000 など）。タイルが無いのかは分からないので、ズームを下げて調べない
+    for zz in range(z - 1, floor - 1, -1):
+        xx, yy = tile_xy(lat, lon, zz)
+        c, _ = fetch_tile(version, zz, yy, xx, tile_path(tdir, version, zz, yy, xx))
+        res['tried'].append((zz, c))
+        if c == '200':
+            res['max_zoom'] = zz
+            break
+    return res
+
+
+def probe_message(version, z, res, floor=SAT_ZOOM_FLOOR):
+    """probe_center_tile が取れなかったときの止める文"""
+    if not res['code'].isdigit() or int(res['code']) < 400:
+        return f'版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（{res["code"]} {res["err"]}。通信を見直して取り直す）'
+    head = f'この版・ズームではタイルが無い：版 {version}・ズーム {z} の中心のタイル {res["tile"]} が取れない（HTTP {res["code"]}）。'
+    if res['max_zoom'] is not None:
+        return head + f'取れる最大のズームの見込みは {res["max_zoom"]}（--zoom {res["max_zoom"]}。fetch の資料の表は zoom）。ズームを下げると 1 画素の m は大きくなる'
+    return head + f'ズーム {z - 1}〜{floor} も取れない（{"・".join(f"{zz}:{c}" for zz, c in res["tried"])}）。別の版（--version）か場所を試す'
+
+
 def cmd_sat(a):
     """衛星画像（Esri World Imagery Wayback）のタイルを取り、艦の向きに回して、艦尾からの m と中心線からの m の目盛を付けた平面図を書く。
     --stern・--bow（並べた絵の上の画素）を書かなければ、並べた絵に画素の目盛を付けて書く（艦尾と艦首の画素を読むための絵）。
@@ -889,15 +948,18 @@ def make_sat(cls, lat, lon, out, version='20512', zoom='19', tiles='5', stern=No
     ty = (1 - math.asinh(math.tan(math.radians(a.lat))) / math.pi) / 2 * N
     cx, cy, h = int(tx), int(ty), n // 2
     tdir = os.path.join(out, 'tiles'); os.makedirs(tdir, exist_ok=True)
+    bad = probe_center_tile(tdir, a.version, a.lat, a.lon, z)  # 5×5 枚を取り始める前に、中心の 1 枚で版・ズームのタイルの有無を見る
+    if bad:
+        raise SystemExit(probe_message(a.version, z, bad))
     mos = np.zeros((n * 256, n * 256, 3), np.uint8)
     for j in range(n):
         for i in range(n):
             x, y = cx - h + i, cy - h + j
-            f = os.path.join(tdir, f'{a.version}_{z}_{y}_{x}.jpg')
+            f = tile_path(tdir, a.version, z, y, x)
             if not os.path.exists(f) or os.path.getsize(f) < 500:
-                r = subprocess.run(['curl', '-sS', '-L', '-m', '40', '-o', f, '-w', '%{http_code}', SAT_URL.format(v=a.version, z=z, y=y, x=x)], capture_output=True, text=True)
-                if r.stdout.strip() != '200':
-                    raise SystemExit(f'タイル {z}/{y}/{x}（版 {a.version}）が取れない（{r.stdout.strip()} {r.stderr.strip()}）')
+                code, err = fetch_tile(a.version, z, y, x, f)
+                if code != '200':
+                    raise SystemExit(f'タイル {z}/{y}/{x}（版 {a.version}）が取れない（{code} {err}）')
             t = cv2.imread(f)
             if t is None:
                 raise SystemExit(f'タイル {f} が画像でない')
@@ -961,19 +1023,36 @@ def make_sat(cls, lat, lon, out, version='20512', zoom='19', tiles='5', stern=No
                       'note': '高い物は斜めに写る分だけずれる。甲板の面の物と屋根の縁の形に使う'}, ensure_ascii=False))
 
 
+# 警告の要約（holo_checks.WarnLog）の種類の名前
+KIND_ROOF, KIND_WALL, KIND_LEFT, KIND_NOTE = '屋根と部品の根元の食い違い', '壁に貼る板の配置', '側面図の名残り', '注に残った直す前の記述'
+KIND_FOCAL, KIND_REPROJ, KIND_POINT, KIND_BLOCK, KIND_OUT, KIND_MISSING = '焦点距離が幅の端', '点のずれが写真の幅の 2% 超', '点が形の面から離れる', 'ブロックの重なりが旧より下がる', '部品のはみ出し', '写真・絵を飛ばした'
+
+
+#: 警告の要約で、同じ写真の中で先に出す種類の順（組み立てが止める物・形の誤りの見当が先。ブロックの重なりの低下は数が多いので最後）
+KIND_ORDER = (KIND_REPROJ, KIND_FOCAL, KIND_POINT, KIND_WALL, KIND_ROOF, KIND_MISSING, KIND_OUT, KIND_LEFT, KIND_NOTE, KIND_BLOCK)
+
+
 def collect_warnings(cls, plan, new):
-    """知らせるだけの一覧（止めない）。返り値：{'lines': 標準エラーに出す文, 'roof': [...], 'leftovers': [...]|None, 'notes': [...]}"""
+    """知らせるだけの一覧（止めない）。返り値：{'lines': 標準エラーに出す文, 'items': 警告の要約に載せる [(種類, 件数, 見出しの 1 行)], 'roof': [...], 'leftovers': [...]|None, 'notes': [...], 'wall': [...]}"""
+    items = []
     roof = hc.roof_findings(new.get('roof'))
     lines = hc.roof_lines(cls, roof, os.path.join(ROOT, 'profiles/fit', f'{cls}.json'))
+    items += [(KIND_ROOF, 1, l) for l in lines]
     if new.get('roof_error'):
         lines.append(f'{cls}：屋根の確かめを飛ばした（{new["roof_error"]}）')
+        items.append((KIND_ROOF, 1, lines[-1]))
+    wall = hc.wall_panel_lines(cls, new.get('wall_panels'))
+    lines += wall
+    items += [(KIND_WALL, 1, l) for l in wall]
     left = hc.leftover_rows(new, plan)
     if left:
-        lines += hc.leftover_lines(cls, left)
+        ls = hc.leftover_lines(cls, left); lines += ls
+        items.append((KIND_LEFT, len(left), ls[0]))
     notes = hc.scan_notes(ROOT, cls)
     if notes:
-        lines += hc.note_lines(cls, notes)
-    return {'lines': lines, 'roof': roof, 'leftovers': left, 'notes': notes}
+        ls = hc.note_lines(cls, notes); lines += ls
+        items.append((KIND_NOTE, len(notes), ls[0]))
+    return {'lines': lines, 'items': items, 'roof': roof, 'leftovers': left, 'notes': notes, 'wall': wall}
 
 
 def block_overlaps(blocks, new, K, rv, tv, size, up, Mc, mo, mn):
@@ -988,11 +1067,15 @@ def block_overlaps(blocks, new, K, rv, tv, size, up, Mc, mo, mn):
 
 def print_block_rows(pid, rows):
     print(f'{pid}：ブロックごとの上部の重なり（そのブロックの x の範囲で切った上部。旧→新。新が旧より悪い所に ←）', file=sys.stderr)
+    worse = []
     for r in rows:
         o, n = r['old'], r['new']
         mark = ' ←' if o is not None and n is not None and n < o else ''
         f = lambda v: '-' if v is None else f'{v:.3f}'
         print(f'  {r["i"]:>2}  x {r["x"][0]:g}〜{r["x"][1]:g}  {f(o)}→{f(n)}{mark}  {r["name"]}', file=sys.stderr)
+        if mark:
+            worse.append((o - n, f'ブロック {r["i"]}（{r["name"]}）が {f(o)}→{f(n)}'))
+    return worse
 
 
 def parts_table(parts, K, rv, tv, size, fracs):
@@ -1098,6 +1181,9 @@ def cmd_check(a):
     warn = collect_warnings(a.cls, plan, new)
     for l in warn['lines']:
         print(l, file=sys.stderr)
+    log = hc.WarnLog(order=KIND_ORDER)  # 最後に警告の要約を出すために、出した警告を覚える（上の文は出し済みなので show=False）
+    for kind, count, text in warn['items']:
+        log.add(kind, None, text, count, show=False)
     pr = {'photos': {}, 'blocks': {}}
     blocks = block_rows(plan, new['H'])
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
@@ -1115,7 +1201,7 @@ def cmd_check(a):
         img = cv2.imread(jpg)
         M = cv2.imread(os.path.join(a.photos, a.cls, f'{pid}_mask.png'), 0)
         if img is None or M is None:
-            print(f'{pid}：写真か影絵が無い（{jpg}）', file=sys.stderr); continue
+            log.add(KIND_MISSING, pid, f'{pid}：写真か影絵が無い（{jpg}）'); continue
         M = largest(M > 127)
         H0, W0 = M.shape
         if ck.get('size') and list(ck['size']) != [W0, H0]:
@@ -1165,20 +1251,23 @@ def cmd_check(a):
         # 符号は書いた（0.001 に丸めた）幅で決める。組み立ての確かめ（scripts/holo.mjs）と同じ。丸めて 0 になる差は符号を持たない
         r['sign_stable'] = bool(lo > 0 or hi < 0)
         if r['max_px'] > W0 * 0.02:
-            print(f'{pid}：一番悪い点のずれ {r["max_px"]} px が写真の幅の 2% を超える（組み立てで止まる）。点を読み直す', file=sys.stderr)
+            log.add(KIND_REPROJ, pid, f'{pid}：一番悪い点のずれ {r["max_px"]} px が写真の幅の 2% を超える（組み立てで止まる）。点を読み直す')
         r.update(reproj_px=round(err / sc, 1), view={'az_deg': az, 'el_deg': el}, f_px=round(f_px), fov_deg=round(fov, 1))
         if at_edge:
-            print(f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す', file=sys.stderr)
+            log.add(KIND_FOCAL, pid, f'{pid}：焦点距離が幅の端（画角 {fov:.1f}°）。点を見直す')
         # 細部ごとの重なり：ブロックごとに、そのブロックの x の範囲で切った上部の重なり（旧→新）
         brow = block_overlaps(blocks, new, K, rv, tv, (Wc, Hc), up, Mc, render_mask(To, K, rv, tv, (Wc, Hc)), render_mask(Tn, K, rv, tv, (Wc, Hc)))
         pr['blocks'][pid] = brow
         if brow:
-            print_block_rows(pid, brow)
+            worse = print_block_rows(pid, brow)
+            if worse:  # 数が多いので、要約には 1 行（件数と一番下がった物）だけ
+                log.add(KIND_BLOCK, pid, f'{pid}：旧より下がったブロック {len(worse)} 個（一番下がった：{max(worse, key=lambda w: w[0])[1]}）。表は上のブロックごとの重なり', len(worse), show=False)
         results.append(r)
         print(json.dumps(r, ensure_ascii=False))
         # 置いた部品のはみ出し（新しい出力。標準エラーへ。上の数・--write の値には入れない）
         if new.get('parts'):
-            print_out_fracs(pid, part_out_fracs(new['parts'], K, rv, tv, Mc, (Wc, Hc), lambda at: model_to_plan(new, at)[0]))
+            for t in print_out_fracs(pid, part_out_fracs(new['parts'], K, rv, tv, Mc, (Wc, Hc), lambda at: model_to_plan(new, at)[0])):
+                log.add(KIND_OUT, pid, t, show=False)
         if a.write:
             ck.pop('contour_m', None); ck.pop('old_contour_m', None)  # 輪郭が取れなかったときに古い数を残さない
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
@@ -1252,7 +1341,7 @@ def cmd_check(a):
                     try:
                         pb, box, kz = span_view(img, to_px, sp_, ymn_, ymx_, n=2, max_px=BLOCK_MAX)
                     except SystemExit:
-                        print(f'{pid}：ブロック {b["i"]}（{b["name"]}）は写真の外で飛ばした', file=sys.stderr); continue
+                        log.add(KIND_MISSING, pid, f'{pid}：ブロック {b["i"]}（{b["name"]}）は写真の外で飛ばした'); continue
                     Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
                     Mv = cv2.resize(M[box[1]:box[3], box[0]:box[2]].astype(np.uint8), (ww, hh), interpolation=cv2.INTER_NEAREST) > 0
                     dd = []
@@ -1291,7 +1380,7 @@ def cmd_check(a):
     # 確かめの点が形の面（部品そのものは数えない）から離れている距離。精密にした艦級は 0.5 m を超えると組み立て（npm test・公開）が止まる
     far = sorted((k for k in new.get('kp', []) if k['gap'] > POINT_TOL and (not a.photo or k['photo'] == a.photo)), key=lambda k: -k['gap'])
     for k in far:
-        print(f'{k["photo"]}：点「{k["what"]}」が形の面から {k["gap"]:.2f} m 離れている（{POINT_TOL} m まで。形の角か縁に取り直す）', file=sys.stderr)
+        log.add(KIND_POINT, k['photo'], f'{k["photo"]}：点「{k["what"]}」が形の面から {k["gap"]:.2f} m 離れている（{POINT_TOL} m まで。形の角か縁に取り直す）')
     # 形（profile）を読んだ写真（checks の shape_from）は、その形の確かめの平均から外す
     shape_from = {c['photo'] for c in plan.get('checks', []) if c.get('shape_from')}
     for r in results:
@@ -1311,6 +1400,7 @@ def cmd_check(a):
         with open(plan_path, 'w', encoding='utf-8') as f:
             f.write(dump_plan(plan))
         holo_data()
+    log.print_summary()  # 警告の要約（長い出力の最後。見落とさないため）
 
 
 def cmd_at(a):

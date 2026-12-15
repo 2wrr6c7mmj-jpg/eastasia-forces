@@ -4,9 +4,11 @@
 - 屋根と部品の根元の食い違い（roof_findings・roof_lines）：配置で高さを書いた部品の根元が、真下の形の面より ROOF_TOL を超えて下（埋まり）か上（浮き）
 - 側面図の名残り（leftover_rows・leftover_lines）：段（levels）にした艦級で、段にも甲板にも部品にも由来しない、側面図の押し出しの柱
 - 注に残った直す前の記述（scan_notes・note_lines）：plan・fit の note の「置いていない」「置かない」「作らない」
+- 壁に貼る板の確かめ（wall_panel_lines）：組み立て（scripts/holo.mjs の holoWallPanels）が止める配置を、止めずに知らせる。判定は holo_export.mjs が同じ関数で出した物を使う
+- 警告の要約（WarnLog）：check が標準エラーに出した警告を、写真ごと・種類ごとにまとめて最後に出す
 - PR の本文に貼る表（md_table）
 """
-import json, os, re
+import json, os, re, sys
 
 #: 部品の根元と真下の面が離れてよい距離（m）。これを超えると埋まり・浮きとして知らせる
 ROOF_TOL = 0.3
@@ -182,6 +184,57 @@ def note_lines(cls, found):
     for f in found:
         out.append(f'  {f["file"]}{(":" + str(f["line"])) if f["line"] else ""}（{f["path"]}）「{f["phrase"]}」…{f["excerpt"]}…')
     return out
+
+
+# ---------- 5. 壁に貼る板 ----------
+
+def wall_panel_lines(cls, wall):
+    """holo_export.mjs の wall_panels（{n, problems}）から警告の文。組み立て（npm test・公開）はこの配置を止める。wall が None（部品を置かない）なら出さない"""
+    if not wall:
+        return []
+    return [f'{cls}：壁に貼る板の確かめ：{p}（組み立て（npm test）が止める配置）' for p in wall.get('problems', [])]
+
+
+# ---------- 6. 警告の要約 ----------
+
+#: 要約で、艦級ぜんたいの警告（写真に付かない物）を置く見出し
+WHOLE = '全体'
+
+
+class WarnLog:
+    """check が出した警告を、写真ごと・種類ごとに覚えておき、最後に要約する（標準エラーの長い出力に埋もれて見落とさないため）。
+    add(kind, photo, text, count, show)：photo は写真の出典の id（艦級ぜんたいなら None）。show なら text をすぐ標準エラーに出す。
+    text が複数行（見出しと一覧）なら、要約には最初の 1 行だけ載せ、count に件数を渡す"""
+
+    def __init__(self, file=None, order=()):
+        """order：要約で先に出す種類の並び（重い物から。書かない種類は後ろに現れた順）"""
+        self.file, self.items, self.order = file, [], list(order)
+
+    def add(self, kind, photo, text, count=1, show=True):
+        if show:
+            print(text, file=self.file or sys.stderr)
+        self.items.append({'kind': kind, 'photo': photo or WHOLE, 'text': text.split('\n')[0].strip(), 'count': count})
+
+    def total(self):
+        return sum(i['count'] for i in self.items)
+
+    def summary_lines(self):
+        if not self.items:
+            return ['警告の要約：なし']
+        groups = {}
+        rank = lambda k: self.order.index(k) if k in self.order else len(self.order)
+        # 艦級ぜんたいを先に、写真は現れた順、同じ写真の中は order の順（sorted は安定なので、同じ順位は現れた順）
+        photos = list(dict.fromkeys(i['photo'] for i in self.items if i['photo'] != WHOLE))
+        for i in sorted(self.items, key=lambda i: (i['photo'] != WHOLE, photos.index(i['photo']) if i['photo'] != WHOLE else 0, rank(i['kind']))):
+            groups.setdefault((i['photo'], i['kind']), []).append(i)
+        out = [f'警告の要約：{self.total()} 件（{len(groups)} 組。写真ごと・種類ごと。上の警告を 1 行ずつにまとめた物）']
+        for (photo, kind), rows in groups.items():
+            out.append(f'  [{photo}] {kind} {sum(r["count"] for r in rows)} 件')
+            out += [f'      {r["text"]}' for r in rows]
+        return out
+
+    def print_summary(self):
+        print('\n'.join(self.summary_lines()), file=self.file or sys.stderr)
 
 
 # ---------- PR の本文に貼る表 ----------
