@@ -198,8 +198,8 @@ test('部品を置く：配置が空・部品が無い艦級の形は今まで�
 
 // ---- 部品と配置のデータ（profiles/parts・profiles/fit）の確かめと、公開の出力 ----
 import { readdirSync } from 'node:fs';
-import { buildHolo as buildOut, holoPart, holoFit, holoFitBuild, loadParts, HOLO_MAX_TRIS, FIT_MAX_MOUNTS, PART_MAX_POINTS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { buildHolo as buildOut, holoPart, holoFit, holoFitBuild, holoWallPanels, wallPanelPart, WALL_PANEL_GAP, loadParts, HOLO_MAX_TRIS, FIT_MAX_MOUNTS, PART_MAX_POINTS, PLAN_SAT_CREDIT } from '../scripts/holo.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { holoPartsHtml } from '../site/js/profile.js';
 
@@ -303,6 +303,48 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   whips.sort((p, q) => p.at[0] - q.at[0]);
   whips.forEach((w, i) => { const roof = i < 2 ? 13.2 : 15.2; near(w.bbox[1][1] - w.at[1], 7.5, 1e-6, 'ホイップの長さ'); near(w.at[1], roof, 0.02, `ホイップ ${i} の根元は屋根`); near(w.bbox[1][1], roof + 7.5, 0.02, `ホイップ ${i} の先`); });
   near(long[0].at[1], 15.0, 0.05, '長いホイップの根元は中央の上部構造の屋根'); near(long[0].bbox[1][1], 25.0, 0.05, '長いホイップの先');
+});
+
+test('壁に貼る板（板と線だけの部品）：配置のある全艦級で、板の表が壁の面のすぐ外にある。浮き・埋まり・向きの違い・はみ出し・高さなしを止める', () => {
+  const T = THREE();
+  // 壁に貼る板の部品：形が板と線だけ。台や支柱を持つ部品（回るアンテナ）や、線だけの部品は当たらない
+  const panel = { kind: 'panel', at: [0, 0, 0], size: [2, 2], normal: { az: 0, el: 0 } };
+  assert.equal(wallPanelPart({ shapes: [panel] }), true);
+  assert.equal(wallPanelPart({ shapes: [panel, { kind: 'wire', pts: [[0, 0, 0], [0, 1, 0]] }] }), true);
+  assert.equal(wallPanelPart({ shapes: [panel, { kind: 'tube', a: [0, -3, 0], b: [0, 0, 0], r: 0.2 }] }), false);
+  assert.equal(wallPanelPart({ shapes: [{ kind: 'wire', pts: [[0, 0, 0], [0, 1, 0]] }] }), false);
+  assert.equal(wallPanelPart(undefined), false);
+  assert.equal(wallPanelPart(readJson('profiles/parts/CN-eq-346B.json')), true);
+  assert.equal(wallPanelPart(readJson('profiles/parts/CN-eq-1130.json')), false);
+  // 配置のある全艦級：板を置いた艦級は、どの板も壁のすぐ外（公開の出力の組み立てが同じ確かめを掛ける）
+  let n = 0;
+  for (const id of fits) n += holoWallPanels(T, dataOf(id), id);
+  assert.equal(holoWallPanels(T, dataOf('CN-cls-055'), 'CN-cls-055'), 4);
+  assert.ok(n >= 4);
+  // 配置の無い艦級・板の無い配置は 0
+  { const d = dataOf('CN-cls-055'); delete d.fit; delete d.parts; assert.equal(holoWallPanels(T, d, 'x'), 0); }
+  { const d = dataOf('CN-cls-055'); d.fit.mounts = d.fit.mounts.filter((m) => m.part !== 'CN-eq-346B'); assert.equal(holoWallPanels(T, d, 'x'), 0); }
+  // 055 の前の板（艦橋の前の斜めの面）を崩す
+  const bad = (f, re) => { const d = dataOf('CN-cls-055'); const m = d.fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110); f(m, d); assert.throws(() => holoWallPanels(T, d, 'CN-cls-055'), re); };
+  bad((m) => { m.at[2] += 0.8; }, /CN-cls-055：配置（fit）：壁に貼る板 CN-eq-346B.+壁の面から (0\.[4-9]\d|1\.\d\d) m/); // 浮く
+  bad((m) => { m.at[2] -= 0.6; }, /壁の面から (-\d|∞|0\.0[01])/); // 埋まる
+  bad((m) => { m.tilt = 0; }, /壁の面から/); // 壁の傾きと合わない
+  bad((m) => { m.yaw += 25; }, /壁の面から/); // 壁の向きと合わない
+  bad((m) => { m.at[1] += 2.5; }, /壁の面から/); // 壁の上の縁からはみ出す
+  bad((m) => { m.at[1] = null; }, /壁に貼る板（CN-eq-346B）は位置（at）に高さを書く/);
+  bad((m, d) => { d.parts['CN-eq-346B'].shapes[0].size = [9, 4]; }, /壁の面から/); // 大きすぎて壁の縁からはみ出す
+  assert.ok(WALL_PANEL_GAP[0] > 0 && WALL_PANEL_GAP[1] < 0.5);
+  // 公開の出力の組み立て（profiles/fit から）でも止まる
+  const tmp = mkdtempSync(join(tmpdir(), 'eaf-wall-'));
+  try {
+    cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
+    mkdirSync(join(tmp, 'node_modules'), { recursive: true });
+    cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
+    const fit = readJson('profiles/fit/CN-cls-055.json');
+    fit.mounts.find((q) => q.part === 'CN-eq-346B' && q.at[0] > 110).at[2] += 0.8;
+    writeFileSync(join(tmp, 'profiles/fit/CN-cls-055.json'), JSON.stringify(fit));
+    assert.throws(() => buildOut(tmp, classIds), /CN-cls-055：配置（fit）：壁に貼る板 CN-eq-346B/);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
 test('部品を置く：clear: false の部品は側面図の柱を消さない。潜水艦にも置ける', () => {

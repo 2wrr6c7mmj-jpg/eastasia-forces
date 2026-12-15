@@ -17,6 +17,16 @@
       --out に、写真・旧・新を同じ向きで重ねた絵（cmp_*.jpg）、大きい重ね絵（big_*.jpg。上に読んだ点と立体の点の写り）、
       食い違いの絵（diff_*.jpg。立体だけの所が赤、写真だけの所が青。上が旧、下が新）を置く。
       数は画面と同じ形（部品込み）で測る。--no-parts は部品を外した形で測る（数が下がった理由が上部構造の形か部品の位置かを切り分ける。--write とは併せない）
+      部品を置いた艦級は、置いた部品 1 つずつの輪郭と線を写真に写した絵（parts_*.jpg。全体と前後 3 分けの拡大、番号は配置の順）も置く。
+      確かめの点が形の面から 0.5 m を超えて離れていれば知らせる（精密にした艦級は組み立てが止まる）
+  python3 profiles/tools/holo_fit.py grid <艦級> --photo <出典の id> --photos <写真の置き場> --out <絵の置き場> [--z 0] [--ymax 45]
+      写真に、艦尾からの m（5 m ごとに濃い線）と水線からの高さの目盛を重ねた絵（grid_*.jpg。全体と前後 3 分けの拡大）。上部構造の段の前後と高さを読む。
+      plan の checks にその写真の点が 4 個以上あれば、点から解いた向きで目盛を写す（目盛は --z の面。手前の舷の壁を読むなら半幅を入れる）。
+      点がまだ無ければ --stern u,v --bow u,v [--bow-x m]（水線の上の 2 点の画素と、艦首側の点の艦尾からの m。既定は全長）でまっすぐな目盛を引く
+  python3 profiles/tools/holo_fit.py sat <艦級> --lat <緯度> --lon <経度> --out <絵の置き場> [--version 20512] [--stern x,y --bow x,y] [--crop a,b] [--ppm n]
+      衛星画像（Esri World Imagery Wayback）のタイル 5×5 枚を取って並べる。--stern・--bow が無ければ画素の目盛を付けて書く（艦尾と艦首の先を読む）。
+      あれば艦の向きに回し、艦尾からの m と中心線からの m（右舷が +）の目盛を付けた平面図を書く（--crop で前後の範囲を拡大）。測った全長も出す。
+      画像は保存・公開しない（--out はリポジトリの外。使うのは、なぞった値と出典の表示だけ）
 
 数:
   iou       水面より上の影絵の重なり（写真の影絵と立体の影絵の 交わり÷合わせ）
@@ -265,8 +275,10 @@ def y_scale_of(cls):
     return (ships_plan(cls).get('y_scale') or {}).get('v', 1.0)
 
 
-#: 点が profile の上と見なす距離（m）
+#: 点が profile の上と見なす距離（m）。scripts/holo.mjs の PLAN_PROFILE_TOL と同じ値
 PROFILE_TOL = 0.3
+#: 確かめの点が形の面から離れてよい距離（m）。scripts/holo.mjs の PLAN_POINT_TOL と同じ値（精密にした艦級は組み立てが止める）
+POINT_TOL = 0.5
 
 
 def on_profile(plan, at):
@@ -476,6 +488,246 @@ def holo_data():
     subprocess.run([sys.executable, os.path.join(HERE, 'holo_data.py')], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
 
 
+def solve_check(ck, new, sp, ysc, size, M=None):
+    """checks の 1 枚の点から写真の向きを解く（check・grid・部品の写りで同じ解き方を使う）。
+    影絵 M があれば艦の周りを切り出して WORK 幅にそろえた座標で解き（数はこの枠の中で測る）、無ければ写真の全体を枠にする。
+    返り値の K は枠の座標のもの。写真の元の画素へ写すカメラは full_K"""
+    W0, H0 = size
+    kp = ck['keypoints']
+    obj = [plan_to_model(new, [p['at'][0], kp_y(sp, p['at'], ysc), p['at'][2]]) for p in kp]
+    pix = [p['px'] for p in kp]
+    if M is not None:
+        ys, xs = np.where(M)
+        pad = 30
+        x0, x1 = max(0, xs.min() - pad), min(W0, xs.max() + pad)
+        y0, y1 = max(0, ys.min() - pad), min(H0, ys.max() + pad)
+    else:
+        x0, y0, x1, y1 = 0, 0, W0, H0
+    sc = WORK / (x1 - x0)
+    Wc, Hc = WORK, int(round((y1 - y0) * sc))
+    pixc = [[(u - x0) * sc, (v - y0) * sc] for u, v in pix]
+    flo, fhi = f_range(W0)
+    K, rv, tv, err = solve_pose(obj, pixc, ((W0 / 2 - x0) * sc, (H0 / 2 - y0) * sc), (flo * sc, fhi * sc), ck.get('hint'))
+    return dict(K=K, rv=rv, tv=tv, err=err, obj=obj, pixc=pixc, x0=x0, y0=y0, x1=x1, y1=y1, sc=sc, Wc=Wc, Hc=Hc, flo=flo, fhi=fhi)
+
+
+def full_K(fr):
+    """solve_check の枠の座標のカメラを、写真の元の画素のカメラにする"""
+    K = fr['K'].copy()
+    K[:2] /= fr['sc']
+    K[0, 2] += fr['x0']; K[1, 2] += fr['y0']
+    return K
+
+
+def view_K(K, box, k):
+    """カメラ K（写真の元の画素）を、box=(x0, y0, x1, y1) を切り出して k 倍にした絵のカメラにする"""
+    Kv = K.copy()
+    Kv[0, 2] -= box[0]; Kv[1, 2] -= box[1]
+    Kv[:2] *= k
+    return Kv
+
+
+def zoom_views(img, to_px, Lm, ymax, n=3, width=2400, kmax=8.0):
+    """写真の全体と、艦を前後に n 分けした拡大（隣と少し重ねる）。to_px(艦尾からの m, 高さ) は写真の元の画素。
+    返り値：[(名前の尾, 拡大した絵, 切り出しの箱, 倍率)]。全体の絵も幅 width にそろえる"""
+    H0, W0 = img.shape[:2]
+    out = []
+    spans = [('', -0.04 * Lm, 1.04 * Lm)] + [(f'_{i + 1}', Lm * (i / n - 0.03), Lm * ((i + 1) / n + 0.03)) for i in range(n)]
+    for tail, xa_, xb_ in spans:
+        q = np.array([to_px(x, y) for x in np.linspace(xa_, xb_, 9) for y in (-2.0, ymax)])
+        m = 0.02 * (q[:, 0].max() - q[:, 0].min()) + 6
+        x0, x1 = int(max(0, q[:, 0].min() - m)), int(min(W0, q[:, 0].max() + m))
+        y0, y1 = int(max(0, q[:, 1].min() - m)), int(min(H0, q[:, 1].max() + m))
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            continue
+        k = min(kmax, width / (x1 - x0))
+        big = cv2.resize(img[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        out.append((tail, big, (x0, y0, x1, y1), k))
+    return out
+
+
+def put(img, text, org, scale=0.5, color=(0, 255, 255)):
+    cv2.putText(img, text, org, 0, scale, (0, 0, 0), 3, cv2.LINE_AA); cv2.putText(img, text, org, 0, scale, color, 1, cv2.LINE_AA)
+
+
+def draw_scale(big, to_big, Lm, ymax, fine):
+    """艦尾からの m（縦の線）と水線からの高さ（横の線）の目盛を絵に重ねる。to_big(x, y) は絵の画素。
+    5 m ごとに濃い線、10 m ごと（高さは 5 m ごと）に数字。fine なら 1 m ごとの薄い線も引く（拡大用）"""
+    lay = big.copy()
+    P = lambda x, y: tuple(int(round(v)) for v in to_big(x, y))
+    xs = np.arange(0, math.floor(Lm) + 1)
+    for x in xs:
+        five = x % 5 == 0
+        if five or fine:
+            cv2.line(lay, P(x, 0), P(x, ymax), (0, 255, 255) if five else (0, 200, 0), 1, cv2.LINE_AA)
+        else:
+            cv2.line(lay, P(x, 0), P(x, 0.8), (0, 200, 0), 1, cv2.LINE_AA)
+    for y in range(0, int(ymax) + 1):
+        five = y % 5 == 0
+        if five or fine:
+            pts = np.array([P(x, y) for x in np.linspace(0, Lm, 25)], np.int32)
+            cv2.polylines(lay, [pts], False, (255, 255, 0) if five else (200, 120, 0), 1, cv2.LINE_AA)
+    out = cv2.addWeighted(big, 0.45, lay, 0.55, 0)
+    Hb, Wb = out.shape[:2]
+    # 前後の数字：線の上の端と水線の下。高さの数字：10 m ごとの縦の線の右（全体の絵は艦尾・中央・艦首の 3 か所に 5 m ごと）
+    for x in xs[::5] if fine else xs[::10]:
+        for u, v in (P(x, ymax), P(x, -1.2)):
+            if 0 <= u < Wb - 24:
+                put(out, str(int(x)), (u + 3, min(Hb - 4, max(14, v + 5))))
+    cols = [x for x in xs if x % 10 == 0] if fine else sorted({0, int(round(Lm / 20)) * 10, int(Lm // 10) * 10})
+    for x in cols:
+        for y in range(1 if fine else 5, int(ymax) + 1, 1 if fine else 5):
+            u, v = P(x, y)
+            if 0 <= u < Wb - 24 and 12 <= v < Hb:
+                put(out, str(y), (u + 3, v - 2), 0.5 if y % 5 == 0 else 0.4, (255, 255, 0))
+    return out
+
+
+def out_of_repo(path):
+    """写真・衛星画像・それを写した絵はリポジトリに入れない。置き場がリポジトリの中なら止める"""
+    full = os.path.realpath(path)
+    if full == ROOT or full.startswith(ROOT + os.sep):
+        raise SystemExit(f'絵の置き場（{path}）がリポジトリの中（写真・衛星画像はリポジトリに入れない。/tmp などにする）')
+    os.makedirs(full, exist_ok=True)
+    return full
+
+
+def cmd_grid(a):
+    """写真に、艦尾からの m と水線からの高さの目盛を重ねた絵（全体と、前後に 3 分けした拡大）を書く。上部構造の段の前後と高さを読むのに使う。
+    plan の checks にその写真の点が 4 個以上あれば、点から解いた向きで目盛を写す（透視も入る。目盛は --z の面に置く）。
+    点が無ければ --stern・--bow（水線の上の 2 点の画素）から、まっすぐな目盛を引く（透視を見ないので、艦の端で 1 m ほどずれる）"""
+    out = out_of_repo(a.out)
+    img = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}.jpg'))
+    if img is None:
+        raise SystemExit(f'{a.photo}：写真が無い')
+    H0, W0 = img.shape[:2]
+    plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
+    plan = json.load(open(plan_path, encoding='utf-8')) if os.path.exists(plan_path) else {}
+    ck = next((c for c in plan.get('checks', []) if c['photo'] == a.photo), None)
+    ships = json.load(open(os.path.join(ROOT, 'profiles/holo/ships.json'), encoding='utf-8'))
+    ship = next((x for x in ships if x['id'] == a.cls), None)
+    if ship is None:
+        raise SystemExit(f'{a.cls}：ships.json に無い')
+    Lm = plan.get('length_m') or ship['L']
+    if a.stern or a.bow:
+        if not (a.stern and a.bow):
+            raise SystemExit('--stern と --bow は両方書く')
+        st = np.array([float(v) for v in a.stern.split(',')]); bw = np.array([float(v) for v in a.bow.split(',')])
+        bx = float(a.bow_x) if a.bow_x is not None else Lm
+        e = (bw - st) / np.linalg.norm(bw - st); k = np.linalg.norm(bw - st) / bx
+        up = np.array([e[1], -e[0]]); up = -up if up[1] > 0 else up
+        to_px = lambda x, y: st + e * x * k + up * y * k
+        ymax = float(a.ymax) if a.ymax else 45.0
+        how = f'--stern・--bow からのまっすぐな目盛（透視を見ない。艦の端で 1 m ほどずれる）。{k:.2f} px/m'
+    else:
+        if ck is None or len(ck['keypoints']) < 4:
+            raise SystemExit(f'{a.photo}：plan の checks に点が 4 個以上無い。--stern u,v --bow u,v（水線の上の 2 点の画素。--bow-x でその点の艦尾からの m）を書く')
+        holo_data()
+        new = export(a.cls, 'new', parts=False)
+        if ck.get('size') and list(ck['size']) != [W0, H0]:
+            raise SystemExit(f'{a.photo}：写真の大きさ {W0}x{H0} が checks の size {ck["size"]} と違う')
+        M = cv2.imread(os.path.join(a.photos, a.cls, f'{a.photo}_mask.png'), 0)
+        fr = solve_check(ck, new, ships_plan(a.cls), y_scale_of(a.cls), (W0, H0), largest(M > 127) if M is not None else None)
+        K = full_K(fr); z = float(a.z)
+        to_px = lambda x, y: project([plan_to_model(new, [x, y, z])], K, fr['rv'], fr['tv'])[0]
+        ymax = float(a.ymax) if a.ymax else math.ceil(new['H']) + 2.0
+        az, el = view_of(fr['rv'], fr['tv'])
+        how = f'読んだ点 {len(ck["keypoints"])} 個から解いた向き（方位 {az}°・仰角 {el}°、点のずれ {fr["err"] / fr["sc"]:.1f} px）。目盛は z={z:g} m の面'
+    print(how)
+    for tail, big, box, k in zoom_views(img, to_px, Lm, ymax):
+        f = lambda x, y, box=box, k=k: (np.asarray(to_px(x, y)) - [box[0], box[1]]) * k
+        path = os.path.join(out, f'grid_{a.cls}_{a.photo}{tail}.jpg')
+        cv2.imwrite(path, draw_scale(big, f, Lm, ymax, fine=bool(tail)), [cv2.IMWRITE_JPEG_QUALITY, 88])
+        print(path, f'{k:.2f} 倍')
+
+
+#: Esri World Imagery Wayback のタイルの置き場（版・ズーム・行・列）
+SAT_URL = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/{v}/{z}/{y}/{x}'
+
+
+def cmd_sat(a):
+    """衛星画像（Esri World Imagery Wayback）のタイルを取り、艦の向きに回して、艦尾からの m と中心線からの m の目盛を付けた平面図を書く。
+    --stern・--bow（並べた絵の上の画素）を書かなければ、並べた絵に画素の目盛を付けて書く（艦尾と艦首の画素を読むための絵）。
+    画像は保存・公開しない（置き場はリポジトリの外。なぞった値だけを、出典の表示と一緒に使う）"""
+    out = out_of_repo(a.out)
+    z, n = int(a.zoom), int(a.tiles)
+    N = 2 ** z
+    tx = (a.lon + 180) / 360 * N
+    ty = (1 - math.asinh(math.tan(math.radians(a.lat))) / math.pi) / 2 * N
+    cx, cy, h = int(tx), int(ty), n // 2
+    tdir = os.path.join(out, 'tiles'); os.makedirs(tdir, exist_ok=True)
+    mos = np.zeros((n * 256, n * 256, 3), np.uint8)
+    for j in range(n):
+        for i in range(n):
+            x, y = cx - h + i, cy - h + j
+            f = os.path.join(tdir, f'{a.version}_{z}_{y}_{x}.jpg')
+            if not os.path.exists(f) or os.path.getsize(f) < 500:
+                r = subprocess.run(['curl', '-sS', '-L', '-m', '40', '-o', f, '-w', '%{http_code}', SAT_URL.format(v=a.version, z=z, y=y, x=x)], capture_output=True, text=True)
+                if r.stdout.strip() != '200':
+                    raise SystemExit(f'タイル {z}/{y}/{x}（版 {a.version}）が取れない（{r.stdout.strip()} {r.stderr.strip()}）')
+            t = cv2.imread(f)
+            if t is None:
+                raise SystemExit(f'タイル {f} が画像でない')
+            mos[j * 256:(j + 1) * 256, i * 256:(i + 1) * 256] = t
+    gsd = 156543.03392804097 * math.cos(math.radians(a.lat)) / N  # 1 画素の m（緯度で縮む）
+    px0 = ((tx - (cx - h)) * 256, (ty - (cy - h)) * 256)  # 指定した緯度・経度の画素
+    print(f'版 {a.version}・ズーム {z}・{n}×{n} 枚。1 画素 {gsd:.3f} m。指定の点は画素 ({px0[0]:.0f}, {px0[1]:.0f})')
+    if not (a.stern and a.bow):
+        if a.stern or a.bow:
+            raise SystemExit('--stern と --bow は両方書く')
+        big = cv2.resize(mos, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+        lay = big.copy()
+        for v in range(0, n * 256, 50):
+            c = (0, 255, 255) if v % 250 == 0 else (0, 200, 0)
+            cv2.line(lay, (v * 2, 0), (v * 2, n * 512), c, 1); cv2.line(lay, (0, v * 2), (n * 512, v * 2), c, 1)
+        big = cv2.addWeighted(big, 0.6, lay, 0.4, 0)
+        for v in range(0, n * 256, 250):
+            for w in range(0, n * 256, 250):
+                put(big, f'{v},{w}', (v * 2 + 3, w * 2 + 14), 0.45)
+        cv2.drawMarker(big, (int(px0[0] * 2), int(px0[1] * 2)), (0, 0, 255), cv2.MARKER_CROSS, 24, 2)
+        path = os.path.join(out, f'sat_{a.cls}_mosaic.jpg')
+        cv2.imwrite(path, big, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        print(path, '（目盛は並べた絵の画素。絵は 2 倍。艦尾と艦首の先の画素を読んで --stern x,y --bow x,y を付けてもう一度）')
+        return
+    ships = json.load(open(os.path.join(ROOT, 'profiles/holo/ships.json'), encoding='utf-8'))
+    ship = next((x for x in ships if x['id'] == a.cls), None)
+    if ship is None:
+        raise SystemExit(f'{a.cls}：ships.json に無い')
+    st = np.array([float(v) for v in a.stern.split(',')]); bw = np.array([float(v) for v in a.bow.split(',')])
+    Lpx = float(np.linalg.norm(bw - st)); Lmeas = Lpx * gsd
+    e = (bw - st) / Lpx; sv = np.array([-e[1], e[0]])  # 艦首の向きと、右舷の向き（絵の上で時計回りに 90°）
+    xa_, xb_ = ([float(v) for v in a.crop.split(',')] if a.crop else (-10.0, Lmeas + 10.0))
+    ppm = float(a.ppm) if a.ppm else (24.0 if a.crop else 8.0)
+    zh = ship['B'] / 2 + 12
+    Wo, Ho = int(round((xb_ - xa_) * ppm)), int(round(2 * zh * ppm))
+    u0, v0, k = -xa_ * ppm, zh * ppm, 1 / (ppm * gsd)
+    Mx = np.array([[e[0] * k, sv[0] * k, st[0] - (e[0] * u0 + sv[0] * v0) * k], [e[1] * k, sv[1] * k, st[1] - (e[1] * u0 + sv[1] * v0) * k]])
+    img = cv2.warpAffine(mos, Mx, (Wo, Ho), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderValue=(40, 40, 40))
+    lay = img.copy()
+    U = lambda x: int(round(u0 + x * ppm)); V = lambda zz: int(round(v0 + zz * ppm))
+    for x in range(int(math.ceil(xa_)), int(xb_) + 1):
+        if x % 5 == 0:
+            cv2.line(lay, (U(x), 0), (U(x), Ho), (0, 255, 255), 1)
+        else:
+            cv2.line(lay, (U(x), 0), (U(x), 8), (0, 200, 0), 1); cv2.line(lay, (U(x), Ho - 8), (U(x), Ho), (0, 200, 0), 1)
+    for zz in range(-int(zh), int(zh) + 1):
+        cv2.line(lay, (0, V(zz)), (Wo, V(zz)), (255, 255, 0) if zz % 5 == 0 else (200, 120, 0), 1)
+    img = cv2.addWeighted(img, 0.6, lay, 0.4, 0)
+    cv2.line(img, (0, V(0)), (Wo, V(0)), (0, 0, 255), 1)
+    for x in range(int(math.ceil(xa_ / 10)) * 10, int(xb_) + 1, 10 if ppm < 16 else 5):
+        put(img, str(x), (U(x) + 3, 22)); put(img, str(x), (U(x) + 3, Ho - 12))
+    for zz in range(-int(zh // 5) * 5, int(zh) + 1, 5 if ppm < 16 else 1):
+        for u in (4, Wo // 2, Wo - 34):
+            put(img, f'{zz:+d}' if zz else '0', (u, V(zz) - 3), 0.5 if zz % 5 == 0 else 0.4, (255, 255, 0))
+    path = os.path.join(out, f'sat_{a.cls}' + (f'_{xa_:g}-{xb_:g}' if a.crop else '') + '.jpg')
+    cv2.imwrite(path, img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
+    Lp = json.load(open(plan_path, encoding='utf-8')).get('length_m') if os.path.exists(plan_path) else None
+    print(path, f'（{ppm:g} px/m。横が艦尾からの m、縦が中心線からの m で右舷が +（下）。赤が中心線）')
+    print(json.dumps({'class': a.cls, 'gsd_m': round(gsd, 3), 'length_measured_m': round(Lmeas, 1), 'length_data_m': ship['L'], **({'length_plan_m': Lp} if Lp else {}),
+                      'note': '高い物は斜めに写る分だけずれる。甲板の面の物と屋根の縁の形に使う'}, ensure_ascii=False))
+
+
 def cmd_check(a):
     holo_data()
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
@@ -490,6 +742,8 @@ def cmd_check(a):
     ysc = y_scale_of(a.cls)
     sp = ships_plan(a.cls)
     To, Tn = clip_water(old['T']), clip_water(new['T'])
+    if a.out and new.get('parts'):
+        print('部品の番号（parts_* の絵）：' + '、'.join(f'{q["n"]}={q["id"]}（艦尾から {model_to_plan(new, q["at"])[0]:.1f} m・高さ {q["at"][1]:.1f}・z {q["at"][2]:g}）' for q in new['parts']), file=sys.stderr)
     results = []
     for ck in plan.get('checks', []):
         pid = ck['photo']
@@ -507,18 +761,9 @@ def cmd_check(a):
         kp = ck['keypoints']
         if len(kp) < MIN_KEYPOINTS:
             raise SystemExit(f'{pid}：点が {len(kp)} 個（{MIN_KEYPOINTS} 個以上要る）')
-        obj = [plan_to_model(new, [p['at'][0], kp_y(sp, p['at'], ysc), p['at'][2]]) for p in kp]
-        pix = [p['px'] for p in kp]
-        # 艦の周りを切り出して WORK 幅にそろえる（数は切り出しの中で測る）
-        ys, xs = np.where(M)
-        pad = 30
-        x0, x1 = max(0, xs.min() - pad), min(W0, xs.max() + pad)
-        y0, y1 = max(0, ys.min() - pad), min(H0, ys.max() + pad)
-        sc = WORK / (x1 - x0)
-        Wc, Hc = WORK, int(round((y1 - y0) * sc))
-        pixc = [[(u - x0) * sc, (v - y0) * sc] for u, v in pix]
-        flo, fhi = f_range(W0)
-        K, rv, tv, err = solve_pose(obj, pixc, ((W0 / 2 - x0) * sc, (H0 / 2 - y0) * sc), (flo * sc, fhi * sc), ck.get('hint'))
+        fr = solve_check(ck, new, sp, ysc, (W0, H0), M)
+        K, rv, tv, err, obj, pixc = fr['K'], fr['rv'], fr['tv'], fr['err'], fr['obj'], fr['pixc']
+        x0, y0, x1, y1, sc, Wc, Hc, flo, fhi = fr['x0'], fr['y0'], fr['x1'], fr['y1'], fr['sc'], fr['Wc'], fr['Hc'], fr['flo'], fr['fhi']
         f_px = K[0, 0] / sc
         fov = math.degrees(2 * math.atan(W0 / 2 / f_px))
         at_edge = f_px < flo * 1.01 or f_px > fhi * 0.99
@@ -615,8 +860,30 @@ def cmd_check(a):
                 dimg = (bb * 0.5).astype(np.uint8)
                 dimg[mm & ~Mb] = (60, 60, 255); dimg[Mb & ~mm] = (255, 120, 60)
                 diffs.append(dimg)
+            # 部品の写りの絵：置いた部品 1 つずつの輪郭（黄）と線（水色）、番号（配置の順）。全体と、前後に 3 分けした拡大。写真の装備と位置が合うかを見る
+            if new.get('parts'):
+                Kf = full_K(fr); Lmm = plan.get('length_m') or (new['xb'] - new['xa'])
+                to_px = lambda x, y: project([plan_to_model(new, [x, y, 0])], Kf, rv, tv)[0]
+                for tail, pb, box, kz in zoom_views(img, to_px, Lmm, new['H'] + 2):
+                    Kv = view_K(Kf, box, kz); hh, ww = pb.shape[:2]
+                    for q in new['parts']:
+                        T = np.array(q['tris'], float).reshape(-1, 3, 3)
+                        if len(T):
+                            cs, _ = cv2.findContours(render_mask(T, Kv, rv, tv, (ww, hh), ss=1).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                            cv2.drawContours(pb, cs, -1, (0, 255, 255), 1, cv2.LINE_AA)
+                        for sg in np.array(q['wires'], float).reshape(-1, 2, 3):
+                            e = project(sg, Kv, rv, tv)
+                            cv2.line(pb, tuple(int(round(v)) for v in e[0]), tuple(int(round(v)) for v in e[1]), (255, 255, 0), 1, cv2.LINE_AA)
+                        u, v = project([q['at']], Kv, rv, tv)[0]
+                        if 0 <= u < ww and 0 <= v < hh:
+                            put(pb, str(q['n']), (int(u) + 4, int(v) - 4), 0.5 if tail else 0.4, (255, 255, 255))
+                    cv2.imwrite(os.path.join(a.out, f'parts_{a.cls}_{pid}{tail}.jpg'), pb, [cv2.IMWRITE_JPEG_QUALITY, 88])
             cv2.imwrite(os.path.join(a.out, f'big_{a.cls}_{pid}.jpg'), np.vstack([bb, mix]), [cv2.IMWRITE_JPEG_QUALITY, 85])
             cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}.jpg'), np.vstack(diffs), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    # 確かめの点が形の面（部品そのものは数えない）から離れている距離。精密にした艦級は 0.5 m を超えると組み立て（npm test・公開）が止まる
+    far = sorted((k for k in new.get('kp', []) if k['gap'] > POINT_TOL and (not a.photo or k['photo'] == a.photo)), key=lambda k: -k['gap'])
+    for k in far:
+        print(f'{k["photo"]}：点「{k["what"]}」が形の面から {k["gap"]:.2f} m 離れている（{POINT_TOL} m まで。形の角か縁に取り直す）', file=sys.stderr)
     # 形（profile）を読んだ写真（checks の shape_from）は、その形の確かめの平均から外す
     shape_from = {c['photo'] for c in plan.get('checks', []) if c.get('shape_from')}
     for r in results:
@@ -663,6 +930,11 @@ def main():
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
     c.add_argument('--out'); c.add_argument('--no-parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
+    gr = sub.add_parser('grid'); gr.add_argument('cls'); gr.add_argument('--photo', required=True); gr.add_argument('--photos', required=True); gr.add_argument('--out', required=True)
+    gr.add_argument('--z', default='0'); gr.add_argument('--ymax'); gr.add_argument('--stern'); gr.add_argument('--bow'); gr.add_argument('--bow-x'); gr.set_defaults(fn=cmd_grid)
+    st = sub.add_parser('sat'); st.add_argument('cls'); st.add_argument('--lat', type=float, required=True); st.add_argument('--lon', type=float, required=True); st.add_argument('--out', required=True)
+    st.add_argument('--version', default='20512'); st.add_argument('--zoom', default='19'); st.add_argument('--tiles', default='5'); st.add_argument('--stern'); st.add_argument('--bow')
+    st.add_argument('--crop'); st.add_argument('--ppm'); st.set_defaults(fn=cmd_sat)
     a = ap.parse_args(); a.fn(a)
 
 

@@ -4,13 +4,16 @@
 // - shape は平面の形と側面図の外形の hash（plan の checks に書き、組み立てで今の形と突き合わせる）
 // - new は、配置（profiles/fit/<艦級>.json）があれば部品（profiles/parts/）も置く（画面と同じ形を写真と比べる）
 // - 座標は立体のもの（m、原点は艦の中央・水線、x は艦首が +、y は上が +、z は右舷が +）
+// - parts は置いた部品 1 つずつの三角形と線（写真に写して位置を確かめる。HOLO_PARTS=0 なら空）
+// - kp は確かめの点（plan の checks の keypoints）が形の面（部品そのものは数えない）から離れている距離（m）。精密にした艦級は 0.5 m を超えると組み立てが止まる
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { threeBundle, planShapeHash, loadParts, readFit, holoFit } from '../../scripts/holo.mjs';
+import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
+import { placeParts } from '../../site/js/holo-parts.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [cid, which, out, planArg] = process.argv.slice(2);
@@ -44,6 +47,8 @@ if (which === 'new' && process.env.HOLO_PARTS !== '0') {
   const fit = readFit(ROOT, cid);
   if (fit) { const f = holoFit(fit, s0, loadParts(ROOT)); s.fit = f.geo; s.parts = f.parts; }
 }
+// 確かめの点と形の面の離れ（画面と同じ形で測る。部品そのものは面に数えない）
+const kp = plan && (plan.checks ?? []).length ? planPointGaps(THREE, s, plan).map((g) => ({ photo: g.photo, what: g.what, gap: +g.gap.toFixed(3) })) : [];
 const b = buildHolo(THREE, s);
 const tris = [];
 b.G.updateMatrixWorld(true);
@@ -54,6 +59,14 @@ b.G.traverse((o) => {
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(o.matrixWorld); tris.push(+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)); }
   }
 });
+// 置いた部品を 1 つずつ（画面は種類ごとに 1 つの形にまとめるので、同じ配置をもう一度解く。落とした高さは組んだ結果から引く）
+const placedParts = [];
+if (s.fit && s.parts && !b.partErrors.length) {
+  const Lf = s.fit.length_m || plan?.length_m || (b.xb - b.xa);
+  const dropY = (x, z) => b.parts.find((q) => Math.abs(q.at[0] - x) < 1e-6 && Math.abs(q.at[2] - z) < 1e-6)?.at[1] ?? NaN;
+  const r3 = (a) => a.map((n) => +n.toFixed(3));
+  placeParts(s.fit.mounts, s.parts, { X: (x) => b.xa + (x * (b.xb - b.xa)) / Lf, dropY }).forEach((q, i) => placedParts.push({ n: i, id: q.id, at: r3(q.at), tris: r3(q.pos), wires: r3(q.wires) }));
+}
 // 側面図から決まる目印の点
 const P = s.outline;
 const xa = b.xa, xb = b.xb;
@@ -64,5 +77,5 @@ const top = P.reduce((m, p) => (p[1] > m[1] ? p : m));
 const deck = []; for (let i = 0; i <= 60; i++) { const x = xa + ((xb - xa) * i) / 60; deck.push([+x.toFixed(2), +topAt(Math.min(xb - 1e-3, Math.max(xa + 1e-3, x))).toFixed(2)]); }
 const deckLine = b.deck.map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
 const points = { bow_tip: [bow[0], bow[1], 0], stern_top: [stern[0], stern[1], 0], highest: [top[0], top[1], 0] };
-writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, tris }));
+writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, tris }));
 console.log(cid, which, '三角形', tris.length / 9, '線', JSON.stringify(b.segs));
