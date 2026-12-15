@@ -629,16 +629,23 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
 test('船体の型や段を書かない平面の艦級：形の座標（digest）が、船体の曲面と段を入れる前の組み立てと同じ', () => {
   // test/fixtures/holo-plan-digest.json は、船体の型・段を入れる前の holo-geom.js（PR #40 の main）で組んだ形
   const fx = readJson('test/fixtures/holo-plan-digest.json');
-  let n = 0;
+  // 前の作りの写し（003 型・ひゅうが型）は、凍らせた見本（test/fixtures/holo-coarse-digest.json。精密にする前の holo-plan-digest.json の行）と必ず比べる。
+  // 実物を精密にすると holo-plan-digest.json のその艦級の行は精密の形に書き換わるので、前の作りの見張りは写しが受け持つ
+  const cfx = readJson('test/fixtures/holo-coarse-digest.json');
+  assert.deepEqual(Object.keys(cfx).sort(), ['CN-cls-003', 'JP-cls-hyuga']);
+  for (const [id, f] of Object.entries(cfx)) {
+    const geo = holoGeometry(coarse(id));
+    assert.equal(createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16), f.input, `${id}：写しの入力が見本と違う`);
+    assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest }, `${id}（写し）`);
+  }
+  // 実物のうち、まだ前の作りの艦級も比べる（精密にした艦級・平面を測り直した艦級は比べない。全部が精密になれば 0 でよい）
   for (const id of plans) {
     const p = ship(id).plan;
     if (p.hull.form || (p.blocks ?? []).some((b) => b.levels)) continue;
     const geo = holoGeometry(ship(id)), f = fx[id];
     if (!f || f.input !== createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16)) continue; // 平面を測り直した艦級は比べない
     assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest }, id);
-    n++;
   }
-  assert.ok(n >= 3, `比べた艦級が ${n}（見本が古い）`);
 });
 
 test('船体の型（hull.form）と舷の折れ：一番広い所は折れの高さで平面の縁のとおり、水線と甲板の縁はそれより狭い。艦首は上ほど前へ出て、水線の近くは細い', () => {
