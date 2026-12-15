@@ -965,3 +965,30 @@ test('052D：主砲の前から艦首の手前までの甲板の上に、側面�
   assert.deepEqual(tip, [], '艦首の先に約 10 m より高い側面図の柱が残っている');
   assert.ok(b.auto.some((a) => a.rb > PX(155.5) && a.y1 > 9.2), '艦首の先の甲板の反りの高さの柱が無い（確かめの点「艦首の先」が乗らない）');
 });
+
+test('055：統合マストの頂上の箱は台（27.6 m）から続き、間が空かない（2026-12-16 のスマホの画面写真の指摘）', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const b = buildShape(T, geo), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  // 台のすぐ上（27.8〜29.8 m）に頂上の箱の面がある
+  for (const y of [27.8, 28.5, 29.2, 29.8]) assert.ok(zAt(b, PX(101.6), y)[1] < Infinity && zAt(b, PX(101.6), y)[1] > 0.5, `統合マストの頂上の ${y} m に面が無い（台との間が空いている）`);
+  // 頂上の箱より上に側面図の箱を残さない（柱は部品）
+  assert.deepEqual(b.auto.filter((a) => a.rb > PX(100.0) && a.ra < PX(103.2) && a.y1 > 30.3), [], '統合マストの頂上の箱の上に側面図の柱が残っている');
+  // 直す前の平面では、台の上 28.5 m に何も無く、その上に側面図の箱が浮く
+  const pre = { ...geo, plan: { ...geo.plan, blocks: geo.plan.blocks.filter((k) => !(k.x[0] === 100.6 && k.x[1] === 102.6)), clear: undefined } };
+  const bp = buildShape(T, pre);
+  assert.ok(!(zAt(bp, PX(101.6), 28.5)[1] > 0.5), '直す前の平面で台の上が空いていない（試験が何も見ていない）');
+});
+
+test('054A：艦首寄りの甲板の中心線に側面図の細い板を残さず、舷墻は甲板の縁に置く（2026-12-16 のスマホの画面写真の指摘）', () => {
+  const T = THREE();
+  const s = ship('CN-cls-054A'), geo = holoGeometry(s);
+  const b = buildShape(T, geo), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  const strip = (bb) => bb.auto.filter((a) => a.rb > PX(116.5) && a.ra < PX(134.2) && a.y1 > 7.2);
+  assert.deepEqual(strip(b), [], '艦首寄りの甲板の上に側面図の柱が残っている');
+  const pre = { ...geo, plan: { ...geo.plan, clear: geo.plan.clear.filter((c) => c.x[0] !== 116.0), blocks: geo.plan.blocks.filter((k) => !(k.x[0] === 102.5 && k.x[1] === 134.6)) } };
+  assert.ok(strip(buildShape(T, pre)).length > 0, '直す前の平面に中心線の細い板が無い（試験が何も見ていない）');
+  // 舷墻は甲板の縁（120 m の半幅 4.5 m）の近くにあり、中心線には無い
+  const [lo, hi] = zAt(b, PX(120), 7.2);
+  assert.ok(hi > 4.0 && hi < 4.6 && lo < -4.0 && lo > -4.6, `120 m・7.2 m の舷墻の位置 ${lo}〜${hi}`);
+});
