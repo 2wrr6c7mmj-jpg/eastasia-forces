@@ -20,7 +20,11 @@
   {"id": "P3", "get": "commons", "file": "538_Yantai_.jpg", "width": 1920, "size": [1920, 1080]}
  ],
  "CN-cls-052DL": [
-  {"id": "P4", "get": "commons", "file": "PLANS_Zibo_(DDG-156)_20210825.jpg", "width": 1433, "size": [1433, 430]}
+  {"id": "P1", "get": "mod_pdf", "pdf": "2021/p20211119_03", "image": "i-004", "size": [1467, 468]},
+  {"id": "P2", "get": "mod_pdf", "pdf": "2026/p20260622_03", "image": "i-006", "size": [1891, 534]},
+  {"id": "P3", "get": "mod_pdf", "pdf": "2026/p20261014_01", "image": "i-007", "size": [1892, 534]},
+  {"id": "P4", "get": "mod_pdf", "pdf": "2021/p20210825_05", "image": "i-006", "size": [1433, 430]},
+  {"id": "S1", "get": "esri", "lat": 31.34645, "lon": 121.7454, "version": 20512, "stern": [886, 356], "bow": [433, 785]}
  ],
  "JP-cls-hyuga": [
   {"id": "P4", "get": "commons", "file": "Helicopter_carrier_Hyūga_(16DDH).jpg", "width": 1920, "size": [1920, 1371]},
