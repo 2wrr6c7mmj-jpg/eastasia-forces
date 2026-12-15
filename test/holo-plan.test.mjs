@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
-import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL } from '../scripts/holo.mjs';
+import { buildHolo, holoGeometry, holoPlan, threeBundle, planShapeHash, viewsSpread, PLAN_SAT_CREDIT, PLAN_MIN_PHOTOS, PLAN_MIN_KEYPOINTS, PLAN_FOV_DEG, PLAN_DECK_TOL, planDetailed, planPointGaps, holoPlanBuild, triDist2, PLAN_POINT_TOL, PLAN_PROFILE_TOL } from '../scripts/holo.mjs';
 import { buildHolo as buildShape, deckLine, HULL_FORMS } from '../site/js/holo-geom.js';
 import { holoHtml, holoDialogHtml, holoPlanHtml } from '../site/js/profile.js';
 import { holoEstimate, EST } from '../site/js/book.js';
@@ -712,20 +712,122 @@ test('崩れた船体の型・舷の折れ・段・輪郭のずれは組み立�
   assert.equal(h((p) => { p.blocks[0].note = '別の注'; }), h0);
 });
 
-test('055 型（船体の型・折れ・段で組んだ見本）：面と線の座標が、写真で測ったときの形と同じ（型の表・段の結び方・壁の無い線の扱いを変えたら測り直す）', () => {
-  // test/fixtures/holo-plan-digest.json の CN-cls-055 は、checks の数を測ったときの船体と上部構造の形（部品は含まない）。
-  // 入力（平面）を直したら測り直して見本を更新する。入力が同じで形だけ変わったら、組み立てを変えたということ
-  const f = readJson('test/fixtures/holo-plan-digest.json')['CN-cls-055'];
-  const geo = holoGeometry(ship('CN-cls-055'));
-  assert.equal(createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16), f.input, '055 の入力が見本と違う（測り直して test/fixtures/holo-plan-digest.json を更新する）');
-  assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest });
+test('精密にした艦級（平面に船体の型か段を書いた艦級）：面と線の座標が、写真で測ったときの形と同じ（型の表・段の結び方・壁の無い線の扱いを変えたら測り直す）', () => {
+  // test/fixtures/holo-plan-digest.json の精密にした艦級の行は、checks の数を測ったときの船体と上部構造の形（部品は含まない）。
+  // 入力（平面）を直したら測り直して見本を書き直す（node profiles/tools/holo_digest.mjs <艦級> --write）。入力が同じで形だけ変わったら、組み立てを変えたということ
+  const fx = readJson('test/fixtures/holo-plan-digest.json');
+  const ids = plans.filter((id) => planDetailed(ship(id).plan));
+  assert.ok(ids.includes('CN-cls-055'), '055 型が精密にした艦級に入っていない');
+  assert.equal(planDetailed(ship('CN-cls-052D').plan), false);
+  assert.equal(planDetailed(undefined), false);
+  for (const id of ids) {
+    const f = fx[id];
+    assert.ok(f, `${id}：形の見本が無い（node profiles/tools/holo_digest.mjs ${id} --write）`);
+    const geo = holoGeometry(ship(id));
+    assert.equal(createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16), f.input, `${id} の入力が見本と違う（測り直して node profiles/tools/holo_digest.mjs ${id} --write）`);
+    assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest }, id);
+  }
 });
 
-test('道具（holo_export.mjs）：HOLO_PARTS=0 は部品を置かずに書き出し、既定は画面と同じ部品込み', () => {
+test('精密にした艦級：確かめの点（checks の keypoints）が形の面から 0.5 m を超えて離れたら止める。前の作りの艦級は見ない', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const ok = holoPlanBuild(T, geo, s.plan, s.id);
+  assert.equal(ok.points, s.plan.checks.reduce((n, c) => n + c.keypoints.length, 0));
+  assert.ok(ok.points >= 30 && ok.max <= PLAN_POINT_TOL, JSON.stringify(ok));
+  // 離れの値：屋根の真上 2 m の点は 2 m（艦橋の窓の階の屋根 18.3 m・格納庫の屋根 10.7 m）、屋根の上の点は 0、舷の外の水線の点は舷までの距離
+  const probe = (at, g = geo) => planPointGaps(T, g, { ...s.plan, checks: [{ photo: 'X', keypoints: [{ what: '試し', at, px: [0, 0] }] }] })[0].gap;
+  assert.ok(Math.abs(probe([110, 20.3, 6]) - 2) < 0.01, `窓の階の屋根の上 2 m：${probe([110, 20.3, 6])}`);
+  assert.ok(Math.abs(probe([45, 12.7, 8]) - 2) < 0.01, `格納庫の屋根の上 2 m：${probe([45, 12.7, 8])}`);
+  assert.ok(probe([110, 18.3, 6]) < 0.01 && probe([45, 10.7, 8]) < 0.01);
+  assert.ok(probe([60, 0, 14]) > 3.5 && probe([60, 0, 14]) < 5, `舷の外：${probe([60, 0, 14])}`);
+  // 配置のある形で測っても、部品そのものは面に数えない（近接防御の機関砲の胴の中の点は、台の屋根 10.2 m から 3.3 m 離れたまま）
+  const d55 = JSON.parse(buildHolo(ROOT, classIds).files.find((f) => /\/CN-cls-055\./.test(f.path)).buf.toString('utf8'));
+  assert.ok(d55.fit && d55.parts);
+  assert.ok(Math.abs(probe([124.2, 13.5, 0]) - 3.3) < 0.05 && Math.abs(probe([124.2, 13.5, 0], d55) - 3.3) < 0.05, `${probe([124.2, 13.5, 0])}・${probe([124.2, 13.5, 0], d55)}`);
+  // 一番高い点を 1.5 m 上げる・舷の点を外へ 1.5 m 出す → 止まる（写真と点の名前を言う）
+  const top = s.plan.checks[0].keypoints.map((k, i) => [k.at[1], i]).sort((p, q) => q[0] - p[0])[0][1];
+  const side = s.plan.checks[0].keypoints.findIndex((k) => k.at[2] !== 0);
+  assert.ok(side >= 0);
+  for (const f of [(k) => { k[top].at[1] += 1.5; }, (k) => { k[side].at[2] += Math.sign(k[side].at[2]) * 1.5; }]) {
+    const p = structuredClone(s.plan); f(p.checks[0].keypoints);
+    assert.throws(() => holoPlanBuild(T, geo, p, s.id), new RegExp(`CN-cls-055：平面（plan）：確かめの点「.+」（写真 ${p.checks[0].photo}）が形の面から 1\\.\\d\\d m 離れている`));
+  }
+  // 幅は 0.5 m：屋根の真上 0.45 m の点は通り、0.55 m の点は止まる。道具（holo_fit.py）の知らせも同じ値
+  assert.equal(PLAN_POINT_TOL, 0.5); assert.equal(PLAN_PROFILE_TOL, 0.3);
+  const one = (at, over = {}) => ({ ...s.plan, ...over, checks: [{ photo: 'X', keypoints: [{ what: '試し', at, px: [0, 0] }] }] });
+  assert.ok(Math.abs(holoPlanBuild(T, geo, one([110, 18.75, 6]), s.id).max - 0.45) < 0.005);
+  assert.throws(() => holoPlanBuild(T, geo, one([110, 18.85, 6]), s.id), /形の面から 0\.55 m 離れている（0\.5 m まで/);
+  { const py = readFileSync(join(ROOT, 'profiles/tools/holo_fit.py'), 'utf8');
+    assert.equal(Number(/^POINT_TOL = ([\d.]+)$/m.exec(py)[1]), PLAN_POINT_TOL); assert.equal(Number(/^PROFILE_TOL = ([\d.]+)$/m.exec(py)[1]), PLAN_PROFILE_TOL); }
+  // 前後：点の x は艦尾からの m（length_m）で、立体の長さ（側面図の長さ）へ比で写す。055 は 179.5 m と 180 m で違うので、艦首の先の 2 m 前の点は、比で写すと 2 m、そのまま足すと 0.5 m ずれる
+  const b0 = buildShape(T, geo);
+  assert.ok(Math.abs((b0.xb - b0.xa) - s.plan.length_m) > 0.3, '055 の立体の長さと length_m が同じ（この試しが効かない）');
+  const bowTip = s.plan.checks[0].keypoints.find((k) => k.what === '艦首の先').at;
+  assert.ok(probe(bowTip) < 0.1, `艦首の先：${probe(bowTip)}`);
+  assert.ok(Math.abs(probe([bowTip[0] + 2, bowTip[1], 0]) - 2) < 0.1, `艦首の先の 2 m 前：${probe([bowTip[0] + 2, bowTip[1], 0])}`);
+  // 高さ：側面図の点は y_scale を掛け、profile（写真から読んだ側面の形）の中か縁から 0.3 m までの点には掛けない（holo_fit.py の kp_y と同じ決まり）
+  const g1 = (at, over) => planPointGaps(T, geo, one(at, over))[0].gap;
+  assert.ok(Math.abs(g1([110, 20, 6], { y_scale: { v: 1.1 } }) - (22 - 18.3)) < 0.01);
+  assert.ok(Math.abs(g1([110, 20, 6], { y_scale: 1.1 }) - (22 - 18.3)) < 0.01);
+  const prof = { y_scale: { v: 1.1 }, blocks: [...s.plan.blocks, { name: '試しの形', profile: [[105, 19], [115, 19], [115, 21], [105, 21]] }] };
+  assert.ok(Math.abs(g1([110, 20, 6], prof) - 1.7) < 0.01, 'profile の中の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.25, 6], prof) - 2.95) < 0.01, 'profile の縁から 0.25 m の点に倍率を掛けている');
+  assert.ok(Math.abs(g1([110, 21.35, 6], prof) - (21.35 * 1.1 - 18.3)) < 0.01, 'profile の縁から 0.35 m の点に倍率を掛けていない');
+  // 舷の外に置く大きさの物差しの車は、面に数えない（車の中の点は、舷まで離れたまま）
+  assert.ok(Math.abs(b0.carPos.z - probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) - 10.2) < 1.5 && probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) > 6, `車の中の点：${probe([s.plan.length_m / 2, 0.7, b0.carPos.z])}（車の z ${b0.carPos.z}）`);
+  // 精密の見分け：型だけ・段だけでも精密
+  { const p = structuredClone(s.plan); delete p.hull.form; delete p.hull.knuckle; assert.equal(planDetailed(p), true, '段だけ'); for (const k of p.blocks) delete k.levels; assert.equal(planDetailed(p), false); p.hull.form = 'destroyer'; assert.equal(planDetailed(p), true, '型だけ'); }
+  // 点と三角形の距離：面の真上・辺の外・頂点の外・つぶれた三角形（一直線・1 点）
+  { const A = [0, 0, 0], B = [4, 0, 0], C = [0, 3, 0], d = (p, a = A, b = B, c = C) => Math.sqrt(triDist2(p, a, b, c));
+    assert.ok(Math.abs(d([1, 1, 2]) - 2) < 1e-12); assert.ok(Math.abs(d([2, -3, 0]) - 3) < 1e-12); assert.ok(Math.abs(d([-3, -4, 0]) - 5) < 1e-12);
+    assert.ok(Math.abs(d([4, 3, 0]) - 2.4) < 1e-12, '斜辺の外'); assert.ok(Math.abs(d([7, 0, 4]) - 5) < 1e-12); assert.ok(Math.abs(d([0, 6, 4]) - 5) < 1e-12);
+    assert.ok(Math.abs(d([0.5, 1, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0]) - 1) < 1e-12, '一直線'); assert.ok(Math.abs(d([3, 4, 0], A, A, A) - 5) < 1e-12, '1 点'); }
+  // 前の作り（側面図の押し出し）の艦級は、離れた点があっても止めない（精密にするときに点も読み直す）
+  const d = ship('CN-cls-052D'), dg = holoGeometry(d);
+  assert.ok(planPointGaps(T, dg, d.plan).some((g) => g.gap > PLAN_POINT_TOL));
+  assert.deepEqual(holoPlanBuild(T, dg, d.plan, d.id), { points: 0, max: 0 });
+  // 型か段を書けば見る
+  assert.throws(() => holoPlanBuild(T, dg, { ...d.plan, hull: { ...d.plan.hull, form: 'destroyer' } }, d.id), /確かめの点/);
+  // 公開の出力の組み立て（ships.json から）でも止まる
+  const tmp = mkdtempSync(join(tmpdir(), 'eaf-plan-pt-'));
+  try {
+    cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
+    mkdirSync(join(tmp, 'node_modules'), { recursive: true });
+    cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
+    const list = structuredClone(ships);
+    list.find((x) => x.id === 'CN-cls-055').plan.checks[0].keypoints[top].at[1] += 1.5;
+    writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(list));
+    assert.throws(() => buildHolo(tmp, classIds), /CN-cls-055：平面（plan）：確かめの点/);
+    // 画面と同じ形（部品込み）で測る：主砲の胴の囲みでは側面図の柱を作らないので、柱の上 0.3 m の点は、部品なしの形なら 0.30 m（通る）、部品込みなら 0.57 m（止まる）
+    assert.ok(Math.abs(probe([149.6, 8.3, 0]) - 0.3) < 0.02 && Math.abs(probe([149.6, 8.3, 0], d55) - 0.57) < 0.02, `${probe([149.6, 8.3, 0])}・${probe([149.6, 8.3, 0], d55)}`);
+    const l2 = structuredClone(ships);
+    l2.find((x) => x.id === 'CN-cls-055').plan.checks[0].keypoints[top].at = [149.6, 8.3, 0];
+    writeFileSync(join(tmp, 'profiles/holo/ships.json'), JSON.stringify(l2));
+    assert.throws(() => buildHolo(tmp, classIds), /CN-cls-055：平面（plan）：確かめの点「.+」（写真 .+）が形の面から 0\.5[5-9] m 離れている/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('道具（holo_export.mjs）：HOLO_PARTS=0 は部品を置かずに書き出し、既定は画面と同じ部品込み。置いた部品 1 つずつの形と、確かめの点の離れも書き出す', () => {
   const dir = mkdtempSync(join(tmpdir(), 'holo-export-'));
   try {
-    const run = (env) => { const out = join(dir, 'o.json'); execFileSync('node', [join(ROOT, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', out], { cwd: ROOT, env: { ...process.env, ...env }, stdio: 'pipe' }); return JSON.parse(readFileSync(out, 'utf8')).tris.length / 9; };
-    const withParts = run({ HOLO_PARTS: '1' }), bare = run({ HOLO_PARTS: '0' });
-    assert.ok(bare > 1000 && withParts > bare + 100, `部品込み ${withParts}・部品なし ${bare}`);
+    const run = (env) => { const out = join(dir, 'o.json'); execFileSync('node', [join(ROOT, 'profiles/tools/holo_export.mjs'), 'CN-cls-055', 'new', out], { cwd: ROOT, env: { ...process.env, ...env }, stdio: 'pipe' }); return JSON.parse(readFileSync(out, 'utf8')); };
+    const w = run({ HOLO_PARTS: '1' }), bare = run({ HOLO_PARTS: '0' });
+    assert.ok(bare.tris.length / 9 > 1000 && w.tris.length > bare.tris.length + 900, `部品込み ${w.tris.length / 9}・部品なし ${bare.tris.length / 9}`);
+    // 部品 1 つずつ：配置の行（左右に置く物は 2 つ）の数だけあり、三角形の合計は、部品込みと部品なしの差
+    const fit = readJson('profiles/fit/CN-cls-055.json');
+    assert.equal(w.parts.length, fit.mounts.reduce((n, m) => n + (m.grid ? m.grid.n[0] * m.grid.n[1] : m.mirror && m.at[2] !== 0 ? 2 : 1), 0));
+    // 部品の三角形の合計は、部品込みと部品なしの差とほぼ同じ（部品の囲みで側面図の柱の切り方が変わる分だけ違う）
+    { const sum = w.parts.reduce((n, q) => n + q.tris.length, 0), diff = w.tris.length - bare.tris.length; assert.ok(sum > 900 * 9 && Math.abs(sum - diff) < diff * 0.05, `部品の合計 ${sum / 9}・差 ${diff / 9}`); }
+    assert.deepEqual(w.parts.map((q) => q.n), w.parts.map((_, i) => i));
+    assert.ok(w.parts.every((q) => q.at.every(Number.isFinite) && q.tris.length % 9 === 0 && q.wires.length % 6 === 0 && q.tris.length + q.wires.length > 0));
+    assert.deepEqual(bare.parts, []); assert.deepEqual(w.partErrors, []);
+    // 高さを書かない部品（主砲）は、組んだ結果の高さ（甲板）に置かれている
+    const gun = w.parts.find((q) => q.id === 'CN-eq-H-PJ-45'); assert.ok(Math.abs(gun.at[1] - 7.7) < 0.4, `主砲の底 ${gun.at[1]}`);
+    // 確かめの点の離れ：055 はどの点も 0.5 m まで
+    assert.equal(w.kp.length, ship('CN-cls-055').plan.checks.reduce((n, c) => n + c.keypoints.length, 0));
+    assert.ok(w.kp.every((k) => typeof k.photo === 'string' && typeof k.what === 'string' && k.gap >= 0 && k.gap <= PLAN_POINT_TOL));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

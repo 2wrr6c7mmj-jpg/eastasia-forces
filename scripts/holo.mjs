@@ -14,8 +14,8 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
 import { deckLine, HOLO_PLAN_GEOM, HULL_FORMS } from '../site/js/holo-geom.js';
-import { partGeometry, PART_KINDS } from '../site/js/holo-parts.js';
-import { buildHolo as buildShape } from '../site/js/holo-geom.js';
+import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
+import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -658,6 +658,156 @@ export function holoFitBuild(THREE, geo, id = '?') {
   return { tris, parts: b.parts.length };
 }
 
+// ---- 精密にした艦級：確かめの点と、壁に貼る板 ----
+/** 精密にした艦級で、確かめの点（checks の keypoints）が形の面から離れてよい距離（m） */
+export const PLAN_POINT_TOL = 0.5;
+/** 点が profile の上と見なす距離（m）。profiles/tools/holo_fit.py の PROFILE_TOL と同じ値 */
+export const PLAN_PROFILE_TOL = 0.3;
+/** 壁に貼る板の表が、壁の面から離れてよい範囲（m）。これより近いと壁に埋まり、遠いと浮く */
+export const WALL_PANEL_GAP = [0.02, 0.35];
+/** 平面が精密か（船体の型か、上部構造の段を書いている） */
+export const planDetailed = (plan) => Boolean(plan && (plan.hull?.form || (plan.blocks ?? []).some((b) => b.levels)));
+/** 壁に貼る板の部品か（形が板と線だけで、板が 1 枚以上）。台や支柱を持つ部品（回るアンテナなど）は当たらない */
+export const wallPanelPart = (def) => Boolean(def && Array.isArray(def.shapes) && def.shapes.some((s) => s.kind === 'panel') && def.shapes.every((s) => s.kind === 'panel' || s.kind === 'wire'));
+
+/** 点（at の x・高さ）が、平面のブロックの profile（写真から読んだ側面の形）の中か縁の近くにあるか。holo_fit.py の on_profile と同じ決まり */
+function onProfile(plan, at) {
+  for (const b of plan.blocks ?? []) {
+    const P = b.profile; if (!P) continue;
+    let inside = false, d = Infinity;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+      const [x0, y0] = P[j], [x1, y1] = P[i];
+      if ((y0 > at[1]) !== (y1 > at[1]) && at[0] < x0 + ((x1 - x0) * (at[1] - y0)) / (y1 - y0)) inside = !inside;
+      const dx = x1 - x0, dy = y1 - y0, t = Math.max(0, Math.min(1, ((at[0] - x0) * dx + (at[1] - y0) * dy) / (dx * dx + dy * dy || 1)));
+      d = Math.min(d, Math.hypot(at[0] - x0 - dx * t, at[1] - y0 - dy * t));
+    }
+    if (inside || d <= PLAN_PROFILE_TOL) return true;
+  }
+  return false;
+}
+
+/** 点 p と三角形 a・b・c の一番近い距離の 2 乗（Ericson『Real-Time Collision Detection』5.1.5 の場合分け） */
+export function triDist2(p, a, b, c) {
+  const sub = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  const d2 = (q) => { const e = sub(p, q); return dot(e, e); };
+  const mix = (o, u, s, v, t) => [o[0] + u[0] * s + v[0] * t, o[1] + u[1] * s + v[1] * t, o[2] + u[2] * s + v[2] * t];
+  const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a);
+  const d1 = dot(ab, ap), e1 = dot(ac, ap);
+  if (d1 <= 0 && e1 <= 0) return d2(a);
+  const bp = sub(p, b), d3 = dot(ab, bp), e3 = dot(ac, bp);
+  if (d3 >= 0 && e3 <= d3) return d2(b);
+  const vc = d1 * e3 - d3 * e1;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) return d2(mix(a, ab, d1 / (d1 - d3), ac, 0));
+  const cp = sub(p, c), d5 = dot(ab, cp), e5 = dot(ac, cp);
+  if (e5 >= 0 && d5 <= e5) return d2(c);
+  const vb = d5 * e1 - d1 * e5;
+  if (vb <= 0 && e1 >= 0 && e5 <= 0) return d2(mix(a, ab, 0, ac, e1 / (e1 - e5)));
+  const va = d3 * e5 - d5 * e3;
+  if (va <= 0 && e3 - d3 >= 0 && d5 - e5 >= 0) { const w = (e3 - d3) / (e3 - d3 + (d5 - e5)); return d2(mix(b, sub(c, b), w, ac, 0)); }
+  const den = va + vb + vc;
+  if (!(Math.abs(den) > 1e-18)) return Math.min(d2(a), d2(b), d2(c)); // つぶれた三角形
+  return d2(mix(a, ab, vb / den, ac, vc / den));
+}
+
+/** 組んだ立体の面（船体・上部構造・側面図の柱）を、立体の座標の三角形の並びにする。部品・大きさの物差しの車・開口の印の板（壁の 0.05 m 外に貼る暗い板）・線は面に数えない */
+function surfaceTris(THREE, b) {
+  b.G.updateMatrixWorld(true);
+  const T = [], v = new THREE.Vector3();
+  b.G.traverse((o) => {
+    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice || o.userData.part) return;
+    const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count;
+    for (let i = 0; i < n; i += 3) {
+      const t = [];
+      for (let k = 0; k < 3; k++) { v.fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).applyMatrix4(o.matrixWorld); t.push([v.x, v.y, v.z]); }
+      T.push(t);
+    }
+  });
+  return T;
+}
+
+/**
+ * 確かめの点（checks の keypoints）が、形の面からどれだけ離れているか（m）。
+ * 形は画面と同じに組む（配置があれば部品も置く。部品の胴の囲みでは側面図の柱を作らないので、柱の有無が変わる）。
+ * 部品そのものは面に数えない（点は船体と上部構造の角・縁に取る）。
+ * 点の高さは、写真の向きを解くとき（holo_fit.py）と同じに直す：側面図の点は y_scale を掛け、profile の上の点はそのまま。
+ * geo は立体のデータ（plan を含む。配置があれば fit・parts も）、plan は checks を持つ平面。返り値：[{photo, what, at, gap}]
+ */
+export function planPointGaps(THREE, geo, plan) {
+  const b = buildShape(THREE, geo);
+  const T = surfaceTris(THREE, b), Lm = plan.length_m, ysc = planYScale(plan), out = [];
+  for (const ck of plan.checks ?? []) {
+    for (const kp of ck.keypoints ?? []) {
+      const q = [b.xa + (kp.at[0] * (b.xb - b.xa)) / Lm, onProfile(plan, kp.at) ? kp.at[1] : kp.at[1] * ysc, kp.at[2]];
+      let m = Infinity; for (const t of T) { const d = triDist2(q, t[0], t[1], t[2]); if (d < m) m = d; }
+      out.push({ photo: ck.photo, what: kp.what, at: kp.at, gap: Math.sqrt(m) });
+    }
+  }
+  disposeHolo(b);
+  return out;
+}
+
+/**
+ * 精密にした艦級（船体の型か段を書いた平面）の確かめの点が、形の面の上（PLAN_POINT_TOL まで）にあることを確かめる。
+ * 点が形に無い所（手すりの上・アンテナの桁の先・舷の途中）を指していると、写真の向きは解けても、形のどこを写真と比べているのかが
+ * 分からなくなる。前の作り（側面図の押し出し）のままの艦級は、形が粗く点が離れるので見ない（精密にするときに点も読み直す）
+ */
+export function holoPlanBuild(THREE, geo, plan, id = '?') {
+  if (!planDetailed(plan) || !(plan.checks ?? []).length) return { points: 0, max: 0 };
+  const gaps = planPointGaps(THREE, geo, plan);
+  const bad = gaps.filter((g) => !(g.gap <= PLAN_POINT_TOL)).sort((p, q) => q.gap - p.gap)[0];
+  if (bad) throw new Error(`${id}：平面（plan）：確かめの点「${bad.what}」（写真 ${bad.photo}）が形の面から ${bad.gap.toFixed(2)} m 離れている（${PLAN_POINT_TOL} m まで。点は形の角か縁に取り、at を読み直す）`);
+  return { points: gaps.length, max: Math.max(0, ...gaps.map((g) => g.gap)) };
+}
+
+/**
+ * 壁に貼る板（板と線だけの部品。レーダーの面など）が、壁の面のすぐ外にあることを確かめる：
+ * 置かれた板の表の真ん中と 4 隅（縁から少し内）から壁へ当てて、WALL_PANEL_GAP の間で当たること。
+ * 壁から浮いた板・壁に埋まった板・壁と向きの違う板・壁の縁からはみ出した板・形の内側に内向きに置いた板を止める。高さは配置に書く（落とす先が壁の途中になるので）。
+ * geo は画面に送る立体のデータ（fit・parts を含む）。返り値：確かめた板の数
+ */
+export function holoWallPanels(THREE, geo, id = '?') {
+  const fail = (m) => { throw new Error(`${id}：配置（fit）：${m}`); };
+  const mounts = (geo.fit?.mounts ?? []).filter((m) => wallPanelPart(geo.parts?.[m.part]));
+  if (!mounts.length) return 0;
+  for (const m of mounts) if (!m.at || m.at[1] === null) fail(`壁に貼る板（${m.part}）は位置（at）に高さを書く（並び・高さ null では置かない）`);
+  const b = buildShape(THREE, geo);
+  if (b.partErrors.length) fail(`置けない部品がある（${b.partErrors[0]}）`);
+  b.G.updateMatrixWorld(true);
+  const walls = []; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part) walls.push(o); });
+  const Lf = geo.fit.length_m || geo.plan?.length_m || (b.xb - b.xa), X = (x) => b.xa + (x * (b.xb - b.xa)) / Lf;
+  const ray = new THREE.Raycaster(), V3 = (a, i) => new THREE.Vector3(a[i], a[i + 1], a[i + 2]);
+  let n = 0;
+  for (const m of mounts) {
+    // 板を 1 枚ずつ置いて見る。実際に置かれた頂点から確かめ、配置の数から点を作り直さない。
+    // 板の表の真ん中（形の at）も一緒に置いて、表と裏を見分ける（長さ 0 の線として置く）
+    for (const sh of geo.parts[m.part].shapes.filter((s) => s.kind === 'panel')) {
+      for (const pl of placeParts([m], { [m.part]: { shapes: [sh, { kind: 'wire', pts: [sh.at, sh.at] }] } }, { X })) {
+        const V = []; for (let i = 0; i < pl.pos.length; i += 3) { const v = V3(pl.pos, i); if (!V.some((q) => q.distanceTo(v) < 1e-6)) V.push(v); }
+        const where = `${m.part}（艦尾から ${m.at[0]} m・高さ ${m.at[1]} m・z ${+pl.at[2].toFixed(2)}）`;
+        if (V.length !== 8) fail(`壁に貼る板 ${where} の角が 8 つでない（大きさか厚さが 0）`);
+        // 板の法線：一番広い三角形の法線（板は厚さの向きがいちばん薄い）。表は、板の中心から見て表の真ん中の側
+        let nrm = null, area = 0;
+        for (let i = 0; i < pl.pos.length; i += 9) { const a = V3(pl.pos, i), c = V3(pl.pos, i + 3).sub(a).cross(V3(pl.pos, i + 6).sub(a)); if (c.length() > area) { area = c.length(); nrm = c.normalize(); } }
+        const ctr = V.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / 8);
+        if (nrm.dot(V3(pl.wires, 0).sub(ctr)) < 0) nrm.negate();
+        const front = V.slice().sort((p, q) => q.dot(nrm) - p.dot(nrm)).slice(0, 4), mid = front.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(0.25);
+        for (const p of [mid, ...front.map((v) => mid.clone().lerp(v, 0.96))]) {
+          ray.set(p.clone().addScaledVector(nrm, 1), nrm.clone().negate());
+          const hit = ray.intersectObjects(walls, false)[0], gap = hit ? hit.distance - 1 : Infinity;
+          if (!(gap > WALL_PANEL_GAP[0] && gap < WALL_PANEL_GAP[1])) fail(`壁に貼る板 ${where} の表の点が、壁の面から ${Number.isFinite(gap) ? gap.toFixed(2) : '∞'} m（${WALL_PANEL_GAP[0]}〜${WALL_PANEL_GAP[1]} m の間に置く。浮き・埋まり・向きの違い・壁の縁からのはみ出しを見る）`);
+        }
+        // 板は形の外にあること（壁までの距離が合っていても）：表の真ん中から表の向きへ進んで、形の面を奇数回くぐるなら、板は形の中にある（壁の内側に、内向きに置いている）。
+        // 形の面は両面に当たるので、下の「壁までの距離」だけでは、壁の裏のすぐ内側に置いた内向きの板を見分けられない
+        ray.set(mid.clone().addScaledVector(nrm, 1e-3), nrm);
+        if (ray.intersectObjects(walls, false).length % 2) fail(`壁に貼る板 ${where} が形の内側にある（表が内を向いている。向き（yaw）と位置を見る）`);
+        n++;
+      }
+    }
+  }
+  disposeHolo(b);
+  return n;
+}
+
 /** 艦級の配置のファイル（無ければ null） */
 export function readFit(root, id) {
   const f = join(root, 'profiles/fit', `${id}.json`);
@@ -715,7 +865,10 @@ export function buildHolo(root, classIds) {
     if (fitIds.delete(id)) {
       const f = holoFit(readFit(root, id), s, parts, ctx); geo.fit = f.geo; geo.parts = f.parts; fitMeta = f.meta;
       holoFitBuild(nodeThree(root), geo, id);
+      holoWallPanels(nodeThree(root), geo, id);
     }
+    // 精密にした艦級は、確かめの点が形の面の上にあることを、画面と同じ形に組んで確かめる
+    if (s.plan !== undefined) holoPlanBuild(nodeThree(root), geo, s.plan, id);
     const buf = Buffer.from(JSON.stringify(geo));
     if (buf.length > HOLO_MAX_BYTES) throw new Error(`${id}：立体のデータが大きすぎる（${buf.length} バイト）`);
     const path = holoPath(id, buf);
