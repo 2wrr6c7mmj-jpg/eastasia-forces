@@ -24,6 +24,21 @@ class Roof(unittest.TestCase):
         self.assertEqual(f(10.0, 9.69)[0]['kind'], '浮き')
         self.assertAlmostEqual(f(10.1, 12.0)[0]['delta'], 1.9)  # 審査前の 052DL の HHQ-10（屋根 12 m に 1.9 m 埋まる）
 
+    def test_standing_on_another_part_is_not_floating_but_inside_one_is_noted(self):
+        f = lambda b, **k: hc.roof_findings([self.row(b, 10.2, **k)])
+        top = {'n': 12, 'id': 'mast', 'bottom': 10.2, 'top': 13.7}
+        self.assertEqual(f(13.7, on_part=top), [])                       # 真下の部品の上端にちょうど立つ
+        self.assertEqual(f(13.99, on_part=top), [])                      # 上端から 0.3 m 以内
+        self.assertEqual(f(14.01, on_part=top)[0]['kind'], '浮き')       # 0.3 m を超えて離れれば浮き
+        self.assertEqual(f(13.7, on_part=None)[0]['kind'], '浮き')       # 下に部品が無ければ浮き
+        self.assertEqual(f(13.7, on_part={**top, 'top': 13.3})[0]['kind'], '浮き')  # 上端が 0.4 m 下なら浮き
+        inside = f(18.0, in_part={'n': 1, 'id': 'ped', 'bottom': 16.3, 'top': 21.75})
+        self.assertEqual(len(inside), 1)                                 # 部品の中の根元は、浮きとして残し、注を添える
+        self.assertIn('部品 1（ped、16.3〜21.75 m）の中', hc.roof_lines('X', inside, '/nonexistent')[0])
+        self.assertIn('真下の部品 12（mast）の上端は 13.7 m', hc.roof_lines('X', f(14.5, on_part=top), '/nonexistent')[0])
+        # 埋まりは、真下の部品があっても言う（立つ物の扱いは浮きだけ）
+        self.assertEqual(hc.roof_findings([self.row(10.0, 12.0, on_part={'n': 1, 'id': 'm', 'bottom': 1, 'top': 10.0})])[0]['kind'], '埋まり')
+
     def test_no_surface_is_skipped(self):
         self.assertEqual(hc.roof_findings([self.row(5, None)]), [])
         self.assertEqual(hc.roof_findings(None), [])
@@ -71,6 +86,13 @@ class Notes(unittest.TestCase):
         self.assertEqual(f[0]['line'], 3)
         self.assertEqual(f[0]['path'], 'blocks.0.note')
         self.assertIn('作らない', hc.note_lines('X', f)[1])
+
+    def test_same_note_twice_gets_each_its_own_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'profiles/fit'))
+            w(os.path.join(d, 'profiles/fit/X.json'), '{\n "mounts": [\n  {"note": "置いていない"},\n  {"note": "置いていない"}\n ]\n}\n')
+            f = hc.scan_notes(d, 'X')
+        self.assertEqual([x['line'] for x in f], [3, 4])
 
     def test_clean_and_missing_files(self):
         with tempfile.TemporaryDirectory() as d:

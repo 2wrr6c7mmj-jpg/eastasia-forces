@@ -26,8 +26,13 @@ def roof_findings(roof, tol=ROOF_TOL):
         if r.get('surface') is None:
             continue
         d = round(r['surface'] - r['base'], 3)
-        if abs(d) > tol:
-            out.append({**r, 'delta': d, 'kind': '埋まり' if d > 0 else '浮き'})
+        if abs(d) <= tol:
+            continue
+        # 別の部品の上にちょうど立つ物（根元が真下の部品の上端から tol 以内）は、浮きと言わない
+        op = r.get('on_part')
+        if d < 0 and op and abs(r['base'] - op['top']) <= tol:
+            continue
+        out.append({**r, 'delta': d, 'kind': '埋まり' if d > 0 else '浮き'})
     return out
 
 
@@ -73,6 +78,11 @@ def roof_lines(cls, findings, fit_path):
             how = f'根元 {f["base"]:g} m が真下の面 {f["surface"]:g} m より {f["delta"]:.2f} m 下（{f["delta"]:.2f} m 埋まる）'
         else:
             how = f'根元 {f["base"]:g} m が真下の面 {f["surface"]:g} m より {-f["delta"]:.2f} m 上（{-f["delta"]:.2f} m 浮く）'
+        ip, op = f.get('in_part'), f.get('on_part')
+        if ip:
+            how += f'。根元は部品 {ip["n"]}（{ip["id"]}、{ip["bottom"]:g}〜{ip["top"]:g} m）の中'
+        elif op and f['kind'] == '浮き':
+            how += f'。真下の部品 {op["n"]}（{op["id"]}）の上端は {op["top"]:g} m'
         out.append(f'{cls}：部品 {f["n"]}（{f["id"]}、艦尾から {f["x_m"]:g} m・z {f["z"]:g}、{at}）：{how}')
     return out
 
@@ -149,13 +159,17 @@ def scan_notes(root, cls, phrases=STALE_PHRASES):
         with open(f, encoding='utf-8') as fh:
             text = fh.read()
         lines = text.split('\n')
+        used = {}
         for path, note in _walk(json.loads(text), []):
+            # 同じ注が複数あれば、行は先頭から順に当てる（注ごとに 1 つ進める）
+            inner = json.dumps(note, ensure_ascii=False)[1:-1]
+            hits = [n + 1 for n, l in enumerate(lines) if inner in l]
+            k = used.get(inner, 0); used[inner] = k + 1
+            ln = hits[min(k, len(hits) - 1)] if hits else None
             for ph in phrases:
                 i = note.find(ph)
                 if i < 0:
                     continue
-                inner = json.dumps(note, ensure_ascii=False)[1:-1]
-                ln = next((n + 1 for n, l in enumerate(lines) if inner in l), None)
                 out.append({'file': f'profiles/{kind}/{cls}.json', 'path': '.'.join(str(p) for p in path), 'line': ln, 'phrase': ph,
                             'excerpt': note[max(0, i - 24): i + len(ph) + 24].replace('\n', ' ')})
     return out
@@ -176,3 +190,14 @@ def md_table(head, rows):
     """Markdown の表（セルの | は \\| にする）"""
     esc = lambda v: str(v).replace('|', '\\|')
     return '\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(esc(c) for c in r) + ' |' for r in rows])
+
+
+if __name__ == '__main__':
+    # cv2 の無い環境でも注の言い回しを調べられる：python3 profiles/tools/holo_checks.py notes [<艦級>…]
+    import sys
+    root = os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..'))
+    if len(sys.argv) < 2 or sys.argv[1] != 'notes':
+        raise SystemExit('使い方: python3 profiles/tools/holo_checks.py notes [<艦級>…]')
+    cs = sys.argv[2:] or sorted({f[:-5] for k in ('plan', 'fit') for f in os.listdir(os.path.join(root, 'profiles', k)) if f.endswith('.json')})
+    for c in cs:
+        print('\n'.join(note_lines(c, scan_notes(root, c))))

@@ -95,20 +95,30 @@ test('警告・一覧の試験：屋根と部品の根元・側面図の名残�
   assert.equal(r.status, 0, r.stderr);
 });
 
-test('holo_export.mjs：高さを書いた部品の根元と真下の面（roof）・側面図の柱の幅（auto）を書き出す（052DL 型）', () => {
+test('holo_export.mjs：roof（高さを書いた部品の根元と真下の面）・auto（側面図の柱の幅）の値（052DL 型）', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'holo-export-')), 'e.json');
   const run = spawnSync('node', ['profiles/tools/holo_export.mjs', 'CN-cls-052DL', 'new', out], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   const d = JSON.parse(readFileSync(out, 'utf8'));
-  const fit = JSON.parse(readFileSync(join(ROOT, 'profiles/fit/CN-cls-052DL.json'), 'utf8'));
-  // 高さを書いた配置（null でない。壁に貼る板を除く）の数だけ入る。壁に貼る板が無い艦級でも、配置の数え方（mirror・grid）を合わせて見る
+  const fit = readJson('profiles/fit/CN-cls-052DL.json');
+  const isPanel = (id) => { const sh = readJson(`profiles/parts/${id}.json`).shapes; return sh.some((s) => s.kind === 'panel') && sh.every((s) => s.kind === 'panel' || s.kind === 'wire'); };
   const per = (m) => (m.grid ? m.grid.n[0] * m.grid.n[1] : 1 + (m.mirror && m.at[2] !== 0 ? 1 : 0));
-  const explicit = fit.mounts.filter((m) => (m.grid ? m.y != null : m.at[1] !== null)).reduce((a, m) => a + per(m), 0);
+  // 高さを書いた配置（null でない）のうち、壁に貼る板でない物の数だけ入る（等号。板を入れる・高さ null を入れる壊し方を止める）
+  const want = fit.mounts.filter((m) => (m.grid ? m.y != null : m.at[1] !== null) && !isPanel(m.part)).reduce((a, m) => a + per(m), 0);
+  const panels = fit.mounts.filter((m) => (m.grid ? m.y != null : m.at[1] !== null) && isPanel(m.part)).length;
+  assert.ok(panels > 0, '052DL には壁に貼る板があり、板を除く確かめになる');
   assert.equal(d.roof_error, null);
-  assert.ok(d.roof.length > 0 && d.roof.length <= explicit, `roof ${d.roof.length} 件、高さを書いた配置 ${explicit}`);
+  assert.equal(d.roof.length, want);
   for (const r of d.roof) {
-    assert.ok(Number.isInteger(r.mount) && r.mount < fit.mounts.length && typeof r.base === 'number' && (r.surface === null || typeof r.surface === 'number'));
-    assert.notEqual(fit.mounts[r.mount].at?.[1], null, '高さが null の配置（真下の面へ落とす物）は入れない');
+    const m = fit.mounts[r.mount];
+    assert.equal(r.base, m.at[1], `${r.id}：根元は配置の高さ（base と surface を取り違えない）`);
+    assert.ok(!isPanel(r.id) && typeof r.surface === 'number');
   }
+  const by = (id) => d.roof.find((r) => r.id === id);
+  // 面は船体・平面のブロック・張り出す板だけ。部品の上端（13.7）や側面図の柱の上は面に数えない
+  assert.equal(by('gen-052dl-aft-array').surface, 10.2);
+  assert.equal(by('gen-052dl-aft-array').on_part.top, 13.7, '真下の部品（マスト）の上端が on_part に出る');
+  assert.equal(by('gen-052d-vls-fwd').surface, 6.19);
+  assert.equal(by('gen-052d-vls-fwd').on_part, null);
   assert.ok(d.auto.length > 0 && d.auto.every((a) => a.width > 0 && a.rb > a.ra && a.y1 > a.y0), '柱の幅が全部の柱に付く');
 });

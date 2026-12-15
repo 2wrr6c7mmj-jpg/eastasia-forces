@@ -1030,7 +1030,8 @@ def write_tables(outdir, cls, pr, warn, blocks):
                 bb = q['bbox_px'] or ['', '', '', '']
                 rows.append('\t'.join(str(v) for v in [pid, q['n'], q['id'], *q['origin_px'], *bb, q['area_px'] if q['area_px'] is not None else '',
                                                     q['out_frac'] if q['out_frac'] is not None else '', ';'.join(' '.join(f'{u},{v}' for u, v in c) for c in q['contours_px'])]))
-        open(os.path.join(outdir, f'parts_table_{cls}.tsv'), 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
+        with open(os.path.join(outdir, f'parts_table_{cls}.tsv'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(rows) + '\n')
     md = [f'<!-- check --out が書いた表（{cls}）。PR の本文に貼る -->']
     for pid, d in pr['photos'].items():
         md += ['', f'**{pid}：置いた部品の写り（写真 {d["size"][0]}×{d["size"][1]} px の元の画素。原点は根元、囲みは輪郭の外接）**', '',
@@ -1045,7 +1046,8 @@ def write_tables(outdir, cls, pr, warn, blocks):
                hc.md_table(['ブロック', 'x (m)'] + pids, [[f'{b["i"]} {b["name"]}', f'{b["x"][0]:g}〜{b["x"][1]:g}'] + [_cell(pr['blocks'][pid], b['i']) for pid in pids] for b in blocks])]
     if warn['lines']:
         md += ['', '**警告（止めない）**', ''] + ['- ' + l.strip() for l in warn['lines']]
-    open(os.path.join(outdir, f'pr_{cls}.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    with open(os.path.join(outdir, f'pr_{cls}.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(md) + '\n')
     print(f'表を書いた：{outdir}/pr_{cls}.md・parts_table_{cls}.json・.tsv', file=sys.stderr)
 
 

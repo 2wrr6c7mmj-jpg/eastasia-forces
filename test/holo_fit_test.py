@@ -323,8 +323,17 @@ class Details(unittest.TestCase):
             self.assertIn('側面図の名残り 1 個', out); self.assertIn('艦尾から 20〜22 m', out)
         finally:
             hf.export, hf.holo_data = saved
-        out, err = run_main('notes', 'CN-cls-054A')
-        self.assertIn('直す前の記述かもしれない', out)
+        # 注の一覧は作り物の置き場で試す（実物の注に頼らない）
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'profiles/plan'))
+            with open(os.path.join(d, 'profiles/plan/Z.json'), 'w', encoding='utf-8') as f:
+                f.write('{\n "blocks": [\n  {"name": "a", "note": "ここは作らない"}\n ]\n}\n')
+            root, hf.ROOT = hf.ROOT, d
+            try:
+                out, err = run_main('notes', 'Z')
+            finally:
+                hf.ROOT = root
+        self.assertIn('直す前の記述かもしれない', out); self.assertIn('Z.json:3', out); self.assertIn('「作らない」', out)
 
 
 if __name__ == '__main__':

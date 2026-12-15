@@ -8,6 +8,7 @@
 // - kp は確かめの点（plan の checks の keypoints）が形の面（部品そのものは数えない）から離れている距離（m）。精密にした艦級は 0.5 m を超えると組み立てが止まる
 // - auto は側面図の外形から自動で作った上部構造の柱（艦尾からの m・高さ・底の幅）。段（levels）にした艦級では、段にも甲板にも部品にも由来しない側面図の押し出しの名残り
 //   （holo_fit.py leftovers が一覧にする）。幅は柱の底の幅。ra・rb は立体の x なので、plan の m には holo_fit.py が直す
+// - roof の on_part は根元の真下（x・z が囲みに入る）にある別の部品のうち、上端が根元以下の一番高い物、in_part は根元がその上端と下端の間にある別の部品（立つ・刺さる部品を浮きと誤らないため）
 // - roof は高さを書いた部品（壁に貼る板を除く）の根元（置いた高さ）と、真下の形の面（船体・平面のブロック・張り出す板。側面図の柱・部品は数えない）の高さ。
 //   at は配置の at（部品の根元）、mount は fit の mounts の番号。配置の高さが null の部品（真下の面へ落とす物）は入れない
 // - 目印の点（points）は側面図から決まる点（艦首の先・艦尾の甲板・一番高い所・水線の前後）。写真の向きを点で決めるときの候補
@@ -73,6 +74,7 @@ if (s.fit && s.parts && !b.partErrors.length) {
 }
 // 自動の柱（側面図の押し出し）：組んだ結果の auto と、柱の面（ExtrudeGeometry で、名前の付かない面のうち x・高さの範囲が合う物）を突き合わせて、底の幅を出す
 const stackMeshes = new Set();
+// 注意：名前の付かない ExtrudeGeometry は柱のほかに、張り出す板（decks）・潜舵（fins）もある。いまの 4 艦級には無いが、これらを持つ艦級（潜水艦など）を精密にする前に、柱の面を見分ける印を組み立て側に付けること
 const cand = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !Object.keys(o.userData).length && o.geometry.type === 'ExtrudeGeometry');
 cand.forEach((o) => o.geometry.computeBoundingBox());
 const auto = b.auto.map((a) => {
@@ -90,6 +92,12 @@ if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.l
   const targets = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part && !stackMeshes.has(o));
   const below = (x, z) => { ray.set(new THREE.Vector3(x, b.H + 50, z), down); const hit = ray.intersectObjects(targets, false); return hit.length ? hit[0].point.y : null; };
   const Lf = s.fit.length_m || plan?.length_m || (b.xb - b.xa);
+  // 置いた部品 1 つずつの囲み（三角形と線の頂点）
+  const boxes = placedParts.map((q) => {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const a of [q.tris, q.wires]) for (let k = 0; k + 2 < a.length; k += 3) for (let d = 0; d < 3; d++) { lo[d] = Math.min(lo[d], a[k + d]); hi[d] = Math.max(hi[d], a[k + d]); }
+    return [lo, hi];
+  });
   const flags = [];
   s.fit.mounts.forEach((m, i) => {
     const explicit = m.grid ? m.y !== null && m.y !== undefined : m.at[1] !== null;
@@ -102,7 +110,17 @@ if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.l
       const f = flags[i];
       if (!f.explicit || f.panel) return;
       const y = below(q.at[0], q.at[2]);
-      roof.push({ n: q.n, id: q.id, mount: f.mount, x_m: +(((q.at[0] - b.xa) * Lf) / (b.xb - b.xa)).toFixed(2), z: q.at[2], base: q.at[1], surface: y === null ? null : +y.toFixed(3) });
+      // 真下（x・z が囲みに入る）の別の部品：根元の下に上端がある物の一番高い上端（on_part）と、根元がその高さの内にある物（in_part）
+      let onPart = null, inPart = null;
+      placedParts.forEach((o, j) => {
+        if (j === i) return;
+        const [lo, hi] = boxes[j];
+        if (q.at[0] < lo[0] || q.at[0] > hi[0] || q.at[2] < lo[2] || q.at[2] > hi[2]) return;
+        const info = { n: o.n, id: o.id, bottom: +lo[1].toFixed(3), top: +hi[1].toFixed(3) };
+        if (lo[1] < q.at[1] - 1e-6 && q.at[1] < hi[1] - 1e-6) { if (!inPart || info.top > inPart.top) inPart = info; }
+        else if (hi[1] <= q.at[1] + 1e-6 && (!onPart || info.top > onPart.top)) onPart = info;
+      });
+      roof.push({ n: q.n, id: q.id, mount: f.mount, x_m: +(((q.at[0] - b.xa) * Lf) / (b.xb - b.xa)).toFixed(2), z: q.at[2], base: q.at[1], surface: y === null ? null : +y.toFixed(3), on_part: onPart, in_part: inPart });
     });
   }
 }
