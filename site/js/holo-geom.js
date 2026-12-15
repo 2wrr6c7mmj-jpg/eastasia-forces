@@ -16,6 +16,26 @@ export const holoTint = (country) => HOLO_TINT[HOLO_SIDE[country] ?? 'green'];
  * 2：ブロックを平面の表の x の折れ目で縦に切ってから面を張る（1 は側面の形を丸ごと押し出し、折れ目で大きな三角の面が出た）
  */
 export const HOLO_PLAN_GEOM = 2;
+/**
+ * 船体の型の既定の断面（plan の hull.form）。甲板の縁（平面）・側面図の甲板の線と艦首・艦尾の線・水面下の線に合わせて伸び縮みさせる。
+ * 表の x は水線の上の位置（0 が艦尾、1 が艦首）。値は公開の線図に共通する形を数にした推定（確度 C。画面には「推定」と出す）
+ * - up：水線（0）から甲板の縁（1）までを分ける高さの割合。down：水線からキールまでを分ける深さの割合
+ * - flare：舷の傾き（度。外へ開く角）。真ん中の値 flare_mid を plan の flare_deg に合わせて全体に掛ける
+ * - bow：水線より上の断面の反り（1 は直線。大きいほど水線の近くが細く、甲板の近くで開く）
+ * - n：水面下の断面の超楕円の次数（大きいほど箱形、1 に近いほど V 字）
+ * - tumble：舷の折れ（plan の hull.knuckle）より上の内への傾きを掛ける割合（艦首では甲板が一番広いので 0 に落とす）
+ * - run・entry：側面図に水面下が無い艦級で、キールが水線へ上がる区間（艦尾の側・艦首の側、水線の長さの割合）
+ */
+export const HULL_FORMS = {
+  destroyer: {
+    up: [1, 0.8, 0.6, 0.4, 0.2, 0], down: [0.35, 0.65, 0.88, 1], flare_mid: 8,
+    flare: [[0, 5], [0.4, 8], [0.7, 13], [0.9, 22], [1, 28]],
+    bow: [[0, 1], [0.65, 1], [0.85, 1.4], [1, 1.9]],
+    n: [[0, 2.2], [0.3, 3], [0.6, 2.6], [0.85, 1.6], [1, 1.15]],
+    tumble: [[0, 1], [0.7, 1], [0.88, 0], [1, 0]],
+    run: 0.22, entry: 0.16,
+  },
+};
 /** plan の y_scale を数にする（数か {v} の物。無い・数でなければ 1） */
 export function planYScale(plan) {
   const y = plan ? plan.y_scale : undefined;
@@ -178,7 +198,7 @@ export function buildHolo(THREE, s, clip = {}) {
     const wlS = scanX(0.15, -1) ?? xa + L * 0.02, wlB = scanX(0.15, 1) ?? xb - L * 0.05;
     const half = (x, a, b) => { const u0 = (x - a) / (b - a); let h = hb * (0.86 + 0.14 * Math.min(1, u0 / 0.18)); const t0 = 0.58; if (u0 > t0) { const u = Math.min(1, (u0 - t0) / (1 - t0)); h *= Math.pow(1 - u * u, 0.8); } return Math.max(h, 0); };
     const hp = plan && plan.hull ? sides(plan.hull.deck) : null;
-    let lev, pt;
+    let lev, pt, iw = 2; // iw は水線の層の番号
     if (!hp) {
       lev = [
         { y: (x) => deckAt(x), f: 1, a: xa, b: xb },
@@ -200,7 +220,55 @@ export function buildHolo(THREE, s, clip = {}) {
       // 張り出す板（decks）の下では、船体の上の面を板の上より下に置く（船体の面が板から出ないように）
       const caps = (plan.decks || []).map((dk) => ({ s: sides(dk), top: dk.y[1] - 0.05 })).filter((c) => c.s);
       const topAt = (x) => { let y = deckAt(x); for (const c of caps) if (x >= c.s.x0 && x <= c.s.x1) y = Math.min(y, c.top); return y; };
-      lev = [
+      const F = plan.hull.form ? HULL_FORMS[plan.hull.form] : null;
+      if (F) {
+        // 型の既定の断面で船体を曲面にする。層の前後の端は側面図の艦首・艦尾の線（その高さで船体の内にある x の範囲）、
+        // 幅は甲板の縁の平面を、真ん中を動かさずに層の長さへ縮めたものから、舷の傾きの分だけ内へ寄せる
+        const tabAt = (tab, u) => lerpT(tab, Math.min(1, Math.max(0, u)));
+        const fl0 = (plan.hull.flare_deg ?? F.flare_mid) / F.flare_mid;
+        const xm = (a0 + b0) / 2;
+        const rm = (x, a, b) => (x >= xm ? xm + ((x - xm) * (b0 - xm)) / ((b - xm) || 1) : xm - ((xm - x) * (xm - a0)) / ((xm - a) || 1));
+        const dHalf = (xx) => Math.max(0, (hp.zs(xx) - hp.zp(xx)) / 2), dC = (xx) => (hp.zs(xx) + hp.zp(xx)) / 2;
+        const uOf = (x) => (x - wlS) / ((wlB - wlS) || 1);
+        // 舷の折れ（knuckle）：平面の縁（上から見て一番広い所）はこの高さにあり、そこから甲板の縁までは内へ傾く。無ければ一番広い所は甲板の縁
+        const kn = plan.hull.knuckle || null;
+        const knTab = kn && Array.isArray(kn.y) ? kn.y.map(([m, v]) => [PX(m), v]) : null;
+        const ref = kn ? (x) => Math.min(deckAt(x), knTab ? lerpT(knTab, x) : kn.y) : deckAt;
+        const tin = kn ? Math.tan(((kn.in_deg ?? 0) * Math.PI) / 180) : 0;
+        const wHalf = (x) => {
+          if (x >= wlB) return 0;
+          const c = Math.max(wlS, x);
+          if (wl) return Math.max(0, (wl.zs(c) - wl.zp(c)) / 2);
+          return Math.max(0, dHalf(rm(c, wlS, wlB)) - Math.max(0, ref(c)) * Math.tan((tabAt(F.flare, uOf(c)) * fl0 * Math.PI) / 180));
+        };
+        const full = ylo < -0.5;
+        const keel = (x) => {
+          if (full) return Math.max(-T * 1.8, Math.min(0, at(BOT, Math.min(xb, Math.max(xa, x)))));
+          const u = uOf(x);
+          return -T * Math.pow(Math.max(0, Math.min(1, u / F.run, (1 - u) / F.entry)), 0.75);
+        };
+        // 高さの割合 t の層が側面図の船体の内にある x の範囲（艦首の反り・艦尾の傾きが層の端になる）
+        const ends = (t) => {
+          const f = (i) => BOT[i] - t * ref(xa + i * dx); let a = null, b = null;
+          for (let i = 0; i <= N; i++) if (f(i) <= 1e-6) { if (a === null) a = i; b = i; }
+          if (a === null) return [a0, b0];
+          const edge = (i, j) => { if (j < 0 || j > N) return xa + i * dx; const fi = f(i), fj = f(j); return xa + (i + ((j - i) * fi) / ((fi - fj) || 1)) * dx; };
+          return [Math.max(a0, edge(a, a - 1)), Math.min(b0, edge(b, b + 1))];
+        };
+        const up = F.up.map((t) => {
+          const [a, b] = t === 1 && !kn ? [a0, b0] : t === 0 ? [wlS, wlB] : ends(t);
+          return {
+            a, b, k: t === 1 || t === 0 ? 'b' : 'm', y: (x) => (t === 1 && !kn ? topAt(x) : t * ref(x)),
+            z: (x, sd) => { const xx = rm(x, a, b), w = wHalf(x), d = dHalf(xx); return dC(xx) + sd * (w + (d - w) * Math.pow(t, tabAt(F.bow, uOf(x)))); },
+          };
+        });
+        const dn = F.down.map((v) => ({
+          a: wlS, b: wlB, y: (x) => v * keel(x),
+          z: (x, sd) => { const n = tabAt(F.n, uOf(x)); return dC(rm(x, wlS, wlB)) + sd * wHalf(x) * Math.pow(Math.max(0, 1 - Math.pow(v, n)), 1 / n); },
+        }));
+        if (kn) up.unshift({ a: a0, b: b0, k: 'b', y: (x) => topAt(x), z: (x, sd) => dC(x) + sd * Math.max(0, dHalf(x) - Math.max(0, topAt(x) - ref(x)) * tin * tabAt(F.tumble, uOf(x))) });
+        lev = [...up, ...dn]; iw = up.length - 1;
+      } else lev = [
         { y: (x) => topAt(x), a: a0, b: b0, z: (x, sd) => deckZ(x, sd) },
         { y: (x) => deckAt(x) * 0.45, a: (a0 + wlS) / 2, b: (b0 + wlB) / 2, z: (x, sd, Lv) => { const d = deckZ(remap(x, Lv.a, Lv.b), sd), w = wlZ(x, sd, Lv.a, Lv.b); return w + (d - w) * 0.45; } },
         { y: () => 0, a: wlS, b: wlB, z: (x, sd, Lv) => wlZ(x, sd, Lv.a, Lv.b) },
@@ -216,11 +284,11 @@ export function buildHolo(THREE, s, clip = {}) {
     const ring = [...lev.map((Lv) => pt(Lv, xa, 1)), ...lev.slice().reverse().map((Lv) => pt(Lv, xa, -1))];
     { const c = add(new THREE.Vector3(xa, 0, 0)), r0 = n; ring.forEach((v) => add(v)); for (let i = 0; i < ring.length; i++) idx.push(c, r0 + i, r0 + ((i + 1) % ring.length)); }
     hullMesh(pos, idx);
-    for (const sd of [1, -1]) lev.forEach((Lv, j) => poly(j < 1 || j === 2 ? 'b' : j === 1 ? 'm' : 'd', S.map((x) => pt(Lv, x, sd))));
+    for (const sd of [1, -1]) lev.forEach((Lv, j) => poly(Lv.k ?? (j < 1 || j === iw ? 'b' : j < iw ? 'm' : 'd'), S.map((x) => pt(Lv, x, sd))));
     const nsec = Math.max(8, Math.round(L / 10));
     for (let i = 0; i <= nsec; i++) {
       const x = xa + ((xb - xa) * i) / nsec;
-      for (const sd of [1, -1]) { const p = lev.map((Lv) => pt(Lv, x, sd)); poly('m', p.slice(0, 3)); poly('d', p.slice(2)); }
+      for (const sd of [1, -1]) { const p = lev.map((Lv) => pt(Lv, x, sd)); poly('m', p.slice(0, iw + 1)); poly('d', p.slice(iw)); }
       seg('d', pt(lev[0], x, 1), pt(lev[0], x, -1));
     }
     poly('b', ring, true);
@@ -257,6 +325,38 @@ export function buildHolo(THREE, s, clip = {}) {
   if (plan) {
     const tess = (C, step) => { const out = []; for (let i = 0; i < C.length; i++) { const a = C[i], b = C[(i + 1) % C.length]; const n = Math.max(1, Math.ceil(Math.abs(b[0] - a[0]) / step)); for (let k = 0; k < n; k++) out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); } return out; };
     for (const bk of plan.blocks || []) {
+      if (bk.levels) {
+        // 段（levels）：高さごとの平面を下から上へ直線で結ぶ。段の前後の範囲は平面の表の両端で、段ごとに変えられる（前後の面の傾き）
+        const Ls = bk.levels.map((lv) => ({ y: lv.y, s: sides(lv) }));
+        const us = new Set([0, 1]); for (let k = 1; k < 8; k++) us.add(k / 8);
+        for (const { s: q } of Ls) for (const [x] of q.tab) us.add(+((x - q.x0) / ((q.x1 - q.x0) || 1)).toFixed(6));
+        const U = [...us].filter((u) => u >= 0 && u <= 1).sort((a, b) => a - b);
+        const P3 = (i, u, side) => { const q = Ls[i].s, x = q.x0 + u * (q.x1 - q.x0); return [x, Ls[i].y, side > 0 ? q.zs(x) : q.zp(x)]; };
+        const pos = [];
+        const tri3 = (a, b, c) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; if ((uy * vz - uz * vy) ** 2 + (uz * vx - ux * vz) ** 2 + (ux * vy - uy * vx) ** 2 > 1e-10) pos.push(...a, ...b, ...c); };
+        const quad = (a, b, c, d) => { tri3(a, b, c); tri3(a, c, d); };
+        for (let i = 0; i + 1 < Ls.length; i++) {
+          for (let k = 0; k + 1 < U.length; k++) for (const side of [1, -1]) quad(P3(i, U[k], side), P3(i, U[k + 1], side), P3(i + 1, U[k + 1], side), P3(i + 1, U[k], side));
+          for (const u of [0, 1]) quad(P3(i, u, 1), P3(i, u, -1), P3(i + 1, u, -1), P3(i + 1, u, 1));
+        }
+        for (const i of [0, Ls.length - 1]) for (let k = 0; k + 1 < U.length; k++) quad(P3(i, U[k], 1), P3(i, U[k + 1], 1), P3(i, U[k + 1], -1), P3(i, U[k], -1));
+        const zl = (x, y, side) => {
+          let i = 0; while (i + 2 < Ls.length && y > Ls[i + 1].y) i++;
+          const A = Ls[i], Bq = Ls[i + 1], w = Math.min(1, Math.max(0, (y - A.y) / ((Bq.y - A.y) || 1)));
+          const X0 = A.s.x0 + (Bq.s.x0 - A.s.x0) * w, X1 = A.s.x1 + (Bq.s.x1 - A.s.x1) * w, u = Math.min(1, Math.max(0, (x - X0) / ((X1 - X0) || 1)));
+          const za = P3(i, u, side)[2], zb = P3(i + 1, u, side)[2]; return za + (zb - za) * w;
+        };
+        const X0 = Math.min(...Ls.map((l) => l.s.x0)), X1 = Math.max(...Ls.map((l) => l.s.x1)), Y0 = Ls[0].y, Y1 = Ls[Ls.length - 1].y;
+        // 囲みは一番上の段の 1 m 上まで（側面図の屋根の高さが段と少し違っても、屋根の上に薄い板を残さない）
+        covered.push({ x0: X0, x1: X1, y0: Y0, y1: Y1 + 1 });
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.computeVertexNormals(); { const m = new THREE.Mesh(g, fill); m.userData.planLevels = { name: bk.name }; G.add(m); }
+        const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+        for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+        eg.dispose();
+        blocks.push({ ra: X0, rb: X1, y0: Y0, y1: Y1, z: (x, y) => zl(x, y, 1), zp: (x, y) => zl(x, y, -1) });
+        continue;
+      }
       const sd = sides(bk); if (!sd) continue;
       const x0 = PX(bk.x[0]), x1 = PX(bk.x[1]);
       // 側面図と平面（衛星画像）で前後がずれるとき（profile_dx、m）は、側面図の x0−dx〜x1−dx を切り出して平面の位置へ移す
@@ -419,10 +519,15 @@ export function buildHolo(THREE, s, clip = {}) {
 
   // ---- 細部：開口は暗い面と縁の線、線は継ぎ目として両舷に貼る ----
   const dark = new THREE.MeshBasicMaterial({ color: 0x07090c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, clippingPlanes: clip.fill ? [clip.fill] : [] });
+  // 段（levels）で組んだ艦級だけ：側面図の線・開口のうち、甲板より上でどのブロック・柱にも掛からない物（貼る壁が無い）。
+  // 段を書かない艦級は今までどおり舷の幅の所に貼る（形を変えない）
+  const hasLevels = !!plan && (plan.blocks || []).some((bk) => bk.levels);
+  const aloft = (x, y) => hasLevels && !s.sub && y > deckAt(x) + 0.1 && wallZ(x, y, 1) === null;
   const cleared = (x, y) => covered.some((c) => c.clear && x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1);
   for (const h of HOLES) {
     if (h.length < 3) continue;
     const cx = h.reduce((a, p) => a + p[0], 0) / h.length, cy = h.reduce((a, p) => a + p[1], 0) / h.length; if (cy < 0 || h.some((p) => cleared(p[0], p[1]))) continue;
+    if (aloft(cx, cy)) continue; // 貼る壁が無い（甲板より上で、どのブロック・柱にも掛からない）
     const hg = new THREE.ShapeGeometry(new THREE.Shape(h.map((p) => new THREE.Vector2(p[0], p[1]))));
     for (const sd of [1, -1]) {
       const z = zAt(cx, cy, sd) + 0.05;
@@ -434,6 +539,8 @@ export function buildHolo(THREE, s, clip = {}) {
   for (const ln of LINES) for (const sd of [1, -1]) for (let i = 0; i + 1 < ln.length; i++) {
     const [a, c] = [ln[i], ln[i + 1]];
     if (covered.length && (cleared(a[0], a[1]) || cleared(c[0], c[1]))) continue;
+    // 貼る壁の無い線（アンテナなど）は、舷の幅の所に浮かせず、中心線に 1 本だけ引く
+    if (aloft(a[0], a[1]) && aloft(c[0], c[1])) { if (sd > 0) seg('m', new THREE.Vector3(a[0], a[1], 0), new THREE.Vector3(c[0], c[1], 0)); continue; }
     seg('m', new THREE.Vector3(a[0], a[1], sd * (zAt(a[0], a[1], sd) + 0.04)), new THREE.Vector3(c[0], c[1], sd * (zAt(c[0], c[1], sd) + 0.04)));
   }
 

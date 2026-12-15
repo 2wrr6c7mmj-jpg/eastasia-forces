@@ -189,11 +189,11 @@ test('平面のある艦級：船体の幅・右舷寄せのアイランド・�
     assert.deepEqual(plateAt(buildShape(T, { ...geo, plan: scaled })), [], '倍率に合わせた板の高さで甲板の細い板が出た');
     assert.ok(plateAt(buildShape(T, { ...geo, plan: { ...geo.plan, y_scale: ys } })).length > 0, '倍率だけ掛けて板の高さが合わないときに細い板が出ない（試験が何も見ていない）');
   }
-  // 055：格納庫の幅（衛星画像 ±9.4、旧 ±6.9）
+  // 055：格納庫の幅（屋根の縁は衛星画像の ±9.4、舷の折れの高さでは ±10.2。高さ 8 m ではその間。旧 ±6.9）
   {
     const { b, PX } = mk('CN-cls-055');
     const [lo, hi] = zAt(b, PX(40), 8);
-    assert.ok(hi > 8.6 && hi < 9.6 && lo < -8.6 && lo > -9.6, `055 の格納庫 ${lo}〜${hi}`);
+    assert.ok(hi > 9.4 && hi < 10.2 && lo < -9.4 && lo > -10.2, `055 の格納庫 ${lo}〜${hi}`);
   }
 });
 
@@ -217,13 +217,13 @@ test('平面のブロック：平面の表の x の折れ目で区間に切っ�
     return { n, worst, cuts };
   };
   for (const id of plans) {
-    const s = ship(id); if (!s.plan.blocks?.length || s.sub) continue;
+    const s = ship(id); if (!s.plan.blocks?.some((b) => !b.levels) || s.sub) continue; // 段（levels）で組むブロックは別の試験
     const { n, worst } = offSurface(buildShape(T, holoGeometry(s)));
     assert.ok(n > 0, id);
     assert.ok(worst < 0.01, `${id}：ブロックの面が平面の表の z から ${worst.toFixed(3)} m 離れる（折れ目をまたぐ三角）`);
   }
   // 半幅が大きく折れるブロック（6 m → 1 m → 6 m）でも面は表に乗り、折れ目で区間に切る
-  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const s = ship('CN-cls-054A'), geo = holoGeometry(s);
   const bk = geo.plan.blocks.find((b) => !b.profile && (b.half || b.stbd));
   const [a, c] = bk.x, m = (a + c) / 2;
   const folded = { ...geo, plan: { ...geo.plan, blocks: [{ ...bk, half: [[a, 6], [m, 1], [c, 6]], center: 0, port: undefined, stbd: undefined, slope_deg: 10 }] } };
@@ -263,7 +263,7 @@ test('平面の確かめ：写真は 3 枚以上（足りなければ理由）�
     assert.equal(!!p.photo_shortage, SHORTAGE_OK.includes(id), `${id}：photo_shortage は一覧の艦級だけ`);
     // 形（profile）を読んだ写真（shape_from）は、確かめの枚数・平均・良し悪しの判断に入れない
     const from = new Set(p.checks.filter((c) => c.shape_from).map((c) => c.photo));
-    assert.equal(from.size > 0, p.blocks.some((b) => b.profile), `${id}：profile と shape_from は対`);
+    assert.equal(from.size > 0, p.blocks.some((b) => b.profile || b.levels), `${id}：profile・levels と shape_from は対`);
     const verify = photos.filter((r) => !from.has(r.id));
     if (!p.photo_shortage) {
       assert.ok(verify.length >= PLAN_MIN_PHOTOS, id);
@@ -401,7 +401,7 @@ test('崩れた平面は組み立てで止める（x の範囲の逆・半幅の
   bad((p) => { p.checks[0].max_px = 40; }, /一番悪い点のずれ/);
   bad((p) => { delete p.checks[0].max_px; }, /一番悪い点のずれ/);
   bad((p) => { p.checks[0].max_px = p.checks[0].reproj_px - 1; }, /一番悪い点のずれ/);
-  bad((p) => { for (const c of p.checks) delete c.shape_from; }, /profile を読んだ写真を checks の shape_from で示す/);
+  bad((p) => { for (const c of p.checks) delete c.shape_from; }, /profile・levels を読んだ写真を checks の shape_from で示す/);
   bad((p) => { delete p.blocks[0].profile; p.blocks[0].y = [null, 33]; }, /shape_from の写真があるのに/);
   bad((p) => { p.checks[0].shape_from = 'yes'; }, /shape_from は true だけ/);
   bad((p) => { p.checks[0].shape_from = true; }, /写真の確かめが 2 枚/);
@@ -553,10 +553,10 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
       assert.ok(html.includes('class="holo-plan"'), id);
       assert.ok(html.includes('Esri, Maxar, Earthstar Geographics ほか World Imagery の提供元'), id);
       for (const r of p.sources.filter((x) => x.kind === 'photo')) assert.ok(html.includes(`href="${r.url.replaceAll('&', '&amp;')}"`), `${id}：写真 ${r.id} の link が無い`);
-      const read = readJson(`profiles/plan/${id}.json`).blocks.some((b) => b.profile);
+      const read = readJson(`profiles/plan/${id}.json`).blocks.some((b) => b.profile || b.levels);
       assert.ok(html.includes(read ? '衛星画像で測った平面と幅に、写真から読んだ一部の側面の形を足して組み、写真と重ねて確かめた推定です' : '衛星画像で測った平面と幅で組んで写真と重ねて確かめた推定です'), id);
       assert.ok(html.includes('舷や上部構造の側面の傾き・断面・細部は推定'), id);
-      assert.equal(h.plan.text.includes('側面の一部の形は別の写真'), read, id);
+      assert.equal(/(側面の一部の形|上部構造の段の前後と高さ)は別の写真/.test(h.plan.text), read, id);
       assert.ok(!/写真で(測|決め)/.test(html), `${id}：写真は確かめに使っただけ`);
     }
     // 高さの見込みに平面の出典の行も入る
@@ -574,4 +574,109 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
   assert.ok(!html.includes('<img') && html.includes('&lt;img'));
   assert.ok(!html.includes('javascript:'));
   assert.ok(html.includes('href="https://example.com/a?b=1&amp;c=2"'));
+});
+
+// ---- 船体の型（hull.form）・舷の折れ（knuckle）・上部構造の段（levels）----
+
+test('船体の型や段を書かない平面の艦級：形の座標（digest）が、船体の曲面と段を入れる前の組み立てと同じ', () => {
+  // test/fixtures/holo-plan-digest.json は、船体の型・段を入れる前の holo-geom.js（PR #40 の main）で組んだ形
+  const fx = readJson('test/fixtures/holo-plan-digest.json');
+  let n = 0;
+  for (const id of plans) {
+    const p = ship(id).plan;
+    if (p.hull.form || (p.blocks ?? []).some((b) => b.levels)) continue;
+    const geo = holoGeometry(ship(id)), f = fx[id];
+    if (!f || f.input !== createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16)) continue; // 平面を測り直した艦級は比べない
+    assert.deepEqual(holoDigest(buildShape(THREE(), geo)), { tris: f.tris, segs: f.segs, digest: f.digest }, id);
+    n++;
+  }
+  assert.ok(n >= 3, `比べた艦級が ${n}（見本が古い）`);
+});
+
+test('船体の型（hull.form）と舷の折れ：一番広い所は折れの高さで平面の縁のとおり、水線と甲板の縁はそれより狭い。艦首は上ほど前へ出て、水線の近くは細い', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  assert.equal(geo.plan.hull.form, 'destroyer');
+  // 船体だけを見る（上部構造・部品を外す）
+  const bare = { ...geo, parts: undefined, fit: undefined, plan: { ...geo.plan, blocks: [] } };
+  const b = buildShape(T, bare), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  const half = (x, y) => { const [lo, hi] = zAt(b, PX(x), y); return hi === -Infinity ? null : (hi - lo) / 2; };
+  // 中央（艦尾から 80 m）：折れ（5.3 m）のすぐ下で平面の半幅 10.2 m、水線の近くと甲板の縁の近くは狭い、水面下はさらに狭く、喫水より下に面は無い
+  const kn = half(80, 5.2), wl = half(80, 0.3), dk = half(80, b.deck[Math.round((80 / geo.plan.length_m) * (b.deck.length - 1))] - 0.15);
+  assert.ok(Math.abs(kn - 10.2) < 0.15, `折れの高さの半幅 ${kn}`);
+  assert.ok(wl < kn - 0.4 && wl > kn - 2, `水線の半幅 ${wl}（折れ ${kn}）`);
+  if (dk !== null) assert.ok(dk <= kn + 1e-6, `甲板の縁 ${dk} が折れ ${kn} より広い`);
+  assert.ok(half(80, -s.T * 0.8) < wl - 0.5, '水面下が水線より狭くない');
+  assert.equal(half(80, -s.T - 0.5), null, '喫水より下に面がある');
+  // 艦首：水線の前の端（169.6 m）より前では、低い所に面が無く、甲板の近くには面がある（艦首の反り）
+  assert.equal(half(175, 1.0), null, '艦首の先の低い所に面がある（層の前の端が側面図の艦首の線になっていない）');
+  assert.ok(half(175, 7.6) > 0.2, '艦首の先の甲板の近くに面が無い');
+  // 艦首寄り（160 m）：水線の近くは、折れの高さの 6 割より細い（艦首の舷の開き）
+  assert.ok(half(160, 0.4) < half(160, 5.5) * 0.6, `艦首寄りの水線 ${half(160, 0.4)}・折れ ${half(160, 5.5)}`);
+  // 左右対称
+  { const [lo, hi] = zAt(b, PX(120), 3); assert.ok(Math.abs(lo + hi) < 1e-6); }
+  // 型と折れを外すと形が変わる（上の確かめが型の組み立てを見ている）
+  const { form, knuckle, ...hull0 } = geo.plan.hull;
+  const flat = buildShape(T, { ...bare, plan: { ...bare.plan, hull: hull0 } });
+  assert.notEqual(holoDigest(flat).digest, holoDigest(b).digest);
+  // 画面と同じ形（上部構造・部品込み）の三角形は上限まで
+  assert.ok(holoDigest(buildShape(T, geo)).tris <= 60000);
+});
+
+test('上部構造の段（levels）：高さごとの平面を直線で結ぶ。段の前後の範囲が違えば前後の面が傾き、囲みの中に自動の柱を作らない', () => {
+  const T = THREE();
+  const s = ship('CN-cls-055'), geo = holoGeometry(s);
+  const blk = { name: '試験の段', x: [60, 80], levels: [{ y: 8, half: [[60, 6], [80, 6]] }, { y: 14, half: [[64, 3], [78, 3]] }] };
+  const g = { ...geo, parts: undefined, fit: undefined, plan: { ...geo.plan, blocks: [blk] } };
+  const b = buildShape(T, g), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  const near = (v, w, e, m) => assert.ok(Math.abs(v - w) <= e, `${m}：${v}（見込み ${w}）`);
+  // 幅は段の間で直線（8 m で ±6、11 m で ±4.5、14 m で ±3）
+  near(zAt(b, PX(70), 8.2)[1], 5.9, 0.05, '下の段のすぐ上の右舷');
+  near(zAt(b, PX(70), 11)[1], 4.5, 0.05, '真ん中の右舷');
+  near(zAt(b, PX(70), 11)[0], -4.5, 0.05, '真ん中の左舷');
+  near(zAt(b, PX(70), 13.8)[1], 3.1, 0.05, '上の段のすぐ下の右舷');
+  // 後ろの面は前へ傾く：艦尾から 61 m は、低い所（8.5 m）にブロックがあり、高い所（13 m）には無い
+  assert.ok(zAt(b, PX(61), 8.5)[1] > 5, '下の段の後ろの端の近くに面が無い');
+  assert.equal(zAt(b, PX(61), 13)[0], Infinity, '傾いた後ろの面の外に面がある');
+  // 一番上の段より上には何も無い（側面図の柱も作らない）
+  assert.deepEqual(b.auto.filter((a) => a.rb > PX(60) + 0.3 && a.ra < PX(80) - 0.3 && a.y1 > 8.3 && a.y0 < 13.7), [], '段の囲みの中に自動の柱がある');
+  // 左右に寄せた段（port・stbd）も書ける
+  const off = { ...blk, levels: [{ y: 8, port: [[60, 1], [80, 1]], stbd: [[60, 7], [80, 7]] }, { y: 14, port: [[60, 2], [80, 2]], stbd: [[60, 6], [80, 6]] }] };
+  const bo = buildShape(T, { ...g, plan: { ...g.plan, blocks: [off] } });
+  near(zAt(bo, PX(70), 11)[0], 1.5, 0.05, '右舷寄せの段の左舷の面'); near(zAt(bo, PX(70), 11)[1], 6.5, 0.05, '右舷寄せの段の右舷の面');
+  // 055 の平面は全部のブロックを段で書いてあり、どの段も組める
+  let n = 0; buildShape(T, geo).G.traverse((o) => { if (o.userData.planLevels) n++; });
+  assert.equal(n, geo.plan.blocks.length);
+  assert.ok(n >= 10);
+});
+
+test('崩れた船体の型・舷の折れ・段・輪郭のずれは組み立てで止め、形の hash はこれらの値で変わる', () => {
+  const s = ship('JP-cls-hyuga');
+  const P = s.plan;
+  const bad = (f, re) => { const p = structuredClone(P); f(p); assert.throws(() => holoPlan(p, s), re); };
+  bad((p) => { p.hull.form = 'battleship'; }, /船体の型（destroyer.*）に無い/);
+  bad((p) => { p.hull.knuckle = { y: 5, in_deg: 8 }; }, /hull\.form（船体の型）と書く/);
+  bad((p) => { p.hull.form = 'destroyer'; p.hull.knuckle = { y: 5, in_deg: 40 }; }, /in_deg（40）が 0〜30 の外/);
+  bad((p) => { p.hull.form = 'destroyer'; p.hull.knuckle = { y: [[10, 5], [5, 5]], in_deg: 5 }; }, /表でない/);
+  bad((p) => { p.hull.form = 'destroyer'; p.hull.knuckle = { y: 5, in_deg: 5, z: 1 }; }, /hull\.knuckle に未知の鍵 z/);
+  // ブロックを段に書き換える
+  const lv = (f) => (p) => { const b = p.blocks[0]; const [x0, x1] = b.x; for (const k of ['half', 'center', 'port', 'stbd', 'y', 'slope_deg', 'profile', 'profile_dx']) delete b[k]; b.levels = [{ y: 20, port: [[x0, 4], [x1, 4]], stbd: [[x0, 16], [x1, 16]] }, { y: 26, port: [[x0, 5], [x1, 5]], stbd: [[x0, 15], [x1, 15]] }]; f(b, x0, x1); };
+  // 段に書き換えただけの平面は、段の確かめを通り、形が変わったので測り直しを求める所で止まる（下の崩れは段の確かめで止まる）
+  bad(lv(() => {}), /今の形で測ったものでない/);
+  bad(lv((b) => { b.levels.pop(); }), /2〜12 段の並びでない/);
+  bad(lv((b) => { b.levels[1].y = 20; }), /下の段（20）より高くない/);
+  bad(lv((b) => { b.slope_deg = 5; }), /levels と slope_deg は併せて使わない/);
+  bad(lv((b) => { b.half = [[b.x[0], 3], [b.x[1], 3]]; }), /levels と half は併せて使わない/);
+  bad(lv((b) => { b.levels[0].tilt = 1; }), /levels\[0\] に未知の鍵 tilt/);
+  bad(lv((b, x0, x1) => { b.levels[1].port[0][0] = x0 - 5; b.levels[1].stbd[0][0] = x0 - 5; }), /ブロックの x の範囲 .* の外/);
+  bad(lv((b, x0, x1) => { b.x = [x0, x1 + 3]; }), /段の前後の範囲（.*）と合わない/);
+  bad(lv((b) => { for (const q of b.levels[0].stbd) q[1] = 60; }), /船体の幅 .* の外に出る/);
+  bad((p) => { p.checks[0].contour_m = -1; }, /輪郭のずれ、m）が 0〜50 の数でない/);
+  // 形の hash：型・折れ・段の値で変わる
+  const h = (f) => { const p = structuredClone(ship('CN-cls-055').plan); f(p); return planShapeHash(p, ship('CN-cls-055').outline); };
+  const h0 = h(() => {});
+  assert.notEqual(h((p) => { delete p.hull.form; delete p.hull.knuckle; }), h0);
+  assert.notEqual(h((p) => { p.hull.knuckle.in_deg = 9; }), h0);
+  assert.notEqual(h((p) => { p.blocks[0].levels[1].y += 0.1; }), h0);
+  assert.equal(h((p) => { p.blocks[0].note = '別の注'; }), h0);
 });

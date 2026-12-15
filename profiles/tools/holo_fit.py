@@ -10,15 +10,18 @@
       向きを決める点の候補（艦尾からの m・高さ・右舷が + の z）を出す
   python3 profiles/tools/holo_fit.py yscale <艦級> --photos <写真の置き場>
       写真ごとに向きと一緒に側面図の高さの倍率を解く。profile の上の点（写真から読んだ実際の高さ）には倍率を掛けず、解にも使わない
-  python3 profiles/tools/holo_fit.py check <艦級> --photos <写真の置き場> [--out <絵の置き場>] [--write]
+  python3 profiles/tools/holo_fit.py check <艦級> --photos <写真の置き場> [--out <絵の置き場>] [--parts] [--write]
       plan の checks の各写真について、点から向きを決め、旧・新の立体の影絵を同じ向きで写真の影絵と比べる。
       写真は <置き場>/<艦級>/<出典の id>.jpg、影絵は同じ名の _mask.png（写真・影絵はリポジトリに入れない）。
       --write で plan の checks の数（iou・upper_iou・old_iou・old_upper_iou・reproj_px）を書き直す。
-      --out に、写真・旧・新を同じ向きで重ねた絵（cmp_<艦級>_<出典の id>.jpg）を置く
+      --out に、写真・旧・新を同じ向きで重ねた絵（cmp_*.jpg）、大きい重ね絵（big_*.jpg。上に読んだ点と立体の点の写り）、
+      食い違いの絵（diff_*.jpg。立体だけの所が赤、写真だけの所が青。上が旧、下が新）を置く。
+      数は部品（装備の形）を外した形で測る。--parts は部品込みの形で絵を出す（部品の位置を目で見る。--write とは併せない）
 
 数:
   iou       水面より上の影絵の重なり（写真の影絵と立体の影絵の 交わり÷合わせ）
   upper_iou 甲板の線（中心線の甲板の高さを写真に写した線）より上だけの重なり。上部構造の形を見る
+  contour_m 甲板の線より上で、写真の影絵の輪郭と立体の影絵の輪郭がどれだけ離れているか（m、両方向の平均）。重なりより細部に効く
   reproj_px 点の写り（PnP の結果）と写真の上の点のずれの平均（画素）。大きければ点の取り違えを疑う
 """
 import argparse, json, math, os, subprocess, sys, tempfile
@@ -34,10 +37,11 @@ WORK = 1000  # 比べる解像度（写真の艦の切り出しの幅を 1000 px
 
 # ---------- 立体を組む（node） ----------
 
-def export(cid, which):
+def export(cid, which, parts=True):
     with tempfile.NamedTemporaryFile(suffix='.json', delete=False) as f:
         path = f.name
-    subprocess.run(['node', os.path.join(HERE, 'holo_export.mjs'), cid, which, path], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+    subprocess.run(['node', os.path.join(HERE, 'holo_export.mjs'), cid, which, path], check=True, cwd=ROOT, stdout=subprocess.DEVNULL,
+                   env={**os.environ, 'HOLO_PARTS': '1' if parts else '0'})
     d = json.load(open(path)); os.unlink(path)
     d['T'] = np.array(d.pop('tris'), float).reshape(-1, 3, 3)
     return d
@@ -200,6 +204,18 @@ def shade(T, K, rvec, tvec, img, color):
 
 def iou(a, b):
     return float((a & b).sum() / max(1, (a | b).sum()))
+
+
+def contour_gap(a, b, region):
+    """影絵 a・b の輪郭どうしの平均の距離（画素。region の中の輪郭だけ、a→b と b→a の平均）。影絵の重なりより細部に効く"""
+    k = np.ones((3, 3), np.uint8)
+    edge = lambda m: m & ~(cv2.erode(m.astype(np.uint8), k) > 0)
+    ea, eb = edge(a), edge(b)
+    if not (ea & region).any() or not (eb & region).any():
+        return None
+    da = cv2.distanceTransform((~ea).astype(np.uint8), cv2.DIST_L2, 3)
+    db = cv2.distanceTransform((~eb).astype(np.uint8), cv2.DIST_L2, 3)
+    return float((db[ea & region].mean() + da[eb & region].mean()) / 2)
 
 
 def deck_rows(d, K, rvec, tvec, W):
@@ -465,7 +481,11 @@ def cmd_check(a):
     plan_path = os.path.join(ROOT, 'profiles/plan', f'{a.cls}.json')
     plan = json.load(open(plan_path, encoding='utf-8'))
     src = {s['id']: s for s in plan['sources']}
-    old, new = export(a.cls, 'old'), export(a.cls, 'new')
+    # 数は部品（装備の形）を外した形で測る：写真の影絵は機関砲・ドームなどの小さい装備を拾わないことがあり、置いた部品が減点になる。
+    # 部品の位置は --parts の絵（big_*.jpg）で目で確かめる（--parts と --write は併せて使わない）
+    if a.parts and a.write:
+        raise SystemExit('--parts（部品込みの絵）と --write（数の書き込み）は併せて使わない')
+    old, new = export(a.cls, 'old'), export(a.cls, 'new', parts=a.parts)
     # 点の at の高さは側面図の高さ（points の値）。y_scale があれば掛けて実際の高さにする（profile の上の点は実際の高さのまま）
     ysc = y_scale_of(a.cls)
     sp = ships_plan(a.cls)
@@ -506,9 +526,15 @@ def cmd_check(a):
         rows = deck_rows(new, K, rv, tv, Wc)
         up = np.arange(Hc)[:, None] < (rows[None, :] - 2)
         r = {'photo': pid}
+        # 1 m が何画素か（艦首と艦尾の写りの間の長さ ÷ 全長）。輪郭のずれを m にする
+        ends = project([[new['xa'], 0, 0], [new['xb'], 0, 0]], K, rv, tv)
+        ppm = float(np.linalg.norm(ends[1] - ends[0])) / (new['xb'] - new['xa'])
         for name, T in (('old', To), ('new', Tn)):
             m = render_mask(T, K, rv, tv, (Wc, Hc))
             r[name] = {'iou': round(iou(m, Mc), 3), 'upper_iou': round(iou(m & up, Mc & up), 3)}
+            g = contour_gap(m, Mc, up)
+            if g is not None:
+                r[name]['contour_m'] = round(g / ppm, 2)
         az, el = view_of(rv, tv)
         res_px = np.linalg.norm(project(obj, K, rv, tv) - np.asarray(pixc), axis=1) / sc
         r['worst'] = [[kp[i]['what'], round(float(res_px[i]), 1)] for i in np.argsort(-res_px)[:3]]
@@ -540,6 +566,7 @@ def cmd_check(a):
         print(json.dumps(r, ensure_ascii=False))
         if a.write:
             ck.update(iou=r['new']['iou'], upper_iou=r['new']['upper_iou'], old_iou=r['old']['iou'], old_upper_iou=r['old']['upper_iou'],
+                      **({'contour_m': r['new']['contour_m'], 'old_contour_m': r['old']['contour_m']} if 'contour_m' in r['new'] and 'contour_m' in r['old'] else {}),
                       reproj_px=r['reproj_px'], max_px=r['max_px'], delta_upper=r['delta_upper'], sign_stable=r['sign_stable'], f_px=r['f_px'], fov_deg=r['fov_deg'], pose='keypoints', shape=new['shape'])
             src[pid].setdefault('view', {}).update(r['view'])
         if a.out:
@@ -563,6 +590,32 @@ def cmd_check(a):
                 cv2.putText(mix, t, (8, 26), 0, .8, (0, 0, 0), 4); cv2.putText(mix, t, (8, 26), 0, .8, (255, 255, 255), 1)
                 panels.append(mix)
             cv2.imwrite(os.path.join(a.out, f'cmp_{a.cls}_{pid}.jpg'), np.vstack(panels), [cv2.IMWRITE_JPEG_QUALITY, 85])
+            # 大きい絵（幅 2400）：上は写真、下は写真に新しい立体の面（半透明）と輪郭（黄）、写真の影絵の輪郭（白）を重ねたもの。細部の位置を目で見る
+            kb = 2400 / Wc
+            Wb, Hb = 2400, int(round(Hc * kb))
+            Kb = K.copy(); Kb[:2] *= kb
+            bb = cv2.resize(img[y0:y1, x0:x1], (Wb, Hb), interpolation=cv2.INTER_CUBIC)
+            mix = cv2.addWeighted(bb, 0.6, shade(Tn, Kb, rv, tv, bb, (90, 200, 255)), 0.4, 0)
+            bb = bb.copy()
+            for i, (p, q) in enumerate(zip(pixc, project(obj, K, rv, tv))):  # 上の絵に、読んだ点（黄の丸）と立体の点の写り（赤の十字）と番号
+                cv2.circle(bb, (int(p[0] * kb), int(p[1] * kb)), 7, (0, 255, 255), 1, cv2.LINE_AA)
+                cv2.drawMarker(bb, (int(q[0] * kb), int(q[1] * kb)), (0, 0, 255), cv2.MARKER_CROSS, 14, 1)
+                cv2.putText(bb, str(i), (int(p[0] * kb) + 8, int(p[1] * kb) - 8), 0, 0.5, (0, 255, 255), 1)
+            mb = render_mask(Tn, Kb, rv, tv, (Wb, Hb)).astype(np.uint8)
+            cs, _ = cv2.findContours(mb, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(mix, cs, -1, (0, 255, 255), 1, cv2.LINE_AA)
+            cs, _ = cv2.findContours(cv2.resize(Mc.astype(np.uint8), (Wb, Hb), interpolation=cv2.INTER_NEAREST), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(mix, cs, -1, (255, 255, 255), 1, cv2.LINE_AA)
+            # 食い違いの絵：立体だけにある所を赤、写真の影絵だけにある所を青（上は旧、下は新）。どこで数を落としているかを見る
+            Mb = cv2.resize(Mc.astype(np.uint8), (Wb, Hb), interpolation=cv2.INTER_NEAREST) > 0
+            diffs = []
+            for T in (To, Tn):
+                mm = render_mask(T, Kb, rv, tv, (Wb, Hb))
+                dimg = (bb * 0.5).astype(np.uint8)
+                dimg[mm & ~Mb] = (60, 60, 255); dimg[Mb & ~mm] = (255, 120, 60)
+                diffs.append(dimg)
+            cv2.imwrite(os.path.join(a.out, f'big_{a.cls}_{pid}.jpg'), np.vstack([bb, mix]), [cv2.IMWRITE_JPEG_QUALITY, 85])
+            cv2.imwrite(os.path.join(a.out, f'diff_{a.cls}_{pid}.jpg'), np.vstack(diffs), [cv2.IMWRITE_JPEG_QUALITY, 85])
     # 形（profile）を読んだ写真（checks の shape_from）は、その形の確かめの平均から外す
     shape_from = {c['photo'] for c in plan.get('checks', []) if c.get('shape_from')}
     for r in results:
@@ -608,7 +661,7 @@ def main():
     g.add_argument('--out', default='/tmp/holo-suggest'); g.add_argument('--az'); g.add_argument('--el'); g.set_defaults(fn=cmd_suggest)
     y = sub.add_parser('yscale'); y.add_argument('cls'); y.add_argument('--photos', required=True); y.set_defaults(fn=cmd_yscale)
     c = sub.add_parser('check'); c.add_argument('cls'); c.add_argument('--photos', required=True); c.add_argument('--photo')
-    c.add_argument('--out'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
+    c.add_argument('--out'); c.add_argument('--parts', action='store_true'); c.add_argument('--write', action='store_true'); c.set_defaults(fn=cmd_check)
     a = ap.parse_args(); a.fn(a)
 
 
