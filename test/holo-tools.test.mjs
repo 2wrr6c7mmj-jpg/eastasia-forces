@@ -1,0 +1,89 @@
+// 艦級の立体を写真と比べる道具のうち、資料の表（profiles/tools/holo_sources.json）と取得・範囲を切った絵・部品のはみ出しの試験。
+// 表は plan（profiles/plan/<艦級>.json）の出典・確かめの大きさと突き合わせる。取得はネットワークを使わず、差し替えた関数で試す（python3 の試験）。
+// 取得の試験（test/holo_sources_test.py）は標準ライブラリだけ、道具の試験（test/holo_fit_test.py）は cv2・numpy・scipy が要る（無い環境では飛ばす）。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const table = readJson('profiles/tools/holo_sources.json');
+
+test('資料の表：艦級・出典の id・大きさ・取り方が plan と合う', () => {
+  assert.ok(['CN-cls-052D', 'CN-cls-055', 'CN-cls-054A'].every((c) => table[c]), '052D・055・054A が表にある');
+  for (const [cls, rows] of Object.entries(table)) {
+    const pp = `profiles/plan/${cls}.json`;
+    assert.ok(existsSync(join(ROOT, pp)), `${cls}：plan が無い`);
+    const plan = readJson(pp);
+    const src = Object.fromEntries(plan.sources.map((s) => [s.id, s]));
+    const chk = Object.fromEntries((plan.checks ?? []).map((c) => [c.photo, c]));
+    const ids = new Set();
+    for (const e of rows) {
+      const at = `${cls} ${e.id}`;
+      assert.ok(!ids.has(e.id), `${at}：id が重なる`); ids.add(e.id);
+      const s = src[e.id];
+      assert.ok(s, `${at}：plan の sources に無い id`);
+      assert.equal(s.kind, e.get === 'esri' ? 'satellite' : 'photo', `${at}：出典の種類と取り方が合わない`);
+      if (e.get !== 'esri') {
+        if (chk[e.id]?.size) assert.deepEqual(e.size, chk[e.id].size, `${at}：表の size が plan の checks の size と違う`);
+        const date = (s.url ?? '').match(/(20\d{6})/)?.[1];
+        if (e.get === 'mod_pdf') {
+          const m = (s.url ?? '').match(/mod\.go\.jp\/js\/pdf\/(.+)\.pdf$/);
+          if (m) assert.equal(e.pdf, m[1], `${at}：pdf が plan の url と違う`);
+          else if (date) assert.equal(e.pdf.split('/')[1].slice(1, 9), date, `${at}：pdf の日付が plan の写真（Commons の名前の日付）と違う`);
+        } else {
+          const m = (s.url ?? '').match(/commons\.wikimedia\.org\/wiki\/File:(.+)$/);
+          assert.ok(m, `${at}：Commons の行なのに plan の url が Commons の File: でない`);
+          assert.equal(e.file, decodeURIComponent(m[1]), `${at}：file が plan の url と違う`);
+          assert.equal(e.width, e.size[0], `${at}：width は size の幅（元の大きさ以外は、確かな値が無ければ書かない）`);
+        }
+      } else {
+        const v = s.name.match(/版 (\d+)/)?.[1];
+        if (v) assert.equal(String(e.version), v, `${at}：版が plan の出典の名前と違う`);
+        // 1 画素の m（緯度とズームで決まる）が plan の gsd_m と合う
+        const gsd = (156543.03392804097 * Math.cos((e.lat * Math.PI) / 180)) / 2 ** (e.zoom ?? 19);
+        if (s.gsd_m) assert.ok(Math.abs(gsd - s.gsd_m) < 0.002, `${at}：緯度・ズームから出した 1 画素 ${gsd.toFixed(3)} m が plan の gsd_m ${s.gsd_m} と違う`);
+      }
+    }
+  }
+});
+
+test('資料の表：分かっている値（仕様）', () => {
+  const by = (c) => Object.fromEntries(table[c].map((e) => [e.id, e]));
+  const a = by('CN-cls-055');
+  assert.deepEqual([a.P1.pdf, a.P1.image, a.P1.size], ['2022/p20220620_01', 'i-005', [1468, 790]]);
+  assert.deepEqual([a.P2.image, a.P2.size], ['i-007', [1024, 548]]);
+  assert.deepEqual([a.P3.pdf, a.P3.image, a.P3.size], ['2025/p20251212_08', 'i-005', [1386, 363]]);
+  assert.deepEqual([a.P4.pdf, a.P4.image, a.P4.size], ['2026/p20260622_03', 'i-005', [1891, 534]]);
+  assert.deepEqual([a.S1.lat, a.S1.lon, a.S1.version, a.S1.stern], [31.3402, 121.7438, 20512, undefined]); // 艦尾・艦首の画素は未記録
+  const b = by('CN-cls-052D');
+  assert.deepEqual([b.P1.file, b.P1.width, b.P1.size], ['PLANS_Xiamen_(DDG-154)_20180420.jpg', 1920, [1920, 617]]);
+  assert.deepEqual([b.P2.file, b.P2.size], ['PLANS_Guiyang_(DDG-119)_20200428.jpg', [1920, 608]]);
+  assert.deepEqual([b.P3.pdf, b.P3.image, b.P3.size], ['2021/p20211021_03', 'i-646', [1204, 451]]);
+  assert.deepEqual([b.P4.pdf, b.P4.image, b.P4.size], ['2021/p20210427_01', 'i-007', [1493, 487]]);
+  assert.deepEqual([b.S1.lat, b.S1.lon, b.S1.version, b.S1.stern, b.S1.bow], [31.34645, 121.7454, 20512, [886, 356], [433, 785]]);
+  assert.deepEqual([b.S2.lat, b.S2.lon, b.S2.version, b.S2.zoom, b.S2.stern, b.S2.bow], [18.23075, 109.67779, 48925, 19, [693.8, 996], [801.6, 465]]);
+  const c = by('CN-cls-054A');
+  assert.deepEqual([c.P1.pdf, c.P1.image, c.P1.size], ['2026/p20260727_02', 'i-004', [1024, 288]]);
+  assert.deepEqual([c.P2.pdf, c.P2.image, c.P2.size], ['2021/p20210427_01', 'i-008', [1488, 424]]);
+  assert.deepEqual([c.P3.file, c.P3.width, c.P3.size], ['538_Yantai_.jpg', 1920, [1920, 1080]]);
+});
+
+function py(args) {
+  return spawnSync('python3', args, { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+}
+const hasPython = py(['--version']).status === 0;
+const hasCv2 = hasPython && py(['-c', 'import cv2, numpy, scipy']).status === 0;
+
+test('取得・表の形の試験（python3、標準ライブラリだけ。ネットワーク・pdfimages は使わない）', { skip: !hasPython && 'python3 が無い' }, () => {
+  const r = py(['-m', 'unittest', 'test/holo_sources_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('道具の試験：fetch の流れ・--span の絵の大きさ・部品のはみ出し・引数の誤り（python3・cv2・numpy・scipy が要る）', { skip: !hasCv2 && 'cv2・numpy・scipy が無い' }, () => {
+  const r = py(['-m', 'unittest', 'test/holo_fit_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
