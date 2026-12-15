@@ -357,9 +357,15 @@ POINT_TOL = 0.5
 
 
 def on_profile(plan, at):
-    """点（at の x・高さ）が、plan のブロックの profile（写真から読んだ側面の形。実際の高さで書く）の上か中にあるか。
-    profile の範囲は側面図を使わないので、そこの点の高さは実際の高さとして扱い、y_scale を掛けない"""
+    """点（at の x・高さ）が、plan のブロックの profile（写真から読んだ側面の形。実際の高さで書く）の上か中にあるか、
+    段（levels）のブロックの x の範囲と段の高さの範囲（どちらも PROFILE_TOL まで外を含む）の中にあるか。
+    profile・段の範囲は側面図を使わない（段の高さは実際の高さ）ので、そこの点の高さは実際の高さとして扱い、y_scale を掛けない"""
     for b in plan.get('blocks', []):
+        lv = b.get('levels')
+        if lv:
+            ys = [l['y'] for l in lv]
+            if b['x'][0] - PROFILE_TOL <= at[0] <= b['x'][1] + PROFILE_TOL and min(ys) - PROFILE_TOL <= at[1] <= max(ys) + PROFILE_TOL:
+                return True
         pr = b.get('profile')
         if pr and cv2.pointPolygonTest(np.array(pr, np.float32).reshape(-1, 1, 2), (float(at[0]), float(at[1])), True) >= -PROFILE_TOL:
             return True

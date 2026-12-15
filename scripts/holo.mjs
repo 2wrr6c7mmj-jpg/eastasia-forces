@@ -675,9 +675,13 @@ export const planDetailed = (plan) => Boolean(plan && (plan.hull?.form || (plan.
 /** 壁に貼る板の部品か（形が板と線だけで、板が 1 枚以上）。台や支柱を持つ部品（回るアンテナなど）は当たらない */
 export const wallPanelPart = (def) => Boolean(def && Array.isArray(def.shapes) && def.shapes.some((s) => s.kind === 'panel') && def.shapes.every((s) => s.kind === 'panel' || s.kind === 'wire'));
 
-/** 点（at の x・高さ）が、平面のブロックの profile（写真から読んだ側面の形）の中か縁の近くにあるか。holo_fit.py の on_profile と同じ決まり */
+/** 点（at の x・高さ）が、平面のブロックの profile（写真から読んだ側面の形）の中か縁の近くにあるか、段（levels）のブロックの x の範囲と段の高さの範囲（PLAN_PROFILE_TOL まで外を含む）の中にあるか。段の高さは実際の高さなので、その中の点にも y_scale を掛けない。holo_fit.py の on_profile と同じ決まり */
 function onProfile(plan, at) {
   for (const b of plan.blocks ?? []) {
+    if (b.levels) {
+      const ys = b.levels.map((l) => l.y);
+      if (at[0] >= b.x[0] - PLAN_PROFILE_TOL && at[0] <= b.x[1] + PLAN_PROFILE_TOL && at[1] >= Math.min(...ys) - PLAN_PROFILE_TOL && at[1] <= Math.max(...ys) + PLAN_PROFILE_TOL) return true;
+    }
     const P = b.profile; if (!P) continue;
     let inside = false, d = Infinity;
     for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
@@ -734,7 +738,7 @@ function surfaceTris(THREE, b) {
  * 確かめの点（checks の keypoints）が、形の面からどれだけ離れているか（m）。
  * 形は画面と同じに組む（配置があれば部品も置く。部品の胴の囲みでは側面図の柱を作らないので、柱の有無が変わる）。
  * 部品そのものは面に数えない（点は船体と上部構造の角・縁に取る）。
- * 点の高さは、写真の向きを解くとき（holo_fit.py）と同じに直す：側面図の点は y_scale を掛け、profile の上の点はそのまま。
+ * 点の高さは、写真の向きを解くとき（holo_fit.py）と同じに直す：側面図の点は y_scale を掛け、profile の上の点と段のブロックの範囲の中の点はそのまま。
  * geo は立体のデータ（plan を含む。配置があれば fit・parts も）、plan は checks を持つ平面。返り値：[{photo, what, at, gap}]
  */
 export function planPointGaps(THREE, geo, plan) {
