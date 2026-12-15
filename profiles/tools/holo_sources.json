@@ -1,0 +1,34 @@
+{
+ "CN-cls-055": [
+  {"id": "P1", "get": "mod_pdf", "pdf": "2022/p20220620_01", "image": "i-005", "size": [1468, 790]},
+  {"id": "P2", "get": "mod_pdf", "pdf": "2022/p20220620_01", "image": "i-007", "size": [1024, 548]},
+  {"id": "P3", "get": "mod_pdf", "pdf": "2025/p20251212_08", "image": "i-005", "size": [1386, 363]},
+  {"id": "P4", "get": "mod_pdf", "pdf": "2026/p20260622_03", "image": "i-005", "size": [1891, 534]},
+  {"id": "S1", "get": "esri", "lat": 31.3402, "lon": 121.7438, "version": 20512}
+ ],
+ "CN-cls-052D": [
+  {"id": "P1", "get": "commons", "file": "PLANS_Xiamen_(DDG-154)_20180420.jpg", "width": 1920, "size": [1920, 617]},
+  {"id": "P2", "get": "commons", "file": "PLANS_Guiyang_(DDG-119)_20200428.jpg", "width": 1920, "size": [1920, 608]},
+  {"id": "P3", "get": "mod_pdf", "pdf": "2021/p20211021_03", "image": "i-646", "size": [1204, 451]},
+  {"id": "P4", "get": "mod_pdf", "pdf": "2021/p20210427_01", "image": "i-007", "size": [1493, 487]},
+  {"id": "S1", "get": "esri", "lat": 31.34645, "lon": 121.7454, "version": 20512, "stern": [886, 356], "bow": [433, 785]},
+  {"id": "S2", "get": "esri", "lat": 18.23075, "lon": 109.67779, "version": 48925, "zoom": 19, "stern": [693.8, 996], "bow": [801.6, 465]}
+ ],
+ "CN-cls-054A": [
+  {"id": "P1", "get": "mod_pdf", "pdf": "2026/p20260727_02", "image": "i-004", "size": [1024, 288]},
+  {"id": "P2", "get": "mod_pdf", "pdf": "2021/p20210427_01", "image": "i-008", "size": [1488, 424]},
+  {"id": "P3", "get": "commons", "file": "538_Yantai_.jpg", "width": 1920, "size": [1920, 1080]}
+ ],
+ "CN-cls-052DL": [
+  {"id": "P4", "get": "commons", "file": "PLANS_Zibo_(DDG-156)_20210825.jpg", "width": 1433, "size": [1433, 430]}
+ ],
+ "JP-cls-hyuga": [
+  {"id": "P4", "get": "commons", "file": "Helicopter_carrier_Hyūga_(16DDH).jpg", "width": 1920, "size": [1920, 1371]},
+  {"id": "P5", "get": "commons", "file": "JS_Hyūga_off_the_coast_of_Kesennuma,_-26_March_2011_a.jpg", "width": 1920, "size": [1920, 1371]}
+ ],
+ "JP-cls-maya": [
+  {"id": "P1", "get": "commons", "file": "DDG_Maya.jpg", "width": 1920, "size": [1920, 1440]},
+  {"id": "P2", "get": "commons", "file": "JS_Maya_(DDG-179).jpg", "width": 1920, "size": [1920, 1440]},
+  {"id": "P3", "get": "commons", "file": "JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg", "width": 1920, "size": [1920, 1080]}
+ ]
+}
