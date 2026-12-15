@@ -1,0 +1,121 @@
+{
+ "id": "RU-eq-MR-90",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 306.0,
+    "el_deg": 0.3
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "胴の径",
+   "v": 1.8,
+   "bbox": "z",
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "左舷のほぼ水平の写真（538）で、格納庫の屋根の 2 基が幅 約 1.85 m。右舷の斜め上の写真（577）で約 1.8 m"
+  },
+  {
+   "what": "全体の高さ（台を含む）",
+   "v": 2.05,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "C",
+   "note": "左舷の写真で約 1.9 m、右舷の写真で約 2.0〜2.25 m"
+  },
+  {
+   "what": "台の高さ",
+   "v": 0.5,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "写真では胴と台の境が読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 0.5,
+   "r1": 0.4,
+   "h": 0.5,
+   "n": 12
+  },
+  {
+   "kind": "lathe",
+   "at": [
+    0,
+    0.5,
+    0
+   ],
+   "prof": [
+    [
+     0.4,
+     0
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     0.9,
+     0.8
+    ],
+    [
+     0.75,
+     1.25
+    ],
+    [
+     0.4,
+     1.5
+    ],
+    [
+     0,
+     1.55
+    ]
+   ],
+   "n": 16
+  }
+ ],
+ "conf": "C",
+ "note": "対空ミサイルの誘導のレーダー。写真では台の上の丸みのある胴にしか見えず、アンテナの形と向きは読めないので、大きさだけ合わせた回転体にした（推定の形）。装備の名前は、装備の一覧の「4 基」と、同じ大きさの物が艦橋の屋根に 1 対・格納庫の屋根に 1 対あることから当てた（推定）。原点は台の下の中心",
+ "placeholder": true
+}

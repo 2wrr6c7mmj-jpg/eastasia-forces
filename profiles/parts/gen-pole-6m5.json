@@ -1,0 +1,79 @@
+{
+ "id": "gen-pole-6m5",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 306.0,
+    "el_deg": 0.3
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "長さ",
+   "v": 6.5,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "左舷のほぼ水平の写真（538）で、マストの上の台の後ろの柱が 23.2〜29.5 m。塔の上の柱は右舷の写真（577）で先が約 24.3 m、左舷の写真で約 24.7 m"
+  },
+  {
+   "what": "根元の太さ（直径）",
+   "v": 0.3,
+   "src": [
+    "P3",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "左舷の写真で 4 画素ほど。先へ細くなる"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "tube",
+   "a": [
+    0,
+    0,
+    0
+   ],
+   "b": [
+    0,
+    6.5,
+    0
+   ],
+   "r": 0.15,
+   "r1": 0.06,
+   "n": 6
+  }
+ ],
+ "conf": "C",
+ "note": "先へ細くなる柱（上に小さいアンテナと腕木が付くが、形を読み切れないので作らない）。原点は根元"
+}

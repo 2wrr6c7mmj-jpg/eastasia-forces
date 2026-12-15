@@ -1,0 +1,124 @@
+{
+ "id": "gen-054a-side-dome",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 306.0,
+    "el_deg": 0.3
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "覆いの直径",
+   "v": 1.4,
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "右舷の斜め上の写真（577）で 1.4 m、左舷の写真（538）で約 1.3 m"
+  },
+  {
+   "what": "高さ",
+   "v": 1.4,
+   "bbox": "y",
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "球とした"
+  },
+  {
+   "what": "支えの腕の長さ",
+   "v": 1.0,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "写真では覆いが黒い部分の壁の外に付いて見える。腕の形は読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "lathe",
+   "at": [
+    0,
+    0.7,
+    0
+   ],
+   "prof": [
+    [
+     0.0,
+     -0.7
+    ],
+    [
+     0.35,
+     -0.606
+    ],
+    [
+     0.606,
+     -0.35
+    ],
+    [
+     0.7,
+     0.0
+    ],
+    [
+     0.606,
+     0.35
+    ],
+    [
+     0.35,
+     0.606
+    ],
+    [
+     0,
+     0.7
+    ]
+   ],
+   "n": 12
+  },
+  {
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    -0.5
+   ],
+   "size": [
+    0.5,
+    0.3,
+    1.0
+   ]
+  }
+ ],
+ "conf": "C",
+ "note": "塔の上の黒い部分の両脇に、壁から外へ出して付く白い丸い覆い。原点は覆いの下。支えの腕は内（右舷の物で −z）へ伸びる（腕の形は推定）"
+}

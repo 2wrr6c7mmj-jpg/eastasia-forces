@@ -1,0 +1,80 @@
+{
+ "id": "CN-eq-87",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "S2",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 48925、2025-06-26 の公開）",
+   "where": "三亜・亜龍湾の桟橋（西の側に着いた 054A 型の艦、艦番号は読めない）",
+   "gsd_m": 0.284,
+   "terms": "Esri World Imagery から装備の位置と上から見た大きさを読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "前後",
+   "v": 1.4,
+   "bbox": "x",
+   "src": [
+    "P2"
+   ],
+   "conf": "B",
+   "note": "右舷の斜め上の写真（577）で、白い箱が艦尾から 115.2〜116.6 m"
+  },
+  {
+   "what": "高さ",
+   "v": 2.2,
+   "bbox": "y",
+   "src": [
+    "P2"
+   ],
+   "conf": "C",
+   "note": "右舷の写真で約 2.2 m"
+  },
+  {
+   "what": "幅",
+   "v": 1.4,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横に近い写真では読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    1.4,
+    2.2,
+    1.4
+   ]
+  }
+ ],
+ "conf": "C",
+ "note": "艦首の甲板の多連装の対潜ロケット発射機。筒の並びと向きは写真で読み切れないので、大きさだけ合わせた箱にした（推定の形）。装備の名前は装備の一覧と艦首の甲板という位置から当てた（推定）",
+ "placeholder": true
+}
