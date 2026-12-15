@@ -1,0 +1,131 @@
+{
+ "id": "gen-054a-radome-front",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2026-07-27）の写真 i-004（艦番号 546、艦首右・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20260727_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2026-07-27",
+   "view": {
+    "az_deg": 94.9,
+    "el_deg": 12.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、艦首左・斜め前）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 310.2,
+    "el_deg": 6.2
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "覆い（球）の直径",
+   "v": 3.5,
+   "bbox": "z",
+   "src": [
+    "P1",
+    "P3"
+   ],
+   "conf": "B",
+   "note": "右舷の真横の写真で約 3.2 m、左舷の写真で約 4.0 m"
+  },
+  {
+   "what": "台の高さ",
+   "v": 0.4,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "球の下の台は写真で読めず、屋根に載る程度とした"
+  },
+  {
+   "what": "原点から球の上までの高さ",
+   "v": 3.9,
+   "bbox": "y",
+   "src": [
+    "P1",
+    "EST"
+   ],
+   "conf": "C"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 1.0,
+   "r1": 0.9,
+   "h": 0.4,
+   "n": 12
+  },
+  {
+   "kind": "lathe",
+   "at": [
+    0,
+    2.15,
+    0
+   ],
+   "prof": [
+    [
+     0.0,
+     -1.75
+    ],
+    [
+     0.67,
+     -1.617
+    ],
+    [
+     1.237,
+     -1.237
+    ],
+    [
+     1.617,
+     -0.67
+    ],
+    [
+     1.75,
+     0.0
+    ],
+    [
+     1.617,
+     0.67
+    ],
+    [
+     1.237,
+     1.237
+    ],
+    [
+     0.67,
+     1.617
+    ],
+    [
+     0.0,
+     1.75
+    ]
+   ],
+   "n": 16
+  }
+ ],
+ "conf": "C",
+ "note": "艦橋の屋根の前寄りに載る球形の覆い（レーダー。種類は写真で読めない）。原点は台の下の中心"
+}

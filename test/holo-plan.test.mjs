@@ -223,7 +223,7 @@ test('平面のブロック：平面の表の x の折れ目で区間に切っ�
     assert.ok(worst < 0.01, `${id}：ブロックの面が平面の表の z から ${worst.toFixed(3)} m 離れる（折れ目をまたぐ三角）`);
   }
   // 半幅が大きく折れるブロック（6 m → 1 m → 6 m）でも面は表に乗り、折れ目で区間に切る
-  const s = ship('CN-cls-054A'), geo = holoGeometry(s);
+  const s = ship('CN-cls-003'), geo = holoGeometry(s); // 段（levels）でないブロックを持つ艦級
   const bk = geo.plan.blocks.find((b) => !b.profile && (b.half || b.stbd));
   const [a, c] = bk.x, m = (a + c) / 2;
   const folded = { ...geo, plan: { ...geo.plan, blocks: [{ ...bk, half: [[a, 6], [m, 1], [c, 6]], center: 0, port: undefined, stbd: undefined, slope_deg: 10 }] } };
