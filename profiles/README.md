@@ -105,10 +105,11 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - `node profiles/tools/holo_export.mjs <艦級> <old|new> <出力.json>`：立体を組んで三角形と目印の点を書き出す
 - `python3 profiles/tools/holo_fit.py points <艦級>`：向きを決める点の候補（側面図の点）
 - `python3 profiles/tools/holo_fit.py mask <写真> <影絵.png>`：写真から艦の影絵を切り出す（隣の艦や航跡が入ったら手で消す）
-- `python3 profiles/tools/holo_fit.py suggest <艦級> <写真の id> --photos <置き場>`：点の候補（側面図の端・甲板の両隅・一番高い所・ブロックの前後の端）に番号を付けた下敷きと、写真の上の予想の位置を描き、候補の座標と予想の画素を出す。checks にその写真の点が 4 個以上あればそれで向きを解き、無ければ hint（か `--az`・`--el`）と影絵の大きさから当たりを付ける。読み取りは予想を直すだけになる
+- `python3 profiles/tools/holo_fit.py suggest <艦級> <写真の id> --photos <置き場>`：点の候補（側面図の端・甲板の両隅・一番高い所・ブロックの前後の端）に番号を付けた下敷きと、写真の上の予想の位置を描き、候補の座標と予想の画素を出す。checks にその写真の点が 4 個以上あればそれで向きを解き、無ければ hint（か `--az`・`--el`）と影絵の大きさから当たりを付ける。読み取りは予想を直すだけになる。段のブロックは段ごとの前後の端の両舷の角を候補に出す（数が多いので `--block <名前の一部>` でブロックを絞る）
 - `python3 profiles/tools/holo_fit.py yscale <艦級> --photos <置き場>`：写真ごとに向きと一緒に側面図の高さの倍率を解き、中央値と幅を出す
 - `python3 profiles/tools/holo_fit.py check <艦級> --photos <置き場> --out <絵の置き場> [--write]`：写真（`<置き場>/<艦級>/<出典の id>.jpg`、影絵は `_mask.png`。リポジトリに入れない）ごとに点から向きを決め、旧・新の影絵の重なりを測り、写真・旧・新を重ねた絵を書く
 - `python3 profiles/tools/holo_fit.py grid <艦級> --photo <出典の id> --photos <置き場> --out <絵の置き場>`：写真に、艦尾からの m と水線からの高さの目盛を重ねた絵（`grid_*`。全体と、前後に 3 分けした拡大）。上部構造の段の前後と高さを読む。checks にその写真の点が 4 個以上あれば、点から解いた向きで目盛を写す（透視も入る。目盛を置く面は `--z`、既定は中心線）。点がまだ無ければ `--stern u,v --bow u,v`（水線の上の 2 点の画素。`--bow-x` でその点の艦尾からの m）でまっすぐな目盛を引く（透視を見ないので、艦の端で 1 m ほどずれる）
+- `python3 profiles/tools/holo_fit.py at <艦級> --photo <出典の id> --photos <置き場> [--z <z>] [--px u,v …] [--m x,y,z …]`：写真の画素と立体の座標を行き来する。`--px` は、その画素が z = `--z` の縦の面（右舷が +）の上にあるとして、艦尾からの m と実際の高さを出す（段の前後と高さを数で読む）。`--m` は、その座標の写る画素を出す（置く物・段の角が写真のどこに来るかを先に見る）。向きは checks のその写真の点から解くので、**点を読み直す前の値は当てにならない**。手前の舷の壁の上の物は、その壁の z を与える（z を 1 m 違えると、仰角 10° の写真で高さが約 0.18 m ずれる）
 - `python3 profiles/tools/holo_fit.py sat <艦級> --lat <緯度> --lon <経度> --out <絵の置き場> [--version <版>] [--stern x,y --bow x,y] [--crop a,b]`：衛星画像（Esri World Imagery Wayback）のタイル 5×5 枚を取って並べる。`--stern`・`--bow` が無ければ画素の目盛を付けた絵（艦尾と艦首の先を読む）、あれば艦の向きに回して、艦尾からの m と中心線からの m（右舷が +）の目盛を付けた平面図（`--crop` で前後の範囲を拡大）。1 画素の m と、測った全長も出す。取ったタイルと絵は `--out` に残る（取り直さないため）。画像は公開しない・リポジトリに入れない（`--out` がリポジトリの中なら止まる。`check`・`grid` の `--out` も同じ）
 - `python3 profiles/tools/holo_view.py <艦級> <絵.jpg> <方位,仰角,x,y,z,幅> …`：立体を、画素ごとに奥行きを比べて描く（部分の拡大。段のつながり・部品の埋まりや浮きを目で見る。`--no-parts`・`--old`）
 - `node profiles/tools/holo_digest.mjs <艦級> [--write]`：精密にした艦級の形の見本（`test/fixtures/holo-plan-digest.json`）を出す・書き直す（下の「船体の型・舷の折れ・上部構造の段」）
@@ -137,6 +138,10 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - 確かめの数は、画面と同じ形（部品＝装備の形を置いた形）で測る。数が下がったときは `check --no-parts --out <置き場>` で部品を外した形も測り、上部構造の形のせいか、部品の位置のせいかを切り分ける（`--no-parts` の数は書き込まない）
 - `check --out` は 3 種類の絵を出す：`cmp_*`（旧・新の重ね）、`big_*`（大きい重ね絵。上の段に、読んだ点と立体の点の写り）、`diff_*`（立体だけの所が赤、写真だけの所が青。上が旧、下が新）。数が下がったら `diff_*` で場所を見る。部品を置いた艦級は `parts_*` も出す（置いた部品 1 つずつの輪郭と線を写真に写した絵。全体と前後 3 分けの拡大。番号は配置の順で、表は標準エラーに出る）
 - 精密にした艦級（`hull.form` か `levels` を書いた艦級）の決まり：
+  - **回す順**：plan を直す → `python3 profiles/tools/holo_data.py` → `holo_fit.py check … --write` → `holo_data.py` → `node profiles/tools/holo_digest.mjs <艦級> --write`（`holo_data.py` を飛ばすと、古い ships.json で測る・見本が古い入力で止まる）
+  - **向きを先に固める**：段を書く前に、形を変えても動かない点（艦首の先・水線の前後・艦尾の甲板の隅）で写真の向きを解き直す。前の作りの点（側面図の屋根の角など）が残っていると、向きが引きずられて目盛（`grid`・`at`）がずれる
+  - `sources` に書いた写真は、どれも checks が要る。使わなかった写真は `sources` から外す。`clear` には `src`・`conf`・`note` が要り、下限はその範囲の甲板の一番高い所より上
+  - 統幕の写真は、Commons に同じ物があっても報道発表の PDF（`https://www.mod.go.jp/js/pdf/<年>/<名前>.pdf` を `pdfimages -j`）から取る（Commons は続けて取ると 429 で止まる）。大きさが checks の `size` と同じ物を使う
   - **確かめの点（checks の keypoints）は、形の角か縁に取る**。点が形の面から 0.5 m を超えて離れると組み立てが止まる（`holoPlanBuild`。画面と同じ形に組み、部品そのものは面に数えない）。手すりの上・アンテナの桁の先・舷の途中のような、形に無い所を読んだ点は使わない。`check` は離れた点を知らせる。前の作り（側面図の押し出し）のままの艦級は見ない（精密にするときに点も読み直す）
   - **形の見本**：`test/fixtures/holo-plan-digest.json` に、数を測ったときの形（船体と上部構造。部品は含まない）の digest を持つ。平面を直して測り直したら `node profiles/tools/holo_digest.mjs <艦級> --write` で書き直す（見本が無い・入力が違うと試験が止まる）。平面が同じで形だけ変わったら、組み立てを変えたということ（その型の艦級を測り直す）
 - checks の `contour_m`・`old_contour_m`：甲板の線より上で、写真の影絵の輪郭と立体の影絵の輪郭の離れ（m）。重なり（IoU）より細部に効く目安（組み立ての関門には使っていない）
