@@ -188,6 +188,7 @@ export function partGeometry(def) {
  * 配置を解いて、立体の座標の三角形と線にする。
  * mounts：{part, at: [艦尾からの m, 高さか null, z], yaw?, mirror?} か {part, grid: {x: [a, b], z: [a, b], n: [nx, nz]}, y, yaw?}
  * - yaw（度）：0 で部品の前が艦首、90 で右舷。mirror：左舷（z の符号を変えた位置）にも同じ物を置く
+ * - tilt（度）：部品を、原点を通る左右の軸のまわりに後ろへ倒す（上の端が部品の後ろへ寄る）。倒してから yaw で回す。内へ傾いた壁に貼る板（レーダーの面）に使う
  * - 高さが null なら o.dropY(立体の x, z) の高さへ落とす
  * - clear: false を書いた物は、側面図の出っ張りを消さない（舷側の小さい物が、中心線の側の構造まで消さないように）
  * o.X：艦尾からの m → 立体の x。o.onError(誤り, 配置)：あれば、置けない物を飛ばして知らせる（無ければ投げる）
@@ -202,7 +203,7 @@ export function placeParts(mounts, parts, o = {}) {
     }
     return cache.get(id);
   };
-  const put = (id, x, y, z, yaw, flip, clear) => {
+  const put = (id, x, y, z, yaw, flip, clear, tilt) => {
     const g = geo(id);
     if (y === null || y === undefined) {
       if (!o.dropY) throw new Error(`${id}：高さ（y）が無く、落とす先も無い`);
@@ -210,7 +211,8 @@ export function placeParts(mounts, parts, o = {}) {
       if (!Number.isFinite(y)) throw new Error(`${id}：位置（x ${x.toFixed(1)}・z ${z}）の下に面が無く、高さを決められない`);
     }
     const c = Math.cos((yaw || 0) * RAD), s = Math.sin((yaw || 0) * RAD), sg = flip ? -1 : 1;
-    const f = ([px, py, pz]) => { const rx = yaw ? px * c - pz * s : px, rz = yaw ? px * s + pz * c : pz; return [x + rx, y + py, z + sg * rz]; };
+    const ct = Math.cos((tilt || 0) * RAD), st = Math.sin((tilt || 0) * RAD);
+    const f = ([qx, qy, pz]) => { const px = tilt ? qx * ct - qy * st : qx, py = tilt ? qx * st + qy * ct : qy; const rx = yaw ? px * c - pz * s : px, rz = yaw ? px * s + pz * c : pz; return [x + rx, y + py, z + sg * rz]; };
     let pos = mapPos(g.pos, f);
     // 左右を返すと面が裏返るので、頂点の順を入れ替えて外向きに戻す
     if (flip) for (let i = 0; i < pos.length; i += 9) for (let k = 0; k < 3; k++) { const t = pos[i + 3 + k]; pos[i + 3 + k] = pos[i + 6 + k]; pos[i + 6 + k] = t; }
@@ -227,8 +229,8 @@ export function placeParts(mounts, parts, o = {}) {
         }
       } else {
         const [x, y, z] = m.at;
-        put(m.part, X(x), y, z, m.yaw, false, clear);
-        if (m.mirror && z !== 0) put(m.part, X(x), y, -z, m.yaw, true, clear);
+        put(m.part, X(x), y, z, m.yaw, false, clear, m.tilt);
+        if (m.mirror && z !== 0) put(m.part, X(x), y, -z, m.yaw, true, clear, m.tilt);
       }
     } catch (e) {
       if (!o.onError) throw e;

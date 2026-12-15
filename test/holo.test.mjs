@@ -253,8 +253,8 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 196 ＋ 370 = 566px（平面の出典の行と、装備の形の出典の行を含む）。見込みは 20px 以内
-  assert.ok(Math.abs(n1 - n0 - 566) <= 20, `055 の見込み ${n1 - n0}`);
+  // 055（375px）は実際に描くと 196 ＋ 381 = 577px（平面の出典の行と、装備の形の出典の行を含む）。見込みは 20px 以内
+  assert.ok(Math.abs(n1 - n0 - 577) <= 20, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 400);
   // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（平面のある艦級は 45px まで）
   // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）

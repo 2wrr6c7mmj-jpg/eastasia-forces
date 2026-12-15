@@ -629,7 +629,7 @@ test('船体の型（hull.form）と舷の折れ：一番広い所は折れの�
   const { form, knuckle, ...hull0 } = geo.plan.hull;
   const flat = buildShape(T, { ...bare, plan: { ...bare.plan, hull: hull0 } });
   assert.notEqual(holoDigest(flat).digest, holoDigest(b).digest);
-  // 画面と同じ形（上部構造・部品込み）の三角形は上限まで
+  // 上部構造を込めた形の三角形は上限まで（部品込みの形は test/holo-parts.test.mjs の配置の試験が見る）
   assert.ok(holoDigest(buildShape(T, geo)).tris <= 60000);
 });
 
@@ -712,9 +712,9 @@ test('崩れた船体の型・舷の折れ・段・輪郭のずれは組み立�
   assert.equal(h((p) => { p.blocks[0].note = '別の注'; }), h0);
 });
 
-test('055 型（船体の型・折れ・段・部品で組んだ見本）：面と線の座標が、写真で測ったときの形と同じ（型の表・段の結び方・壁の無い線の扱いを変えたら測り直す）', () => {
-  // test/fixtures/holo-plan-digest.json の CN-cls-055 は、checks の数を測ったときの画面の形（部品込み）。
-  // 入力（平面・配置・部品）を直したら測り直して見本を更新する。入力が同じで形だけ変わったら、組み立てを変えたということ
+test('055 型（船体の型・折れ・段で組んだ見本）：面と線の座標が、写真で測ったときの形と同じ（型の表・段の結び方・壁の無い線の扱いを変えたら測り直す）', () => {
+  // test/fixtures/holo-plan-digest.json の CN-cls-055 は、checks の数を測ったときの船体と上部構造の形（部品は含まない）。
+  // 入力（平面）を直したら測り直して見本を更新する。入力が同じで形だけ変わったら、組み立てを変えたということ
   const f = readJson('test/fixtures/holo-plan-digest.json')['CN-cls-055'];
   const geo = holoGeometry(ship('CN-cls-055'));
   assert.equal(createHash('sha256').update(JSON.stringify(geo)).digest('hex').slice(0, 16), f.input, '055 の入力が見本と違う（測り直して test/fixtures/holo-plan-digest.json を更新する）');
