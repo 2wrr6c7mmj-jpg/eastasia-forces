@@ -587,11 +587,19 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
       const lv = pj.blocks.some((b) => b.levels), read = lv || pj.blocks.some((b) => b.profile);
       // 段で組んだ艦級は、上部構造の高さと前後を写真から読んだこと・船体の断面と読めない幅が推定であることを言う（「一部の側面の形」とは言わない）
       if (lv) {
-        assert.ok(html.includes('衛星画像で測った平面に、真横の写真から読んだ上部構造の高さと前後を合わせて組み、ほかの写真と重ねて確かめた推定です'), id);
+        // 確かめの写真が 0 枚の艦級は「確かめた」と言わず、確かめる写真がまだ無いと言う
+        const nShape = pj.checks.filter((c) => c.shape_from).length;
+        if (h.plan.photos === 0) {
+          assert.ok(html.includes('衛星画像で測った平面に、写真から読んだ上部構造の形を合わせて組んだ推定です。形を読んだ写真のほかに、重ねて確かめる写真はまだありません'), id);
+          assert.ok(!html.includes('重ねて確かめた'), id);
+          assert.ok(h.plan.text.includes(`上部構造の形は写真 ${nShape} 枚（`) && h.plan.text.includes('確かめは不十分（写真での確かめはできていない）'), id);
+        } else {
+          assert.ok(html.includes('衛星画像で測った平面に、真横の写真から読んだ上部構造の高さと前後を合わせて組み、ほかの写真と重ねて確かめた推定です'), id);
+          assert.ok(h.plan.text.includes(`上部構造の高さと前後は別の写真 ${nShape} 枚から読んだ`), id);
+        }
         assert.ok(html.includes('船体の断面と水面下は型の既定の形で、衛星画像で読めない幅・舷の傾き・細部とともに推定'), id);
         assert.ok(!html.includes('一部の側面の形'), id);
         assert.equal(h.plan.text.includes('（衛星画像で読めない幅は推定）'), pj.blocks.some((b) => b.src.includes('EST')), id);
-        assert.ok(h.plan.text.includes(`上部構造の高さと前後は別の写真 ${pj.checks.filter((c) => c.shape_from).length} 枚から読んだ`), id);
       } else {
         assert.ok(html.includes(read ? '衛星画像で測った平面と幅に、写真から読んだ一部の側面の形を足して組み、写真と重ねて確かめた推定です' : '衛星画像で測った平面と幅で組んで写真と重ねて確かめた推定です'), id);
         assert.ok(html.includes('舷や上部構造の側面の傾き・断面・細部は推定'), id);
