@@ -40,6 +40,13 @@ function THREE() {
 let cache;
 const built = () => (cache ??= buildHolo(ROOT, classIds));
 const ship = (id) => ships.find((s) => s.id === id);
+/**
+ * 前の作り（1 ブロック 1 平面・直線の船体。段も船体の型も無い）の艦級の写し（test/fixtures/holo-coarse-ships.json）。
+ * 052D 型・054A 型を精密にする前（2026-12-15）の ships.json の行をそのまま凍らせた物で、艦級を精密にしても、
+ * 前の作りの組み立てを見る試験が同じ入力で動き続ける。実物のデータの確かめではない（実物は ship で読む）
+ */
+const coarseShips = readJson('test/fixtures/holo-coarse-ships.json');
+const coarse = (id) => { const s = coarseShips.find((x) => x.id === id); assert.ok(s, `${id} の前の作りの写しが無い`); return structuredClone(s); };
 const without = (s) => { const g = { ...s }; delete g.plan; return g; };
 /** 組んだ立体の面を x で切り、高さ y の線と交わる z の範囲（面が無ければ [Infinity, -Infinity]） */
 function zAt(b, x, y) {
@@ -223,7 +230,7 @@ test('平面のブロック：平面の表の x の折れ目で区間に切っ�
     assert.ok(worst < 0.01, `${id}：ブロックの面が平面の表の z から ${worst.toFixed(3)} m 離れる（折れ目をまたぐ三角）`);
   }
   // 半幅が大きく折れるブロック（6 m → 1 m → 6 m）でも面は表に乗り、折れ目で区間に切る
-  const s = ship('CN-cls-054A'), geo = holoGeometry(s);
+  const s = coarse('CN-cls-054A'), geo = holoGeometry(s);
   const bk = geo.plan.blocks.find((b) => !b.profile && (b.half || b.stbd));
   const [a, c] = bk.x, m = (a + c) / 2;
   const folded = { ...geo, plan: { ...geo.plan, blocks: [{ ...bk, half: [[a, 6], [m, 1], [c, 6]], center: 0, port: undefined, stbd: undefined, slope_deg: 10 }] } };
@@ -791,7 +798,7 @@ test('精密にした艦級（平面に船体の型か段を書いた艦級）�
   const fx = readJson('test/fixtures/holo-plan-digest.json');
   const ids = plans.filter((id) => planDetailed(ship(id).plan));
   assert.ok(ids.includes('CN-cls-055'), '055 型が精密にした艦級に入っていない');
-  assert.equal(planDetailed(ship('CN-cls-052D').plan), false);
+  assert.equal(planDetailed(coarse('CN-cls-052D').plan), false);
   assert.equal(planDetailed(undefined), false);
   for (const id of ids) {
     const f = fx[id];
@@ -857,7 +864,7 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
     assert.ok(Math.abs(d([4, 3, 0]) - 2.4) < 1e-12, '斜辺の外'); assert.ok(Math.abs(d([7, 0, 4]) - 5) < 1e-12); assert.ok(Math.abs(d([0, 6, 4]) - 5) < 1e-12);
     assert.ok(Math.abs(d([0.5, 1, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0]) - 1) < 1e-12, '一直線'); assert.ok(Math.abs(d([3, 4, 0], A, A, A) - 5) < 1e-12, '1 点'); }
   // 前の作り（側面図の押し出し）の艦級は、離れた点があっても止めない（精密にするときに点も読み直す）
-  const d = ship('CN-cls-052D'), dg = holoGeometry(d);
+  const d = coarse('CN-cls-052D'), dg = holoGeometry(d);
   assert.ok(planPointGaps(T, dg, d.plan).some((g) => g.gap > PLAN_POINT_TOL));
   assert.deepEqual(holoPlanBuild(T, dg, d.plan, d.id), { points: 0, max: 0 });
   // 型か段を書けば見る

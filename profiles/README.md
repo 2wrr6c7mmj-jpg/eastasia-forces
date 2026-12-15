@@ -140,6 +140,7 @@ Python 3 と `opencv-python`・`numpy`・`scipy`・`Pillow`、PDF から写真�
 - 精密にした艦級（`hull.form` か `levels` を書いた艦級）の決まり：
   - **回す順**：plan を直す → `python3 profiles/tools/holo_data.py` → `holo_fit.py check … --write` → `holo_data.py` → `node profiles/tools/holo_digest.mjs <艦級> --write`（`holo_data.py` を飛ばすと、古い ships.json で測る・見本が古い入力で止まる）
   - **向きを先に固める**：段を書く前に、形を変えても動かない点（艦首の先・水線の前後・艦尾の甲板の隅）で写真の向きを解き直す。前の作りの点（側面図の屋根の角など）が残っていると、向きが引きずられて目盛（`grid`・`at`）がずれる
+  - 試験（`test/holo-plan.test.mjs`）には、前の作り（段も型も無い平面）の組み立てを実物の艦級で見ている所がある。その艦級を精密にすると落ちるので、ほかの艦級に替えず、前の作りの行を `test/fixtures/holo-coarse-ships.json` に足して `coarse('<艦級>')` で読む形に替える（052D・054A は済み。ひゅうが・003 に頼る試験が残っている）
   - `sources` に書いた写真は、どれも checks が要る。使わなかった写真は `sources` から外す。`clear` には `src`・`conf`・`note` が要り、下限はその範囲の甲板の一番高い所より上
   - 統幕の写真は、Commons に同じ物があっても報道発表の PDF（`https://www.mod.go.jp/js/pdf/<年>/<名前>.pdf` を `pdfimages -j`）から取る（Commons は続けて取ると 429 で止まる）。大きさが checks の `size` と同じ物を使う
   - **確かめの点（checks の keypoints）は、形の角か縁に取る**。点が形の面から 0.5 m を超えて離れると組み立てが止まる（`holoPlanBuild`。画面と同じ形に組み、部品そのものは面に数えない）。手すりの上・アンテナの桁の先・舷の途中のような、形に無い所を読んだ点は使わない。`check` は離れた点を知らせる。前の作り（側面図の押し出し）のままの艦級は見ない（精密にするときに点も読み直す）
