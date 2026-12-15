@@ -13,7 +13,7 @@
   "digest": "302dff830f56a67b"
  },
  "CN-cls-052D": {
-  "input": "c2344b0c0a35e355",
+  "input": "7b4addd9ef14d6e7",
   "tris": 6972,
   "segs": {
    "b": 1632,
@@ -23,7 +23,7 @@
    "sw": 17098,
    "sa": 32
   },
-  "digest": "6c9c02a8ebace8bb"
+  "digest": "aba4f4e4fb2bd2f9"
  },
  "CN-cls-052DL": {
   "input": "2f051ad1376104ea",
