@@ -434,7 +434,7 @@ test('戻る：ヘッダーの右上、検索ボタンの隣に置き、押せ�
   const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
   const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
   const tags = [...header.matchAll(/<a class="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tags, ['brand', 'tsite', 'tsite', 'tsearch', 'tback']);
+  assert.deepEqual(tags, ['brand', 'tsite', 'tsite', 'tsite', 'tsearch', 'tback']);
   assert.match(header, /<a class="tback"[^>]*aria-label="戻る"[^>]*hidden>/);
   assert.match(header, /戻る<\/span><\/a>/);
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
@@ -1889,7 +1889,7 @@ test('長い頁の区切り：艦級の節の見出しは帯、節どうしは�
 });
 
 test('最初の画面：題の下は説明の文でなく使い方の link。ほかの 2 つのサイトへの link は上の帯だけで、題の下に重ねない（2026-12-13）', () => {
-  assert.deepEqual(SISTER_SITES, [['NOTAM Watch', 'https://notam-watch.pages.dev/'], ['東アジア情勢観測', 'https://observatory-watch.pages.dev/']]);
+  assert.deepEqual(SISTER_SITES, [['NOTAM Watch', 'https://notam-watch.pages.dev/'], ['東アジア情勢観測', 'https://observatory-watch.pages.dev/'], ['北朝鮮の発射記録', 'https://dprk-bm-log.pages.dev/']]);
   for (const country of COUNTRY_CODES) {
     const html = page(hashOf('home', null, countryParams(country))).html;
     assert.ok(!html.includes('値ごとに出典と確度'), country);
@@ -1916,14 +1916,14 @@ test('使い方の頁：国・探し方・長い頁・確度・出典・注と�
   for (const w of ['GitHub', 'リポジトリ', 'JSON', '.json', 'data/', 'ではありません', 'とは限りません', '非公式', '参考情報', '保証']) assert.ok(!text.includes(w), w);
 });
 
-test('関連サイト：上の帯に、東アジア情勢観測と NOTAM Watch への link を新しいタブで出し、狭い画面では短い名前にする', () => {
+test('関連サイト：上の帯に、東アジア情勢観測・NOTAM Watch・北朝鮮の発射記録への link を新しいタブで出し、狭い画面では短い名前にする', () => {
   const index = readFileSync(join(ROOT, 'site/index.html'), 'utf8');
   const header = /<header class="top">([\s\S]*?)<\/header>/.exec(index)[1];
   const links = [...header.matchAll(/<a class="tsite" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="([^"（]+)（新しいタブ）"><span class="tl">([^<]+)<\/span><span class="ts">([^<]+)<\/span><span class="tx">↗<\/span><\/a>/g)];
   assert.deepEqual(links.map((m) => m[1]), SISTER_SITES.map(([, url]) => url));
   assert.deepEqual(links.map((m) => m[2]), SISTER_SITES.map(([name]) => name));
   assert.deepEqual(links.map((m) => m[3]), SISTER_SITES.map(([name]) => name));
-  assert.deepEqual(links.map((m) => m[4]), ['NOTAM', '情勢観測']);
+  assert.deepEqual(links.map((m) => m[4]), ['NOTAM', '情勢観測', '北朝鮮']);
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   assert.match(css, /\.tsite \.tl \{ display: none; \}/);
   assert.match(css, /@media \(min-width: 720px\) \{ \.tsite \.tl \{ display: inline; \} \.tsite \.ts \{ display: none; \} \}/);
