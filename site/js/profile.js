@@ -101,7 +101,7 @@ export function holoHtml(cls, h, name) {
   if (!h || !isLocalHolo(h.data) || !h.credit) return '';
   return `<figure class="holo" data-holo="${esc(cls)}">
 <button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">拡大</span><span class="holo-tip" aria-hidden="true">横になぞると回る</span></button>
-<figcaption>${holoCaptionHtml(h)}</figcaption>
+<figcaption><details class="figsrc"><summary>形の出典と作り方</summary>${holoCaptionHtml(h)}</details></figcaption>
 </figure>`;
 }
 

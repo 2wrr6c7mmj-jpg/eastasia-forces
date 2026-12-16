@@ -260,34 +260,13 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 立体の枠 349 × INLINE_RATIO（約 196px）＋ 出典の行の実測（test/holo-heights/CN-cls-055.json の 375）。見込みは 35px 以内
-  // （726 の部品の出典の写真が装備の形の行に足され、375px で行が 1 つ増えた。見込み（584px）は文の幅から数えるので、この 1 行を数えない。site/js/book.js の係数は変えない）
-  // 実測は測り直し（profiles/tools/holo_heights.mjs）で変わるので、数をここに書かずファイルから読む
-  const m055 = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights/CN-cls-055.json'), 'utf8'))['375'];
-  assert.ok(Number.isFinite(m055) && m055 > 0, '055 の実測（375px）が無い');
-  const actual055 = 349 * INLINE_RATIO + m055;
-  assert.ok(Math.abs(n1 - n0 - actual055) <= 35, `055 の見込み ${n1 - n0}・実測 ${actual055.toFixed(0)}`);
-  assert.ok(w1 - w0 > 400);
-  // 全 133 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（部品を置いた艦級は 60px まで、平面のある艦級は 45px まで）
-  // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）
-  const measured = { 375: {}, 1280: {} };
-  for (const f of readdirSync(join(ROOT, 'test/holo-heights'))) {
-    const v = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights', f), 'utf8'));
-    for (const w of ['375', '1280']) measured[w][f.replace(/\.json$/, '')] = v[w];
-  }
-  // 測った後に足した艦級・消えた艦級は飛ばす（測り直しは profiles/tools/holo_heights.mjs）
-  for (const [w, k, fig] of [['375', EST.holo.narrow, 349], ['1280', EST.holo.wide, 718]]) {
-    const ids = Object.keys(measured[w]).filter((id) => d.holo.has(id));
-    assert.ok(ids.length >= 100, `${w}px の測った艦級が少ない（${ids.length}）。測り直す`);
-    for (const id of ids) {
-      const px = measured[w][id];
-      const est = holoEstimate(d.holo.get(id), k) - fig * INLINE_RATIO;
-      // 平面のある艦級は出典の行が長く、束ごとに平面を足すたびに係数を合わせ直すと束どうしで衝突するので、45px まで許す
-      // （係数 site/js/book.js の EST.holo は束の PR では触らず、全部の束が入った後に 1 回だけ合わせ直す）
-      // 部品を置いた艦級は「装備の形」の行が足され（この行は係数を合わせた 2026-12-14 より後にできた）、置く種類と写真が増えると 3 行に折れるので、60px まで許す
-      const tol = d.holo.get(id).parts ? 60 : d.holo.get(id).plan ? 45 : 25;
-      assert.ok(Math.abs(est - px) <= tol, `${w}px の ${id}：見込み ${est.toFixed(0)}・実測 ${px}（許す幅 ${tol}px）`);
-    }
+  // 055（375px）は実際に描くと 立体の枠 349 × INLINE_RATIO（約 196px）＋ 畳んだ「形の出典と作り方」の行（2026-12-16 に測って 36px）。
+  // 出典と作り方は畳んであるので、見込みは文の長さに依らない（前の test/holo-heights/ の実測との突き合わせは要らなくなった）
+  assert.ok(Math.abs(n1 - n0 - (349 * INLINE_RATIO + 36)) <= 2, `055 の見込み ${n1 - n0}`);
+  assert.ok(w1 - w0 > 300);
+  for (const id of d.holo.keys()) {
+    assert.equal(holoEstimate(d.holo.get(id), EST.holo.narrow), 349 * INLINE_RATIO + EST.holo.narrow[1], id);
+    assert.ok(bookBody(d, id).includes('<details class="figsrc"><summary>形の出典と作り方</summary>'), `${id} の出典が畳まれていない`);
   }
 });
 

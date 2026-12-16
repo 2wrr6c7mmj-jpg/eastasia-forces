@@ -1931,3 +1931,29 @@ test('関連サイト：上の帯に、東アジア情勢観測と NOTAM Watch �
   assert.match(/\.brand \{([^}]+)\}/.exec(css)[1], /min-width: 0;/);
   for (const c of ['tsite', 'tsearch', 'tback']) assert.match(new RegExp(`\\.${c} \\{([^}]+)\\}`).exec(css)[1], /flex: none;/, c);
 });
+
+test('出典のまとめ：艦級・装備・個艦の節の末尾に畳んで置き、どの出典の記号も巻末の出典へ飛び、時点の幅を添える', async () => {
+  const { srcSummaryHtml, bookBody: body, shipBody: ship, locate: loc } = await import('../site/js/book.js');
+  const { buildDb: bd, DATA_FILES: DF } = await import('../site/js/db.js');
+  const raw = Object.fromEntries(Object.entries(DF).map(([k, f]) => [k, JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'))]));
+  const d = bd(raw);
+  for (const id of ['CN-cls-055', 'JP-cls-DDG-maya', 'CN-eq-HHQ-9']) {
+    if (!d.byId.has(id)) continue;
+    const html = body(d, id);
+    assert.ok(html.includes('<details class="srcsum">'), id);
+  }
+  const html = ship(d, 'CN-ship-101');
+  assert.ok(html.includes('<details class="srcsum">'));
+  const one = srcSummaryHtml(d, [d.byId.get('CN-cls-055')], 'CN');
+  const hrefs = [...one.matchAll(/class="srcsum-a" href="([^"]+)"/g)].map((m) => decodeURIComponent(m[1].split('/').pop().split('?')[0]));
+  assert.ok(hrefs.length > 0);
+  for (const s of hrefs) assert.ok(loc(d, s, 'CN'), s);
+  assert.match(one, /class="srcsum-d">\d{4}/);
+  assert.equal(srcSummaryHtml(d, [{ id: 'X' }], 'CN'), '');
+});
+
+test('出典の記号を隠すのは長い頁の中だけ（部隊・場所の頁は値ごとの記号を出したまま）', () => {
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(css, /html:not\(\[data-src="show"\]\) \.book \.meta \.src/);
+  assert.ok(!/html:not\(\[data-src="show"\]\) \.meta \.src/.test(css));
+});

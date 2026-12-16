@@ -32,8 +32,7 @@ export function photoHtml(m, { src } = {}) {
 ${img}
 <figcaption>
 ${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}
-<div class="credit">${esc(m.credit)}</div>
-<div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</div>
+<div class="phsrc"><span class="credit" title="${esc(m.credit)}">${esc(m.credit)}</span><span class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</span></div>
 ${isOldCc(m.license.code) && m.commons_file ? `<div class="ttl">題：${esc(m.commons_file)}</div>` : ''}
 <details class="basis"><summary>写っている物 ${confBadge(m.conf)}</summary>
 <dl><dt>根拠</dt><dd>${esc(m.basis)}</dd>

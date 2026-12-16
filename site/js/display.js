@@ -3,6 +3,18 @@
 
 import { esc } from './html.js';
 
+// 値ごとの出典の記号と時点（既定は隠す。節の末尾の「この節の出典」と巻末の出典にまとめてある）
+export const SRC_KEY = 'eastasia-forces-show-src-v1';
+/** 保存した見せ方を html の data-src に当てる（'show' のときだけ値ごとに記号を出す） */
+export function applySrcPref(win = window) {
+  let v = null;
+  try { v = win.localStorage.getItem(SRC_KEY); } catch { v = null; }
+  if (v === 'show') win.document.documentElement.dataset.src = 'show';
+  else delete win.document.documentElement.dataset.src;
+  return v === 'show';
+}
+const srcField = () => `<fieldset class="dset-src"><legend>値ごとの出典の記号</legend><div><button type="button" data-src="hide" aria-pressed="false"><span>隠す</span></button><button type="button" data-src="show" aria-pressed="false"><span>出す</span></button></div></fieldset>`;
+
 /** 選べる色の一覧（丸の並び）を 1 つ描く */
 function swatches(list, field, label) {
   return `<fieldset class="dset-${field}"><legend>${esc(label)}</legend><div>${list
@@ -15,6 +27,7 @@ export function setupDisplay(win = window) {
   const doc = win.document;
   const button = doc.querySelector('.tdisp');
   const theme = win.EastasiaForcesDisplayTheme;
+  applySrcPref(win);
   if (!button) return null;
   if (!theme) {
     button.hidden = true;
@@ -26,13 +39,15 @@ export function setupDisplay(win = window) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', '表示の設定');
   panel.hidden = true;
-  panel.innerHTML = `<div class="dset-h"><h2>表示の設定</h2><button type="button" class="dset-x">閉じる ×</button></div>${swatches(theme.BACKGROUNDS, 'bg', '背景の色')}${swatches(theme.ACCENTS, 'accent', '強調の色')}<p class="dset-note" role="status" hidden>このブラウザでは設定を保存できません。ページを閉じると元に戻ります。</p>`;
+  panel.innerHTML = `<div class="dset-h"><h2>表示の設定</h2><button type="button" class="dset-x">閉じる ×</button></div>${swatches(theme.BACKGROUNDS, 'bg', '背景の色')}${swatches(theme.ACCENTS, 'accent', '強調の色')}${srcField()}<p class="dset-note" role="status" hidden>このブラウザでは設定を保存できません。ページを閉じると元に戻ります。</p>`;
   for (const i of panel.querySelectorAll('i[data-color]')) i.style.background = i.dataset.color;
   doc.body.appendChild(panel);
 
   const mark = () => {
     const now = theme.current();
     for (const b of panel.querySelectorAll('button[data-field]')) b.setAttribute('aria-pressed', String(now[b.dataset.field] === b.dataset.id));
+    const shown = doc.documentElement.dataset.src === 'show';
+    for (const b of panel.querySelectorAll('button[data-src]')) b.setAttribute('aria-pressed', String((b.dataset.src === 'show') === shown));
   };
   const open = (yes) => {
     panel.hidden = !yes;
@@ -46,6 +61,15 @@ export function setupDisplay(win = window) {
     if (b.classList.contains('dset-x')) {
       open(false);
       button.focus();
+      return;
+    }
+    if (b.dataset.src) {
+      let stored = true;
+      try { win.localStorage.setItem(SRC_KEY, b.dataset.src); } catch { stored = false; }
+      if (b.dataset.src === 'show') doc.documentElement.dataset.src = 'show';
+      else delete doc.documentElement.dataset.src;
+      panel.querySelector('.dset-note').hidden = stored;
+      mark();
       return;
     }
     const stored = theme.save({ [b.dataset.field]: b.dataset.id });
