@@ -1120,3 +1120,28 @@ test('051C 型：船体の上の線（hull.top）を写真の主甲板に下げ�
     assert.ok(b0.deck[i] - b.deck[i] >= 0.6, `${x} m の船体の上の線が側面図の線（${b0.deck[i].toFixed(2)} m）から下がっていない（${b.deck[i].toFixed(2)} m）`);
   }
 });
+
+test('054A 型：対潜ロケット発射機（CN-eq-87）が船体の上の面に載り（埋まらない）、塔の上の柱の根元が覆いの台の外にある', () => {
+  const T = THREE();
+  const s = ship('CN-cls-054A'), geo = holoGeometry(s), b = buildShape(T, geo);
+  const Lm = geo.plan.length_m, dx = (b.xb - b.xa) / 360;
+  const deckAt = (m) => { const f = ((m * (b.xb - b.xa)) / Lm) / dx, i = Math.floor(f), u = f - i; return b.deck[i] * (1 - u) + b.deck[i + 1] * u; };
+  const fit = readJson('profiles/fit/CN-cls-054A.json');
+  const rl = fit.mounts.filter((m) => m.part === 'CN-eq-87');
+  assert.equal(rl.length, 1, '054A 型の配置に対潜ロケット発射機（両舷の 1 行）が無い');
+  const box = readJson('profiles/parts/CN-eq-87.json').shapes[0];
+  for (const m of rl) {
+    const d = deckAt(m.at[0]), y = m.at[1] ?? d;
+    assert.ok(Math.abs(y - d) <= 0.15, `対潜ロケット発射機（艦尾から ${m.at[0]} m）の根元 ${y} m が船体の上の面 ${d.toFixed(2)} m から 0.15 m を超えて離れる`);
+    // 右舷の斜め上の写真で、箱の上の縁は約 7.9 m
+    assert.ok(Math.abs(y + box.size[1] - 7.9) <= 0.2, `対潜ロケット発射機の箱の上の縁 ${(y + box.size[1]).toFixed(2)} m が写真の約 7.9 m から 0.2 m を超えて離れる`);
+  }
+  const ped = fit.mounts.find((m) => m.part === 'gen-054a-radome-pedestal');
+  const pole = fit.mounts.find((m) => m.part === 'gen-054a-tower-pole');
+  assert.ok(ped && pole, '054A 型の配置に塔の上の覆いの台か柱が無い');
+  const pp = readJson('profiles/parts/gen-054a-radome-pedestal.json').shapes;
+  const sphereR = Math.max(...pp.find((g) => g.kind === 'lathe').prof.map((q) => q[0]));
+  const fr = pp.find((g) => g.kind === 'frustum');
+  assert.ok(pole.at[0] - ped.at[0] > sphereR, `塔の上の柱の根元（艦尾から ${pole.at[0]} m）が覆いの球（中心 ${ped.at[0]} m・半径 ${sphereR} m）の中にある`);
+  assert.ok(pole.at[1] >= ped.at[1] + fr.h, `塔の上の柱の根元 ${pole.at[1]} m が覆いの台（${ped.at[1]}〜${ped.at[1] + fr.h} m）の高さの中にある`);
+});
