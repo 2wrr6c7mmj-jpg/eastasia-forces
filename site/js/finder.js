@@ -7,9 +7,9 @@ import { currentValues, firstValue, fmtN } from './claims.js';
 import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
-import { head, searchBox, sortShips, collator } from './parts.js';
+import { head, searchBox, sortShips, collator, statusesHtml } from './parts.js';
 import { bookOrder, bookHref } from './book.js';
-import { classLabel, shipLabel, shipParts, hullNumberText } from './names.js';
+import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText } from './names.js';
 
 /** 探し方：[鍵, 名, 例]。例は中国のもの（ほかの国はデータから作る：pathExample） */
 export const FIND_PATHS = [
@@ -33,13 +33,33 @@ const step = (title, body) => (body ? `<section class="fstep"><h2>${esc(title)}<
 /** 飛ぶ先の札（長い頁へ） */
 const goChip = (id, label, country) => `<a class="fchip fgo" href="${esc(bookHref(id, country))}">${label}<span class="go" aria-hidden="true">→</span></a>`;
 
-/** 個艦の札（長い頁の行へ飛ぶ） */
+/**
+ * 1 行 1 項目の一覧（艦種記号の一覧と同じ形）：左に記号（等幅）、名前、右に隻数か状態、› 。
+ * items：{ href, code, name（HTML）, count（隻数）, side（右の HTML）, off（退役など淡く） }
+ */
+export function rowList(items, cls = '') {
+  return `<div class="tlist${cls ? ` ${cls}` : ''}">${items.map((x) => `<a class="trow${x.off ? ' off' : ''}" href="${x.href}"><span class="tc">${x.code ?? ''}</span><span class="tn">${x.name}</span><span class="tk">${x.side ?? (x.count !== undefined ? `${fmtN(x.count)} 隻` : '')}</span></a>`).join('')}</div>`;
+}
+/** 艦級の行：記号（中国は型式の数字、ほかの国は艦種の記号）と名前 */
+function classRow(db, c, href) {
+  const { nato, local } = classParts(c);
+  const cn = !c.country || c.country === 'CN';
+  const code = cn ? String(local).replace(/型$/, '') : primaryType(c) ?? '';
+  const name = cn ? (nato ? `${nato}級` : `${local}`) : classLabel(c);
+  return { href, code: esc(code), name: esc(name), count: (db.shipsByClass.get(c.id) ?? []).length };
+}
+
+/** 個艦の行（長い頁の行へ飛ぶ）：左に番号、右に状態 */
 function shipChips(db, ships) {
   if (!ships.length) return '<p class="none">該当なし</p>';
-  return `<div class="fchips ships">${sortShips(db, ships).map((s) => {
+  return rowList(sortShips(db, ships).map((s) => {
     const st = currentValues(s.status);
-    return `<a class="fchip fship${st.length && !st.includes('active') ? ' off' : ''}" href="${esc(bookHref(s.id))}">${esc(shipLabel(db, s))}</a>`;
-  }).join('')}</div>`;
+    const sp = shipParts(db, s);
+    const code = hullText(sp);
+    const label = shipLabel(db, s);
+    const name = code && label.startsWith(String(code)) ? label.slice(String(code).length).trim() : label;
+    return { href: esc(bookHref(s.id)), code: esc(code ?? ''), name: esc(name || label), side: statusesHtml(s.status), off: st.length && !st.includes('active') };
+  }), 'ships');
 }
 
 // ---- 国 ----
@@ -155,7 +175,7 @@ function byType(db, p, country) {
     return {
       conds,
       body: join([
-        step('艦級', `<div class="fchips">${g.classes.map((x) => fchip(href({ type: g.code, cls: x.id }), esc(classLabel(x)), (db.shipsByClass.get(x.id) ?? []).length)).join('')}</div>`),
+        step('艦級', rowList(g.classes.map((x) => classRow(db, x, href({ type: g.code, cls: x.id }))))),
         `<p class="fgo-row">${goChip(`type-${g.code}`, `${esc(g.code)} の節へ`, country)}</p>`,
       ]),
     };
@@ -187,8 +207,8 @@ function classEnd(db, c) {
 function byClass(db, p, country) {
   const c = db.byId.get(p.cls);
   if (!c || !/-cls-/.test(c.id) || c.country !== country) {
-    const groups = bookOrder(db, country).map((g) => `<div class="fgroup"><div class="fgh"><span class="mono">${esc(g.code)}</span> ${esc(g.ja)}</div><div class="fchips">${g.classes.map((x) => fchip(findHref({ by: 'class', cls: x.id }, country), esc(classLabel(x)), (db.shipsByClass.get(x.id) ?? []).length)).join('')}</div></div>`);
-    return { body: step('艦級', groups.join('')) };
+    const groups = bookOrder(db, country).map((g) => step(`${g.code === '_other' ? '' : `${g.code} `}${g.ja}`, rowList(g.classes.map((x) => classRow(db, x, findHref({ by: 'class', cls: x.id }, country))))));
+    return { body: groups.join('') };
   }
   return { conds: [cond(esc(classLabel(c)), findHref({ by: 'class' }, country))], body: classEnd(db, c) };
 }
@@ -309,7 +329,7 @@ function byBase(db, p, country) {
     const theaters = [...idx.keys()].sort((a, b) => (a === 'none') - (b === 'none') || collator.compare(a, b));
     const count = (m) => new Set([...m.values()].flatMap((x) => [...x])).size;
     if (!idx.has(p.th)) {
-      return { body: step('戦区', `<div class="fchips">${theaters.map((t) => fchip(href({ th: t }), esc(tName(t)), count(idx.get(t)))).join('')}</div>`) };
+      return { body: step('戦区', rowList(theaters.map((t) => ({ href: href({ th: t }), name: esc(tName(t)), count: count(idx.get(t)) })))) };
     }
     th = p.th;
     conds.push(cond(esc(tName(th)), href({})));
@@ -318,7 +338,7 @@ function byBase(db, p, country) {
   const thp = tiered ? { th } : {};
   if (!bases.has(p.base)) {
     const list = [...bases].sort((a, b) => b[1].size - a[1].size || collator.compare(nameOf(db, a[0]), nameOf(db, b[0])));
-    return { conds, body: step('基地・港', `<div class="fchips">${list.map(([pl, set]) => fchip(href({ ...thp, base: pl }), esc(nameOf(db, pl)), set.size)).join('')}</div>`) };
+    return { conds, body: step('基地・港', rowList(list.map(([pl, set]) => ({ href: href({ ...thp, base: pl }), name: esc(nameOf(db, pl)), count: set.size })))) };
   }
   conds.push(cond(esc(nameOf(db, p.base)), href(thp)));
   const ships = [...bases.get(p.base)];
@@ -342,7 +362,7 @@ function byUnit(db, p, country) {
   return {
     conds,
     body: join([
-      kids.length ? step('下の部隊', `<div class="fchips">${kids.map(([u, n]) => fchip(href(u.id), `${esc(nameOf(db, u.id))} <span class="lbl">${esc(firstValue(u.echelon) ?? '')}</span>`, n)).join('')}</div>`) : '',
+      kids.length ? step('下の部隊', rowList(kids.map(([u, n]) => ({ href: href(u.id), name: `${esc(nameOf(db, u.id))} <span class="lbl">${esc(firstValue(u.echelon) ?? '')}</span>`, count: n })))) : '',
       showAll
         ? step(`${nameOf(db, cur)}の個艦 ${ships.length}`, shipChips(db, ships))
         : (direct.length ? step(`${nameOf(db, cur)}に直に属する個艦 ${direct.length}`, shipChips(db, direct)) : `<p class="none">${fmtN(ships.length)} 隻。下の部隊を選んでください</p>`),

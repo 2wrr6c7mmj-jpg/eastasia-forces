@@ -4,7 +4,7 @@
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry } from './route.js';
-import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml } from './claims.js';
+import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN } from './claims.js';
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
 import { galleryHtml } from './media.js';
@@ -88,15 +88,15 @@ function claimCount(node) {
  * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真 1 枚）
  */
 export const EST = {
-  // 係数は 2026-12-16 の HUD の画面（値ごとの出典の記号は隠す・図の出典は畳む・狭い画面の写真は横の帯・広い画面は 2 段）で
+  // 係数は 2026-12-16 の HUD の画面（値ごとの出典の記号は隠す・図の出典と諸元・武装などは畳む・狭い画面の写真は横の帯・広い画面は図が左で値が右）で
   // 全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）
-  cls: { narrow: [190, 45, 50, 128], wide: [189, 43, 24, 29] },
-  eq: { narrow: [270, 0, 55, 164], wide: [214, 0, 37, 102] },
+  cls: { narrow: [439, 46, 7, 146], wide: [413, 43, 0, 20] },
+  eq: { narrow: [269, 0, 55, 175], wide: [277, 0, 53, 171] },
   src: { narrow: 122, wide: 108 },
   // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行
-  prof: { narrow: [349, 120], wide: [600, 84] },
+  prof: { narrow: [349, 120], wide: [591, 82] },
   // 立体：[絵の幅, 畳んだ出典の行]。出典と作り方は畳んであるので、文の長さに依らない
-  holo: { narrow: [349, 36], wide: [600, 36] },
+  holo: { narrow: [349, 36], wide: [591, 36] },
 };
 /** 立体の高さの見込み（絵 ＋ 畳んだ出典の行） */
 export function holoEstimate(h, [w, cap]) {
@@ -208,6 +208,28 @@ export function srcSummaryHtml(db, records, country) {
   return `<details class="srcsum"><summary><span>この節の出典</span><span class="srcsum-c">${used.size}</span></summary><ul>${items.join('')}</ul></details>`;
 }
 
+
+/**
+ * 畳んだ節（艦級の諸元・武装など。初めは閉じ、見出しの横に短い要約）。開くと中身
+ */
+export const fold = (title, body, digest = '') => (body ? `<details class="sec sec-fold"><summary><h2>${esc(title)}</h2>${digest ? `<span class="fold-d">${digest}</span>` : ''}</summary>${body}</details>` : '');
+/** 一覧の項目の数（item ごとに 1 つ） */
+const itemsN = (claims) => {
+  if (!claims?.length) return '';
+  const n = new Set(claims.map((c, i) => c.item ?? `#${i}`)).size;
+  return `${n} 項目`;
+};
+/** 諸元の要約：満載排水量・全長（最初の値） */
+function specDigest(c) {
+  const parts = [];
+  const num = (v) => (v && typeof v === 'object' ? `${fmtN(v.min)}〜${fmtN(v.max)}` : fmtN(v));
+  const disp = [['displacement_full_t', '満載'], ['displacement_t', '排水量'], ['displacement_standard_t', '基準']].find(([k]) => firstValue(c.specs?.[k]) !== undefined);
+  if (disp) parts.push(`${disp[1]} ${num(firstValue(c.specs[disp[0]]))} t`);
+  const len = firstValue(c.specs?.length_m);
+  if (len !== undefined) parts.push(`全長 ${num(len)} m`);
+  return esc(parts.join('・'));
+}
+
 function classBody(db, c) {
   const typeF = (v) => esc(`${v} ${db.typeByCode.get(v)?.name_ja ?? ''}`);
   const variants = db.classVariants.get(c.id) ?? [];
@@ -234,14 +256,14 @@ function classBody(db, c) {
       claimsRow('派生の元', c.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
     ]) + rowNote(c.note)),
-    sec('諸元', kv(specs)),
-    sec('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : ''),
-    sec('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true }) : ''),
-    sec('搭載機器', kv(sensors)),
-    sec('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : ''),
-    sec('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : ''),
-    sec('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : ''),
-    sec('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : ''),
+    fold('諸元', kv(specs), specDigest(c)),
+    fold('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : '', itemsN(c.builders)),
+    fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true }) : '', itemsN(c.armament)),
+    fold('搭載機器', kv(sensors), itemsN(Object.values(c.sensors ?? {}).flat())),
+    fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : '', itemsN(c.aircraft)),
+    fold('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : '', itemsN(c.aviation_facilities)),
+    fold('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : '', itemsN(c.boats)),
+    fold('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : '', itemsN(c.capacity)),
     sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', 'sec-wide'),
     srcSummaryHtml(db, [c], c.country),
   ]);
