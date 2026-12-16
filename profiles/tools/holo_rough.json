@@ -188,6 +188,56 @@
    "kind": "borrow",
    "from": "CN-cls-909A",
    "note": "909A型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も909A型の値（推定）"
+  },
+  "JP-cls-abukuma": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-uraga": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-awaji": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-hirashima": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-enoshima": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-hibiki": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-towada": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-kashima": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-asuka": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-tenryu": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
   }
  }
 }
