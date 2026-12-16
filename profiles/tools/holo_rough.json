@@ -338,6 +338,61 @@
    "kind": "estimate",
    "template": "sub",
    "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-FFX-III": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-PKMR": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-PKM": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-LST-II": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-MLS-II": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-MLS": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-ATH": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-AOE-II": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-choehyon": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-nampo-corvette": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-sariwon": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
   }
  }
 }
