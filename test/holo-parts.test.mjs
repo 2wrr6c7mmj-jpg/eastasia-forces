@@ -548,7 +548,7 @@ test('部品のファイル：名前は ID と同じ（違えば止める）。�
 
 test('2 巡目の装備の部品：どれも面を持ち、甲板に載る部品は底が原点の高さ（浮き・埋まりなし）、壁に貼る板は原点が面の真ん中', () => {
   const onDeck = ['RU-eq-AK-630', 'RU-eq-AK-130', 'gen-ak-100', 'RU-eq-AK-176', 'CN-eq-H-PJ-17', 'gen-oto-76', 'gen-bofors-40', 'gen-mk38',
-    'gen-kashtan', 'gen-goalkeeper', 'gen-mk15-searam', 'gen-mk49-ram', 'gen-p270-quad', 'gen-kh35-quad', 'gen-mk141-quad', 'gen-type90-ssm-quad',
+    'gen-kashtan', 'gen-goalkeeper', 'gen-mk15-searam', 'gen-mk49-ram', 'gen-mk46', 'gen-p270-quad', 'gen-kh35-quad', 'gen-mk141-quad', 'gen-type90-ssm-quad',
     'gen-hf2-quad', 'gen-hf3-quad', 'gen-mk143-abl', 'gen-mk29', 'gen-mk26', 'gen-mk13', 'gen-3k95-hatch', 'gen-rbu-6000', 'gen-rbu-1000',
     'gen-mk137', 'gen-sps-48', 'gen-sps-49', 'gen-spq-9b', 'gen-rhib-7m', 'gen-launch-11m', 'gen-mk41-8cell', 'CN-eq-H-AKJ-16',
     'gen-052d-vls-aft', 'gen-052d-vls-fwd', 'gen-054a-vls', 'gen-055-vls-aft', 'gen-055-vls-fwd', 'CN-eq-517', 'gen-052dl-aft-array'];
