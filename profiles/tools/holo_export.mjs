@@ -124,7 +124,8 @@ const bow = P.reduce((m, p) => (p[0] > m[0] || (p[0] === m[0] && p[1] > m[1]) ? 
 const stern = P.reduce((m, p) => (p[0] < m[0] || (p[0] === m[0] && p[1] > m[1]) ? p : m));
 const top = P.reduce((m, p) => (p[1] > m[1] ? p : m));
 const deck = []; for (let i = 0; i <= 60; i++) { const x = xa + ((xb - xa) * i) / 60; deck.push([+x.toFixed(2), +topAt(Math.min(xb - 1e-3, Math.max(xa + 1e-3, x))).toFixed(2)]); }
-const deckLine = b.deck.map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
+// 写真の「上部」を切り分ける線：船体の上の縁（舷の壁のある範囲は壁の上の縁。壁は船体の一部で、上部に数えない）
+const deckLine = (b.rim ? b.deck.map((y, i) => (b.rim[i] === null ? y : Math.max(y, b.rim[i]))) : b.deck).map((y, i) => [+(xa + ((xb - xa) * i) / (b.deck.length - 1)).toFixed(2), +y.toFixed(2)]).filter((_, i) => i % 6 === 0);
 const points = { bow_tip: [bow[0], bow[1], 0], stern_top: [stern[0], stern[1], 0], highest: [top[0], top[1], 0] };
 writeFileSync(out, JSON.stringify({ id: cid, which, L: s.L, B: b.B, H: b.H, xa, xb, length_m: plan?.length_m ?? null, shape: plan ? planShapeHash(plan, s.outline) : null, points, top: deck, deck: deckLine, kp, parts: placedParts, partErrors: b.partErrors, auto, roof, roof_error: roofError, wall_panels: wallPanels, tris }));
 console.log(cid, which, '三角形', tris.length / 9, '線', JSON.stringify(b.segs));

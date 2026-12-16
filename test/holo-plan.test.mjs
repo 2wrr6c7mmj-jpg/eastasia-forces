@@ -1123,6 +1123,150 @@ test('051C 型：船体の上の線（hull.top）を写真の主甲板に下げ�
   }
 });
 
+// ---- 舷の壁（hull.top の bulwark）----
+
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}：${a} と ${b} の差が ${tol} を超える`);
+/** 組んだ立体の面を x で切り、高さ y の線と交わる z を全部（小さい順、0.01 m に丸めて重ねを除く） */
+function zCross(b, x, y) {
+  const T = THREE(), out = [];
+  const v = new T.Vector3();
+  b.G.traverse((o) => {
+    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice) return;
+    const p = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : p.count;
+    for (let i = 0; i < n; i += 3) {
+      const P = [0, 1, 2].map((k) => v.fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).clone());
+      const pts = [];
+      for (let k = 0; k < 3; k++) { const a = P[k], c = P[(k + 1) % 3]; if ((a.x - x) * (c.x - x) < 0) pts.push(a.clone().lerp(c, (x - a.x) / (c.x - a.x))); }
+      if (pts.length !== 2) continue;
+      const [a, c] = pts;
+      if ((a.y - y) * (c.y - y) > 0 || a.y === c.y) continue;
+      out.push(+(a.z + ((c.z - a.z) * (y - a.y)) / (c.y - a.y)).toFixed(2));
+    }
+  });
+  return [...new Set(out)].sort((p, q) => p - q);
+}
+
+test('舷の壁（hull.top の bulwark）：下げた甲板の両舷に、甲板の縁から上の縁（書かなければ側面図の線）まで厚さ t の壁を立てる。範囲の外と bulwark を書かない範囲の形は変えない', () => {
+  const T = THREE();
+  // 051C 型の平面から hull.top を外し（側面図の線のまま）、試しの範囲を書いて組む
+  const s = ship('CN-cls-051C'), geo1 = holoGeometry(s);
+  const { top: _top, ...hull0 } = geo1.plan.hull, geo = { ...geo1, plan: { ...geo1.plan, hull: hull0 } };
+  const b0 = buildShape(T, geo), Lm = geo.plan.length_m, PX = (x) => b0.xa + (x * (b0.xb - b0.xa)) / Lm, dx = (b0.xb - b0.xa) / 360;
+  const mk = (top) => buildShape(T, { ...geo, plan: { ...geo.plan, hull: { ...geo.plan.hull, top } } });
+  const bt = mk([{ x: [128, 134], y: 5.8 }]);
+  const bw = mk([{ x: [128, 134], y: 5.8, bulwark: { t: 0.3 } }]);
+  // 甲板の線は bulwark が無いときと同じ。上の縁は範囲の中だけ側面図の線（下げる前の線）で、外は null
+  assert.deepEqual(bw.deck, bt.deck);
+  assert.equal(bt.rim, undefined, 'bulwark を書かない範囲で rim が出る');
+  let inside = 0;
+  bw.rim.forEach((r, i) => {
+    const m = (i * dx * Lm) / (b0.xb - b0.xa);
+    if (m >= 128 - 1e-9 && m <= 134 + 1e-9) { inside++; assert.equal(r, b0.deck[i], `${m.toFixed(2)} m の壁の上の縁が側面図の線でない`); }
+    else assert.equal(r, null, `${m.toFixed(2)} m（範囲の外）に壁の上の縁がある`);
+  });
+  assert.ok(inside > 5, '範囲の中の点が無い（試験が何も見ていない）');
+  // 131 m：甲板（5.8 m）と上の縁（側面図の線 約 7.1 m）の間の 6.5 m で、両舷に壁の外と内の面（4 つ）。内の面は外から 0.3 m 内。
+  // bulwark が無ければ 6.5 m に面は無い。甲板より下（5.5 m）は船体の両舷だけで、bulwark の有無で同じ
+  const x = PX(131), top = b0.deck[Math.round((x - b0.xa) / dx)];
+  assert.ok(top > 6.8, '131 m の側面図の線が 6.8 m より低い（試験の前提が変わった）');
+  const w = zCross(bw, x, 6.5);
+  assert.equal(w.length, 4, `131 m・6.5 m の壁の面が 4 つでない（${w}）`);
+  near(w[1] - w[0], 0.3, 0.02, '左舷の壁の厚さ'); near(w[3] - w[2], 0.3, 0.02, '右舷の壁の厚さ');
+  assert.deepEqual(zCross(bt, x, 6.5), [], 'bulwark が無いのに 6.5 m に面がある');
+  assert.deepEqual(zCross(bw, x, 5.5), zCross(bt, x, 5.5), '甲板より下の船体の幅が変わった');
+  // 壁の外の面は船体の甲板の縁（甲板の高さの直上の船体の幅）と同じ
+  const hz = zAt(bw, x, 5.75);
+  near(w[0], hz[0], 0.05, '左舷の壁の外の面'); near(w[3], hz[1], 0.05, '右舷の壁の外の面');
+  // 上の縁より上には面が無い。範囲の外（120 m・6.5 m）と bulwark の無い範囲の形は変わらない
+  assert.deepEqual(zCross(bw, x, top + 0.05), [], '壁の上の縁より上に面がある');
+  assert.deepEqual(zCross(bw, PX(120), 6.5), zCross(b0, PX(120), 6.5), '範囲の外の 120 m の面が変わった');
+  assert.deepEqual(holoDigest(mk([{ x: [128, 134], y: 5.8 }])), holoDigest(bt), 'bulwark を書かない範囲の形が鍵の有無で変わる');
+  // 上の縁を書けば（表）その高さ。艦首へ細る所でも内の面は中心線を越えない
+  const by = mk([{ x: [128, 134], y: 5.8, bulwark: { t: 0.3, y: [[128, 6.6], [134, 6.6]] } }]);
+  assert.equal(zCross(by, x, 6.55).length, 4); assert.deepEqual(zCross(by, x, 6.65), []);
+  const bb = mk([{ x: [146, 154], y: [[146, 6.6], [154, 6.4]], bulwark: { t: 1 } }]);
+  for (const m of [150, 153]) { const z = zCross(bb, PX(m), 6.9); assert.ok(z.length >= 2 && z.every((v, i) => !i || v >= z[i - 1]), `${m} m の壁`); }
+  // 壁は甲板に落とす物の落ちる先になる（中心線は甲板、舷の縁の内は壁の上の縁）
+  const ray = new T.Raycaster(), meshes = []; bw.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part) meshes.push(o); });
+  const drop = (z) => { ray.set(new T.Vector3(x, 50, z), new T.Vector3(0, -1, 0)); return ray.intersectObjects(meshes, false)[0]?.point.y; };
+  near(drop(0), 5.8, 0.01, '中心線の甲板');
+  near(drop(w[3] - 0.15), top, 0.05, '右舷の壁の上の縁');
+});
+
+test('崩れた舷の壁（hull.top の bulwark）は組み立てで止め、形の hash は厚さと上の縁で変わる', () => {
+  const s = ship('CN-cls-051C');
+  const srcId = s.plan.sources.find((q) => q.kind === 'analysis')?.id;
+  // 051C 型の hull.top の艦首の範囲（122.2〜133.5 m を 6.4 m に下げる）に壁を足す。側面図の線はここで 7.07〜7.2 m
+  const i = s.plan.hull.top.findIndex((t) => t.x[0] === 122.2);
+  assert.ok(i >= 0, '051C 型の hull.top に 122.2 m からの範囲が無い（試験の前提が変わった）');
+  const run = (f) => { const p = structuredClone(s.plan); p.hull.top[i].bulwark = { t: 0.3 }; f(p, p.hull.top[i]); return () => holoPlan(p, s); };
+  const bad = (f, re) => assert.throws(run(f), re);
+  // 正しく書いた鍵は形の確かめまで進み、形が変わったので測り直しを求める所で止まる。conf は bulwark の項目を持てる
+  assert.throws(run(() => {}), /今の形で測ったものでない/);
+  assert.throws(run((p, t) => { t.bulwark.y = [[122.2, 7.0], [133.5, 7.3]]; t.conf = { x: 'B', y: 'B', bulwark: 'C' }; }), /今の形で測ったものでない/);
+  bad((p, t) => { t.bulwark = 0.3; }, /hull\.top\[\d\]\.bulwark が \{t, y\} でない/);
+  bad((p, t) => { t.bulwark.z = 1; }, /hull\.top\[\d\]\.bulwark に未知の鍵 z/);
+  bad((p, t) => { delete t.bulwark.t; }, /bulwark\.t（undefined）が 0\.05〜1 m の外/);
+  bad((p, t) => { t.bulwark.t = 0.04; }, /bulwark\.t（0\.04）が 0\.05〜1 m の外/);
+  bad((p, t) => { t.bulwark.t = 1.2; }, /bulwark\.t（1\.2）が 0\.05〜1 m の外/);
+  bad((p, t) => { t.bulwark.y = '7'; }, /bulwark\.y が高さ/);
+  bad((p, t) => { t.bulwark.y = [[122.2, 7.0], [133, 7.3]]; }, /bulwark\.y の表の両端の m が x の範囲の両端/);
+  bad((p, t) => { t.bulwark.y = [[122.2, 7.0], [122.2, 7.1], [133.5, 7.3]]; }, /bulwark\.y の表が、艦尾から艦首へ並ぶ/);
+  // 上の縁は甲板（6.4 m）より 0.1 m 以上上：6.5 m は通り、6.45 m は止まる。側面図の線から 3 m まで
+  assert.throws(run((p, t) => { t.bulwark.y = 6.5; }), /今の形で測ったものでない/);
+  bad((p, t) => { t.bulwark.y = 6.45; }, /bulwark の上の縁（x .* で 6\.45 m）が、甲板（6\.4 m）より 0\.1 m 以上高くない/);
+  bad((p, t) => { t.bulwark.y = 10.5; }, /bulwark\.y（x .* で 10\.5 m）が、側面図の甲板の線（.*）から 3 m を超えて離れる/);
+  bad((p, t) => { t.conf = { bulwarkx: 'C' }; }, /conf に無い項目 bulwarkx/);
+  // 形の hash：壁の有無・厚さ・上の縁で変わる（注・確度では変わらない）
+  const h = (f) => { const p = structuredClone(s.plan); f(p.hull.top[i]); return planShapeHash(p, s.outline); };
+  const h0 = h(() => {}), h1 = h((t) => { t.bulwark = { t: 0.3 }; });
+  assert.notEqual(h1, h0);
+  assert.notEqual(h((t) => { t.bulwark = { t: 0.4 }; }), h1);
+  assert.notEqual(h((t) => { t.bulwark = { t: 0.3, y: 7.2 }; }), h1);
+  assert.equal(h((t) => { t.bulwark = { t: 0.3 }; t.note = '別の注'; t.conf = 'C'; }), h1);
+  assert.ok(srcId);
+});
+
+test('052C・052D 型：艦首の甲板を舷の壁（bulwark）の内に下げ、主砲の根元が甲板に載る（0.15 m 以内）。壁の上の縁は側面図の線のまま', () => {
+  const T = THREE();
+  for (const [id, part] of [['CN-cls-052C', 'CN-eq-H-PJ-87'], ['CN-cls-052D', 'CN-eq-H-PJ-45']]) {
+    const s = ship(id), geo = holoGeometry(s), b = buildShape(T, geo);
+    const Lm = geo.plan.length_m, dx = (b.xb - b.xa) / 360;
+    const at = (arr, m) => { const f = ((m * (b.xb - b.xa)) / Lm) / dx, i = Math.floor(f), u = f - i; return arr[i] * (1 - u) + arr[i + 1] * u; };
+    const { top: _top, ...hull0 } = geo.plan.hull, b0 = buildShape(T, { ...geo, plan: { ...geo.plan, hull: hull0 } });
+    const gun = readJson(`profiles/fit/${id}.json`).mounts.find((m) => m.part === part);
+    assert.ok(gun && typeof gun.at[1] === 'number', `${id} の主砲の高さが書いていない`);
+    const d = at(b.deck, gun.at[0]);
+    assert.ok(Math.abs(gun.at[1] - d) <= 0.15, `${id} の主砲の根元 ${gun.at[1]} m が甲板 ${d.toFixed(2)} m から 0.15 m を超えて離れる`);
+    // 主砲の所の壁：上の縁は側面図の線で、甲板より 0.6 m 以上高い。両舷に壁の面がある
+    const r = at(b.rim, gun.at[0]), r0 = at(b0.deck, gun.at[0]);
+    near(r, r0, 1e-6, `${id} の主砲の所の壁の上の縁が側面図の線でない`);
+    assert.ok(r - d >= 0.6, `${id} の主砲の所の壁が甲板より 0.6 m 以上高くない（${(r - d).toFixed(2)} m）`);
+    const x = b.xa + (gun.at[0] * (b.xb - b.xa)) / Lm;
+    assert.equal(zCross(b, x + 3, (r + d) / 2).filter((z) => Math.abs(z) > 2).length, 4, `${id} の主砲の前の壁の面が 4 つでない`);
+  }
+});
+
+test('道具（holo_export.mjs）：写真の「上部」を切り分ける線（deck）は、舷の壁のある範囲では壁の上の縁（壁は船体で上部に数えない）、ほかは甲板の線', () => {
+  const T = THREE();
+  const dir = mkdtempSync(join(tmpdir(), 'holo-rim-'));
+  try {
+    const out = join(dir, 'o.json');
+    execFileSync('node', [join(ROOT, 'profiles/tools/holo_export.mjs'), 'CN-cls-052C', 'new', out], { cwd: ROOT, stdio: 'pipe' });
+    const o = JSON.parse(readFileSync(out, 'utf8'));
+    const b = buildShape(T, holoGeometry(ship('CN-cls-052C')));
+    assert.ok(b.rim, '052C 型に舷の壁が無い（試験の前提が変わった）');
+    let inRim = 0;
+    o.deck.forEach(([x, y], k) => {
+      const i = k * 6, r = b.rim[i];
+      assert.ok(Math.abs(x - (b.xa + i * ((b.xb - b.xa) / 360))) < 0.01);
+      if (r === null) assert.equal(y, +b.deck[i].toFixed(2));
+      else { inRim++; assert.equal(y, +Math.max(r, b.deck[i]).toFixed(2), `${x} の切り分けの線が壁の上の縁でない`); assert.ok(y > b.deck[i] + 0.3); }
+    });
+    assert.ok(inRim >= 3, '壁の範囲の点が無い（試験が何も見ていない）');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('054A 型：対潜ロケット発射機（CN-eq-87）が船体の上の面に載り（埋まらない）、塔の上の柱の根元が覆いの台の外にある', () => {
   const T = THREE();
   const s = ship('CN-cls-054A'), geo = holoGeometry(s), b = buildShape(T, geo);
