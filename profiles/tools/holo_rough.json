@@ -283,6 +283,61 @@
    "kind": "estimate",
    "template": "landing_craft",
    "note": "側面の図・写真が無いので、艦種の型（揚陸艇）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-haikun": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-yungjin": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-minjiang": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-yushan": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-chungho": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-wuyi": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-panshih": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "TW-cls-dawu": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-KSS-III": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KR-cls-KSS-III-B2": {
+   "kind": "borrow",
+   "from": "KR-cls-KSS-III",
+   "note": "島山安昌浩級の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
+  },
+  "KR-cls-KSS-I": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
   }
  }
 }
