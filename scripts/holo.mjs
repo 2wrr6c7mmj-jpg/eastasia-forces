@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
-import { deckLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
+import { deckLine, hullTopLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
 
@@ -62,13 +62,16 @@ export const PLAN_MIN_PHOTOS = 3;
 export const PLAN_MIN_KEYPOINTS = 8;
 /** 写真の水平の画角の幅（度。holo_fit.py の FOV_DEG と同じ） */
 export const PLAN_FOV_DEG = [3, 60];
+/** 船体の上の線（plan の hull.top）を側面図の甲板の線から動かせる幅（m） */
+export const PLAN_HULL_TOP_MAX = 3;
 /** 点のずれ（reproj_px）の上限：写真の幅の 2% */
 export const PLAN_MAX_REPROJ = 0.02;
 
 const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 'decks', 'blocks', 'fins', 'clear', 'checks', 'note', 'from', 'photo_shortage', 'y_scale']);
 const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
 const META_KEYS = ['name', 'src', 'conf', 'note'];
-const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'form', 'knuckle', 'src', 'conf', 'note']);
+const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'form', 'knuckle', 'top', 'src', 'conf', 'note']);
+const HULL_TOP_KEYS = new Set(['x', 'y', 'src', 'conf', 'note']);
 const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
 const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']);
 const LEVEL_KEYS = new Set([...SHAPE_KEYS, 'y']);
@@ -82,6 +85,7 @@ const CONF_KEYS = {
   deck: new Set(['outline', 'y']),
   block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']),
   clear: new Set(['x', 'y']),
+  hull_top: new Set(['x', 'y']),
   fin: new Set(['x', 'y', 'span', 'tip', 't']),
   y_scale: new Set(['v']),
 };
@@ -115,7 +119,7 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undef
 export function planShapeOf(plan) {
   const g = { length_m: plan.length_m };
   if (plan.hull_beam !== undefined) g.hull_beam = plan.hull_beam;
-  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n', 'form', 'knuckle']) };
+  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n', 'form', 'knuckle']), ...(plan.hull?.top ? { top: plan.hull.top.map((t) => pick(t, ['x', 'y'])) } : {}) };
   if (plan.y_scale !== undefined) g.y_scale = plan.y_scale.v;
   g.decks = (plan.decks ?? []).map((d) => pick(d, ['y', ...SHAPE_KEYS]));
   g.blocks = (plan.blocks ?? []).map((b) => ({ ...pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']), ...(b.levels ? { levels: b.levels.map((l) => pick(l, ['y', ...SHAPE_KEYS])) } : {}) }));
@@ -223,7 +227,9 @@ export function holoPlan(plan, s, ctx = {}) {
   // 倍率を掛けた側面図の甲板の線（張り出す板の高さ・clear の下限と比べる。plan の高さは実際の高さ）
   const ysc = plan.y_scale?.v ?? 1;
   const dl = deckLine(s.outline.map(([x, y]) => [x, y * ysc]), s.sub);
-  const deckAt = (x) => dl.deckAt(dl.xa + (x * (dl.xb - dl.xa)) / Lm);
+  const toX = (x) => dl.xa + (x * (dl.xb - dl.xa)) / Lm;
+  // 張り出す板・clear と比べる甲板の線は、hull.top を書いた艦級では置き換えた後の線（下で確かめてから置き換える）
+  let deckAt = (x) => dl.deckAt(toX(x));
   const sub = s.sub === true;
   // 船体
   const h = plan.hull;
@@ -254,6 +260,32 @@ export function holoPlan(plan, s, ctx = {}) {
   if (h.form !== undefined && Object.hasOwn(HULL_FORMS, h.form) && h.flare_deg !== undefined) { const mx = hullFlareMax(HULL_FORMS[h.form]); if (h.flare_deg < 0 || h.flare_deg > mx) fail(`hull.flare_deg（${h.flare_deg}）が、船体の型 ${h.form} と書くときの 0〜${mx} の外（型の表の比で艦首の角も開く。60° を超えると艦首の水線が潰れる）`); }
   if (h.form !== undefined && !Object.hasOwn(HULL_FORMS, h.form)) fail(`hull.form（${h.form}）が船体の型（${Object.keys(HULL_FORMS).join('・')}）に無い`);
   meta(h, 'hull', 'hull');
+  // 船体の上の線（x の範囲ごとに、側面図の甲板の線を写真の主甲板の高さに置き換える）
+  if (h.top !== undefined) {
+    if (!Array.isArray(h.top) || !h.top.length) fail('hull.top が範囲の並びでない');
+    h.top.forEach((t, i) => {
+      const w = `hull.top[${i}]`;
+      if (!t || typeof t !== 'object' || Array.isArray(t)) fail(`${w} が {x, y, src, conf} でない`);
+      const k = unknownKey(t, HULL_TOP_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+      if (!Array.isArray(t.x) || t.x.length !== 2 || !num(t.x[0]) || !num(t.x[1]) || t.x[0] >= t.x[1] || t.x[0] < 0 || t.x[1] > Lm) fail(`${w}.x が 0〜全長の中の [艦尾側, 艦首側] でない`);
+      if (i && t.x[0] < h.top[i - 1].x[1]) fail(`${w}.x が前の範囲と重なるか、艦尾から艦首の順に並ばない`);
+      const tab = Array.isArray(t.y);
+      if (tab) {
+        if (t.y.length < 2 || !t.y.every((q, j) => Array.isArray(q) && q.length === 2 && num(q[0]) && num(q[1]) && (!j || q[0] > t.y[j - 1][0]))) fail(`${w}.y の表が、艦尾から艦首へ並ぶ [m, 高さ] の 2 行以上でない`);
+        if (Math.abs(t.y[0][0] - t.x[0]) > 1e-6 || Math.abs(t.y[t.y.length - 1][0] - t.x[1]) > 1e-6) fail(`${w}.y の表の両端の m が x の範囲の両端（${t.x[0]}・${t.x[1]}）と違う`);
+      } else if (!num(t.y)) fail(`${w}.y が高さ（数）か [m, 高さ] の表でない`);
+      // 側面図の甲板の線から PLAN_HULL_TOP_MAX m までだけ動かす（桁の打ち間違い・ほかの範囲の写し間違いを止める）
+      for (let q = 0; q <= 20; q++) {
+        const x = t.x[0] + ((t.x[1] - t.x[0]) * q) / 20, d = deckAt(x);
+        const y = tab ? (() => { for (let j = 1; j < t.y.length; j++) if (x <= t.y[j][0] + 1e-9) { const [x0, v0] = t.y[j - 1], [x1, v1] = t.y[j]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); } return t.y[t.y.length - 1][1]; })() : t.y;
+        if (y <= 0) fail(`${w}.y（x ${x.toFixed(1)} で ${y}）が水線より上でない`);
+        if (Math.abs(y - d) > PLAN_HULL_TOP_MAX) fail(`${w}.y（x ${x.toFixed(1)} で ${+y.toFixed(2)} m）が、側面図の甲板の線（${d.toFixed(2)} m）から ${PLAN_HULL_TOP_MAX} m を超えて離れる`);
+      }
+      meta(t, w, 'hull_top');
+    });
+    const D = hullTopLine(dl.DECK, dl, h.top, toX);
+    deckAt = (x) => dl.at(D, toX(x));
+  }
   // 張り出す板
   const decks = plan.decks ?? [];
   if (!Array.isArray(decks)) fail('decks が並びでない');
