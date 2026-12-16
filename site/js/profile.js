@@ -47,7 +47,7 @@ export function holoGlbHtml(h) {
   const g = h.glb;
   if (!g || !isLocalGlb(g.path) || typeof g.text !== 'string') return '';
   const links = (Array.isArray(g.links) ? g.links : []).filter((l) => Array.isArray(l) && /^https:\/\/[^\s"<>]+$/.test(l[1] ?? '')).map(([label, url]) => extLink(url, label));
-  return `<div class="holo-plan">${esc(g.text)}${links.length ? `<span class="sep">｜</span>${links.join('<span class="sep">｜</span>')}` : ''}</div><div class="holo-note">${esc(g.note ?? '')}</div>`;
+  return `<div class="holo-glb-src">${esc(g.text)}${links.length ? `<span class="sep">｜</span>${links.join('<span class="sep">｜</span>')}` : ''}</div><div class="holo-note">${esc(g.note ?? '')}</div>`;
 }
 
 /**

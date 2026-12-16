@@ -249,7 +249,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-cap { display: contents; }
 .holo-cap[hidden] { display: none; }
 .holo-note { color: var(--dim); overflow-wrap: anywhere; }
-.holo-plan { color: var(--dim); overflow-wrap: anywhere; }
+.holo-plan, .holo-glb-src { color: var(--dim); overflow-wrap: anywhere; }
 /* 立体の拡大の枠：横に送らず、描く所を画面の高さに合わせる。描く所の中のなぞりは回す・拡大縮小に使う */
 .holo-dlg { overflow-x: hidden; }
 .holo-stage { position: relative; height: min(64dvh, 720px); min-height: 240px; background: #0b0f14; touch-action: none; overscroll-behavior: contain; }
