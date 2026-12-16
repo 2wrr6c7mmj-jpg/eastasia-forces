@@ -1,0 +1,192 @@
+{
+ "class": "JP-cls-asahi",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "ピットロード J85SP（1/700 海上自衛隊 護衛艦 DD-120 しらぬい）の説明書の塗装図（あさひ 119 の左舷・右舷の側面と平面、1/700）",
+   "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "甲板の縁の半幅（平面の影絵、最大 9.15 m）・舷の縁の高さ（艦尾 6.2 m、艦首 9.6 m）・艦首の材と艦尾の端・船底の線（−4.4 m、艦首の下のソナーの膨らみ −6.85 m）は図面から読んだ。水線は図面の黒い帯と赤い船底の境。舵・推進器・軸・ひれは置かない。断面の丸みは推定"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の後ろの壁（足元 28.0 m から屋根 13.5 m の 31.4 m へ傾く）と屋根、平面の外形"
+  },
+  {
+   "node": "ss-hangar-top",
+   "kind": "superstructure",
+   "name": "格納庫の上の段（後ろの近接防御の台）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の段（33.3〜45 m、屋根 15.9 m）。幅は推定"
+  },
+  {
+   "node": "ss-aft-01",
+   "kind": "superstructure",
+   "name": "煙突のまわりの甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の屋根 12.0 m（45〜68 m）と平面の角を落とした外形（半幅 8.3 m）"
+  },
+  {
+   "node": "ss-funnel-aft",
+   "kind": "superstructure",
+   "name": "後ろの煙突",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の前後（53〜59.7 m）と黒い頭 18.5 m、平面の外形（半幅 4.3 m）"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "01 甲板の層（舷と一続き）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 01 甲板の屋根 8.3 m と平面の外形（前は 104 m から 109 m へ角を落とす）"
+  },
+  {
+   "node": "ss-funnel-fwd",
+   "kind": "superstructure",
+   "name": "前の煙突",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の前後（78〜84.5 m）と黒い頭 19.0 m、平面の暗い四角（半幅 3.8 m）と外形（半幅 4.8 m）"
+  },
+  {
+   "node": "ss-fwd-mid",
+   "kind": "superstructure",
+   "name": "煙突と艦橋の間の甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の屋根 12.5 m と平面の外形（半幅 5.0 m）"
+  },
+  {
+   "node": "ss-fwd-ciws",
+   "kind": "superstructure",
+   "name": "前の近接防御の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の台（104.5〜110.5 m、屋根 11.4 m）と平面の前の四角（半幅 3.7 m）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋（OPY-1 の面の壁）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の八角（前の斜めの面 106.6 m・半幅 4.0 m → 102.2 m・8.3 m、後ろの斜めの面 94.0 → 90.0 m）と側面の前の壁・屋根 22.0 m。屋根の幅は推定。斜めの壁は平らな面になるよう屋根の角を合わせた"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マストの台",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の艦橋の上の台形（28 m まで）。幅は推定"
+  },
+  {
+   "node": "eq-opy-fwd",
+   "kind": "equipment",
+   "name": "前の OPY-1 の面（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の前の面（100.9〜104.3 m、16.2〜19 m）。艦橋の前の斜めの壁に貼った板"
+  },
+  {
+   "node": "eq-opy-aft",
+   "kind": "equipment",
+   "name": "後ろの OPY-1 の面（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の後ろの面（93.4〜95.8 m、17〜21 m）。艦橋の後ろの斜めの壁に貼った板"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マストの台と柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の台（28〜29.5 m）と格子のマスト（40 m まで）。格子は柱にした"
+  },
+  {
+   "node": "eq-funnel-tops",
+   "kind": "equipment",
+   "name": "煙突の排気口",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の暗い四角と側面の黒い頭"
+  },
+  {
+   "node": "eq-vls-fwd",
+   "kind": "equipment",
+   "name": "前の垂直発射機（Mk 41、32 セル）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の箱（114〜119.2 m、8.5 m）と平面の格子の四角。幅は推定"
+  },
+  {
+   "node": "eq-ssm",
+   "kind": "equipment",
+   "name": "艦対艦ミサイルの発射筒（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の筒の組（59.6〜62.5 m、中心線から 5.3〜8.0 m）と側面の筒（14 m まで）"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "作業艇（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の艇（80〜86.7 m、中心線から 5.5〜8.6 m）。01 甲板の上に置いた（高さは推定）"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の白い覆い（格納庫の上 40.8・43.9 m、01 甲板の上 73.4 m）と平面の円。中心線からの距離は推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "主砲（127 mm 砲 Mk 45 Mod 4）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の砲塔（124〜128.5 m）。形は部品の表"
+  },
+  {
+   "node": "eq-ciws-fwd",
+   "kind": "equipment",
+   "name": "前の近接防御（ファランクス）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の台の上の覆い（109 m）。形は部品の表"
+  },
+  {
+   "node": "eq-ciws-aft",
+   "kind": "equipment",
+   "name": "後ろの近接防御（ファランクス）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の円（33.7 m）と側面の覆い（34.4 m）。形は部品の表"
+  }
+ ],
+ "note": "模型の説明書の塗装図（あさひ 119）を正として、船体・上部構造・装備の形と前後・高さ・幅を図面から起こした（所有者の決定 2026-12-16）。写真との照合はしていない。説明書の図は持たず、読んだ数値だけを使っている"
+}
