@@ -99,7 +99,7 @@ def write_svg(cid, pts, L, credit=None):
 def template_pts(cid, e, L):
     t = TEMPLATES[e['template']]
     B = v((C[cid].get('specs') or {}).get('beam_m')) or round(L * (.1 if is_sub(cid) else .12), 1)  # holo_data.py と同じ推定
-    u = B if t['unit'] == 'B' else L
+    u = min(B, L * .2) if t['unit'] == 'B' else L  # 幅の広い艦（双胴など）は全長の 2 割まで
     return [[round(x * L, 2), round(h * u, 2)] for x, h in t['pts']]
 
 
