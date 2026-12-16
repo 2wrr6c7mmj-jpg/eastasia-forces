@@ -1,0 +1,68 @@
+{
+ "class": "JP-cls-akizuki",
+ "length_m": 150.5,
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "ウツダーの写真（2012-10-14、相模湾、自衛隊観艦式、艦番号 115 あきづき、右舷・真横（EXIF：Canon EOS 7D、65 mm、水平の画角 約 18°（撮像素子の幅 22.3 mm と、元画像の幅 4764/5184 の切り抜きから計算））。Commons の File:JS Akizuki in the Sagami Bay during the SDF Fleet Review 2012, -14 Oct. 2012 a.jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Akizuki_in_the_Sagami_Bay_during_the_SDF_Fleet_Review_2012,_-14_Oct._2012_a.jpg",
+   "license": "CC BY 2.1 JP",
+   "date": "2012-10-14",
+   "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+   "view": {
+    "az_deg": 91.9,
+    "el_deg": -0.0
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "mounts": [
+  {
+   "part": "gen-mk45-mod4",
+   "at": [
+    121.0,
+    null,
+    0
+   ],
+   "src": [
+    "P2",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "右舷の真横の写真（P2）で砲塔の後ろの壁 118.2 m（中心線の面）。前の面は下ほど前へ出て足元が人と手すりに隠れるので、部品を写真に写した輪郭で後ろの壁が合う所（121.0 m）に置いた（部品の砲塔は写真より前後に少し長く、低い）。左右は中心線（推定）。根元は甲板に落とす"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    101.9,
+    11.6,
+    0
+   ],
+   "src": [
+    "P2",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "艦橋の前の台（前の機関砲の台）の屋根の上。P2 で台の前後 100.6〜102.7 m・白い覆い 101.0〜102.4 m（中心線の面）、台の下 11.6 m。部品の輪郭を写真に写して覆いが合う所に置いた。左右は中心線（推定）。砲身の向きは読めない"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    34.3,
+    15.9,
+    0
+   ],
+   "src": [
+    "P2",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "後部の 02 甲板の屋根の上。P2 で台の前後 33.2〜35.5 m（中心線の面）、台の下 16.1 m（屋根 15.9 m）。左右は中心線（推定）。砲身の向きは読めない"
+  }
+ ]
+}
