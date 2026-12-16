@@ -142,6 +142,19 @@
   },
   "digest": "3cc23cccda9cd171"
  },
+ "JP-cls-kongo": {
+  "input": "e9a1efb483d1b2ec",
+  "tris": 6618,
+  "segs": {
+   "b": 1325,
+   "m": 1290,
+   "d": 1273,
+   "a": 30,
+   "sw": 18400,
+   "sa": 32
+  },
+  "digest": "c277ce664fd22a9e"
+ },
  "JP-cls-maya": {
   "input": "860c4522f02f17ba",
   "tris": 5856,
