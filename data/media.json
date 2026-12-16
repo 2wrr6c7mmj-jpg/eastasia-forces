@@ -2223,7 +2223,8 @@
     "id": "CN-img-eq-HHQ-16-1",
     "country": "CN",
     "depicts": [
-      "CN-eq-HHQ-16"
+      "CN-eq-HHQ-16",
+      "CN-eq-H-AKJ-16"
     ],
     "caption": "海紅旗-16。写っている艦・場所：054A 型 徐州（530）",
     "basis": "米海軍の写真（2012）。説明に「HQ-16 VLS SAM Launchers on Type 054A Frigate Xuzhou」。写るのは VLS の蓋で、弾は見えない",
@@ -2960,6 +2961,376 @@
     "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
     "origin": "Own work",
     "retrieved": "2026-12-11"
+  },
+  {
+    "id": "CN-img-eq-346-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-346"
+    ],
+    "caption": "346型。写っている艦・場所：052C 型 長春（150）の艦橋",
+    "basis": "米海軍の写真（2013）。説明は「“长春”号导弹驱逐舰舰桥」。艦橋の斜めの面の平面アレイが写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Bridge of CNS Changchun (DDG-150).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bridge_of_CNS_Changchun_(DDG-150).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Bridge_of_CNS_Changchun_%28DDG-150%29.jpg",
+    "width": 2426,
+    "height": 1931,
+    "author": "United States Navy",
+    "date": "2013-11-13",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-726-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-726"
+    ],
+    "caption": "726型 デコイ発射機。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "説明に「Type 726-4 Decoy Launchers of the Wuhu (539)」。24 連の発射筒が写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 726-4 Decoy.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_726-4_Decoy.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Wuhu_%28539%29_Frigate_-_Type_726-4_Decoy.jpg",
+    "width": 4538,
+    "height": 2464,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-726-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-726"
+    ],
+    "caption": "726型 デコイ発射機。写っている艦・場所：054A 型 邯鄲（579）、前から",
+    "basis": "説明に「Type 726-4 Decoy Launchers of the Handan (579)」。24 連の発射筒が写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Handan (579) Frigate - Type 726-4 Decoy - Front View.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Handan_(579)_Frigate_-_Type_726-4_Decoy_-_Front_View.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Handan_%28579%29_Frigate_-_Type_726-4_Decoy_-_Front_View.jpg",
+    "width": 4546,
+    "height": 2479,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-730-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-730"
+    ],
+    "caption": "730型。写っている艦・場所：パキスタン海軍の F-22P 型 サイフ（253）",
+    "basis": "輸出先の艦。説明に「Type 730 Close In Weapons System」。同じ写真に OFC-3 と 347 型の射撃指揮レーダーも写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "PNS Saif - Type 730 CIWS.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PNS_Saif_-_Type_730_CIWS.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/PNS_Saif_-_Type_730_CIWS.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-12-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17",
+    "note": "中国海軍の艦ではなく、輸出先のパキスタン海軍の艦"
+  },
+  {
+    "id": "CN-img-eq-87-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-87"
+    ],
+    "caption": "87型 対潜ロケット。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "説明に「Type 87 anti submarine rocket launchers of the Wuhu (539)」。6 連の発射機 2 基が写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - Type 87 ASR.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_Type_87_ASR.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Wuhu_%28539%29_Frigate_-_Type_87_ASR.jpg",
+    "width": 4608,
+    "height": 2592,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-H-PJ-87-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-H-PJ-87"
+    ],
+    "caption": "H/PJ-87 100 mm 砲。写っている艦・場所：052C 型 西安（153）、RIMPAC 2016 の射撃",
+    "basis": "米海軍の写真（画像 ID 160717-N-QO326-001）。説明に「Xi’an fires the main gun」。艦首の主砲の射撃が写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "China Conducts Gunnery Exercise at RIMPAC 2016 160717-N-QO326-001.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:China_Conducts_Gunnery_Exercise_at_RIMPAC_2016_160717-N-QO326-001.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/China_Conducts_Gunnery_Exercise_at_RIMPAC_2016_160717-N-QO326-001.jpg",
+    "width": 3000,
+    "height": 2000,
+    "author": "U.S. Navy",
+    "date": "2016-07-17",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-HHQ-9B-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-HHQ-9B"
+    ],
+    "caption": "海紅旗-9B。写っている艦・場所：陸上型 HQ-9B の発射車（展示）",
+    "basis": "陸上型。艦載の海紅旗-9B そのものではない。説明は「红旗-9B地空导弹」",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "HQ-9B 20250921.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HQ-9B_20250921.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/HQ-9B_20250921.jpg",
+    "width": 2880,
+    "height": 1920,
+    "author": "颐园居",
+    "date": "2025-09-21",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：颐园居 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17",
+    "note": "陸上型 HQ-9B の発射車の展示で、艦載の海紅旗-9B そのものではない。確度は low"
+  },
+  {
+    "id": "CN-img-eq-YJ-12-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-12"
+    ],
+    "caption": "鷹撃-12。写っている艦・場所：珠海航空ショー 2021 の展示（輸出型 YJ-12E）",
+    "basis": "中国新聞社の動画からの切り出し。説明は「展示中のYJ-12E」。弾体に「YJ-12E」の字が写る",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "中国国際航空宇宙博覧会YJ-12E.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E5%9B%BD%E9%9A%9B%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E5%8D%9A%E8%A6%A7%E4%BC%9AYJ-12E.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/%E4%B8%AD%E5%9B%BD%E5%9B%BD%E9%9A%9B%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E5%8D%9A%E8%A6%A7%E4%BC%9AYJ-12E.png",
+    "width": 1360,
+    "height": 768,
+    "author": "中国新闻社",
+    "date": "2021-09-28",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "retrieved": "2026-12-17",
+    "note": "輸出型 YJ-12E の展示で、艦載の状態ではない。確度は low"
+  },
+  {
+    "id": "CN-img-eq-YJ-17-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-17"
+    ],
+    "caption": "鷹撃-17。写っている艦・場所：2025 年の閲兵の車載の模型",
+    "basis": "中国新聞社の動画からの切り出し。説明は「Mockup of the YJ-17」。弾体に「YJ-17」の字が写る",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "YJ17 2025 V-J Parade CNS.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:YJ17_2025_V-J_Parade_CNS.png",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/YJ17_2025_V-J_Parade_CNS.png",
+    "width": 1686,
+    "height": 812,
+    "author": "中国新闻社",
+    "date": "2025-09-06",
+    "license": {
+      "code": "CC-BY-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く",
+    "retrieved": "2026-12-17",
+    "note": "閲兵の模型で、艦載の状態ではない。確度は low"
+  },
+  {
+    "id": "CN-img-eq-YJ-83-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-83"
+    ],
+    "caption": "鷹撃-83。写っている艦・場所：054A 型 蕪湖（539）",
+    "basis": "説明に「C-803 Anti Ship Missile Launchers on the Wuhu (539)」（C-803 は鷹撃-83 の輸出名）。4 連装の発射筒 2 基が写り、弾は見えない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Wuhu (539) Frigate - YJ-83 Missile.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Wuhu_(539)_Frigate_-_YJ-83_Missile.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Wuhu_%28539%29_Frigate_-_YJ-83_Missile.jpg",
+    "width": 4520,
+    "height": 2425,
+    "author": "Rhk111",
+    "date": "2019-01-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-YJ-83-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-83"
+    ],
+    "caption": "鷹撃-83。写っている艦・場所：054A 型 黄山（570）",
+    "basis": "説明に「YJ-83 anti-ship missile on board PLAN Type 054A Huangshan」。発射筒が写り、弾は見えない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "YJ-83.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:YJ-83.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/YJ-83.jpg",
+    "width": 2000,
+    "height": 1334,
+    "author": "Alert5",
+    "date": "2017-05-16",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Alert5 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
+  },
+  {
+    "id": "CN-img-eq-YJ-8-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-YJ-8"
+    ],
+    "caption": "鷹撃-8。写っている艦・場所：博物館の弾体の展示",
+    "basis": "説明は「“鹰击八号”反舰导弹，弹翼可折叠是“鹰击8A”」。写る弾体が 8 か 8A かは写真では決められない",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "YJ-8 Missile 20220203.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:YJ-8_Missile_20220203.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/YJ-8_Missile_20220203.jpg",
+    "width": 2880,
+    "height": 1800,
+    "author": "Tyg728",
+    "date": "2022-02-03",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17",
+    "note": "博物館の展示。鷹撃-8 と 8A のどちらかは決められないので、鷹撃-8 に付けた。確度は low"
+  },
+  {
+    "id": "CN-img-eq-Yu-7-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-Yu-7"
+    ],
+    "caption": "魚-7。写っている艦・場所：パキスタン海軍の F-22P 型 サイフ（253）",
+    "basis": "輸出先の艦。説明に「Triple Torpedo Launcher for the ET-52 Torpedoes」（ET-52 は魚-7 の輸出名）。3 連装の発射管が写り、魚雷は見えない",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "PNS Saif - ET-52 Torpedo Launchers.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:PNS_Saif_-_ET-52_Torpedo_Launchers.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/PNS_Saif_-_ET-52_Torpedo_Launchers.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-12-15",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17",
+    "note": "中国海軍の艦ではなく、輸出先の艦の発射管。確度は low"
+  },
+  {
+    "id": "RU-img-eq-MR-184-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-MR-184"
+    ],
+    "caption": "MR-184。写っている艦・場所：ウダロイ I 級 アドミラル・ヴィノグラドフ（572）",
+    "basis": "説明に「MR-184 Lev (Kite Screech) Fire Control Radar for the AK-100 guns of the Admiral Vinogradov」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Admiral Vinogradov - MR-184 Lev Front View.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Admiral_Vinogradov_-_MR-184_Lev_Front_View.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Admiral_Vinogradov_-_MR-184_Lev_Front_View.jpg",
+    "width": 4000,
+    "height": 2248,
+    "author": "Rhk111",
+    "date": "2017-10-22",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "retrieved": "2026-12-17"
   },
   {
     "id": "JP-img-cls-izumo-1",
