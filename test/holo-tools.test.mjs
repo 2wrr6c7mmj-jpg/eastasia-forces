@@ -21,6 +21,15 @@ test('資料の表：艦級・出典の id・大きさ・取り方が plan と�
     const plan = readJson(pp);
     const src = Object.fromEntries(plan.sources.map((s) => [s.id, s]));
     const chk = Object.fromEntries((plan.checks ?? []).map((c) => [c.photo, c]));
+    // Blender の .glb の確かめだけに使う写真（profiles/tools/blender/input/<艦級>.json の photo_checks。plan の出典には入れない）も表に置ける
+    const bp = `profiles/tools/blender/input/${cls}.json`;
+    if (existsSync(join(ROOT, bp))) {
+      for (const c of readJson(bp).photo_checks ?? []) {
+        assert.ok(!src[c.photo], `${cls} ${c.photo}：plan の出典と .glb の確かめの写真で id が重なる`);
+        src[c.photo] = { kind: 'photo', ...c.source };
+        chk[c.photo] = c;
+      }
+    }
     const ids = new Set();
     for (const e of rows) {
       const at = `${cls} ${e.id}`;
@@ -82,6 +91,11 @@ const hasCv2 = hasPython && py(['-c', 'import cv2, numpy, scipy']).status === 0;
 
 test('取得・表の形の試験（python3、標準ライブラリだけ。ネットワーク・pdfimages は使わない）', { skip: !hasPython && 'python3 が無い' }, () => {
   const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_sources_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('Blender の .glb の船体の断面：艦首の舷の壁の内の面が外板の外へ出ない（python3、標準ライブラリだけ）', { skip: !hasPython && 'python3 が無い' }, () => {
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'glb_hull_test.py']);
   assert.equal(r.status, 0, r.stderr);
 });
 

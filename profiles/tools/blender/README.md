@@ -31,3 +31,31 @@ python3 profiles/tools/blender/export_glb.py --blend 作業.blend --out profiles
 - 三角形にして 60000 枚まで、`.glb` は 1 MiB まで。位置だけを書き出す（法線・UV・材質・画像・カメラ・光・動きは入れない。画面が面の色・光・稜線・輪切りの線を自分で付ける）。modifier は書き出しのときに掛かる（`export_apply`）
 - 画像（テクスチャ）・Draco などの圧縮・拡張・動き・骨組みは使えない（読み込みの道具に入れていない。確かめが止める）
 - 出典は「最後にその形を決めた材料 1 つ」を艦級全体と部分ごとに `src` で指す。確度は A（材料の線がはっきり）・B（一部推定）・C（推定・流用）
+
+## 図面から作る（052C 型の試作、build_ship.py）
+
+模型の説明書の塗装図（側面・平面）を材料に、艦級の立体を Blender で組む道具。形は図面の値を正とし、写真は確かめにだけ使う（図面で読めない幅・高さだけ今の plan の値を使い、その部分の出典を写真にする）。図は著作物なので、リポジトリには入れない（作業場にだけ置く）。リポジトリに持つのは、図から読んだ数と、写真で直した数（`input/<艦級>.json`）だけで、同じ形をいつでも作り直せる。
+
+```
+# 1. 図の向きと縮尺（水線・中心線の傾きと、艦尾の端・艦首の先の画素から全長で縮尺）
+python3 profiles/tools/blender/read_drawing.py calib profiles/tools/blender/input/<艦級>.json --image <図.jpg> --write
+# 2. 船体の線を自動で拾う（平面の半幅・側面の舷の縁・船底・影の上の端）→ input の drawing.auto
+python3 profiles/tools/blender/read_drawing.py auto  profiles/tools/blender/input/<艦級>.json --image <図.jpg> --write
+# 3. 段の角・部品の位置を目で読む絵（艦尾からの m と高さ・中心線からの m の目盛。リポジトリの外に書く）
+python3 profiles/tools/blender/read_drawing.py grid  profiles/tools/blender/input/<艦級>.json --image <図.jpg> --view plan --span 80,110 --out /tmp/g.png
+# 4. 組んで書き出す（.blend は作業場に。リポジトリには入れない：入力と道具から同じ形が出る）
+python3 profiles/tools/blender/build_ship.py profiles/tools/blender/input/<艦級>.json --glb profiles/glb/<艦級>.glb --side profiles/glb/<艦級>.json [--blend /tmp/<艦級>.blend]
+# 5. 写真に重ねて、今の立体（plan・fit）・旧と比べる（holo_fit.py check と同じ向きの解き方・同じ数）
+python3 profiles/tools/blender/glb_fit.py <艦級> --glb profiles/glb/<艦級>.glb --photos /tmp/holo/photos --extra profiles/tools/blender/input/<艦級>.json --out /tmp/glbfit [--span 40,92] [--drop 節の名前]
+```
+
+入力（`input/<艦級>.json`）の中身：
+
+- `drawing`：図の名前と、図ごとの枠・艦首の向き・`calib` が書いた傾き（`line`）と艦尾・艦首の列。`auto` は道具が拾った線（手で直さない）
+- `hull`：船体。`deck_half`（甲板の縁の半幅）・`sheer`（舷の縁の高さ）・`bottom`（中心線の船底。艦尾の端と艦首の材で水線より上へ上がる）・`deck_inner`（舷の壁の内の甲板）を x の列で持ち、断面（水面下は超楕円、水面上は舷の開き）を `stations` の x ごとに組んで曲面にする。`form` は断面の型（`site/js/holo-geom.js` の `HULL_FORMS` の destroyer と同じ値、推定）。`meta` は横の JSON の船体の出典・確度
+- `blocks`：上部構造。高さごとの半幅の列（`levels`。同じ block では点の数をそろえる）を下から上へつなぐ。段ごとに前後・幅が違えば、壁の傾きになる
+- `lib`：`profiles/parts/` の部品を置く行（画面の部品と同じ形を `parts_tris.mjs` が組む。線 `wire` は三角形でないので .glb には入らない）
+- `parts`：図面から起こした部品（箱 `box`・筒 `cyl`・覆い `dome`・球 `sphere`、`mirror` で両舷）。`levels` を持てば block と同じ組み方
+- `side`：横の JSON の出典と艦級全体の確度。`photo_checks`：plan に無い写真の点（`glb_fit.py --extra` が読む）
+
+同じ入力から組むと形（三角形の位置）は同じになる（.glb のバイトは書き出しの順で変わることがある）。
