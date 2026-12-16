@@ -44,7 +44,6 @@
   {"id": "P5", "get": "commons", "file": "JS_Hyūga_off_the_coast_of_Kesennuma,_-26_March_2011_a.jpg", "width": 1920, "size": [1920, 1371]}
  ],
  "JP-cls-maya": [
-  {"id": "P1", "get": "commons", "file": "DDG_Maya.jpg", "width": 1920, "size": [1920, 1440]},
   {"id": "P2", "get": "commons", "file": "JS_Maya_(DDG-179).jpg", "width": 1920, "size": [1920, 1440]},
   {"id": "P3", "get": "commons", "file": "JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg", "width": 1920, "size": [1920, 1080]}
  ],
