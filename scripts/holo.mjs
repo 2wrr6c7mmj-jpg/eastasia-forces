@@ -545,6 +545,8 @@ export const FIT_MAX_GRID = 256;
 export const FIT_MAX_MOUNTS = 200;
 /** 1 艦級に置く部品の三角形の合計の上限（船体・上部構造と合わせて HOLO_MAX_TRIS に収まるように） */
 export const FIT_MAX_PART_TRIS = 30000;
+/** 部品 1 つの三角形の上限（.glb の組み立てでも同じ部品を何度も置くので、部品 1 つを軽く保つ） */
+export const PART_MAX_TRIS = 2000;
 /** 部品の形 1 つの点の並び（poly・ring・prof・pts）の点の数の上限 */
 export const PART_MAX_POINTS = 64;
 const PART_ID = /^(?:[A-Z]{2}-eq-[A-Za-z0-9._-]+|gen-[a-z0-9-]+)$/;
@@ -614,6 +616,9 @@ export function holoPart(p, ctx = {}) {
   let g;
   try { g = partGeometry(p); } catch (e) { fail(`形が組めない（${e.message}）`); }
   if (![...g.pos, ...g.wires].every(Number.isFinite) || !(g.pos.length + g.wires.length)) fail('形が組めない（座標が数でない。形に要る値が欠けている）');
+  // 面（三角形）の無い部品は .glb（Blender の組み立て）に入らない。線は面に添える物として使う
+  if (!g.pos.length) fail('面（三角形）が無い（線 wire だけの部品は .glb に入らない。薄い板か細い筒で面を持たせる）');
+  if (g.pos.length / 9 > PART_MAX_TRIS) fail(`三角形が ${g.pos.length / 9} 枚で、部品 1 つの上限 ${PART_MAX_TRIS} 枚を超える`);
   const size = Math.max(...g.bbox[1].map((v, k) => v - g.bbox[0][k]), ...g.bbox.flat().map(Math.abs));
   if (size > PART_MAX_SIZE) fail(`大きさ（${size.toFixed(1)} m）が ${PART_MAX_SIZE} m を超える`);
   // 寸法の根拠のうち、部品の囲みの大きさに当たる物（bbox）は形と突き合わせる（根拠の数と形が食い違わないように）
