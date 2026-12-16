@@ -129,6 +129,19 @@
   },
   "digest": "bc16e1f7defe3c6a"
  },
+ "JP-cls-akizuki": {
+  "input": "74ebab46f95cd36a",
+  "tris": 6376,
+  "segs": {
+   "b": 1053,
+   "m": 1296,
+   "d": 1264,
+   "a": 30,
+   "sw": 16582,
+   "sa": 32
+  },
+  "digest": "97ae499d4d2e403c"
+ },
  "JP-cls-hyuga": {
   "input": "8c942d27688ef0f3",
   "tris": 3842,
