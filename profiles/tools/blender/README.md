@@ -51,7 +51,7 @@ python3 profiles/tools/blender/glb_fit.py <艦級> --glb profiles/glb/<艦級>.g
 
 入力（`input/<艦級>.json`）の中身：
 
-- `drawing`：図の名前と、図ごとの枠・艦首の向き・`calib` が書いた傾き（`line`）と艦尾・艦首の列。`auto` は道具が拾った線（手で直さない）
+- `drawing`：図の名前と、図ごとの枠・艦首の向き・`calib` が書いた傾き（`line`）と艦尾・艦首の列。`auto` は道具が拾った線（手で直さない）。引き出しの線が枠の縁まで届いて紙の地を囲む図は、図ごとに `"flood": "edges"` を書く（枠の縁の明るい所すべてから地を塗る。055 型の図）。船底の赤は明るい赤（052C 型の図）と暗い赤茶（055 型の図）の両方を拾う
 - `hull`：船体。`deck_half`（甲板の縁の半幅）・`sheer`（舷の縁の高さ）・`bottom`（中心線の船底。艦尾の端と艦首の材で水線より上へ上がる）・`deck_inner`（舷の壁の内の甲板）を x の列で持ち、断面（水面下は超楕円、水面上は舷の開き）を `stations` の x ごとに組んで曲面にする。`form` は断面の型（`site/js/holo-geom.js` の `HULL_FORMS` の destroyer と同じ値、推定）。`meta` は横の JSON の船体の出典・確度
 - `blocks`：上部構造。高さごとの半幅の列（`levels`。同じ block では点の数をそろえる）を下から上へつなぐ。段ごとに前後・幅が違えば、壁の傾きになる
 - `lib`：`profiles/parts/` の部品を置く行（画面の部品と同じ形を `parts_tris.mjs` が組む。線 `wire` は三角形でないので .glb には入らない）

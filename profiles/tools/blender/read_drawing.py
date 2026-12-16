@@ -47,23 +47,28 @@ def load_img(path):
     return np.asarray(Image.open(path).convert('RGB')).astype(np.int32)
 
 
-def silhouette(im, box):
-    """枠の中で、紙の地（明るく色の無い所）を枠の 4 隅から塗りつぶし、残りを艦の影とする（線で閉じた白い上部構造は残る）"""
+def silhouette(im, box, edges=False):
+    """枠の中で、紙の地（明るく色の無い所）を枠の 4 隅から塗りつぶし、残りを艦の影とする（線で閉じた白い上部構造は残る）。
+    edges（図の flood が edges）なら枠の縁の明るい所すべてから塗る（引き出しの線と枠で囲まれた地を影に数えない）"""
     x0, y0, x1, y1 = box
     a = im[y0:y1, x0:x1]
     mx, mn = a.max(2), a.min(2)
     light = ((mn > 215) & (mx - mn < 30)).astype(np.uint8)
     h, w = light.shape
     m = np.zeros((h + 2, w + 2), np.uint8)
-    for (x, y) in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+    seeds = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+    if edges:
+        seeds += [(x, y) for x in range(0, w, 4) for y in (0, h - 1)] + [(x, y) for y in range(0, h, 4) for x in (0, w - 1)]
+    for (x, y) in seeds:
         if light[y, x] == 1:
             cv2.floodFill(light, m, (x, y), 2)
     return light != 2
 
 
 def red_mask(im):
+    """船底の赤。明るい赤（052C の図）と暗い赤茶（055 の図、83・10・15 ほど）の両方"""
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
-    return (r > 140) & (g < 90) & (b < 90)
+    return ((r > 140) & (g < 90) & (b < 90)) | ((r > 60) & (g < 40) & (b < 40) & (r - g > 40))
 
 
 class View:
@@ -121,7 +126,7 @@ def cmd_calib(a):
     L = inp['length_m']
     for name, v in inp['drawing']['views'].items():
         x0, y0, x1, y1 = v['box']
-        sil = silhouette(im, v['box'])
+        sil = silhouette(im, v['box'], v.get('flood') == 'edges')
         if v['kind'] == 'side':
             pts = []
             for u in range(x0 + (x1 - x0) // 6, x1 - (x1 - x0) // 6, 10):
@@ -205,7 +210,7 @@ def cmd_auto(a):
     for name, v in inp['drawing']['views'].items():
         V = VV[name]
         x0, y0, x1, y1 = v['box']
-        sil = silhouette(im, v['box'])
+        sil = silhouette(im, v['box'], v.get('flood') == 'edges')
         if v['kind'] == 'plan':
             rows = []
             for xm in np.arange(0, L + 1e-6, 0.5):
