@@ -1,0 +1,103 @@
+{
+ "id": "gen-054a-tower-pole",
+ "sources": [
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「PLANS Huanggang (FF-577) 20210427」（統合幕僚監部 2021-04-27 発表の写真。統幕の PDF https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf から取った。艦番号 577、右舷・方位 83° の斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Huanggang_(FF-577)_20210427.png",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "date": "2021-04-27",
+   "view": {
+    "az_deg": 82.4,
+    "el_deg": 15.1
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Commons「538 Yantai」（trey333、艦番号 538、左舷・方位 306° のほぼ水平）",
+   "url": "https://commons.wikimedia.org/wiki/File:538_Yantai_.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2019-11-28",
+   "view": {
+    "az_deg": 306.0,
+    "el_deg": 0.3
+   }
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "長さ",
+   "v": 4.5,
+   "src": [
+    "P2",
+    "P3"
+   ],
+   "conf": "C",
+   "note": "右舷の斜め上の写真（577）で根元 約 20.1 m・先 約 24.8 m（先の小さい球を含む）、左舷の写真（538）で根元 約 20.1 m（根元の黒い台の下の縁）。前の記録の先は 24.3〜24.7 m"
+  },
+  {
+   "what": "根元の太さ（直径）",
+   "v": 0.3,
+   "src": [
+    "P3",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "左舷の写真で 4 画素ほど。先へ細くなる"
+  },
+  {
+   "what": "根元の台（覆いの台への腕）の長さ",
+   "v": 1.05,
+   "bbox": "x",
+   "src": [
+    "P3",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "左舷の写真（538）で、柱の根元に黒い塊があり、丸い覆いの下の黒い台につながって見える。形と太さは読めない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "tube",
+   "a": [
+    0,
+    0,
+    0
+   ],
+   "b": [
+    0,
+    4.5,
+    0
+   ],
+   "r": 0.15,
+   "r1": 0.06,
+   "n": 6
+  },
+  {
+   "kind": "box",
+   "at": [
+    -0.375,
+    -0.4,
+    0
+   ],
+   "size": [
+    1.05,
+    0.4,
+    0.5
+   ]
+  }
+ ],
+ "conf": "C",
+ "note": "054A 型の塔の上の丸い覆いの前に立つ先細りの柱と、根元から覆いの台へ後ろに伸びる台（腕）。原点は柱の根元。上の小さいアンテナと腕木は形を読み切れないので作らない。台の形は推定",
+ "placeholder": true
+}
