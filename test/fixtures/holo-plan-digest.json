@@ -156,16 +156,16 @@
   "digest": "c277ce664fd22a9e"
  },
  "JP-cls-maya": {
-  "input": "71b69be6014a5ed2",
-  "tris": 6604,
+  "input": "82159ce6f768574f",
+  "tris": 6612,
   "segs": {
-   "b": 1293,
+   "b": 1297,
    "m": 1300,
    "d": 1282,
    "a": 30,
-   "sw": 19191,
+   "sw": 19219,
    "sa": 32
   },
-  "digest": "42f62b2a09a6046b"
+  "digest": "c64ee281da5c2c3b"
  }
 }
