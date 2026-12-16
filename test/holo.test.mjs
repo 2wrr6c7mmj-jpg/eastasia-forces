@@ -88,8 +88,8 @@ test('立体：立体の出る艦級と側面図のままの艦級（側面図�
   const d = db();
   const holo = ships.map((s) => s.id);
   const profOnly = drawn.map((r) => r.class).filter((c) => !d.holo.has(c));
-  assert.equal(holo.length, 132);
-  assert.deepEqual(profOnly.sort(), ['CN-cls-056A', 'CN-cls-082II', 'CN-cls-636A', 'CN-cls-815A', 'CN-cls-903A', 'CN-cls-927-dakai', 'CN-cls-956EM', 'KP-cls-shanghai2']);
+  assert.equal(holo.length, 133);
+  assert.deepEqual(profOnly.sort(), ['CN-cls-082II', 'CN-cls-636A', 'CN-cls-815A', 'CN-cls-903A', 'CN-cls-927-dakai', 'CN-cls-956EM', 'KP-cls-shanghai2']);
   for (const id of holo) assert.ok(classIds.has(id), id);
 });
 
@@ -261,7 +261,7 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const actual055 = 349 * INLINE_RATIO + m055;
   assert.ok(Math.abs(n1 - n0 - actual055) <= 35, `055 の見込み ${n1 - n0}・実測 ${actual055.toFixed(0)}`);
   assert.ok(w1 - w0 > 400);
-  // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（部品を置いた艦級は 60px まで、平面のある艦級は 45px まで）
+  // 全 133 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（部品を置いた艦級は 60px まで、平面のある艦級は 45px まで）
   // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）
   const measured = { 375: {}, 1280: {} };
   for (const f of readdirSync(join(ROOT, 'test/holo-heights'))) {

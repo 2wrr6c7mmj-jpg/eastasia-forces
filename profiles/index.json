@@ -420,18 +420,21 @@
   },
   {
    "class": "CN-cls-056A",
-   "method": "oni",
+   "method": "shipbucket",
    "source": {
-    "kind": "oni_guide",
-    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
-    "author": "U.S. Office of Naval Intelligence",
-    "date": "2024-04",
-    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
-    "license": "PD-USGov",
-    "label": "JIANGDAO FFL"
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/10417",
+    "authors": "HomeSniper",
+    "depicts": "Bengbu",
+    "year": 2013,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/10417.png"
    },
-   "bow": "right",
-   "note": "ONI の識別ガイドのシルエットから作った（写真から写した図ではない）。ガイドは「not to scale」なので全長は data/classes.json の値で合わせた。前の図は写真（防衛省統合幕僚監部、2021-09-01）から自動で切り出したが、写真が真横から撮られておらず（ONI の図との重なり IoU 0.818、艦尾の舷の高さなどがずれる）、真横から取れないので ONI の図に置き換えた。ガイドは 056 型と 056A 型を分けず JIANGDAO FFL の 1 図"
+   "side": "starboard",
+   "note": "056 型の図（Shipbucket、Bengbu、2013 年の姿）をそのまま写した（運営の決定 2026-12-16：056A 型の立体は 056 型の形を写して作る）。艦尾から 21.7 m までの上の線は、056 型の図で写真に合わせて直した形（ヘリ甲板 5.4 m）のまま。同じ作者の 056A 型の図（Shipbucket 10419〜10423）も外形は 056 型の図とほぼ同じ。前は ONI の識別ガイドのシルエット（056 型と 056A 型を分けない JIANGDAO FFL の 1 図）",
+   "credit_in_svg": true,
+   "geom": "geom/CN-cls-056A.json"
   },
   {
    "class": "CN-cls-071",
