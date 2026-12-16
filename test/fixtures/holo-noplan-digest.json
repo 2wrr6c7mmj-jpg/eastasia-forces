@@ -48,6 +48,8 @@
 "digest":"e764e3a308e64127"},
 "CN-cls-056":{"input":"b8a34bb047621d3d","tris":3684,"segs":{"b":1498,"m":350,"d":610,"a":30,"sw":16824,"sa":56},
 "digest":"32eae955038d940a"},
+"CN-cls-056A":{"input":"a455ef2c30dfff95","tris":3680,"segs":{"b":1479,"m":356,"d":610,"a":30,"sw":16232,"sa":56},
+"digest":"d517dd7ee246eb1c"},
 "CN-cls-071":{"input":"ee4b833d926ffbd2","tris":3754,"segs":{"b":1555,"m":368,"d":670,"a":30,"sw":19480,"sa":32},
 "digest":"8f2c0a9bf4f9676c"},
 "CN-cls-072A":{"input":"6455dc6ab4f76bf8","tris":3510,"segs":{"b":1380,"m":332,"d":625,"a":30,"sw":10812,"sa":50},
