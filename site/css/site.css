@@ -546,8 +546,8 @@ html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book 
 /* 探す画面の一覧：どの段も艦種記号の一覧と同じ 1 行 1 項目（2026-12-16） */
 .tlist { max-width: none; }
 .trow { grid-template-columns: minmax(4.4em, auto) minmax(0, 1fr) auto 1em; }
-.trow .tc:empty { display: none; }
-.trow:has(.tc:empty) { grid-template-columns: minmax(0, 1fr) auto 1em; }
+.tlist:not(:has(.tc:not(:empty))) .trow { grid-template-columns: minmax(0, 1fr) auto 1em; }
+.tlist:not(:has(.tc:not(:empty))) .tc { display: none; }
 .trow.off .tn, .trow.off .tc { color: var(--dim); }
 .ships .trow .tk { font-family: var(--jp); }
 .ships .trow .tc { min-width: 6.4em; }

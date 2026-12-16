@@ -1976,7 +1976,7 @@ test('艦級の節：諸元・武装・搭載機器などは初めは畳み、�
   const body = bookBody(d, 'CN-cls-055');
   for (const t of ['諸元', '武装', '搭載機器']) assert.ok(body.includes(`<details class="sec sec-fold"><summary><h2>${t}</h2>`), t);
   assert.ok(!/<details class="sec sec-fold" open/.test(body));
-  assert.match(body, /<h2>諸元<\/h2><span class="fold-d">満載 [^<]+・全長 [^<]+ m<\/span>/);
+  assert.match(body, /<h2>諸元<\/h2><span class="fold-d">満載 [^<]+（割れ）・全長 [^<]+ m<\/span>/);
   assert.ok(body.includes('<section class="sec"><h2>概要</h2>'));
   assert.ok(body.includes('<section class="sec sec-wide"><h2>個艦 '));
 });

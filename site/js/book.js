@@ -4,7 +4,7 @@
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry } from './route.js';
-import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN } from './claims.js';
+import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
 import { galleryHtml } from './media.js';
@@ -219,14 +219,19 @@ const itemsN = (claims) => {
   const n = new Set(claims.map((c, i) => c.item ?? `#${i}`)).size;
   return `${n} 項目`;
 };
-/** 諸元の要約：満載排水量・全長（最初の値） */
+/** 諸元の要約：満載排水量（無ければ排水量・基準）と全長。約・以上などは付け、出典で割れていれば「割れ」と添える */
 function specDigest(c) {
   const parts = [];
-  const num = (v) => (v && typeof v === 'object' ? `${fmtN(v.min)}〜${fmtN(v.max)}` : fmtN(v));
-  const disp = [['displacement_full_t', '満載'], ['displacement_t', '排水量'], ['displacement_standard_t', '基準']].find(([k]) => firstValue(c.specs?.[k]) !== undefined);
-  if (disp) parts.push(`${disp[1]} ${num(firstValue(c.specs[disp[0]]))} t`);
-  const len = firstValue(c.specs?.length_m);
-  if (len !== undefined) parts.push(`全長 ${num(len)} m`);
+  const one = (k, unit, label) => {
+    const claims = (c.specs?.[k] ?? []).filter((x) => x.role === undefined);
+    if (!claims.length) return false;
+    const x = claims[0];
+    const split = claimGroups(claims).some((g) => g.split);
+    parts.push(`${label}${numQual(numText(x.v, unit), x.qualifier)}${split ? '（割れ）' : ''}`);
+    return true;
+  };
+  [['displacement_full_t', '満載 '], ['displacement_t', '排水量 '], ['displacement_standard_t', '基準 ']].find(([k, l]) => one(k, 't', l));
+  one('length_m', 'm', '全長 ');
   return esc(parts.join('・'));
 }
 

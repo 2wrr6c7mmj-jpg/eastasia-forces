@@ -58,7 +58,8 @@ function shipChips(db, ships) {
     const code = hullText(sp);
     const label = shipLabel(db, s);
     const name = code && label.startsWith(String(code)) ? label.slice(String(code).length).trim() : label;
-    return { href: esc(bookHref(s.id)), code: esc(code ?? ''), name: esc(name || label), side: statusesHtml(s.status), off: st.length && !st.includes('active') };
+    // 名前の無い艦は番号を 1 度だけ出す（名前の欄は空）
+    return { href: esc(bookHref(s.id)), code: esc(code ?? ''), name: esc(code ? name : name || label), side: statusesHtml(s.status), off: st.length && !st.includes('active') };
   }), 'ships');
 }
 
