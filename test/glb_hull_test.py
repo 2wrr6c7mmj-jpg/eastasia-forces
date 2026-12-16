@@ -46,8 +46,10 @@ class HullWallTest(unittest.TestCase):
             self.assertEqual(len(n), 1, f'{inp["class"]}：断面の点の数がそろわない（{n}）')
 
     def test_detects_vertical_wall(self):
-        """壁の内の面を縁の幅のまま垂直に下ろす（直す前の組み方）と、艦首で外へ出ることを見つける"""
-        inp = self.inputs()[0]
+        """壁の内の面を縁の幅のまま垂直に下ろす（直す前の組み方）と、艦首で外へ出ることを見つける（舷の壁 deck_inner を持つ入力で見る。名前の順で最初の入力に壁が無いこともある）"""
+        withwall = [i for i in self.inputs() if i['hull'].get('deck_inner')]
+        self.assertTrue(withwall, '舷の壁（deck_inner）を持つ入力が無い')
+        inp = withwall[0]
         H, L = inp['hull'], inp['length_m']
         orig = hs.section
 
