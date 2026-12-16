@@ -16,6 +16,7 @@ import { profileMeta } from './profiles.mjs';
 import { deckLine, hullTopLine, bulwarkLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
+import { glbStats } from './glb.mjs';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -33,6 +34,18 @@ export const THREE_PARTS = [
   'examples/js/lines/LineMaterial.js',
   'examples/js/lines/LineSegments2.js',
 ];
+/** glTF の読み込み部品（node_modules/three からの道筋）。.glb のある艦級が 1 つでもあるときだけ、vendor/gltf.<hash>.js に別につなぐ（3D の無い頁・.glb の無い艦級の読み込みを増やさない） */
+export const GLTF_PARTS = ['examples/js/loaders/GLTFLoader.js'];
+/** .glb の置き場（艦級ごとに <艦級>.glb と、出典・確度を持つ横の <艦級>.json）。公開の出力では holo/<艦級>.<hash>.glb */
+export const GLB_DIR = 'profiles/glb';
+/** 1 艦級の .glb の大きさの上限（バイト）。データ（40 KiB）と違い面そのものを持つので大きい。位置だけ（法線・色・画像なし）で、三角形の上限（60000）のほぼ全部が入る目安 */
+export const GLB_MAX_BYTES = 1024 * 1024;
+/** 全長・全幅がデータの諸元と離れてよい割合（平面のデータの全長の決まりと同じ 5%） */
+export const GLB_SIZE_TOL = 0.05;
+/** .glb の部分の種類 */
+export const GLB_KINDS = { hull: '船体', superstructure: '上部構造', equipment: '装備' };
+const GLB_KEYS = new Set(['class', 'sources', 'src', 'conf', 'parts', 'note']);
+const GLB_PART_KEYS = new Set(['node', 'kind', 'name', 'src', 'conf', 'note']);
 /** 推定の印に使える語 */
 export const HOLO_EST = new Set(['全長', '全幅', '喫水']);
 /** 立体に起こした側面図の描き方 */
@@ -892,6 +905,92 @@ export function holoWallPanelProblems(THREE, geo) {
   return { n, problems };
 }
 
+/**
+ * 艦級の .glb（profiles/glb/<艦級>.glb）と横の JSON を確かめ、公開の出力に置く物と一覧の行を返す（崩れていれば止める）。
+ * s は立体のデータ（id・L・B・T）。出典は「最後にその形を決めた材料 1 つ」を艦級全体と部分ごとに src（出典の id）で指し、確度 conf（A・B・C）を持つ
+ */
+export function holoGlb(buf, side, s, ctx = {}) {
+  const id = s?.id ?? '?';
+  const fail = (m) => { throw new Error(`${id}：.glb：${m}`); };
+  if (!side || typeof side !== 'object' || Array.isArray(side)) fail('横の JSON がオブジェクトでない');
+  const uk = unknownKey(side, GLB_KEYS); if (uk) fail(`横の JSON に未知の鍵 ${uk}`);
+  if (side.class !== id) fail(`class（${side.class}）が艦級と違う`);
+  if (buf.length > GLB_MAX_BYTES) fail(`${buf.length} バイトで、上限 ${GLB_MAX_BYTES} バイトを超える`);
+  let st;
+  try { st = glbStats(buf); } catch (e) { fail(e.message); }
+  if (st.tris > HOLO_MAX_TRIS) fail(`三角形が ${st.tris} 枚で、${HOLO_MAX_TRIS} 枚を超える`);
+  const len = st.max[0] - st.min[0], beam = st.max[2] - st.min[2];
+  if (Math.abs(len - s.L) > s.L * GLB_SIZE_TOL) fail(`全長 ${len.toFixed(1)} m（x の幅）が、データの全長 ${s.L} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（x は艦尾からの m、艦首が +）`);
+  if (Math.abs(beam - s.B) > s.B * GLB_SIZE_TOL) fail(`全幅 ${beam.toFixed(1)} m（z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（z は右舷が +）`);
+  if (Math.abs(st.min[0]) > s.L * 0.01) fail(`艦尾の端が x = ${st.min[0].toFixed(2)} m で、0（艦尾）から全長の 1% を超えて離れる`);
+  if (st.min[1] >= 0 || st.max[1] <= 0 || st.min[1] < -(s.T * 1.3 + 0.5)) fail(`高さ y が ${st.min[1].toFixed(1)}〜${st.max[1].toFixed(1)} m で、水線 0・喫水 ${s.T} m の範囲（下は喫水の 1.3 倍＋0.5 m まで）と合わない（船体の下の端は水線より下。y は水線 0 の高さ）`);
+  const src = readSources(side.sources, fail, ctx);
+  satTerms(src, fail);
+  const used = new Set();
+  const meta = (o, where) => {
+    if (typeof o.src !== 'string' || !src.has(o.src)) fail(`${where} の src が出典の id（1 つ）でない（最後にその形を決めた材料 1 つを書く）`);
+    if (!PLAN_CONF.has(o.conf)) fail(`${where} の確度（conf）が A・B・C でない`);
+    if (o.note !== undefined && typeof o.note !== 'string') fail(`${where} の note が文字でない`);
+    used.add(o.src);
+  };
+  meta(side, '艦級全体');
+  if (side.note !== undefined && typeof side.note !== 'string') fail('note が文字でない');
+  if (!Array.isArray(side.parts) || !side.parts.length) fail('parts（船体・上部構造・装備ごとの出典と確度）が無い');
+  const byName = new Map(st.nodes.map((n) => [n.name, n]));
+  if (byName.size !== st.nodes.length) fail('節の名前が重なる');
+  const partNodes = new Set();
+  side.parts.forEach((p, i) => {
+    const w = `parts[${i}]`;
+    if (!p || typeof p !== 'object' || Array.isArray(p)) fail(`${w} がオブジェクトでない`);
+    const k = unknownKey(p, GLB_PART_KEYS); if (k) fail(`${w} に未知の鍵 ${k}`);
+    if (!Object.hasOwn(GLB_KINDS, p.kind)) fail(`${w}.kind（${p.kind}）が ${Object.keys(GLB_KINDS).join('・')} に無い`);
+    if (typeof p.name !== 'string' || !p.name) fail(`${w}.name が無い`);
+    if (typeof p.node !== 'string' || !byName.has(p.node)) fail(`${w}.node（${p.node}）が .glb の節の名前に無い`);
+    if (partNodes.has(p.node)) fail(`${w}.node（${p.node}）が 2 度ある`);
+    partNodes.add(p.node);
+    meta(p, w);
+  });
+  if (!side.parts.some((p) => p.kind === 'hull')) fail('船体（kind: hull）の部分が無い');
+  // 面のある節は、どれかの部分（自分か祖先）に入る。部分の中に別の部分は入れ子にしない
+  const inPart = (n) => { for (let c = n; c; c = c.parent ? byName.get(c.parent) : null) if (partNodes.has(c.name)) return c.name; return null; };
+  for (const n of st.nodes) {
+    if (partNodes.has(n.name) && n.parent && inPart(byName.get(n.parent))) fail(`部分の節 ${n.name} が、ほかの部分の節（${inPart(byName.get(n.parent))}）の中にある`);
+    if (n.tris > 0 && !inPart(n)) fail(`面のある節 ${n.name} が、どの部分（parts）にも入らない（出典・確度が結べない）`);
+  }
+  for (const r of src.keys()) if (!used.has(r)) fail(`出典 ${r} が、艦級全体にも部分にも使われていない`);
+  // 画面の出典の行：最後に形を決めた材料 1 つと、部分ごとの確度。C は推定、B は一部推定
+  const label = (r) => `${r.name}${r.license ? `（${r.license}）` : ''}`;
+  const conf = side.conf;
+  const perPart = side.parts.map((p) => `${p.name} ${p.conf}`).join('・');
+  const text = `形は Blender で作った模型（.glb）で、最後に形を決めた材料は ${label(src.get(side.src))}。確度 ${conf}（${perPart}）`;
+  const links = [...used].map((r) => src.get(r)).filter((r) => r.url).map((r) => [r.name, r.url]);
+  const est = side.parts.filter((p) => p.conf === 'C').map((p) => p.name);
+  const part = side.parts.filter((p) => p.conf === 'B').map((p) => p.name);
+  const note = `立体は Blender で作った模型（glTF）で、全長・全幅はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
+  return { tris: st.tris, meta: { text, links, conf, est, part, note, parts: side.parts.map((p) => ({ name: p.name, kind: p.kind, conf: p.conf, src: p.src })) } };
+}
+
+/** 艦級の .glb と横の JSON を読む。{ glb: Buffer, side } の表（艦級の ID → ）。片方だけあれば止める */
+export function readGlbs(root) {
+  const dir = join(root, GLB_DIR);
+  const out = new Map();
+  if (!existsSync(dir)) return out;
+  const names = readdirSync(dir);
+  for (const f of names) {
+    const m = /^(.+)\.(glb|json)$/.exec(f);
+    if (!m) throw new Error(`${GLB_DIR}/${f}：.glb と横の JSON のほかは置かない`);
+    const e = out.get(m[1]) ?? {};
+    e[m[2]] = readFileSync(join(dir, f));
+    out.set(m[1], e);
+  }
+  for (const [id, e] of out) {
+    if (!e.glb) throw new Error(`${id}：${GLB_DIR} に横の JSON だけがあり .glb が無い`);
+    if (!e.json) throw new Error(`${id}：${GLB_DIR} に .glb だけがあり、出典・確度の横の JSON が無い`);
+    e.side = JSON.parse(e.json.toString('utf8'));
+  }
+  return out;
+}
+
 /** 艦級の配置のファイル（無ければ null） */
 export function readFit(root, id) {
   const f = join(root, 'profiles/fit', `${id}.json`);
@@ -907,6 +1006,15 @@ export function threeBundle(root) {
   const parts = THREE_PARTS.map((p) => `// ---- three ${THREE_VERSION} ${p}\n${readFileSync(join(dir, p), 'utf8')}`);
   const buf = Buffer.from(`/*! three.js ${THREE_VERSION}（https://github.com/mrdoob/three.js）\n${lic}*/\n${parts.join('\n;\n')}\n`);
   return { path: `${VENDOR_DIR}/three.${hash8(buf)}.js`, buf };
+}
+
+/** glTF の読み込み部品を 1 つのファイルにつなぐ（three の本体の後に読む。頭に利用条件の全文） */
+export function gltfBundle(root) {
+  const dir = join(root, 'node_modules/three');
+  const lic = readFileSync(join(dir, 'LICENSE'), 'utf8').replaceAll('*/', '* /');
+  const parts = GLTF_PARTS.map((p) => `// ---- three ${THREE_VERSION} ${p}\n${readFileSync(join(dir, p), 'utf8')}`);
+  const buf = Buffer.from(`/*! three.js ${THREE_VERSION} GLTFLoader（https://github.com/mrdoob/three.js）\n${lic}*/\n${parts.join('\n;\n')}\n`);
+  return { path: `${VENDOR_DIR}/gltf.${hash8(buf)}.js`, buf };
 }
 
 /**
@@ -930,6 +1038,8 @@ export function buildHolo(root, classIds) {
   const hand = new Map(existsSync(handIdx) ? JSON.parse(readFileSync(handIdx, 'utf8')).drawn.map((r) => [r.class, r]) : []);
   const files = [];
   const classes = {};
+  const glbs = readGlbs(root);
+  for (const id of glbs.keys()) if (!ships.some((s) => s?.id === id)) throw new Error(`${id}：.glb がある艦級に、立体のデータ（profiles/holo/ships.json）が無い（読み込めないときに戻る形が要る）`);
   for (const s of ships) {
     const id = s?.id;
     if (typeof id !== 'string' || !/^[A-Z]{2}-cls-[A-Za-z0-9._-]+$/.test(id)) throw new Error(`立体の艦級の ID が不正（${id}）`);
@@ -960,9 +1070,18 @@ export function buildHolo(root, classIds) {
     classes[id] = { data: path, ...meta, nc: row.source.license === 'CC-BY-NC-4.0', est: s.est };
     if (s.plan !== undefined) classes[id].plan = holoPlan(s.plan, s, ctx).meta;
     if (fitMeta) classes[id].parts = fitMeta;
+    const g = glbs.get(id);
+    if (g) {
+      const r = holoGlb(g.glb, g.side, s, ctx);
+      const gp = `${HOLO_DIR}/${id}.${hash8(g.glb)}.glb`;
+      files.push({ path: gp, buf: g.glb });
+      classes[id].glb = { path: gp, bytes: g.glb.length, tris: r.tris, ...r.meta };
+    }
   }
   if (fitIds.size) throw new Error(`配置（profiles/fit）に、立体の無い艦級がある（${[...fitIds].join('・')}）`);
   const three = threeBundle(root);
   files.push(three);
-  return { files, index: { three: three.path, classes } };
+  const index = { three: three.path, classes };
+  if (glbs.size) { const gl = gltfBundle(root); files.push(gl); index.gltf = gl.path; }
+  return { files, index };
 }

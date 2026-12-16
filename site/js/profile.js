@@ -39,6 +39,27 @@ export const INLINE_RATIO = 9 / 16;
 /** 公開の出力に置いた立体のデータの道筋か（holo/ の下の json だけ） */
 export const isLocalHolo = (p) => typeof p === 'string' && /^holo\/[A-Za-z0-9][A-Za-z0-9._-]*\.[0-9a-f]{8}\.json$/.test(p);
 
+/** 公開の出力に置いた .glb の道筋か（holo/ の下の .glb だけ） */
+export const isLocalGlb = (p) => typeof p === 'string' && /^holo\/[A-Za-z0-9][A-Za-z0-9._-]*\.[0-9a-f]{8}\.glb$/.test(p);
+
+/** .glb を使うときの出典の行と注記（艦級全体の「最後に形を決めた材料」・部分ごとの確度・推定の部分。h.glb は holo.json の行の glb） */
+export function holoGlbHtml(h) {
+  const g = h.glb;
+  if (!g || !isLocalGlb(g.path) || typeof g.text !== 'string') return '';
+  const links = (Array.isArray(g.links) ? g.links : []).filter((l) => Array.isArray(l) && /^https:\/\/[^\s"<>]+$/.test(l[1] ?? '')).map(([label, url]) => extLink(url, label));
+  return `<div class="holo-plan">${esc(g.text)}${links.length ? `<span class="sep">｜</span>${links.join('<span class="sep">｜</span>')}` : ''}</div><div class="holo-note">${esc(g.note ?? '')}</div>`;
+}
+
+/**
+ * 出典の欄。.glb の無い艦級は今までの欄そのまま。.glb のある艦級は、今の欄（.glb を使えなかったときの組み立て用）と
+ * .glb の欄（始めは隠す）を並べ、js/holo.js が使った方だけ見せる
+ */
+export function holoCaptionHtml(h) {
+  const std = `${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}`;
+  const glb = h.glb ? holoGlbHtml(h) : '';
+  return glb ? `<div class="holo-cap" data-glb-std>${std}</div><div class="holo-cap" data-glb hidden>${glb}</div>` : std;
+}
+
 /** 平面の出典の行（衛星画像・写真で測った平面と幅の出典と確度・写真の枚数。plan の無い艦級は出さない） */
 export function holoPlanHtml(h) {
   const p = h.plan;
@@ -80,7 +101,7 @@ export function holoHtml(cls, h, name) {
   if (!h || !isLocalHolo(h.data) || !h.credit) return '';
   return `<figure class="holo" data-holo="${esc(cls)}">
 <button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">拡大</span><span class="holo-tip" aria-hidden="true">横になぞると回る</span></button>
-<figcaption>${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}</figcaption>
+<figcaption>${holoCaptionHtml(h)}</figcaption>
 </figure>`;
 }
 
@@ -89,7 +110,7 @@ export function holoDialogHtml(h, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
 <div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。艦の右舷の横の小さな形は、大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
-<div class="prof-dc">${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}</div>`;
+<div class="prof-dc">${holoCaptionHtml(h)}</div>`;
 }
 
 /** 拡大の枠の中身 */

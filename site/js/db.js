@@ -81,6 +81,7 @@ export function buildDb(raw) {
   // 艦級の立体の一覧（艦級の ID → データ・出典）と描く道具の道筋。立体のある艦級は側面図の代わりに立体を出す
   db.holo = new Map(Object.entries(raw.holo?.classes ?? {}));
   db.holoThree = raw.holo?.three ?? null;
+  db.holoGltf = raw.holo?.gltf ?? null;
   db.mediaFor = new Map();
   for (const m of raw.media) for (const d of m.depicts) push(db.mediaFor, d, m);
 
