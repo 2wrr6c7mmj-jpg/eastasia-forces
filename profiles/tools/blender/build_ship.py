@@ -20,6 +20,9 @@ import argparse, json, math, os, subprocess, sys, tempfile
 
 import bpy  # bmesh は bpy の後に読む
 import bmesh
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import hull_sections  # noqa: E402
 from mathutils import Euler, Matrix, Vector
 
 
@@ -88,56 +91,7 @@ def cap(bm, ring, reverse=False):
 # ---------- 船体 ----------
 
 def hull_mesh(H, L):
-    deck = H['deck_half']; sheer = H['sheer']; bottom = H['bottom']
-    form = H['form']
-    x_wl_aft, x_wl_fwd = H['wl_ends']
-    nu, na = H.get('n_under', 8), H.get('n_above', 6)
-    xs = sorted(set([round(x, 3) for x in H['stations']] + [0.0, L]))
-    rows = []
-    for x in xs:
-        bd = interp(deck, x)
-        zt = interp(sheer, x)
-        zb = interp(bottom, x)
-        t = min(1, max(0, (x - x_wl_aft) / (x_wl_fwd - x_wl_aft)))
-        fl = math.radians(interp(form['flare'], t))
-        n = interp(form['n'], t)
-        bowc = interp(form['bow'], t)
-        bw = max(0.0, bd - zt * math.tan(fl))
-        # 艦首の材に近づくと水線の幅を 0 へ（材の前では水線が無い）
-        k = interp(form['wl_taper'], x)
-        bw *= k
-        pts = []
-        if zb < 0:
-            # 水面下：超楕円（中心線の船底 → 水線の幅）
-            for j in range(nu + 1):
-                th = (math.pi / 2) * j / nu
-                c, s = math.cos(th), math.sin(th)
-                y = bw * (s ** (2 / n) if s > 0 else 0)
-                z = zb * (c ** (2 / n) if c > 0 else 0)
-                pts.append((y, z))
-            z0 = 0.0; y0 = bw
-        elif x < x_wl_aft + 1e-9:
-            # 艦尾の端（トランサム）：船底の中心から舷へ平らに、そこから上へ
-            for j in range(nu + 1):
-                pts.append((bd * j / nu, zb))
-            z0 = zb; y0 = bd
-        else:
-            # 艦首の材の前：水面下は無く、材の線から上へ開く
-            for j in range(nu + 1):
-                pts.append((0.0, zb))
-            z0 = zb; y0 = 0.0
-        for j in range(1, na + 1):
-            s = j / na
-            z = z0 + (zt - z0) * s
-            y = y0 + (bd - y0) * (s ** bowc)
-            pts.append((y, z))
-        # 舷の壁（ブルワーク）：舷の縁から内へ t、そこから中の甲板へ下りる（中の甲板の無い所は縁の高さのまま）
-        bi = H.get('deck_inner')
-        t_w = bi['t'] if bi else 0.0
-        zi = min(zt, interp(bi['h'], x)) if bi and bi['h'][0][0] <= x <= bi['h'][-1][0] else zt
-        yi = max(0.0, bd - t_w)
-        pts.append((yi, zt)); pts.append((yi, zi))
-        rows.append([(x, y, z) for (y, z) in pts])
+    rows = hull_sections.rows(H, L)  # 断面の組み方は hull_sections.py（bpy を使わない。試験が同じ物を見る）
     bm = bmesh.new()
     # 片舷の断面を両舷に：右舷（z が +）と左舷を、中心線の船底でつなぐ
     full = []

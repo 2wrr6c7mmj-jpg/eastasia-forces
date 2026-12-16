@@ -94,6 +94,11 @@ test('取得・表の形の試験（python3、標準ライブラリだけ。ネ�
   assert.equal(r.status, 0, r.stderr);
 });
 
+test('Blender の .glb の船体の断面：艦首の舷の壁の内の面が外板の外へ出ない（python3、標準ライブラリだけ）', { skip: !hasPython && 'python3 が無い' }, () => {
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'glb_hull_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
+
 test('道具の試験：fetch（--prepare を含む）の流れ・--span・--per-block の絵の大きさ・部品のはみ出し・ブロックごとの重なり・表の書き出し・引数の誤り（python3・cv2・numpy・scipy が要る）', { skip: !hasCv2 && 'cv2・numpy・scipy が無い' }, () => {
   const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_fit_test.py']);
   assert.equal(r.status, 0, r.stderr);
