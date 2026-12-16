@@ -663,6 +663,46 @@
    "note": "サンオ型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
   },
   {
+   "class": "KR-cls-KSS-I",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "sub",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "KR-cls-KSS-III",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "sub",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "KR-cls-KSS-III-B2",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "sub",
+    "author": "運営",
+    "license": "ops-estimate",
+    "borrowed_from": "KR-cls-KSS-III"
+   },
+   "note": "島山安昌浩級の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
+  },
+  {
    "class": "RU-cls-775M",
    "method": "hand",
    "rough": "borrow",
@@ -680,6 +720,110 @@
     "borrowed_from": "RU-cls-775"
    },
    "note": "ロプーチャ級の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長もロプーチャ級の値（推定）"
+  },
+  {
+   "class": "TW-cls-chungho",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_aft",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-dawu",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-haikun",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "sub",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-minjiang",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-panshih",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-wuyi",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_aft",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-yungjin",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "TW-cls-yushan",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
   },
   {
    "class": "US-cls-LHD1",
