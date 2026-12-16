@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import {
   buildHolo, holoGeometry, threeBundle, holoPath, HOLO_INDEX, HOLO_DIR, VENDOR_DIR, THREE_VERSION, HOLO_MAX_BYTES,
 } from '../scripts/holo.mjs';
-import { buildProfiles, PROFILE_LICENSES } from '../scripts/profiles.mjs';
+import { buildProfiles, PROFILE_LICENSES, ROUGH_KINDS, profileMeta } from '../scripts/profiles.mjs';
 import { buildSite } from '../scripts/build-site.mjs';
 import { HOLO_INDEX as SITE_HOLO_INDEX } from '../site/js/config.js';
 import { holoHtml, holoDialogHtml, isLocalHolo, openProfile, closeProfileByHistory, INLINE_RATIO } from '../site/js/profile.js';
@@ -92,7 +92,7 @@ test('立体：立体の出る艦級と側面図のままの艦級（側面図�
   const d = db();
   const holo = ships.map((s) => s.id);
   const profOnly = drawn.map((r) => r.class).filter((c) => !d.holo.has(c));
-  assert.equal(holo.length, 133);
+  assert.equal(holo.length, 143);
   assert.deepEqual(profOnly.sort(), ['CN-cls-082II', 'CN-cls-636A', 'CN-cls-815A', 'CN-cls-903A', 'CN-cls-927-dakai', 'CN-cls-956EM', 'KP-cls-shanghai2']);
   for (const id of holo) assert.ok(classIds.has(id), id);
 });
@@ -107,15 +107,25 @@ test('立体の出典：立体に使った図の作者と利用条件・元の�
     assert.ok(row, s.id);
     assert.equal(h.license.code, row.source.license, s.id);
     assert.equal(h.license.name, PROFILE_LICENSES[row.source.license].name, s.id);
-    assert.match(h.license.url, /^https:\/\//, s.id);
-    assert.match(h.page, /^https:\/\//, s.id);
+    const rough = ROUGH_KINDS.has(row.source.kind);
+    if (rough) {
+      // 粗い外形（模型の説明書から読んだ数・艦種の型の推定）：元の頁・条文は無く、利用条件の名だけを出す
+      assert.equal(h.page, null, s.id);
+      assert.equal(h.license.url, null, s.id);
+      assert.equal(row.method, 'hand', s.id);
+    } else {
+      assert.match(h.license.url, /^https:\/\//, s.id);
+      assert.match(h.page, /^https:\/\//, s.id);
+    }
+    if (row.rough === 'borrow' || row.rough === 'estimate') assert.ok(s.est.includes('外形'), `${s.id}：流用・推定の外形に推定の印「外形」が無い`);
     const author = row.source.authors ?? row.source.author;
     assert.ok(author && h.credit.includes(author), `${s.id}：出典の文に作者「${author}」が無い`);
     assert.equal(h.nc, row.source.license === 'CC-BY-NC-4.0', s.id);
     if (row.method === 'shipbucket') assert.match(h.credit, /Shipbucket\.com、CC BY-NC 4\.0/, s.id);
     assert.deepEqual(h.est, s.est, s.id);
     const html = holoHtml(s.id, h, 'X');
-    assert.ok(html.includes(`href="${h.license.url}"`) && html.includes(`href="${h.page.replaceAll('&', '&amp;')}"`), `${s.id} の link が無い`);
+    if (rough) assert.ok(html.includes(h.license.name) && !html.includes('href="null"'), `${s.id}：利用条件の名が無い`);
+    else assert.ok(html.includes(`href="${h.license.url}"`) && html.includes(`href="${h.page.replaceAll('&', '&amp;')}"`), `${s.id} の link が無い`);
     assert.ok(html.includes('立体は側面図と全長・全幅・喫水から起こし'), s.id);
     assert.equal(html.includes('holo-plan'), !!s.plan, `${s.id}：平面の出典の行は平面のデータのある艦級だけ`);
     // .glb の出典の行は別の class（平面の無い艦級に .glb を入れても、平面の出典の行と数えない）
@@ -504,4 +514,33 @@ test('拡大の枠を組み直しても「自動で回す」のボタンの受�
   assert.notEqual(btn.attrs['aria-pressed'], before, '押しても切り替わらない（受け手が 2 つ）');
   const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
   assert.ok(!/rotBtn\?\.addEventListener/.test(js), '受け手を足し続ける');
+});
+
+test('立体の粗い外形（tools/holo_rough.py）：説明書から読んだ数・流用・推定の行と、崩れた出典を止める', () => {
+  const spec = readJson('profiles/tools/holo_rough.json').classes;
+  const hand = new Map(readJson('profiles/holo/hand/index.json').drawn.map((r) => [r.class, r]));
+  const ids = new Set(ships.map((s) => s.id));
+  for (const [id, e] of Object.entries(spec)) {
+    assert.ok(['drawing', 'borrow', 'estimate', 'length'].includes(e.kind), id);
+    assert.ok(ids.has(id), `${id}：粗い外形を書いたのに立体の行が無い`);
+    if (e.kind === 'length') continue;
+    const row = hand.get(id);
+    assert.ok(row && row.method === 'hand' && row.rough === e.kind, `${id}：hand/index.json の行が holo_rough.json と合わない`);
+    assert.ok(typeof e.note === 'string' && e.note.length > 5, `${id}：注が無い`);
+    if (e.kind === 'drawing') {
+      // 説明書は数だけを持つ（図や画像の参照を持たない）
+      assert.equal(row.source.license, 'model-manual', id);
+      assert.ok(Array.isArray(e.outline) && e.outline.length >= 4 && e.outline.every((p) => p.length === 2 && p.every(Number.isFinite)), id);
+      assert.ok(!/\.(png|jpe?g|pdf)\b/i.test(JSON.stringify(e)), `${id}：図のファイルを指している`);
+    }
+    if (e.kind === 'borrow') assert.ok(ids.has(e.from) && spec[e.from]?.kind !== 'borrow', `${id}：流用元 ${e.from} が無いか、流用の流用`);
+  }
+  // 公開する側面図（profiles/index.json）には粗い外形を入れない
+  for (const r of drawn) assert.ok(!ROUGH_KINDS.has(r.source.kind), `${r.class}：粗い外形が側面図に入っている`);
+  const ok = { class: 'X', method: 'hand', source: { kind: 'drawing', author: 'A', name: 'N', license: 'model-manual' } };
+  assert.equal(profileMeta(ok, '<svg></svg>').page, null);
+  assert.throws(() => profileMeta({ ...ok, source: { ...ok.source, license: 'CC-BY-4.0' } }, '<svg></svg>'), /利用条件/);
+  assert.throws(() => profileMeta({ ...ok, source: { ...ok.source, license: 'ops-estimate' } }, '<svg></svg>'), /利用条件/);
+  assert.throws(() => profileMeta({ ...ok, method: 'auto' }, '<svg></svg>'), /手描きの図/);
+  assert.throws(() => profileMeta({ ...ok, source: { kind: 'jso_pdf', pdf: 'https://x.example/a.pdf', license: 'model-manual' } }, '<svg><text x="8" y="10">原写真：統幕</text></svg>'), /利用条件/);
 });

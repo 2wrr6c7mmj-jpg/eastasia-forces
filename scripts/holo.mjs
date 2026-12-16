@@ -47,7 +47,7 @@ export const GLB_KINDS = { hull: '船体', superstructure: '上部構造', equip
 const GLB_KEYS = new Set(['class', 'sources', 'src', 'conf', 'parts', 'note']);
 const GLB_PART_KEYS = new Set(['node', 'kind', 'name', 'src', 'conf', 'note']);
 /** 推定の印に使える語 */
-export const HOLO_EST = new Set(['全長', '全幅', '喫水']);
+export const HOLO_EST = new Set(['全長', '全幅', '喫水', '外形']);
 /** 立体に起こした側面図の描き方 */
 export const HOLO_METHODS = new Set(['hand', 'auto', 'oni', 'shipbucket']);
 /** 1 艦級のデータの上限（バイト）。スマホで重くならないよう、大きすぎるデータは止める */

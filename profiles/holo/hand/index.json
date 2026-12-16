@@ -29,6 +29,143 @@
    "side": "starboard",
    "note": "101 南昌",
    "credit_in_svg": true
+  },
+  {
+   "class": "CN-cls-002",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "Trumpeter 06725「PLA Navy type 002 Aircraft Carrier」1/700 の塗装図（右舷の側面）",
+    "author": "Trumpeter",
+    "license": "model-manual"
+   },
+   "note": "山東（17）の塗装図。水線は船底の塗りの上の縁。説明書の引き出しの線は開きで消し、細いマストの一部は落ちた"
+  },
+  {
+   "class": "CN-cls-093",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 093 型（改）の塗装図（右舷の側面）",
+    "author": "Sphyrna Models",
+    "license": "model-manual"
+   },
+   "note": "説明書の図は 093 型の改良型（「093 改」）。艇底を 0 とした艇体の全体。艦尾の推進器の先から艦首までを全長に合わせた"
+  },
+  {
+   "class": "CN-cls-094",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 094 型の塗装図（右舷の側面）",
+    "author": "Sphyrna Models",
+    "license": "model-manual"
+   },
+   "note": "艇底を 0 とした艇体の全体（ほかの潜水艦の行と同じ）。艦尾の推進器の先から艦首までを全長に合わせた"
+  },
+  {
+   "class": "CN-cls-094A",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 137,
+   "source": {
+    "kind": "drawing",
+    "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 094 型の塗装図（右舷の側面）",
+    "author": "Sphyrna Models",
+    "license": "model-manual",
+    "borrowed_from": "CN-cls-094"
+   },
+   "note": "094A 型の図が無いので 094 型の外形（説明書の図から読んだ数）を全長の比で使った（全長は 094 型の値で推定）"
+  },
+  {
+   "class": "JP-cls-lcac",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "ピットロード DL01「1/72 海上自衛隊 エアクッション艇1号型」の塗装図（右舷の側面）",
+    "author": "ピットロード",
+    "license": "model-manual"
+   },
+   "note": "水線はスカートの下の縁（浮上した姿）。角を手で読んだ"
+  },
+  {
+   "class": "JP-cls-mashu",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "青島文化教材社 051870「1/700 ウォーターライン 補給艦ましゅう」の塗装図（右舷の側面）",
+    "author": "青島文化教材社",
+    "license": "model-manual"
+   },
+   "note": "図は説明書の 2 頁と 3 頁にまたがり、境目の約 28 m は図が無い（甲板の線でつないだ）。縮尺は平面の図の全幅 27 m から決めた。角を手で読んだ"
+  },
+  {
+   "class": "JP-cls-shonan",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "シーライン HS-22「1/700 海洋観測艦しょうなん型」の艦影図（右舷の側面）",
+    "author": "シーライン",
+    "license": "model-manual"
+   },
+   "note": "小さい図（艦の長さ約 440 画素）の角を手で読んだ。細部は粗い"
+  },
+  {
+   "class": "JP-cls-taigei",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/4516",
+    "authors": "Darth Panda, MihoshiK",
+    "depicts": "Sōryū",
+    "year": 2009,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/4516.png",
+    "borrowed_from": "JP-cls-soryu"
+   },
+   "note": "たいげい型の側面の図が手元に無いので、同じ系統のそうりゅう型の Shipbucket の図を全長の比で使った。帆の形・艇尾の舵は違う"
+  },
+  {
+   "class": "KP-cls-osa",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "US-cls-LHD1",
+   "method": "hand",
+   "rough": "drawing",
+   "side": "starboard",
+   "source": {
+    "kind": "drawing",
+    "name": "Trumpeter 05611「USS Wasp LHD-1」1/350 の説明書 33 頁の側面の図",
+    "author": "Trumpeter",
+    "license": "model-manual"
+   },
+   "note": "線の図なので角を手で読んだ。水線は図に無く、艇底から喫水 8.1 m 上とした（推定）"
   }
  ]
 }

@@ -35,7 +35,14 @@ export const PROFILE_LICENSES = {
   'CC-BY-2.0': { name: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' },
   'PDL-1.0': { name: '公共データ利用規約（第1.0版）（PDL1.0）', url: 'https://www.digital.go.jp/resources/open_data/public_data_license_v1.0' },
   'PD-USGov': { name: 'パブリックドメイン（米国政府の著作物）', url: 'https://www.law.cornell.edu/uscode/text/17/105' },
+  // 立体の粗い外形（profiles/holo/hand、tools/holo_rough.py）だけに使う。条文が無いので URL は無い。側面図としては出さない
+  'model-manual': { name: '模型の説明書の図から読んだ数値だけを使う（図そのものは持たない）', url: null },
+  'ops-estimate': { name: '運営の推定', url: null },
 };
+
+/** 立体の粗い外形だけに使う出典の種類（模型の説明書から読んだ数・艦種の型の推定）。元の頁・利用条件の条文が無く、側面図としては出さない */
+export const ROUGH_KINDS = new Set(['drawing', 'estimate']);
+const ROUGH_LICENSES = { drawing: 'model-manual', estimate: 'ops-estimate' };
 
 const PD_TEXT = 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）';
 
@@ -62,6 +69,9 @@ export function profileCredit(row, svg) {
   const inSvg = creditInSvg(svg);
   if (inSvg) return inSvg;
   const s = row.source;
+  const lent = s.borrowed_from ? `（${s.borrowed_from} の図を流用）` : '';
+  if (s.kind === 'drawing') return `側面図の元：${s.author} の模型の説明書（${s.name}）の側面の図から読んだ数で起こした粗い外形（図は持たない）${lent}`;
+  if (s.kind === 'estimate') return `側面図の元：${s.author}の推定（図も写真も無いので、艦種の型「${s.template}」を全長・全幅に合わせた粗い外形）${lent}`;
   if (s.kind === 'oni_guide') return `原図：${s.author}「${s.title}」（${s.date}、${PD_TEXT}）を元に外形を描いた`;
   if (s.kind === 'commons_source' || s.kind === 'commons') return `原写真：${s.author}（Wikimedia Commons、${PD_TEXT}）を元に外形を描いた`;
   throw new Error(`${row.class}：出典の文字が図に無く、組めない（${s.kind}）`);
@@ -98,6 +108,12 @@ export function profileMeta(row, svg) {
   const code = row.source.license;
   const lic = PROFILE_LICENSES[code];
   if (!lic) throw new Error(`${row.class}：利用条件 ${code} の名前と URL が無い`);
+  if (ROUGH_KINDS.has(row.source.kind) || lic.url === null) {
+    // 粗い外形：種類と利用条件の組が決まっている。元の頁は無い
+    if (ROUGH_LICENSES[row.source.kind] !== code) throw new Error(`${row.class}：出典の種類 ${row.source.kind} に利用条件 ${code} は使えない`);
+    if (row.method !== 'hand') throw new Error(`${row.class}：粗い外形（${row.source.kind}）は手描きの図（profiles/holo/hand）にだけ使える`);
+    return { credit, page: null, page_label: null, license: { code, ...lic } };
+  }
   const page = sourcePage(row.source);
   if (!/^https:\/\/[^\s"<>]+$/.test(page ?? '')) throw new Error(`${row.class}：元の頁の URL が https で始まらない（${page}）`);
   if (!/^https:\/\/[^\s"<>]+$/.test(lic.url)) throw new Error(`${row.class}：利用条件の URL が https で始まらない（${lic.url}）`);
@@ -115,6 +131,7 @@ export function buildProfiles(root, classIds) {
   const index = {};
   for (const row of drawn) {
     if (index[row.class]) throw new Error(`${row.class}：側面図が 2 つある`);
+    if (ROUGH_KINDS.has(row.source?.kind)) throw new Error(`${row.class}：粗い外形（${row.source.kind}）は側面図として出さない（立体だけに使う）`);
     if (classIds && !classIds.has(row.class)) throw new Error(`${row.class}：data/classes.json に無い艦級`);
     const raw = readFileSync(join(root, 'profiles/svg', `${row.class}.svg`), 'utf8');
     const meta = profileMeta(row, raw);
