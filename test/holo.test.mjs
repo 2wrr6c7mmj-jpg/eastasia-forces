@@ -118,6 +118,8 @@ test('立体の出典：立体に使った図の作者と利用条件・元の�
     assert.ok(html.includes(`href="${h.license.url}"`) && html.includes(`href="${h.page.replaceAll('&', '&amp;')}"`), `${s.id} の link が無い`);
     assert.ok(html.includes('立体は側面図と全長・全幅・喫水から起こし'), s.id);
     assert.equal(html.includes('holo-plan'), !!s.plan, `${s.id}：平面の出典の行は平面のデータのある艦級だけ`);
+    // .glb の出典の行は別の class（平面の無い艦級に .glb を入れても、平面の出典の行と数えない）
+    assert.equal(html.includes('holo-glb-src'), !!(h.glb && h.glb.path), `${s.id}：.glb の出典の行は .glb のある艦級だけ`);
     assert.equal(html.includes('非営利でのみ使えます'), h.nc, s.id);
     for (const e of s.est) assert.ok(html.includes(e), `${s.id}：推定の印 ${e} が無い`);
   }
