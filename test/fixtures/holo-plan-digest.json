@@ -13,17 +13,17 @@
   "digest": "302dff830f56a67b"
  },
  "CN-cls-051C": {
-  "input": "1df247b8f96da1ed",
-  "tris": 6456,
+  "input": "3f8b8b1443c3a607",
+  "tris": 6436,
   "segs": {
-   "b": 1231,
+   "b": 1217,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 16351,
+   "sw": 15599,
    "sa": 32
   },
-  "digest": "1b7087083883fa7d"
+  "digest": "fb03b9817063b1df"
  },
  "CN-cls-052C": {
   "input": "db93df84da262fc4",
@@ -39,43 +39,43 @@
   "digest": "4824a541164c1ea7"
  },
  "CN-cls-052D": {
-  "input": "5fcd90bc102b830a",
-  "tris": 6916,
+  "input": "930c090516966ee4",
+  "tris": 6874,
   "segs": {
-   "b": 1591,
+   "b": 1550,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 17018,
+   "sw": 16980,
    "sa": 32
   },
-  "digest": "19363646acf1d8f5"
+  "digest": "077b6bf6c883175d"
  },
  "CN-cls-052DL": {
-  "input": "2f051ad1376104ea",
+  "input": "dc41f368ec888933",
   "tris": 6924,
   "segs": {
    "b": 1561,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 15884,
+   "sw": 15848,
    "sa": 32
   },
-  "digest": "e2d5b0aebf0132b7"
+  "digest": "6aaedaeb3bd18261"
  },
  "CN-cls-054A": {
-  "input": "8b52164c0c526978",
-  "tris": 7212,
+  "input": "1446459bdd416607",
+  "tris": 7180,
   "segs": {
-   "b": 1929,
-   "m": 1282,
+   "b": 1896,
+   "m": 1281,
    "d": 1246,
    "a": 30,
-   "sw": 15114,
+   "sw": 15050,
    "sa": 48
   },
-  "digest": "7acdc8e76979ca4b"
+  "digest": "fcfa9dd7e84fcea6"
  },
  "CN-cls-054B": {
   "input": "bf5648b4ebc30643",
