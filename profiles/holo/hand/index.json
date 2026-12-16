@@ -328,6 +328,97 @@
    "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
   },
   {
+   "class": "JP-cls-abukuma",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-asuka",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-awaji",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-enoshima",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-hibiki",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-hirashima",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-kashima",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "combatant",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
    "class": "JP-cls-lcac",
    "method": "hand",
    "rough": "drawing",
@@ -383,6 +474,45 @@
     "borrowed_from": "JP-cls-soryu"
    },
    "note": "たいげい型の側面の図が手元に無いので、同じ系統のそうりゅう型の Shipbucket の図を全長の比で使った。帆の形・艇尾の舵は違う"
+  },
+  {
+   "class": "JP-cls-tenryu",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-towada",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_aft",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "JP-cls-uraga",
+   "method": "hand",
+   "rough": "estimate",
+   "side": "starboard",
+   "source": {
+    "kind": "estimate",
+    "template": "aux_fwd",
+    "author": "運営",
+    "license": "ops-estimate"
+   },
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
   },
   {
    "class": "KP-cls-osa",
