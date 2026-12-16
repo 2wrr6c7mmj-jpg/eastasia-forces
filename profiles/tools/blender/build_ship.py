@@ -201,6 +201,16 @@ def prim_mesh(p):
         bmesh.ops.scale(bm, vec=(x1 - x0, z1 - z0, h1 - h0), verts=bm.verts)
         bmesh.ops.translate(bm, vec=((x0 + x1) / 2, -(z0 + z1) / 2, (h0 + h1) / 2), verts=bm.verts)
         return bm, None
+    if t == 'obox':
+        # 向きのある箱：size は（奥行き＝外向きの法線・幅・高さ）、rot（度。Blender の X・Y・Z の順）で回し、中心を at に置く
+        d0, w0, h0 = p['size']
+        bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(d0, w0, h0), verts=bm.verts)
+        if 'rot' in p:
+            bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Euler([math.radians(a) for a in p['rot']], 'XYZ').to_matrix())
+        x, z, h = p['at']
+        bmesh.ops.translate(bm, vec=P(x, z, h), verts=bm.verts)
+        return bm, None
     if t in ('cyl', 'dome'):
         r0 = p['r']; r1 = p.get('r1', r0); ln = p['len']
         bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r0, radius2=r1, depth=ln)
@@ -241,6 +251,9 @@ def part_objects(q, parent):
             m = json.loads(json.dumps(s))
             if m['type'] == 'box':
                 m['z'] = [-m['z'][1], -m['z'][0]]
+            elif m['type'] == 'obox':
+                m['at'] = [m['at'][0], -m['at'][1], m['at'][2]]
+                r = m.get('rot', [0, 0, 0]); m['rot'] = [-r[0], r[1], -r[2]]
             else:
                 m['at'] = [m['at'][0], -m['at'][1], m['at'][2]]
                 if 'rot' in m:
