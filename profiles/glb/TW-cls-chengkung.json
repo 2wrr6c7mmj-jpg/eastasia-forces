@@ -1,0 +1,158 @@
+{
+ "class": "TW-cls-chengkung",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "AFV Club SE70007（1/700 US Navy Oliver Hazard Perry class frigate、FFG-60）の説明書の塗装図（右舷の側面と平面）",
+   "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
+  },
+  {
+   "id": "O1",
+   "kind": "drawing",
+   "name": "profiles/holo/ships.json の成功級の outline（Shipbucket の図 797「Cheng Kung」、MConrads・Colosseum、CC BY-NC 4.0）",
+   "license": "CC BY-NC 4.0"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "B",
+   "note": "甲板の縁の半幅（平面、最大 7.05 m）・舷の縁の高さ（艦尾 4.9 m、中ほど 4.8〜5.0 m、艦首の先 9.1 m）・艦尾の傾いた端（水線 3.2 m）・艦首の材（水線 130.5 m）・船底（−4.85 m）と艦首の下のソナーの膨らみ（−6.4 m）は図面から読んだ（図は水面下まで描く。台に隠れる所は線をつないだ）。断面の丸み・舵・推進器・軸は推定・置かない"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "上部構造（格納庫から艦橋の前まで）",
+   "src": "D1",
+   "conf": "B",
+   "note": "図面：側面の格納庫の後ろの壁（27.3 m）・屋根 10.0 m・前の壁（98.6〜99.0 m）と、平面の明るい屋根の外形（格納庫は舷近くまで、57〜72 m は中心線から 4.0 m、主マストの根元 5.8 m、艦橋の前の角を落とす）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋の段",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の艦橋の屋根 13.0 m と平面の六角の外形（88.6〜99.0 m）"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の黒い頭の台形（10 m で 40〜47.3 m、12.5 m で 41.2〜46.5 m）と平面の楕円の囲い（中心線から 2.8 m）"
+  },
+  {
+   "node": "ss-mast-main",
+   "kind": "superstructure",
+   "name": "主マスト（格子を面にした）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の格子の塔（10 m で 73.5〜78.6 m、25 m で 74.3〜76.3 m）。格子は面にした。幅は推定"
+  },
+  {
+   "node": "ss-mast-fwd",
+   "kind": "superstructure",
+   "name": "前の塔（射撃指揮の台、格子を面にした）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の格子の塔（83.7〜86.8 m、19.8 m まで）。格子は面にした。幅は推定"
+  },
+  {
+   "node": "eq-mk13",
+   "kind": "equipment",
+   "name": "Mk 13 単装発射機",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の円（108.2 m）と側面の腕（上 8.7 m）。形は単純にした"
+  },
+  {
+   "node": "eq-mk75",
+   "kind": "equipment",
+   "name": "76 mm 砲（Mk 75）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：平面の砲塔の円（55.2 m、半径 1.4 m）と側面（上 12.0 m、砲身は艦尾へ 49.8 m まで）"
+  },
+  {
+   "node": "eq-mk92-dome",
+   "kind": "equipment",
+   "name": "艦橋の上の射撃指揮装置の覆い",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の白い球（17.0〜19.2 m）と平面の円（91.7 m）"
+  },
+  {
+   "node": "eq-stir",
+   "kind": "equipment",
+   "name": "前の塔の上のアンテナ",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の黒い面（20.9〜23.9 m）と平面の三日月の皿（84〜86 m、中心線から 3.3 m）。皿は箱にした"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "主マストの台・腕・柱とアンテナ",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の台（25 m、72.6〜77.9 m）・柱（36.3 m まで）・台の上の白い覆い（78.1 m）。上のアンテナは横からの細い枠しか読めず、平面の腕（中心線から 6.2 m）と合わせて幅 6 m の箱にした（推定）"
+  },
+  {
+   "node": "eq-dome-mid",
+   "kind": "equipment",
+   "name": "主マストの後ろの覆い（三脚の上）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の白い球（13.5〜15.3 m）と平面の円（64.9 m）。三脚は柱 1 本にした"
+  },
+  {
+   "node": "eq-dome-hangar",
+   "kind": "equipment",
+   "name": "格納庫の上の小さい覆い",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の白い球（13.7〜15.5 m、37.1 m）と平面の円（36.1 m）"
+  },
+  {
+   "node": "eq-mast-aft",
+   "kind": "equipment",
+   "name": "格納庫の上の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の細い柱（30.1 m、24 m まで）"
+  },
+  {
+   "node": "eq-mast-funnel",
+   "kind": "equipment",
+   "name": "煙突の上の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の細い柱（42.6 m、26.7 m まで）"
+  },
+  {
+   "node": "eq-hf",
+   "kind": "equipment",
+   "name": "雄風の発射筒（両舷）",
+   "src": "O1",
+   "conf": "C",
+   "note": "図面（ペリー級）に無い。profiles/holo/ships.json の成功級の outline（Shipbucket の Cheng Kung）の 66.5〜70.2 m・12〜13.5 m の斜めの箱の位置。舷からの距離と幅は推定"
+  },
+  {
+   "node": "eq-ciws",
+   "kind": "equipment",
+   "name": "近接防御（ファランクス）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の格納庫の屋根の後ろの台（28.6〜29.6 m）と平面の白い円（29.5 m）。形は部品の表"
+  }
+ ],
+ "note": "成功級は台湾で建てたペリー級の長船体型なので、ペリー級（FFG-60、長船体）の模型の説明書の塗装図を正として、船体・上部構造・装備の形と前後・高さ・幅を図面から起こした（所有者の決定 2026-12-16）。成功級だけの雄風の発射筒は今の立体の outline の位置で足した。写真との照合はしていない。説明書の図は持たず、読んだ数値だけを使っている"
+}
