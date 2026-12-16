@@ -923,7 +923,7 @@ export function holoGlb(buf, side, s, ctx = {}) {
   if (Math.abs(len - s.L) > s.L * GLB_SIZE_TOL) fail(`全長 ${len.toFixed(1)} m（x の幅）が、データの全長 ${s.L} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（x は艦尾からの m、艦首が +）`);
   if (Math.abs(beam - s.B) > s.B * GLB_SIZE_TOL) fail(`全幅 ${beam.toFixed(1)} m（z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（z は右舷が +）`);
   if (Math.abs(st.min[0]) > s.L * 0.01) fail(`艦尾の端が x = ${st.min[0].toFixed(2)} m で、0（艦尾）から全長の 1% を超えて離れる`);
-  if (st.max[1] <= 0 || st.min[1] < -(s.T * 1.3 + 0.5)) fail(`高さ y が ${st.min[1].toFixed(1)}〜${st.max[1].toFixed(1)} m で、水線 0・喫水 ${s.T} m の範囲（下は喫水の 1.3 倍＋0.5 m まで）と合わない（y は水線 0 の高さ）`);
+  if (st.min[1] >= 0 || st.max[1] <= 0 || st.min[1] < -(s.T * 1.3 + 0.5)) fail(`高さ y が ${st.min[1].toFixed(1)}〜${st.max[1].toFixed(1)} m で、水線 0・喫水 ${s.T} m の範囲（下は喫水の 1.3 倍＋0.5 m まで）と合わない（船体の下の端は水線より下。y は水線 0 の高さ）`);
   const src = readSources(side.sources, fail, ctx);
   satTerms(src, fail);
   const used = new Set();

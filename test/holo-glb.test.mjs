@@ -13,7 +13,7 @@ import {
 import { buildGlbHolo } from '../site/js/holo-glb.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
 import { holoHtml, holoCaptionHtml, isLocalGlb } from '../site/js/profile.js';
-import { setupHolo, loadModel, loadGltf, setGlbCaption } from '../site/js/holo.js';
+import { Viewer, setupHolo, loadModel, loadGltf, setGlbCaption } from '../site/js/holo.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -40,6 +40,16 @@ const goodSide = () => ({
     { node: 'eq-gun', kind: 'equipment', name: '装備', src: 'E1', conf: 'C' },
   ],
 });
+function editGlb(f, buf = goodGlb()) {
+  {
+    const { json, bin } = parseGlb(buf);
+    f(json);
+    const jb = Buffer.from(JSON.stringify(json).padEnd(Math.ceil(JSON.stringify(json).length / 4) * 4, ' '));
+    const h = (len, t) => { const x = Buffer.alloc(8); x.writeUInt32LE(len, 0); x.writeUInt32LE(t, 4); return x; };
+    const head = Buffer.alloc(12); head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(12 + 8 + jb.length + 8 + bin.length, 8);
+    return Buffer.concat([head, h(jb.length, 0x4e4f534a), jb, h(bin.length, 0x004e4942), bin]);
+  }
+}
 const fails = (buf, side, re, s = S) => assert.throws(() => holoGlb(buf, side, s, {}), re);
 
 test('.glb：入れ物を読み、節ごとの範囲・三角形の数・全体の範囲を出す。親の変換も掛ける', () => {
@@ -58,20 +68,35 @@ test('.glb：入れ物を読み、節ごとの範囲・三角形の数・全体�
 });
 
 test('.glb：画像・拡張・動き・名前の無い節・index の外・三角形でない面は止める', () => {
-  const edit = (f) => {
-    const { json, bin } = parseGlb(goodGlb());
-    f(json);
-    const jb = Buffer.from(JSON.stringify(json).padEnd(Math.ceil(JSON.stringify(json).length / 4) * 4, ' '));
-    const h = (len, t) => { const x = Buffer.alloc(8); x.writeUInt32LE(len, 0); x.writeUInt32LE(t, 4); return x; };
-    const head = Buffer.alloc(12); head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(12 + 8 + jb.length + 8 + bin.length, 8);
-    return Buffer.concat([head, h(jb.length, 0x4e4f534a), jb, h(bin.length, 0x004e4942), bin]);
-  };
+  const edit = editGlb;
   assert.throws(() => glbStats(edit((j) => { j.images = [{ uri: 'a.png' }]; })), /画像/);
   assert.throws(() => glbStats(edit((j) => { j.extensionsRequired = ['KHR_draco_mesh_compression']; })), /拡張/);
   assert.throws(() => glbStats(edit((j) => { j.animations = [{}]; })), /動き/);
   assert.throws(() => glbStats(edit((j) => { delete j.nodes[0].name; })), /名前が無い/);
   assert.throws(() => glbStats(edit((j) => { j.meshes[0].primitives[0].mode = 1; })), /三角形でない/);
   assert.throws(() => glbStats(edit((j) => { j.accessors[0].count = 99999; })), /外を読む/);
+});
+
+test('.glb：BIN の外を取りに行く uri・拡張（extensionsUsed・どこかの extensions）・VEC3 の float でない位置・整数でない index を止める', () => {
+  assert.throws(() => glbStats(editGlb((j) => { j.buffers[0].uri = 'https://evil.example/x.bin'; })), /uri/);
+  assert.throws(() => glbStats(editGlb((j) => { j.buffers.push({ byteLength: 4 }); })), /uri か 2 つ目/);
+  assert.throws(() => glbStats(editGlb((j) => { j.extensionsUsed = ['KHR_lights_punctual']; })), /拡張.*使う/);
+  assert.throws(() => glbStats(editGlb((j) => { j.nodes[0].extensions = { EXT_mesh_gpu_instancing: {} }; })), /extensions/);
+  assert.throws(() => glbStats(editGlb((j) => { j.materials = [{ extensions: { KHR_materials_emissive_strength: {} } }]; })), /extensions/);
+  assert.throws(() => glbStats(editGlb((j) => { j.accessors[0].type = 'VEC2'; })), /VEC3 の float/);
+  assert.throws(() => glbStats(editGlb((j) => { j.accessors[0].componentType = 5123; })), /VEC3 の float/);
+  assert.throws(() => glbStats(editGlb((j) => { j.accessors[0].max = [1, 2, null]; })), /有限/);
+  assert.throws(() => glbStats(editGlb((j) => { delete j.accessors[0].min; })), /有限/);
+  // index の型
+  const idx = encodeGlb([{ name: 'hull', verts: [[0, -1, -1], [1, 0, 1], [0, 1, 0]], idx: [0, 1, 2] }]);
+  assert.doesNotThrow(() => glbStats(idx));
+  assert.throws(() => glbStats(editGlb((j) => { j.accessors[1].componentType = 5126; }, idx)), /index が SCALAR の整数/);
+  assert.throws(() => glbStats(editGlb((j) => { j.accessors[1].type = 'VEC2'; }, idx)), /index が SCALAR の整数/);
+});
+
+test('.glb の確かめ：船体の下の端が水線より下でなければ止める（全体が浮いた座標を弾く）', () => {
+  const lift = encodeGlb([{ name: 'hull', tris: boxTris([0, 0, -S.B / 2], [S.L, 13, S.B / 2]) }, sup(), { name: 'eq-gun', tris: boxTris([95, 8, -1], [99, 11, 1]) }]);
+  fails(lift, goodSide(), /船体の下の端は水線より下/);
 });
 
 test('.glb の確かめ：正しい物は通り、出典と確度が部分ごとに一覧の行になる（C は推定、B は一部推定）', () => {
@@ -332,10 +357,24 @@ test('配信：.glb と glTF の道具は holo/・vendor/ の下（長くキャ�
   assert.deepEqual(Object.keys(pkg.devDependencies), ['ajv']);
 });
 
+test('画面：組んだ立体の覚えは艦級と元の種類（.glb か JSON）の組で持ち、種類が替われば組み直す', async () => {
+  const T = THREEG();
+  const clip = { line: new T.Plane(new T.Vector3(-1, 0, 0), 1e5), fill: new T.Plane(new T.Vector3(-1, 0, 0), 1e5) };
+  const fake = { T, clip, built: new Map(), cur: null, scene: new T.Scene(), makeGrid() {}, post: { uniforms: { uTint: { value: new T.Vector3() } } }, target: new T.Vector3() };
+  const glb = await parseScene(T, goodGlb());
+  const b1 = Viewer.prototype.use.call(fake, CLS, S, 'CN');
+  assert.ok(!b1.glb, '.glb が読めない間は JSON の形');
+  const b2 = Viewer.prototype.use.call(fake, CLS, glb, 'CN');
+  assert.ok(b2.glb && b2 !== b1, '.glb が読めたのに JSON の形のまま');
+  assert.equal(Viewer.prototype.use.call(fake, CLS, glb, 'CN'), b2, '同じ種類は覚えを使う');
+  assert.equal(Viewer.prototype.use.call(fake, CLS, S, 'CN'), b1);
+});
+
 test('Blender の道具：座標の決まりを道具と README に書き、bpy は依存に入れない', () => {
   const py = readFileSync(join(ROOT, 'profiles/tools/blender/export_glb.py'), 'utf8');
   const md = readFileSync(join(ROOT, 'profiles/tools/blender/README.md'), 'utf8');
   assert.match(py, /export_yup=True/);
+  assert.match(py, /type == 'EMPTY'/, '見える Empty も書き出す（親子が消えない）');
   assert.match(py, /export_materials='NONE'/);
   for (const w of ['艦尾からの m', '水線 0', '右舷が +', '(X, Z, −Y)']) assert.ok(md.includes(w), `README に ${w} が無い`);
   assert.ok(md.includes('pip install --break-system-packages bpy'));

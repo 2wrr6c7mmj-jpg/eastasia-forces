@@ -128,7 +128,7 @@ void main(){
   col*=1.-.55*dot(c,c);
   gl_FragColor=vec4(col,1.);}`;
 
-class Viewer {
+export class Viewer {
   constructor(THREE) {
     this.T = THREE;
     const r = new THREE.WebGLRenderer({ antialias: false, alpha: false, preserveDrawingBuffer: true });
@@ -163,10 +163,12 @@ class Viewer {
 
   /** 艦級の立体を場に置く（組んだものは KEEP_BUILT まで覚える） */
   use(cls, data, country) {
-    let b = this.built.get(cls);
-    if (b) this.built.delete(cls);
+    // 覚えの鍵は艦級と元の種類（.glb か JSON か）。.glb を読めず JSON の形を覚えた後に .glb が読めても、形と出典の欄が食い違わないよう組み直す
+    const key = `${cls}|${data.glb ? 'glb' : 'json'}`;
+    let b = this.built.get(key);
+    if (b) this.built.delete(key);
     else b = data.glb ? buildGlbHolo(this.T, data, this.clip) : buildHolo(this.T, data, this.clip);
-    this.built.set(cls, b);
+    this.built.set(key, b);
     for (const [k, old] of this.built) {
       if (this.built.size <= KEEP_BUILT) break;
       if (old === b) continue;

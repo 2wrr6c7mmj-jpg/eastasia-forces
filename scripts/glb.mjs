@@ -83,6 +83,10 @@ function readAccessor(json, bin, ai) {
  */
 export function glbStats(buf) {
   const { json, bin } = parseGlb(buf);
+  if (json.extensionsUsed?.length) throw new Error(`.glb が拡張（${json.extensionsUsed.join('・')}）を使う。画面は拡張を読まないので入れない`);
+  const hasExt = (v) => Array.isArray(v) ? v.some(hasExt) : v && typeof v === 'object' ? Object.entries(v).some(([k, x]) => (k === 'extensions' ? true : k === 'extras' ? false : hasExt(x))) : false;
+  if (hasExt(json)) throw new Error('.glb のどこかに extensions がある。画面は拡張を読まないので入れない');
+  if (json.buffers?.some((b, i) => b.uri !== undefined || i > 0)) throw new Error('.glb の buffers に外の uri か 2 つ目がある。BIN の塊だけを使う（外を取りに行かせない）');
   if (json.extensionsRequired?.length) throw new Error(`.glb が拡張（${json.extensionsRequired.join('・')}）を要る。画面は拡張を読まない`);
   if (json.images?.length || json.textures?.length) throw new Error('.glb に画像（テクスチャ）がある。画面は面の色を自分で決めるので、画像は入れない');
   if (json.animations?.length || json.skins?.length) throw new Error('.glb に動き（animations）か骨組み（skins）がある。静止した形だけ入れる');
@@ -112,10 +116,15 @@ export function glbStats(buf) {
         if (p.extensions || p.targets) throw new Error(`節 ${n.name} に拡張・morph target がある`);
         const pos = p.attributes?.POSITION;
         if (pos === undefined) throw new Error(`節 ${n.name} に位置（POSITION）が無い`);
+        const pa = json.accessors?.[pos];
+        if (!pa || pa.type !== 'VEC3' || pa.componentType !== 5126) throw new Error(`節 ${n.name} の位置（POSITION）が VEC3 の float でない`);
+        if (!Array.isArray(pa.min) || !Array.isArray(pa.max) || ![...pa.min, ...pa.max].every(Number.isFinite)) throw new Error(`節 ${n.name} の位置の範囲（min・max）が有限の数でない`);
         const P = readAccessor(json, bin, pos);
         const nIdx = p.indices !== undefined ? json.accessors[p.indices].count : P.length;
         if (nIdx % 3 !== 0) throw new Error(`節 ${n.name} の頂点の数が 3 の倍数でない`);
         if (p.indices !== undefined) {
+          const ia = json.accessors?.[p.indices];
+          if (!ia || ia.type !== 'SCALAR' || ![5121, 5123, 5125].includes(ia.componentType)) throw new Error(`節 ${n.name} の index が SCALAR の整数（5121・5123・5125）でない`);
           const I = readAccessor(json, bin, p.indices);
           for (const [i] of I) if (!(i >= 0 && i < P.length)) throw new Error(`節 ${n.name} の index が頂点の外`);
         }

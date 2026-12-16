@@ -46,6 +46,13 @@ def demo():
     box('hull', 0, 100, -6, 6, -4, 6)
     sup = box('superstructure', 40, 60, -3, 3, 6, 18)
     box('eq-gun', 70, 74, -1, 1, 6, 9)
+    # Empty でまとめた親子（装備の組）。書き出しで親が消えないことの確かめ
+    bpy.ops.object.empty_add(location=(0, 0, 0))
+    grp = bpy.context.active_object
+    grp.name = 'equipment-group'
+    for n, x in (('eq-a', 20), ('eq-b', 30)):
+        o = box(n, x, x + 2, -1, 1, 6, 8)
+        o.parent = grp
     return sup
 
 
@@ -79,14 +86,16 @@ def main():
     print(f'全長（X）{hi[0] - lo[0]:.2f} m・艦尾の端 X={lo[0]:.2f}・全幅（Y）{hi[1] - lo[1]:.2f} m・高さ（Z）{lo[2]:.2f}〜{hi[2]:.2f} m')
     if abs(lo[0]) > 0.5:
         print('注意：艦尾の端が X=0 から離れている（X は艦尾からの m）', file=sys.stderr)
+    # mesh と、見える Empty（親子をまとめる節。README の「面のある節は自分か祖先の節で部分に入れる」）を選ぶ
+    keep = set(meshes) | {o for o in sc.objects if o.type == 'EMPTY' and o.visible_get()}
     for o in sc.objects:
-        o.select_set(o in meshes)
+        o.select_set(o in keep)
     bpy.ops.export_scene.gltf(
         filepath=args.out, export_format='GLB', use_selection=True, export_yup=True, export_apply=True,
         export_normals=False, export_texcoords=False, export_materials='NONE', export_cameras=False, export_lights=False,
         export_animations=False, export_skins=False, export_extras=False, export_draco_mesh_compression_enable=False,
     )
-    print(f'書き出した：{args.out}（節 {len(meshes)} 個。画面に出す前に npm test で全長・全幅・出典・確度を確かめる）')
+    print(f'書き出した：{args.out}（節 {len(keep)} 個。画面に出す前に npm test で全長・全幅・出典・確度を確かめる）')
 
 
 main()
