@@ -1,0 +1,109 @@
+{
+ "id": "gen-spy1d-face",
+ "sources": [
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "Flickr の写真（2009-07-13、艦番号 174 きりしま、右舷・真横。Commons の File:JS Kirishima (DDG-174).jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Kirishima_(DDG-174).jpg",
+   "license": "CC BY-SA 3.0 US",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "date": "2009-07-13"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "面の枠（八角形）の幅と高さ",
+   "v": 4.3,
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で、後ろの右舷の斜めの面の八角形が、面の上で幅 4.3 m・高さ 15.09〜19.38 m"
+  },
+  {
+   "what": "板の大きさ（幅・高さ）",
+   "v": 3.6,
+   "bbox": "z",
+   "src": [
+    "P6",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "八角形の内に収まる四角として、枠より小さく抑えた（推定の形）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "panel",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    3.6,
+    3.6
+   ],
+   "normal": {
+    "az": 0,
+    "el": 0
+   },
+   "t": 0.12
+  },
+  {
+   "kind": "wire",
+   "pts": [
+    [
+     0.03,
+     -1.8,
+     -0.75
+    ],
+    [
+     0.03,
+     -0.75,
+     -1.8
+    ],
+    [
+     0.03,
+     0.75,
+     -1.8
+    ],
+    [
+     0.03,
+     1.8,
+     -0.75
+    ],
+    [
+     0.03,
+     1.8,
+     0.75
+    ],
+    [
+     0.03,
+     0.75,
+     1.8
+    ],
+    [
+     0.03,
+     -0.75,
+     1.8
+    ],
+    [
+     0.03,
+     -1.8,
+     0.75
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "conf": "C",
+ "placeholder": true,
+ "note": "SPY-1D の面 1 枚。八角形の縁を線で描いた平らな板（素子は作らない、推定の形）。原点は面の表の真ん中、面は前（+x）を向く。壁の傾きと向きは配置の tilt・yaw で付ける"
+}

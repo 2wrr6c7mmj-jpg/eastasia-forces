@@ -1,0 +1,97 @@
+{
+ "id": "gen-spg62",
+ "sources": [
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "Flickr の写真（2009-07-13、艦番号 174 きりしま、右舷・真横。Commons の File:JS Kirishima (DDG-174).jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Kirishima_(DDG-174).jpg",
+   "license": "CC BY-SA 3.0 US",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "date": "2009-07-13"
+  },
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "立体に使った側面図（Shipbucket の図 4603「Kongō」、J. Scholtens・acelanceloet、CC BY-NC 4.0）の外形"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "全体の高さ（台の下から皿の上の端）",
+   "v": 3.7,
+   "bbox": "y",
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で、02 甲板の物が屋根 15.5 m から皿の上の端 19.24 m、03 の箱の物が 18.0 m から 21.61 m"
+  },
+  {
+   "what": "皿の径",
+   "v": 2.4,
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で皿の上下 16.73〜19.24 m・19.37〜21.61 m（皿は上へ向くので上下の幅は径より少し短く見える）"
+  },
+  {
+   "what": "皿の中心の高さ（台の下から）",
+   "v": 2.5,
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で 18.11 − 15.5 m、20.33 − 18.0 m"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 0.5,
+   "r1": 0.45,
+   "h": 1.5,
+   "n": 12
+  },
+  {
+   "kind": "box",
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "size": [
+    1.0,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "kind": "frustum",
+   "at": [
+    0.3,
+    2.5,
+    0
+   ],
+   "r0": 0.35,
+   "r1": 1.2,
+   "h": 0.5,
+   "n": 16,
+   "axis": "x"
+  }
+ ],
+ "conf": "C",
+ "placeholder": true,
+ "note": "照射のレーダー（SPG-62）。台・箱・皿を単純な形にし、皿は前（+x）へ水平に向ける（写真の皿は斜め上を向く。向きは置き方の yaw で付ける）。給電の腕は作らない（推定の形）。原点は台の下の中心"
+}

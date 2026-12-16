@@ -1,0 +1,128 @@
+{
+ "id": "gen-phalanx",
+ "sources": [
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "Flickr の写真（2009-07-13、艦番号 174 きりしま、右舷・真横。Commons の File:JS Kirishima (DDG-174).jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Kirishima_(DDG-174).jpg",
+   "license": "CC BY-SA 3.0 US",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "date": "2009-07-13"
+  },
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "立体に使った側面図（Shipbucket の図 4603「Kongō」、J. Scholtens・acelanceloet、CC BY-NC 4.0）の外形"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "全体の高さ（台の下から覆いの上まで）",
+   "v": 3.35,
+   "bbox": "y",
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で、後部の甲板室の屋根の上の物が 11.55〜14.91 m、前の台の上の物が 13.8〜17.15 m"
+  },
+  {
+   "what": "白い覆いの径",
+   "v": 1.24,
+   "bbox": "z",
+   "src": [
+    "P6"
+   ],
+   "conf": "B",
+   "note": "右舷の写真（174）で後部の物の覆いが艦尾から 43.05〜44.30 m（中心線の面で読む）"
+  },
+  {
+   "what": "台と砲の前後・砲身",
+   "v": 1.9,
+   "src": [
+    "P6",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "砲身の束の先は写真で読み切れない（推定）"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "frustum",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "r0": 0.55,
+   "r1": 0.5,
+   "h": 1.0,
+   "n": 12
+  },
+  {
+   "kind": "box",
+   "at": [
+    0.1,
+    1.0,
+    0
+   ],
+   "size": [
+    1.4,
+    0.9,
+    1.24
+   ]
+  },
+  {
+   "kind": "lathe",
+   "at": [
+    -0.15,
+    1.6,
+    0
+   ],
+   "prof": [
+    [
+     0.6,
+     0
+    ],
+    [
+     0.62,
+     1.2
+    ],
+    [
+     0.45,
+     1.6
+    ],
+    [
+     0,
+     1.75
+    ]
+   ],
+   "n": 12
+  },
+  {
+   "kind": "tube",
+   "a": [
+    0.6,
+    1.45,
+    0
+   ],
+   "b": [
+    1.9,
+    1.45,
+    0
+   ],
+   "r": 0.12,
+   "n": 8
+  }
+ ],
+ "conf": "C",
+ "placeholder": true,
+ "note": "20 mm 機関砲（ファランクス）。台・砲の箱・白い覆い・砲身の束を単純な形にした（推定の形）。原点は台の下の中心、前（+x）が砲身"
+}
