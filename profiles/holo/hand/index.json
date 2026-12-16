@@ -44,6 +44,95 @@
    "note": "山東（17）の塗装図。水線は船底の塗りの上の縁。説明書の引き出しの線は開きで消し、細いマストの一部は落ちた"
   },
   {
+   "class": "CN-cls-039B",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 77.6,
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1732",
+    "authors": "Darth Panda",
+    "depicts": "No. 330",
+    "year": 2006,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1732.png",
+    "borrowed_from": "CN-cls-039A"
+   },
+   "note": "039A型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も039A型の値（推定）"
+  },
+  {
+   "class": "CN-cls-039C",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 77.6,
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/1732",
+    "authors": "Darth Panda",
+    "depicts": "No. 330",
+    "year": 2006,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/1732.png",
+    "borrowed_from": "CN-cls-039A"
+   },
+   "note": "039A型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も039A型の値（推定）"
+  },
+  {
+   "class": "CN-cls-054AG",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "port",
+   "length_m": 134,
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf",
+    "date": "2020-04-28",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0",
+    "borrowed_from": "CN-cls-054A"
+   },
+   "note": "054A型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も054A型の値（推定）"
+  },
+  {
+   "class": "CN-cls-081A",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "source": {
+    "kind": "jso_pdf",
+    "pdf": "https://www.mod.go.jp/js/pdf/2009/p20090404_02.pdf",
+    "image_index": 0,
+    "date": "2009-04-04",
+    "author": "防衛省統合幕僚監部",
+    "license": "PDL-1.0",
+    "borrowed_from": "CN-cls-081"
+   },
+   "note": "081型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
+  },
+  {
+   "class": "CN-cls-082I",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 44.79,
+   "source": {
+    "kind": "oni_guide",
+    "title": "China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide",
+    "author": "U.S. Office of Naval Intelligence",
+    "date": "2024-04",
+    "page": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+    "license": "PD-USGov",
+    "label": "WOSAO I MSC",
+    "borrowed_from": "CN-cls-082"
+   },
+   "bow": "right",
+   "note": "082型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も082型の値（推定）"
+  },
+  {
    "class": "CN-cls-093",
    "method": "hand",
    "rough": "drawing",
@@ -55,6 +144,36 @@
     "license": "model-manual"
    },
    "note": "説明書の図は 093 型の改良型（「093 改」）。艇底を 0 とした艇体の全体。艦尾の推進器の先から艦首までを全長に合わせた"
+  },
+  {
+   "class": "CN-cls-093A",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 110,
+   "source": {
+    "kind": "drawing",
+    "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 093 型（改）の塗装図（右舷の側面）",
+    "author": "Sphyrna Models",
+    "license": "model-manual",
+    "borrowed_from": "CN-cls-093"
+   },
+   "note": "093型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も093型の値（推定）"
+  },
+  {
+   "class": "CN-cls-093B",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 110,
+   "source": {
+    "kind": "drawing",
+    "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 093 型（改）の塗装図（右舷の側面）",
+    "author": "Sphyrna Models",
+    "license": "model-manual",
+    "borrowed_from": "CN-cls-093"
+   },
+   "note": "093型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も093型の値（推定）"
   },
   {
    "class": "CN-cls-094",
@@ -155,6 +274,43 @@
    "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
   },
   {
+   "class": "KP-cls-sango2",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/377",
+    "authors": "ALVAMA",
+    "depicts": "Sang-O",
+    "year": 1991,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/377.png",
+    "borrowed_from": "KP-cls-sango"
+   },
+   "note": "サンオ型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
+  },
+  {
+   "class": "RU-cls-775M",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 112.5,
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/5001",
+    "authors": "Eswube",
+    "depicts": "BDK-14",
+    "year": 1974,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/5001.png",
+    "borrowed_from": "RU-cls-775"
+   },
+   "note": "ロプーチャ級の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長もロプーチャ級の値（推定）"
+  },
+  {
    "class": "US-cls-LHD1",
    "method": "hand",
    "rough": "drawing",
@@ -166,6 +322,25 @@
     "license": "model-manual"
    },
    "note": "線の図なので角を手で読んだ。水線は図に無く、艇底から喫水 8.1 m 上とした（推定）"
+  },
+  {
+   "class": "US-cls-SSGN726",
+   "method": "hand",
+   "rough": "borrow",
+   "side": "starboard",
+   "length_m": 170,
+   "source": {
+    "kind": "shipbucket",
+    "drawing": "https://shipbucket.com/drawings/7092",
+    "authors": "wzw007323",
+    "depicts": "Ohio",
+    "year": 1981,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "sources/shipbucket/7092.png",
+    "borrowed_from": "US-cls-SSBN726"
+   },
+   "note": "オハイオ級の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長もオハイオ級の値（推定）"
   }
  ]
 }

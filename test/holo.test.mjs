@@ -92,8 +92,8 @@ test('立体：立体の出る艦級と側面図のままの艦級（側面図�
   const d = db();
   const holo = ships.map((s) => s.id);
   const profOnly = drawn.map((r) => r.class).filter((c) => !d.holo.has(c));
-  assert.equal(holo.length, 143);
-  assert.deepEqual(profOnly.sort(), ['CN-cls-082II', 'CN-cls-636A', 'CN-cls-815A', 'CN-cls-903A', 'CN-cls-927-dakai', 'CN-cls-956EM', 'KP-cls-shanghai2']);
+  assert.equal(holo.length, 156);
+  assert.deepEqual(profOnly.sort(), ['CN-cls-082II', 'CN-cls-636A', 'CN-cls-927-dakai', 'KP-cls-shanghai2']);
   for (const id of holo) assert.ok(classIds.has(id), id);
 });
 
