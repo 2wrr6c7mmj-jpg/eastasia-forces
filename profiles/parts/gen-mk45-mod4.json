@@ -1,0 +1,104 @@
+{
+ "id": "gen-mk45-mod4",
+ "sources": [
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Hunini の写真（2020-11-23、神戸港、艦番号 179 まや、右舷・真横）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "date": "2020-11-23"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "砲塔の前後の長さ（足元）",
+   "v": 5.0,
+   "src": [
+    "P3"
+   ],
+   "conf": "B",
+   "note": "右舷の真横の写真（まや）で、後ろの壁 137.2 m、前の面の足元 142.2 m（中心線の面）"
+  },
+  {
+   "what": "砲塔の高さ（足元から屋根）",
+   "v": 3.6,
+   "src": [
+    "P3"
+   ],
+   "conf": "B",
+   "note": "足元 10.2 m、屋根 13.8 m。屋根の前の端は 141.3 m で、前の面は前下がりに傾く"
+  },
+  {
+   "what": "砲塔の幅",
+   "v": 3.2,
+   "bbox": "z",
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "真横の写真では読めない（推定）"
+  },
+  {
+   "what": "砲身の長さ",
+   "v": 7.9,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "推定。62 口径（127 mm × 62）から出した。写真では砲身は上を向いている（約 16°）が、形は水平に置いた"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "extrude",
+   "poly": [
+    [
+     -2.5,
+     0
+    ],
+    [
+     2.5,
+     0
+    ],
+    [
+     1.6,
+     3.6
+    ],
+    [
+     -2.5,
+     3.6
+    ]
+   ],
+   "z": [
+    -1.6,
+    1.6
+   ]
+  },
+  {
+   "kind": "tube",
+   "a": [
+    1.8,
+    2.9,
+    0
+   ],
+   "b": [
+    9.7,
+    2.9,
+    0
+   ],
+   "r": 0.17,
+   "r1": 0.1,
+   "n": 8
+  }
+ ],
+ "conf": "C",
+ "placeholder": true,
+ "note": "127 mm 砲（Mk 45 Mod 4）。砲塔の側面の形は右舷の真横の写真から、幅は推定。原点は砲塔の足元の中心、前（+x）が砲口"
+}
