@@ -262,6 +262,8 @@ export function holoPlan(plan, s, ctx = {}) {
   meta(h, 'hull', 'hull');
   // 船体の上の線（x の範囲ごとに、側面図の甲板の線を写真の主甲板の高さに置き換える）
   if (h.top !== undefined) {
+    // 潜水艦は組み立てが艇体の上の線をブロックの範囲で下げてから top を当てるが、ここでは下げない線と比べるのでずれる。hull.top を使わない
+    if (sub) fail('潜水艦の hull に top は使わない（組み立ては艇体の上の線をブロックの範囲で下げてから当てるが、確かめは下げない線と比べるのでずれる）');
     if (!Array.isArray(h.top) || !h.top.length) fail('hull.top が範囲の並びでない');
     h.top.forEach((t, i) => {
       const w = `hull.top[${i}]`;

@@ -522,6 +522,8 @@ test('潜水艦の平面：艇体の幅（断面は楕円か超楕円）・帆�
   bad((q) => { q.hull.section_n = 9; }, /section_n（9）が 2〜6 の外/);
   bad((q) => { q.hull.section_n = '4'; }, /section_n/);
   bad((q) => { q.decks = [{ name: 'x', y: [14, 15], half: [[0, 1], [10, 1]], src: ['S1'], conf: 'B' }]; }, /潜水艦は decks を持たない/);
+  // 船体の上の線（hull.top）は潜水艦に使わない（組み立てと確かめで比べる甲板の線がずれる）。範囲が正しくても止める
+  bad((q) => { q.hull.top = [{ x: [20, 60], y: 5.8, src: ['S1'], conf: 'C', note: '試験' }]; }, /潜水艦の hull に top は使わない/);
   bad((q) => { q.fins[0].x = [120, 114]; }, /fins\[0\]\.x が/);
   bad((q) => { q.fins[0].x = [160, 175]; }, /fins\[0\]\.x が/);
   bad((q) => { q.fins[0].tip = [118, 115]; }, /fins\[0\]\.tip/);
