@@ -246,6 +246,8 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-open:hover .prof-zoom { color: var(--text); border-color: var(--accent-line); }
 .holo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .holo figcaption { padding: 6px 10px 8px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); }
+.holo-cap { display: contents; }
+.holo-cap[hidden] { display: none; }
 .holo-note { color: var(--dim); overflow-wrap: anywhere; }
 .holo-plan { color: var(--dim); overflow-wrap: anywhere; }
 /* 立体の拡大の枠：横に送らず、描く所を画面の高さに合わせる。描く所の中のなぞりは回す・拡大縮小に使う */

@@ -92,7 +92,7 @@ export function planYScale(plan) {
 }
 export const CAR_LENGTH = 4.5;
 
-function fillMat(THREE, car, clip) {
+export function fillMat(THREE, car, clip) {
   const m = new THREE.MeshPhongMaterial({
     color: car ? 0x6b4a14 : 0x414b54, emissive: car ? 0x1a1000 : 0x0a0d10, specular: 0x111111, shininess: 8, flatShading: true, side: THREE.DoubleSide,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, clippingPlanes: clip ? [clip] : [],

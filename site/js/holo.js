@@ -1,5 +1,7 @@
 // 艦級の立体（ホログラム）を描く。艦級の節の写真の上（js/profile.js の holoHtml）と、押すと開く拡大の枠に出す。
 // - 描く道具（three.js）は、最初の立体が見えてきたときに 1 度だけ読む（公開の出力の vendor/three.<hash>.js。外の CDN は使わない）
+// - 艦級に .glb（glTF。js/holo-glb.js）があれば、見えてきた節の分だけ読んで、今の組み立てと同じ見た目で出す（glTF の読み込みも、そのときだけ vendor/gltf.<hash>.js から読む）。
+//   読めなかったら（道具・.glb のどちらでも）、艦級ごとの JSON からの今の組み立てに戻る。出典の欄は .glb を使ったときだけ .glb の分に替える
 // - データは艦級ごとの小さな JSON（holo/<艦級>.<hash>.json）で、見えてきた節の分だけ読む
 // - WebGL の描き場は 1 つだけ作り、節の立体は描いた絵を節の canvas に写す（節がいくつあっても WebGL の数は増えない）。
 //   見えなくなった節の canvas は空にしてメモリを返し、また見えたら描き直す
@@ -9,7 +11,8 @@
 //   替えて高さが変わった分は、長い頁の節を描いたときと同じ決まり（js/scroll.js の scrollDelta）で送り直し、見ている所を動かさない
 // - WebGL の描き場が失われたら（webglcontextlost）描くのを止め、戻ったら（webglcontextrestored）描き場と描いた印を捨てて描き直す
 import { buildHolo, disposeHolo, holoTint } from './holo-geom.js';
-import { profileHtml, profileSvg, INLINE_RATIO } from './profile.js';
+import { buildGlbHolo } from './holo-glb.js';
+import { profileHtml, profileSvg, INLINE_RATIO, isLocalGlb } from './profile.js';
 import { scrollDelta } from './scroll.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
@@ -51,6 +54,48 @@ export function loadThree(src, doc = document, win = window) {
     doc.head.appendChild(s);
   });
   return threeP;
+}
+let gltfP = null;
+/** glTF の読み込み部品を読む（three の後に 1 度だけ。.glb のある艦級が見えたときだけ） */
+export function loadGltf(src, doc = document, win = window) {
+  if (win.THREE?.GLTFLoader) return Promise.resolve(win.THREE);
+  gltfP ??= new Promise((res, rej) => {
+    if (!/^vendor\/gltf\.[0-9a-f]{8}\.js$/.test(src ?? '')) { gltfP = null; rej(new Error('glTF の道具の道筋が不正')); return; }
+    const s = doc.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => (win.THREE?.GLTFLoader ? res(win.THREE) : (gltfP = null, rej(new Error('glTF の道具を読めない'))));
+    s.onerror = () => { gltfP = null; rej(new Error('glTF の道具を読めない')); };
+    doc.head.appendChild(s);
+  });
+  return gltfP;
+}
+const glbP = new Map();
+/** .glb を読んで形にする（{glb: scene}）。読めなければ失敗（次に見えたとき読み直す） */
+function loadGlb(path, THREE) {
+  if (!glbP.has(path)) {
+    const p = fetch(path).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then((buf) => new Promise((res, rej) => new THREE.GLTFLoader().parse(buf, '', (g) => res({ glb: g.scene }), rej)));
+    p.catch(() => glbP.delete(path));
+    glbP.set(path, p);
+  }
+  return glbP.get(path);
+}
+/** 艦級の立体の元を読む：.glb があれば .glb（{glb}）、無い・読めないときは今の艦級ごとの JSON */
+export async function loadModel(h, viewerP) {
+  if (h.glb && isLocalGlb(h.glb.path) && ctx.db.holoGltf) {
+    try {
+      const THREE = (await viewerP).T;
+      await loadGltf(ctx.db.holoGltf, ctx.doc, ctx.win);
+      return await loadGlb(h.glb.path, THREE);
+    } catch { /* 今の組み立てに戻る */ }
+  }
+  return loadData(h.data);
+}
+/** 出典の欄を、.glb を使ったとき（used）だけ .glb の分に替える（既定は今の欄。.glb の無い艦級には欄の入れ物が無い） */
+export function setGlbCaption(root, used) {
+  for (const e of root?.querySelectorAll?.('[data-glb-std]') ?? []) e.hidden = used;
+  for (const e of root?.querySelectorAll?.('[data-glb]') ?? []) e.hidden = !used;
 }
 const dataP = new Map();
 function loadData(path) {
@@ -120,7 +165,7 @@ class Viewer {
   use(cls, data, country) {
     let b = this.built.get(cls);
     if (b) this.built.delete(cls);
-    else b = buildHolo(this.T, data, this.clip);
+    else b = data.glb ? buildGlbHolo(this.T, data, this.clip) : buildHolo(this.T, data, this.clip);
     this.built.set(cls, b);
     for (const [k, old] of this.built) {
       if (this.built.size <= KEEP_BUILT) break;
@@ -307,7 +352,8 @@ async function drawInline(fig) {
   const h = ctx.db.holo.get(cls);
   const cv = fig.querySelector('canvas.holo-cv');
   if (!h || !cv) return;
-  const [v, data] = await Promise.all([viewer(), loadData(h.data)]);
+  const vp = viewer();
+  const [v, data] = await Promise.all([vp, loadModel(h, vp)]);
   if (ctx.dialog || ctx.lost || v !== ctx.viewer || !fig.isConnected) { ctx.queue.push(fig); return; }
   paint(fig, v, cls, data);
 }
@@ -326,6 +372,7 @@ function paint(fig, v, cls, data) {
   if (cv.height !== Math.round(hh * pr)) cv.height = Math.round(hh * pr);
   cv.getContext('2d').drawImage(v.renderer.domElement, 0, 0, cv.width, cv.height);
   fig.holoData = data;
+  setGlbCaption(fig, !!data.glb);
   fig.dataset.drawn = '1';
   setMsg(fig, '');
 }
@@ -462,7 +509,8 @@ export async function mountHoloDialog(dlg, cls) {
   if (rotBtn) rotBtn.onclick = () => setRot(!autoRot);
   let v, data;
   try {
-    [v, data] = await Promise.all([viewer(), loadData(h.data)]);
+    const vp = viewer();
+    [v, data] = await Promise.all([vp, loadModel(h, vp)]);
   } catch {
     if (st.stop) return;
     const p = ctx.db.profiles?.get(cls);
@@ -473,6 +521,7 @@ export async function mountHoloDialog(dlg, cls) {
   if (st.stop || ctx.dialog !== st) return;
   const THREE = v.T;
   const b = v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
+  setGlbCaption(dlg, !!data.glb);
   stage.textContent = '';
   const canvas = v.renderer.domElement;
   canvas.className = 'holo-gl';
