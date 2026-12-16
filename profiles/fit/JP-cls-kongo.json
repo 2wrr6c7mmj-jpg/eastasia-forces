@@ -1,0 +1,156 @@
+{
+ "class": "JP-cls-kongo",
+ "length_m": 160.5,
+ "sources": [
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "Flickr の写真（2009-07-13、艦番号 174 きりしま、右舷・真横。Commons の File:JS Kirishima (DDG-174).jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Kirishima_(DDG-174).jpg",
+   "license": "CC BY-SA 3.0 US",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "date": "2009-07-13"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "米海軍の写真（2009-11-13、太平洋、ANNUALEX 21G、こんごう 173、左舷・艦尾寄りの斜め。Commons の File:JDS Kongo (DDG-173)-ANNUALEX 21G.jpg）",
+   "url": "https://commons.wikimedia.org/wiki/File:JDS_Kongo_(DDG-173)-ANNUALEX_21G.jpg",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Navy",
+   "date": "2009-11-13"
+  },
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "立体に使った側面図（Shipbucket の図 4603「Kongō」、J. Scholtens・acelanceloet、CC BY-NC 4.0）の外形"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "mounts": [
+  {
+   "part": "gen-oto-127-54",
+   "at": [
+    132.6,
+    null,
+    0
+   ],
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "B",
+   "note": "砲塔の前後の中心。右舷の写真（174）で砲塔 129.6〜135.5 m、側面図の外形で 129.75〜135.4 m。根元は甲板（船体の上の線）に落とす"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    43.85,
+    11.4,
+    0
+   ],
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "B",
+   "note": "後部の甲板室の屋根の中心線。右舷の写真（174）で白い覆いが 43.05〜44.30 m・根元 11.55 m（屋根 11.4 m）。側面図の外形で 42.2〜43.45 m。砲身は前へ向ける（写真の向き）"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    116.05,
+    13.8,
+    0
+   ],
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "C",
+   "note": "前の近接防御の台の上の段の屋根の中心線。右舷の写真（174）で白い覆いが 115.1〜116.7 m・14.67〜17.15 m（中心線の面で読む）。側面図の外形で 115.3〜117.7 m。左右の位置は写真 1 方向で読み切れない（中心線とした）"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    53.3,
+    15.5,
+    0
+   ],
+   "yaw": 180,
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "C",
+   "note": "02 甲板の屋根の中心線。右舷の写真（174）で台 53.4 m、皿の中心 52.6 m・18.1 m（中心線の面で読む）、皿は後ろの斜め上を向く。側面図の外形で 49.9〜52.6 m"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    58.8,
+    18.0,
+    0
+   ],
+   "yaw": 180,
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "C",
+   "note": "後ろの煙突の前の箱（03）の屋根の中心線。右舷の写真（174）で台 58.8 m、皿の中心 58.15 m・20.3 m、後ろの斜め上を向く。側面図の外形で 55.0〜58.2 m"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    105.3,
+    21.8,
+    0
+   ],
+   "yaw": 0,
+   "src": [
+    "P6",
+    "D1"
+   ],
+   "conf": "C",
+   "note": "艦橋の屋根の中心線。右舷の写真（174）で後ろから見た外形が 103.9〜106.8 m・22.4〜24.8 m（中心線の面で読む）。皿は前を向くとした（写真では裏側が写る）"
+  },
+  {
+   "part": "gen-spy1d-face",
+   "at": [
+    99.24,
+    17.2,
+    6.51
+   ],
+   "yaw": 134.6,
+   "mirror": true,
+   "src": [
+    "P6",
+    "P1",
+    "EST"
+   ],
+   "conf": "C",
+   "note": "SPY の甲板室の後ろの斜めの面（右舷と左舷）。右舷の写真（174）で八角形の中心が面の上の 99.8 m・17.2 m、面は 94.9 m・半幅 2.1 m から 101.2 m・半幅 8.3 m（段の注）。板は面の中で少し後ろ寄りに置いた（板の角が面の端に掛からないよう）。左舷は P1 で同じ面に八角形が写る"
+  },
+  {
+   "part": "gen-spy1d-face",
+   "at": [
+    110.72,
+    17.21,
+    6.45
+   ],
+   "yaw": 45.4,
+   "tilt": 25.3,
+   "mirror": true,
+   "src": [
+    "EST"
+   ],
+   "conf": "C",
+   "note": "SPY の甲板室の前の斜めの面（右舷と左舷）。P1・P6 には写らない。面は段の前の斜めの面（後ろへ 25° 傾く）、高さは後ろの面と同じとした推定"
+  }
+ ]
+}
