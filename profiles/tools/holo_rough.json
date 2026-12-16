@@ -238,6 +238,51 @@
    "kind": "estimate",
    "template": "aux_fwd",
    "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-chihaya": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-chiyoda": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-hashidate": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-nichinan": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-akashi": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-hiuchi": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-sakura": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-asev": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "JP-cls-lcu": {
+   "kind": "estimate",
+   "template": "landing_craft",
+   "note": "側面の図・写真が無いので、艦種の型（揚陸艇）を全長・全幅に合わせた推定。形は概略"
   }
  }
 }
