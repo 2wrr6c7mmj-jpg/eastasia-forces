@@ -308,7 +308,12 @@ class SatProbe(unittest.TestCase):
         self.assertEqual(self.calls, [hf.SAT_ZOOM_FLOOR])
         self.calls.clear()
         with self.assertRaises(SystemExit) as c: self.sat(str(hf.SAT_ZOOM_FLOOR + 1))  # 境目の上：下限の 1 枚だけ調べる
-        self.assertIn(f'ズーム {hf.SAT_ZOOM_FLOOR}〜{hf.SAT_ZOOM_FLOOR} も取れない', str(c.exception)); self.assertEqual(self.calls, [hf.SAT_ZOOM_FLOOR + 1, hf.SAT_ZOOM_FLOOR])
+        msg = str(c.exception)
+        self.assertIn(f'ズーム {hf.SAT_ZOOM_FLOOR} も取れない（{hf.SAT_ZOOM_FLOOR}:404）', msg); self.assertNotIn('〜', msg)  # 1 枚だけ調べたので「15〜15」と書かない
+        self.assertEqual(self.calls, [hf.SAT_ZOOM_FLOOR + 1, hf.SAT_ZOOM_FLOOR])
+        self.calls.clear()
+        with self.assertRaises(SystemExit) as c: self.sat(str(hf.SAT_ZOOM_FLOOR + 2))  # 2 枚調べたときは範囲で書く
+        self.assertIn(f'ズーム {hf.SAT_ZOOM_FLOOR + 1}〜{hf.SAT_ZOOM_FLOOR} も取れない', str(c.exception))
 
     def test_available_zoom_fetches_25_tiles_once_and_keeps_the_probe_tile(self):
         out, err = self.sat('18')

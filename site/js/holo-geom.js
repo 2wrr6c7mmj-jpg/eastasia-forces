@@ -190,6 +190,33 @@ export function deckLine(P, sub) {
 }
 
 /**
+ * 船体の上の線（plan の hull.top）：x の範囲ごとに、側面図から出した甲板の線を書いた高さに置き換える。
+ * D は deckLine の DECK（実際の高さ）、g は deckLine の返り値（N・dx・xa）、X は艦尾からの m → 立体の x。
+ * top は [{ x: [艦尾側の m, 艦首側の m], y: 高さ | [[m, 高さ], …] }]。範囲の外の値は変えない。
+ * top が無ければ D をそのまま返す（hull.top を書かない艦級の形は変わらない）。立体を組むときと平面のデータの確かめで同じものを使う
+ */
+export function hullTopLine(D, g, top, X) {
+  if (!top || !top.length) return D;
+  const out = D.slice();
+  for (const t of top) {
+    const a = X(t.x[0]), b = X(t.x[1]);
+    const tab = Array.isArray(t.y) ? t.y.map(([m, v]) => [X(m), v]) : null;
+    const yAt = (x) => {
+      if (!tab) return t.y;
+      if (x <= tab[0][0]) return tab[0][1];
+      for (let k = 1; k < tab.length; k++) if (x <= tab[k][0]) { const [x0, v0] = tab[k - 1], [x1, v1] = tab[k]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); }
+      return tab[tab.length - 1][1];
+    };
+    for (let i = Math.max(0, Math.ceil((a - g.xa) / g.dx - 1e-9)); i <= g.N; i++) {
+      const x = g.xa + i * g.dx;
+      if (x > b + 1e-9) break;
+      out[i] = yAt(x);
+    }
+  }
+  return out;
+}
+
+/**
  * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
  * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
  */
@@ -235,6 +262,18 @@ export function buildHolo(THREE, s, clip = {}) {
       const iL = Math.max(0, Math.floor((PX(bk.x[0]) - xa) / dx) - 1), iR = Math.min(N, Math.ceil((PX(bk.x[1]) - xa) / dx) + 1);
       const vL = DECK[iL], vR = DECK[iR];
       for (let i = iL + 1; i < iR; i++) DECK[i] = Math.min(DECK[i], vL + ((vR - vL) * (i - iL)) / ((iR - iL) || 1));
+    }
+  }
+  // 船体の上の線（plan の hull.top）：側面図の甲板の線が写真の主甲板と合わない x の範囲で、線を書いた高さに置き換える。
+  // 下げた範囲の、新しい線と側面図の甲板の線の間の帯は、側面図から柱・開口・線を作らない（下げた船体の上に側面図の帯を残さない）
+  const topBands = [];
+  if (plan && plan.hull && plan.hull.top) {
+    const D0 = DECK;
+    DECK = hullTopLine(D0, dl0, plan.hull.top, PX);
+    for (const t of plan.hull.top) {
+      let lo = Infinity, hi = -Infinity;
+      for (let i = 0; i <= N; i++) { const x = xa + i * dx; if (x < PX(t.x[0]) - 1e-9 || x > PX(t.x[1]) + 1e-9 || DECK[i] >= D0[i] - 0.05) continue; lo = Math.min(lo, DECK[i]); hi = Math.max(hi, D0[i]); }
+      if (lo < hi) topBands.push({ x0: PX(t.x[0]), x1: PX(t.x[1]), y0: lo, y1: hi, clear: true });
     }
   }
 
@@ -369,7 +408,7 @@ export function buildHolo(THREE, s, clip = {}) {
 
   // ---- 上部構造：甲板より上を高さの帯に分け、上下に続く区間を 1 本の柱にまとめて押し出す ----
   const blocks = [];
-  const covered = [];
+  const covered = [...topBands];
   if (plan) {
     const tess = (C, step) => { const out = []; for (let i = 0; i < C.length; i++) { const a = C[i], b = C[(i + 1) % C.length]; const n = Math.max(1, Math.ceil(Math.abs(b[0] - a[0]) / step)); for (let k = 0; k < n; k++) out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); } return out; };
     for (const bk of plan.blocks || []) {

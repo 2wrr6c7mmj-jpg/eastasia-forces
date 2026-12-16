@@ -1007,3 +1007,97 @@ test('054A：艦首寄りの甲板の中心線に側面図の細い板を残さ�
     assert.ok(w[1] <= Math.max(w0[1], 0) + 0.02 && w[0] >= Math.min(w0[0], 0) - 0.02, `艦首 ${x} m・${y} m で舷墻が船体の外に出る（${w} / 船体 ${w0}）`);
   }
 });
+
+// ---- 船体の上の線（hull.top）----
+
+test('船体の上の線（hull.top）：書いた範囲だけ船体の上の面を書いた高さに下げ、下げた帯に側面図の柱を残さない。範囲の外と書かない艦級の形は変えない', () => {
+  const T = THREE();
+  // 051C 型の平面は hull.top を書いている。この試験は hull.top を外した平面（側面図の線のまま）から組む
+  const s = ship('CN-cls-051C'), geo1 = holoGeometry(s);
+  assert.ok(geo1.plan.hull.top?.length, '051C 型の平面に hull.top が無い（試験の前提が変わった）');
+  const { top: _top, ...hull0 } = geo1.plan.hull, geo = { ...geo1, plan: { ...geo1.plan, hull: hull0 } };
+  const b0 = buildShape(T, geo), PX = (x) => b0.xa + (x * (b0.xb - b0.xa)) / geo.plan.length_m;
+  const top = [{ x: [128, 134], y: 5.8 }, { x: [140, 146], y: [[140, 7.0], [146, 6.4]] }];
+  const b1 = buildShape(T, { ...geo, plan: { ...geo.plan, hull: { ...geo.plan.hull, top } } });
+  const dx = (b0.xb - b0.xa) / 360;
+  let inside = 0;
+  b0.deck.forEach((d, i) => {
+    const x = b0.xa + i * dx, m = ((x - b0.xa) * geo.plan.length_m) / (b0.xb - b0.xa);
+    if (m >= 128 - 1e-9 && m <= 134 + 1e-9) { inside++; assert.equal(b1.deck[i], 5.8, `${m.toFixed(2)} m の船体の上の線`); }
+    else if (m >= 140 - 1e-9 && m <= 146 + 1e-9) assert.ok(Math.abs(b1.deck[i] - (7.0 - (0.6 * (m - 140)) / 6)) < 1e-9, `${m.toFixed(2)} m の船体の上の線（表）`);
+    else assert.equal(b1.deck[i], d, `${m.toFixed(2)} m の船体の上の線が範囲の外で変わった`);
+  });
+  assert.ok(inside > 5, '範囲の中の点が無い（試験が何も見ていない）');
+  // 前（側面図の線 約 7.1 m）は 6.5 m に船体の面があり、下げた後は無い（側面図の帯の柱も作らない）。範囲の外（120 m）は変わらない
+  assert.ok(zAt(b0, PX(131), 6.5)[1] > 3, '下げる前の 131 m・6.5 m に船体の面が無い（試験が何も見ていない）');
+  assert.ok(!(zAt(b1, PX(131), 6.5)[1] > -Infinity), '下げた範囲の 131 m・6.5 m に面が残る（船体か側面図の帯の柱）');
+  assert.ok(zAt(b1, PX(131), 5.5)[1] > 3, '下げた範囲の 131 m・5.5 m に船体の面が無い');
+  assert.deepEqual(zAt(b1, PX(120), 6.5), zAt(b0, PX(120), 6.5), '範囲の外の 120 m の船体の幅が変わった');
+  assert.deepEqual(b1.auto.filter((a) => a.rb > PX(128.5) && a.ra < PX(133.5) && a.y0 < 7.0), [], '下げた帯に側面図の柱が残る');
+  // 書かない平面は、hull.top を空にしても形が同じ（形の見本の試験が全艦級を守る。ここは鍵の有無で組み方が分かれないこと）
+  assert.deepEqual(holoDigest(buildShape(T, { ...geo, plan: { ...geo.plan, hull: { ...geo.plan.hull, top: [] } } })), holoDigest(b0));
+});
+
+test('崩れた船体の上の線（hull.top）は組み立てで止め、形の hash は範囲と高さで変わる（注では変わらない）', () => {
+  const s = ship('CN-cls-051C');
+  // 051C 型の平面の hull.top（122.2〜133.5 m で 6.4 m）と、その上の clear の下限（6.5 m）に合わせて、範囲は 122.2〜134 m で置き換える
+  const ok = { x: [122.2, 134], y: 5.8, src: ['EST-OPS'], conf: 'C', note: '試験' };
+  const srcId = s.plan.sources.find((q) => q.kind === 'analysis')?.id;
+  assert.ok(srcId, '051C 型の平面に分析の出典が無い');
+  ok.src = [srcId];
+  const run = (f) => { const p = structuredClone(s.plan); p.hull.top = [structuredClone(ok)]; f(p); return () => holoPlan(p, s); };
+  // 正しく書いた鍵は形の確かめまで進み、形が変わったので測り直しを求める所で止まる
+  assert.throws(run(() => {}), /今の形で測ったものでない/);
+  assert.throws(run((p) => { p.hull.top[0].y = [[122.2, 6.0], [134, 5.6]]; }), /今の形で測ったものでない/);
+  const bad = (f, re) => assert.throws(run(f), re);
+  bad((p) => { p.hull.top = []; }, /hull\.top が範囲の並びでない/);
+  bad((p) => { p.hull.top = { x: [1, 2], y: 5 }; }, /hull\.top が範囲の並びでない/);
+  bad((p) => { p.hull.top[0].z = 1; }, /hull\.top\[0\] に未知の鍵 z/);
+  bad((p) => { p.hull.top[0].x = [134, 122.2]; }, /hull\.top\[0\]\.x が 0〜全長の中の/);
+  bad((p) => { p.hull.top[0].x = [122.2, 200]; }, /hull\.top\[0\]\.x が 0〜全長の中の/);
+  bad((p) => { p.hull.top.push({ ...structuredClone(ok), x: [130, 140] }); }, /hull\.top\[1\]\.x が前の範囲と重なる/);
+  bad((p) => { p.hull.top[0].y = '5.8'; }, /hull\.top\[0\]\.y が高さ/);
+  bad((p) => { p.hull.top[0].y = [[122.2, 6.0], [133, 5.6]]; }, /両端の m が x の範囲の両端/);
+  bad((p) => { p.hull.top[0].y = [[122.2, 6.0], [122.2, 5.6], [134, 5.6]]; }, /艦尾から艦首へ並ぶ/);
+  // 側面図の甲板の線（範囲の中で 7.07〜7.31 m）から 3 m まで：4.4 m は通り、4.0 m は止まる。下は水線より上
+  assert.throws(run((p) => { p.hull.top[0].y = 4.4; }), /今の形で測ったものでない/);
+  bad((p) => { p.hull.top[0].y = 4.0; }, /から 3 m を超えて離れる/);
+  bad((p) => { p.hull.top[0].y = 10.5; }, /から 3 m を超えて離れる/);
+  bad((p) => { delete p.hull.top[0].src; }, /hull\.top\[0\] の src が出典を指さない/);
+  bad((p) => { p.hull.top[0].conf = { z: 'C' }; }, /hull\.top\[0\] の conf に無い項目 z/);
+  bad((p) => { p.hull.top[0].conf = 'D'; }, /hull\.top\[0\] の確度/);
+  // 張り出す板・clear の下限は、置き換えた後の線と比べる：下げた範囲では、前の甲板より低い clear を書ける
+  // hull.top を外した平面（側面図の線のまま。下げた範囲の上の clear も外す）では止まり、hull.top で下げると通る
+  { const p = structuredClone(s.plan); delete p.hull.top; p.clear = [...(p.clear ?? []).filter((c) => c.x[1] <= 122.2 || c.x[0] >= 133), { x: [129, 133], y: [6.0, 9], src: [srcId], conf: 'C' }];
+    assert.throws(() => holoPlan(p, s), /甲板（.*）より下/);
+    p.hull.top = [structuredClone(ok)];
+    assert.throws(() => holoPlan(p, s), /今の形で測ったものでない/); }
+  // 形の hash
+  const h = (f) => { const p = structuredClone(s.plan); f(p); return planShapeHash(p, s.outline); };
+  const h0 = h(() => {}), h1 = h((p) => { p.hull.top = [structuredClone(ok)]; });
+  assert.notEqual(h1, h0);
+  assert.notEqual(h((p) => { p.hull.top = [{ ...structuredClone(ok), y: 5.9 }]; }), h1);
+  assert.notEqual(h((p) => { p.hull.top = [{ ...structuredClone(ok), x: [122.2, 135] }]; }), h1);
+  assert.equal(h((p) => { p.hull.top = [{ ...structuredClone(ok), note: '別の注', conf: 'B' }]; }), h1);
+});
+
+test('051C 型：船体の上の線（hull.top）を写真の主甲板に下げ、主砲と魚雷発射管の根元が船体の上の面に載る（埋まり・浮きが 0.15 m 以内）', () => {
+  const T = THREE();
+  const s = ship('CN-cls-051C'), geo = holoGeometry(s), b = buildShape(T, geo);
+  const Lm = geo.plan.length_m, dx = (b.xb - b.xa) / 360;
+  const deckAt = (m) => { const f = ((m * (b.xb - b.xa)) / Lm) / dx, i = Math.floor(f), u = f - i; return b.deck[i] * (1 - u) + b.deck[i + 1] * u; };
+  const fit = readJson('profiles/fit/CN-cls-051C.json');
+  const roots = fit.mounts.filter((m) => m.part === 'CN-eq-H-PJ-87' || m.part === 'gen-torpedo-324-triple');
+  assert.equal(roots.length, 2, '051C 型の配置に主砲と魚雷発射管が無い');
+  for (const m of roots) {
+    assert.ok(typeof m.at[1] === 'number', `${m.part} の高さが書いていない（船体の上の線に落とすと根元の比べにならない）`);
+    const d = deckAt(m.at[0]);
+    assert.ok(Math.abs(m.at[1] - d) <= 0.15, `${m.part}（艦尾から ${m.at[0]} m）の根元 ${m.at[1]} m が船体の上の面 ${d.toFixed(2)} m から 0.15 m を超えて離れる`);
+  }
+  // 前の煙突の真横（魚雷発射管の所）と主砲の所は、側面図の線（7.1〜7.3 m）より 0.6 m 以上下がっている
+  const { top: _top, ...hull0 } = geo.plan.hull, b0 = buildShape(T, { ...geo, plan: { ...geo.plan, hull: hull0 } });
+  for (const x of [85.85, 126.7]) {
+    const i = Math.round(((x * (b.xb - b.xa)) / Lm) / dx);
+    assert.ok(b0.deck[i] - b.deck[i] >= 0.6, `${x} m の船体の上の線が側面図の線（${b0.deck[i].toFixed(2)} m）から下がっていない（${b.deck[i].toFixed(2)} m）`);
+  }
+});
