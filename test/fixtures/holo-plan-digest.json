@@ -26,30 +26,30 @@
   "digest": "fb03b9817063b1df"
  },
  "CN-cls-052C": {
-  "input": "db93df84da262fc4",
-  "tris": 7218,
+  "input": "99d3e4638da4ed84",
+  "tris": 7798,
   "segs": {
-   "b": 1668,
+   "b": 2050,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 17975,
+   "sw": 18395,
    "sa": 32
   },
-  "digest": "4824a541164c1ea7"
+  "digest": "eabd2e0e7e625467"
  },
  "CN-cls-052D": {
-  "input": "930c090516966ee4",
-  "tris": 6874,
+  "input": "e6793484e8b4ddf4",
+  "tris": 7450,
   "segs": {
-   "b": 1550,
+   "b": 1930,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 16980,
+   "sw": 17516,
    "sa": 32
   },
-  "digest": "077b6bf6c883175d"
+  "digest": "ecb621c2306693c1"
  },
  "CN-cls-052DL": {
   "input": "dc41f368ec888933",

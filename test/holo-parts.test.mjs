@@ -135,8 +135,10 @@ const partMeshes = (b) => { const o = []; b.G.traverse((m) => { if (m.isMesh && 
 
 test('部品を置く：高さを書かない部品は甲板の上に載り、囲みの中の側面図の柱を作らない（二重に出さない）。右舷は z が +', () => {
   const T = THREE();
-  // 平面の無い艦級（052C）で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える
-  const s0 = ship('CN-cls-052C');
+  // 052C 型で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える。
+  // 艦首の甲板を下げた範囲（hull.top）は側面図の柱を作らないので、hull.top を外した平面で組む（試すのは主砲の所の上下の柱）
+  const noTop = (x) => { delete x.plan.hull.top; return x; };
+  const s0 = noTop(ship('CN-cls-052C'));
   const b0 = buildShape(T, s0);
   assert.equal(b0.parts.length, 0);
   const low = Math.min(...b0.auto.map((a) => a.y0));
@@ -145,7 +147,7 @@ test('部品を置く：高さを書かない部品は甲板の上に載り、�
   const xm = (st.ra + st.rb) / 2, len = st.rb - st.ra + 2;
   const over = (a, box) => a.ra < xm && a.rb > xm && Math.min(a.y1, box[1]) - Math.max(a.y0, box[0]) > 0.5;
   assert.ok(b0.auto.some((a) => over(a, [st.y0, st.y0 + 6])), '部品が無ければ柱がある');
-  const s = ship('CN-cls-052C');
+  const s = noTop(ship('CN-cls-052C'));
   s.parts = { 'gen-t': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [len, 6, 4] }] }, 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
   // 1 つ目は高さを書く（柱の上の段）。2 つ目は書かない（船体の上の面へ落ちる。側面図から作る柱には落ちない）
   s.fit = { mounts: [{ part: 'gen-t', at: [xm - b0.xa, st.y0, 0] }, { part: 'gen-s', at: [8, null, 3] }] };
@@ -167,7 +169,7 @@ test('部品を置く：高さを書かない部品は甲板の上に載り、�
   assert.ok(q.at[2] === 3 && sm.geometry.attributes.position.getZ(0) > 2);
   // 部品の稜線が線に入る（箱 1 つで稜線 12 本。面の上の細い線は部品に引かない）
   // 薄い物（高さ 0.5 m 未満）は囲みを取らないので、側面図の柱は変わらず、増えるのは部品の稜線だけ
-  const s1 = ship('CN-cls-052C'); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
+  const s1 = noTop(ship('CN-cls-052C')); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
   const b1 = buildShape(T, s1);
   assert.equal(b1.segs.b, b0.segs.b + 12);
   assert.equal(b1.segs.sw, b0.segs.sw);
