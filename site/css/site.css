@@ -82,6 +82,8 @@ a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visibl
 .tdisp:hover, .tdisp[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-text); }
 .tdisp:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 400px) { .tdisp { width: 32px; } .tsite .tx { display: none; } }
+/* 関連サイトを 3 つにした分（2026-12-17）：400 px 以下の詳細の頁では「戻る」を印だけにして、題の字が残るようにする */
+@media (max-width: 400px) { .tback span { display: none; } .tback { padding: 0 4px; } }
 .dset { position: fixed; z-index: 30; top: 56px; right: 8px; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 68px); overflow: auto; overscroll-behavior: contain; padding: 12px 14px 14px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text); box-shadow: 0 12px 40px #000a; font-size: 13px; }
 .dset[hidden] { display: none; }
 .dset-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
