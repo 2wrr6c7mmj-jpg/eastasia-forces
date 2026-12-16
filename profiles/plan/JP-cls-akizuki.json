@@ -3,7 +3,7 @@
  "length_m": 150.5,
  "sources": [
   {"id": "S1", "kind": "satellite", "name": "Esri World Imagery Wayback（版 9812、2021-02-24 の公開）", "where": "佐世保・立神の東の桟橋の外側の艦（測った全長 148.2 m。艦尾の端がぼやける。後部に格納庫。同じ船体のあさひ型とは上からは分けきれない）", "gsd_m": 0.25, "terms": "Esri World Imagery から甲板・屋根の縁を読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"},
-  {"id": "P2", "kind": "photo", "name": "ウツダーの写真（2012-10-14、相模湾、自衛隊観艦式、艦番号 115 あきづき、右舷・真横（EXIF：Canon EOS 7D、65 mm、水平の画角 約 19.5°（撮像素子の幅 22.3 mm から計算））。Commons の File:JS Akizuki in the Sagami Bay during the SDF Fleet Review 2012, -14 Oct. 2012 a.jpg）", "url": "https://commons.wikimedia.org/wiki/File:JS_Akizuki_in_the_Sagami_Bay_during_the_SDF_Fleet_Review_2012,_-14_Oct._2012_a.jpg", "license": "CC BY 2.1 JP", "date": "2012-10-14", "license_url": "https://creativecommons.org/licenses/by/2.1/jp/", "view": {"az_deg": 91.9, "el_deg": -0.0}},
+  {"id": "P2", "kind": "photo", "name": "ウツダーの写真（2012-10-14、相模湾、自衛隊観艦式、艦番号 115 あきづき、右舷・真横（EXIF：Canon EOS 7D、65 mm、水平の画角 約 18°（撮像素子の幅 22.3 mm と、元画像の幅 4764/5184 の切り抜きから計算））。Commons の File:JS Akizuki in the Sagami Bay during the SDF Fleet Review 2012, -14 Oct. 2012 a.jpg）", "url": "https://commons.wikimedia.org/wiki/File:JS_Akizuki_in_the_Sagami_Bay_during_the_SDF_Fleet_Review_2012,_-14_Oct._2012_a.jpg", "license": "CC BY 2.1 JP", "date": "2012-10-14", "license_url": "https://creativecommons.org/licenses/by/2.1/jp/", "view": {"az_deg": 91.9, "el_deg": -0.0}},
   {"id": "EST", "kind": "analysis", "name": "運営の推定"},
   {"id": "D1", "kind": "drawing", "name": "立体に使った側面図（PhantomII.Rider の写真（2012-10-11、相模湾、艦番号 115 あきづき、左舷・艦首寄りの斜め。Commons の File:DD-115 Akizuki at the Sagami Bay.jpg、CC BY-SA 4.0）から切り出した外形）"}
  ],
