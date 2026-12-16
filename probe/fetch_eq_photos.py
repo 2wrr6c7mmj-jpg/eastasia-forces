@@ -1,4 +1,4 @@
-"""装備の写真の候補を目で見るために、Commons の縮小画像（幅 800px）を取り、out/ に置く（probe 枝だけ。main には入れない）。
+"""装備の写真の候補を目で見るために、Commons の縮小画像（幅 960px）を取り、out/ に置く（probe 枝だけ。main には入れない）。
 1 枚ずつ間を空けて取り、429・503 は Retry-After に従って取り直す。結果は out/manifest.json。"""
 import json, os, time, urllib.request, urllib.error
 UA = 'photo-survey-script/0.1'
