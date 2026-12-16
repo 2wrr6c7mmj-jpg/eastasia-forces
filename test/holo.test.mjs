@@ -77,8 +77,11 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     assert.deepEqual(idx, index);
     for (const h of Object.values(idx.classes)) assert.ok(existsSync(join(dist, h.data)), h.data);
     assert.ok(existsSync(join(dist, idx.three)));
-    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length, '一覧に無いデータが出力にある');
-    assert.equal(readdirSync(join(dist, VENDOR_DIR)).length, 1);
+    // .glb のある艦級は、データのほかに .glb も置く（gltf の読み込み部品も vendor に足す）
+    const glbs = Object.values(idx.classes).filter((h) => h.glb).length;
+    for (const h of Object.values(idx.classes)) if (h.glb) assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path);
+    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs, '一覧に無いデータが出力にある');
+    assert.equal(readdirSync(join(dist, VENDOR_DIR)).length, glbs ? 2 : 1);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -143,6 +146,7 @@ test('崩れた立体のデータは組み立てで止める（数・座標・�
   const tmp = mkdtempSync(join(tmpdir(), 'eaf-holo-bad-'));
   try {
     cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
+    rmSync(join(tmp, 'profiles/glb'), { recursive: true, force: true }); // ships.json を崩す確かめは、.glb の確かめより先に止まる所を見る
     mkdirSync(join(tmp, 'node_modules'), { recursive: true });
     cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
     assert.doesNotThrow(() => buildHolo(tmp, classIds));

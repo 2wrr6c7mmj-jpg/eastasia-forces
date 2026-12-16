@@ -189,8 +189,9 @@ const put = (id, glb, side) => {
 const clearGlb = () => rmSync(join(root(), GLB_DIR), { recursive: true, force: true });
 
 test('.glb の無い艦級・無いリポジトリは、今までと出力が変わらない（一覧に glb も gltf も出ない・vendor は three だけ）', () => {
-  const real = buildHolo(ROOT, classIds);
-  assert.ok(!existsSync(join(ROOT, GLB_DIR)), '実のリポジトリに .glb がある（この PR は土台だけ）');
+  // 実のリポジトリには 052C 型の .glb がある（試作）ので、写しから glb/ を除いて「.glb の無いリポジトリ」にする
+  clearGlb();
+  const real = buildHolo(root(), classIds);
   assert.equal(real.index.gltf, undefined);
   assert.ok(Object.values(real.index.classes).every((h) => h.glb === undefined));
   assert.equal(real.files.filter((f) => f.path.startsWith(`${VENDOR_DIR}/`)).length, 1);
@@ -231,6 +232,28 @@ test('.glb の置き場の食い違いは出力の組み立てを止める（片
   writeFileSync(join(root(), GLB_DIR, 'memo.txt'), 'x');
   assert.throws(() => buildHolo(root(), classIds), /のほかは置かない/);
   clearGlb();
+});
+
+test('実のリポジトリの .glb（052C 型の試作）：確かめを通り、一覧の艦級の行に glb が付く。ほかの艦級の行は .glb の無いときと同じ', () => {
+  const real = buildHolo(ROOT, classIds);
+  const dir = join(ROOT, GLB_DIR);
+  const ids = readdirSync(dir).filter((f) => f.endsWith('.glb')).map((f) => f.replace(/\.glb$/, ''));
+  assert.deepEqual(ids, [CLS]);
+  const h = real.index.classes[CLS].glb;
+  assert.ok(h && isLocalGlb(h.path), '052C 型の行に glb が無い');
+  assert.ok(h.tris > 0 && h.tris <= 60000, `三角形 ${h.tris}`);
+  assert.ok(h.bytes <= 1024 * 1024, `${h.bytes} バイト`);
+  assert.match(h.text, /Blender で作った模型/);
+  assert.match(real.index.gltf, /^vendor\/gltf\.[0-9a-f]{8}\.js$/);
+  // 横の JSON の部分は .glb の節を指し、船体を含む
+  const side = readJson(`${GLB_DIR}/${CLS}.json`);
+  assert.ok(side.parts.some((p) => p.kind === 'hull'));
+  clearGlb();
+  const none = buildHolo(root(), classIds);
+  for (const [id, row] of Object.entries(none.index.classes)) {
+    if (id === CLS) continue;
+    assert.deepEqual(real.index.classes[id], row, `${id} の行が変わった`);
+  }
 });
 
 // ---- 画面 ----

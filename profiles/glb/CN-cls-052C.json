@@ -1,0 +1,392 @@
+{
+ "class": "CN-cls-052C",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "Trumpeter 04530（1/350 PLAN Type 052C DDG-170 Lanzhou、2008 年）の説明書の塗装図（右舷・左舷の側面と平面）",
+   "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-06-12）の写真 i-642（艦番号 151、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150612_06.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-06-12",
+   "view": {
+    "az_deg": 272.2,
+    "el_deg": 11.0
+   }
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2015-07-18）の写真 i-643（艦番号 150、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150718_01.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2015-07-18",
+   "view": {
+    "az_deg": 278.7,
+    "el_deg": 13.1
+   }
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2012-10-23）の写真 i-001（艦番号 171、艦首左・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2012/p20121023.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2012-10-23",
+   "view": {
+    "az_deg": 277.9,
+    "el_deg": 9.7
+   }
+  }
+ ],
+ "src": "D1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "B",
+   "note": "舷の縁の高さ（艦尾の飛行甲板 4.85 m、艦首の先 8.1 m）・甲板の縁の半幅・艦首の材と艦尾の端・船底の線は図面から道具で拾った（read_drawing.py）。飛行甲板の高さは写真（左舷の写真で 4.8〜5.0 m）と合う。艦首の甲板の舷の壁の上の縁は、図面の線より 0.5 m 低くした（写真の両舷の平均 7.45〜7.7 m に合わせた）。水面下と水線の幅（舷の開き・断面の丸み）は図面に無いので、今の立体と同じ駆逐艦の型の既定の値による推定（確度 C）"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫",
+   "src": "D1",
+   "conf": "B",
+   "note": "後ろの壁の丸い下がり（飛行甲板 17.6 m から 21.5 m の屋根の角まで）と、舷から屋根へ内へ傾く壁（半幅 8.5→7.9 m）は図面。屋根の高さ 11.5 m と前の端 30.9 m は写真（151・150）。図面の屋根は 11.35 m・前の端 30.0 m"
+  },
+  {
+   "node": "ss-hangar-ciws-base",
+   "kind": "superstructure",
+   "name": "格納庫の上の近接防御の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（151・150）の読みのまま。幅は推定"
+  },
+  {
+   "node": "ss-hangar-fwd-low",
+   "kind": "superstructure",
+   "name": "格納庫の前の両舷の低い段",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真（151・150）。屋根の半幅 7.95 m（壁の傾き）は図面。図面では屋根が 9.9 m"
+  },
+  {
+   "node": "ss-hangar-fwd-center",
+   "kind": "superstructure",
+   "name": "格納庫の前の中央の高い所",
+   "src": "D1",
+   "conf": "C",
+   "note": "前後と高さは写真（151・150）。半幅 3.3〜3.4 m は図面の平面（前の立体は推定の 5.0 m）"
+  },
+  {
+   "node": "ss-lattice-base",
+   "kind": "superstructure",
+   "name": "格子の柱の台",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真（150）の読みのまま。幅と後ろの端は推定"
+  },
+  {
+   "node": "ss-deck-38",
+   "kind": "superstructure",
+   "name": "格納庫と後ろの上部構造の間の舷の壁",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真（150・151）で舷の壁の上の縁が約 7.9 m（その内に鷹撃-62 の発射筒）。図面は 9.6 m まで白い壁で、開口が描かれていない"
+  },
+  {
+   "node": "ss-aft-super",
+   "kind": "superstructure",
+   "name": "後ろの上部構造",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真（151・150）。壁の内への傾き（半幅 8.6→8.0 m）は図面"
+  },
+  {
+   "node": "ss-deck-60",
+   "kind": "superstructure",
+   "name": "後ろの上部構造と煙突の家の間の舷の壁",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真（150）の舷の壁の上の縁。図面は 9.6 m"
+  },
+  {
+   "node": "ss-boat-bay",
+   "kind": "superstructure",
+   "name": "作業艇の置き場の舷の壁",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真（150）で、作業艇の前後の舷の壁の上の縁が約 7.0 m。図面は 9.6 m"
+  },
+  {
+   "node": "ss-funnel-house",
+   "kind": "superstructure",
+   "name": "煙突の家",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの壁の傾き（9.6 m で 63.5 m、14.0 m で 64.5 m）と平面の台形（後ろが細い）・半幅は図面。前の端 72.5 m と屋根の高さ 14.0 m は写真（151・150）。前の立体の後ろの上の隅（64.95 m）は写真の重ね絵で後ろの上に写真だけの所が残ったので、図面の傾きを採った。前の立体は推定の半幅 5.0 m"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突の頭",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（151・150）の読みのまま。図面の黒い頭は 68.6〜71.3 m・14.2〜16.8 m"
+  },
+  {
+   "node": "ss-deck-73",
+   "kind": "superstructure",
+   "name": "煙突の家と艦橋の後ろの箱の間の舷の壁",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真（150・151）の読みのまま"
+  },
+  {
+   "node": "ss-bridge-back",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの箱",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さ（12.1 m の屋根から 80.5 m・9.35 m へ下がる斜め）は写真（151・150）。屋根の半幅 5.3 m は図面（前の立体は推定の 6.0 m）"
+  },
+  {
+   "node": "ss-bridge-base",
+   "kind": "superstructure",
+   "name": "艦橋の基部",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後・高さ・角の切り欠きは写真（151・150）。上の縁の半幅 7.5 m（壁の内への傾き）は図面（前の立体は推定の 8.0 m）"
+  },
+  {
+   "node": "ss-bridge-window",
+   "kind": "superstructure",
+   "name": "艦橋の窓の階",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の端と高さ（17.1 m）は写真（151・150）。半幅 5.6〜6.0 m と前の角の切り欠きは図面（前の立体は推定の 7.8〜8.0 m）。図面の屋根は 17.6 m"
+  },
+  {
+   "node": "ss-bridge-aft-step",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの段",
+   "src": "P1",
+   "conf": "C",
+   "note": "前後と高さは写真（151・150）。半幅 5.6 m は図面の屋根の幅にそろえた推定"
+  },
+  {
+   "node": "ss-bridge-top",
+   "kind": "superstructure",
+   "name": "艦橋の上の甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真（151・150）。前の面の傾き（上で 0.7 m 後ろへ）は図面。幅は推定"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "統合マスト",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真（151・150）の読み。図面の塔の上は 26.8 m で、写真（26.0 m）に合わせた"
+  },
+  {
+   "node": "ss-mast-platform",
+   "kind": "superstructure",
+   "name": "統合マストの上の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の台を、塔の上の高さの差（図面 26.8 m・写真 26.0 m）だけ下げて置いた。前後は写真に合わせて図面の腕の先（79.6〜88.3 m）を除いた 81.5〜86.8 m。幅は推定"
+  },
+  {
+   "node": "ss-fwd-01",
+   "kind": "superstructure",
+   "name": "前の 01 甲板（近接防御の台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の端 108.0 m と高さ 9.9 m は写真（151・150）。前の角の切り欠きと半幅 6.0〜6.3 m は図面（前の立体は前へ細る推定の台形）。図面では前の面が下へ向かって後ろへ下がる（甲板で約 105.8 m）が、右舷のほぼ水平の写真（153）では前の面の下まで埋まって写るので、写真の垂直の面にした"
+  },
+  {
+   "node": "ss-vls-fwd-deck",
+   "kind": "superstructure",
+   "name": "前の垂直発射機の甲板",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の平面の白い四角（110.0〜121.8 m、半幅 4.6 m）と側面の上の縁（約 6.9 m）。写真では高さを読んでいない"
+  },
+  {
+   "node": "eq-517",
+   "kind": "equipment",
+   "name": "517 型レーダー（八木の空中線と台の塔）",
+   "src": "P1",
+   "conf": "C",
+   "note": "塔と空中線の前後・高さは写真（151・150。前の立体の配置 47.7 m）。図面の 517 型は 49.9 m を中心に描かれ、写真と約 2 m 違うので写真に合わせた。塔は図面の円錐台の形で、太さは写真の塔の幅（46.1〜49.2 m）に合わせた（根元の半径 1.6 m）。空中線は図面の 2 段×4 列の棒（長さ 6 m）と X の枠（細い棒は写真の解像度で確かめられない）"
+  },
+  {
+   "node": "eq-satcom",
+   "kind": "equipment",
+   "name": "後ろの上部構造の上の覆い（両舷に 2 つ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の平面で中心線から両舷へ 3.7 m に 2 つ並ぶ覆い（前の立体は中心線に 1 つの 2 段の覆いとして置いていた。斜め上からの写真では 2 つが上下に重なって 2 段に見える）。前後は写真に合わせて図面（53.0 m）より 0.8 m 前の 52.2 m、高さ（10.0〜13.6 m）は図面"
+  },
+  {
+   "node": "eq-decoy-aft",
+   "kind": "equipment",
+   "name": "格納庫の前の両舷の発射機（2 基ずつ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の平面（32.7〜34.3 m・35.8〜37.6 m、中心線から 5.1〜7.0 m）と側面（低い段の上 2.0 m）"
+  },
+  {
+   "node": "eq-boat",
+   "kind": "equipment",
+   "name": "作業艇（右舷）",
+   "src": "P2",
+   "conf": "C",
+   "note": "前後と高さは写真（150、64.7〜70.3 m・7.0〜8.6 m）。中心線からの位置（6.8 m）と幅 2.0 m は図面の平面"
+  },
+  {
+   "node": "eq-boat-p",
+   "kind": "equipment",
+   "name": "作業艇（左舷）",
+   "src": "P2",
+   "conf": "C",
+   "note": "右舷の作業艇と同じ形"
+  },
+  {
+   "node": "eq-bridge-small",
+   "kind": "equipment",
+   "name": "艦橋の屋根の小さい覆いと筒",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の平面の 2 つの球（90.2 m、中心線から 4.5 m、半径 0.6 m）と、覆いの後ろの筒（89.9〜90.9 m、1.4 m）。高さは写真の屋根（17.1 m）に置いた"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "統合マストの後ろの柱と、塔の前の航海レーダーの腕",
+   "src": "P4",
+   "conf": "C",
+   "note": "柱は写真（171・151）で塔の後ろの面に沿って立ち、図面（柱は 82.2 m、頂に枠）より後ろ・低い所から立つ。写真に合わせて 81.6 m に 20.0〜31.5 m で置いた。図面の頂の枠（80.3〜83.6 m）は写真に写らないので置かない。腕 2 本は図面の位置を塔の上の高さの差（図面 26.8 m・写真 26.0 m）だけ下げた"
+  },
+  {
+   "node": "eq-flight-deck-nets",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の安全網（両舷・艦尾）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面の側面の網（0.7〜16.7 m、甲板の上 0.95 m）。写真の影絵でも飛行甲板の縁に写る。厚さは影絵のための推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "主砲（H/PJ-87 100 mm 砲）",
+   "src": "P1",
+   "conf": "B",
+   "note": "位置は写真（151・150）。形は部品の表（profiles/parts）"
+  },
+  {
+   "node": "eq-vls-fwd",
+   "kind": "equipment",
+   "name": "前の垂直発射機の蓋（6 基）",
+   "src": "D1",
+   "conf": "C",
+   "note": "前後は写真の読み（116.1 m）、高さは図面の甲板（6.9 m）"
+  },
+  {
+   "node": "eq-ciws-fwd",
+   "kind": "equipment",
+   "name": "前の近接防御（730 型）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-346-fwd",
+   "kind": "equipment",
+   "name": "前の 346 型レーダーの面（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "前の立体の配置（写真の左舷を右舷に写した）のまま"
+  },
+  {
+   "node": "eq-346-aft",
+   "kind": "equipment",
+   "name": "後ろの 346 型レーダーの面（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "前の立体の配置のまま"
+  },
+  {
+   "node": "eq-bridge-dome",
+   "kind": "equipment",
+   "name": "艦橋の上の覆い",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-director",
+   "kind": "equipment",
+   "name": "艦橋の上の射撃指揮装置",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-364",
+   "kind": "equipment",
+   "name": "364 型レーダーの覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-yj62-aft",
+   "kind": "equipment",
+   "name": "鷹撃-62 の発射筒（後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "前の立体の配置のまま"
+  },
+  {
+   "node": "eq-yj62-fwd",
+   "kind": "equipment",
+   "name": "鷹撃-62 の発射筒（前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "前の立体の配置のまま"
+  },
+  {
+   "node": "eq-vls-aft",
+   "kind": "equipment",
+   "name": "後ろの垂直発射機の蓋（2 基）",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-lattice-mast",
+   "kind": "equipment",
+   "name": "格子の柱",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-ciws-aft",
+   "kind": "equipment",
+   "name": "後ろの近接防御（730 型）",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "模型の説明書の塗装図（DDG-170 蘭州、2008 年のキット）から船体・上部構造の平面と壁の傾き・装備の一部を起こし、前後・高さは写真（151・150・171）の読みに合わせた。図面と写真が違う所は写真を正とした（各部分の注）。水面下と幅の一部は推定。説明書の図は持たず、読んだ数値だけを使っている"
+}
