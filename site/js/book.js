@@ -184,16 +184,26 @@ export function figureHtml(db, id) {
 
 
 /**
- * 節の末尾の出典のまとめ（畳む）。値ごとの記号は既定で隠すので、節で使った出典をここにまとめる。
+ * 節の末尾の出典のまとめ（畳む）。値ごとの記号と時点は既定で隠すので、節で使った出典と時点の幅をここにまとめる。
  * 記号は巻末の出典のその行へ飛ぶ。records は艦級・装備・個艦の行（claim をたどる）
  */
 export function srcSummaryHtml(db, records, country) {
   const used = new Map();
-  for (const r of records) eachClaim(r, (c) => { for (const s of c.src) used.set(s, (used.get(s) ?? 0) + 1); });
+  const asof = new Map();
+  for (const r of records) eachClaim(r, (c) => {
+    for (const s of c.src) {
+      used.set(s, (used.get(s) ?? 0) + 1);
+      if (c.asof) asof.set(s, [...(asof.get(s) ?? []), String(c.asof)]);
+    }
+  });
+  const span = (s) => {
+    const d = [...new Set(asof.get(s) ?? [])].sort();
+    return d.length ? `<span class="srcsum-d">${esc(d.length > 1 ? `${d[0]}〜${d[d.length - 1]}` : d[0])}</span>` : '<span></span>';
+  };
   if (!used.size) return '';
   const items = [...used].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0])).map(([s, n]) => {
     const row = db.sourceById.get(s);
-    return `<li><a class="srcsum-a" href="${esc(bookHref(s, country))}">${esc(s)}</a><span class="srcsum-t">${esc(row?.title ?? '')}</span><span class="srcsum-n">${n}</span></li>`;
+    return `<li><a class="srcsum-a" href="${esc(bookHref(s, country))}">${esc(s)}</a><span class="srcsum-t">${esc(row?.title ?? '')}</span>${span(s)}<span class="srcsum-n">${n} 件</span></li>`;
   });
   return `<details class="srcsum"><summary><span>この節の出典</span><span class="srcsum-c">${used.size}</span></summary><ul>${items.join('')}</ul></details>`;
 }

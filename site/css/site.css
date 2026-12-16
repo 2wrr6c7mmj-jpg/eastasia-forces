@@ -416,7 +416,7 @@ body {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 48px 48px; background-position: -1px -1px;
 }
-html:not([data-src="show"]) .meta .src, html:not([data-src="show"]) .meta .asof { display: none; }
+html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book .meta .asof { display: none; }
 .meta { gap: 3px; }
 .cf { min-width: 1.5em; font-size: 9.5px; line-height: 14px; }
 
@@ -515,10 +515,10 @@ html:not([data-src="show"]) .meta .src, html:not([data-src="show"]) .meta .asof 
 .srcsum[open] > summary::before { content: "▾"; }
 .srcsum-c { color: var(--hud); }
 .srcsum ul { margin: 0; padding: 4px 10px 8px; list-style: none; border-top: 1px solid var(--line); }
-.srcsum li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 12px; }
+.srcsum li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 12px; }
 .srcsum-a { font-family: var(--mono); font-size: 11px; }
 .srcsum-t { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.srcsum-n { font: 10px var(--mono); color: var(--dim); }
+.srcsum-n, .srcsum-d { font: 10px var(--mono); color: var(--dim); }
 .dset .dset-src > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .dset .dset-src button { min-height: 36px; border: 1px solid var(--line-2); font-size: 12px; }
 .dset .dset-src button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
@@ -529,7 +529,8 @@ html:not([data-src="show"]) .meta .src, html:not([data-src="show"]) .meta .asof 
   .kv > dd { padding: 6px 2px; }
 }
 .phsrc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.phsrc .credit, .phsrc .lic { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phsrc .lic { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phsrc .credit { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .meta .note > summary { border-color: transparent; color: var(--dim); padding: 0 2px; text-decoration: underline dotted; text-underline-offset: 2px; }
 /* 広い画面：節の中身を 2 段に組み、図・写真・個艦・出典のまとめは全幅 */
 @media (min-width: 1100px) {
