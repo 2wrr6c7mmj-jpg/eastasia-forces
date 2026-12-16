@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { profileMeta } from './profiles.mjs';
-import { deckLine, hullTopLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
+import { deckLine, hullTopLine, bulwarkLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
 
@@ -64,6 +64,9 @@ export const PLAN_MIN_KEYPOINTS = 8;
 export const PLAN_FOV_DEG = [3, 60];
 /** 船体の上の線（plan の hull.top）を側面図の甲板の線から動かせる幅（m） */
 export const PLAN_HULL_TOP_MAX = 3;
+/** 舷の壁（hull.top の bulwark）の厚さの幅（m）と、甲板からの高さの下限（m） */
+export const PLAN_BULWARK_T = [0.05, 1];
+export const PLAN_BULWARK_MIN_H = 0.1;
 /** 点のずれ（reproj_px）の上限：写真の幅の 2% */
 export const PLAN_MAX_REPROJ = 0.02;
 
@@ -71,7 +74,8 @@ const PLAN_KEYS = new Set(['class', 'length_m', 'hull_beam', 'sources', 'hull', 
 const SHAPE_KEYS = ['half', 'center', 'port', 'stbd'];
 const META_KEYS = ['name', 'src', 'conf', 'note'];
 const HULL_KEYS = new Set(['deck', 'wl', 'flare_deg', 'section_n', 'form', 'knuckle', 'top', 'src', 'conf', 'note']);
-const HULL_TOP_KEYS = new Set(['x', 'y', 'src', 'conf', 'note']);
+const HULL_TOP_KEYS = new Set(['x', 'y', 'bulwark', 'src', 'conf', 'note']);
+const BULWARK_KEYS = new Set(['y', 't']);
 const DECK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'y']);
 const BLOCK_KEYS = new Set([...SHAPE_KEYS, ...META_KEYS, 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']);
 const LEVEL_KEYS = new Set([...SHAPE_KEYS, 'y']);
@@ -85,7 +89,7 @@ const CONF_KEYS = {
   deck: new Set(['outline', 'y']),
   block: new Set(['outline', 'x', 'y', 'slope_deg', 'profile_dx', 'profile', 'levels']),
   clear: new Set(['x', 'y']),
-  hull_top: new Set(['x', 'y']),
+  hull_top: new Set(['x', 'y', 'bulwark']),
   fin: new Set(['x', 'y', 'span', 'tip', 't']),
   y_scale: new Set(['v']),
 };
@@ -119,7 +123,7 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undef
 export function planShapeOf(plan) {
   const g = { length_m: plan.length_m };
   if (plan.hull_beam !== undefined) g.hull_beam = plan.hull_beam;
-  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n', 'form', 'knuckle']), ...(plan.hull?.top ? { top: plan.hull.top.map((t) => pick(t, ['x', 'y'])) } : {}) };
+  g.hull = { deck: pick(plan.hull?.deck, SHAPE_KEYS), ...(plan.hull?.wl ? { wl: pick(plan.hull.wl, SHAPE_KEYS) } : {}), ...pick(plan.hull, ['flare_deg', 'section_n', 'form', 'knuckle']), ...(plan.hull?.top ? { top: plan.hull.top.map((t) => pick(t, ['x', 'y', 'bulwark'])) } : {}) };
   if (plan.y_scale !== undefined) g.y_scale = plan.y_scale.v;
   g.decks = (plan.decks ?? []).map((d) => pick(d, ['y', ...SHAPE_KEYS]));
   g.blocks = (plan.blocks ?? []).map((b) => ({ ...pick(b, ['x', ...SHAPE_KEYS, 'y', 'slope_deg', 'profile_dx', 'profile']), ...(b.levels ? { levels: b.levels.map((l) => pick(l, ['y', ...SHAPE_KEYS])) } : {}) }));
@@ -283,9 +287,30 @@ export function holoPlan(plan, s, ctx = {}) {
         if (y <= 0) fail(`${w}.y（x ${x.toFixed(1)} で ${y}）が水線より上でない`);
         if (Math.abs(y - d) > PLAN_HULL_TOP_MAX) fail(`${w}.y（x ${x.toFixed(1)} で ${+y.toFixed(2)} m）が、側面図の甲板の線（${d.toFixed(2)} m）から ${PLAN_HULL_TOP_MAX} m を超えて離れる`);
       }
+      if (t.bulwark !== undefined) {
+        // 舷の壁：下げた甲板の両舷に、甲板の縁から上の縁（y、無ければ側面図の甲板の線）まで立つ厚さ t の壁
+        const bw = t.bulwark, wb = `${w}.bulwark`;
+        if (!bw || typeof bw !== 'object' || Array.isArray(bw)) fail(`${wb} が {t, y} でない`);
+        const kb = unknownKey(bw, BULWARK_KEYS); if (kb) fail(`${wb} に未知の鍵 ${kb}`);
+        if (!num(bw.t) || bw.t < PLAN_BULWARK_T[0] || bw.t > PLAN_BULWARK_T[1]) fail(`${wb}.t（${bw.t}）が ${PLAN_BULWARK_T[0]}〜${PLAN_BULWARK_T[1]} m の外`);
+        if (bw.y !== undefined) {
+          if (Array.isArray(bw.y)) {
+            if (bw.y.length < 2 || !bw.y.every((q, j) => Array.isArray(q) && q.length === 2 && num(q[0]) && num(q[1]) && (!j || q[0] > bw.y[j - 1][0]))) fail(`${wb}.y の表が、艦尾から艦首へ並ぶ [m, 高さ] の 2 行以上でない`);
+            if (Math.abs(bw.y[0][0] - t.x[0]) > 1e-6 || Math.abs(bw.y[bw.y.length - 1][0] - t.x[1]) > 1e-6) fail(`${wb}.y の表の両端の m が x の範囲の両端（${t.x[0]}・${t.x[1]}）と違う`);
+          } else if (!num(bw.y)) fail(`${wb}.y が高さ（数）か [m, 高さ] の表でない`);
+        }
+      }
       meta(t, w, 'hull_top');
     });
     const D = hullTopLine(dl.DECK, dl, h.top, toX);
+    // 舷の壁の上の縁は、側面図の甲板の線から PLAN_HULL_TOP_MAX m の中、下げた甲板より PLAN_BULWARK_MIN_H m 以上上
+    const R = bulwarkLine(dl.DECK, dl, h.top, toX);
+    if (R) R.forEach((r, j) => {
+      if (r === null) return;
+      const xm = ((dl.xa + j * dl.dx - dl.xa) * Lm) / (dl.xb - dl.xa), i = h.top.findIndex((t) => t.bulwark && xm >= t.x[0] - 1e-6 && xm <= t.x[1] + 1e-6), d = dl.DECK[j];
+      if (Math.abs(r - d) > PLAN_HULL_TOP_MAX) fail(`hull.top[${i}].bulwark.y（x ${xm.toFixed(1)} で ${+r.toFixed(2)} m）が、側面図の甲板の線（${d.toFixed(2)} m）から ${PLAN_HULL_TOP_MAX} m を超えて離れる`);
+      if (r - D[j] < PLAN_BULWARK_MIN_H - 1e-9) fail(`hull.top[${i}].bulwark の上の縁（x ${xm.toFixed(1)} で ${+r.toFixed(2)} m）が、甲板（${+D[j].toFixed(2)} m）より ${PLAN_BULWARK_MIN_H} m 以上高くない`);
+    });
     deckAt = (x) => dl.at(D, toX(x));
   }
   // 張り出す板

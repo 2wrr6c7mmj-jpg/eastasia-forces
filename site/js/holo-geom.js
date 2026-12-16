@@ -217,6 +217,34 @@ export function hullTopLine(D, g, top, X) {
 }
 
 /**
+ * 舷の壁の上の縁（plan の hull.top の範囲の bulwark）：x の並び（deckLine と同じ 360 分け）で、壁のある所は上の縁の高さ、無い所は null。
+ * D0 は置き換える前の甲板の線（側面図の線）。bulwark.y を書かなければ、上の縁は側面図の線のまま（写真の外形は変えず、甲板だけ下げる）。
+ * bulwark を書いた範囲が無ければ null（hull.top だけの艦級・書かない艦級の形は変わらない）。立体を組むときと平面のデータの確かめで同じものを使う
+ */
+export function bulwarkLine(D0, g, top, X) {
+  if (!top || !top.some((t) => t.bulwark)) return null;
+  const out = D0.map(() => null);
+  for (const t of top) {
+    if (!t.bulwark) continue;
+    const a = X(t.x[0]), b = X(t.x[1]), by = t.bulwark.y;
+    const tab = Array.isArray(by) ? by.map(([m, v]) => [X(m), v]) : null;
+    const yAt = (x, i) => {
+      if (by === undefined) return D0[i];
+      if (!tab) return by;
+      if (x <= tab[0][0]) return tab[0][1];
+      for (let k = 1; k < tab.length; k++) if (x <= tab[k][0]) { const [x0, v0] = tab[k - 1], [x1, v1] = tab[k]; return v0 + ((v1 - v0) * (x - x0)) / ((x1 - x0) || 1); }
+      return tab[tab.length - 1][1];
+    };
+    for (let i = Math.max(0, Math.ceil((a - g.xa) / g.dx - 1e-9)); i <= g.N; i++) {
+      const x = g.xa + i * g.dx;
+      if (x > b + 1e-9) break;
+      out[i] = yAt(x, i);
+    }
+  }
+  return out;
+}
+
+/**
  * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
  * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
  */
@@ -267,8 +295,11 @@ export function buildHolo(THREE, s, clip = {}) {
   // 船体の上の線（plan の hull.top）：側面図の甲板の線が写真の主甲板と合わない x の範囲で、線を書いた高さに置き換える。
   // 下げた範囲の、新しい線と側面図の甲板の線の間の帯は、側面図から柱・開口・線を作らない（下げた船体の上に側面図の帯を残さない）
   const topBands = [];
+  // 舷の壁（hull.top の範囲の bulwark）：下げた甲板の両舷に立つ壁の上の縁の高さ（立体の x の並び。壁の無い所は null）
+  let RIM = null;
   if (plan && plan.hull && plan.hull.top) {
     const D0 = DECK;
+    RIM = bulwarkLine(D0, dl0, plan.hull.top, PX);
     DECK = hullTopLine(D0, dl0, plan.hull.top, PX);
     for (const t of plan.hull.top) {
       let lo = Infinity, hi = -Infinity;
@@ -381,6 +412,49 @@ export function buildHolo(THREE, s, clip = {}) {
     poly('b', ring, true);
     halfAt = (x, y, sd) => { const ps = lev.map((Lv) => { const v = pt(Lv, x, sd); v.z *= sd; return v; }); for (let i = 0; i < ps.length - 1; i++) { const a = ps[i], b = ps[i + 1]; if (y <= a.y && y >= b.y) { const u = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * u; } } return ps[0].z; };
     hullHalf = hp ? (x) => Math.max(0.3, (hp.zs(x) - hp.zp(x)) / 2) : (x) => half(Math.min(xb, Math.max(xa, x)), xa, xb);
+    // 舷の壁（hull.top の範囲の bulwark）：甲板の縁（船体の一番上の層の縁）から上の縁まで立つ縦の壁。厚さ t だけ内へ。
+    // 艦首で両舷の壁が中心線で出会えば、内の面は中心線で止める。範囲の両端は壁の端の面で閉じる
+    if (RIM) for (const t of plan.hull.top) {
+      if (!t.bulwark) continue;
+      const th = t.bulwark.t, a = PX(t.x[0]), b = PX(t.x[1]);
+      const X = []; for (let i = 0; i <= N; i++) { const x = xa + i * dx; if (x >= a - 1e-9 && x <= b + 1e-9 && RIM[i] !== null) X.push([x, i]); }
+      if (X.length < 2) continue;
+      // 範囲の外へ船体の 1 区切り（全長の 1/140）だけ伸ばし、上の縁を範囲の外の船体の上の線まで下ろす
+      // （船体の面は 1/140 ごとに組むので、範囲の端の段は坂になる。その坂の上に壁の端と船体の間の隙間を残さない）
+      const ext = (xb - xa) / 140, xo0 = X[0][0] - ext, xo1 = X[X.length - 1][0] + ext;
+      const pos = [];
+      const quad = (p, q, r, u) => pos.push(...p, ...q, ...r, ...p, ...r, ...u);
+      const sec = (x, lo, hi) => {
+        const zr = pt(lev[0], x, 1).z, zl = pt(lev[0], x, -1).z, zc = (zr + zl) / 2;
+        return { x, lo, hi: Math.max(hi, lo), z: { 1: [zr, Math.max(zc, zr - th)], [-1]: [zl, Math.min(zc, zl + th)] } };
+      };
+      const cs = X.map(([x, i]) => sec(x, DECK[i], RIM[i]));
+      for (const xo of [xo0, xo1]) if (xo > xa && xo < xb) { const y = deckAt(xo); const c = sec(xo, y, y); if (xo < X[0][0]) cs.unshift(c); else cs.push(c); }
+      for (const sd of [1, -1]) {
+        for (let k = 0; k + 1 < cs.length; k++) {
+          const c = cs[k], d = cs[k + 1];
+          const [co, ci] = c.z[sd], [dO, di] = d.z[sd];
+          const P_ = (x, y, z) => [x, y, z];
+          // 外の面・内の面・上の面（表が外を向く順）
+          const o = [P_(c.x, c.lo, co), P_(d.x, d.lo, dO), P_(d.x, d.hi, dO), P_(c.x, c.hi, co)];
+          const n = [P_(c.x, c.lo, ci), P_(c.x, c.hi, ci), P_(d.x, d.hi, di), P_(d.x, d.lo, di)];
+          const u = [P_(c.x, c.hi, co), P_(d.x, d.hi, dO), P_(d.x, d.hi, di), P_(c.x, c.hi, ci)];
+          for (const f of [o, n, u]) { if (sd < 0) f.reverse(); quad(...f); }
+        }
+        // 両端の面
+        for (const [c, e] of [[cs[0], -1], [cs[cs.length - 1], 1]]) {
+          const [co, ci] = c.z[sd];
+          const f = [[c.x, c.lo, co], [c.x, c.lo, ci], [c.x, c.hi, ci], [c.x, c.hi, co]];
+          if (e * sd < 0) f.reverse();
+          quad(...f);
+        }
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.computeVertexNormals(); { const m = new THREE.Mesh(g, fill); m.userData.bulwark = true; G.add(m); }
+      const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
+      for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+      eg.dispose();
+    }
   } else {
     // 潜水艦：楕円の断面をつなぐ。図に水面下が無ければ全幅で下を補う。
     // 平面のデータがあれば、断面の幅は平面の半幅（hull.deck の half）、形は超楕円（section_n。2 が楕円）
@@ -699,7 +773,8 @@ export function buildHolo(THREE, s, clip = {}) {
   addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
   addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
   // auto：自動で作った上部構造の柱（x・y の範囲）。平面のデータの試験で、張り出す板の高さに柱が無いことを見る
-  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox, core }) => ({ id, at, bbox, core })), partErrors };
+  // rim：舷の壁の上の縁（bulwark を書いた艦級だけ。壁の無い x は null）。道具が写真の「上部」を切り分ける線に使う
+  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, ...(RIM ? { rim: RIM } : {}), auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox, core }) => ({ id, at, bbox, core })), partErrors };
 }
 
 /** 組んだ立体を捨てる（形と材質） */
