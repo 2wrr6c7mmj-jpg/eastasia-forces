@@ -47,5 +47,12 @@
   {"id": "P1", "get": "commons", "file": "DDG_Maya.jpg", "width": 1920, "size": [1920, 1440]},
   {"id": "P2", "get": "commons", "file": "JS_Maya_(DDG-179).jpg", "width": 1920, "size": [1920, 1440]},
   {"id": "P3", "get": "commons", "file": "JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg", "width": 1920, "size": [1920, 1080]}
+ ],
+ "JP-cls-kongo": [
+  {"id": "P1", "get": "commons", "file": "JDS_Kongo_(DDG-173)-ANNUALEX_21G.jpg", "width": 1920, "size": [1920, 1371]},
+  {"id": "P3", "get": "commons", "file": "JS”Choukai”(DDG-176).jpg", "width": 1920, "size": [1920, 1327]},
+  {"id": "P4", "get": "commons", "file": "DDG173_JDS_Kongo.jpg", "width": 1920, "size": [1920, 1217]},
+  {"id": "P6", "get": "commons", "file": "JS_Kirishima_(DDG-174).jpg", "width": 1920, "size": [1920, 1280]},
+  {"id": "S1", "get": "esri", "lat": 35.2905, "lon": 139.6515, "version": 3692, "zoom": 19, "stern": [432, 1063], "bow": [762, 493]}
  ]
 }
