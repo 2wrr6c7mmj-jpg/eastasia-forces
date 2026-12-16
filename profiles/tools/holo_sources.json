@@ -65,7 +65,6 @@
  ],
  "JP-cls-akizuki": [
   {"id": "P2", "get": "commons", "file": "JS_Akizuki_in_the_Sagami_Bay_during_the_SDF_Fleet_Review_2012,_-14_Oct._2012_a.jpg", "width": 1920, "size": [1920, 1166]},
-  {"id": "P3", "get": "commons", "file": "DD-115_Akizuki_in_Wakayama.jpg", "width": 1920, "size": [1920, 1276]},
   {"id": "S1", "get": "esri", "lat": 33.15968, "lon": 129.7118, "version": 9812, "zoom": 19, "stern": [533.5, 433.5], "bow": [690.8, 1005]}
  ]
 }
