@@ -234,20 +234,22 @@ test('.glb の置き場の食い違いは出力の組み立てを止める（片
   clearGlb();
 });
 
-test('実のリポジトリの .glb（052C 型の試作）：確かめを通り、一覧の艦級の行に glb が付く。ほかの艦級の行は .glb の無いときと同じ', () => {
+test('実のリポジトリの .glb（試作の艦級すべて）：確かめを通り、一覧の艦級の行に glb が付く。ほかの艦級の行は .glb の無いときと同じ', () => {
   const real = buildHolo(ROOT, classIds);
   const dir = join(ROOT, GLB_DIR);
   const ids = readdirSync(dir).filter((f) => f.endsWith('.glb')).map((f) => f.replace(/\.glb$/, ''));
-  assert.ok(ids.includes(CLS), `052C 型の .glb が無い（${ids.join('・')}）`);
-  const h = real.index.classes[CLS].glb;
-  assert.ok(h && isLocalGlb(h.path), '052C 型の行に glb が無い');
-  assert.ok(h.tris > 0 && h.tris <= 60000, `三角形 ${h.tris}`);
-  assert.ok(h.bytes <= 1024 * 1024, `${h.bytes} バイト`);
-  assert.match(h.text, /Blender で作った模型/);
+  assert.ok(ids.length > 0, '.glb が 1 つも無い');
+  for (const id of ids) {
+    const h = real.index.classes[id]?.glb;
+    assert.ok(h && isLocalGlb(h.path), `${id} の行に glb が無い`);
+    assert.ok(h.tris > 0 && h.tris <= 60000, `${id}：三角形 ${h.tris}`);
+    assert.ok(h.bytes <= 1024 * 1024, `${id}：${h.bytes} バイト`);
+    assert.match(h.text, /Blender で作った模型/);
+    // 横の JSON の部分は .glb の節を指し、船体を含む
+    const side = readJson(`${GLB_DIR}/${id}.json`);
+    assert.ok(side.parts.some((p) => p.kind === 'hull'), `${id}：横の JSON に船体が無い`);
+  }
   assert.match(real.index.gltf, /^vendor\/gltf\.[0-9a-f]{8}\.js$/);
-  // 横の JSON の部分は .glb の節を指し、船体を含む
-  const side = readJson(`${GLB_DIR}/${CLS}.json`);
-  assert.ok(side.parts.some((p) => p.kind === 'hull'));
   clearGlb();
   const none = buildHolo(root(), classIds);
   for (const [id, row] of Object.entries(none.index.classes)) {
