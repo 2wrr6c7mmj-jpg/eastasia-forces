@@ -404,3 +404,141 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
   .eqs .row { grid-template-columns: 11em 1fr 1fr 5em; }
   .eqs .c-type { grid-column: auto; font-size: 12px; }
 }
+
+/* ---- HUD（ブリーフィングの画面の空気。2026-12-16） ----
+   --hud は国の側の色（立体と同じ：露・中・朝は赤、日・米・韓は青、ほかは緑）。枠・見出しの線・節の名にだけ使い、
+   値の文字は今の色の段のまま。値ごとの出典の記号と時点は既定で隠し、節の末尾の「この節の出典」と巻末にまとめる */
+:root { --hud: #ff3d6e; --grid: color-mix(in srgb, var(--t-text) 4%, transparent); }
+.book[data-side="blue"] { --hud: #3fb6ff; }
+.book[data-side="green"] { --hud: #48f0a0; }
+.book { --hud-dim: color-mix(in srgb, var(--hud) 38%, transparent); --hud-face: color-mix(in srgb, var(--hud) 12%, transparent); }
+body {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+}
+html:not([data-src="show"]) .meta .src, html:not([data-src="show"]) .meta .asof { display: none; }
+.meta { gap: 3px; }
+.cf { min-width: 1.5em; font-size: 9.5px; line-height: 14px; }
+
+/* 目次と艦種の見出し */
+.toc-a { font-family: var(--mono); border-color: var(--hud-dim); background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.toc-a:hover { border-color: var(--hud); }
+.bk-th { border-bottom: 1px solid var(--hud); background: linear-gradient(0deg, var(--hud-face), transparent 80%); padding: 10px 4px 8px; }
+.bk-th .bk-n, .bk-th .anchor { color: var(--hud); }
+
+/* 艦級・装備の見出し：左の線と右上の札 */
+.bk-cls > .bk-h, .bk-eq > .bk-h {
+  position: relative; margin: 0 0 12px; padding: 12px 12px 10px 14px;
+  background: linear-gradient(90deg, var(--hud-face), transparent 75%);
+  border-top: 1px solid var(--hud-dim); border-bottom: 1px solid var(--line); box-shadow: inset 2px 0 0 var(--hud);
+}
+.bk-cls > .bk-h::after, .bk-eq > .bk-h::after {
+  content: "CLASS"; position: absolute; right: 10px; top: -7px; padding: 0 5px; background: var(--bg);
+  font: 600 9px/12px var(--mono); letter-spacing: .24em; color: var(--hud);
+}
+.bk-eq > .bk-h::after { content: "SYSTEM"; }
+.bk-cls > .bk-h .bk-name, .bk-eq > .bk-h .bk-name { font-size: 19px; letter-spacing: .02em; }
+.bk-cls > .bk-h .anchor, .bk-eq > .bk-h .anchor { color: var(--hud); }
+.bk-n { font-family: var(--mono); }
+
+/* 節の名：菱形・等幅・後ろに点線 */
+.bk-body .sec h2, .bk-sbody .sec h2 {
+  display: flex; align-items: center; gap: 8px; padding: 0; border: 0;
+  font: 600 11px/1.6 var(--mono); letter-spacing: .16em; color: var(--hud);
+}
+.bk-body .sec h2::before, .bk-sbody .sec h2::before { content: ""; flex: none; width: 5px; height: 5px; border: 1px solid var(--hud); transform: rotate(45deg); }
+.bk-body .sec h2::after, .bk-sbody .sec h2::after { content: ""; flex: 1; border-top: 1px dashed var(--hud-dim); }
+.bk-body .sec { margin: 22px 0; }
+
+/* 値の表：狭い画面でも名と値を横に並べ、縦の長さを詰める */
+.kv { grid-template-columns: 6.6em minmax(0, 1fr); border-top: 1px solid var(--line); }
+.kv > dt { padding: 7px 6px 7px 0; border-bottom: 1px solid var(--line); font-size: 11px; line-height: 1.5; color: var(--dim); }
+.kv > dd { padding: 5px 0 5px 2px; }
+.cv { gap: 1px 6px; }
+.g + .g { padding-top: 3px; }
+
+/* 立体：四隅の括弧・走査線・左上の札 */
+.holo, .prof { border-color: var(--hud-dim); }
+.holo-open::after {
+  content: ""; position: absolute; inset: 6px; pointer-events: none;
+  background:
+    linear-gradient(var(--hud), var(--hud)) left top / 14px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left top / 1px 14px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right top / 14px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right top / 1px 14px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left bottom / 14px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left bottom / 1px 14px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right bottom / 14px 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right bottom / 1px 14px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 2px, #0000002e 2px 3px);
+}
+.holo-open::before {
+  content: "3D // WIREFRAME"; position: absolute; z-index: 1; left: 14px; top: 12px; pointer-events: none;
+  font: 600 9px/12px var(--mono); letter-spacing: .22em; color: var(--hud);
+}
+.holo-open .prof-zoom { right: 14px; top: 10px; background: #000a; border-color: var(--hud-dim); font-family: var(--mono); }
+.holo-tip { left: 14px; bottom: 12px; }
+
+/* 図・写真の出典（畳む・1 行） */
+.holo figcaption, .prof figcaption { padding: 0; border-top: 1px solid var(--line); }
+.figsrc > summary { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; cursor: pointer; list-style: none; font: 11px var(--mono); letter-spacing: .06em; color: var(--dim); }
+.figsrc > summary::-webkit-details-marker { display: none; }
+.figsrc > summary::before { content: "▸"; color: var(--hud); }
+.figsrc[open] > summary::before { content: "▾"; }
+.figsrc[open] { padding: 0 10px 8px; }
+.figsrc[open] > summary { padding: 0; }
+.figsrc > .holo-plan, .figsrc > .holo-note, .figsrc > .holo-cap, .figsrc > .prof-credit, .figsrc > div { font-size: 12px; }
+.prof figcaption { padding: 4px 10px 6px; font-size: 11px; }
+.photo figcaption { padding: 6px 8px; gap: 2px; }
+.phsrc { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11px; }
+.phsrc .credit { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+.phsrc .lic { flex: none; white-space: nowrap; }
+.basis > summary { font-size: 11px; }
+
+/* 写真：狭い画面では横に送る帯にして、節を縦に伸ばさない */
+@media (max-width: 719px) {
+  .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .gallery > .photo { scroll-snap-align: start; }
+  .ph img { max-height: 200px; }
+}
+
+/* 個艦の行 */
+.bk-sname .hull { color: var(--hud); }
+.bk-ship[open] { box-shadow: inset 2px 0 0 var(--hud); border-color: var(--hud-dim); }
+.bk-ship[open] > summary::before { color: var(--hud); }
+
+/* 節の末尾の出典のまとめ */
+.srcsum { margin: 14px 0 4px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.srcsum > summary { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; cursor: pointer; list-style: none; font: 11px var(--mono); letter-spacing: .1em; color: var(--muted); }
+.srcsum > summary::-webkit-details-marker { display: none; }
+.srcsum > summary::before { content: "▸"; color: var(--hud); }
+.srcsum[open] > summary::before { content: "▾"; }
+.srcsum-c { color: var(--hud); }
+.srcsum ul { margin: 0; padding: 4px 10px 8px; list-style: none; border-top: 1px solid var(--line); }
+.srcsum li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 12px; }
+.srcsum-a { font-family: var(--mono); font-size: 11px; }
+.srcsum-t { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srcsum-n { font: 10px var(--mono); color: var(--dim); }
+.dset .dset-src > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.dset .dset-src button { min-height: 36px; border: 1px solid var(--line-2); font-size: 12px; }
+.dset .dset-src button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
+
+@media (min-width: 720px) {
+  .kv { grid-template-columns: 10em minmax(0, 1fr); }
+  .kv > dt { padding: 8px 8px 8px 0; font-size: 12px; }
+  .kv > dd { padding: 6px 2px; }
+}
+.phsrc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.phsrc .credit, .phsrc .lic { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .note > summary { border-color: transparent; color: var(--dim); padding: 0 2px; text-decoration: underline dotted; text-underline-offset: 2px; }
+/* 広い画面：節の中身を 2 段に組み、図・写真・個艦・出典のまとめは全幅 */
+@media (min-width: 1100px) {
+  main { max-width: 1280px; }
+  .bk-cls > .bk-body, .bk-eq > .bk-body { columns: 2; column-gap: 32px; }
+  .bk-body > .sec-wide, .bk-body > .srcsum { column-span: all; }
+  .bk-body > .holo, .bk-body > .prof, .bk-body > .gallery { break-inside: avoid; }
+  .bk-body > .sec { break-inside: avoid; margin: 0 0 22px; }
+  .bk-body > .holo, .bk-body > .prof { max-width: none; margin-bottom: 18px; }
+  .bk-body > .gallery { margin-bottom: 22px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .kv { grid-template-columns: 8.5em minmax(0, 1fr); }
+}

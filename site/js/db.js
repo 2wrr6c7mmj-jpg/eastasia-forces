@@ -21,7 +21,7 @@ const push = (m, k, v) => {
 };
 
 /** claim を深さ優先でたどる */
-function eachClaim(node, fn) {
+export function eachClaim(node, fn) {
   if (Array.isArray(node)) {
     for (const x of node) eachClaim(x, fn);
   } else if (node && typeof node === 'object') {

@@ -609,8 +609,8 @@ test('画面の出典の行：平面の出典（衛星画像の提供元の表�
       }
       assert.ok(!/写真で(測|決め)/.test(html), `${id}：写真は確かめに使っただけ`);
     }
-    // 高さの見込みに平面の出典の行も入る
-    assert.ok(holoEstimate(h, EST.holo.narrow) > holoEstimate({ ...h, plan: undefined }, EST.holo.narrow), id);
+    // 出典と作り方は畳んであるので、高さの見込みは平面の出典の行に依らない
+    assert.equal(holoEstimate(h, EST.holo.narrow), holoEstimate({ ...h, plan: undefined }, EST.holo.narrow), id);
   }
   // 平面の無い艦級は行を出さない
   // 例は平面の無い艦級から選ぶ（艦級に平面を足しても試験を書き換えない）
