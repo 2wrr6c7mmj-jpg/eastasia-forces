@@ -972,6 +972,25 @@ test('052D：主砲の前から艦首の手前までの甲板の上に、側面�
   assert.ok(b.auto.some((a) => a.rb > PX(155.5) && a.y1 > 9.2), '艦首の先の甲板の反りの高さの柱が無い（確かめの点「艦首の先」が乗らない）');
 });
 
+test('052D：格納庫のわきの通路は 9.1 m、屋根の箱の前の壁は 38.7 m で、屋根の上・箱の前・煙突の頭の後ろに側面図の片を残さない（PR #54・#56 の残り）', () => {
+  const T = THREE();
+  const s = ship('CN-cls-052D'), geo = holoGeometry(s);
+  const b = buildShape(T, geo), PX = (x) => b.xa + (x * (b.xb - b.xa)) / geo.plan.length_m;
+  // 通路（半幅 8.8 m）の上の面は 9.1 m：9.0 m には通路の幅があり、9.2 m には屋根の箱（半幅 2.8 m）だけ
+  assert.ok(zAt(b, PX(25), 9.0)[1] > 8.0, '25 m・9.0 m に通路が無い（通路が低い）');
+  assert.ok(zAt(b, PX(25), 9.2)[1] < 3.0, '25 m・9.2 m に通路より広い面がある（通路が高い）');
+  // 屋根の箱の前の壁は 38.7 m：38.5 m の 11.0 m には箱があり、39.0 m には何も無い
+  assert.ok(zAt(b, PX(38.5), 11.0)[1] > 2.5, '38.5 m・11.0 m に屋根の箱が無い');
+  assert.ok(!(zAt(b, PX(39.0), 11.0)[1] > 0.5), '39.0 m・11.0 m に面がある（箱の前の壁か側面図の柱が前に出ている）');
+  // 側面図の片：格納庫の屋根の後ろ寄りの上（22.9〜23.5 m、12.8 m より上）、箱の前（38.7〜39.6 m、10.0 m より上）、煙突の頭の後ろ（68.2〜69.3 m、14.3 m より上）
+  const left = (bb) => bb.auto.filter((a) => (a.rb > PX(22.6) && a.ra < PX(23.9) && a.y1 > 12.9) || (a.rb > PX(38.8) && a.ra < PX(39.6) && a.y1 > 10.1) || (a.rb > PX(68.1) && a.ra < PX(69.4) && a.y1 > 14.1));
+  assert.deepEqual(left(b), [], '格納庫の屋根の上・箱の前・煙突の頭の後ろに側面図の片が残っている');
+  // この 3 つの clear を外した平面（直す前の平面）では片が残る
+  const keep = (c) => !([22.5, 38.7, 68.0].includes(c.x[0]));
+  const pre = { ...geo, plan: { ...geo.plan, clear: geo.plan.clear.filter(keep) } };
+  assert.equal(left(buildShape(T, pre)).length, 3, '直す前の平面に片が 3 つ無い（試験が何も見ていない）');
+});
+
 test('055：統合マストの頂上の箱は台（27.6 m）から続き、間が空かない（2026-12-16 のスマホの画面写真の指摘）', () => {
   const T = THREE();
   const s = ship('CN-cls-055'), geo = holoGeometry(s);
