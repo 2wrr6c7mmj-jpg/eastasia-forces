@@ -21,6 +21,7 @@ import vm from 'node:vm';
 import { threeBundle, planShapeHash, loadParts, readFit, holoFit, planPointGaps, wallPanelPart, holoWallPanelProblems } from '../../scripts/holo.mjs';
 import { buildHolo } from '../../site/js/holo-geom.js';
 import { placeParts } from '../../site/js/holo-parts.js';
+import { partBoxes, partsUnder } from './holo_roof.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [cid, which, out, planArg] = process.argv.slice(2);
@@ -76,8 +77,8 @@ if (s.fit && s.parts && !b.partErrors.length) {
 }
 // 自動の柱（側面図の押し出し）：組んだ結果の auto と、柱の面（ExtrudeGeometry で、名前の付かない面のうち x・高さの範囲が合う物）を突き合わせて、底の幅を出す
 const stackMeshes = new Set();
-// 注意：名前の付かない ExtrudeGeometry は柱のほかに、張り出す板（decks）・潜舵（fins）もある。いまの 4 艦級には無いが、これらを持つ艦級（潜水艦など）を精密にする前に、柱の面を見分ける印を組み立て側に付けること
-const cand = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !Object.keys(o.userData).length && o.geometry.type === 'ExtrudeGeometry');
+// 名前の付かない ExtrudeGeometry は柱のほかに、張り出す板（decks）・潜舵（fins）もある。柱の面は組み立てが userData.stack の印を付けるので、それだけを候補にする
+const cand = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && o.userData.stack && o.geometry.type === 'ExtrudeGeometry');
 cand.forEach((o) => o.geometry.computeBoundingBox());
 const auto = b.auto.map((a) => {
   // 柱の面は柱と同じ順に G へ足される。柱の範囲に収まる最初の面（柱の面は柱の外形で切るので、範囲より狭くなることがある）
@@ -94,12 +95,7 @@ if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.l
   const targets = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part && !stackMeshes.has(o));
   const below = (x, z) => { ray.set(new THREE.Vector3(x, b.H + 50, z), down); const hit = ray.intersectObjects(targets, false); return hit.length ? hit[0].point.y : null; };
   const Lf = s.fit.length_m || plan?.length_m || (b.xb - b.xa);
-  // 置いた部品 1 つずつの囲み（三角形と線の頂点）
-  const boxes = placedParts.map((q) => {
-    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-    for (const a of [q.tris, q.wires]) for (let k = 0; k + 2 < a.length; k += 3) for (let d = 0; d < 3; d++) { lo[d] = Math.min(lo[d], a[k + d]); hi[d] = Math.max(hi[d], a[k + d]); }
-    return [lo, hi];
-  });
+  const boxes = partBoxes(placedParts);
   const flags = [];
   s.fit.mounts.forEach((m, i) => {
     const explicit = m.grid ? m.y !== null && m.y !== undefined : m.at[1] !== null;
@@ -112,16 +108,8 @@ if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.l
       const f = flags[i];
       if (!f.explicit || f.panel) return;
       const y = below(q.at[0], q.at[2]);
-      // 真下（x・z が囲みに入る）の別の部品：根元の下に上端がある物の一番高い上端（on_part）と、根元がその高さの内にある物（in_part）
-      let onPart = null, inPart = null;
-      placedParts.forEach((o, j) => {
-        if (j === i) return;
-        const [lo, hi] = boxes[j];
-        if (q.at[0] < lo[0] || q.at[0] > hi[0] || q.at[2] < lo[2] || q.at[2] > hi[2]) return;
-        const info = { n: o.n, id: o.id, bottom: +lo[1].toFixed(3), top: +hi[1].toFixed(3) };
-        if (lo[1] < q.at[1] - 1e-6 && q.at[1] < hi[1] - 1e-6) { if (!inPart || info.top > inPart.top) inPart = info; }
-        else if (hi[1] <= q.at[1] + 1e-6 && (!onPart || info.top > onPart.top)) onPart = info;
-      });
+      // 真下（x・z が囲みに入る）の別の部品（holo_roof.mjs）
+      const { onPart, inPart } = partsUnder(i, placedParts, boxes);
       roof.push({ n: q.n, id: q.id, mount: f.mount, x_m: +(((q.at[0] - b.xa) * Lf) / (b.xb - b.xa)).toFixed(2), z: q.at[2], base: q.at[1], surface: y === null ? null : +y.toFixed(3), on_part: onPart, in_part: inPart });
     });
   }

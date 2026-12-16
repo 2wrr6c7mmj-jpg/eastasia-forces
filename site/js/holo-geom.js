@@ -594,7 +594,7 @@ export function buildHolo(THREE, s, clip = {}) {
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(C.map((p) => new THREE.Vector2(p[0], p[1]))), { depth: hw * 2, bevelEnabled: false }); g.translate(0, 0, -hw);
     const taper = s.sub ? 0.15 : 0.07, pp = g.attributes.position;
     for (let i = 0; i < pp.count; i++) pp.setZ(i, pp.getZ(i) * (1 - (taper * (pp.getY(i) - bottom)) / ((y1 - bottom) || 1)));
-    g.computeVertexNormals(); G.add(new THREE.Mesh(g, fill));
+    g.computeVertexNormals(); { const m = new THREE.Mesh(g, fill); m.userData.stack = true; G.add(m); }  // stack：側面図から作った柱の面（道具が張り出す板・潜舵の面と見分ける印。描画には使わない）
     const eg = new THREE.EdgesGeometry(g, 14), ep = eg.attributes.position;
     for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
     eg.dispose();

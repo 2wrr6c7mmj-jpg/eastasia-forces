@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
@@ -121,4 +121,84 @@ test('holo_export.mjs：roof（高さを書いた部品の根元と真下の面�
   assert.equal(by('gen-052d-vls-fwd').surface, 6.19);
   assert.equal(by('gen-052d-vls-fwd').on_part, null);
   assert.ok(d.auto.length > 0 && d.auto.every((a) => a.width > 0 && a.rb > a.ra && a.y1 > a.y0), '柱の幅が全部の柱に付く');
+});
+
+// ---- holo_export.mjs の auto（側面図の柱の幅）が張り出す板（decks）・潜舵（fins）の面を取り違えない ----
+// 板・潜舵の面も名前の付かない押し出しの面で、柱の範囲に収まれば柱の面と見分けが付かなかった（板・潜舵は柱より先に G へ足されるので先に当たる）。
+// 052DL 型の平面に、柱（艦尾から約 78 m の高さ 5.9〜11.7 m、幅 2.33 m）の範囲に収まる潜舵（span 13）か板（半幅 6.5）を足して、柱の幅が変わらないことを見る
+test('holo_export.mjs：auto の柱の幅は、柱の範囲に収まる潜舵・張り出す板の面と取り違えない', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'holo-export-auto-'));
+  const base = readJson('profiles/holo/ships.json').find((s) => s.id === 'CN-cls-052DL').plan;
+  const exportAuto = (plan, tag) => {
+    const planPath = join(dir, `${tag}-plan.json`), out = join(dir, `${tag}.json`);
+    writeFileSync(planPath, JSON.stringify(plan));
+    const run = spawnSync('node', ['profiles/tools/holo_export.mjs', 'CN-cls-052DL', 'new', out, planPath], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    return JSON.parse(readFileSync(out, 'utf8'));
+  };
+  const ref = exportAuto(base, 'ref');
+  const mOf = (x) => ((x - ref.xa) * ref.length_m) / (ref.xb - ref.xa);   // 立体の x → 艦尾からの m
+  // 狙う柱：幅 2.33 m・高さ 5.9〜11.7 m の物（艦尾から約 78 m）
+  const target = ref.auto.find((a) => Math.abs(a.width - 2.33) < 1e-6 && a.y0 < 6 && a.y1 > 11);
+  assert.ok(target, '狙う柱が無い（試験の前提が変わった）');
+  const a = mOf(target.ra) + 0.2, b = mOf(target.rb) - 0.2, ym = (target.y0 + target.y1) / 2;
+  for (const [name, extra] of [
+    ['fins', { fins: [{ name: '試験', x: [a, b], y: ym, span: 13, t: 0.4 }] }],
+    ['decks', { decks: [...base.decks, { name: '試験', y: [ym - 0.2, ym + 0.2], half: [[a, 6.5], [b, 6.5]] }] }],
+  ]) {
+    const got = exportAuto({ ...structuredClone(base), ...extra }, name);
+    const w = (d) => d.auto.find((q) => Math.abs(q.ra - target.ra) < 0.05 && Math.abs(q.rb - target.rb) < 0.05 && Math.abs(q.y0 - target.y0) < 0.05 && Math.abs(q.y1 - target.y1) < 0.05)?.width;
+    assert.equal(w(got), target.width, `${name}：柱の幅が板・潜舵の面の幅になった（${w(got)}）`);
+  }
+});
+
+// ---- holo_roof.mjs：根元の真下の別の部品（on_part・in_part）の計算 ----
+test('holo_roof.mjs：on_part・in_part は x・z が囲みの中で、根元以下に上端がある（立つ）か根元を挟む（刺さる）別の部品だけ', async () => {
+  const { partBoxes, partsUnder } = await import('../profiles/tools/holo_roof.mjs');
+  // 部品：n・id・根元 at・箱（x0〜x1・y0〜y1・z0〜z1）。囲みは箱の頂点（三角形の座標）から取る
+  const part = (n, id, at, [x0, x1], [y0, y1], [z0, z1]) => ({ n, id, at, tris: [x0, y0, z0, x1, y1, z1, x1, y0, z0], wires: [] });
+  const under = (placed, i = 0) => partsUnder(i, placed, partBoxes(placed));
+  const me = (y, x = 0, z = 0) => part(0, 'me', [x, y, z], [x - 0.5, x + 0.5], [y, y + 2], [z - 0.5, z + 0.5]);
+  const pad = (x = 0, z = 0, y0 = 4, y1 = 9) => part(1, 'pad', [x, y0, z], [-2, 2], [y0, y1], [-2, 2]);
+  // 囲みの計算：三角形と線の頂点の最小・最大
+  assert.deepEqual(partBoxes([{ tris: [1, 2, 3, -1, 5, 0], wires: [0, 9, 4] }])[0], [[-1, 2, 0], [1, 9, 4]]);
+  // 立つ：下の部品の上端（9）が根元（10）以下なら on_part。上端がちょうど根元でも立つ
+  assert.equal(under([me(10), pad()]).onPart.top, 9);
+  assert.equal(under([me(9), pad()]).onPart.top, 9);
+  assert.equal(under([me(10), pad()]).inPart, null);
+  // 根元より上にだけある部品（下端が根元以上）は、on_part にも in_part にも入れない
+  assert.deepEqual(under([me(10), pad(0, 0, 12, 15)]), { onPart: null, inPart: null });
+  assert.deepEqual(under([me(10), pad(0, 0, 10, 15)]), { onPart: null, inPart: null }, '下端が根元と同じ高さの物は、根元の上にあるだけ');
+  // 刺さる：下端が根元より下で上端が根元より上なら in_part（on_part には入れない）
+  { const r = under([me(6), pad()]); assert.equal(r.inPart.top, 9); assert.equal(r.inPart.bottom, 4); assert.equal(r.onPart, null); }
+  // x・z が囲みの外なら、真下の部品でない（x も z も、境の内と外）
+  assert.equal(under([me(10, 1.9), pad()]).onPart.top, 9);
+  assert.equal(under([me(10, 2.1), pad()]).onPart, null, 'x が囲みの外');
+  assert.equal(under([me(10, -2.1), pad()]).onPart, null, 'x が囲みの外（艦尾側）');
+  assert.equal(under([me(10, 0, 1.9), pad()]).onPart.top, 9);
+  assert.equal(under([me(10, 0, 2.1), pad()]).onPart, null, 'z が囲みの外');
+  assert.equal(under([me(10, 0, -2.1), pad()]).onPart, null, 'z が囲みの外（左舷）');
+  assert.equal(under([me(6, 2.1), pad()]).inPart, null, 'x が囲みの外なら刺さってもいない');
+  assert.equal(under([me(6, 0, 2.1), pad()]).inPart, null, 'z が囲みの外なら刺さってもいない');
+  // 複数：一番高い上端を選ぶ。自分自身は数えない
+  { const r = under([me(10), pad(0, 0, 3, 7), part(2, 'high', [0, 8, 0], [-1, 1], [8, 9.5], [-1, 1]), part(3, 'above', [0, 11, 0], [-1, 1], [11, 14], [-1, 1])]); assert.equal(r.onPart.id, 'high'); assert.equal(r.onPart.top, 9.5); }
+  assert.deepEqual(under([me(10)]), { onPart: null, inPart: null });
+  // 自分の囲みが根元を挟んでいても（原点が胴の途中の部品）、自分には刺さらない
+  assert.deepEqual(under([part(0, 'self', [0, 10, 0], [-1, 1], [8, 12], [-1, 1])]), { onPart: null, inPart: null });
+  // 実物（052DL）：根元の真下でない部品や、根元より上の部品が on_part に出ない（x・z・高さの条件が実データでも効く）
+  const out = join(mkdtempSync(join(tmpdir(), 'holo-roof-')), 'e.json');
+  const run = spawnSync('node', ['profiles/tools/holo_export.mjs', 'CN-cls-052DL', 'new', out], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const d = JSON.parse(readFileSync(out, 'utf8'));
+  const boxes = partBoxes(d.parts);
+  for (const r of d.roof) {
+    const q = d.parts.find((p) => p.n === r.n);
+    for (const k of ['on_part', 'in_part']) {
+      if (!r[k]) continue;
+      const [lo, hi] = boxes[r[k].n];
+      assert.ok(q.at[0] >= lo[0] && q.at[0] <= hi[0] && q.at[2] >= lo[2] && q.at[2] <= hi[2], `${r.id}：${k} が x・z の囲みの外`);
+      if (k === 'on_part') assert.ok(r[k].top <= r.base + 1e-6, `${r.id}：on_part の上端が根元より上`);
+      else assert.ok(r[k].bottom < r.base && r[k].top > r.base, `${r.id}：in_part が根元を挟まない`);
+    }
+  }
 });
