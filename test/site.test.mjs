@@ -1957,3 +1957,26 @@ test('出典の記号を隠すのは長い頁の中だけ（部隊・場所の�
   assert.match(css, /html:not\(\[data-src="show"\]\) \.book \.meta \.src/);
   assert.ok(!/html:not\(\[data-src="show"\]\) \.meta \.src/.test(css));
 });
+
+test('探す画面：艦級・戦区・基地・部隊・個艦の選択はどれも 1 行 1 項目の一覧（札の並びではない）', () => {
+  for (const country of COUNTRY_CODES) {
+    for (const by of ['class', 'base', 'unit']) {
+      const html = page(findHash(country, { by })).html;
+      if (html.includes('class="none"') && !html.includes('class="tlist')) continue;
+      assert.ok(html.includes('<div class="tlist'), `${country} ${by}：一覧が無い`);
+      assert.ok(!/class="fchip(?! fgo)[^"]*"[^>]*>[^<]*<span class="fn">/.test(html), `${country} ${by}：数つきの札が残っている`);
+    }
+  }
+  const html = page(findHash('CN', { by: 'type', type: 'DDG', cls: 'CN-cls-055' })).html;
+  assert.match(html, /<div class="tlist ships"><a class="trow" href="[^"]+"><span class="tc">DDG-101<\/span><span class="tn">/);
+});
+
+test('艦級の節：諸元・武装・搭載機器などは初めは畳み、見出しの横に要約。概要と個艦は開いたまま', () => {
+  const d = db();
+  const body = bookBody(d, 'CN-cls-055');
+  for (const t of ['諸元', '武装', '搭載機器']) assert.ok(body.includes(`<details class="sec sec-fold"><summary><h2>${t}</h2>`), t);
+  assert.ok(!/<details class="sec sec-fold" open/.test(body));
+  assert.match(body, /<h2>諸元<\/h2><span class="fold-d">満載 [^<]+（割れ）・全長 [^<]+ m<\/span>/);
+  assert.ok(body.includes('<section class="sec"><h2>概要</h2>'));
+  assert.ok(body.includes('<section class="sec sec-wide"><h2>個艦 '));
+});
