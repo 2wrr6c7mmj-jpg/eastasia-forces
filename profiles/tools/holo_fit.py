@@ -947,7 +947,8 @@ def probe_message(version, z, res, floor=SAT_ZOOM_FLOOR):
         return head + f'ズームを下げて調べる途中、ズーム {zz} で通信の失敗（{how}）。取れる最大のズームは分からない。通信を見直して取り直す'
     if not res['tried']:
         return head + f'ズーム {z} は下げて調べる下限（{floor}）以下なので、下げて調べない。別の版（--version）か場所を試す'
-    return head + f'ズーム {z - 1}〜{floor} も取れない（{"・".join(f"{zz}:{c}" for zz, c in res["tried"])}）。{floor} より下は調べない。別の版（--version）か場所を試す'
+    span = f'{floor}' if z - 1 == floor else f'{z - 1}〜{floor}'  # 下限の 1 つ上から始めたときは 1 枚だけ調べたので「15〜15」と書かない
+    return head + f'ズーム {span} も取れない（{"・".join(f"{zz}:{c}" for zz, c in res["tried"])}）。{floor} より下は調べない。別の版（--version）か場所を試す'
 
 
 def cmd_sat(a):
