@@ -1,0 +1,24 @@
+# 装備の写真の候補を目で見るための読み取り専用の取得（probe 枝だけ）。写真を成果物（artifact）に置く。main には入れない
+name: probe-eq-photos
+
+on:
+  push:
+    branches: ['probe/eq-photos']
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: 写真を取る
+        run: python3 probe/fetch_eq_photos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq-photos
+          path: out/
+          retention-days: 7
+          compression-level: 0
