@@ -1,6 +1,6 @@
 """holo_fit.py の新しい引数・出力の試験（fetch の流れ・--span の絵の大きさ・置いた部品のはみ出し・引数の誤り）。
 cv2・numpy・scipy が要る（無い環境では test/holo-tools.test.mjs が飛ばす）。ネットワーク・rembg・node は使わない。"""
-import io, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
 from contextlib import redirect_stdout, redirect_stderr
 
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -472,6 +472,141 @@ class Details(unittest.TestCase):
             finally:
                 hf.ROOT = root
         self.assertIn('直す前の記述かもしれない', out); self.assertIn('Z.json:3', out); self.assertIn('「作らない」', out)
+
+
+class CheckWiring(unittest.TestCase):
+    """cmd_check の配線：引数（--photo・--no-parts・--out・--per-block・--span・--write）が、各部の処理（export・写真の選別・絵・表・書き込み）へつながること。
+    node・実物の plan・向きの解き方は使わず、箱の艦と決まった向きの作り物で通す（数そのものは見ない。どの引数でどの出力が出るか・出ないか）"""
+    L = 100.0
+
+    def box(self, x0, x1, y0, y1, z):
+        c = [[x, y, zz] for x in (x0, x1) for y in (y0, y1) for zz in (-z, z)]
+        idx = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+        return np.array([[c[i] for i in tri] for tri in idx], float)
+
+    def setUp(self):
+        self.root = tempfile.TemporaryDirectory(); self.photos = tempfile.TemporaryDirectory(); self.out = tempfile.TemporaryDirectory()
+        os.makedirs(os.path.join(self.root.name, 'profiles/plan'))
+        self.rv, self.tv = hf.look_at(np.array([0.0, 6.0, 140.0]), [0.0, 6.0, 0.0])
+        self.K = np.array([[500.0, 0, 200], [0, 500.0, 150], [0, 0, 1.0]])
+        T = self.box(-50, 50, 0, 10, 5)
+        # 部品 1 つ（三角形と線）。艦尾から 60 m（立体の x=10）、高さ 10 m の上
+        tri = self.box(9, 11, 10, 13, 1)
+        self.new = {'xa': -50.0, 'xb': 50.0, 'length_m': self.L, 'H': 13.0, 'B': 10.0, 'deck': [[-50, 10.0], [50, 10.0]], 'roof': [], 'auto': [], 'kp': [],
+                    'wall_panels': None, 'T': T, 'shape': 'sha', 'parts': [{'n': 0, 'id': 'P-A', 'at': [10.0, 10.0, 0.0], 'tris': tri.reshape(-1).tolist(), 'wires': [10.0, 13.0, 0.0, 10.0, 15.0, 0.0]}]}
+        self.old = {**self.new, 'parts': [], 'roof': []}
+        m = hf.render_mask(hf.clip_water(T), self.K, self.rv, self.tv, (400, 300))
+        for pid in ('P1', 'P2'):
+            os.makedirs(os.path.join(self.photos.name, 'X'), exist_ok=True)
+            if pid == 'P2':
+                continue  # P2 は写真も影絵も置かない（無い写真は飛ばして警告）
+            cv2.imwrite(os.path.join(self.photos.name, 'X', f'{pid}.jpg'), np.full((300, 400, 3), 90, np.uint8))
+            cv2.imwrite(os.path.join(self.photos.name, 'X', f'{pid}_mask.png'), m.astype(np.uint8) * 255)
+        kps = [{'what': f'点{i}', 'at': [10 + 10 * i, 5.0, 0.0], 'px': [0, 0]} for i in range(8)]
+        self.plan = {'length_m': self.L, 'sources': [{'id': 'P1'}, {'id': 'P2'}], 'blocks': [{'name': 'ブロック', 'x': [55, 65], 'y': [10, 13]}],
+                     'checks': [{'photo': 'P1', 'keypoints': kps}, {'photo': 'P2', 'keypoints': kps}]}
+        self.plan_path = os.path.join(self.root.name, 'profiles/plan/X.json')
+        with open(self.plan_path, 'w', encoding='utf-8') as f:
+            f.write(hf.dump_plan(self.plan))
+        self.calls = {'export': [], 'holo_data': 0}
+        self.saved = (hf.ROOT, hf.export, hf.holo_data, hf.ships_plan, hf.y_scale_of, hf.solve_check, hf.solve_pose)
+        hf.ROOT = self.root.name
+        def export(cid, which, parts=True):
+            self.calls['export'].append((cid, which, parts))
+            return dict(self.new if which == 'new' else self.old, **({} if parts or which == 'old' else {'parts': []}))
+        def holo_data(): self.calls['holo_data'] += 1
+        def solve_check(ck, new, sp, ysc, size, M=None):
+            obj = [[x, 5.0, 0.0] for x in range(-40, 41, 10)][:8]
+            pixc = hf.project(obj, self.K, self.rv, self.tv)
+            return dict(K=self.K, rv=self.rv, tv=self.tv, err=1.0, obj=obj, pixc=pixc.tolist(), x0=0, y0=0, x1=400, y1=300, sc=1.0, Wc=400, Hc=300, flo=100.0, fhi=2000.0)
+        def no_pose(*a, **k): raise RuntimeError('向きを解かない')
+        hf.export, hf.holo_data, hf.ships_plan, hf.y_scale_of, hf.solve_check, hf.solve_pose = export, holo_data, (lambda c: None), (lambda c: 1.0), solve_check, no_pose
+
+    def tearDown(self):
+        hf.ROOT, hf.export, hf.holo_data, hf.ships_plan, hf.y_scale_of, hf.solve_check, hf.solve_pose = self.saved
+        for d in (self.root, self.photos, self.out): d.cleanup()
+
+    def run_check(self, *extra):
+        return run_main('check', 'X', '--photos', self.photos.name, *extra)
+
+    def files(self):
+        return sorted(os.listdir(self.out.name))
+
+    def test_photo_selects_one_photo_and_without_it_a_missing_photo_is_reported(self):
+        out, err = self.run_check()
+        rows = [l for l in out.splitlines() if l.startswith('{"photo"')]
+        self.assertEqual(len(rows), 1)                                   # P1 だけ測れる。P2 は写真が無いので飛ばす
+        self.assertIn('P2：写真か影絵が無い', err[err.index('警告の要約'):])  # 飛ばしたことは要約に出る
+        self.assertEqual(self.files(), [])                               # --out が無ければ何も書かない
+        self.assertIn('"photos": 1', out)                                # 艦級ぜんたいの平均の行
+        out, err = self.run_check('--photo', 'P1')
+        self.assertNotIn('P2', err)                                      # --photo P1 なら P2 は調べない
+        self.assertEqual(len([l for l in out.splitlines() if l.startswith('{"photo"')]), 1)
+        out, err = self.run_check('--photo', 'P2')
+        self.assertEqual([l for l in out.splitlines() if l.startswith('{"photo"')], [])
+
+    def test_no_parts_passes_parts_false_to_the_new_export_and_skips_part_output(self):
+        self.run_check('--out', self.out.name)
+        self.assertEqual(self.calls['export'], [('X', 'old', True), ('X', 'new', True)])
+        with_parts = self.files()
+        self.assertIn('parts_X_P1.jpg', with_parts)
+        self.calls['export'].clear()
+        for f in with_parts: os.unlink(os.path.join(self.out.name, f))
+        self.run_check('--out', self.out.name, '--no-parts')
+        self.assertEqual(self.calls['export'], [('X', 'old', True), ('X', 'new', False)])
+        self.assertNotIn('parts_X_P1.jpg', self.files())               # 部品が無ければ部品の絵を書かない
+        self.assertIn('cmp_X_P1.jpg', self.files())
+
+    def test_out_writes_pictures_and_tables_per_option(self):
+        out, err = self.run_check('--out', self.out.name)
+        got = set(self.files())
+        self.assertTrue({'cmp_X_P1.jpg', 'big_X_P1.jpg', 'diff_X_P1.jpg', 'parts_table_X.json', 'parts_table_X.tsv', 'pr_X.md'} <= got, got)
+        self.assertFalse([f for f in got if '_blk' in f or '_span' in f], got)   # --per-block・--span が無ければ出ない
+        self.assertIn('部品の番号', err)
+        # --per-block：ブロックごとの絵と、ブロックごとの重なりの表
+        self.run_check('--out', self.out.name, '--per-block')
+        got = set(self.files())
+        self.assertIn('diff_X_P1_blk00.jpg', got); self.assertIn('parts_X_P1_blk00.jpg', got)
+        self.assertFalse([f for f in got if '_span' in f], got)
+        md = open(os.path.join(self.out.name, 'pr_X.md'), encoding='utf-8').read()
+        self.assertIn('ブロック', md)
+        # --span：範囲を切った絵
+        self.run_check('--out', self.out.name, '--span', '50,70')
+        got = set(self.files())
+        self.assertIn('diff_X_P1_span.jpg', got); self.assertIn('parts_X_P1_span.jpg', got)
+
+    def test_per_block_rows_and_part_numbers_reach_stderr_and_the_pr_table_gets_the_warnings(self):
+        self.new['roof'] = [{'n': 0, 'id': 'P-A', 'mount': 0, 'x_m': 60.0, 'z': 0.0, 'base': 10.1, 'surface': 12.0}]
+        out, err = self.run_check('--out', self.out.name)
+        self.assertIn('1.90 m 埋まる', err[:err.index('警告の要約')])        # 警告は要約の前（途中）にも標準エラーに出る
+        self.assertIn('[全体] 屋根と部品の根元の食い違い 1 件', err[err.index('警告の要約'):])
+        md = open(os.path.join(self.out.name, 'pr_X.md'), encoding='utf-8').read()
+        self.assertIn('1.90 m 埋まる', md)                                 # PR に貼る表にも同じ警告が入る
+        tsv = open(os.path.join(self.out.name, 'parts_table_X.tsv'), encoding='utf-8').read().splitlines()
+        self.assertTrue(any(l.startswith('P1\t0\tP-A') for l in tsv), tsv)  # 写真ごとの部品の表
+
+    def test_write_updates_the_plan_and_regenerates_the_data_only_with_write(self):
+        self.run_check()
+        self.assertEqual(self.calls['holo_data'], 1)                      # 入口の 1 回だけ
+        before = open(self.plan_path, encoding='utf-8').read()
+        self.assertEqual(before, hf.dump_plan(self.plan))                 # --write が無ければ plan は変わらない
+        self.run_check('--photo', 'P1', '--write')
+        self.assertEqual(self.calls['holo_data'], 3)                      # 入口 + 書いた後の作り直し
+        written = json.load(open(self.plan_path, encoding='utf-8'))
+        ck = {c['photo']: c for c in written['checks']}
+        self.assertIn('iou', ck['P1']); self.assertEqual(ck['P1']['shape'], 'sha'); self.assertEqual(ck['P1']['pose'], 'keypoints')
+        self.assertNotIn('iou', ck['P2'])                                 # --photo P1 なら P2 には書かない
+        self.assertIn('az_deg', [s for s in written['sources'] if s['id'] == 'P1'][0]['view'])
+
+    def test_option_conflicts_stop_before_anything_is_exported_or_written(self):
+        for argv, msg in ((('--no-parts', '--write'), '併せて使わない'), (('--per-block',), '--out と一緒'), (('--span', '50,70'), '--out と一緒'), (('--ymin', '1', '--out', self.out.name), '--span と一緒')):
+            with self.assertRaisesRegex(SystemExit, msg):
+                self.run_check(*argv)
+        self.assertEqual(self.calls['export'], [])
+        self.assertEqual(self.files(), [])
+        with self.assertRaises(SystemExit):                                  # リポジトリの中へは絵を書かない
+            self.run_check('--out', os.path.join(self.root.name, 'pics'))
+        self.assertEqual(self.calls['export'], [])
 
 
 class OnProfile(unittest.TestCase):

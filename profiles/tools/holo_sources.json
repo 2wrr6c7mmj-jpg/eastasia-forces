@@ -54,5 +54,11 @@
   {"id": "P4", "get": "commons", "file": "DDG173_JDS_Kongo.jpg", "width": 1920, "size": [1920, 1217]},
   {"id": "P6", "get": "commons", "file": "JS_Kirishima_(DDG-174).jpg", "width": 1920, "size": [1920, 1280]},
   {"id": "S1", "get": "esri", "lat": 35.2905, "lon": 139.6515, "version": 3692, "zoom": 19, "stern": [432, 1063], "bow": [762, 493]}
+ ],
+ "CN-cls-056": [
+  {"id": "P3", "get": "commons", "file": "596_Huizhou.jpg", "width": 1920, "size": [1920, 1280]},
+  {"id": "P1", "get": "mod_pdf", "pdf": "2021/p20210901_01", "image": "i-645", "size": [1650, 475]},
+  {"id": "P2", "get": "mod_pdf", "pdf": "2022/p20220728_01", "image": "i-646", "size": [1080, 472]},
+  {"id": "S1", "get": "esri", "lat": 22.3183, "lon": 114.1365, "version": 20512, "zoom": 19, "stern": [346, 425], "bow": [25, 483]}
  ]
 }

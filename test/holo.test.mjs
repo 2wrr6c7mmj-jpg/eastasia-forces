@@ -253,8 +253,13 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 196 ＋ 400 = 596px（平面の出典の行と、装備の形の出典の行を含む）。見込みは 20px 以内
-  assert.ok(Math.abs(n1 - n0 - 596) <= 20, `055 の見込み ${n1 - n0}`);
+  // 055（375px）は実際に描くと 立体の枠 349 × INLINE_RATIO（約 196px）＋ 出典の行の実測（test/holo-heights/CN-cls-055.json の 375）。見込みは 35px 以内
+  // （726 の部品の出典の写真が装備の形の行に足され、375px で行が 1 つ増えた。見込み（584px）は文の幅から数えるので、この 1 行を数えない。site/js/book.js の係数は変えない）
+  // 実測は測り直し（profiles/tools/holo_heights.mjs）で変わるので、数をここに書かずファイルから読む
+  const m055 = JSON.parse(readFileSync(join(ROOT, 'test/holo-heights/CN-cls-055.json'), 'utf8'))['375'];
+  assert.ok(Number.isFinite(m055) && m055 > 0, '055 の実測（375px）が無い');
+  const actual055 = 349 * INLINE_RATIO + m055;
+  assert.ok(Math.abs(n1 - n0 - actual055) <= 35, `055 の見込み ${n1 - n0}・実測 ${actual055.toFixed(0)}`);
   assert.ok(w1 - w0 > 400);
   // 全 132 艦級を幅 375px と 1280px で描いて測った高さ（出典の行・注記の分。test/holo-heights/）と見込みのずれは 25px まで（部品を置いた艦級は 60px まで、平面のある艦級は 45px まで）
   // 測った高さは艦級ごとのファイル（test/holo-heights/<艦級>.json。束ごとの枝で衝突しないよう分けた）

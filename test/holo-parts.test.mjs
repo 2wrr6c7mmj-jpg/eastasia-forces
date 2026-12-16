@@ -135,8 +135,10 @@ const partMeshes = (b) => { const o = []; b.G.traverse((m) => { if (m.isMesh && 
 
 test('部品を置く：高さを書かない部品は甲板の上に載り、囲みの中の側面図の柱を作らない（二重に出さない）。右舷は z が +', () => {
   const T = THREE();
-  // 平面の無い艦級（052C）で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える
-  const s0 = ship('CN-cls-052C');
+  // 052C 型で、今の形が側面図から作る上の段の柱（装備の出っ張り）を部品に置き換える。
+  // 艦首の甲板を下げた範囲（hull.top）は側面図の柱を作らないので、hull.top を外した平面で組む（試すのは主砲の所の上下の柱）
+  const noTop = (x) => { delete x.plan.hull.top; return x; };
+  const s0 = noTop(ship('CN-cls-052C'));
   const b0 = buildShape(T, s0);
   assert.equal(b0.parts.length, 0);
   const low = Math.min(...b0.auto.map((a) => a.y0));
@@ -145,7 +147,7 @@ test('部品を置く：高さを書かない部品は甲板の上に載り、�
   const xm = (st.ra + st.rb) / 2, len = st.rb - st.ra + 2;
   const over = (a, box) => a.ra < xm && a.rb > xm && Math.min(a.y1, box[1]) - Math.max(a.y0, box[0]) > 0.5;
   assert.ok(b0.auto.some((a) => over(a, [st.y0, st.y0 + 6])), '部品が無ければ柱がある');
-  const s = ship('CN-cls-052C');
+  const s = noTop(ship('CN-cls-052C'));
   s.parts = { 'gen-t': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [len, 6, 4] }] }, 'gen-s': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 1, 1] }] } };
   // 1 つ目は高さを書く（柱の上の段）。2 つ目は書かない（船体の上の面へ落ちる。側面図から作る柱には落ちない）
   s.fit = { mounts: [{ part: 'gen-t', at: [xm - b0.xa, st.y0, 0] }, { part: 'gen-s', at: [8, null, 3] }] };
@@ -167,7 +169,7 @@ test('部品を置く：高さを書かない部品は甲板の上に載り、�
   assert.ok(q.at[2] === 3 && sm.geometry.attributes.position.getZ(0) > 2);
   // 部品の稜線が線に入る（箱 1 つで稜線 12 本。面の上の細い線は部品に引かない）
   // 薄い物（高さ 0.5 m 未満）は囲みを取らないので、側面図の柱は変わらず、増えるのは部品の稜線だけ
-  const s1 = ship('CN-cls-052C'); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
+  const s1 = noTop(ship('CN-cls-052C')); s1.parts = { 'gen-f': { shapes: [{ kind: 'box', at: [0, 0, 0], size: [1, 0.4, 1] }] } }; s1.fit = { mounts: [{ part: 'gen-f', at: [8, null, 3] }] };
   const b1 = buildShape(T, s1);
   assert.equal(b1.segs.b, b0.segs.b + 12);
   assert.equal(b1.segs.sw, b0.segs.sw);
@@ -248,12 +250,13 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   const bare = structuredClone(d); delete bare.fit; delete bare.parts;
   const under = (bb) => bb.auto.filter((a) => a.ra < X(155) && a.rb > X(157) && a.y0 < 8).length;
   assert.ok(under(buildShape(T, bare)) > 0 && under(b) === under(buildShape(T, bare)), '砲身の下の柱');
-  // 高さは写真の値と合う（機関砲の上の端 14.3 m、ドームの中心 前 12.6・後 17.5 m）
+  // 高さは写真の値と合う（機関砲の上の端 14.3 m、ドームの中心 前 11.5・後 17.5 m）
   const ciws = by('CN-eq-1130')[0]; near(ciws.at[1], 10.2, 1e-6); near(ciws.bbox[1][1], 14.5, 0.05, '機関砲の上の端'); // 台の屋根は 10.2 m（段）。#40 のときは側面図の 10.0 m に置き、上の端は 14.3 m だった
   const ram = by('CN-eq-HHQ-10')[0]; near(ram.at[1], 10.6, 0.3, 'HHQ-10 の底は格納庫の屋根');
   near((ram.bbox[0][0] + ram.bbox[1][0]) / 2, ram.at[0], 0.01, 'HHQ-10 の箱は台の真上');
   const domes = by('gen-satcom-dome-2m3').sort((p, q) => q.at[0] - p.at[0]); assert.equal(domes.length, 2);
-  near(domes[0].at[1] + 2.45, 12.6, 0.25, '前のドームの中心'); near(domes[0].at[2], 5.4, 1e-9);
+  near(domes[0].at[1] + 2.45, 11.5, 0.25, '前のドームの中心'); near(domes[0].at[2], 5.4, 1e-9);
+  near(domes[0].bbox[1][1], 12.6, 0.25, '前のドームの上の端（写真で約 12.4 m）');
   near(domes[1].at[1] + 2.45, 17.5, 0.25, '後ろのドームの中心');
   // VLS の区画の縁：線だけ（面なし）。後ろの区画は格納庫（〜52 m）と中央の上部構造（61 m〜）の間に収まり、甲板（側面図の上の線）のすぐ上
   for (const [id, x0, x1] of [['gen-055-vls-fwd', 129.8, 140.1], ['gen-055-vls-aft', 52.0, 60.6]]) {
@@ -297,13 +300,24 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   }
   // 前の 2 枚は艦橋の前の両舷、後ろの 2 枚は艦橋の後ろの両舷で、前を向く成分・後ろを向く成分がある
   assert.ok(fit.some((m) => m.yaw > 0 && m.yaw < 90 && m.at[0] > 110) && fit.some((m) => m.yaw > 90 && m.yaw < 180 && m.at[0] < 106));
-  // ホイップ：後ろの上部構造に 4 本（屋根から 7.5 m）、中央の上部構造の屋根に長い 1 本（10 m）。根元は屋根の面、線の先は写真の高さ
-  const whips = by('gen-whip-7m5'), long = by('gen-whip-10m');
+  // ホイップ：後ろの上部構造に 4 本（屋根から 7.5 m）、中央の上部構造の屋根に長い 1 本（9 m、後ろへ 6° 倒れる）。根元は屋根の面、線の先は写真の高さ
+  const whips = by('gen-whip-7m5'), long = by('gen-whip-9m');
+  assert.equal(by('gen-whip-10m').length, 0);
   assert.equal(whips.length, 4); assert.equal(long.length, 1);
   // 後ろ寄りの 2 本は下の段の屋根（13.2 m）、前寄りの 2 本は上の段の屋根（15.2 m）。斜めの壁の途中に落ちていない
   whips.sort((p, q) => p.at[0] - q.at[0]);
   whips.forEach((w, i) => { const roof = i < 2 ? 13.2 : 15.2; near(w.bbox[1][1] - w.at[1], 7.5, 1e-6, 'ホイップの長さ'); near(w.at[1], roof, 0.02, `ホイップ ${i} の根元は屋根`); near(w.bbox[1][1], roof + 7.5, 0.02, `ホイップ ${i} の先`); });
-  near(long[0].at[1], 15.0, 0.05, '長いホイップの根元は中央の上部構造の屋根'); near(long[0].bbox[1][1], 25.0, 0.05, '長いホイップの先');
+  near(long[0].at[1], 15.0, 0.05, '長いホイップの根元は中央の上部構造の屋根'); near(long[0].bbox[1][1], 23.95, 0.05, '長いホイップの先（写真で約 23.9 m）');
+  near(long[0].at[0], X(80.3), 1e-6, '長いホイップの根元の前後');
+  assert.ok(long[0].bbox[0][0] < X(79.5) && long[0].bbox[0][0] > X(79.2), `長いホイップの先は後ろへ倒れる（${long[0].bbox[0][0]}）`);
+  // デコイ発射機（726）：格納庫の屋根の両舷に 2 基ずつ（4 基）。後ろの上部構造（半幅 5.0 m）のわきで、屋根（10.7 m）に載る
+  const decoy = by('CN-eq-726').sort((p, q) => p.at[0] - q.at[0] || p.at[2] - q.at[2]); assert.equal(decoy.length, 4);
+  decoy.forEach((p, i) => {
+    near(p.at[0], X(i < 2 ? 41.0 : 46.0), 1e-6, '726 の前後'); near(Math.abs(p.at[2]), 6.85, 1e-6, '726 の左右');
+    near(p.at[1], 10.7, 0.02, '726 は格納庫の屋根に載る'); near(p.bbox[1][1], 12.4, 0.05, '726 の上の端（写真で約 12.1〜12.3 m）');
+    assert.ok(Math.min(Math.abs(p.bbox[0][2]), Math.abs(p.bbox[1][2])) > 5.0 && Math.max(Math.abs(p.bbox[0][2]), Math.abs(p.bbox[1][2])) < 9.44, '726 は後ろの上部構造の壁と舷の間');
+  });
+  assert.deepEqual(decoy.map((p) => Math.sign(p.at[2])), [-1, 1, -1, 1], '726 は両舷に 1 基ずつ');
 });
 
 test('壁に貼る板（板と線だけの部品）：配置のある全艦級で、板の表が壁の面のすぐ外にある。浮き・埋まり・向きの違い・はみ出し・高さなしを止める', () => {
@@ -454,7 +468,7 @@ test('崩れた配置は組み立てで止める（艦級・長さ・部品・�
   const parts = new Map(readdirSync(join(ROOT, 'profiles/parts')).filter((f) => f.endsWith('.json')).map((f) => { const p = readJson(`profiles/parts/${f}`); return [p.id, holoPart(p, { equipmentIds })]; }));
   const ok = holoFit(base, s, parts);
   assert.equal(ok.geo.mounts.length, base.mounts.length);
-  assert.match(ok.meta.text, /^装備の形：10 種/);
+  assert.match(ok.meta.text, /^装備の形：11 種/);
   assert.ok(ok.meta.text.includes(PLAN_SAT_CREDIT), '衛星画像の提供元を表示する');
   const bad = (f, re) => { const p = structuredClone(base); f(p); assert.throws(() => holoFit(p, s, parts), re); };
   bad((p) => { p.class = 'CN-cls-052D'; }, /class/);
@@ -499,7 +513,7 @@ test('崩れた配置は組み立てで止める（艦級・長さ・部品・�
 test('画面の出典の行（装備の形）：置いた種類の数・推定の形の数・確度を出し、写真へ link する。文字は esc を通す', () => {
   const row = out().index.classes['CN-cls-055'];
   const html = holoPartsHtml(row);
-  assert.match(html, /^<div class="holo-plan">装備の形：10 種/);
+  assert.match(html, /^<div class="holo-plan">装備の形：11 種/);
   assert.ok(html.includes('確度 B〜C'));
   assert.ok(html.includes('href="https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf"'));
   assert.equal(holoPartsHtml({}), '');
