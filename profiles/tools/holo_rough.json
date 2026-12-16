@@ -393,6 +393,66 @@
    "kind": "estimate",
    "template": "combatant",
    "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-sinpo": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-sinpo-c": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-romeo": {
+   "kind": "estimate",
+   "template": "sub",
+   "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-huangfeng": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "KP-cls-komar": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-1171": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-266M": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-1265": {
+   "kind": "estimate",
+   "template": "combatant",
+   "note": "側面の図・写真が無いので、艦種の型（水上戦闘艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-864": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-320": {
+   "kind": "estimate",
+   "template": "aux_fwd",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-1559V": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  "RU-cls-dubna": {
+   "kind": "estimate",
+   "template": "aux_aft",
+   "note": "側面の図・写真が無いので、艦種の型（艦橋が後ろの支援艦）を全長・全幅に合わせた推定。形は概略"
   }
  }
 }
