@@ -116,6 +116,19 @@
   },
   "digest": "0273a7541aa81349"
  },
+ "CN-cls-056A": {
+  "input": "21c20f17a36924c6",
+  "tris": 6128,
+  "segs": {
+   "b": 978,
+   "m": 1220,
+   "d": 1210,
+   "a": 30,
+   "sw": 17554,
+   "sa": 56
+  },
+  "digest": "bc16e1f7defe3c6a"
+ },
  "JP-cls-hyuga": {
   "input": "8c942d27688ef0f3",
   "tris": 3842,
