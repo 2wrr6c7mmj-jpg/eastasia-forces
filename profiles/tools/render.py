@@ -8,7 +8,7 @@ def length(cid):
     return L
 ATTR={'d':'fill="none" stroke="#5fe3f2" stroke-opacity=".85" stroke-width="1"','f':'fill="none" stroke="#5fe3f2" stroke-opacity=".45" stroke-width=".8"','r':'fill="none" stroke="#3fd0e0" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="2 2"','k':'fill="#020a0f" stroke="#5fe3f2" stroke-opacity=".6" stroke-width=".6"','m':'fill="none" stroke="#5fe3f2" stroke-opacity=".85" stroke-width=".9"','g':'fill="none" stroke="#5fe3f2" stroke-width="2.2"'}
 def conv(s): return re.sub(r'class="(\w)"',lambda m:ATTR[m.group(1)]+' vector-effect="non-scaling-stroke"',s)
-def svg(hull, parts, x0,x1,ytop,wl, L, W=1000, pad=12):
+def svg(hull, parts, x0,x1,ytop,wl, L, W=1000, pad=12, label=None):
     s=(W-2*pad)/(x1-x0); H=int((wl-ytop)*s+2*pad+34)
     tx=pad-x0*s; ty=pad-ytop*s
     g=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="JetBrains Mono, monospace">',
@@ -24,7 +24,7 @@ def svg(hull, parts, x0,x1,ytop,wl, L, W=1000, pad=12):
         for k in range(0,int(L)+1,step):
             g.append(f'<line x1="{xs+k*m:.1f}" y1="{yb}" x2="{xs+k*m:.1f}" y2="{yb-(5 if k%50==0 else 3)}" stroke="#4f8796"/>')
             if k%50==0: g.append(f'<text x="{xs+k*m:.1f}" y="{yb+11}" font-size="9" fill="#6f8791" text-anchor="middle">{k}</text>')
-        g.append(f'<text x="{xs+L*m:.1f}" y="{yb+22}" font-size="9" fill="#6f8791" text-anchor="end">全長 {L:g} m</text>')
+        g.append(f'<text x="{xs+L*m:.1f}" y="{yb+22}" font-size="9" fill="#6f8791" text-anchor="end">{label or f"全長 {L:g} m"}</text>')
     g.append('</svg>'); return '\n'.join(g)
 def from_batch(cid):
     d=f'out2/{cid}'; a=json.load(open(f'{d}/draw.json'))

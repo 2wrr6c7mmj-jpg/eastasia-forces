@@ -423,16 +423,16 @@
    "method": "shipbucket",
    "source": {
     "kind": "shipbucket",
-    "drawing": "https://shipbucket.com/drawings/10417",
+    "drawing": "https://shipbucket.com/drawings/10419",
     "authors": "HomeSniper",
-    "depicts": "Bengbu",
-    "year": 2013,
+    "depicts": "Qinhuangdao",
+    "year": 2021,
     "license": "CC-BY-NC-4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "file": "sources/shipbucket/10417.png"
+    "file": "sources/shipbucket/10419.png"
    },
    "side": "starboard",
-   "note": "056 型の図（Shipbucket、Bengbu、2013 年の姿）をそのまま写した（運営の決定 2026-12-16：056A 型の立体は 056 型の形を写して作る）。艦尾から 21.7 m までの上の線は、056 型の図で写真に合わせて直した形（ヘリ甲板 5.4 m）のまま。同じ作者の 056A 型の図（Shipbucket 10419〜10423）も外形は 056 型の図とほぼ同じ。前は ONI の識別ガイドのシルエット（056 型と 056A 型を分けない JIANGDAO FFL の 1 図）",
+   "note": "Shipbucket の 056A 型の図（Qinhuangdao、2021 年の姿）から、元の図の解像度のまま外形を描いた。図は作者の作で、写真ではない。図の旗は外形から除いた。同じ作者の 056A 型の図（10419〜10423）のうち 2020〜21 年の姿の 3 図（10419・10421・10423）はマストと艦橋の後ろの装備がほぼ同じで、写真（649、2021-09-01）と同じ年の姿の 10419 を採った。外形は 056 型の図（10417、Bengbu）と比べて、後ろの塔の上（艦尾から約 29 m）とマスト・艦橋の上の装備（約 42〜66 m）が違うだけで、艦尾の画素は同じ。艦尾から 21.7 m までの上の線は、056 型の図と同じ直し（ヘリ甲板 5.4 m に下げ、艦尾の端を 5.4 m から下へまっすぐな面にする。写真では甲板の上は透けた手すり）を手で当てた。056A 型の全長は出典が無いので、縮尺は 056 型の全長 90 m に合わせ、図の全長は「約 90 m（推定）」とした。前は 056 型の図（10417）の写し、その前は ONI の識別ガイドのシルエット（056 型と 056A 型を分けない JIANGDAO FFL の 1 図）",
    "credit_in_svg": true,
    "geom": "geom/CN-cls-056A.json"
   },

@@ -4,7 +4,7 @@
     python3 shipbucket_svg.py CN-cls-055 # 1 艦級だけ
     python3 shipbucket_svg.py --preview out.jpg   # 元の図に外形と水線を重ねた確かめの画像だけ
 
-shipbucket.json：艦級 → {"id": 図の番号, "wl": 水線の決め方（省略で自動）, "flags": 旗を消さないなら false（既定は消す）, "thin": 張り線を落とすなら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
+shipbucket.json：艦級 → {"id": 図の番号, "length": data に全長が無い艦級の推定の全長 {"m", "from"（geom の length_from）, "label"（側面図の文字）}（省略可）, "wl": 水線の決め方（省略で自動）, "flags": 旗を消さないなら false（既定は消す）, "thin": 張り線を落とすなら true, "mask": [[x0,y0,x1,y1], ...]（図の割合で消す範囲。艦章など）}
 - 地の白（3 色とも 245 以上。透明は白とみなす）でない画素の一番大きい塊を艦とする。図の上 15%（縮尺・題）は捨てる
 - 水線（wl）：red＝赤い船底の上端、green＝緑の船底、dark＝濃い灰の船底、bottom＝図の下端、sub＝潜水艦（艇体の全体）。
   省略すると、潜水艦は sub、ほかは赤・緑の船底を探し、無ければ下端
@@ -147,7 +147,10 @@ def write(cid, e):
     pts = lambda p: ' '.join(f'{x},{y}' for x, y in p)
     parts = [f'<polygon class="k" points="{pts(h)}"/>' for h in e['holes']]
     L = render.length(cid)
-    svg = render.svg(pts(e['outer']), parts, e['x0'], e['x1'], e['yt'], e['wl'], L)
+    est = None if L else CONF[cid].get('length')   # data に全長が無い艦級の推定の全長（{m, from, label}）
+    if est:
+        L = est['m']
+    svg = render.svg(pts(e['outer']), parts, e['x0'], e['x1'], e['yt'], e['wl'], L, label=est and est['label'])
     svg = svg.replace('</svg>', credit(cid) + '\n</svg>')
     open(os.path.join(HERE, '..', 'svg', f'{cid}.svg'), 'w').write(svg)
     # 全長が無い艦級は、Shipbucket の決まった縮尺（2 画素＝1 フィート＝0.3048 m、1 画素 0.1524 m）で測る
@@ -155,7 +158,7 @@ def write(cid, e):
     if s:
         tm = lambda p: [[round((x - e['x0']) * s, 2), round((e['wl'] - y) * s, 2)] for x, y in p]
         d = META[CONF[cid]['id']]
-        g = dict(cls=cid, px_origin=[e['x0'], e['wl']], length_m=L or round((e['x1'] - e['x0']) * s, 1), length_from='data/classes.json' if L else 'Shipbucket の縮尺（1 画素 0.1524 m）で図から測った値', m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
+        g = dict(cls=cid, px_origin=[e['x0'], e['wl']], length_m=L or round((e['x1'] - e['x0']) * s, 1), length_from=(est['from'] if est else 'data/classes.json') if L else 'Shipbucket の縮尺（1 画素 0.1524 m）で図から測った値', m_per_px=round(s, 5), bow='+x', waterline_mode=e['mode'],
                  above=tm(e['outer']), holes=[tm(h) for h in e['holes']],
                  below=tm(e['below']) if e['below'] is not None else None,
                  source=dict(kind='shipbucket', drawing=d['page'], authors=d['authors'], depicts=d['ship'], year=d['year'],
