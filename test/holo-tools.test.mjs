@@ -21,6 +21,15 @@ test('資料の表：艦級・出典の id・大きさ・取り方が plan と�
     const plan = readJson(pp);
     const src = Object.fromEntries(plan.sources.map((s) => [s.id, s]));
     const chk = Object.fromEntries((plan.checks ?? []).map((c) => [c.photo, c]));
+    // Blender の .glb の確かめだけに使う写真（profiles/tools/blender/input/<艦級>.json の photo_checks。plan の出典には入れない）も表に置ける
+    const bp = `profiles/tools/blender/input/${cls}.json`;
+    if (existsSync(join(ROOT, bp))) {
+      for (const c of readJson(bp).photo_checks ?? []) {
+        assert.ok(!src[c.photo], `${cls} ${c.photo}：plan の出典と .glb の確かめの写真で id が重なる`);
+        src[c.photo] = { kind: 'photo', ...c.source };
+        chk[c.photo] = c;
+      }
+    }
     const ids = new Set();
     for (const e of rows) {
       const at = `${cls} ${e.id}`;

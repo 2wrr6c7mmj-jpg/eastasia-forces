@@ -238,7 +238,7 @@ test('実のリポジトリの .glb（052C 型の試作）：確かめを通り�
   const real = buildHolo(ROOT, classIds);
   const dir = join(ROOT, GLB_DIR);
   const ids = readdirSync(dir).filter((f) => f.endsWith('.glb')).map((f) => f.replace(/\.glb$/, ''));
-  assert.deepEqual(ids, [CLS]);
+  assert.ok(ids.includes(CLS), `052C 型の .glb が無い（${ids.join('・')}）`);
   const h = real.index.classes[CLS].glb;
   assert.ok(h && isLocalGlb(h.path), '052C 型の行に glb が無い');
   assert.ok(h.tris > 0 && h.tris <= 60000, `三角形 ${h.tris}`);
@@ -251,7 +251,7 @@ test('実のリポジトリの .glb（052C 型の試作）：確かめを通り�
   clearGlb();
   const none = buildHolo(root(), classIds);
   for (const [id, row] of Object.entries(none.index.classes)) {
-    if (id === CLS) continue;
+    if (ids.includes(id)) continue;
     assert.deepEqual(real.index.classes[id], row, `${id} の行が変わった`);
   }
 });

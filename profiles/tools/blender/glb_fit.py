@@ -146,11 +146,12 @@ def main():
             big = [cv2.resize(p[v0:v1, u0:u1], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC) for p in [base] + panels[:2] + diffs[1:]]
             cv2.imwrite(os.path.join(a.out, f'glbspan_{a.cls}_{pid}.jpg'), np.vstack(big), [cv2.IMWRITE_JPEG_QUALITY, 88])
     if rows:
-        print('| 写真 | 種類 | 旧 IoU・上部 | 今 IoU・上部・輪郭 m | .glb IoU・上部・輪郭 m |')
+        print('| 写真 | 今の立体での扱い | 旧 IoU・上部 | 今 IoU・上部・輪郭 m | .glb IoU・上部・輪郭 m |')
         print('|---|---|---|---|---|')
         f = lambda d: f"{d['iou']:.3f}・{d['upper_iou']:.3f}" + (f"・{d['contour_m']:.2f}" if 'contour_m' in d else '')
         for r in rows:
-            kind = '形を読んだ（今の立体）' if r['shape_from'] else ('確かめ' if r['origin'] == 'plan' else '確かめ（plan の外）')
+            # 扱いは今の立体（plan）での扱い。.glb の形を直すのに見たかは、ここでは分からない（PR に書く）
+            kind = '今の立体の形を読んだ写真' if r['shape_from'] else ('今の立体の確かめの写真' if r['origin'] == 'plan' else 'plan の外の写真')
             print(f"| {r['photo']} | {kind} | {f(r['old'])} | {f(r['new'])} | {f(r['glb'])} |")
 
 
