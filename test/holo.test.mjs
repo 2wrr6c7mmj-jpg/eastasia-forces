@@ -66,7 +66,8 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     assert.deepEqual(geo.outline, JSON.parse(JSON.stringify(s.outline)));
   }
   assert.match(index.three, new RegExp(`^${VENDOR_DIR}/three\\.[0-9a-f]{8}\\.js$`));
-  const total = files.filter((f) => f.path.startsWith(`${HOLO_DIR}/`)).reduce((a, f) => a + f.buf.length, 0);
+  // .glb は別の上限（scripts/glb.mjs の 1 MiB）で見るので、平均には JSON の立体だけを数える
+  const total = files.filter((f) => f.path.startsWith(`${HOLO_DIR}/`) && !f.path.endsWith('.glb')).reduce((a, f) => a + f.buf.length, 0);
   assert.ok(total / ships.length < 8 * 1024, `1 艦級の平均が大きい（${total / ships.length}）`);
   // 組み立ての出力にも入る
   const out = mkdtempSync(join(tmpdir(), 'eaf-holo-'));

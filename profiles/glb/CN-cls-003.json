@@ -1,0 +1,87 @@
+{
+ "class": "CN-cls-003",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "Tiger Model 6801（1/700 CV-18 福建）の説明書の部品図（飛行甲板と船底の部品の平面）",
+   "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
+  },
+  {
+   "id": "P0",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』のシルエット（今の立体の側面図）",
+   "url": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+   "license": "パブリックドメイン"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "水線の平面は図面（船底の部品 C の外形、最大幅 約 40 m）、舷の縁は飛行甲板の下の面（16.8 m、今の plan の値）。艦首の材・艦尾の端・船底の線は側面図が無いので今の側面図（ONI のシルエット）の線から取った（推定）。水面下の断面の丸みは推定。舵・推進器・軸は置かない"
+  },
+  {
+   "node": "ss-flight-deck",
+   "kind": "superstructure",
+   "name": "飛行甲板",
+   "src": "D1",
+   "conf": "C",
+   "note": "平面は図面（甲板 1 の部品図の外形。縮尺は全長 316 m で決め、写した紙の傾き約 1.1° を船底の部品の中心線で直した）。舷側エレベーター 2 基の穴（68〜89 m・173〜194 m）は上げた位置として塞いだ。縁から外へ出る小さな張り出し（左舷 −41 m・右舷 38 m より外）は除いた。厚さ（16.8〜20.6 m）は今の plan の値"
+  },
+  {
+   "node": "ss-island-1",
+   "kind": "superstructure",
+   "name": "アイランド（1 段目）",
+   "src": "P0",
+   "conf": "C",
+   "note": "前後と高さは今の側面図（ONI のシルエット、後ろへ 4 m 移す）、幅と中心（右舷 26 m、半幅 8.5 m）は今の plan（衛星画像）。図面に側面が無い"
+  },
+  {
+   "node": "ss-island-2",
+   "kind": "superstructure",
+   "name": "アイランド（2 段目）",
+   "src": "P0",
+   "conf": "C",
+   "note": "前後と高さは今の側面図（ONI）、幅は今の plan"
+  },
+  {
+   "node": "ss-island-3",
+   "kind": "superstructure",
+   "name": "アイランド（3 段目・艦橋）",
+   "src": "P0",
+   "conf": "C",
+   "note": "前後と高さは今の側面図（ONI）、幅は推定"
+  },
+  {
+   "node": "ss-island-4",
+   "kind": "superstructure",
+   "name": "アイランド（4 段目）",
+   "src": "P0",
+   "conf": "C",
+   "note": "前後と高さは今の側面図（ONI）、幅は推定"
+  },
+  {
+   "node": "ss-island-5",
+   "kind": "superstructure",
+   "name": "アイランド（5 段目）",
+   "src": "P0",
+   "conf": "C",
+   "note": "前後と高さは今の側面図（ONI）、幅は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト",
+   "src": "P0",
+   "conf": "C",
+   "note": "今の側面図（ONI）の 131.2〜134.7 m・46.5〜55 m の柱。太さは推定"
+  }
+ ],
+ "note": "説明書に塗装図（側面）が無いため、平面（飛行甲板と水線）だけを図面から起こし、高さとアイランドの前後は今の側面図（ONI のシルエット）、アイランドの幅と位置は今の plan（衛星画像）から取った。写真は確かめにだけ使う。艦載機・車両・乗員は作らない。説明書の図は持たず、読んだ数値だけを使っている"
+}
