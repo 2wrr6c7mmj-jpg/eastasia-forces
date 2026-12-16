@@ -1,0 +1,135 @@
+{
+ "class": "JP-cls-maya",
+ "length_m": 168.8,
+ "sources": [
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Hunini の写真（2020-11-23、神戸港、艦番号 179 まや、右舷・真横）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "date": "2020-11-23"
+  },
+  {
+   "id": "SB1",
+   "kind": "drawing",
+   "name": "Shipbucket の図 4604（JDS Atago DDG-177、2007 年の姿。作者 MConrads, Acelanceloet, BB1987）。同じ系列の前の艦級の図で、装備の見分け（どの物が何か）にだけ使った",
+   "url": "https://shipbucket.com/drawings/4604",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "mounts": [
+  {
+   "part": "gen-mk45-mod4",
+   "at": [
+    139.7,
+    null,
+    0
+   ],
+   "src": [
+    "P3",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "右舷の真横の写真で砲塔の後ろの壁 137.2 m・前の面の足元 142.2 m（中心線の面）。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    116.4,
+    16.3,
+    0
+   ],
+   "src": [
+    "P3",
+    "SB1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "艦橋の前の台の上。右舷の真横の写真で覆いの前後 115.67〜116.94 m、台の下 16.28 m。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-phalanx",
+   "at": [
+    38.1,
+    16.3,
+    0
+   ],
+   "yaw": 180,
+   "src": [
+    "P3",
+    "SB1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "後部上部構造（格納庫の前の高い段）の屋根の上。右舷の真横の写真で覆いの前後 37.45〜38.59 m、台の下 16.43 m、砲身は後ろ向き。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    102.55,
+    29.0,
+    0
+   ],
+   "src": [
+    "P3",
+    "SB1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "艦橋の上の甲板室の屋根の上。右舷の真横の写真で台は 102.5 m、皿は前上がり。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    52.4,
+    17.1,
+    0
+   ],
+   "yaw": 180,
+   "src": [
+    "P3",
+    "SB1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "後部上部構造の屋根の前寄り。右舷の真横の写真で台は 52.4 m（屋根 17.1 m）、皿は後ろ上がり。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-spg62",
+   "at": [
+    58.2,
+    20.3,
+    0
+   ],
+   "yaw": 180,
+   "src": [
+    "P3",
+    "SB1",
+    "EST"
+   ],
+   "conf": "B",
+   "note": "後ろの煙突の後ろの段の屋根の上。右舷の真横の写真で台は 58.2 m（屋根 20.3 m）、皿は後ろ上がり。左右は中心線（推定）"
+  },
+  {
+   "part": "gen-maya-mast-top",
+   "at": [
+    95.4,
+    45.8,
+    0
+   ],
+   "src": [
+    "P3"
+   ],
+   "conf": "B",
+   "note": "マストの塔（段のブロック）の上の台の下から。右舷の真横の写真で根元 95.4 m・頂 92.7 m・55.2 m"
+  }
+ ],
+ "note": "位置（前後と高さ）は右舷の真横の写真 P3 から読んだ。どの物が何かは、同じ系列のあたご型の図（SB1）で見分けた（図の位置や大きさは使っていない）。左右の位置は衛星画像が無いので中心線に置いた（推定）。高性能 20 mm 機関砲と照射レーダーの形は共用の部品（gen-phalanx・gen-spg62）を使った"
+}

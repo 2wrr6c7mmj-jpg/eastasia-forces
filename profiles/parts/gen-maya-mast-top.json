@@ -1,0 +1,69 @@
+{
+ "id": "gen-maya-mast-top",
+ "sources": [
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "Hunini の写真（2020-11-23、神戸港、艦番号 179 まや、右舷・真横）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Maya(DDG-179)_right_front_view_at_Port_of_Kobe_November_23,_2020_04.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "date": "2020-11-23"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "dims": [
+  {
+   "what": "柱の高さ",
+   "v": 9.4,
+   "src": [
+    "P3"
+   ],
+   "conf": "B",
+   "note": "右舷の真横の写真（まや）で、塔の上の台の下 45.8 m から頂 55.2 m"
+  },
+  {
+   "what": "後ろへの傾き",
+   "v": 2.7,
+   "src": [
+    "P3"
+   ],
+   "conf": "B",
+   "note": "根元 95.4 m、頂 92.7 m（中心線の面）"
+  },
+  {
+   "what": "根元の太さ",
+   "v": 1.0,
+   "src": [
+    "P3"
+   ],
+   "conf": "C",
+   "note": "真横の写真で約 1 m。上へ細くなる"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "tube",
+   "a": [
+    0,
+    0,
+    0
+   ],
+   "b": [
+    -2.7,
+    9.4,
+    0
+   ],
+   "r": 0.5,
+   "r1": 0.15,
+   "n": 8
+  }
+ ],
+ "conf": "C",
+ "placeholder": true,
+ "note": "マストの塔の上の柱。腕木・台・小さいアンテナは形を読み切れないので作らない。原点は根元の中心"
+}
