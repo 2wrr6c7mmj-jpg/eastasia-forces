@@ -4,7 +4,8 @@ import json, os, re, time, urllib.request, urllib.parse, urllib.error
 UA = 'photo-survey-script/0.1'
 API = 'https://commons.wikimedia.org/w/api.php'
 Q = json.load(open('probe/cn_b_queries.json'))
-MAXN = 16
+MAXN = int(os.environ.get('MAXN', '0'))
+PICK = json.load(open('probe/cn_b_pick.json')) if os.path.exists('probe/cn_b_pick.json') else None
 def get(url, tries=5):
     for k in range(tries):
         try:
@@ -12,7 +13,7 @@ def get(url, tries=5):
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and k < tries - 1:
-                w = e.headers.get('Retry-After'); time.sleep(min(int(w) if w and w.isdigit() else 20, 120)); continue
+                w = e.headers.get('Retry-After'); w = min(int(w) if w and w.isdigit() else 20, 60); print(f'wait {e.code} {w}s {url[:90]}', flush=True); time.sleep(w); continue
             raise
         except Exception:
             if k < tries - 1: time.sleep(10); continue
@@ -24,11 +25,12 @@ def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip(
 II = dict(prop='imageinfo', iiprop='url|size|extmetadata|mime', iiurlwidth=800)
 os.makedirs('out', exist_ok=True)
 rows, cats, seen = [], {}, set()
-T0 = time.time(); BUDGET = 75 * 60
+T0 = time.time(); BUDGET = 80 * 60
 def dump():
     json.dump(rows, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
     json.dump(cats, open('out/categories.json', 'w'), ensure_ascii=False, indent=1)
 for cid, spec in Q.items():
+    print('==', cid, int(time.time() - T0), flush=True)
     n = 0; pages = []
     for q in spec.get('q', []):
         try:
