@@ -4,8 +4,8 @@ import json, os, re, time, urllib.request, urllib.parse, urllib.error
 UA = 'photo-survey-script/0.1'
 API = 'https://commons.wikimedia.org/w/api.php'
 Q = json.load(open('probe/kp_queries.json'))
-MAXN = 24
-T0 = time.time(); BUDGET = 40 * 60
+MAXN = 14
+T0 = time.time(); BUDGET = 30 * 60
 def get(url, tries=3):
     for k in range(tries):
         try:
@@ -26,7 +26,7 @@ II = dict(prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=960)
 def pages(kind, v):
     try:
         if kind == 'q':
-            r = api(action='query', generator='search', gsrsearch=v + ' filetype:bitmap', gsrnamespace=6, gsrlimit=30, **II)
+            r = api(action='query', generator='search', gsrsearch=v + ' filetype:bitmap', gsrnamespace=6, gsrlimit=15, **II)
         elif kind == 'cat':
             r = api(action='query', generator='categorymembers', gcmtitle='Category:' + v, gcmtype='file', gcmlimit=60, **II)
         else:
@@ -65,7 +65,7 @@ for cid, spec in Q.items():
                        cats=strip(md.get('Categories', {}).get('value'))[:400])
             if n < MAXN and time.time() - T0 < BUDGET and not re.search(r'\bNC\b|\bND\b|fair use', lic, re.I):
                 try:
-                    body = get(ii.get('thumburl') or ii['url']); time.sleep(1.5)
+                    body = get((ii.get('thumburl') or ii['url']).split('?')[0]); time.sleep(1.5)
                     fn = f'{cid}__{n:02d}.jpg'; n += 1
                     open(os.path.join('out', fn), 'wb').write(body); row['file'] = fn
                 except Exception as e:

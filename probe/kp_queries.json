@@ -1,26 +1,91 @@
 {
- "choehyon": {"cat": ["Choe Hyon-class destroyers", "Choe Hyon (destroyer)", "Choe Hyon-class destroyer"], "deep": true, "q": ["Choe Hyon destroyer", "최현급 구축함", "최현호", "崔賢 駆逐艦", "North Korean destroyer Kang Kon", "Эсминец Чхве Хён"]},
- "amnok": {"cat": ["Amnok-class corvettes", "Amnok-class corvette"], "deep": true, "q": ["Amnok corvette", "압록급", "North Korean corvette 661", "North Korea corvette cruise missile"]},
- "nampo": {"cat": ["Nampo-class corvettes", "Tuman-class corvettes"], "q": ["Nampo class corvette", "Tuman class corvette", "남포급 호위함"]},
- "fugas": {"cat": ["Fugas class minesweepers", "Fugas-class minesweepers", "Project 3 minesweepers", "Project 53 minesweepers", "Tral class minesweepers"], "deep": true, "q": ["Fugas class minesweeper", "тральщик типа Фугас", "Project 53U minesweeper"]},
- "sinpo": {"cat": ["Sinpo-class submarines", "Sinpo class submarines", "Gorae-class submarines"], "deep": true, "q": ["Sinpo class submarine", "Gorae class submarine", "신포급 잠수함", "North Korea ballistic missile submarine", "Pukguksong submarine launch"]},
- "sinpo-c": {"cat": ["Sinpo-C-class submarines", "Hero Kim Kun Ok"], "q": ["Hero Kim Kun Ok submarine", "김군옥영웅함", "Sinpo-C submarine"]},
- "8700t": {"q": ["North Korea nuclear-powered submarine", "북한 핵잠수함 8700톤", "North Korean nuclear submarine hull"]},
- "sango2": {"cat": ["Sang-O class submarines", "Sang-O-class submarines"], "deep": true, "q": ["Sang-O II submarine", "K-300 submarine North Korea", "상어급 잠수함"]},
- "yono": {"cat": ["Yono class submarines", "Yono-class submarines", "Yeono class submarines", "Ghadir class submarines", "Ghadir-class submarines"], "deep": true, "q": ["Yono class submarine", "Yeono submarine", "연어급 잠수정", "Ghadir submarine", "IS-120 submarine"]},
- "nongo": {"cat": ["Nongo-class", "Nongo class"], "q": ["Nongo class", "농어급", "North Korean stealth missile boat", "North Korea surface effect ship"]},
- "soju": {"cat": ["Soju-class missile boats", "Soju class missile boats"], "q": ["Soju class missile boat", "소주급"]},
- "sinhung": {"cat": ["Sin Hung-class torpedo boats"], "q": ["Sin Hung torpedo boat", "Ku Song torpedo boat", "North Korean torpedo boat", "신흥급 어뢰정"]},
- "daedong": {"q": ["Taedong class semi-submersible", "North Korean semi-submersible", "대동급 반잠수정", "North Korean infiltration craft", "반잠수정 북한"]},
- "so1": {"cat": ["SO-1 class submarine chasers", "SO-1 class", "Project 201", "Project 201 submarine chasers", "SO1 class patrol boats", "SO-1 class patrol boats"], "deep": true, "q": ["SO-1 class", "SO 1 class submarine chaser", "Project 201 patrol", "проект 201 противолодочный катер"]},
- "chongjin": {"cat": ["Chong-Jin class", "Chongjin-class"], "q": ["Chong-Jin class patrol boat", "Chongjin class gunboat", "청진급", "North Korean patrol boat"]},
- "chaho": {"cat": ["Chaho-class", "Chaho class"], "q": ["Chaho class", "Chaho fast attack craft", "North Korean gunboat", "Zafar Iran Chaho"]},
- "sinpo-pc": {"cat": ["P 6 class torpedo boats", "Project 183 torpedo boats"], "q": ["Sinpo class patrol boat North Korea", "Project 183 Bolshevik torpedo boat"]},
- "kongbang": {"cat": ["Kong Bang-class hovercraft", "Kongbang class"], "q": ["Kong Bang hovercraft", "Kongbang hovercraft", "공방급 공기부양정", "North Korean hovercraft"]},
- "hanchon": {"q": ["Hanchon class landing craft", "North Korean landing craft"]},
- "hungnam": {"q": ["Hungnam class landing craft", "Hungnam LCM"]},
- "hantae": {"q": ["Hantae class landing ship", "Hantae LSM", "North Korean landing ship"]},
- "yukto": {"q": ["Yukto minesweeper", "Yukto class", "North Korean minesweeper"]},
- "kowan": {"q": ["Kowan submarine rescue", "Kowan class", "North Korean submarine rescue ship"]},
- "general": {"cat": ["Korean People's Navy", "Naval ships of North Korea", "Ships of the Korean People's Navy", "Submarines of North Korea", "Military ships of North Korea", "Korean People's Army Naval Force"], "deep": true, "q": ["Korean People's Navy ship", "North Korean navy vessel", "North Korean naval vessel", "조선인민군 해군 함정", "북한 해군 경비정", "North Korean vessel Yeonpyeong", "North Korean patrol craft NLL"]}
+ "so1": {
+  "q": [
+   "SO1 class submarine chaser",
+   "SO-I class Soviet",
+   "Soviet SO 1 class",
+   "Project 201M",
+   "Projekt 201 U-Jäger",
+   "Soviet submarine chaser SO",
+   "intitle:SO-1 Soviet",
+   "SO-1 patrol craft Soviet navy",
+   "малый противолодочный корабль проекта 201"
+  ],
+  "cat": [
+   "SO1 class submarine chasers",
+   "SO1-class submarine chasers",
+   "SO-1-class submarine chasers",
+   "Project 201 class",
+   "Project 201 submarine chasers of the Soviet Navy"
+  ],
+  "deep": true
+ },
+ "nk": {
+  "file": [
+   "North Korea - Coastguard in Sinuiju (6146710835).jpg",
+   "Semi-submarine DPRK 1983.JPG",
+   "North Korean Semi-submersible SP-10.jpg"
+  ],
+  "q": [
+   "intitle:\"North Korean\" navy",
+   "intitle:\"North Korean\" boat",
+   "intitle:\"North Korean\" class",
+   "North Korean Navy aerial view underway",
+   "North Korean patrol craft underway",
+   "North Korea navy Wonsan ship",
+   "North Korea Nampo warship",
+   "Choe Hyon",
+   "최현",
+   "DPRK navy",
+   "Korean People's Army Navy",
+   "North Korean vessel Japan Coast Guard",
+   "北朝鮮 艦艇",
+   "北朝鮮 工作船",
+   "조선인민군 해군"
+  ]
+ },
+ "ghadir": {
+  "file": [
+   "Iran Navy Day 1401 parade (28).jpg",
+   "Iran Navy Day 1401 parade (29).jpg",
+   "New vessels join Iranian Navy Dec 2019 - Sub.jpg",
+   "Jamaran frigate and Ghadir submarine in Bandar Abbas Naval Base.jpg",
+   "Ghadir-class midgets moored at the base during Mohammad Rasoulollah naval exercise.jpg",
+   "2019 Sacred Defence Week parade in Bandar Abbas (08).jpg",
+   "April 2017 naval parade in Bandar Abbas (14).jpg",
+   "2019 Sacred Defence Week parade (170).jpg"
+  ]
+ },
+ "p6": {
+  "q": [
+   "P-6 class torpedo boat",
+   "Project 183 torpedo boat",
+   "P 6 class torpedo boat Soviet"
+  ],
+  "cat": [
+   "P-6 class torpedo boats",
+   "Project 183"
+  ]
+ },
+ "misc": {
+  "q": [
+   "Kong Bang",
+   "Sang-O II",
+   "Yono class",
+   "Yeono",
+   "Sinpo class",
+   "Gorae class",
+   "Hero Kim Kun Ok",
+   "Amnok class",
+   "Nongo class",
+   "Soju class",
+   "Chaho class",
+   "Chong-Jin",
+   "Sin Hung class",
+   "Hantae",
+   "Hanchon",
+   "Yukto",
+   "Kowan"
+  ]
+ }
 }
