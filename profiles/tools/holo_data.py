@@ -114,6 +114,13 @@ def label(c):
 
 def credit(e):
     s = e['source']; k = s.get('kind')
+    if s.get('borrowed_from'):
+        c = credit({**e, 'source': {kk: vv for kk, vv in s.items() if kk != 'borrowed_from'}})
+        return {**c, 'text': c['text'] + f"（{label(C[s['borrowed_from']])}の図を流用）"}
+    if k == 'drawing':
+        return {'text': f"側面図の元：{s.get('author')} の模型の説明書（{s.get('name')}）の側面の図から読んだ数で起こした粗い外形（図は持たない）", 'links': []}
+    if k == 'estimate':
+        return {'text': '側面図の元：運営の推定（図も写真も無いので、艦種の型を全長・全幅に合わせた粗い外形）', 'links': []}
     if k == 'shipbucket':
         return {'text': f"側面図の元：Shipbucket の図（作者 {s.get('authors')}、{s.get('depicts') or ''}）を立体に起こした。CC BY-NC 4.0",
                 'links': [[ 'Shipbucket の原図', s.get('drawing')], ['CC BY-NC 4.0', s.get('license_url')]], 'nc': True}
@@ -161,6 +168,7 @@ def arm_lines(c):
 
 HAND_DIR = os.path.join(PROF, 'holo', 'hand')
 PLAN_DIR = os.path.join(PROF, 'plan')
+ROUGH = json.load(open(os.path.join(HERE, 'holo_rough.json'), encoding='utf-8'))['classes']
 CONF_DOWN = {'A': 'B', 'B': 'C', 'C': 'C'}
 
 
@@ -242,6 +250,12 @@ def main():
         if not L and os.path.exists(gp):
             L = json.load(open(gp, encoding='utf-8')).get('length_m')   # Shipbucket の縮尺で図から測った全長
             L_est = bool(L)
+        if not L and e.get('length_m'):
+            L, L_est = e['length_m'], True   # holo_rough.py の粗い外形：派生の元の艦級の全長など（推定）
+        rg = ROUGH.get(cid) or {}
+        if not L and rg.get('kind') == 'length':
+            fr = rg.get('length_m') or v((C[rg['from']].get('specs') or {}).get('length_m'))
+            L, L_est = fr, bool(fr)
         if not L:
             skipped.append([cid, '全長が無く縮尺が決まらない']); continue
         d = parse_svg(svg_path)
@@ -273,6 +287,8 @@ def main():
             holes.append(simplify_ring(hp, eps * .5) if len(hp) > 8 else hp)
         lines = [rdp([m(p) for p in ln], eps * .5) for ln in d['lines']]
         B = v(sp.get('beam_m')); T = v(sp.get('draft_m')); est = ['全長'] if L_est else []
+        if e.get('rough') in ('borrow', 'estimate'):
+            est.append('外形')
         if not B:
             B = round(L * (.1 if sub else .12), 1); est.append('全幅')
         if not T:

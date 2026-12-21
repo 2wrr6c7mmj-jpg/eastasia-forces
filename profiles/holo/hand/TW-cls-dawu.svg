@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 301" width="1000" height="301" font-family="JetBrains Mono, monospace">
+<rect width="1000" height="301" fill="#061219"/>
+<g transform="translate(0 0) scale(1)">
+<polygon points="12.0,277.0 12.0,198.7 353.6,198.7 373.1,155.3 548.8,155.3 568.3,103.1 656.2,103.1 675.7,16.2 695.2,16.2 714.7,103.1 753.8,155.3 792.8,186.6 988.0,176.1 949.0,277.0" fill="rgba(63,208,224,.07)" stroke="#5fe3f2" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</g>
+<line x1="0" y1="277" x2="1000" y2="277" stroke="#1f4250" stroke-dasharray="4 3"/>
+<text x="8" y="10" font-size="8" fill="#6f8791">側面図の元：運営の推定（図も写真も無いので、艦種の型「艦橋が前の支援艦」を全長・全幅に合わせた粗い外形）</text>
+</svg>

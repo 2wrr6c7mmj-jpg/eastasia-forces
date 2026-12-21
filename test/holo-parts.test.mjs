@@ -235,7 +235,7 @@ test('部品と配置の出力：配置のある艦級だけが、使う部品�
   }
 });
 
-test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 甲板、HHQ-10 は格納庫の屋根に載る。VLS は区画の縁だけを線で描き、上部構造に埋まらない', () => {
+test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 甲板、HHQ-10 は格納庫の屋根に載る。VLS は区画のふたの面（薄い板）と縁の線で、上部構造に埋まらない', () => {
   const T = THREE();
   const d = dataOf('CN-cls-055');
   const b = buildShape(T, d);
@@ -258,18 +258,21 @@ test('055 型の配置：主砲は前の甲板、近接防御の機関砲は 01 
   near(domes[0].at[1] + 2.45, 11.5, 0.25, '前のドームの中心'); near(domes[0].at[2], 5.4, 1e-9);
   near(domes[0].bbox[1][1], 12.6, 0.25, '前のドームの上の端（写真で約 12.4 m）');
   near(domes[1].at[1] + 2.45, 17.5, 0.25, '後ろのドームの中心');
-  // VLS の区画の縁：線だけ（面なし）。後ろの区画は格納庫（〜52 m）と中央の上部構造（61 m〜）の間に収まり、甲板（側面図の上の線）のすぐ上
+  // VLS の区画：ふたの面（厚さ 0.12 m の薄い板）と縁の線。後ろの区画は格納庫（〜52 m）と中央の上部構造（61 m〜）の間に収まり、甲板（側面図の上の線）のすぐ上
   for (const [id, x0, x1] of [['gen-055-vls-fwd', 129.8, 140.1], ['gen-055-vls-aft', 52.0, 60.6]]) {
     const v = by(id)[0];
     near(v.bbox[0][0], X(x0), 0.05, id); near(v.bbox[1][0], X(x1), 0.05, id);
-    assert.equal(v.core, null, `${id} は線だけ`);
+    const pg = partGeometry(readJson(`profiles/parts/${id}.json`));
+    assert.ok(pg.pos.length > 0 && pg.wires.length > 0, `${id} は面（ふた）と線を持つ（.glb に面が入る）`);
+    assert.ok(v.core && v.core[1][1] - v.core[0][1] < 0.5, `${id} の胴は薄い（側面図の柱を消さない）`);
     // 側面図の上の線（区画の中の 5 か所で一番高い所）
     const P = d.outline, topAt = (x) => { let t = -1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[j], c = P[i]; if ((a[0] <= x) !== (c[0] <= x)) t = Math.max(t, a[1] + ((c[1] - a[1]) * (x - a[0])) / (c[0] - a[0])); } return t; };
     const top = Math.max(...[0.1, 0.3, 0.5, 0.7, 0.9].map((u) => topAt(X(x0 + (x1 - x0) * u))));
-    assert.ok(v.bbox[0][1] > top && v.bbox[0][1] < top + 0.3, `${id}：線の高さ ${v.bbox[0][1]} は甲板 ${top} のすぐ上`);
+    assert.ok(v.bbox[1][1] > top && v.bbox[1][1] < top + 0.3, `${id}：ふたの面の上 ${v.bbox[1][1]} は甲板 ${top} のすぐ上`);
+    assert.ok(v.bbox[0][1] > top - 0.3, `${id}：ふたの下 ${v.bbox[0][1]} が甲板 ${top} に深く埋まらない`);
   }
   // 後ろの区画（52.0〜60.6 m）と前後が重なる平面のブロックは、区画の載る甲板（屋根が区画の線より低い段のブロック）だけ
-  const aftY = by('gen-055-vls-aft')[0].bbox[0][1];
+  const aftY = by('gen-055-vls-aft')[0].bbox[1][1];
   const over = ship('CN-cls-055').plan.blocks.filter((k) => !(k.x[1] <= 52.0 || k.x[0] >= 60.6));
   assert.ok(over.length >= 1 && over.every((k) => k.levels && k.levels.at(-1).y <= aftY + 1e-6), '後ろの区画が平面のブロックに埋まる');
   // レーダーの面（346B）：前の斜めの面に 2 枚、後ろの斜めの面に 2 枚。どの板も、表の真ん中と 4 隅が壁の面のすぐ外（0.02〜0.35 m）にある
@@ -457,6 +460,8 @@ test('崩れた部品は組み立てで止める（ID・未知の鍵・形・大
   bad((p) => { p.dims = []; }, /寸法/);
   bad((p) => { p.placeholder = 'yes'; }, /placeholder/);
   bad((p) => { p.borrowed_from = ''; }, /borrowed_from/);
+  bad((p) => { p.shapes = [{ kind: 'wire', pts: [[0, 0, 0], [1, 0, 0]] }]; p.dims = p.dims.filter((d) => !d.bbox); }, /面（三角形）が無い/);
+  bad((p) => { p.shapes.push(...Array.from({ length: 40 }, (_, i) => ({ kind: 'lathe', at: [0, 0, 0], prof: [[1, 0], [1, 0.1 + i * 0.01]], n: 64 }))); }, /部品 1 つの上限 2000 枚/);
   // gen- の部品は装備に無くてよい。借りた形・単純な形の印は通る
   const g = structuredClone(base); g.id = 'gen-test-part'; g.placeholder = true; g.borrowed_from = 'AK-130（ロシア）';
   assert.deepEqual(holoPart(g, ctx).meta, { conf: 'B', guess: true });
@@ -539,4 +544,27 @@ test('部品のファイル：名前は ID と同じ（違えば止める）。�
   const geo = { ...dataOf('CN-cls-055'), fit: f.geo, parts: f.parts };
   assert.throws(() => holoFitBuild(THREE(), geo, 'CN-cls-055'), /置けない部品がある.*面が無く/);
   assert.ok(holoFitBuild(THREE(), dataOf('CN-cls-055'), 'CN-cls-055').tris <= HOLO_MAX_TRIS);
+});
+
+test('2 巡目の装備の部品：どれも面を持ち、甲板に載る部品は底が原点の高さ（浮き・埋まりなし）、壁に貼る板は原点が面の真ん中', () => {
+  const onDeck = ['RU-eq-AK-630', 'RU-eq-AK-130', 'gen-ak-100', 'RU-eq-AK-176', 'CN-eq-H-PJ-17', 'gen-oto-76', 'gen-bofors-40', 'gen-mk38',
+    'gen-kashtan', 'gen-goalkeeper', 'gen-mk15-searam', 'gen-mk49-ram', 'gen-mk46', 'gen-p270-quad', 'gen-kh35-quad', 'gen-mk141-quad', 'gen-type90-ssm-quad',
+    'gen-hf2-quad', 'gen-hf3-quad', 'gen-mk143-abl', 'gen-mk29', 'gen-mk26', 'gen-mk13', 'gen-3k95-hatch', 'gen-rbu-6000', 'gen-rbu-1000',
+    'gen-mk137', 'gen-sps-48', 'gen-sps-49', 'gen-spq-9b', 'gen-rhib-7m', 'gen-launch-11m', 'gen-mk41-8cell', 'CN-eq-H-AKJ-16',
+    'gen-a-190', 'gen-redut-4cell', 'gen-052d-vls-aft', 'gen-052d-vls-fwd', 'gen-054a-vls', 'gen-055-vls-aft', 'gen-055-vls-fwd', 'CN-eq-517', 'gen-052dl-aft-array'];
+  const faces = ['gen-fcs-3-face-l', 'gen-fcs-3-face-s', 'gen-opy-1-face'];
+  for (const id of onDeck) {
+    const p = readJson(`profiles/parts/${id}.json`), g = partGeometry(p), r = holoPart(p, { equipmentIds });
+    assert.ok(r.tris > 0 && r.tris <= 2000, `${id} の三角形 ${r.tris}`);
+    near(g.bbox[0][1], 0, 1e-9, `${id} の底`);
+    assert.equal(wallPanelPart(p), false, `${id} は壁に貼る板でない`);
+  }
+  for (const id of faces) {
+    const p = readJson(`profiles/parts/${id}.json`), g = partGeometry(p);
+    assert.equal(wallPanelPart(p), true, `${id} は壁に貼る板`);
+    near(g.bbox[0][1] + g.bbox[1][1], 0, 1e-9, `${id} の上下の真ん中`); near(g.bbox[0][2] + g.bbox[1][2], 0, 1e-9, `${id} の左右の真ん中`);
+  }
+  // Mk 41 の 8 セルの区画は公表の寸法（幅 3.43 m・長さ 2.62 m）
+  const mk41 = partGeometry(readJson('profiles/parts/gen-mk41-8cell.json')).bbox;
+  near(mk41[1][0] - mk41[0][0], 3.43, 1e-6, 'Mk 41 の幅'); near(mk41[1][2] - mk41[0][2], 2.62, 1e-6, 'Mk 41 の長さ');
 });

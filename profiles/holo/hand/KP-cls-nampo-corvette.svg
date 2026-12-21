@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 266" width="1000" height="266" font-family="JetBrains Mono, monospace">
+<rect width="1000" height="266" fill="#061219"/>
+<g transform="translate(0 0) scale(1)">
+<polygon points="12.0,242.0 12.0,182.7 304.8,182.7 304.8,136.1 382.9,136.1 402.4,100.7 470.7,100.7 490.2,16.0 509.8,16.0 529.3,100.7 617.1,100.7 636.6,157.2 792.8,164.3 988.0,154.4 958.7,242.0" fill="rgba(63,208,224,.07)" stroke="#5fe3f2" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</g>
+<line x1="0" y1="242" x2="1000" y2="242" stroke="#1f4250" stroke-dasharray="4 3"/>
+<text x="8" y="10" font-size="8" fill="#6f8791">側面図の元：運営の推定（図も写真も無いので、艦種の型「水上戦闘艦」を全長・全幅に合わせた粗い外形）</text>
+</svg>

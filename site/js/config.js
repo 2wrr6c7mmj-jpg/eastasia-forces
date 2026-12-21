@@ -12,4 +12,5 @@ export const HOLO_INDEX = 'holo.json';
 export const SISTER_SITES = [
   ['NOTAM Watch', 'https://notam-watch.pages.dev/'],
   ['東アジア情勢観測', 'https://observatory-watch.pages.dev/'],
+  ['北朝鮮の発射記録', 'https://dprk-bm-log.pages.dev/'],
 ];
