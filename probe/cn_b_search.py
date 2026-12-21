@@ -24,6 +24,10 @@ def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip(
 II = dict(prop='imageinfo', iiprop='url|size|extmetadata|mime', iiurlwidth=800)
 os.makedirs('out', exist_ok=True)
 rows, cats, seen = [], {}, set()
+T0 = time.time(); BUDGET = 75 * 60
+def dump():
+    json.dump(rows, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(cats, open('out/categories.json', 'w'), ensure_ascii=False, indent=1)
 for cid, spec in Q.items():
     n = 0; pages = []
     for q in spec.get('q', []):
@@ -66,6 +70,7 @@ for cid, spec in Q.items():
                    categories=strip(md.get('Categories', {}).get('value'))[:300])
         if not re.search(r'public domain|CC BY|CC0|PD|OGL', lic, re.I) or re.search(r'NC|ND', lic): row['skip'] = 'license'
         elif n >= MAXN and q != 'file': row['skip'] = 'over'
+        elif time.time() - T0 > BUDGET: row['skip'] = 'time'
         else:
             try:
                 body = get(ii.get('thumburl') or ii['url'])
@@ -76,6 +81,7 @@ for cid, spec in Q.items():
                 row['skip'] = f'fetch {e}'
             time.sleep(1.5)
         rows.append(row)
+    dump()
 json.dump(rows, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(cats, open('out/categories.json', 'w'), ensure_ascii=False, indent=1)
 print(f'::notice::候補 {sum(1 for r in rows if r.get("file"))} 枚／{len(rows)} 件')
