@@ -1,0 +1,13 @@
+{
+ "KR-cls-KSS-III-B2": {"q": ["Jang Yeong-sil submarine", "장영실함", "KSS-III Batch-II", "ROKS Jang Yeong-sil"], "cat": ["ROKS Jang Yeong-sil (SS-087)", "Jang Yeong-sil (SS-087)"]},
+ "KR-cls-FFX-III": {"q": ["ROKS Chungnam FFG-828", "충남함 FFG", "Chungnam-class frigate", "FFX Batch III", "ROKS Gyeongbuk FFG-829", "FFG-828"], "cat": ["Chungnam-class frigates", "ROKS Chungnam (FFG-828)", "Chungnam class frigates", "FFX Batch III"]},
+ "KR-cls-PKMR": {"q": ["Chamsuri-211", "PKMR-211", "PKX-B", "참수리-211", "PKMR patrol Korea", "Chamsuri 211 class patrol vessel"], "cat": ["Chamsuri-211-class patrol vessels", "Chamsuri-211 class patrol vessels", "PKX-B", "Chamsuri 211 class patrol vessels"]},
+ "KR-cls-MLS-II": {"q": ["ROKS Nampo", "남포함", "Nampo-class minelayer", "MLS-570"], "cat": ["Nampo-class minelayers", "ROKS Nampo (MLS-570)", "Nampo class minelayers", "ROKS Nampo (MLS 570)"]},
+ "KR-cls-ASR-II": {"q": ["ROKS Ganghwado", "강화도함", "ASR-22 Ganghwado", "Ganghwado submarine rescue"], "cat": ["ROKS Ganghwado (ASR-22)", "Ganghwado-class submarine rescue ships", "ROKS Ganghwado"]},
+ "KR-cls-AGS-II": {"q": ["ROKS Singiwon", "신기원함", "Singiwon AGS", "Sin Kiwon ship"], "cat": ["ROKS Singiwon", "ROKS Singiwon (AGS-13)", "Singiwon-class"]},
+ "KR-cls-AGS-I": {"q": ["ROKS Sinsegi", "신세기함", "Sinsegi AGS", "Sin Segi ship"], "cat": ["ROKS Sinsegi", "ROKS Sinsegi (AGS-12)", "Sinsegi-class"]},
+ "KR-cls-LCU": {"q": ["물개 LCU", "Mulgae LCU", "ROKS LCU-87", "LCU-87 Korea", "ROK Navy LCU landing craft utility", "Mulgae-class"], "cat": ["Mulgae-class landing craft", "Mulgae class", "Landing craft of the Republic of Korea Navy", "Landing craft of South Korea"]},
+ "KR-cls-LCU-L": {"q": ["LCU-79 Korea", "물개 79", "LCU/L Korea navy", "ROK Navy LCU-L", "LCU-85 Korea", "LCU 78 Mulgae"], "cat": ["Mulgae-79-class", "Amphibious warfare vessels of the Republic of Korea Navy"]},
+ "JP-cls-asev": {"q": ["Aegis System Equipped Vessel", "イージス・システム搭載艦", "ASEV Japan", "JMSDF ASEV"], "cat": ["Aegis System Equipped Vessel", "Aegis System Equipped Vessels", "ASEV"]},
+ "TW-cls-dawu": {"q": ["大武軍艦", "大武艦 ARS-571", "Da Wu ARS-571", "ROCS Da Wu", "ARS-571", "大武級救難艦", "Dawu rescue ship"], "cat": ["Da Wu (ARS-571)", "ROCS Da Wu (ARS-571)", "Da Wu class rescue and salvage ship", "Da Wu-class rescue and salvage ships", "Dawu-class rescue and salvage ships"]}
+}

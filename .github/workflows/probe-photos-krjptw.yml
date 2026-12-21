@@ -1,0 +1,24 @@
+# 写真の候補を目で見るための読み取り専用の取得（probe 枝だけ）。探した結果と縮小を成果物（artifact）に置く。main には入れない
+name: probe-photos-krjptw
+
+on:
+  push:
+    branches: ['probe/photos-krjptw']
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - name: 探して縮小を取る
+        run: python3 probe/fetch_krjptw.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos-krjptw
+          path: out/
+          retention-days: 7
+          compression-level: 0
