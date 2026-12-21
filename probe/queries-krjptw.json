@@ -18,6 +18,12 @@
     "en.wikipedia.org",
     "ROKS Jang Yeong-sil"
    ]
+  ],
+  "pre": [
+   "ROKS Jang Yeong",
+   "Jang Yeong-sil",
+   "장영실함",
+   "KSS-III"
   ]
  },
  "KR-cls-FFX-III": {
@@ -49,6 +55,17 @@
     "ja.wikipedia.org",
     "忠南級フリゲート"
    ]
+  ],
+  "pre": [
+   "ROKS Chungnam",
+   "Chungnam (FFG",
+   "Chungnam-class",
+   "Chungnam class",
+   "ROKS Gyeongbuk",
+   "충남함",
+   "FFX Batch III",
+   "FFX-III",
+   "ROKS Jeonnam"
   ]
  },
  "KR-cls-PKMR": {
@@ -77,6 +94,15 @@
     "ko.wikipedia.org",
     "검독수리-B급 고속정"
    ]
+  ],
+  "pre": [
+   "Chamsuri-211",
+   "Chamsuri 211",
+   "PKMR",
+   "PKX-B",
+   "참수리-211",
+   "참수리 211",
+   "ROKS Chamsuri"
   ]
  },
  "KR-cls-MLS-II": {
@@ -103,6 +129,13 @@
     "ko.wikipedia.org",
     "남포함"
    ]
+  ],
+  "pre": [
+   "ROKS Nampo",
+   "Nampo (MLS",
+   "Nampo-class",
+   "Nampo class",
+   "남포함"
   ]
  },
  "KR-cls-ASR-II": {
@@ -124,6 +157,11 @@
     "ko.wikipedia.org",
     "강화도급 잠수함구조함"
    ]
+  ],
+  "pre": [
+   "ROKS Ganghwado",
+   "Ganghwado",
+   "강화도함"
   ]
  },
  "KR-cls-AGS-II": {
@@ -141,6 +179,12 @@
     "en.wikipedia.org",
     "ROKS Singiwon"
    ]
+  ],
+  "pre": [
+   "ROKS Singiwon",
+   "Singiwon",
+   "신기원함",
+   "ROKS Sin Ki"
   ]
  },
  "KR-cls-AGS-I": {
@@ -158,6 +202,12 @@
     "en.wikipedia.org",
     "ROKS Sinsegi"
    ]
+  ],
+  "pre": [
+   "ROKS Sinsegi",
+   "Sinsegi",
+   "신세기함",
+   "ROKS Sin Se"
   ]
  },
  "KR-cls-LCU": {
@@ -185,6 +235,13 @@
     "en.wikipedia.org",
     "Mulgae-class landing craft"
    ]
+  ],
+  "pre": [
+   "Mulgae",
+   "물개",
+   "ROKS LCU",
+   "LCU-87",
+   "LCU 87"
   ]
  },
  "KR-cls-LCU-L": {
@@ -194,6 +251,14 @@
    "Republic of Korea Navy LCU-L",
    "ROK Navy landing craft utility Pohang LCU",
    "LCU 78 Mulgae"
+  ],
+  "pre": [
+   "LCU-79",
+   "LCU 79",
+   "LCU-L",
+   "Landing craft of the Republic of Korea",
+   "Landing craft of South Korea",
+   "Amphibious warfare vessels of the Republic of Korea"
   ]
  },
  "JP-cls-asev": {
@@ -219,6 +284,13 @@
     "en.wikipedia.org",
     "ASEV"
    ]
+  ],
+  "pre": [
+   "Aegis System Equipped",
+   "Aegis system equipped",
+   "ASEV",
+   "イージス・システム搭載艦",
+   "イージスシステム搭載艦"
   ]
  },
  "TW-cls-dawu": {
@@ -250,6 +322,15 @@
     "zh.wikipedia.org",
     "大武軍艦 (ARS-571)"
    ]
+  ],
+  "pre": [
+   "Dawu",
+   "Da Wu",
+   "大武軍艦",
+   "大武艦",
+   "ROCS Da Wu",
+   "ROCS Dawu",
+   "ARS-571"
   ]
  }
 }

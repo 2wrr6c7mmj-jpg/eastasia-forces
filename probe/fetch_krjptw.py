@@ -20,7 +20,7 @@ def get(url):
 def api(**p):
     p.update(format='json', formatversion='2')
     host = p.pop('host', None); url = (f'https://{host}/w/api.php' if host else API) + '?' + urllib.parse.urlencode(p)
-    for attempt in range(8):
+    for attempt in range(3):
         s, b = get(url); time.sleep(1.5)
         try: j = json.loads(b) if b else {'_status': s}
         except Exception: j = {'_status': 'json'}
@@ -41,6 +41,16 @@ for item, spec in Q.items():
         for sub in [m['title'] for m in ms if m['title'].startswith('Category:')][:6]:
             j2 = api(action='query', list='categorymembers', cmtitle=sub, cmtype='file', cmlimit='40')
             titles += [m['title'] for m in j2.get('query', {}).get('categorymembers', [])]
+    for pre in spec.get('pre', []):
+        j = api(action='query', list='allcategories', acprefix=pre, aclimit='30')
+        cs = [c['category'] for c in j.get('query', {}).get('allcategories', [])]
+        log.append({'acprefix': pre, 'n': len(cs), 'cats': cs})
+        for c in cs[:8]:
+            j2 = api(action='query', list='categorymembers', cmtitle='Category:' + c, cmtype='file', cmlimit='40')
+            titles += [m['title'] for m in j2.get('query', {}).get('categorymembers', [])]
+        j = api(action='query', list='allimages', aiprefix=pre, ailimit='40')
+        ims = ['File:' + i['name'].replace('_', ' ') for i in j.get('query', {}).get('allimages', [])]
+        log.append({'aiprefix': pre, 'n': len(ims)}); titles += ims
     for host, page in spec.get('wp', []):
         j = api(host=host, action='query', titles=page, redirects='1', prop='images', imlimit='100')
         ims = [i['title'] for p in j.get('query', {}).get('pages', []) for i in p.get('images', [])]
@@ -70,5 +80,6 @@ for item, spec in Q.items():
         else:
             r['dl'] = s; print(f'::warning::取れない：{item} {n}（{s}）')
     out[item] = {'log': log, 'rows': rows}
+    json.dump(out, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
     print(f'::notice::{item}: 候補 {len(rows)}・縮小 {sum(1 for r in rows if r.get("file"))}')
 json.dump(out, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)

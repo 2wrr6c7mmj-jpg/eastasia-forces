@@ -17,6 +17,7 @@ jobs:
       - name: 探して縮小を取る
         run: python3 probe/fetch_krjptw.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: photos-krjptw
           path: out/
