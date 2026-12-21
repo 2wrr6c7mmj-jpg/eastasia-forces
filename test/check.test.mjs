@@ -964,6 +964,39 @@ test('部署名の確かめは、数字と「部」の間に空白があって�
   for (const ok of ['一部の値', '内部', '全部', '部隊', `第167${bu}隊`, `第 167 ${bu}隊`]) assert.ok(!DEPT_NAME_RE.test(ok), ok);
 });
 
+/**
+ * 作業の跡（公開の出典・解説に出さない語）：解説の束の名（国の 2 字＋「-」＋数字 2 桁）、作業の役割の語、作業場の道筋。
+ * 出典の note は「いつ・何で読んだか、何に使うか、どこが data と違うか」を書き、誰が・どの段でを書かない
+ */
+const WORK_TRACE_RES = [
+  [/(?<![A-Za-z0-9])(?:cn|jp|tw|kr|kp|ru|us)-\d\d(?!\d)/, '解説の束の名'],
+  [new RegExp(['書き', '手'].join('')), '作業の役割の語'],
+  [new RegExp(['検', '品'].join('')), '作業の役割の語'],
+  [/\/home\//, '作業場の道筋'],
+  [/\/tmp\//, '作業場の道筋'],
+];
+const workTrace = (text) => WORK_TRACE_RES.find(([re]) => re.test(text))?.[1] ?? null;
+
+test('公開の出典と解説（data/sources.json・data/articles/）に作業の跡（束の名・作業の役割の語・作業場の道筋）が無い', () => {
+  const files = ['data/sources.json',
+    ...readdirSync(join(ROOT, 'data/articles')).filter((f) => f.endsWith('.json')).map((f) => `data/articles/${f}`)];
+  for (const f of files) {
+    const lines = readFileSync(join(ROOT, f), 'utf8').split('\n');
+    const hit = lines.findIndex((l) => workTrace(l));
+    assert.equal(hit, -1, `${f}:${hit + 1} に${hit < 0 ? '' : workTrace(lines[hit])}がある`);
+  }
+});
+
+test('作業の跡の確かめは、束の名・役割の語・作業場の道筋を拾い、出典の記号・URL・艦番号は拾わない', () => {
+  // 試験の文そのものに語を続けて書かない（分けて組む）
+  const kaki = ['書き', '手'].join('');
+  const ken = ['検', '品'].join('');
+  for (const ng of ['同じ日の別の発表は ru-01 の束', '（us-01 の艦）', 'jp-04-sources.json と同じ行', `${kaki}は保存版で読んだ`, `${ken}で足した`,
+    `（2026-12-22、${ken}）`, '写しは /home/claude/work/wp/', '直す前の写しは /tmp/ru01/']) assert.ok(workTrace(ng), ng);
+  for (const ok of ['JS-20250924-03', 'KR-N-NN20211110', 'US-USNI-20261001', 'CN-cls-055', 'https://example.org/campus-2024/', 'https://example.org/virus-20',
+    'DDG-51', 'RU-ship-015', '2026-12-22 に PDF を開いて読んだ', 'curl で原文も開いて値を照らした']) assert.equal(workTrace(ok), null, ok);
+});
+
 // ---- 艦級の状態 ----
 
 test('艦級の状態：計画・建造中・試験中・就役・予備役・退役・移管を通す', () => {
