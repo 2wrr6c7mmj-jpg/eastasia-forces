@@ -2136,6 +2136,26 @@
     "note": "艦名・装備の中国名の漢字をピンインに直し、README の「名前の読み」の規則でカタカナにしたもの。統幕・防衛白書に表記の無い艦級の NATO 名も同じ規則で写した。慣用の読みのある地名は慣用の形の claim 1 つにし、note を「慣用」で始めて規則の形を書く。日本の公的な出典の表記ではない"
   },
   {
+    "id": "WJ-055",
+    "kind": "web",
+    "title": "日 WP「南昌級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/南昌級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "「055型駆逐艦」はこの頁への転送。wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の承認の年（2009 年末）と 2021-03 の対馬海峡の通過に使う。脚注は CMSI『China Maritime Report No. 5』と『世界の艦船』"
+  },
+  {
+    "id": "WJ-022",
+    "kind": "web",
+    "title": "日 WP「022型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/022型ミサイル艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造数を 82 隻（本文に 81 隻とも）と書き、英・中 WP の 60 隻と割れる。乗員 14 名も data（12）と割れる"
+  },
+  {
     "id": "JP-WE-mogami",
     "kind": "web",
     "title": "英 WP「Mogami-class frigate」",
@@ -2898,6 +2918,16 @@
     "retrieved": "2026-12-12",
     "lang": "en",
     "note": "報道記事。本文は写さず、事実だけを使う"
+  },
+  {
+    "id": "JP-WJ-izumo",
+    "kind": "web",
+    "title": "日 WP「いずも型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/いずも型護衛艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・改修の経過・輸送と医療の機能・建造費・起工と進水の日に使う"
   },
   {
     "id": "TW-WE-LIST",
@@ -4238,6 +4268,16 @@
     "lang": "en",
     "license": "CC BY-SA 4.0",
     "note": "取得の道具が返した保存版（2026-12-07 UTC 取得）を読んだ。前身に「Shipyard No. 190 (in the name of Zhdanov)」を挙げ、1989-08-02 に Severnaya Verf の名に戻ったと書く"
+  },
+  {
+    "id": "RU-WJ-955",
+    "kind": "web",
+    "title": "日 WP「ボレイ型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/ボレイ型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。頁に「脚注の不足」の札がある。太平洋艦隊の基地（ヴィリュチンスクのルイバチー）と 955B の不採用に使う。2 番艦の就役日（2013-12-21）は英 WP（12-23）と違う"
   },
   {
     "id": "US-WE-CURRENT",

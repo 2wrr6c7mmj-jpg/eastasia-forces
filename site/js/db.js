@@ -112,10 +112,19 @@ export function buildDb(raw) {
       });
     }
   }
-  // 出典 → 巻末に載せる国（使う行の国。装備は載せる国、「国と範囲」に無い国の行と、どの行も使わない出典は中国）
+  // 艦級の解説（艦級の ID → 節の並び）。国ごとのファイルを、その国の長い頁を開くときに読んで足す（addArticles）
+  db.articles = new Map();
+  db.articlesLoaded = new Set();
+  // 解説が使う出典の一覧（国 → 出典の記号。公開の出力の articles.json）。解説を読む前から、出典を載せる国が分かる
+  const articleSrc = new Map();
+  for (const [country, ids] of Object.entries(raw.articleIndex ?? {})) {
+    if (!COUNTRY_CODES.includes(country) || !Array.isArray(ids)) continue;
+    for (const s of ids) push(articleSrc, s, country);
+  }
+  // 出典 → 巻末に載せる国（使う行の国と、解説で使う国。装備は載せる国、「国と範囲」に無い国の行と、どの行も使わない出典は中国）
   db.srcCountries = new Map();
   for (const s of raw.sources) {
-    const cs = new Set();
+    const cs = new Set(articleSrc.get(s.id) ?? []);
     for (const id of db.srcUses.get(s.id) ?? []) {
       if (/-eq-/.test(id)) for (const c of db.eqCountries.get(id) ?? []) cs.add(c);
       else cs.add(rowCountry(db.byId.get(id)));
@@ -123,6 +132,42 @@ export function buildDb(raw) {
     if (!cs.size) cs.add(DEFAULT_COUNTRY);
     db.srcCountries.set(s.id, cs);
   }
+  return db;
+}
+
+/** 解説が使う出典の一覧：{ 国: { 艦級の ID: [節] } } → { 国: [出典の記号] }（公開の出力の articles.json の形） */
+export function articleSources(articlesByCountry) {
+  const out = {};
+  for (const [country, a] of Object.entries(articlesByCountry ?? {})) {
+    const ids = new Set();
+    for (const secs of Object.values(a ?? {})) for (const c of Array.isArray(secs) ? secs : []) for (const s of c?.src ?? []) ids.add(s);
+    out[country] = [...ids].sort();
+  }
+  return out;
+}
+
+/**
+ * 国の解説（data/articles/<国>.json の中身）を db に足す。崩れた中身（配列でない・節に本文が無い）は捨てる。
+ * 出典を使う行（srcUses）と載せる国（srcCountries）にも数える
+ */
+export function addArticles(db, country, articles) {
+  db.articlesLoaded.add(country);
+  if (!articles || typeof articles !== 'object' || Array.isArray(articles)) return db;
+  let added = false;
+  for (const [id, secs] of Object.entries(articles)) {
+    const cls = db.byId.get(id);
+    if (!cls || !/-cls-/.test(id) || cls.country !== country || !Array.isArray(secs)) continue;
+    const ok = secs.filter((c) => c && typeof c.v === 'string' && c.v && typeof c.role === 'string' && Array.isArray(c.src));
+    if (!ok.length) continue;
+    db.articles.set(id, ok);
+    added = true;
+    for (const c of ok) for (const s of c.src) {
+      if (!db.srcUses.has(s)) db.srcUses.set(s, new Set());
+      db.srcUses.get(s).add(id);
+      if (db.srcCountries.has(s)) db.srcCountries.get(s).add(country);
+    }
+  }
+  if (added) db._scope?.delete(country);
   return db;
 }
 

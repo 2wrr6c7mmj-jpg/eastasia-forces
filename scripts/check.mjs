@@ -24,6 +24,16 @@ export const KINDS = {
   media: { file: 'media.json', schema: 'media.schema.json' },
 };
 
+/** 艦級の解説：国ごとのファイル（articles/<国>.json）。艦級の ID → 節の並び */
+export const ARTICLE_DIR = 'articles';
+export const ARTICLE_SCHEMA = 'articles.schema.json';
+export const ARTICLE_FILE_RE = /^([A-Z]{2})\.json$/;
+/** 解説の 1 節目の名と、長さの上限（文字の数。1 節・1 艦級の全体） */
+export const ARTICLE_LEAD = '概要';
+export const ARTICLE_LIMITS = { section: 600, total: 2500 };
+/** 文字の数（サロゲートの組は 1 字） */
+export const charCount = (s) => [...String(s)].length;
+
 const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events', 'equipment'];
 
 /**
@@ -125,8 +135,29 @@ export function loadData(dir) {
       data[kind] = [];
     }
   }
+  // 艦級の解説：articles/ の下の <国>.json をすべて読む（置き場が無ければ解説なし）
+  data.articles = {};
+  const adir = join(dir, ARTICLE_DIR);
+  if (existsSync(adir)) {
+    for (const name of readdirSync(adir).sort()) {
+      const file = relative(ROOT, join(adir, name)) || join(adir, name);
+      const m = ARTICLE_FILE_RE.exec(name);
+      if (!m) {
+        errors.push({ file, path: '', message: `解説のファイル名は <国>.json（例：CN.json）：${name}` });
+        continue;
+      }
+      try {
+        data.articles[m[1]] = JSON.parse(readFileSync(join(adir, name), 'utf8'));
+      } catch (e) {
+        errors.push({ file, path: '', message: `JSON として読めない：${e.message}` });
+      }
+    }
+  }
   return { data, files, errors };
 }
+
+/** 解説のファイルの名（誤りの文に出す）。置き場が分かればそこからの道筋 */
+const articleFile = (files, country) => `${files.sources ? dirname(files.sources) : ''}${files.sources ? '/' : ''}${ARTICLE_DIR}/${country}.json`;
 
 // ---- 日付 ----
 // 期間は from を含み、to を含まない（to は「当てはまらなくなった時」）。
@@ -437,6 +468,16 @@ export function checkData(data, files = {}, options = {}) {
       for (const e of validate.errors) {
         const extra = e.params?.additionalProperty ?? e.params?.unevaluatedProperty ?? e.params?.missingProperty;
         err(kind, e.instancePath, `形が違う：${e.message}${extra ? `（${extra}）` : ''}`);
+      }
+    }
+  }
+  const articles = data.articles ?? {};
+  const validateArticles = ajv.getSchema(ARTICLE_SCHEMA);
+  for (const [country, a] of Object.entries(articles)) {
+    if (!validateArticles(a)) {
+      for (const e of validateArticles.errors) {
+        const extra = e.params?.additionalProperty ?? e.params?.missingProperty ?? e.params?.propertyName;
+        errors.push({ file: articleFile(files, country), path: e.instancePath, message: `形が違う：${e.message}${extra ? `（${extra}）` : ''}` });
       }
     }
   }
@@ -1190,6 +1231,35 @@ export function checkData(data, files = {}, options = {}) {
 
   // 20. 参考写真（media.json）
   checkMedia(data, ids, rowsById, now, options, err, warn);
+
+  // 21. 艦級の解説（articles/<国>.json）：艦級がその国にあり、出典が出典の表にあり、1 節目が「概要」で、
+  //     節の名が重ならず、本文が長すぎず、書いた日が暦としてありえて未来でない
+  for (const [country, a] of Object.entries(articles)) {
+    const aerr = (path, message) => errors.push({ file: articleFile(files, country), path, message });
+    for (const [id, secs] of Object.entries(a)) {
+      const p = `/${id}`;
+      const row = rowsById.get(id);
+      if (ids.get(id) !== 'classes') aerr(p, `艦級の表に無い ID：${id}`);
+      else if (row.country !== country) aerr(p, `艦級の国（${row.country}）がファイルの国（${country}）と違う：${id}`);
+      if (secs[0].role !== ARTICLE_LEAD) aerr(`${p}/0/role`, `1 節目は「${ARTICLE_LEAD}」：${JSON.stringify(secs[0].role)}`);
+      const roles = new Set();
+      let total = 0;
+      secs.forEach((c, i) => {
+        if (roles.has(c.role)) aerr(`${p}/${i}/role`, `節の名が重なる：${c.role}`);
+        roles.add(c.role);
+        const n = charCount(c.v);
+        total += n;
+        if (n > ARTICLE_LIMITS.section) aerr(`${p}/${i}/v`, `1 節が長すぎる：${n} 字（上限 ${ARTICLE_LIMITS.section} 字）`);
+        for (const s of c.src) {
+          usedSources.add(s);
+          if (!sourceIds.has(s)) aerr(`${p}/${i}/src`, `出典の表に無い記号：${s}`);
+        }
+        if (!isRealDate(c.asof)) aerr(`${p}/${i}/asof`, `ありえない日付：${c.asof}`);
+        else if (c.asof > now) aerr(`${p}/${i}/asof`, `未来の日付：${c.asof}`);
+      });
+      if (total > ARTICLE_LIMITS.total) aerr(p, `解説が長すぎる：${total} 字（上限 ${ARTICLE_LIMITS.total} 字）`);
+    }
+  }
 
   // 注意：使われていない出典
   data.sources.forEach((s, i) => {

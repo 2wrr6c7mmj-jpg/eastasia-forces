@@ -1,10 +1,10 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
-import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX } from './config.js';
+import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR, ARTICLE_INDEX } from './config.js';
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
-import { buildDb, DATA_FILES, nameOf } from './db.js';
+import { buildDb, DATA_FILES, nameOf, addArticles } from './db.js';
 import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
@@ -97,11 +97,30 @@ function jump(id) {
   setTimeout(() => el.classList.remove('hit'), 1600);
 }
 
+// ---- 艦級の解説：長い頁の国の分だけを読む ----
+const articleLoads = new Map();
+/** 国の解説のファイルを読む（1 度だけ。読めなければ解説なしで進む） */
+function fetchArticles(country) {
+  if (!articleLoads.has(country)) {
+    articleLoads.set(country, fetch(`${DATA_BASE}${ARTICLE_DIR}${country}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  }
+  return articleLoads.get(country);
+}
+
 function draw() {
   // 前の形の URL は、今の形に書き直す（履歴は増やさない）
   const canon = canonicalHash(location.hash);
   if (canon) history.replaceState(history.state, '', canon);
   const route = parseHash(location.hash);
+  // 長い頁は、その国の解説を読んでから描く（読み終えたら、そのときの # を描き直す）
+  if (route.page === 'book' && !db.articlesLoaded.has(routeCountry(route))) {
+    const country = routeCountry(route);
+    fetchArticles(country).then((a) => {
+      addArticles(db, country, a);
+      draw();
+    });
+    return;
+  }
   closeTips(document);
   // 同じ国の長い頁の中の行き来は描き直さず、飛ぶだけ
   if (route.page === 'book' && main.dataset.view === 'book' && bookCountry === routeCountry(route)) {
@@ -208,14 +227,17 @@ async function boot() {
   for (const el of document.querySelectorAll('[data-site-name]')) el.textContent = SITE_NAME;
   document.title = SITE_NAME;
   try {
+    // 長い頁から開いたなら、その国の解説もほかのデータと並べて読み始める
+    const first = parseHash(location.hash);
+    if (first.page === 'book') fetchArticles(routeCountry(first));
     const entries = await Promise.all(Object.entries(DATA_FILES).map(async ([k, f]) => {
       const res = await fetch(DATA_BASE + f);
       if (!res.ok) throw new Error(`${f}: ${res.status}`);
       return [k, await res.json()];
     }));
     // 取り込めた写真の一覧。読めなくても頁は描く（写真は「読み込めません」になる）
-    const [imgFiles, profiles, holo] = await Promise.all([IMG_INDEX, PROFILE_INDEX, HOLO_INDEX].map((f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
-    db = buildDb({ ...Object.fromEntries(entries), imgFiles, profiles, holo });
+    const [imgFiles, profiles, holo, articleIndex] = await Promise.all([IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_INDEX].map((f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
+    db = buildDb({ ...Object.fromEntries(entries), imgFiles, profiles, holo, articleIndex });
   } catch (e) {
     main.innerHTML = `<p class="err">データを読めませんでした（${String(e.message).replace(/[<>&]/g, '')}）</p>`;
     return;

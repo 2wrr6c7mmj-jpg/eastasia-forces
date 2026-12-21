@@ -4,7 +4,7 @@
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry } from './route.js';
-import { renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
+import { confBadge, srcLinks, renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
 import { galleryHtml } from './media.js';
@@ -99,6 +99,9 @@ export const EST = {
   prof: { narrow: [349, 37], wide: [589, 37] },
   // 立体：[絵の幅, 畳んだ出典の行]。出典と作り方は畳んであるので、文の長さに依らない
   holo: { narrow: [349, 36], wide: [591, 36] },
+  // 解説（閉じた所）：[見出しと余白, 1 行の字数, 1 行の高さ, 「続きを読む」の字数]。広い画面は図の右の段に入る
+  // 係数は見本の 5 艦級を幅 390px と 1280px で描いて測った高さに合わせた（2026-12-22。5 つとも差は 4px まで）
+  art: { narrow: [50, 26, 27, 6], wide: [54, 43, 27, 6] },
 };
 /** 立体の高さの見込み（絵 ＋ 畳んだ出典の行） */
 export function holoEstimate(h, [w, cap]) {
@@ -112,8 +115,8 @@ export function estimate(db, r) {
   const p = db.profiles?.get(r.id);
   const h = db.holo?.get(r.id);
   const prof = ([w, extra], ho) => (h ? holoEstimate(h, ho) : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
-  const f = ([a, b, c, d], pr, ho) => Math.round(a + b * ships + c * claims + d * photos + prof(pr, ho));
-  return [f(k.narrow, EST.prof.narrow, EST.holo.narrow), f(k.wide, EST.prof.wide, EST.holo.wide)];
+  const f = ([a, b, c, d], pr, ho, ar) => Math.round(a + b * ships + c * claims + d * photos + prof(pr, ho) + articleEstimate(db, r.id, ar));
+  return [f(k.narrow, EST.prof.narrow, EST.holo.narrow, EST.art.narrow), f(k.wide, EST.prof.wide, EST.holo.wide, EST.art.wide)];
 }
 const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
@@ -237,6 +240,31 @@ function specDigest(c) {
   return esc(parts.join('・'));
 }
 
+/**
+ * 艦級の解説（写真のすぐ下・「概要」の表の上）。初めは 1 節目（概要）の本文だけを見せ、
+ * 「続きを読む（節の名）」を押すと残りの節が小見出し付きで開く。確度の印は小見出しの横（1 節目は「解説」の見出しの下の本文の末尾）。
+ * 値ごとの出典の記号と時点は、ほかの値と同じく表示の設定に従う（既定は隠す）。解説の無い艦級は何も出さない
+ */
+const artMeta = (c) => `<span class="meta art-m">${srcLinks(c.src)}${c.asof ? `<span class="asof">${esc(c.asof)}</span>` : ''}</span>`;
+export function articleHtml(db, id) {
+  const secs = db.articles?.get(id);
+  if (!secs?.length) return '';
+  const [lead, ...rest] = secs;
+  const more = rest.length
+    ? `<details class="art-more"><summary><span class="art-more-l">続きを読む</span><span class="art-more-n">（${esc(rest.map((c) => c.role).join('・'))}）</span></summary>${
+      rest.map((c) => `<h3 class="art-h">${esc(c.role)}${confBadge(c.conf)}</h3><p class="art-p">${esc(c.v)}${artMeta(c)}</p>`).join('')}</details>`
+    : '';
+  return `<section class="sec art"><h2>解説</h2><p class="art-p">${esc(lead.v)}<span class="art-c">${confBadge(lead.conf)}</span>${artMeta(lead)}</p>${more}</section>`;
+}
+/** 解説の高さの見込み（閉じた所）：[見出しと「続きを読む」の行, 1 行の字数, 1 行の高さ]。本文は 1 節目だけを数える */
+function articleEstimate(db, id, [base, perLine, lineH, moreChars]) {
+  const secs = db.articles?.get(id);
+  if (!secs?.length) return 0;
+  const lines = (n) => Math.ceil(n / perLine);
+  const more = secs.length > 1 ? lines(moreChars + secs.slice(1).reduce((n, c) => n + [...c.role].length + 1, 0)) * 21 + 22 : 0;
+  return base + lines([...secs[0].v].length) * lineH + more;
+}
+
 function classBody(db, c) {
   const typeF = (v) => esc(`${v} ${db.typeByCode.get(v)?.name_ja ?? ''}`);
   const variants = db.classVariants.get(c.id) ?? [];
@@ -253,6 +281,7 @@ function classBody(db, c) {
   return join([
     figureHtml(db, c.id),
     galleryHtml(db.mediaFor.get(c.id), db.imgFiles),
+    articleHtml(db, c.id),
     sec('概要', kv([
       claimsRow('名前', c.name_ja, { fmt: fText }),
       claimsRow('艦種', c.type, { fmt: typeF }),
@@ -272,7 +301,7 @@ function classBody(db, c) {
     fold('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : '', itemsN(c.boats)),
     fold('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : '', itemsN(c.capacity)),
     sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', 'sec-wide'),
-    srcSummaryHtml(db, [c], c.country),
+    srcSummaryHtml(db, [c, db.articles?.get(c.id) ?? []], c.country),
   ]);
 }
 

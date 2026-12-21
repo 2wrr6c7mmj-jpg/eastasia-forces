@@ -3,9 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount } from '../scripts/check.mjs';
+import { mergeBundle, insertSources, sourceGroup } from '../scripts/add-articles.mjs';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +42,8 @@ test('examples/ が通る', () => {
 
 test('examples/ はどの種類も 1 行以上ある（形の見本として）', () => {
   for (const [kind, rows] of Object.entries(examples())) {
-    assert.ok(rows.length > 0, `${kind} が空`);
+    // 解説は国ごとのファイル（国 → 艦級 → 節）
+    assert.ok((kind === 'articles' ? Object.keys(rows.CN ?? {}) : rows).length > 0, `${kind} が空`);
   }
 });
 
@@ -3169,4 +3172,233 @@ test('艦種の区分：どの艦種も区分（戦闘艦艇・補助艦艇）�
   const ok = dataNow();
   ok.shipTypes.push({ ...ok.shipTypes.find((t) => t.code === 'AX'), code: 'AXX' });
   expectNoError(ok);
+});
+
+// ---- 艦級の解説（articles/<国>.json） ----
+
+const art = (d, id = 'CN-cls-052D') => d.articles.CN[id];
+
+test('解説：見本と data の解説が読まれ、形・艦級・出典・1 節目・節の名・長さ・日付を確かめる', () => {
+  const ex = examples();
+  assert.equal(art(ex)[0].role, ARTICLE_LEAD);
+  assert.ok(art(ex).length >= 2, '見本は 2 節以上');
+  const d = dataNow();
+  for (const id of ['CN-cls-055', 'CN-cls-022']) assert.ok(d.articles.CN[id]?.length, id);
+  assert.ok(d.articles.JP['JP-cls-izumo'] && d.articles.RU['RU-cls-955A'] && d.articles.KP['KP-cls-choehyon']);
+  // 解説が無い data（articles が無い）も通る
+  const none = examples();
+  delete none.articles;
+  expectNoError(none);
+});
+
+test('解説：艦級の表に無い ID・別の国のファイル・個艦の ID を弾く', () => {
+  const a = examples();
+  a.articles.CN['CN-cls-nope'] = art(a);
+  expectError(a, '艦級の表に無い ID：CN-cls-nope');
+  const b = examples();
+  b.articles.JP = { 'CN-cls-052D': art(b) };
+  delete b.articles.CN;
+  expectError(b, '艦級の国（CN）がファイルの国（JP）と違う');
+  const c = examples();
+  c.articles.CN['CN-ship-133'] = art(c);
+  expectError(c, '形が違う');
+});
+
+test('解説：出典の表に無い記号・出典の無い節・確度の無い節・書いた日の無い節を弾く', () => {
+  const a = examples();
+  art(a)[1].src = ['NOPE-1'];
+  expectError(a, '出典の表に無い記号：NOPE-1');
+  for (const key of ['src', 'conf', 'asof', 'role', 'v']) {
+    const d = examples();
+    delete art(d)[0][key];
+    expectError(d, '形が違う');
+  }
+  const e = examples();
+  art(e)[0].src = [];
+  expectError(e, '形が違う');
+  const f = examples();
+  art(f)[0].note = '決まりに無い項目';
+  expectError(f, '形が違う');
+});
+
+test('解説：1 節目が「概要」でない・節の名が重なる・節が無いと弾く', () => {
+  const a = examples();
+  art(a).reverse();
+  expectError(a, '1 節目は「概要」');
+  const b = examples();
+  art(b)[1].role = '概要';
+  expectError(b, '節の名が重なる：概要');
+  const c = examples();
+  c.articles.CN['CN-cls-052D'] = [];
+  expectError(c, '形が違う');
+});
+
+test('解説：空の本文・改行のある本文・長すぎる節・長すぎる全体を弾く（上限ちょうどは通す）', () => {
+  for (const v of ['', ' ', '前後に空白 ', '1 行目\n2 行目']) {
+    const d = examples();
+    art(d)[0].v = v;
+    expectError(d, '形が違う');
+  }
+  const ok = examples();
+  art(ok)[0].v = 'あ'.repeat(ARTICLE_LIMITS.section);
+  expectNoError(ok);
+  const long = examples();
+  art(long)[0].v = 'あ'.repeat(ARTICLE_LIMITS.section + 1);
+  expectError(long, `1 節が長すぎる：${ARTICLE_LIMITS.section + 1} 字`);
+  // 全体：600 字の節を 5 つ（3000 字）
+  const total = examples();
+  total.articles.CN['CN-cls-052D'] = ['概要', '設計', '武装', '配備', '運用'].map((role) => ({ ...art(total)[0], role, v: 'あ'.repeat(600) }));
+  expectError(total, '解説が長すぎる：3000 字');
+  assert.equal(charCount('𠮷野家'), 3, 'サロゲートの組は 1 字');
+});
+
+test('解説：ありえない日付・未来の日付を弾く', () => {
+  const a = examples();
+  art(a)[0].asof = '2026-02-30';
+  expectError(a, 'ありえない日付：2026-02-30');
+  const b = examples();
+  art(b)[0].asof = '2027-01-01';
+  expectError(b, '未来の日付：2027-01-01');
+  const c = examples();
+  art(c)[0].asof = '2026-12';
+  expectError(c, '形が違う');
+});
+
+test('解説：解説だけが使う出典は「使われていない出典」にしない', () => {
+  const d = examples();
+  d.sources.push({ id: 'ART-ONLY', kind: 'print', title: '解説だけが使う出典', retrieved: '2026-12-22' });
+  art(d)[0].src.push('ART-ONLY');
+  const { errors, warnings } = check(d);
+  assert.deepEqual(errors, []);
+  assert.ok(!warnings.some((w) => w.message.includes('ART-ONLY')));
+});
+
+test('解説：ファイル名が <国>.json でない・JSON として読めないファイルを弾く', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ef-art-'));
+  try {
+    cpSync(join(ROOT, 'examples'), dir, { recursive: true });
+    writeFileSync(join(dir, 'articles', 'cn-01.json'), '{}');
+    assert.ok(checkDir(dir, { today: TODAY }).errors.some((e) => e.message.includes('解説のファイル名は <国>.json')));
+    rmSync(join(dir, 'articles', 'cn-01.json'));
+    writeFileSync(join(dir, 'articles', 'JP.json'), '{');
+    assert.ok(checkDir(dir, { today: TODAY }).errors.some((e) => e.message.includes('JSON として読めない')));
+    rmSync(join(dir, 'articles', 'JP.json'));
+    assert.deepEqual(checkDir(dir, { today: TODAY }).errors, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// ---- 解説の束の取り込み（scripts/add-articles.mjs） ----
+
+const bundleOf = (id = 'CN-cls-054A', src = ['WE-054A']) => ({
+  [id]: [
+    { role: '概要', v: '054A型は、中国海軍のフリゲートである（取り込みの試験の文）。', src, conf: 'medium', asof: '2026-12-22' },
+    { role: '運用', v: '運用の節（取り込みの試験の文）。', src, conf: 'low', asof: '2026-12-22' },
+  ],
+});
+const merge = (d, b, s) => mergeBundle(d, b, s, { publish: false, today: TODAY });
+
+test('取り込み：束の解説を国のファイルに足し、並びは艦級の表の順。新しい出典は同じ国のまとまりの末尾', () => {
+  const d = examples();
+  const b = { ...bundleOf('CN-cls-054A', ['WE-054A', 'WJ-NEW']), ...bundleOf('CN-cls-001', ['WE-001']) };
+  const r = merge(d, b, [
+    { id: 'WJ-NEW', kind: 'web', title: '日 WP「新しい記事」', url: 'https://ja.wikipedia.org/wiki/New', retrieved: '2026-12-22', lang: 'ja', license: 'CC BY-SA 4.0' },
+    { id: 'WJ-UNUSED', kind: 'web', title: '日 WP「使っていない記事」', url: 'https://ja.wikipedia.org/wiki/Unused', retrieved: '2026-12-22' },
+  ]);
+  assert.deepEqual(r.stops, []);
+  assert.deepEqual(Object.keys(r.data.articles.CN), ['CN-cls-001', 'CN-cls-052D', 'CN-cls-054A'], '艦級の表の順');
+  assert.deepEqual(r.added.sources, ['WJ-NEW'], '使っていない出典は取り込まない');
+  assert.ok(r.notes.some((n) => n.includes('WJ-UNUSED')));
+  assert.equal(r.data.sources.length, d.sources.length + 1);
+  // 元の data は変えない
+  assert.deepEqual(Object.keys(d.articles.CN), ['CN-cls-052D']);
+});
+
+test('取り込み：出典の足す場所（記号の頭が国ならその国のまとまりの末尾、無ければ中国のまとまりの末尾）', () => {
+  const cs = new Set(['CN', 'JP', 'KR']);
+  assert.equal(sourceGroup('JP-WJ-izumo', cs), 'JP');
+  assert.equal(sourceGroup('WJ-055', cs), 'CN');
+  assert.equal(sourceGroup('JS-20220621', cs), 'CN');
+  assert.equal(sourceGroup('EX-1', cs), 'CN', '国でない 2 字の頭は中国のまとまり');
+  const base = [{ id: 'WE-1' }, { id: 'WZ-1' }, { id: 'JP-A' }, { id: 'JP-B' }, { id: 'KR-A' }];
+  const out = insertSources(base, [{ id: 'WJ-2' }, { id: 'JP-C' }, { id: 'KR-B' }, { id: 'WJ-3' }], cs).map((s) => s.id);
+  assert.deepEqual(out, ['WE-1', 'WZ-1', 'WJ-2', 'WJ-3', 'JP-A', 'JP-B', 'JP-C', 'KR-A', 'KR-B']);
+  assert.equal(base.length, 5, '元の並びは変えない');
+});
+
+test('取り込み：すでに解説のある艦級・艦級の表に無い ID は止める（何も足さない）', () => {
+  const d = examples();
+  const a = merge(d, bundleOf('CN-cls-052D', ['WE-052D']));
+  assert.ok(a.stops.some((s) => s.includes('すでに解説のある艦級：CN-cls-052D')));
+  assert.equal(a.data, undefined);
+  const b = merge(d, bundleOf('CN-cls-nope'));
+  assert.ok(b.stops.some((s) => s.includes('艦級の表に無い ID：CN-cls-nope')));
+});
+
+test('取り込み：すでにある出典の記号・同じ URL の出典・束の中の重なり・どこにも無い記号は止める', () => {
+  const d = examples();
+  const we = d.sources.find((s) => s.id === 'WE-054A');
+  const a = merge(d, bundleOf(), [{ ...we }]);
+  assert.ok(a.stops.some((s) => s.includes('すでにある出典の記号：WE-054A')));
+  const b = merge(d, bundleOf('CN-cls-054A', ['WE-COPY']), [{ ...we, id: 'WE-COPY' }]);
+  assert.ok(b.stops.some((s) => s.includes('同じ URL の出典がすでにある：WE-COPY → WE-054A')));
+  const n = { id: 'WJ-N', kind: 'web', title: '日 WP「新」', url: 'https://ja.wikipedia.org/wiki/N', retrieved: '2026-12-22' };
+  const c = merge(d, bundleOf('CN-cls-054A', ['WJ-N']), [n, { ...n }]);
+  assert.ok(c.stops.some((s) => s.includes('出典の束の中で記号が重なる：WJ-N')));
+  const e = merge(d, bundleOf('CN-cls-054A', ['WJ-N', 'WJ-M']), [n, { ...n, id: 'WJ-M' }]);
+  assert.ok(e.stops.some((s) => s.includes('出典の束の中で URL が重なる')));
+  const f = merge(d, bundleOf('CN-cls-054A', ['WJ-MISSING']));
+  assert.ok(f.stops.some((s) => s.includes('どこにも無い出典の記号：WJ-MISSING')));
+});
+
+test('取り込み：確かめを通らない束（1 節目が概要でない・長すぎる・形が違う）は止める', () => {
+  const d = examples();
+  const a = bundleOf();
+  a['CN-cls-054A'].reverse();
+  assert.ok(merge(d, a).stops.some((s) => s.includes('1 節目は「概要」')));
+  const b = bundleOf();
+  b['CN-cls-054A'][0].v = 'あ'.repeat(601);
+  assert.ok(merge(d, b).stops.some((s) => s.includes('1 節が長すぎる')));
+  const c = bundleOf();
+  delete c['CN-cls-054A'][0].conf;
+  assert.ok(merge(d, c).stops.some((s) => s.includes('形が違う')));
+  assert.ok(merge(d, []).stops.length > 0);
+  assert.ok(merge(d, bundleOf(), {}).stops.length > 0);
+});
+
+test('取り込み：コマンドは束を置き場に書き、もう一度の取り込みは止めて何も変えない。--dry は書かない', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ef-add-'));
+  try {
+    cpSync(join(ROOT, 'examples'), join(dir, 'ex'), { recursive: true });
+    writeFileSync(join(dir, 'b.json'), JSON.stringify(bundleOf('CN-cls-054A', ['WE-054A', 'WJ-NEW'])));
+    writeFileSync(join(dir, 'b-sources.json'), JSON.stringify([{ id: 'WJ-NEW', kind: 'web', title: '日 WP「新しい記事」', url: 'https://ja.wikipedia.org/wiki/New', retrieved: '2026-12-22', lang: 'ja', license: 'CC BY-SA 4.0' }]));
+    const run = (...extra) => spawnSync(process.execPath, [join(ROOT, 'scripts/add-articles.mjs'), join(dir, 'b.json'), join(dir, 'b-sources.json'), '--data', join(dir, 'ex'), ...extra], { encoding: 'utf8' });
+    const before = readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8');
+    const dry = run('--dry');
+    assert.equal(dry.status, 0, dry.stderr);
+    assert.equal(readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'), before, '--dry は書かない');
+    const first = run();
+    assert.equal(first.status, 0, first.stderr);
+    assert.match(first.stdout, /取り込んだ：解説 1 艦級（CN）、新しい出典 1 件/);
+    const cn = JSON.parse(readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'));
+    assert.deepEqual(Object.keys(cn), ['CN-cls-052D', 'CN-cls-054A']);
+    const srcText = readFileSync(join(dir, 'ex/sources.json'), 'utf8');
+    assert.ok(srcText.endsWith('\n') && srcText.includes('\n  {\n    "id": "WJ-NEW",'), '2 字下げと末尾の改行');
+    const after = [readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'), srcText];
+    const again = run();
+    assert.equal(again.status, 1);
+    assert.match(again.stderr, /止めた：すでに解説のある艦級：CN-cls-054A/);
+    assert.match(again.stderr, /止めた：すでにある出典の記号：WJ-NEW/);
+    assert.deepEqual([readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'), readFileSync(join(dir, 'ex/sources.json'), 'utf8')], after);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('data/ の書式：sources.json と解説のファイルは、取り込みの道具が書く形（2 字下げ・末尾の改行）のまま', () => {
+  for (const f of ['data/sources.json', ...readdirSync(join(ROOT, 'data/articles')).map((n) => `data/articles/${n}`)]) {
+    const text = readFileSync(join(ROOT, f), 'utf8');
+    assert.equal(text, `${JSON.stringify(JSON.parse(text), null, 2)}\n`, f);
+  }
 });

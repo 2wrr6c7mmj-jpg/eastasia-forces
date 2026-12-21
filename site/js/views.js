@@ -113,6 +113,12 @@ function guide() {
 <li><button type="button" class="tcode" aria-expanded="false">DDG<span class="tip" role="tooltip">ミサイル駆逐艦</span></button> 艦種の記号は押すと日本語の訳が出ます</li>
 <li><span class="anchor">#</span> その節・行への link です</li>
 </ul>`),
+    sec('解説', `<ul class="plain">
+<li>艦級の写真の下に、その艦級の「解説」を出しています（書き終えた艦級から。無い艦級には出ません）。初めは概要だけで、「続きを読む」を押すと、開発の経緯・設計・武装・配備・運用などの節が開きます</li>
+<li>解説は、Wikipedia の記事や防衛省・統合幕僚監部の発表などを元に運営が書いた文章です。記事の文をそのまま写してはいません。${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します</li>
+<li>解説の数字（排水量・隻数・日付など）は、このデータベースの値に合わせています。資料どうしで値が割れる所は、片方に寄せず「割れる」と書いています</li>
+<li>節の小見出しの横の印は、その節の要の事実の確度です。解説が使った出典は、艦級の節の終わりの「この節の出典」に、表の値の出典と一緒に並びます</li>
+</ul>`),
     sec('値の印', `<dl class="kv legend">
 <dt>確度</dt><dd><span class="cf cf-high">高</span> 公式・メーカー・輸出元の数字 <span class="cf cf-medium">中</span> 信頼できる二次資料（Wikipedia を含む） <span class="cf cf-low">低</span> 推定・出どころの分からない数字・「主張」「要出典」と書かれた数字・Wikipedia の中で割れる数字</dd>
 <dt>出典</dt><dd><a class="src" href="${hashOf('book', 'part-src')}">WE-055</a> のような記号。指すと記事名、押すと巻末の出典（記事名・URL・取得日・利用条件）。値ごとの記号と時点は初めは隠してあり、上の帯の表示の設定で出せます。節・頁の終わりの「この節の出典」「この頁の出典」と、巻末の「出典」は押すと開きます</dd>

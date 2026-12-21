@@ -8,6 +8,9 @@ export const IMG_INDEX = 'img-files.json';
 export const PROFILE_INDEX = 'profiles.json';
 // 艦級の立体の一覧（公開の出力の holo.json。艦級の ID → データの道筋・出典と、描く道具の道筋。holo/ の外に置く）
 export const HOLO_INDEX = 'holo.json';
+// 艦級の解説：国ごとのファイルの置き場（data/articles/<国>.json）と、解説が使う出典の一覧（公開の出力の articles.json。国 → 出典の記号）
+export const ARTICLE_DIR = 'articles/';
+export const ARTICLE_INDEX = 'articles.json';
 // 上の帯から link するほかのサイト：[名前, URL]
 export const SISTER_SITES = [
   ['NOTAM Watch', 'https://notam-watch.pages.dev/'],

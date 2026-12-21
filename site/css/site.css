@@ -583,3 +583,18 @@ body { min-height: 100vh; }
 .bk-srcfold:not([open]) > summary > .bk-th { margin-bottom: 0; }
 .bk-srcfold > summary::after { content: "＋"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 15px var(--mono); color: var(--hud, var(--accent-text)); }
 .bk-srcfold[open] > summary::after { content: "−"; }
+
+/* 艦級の解説：写真のすぐ下・「概要」の表の上。初めは 1 節目だけ、「続きを読む」で残りの節 */
+.bk-body .art .art-p { margin: 0 0 4px; font-size: 14.5px; line-height: 1.85; color: color-mix(in srgb, var(--text) 88%, var(--bg)); overflow-wrap: anywhere; }
+.art-c { margin-left: 6px; }
+.art-c > .cf, .art-h > .cf { vertical-align: 1px; }
+.art-m { margin-left: 4px; }
+.art-more { margin-top: 6px; }
+.art-more > summary { display: flex; align-items: baseline; gap: 2px; min-height: 44px; padding: 10px 0; cursor: pointer; list-style: none; font-size: 13px; line-height: 21px; color: var(--muted); }
+.art-more > summary::-webkit-details-marker { display: none; }
+.art-more > summary::before { content: "▸"; flex: none; margin-right: 6px; color: var(--hud, var(--accent-text)); }
+.art-more[open] > summary::before { content: "▾"; }
+.art-more-l { flex: none; }
+.art-more-n { min-width: 0; }
+.art-h { display: flex; align-items: center; gap: 8px; margin: 16px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--hud, var(--accent-text)); }
+.art-more > .art-h:first-of-type { margin-top: 6px; }
