@@ -35,11 +35,8 @@ wiki:en	Type 073 landing ship
 wiki:en	Type 096 submarine
 wiki:en	Type 095 submarine
 wiki:en	Type 039 submarine
-wiki:en	Kilo-class submarine
-wiki:en	Type 054A frigate
 wiki:en	Type 004 aircraft carrier
 wiki:en	Type 076 landing helicopter dock
-wiki:en	People's Liberation Army Navy Submarine Force
 wiki:en	Chinese landing ship Sichuan
 wiki:zh	072III型坦克登陆舰
 wiki:zh	072-III型坦克登陆舰
@@ -53,12 +50,9 @@ wiki:zh	073型登陆舰
 wiki:zh	096型核潜艇
 wiki:zh	095型核潜艇
 wiki:zh	039型潜艇
-wiki:zh	基洛级潜艇
 wiki:zh	076型两栖攻击舰
 wiki:zh	004型航空母舰
-wiki:zh	054A型导弹护卫舰
 wiki:zh	四川号两栖攻击舰
-wiki:zh	中国人民解放军海军潜艇部队
 wiki:ja	072型揚陸艦
 wiki:ja	093型原子力潜水艦
 wiki:ja	094型原子力潜水艦
@@ -70,11 +64,8 @@ wiki:ja	073型揚陸艦
 wiki:ja	096型原子力潜水艦
 wiki:ja	095型原子力潜水艦
 wiki:ja	039型潜水艦
-wiki:ja	キロ型潜水艦
 wiki:ja	076型強襲揚陸艦
-wiki:ja	054型フリゲート
 wiki:ja	漢級原子力潜水艦領海侵犯事件
-wiki:ja	中国人民解放軍海軍
 search	insource:"mod.go.jp" 潜水艦
 search	insource:"mod.go.jp" submarine
 search	insource:"mod.go.jp" 揚陸艦 中国

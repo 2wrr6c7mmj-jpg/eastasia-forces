@@ -17,6 +17,7 @@ jobs:
       - name: 写真を取る
         run: python3 probe/cn-a/fetch.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: photos-cn-a
           path: out/

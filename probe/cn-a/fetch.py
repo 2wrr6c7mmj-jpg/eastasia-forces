@@ -19,12 +19,12 @@ def get(url):
             return f'network: {e}', None
     return 'retry', None
 def api(p, base=API):
-    for attempt in range(5):
+    for attempt in range(2):
         status, body = get(base + urllib.parse.urlencode(dict(p, action='query', format='json')))
         d = json.loads(body) if body else {}
         time.sleep(1.5)
         if (d.get('error') or {}).get('code') != 'cirrussearch-too-busy-error': break
-        time.sleep(20 * (attempt + 1))
+        time.sleep(15)
     return status, d
 def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
 def lines(n):
@@ -69,7 +69,7 @@ for line in lines('queries.txt'):
     else:
         st, d = api(dict(II, titles='File:' + term)); log.append({'kind': kind, 'term': term, 'status': st, 'n': take(d, 'f:' + term)})
 for i, f in enumerate(files.values()):
-    if i >= 700: break
+    if i >= 260: break
     if f['w'] < 300 or re.search(r'(?i)flag|icon|logo|symbol|emblem|ensign|commons-|wiki|\.svg|map|jack of|question|edit-|ambox|crystal|folder|portal|padlock|nuvola|stub', f['title']): continue
     status, body = get(f['thumb'] or f['url']); f['status'] = status
     if body:
