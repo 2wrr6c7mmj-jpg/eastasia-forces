@@ -6,13 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
-import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry } from '../site/js/route.js';
+import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry, onBookOf } from '../site/js/route.js';
 import { COUNTRIES, COUNTRY_CODES } from '../site/js/labels.js';
 import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
-import { buildDb, DATA_FILES, countryScope } from '../site/js/db.js';
+import { buildDb, DATA_FILES, countryScope, eachClaim as eachClaimOf } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId, shipGearClaims, homeClass as homeClassOf } from '../site/js/book.js';
 import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
@@ -1978,8 +1978,8 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
     assert.deepEqual(openDetails(html), [], m.id);
     // 畳んだ 1 行：「写真の出典」・作者・利用条件の短い名・写っている物の確度の印
     assert.ok(summary.includes('<span class="phsrc-l">写真の出典</span>'), m.id);
-    assert.ok(summary.includes(`<span class="phsrc-s">${esc(m.author)}</span>`), `${m.id}：畳んだ行に作者が無い`);
-    assert.ok(summary.includes(`<span class="phsrc-k">${esc(licenseShort(m.license))}</span>`), `${m.id}：畳んだ行に利用条件の短い名が無い`);
+    assert.ok(summary.includes(`<span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span>`), `${m.id}：畳んだ行に作者（title に全文）が無い`);
+    assert.ok(summary.includes(`<span class="phsrc-k" title="${esc(m.license.name)}">${esc(licenseShort(m.license))}</span>`), `${m.id}：畳んだ行の利用条件の短い名（title に全文）が無い`);
     assert.ok(licenseShort(m.license).length > 0 && licenseShort(m.license).length <= 14, `${m.id}：利用条件の短い名「${licenseShort(m.license)}」`);
     assert.equal(countOf(summary, `class="cf cf-${m.conf}"`), 1, m.id);
     assert.ok(!summary.includes('http'), `${m.id}：畳んだ行に URL が出ている`);
@@ -1994,7 +1994,10 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
   }
   // 利用条件の短い名：CC は名前のまま、ほかは略す
   assert.equal(licenseShort({ code: 'CC-BY-SA-4.0', name: 'CC BY-SA 4.0' }), 'CC BY-SA 4.0');
-  assert.equal(licenseShort({ code: 'PD-USGov', name: 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）' }), 'パブリックドメイン');
+  assert.equal(licenseShort({ code: 'PD-USGov', name: 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）' }), 'PD');
+  assert.equal(licenseShort({ code: 'PD-self', name: 'パブリックドメイン（作者が PD として公開）' }), 'PD');
+  // 短い名はどの写真でも 12 字まで（作者の名に幅を残す）
+  for (const m of db().media) assert.ok([...licenseShort(m.license)].length <= 12, `${m.id}：${licenseShort(m.license)}`);
   assert.equal(licenseShort({ code: 'PDL-1.0', name: '公共データ利用規約（第1.0版）（PDL1.0）' }), 'PDL1.0');
   assert.equal(licenseShort({ code: 'X-1', name: '名前（補足）' }), '名前');
   // 畳んだ 1 行は 1 行に収め、長い作者は省略記号。押せる高さ
@@ -2130,4 +2133,234 @@ test('艦級の節：諸元・武装・搭載機器などは初めは畳み、�
   assert.match(body, /<h2>諸元<\/h2><span class="fold-d">満載 [^<]+（割れ）・全長 [^<]+ m<\/span>/);
   assert.ok(body.includes('<section class="sec"><h2>概要</h2>'));
   assert.ok(body.includes('<section class="sec sec-wide"><h2>個艦 '));
+});
+
+// ---- 艦級の解説 ----
+
+import { addArticles, articleSources } from '../site/js/db.js';
+import { articleHtml, srcSummaryHtml as srcSummary } from '../site/js/book.js';
+import { ARTICLE_DIR, ARTICLE_INDEX } from '../site/js/config.js';
+
+/** data/articles/<国>.json を国ごとに読む（無い国は空） */
+const articlesByCountry = () => Object.fromEntries(COUNTRY_CODES.map((c) => {
+  const p = join(ROOT, 'data', ARTICLE_DIR, `${c}.json`);
+  return [c, existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {}];
+}));
+/** 解説を読んだ後の db（公開の出力と同じく、使う出典の一覧を渡し、国ごとの解説を足す）。countries を絞れば、その国だけ読んだ状態 */
+function dbWithArticles(countries = COUNTRY_CODES) {
+  const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
+  const all = articlesByCountry();
+  const d = buildDb({ ...raw, profiles: buildProfiles(ROOT).index, holo: buildHolo(ROOT).index, articleIndex: articleSources(all) });
+  for (const c of countries) addArticles(d, c, all[c]);
+  return d;
+}
+let artDbCache;
+const artDb = () => (artDbCache ??= dbWithArticles());
+
+test('解説：艦級の節で写真のすぐ下・「概要」の表の上に出し、初めは 1 節目だけ。「続きを読む」に残りの節の名を並べ、開くと小見出し付き', () => {
+  const d = artDb();
+  const secs = d.articles.get('CN-cls-055');
+  assert.equal(secs[0].role, '概要');
+  const body = bookBody(d, 'CN-cls-055');
+  const at = body.indexOf('<section class="sec art"><h2>解説</h2>');
+  assert.ok(at > 0);
+  assert.ok(body.indexOf('class="gallery"') < at && body.indexOf('class="holo') < at, '図と写真の後');
+  assert.ok(at < body.indexOf('<section class="sec"><h2>概要</h2>'), '「概要」の表の前');
+  const html = articleHtml(d, 'CN-cls-055');
+  const [lead, more] = html.split('<details class="art-more">');
+  assert.ok(lead.includes(esc(secs[0].v)), '1 節目の本文は畳まない');
+  for (const c of secs.slice(1)) {
+    assert.ok(!lead.includes(esc(c.v)) && more.includes(`<p class="art-p">${esc(c.v)}`), c.role);
+    assert.match(more, new RegExp(`<h3 class="art-h">${c.role}<span class="cf cf-${c.conf}"`), `${c.role} の小見出しの横に確度の印`);
+  }
+  assert.ok(!html.includes('<details class="art-more" open'), '初めは閉じる');
+  assert.ok(more.startsWith(`<summary><span class="art-more-l">続きを読む</span><span class="art-more-n">（${secs.slice(1).map((c) => c.role).join('・')}）</span></summary>`));
+  // 確度の印は節の数だけ。1 節目の印は本文の末尾
+  assert.equal(countOf(html, 'class="cf cf-'), secs.length);
+  assert.match(lead, new RegExp(`<span class="art-c"><span class="cf cf-${secs[0].conf}"`));
+});
+
+test('解説：値ごとの出典の記号と時点は値の印（.meta）の中に置き、表示の設定に従う（既定は隠す）', () => {
+  const d = artDb();
+  const html = articleHtml(d, 'JP-cls-izumo');
+  const secs = d.articles.get('JP-cls-izumo');
+  const metas = [...html.matchAll(/<span class="meta art-m">(.*?)<\/span><\/p>/g)].map((m) => m[1]);
+  assert.equal(metas.length, secs.length);
+  secs.forEach((c, i) => {
+    assert.equal(countOf(metas[i], '<a class="src"'), c.src.length, c.role);
+    assert.ok(metas[i].includes(`<span class="asof">${c.asof}</span>`));
+  });
+  // .meta の外に出典の記号・時点を置かない（css が #main .meta .src・.asof を隠す）
+  const outside = html.replace(/<span class="meta art-m">.*?<\/span><\/p>/g, '</p>');
+  assert.ok(!outside.includes('class="src"') && !outside.includes('class="asof"'));
+  // 日本の艦級の出典の記号は日本の長い頁の巻末へ飛ぶ
+  const body = bookBody(d, 'JP-cls-izumo', 'JP');
+  assert.ok(body.includes(`<a class="src" href="${bookHref('JP-WJ-izumo', 'JP')}"`));
+});
+
+test('解説：解説の無い艦級は何も出さない。1 節だけの解説は「続きを読む」を出さない。文字は esc に通す', () => {
+  const d = artDb();
+  const none = d.classes.find((c) => !d.articles.has(c.id));
+  assert.equal(articleHtml(d, none.id), '');
+  assert.ok(!bookBody(d, none.id, none.country).includes('class="sec art"'));
+  // 解説を読んでいない db でも同じ（どの節にも出ない）
+  assert.ok(!bookBody(db(), 'CN-cls-055').includes('class="sec art"'));
+  const fake = { articles: new Map([['X', [{ role: '概要', v: '<b>1 & 2</b>', src: ['A'], conf: 'low', asof: '2026-12-22' }]]]) };
+  const html = articleHtml(fake, 'X');
+  assert.ok(html.includes('&lt;b&gt;1 &amp; 2&lt;/b&gt;') && !html.includes('<b>'));
+  assert.ok(!html.includes('art-more'));
+  const two = { articles: new Map([['X', [...fake.articles.get('X'), { role: '<i>設計</i>', v: '本文', src: ['A'], conf: 'low', asof: '2026-12-22' }]]]) };
+  assert.ok(articleHtml(two, 'X').includes('（&lt;i&gt;設計&lt;/i&gt;）') && !articleHtml(two, 'X').includes('<i>'));
+});
+
+test('解説：節の末尾の「この節の出典」に解説の出典も数える', () => {
+  const d = artDb();
+  const c = d.byId.get('CN-cls-055');
+  const secs = d.articles.get(c.id);
+  const onlyArticle = [...new Set(secs.flatMap((x) => x.src))].filter((s) => {
+    let used = false;
+    eachClaimOf(c, (x) => { if (x.src.includes(s)) used = true; });
+    return !used;
+  });
+  assert.ok(onlyArticle.includes('WJ-055'), '解説だけが使う出典がある');
+  const body = bookBody(d, c.id);
+  const sum = body.slice(body.indexOf('<details class="srcsum">'));
+  for (const s of onlyArticle) assert.ok(sum.includes(`class="srcsum-a" href="${esc(bookHref(s, 'CN'))}">${s}</a>`), s);
+  // 件数：表の値と解説の節を合わせた数
+  const n = (s) => { let k = 0; eachClaimOf([c, secs], (x) => { if (x.src.includes(s)) k++; }); return k; };
+  assert.ok(sum.includes(`>WE-055</a>`) && new RegExp(`>WE-055</a>.*?<span class="srcsum-n">${n('WE-055')} 件</span>`).test(sum));
+  assert.equal(srcSummary(d, [c, secs], 'CN'), sum.slice(0, sum.indexOf('</details>') + '</details>'.length));
+});
+
+test('解説：解説だけが使う出典も、その国の巻末の出典に載り、# で引ける（ほかの国の頁には載せない。解説を読む前から分かる）', () => {
+  const all = articlesByCountry();
+  const index = articleSources(all);
+  assert.deepEqual(Object.keys(index), COUNTRY_CODES);
+  assert.ok(index.JP.includes('JP-WJ-izumo') && index.CN.includes('WJ-055') && !index.CN.includes('JP-WJ-izumo'));
+  assert.deepEqual(index.TW, [...index.TW].sort());
+  // 日本の解説をまだ読んでいない（中国だけ読んだ）db でも、出典の国は決まっている
+  const d = dbWithArticles(['CN']);
+  assert.ok(!d.articles.has('JP-cls-izumo') && d.articles.has('CN-cls-055'));
+  assert.deepEqual([...d.srcCountries.get('JP-WJ-izumo')], ['JP']);
+  assert.ok(locate(d, 'JP-WJ-izumo', 'JP') && !locate(d, 'JP-WJ-izumo', 'CN'));
+  assert.ok(countryScope(d, 'JP').sources.some((s) => s.id === 'JP-WJ-izumo'));
+  assert.ok(!countryScope(d, 'CN').sources.some((s) => s.id === 'JP-WJ-izumo'));
+  // 読んだ後は、巻末の出典の行に使う行の数が出る
+  const full = artDb();
+  assert.ok(full.srcUses.get('JP-WJ-izumo').has('JP-cls-izumo'));
+  assert.match(bookBody(full, 'part-src', 'JP'), /id="s-JP-WJ-izumo">[\s\S]*?・1 行で使用/);
+  // 一覧の無い db（解説なし）は今までと同じ
+  assert.equal(db().articles.size, 0);
+});
+
+test('解説：崩れた中身（配列でない・別の国の艦級・無い艦級・本文の無い節）は足さず、頁は描ける', () => {
+  const d = dbWithArticles([]);
+  addArticles(d, 'CN', null);
+  addArticles(d, 'JP', ['x']);
+  addArticles(d, 'KR', {
+    'CN-cls-055': [{ role: '概要', v: '別の国のファイル', src: ['WE-055'], conf: 'low' }],
+    'KR-cls-nope': [{ role: '概要', v: '無い艦級', src: ['WE-055'], conf: 'low' }],
+    'KR-ship-nope': 'x',
+  });
+  const kr = d.classes.find((c) => c.country === 'KR');
+  addArticles(d, 'KR', { [kr.id]: [{ role: '概要', v: '', src: [] }, null, { role: '概要', src: ['X'] }] });
+  assert.equal(d.articles.size, 0);
+  assert.deepEqual([...d.articlesLoaded].sort(), ['CN', 'JP', 'KR']);
+  assert.ok(bookBody(d, kr.id, 'KR').length > 0);
+  assert.deepEqual(articleSources({ CN: null, JP: { a: 'x', b: [null, { src: ['S'] }] } }), { CN: [], JP: ['S'] });
+});
+
+test('解説：どの国の長い頁も、解説を足した後で骨組みと全節が描け、解説のある艦級の節には必ず解説が出る', () => {
+  const d = artDb();
+  let n = 0;
+  for (const country of COUNTRY_CODES) {
+    assert.ok(bookSkeleton(d, country).length > 0, country);
+    for (const c of countryScope(d, country).classes) {
+      const body = bookBody(d, c.id, country);
+      assert.equal(body.includes('<section class="sec art">'), d.articles.has(c.id), c.id);
+      if (d.articles.has(c.id)) n++;
+    }
+  }
+  assert.equal(n, d.articles.size);
+  assert.equal(n, Object.values(articlesByCountry()).reduce((k, a) => k + Object.keys(a).length, 0), 'data の解説がすべて出る');
+});
+
+test('解説：長い頁の高さの見込みに解説の分（閉じた所）を足す。解説の無い艦級は変わらない', () => {
+  const plain = db();
+  const d = artDb();
+  for (const id of ['CN-cls-055', 'JP-cls-izumo', 'CN-cls-022']) {
+    const [n0, w0] = estimate(plain, plain.byId.get(id));
+    const [n1, w1] = estimate(d, d.byId.get(id));
+    const lead = [...d.articles.get(id)[0].v].length;
+    // 狭い画面は 1 行 26 字・27px、見出しと余白 50px、「続きを読む」の行
+    assert.ok(n1 - n0 >= EST.art.narrow[0] + Math.ceil(lead / EST.art.narrow[1]) * EST.art.narrow[2], id);
+    assert.ok(w1 - w0 > 0 && w1 - w0 < n1 - n0, `${id}：広い画面は 1 行が長い分だけ低い`);
+  }
+  const none = d.classes.find((c) => !d.articles.has(c.id));
+  assert.deepEqual(estimate(d, none), estimate(plain, plain.byId.get(none.id)));
+  // 見本の 055 は、幅 390px で測った 357px・1280px で測った 232px と 4px までで合う
+  const [n0, w0] = estimate(plain, plain.byId.get('CN-cls-055'));
+  const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
+  assert.ok(Math.abs(n1 - n0 - 357) <= 4 && Math.abs(w1 - w0 - 232) <= 4, `${n1 - n0}・${w1 - w0}`);
+});
+
+test('解説：公開の出力に、どの国の解説のファイル（無い国は空）と、解説が使う出典の一覧がある', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-art-'));
+  try {
+    await buildSite(join(out, 'dist'));
+    const all = articlesByCountry();
+    for (const c of COUNTRY_CODES) {
+      assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', 'data', ARTICLE_DIR, `${c}.json`), 'utf8')), all[c], c);
+    }
+    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', ARTICLE_INDEX), 'utf8')), articleSources(all));
+    // 解説を classes.json に混ぜない（長い頁はその国の分だけを読む）
+    assert.ok(!readFileSync(join(out, 'dist/data/classes.json'), 'utf8').includes(all.CN['CN-cls-055'][0].v.slice(0, 20)));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('解説：画面は長い頁を描く前にその国の解説だけを読み、読めなくても頁を描く', () => {
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  assert.match(app, /fetch\(`\$\{DATA_BASE\}\$\{ARTICLE_DIR\}\$\{country\}\.json`\)\.then\(\(r\) => \(r\.ok \? r\.json\(\) : \{\}\)\)\.catch\(\(\) => \(\{\}\)\)/);
+  assert.match(app, /if \(route\.page === 'book' && !db\.articlesLoaded\.has\(routeCountry\(route\)\)\) \{/);
+  // 読み終えたとき、# がまだその国の長い頁のときだけ描く（読み込みの間に移った別の頁を描き直さない）
+  const then = /fetchArticles\(country\)\.then\(\(a\) => \{([\s\S]*?)\}\);/.exec(app)[1];
+  assert.match(then, /if \(onBookOf\(location\.hash, country\)\) draw\(\);/);
+  assert.equal(countOf(then, 'draw()'), 1, '条件なしの draw() を置かない');
+  assert.ok(!Object.values(DATA_FILES).some((f) => f.includes('articles')), '起動のときに全部の国の解説を読まない');
+  assert.ok(app.includes('ARTICLE_INDEX'));
+});
+
+test('解説：「続きを読む」は押せる大きさ（44px 以上）で、本文は表の値より少し大きく行間を広く', () => {
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(/\.art-more > summary \{([^}]+)\}/.exec(css)[1], /min-height: 44px;/);
+  assert.match(/\.bk-body \.art \.art-p \{([^}]+)\}/.exec(css)[1], /font-size: 14\.5px; line-height: 1\.85;/);
+  assert.match(css, /\.art-more > summary::-webkit-details-marker \{ display: none; \}/);
+});
+
+test('使い方の頁：「解説」の説明（運営が書いた文・CC BY-SA 4.0・数字はデータベースの値・割れは割れと書く）', () => {
+  const { html } = page('#/guide');
+  const sec = /<h2>解説<\/h2>([\s\S]*?)<\/section>/.exec(html)[1];
+  for (const w of ['続きを読む', '運営が書いた文章', 'Wikipedia', 'CC BY-SA 4.0', 'このデータベースの値に合わせ', '割れる', '確度', 'この節の出典']) assert.ok(sec.includes(w), w);
+  assert.ok(html.indexOf('<h2>長い頁</h2>') < html.indexOf('<h2>解説</h2>') && html.indexOf('<h2>解説</h2>') < html.indexOf('<h2>値の印</h2>'));
+});
+
+test('解説：遅れて届いた解説で描き直すのは、# がまだその国の長い頁のときだけ（使い方・ほかの国・最初の画面へ移っていたら描かない）', () => {
+  // 再現：中国の長い頁 → #/book?country=JP（読み込み中）→ すぐ #/guide。読み終えても使い方の頁を描き直さない
+  assert.equal(onBookOf('#/guide', 'JP'), false);
+  assert.equal(onBookOf('#/', 'JP'), false);
+  assert.equal(onBookOf('#/?country=JP', 'JP'), false);
+  assert.equal(onBookOf('#/find?by=type&country=JP', 'JP'), false);
+  assert.equal(onBookOf('#/unit/JP-unit-jmsdf', 'JP'), false);
+  assert.equal(onBookOf('#/book', 'JP'), false, '中国の長い頁へ戻っていた');
+  assert.equal(onBookOf('#/book/CN-cls-055', 'JP'), false);
+  assert.equal(onBookOf('#/nope', 'JP'), false);
+  // まだその国の長い頁（別の節へ飛んでいても）なら描く
+  assert.equal(onBookOf('#/book?country=JP', 'JP'), true);
+  assert.equal(onBookOf('#/book/JP-cls-izumo', 'JP'), true);
+  assert.equal(onBookOf('#/book/part-src?country=JP', 'JP'), true);
+  assert.equal(onBookOf('#/class/JP-cls-izumo', 'JP'), true, '前の形の # も長い頁');
+  assert.equal(onBookOf('#/book', 'CN'), true);
+  assert.equal(onBookOf('#/book/CN-ship-101', 'CN'), true);
 });

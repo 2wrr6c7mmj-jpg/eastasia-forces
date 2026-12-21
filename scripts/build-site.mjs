@@ -2,13 +2,15 @@
 // 使い方：node scripts/build-site.mjs [出力の置き場] [--images] [--cache <キャッシュの置き場>]
 // - site/ の中身をそのまま写す（index.html の {{SITE_NAME}} は site/js/config.js のサイト名に置き換える）
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
+// - 艦級の解説（data/articles/<国>.json）は data/ と一緒に写す。解説の無い国には空のファイルを置き、
+//   解説が使う出典の一覧（国 → 出典の記号）を articles.json に置く（画面は開いた国の解説だけを読む）
 // - profiles/ の側面図（index.json の drawn）を profiles/<艦級>.<hash>.svg に、一覧を profiles.json に置く（scripts/profiles.mjs）。
 //   色はサイトの色の段に合わせて直す。出典の文字は図に残す
 // - profiles/holo/ の立体のデータを艦級ごとに holo/<艦級>.<hash>.json に、一覧を holo.json に、
 //   描く道具（npm の three）を vendor/three.<hash>.js に置く（scripts/holo.mjs）
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
 //   取り込めた写真の一覧は img-files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchImages, writeImgIndex, warningLine } from './fetch-images.mjs';
@@ -54,6 +56,17 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
     if (f.endsWith('.json')) put(rel, JSON.stringify(JSON.parse(readFileSync(f, 'utf8'))));
     else if (f.endsWith('.md')) put(rel, readFileSync(f));
   }
+  // 艦級の解説：どの国にもファイルを置き（無い国は空）、使う出典の一覧を作る
+  const { COUNTRY_CODES } = await import(pathToFileURL(join(root, 'site/js/labels.js')).href);
+  const { articleSources } = await import(pathToFileURL(join(root, 'site/js/db.js')).href);
+  const { ARTICLE_DIR, ARTICLE_INDEX } = await import(pathToFileURL(join(root, 'site/js/config.js')).href);
+  const articles = {};
+  for (const c of COUNTRY_CODES) {
+    const p = join(root, 'data', ARTICLE_DIR, `${c}.json`);
+    articles[c] = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
+    if (!existsSync(p)) put(join('data', ARTICLE_DIR, `${c}.json`), '{}');
+  }
+  put(ARTICLE_INDEX, JSON.stringify(articleSources(articles)));
   const classIds = new Set(JSON.parse(readFileSync(join(root, 'data/classes.json'), 'utf8')).map((c) => c.id));
   const profiles = buildProfiles(root, classIds);
   for (const f of profiles.files) put(f.path, f.buf);

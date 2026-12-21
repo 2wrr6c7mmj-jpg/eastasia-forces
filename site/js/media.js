@@ -21,11 +21,11 @@ const isLocalImg = (p) => typeof p === 'string' && /^img\/[A-Za-z0-9][A-Za-z0-9.
 
 /**
  * 畳んだ 1 行に出す利用条件の短い名（全文の名前と条文への link は開いた中）。
- * CC は名前のまま（CC BY-SA 4.0）。ほかは略した名。決まりの外の記号は、名前の括弧の前まで
+ * CC は名前のまま（CC BY-SA 4.0）。ほかは略した名（パブリックドメインは「PD」。作者の名に幅を残す）。決まりの外の記号は、名前の括弧の前まで
  */
 export function licenseShort(license) {
   const code = license?.code ?? '';
-  if (/^PD-/.test(code)) return 'パブリックドメイン';
+  if (/^PD-/.test(code)) return 'PD';
   if (code === 'PDL-1.0') return 'PDL1.0';
   if (code === 'GSTOU-2.0') return '政府標準利用規約 2.0';
   if (code === 'OGL-UK-3.0') return 'OGL v3.0';
@@ -34,7 +34,7 @@ export function licenseShort(license) {
 
 /**
  * 写真 1 枚（縮小と、畳んだ「写真の出典」）。
- * 畳んだ 1 行は「写真の出典」・作者（長ければ省略記号）・利用条件の短い名・写っている物の確度の印。
+ * 畳んだ 1 行は「写真の出典」・作者（長ければ省略記号。title に全文）・利用条件の短い名（title に名前の全文）・写っている物の確度の印。
  * 開くと credit・利用条件の名前（条文への link）・元の頁・題（CC 3.0 以前）と、写っている物の根拠。
  * src は取り込んだ画像の道筋（img/<写真の ID>.<拡張子>）。無ければ画像の代わりに「写真を読み込めません」を出す。
  * 押して開く先は Commons の頁（page_url）。
@@ -48,7 +48,7 @@ export function photoHtml(m, { src } = {}) {
 ${img}
 <figcaption>
 ${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}
-<details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s">${esc(m.author)}</span><span class="phsrc-k">${esc(licenseShort(m.license))}</span>${confBadge(m.conf)}</summary>
+<details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span><span class="phsrc-k" title="${esc(m.license?.name ?? '')}">${esc(licenseShort(m.license))}</span>${confBadge(m.conf)}</summary>
 <div class="credit">${esc(m.credit)}</div>
 <div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</div>
 ${isOldCc(m.license.code) && m.commons_file ? `<div class="ttl">題：${esc(m.commons_file)}</div>` : ''}

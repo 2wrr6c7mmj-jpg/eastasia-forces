@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "articles.schema.json",
+  "title": "艦級の解説（国ごとのファイル articles/<国>.json）",
+  "description": "艦級の ID → 節の並び。節は claim の形（v＝本文、role＝節の名）。1 節目は「概要」",
+  "type": "object",
+  "propertyNames": {
+    "$ref": "defs.schema.json#/$defs/classId"
+  },
+  "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+      "type": "object",
+      "required": [
+        "role",
+        "v",
+        "src",
+        "conf",
+        "asof"
+      ],
+      "properties": {
+        "role": {
+          "description": "節の名（1 節目は「概要」。同じ艦級の中で重ならない）",
+          "$ref": "defs.schema.json#/$defs/text"
+        },
+        "v": {
+          "description": "本文（1 段落。改行なし）",
+          "$ref": "defs.schema.json#/$defs/text"
+        },
+        "src": {
+          "$ref": "defs.schema.json#/$defs/srcList"
+        },
+        "conf": {
+          "description": "節の要の事実の確度",
+          "$ref": "defs.schema.json#/$defs/conf"
+        },
+        "asof": {
+          "description": "書いた日",
+          "$ref": "defs.schema.json#/$defs/fullDate"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
