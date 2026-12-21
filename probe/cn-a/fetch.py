@@ -19,7 +19,7 @@ def get(url):
             return f'network: {e}', None
     return 'retry', None
 def api(p, base=API):
-    for attempt in range(2):
+    for attempt in range(4):
         status, body = get(base + urllib.parse.urlencode(dict(p, action='query', format='json')))
         d = json.loads(body) if body else {}
         time.sleep(1.5)
@@ -69,7 +69,7 @@ for line in lines('queries.txt'):
     else:
         st, d = api(dict(II, titles='File:' + term)); log.append({'kind': kind, 'term': term, 'status': st, 'n': take(d, 'f:' + term)})
 for i, f in enumerate(files.values()):
-    if i >= 260: break
+    if i >= 70: break
     if f['w'] < 300 or re.search(r'(?i)flag|icon|logo|symbol|emblem|ensign|commons-|wiki|\.svg|map|jack of|question|edit-|ambox|crystal|folder|portal|padlock|nuvola|stub', f['title']): continue
     status, body = get(f['thumb'] or f['url']); f['status'] = status
     if body:
