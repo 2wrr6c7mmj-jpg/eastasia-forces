@@ -10,7 +10,7 @@ import {
   claimTexts, classText, shipText, eqText, matches, sortClasses, shipRows, classRows, eqRows,
 } from './parts.js';
 import { home, find, hullResults } from './finder.js';
-import { book } from './book.js';
+import { book, srcSummaryHtml } from './book.js';
 
 // 文字の検索（小さく残す）
 function search(db, route) {
@@ -60,6 +60,7 @@ function placeHtml(db, pl) {
     sec(`部隊 ${units.length}`, units.length ? `<div class="rows">${units.map((u) => `<a class="row" href="${hrefOf(u.id)}"><span class="c-name">${esc(nameOf(db, u.id))}</span><span class="c-sub">${esc(firstValue(u.echelon) ?? '')}</span></a>`).join('')}</div>` : ''),
     sec(`母港の個艦 ${ships.length}`, ships.length ? shipRows(db, ships) : ''),
     sec(`建造した艦級 ${built.length}`, built.length ? classRows(db, sortClasses(db, built)) : ''),
+    srcSummaryHtml(db, [pl], rowCountry(pl), 'この頁の出典'),
   ]);
   return { title: nameOf(db, pl.id), html };
 }
@@ -88,6 +89,7 @@ function unitHtml(db, u) {
       ['下の部隊', kids.map((k) => link(db, k.id)).join('・')],
     ]) + rowNote(u.note)),
     sec(`個艦 ${ships.length}`, ships.length ? shipRows(db, ships, { showPort: true }) : ''),
+    srcSummaryHtml(db, [u], rowCountry(u), 'この頁の出典'),
   ]);
   return { title: nameOf(db, u.id), html };
 }
@@ -113,7 +115,7 @@ function guide() {
 </ul>`),
     sec('値の印', `<dl class="kv legend">
 <dt>確度</dt><dd><span class="cf cf-high">高</span> 公式・メーカー・輸出元の数字 <span class="cf cf-medium">中</span> 信頼できる二次資料（Wikipedia を含む） <span class="cf cf-low">低</span> 推定・出どころの分からない数字・「主張」「要出典」と書かれた数字・Wikipedia の中で割れる数字</dd>
-<dt>出典</dt><dd><a class="src" href="${hashOf('book', 'part-src')}">WE-055</a> のような記号。指すと記事名、押すと巻末の出典（記事名・URL・取得日・利用条件）</dd>
+<dt>出典</dt><dd><a class="src" href="${hashOf('book', 'part-src')}">WE-055</a> のような記号。指すと記事名、押すと巻末の出典（記事名・URL・取得日・利用条件）。値ごとの記号と時点は初めは隠してあり、上の帯の表示の設定で出せます。節・頁の終わりの「この節の出典」「この頁の出典」と、巻末の「出典」は押すと開きます</dd>
 <dt>時点</dt><dd><span class="asof">2026-12-10</span> その値の時点</dd>
 <dt>注・補足</dt><dd><span class="note-mark">注</span> は値ごと、<span class="note-mark">補足</span> は艦級・個艦ごとの書き添え。押すと開きます</dd>
 <dt>割れ</dt><dd><span class="split-badge">割れ</span> 出典どうしで値が違うとき。両方の値を並べます</dd>
@@ -123,16 +125,16 @@ function guide() {
 <dt>前提</dt><dd>射程・探知距離の目標（種類・RCS）。書かれていない値は「前提なし」</dd>
 </dl>`),
     sec('写真', `<ul class="plain">
-<li>写真の下に作者の表示（credit）、利用条件の名前（条文への link）、元の頁への link があります。CC の 3.0 以前の写真は題（ファイル名）も出します</li>
+<li>写真の下の「写真の出典」の行に、作者と利用条件の名前を出しています。押すと開き、作者の表示（credit）、利用条件の名前（条文への link）、元の頁への link が出ます。CC の 3.0 以前の写真は題（ファイル名）も出します</li>
 <li>写真は写真ごとの利用条件で使えます。縮小のほかは加工せず、切り抜きません</li>
 <li>写真を押すと Wikimedia Commons の写真の頁が開きます</li>
-<li>「写っている物」を開くと、確度・根拠・目で確かめたかが出ます</li>
+<li>「写真の出典」の行の右の印は、写っている物の確度です。開くと「写っている物」の根拠・目で確かめたかが出ます</li>
 </ul>`),
     sec('立体と側面図', `<ul class="plain">
 <li>艦級の写真の上に、艦級の立体を出しています。横になぞる（PC はドラッグか左右の矢印キー）と回り、縦になぞると頁が送られます。押すと大きく開き、指でなぞって回し、2 本指で拡大・縮小できます（PC はドラッグとホイール）。「閉じる」・図の外・スマホの「戻る」で閉じます</li>
 <li>立体は側面図と全長・全幅・喫水から起こした推定で、幅・断面・上部構造の奥行きは概略です。色は国で分けています（中国・ロシア・北朝鮮は赤、日本・米国・韓国は青、台湾は緑）。艦の右舷の横の海面に置いた小さな形は、大きさの目安の乗用車（全長 4.5 m）です（絵は艦と同じ国の色）。動きを減らす設定の端末では、立ち上げの動きと自動の回転を出しません</li>
 <li>立体のデータの無い艦級と、立体を描けない端末では、艦を真横から見た外形の図（側面図）を出します。押すと大きく開き、狭い画面では図を横に送って見られます</li>
-<li>図は Shipbucket の線図、写真、米海軍情報局（ONI）の識別ガイドのシルエットから外形を描いたものです。立体・図の下に元の図・写真の作者と利用条件、元の頁への link があります</li>
+<li>図は Shipbucket の線図、写真、米海軍情報局（ONI）の識別ガイドのシルエットから外形を描いたものです。立体・図の下の「形の出典と作り方」「図の出典」を押すと、元の図・写真の作者と利用条件、元の頁への link が出ます</li>
 <li>立体と図は元の図・写真の利用条件で使えます。Shipbucket の図から描いた図とその立体は CC BY-NC 4.0（非営利に限る）、CC BY-SA の写真から描いた図は同じ CC BY-SA です</li>
 </ul>`),
     sec('利用条件', `<p>データの多くは Wikipedia の記事を元に変更して作成しました（値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています）。Wikipedia を元にしたデータは ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します。元の記事は各値の出典の記号からたどれ、著作者は各記事の履歴で示されます。</p>
