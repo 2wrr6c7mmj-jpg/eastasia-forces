@@ -18,10 +18,13 @@ def get(url):
             if attempt < 5: time.sleep(10); continue
             return f'network: {e}', None
     return 'retry', None
-def api(p):
-    status, body = get(API + urllib.parse.urlencode(dict(p, action='query', format='json')))
-    d = json.loads(body) if body else {}
-    time.sleep(1.2)
+def api(p, base=API):
+    for attempt in range(5):
+        status, body = get(base + urllib.parse.urlencode(dict(p, action='query', format='json')))
+        d = json.loads(body) if body else {}
+        time.sleep(1.5)
+        if (d.get('error') or {}).get('code') != 'cirrussearch-too-busy-error': break
+        time.sleep(20 * (attempt + 1))
     return status, d
 def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
 def lines(n):
@@ -60,10 +63,14 @@ for line in lines('queries.txt'):
     elif kind == 'search':
         st, d = api(dict(II, generator='search', gsrsearch=term, gsrnamespace='6', gsrlimit='30'))
         log.append({'kind': kind, 'term': term, 'status': st, 'err': d.get('error'), 'n': take(d, 'q:' + term)})
+    elif kind.startswith('wiki:'):
+        st, d = api(dict(II, generator='images', titles=term, redirects='1', gimlimit='100'), f'https://{kind[5:]}.wikipedia.org/w/api.php?')
+        log.append({'kind': kind, 'term': term, 'status': st, 'err': d.get('error'), 'n': take(d, 'w:' + kind[5:] + ':' + term)})
     else:
         st, d = api(dict(II, titles='File:' + term)); log.append({'kind': kind, 'term': term, 'status': st, 'n': take(d, 'f:' + term)})
 for i, f in enumerate(files.values()):
     if i >= 700: break
+    if f['w'] < 300 or re.search(r'(?i)flag|icon|logo|symbol|emblem|ensign|commons-|wiki|\.svg|map|jack of|question|edit-|ambox|crystal|folder|portal|padlock|nuvola|stub', f['title']): continue
     status, body = get(f['thumb'] or f['url']); f['status'] = status
     if body:
         ext = 'png' if body[:4] == b'\x89PNG' else 'jpg'

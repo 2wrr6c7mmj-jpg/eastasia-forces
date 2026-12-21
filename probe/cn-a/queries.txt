@@ -1,31 +1,99 @@
-catsearch	Type 093 submarine
-catsearch	Type 094 submarine
-catsearch	Type 092 submarine
-catsearch	Type 039 submarine
-catsearch	Type 035 submarine
-catsearch	Type 032 submarine
-catsearch	Type 076
-catsearch	Type 072 landing ship
-catsearch	Type 073 landing ship
-catsearch	Kilo class submarine China
-catsearch	Type 054A frigate
+file	LHD Sichuan.jpg
+file	LHD Sichuan twin island.jpg
+file	Sichuanfirsttrial.jpg
+file	Heavy-lift ship Sea Teal carrying Chinese Kilo submarine.jpg
+file	365号基洛级潜艇.jpg
+file	365号基洛级潜艇 3.jpg
+file	365号基洛级潜艇 2.jpg
+file	365号基洛级潜艇舰岛.jpg
+file	Chinese Kilo in service.jpg
+file	Sous-marin Huangpu river Shanghai.JPG
+file	Two China PLA navy 073A landing ship.jpg
+file	Jin (Type 094) Class Ballistic Missile Submarine.JPG
+file	Type 094 SSBN.JPG
+file	Yuan (Type 039A) Class Attack Submarine.JPG
+file	Chinese Type 039A submarine.jpg
+file	Song-class Submarine 1.jpg
+file	Song-class Submarine 2.jpg
+file	Song-class Submarine 3.jpg
+file	Song-class Submarine 4.jpg
+file	Song-class Submarine 5.jpg
+file	Type 039G submarine.jpg
+file	Submarine - panoramio (2).jpg
+file	Type 035 Submarine Great Wall-175.jpg
+file	Weixin Image 20090412.jpg
+file	Song Class submarine 324.jpg
+wiki:en	Type 072III landing ship
+wiki:en	Type 072II landing ship
+wiki:en	Type 093 submarine
+wiki:en	Type 094 submarine
+wiki:en	Type 032 submarine
+wiki:en	Type 092 submarine
+wiki:en	Type 039A submarine
+wiki:en	Type 035 submarine
+wiki:en	Type 073 landing ship
+wiki:en	Type 096 submarine
+wiki:en	Type 095 submarine
+wiki:en	Type 039 submarine
+wiki:en	Kilo-class submarine
+wiki:en	Type 054A frigate
+wiki:en	Type 004 aircraft carrier
+wiki:en	Type 076 landing helicopter dock
+wiki:en	People's Liberation Army Navy Submarine Force
+wiki:en	Chinese landing ship Sichuan
+wiki:zh	072III型坦克登陆舰
+wiki:zh	072-III型坦克登陆舰
+wiki:zh	093型核潜艇
+wiki:zh	094型核潜艇
+wiki:zh	032型潜艇
+wiki:zh	092型核潜艇
+wiki:zh	039A型潜艇
+wiki:zh	035型潜艇
+wiki:zh	073型登陆舰
+wiki:zh	096型核潜艇
+wiki:zh	095型核潜艇
+wiki:zh	039型潜艇
+wiki:zh	基洛级潜艇
+wiki:zh	076型两栖攻击舰
+wiki:zh	004型航空母舰
+wiki:zh	054A型导弹护卫舰
+wiki:zh	四川号两栖攻击舰
+wiki:zh	中国人民解放军海军潜艇部队
+wiki:ja	072型揚陸艦
+wiki:ja	093型原子力潜水艦
+wiki:ja	094型原子力潜水艦
+wiki:ja	032型潜水艦
+wiki:ja	092型原子力潜水艦
+wiki:ja	039A型潜水艦
+wiki:ja	035型潜水艦
+wiki:ja	073型揚陸艦
+wiki:ja	096型原子力潜水艦
+wiki:ja	095型原子力潜水艦
+wiki:ja	039型潜水艦
+wiki:ja	キロ型潜水艦
+wiki:ja	076型強襲揚陸艦
+wiki:ja	054型フリゲート
+wiki:ja	漢級原子力潜水艦領海侵犯事件
+wiki:ja	中国人民解放軍海軍
+search	insource:"mod.go.jp" 潜水艦
+search	insource:"mod.go.jp" submarine
+search	insource:"mod.go.jp" 揚陸艦 中国
+search	insource:"mod.go.jp" Yuting
+search	incategory:"Files from the Joint Staff of Japan" submarine
+search	Shang class submarine
+search	Jin class submarine
+search	Yuan class submarine
+search	Yuting class
+search	Yunshu class
+search	Type 072III
+search	PLA Navy landing ship 9
+search	Chinese Kilo submarine
+search	Chinese navy submarine 2019 parade
 search	Type 093 submarine
-search	Shang-class submarine
-search	Type 094 submarine
-search	Jin-class submarine
-search	Type 096 submarine
 search	Type 032 submarine
-search	Type 039A submarine
-search	Yuan-class submarine
-search	Type 072III landing ship
-search	Yuting-class landing ship
-search	Type 073A landing ship
-search	Type 076 landing helicopter dock
-search	Type 004 aircraft carrier
-search	Type 054A frigate 543
-search	insource:"統合幕僚監部" 潜水艦 中国
-search	insource:"mod.go.jp" submarine China
-search	insource:"mod.go.jp" landing ship China
-search	Chinese submarine surfaced East China Sea
-search	Long March 6 submarine
-search	Kilo-class submarine PLAN
+search	中国海军 潜艇
+search	PLANS LST
+search	Linfen frigate
+search	Ordos frigate 580
+search	PLA Navy submarine RIMPAC
+search	Chinese submarine Qingdao
