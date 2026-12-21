@@ -939,8 +939,8 @@ test('建造所が kind の無い場所を指すと注意', () => {
   assert.ok(warnings.some((w) => w.message.includes('kind の無い場所')));
 });
 
-/** 内部の部署名（数字か漢数字の後に「部」。間の空白も見る）。「一部」はふつうの言葉なので見ない */
-const DEPT_NAME_RE = /[0-9０-９二三四五六七八九][ 　]*部/;
+/** 内部の部署名（数字か漢数字の後に「部」。間の空白も見る）。「一部」はふつうの言葉なので見ない。番号の付く「部隊」（第 167 部隊など）は部隊の名なので見ない */
+const DEPT_NAME_RE = /[0-9０-９二三四五六七八九][ 　]*部(?!隊)/;
 
 test('公開の文書・見本・スキーマ・データ・スクリプト・試験（試験の名前を含む）・画面に内部の部署名（〇部）が無い', () => {
   const list = (dir, ext) => readdirSync(join(ROOT, dir), { recursive: true })
@@ -961,7 +961,7 @@ test('部署名の確かめは、数字と「部」の間に空白があって�
   // 試験の文そのものが確かめに掛からないよう、数字と「部」を分けて書く
   const bu = '部';
   for (const ng of [`2${bu}`, `2 ${bu}の選んだ`, `３${bu}`, `三${bu}`]) assert.ok(DEPT_NAME_RE.test(ng), ng);
-  for (const ok of ['一部の値', '内部', '全部', '部隊']) assert.ok(!DEPT_NAME_RE.test(ok), ok);
+  for (const ok of ['一部の値', '内部', '全部', '部隊', `第167${bu}隊`, `第 167 ${bu}隊`]) assert.ok(!DEPT_NAME_RE.test(ok), ok);
 });
 
 // ---- 艦級の状態 ----
