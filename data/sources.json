@@ -2156,6 +2156,1126 @@
     "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造数を 82 隻（本文に 81 隻とも）と書き、英・中 WP の 60 隻と割れる。乗員 14 名も data（12）と割れる"
   },
   {
+    "id": "WJ-001",
+    "kind": "web",
+    "title": "日 WP「遼寧 (空母)」",
+    "url": "https://ja.wikipedia.org/wiki/遼寧_(空母)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。大連での工事の経過（2005 年の入渠、2008 年末からの本格的な工事）、スキージャンプ台の角度、昇降機の位置に使う。諸元は『世界の艦船』の値（満載 59,439 t・全長 304.5 m・速力 30 kt・乗員 1,334＋626＋40 人）で data と違う。海紅旗-10 は 2 基、対潜ロケットは RBU-6000 と書く（data は 3 基・RBU-12000）"
+  },
+  {
+    "id": "WJ-002",
+    "kind": "web",
+    "title": "日 WP「山東 (空母)」",
+    "url": "https://ja.wikipedia.org/wiki/山東_(空母)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦橋が 2 段であること、レーダーが 346A 型に替わったこと、全長の別の値に使う。全長 315.5 m・満載 67,000 t・速力 30 kt（『世界の艦船』）で data（305 m・6 万〜7 万 t・31 kt）と違う。格納庫は 168×30 m と書く"
+  },
+  {
+    "id": "WZ-003",
+    "kind": "web",
+    "title": "中 WP「福建號航空母艦」",
+    "url": "https://zh.wikipedia.org/wiki/福建號航空母艦",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「福建号航空母舰」はこの頁への転送。data/sources.json に 003 型の中国語版の行が無かったので足した。就役後の動き（2025-12-16 に台湾海峡、12-18 に青島着）、報道官の母港の説明（三亜軍港）、搭載機と武装の基数（海紅旗-10 ×4・1130 型 ×4）、機関（ボイラー 8・タービン 4）に使う"
+  },
+  {
+    "id": "WJ-003",
+    "kind": "web",
+    "title": "日 WP「福建 (空母)」",
+    "url": "https://ja.wikipedia.org/wiki/福建_(空母)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。カタパルトの配置（艦首側 2・着艦甲板 1）、武装の基数（1130 型 ×3・海紅旗-10 ×4）、2025-12 の青島入港と 2026-06 の三亜への移動に使う。機関を統合電気推進、レーダーを 346B 型と書く（data に無い値）"
+  },
+  {
+    "id": "WJ-075",
+    "kind": "web",
+    "title": "日 WP「075型強襲揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/075型強襲揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。071 型からの流れ、艦内の配置、昇降機の位置、固定翼機を想定しない点、兵員約 1,600 人の値に使う。速力は 22 kt と書く（data は 23 kt）"
+  },
+  {
+    "id": "WJ-071",
+    "kind": "web",
+    "title": "日 WP「071型揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/071型揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。サン・アントニオ級との対比、上部構造の配置、2010-06 のアデン湾派遣、2017-07 のジブチへの輸送に使う。2026 年の建造再開と広州での建造の記述は出典が付いておらず、本文に使っていない"
+  },
+  {
+    "id": "WJ-052D",
+    "kind": "web",
+    "title": "日 WP「昆明級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/昆明級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「052D型駆逐艦」はこの頁への転送。頁の冒頭に出典の示し方についての注意の札がある。052C 型からの設計の引き継ぎ、直-9C と直-20 の関係、052DL 型のレーダーの変更、2019-10 の「太原」の横須賀寄港、2025-08-11 の「桂林」の衝突に使う"
+  },
+  {
+    "id": "WJ-052C",
+    "kind": "web",
+    "title": "日 WP「蘭州級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/蘭州級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「052C型駆逐艦」はこの頁への転送。開発の背景（台湾海峡危機・052B 型との並行）、艦橋が 1 層高いこと、VLS の配置と「中国海軍で初の VLS」、通称「中華イージス」に使う。脚注は Wertheim 2013・『世界の艦船』。data と違う値：蘭州の就役 2004-10-18（data は 2004-07-18 と 2005-10-18）、長春の進水 2010-10-28（英 WP は 11-28）、追加建造の開始 2009 年（英 WP は 2010 年まで起工なし）"
+  },
+  {
+    "id": "WJ-052B",
+    "kind": "web",
+    "title": "日 WP「広州級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/広州級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「052B型駆逐艦」の題は誤り頁が返る。052C 型の備え・比較という位置づけの見方、船体の元（051B 型）に使う。本文に脚注が少ない。data と違う値：武漢の就役 2004-07-17（data は 2004-12）、ディーゼルを MTU 20V956TB92 とする（data は 12V1163TB83）、起工 1999・2000 年（英 WP は 2001 年に建造開始）"
+  },
+  {
+    "id": "WJ-051C",
+    "kind": "web",
+    "title": "日 WP「瀋陽級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/瀋陽級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。052C 型の備え・比較という位置づけの見方、VLS の配置（艦橋前 2・後部 4）、格納庫が無い理由に使う。data と違う値：機関を CODOG（MTU ディーゼルとウクライナ製ガスタービン）とし、蒸気タービンは異説として添える（data は英・中 WP の蒸気タービン）。本文に脚注が無い"
+  },
+  {
+    "id": "WJ-051B",
+    "kind": "web",
+    "title": "日 WP「深圳 (駆逐艦)」",
+    "url": "https://ja.wikipedia.org/wiki/深圳_(駆逐艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2007-11 の東京・晴海への寄港、改修の中身に使う。data と違う値：改修後の鷹撃-12 を 4 連装 2 基（8 発）とする（data は英 WP の 16 発）、改修の時期を 2015 年から・2016-08 に引き渡しとする。機関は CODOG とし蒸気タービンを異説として添える"
+  },
+  {
+    "id": "WZ-051B",
+    "kind": "web",
+    "title": "中 WP「051B型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/051B型导弹驱逐舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「051B型驱逐舰」はこの頁への転送。型の番号の由来（051 型の改良として申請）、「神州第一艦」の呼び名、改修の時期（2014 年に入り 2017 年初めに復帰）に使う。data（英 WP だけ）と違う値：機関を蒸気タービン（453B、9万4000馬力）とする、就役を 1999-02 とする（data は 1998-12）、満載 6600 トン・全長 155 m・幅 17.5 m・乗員 230 人・航続 4000 海里、近接防御を H/PJ-11 とする"
+  },
+  {
+    "id": "WJ-956",
+    "kind": "web",
+    "title": "日 WP「ソヴレメンヌイ級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/ソヴレメンヌイ級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。中国向けの 4 隻の節と各艦の欄を読んだ。中国での呼び名（現代級）、956EM 型の発注の年（2001 年）と 956E 型との違い（後部砲の廃止、Kashtan 2 基）、引き渡しの日に使う。改修後の VLS は 32 セル（16 セル ×2）と書く"
+  },
+  {
+    "id": "WZ-052",
+    "kind": "web",
+    "title": "中 WP「052型导弹驱逐舰」",
+    "url": "https://zh.wikipedia.org/wiki/052型导弹驱逐舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「052型驱逐舰」はこの頁への転送。頁に出典不足の札がある。1983 年の 2 段の開発方針、就役時の武装、改修で替わった物に使う。data（英 WP だけ）と違う値：2 番艦（113）も LM2500 を積むとの報道を伝える（data は 113 を DA80）、1 番艦の就役を 1994-05・起工を 1989 年とする（英 WP は 1994-07・1990-11）、改修後の対潜ロケットを 87 式 6 連装とする（data は FQF 2500 12 連 ×2）"
+  },
+  {
+    "id": "WJ-052",
+    "kind": "web",
+    "title": "日 WP「旅滬型駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/旅滬型駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「052型駆逐艦」の題は誤り頁が返る。2 隻で終わった理由（安いフリゲートの実用化）、改修の中身（対潜ロケットを 6 連装に）に使う。1 番艦の起工を 1990-05-24 とする"
+  },
+  {
+    "id": "WJ-051",
+    "kind": "web",
+    "title": "日 WP「旅大型駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/旅大型駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「051型駆逐艦」の題は誤り頁が返る。来歴の節だけを読んだ。元にしたソ連の艦（コトリン型）と、ICBM の発射試験の護衛という建造の名目に使う。英 WP は元の艦をネウストラシムイ級とする"
+  },
+  {
+    "id": "WJ-054B",
+    "kind": "web",
+    "title": "日 WP「054B型フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/054B型フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2012 年の案の選定と建造の遅れ、統合マスト、推進の異説とその否定、対艦ミサイルに鷹撃-12 の可能性、第 2 陣の進水の月に使う。脚注は『世界の艦船』ほか。2026-05 の海自の初確認は統幕の発表（JS-20260519・JS-20260526）で確かめた"
+  },
+  {
+    "id": "JS-20260519",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2026-05-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260519_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と確認の日時・場所だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ（2026-12-22）。艦番号 545 を「ジャンカイⅢ級フリゲート」と書き、海上自衛隊として初めて確認したとする。data の CN-cls-054B の name_nato_ja は「統幕・白書の表記は見つからない」として OPS-KANA を出典にしているが、この発表に表記がある"
+  },
+  {
+    "id": "JS-20260526",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2026-05-26）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260526_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と確認の日時・場所だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ（2026-12-22）。空母「遼寧」・レンハイ級（104）・ルーヤンⅢ級（124）・ジャンカイⅢ級（545）・フユ級（901）の 5 隻を沖ノ鳥島の南西約 880 km で確認"
+  },
+  {
+    "id": "WJ-054A",
+    "kind": "web",
+    "title": "日 WP「054A型フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/054A型フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。054 型の量産型という位置づけ、主砲を 76 mm にした理由、直-20 と船体の延長（17 番艦以降とする）、054AG 型の 100 mm 砲が 054B 型と同じとする記述、乗員 190 人に使う。脚注は Saunders 2017・Wertheim 2013・『世界の艦船』。data と違う値：満載 4050 t（data 3963）、幅 15.0 m（data 16）、建造数 42 隻"
+  },
+  {
+    "id": "WJ-054",
+    "kind": "web",
+    "title": "日 WP「054型フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/054型フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。概念実証の艦という位置づけ、053H3 型より 1000 t 以上大きいこと、初のステルス形のフリゲート、船体の折れ線に使う。data と違う値：全長 132.0 m・幅 15.0 m（data 134・16）、満載 3800 t（data 3900）、航続 3800 海里/18 kt（data 8025 海里・low）、乗員 190 人（data に無い）"
+  },
+  {
+    "id": "WJ-053H3",
+    "kind": "web",
+    "title": "日 WP「江衛型フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/江衛型フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。053H2G 型（江衛I型）と 053H3 型（江衛II型）をまとめた頁。「053H3型フリゲート」「053H2G型フリゲート」の題は誤り頁が返る。053H2G から 053H3、054 への移り変わりの理由、053H2G の諸元（基準 2180 t・満載 2250 t）に使う。本文に脚注が少ない。data と違う値：幅 12.1 m（data 12.4 と 14.3）、主機 18E390VA ×4"
+  },
+  {
+    "id": "WJ-056",
+    "kind": "web",
+    "title": "日 WP「056型コルベット」",
+    "url": "https://ja.wikipedia.org/wiki/056型コルベット",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。パタニ級を基にした設計、対艦ミサイルが 054A 型の半分、CIWS を持たず海紅旗-10 に任せること、056A 型が発射筒から魚-8 を撃てるとする記述に使う。data と違う値：航続 2000 海里/18 kt（USNI）と 3500 海里/16 kt（ジェーン）を併記、レーダーを 364 型とする（data は 360 型）"
+  },
+  {
+    "id": "WJ-094",
+    "kind": "web",
+    "title": "日 WP「094型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/094型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。092 型が 1 隻で終わったこと、093 型の船体を延ばした設計、起工 2001 年、配備先を南海艦隊とすること、3〜5 番艦を 094A・6 番艦を 094B と分ける記述に使う。data と違う値：414 の就役 2012 年（data 2014）、420 の就役 2020 年（data 2019）、幅 12.5〜13 m"
+  },
+  {
+    "id": "WZ-054",
+    "kind": "web",
+    "title": "中 WP「054型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/054型导弹护卫舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造の背景（053H2G/H3 が小さいこと、船体の検証艦）、曳航ソナーが無いこと、馬鞍山の改装（2019 後半〜2021-12）、ウラジオストク訪問（2008-10）、第 4 次護衛（2009-10-30）、所属（護衛艦第 15 支隊）に使う。data と違う値：航続 3800 海里/18 節（data 8025 海里・low）、乗員 190 人・出力 20720 kW・正常 3500 t（data に無い）、温州の進水 2003-11-06（英 WP は 11-30）"
+  },
+  {
+    "id": "WZ-053H2G",
+    "kind": "web",
+    "title": "中 WP「053H2G型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/053H2G型导弹护卫舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「初めて量産した、ヘリと対空ミサイルを積むフリゲート」という位置づけ、武装、退役の事情、海警への移管後の姿に使う。data に足せる値：基準 2180 t・満載 2250 t・全長 112 m・幅 12.1 m・吃水 4.3 m・27 節・乗員 168 人、539 の就役 1992-07-01、540 の就役 1992-12-01、所属 東海艦隊 護衛艦 8 大隊、海警での旧番号 31239〜31241"
+  },
+  {
+    "id": "WZ-056A",
+    "kind": "web",
+    "title": "中 WP「056A型导弹护卫舰」",
+    "url": "https://zh.wikipedia.org/wiki/056A型导弹护卫舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「056A型反潜护卫舰」はこの頁への転送。593 の進水（2013-11-20、上海）と艦尾の開口、魚-8 を撃てるとする記述に使う。data と違う値：首艦の就役 2014-12（data 2014-11-13）、速力 28 節・出力 12200 kW・乗員 75 人（data は 056A の諸元を持たない。056 は 25 節・10296 kW・78/60 人）"
+  },
+  {
+    "id": "WJ-096",
+    "kind": "web",
+    "title": "日 WP「096型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/096型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。米国防総省 2020 年の報告（2030 年までに 094・096 合わせて SSBN 8 隻の可能性）に使う。data と違う値：SLBM 24 基（data は中 WP の 14〜16）"
+  },
+  {
+    "id": "WJ-095",
+    "kind": "web",
+    "title": "日 WP「095型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/095型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。ポンプジェットと X 字舵（2026-09 の衛星写真）の記述の裏付けに使う。英 WP の訳に近い短い記事"
+  },
+  {
+    "id": "WJ-091",
+    "kind": "web",
+    "title": "日 WP「091型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/091型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「出典の明記」の札が付く。2023 年に全艦退役という記述、2004-11 の領海侵犯と海上警備行動に使う。data と違う値：401 の退役 2013 年（data は 2000 年）、402 の退役 2001 年（data は 2004・2005 年）、403〜405 の退役 2023 年（data に日付なし）、水中排水量 5500 トン"
+  },
+  {
+    "id": "WJ-092",
+    "kind": "web",
+    "title": "日 WP「092型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/092型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。起工 1978 年という別の値に使う（英 WP は 1971-09）。表は 406 を「現役」と書いたままで、data（2015 年までに退役）と違う"
+  },
+  {
+    "id": "WJ-039A",
+    "kind": "web",
+    "title": "日 WP「039A型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/039A型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「041型」の呼び名、キロ型の影響、スターリング機関の開発の経過、型の分け方（039B 改を 342 以降とする）、330 の進水 2004-05-31 に使う。data と違う値：全長 72.0 m・吃水 5.5 m・水中 2400 トン・水中 23 ノット（data は 77.6 m・6.7 m・3600〜約 4000 トン・20 ノット）、331 の就役 2008 年（data は 2007 年）、341 の就役 2012 年（data は 2013 年）、335 の建造所を江南とする（中 WP は武昌）"
+  },
+  {
+    "id": "MOFA-20180112",
+    "kind": "web",
+    "title": "外務省の報道発表「中国海軍潜水艦の尖閣諸島接続水域入域に対する抗議」（2018-01-12）",
+    "url": "https://www.mofa.go.jp/mofaj/press/release/press4_005513.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "政府標準利用規約に準じる外務省の頁。事実（日付・場所）だけを使い、本文は載せない",
+    "note": "curl は 403。WebFetch の要約で 2 回読んだ（2026-12-22）。原文の全文は直接には見ていない。題は WebFetch が返した形。中身：2018-01-11 の午前から午後に尖閣諸島周辺の接続水域を潜没航行した潜水艦が、01-12 に中国海軍の艦と確認され、同日、外務事務次官が駐日中国大使に抗議した。艦級は書いていない（艦級は MOD-WP2026 が「シャン級」と書く）"
+  },
+  {
+    "id": "WJ-039",
+    "kind": "web",
+    "title": "日 WP「039型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/039型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「宋型潜水艦」はこの頁への転送。来歴（035 型からの流れ、キロ級の並行導入）、1 番艦の起工（1991 年）と試験の問題、雑音の評価、ソナーに使う。幅 7.5 m・水中 2,286 t・主機 4 基・同型艦 14 隻（317 を含む）・艇名「遠征 20 号」は data（WE-039・WZ-039）と違う"
+  },
+  {
+    "id": "WJ-035",
+    "kind": "web",
+    "title": "日 WP「035型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/035型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「明型潜水艦」はこの頁への転送。035B 型を 305〜313 の 9 隻（1997 年 5 月から就役、船体 2 m 延長）とし、data（310〜313 の 4 隻）と区切りが違う。2 軸とする点も英 WP（1 軸）と違う"
+  },
+  {
+    "id": "WJ-032",
+    "kind": "web",
+    "title": "日 WP「032型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/032型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画の開始（2005 年 1 月）、進水（2010-09-10）、発射筒の数（SLBM 3・前部 VLS 4）、速力・乗員に使う。就役を 2012-10-12 とし、data（10-16）と違う"
+  },
+  {
+    "id": "WJ-072",
+    "kind": "web",
+    "title": "日 WP「玉亭型揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/玉亭型揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。072-II 型と 072-IIA（072-III）型をまとめた頁で、型式の当て方が英・中 WP と違う（data の 072III 型を 072-II 型、072A 型を 072-IIA／072-III 型と呼ぶ）。排水量（3,430／4,877 t）、搭載量、トンネル通路、レールガンの写真に使う。936 を 2014 年に海警へ移管と書き、英・中 WP と合わない"
+  },
+  {
+    "id": "WZ-032",
+    "kind": "web",
+    "title": "中 WP「32型潜艇」",
+    "url": "https://zh.wikipedia.org/wiki/32型潜艇",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「032型潜艇」はこの頁への転送。幅 10 m・水中 6,628 t・水上 10 kt／水中 14 kt・乗員 88 人、発射筒（弾道 2・巡航 4）、計画の開始と起工・進水の年に使う。用途の記述（聴音網の敷設）に出典が無い"
+  },
+  {
+    "id": "WZ-072A",
+    "kind": "web",
+    "title": "中 WP「072A型大型登陆舰」",
+    "url": "https://zh.wikipedia.org/wiki/072A型大型登陆舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「072A型登陆舰」はこの頁への転送。2 次建造艦の違い（満載 5,008 t・20 kt・囲った艦橋）、建造所（白馬造船廠）、改番（911→921 など）に使う。基準 3,700 t・18 kt・乗員 68 人・1 次の就役年・太行山の就役日（10-22）・天目山の就役日（2016-01-12）は data と違う"
+  },
+  {
+    "id": "WZ-072III",
+    "kind": "web",
+    "title": "中 WP「072III型大型登陆舰」",
+    "url": "https://zh.wikipedia.org/wiki/072III型大型登陆舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「072III型登陆舰」はこの頁への転送。排水量（基準 3,430 t・満載 4,800 t）、乗員 113 人、991 の艦名（峨眉山）、改番（908〜910→970〜972）、1996 年の情勢による増勢、936 の改装に使う"
+  },
+  {
+    "id": "WE-074A",
+    "kind": "web",
+    "title": "英 WP「Type 074A landing ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_074A_landing_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「More citations needed」の札が付く短い記事。双胴の船体、2015 年半ばに 10 隻超という記述に使う。data（中 WP）と違う値：全長 58.4 m、幅 19.4 m、吃水 2.7 m、乗員 56 人、25 mm 機関砲 2 基、標準 650 トン"
+  },
+  {
+    "id": "WZ-074",
+    "kind": "web",
+    "title": "中 WP「074型登陆艇」",
+    "url": "https://zh.wikipedia.org/wiki/074型登陆艇",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「Refimprove」の札が付く。艦首の扉、スリランカへの輸出、香港の新造艇（西江造船、2016 年進水）に使う。data（英 WP）と違う値：満載 656 トン、標準 486 トン、吃水 2.43 m、1600 馬力、建造 15 隻、7593〜7595 の退役 2019-05-23、新造艇の番号 3357・3358・3359（英 WP は 3369）"
+  },
+  {
+    "id": "WJ-074",
+    "kind": "web",
+    "title": "日 WP「玉海型揚陸艇」",
+    "url": "https://ja.wikipedia.org/wiki/玉海型揚陸艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。汎用揚陸艇という分類、観音開きの艦首、戦車 2 両と兵 250 人という積載、香港の新造艇の変更点に使う。data と違う値：貨物 150 トン、建造所に青島造船所も挙げる、武装は 25 mm 連装 1 基と 14.5 mm 連装 2 基"
+  },
+  {
+    "id": "WJ-726",
+    "kind": "web",
+    "title": "日 WP「726型エアクッション揚陸艇」",
+    "url": "https://ja.wikipedia.org/wiki/726型エアクッション揚陸艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の目的（071 型に積む重車両用の艇）、米 LCAC との違い（操縦室が左舷）、エンジンの区分がジェーンの推測であることに使う"
+  },
+  {
+    "id": "WJ-901",
+    "kind": "web",
+    "title": "日 WP「901型補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/901型補給艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。脚注は『世界の艦船』2021-04（陸易）。機関をディーゼル 4 基とする記述、空母への給油専用の補給所に使う。data と違う値：貨油 2 万 5000 トン、真水 1500 トン、弾薬 1800 トン、食料 400 トン、速力 最大 25 ノット（ディーゼルで）。3 隻目は全長 270 m・幅 37 m・推定 6 万トンと書く"
+  },
+  {
+    "id": "WJ-903",
+    "kind": "web",
+    "title": "日 WP「福池型補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/福池型補給艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「903型補給艦」の題では頁が無い。シミランを基にした経緯、903A 型を追加した理由（ソマリア沖の経験）、ソマリア派遣艦の 30 mm 砲に使う。data と違う値：微山湖の就役 2005 年、東平湖 2015-12-27、可可西里湖 2019-07-29、東江湖 2026-03-26、淀山湖 2026-04、達里諾爾湖 2026-10、航続 1 万海里は 15 ノットで"
+  },
+  {
+    "id": "WZ-904",
+    "kind": "web",
+    "title": "中 WP「904型运输补给舰」",
+    "url": "https://zh.wikipedia.org/wiki/904型运输补给舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「904型补给舰」はこの頁への転送。「Unreferenced」の札が付く。役目（南シナ海の島礁への補給）、925 型の船体を基にしたという記述に使う。data と違う値：洞庭湖（883）は 1992-03 就役・2022-12 退役、鏡泊湖の就役 1992-08、状態は 2 隻とも退役"
+  },
+  {
+    "id": "WZ-904A",
+    "kind": "web",
+    "title": "中 WP「904A型综合补给舰」",
+    "url": "https://zh.wikipedia.org/wiki/904A型综合补给舰",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「Unreferenced」の札が付く。役目（西沙・南沙の守備隊への補給）、船体が 903 型に似ること、撫仙湖の建造所（広船国際）と就役の年（2007）に使う。904B 型の艦番号を 908・909 と書く（英 WP は 961・962）"
+  },
+  {
+    "id": "WJ-908",
+    "kind": "web",
+    "title": "日 WP「青海湖 (補給艦)」",
+    "url": "https://ja.wikipedia.org/wiki/青海湖_(補給艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。旧名「南倉」からの改名の年（2002）、1997-03 の米国訪問、燃料の搭載量（2万3000トン、『世界の艦船』1048 号）、級名のカタカナ（コマンダルム・フェドコ級）に使う。data と違う値：燃料 23,000 t（英 WP は fuel oil 9630 t）"
+  },
+  {
+    "id": "WE-927AGOS",
+    "kind": "web",
+    "title": "英 WP「Type 927 oceanographic surveillance ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_927_oceanographic_surveillance_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。双胴・長さ 90 m・幅 30 m・約 5000 トン（Janes 2018・2019 を引く）、1 番艦の進水（2017-06 ごろ、広州）、建造所（広州黄埔 2 隻・武漢の武昌 1 隻）、先行の試験船「瑞利10号」に使う。個艦の表は WE-LIST と同じ内容で、NATO 名の欄は「?」"
+  },
+  {
+    "id": "WE-909",
+    "kind": "web",
+    "title": "英 WP「Type 909 weapon trials ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_909_weapon_trials_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。909・909A・910 の解説に使った。4 隻を 909 型（Dahua）として扱い、909A・910 の名で分けない。畢昇は 851（2002-10 に 891）、華羅庚は 852（旧 892）、建造は中華造船廠／滬東中華、北海艦隊。data は 891・892、建造所は廈門造船"
+  },
+  {
+    "id": "WE-910",
+    "kind": "web",
+    "title": "英 WP「Type 910 weapon trials ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_910_weapon_trials_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。910 の解説に使った。冒頭の NATO 名は Shupang AGE（ONI 2024）、表は Dahua-II。129.3 m・17 m・5000 海里、母港の欄は大連。data に長さ・幅・航続距離は無い"
+  },
+  {
+    "id": "WZ-910",
+    "kind": "web",
+    "title": "中 WP「910型綜合試驗艦」",
+    "url": "https://zh.wikipedia.org/wiki/910%E5%9E%8B%E7%B6%9C%E5%90%88%E8%A9%A6%E9%A9%97%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。910 の解説に使った。NATO 名は無しと書く。蕪湖造船廠、約25ノット、8000 海里（14ノット）、乗員約150人、艦番号 893〜896→853〜856、黄緯禄は 2019 年"
+  },
+  {
+    "id": "WZ-BISHENG",
+    "kind": "web",
+    "title": "中 WP「毕昇号综合试验舰」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AF%95%E6%98%87%E5%8F%B7%E7%BB%BC%E5%90%88%E8%AF%95%E9%AA%8C%E8%88%B0",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。909 の解説に使った。第701研究所の設計、上海中華造船廠の建造、1997-12-24 就役、艦番号 909→試験970→891（2002-10）→851、北部戦区海軍。data の建造所（廈門造船）・艦番号（891）と違う"
+  },
+  {
+    "id": "WE-636",
+    "kind": "web",
+    "title": "英 WP「Type 636 hydrographic survey ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_636_hydrographic_survey_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。636A の解説に使った。129.28 m・17 m・型深さ 8.1 m・17.5ノット・1万5000海里・乗員134人。竺可楨の就役を 2003-05 と書く（WE-LIST は 2008）"
+  },
+  {
+    "id": "WZ-636",
+    "kind": "web",
+    "title": "中 WP「636型海洋综合调查船」",
+    "url": "https://zh.wikipedia.org/wiki/636%E5%9E%8B%E6%B5%B7%E6%B4%8B%E7%BB%BC%E5%90%88%E8%B0%83%E6%9F%A5%E8%88%B9",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。636A の解説に使った。5883 トンを満載とする。情報欄は 8.1 m を吃水の欄に書くが、本文は型深"
+  },
+  {
+    "id": "WE-081",
+    "kind": "web",
+    "title": "英 WP「Type 081 mine countermeasure vessel」",
+    "url": "https://en.wikipedia.org/wiki/Type_081_mine_countermeasure_vessel",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。081・081A の解説に使った。081A は第708研究所の設計。仁懐を北海艦隊、宣威の就役を 2018 年と書く（data・WZ-081 は東部、2019-01）"
+  },
+  {
+    "id": "WE-082",
+    "kind": "web",
+    "title": "英 WP「Type 082 mine countermeasure vessel」",
+    "url": "https://en.wikipedia.org/wiki/Type_082_mine_countermeasure_vessel",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-22 に action=raw で読んだ版。082・082I・082II の解説に使った。082 は Wosao I、082I は Wosao II。082 の幅 6.8 m・吃水 3.3 m・25ノット・37 mm 連装 2 基、082I は 400 トン余・12 隻、082II は 55 m・9.3 m・2.6 m・575 トン・ガラス繊維の船体。data（WZ-082）の値と合わない項目が多い"
+  },
+  {
+    "id": "WZ-037",
+    "kind": "web",
+    "title": "中 WP「037型反潜护卫艇」",
+    "url": "https://zh.wikipedia.org/wiki/037型反潜护卫艇",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。037・037I・037IS・037IG・206 をまとめた頁（題「037型猎潜艇」では取れない）。037IS・037IG の建造数、型の比較表、個艇の表（就役・退役・所属・保存先）に使う。data と違う値：037IG は全長 65 m・32 節・1700 海里・乗員 60・建造所は全艇 求新、037IS は建造 25 隻・2018 年に 17 隻在役・吃水 2.2 m・乗員 70・対潜ロケット 2 基・船体の高周波ソナー"
+  },
+  {
+    "id": "WJ-037II",
+    "kind": "web",
+    "title": "日 WP「紅箭型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/紅箭型ミサイル艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。037II 型の頁。設計所の競争、主機 3 基 3 軸、廉江の 2006 年の沈没と 2008 年の復帰、アズマット級に使う。data と違う値：基準 528 トン・65.39 m・幅 8.40 m・吃水 2.38 m・33.6 ノット・乗員 47 人、レーダー 352 型・RM-1290。各艇の進水・就役の月がある（陽江 1991-07、順徳 1995-02、南海 1995-04、番禺 1995-07、768 は 1999-02、新会 1999-11）。5 番艇を「連江」と書く"
+  },
+  {
+    "id": "WJ-037IG",
+    "kind": "web",
+    "title": "日 WP「紅星型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/紅星型ミサイル艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。037IG 型の頁。第 701 研究所の案という来歴、037I 型に倣う船体、ミサイルの位置、1988-12-23 の発注に使う。data と違う値：建造 22 隻（1991〜2004 年）・全長 62.00 m・吃水 2.24 m・32 ノット・2000 海里/14 kt、射撃指揮レーダー 341 型"
+  },
+  {
+    "id": "WJ-037IS",
+    "kind": "web",
+    "title": "日 WP「海情型哨戒艇」",
+    "url": "https://ja.wikipedia.org/wiki/海情型哨戒艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。037IS 型の頁。哨戒・警備を重く見た設計という説明、2015 年時点の 22 隻（北海 11・東海 7・南海 4）に使う。data と違う値：就役 1993 年〜、対潜ロケット 6 連装 2 基、ソナーは船底装備の高周波型"
+  },
+  {
+    "id": "JS-20241031",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2024-10-31）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20241031_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を開いて読んだ（curl と pdftotext）。10 月 30〜31 日にドンディアオ級情報収集艦（791）が大隅海峡を西進、「ゆうぎり」と第1海上訓練支援隊「てんりゅう」が警戒監視。日本語版 WP「てんりゅう」の脚注は 2 つとも p20241022_01.pdf（艦番号 795、もがみ・とわだ・P-3C）を指していて、この件を支えない"
+  },
+  {
+    "id": "JS-20160423",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2016-04-23）",
+    "url": "https://www.mod.go.jp/js/pdf/2016/p20160423_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を開いて読んだ。4 月 23 日午前 3 時頃、P-3C と第1海洋観測隊「しょうなん」が、仲ノ神島の南南西約 65 km（与那国島の南南東約 74 km）を北上するジャンウェイⅡ級フリゲート 2 隻（521・522）とフチ級補給艦 1 隻（966）を確認。日・英 WP は出典なしでこの件を書く"
+  },
+  {
+    "id": "MOD-WP2026-III-1-2",
+    "kind": "print",
+    "title": "防衛省『令和8年版 防衛白書』第III部第1章第2節（わが国の防衛力の抜本的強化）",
+    "url": "https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08030102.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ。図表III-1-2-6「イージス・システム搭載艦（イメージ）」：SPY-7 レーダー、SM-3 ブロック IIA、SM-6、共同交戦能力（CEC）、VLS 128 セル（まや型は 96 セル）、2032 年以降に載せる予定の装備（12SSM 能力向上型・トマホーク・高出力レーザーなど）に使う。排水量・寸法・就役の年・建造所は載っていない"
+  },
+  {
+    "id": "WJ-KILO",
+    "kind": "web",
+    "title": "日 WP「キロ型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/キロ型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の開始（1975 年）、ソナー MGK-400、計画名の書き方に使う。877 型の計画名を「ヴァルシャヴィヤンカ」とし、英 WP（877 は Paltus、636 が Varshavyanka）と違う。乗員 57 名・携帯 SAM 6 基も data（52 人・8 発）と違う。記号は英 WP の WE-KILO に合わせて国の接頭辞を付けていない"
+  },
+  {
+    "id": "JS-20210506",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2021-05-06）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210506_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。5 月 5 日、スラバ級ミサイル巡洋艦（011）・ウダロイⅠ級駆逐艦（543）・ステレグシチー級フリゲート（333・335）が対馬海峡を南下。艦級の呼び名の表記にも使う"
+  },
+  {
+    "id": "JS-20220104",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-01-04）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220104_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。2021-12-29、スラバ級ミサイル巡洋艦（011）・ウダロイⅠ級駆逐艦（564）・ボリス・チリキン級補給艦が対馬海峡を南西進"
+  },
+  {
+    "id": "JS-20221221",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-12-21）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20221221_04.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。12 月 20〜21 日、スラバ級ミサイル巡洋艦（011）・ウダロイⅠ級駆逐艦（543）・ステレグシチー級フリゲート（333・339）が対馬海峡を南西進。艦級の呼び名の表記にも使う"
+  },
+  {
+    "id": "JS-20221228",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-12-28）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20221228_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。12 月 27〜28 日、同じ 4 隻が対馬海峡を北東進（20〜21 日の艦と同一と明記）"
+  },
+  {
+    "id": "JS-20241111",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-11-11）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20241111_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ウダロイ級フリゲート（543）・マルシャル・ネデリン級ミサイル観測支援艦（331）・バクラザン級救難えい船・ヤーセン級原子力潜水艦が宗谷海峡を西進。ヤーセン級は海自として初確認。885 か 885M かと艦名は書かない。改装後の 543 を「ウダロイ級フリゲート」と書く"
+  },
+  {
+    "id": "JS-20250924",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-09-24）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250924_04.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。スラバ級ミサイル巡洋艦（011）・ボレイ級弾道ミサイル搭載原子力潜水艦・バクラザン級救難えい船が宗谷海峡を西進。ボレイ級は海自として初確認。955 か 955A かと艦名は書かない"
+  },
+  {
+    "id": "JS-20260805",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-08-05）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260805_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。8 月 4〜5 日、スラバ級ミサイル巡洋艦（011）・ウダロイⅠ級駆逐艦（548）・ステレグシチー級フリゲート（333・335・339）が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20191001",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2019-10-01）",
+    "url": "https://www.mod.go.jp/js/pdf/2019/p20191001_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。グリシャⅤ級小型フリゲート（369）・ナヌチカⅢ級ミサイル護衛哨戒艇（423）・ズヴョズドチカ級兵器輸送艦が宗谷海峡を東航。data が 1124 型（グリシャ I）とする 369 を「グリシャⅤ級」と書く"
+  },
+  {
+    "id": "JS-20210621",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2021-06-21）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210621_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。6 月 18 日、グリシャⅤ級小型フリゲート（350・390）とソニヤ級沿岸掃海艇 2 隻が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20210922",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2021-09-22）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210922_04.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。9 月 21 日、ナヌチカⅢ級ミサイル護衛哨戒艇（450）が宗谷海峡を西進。同じ日付の発表がもう 1 本ある（p20210922_03、グリシャⅤ級 375 とアムガ級）。この行は _04"
+  },
+  {
+    "id": "JS-20211130",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2021-11-30）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20211130_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。11 月 28 日、ナヌチカⅢ級ミサイル護衛哨戒艇（450）とロプチャーⅠ級戦車揚陸艦（066）が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20220215",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-02-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220215_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。2 月 1 日以降、日本海とオホーツク海の南部で活動する 24 隻を確認。写真の説明に、ステレグシチーⅡ級フリゲート（337）、グリシャⅤ級フリゲート（323・375・390）、ナヌチカⅢ級ミサイル護衛哨戒艇（418）、アリゲーターⅣ級戦車揚陸艦（081）、ロプチャーⅠ級戦車揚陸艦（055・066）がある"
+  },
+  {
+    "id": "JS-20220311",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-03-11）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220311_05.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。3 月 10 日に襟裳岬沖で確認した計 10 隻（ウダロイⅠ級 548、ステレグシチー級 333・335・339、ステレグシチーⅡ級 337、グリシャⅤ級 323・390 ほか）が津軽海峡を西進。2 月の艦と同一と明記"
+  },
+  {
+    "id": "JS-20220316",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-03-16）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220316_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。3 月 15 日にアリゲーターⅣ級戦車揚陸艦 1 隻とロプチャーⅠ級 1 隻、16 日にロプチャーⅠ級 1 隻とロプチャーⅡ級 1 隻を確認、その後に津軽海峡を西進。写真の説明は 081・066・055・077。081 の甲板に複数の車両と書く。どの日の組にどの艦番号がいたかは本文に無い"
+  },
+  {
+    "id": "JS-20220617",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-06-17）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220617_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。グリシャⅤ級小型フリゲート（390）、タランタルⅢ級ミサイル護衛哨戒艇 6 隻（916・921・946・971・978・991）、アルタイ改級補給艦、オビ級病院船の計 9 隻が宗谷海峡を西進"
+  },
+  {
+    "id": "JS-20230515",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2023-05-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230515_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ステレグシチーⅡ級フリゲート（337）が宗谷海峡を西進。20385 型の呼び名の表記に使う"
+  },
+  {
+    "id": "JS-20230703",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2023-07-03）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230703_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。7 月 1 日、グリシャⅤ級小型フリゲート（350・390）が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20230819",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2023-08-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230819_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ステレグシチーⅡ級フリゲート（337）が 8 月 18〜19 日に対馬海峡を北東進。7 月 18〜23 日に隠岐諸島の北約 400 km で中露共同訓練、28〜29 日に宗谷海峡を東進、8 月 17 日に沖縄本島と宮古島の間を北西進した艦と同一と明記"
+  },
+  {
+    "id": "JS-20240619",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-06-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240619_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。6 月 18 日、ウダロイⅠ級駆逐艦（548）・ロプチャーⅠ級戦車揚陸艦（066）・ロプチャーⅡ級戦車揚陸艦（077）が津軽海峡を東進"
+  },
+  {
+    "id": "JS-20240729",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-07-29）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240729_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。7 月 27 日にグリシャⅤ級小型フリゲート（350・390）が宗谷海峡を東進、28 日にタランタルⅢ級ミサイル護衛哨戒艇（971・991）が西進"
+  },
+  {
+    "id": "JS-20241007",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-10-07）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20241007_04.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。10 月 6 日、グリシャⅤ級小型フリゲート（362）とアレクサンドリート級掃海艇（701・757）が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20250422",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-04-22）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250422_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ウダロイⅠ級駆逐艦（564）とロプチャーⅠ級戦車揚陸艦（066）が宗谷海峡を西進"
+  },
+  {
+    "id": "JS-20250818",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-08-18）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250818_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。8 月 17 日、艦番号 337 が宗谷海峡を西進。この発表から呼び名が「ステレグシチーⅢ級フリゲート」になっている（2023 年までは「ステレグシチーⅡ級」）"
+  },
+  {
+    "id": "JS-20250917",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-09-17）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250917_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。9 月 16 日、ウダロイⅠ級駆逐艦（548）・ステレグシチー級フリゲート（333）・ロプチャーⅠ級戦車揚陸艦（066）・アレクサンドリート級掃海艇（757）が宗谷海峡を西進"
+  },
+  {
+    "id": "JS-20251222",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-12-22）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20251222_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。12 月 21 日、ステレグシチーⅢ級フリゲート（337）が対馬海峡を北東進。10 月 3 日に対馬海峡を南西進、10 月 5〜6 日に与那国島と西表島の間を南西進、12 月 18 日に同じ海域を北東進した艦と同一と明記"
+  },
+  {
+    "id": "JS-20260810",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-08-10）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260810_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。8 月 9 日にタランタルⅢ級ミサイル護衛哨戒艇 4 隻（916・946・971・978）、10 日に 2 隻（921・924）とアムガ級ミサイル補給艦が宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20260814",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-08-14）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260814_05.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。8 月 14 日、タランタルⅢ級ミサイル護衛哨戒艇 4 隻（916・946・971・978）が宗谷海峡を西進。9 日に東進した艦と同一と明記"
+  },
+  {
+    "id": "JS-20230327",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2023-03-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230327_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ヴィシニャ級情報収集艦（535）。3 月 23 日に沖縄本島と宮古島の間を西進、25 日に五島列島の西で確認、25〜26 日に対馬海峡を北東進"
+  },
+  {
+    "id": "JS-20260105",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-01-05）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260105_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ヴィシニャ級情報収集艦（535）。2025-12-28 に宮古島の東で確認、沖縄本島と宮古島の間を北西進、12 月 30 日に対馬海峡を北東進。10 月 3〜4 日に対馬海峡を南西進、10 月 6 日に沖縄本島と宮古島の間を南進した艦と同一と書く"
+  },
+  {
+    "id": "JS-20250609",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-06-09）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250609_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ヴィシニャ級情報収集艦（208）。6 月 4 日に隠岐諸島の北西で確認、隠岐諸島・佐渡島・礼文島の接続水域を通り、8 日の後に宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20250815",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-08-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250815_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ヴィシニャ級情報収集艦（208）。8 月 14 日に尻屋崎の北東で確認、14〜15 日に津軽海峡を西進。8 月 9〜10 日に津軽海峡を東進した艦と同一と書く"
+  },
+  {
+    "id": "JS-20220519",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-05-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220519_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。5 月 18 日に宗谷岬の西で確認、その後宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20220607",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-06-07）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220607_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。6 月 7 日に宗谷岬の北で確認、その後宗谷海峡を西進。5 月 18 日の艦と同一と書く"
+  },
+  {
+    "id": "JS-20220609",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-06-09）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220609_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。6 月 9 日に奥尻島の南南西で確認、その後津軽海峡を東進"
+  },
+  {
+    "id": "JS-20220613",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-06-13）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220613_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。6 月 12 日に宗谷岬の東で確認、その後宗谷海峡を西進。6 月 9 日の艦と同一と書く"
+  },
+  {
+    "id": "JS-20240701",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-07-01）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240701_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。6 月 28 日に宗谷岬の東で確認、その後宗谷海峡を西進。6 月 13〜14 日に宗谷海峡を東進した艦と同一と書く。同じ発表にステレグシチー級（343・335・339）とウダロイⅠ級（548）の宗谷海峡西進もある"
+  },
+  {
+    "id": "JS-20260817",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-08-17）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260817_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。8 月 15 日に宗谷岬の北東で確認、15〜16 日に宗谷海峡を西進。7 月 22 日に宗谷海峡を東進した艦と同一と書く（7 月 22 日の発表 p20260722_02 も読み、礼文島の西での確認を確かめた）"
+  },
+  {
+    "id": "JS-20230621",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2023-06-21）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230621_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。6 月 19 日、タランタルⅢ級ミサイル護衛哨戒艇 6 隻、スリヴァ級救難えい船、ロプチャーⅡ級戦車揚陸艦、アムール級工作艦、オビ級病院船の計 10 隻を礼文島の北東で確認、19〜20 日に宗谷海峡を西進。艦番号と艦名は書かない"
+  },
+  {
+    "id": "JS-20221114",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2022-11-14）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20221114_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。11 月 13 日、ウダロイⅠ級駆逐艦（564）・スラバ級ミサイル巡洋艦（011）・イングル級救難えい船・ドゥブナ級補給艦・ボリス・チリキン級補給艦の計 5 隻を与那国島の南で確認、与那国島と西表島の間を北東進。564・011・ボリス・チリキン級は 2021-12-29 の艦と同一と書く。補給艦の艦名は書かない"
+  },
+  {
+    "id": "JS-20241023",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2024-10-23）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20241023_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。10 月 22 日、ウダロイⅠ級駆逐艦 2 隻（548・564）とボリス・チリキン級補給艦を対馬の南西で確認、22〜23 日に対馬海峡を北東進"
+  },
+  {
+    "id": "JS-20251003",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-10-03）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20251003_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。10 月 3 日、ウダロイⅢ級駆逐艦（543）・ステレグシチーⅢ級フリゲート（337）・ボリス・チリキン級補給艦を対馬の北東で確認、その後対馬海峡を南西進。543 と 337 の艦級の呼び名がそれまでの発表（ウダロイⅠ級・ステレグシチーⅡ級）と違う"
+  },
+  {
+    "id": "JS-20250203",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-02-03）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250203_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。2 月 3 日、ステレグシチー級フリゲート 2 隻（339・343）とドゥブナ級補給艦を対馬の北東で確認、その後対馬海峡を南西進"
+  },
+  {
+    "id": "JS-20250612",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-06-12）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250612_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。6 月 12 日、ステレグシチー級フリゲート 2 隻（333・335）・タランタルⅢ級ミサイル護衛哨戒艇（971）・ドゥブナ級補給艦を礼文島の北西で確認、その後宗谷海峡を東進"
+  },
+  {
+    "id": "JS-20260424",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-04-24）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260424_01.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。4 月 23 日、ステレグシチー級フリゲート 2 隻（333・343）とドゥブナ級補給艦を五島列島の南西で確認、23〜24 日に対馬海峡を北東進。2 月 14 日に対馬海峡を南西進、2 月 16 日に与那国島と西表島の間を南西進、4 月 22 日に同じ海域を北東進した艦と同一と書く"
+  },
+  {
+    "id": "JS-20250924-03",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2025-09-24、枝番 03）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250924_03.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。ヴィシニャ級情報収集艦（208）。9 月 23 日に対馬の南西約 130 km で確認、23〜24 日に対馬海峡を北東進。8 月 21〜22 日に津軽海峡を東進、9 月 9 日に三宅島の接続水域を南進、9 月 13〜15 日に沖縄本島の東から南・久米島南西の接続水域を通った艦と同一と書く。同じ日の p20250924_04 は JS-20250924（同じ日の別の発表）"
+  },
+  {
+    "id": "JS-20260722",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-07-22）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260722_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない",
+    "note": "PDF を curl と pdftotext で読んだ（2026-12-22）。バルザム級情報収集艦（80）。7 月 22 日に礼文島の西約 50 km で確認、その後宗谷海峡を東進。枝番は 02（同じ日の 01 は読んでいない）"
+  },
+  {
     "id": "JP-WE-mogami",
     "kind": "web",
     "title": "英 WP「Mogami-class frigate」",
@@ -2930,6 +4050,647 @@
     "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・改修の経過・輸送と医療の機能・建造費・起工と進水の日に使う"
   },
   {
+    "id": "JP-WJ-hyuga",
+    "kind": "web",
+    "title": "日本語版 WP「ひゅうが型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%B2%E3%82%85%E3%81%86%E3%81%8C%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（はるな型の後継、13中期防）・船型の案・司令部と医療の設備・FCS-3 の配置・東日本大震災・同型艦の表（所属と基地）に使う。「ひゅうが」の起工を 2006-05-30 と書き、data（英 WP、05-11）と違う。搭載能力を最大 11 機と書き、英 WP（最大 18 機）と違う"
+  },
+  {
+    "id": "JP-WJ-kongo",
+    "kind": "web",
+    "title": "日本語版 WP「こんごう型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%93%E3%82%93%E3%81%94%E3%81%86%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（ターターからイージスへ、1981〜1987 年の経過）・船体の設計・ミサイル防衛の改修と迎撃試験・トマホークの改修計画・インド洋派遣・建造費に使う"
+  },
+  {
+    "id": "JP-WJ-atago",
+    "kind": "web",
+    "title": "日本語版 WP「あたご型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%9F%E3%81%94%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・マストと煙突の変更・格納庫（2 機の計画から 1 機へ）・発電機・ミサイル防衛の改修（2016・2017 年、JFTM-05）・建造費に使う"
+  },
+  {
+    "id": "JP-WJ-maya",
+    "kind": "web",
+    "title": "日本語版 WP「まや型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BE%E3%82%84%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（はたかぜ型の後継、8 隻体制）・COGLAG の構成と速力の見方・「はぐろ」のヘリコプター運用・CEC・SM-6 の後日装備に使う。「はぐろ」の起工を 2018-04-24 と書き、data（英 WP、01-23）と違う"
+  },
+  {
+    "id": "JP-WJ-murasame",
+    "kind": "web",
+    "title": "日本語版 WP「むらさめ型護衛艦 (2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%80%E3%82%89%E3%81%95%E3%82%81%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6_(2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「むらさめ型護衛艦」は曖昧さ回避の頁。来歴（DE の打ち切り、4900 トン型から 4400 トン型へ）・船体の傾斜とマスト・機関・ESSM への換装・格納庫と 2 機の搭載・建造費に使う"
+  },
+  {
+    "id": "JP-WJ-takanami",
+    "kind": "web",
+    "title": "日本語版 WP「たかなみ型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%8B%E3%81%AA%E3%81%BF%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・11 隻の構想と 5 隻での打ち切り・居住区・E-RAST・令和 5 年度予算の近代化改修（むらさめ型と計 14 隻）に使う。「さざなみ」の起工を 2002-04-03 と書き、data（英 WP、04-04）と違う"
+  },
+  {
+    "id": "JP-WJ-akizuki",
+    "kind": "web",
+    "title": "日本語版 WP「あきづき型護衛艦 (2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%8D%E3%81%A5%E3%81%8D%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6_(2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（FCS-3 と新ソナー、僚艦防空の構想、SPY-1F 案）・船体の傾斜とマスト・機関の機種・FCS-3A の改良点・2 番艦以降の 07 式・就役後の配置・建造費に使う"
+  },
+  {
+    "id": "JP-WJ-asahi",
+    "kind": "web",
+    "title": "日本語版 WP「あさひ型護衛艦 (2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%95%E3%81%B2%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6_(2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・船体・COGLAG の構成と電気推進の速力の見積もり・OPY-1・OQQ-24（バイ／マルチスタティック）・OPS-48 に使う"
+  },
+  {
+    "id": "JP-WJ-asagiri",
+    "kind": "web",
+    "title": "日本語版 WP「あさぎり型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%95%E3%81%8E%E3%82%8A%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・船体と機関の設計・センサーの前期と後期の違い・練習艦への種別変更・水上戦隊への編成替え・インドネシアへの移転の話に使う。同型艦の表は data（英 WP）と日付が違う：あまぎりの竣工 1989-03-17（data 02-28）、さわぎりの進水 1988-11-25・竣工 1990-03-16（data 09-25・03-06）、やまぎりの起工 1986-02-05・進水 1987-10-08（data 03-03・10-10）。せとぎりの建造所を住友重機械 浦賀とする（data は日立造船）。やまぎりの所属を呉基地とする"
+  },
+  {
+    "id": "JP-WJ-abukuma",
+    "kind": "web",
+    "title": "日本語版 WP「あぶくま型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%B6%E3%81%8F%E3%81%BE%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（58・60・61 年度計画の経過）・外板の傾きの意図・機関・後日装備の計画・運用史・フィリピンへの移転に使う。data と違う値：満載排水量 2,900 トン（data 2,550）、ディーゼル 9,300 hp（data 6,000）、電波探知装置 NOLR-8（data NOLR-6B）、ちくまの進水 1992-01-22（data 01-25）。建造所に日立造船 舞鶴（じんつう・ちくま）を挙げる（data の builders に無い）。戦術情報処理装置は積んでいないと書く（英 WP は OYQ-7 を積むと書く）"
+  },
+  {
+    "id": "JP-WJ-soryu",
+    "kind": "web",
+    "title": "日本語版 WP「そうりゅう型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9D%E3%81%86%E3%82%8A%E3%82%85%E3%81%86%E5%9E%8B%E6%BD%9C%E6%B0%B4%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（AIP の研究、あさしおの改装）・船体と X 舵・スターリング機関の使い方・リチウムイオン電池への切り替えと建造費・ネットワーク化・同型艦の表（建造所と所属）に使う"
+  },
+  {
+    "id": "JP-WJ-taigei",
+    "kind": "web",
+    "title": "日本語版 WP「たいげい型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%84%E3%81%92%E3%81%84%E5%9E%8B%E6%BD%9C%E6%B0%B4%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴・浮架台・スノーケル発電システム・新型ディーゼルの搭載艦・潜望鏡・試験潜水艦への種別変更（2024-03-08、SSE-6201）に使う。data と違う点：新型ディーゼルは 4 番艦から（data・英 WP は 3 番艦から）。10.4 m を深さとして載せる（data は吃水）。SS-519 を「しょうげい」、2026-10-08 進水と書く（data は艦名なし・building）。SS-521 の起工 2026-04-15 を載せる（data に無い）。たいげいの所属を横須賀基地とする"
+  },
+  {
+    "id": "JP-WJ-oyashio",
+    "kind": "web",
+    "title": "日本語版 WP「おやしお型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%82%84%E3%81%97%E3%81%8A%E5%9E%8B%E6%BD%9C%E6%B0%B4%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（P-3C の配備と演習、いそしおでの試験）・部分単殻と葉巻型の理由・吸音材・ZQQ-6 と ZYQ-3・建造期間・艦齢の延伸・同型艦の表に使う。「おやしお型潜水艦 (2代)」の題は無い。data と違う値：全長 82.0 m（data 81.7）、水中の出力 7,700 PS（data 7,750 hp）、まきしおの起工 1997-03-26・進水 1999-09-22・竣工 2001-03-26（data は 1996-03-06・1998-11-26・2001-03-29。英 WP の表は起工と進水がうずしおの行と同じ日付）、くろしおの所属 第5潜水隊（data 第3潜水隊）"
+  },
+  {
+    "id": "JP-WJ-osumi",
+    "kind": "web",
+    "title": "日本語版 WP「おおすみ型輸送艦 (2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%81%8A%E3%81%99%E3%81%BF%E5%9E%8B%E8%BC%B8%E9%80%81%E8%89%A6_(2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（ビーチング方式の難点、大型輸送艦の計画の経過、海上作戦輸送）・全通甲板の理由・ドックと車両甲板・収容能力・医療の設備・海外派遣と災害派遣・同型艦の表（所属）に使う。data と違う値：満載排水量 14,000 トン（data 13,000）、90式戦車 18 両（data 最大 10）、出力 27,000 馬力（data 26,000 bhp）。本文は格納庫が無いと書く（data の aviation_facilities に格納庫がある）"
+  },
+  {
+    "id": "JP-WJ-hayabusa",
+    "kind": "web",
+    "title": "日本語版 WP「はやぶさ型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%AF%E3%82%84%E3%81%B6%E3%81%95%E5%9E%8B%E3%83%9F%E3%82%B5%E3%82%A4%E3%83%AB%E8%89%87",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1号型の問題、不審船事件後の性能向上）・双胴から単胴への変更・船体の材料・同型艇の表（所属）・防衛力整備計画での用途廃止の見込みに使う。わかたかの進水を 2001-09-13 と書き、data（英 WP、06-13）と違う"
+  },
+  {
+    "id": "JP-WJ-awaji",
+    "kind": "web",
+    "title": "日本語版 WP「あわじ型掃海艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%8F%E3%81%98%E5%9E%8B%E6%8E%83%E6%B5%B7%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。FRP の船体・水中無人機と機雷探知機・処分用弾薬・計画 9 隻・同型艦の表（所属の機雷戦隊）に使う。けらまを MSO-308、起工 2023-07-20 と書く（data は艦番号なし・起工 2023）。機関をディーゼル 2 基と書く（data はディーゼル・エレクトリック）"
+  },
+  {
+    "id": "JP-MOD-sbf-1sl",
+    "kind": "web",
+    "title": "海上自衛隊「第1潜水隊群」",
+    "url": "https://www.mod.go.jp/msdf/sbf/subordinate/1sl.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版を読んだ。所在地（呉）、隷下の第1・3・5潜水隊、潜水艦 12 隻の艦名（隊ごとの割り当ては書かない）に使う。潜水艦隊の頁（JP-MOD-sbf）からのリンク先"
+  },
+  {
+    "id": "JP-MOD-sbf-2sl",
+    "kind": "web",
+    "title": "海上自衛隊「第2潜水隊群」",
+    "url": "https://www.mod.go.jp/msdf/sbf/subordinate/2sl.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版を読んだ。所在地（横須賀）、隷下の第2・4・6潜水隊、潜水艦 10 隻の艦名（隊ごとの割り当ては書かない）に使う。潜水艦隊の頁（JP-MOD-sbf）からのリンク先"
+  },
+  {
+    "id": "JP-MOD-sbf-11sd",
+    "kind": "web",
+    "title": "海上自衛隊「第11潜水隊」",
+    "url": "https://www.mod.go.jp/msdf/sbf/subordinate/1tsd.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版を読んだ。保存版は 2026-12-18 取得。練習潜水艦まきしお・いそしお（呉）、試験潜水艦たいげい（横須賀）、隊の役目に使う。data のたいげいの母港の claim（呉、隊の所在地から）と艦番号の note（公式は潜水艦として扱う）は、この頁の書き方（試験潜水艦・横須賀）と合わない"
+  },
+  {
+    "id": "JP-MOD-amwg-about",
+    "kind": "web",
+    "title": "海上自衛隊「水陸両用戦機雷戦群について」",
+    "url": "https://www.mod.go.jp/msdf/mf/amwghqabout.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版を読んだ。保存版は 2026-12-21 取得。群の新編（令和8年3月23日）、第1水陸両用戦隊（輸送艦 3 隻・エアクッション艇 6 隻）、保有艦艇（うらが型 2・あわじ型 4・おおすみ型 3 など、令和8年3月23日現在）に使う。艦名は「いせ」のほか書かない。群の頁（JP-MOD-amwg）からのリンク先"
+  },
+  {
+    "id": "JP-WJ-sugashima",
+    "kind": "web",
+    "title": "日本語版 WP「すがしま型掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%8C%E3%81%97%E3%81%BE%E5%9E%8B%E6%8E%83%E6%B5%B7%E8%89%87",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（ペルシャ湾派遣、サンダウン級の装備の導入）・機関・NAUTIS-M と TYPE-2093 と PAP-104・DYAD の受け取り・同型艦の表（除籍と所属の機雷戦隊）に使う。data と違う値：満載 590 トン（data 650）、探知機と情報処理装置（data は英 WP の ZQS-4・OYQ-201）、機関砲 JM61-M（data JM61R-MS）、建造所の割り当て（あいしま以降をユニバーサル造船とする）。いずしまの竣工 2003-03-18、みやじまの竣工 2005-02-09 を載せる（data は年だけ）"
+  },
+  {
+    "id": "JP-WJ-hibiki",
+    "kind": "web",
+    "title": "日本語版 WP「ひびき型音響測定艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%B2%E3%81%B3%E3%81%8D%E5%9E%8B%E9%9F%B3%E9%9F%BF%E6%B8%AC%E5%AE%9A%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1987 年の日米協議）・SWATH 船型の理由・機関・同型艦の表・クルー制に使う。ひびきの就役を 1991-01-30 と書き、data（01-23）と違う。あきの就役 2021-03-04、びんごの就役 2026-03-06、4 番艦の建造所（三菱重工マリタイムシステムズ 玉野）、4 隻とも第1音響測定隊（呉）を載せる（data に無い）"
+  },
+  {
+    "id": "JP-WJ-towada",
+    "kind": "web",
+    "title": "日本語版 WP「とわだ型補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A8%E3%82%8F%E3%81%A0%E5%9E%8B%E8%A3%9C%E7%B5%A6%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（護衛隊群に 1 隻ずつ）・補給ステーションの配置・ヘリコプター甲板・CIWS が未装備であること・同型艦の表（建造所）に使う。とわだの進水を 1986-03-26 と書き、data（03-25）と違う。航続距離を 20 ノットで 10,500 海里と書く（data は 22 ノット）。出力 26,000 hp は艦の値として書く"
+  },
+  {
+    "id": "JP-WJ-mashu",
+    "kind": "web",
+    "title": "日本語版 WP「ましゅう型補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BE%E3%81%97%E3%82%85%E3%81%86%E5%9E%8B%E8%A3%9C%E7%B5%A6%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。設計の経過・ガスタービンの採用・真水の補給・医療の設備（46 床）・CIWS が後日装備の計画であること・同型艦の表に使う。data と違う点：建造所（ましゅう 三井造船 玉野、おうみ ユニバーサル造船 舞鶴。data は日立造船 舞鶴・IHI 東京）、おうみの定係港 佐世保（data 横須賀）、出力は合計 40,000 馬力、CIWS は積んでいない（data の武装にファランクス 2 基）"
+  },
+  {
+    "id": "JP-WJ-hatakaze",
+    "kind": "web",
+    "title": "日本語版 WP「はたかぜ型護衛艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%AF%E3%81%9F%E3%81%8B%E3%81%9C%E5%9E%8B%E8%AD%B7%E8%A1%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（発射機の前部配置、4 隻の計画から 2 隻へ）・船体の幅・機関・武器システム・SM-2 化の見送り・練習艦への種別変更に使う。data と違う値：基準 4,600 トン・満載 5,900 トン、出力 70,000 shp。しまかぜの所属を呉基地とする"
+  },
+  {
+    "id": "JP-WJ-kashima",
+    "kind": "web",
+    "title": "日本語版 WP「かしま (練習艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%81%97%E3%81%BE_%28%E7%B7%B4%E7%BF%92%E8%89%A6%29",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。かとりの代替・実習員の設備・兵装と模擬装置・建造の 1 年遅れ・2020 年の北極圏の航海に使う。data と違う値：満載 5,400 トン（data の note は英 WP の 4,050 トン）、乗員 360 人（data 370）、礼砲 2 門（data 4 門）"
+  },
+  {
+    "id": "JP-WJ-asuka",
+    "kind": "web",
+    "title": "日本語版 WP「あすか (試験艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%99%E3%81%8B_%28%E8%A9%A6%E9%A8%93%E8%89%A6%29",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。船体と艦橋・COGLAG と発電用ガスタービンの撤去・Mk 41 の撤去（2022 年度末）・試験の経過・所属に使う。data と違う点：基準 4,250 トン・満載 6,200 トン（data は満載 4,318〜6,299 トンの幅）、乗員 72 人と試験要員約 100 人（data は 72〜100 人の幅）、建造所 浦賀造船所（data は東京）、短魚雷発射管 1 基（data 2 基）"
+  },
+  {
+    "id": "JP-WE-enoshima",
+    "kind": "web",
+    "title": "英 WP「Enoshima-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Enoshima-class_minesweeper",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦の表の母港（3 隻とも横須賀）に使う。本文の経緯はすがしま型・ひらしま型の説明の流用で、えのしま型に DYAD を積むと書くなど日本語版と合わないので使っていない。infobox の値（57 m・9.8 m）は公式の頁（60 m・10.1 m）と違う"
+  },
+  {
+    "id": "JP-MOD-ts-kashima",
+    "kind": "web",
+    "title": "海上自衛隊「練習艦『かしま』」",
+    "url": "https://www.mod.go.jp/msdf/ts/kashima.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版（2026-12-15 取得）を読んだ。就役日・練習艦隊の旗艦・遠洋練習航海 31 回と約 118 万マイル・性能要目（4,050 トン、27,000 馬力、25 ノット）に使う。練習艦隊の頁（JP-MOD-ts）からのリンク先"
+  },
+  {
+    "id": "JP-MOD-ts-shimakaze",
+    "kind": "web",
+    "title": "海上自衛隊「練習艦『しまかぜ』」",
+    "url": "https://www.mod.go.jp/msdf/ts/shimakaze.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版を読んだ（保存の日付は分からない）。はたかぜ型の 2 番艦・昭和63年3月の就役・令和3年3月の種別変更・遠洋練習航海・性能要目（基準 4,650 トン、72,000 馬力、30 ノット）に使う。母港は書かない。練習艦隊の頁（JP-MOD-ts）からのリンク先"
+  },
+  {
+    "id": "JP-WJ-kurobe",
+    "kind": "web",
+    "title": "日本語版 WP「くろべ (訓練支援艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8F%E3%82%8D%E3%81%B9_(%E8%A8%93%E7%B7%B4%E6%94%AF%E6%8F%B4%E8%89%A6)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。排水量（基準 2,200・満載 2,550 トン）、標的機、部隊の改編、2027 年度までの除籍に使う。起工日（1987-07-31）と建造所（日本鋼管 鶴見造船所）、吃水（3.97 m、深さ 8.5 m）は data（英 WP）と違う。頁に「参照方法」の札がある"
+  },
+  {
+    "id": "JP-WJ-tenryu",
+    "kind": "web",
+    "title": "日本語版 WP「てんりゅう (訓練支援艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A6%E3%82%93%E3%82%8A%E3%82%85%E3%81%86_(%E8%A8%93%E7%B7%B4%E6%94%AF%E6%8F%B4%E8%89%A6)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。機関、標的機の運用、砲の役目、2024-10 の監視に使う。吃水 4.1 m・深さ 8.6 m は data（英 WP、8.6 m）と違う"
+  },
+  {
+    "id": "JP-WJ-chihaya",
+    "kind": "web",
+    "title": "日本語版 WP「ちはや (潜水艦救難艦・2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%81%AF%E3%82%84_(%E6%BD%9C%E6%B0%B4%E8%89%A6%E6%95%91%E9%9B%A3%E8%89%A6%E3%83%BB2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。設計、DSRV・ROV・DDS、医療の設備、艦歴に使う。就役日（2000-03-23）、出力（19,500 PS）、吃水（5.1 m、深さ 9.0 m）は data（英 WP）と違う"
+  },
+  {
+    "id": "JP-WJ-chiyoda",
+    "kind": "web",
+    "title": "日本語版 WP「ちよだ (潜水艦救難艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%88%E3%81%A0_(%E6%BD%9C%E6%B0%B4%E8%89%A6%E6%95%91%E9%9B%A3%E8%89%A6)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。設計、DSRV の改良、再圧タンク、艦歴に使う。「ちよだ (潜水艦救難艦・2代)」の題は無い。吃水 5.1 m・11 m 作業艇 2 隻は data（英 WP）と違う。乗員と出力の欄は空"
+  },
+  {
+    "id": "JP-WJ-hashidate",
+    "kind": "web",
+    "title": "日本語版 WP「はしだて (特務艇)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%AF%E3%81%97%E3%81%A0%E3%81%A6_(%E7%89%B9%E5%8B%99%E8%89%87)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。迎賓艇の系譜、艇内の配置、災害時の使い方、所属（横須賀地方隊 横須賀警備隊）に使う"
+  },
+  {
+    "id": "JP-WJ-muroto",
+    "kind": "web",
+    "title": "日本語版 WP「むろと (敷設艦・2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%80%E3%82%8D%E3%81%A8_(%E6%95%B7%E8%A8%AD%E8%89%A6%E3%83%BB2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。役目、建造費、部隊の改編、定係港（呉）、グアム島方面派遣訓練に使う。排水量（基準 4,950 t・満載 6,400 t）と建造所（三菱重工業 下関造船所 江ノ浦工場）は data（英 WP から）と違う"
+  },
+  {
+    "id": "JP-WJ-shirase",
+    "kind": "web",
+    "title": "日本語版 WP「しらせ (砕氷艦・2代)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%97%E3%82%89%E3%81%9B_(%E7%A0%95%E6%B0%B7%E8%89%A6%E3%83%BB2%E4%BB%A3)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。予算と運用の分担、設計、建造所（ユニバーサル造船 舞鶴事業所）、航海の経過、退役の見込みに使う。排水量（基準 12,650・満載 22,000 t）、乗員 179 名、搭載機（CH-101 2 機・AS355 1 機）は data（英 WP）と違う"
+  },
+  {
+    "id": "JP-WJ-nichinan",
+    "kind": "web",
+    "title": "日本語版 WP「にちなん (海洋観測艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%AB%E3%81%A1%E3%81%AA%E3%82%93_(%E6%B5%B7%E6%B4%8B%E8%A6%B3%E6%B8%AC%E8%89%A6)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。来歴、船体、機関、観測の機器、部隊の改編、ROV の亡失に使う。所属は作戦情報群 第1海洋業務隊"
+  },
+  {
+    "id": "JP-WJ-shonan",
+    "kind": "web",
+    "title": "日本語版 WP「しょうなん (海洋観測艦)」",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%97%E3%82%87%E3%81%86%E3%81%AA%E3%82%93_(%E6%B5%B7%E6%B4%8B%E8%A6%B3%E6%B8%AC%E8%89%A6)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-21 UTC 時点の版を読んだ。版の番号は取れなかった。設計（商船構造、バウ・シーブの廃止、アジマススラスター）、建造費、艦歴に使う。推進器（アジマススラスター 2 基）は data の「2 軸」（英 WP の表）と違う"
+  },
+  {
+    "id": "JP-MOD-kurobe",
+    "kind": "web",
+    "title": "海上自衛隊「「くろべ」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ats/kurobe/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 2,200 t、長さ 101 m・幅 16.5 m・深さ 8.5 m・喫水 4 m、9,100 PS、20 kt、乗員 約 155 人。喫水と乗員は data（8.5 m・143）と違う"
+  },
+  {
+    "id": "JP-MOD-tenryu",
+    "kind": "web",
+    "title": "海上自衛隊「「てんりゅう」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ats/tenryu/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 2,450 t、深さ 8.6 m・喫水 4.1 m、12,500 PS、22 kt、乗員 約 140 人。喫水と乗員は data（8.6 m・170）と違う"
+  },
+  {
+    "id": "JP-MOD-chihaya",
+    "kind": "web",
+    "title": "海上自衛隊「「ちはや」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/asr/chihaya/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 5,450 t、深さ 9.0 m・喫水 3.0 m（2 回読んで同じ）、19,500 PS、21 kt、乗員 約 125 人。喫水と出力は data（9 m・16,000 hp）と違う"
+  },
+  {
+    "id": "JP-MOD-chiyoda",
+    "kind": "web",
+    "title": "海上自衛隊「「ちよだ」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/asr/chiyoda/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 5,600 t、長さ 128 m・幅 20 m・深さ 9.0 m、19,500 PS、20 kt。乗員と喫水の欄は無い。出力は data（16,000 hp）と違う"
+  },
+  {
+    "id": "JP-MOD-hashidate",
+    "kind": "web",
+    "title": "海上自衛隊「「はしだて」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/asy/hashidate/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 400 t、長さ 62 m・幅 9.4 m・深さ 4.6 m・喫水 2 m、5,500 PS、20 kt、乗員 約 29 人。data と合う"
+  },
+  {
+    "id": "JP-MOD-muroto",
+    "kind": "web",
+    "title": "海上自衛隊「「むろと」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/arc/muroto/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。保存版は 2026-12-21 取得。基準 4,950 t、深さ 11 m・喫水 5.7 m、ディーゼル 4 基 2 軸、7,300 PS、16 kt、乗員 約 110 人。基準排水量は data（5,030）と違う"
+  },
+  {
+    "id": "JP-MOD-shirase",
+    "kind": "web",
+    "title": "海上自衛隊「「しらせ」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/agb/shirase/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 12,650 t、深さ 15.9 m・喫水 9.2 m、30,000 PS、19 kt、CH-101 2 機、乗員 約 180 名・観測隊員等 約 80 名"
+  },
+  {
+    "id": "JP-MOD-nichinan",
+    "kind": "web",
+    "title": "海上自衛隊「「にちなん」型（装備品）」",
+    "url": "https://www.mod.go.jp/msdf/equipment/ships/ags/nichinan/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。基準 3,350 t、ディーゼル 3 基・推進用電動機 2 基・2 軸、5,800 PS、18 kt、乗員 約 80 人。基準排水量と速力は data（3,300・20）と違う。「しょうなん」型の頁は ags/syonan/・ags/shonan/ とも開けなかった"
+  },
+  {
+    "id": "JP-MOD-mic-1gs",
+    "kind": "web",
+    "title": "海上自衛隊「作戦情報群 第1海洋業務隊」",
+    "url": "https://www.mod.go.jp/msdf/mic/1gs.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。所属の艦（にちなん・しょうなん・あかし・むろと）と母港（前の 3 隻は横須賀、むろとは呉）に使う。作戦情報群の頁からのリンク先"
+  },
+  {
+    "id": "JP-MOD-mic-equipment",
+    "kind": "web",
+    "title": "海上自衛隊「作戦情報群「装備品」」",
+    "url": "https://www.mod.go.jp/msdf/mic/equipment.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。保存版は 2026-12-15 取得。しょうなん（基準 2,950 t・103 m・16 kt・約 80 人・4,800 ps）、むろと（三菱下関、埋設装置・海洋観測装置）に使う。要約は「しょうなん」の建造所を三菱玉野と返したが、要約の誤りかどうか確かめていないので使っていない"
+  },
+  {
+    "id": "JP-MOD-yokosuka-hashidate",
+    "kind": "print",
+    "title": "海上自衛隊 横須賀地方隊「特務艇『はしだて』」",
+    "url": "https://www.mod.go.jp/msdf/yokosuka/assets/pdf/butai/hashidate.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版（2026-12-13 取得）の要約で読んだ。任務、横須賀艦隊基地隊の艇としての紹介、起工日（平成10年10月28日。data は 10-26）、喫水 2.05 m、航続距離に使う。「横須賀警備隊に編入」とも書くが日付は無い"
+  },
+  {
+    "id": "JP-MOD-antarctic67",
+    "kind": "web",
+    "title": "海上自衛隊「第67次南極地域観測協力」",
+    "url": "https://www.mod.go.jp/msdf/operation/antarctic/nankyoku67/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版の要約で読んだ（原文の一字一句は確かめていない）。保存版は 2026-12-15 取得。期間（令和7年11月19日〜令和8年4月23日）、往路の物資 約 1,100 トン、乗組員 約 180 名に使う"
+  },
+  {
+    "id": "JP-MOD-plan2022-outline",
+    "kind": "print",
+    "title": "防衛省「防衛力整備計画の概要」（2022-12）",
+    "url": "https://www.mod.go.jp/j/approach/agenda/guideline/plan/pdf/plan_outline.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を開いて読んだ。「くろべ」型訓練支援艦に「2027年度までに用途廃止見込み」と書く（日本語版 WP は「除籍することが発表された」と書く）"
+  },
+  {
+    "id": "JP-WJ-akashi",
+    "kind": "web",
+    "title": "日本語版 WP「あかし (海洋観測艦・2代)」",
+    "url": "https://ja.wikipedia.org/wiki/あかし_(海洋観測艦・2代)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。機関（ディーゼル電気推進・アジマススラスター 2 基）、速力 16 ノット、満載 4700 トン、進水日、就役のときの所属（海洋業務・対潜支援群 第1海洋観測隊、「わかさ」の代替）に使う。起工は要目が 2024-08-20、本文が「2023年5月」（脚注は受注の記事）で頁の中で合わない。就役は 2026-03-09（data は年だけ）"
+  },
+  {
+    "id": "JP-WJ-hiuchi",
+    "kind": "web",
+    "title": "日本語版 WP「ひうち型多用途支援艦」",
+    "url": "https://ja.wikipedia.org/wiki/ひうち型多用途支援艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。設計の元（サプライ・ボート）、作業甲板と標的、出力 5000 馬力と曳航、放水銃、12.7 mm 機関銃の銃架、4・5 番艦の水中通話機と減揺タンク、2026-03-23 の第1水上訓練支援隊への所属替えに使う。data と違う値：基準 980 トン・満載 1400 トン（data は 1000 トン）、「ひうち」の建造所は日本鋼管 鶴見造船所（data は三井造船 玉野）、「ひうち」の進水は 2001-09-14（data は 09-04）、「げんかい」の基地は佐伯（data は呉）、乗員は「げんかい」から 45 人"
+  },
+  {
+    "id": "JP-WJ-sakura",
+    "kind": "web",
+    "title": "日本語版 WP「さくら型哨戒艦」",
+    "url": "https://ja.wikipedia.org/wiki/さくら型哨戒艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画の経緯（30大綱・31中期防、監視に充ててきた艦）、契約者の選定（2022-06-30）、予算（2023 年度 4 隻 357 億円、2026 年度 2 隻 285 億円）、省人化の機能、複数クルー制、CODLAD と出力、速力の修正（20 ノット以上→25 ノット）、多目的格納庫が無人機用であること、V-BAT、艦尾の揚収装置、コンテナ式 SSM の検討、引き渡しの予定（2027 年 1〜3 月）、哨戒防備群への配備の見方に使う。data と違う値：基準 1900 トン（data は 1950 トン）"
+  },
+  {
+    "id": "JP-WJ-asev",
+    "kind": "web",
+    "title": "日本語版 WP「イージス・システム搭載艦」",
+    "url": "https://ja.wikipedia.org/wiki/イージス・システム搭載艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。イージス・アショアの導入決定と停止、2020-12-18 の閣議決定、初めの案（基準 2 万 2000 トン・乗員 110 人）と小型化、居住性、SPY-7 と SPY-6 の検討、J7.B、搭載するミサイル、2 隻の起工日と就役の予定、2024 年度予算 3731 億円に使う。data と違う値：基準 1 万 2000 トン（data は 1 万 4000 トン）。data に無い値：深さ 15 m、喫水 7 m、出力 10 万馬力、20 mm 機関砲 2 基、30 mm 機関砲 2 基、短魚雷発射管 2 基、07式、SQQ-89。要目の注記は『世界の艦船』2023 年 12 月号"
+  },
+  {
+    "id": "JP-WJ-lcac",
+    "kind": "web",
+    "title": "日本語版 WP「LCAC-1級エア・クッション型揚陸艇」",
+    "url": "https://ja.wikipedia.org/wiki/LCAC-1級エア・クッション型揚陸艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「エアクッション艇1号型」はこの頁への転送。「設計」「能力」と「運用史」の海上自衛隊の節を読んだ。艇体の造り、車両甲板の広さ（168 平方メートル）、積載量（公称 54.4 トン）、人員輸送用モジュール、国産の計画から輸入への見直し、輸出の承認（1994-04-08）、建造所、2004 年の自衛艦への種別変更と第1エアクッション艇隊に使う。値は米海軍の艇のもの（長さ 26.8 m・幅 14.33 m で、公式の頁の 28 m・14.7 m と違う）"
+  },
+  {
+    "id": "JP-WJ-lcu",
+    "kind": "web",
+    "title": "日本語版 WP「輸送艇1号型」",
+    "url": "https://ja.wikipedia.org/wiki/輸送艇1号型",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。満載 549 トン、艇の造り（平底・バウランプ・離礁用の錨）、ゆら型との関係、積める量（人員 200 人・物資 25 トン、長崎県の防災計画を引く）、建造所（佐世保重工業）、2 隻の竣工日と除籍日、最後の所属に使う。data と違う値：基準 427 トン（ジェーン年鑑 2015-2016 を引く。data は公式の頁の 420 トン）、「輸送艇2号」は 2026-05-25 に除籍（data は現役）"
+  },
+  {
+    "id": "JP-MOD-meimei-r07",
+    "kind": "web",
+    "title": "海上自衛隊「命名式・進水式」（令和7年度）",
+    "url": "https://www.mod.go.jp/msdf/operation/meimei/r07/",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "note": "利用条件：海上自衛隊ホームページの利用規約（出典の明記「出典：海上自衛隊ホームページ」を求める）。WebFetch が返した保存版（2026-12-19 取得）の要約で読んだ（原文の一字一句は確かめていない）。哨戒艦 4 隻の進水日と場所、主要目（基準 1900 トン、95.0×12.0×7.7×4.2 m、CODLAD・16MG28AHX 2 基・推進電動装置 2 基・1 万 8500 PS、乗員約 30 人）、主要装備（30 mm 機関砲 1 基、射撃指揮装置、航海用レーダ、通信機器、電磁波情報収集装置 2 基、UAV、バウスラスター）、就役の予定（令和 9 年）に使う。速力は載っていない。data と違う値：基準 1900 トン（data は 1950 トン）"
+  },
+  {
+    "id": "JP-N-KANALOCO20260525",
+    "kind": "web",
+    "title": "カナロコ（神奈川新聞）「海自横須賀基地「輸送艇２号」が老朽化で退役　返納式で35年の功績たたえ」",
+    "url": "https://www.kanaloco.jp/news/social/article-1274753.html",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "2026-05-25 の記事。WebFetch の要約で読んだ。記事は途中から有料で、読めたのは冒頭だけ。25 日に横須賀基地で自衛艦旗返納式、約 130 人が出席、約 35 年、離島などへの車両・物資の輸送、退役の理由は老朽化、に使う。data は輸送艇2号を現役とする"
+  },
+  {
+    "id": "JP-NN-20260327",
+    "kind": "web",
+    "title": "Naval News 2026-03-27「Japan lays keel of both ASEV Missile Defense Ships」",
+    "url": "https://www.navalnews.com/naval-news/2026/03/japan-lays-keel-of-both-asev-missile-defense-ships/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl で本文を読んだ。防衛省の確認・説明として、1 番艦 2025-07-18 三菱重工業 長崎、2 番艦 2026-02-05 JMU 磯子の起工、進水は 2026 年度・2027 年度、就役は 2028 年 3 月・2029 年 3 月、全長約 190 m・幅約 25 m・基準排水量 約 1 万 2000 トン、VLS 128 セル、SM-3 ブロック IIA・SM-6・12式能力向上型・トマホーク、1 隻あたり約 3920 億円を書く。data と違う値：基準 1 万 2000 トン（data は 1 万 4000 トン）。英 WP が 1 万 4000 トンの出典に挙げる同誌 2023-12-19 の記事（https://www.navalnews.com/naval-news/2023/12/japan-mod-secures-2-5-billion-to-build-two-asev-for-fy2024/）も、本文は「防衛省は 8 月末に全長 190 m・幅 25 m・基準排水量 1 万 2000 トンと説明した」「乗員 約 240 人」と書く"
+  },
+  {
+    "id": "JP-MOD-YOSAN2024",
+    "kind": "print",
+    "title": "防衛省『防衛力抜本的強化の進捗と予算－令和6年度予算の概要－』（2024-03-28）",
+    "url": "https://www.mod.go.jp/j/budget/yosan_gaiyo/2024/yosan_20240328.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ。イージス・システム搭載艦の建造等（2 隻：3731 億円）、就役の目標（令和 9 年度に 1 隻目、令和 10 年度に 2 隻目）、令和 6 年度から建造に着手、SM-6、既存イージス艦と同等以上の各種戦能力・機動力、動揺に強い設計、12式能力向上型や GPI を載せられる拡張性、に使う。排水量・寸法・乗員は本文の文字には無い（図の中は読めていない）"
+  },
+  {
+    "id": "JP-MOD-YOSAN2026",
+    "kind": "print",
+    "title": "防衛省『令和8年度予算の概要』（2026-04-08）",
+    "url": "https://www.mod.go.jp/j/budget/yosan_gaiyo/fy2026/yosan_20260408.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ。哨戒艦の建造（2 隻：285 億円）、「哨戒艦（1,900 トン）」に使う。data と違う値：基準 1900 トン（data は 1950 トン）。イージス・システム搭載艦は関連経費 797 億円と、1 番艦用 SPY-7 レーダーアレイの陸上統合試験の開始（2025 年 9 月）が載る"
+  },
+  {
+    "id": "JP-MOD-N20240918",
+    "kind": "web",
+    "title": "防衛省「イージス・システム搭載艦の建造契約締結について」（お知らせ、2024-09-18）",
+    "url": "https://www.mod.go.jp/j/press/news/2024/09/18c.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ。1 番艦は令和 6 年 8 月 23 日に三菱重工業、2 番艦は令和 6 年 9 月 18 日にジャパン マリンユナイテッドと建造契約、に使う。造船所の事業所の名、排水量は載っていない"
+  },
+  {
+    "id": "JP-MOD-N20220630",
+    "kind": "web",
+    "title": "防衛省「哨戒艦に係る調達の相手方の決定について」（お知らせ、2022-06-30）",
+    "url": "https://www.mod.go.jp/atla/pinup/pinup040630_02.pdf",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "置き場は防衛装備庁の頁で、その利用規約の頁は確かめていない（防衛省の頁は PDL1.0）。事実だけを使い、本文は載せない",
+    "note": "PDF を pdftotext で読んだ。主契約者ジャパン マリンユナイテッド、下請負者 三菱重工業、企画提案の評価点が最も高い者と 2 番目の者を選んだこと、決定の日（令和 4 年 6 月 30 日）に使う。発表の名義は防衛省（置き場は防衛装備庁の頁）"
+  },
+  {
+    "id": "JP-N-TRAFFIC20260528",
+    "kind": "web",
+    "title": "乗りものニュース「砂浜に直接乗り上げる船が海自から消滅！ 最後の「輸送艇2号」ついに退役 34年あまりの長き活動に幕」",
+    "url": "https://trafficnews.jp/post/670373",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "2026-05-28 の記事。curl で本文を読んだ。横須賀地方隊の輸送艇2号が 2026-05-25 に除籍、約 34 年、1992 年 3 月の就役、基準 420 トン・全長 52.0 m、解体の予定、浜に乗り上げる揚陸の役目は自衛隊海上輸送群の輸送艦・輸送艇が継ぐ、に使う。data は輸送艇2号を現役とする。艇首を「観音開きのバウ・ドアと道板」と書き、日 WP の「一枚のバウランプのみ」と合わない（本文は日 WP に合わせた）"
+  },
+  {
     "id": "TW-WE-LIST",
     "kind": "web",
     "title": "英 WP「List of Republic of China Navy ships」",
@@ -3296,6 +5057,206 @@
     "retrieved": "2026-12-12",
     "lang": "ja",
     "note": "艦名の読み（かな）、ローマ字の艦名から当てた漢字、出典が関係を書かない部隊の上下の当てはめ、検索結果の記事名だけで確かめた漢字の表記"
+  },
+  {
+    "id": "TW-WZ-kangding",
+    "kind": "web",
+    "title": "中 WP「康定級巡防艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BA%B7%E5%AE%9A%E7%B4%9A%E5%B7%A1%E9%98%B2%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。頁に「出典の不足」「あいまいな言い回し」の札がある。光華二号の経緯、対潜型である点、防空の弱さ、改修の進み（承德が 2026-02-03 に海軍へ戻った）、所属（124 艦隊・左營）に使う。data と違う値：満載 3,680 トン（data は 3,800）、航続 15 kn で 7,000 浬（data は 4,000）、乗員 171 人・本文 176 人（data は 141）、西寧の就役 1996-10-12（data は 10-05）"
+  },
+  {
+    "id": "TW-WZ-chiyang",
+    "kind": "web",
+    "title": "中 WP「濟陽級巡防艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%BF%9F%E9%99%BD%E7%B4%9A%E5%B7%A1%E9%98%B2%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦名の漢字（鳳陽・汾陽・淮陽・寧陽・宜陽）、母港（蘇澳）、ボイラーの不調、2024 年からの大修の取りやめに使う。data と違う値：就役日（933・934 は 1993-10-06、937 は 1995-08-04、938・939 は 1999-10-18。data は一覧の 1998〜1999 年）、標準 3,075・満載 4,260 トン（data は 3,877）、速力 28 kn（data は 27）。台湾での武装・レーダー・ソナーの一覧がある"
+  },
+  {
+    "id": "TW-WZ-jinchiang",
+    "kind": "web",
+    "title": "中 WP「錦江級巡邏艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E9%8C%A6%E6%B1%9F%E7%B4%9A%E5%B7%A1%E9%82%8F%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。頁に「出典の不足」の札がある。設計の手本、1 番艦の建造所、誤射の経過、各艦の退役日に使う。PGG-610 の艦名を金江と書く（1 番艦 PGG-603 が錦江。data の艦級の note「錦江 PGG-610」と合わない）。排水量 500 トン・満載 730 トン、速力は改修前 27 kn・改修後 25.1 kn"
+  },
+  {
+    "id": "TW-WZ-kh6",
+    "kind": "web",
+    "title": "中 WP「光華六號飛彈快艇」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%89%E8%8F%AF%E5%85%AD%E8%99%9F%E9%A3%9B%E5%BD%88%E5%BF%AB%E8%89%87",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。頁に「出典の不足」の札がある。正式の名（光華六號飛彈快艇、略称は光六）、海蛟大隊の 2014 年の廃止と 131 艦隊への移り、各中隊の艇番号に使う。data と違う値：排水量 186.5 トン（data は 171）、乗員 17 人（data は 19）、航続 1,080 浬（data は 1,000）"
+  },
+  {
+    "id": "TW-WE-gary",
+    "kind": "web",
+    "title": "英 WP「USS Gary (FFG-51)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Gary_(FFG-51)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。台湾の逢甲（PFG-1115）の元の艦。建造所（Todd Pacific Shipyards, Los Angeles Division, San Pedro）、2015-08-05 の退役、2017-03-13 に台湾の乗員が受け取り 2017-05-13 に左營に着いたこと、2018-11-08 の就役に使う"
+  },
+  {
+    "id": "TW-WJ-hailung",
+    "kind": "web",
+    "title": "日 WP「海龍級潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B5%B7%E9%BE%8D%E7%B4%9A%E6%BD%9C%E6%B0%B4%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画名「剣龍専案」、当初 6 隻の予定が 2 隻になった経緯に使う。data と違う値：基準 2,300・水中 2,600 トン、乗員 79 人（士官 8・下士官兵 71。data は 67、または 8＋58）。進水・就役の日は中 WP と同じ（10-04／12-20、12-28／07-04）で、1987-10-09・1988-04-09 を竣工とする"
+  },
+  {
+    "id": "TW-WZ-guppy",
+    "kind": "web",
+    "title": "中 WP「茄比級潛艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8C%84%E6%AF%94%E7%B4%9A%E6%BD%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「海獅級潛艦」からの転送先。艦名の漢字（海獅・海豹）、移管の日と左営への到着（海豹 1974-01-10、海獅 1974-04-18）、訓練と対潜の標的という役目、魚雷発射管は初めから使えたという記述、2018 年の大修と潜航深度 150 m、海鯤級の就役に合わせた退役の計画に使う。海獅を丁鱥（テンチ）級、海豹を巴勞鱵（バラオ）級の出とする。data と違う値：水上 1,870・水中 2,420 トン、潜航深度 255 m"
+  },
+  {
+    "id": "TW-WZ-haikun",
+    "kind": "web",
+    "title": "中 WP「海鯤級潛艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E9%AF%A4%E7%B4%9A%E6%BD%9B%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。長い記事（wikitext 約 127 KB）で、情報欄・試験の年表・装備の節だけを読んだ。乗員 60 人余り、魚雷デコイ 24 発、海上試験の日付（1 回目 2025-06-17、2 回目 06-26、初潜航 2026-01-29）の確かめに使う。data に無い値：幅 約 8 m（3.05 版の見積もり）、着工 2020-11-24、就役は 2027 年の見込み、量産型の最初の 2 隻は 2026 年末までに起工の予定"
+  },
+  {
+    "id": "TW-WZ-yungfeng",
+    "kind": "web",
+    "title": "中 WP「永豐級獵雷艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E8%B1%90%E7%B4%9A%E7%8D%B5%E9%9B%B7%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。設計（MWW50 型、木と FRP の船体）、諸元、装備、台湾への到着と 1991-07-12 の就役、所属（192 艦隊・左営）に使う。data に無い値：基準 464.2・満載 558.3 トン、全長 49.9 m、幅 9.8 m、吃水 2.6 m、MTU 8V396 TB93 ×2（2,180 馬力）、15 kn、12 kn で 2,877 浬、乗員 45 人、起工・進水・到着の日。艦名を永豐・永嘉・永定・永順と書く（data の 1303 は Yung Nien）"
+  },
+  {
+    "id": "TW-WZ-yungjin",
+    "kind": "web",
+    "title": "中 WP「永靖級獵雷艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E9%9D%96%E7%B4%9A%E7%8D%B5%E9%9B%B7%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦級と艦名の漢字（永靖・永安）、旧名との対応（Oriole→永靖、Falcon→永安）、売却の発表（2010-01-29）と引き渡し（2012-08-02）、所属（192 艦隊）、国産の掃討艇 6 隻の契約と解約に使う。data と違う値：基準 804・満載 893 トン、吃水 3.7 m（data 2.1）、速力 10 kn（data 12）、乗員 士官 10・下士官兵 46"
+  },
+  {
+    "id": "TW-WZ-minjiang",
+    "kind": "web",
+    "title": "中 WP「快速布雷艇」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BF%AB%E9%80%9F%E5%B8%83%E9%9B%B7%E8%89%87",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。呼び名（快速布雷艇）、永捷計画、求められた条件、敷設の仕組み、就役（1・2 番艇 2022-01-14、左営、192 艦隊）、乗員 17 人に使う。data と違う値：満載 376 トン、吃水 1.607 m、4 隻目の番号 FMLB-5（data は 4）、1 番艇の進水 2020-08-04・引き渡し 2020-12-15、2 番艇の引き渡し 2021-09-09、3・4 隻目 2021-12-16（data は進水の日として持つ）。2 回目の 6 隻は FMLB-6 から、2026 年末に引き渡しの予定"
+  },
+  {
+    "id": "TW-WZ-yushan",
+    "kind": "web",
+    "title": "中 WP「玉山級船塢運輸艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E5%B1%B1%E7%B4%9A%E8%88%B9%E5%A1%A2%E9%81%8B%E8%BC%B8%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「良質な記事」の札がある。鴻運計画、入札が 4 回流れた経緯と受注額、所属（151 艦隊・左営）、搭載機の評価（S-70C(M)）、後続艦の予定に使う。data と違う値：10,600 トンは満載、吃水 5.8 m（data 6.1）、航続 21 kn で 7,000 浬・13 kn で 12,500 浬（data は 7,000 マイル＝11,000 km）、AAV7 は乾区に 8 両・全部で 32 両（data 9）、兵員 250 人＋予備 233 人、起工 2020-06-09、進水 2021-04-13（英 WP の表は 04-12）"
+  },
+  {
+    "id": "TW-WZ-hsuhai",
+    "kind": "web",
+    "title": "中 WP「旭海號船塢登陸艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%97%AD%E6%B5%B7%E8%99%9F%E8%88%B9%E5%A1%A2%E7%99%BB%E9%99%B8%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦名の漢字（旭海）、台湾での就役（2000-07-21、左営）、所属（151 艦隊）、離島への補給という役目、台湾での武装に使う。data と違う値：排水量 13,700 トン、全長 168.6 m、吃水 5.6 m、航続 12 kn で 14,000 浬（data に無い）、センサー（SPS-40・SPS-10 など、data に無い）"
+  },
+  {
+    "id": "TW-WZ-chungho",
+    "kind": "web",
+    "title": "中 WP「中和級戰車登陸艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%92%8C%E7%B4%9A%E6%88%B0%E8%BB%8A%E7%99%BB%E9%99%B8%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦名の漢字（中和・中平）、役目（両用作戦の支援と離島への輸送）、所属（第151艦隊・左営）、ファランクスと 12.7 mm 機関銃に使う。data と違う値：空荷 5,190・満載 8,792 トン、全長 171 m（腕を含む長さとみられるが頁は断らない）、速力 20 ノット、乗員 224 人（本文は士官 12・兵 174）、主機 ALCO 16-251 ×6（英 WP は GM 16-645）。移管 1995-07-14（英 WP は 07-01 に借り受け）。40 mm/60 から 40 mm/70 への換装は情報欄が 2008 年、本文が 2006 年（中和）で頁の中で合わない"
+  },
+  {
+    "id": "TW-WZ-chunghai",
+    "kind": "web",
+    "title": "中 WP「中海級戰車登陸艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E6%B5%B7%E7%B4%9A%E6%88%B0%E8%BB%8A%E7%99%BB%E9%99%B8%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦名の漢字（中建・中啟・中明・中業）、「開口笑」の俗称、諸元（空荷 1,820・満載 4,850 トン、全長 99.97 m、幅 15.24 m、12 ノット、士官 9・兵 100）、武装、1946 年の 10 隻の譲渡、平時の任務、所属（第151艦隊）、同型艦の表（移管・退役の日、標的としての処分）に使う。data（一覧）と違う値：排水量（一覧は 1,650／4,145 トン）。中業（231）は元 LST-1144 Sublette County・1961-09-21 移管とし、英 WP の一覧（元 LST-717・1946-06-12）と合わない。同頁は LST-717 を 1947 年に失われた先代の中業とする"
+  },
+  {
+    "id": "TW-WZ-wuyi",
+    "kind": "web",
+    "title": "中 WP「武夷油彈補給艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%A4%B7%E6%B2%B9%E5%BD%88%E8%A3%9C%E7%B5%A6%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「武夷號油彈補給艦」からの転送先。設計の経緯（Rosenblatt & Son 社、ヘンリー・J・カイザー級）、起工 1988-04-01、進水 1989-03-04（英 WP は 1990 年）、建造地（基隆廠。英 WP は高雄）、主機 2 基・25,000 馬力・20.8 ノット、乗員 164 人、敦睦支隊の旗艦、不具合と 2006-10 の主機の損傷、所属（第151艦隊・左営）に使う。data と違う値：全長 162.12 m、幅 22 m、吃水 8.6 m、空荷 7,112 トン、40 mm/70 は 2 門（data は連装 2 基）"
+  },
+  {
+    "id": "TW-WZ-panshih",
+    "kind": "web",
+    "title": "中 WP「磐石油彈補給艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E7%A3%90%E7%9F%B3%E6%B2%B9%E5%BD%88%E8%A3%9C%E7%B5%A6%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「磐石號油彈補給艦」からの転送先。計画の理由、主機（キャタピラー ×4）と発電機（ワルチラ ×4）、医療設備、引き渡し 2015-01-23、敦睦支隊の旗艦、2020 年の集団感染 36 人（英 WP は 24 人）、後続艦の計画（2026-07-22 に認可、2027〜32 年に 1 隻）、「台湾海軍で排水量が最大」に使う。data と違う値：満載 20,859 トン・基準 10,371 トン（data は 20,859 英トンを 21,194 t に換算）、幅 25.5 m、吃水 8.6 m、開工 2012-12-21・竜骨 2013-03、進水 2013-11-05"
+  },
+  {
+    "id": "TW-WZ-dawu",
+    "kind": "web",
+    "title": "中 WP「大武級救難艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%AD%A6%E7%B4%9A%E6%95%91%E9%9B%A3%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。役目と代替する艦（大湖級・大同級）、機関（統合電気推進・2 軸）、吃水 4.9 m、航続 10,000 浬（12 ノット）、乗員 65 人、T-75 ×1、動的定位（DP1）、10 万トン級の曳航、建造の日付（起造 2021-08-04、竜骨 2022-03-15、進水 2023-03-27、引き渡し 2024-10-23、成軍 2025-10-31）、後続艦（2027〜34 年に 2 隻）、所属（第192艦隊）に使う。英 WP の表は進水を 2024-10-23 とし、合わない"
+  },
+  {
+    "id": "TW-WZ-takuan",
+    "kind": "web",
+    "title": "中 WP「達觀號海洋測量艦」",
+    "url": "https://zh.wikipedia.org/wiki/%E9%81%94%E8%A7%80%E8%99%9F%E6%B5%B7%E6%B4%8B%E6%B8%AC%E9%87%8F%E8%89%A6",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦名の漢字（達觀）、諸元（3,200 トン、93 m、15.5 m、5 m、15.5 ノット、12 ノットで 12,000 浬）、起工 1994-04-08、引き渡し 1995-09-07、成軍 1995-09-26、任務、所属（第192艦隊）に使う。出典の不足の札が付いた頁。data（一覧）の排水量は 3,180 トン。頁の分類は「1994年下水」で、英 WP の進水 1995 年と合わない"
+  },
+  {
+    "id": "TW-WZ-lcu",
+    "kind": "web",
+    "title": "中 WP「通用登陸艇」",
+    "url": "https://zh.wikipedia.org/wiki/%E9%80%9A%E7%94%A8%E7%99%BB%E9%99%B8%E8%89%87",
+    "retrieved": "2026-12-22",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「中華民國」の節を読んだ。台湾製 1610 型の諸元（長さ 138 呎、幅 29 呎、満載 339 トン、14 ノット、貨物 180 トンか兵 400 人、T-75 ×1・12.7 mm ×3）、建造の経過（1979 年以後に 5 隻、2011 年末に改良型 7 隻＝合永専案）、艇名の漢字（合潮・合功）、2009 年の八八風災での輸送に使う。data と違う値：改良型 7 隻（data は 2011 年就役 6 隻）、満載 339 トン（一覧は 400 トン）"
   },
   {
     "id": "KR-WE-LIST",
@@ -3685,6 +5646,576 @@
     "note": "漢字表記の無い艦名（ソウル、チャムスリ、ソルゲ、ムルゲなど）を、運営がハングルからカタカナに写したもの"
   },
   {
+    "id": "KR-WJ-KDX3",
+    "kind": "web",
+    "title": "日 WP「世宗大王級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/世宗大王級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（概念設計 1996 年・詳細設計 2001 年・イージスの選定 2002-07・発注 2004-08）、アーレイ・バーク級との寸法の差、2013-12 の 3 隻追加に使う。満載 10,290 t・全長 170.0 m・基準 7,600 t と書き、data（1 万 t・166 m・7,650 t）と違う。曳航ソナーを CAPTAS と書く（data は SQR-220K）。997 を「大虎金宗瑞」、2026-09-30 進水と書く（data は艦名なし・建造中）"
+  },
+  {
+    "id": "KR-WJ-KDX2",
+    "kind": "web",
+    "title": "日 WP「李舜臣級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/李舜臣級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「忠武公李舜臣級駆逐艦」の題では誤り頁が返る。設計の契約の経過、船体とマストの形、K-VLS の後日装備、清海部隊への派遣に使う。基準 4,400 t・満載 5,500 t・全長 154.4 m・幅 16.9 m・吃水 4.3 m・29 ノット・乗員 320 と書き、data（5,500／6,520 t・150 m・17.4 m・9.5 m・30 ノット・300）と違う。王建の就役を 2006-11-09 と書く（data は 11-10）"
+  },
+  {
+    "id": "KR-WJ-KDX1",
+    "kind": "web",
+    "title": "日 WP「広開土大王級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/広開土大王級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。KDX 計画の命名（1985 年）と建造者の選定（1986 年）、最大 20 隻の構想、容積と復原性の指摘、2018-12-20 のレーダー照射の問題、改修に使う。ディーゼルを MTU 20V956 TB92 と書く（data は双竜 20V 956 TB 82）。乙支文徳の竣工を 1999-08-31、進水を 1996-10-27（広開土大王）と書く"
+  },
+  {
+    "id": "KR-WK-KDX1",
+    "kind": "web",
+    "title": "韓 WP「광개토대왕급 구축함」",
+    "url": "https://ko.wikipedia.org/wiki/광개토대왕급_구축함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。就役日の表（楊万春を 2000-06-30 と書く。data は 06-29 と 07-01）、諸元、性能改良の経過（2020-09-09 楊万春、2021-10 広開土大王、2021-12 乙支文徳）に使う。基準 3,200 t・全長 135.4 m と書く"
+  },
+  {
+    "id": "KR-WJ-KSS3",
+    "kind": "web",
+    "title": "日 WP「島山安昌浩級潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/島山安昌浩級潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。KSS-I から III への経緯、2007-02 の計画の発表、2021-09-15 の試射に使う。魚雷発射管を 8 門（data は 6）、水中排水量を 3,800 t（data は 3,750）と書く。Batch-II の 087 を「蔣英実」、088 を「徐煕」（2026-11-03 進水）と書く（data の 087 の name_ja は李奉昌、088 は無い）"
+  },
+  {
+    "id": "KR-WK-KSS3",
+    "kind": "web",
+    "title": "韓 WP「도산안창호급 잠수함」",
+    "url": "https://ko.wikipedia.org/wiki/도산안창호급_잠수함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。国産化率 76 %、燃料電池の出力（150 kW。data は 100 kW）、2021-09-15 の SLBM の試射、2026-03-25〜05-23 の太平洋横断（カナダのエスクワイモルト入港）、就役日の表（安武 2023-04-20、申采浩 2024-04-05）に使う"
+  },
+  {
+    "id": "KR-WE-KSS3B2",
+    "kind": "web",
+    "title": "英 WP「Jang Yeongsil-class submarine」",
+    "url": "https://en.wikipedia.org/wiki/Jang_Yeongsil-class_submarine",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「Jang Yeongsil class」から転送。Batch-II を独立の艦級（蔣英實級）として書く頁。リチウムイオン電池と AIP の併用、約 3 週間の潜航、10 セルの VLS、進水（2025-10-22）に使う。全長を情報箱 89.3 m・本文 89.4 m、1 番艦の就役予定を表で 2026 年と書く（data の note は引き渡し 2027 年）。3 隻ともハンファオーシャン。カナダの潜水艦の選定で 212CD 型が選ばれたと書く（島山安昌浩級の「運用」に使う）。幅は情報箱 9.7 m"
+  },
+  {
+    "id": "KR-WK-KSS3B2",
+    "kind": "web",
+    "title": "韓 WP「장영실급 잠수함」",
+    "url": "https://ko.wikipedia.org/wiki/장영실급_잠수함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦級の漢字（蔣英實級）、事業の開始（2016-07）、計画 3 隻、進水式（2025-10-22、巨済）に使う。全長 89.4 m・幅 9.7 m と書く（data は 89.3 m・9.6 m）。data の艦級の note は 1 番艦を「張英実」と書くが、この頁と英・日 WP は「蔣英實（蔣英実）」"
+  },
+  {
+    "id": "KR-WJ-KSS2",
+    "kind": "web",
+    "title": "日 WP「孫元一級潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/孫元一級潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。機種の選定（214 型とスコルペヌ型）、入札の経過、2006-10 の 6 隻追加、ソナーの構成に使う。初期 3 隻のボルトの不具合と燃料電池の停止を書く（本文には使っていない）。孫元一の就役 2007-12-27、尹奉吉 2016-06-21、柳寛順 2017-07-10"
+  },
+  {
+    "id": "KR-WJ-KSS1",
+    "kind": "web",
+    "title": "日 WP「張保皐級潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/張保皐級潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。発注の年（1987・1989・1994）、1 番艦の輸入と 2・3 番艦の組み立て、18 隻の構想に使う。乗員 33・最大深度 320 m（実用 250 m）・水中 22 ノットと書き、data（30・250 m・21.5 ノット）と違う。張保皐の退役を 2025-12-29 と書く（data は 12-31）。就役日の表は data と大きく違う行がある（朴葳 1996-02-03、鄭運 1998-03）"
+  },
+  {
+    "id": "KR-WJ-FFX1",
+    "kind": "web",
+    "title": "日 WP「仁川級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/仁川級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画の経過（1998-11、2006 年の基本設計、2008 年の建造契約）、国産品の割合、フィリピン向けの派生に使う。満載 3,090 t・乗員 120・航続 4,300 海里・ディーゼル MTU 20V956 TB92 と書き、data（3,300 t・140・4,500 海里・MTU 12V 1163 TB83）と違う"
+  },
+  {
+    "id": "KR-WK-KDX3B2",
+    "kind": "web",
+    "title": "韓 WP「정조대왕급 구축함」",
+    "url": "https://ko.wikipedia.org/wiki/정조대왕급_구축함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。Batch-II を独立の艦級（正祖大王級）として書く短い頁。艦級の呼び名にだけ使う。情報箱の諸元と武装は世宗大王級の頁の写しのまま（Mk 41 80 セルなど）で、使っていない。表は 995 を「第71機動戦隊に配置」、就役 2024-12-02、997 を「大虎金宗瑞」2026-09-30 進水と書く（data は艦ごとの戦隊なし・997 は艦名なし）"
+  },
+  {
+    "id": "KR-WJ-FFX2",
+    "kind": "web",
+    "title": "日 WP「大邱級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/大邱級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。FFX 計画の始まり（1998-11）、乾舷の低い船体の踏襲、推進系の不具合（2019 年・2021 年）に使う。満載 3,650 t・全長 122.1 m・幅 14.2 m・軽荷 2,800 t、ディーゼル MTU 12V1163 TB83 ×2 と書き、data（3,600 t・122 m・14 m・3,100 t、英 WP の MTU 12V 4000 M53B ×4）と違う。計画を 9 隻と書く（建造は 8 隻）。浦項の就役は年だけ、春川は 2023-10-26"
+  },
+  {
+    "id": "KR-WK-FFX3",
+    "kind": "web",
+    "title": "韓 WP「충남급 호위함」",
+    "url": "https://ko.wikipedia.org/wiki/충남급_호위함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。軽荷 3,500 t、建造契約（2020-03-16）、複合センサーマスト、ハイブリッド推進に使う。幅 15 m・吃水 4.2 m・航続 4,500 海里・乗員 120 と書く（data に値なし）。近接防御をファランクスと書く（data は CIWS-II）。慶北の就役を 2026-06-24 と書く（data は 06-19）。済州の進水 2026-04-29"
+  },
+  {
+    "id": "KR-WJ-FFX3",
+    "kind": "web",
+    "title": "日 WP「忠南級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/忠南級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。韓 WP（2025-06-20 の版）の訳を元にした頁。FFX の 4 段階、複合センサーマスト、造船所名のカタカナ（SKオーシャンプラント・ハンファオーシャン）に使う。速力 30 ノット・乗員 125・ディーゼル MTU 12V4000 M43B ×4 と書く（data に値なし）。慶北の就役 2026-06-24（data は 06-19）。831 を全南、832 を済州、833 を平沢（2026-11-18 進水）と書く（data は 831・832 の name_ja なし、833 は艦名なし・建造中）"
+  },
+  {
+    "id": "KR-WK-ULSAN",
+    "kind": "web",
+    "title": "韓 WP「울산급 호위함」",
+    "url": "https://ko.wikipedia.org/wiki/울산급_호위함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の経緯（1975-07-09 の指示、1976-12 の設計契約、米 JJMA 社の支援、1978 年の基本設計）、進水・就役・退役の表に使う。全長 102 m・幅 11.5 m・吃水 3.5 m・満載 2,300 t・34 ノット・15 ノットで 4,000 海里・乗員 150 と書き、data（103.7 m・12.5 m・3.8 m・2,215 t・35 ノット・16 ノットで 8,000 海里・186）と違う。対空ミサイルにミストラルを挙げる（data に無い）。全南・済州の退役を 2022-12-31 と書く"
+  },
+  {
+    "id": "KR-WJ-ULSAN",
+    "kind": "web",
+    "title": "日 WP「蔚山級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/蔚山級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画名の変更（韓国型駆逐艦→護衛艦）、契約の日（1976-12-31・1978-10-28。韓 WP は 1978-11）、船体と上部構造、固定バラスト、ハープーンの後日装備、バングラデシュ向けの派生に使う。寸法と航続は韓 WP と同じ値で data と違う。釜山の就役を 1993-01-01、清州を 1993-06-01 と書く（data は 1992-11-02・1992-12-02）。40 mm 連装を後期型（957〜961）とし、956 を 30 mm の前期型に入れる（data・英 WP は Batch-II の 956 も 40 mm）。ソナーを DE-1167 と書く（data は PHS-32）"
+  },
+  {
+    "id": "KR-WK-PCC",
+    "kind": "web",
+    "title": "韓 WP「포항급 초계함」",
+    "url": "https://ko.wikipedia.org/wiki/포항급_초계함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦種の呼び名（哨戒艦）、建造の期間（1984〜1993 年、24 隻）、天安の沈没後の対魚雷装置に使う。現役を 2 隻と書く（data は 3 隻）。機関を CODAG と書く（data は CODOG）"
+  },
+  {
+    "id": "KR-WJ-PCC",
+    "kind": "web",
+    "title": "日 WP「浦項級コルベット」",
+    "url": "https://ja.wikipedia.org/wiki/浦項級コルベット",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。東海級の拡大型という設計、初期 4 隻のエグゾセと 5 番艦からの砲の強化、レーダーの移り変わりに使う。最大速力 31 ノット・吃水 3.0 m と書く（data は 32 ノット・2.9 m）。東海級より満載で 150 t 大きいと書く（英 WP は約 100 t）。ソナーを PHS-32 と書く（data は AN/SQS-58）"
+  },
+  {
+    "id": "KR-WK-PKG",
+    "kind": "web",
+    "title": "韓 WP「윤영하급 고속함」",
+    "url": "https://ko.wikipedia.org/wiki/윤영하급_고속함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。18 隻への削減（2011 年）、ウォータージェットが韓国海軍で初めてであること、艇ごとの所属艦隊（第2艦隊 8・第1艦隊 6・第3艦隊 4。出典の注は付いていない）に使う。就役日の表は英 WP の一覧と同じ値が多い（韓相国 2011-09-15、趙天衡 2011-10-04、黄道顕 2011-11-11）。基準 440 t と書く（data に無い）。吃水を 30 m と書く（誤記とみて使っていない）"
+  },
+  {
+    "id": "KR-WJ-PKG",
+    "kind": "web",
+    "title": "日 WP「犬鷲型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/犬鷲型ミサイル艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「尹永夏級ミサイル艇」から転送。呼び名（犬鷲型）、当初 24 隻の計画、1 番艇の手直しの件数（就役前 61 件・就役後 2 か月で 95 件）に使う。尹永夏の進水を 2007-07-06 と書く（英・韓 WP は 06-28）。76 mm 砲の不具合と 2013-11-25 の艤装中の水没事故を書く（本文には使っていない）"
+  },
+  {
+    "id": "KR-WK-PKM",
+    "kind": "web",
+    "title": "韓 WP「참수리급 고속정」",
+    "url": "https://ko.wikipedia.org/wiki/참수리급_고속정",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。主力の高速艇という位置づけ、建造数 105 隻に使う。運用 52 隻・就役 1979 年・全長 37 m・満載 170 t・航続 600 海里と書き、data（33.1 m・156 t・20 ノットで 1,000 海里）と違う（日 WP は 5 次事業分から全長 37 m に改めたと書く）。古い記述（2007 年の時点で約 75 隻）が残る"
+  },
+  {
+    "id": "KR-WJ-PKM",
+    "kind": "web",
+    "title": "日 WP「大鷲型哨戒艇」",
+    "url": "https://ja.wikipedia.org/wiki/大鷲型哨戒艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「チャムスリ級哨戒艇」から転送（「チャムスリ型哨戒艇」「チャムスリ型高速艇」の題では誤り頁が返る）。呼び名（大鷲型）、栗谷計画（1974 年〜）、実際の最大速力 34 ノット、エグゾセ搭載の計画が実現しなかったこと、建造数 105 隻に使う。5 次事業分から全長 37 m・157 t に改めたと書く"
+  },
+  {
+    "id": "KR-WJ-LPH",
+    "kind": "web",
+    "title": "日 WP「独島級揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/独島級揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1995 年の外洋海軍の方針、1996 年の承認、1997 年の要求性能、1999 年の基本設計、2002 年の建造開始）、甲板の構成、2 隻の装備の違い、2013-09-10 の火災に使う。満載 1 万 8,800 t・吃水 6.5 m・22 ノット・出力 30.6 MW・乗員 448・水陸両用装甲車 6 両と書き、data（1 万 9,500／1 万 8,000 t・7／6.6 m・23 ノット・24 MW・330／約 300・7 両）と違う。計画数を 3 隻と書く"
+  },
+  {
+    "id": "KR-WK-LST2",
+    "kind": "web",
+    "title": "韓 WP「천왕봉급 상륙함」",
+    "url": "https://ko.wikipedia.org/wiki/천왕봉급_상륙함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。艦種の見方（ドック型輸送揚陸艦）、ヘリ 2 機の同時発着と格納庫が無いことに使う。満載 7,200 t・全長 127 m と書く（data は 7,140 t・126.9 m）。4 隻とも韓進重工業の建造と書く（data・英 WP は 2〜4 番艦が現代重工業）"
+  },
+  {
+    "id": "KR-WJ-LST2",
+    "kind": "web",
+    "title": "日 WP「天王峰級揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/天王峰級揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。旧式艦より 5 ノット以上速いこと、国産化率 96 %、LCM の数（3 隻。data は 2 隻）に使う。天王峰の就役を 2014-11-28 と書く（data は 12-01）。先代を「高峻峰級」と書く（data の name_ja は孤隼峰級）"
+  },
+  {
+    "id": "KR-WK-LST1",
+    "kind": "web",
+    "title": "韓 WP「고준봉급 상륙함」",
+    "url": "https://ko.wikipedia.org/wiki/고준봉급_상륙함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。排水量（2,600／4,300 t）、寸法、1 番艦の砲（40 mm L/60K 連装。data はエマーレック 30 mm）、乗員（本文 363 人。英 WP は 121 人）に使う。航続距離を「4,500 m」と書く（単位の誤りらしい）。建造を韓進重工業とだけ書く"
+  },
+  {
+    "id": "KR-WE-LSF2",
+    "kind": "web",
+    "title": "英 WP「Solgae 631-class LCAC」",
+    "url": "https://en.wikipedia.org/wiki/Solgae_631-class_LCAC",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画名 LSF-II、諸元（27.9 m・14.6 m・100／155 t・40 kt・185 km・55 t）、武装（12.7 mm K6 ×2）、独島級に積むことに使う。完成 4・現役 4・計画 8 と書く（data の個艦は 2 隻）。data の艦級に諸元は無い"
+  },
+  {
+    "id": "KR-WK-LSF2",
+    "kind": "web",
+    "title": "韓 WP「솔개 631급 고속상륙정」",
+    "url": "https://ko.wikipedia.org/wiki/솔개_631급_고속상륙정",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造の期間（約 5 年）、2007-04 の引き渡し、積める物（戦車 1 両と兵 24 人、または兵 150 人）、武装（20 mm ×2。英 WP は 12.7 mm）、乗員 5 人、独島・馬羅島に積むことに使う"
+  },
+  {
+    "id": "KR-WE-LSF1",
+    "kind": "web",
+    "title": "英 WP「Tsaplya-class LCAC」",
+    "url": "https://en.wikipedia.org/wiki/Tsaplya-class_LCAC",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。12061 型（ムレナ）の型全体の諸元（31.6 m・14.8 m・149 t・50 kt・100 海里・45 t・乗員 14）、韓国の 2003 年の 3 隻の注文、2014 年の追加購入の報道に使う。韓国の艇の武装は分けて書いていない。data の艦級に諸元は無い"
+  },
+  {
+    "id": "KR-WK-LSF1",
+    "kind": "web",
+    "title": "韓 WP「무레나급 공기부양정」",
+    "url": "https://ko.wikipedia.org/wiki/무레나급_공기부양정",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「プルゴム事業」での引き取り（2005-12〜2007-01 の 3 隻）、最大 55 ノット、仁川の海域に合うという記述に使う。建造をハバロフスクの造船所と書く"
+  },
+  {
+    "id": "KR-WK-MLS2",
+    "kind": "web",
+    "title": "韓 WP「남포급 기뢰부설함」",
+    "url": "https://ko.wikipedia.org/wiki/남포급_기뢰부설함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。さらに 4〜5 隻を造る予定という記述、搭載機（UH-60P 1 機）に使う。満載 4,200 t と書く（data は 4,240 t）"
+  },
+  {
+    "id": "KR-WJ-MLS2",
+    "kind": "web",
+    "title": "日 WP「南浦 (機雷敷設艦)」",
+    "url": "https://ja.wikipedia.org/wiki/南浦_(機雷敷設艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。旗艦の役目、機関（MTU 16V1163 ×4・28,300 hp）、航続距離（4,500 海里／13 kt）、機雷 300 発、搭載機（リンクス 1 機）、2024〜2026 年の米韓機雷戦訓練に使う。全長 114.3 m・幅 17.2 m・吃水 4.6 m と書く（data は 114 m・17 m、吃水なし）。data に機関・航続距離・機雷の数は無い"
+  },
+  {
+    "id": "KR-WK-MLS1",
+    "kind": "web",
+    "title": "韓 WP「원산급 기뢰부설함」",
+    "url": "https://ko.wikipedia.org/wiki/원산급_기뢰부설함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。3 隻の計画が 1 隻になったこと、役目（指揮艦・補給）、機雷 300 余発（英 WP・data は 500）、乗員（情報箱 160 余人・本文 150 人）に使う。排水量 2,500 t（満載 3,300 t）、吃水 3 m（data は 4 m）、武装に「Mk48 重魚雷」と書く（英 WP は Mk 32 の短魚雷発射管）"
+  },
+  {
+    "id": "KR-WJ-MLS1",
+    "kind": "web",
+    "title": "日 WP「元山 (機雷敷設艦)」",
+    "url": "https://ja.wikipedia.org/wiki/元山_(機雷敷設艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。発注（1994-10）・起工（1994-12）、就役（1997-09。data は 1998-02-05 と 1998 年）、機雷 300 個、ヘリ甲板と格納庫なしに使う。進水を 1996-09 と書く（英 WP の艦級の頁は 1994）。レーダーを DA-05 と書く（data は DA-08）。全長 103.8 m、吃水 4.15 m、出力 17,200 馬力"
+  },
+  {
+    "id": "KR-WJ-MSH",
+    "kind": "web",
+    "title": "日 WP「襄陽級掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/襄陽級掃海艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。当初の 10 隻の検討と 3 隻での打ち切り、2010 年代の追加の検討、機雷処分具の 2 つの説に使う。基準 500 t・満載 730 t（data は 730／880 t）、全長 59.4 m、吃水 3.0 m、航続 3,000 海里／12 kt、乗員 61 人と書く。甕津の就役 2004-02、海南 2005-03（data は 2003-10-28、2004-11-12）。南海は鎮海基地で就役と書く"
+  },
+  {
+    "id": "KR-WK-MHC",
+    "kind": "web",
+    "title": "韓 WP「강경급 기뢰탐색함」",
+    "url": "https://ko.wikipedia.org/wiki/강경급_기뢰탐색함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。江南の独自の開発とレリチ級の影響、1988 年の 2 隻・1990 年の 3 隻の注文、機雷 300 余発に使う。巡航 10 ノットと書く（data に無い）"
+  },
+  {
+    "id": "KR-WJ-MHC",
+    "kind": "web",
+    "title": "日 WP「江景級掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/江景級掃海艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。レリチ級に基づくがライセンス生産ではないことに使う。基準 470 t・満載 520 t（data は 450／512 t）、全幅 9.6 m・水線幅 8.3 m（data は 8 m と 8.31 m）、吃水 2.6 m（data は 2 m）、乗員 40 人と書く。567 の艦名を「錦和」と書く（data は金化、旧名のハングルは 금화）"
+  },
+  {
+    "id": "KR-WK-ATH",
+    "kind": "web",
+    "title": "韓 WP「ATH-81 한산도」",
+    "url": "https://ko.wikipedia.org/wiki/ATH-81_한산도",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。初の練習艦であること、講義室・手術室・病室の使い方、航続距離（18 kt で 7,000 海里）、2022 年の初の巡航訓練に使う。4,500 t 級と書く"
+  },
+  {
+    "id": "KR-WJ-ATH",
+    "kind": "web",
+    "title": "日 WP「閑山島 (練習艦)」",
+    "url": "https://ja.wikipedia.org/wiki/閑山島_(練習艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。排水量（基準 4,500 t・満載 6,000 t。data は満載 4,300 t）、乗員（120 人と訓練生 300 人。data は 150）、航続距離（7,000 海里／18 kt。data は 6,479.5 海里）、就役（2020-10-22、鎮海）、母港（鎮海。data に母港なし）、2022〜2026 年の遠洋航海に使う。data に無い装備（3 連装短魚雷発射管 ×2、SPS-550K、SPG-540K、SQS-240K、SLQ-200K、リンクス 2 機）と、起工 2017-08-31 を書く"
+  },
+  {
+    "id": "KR-WK-AOE2",
+    "kind": "web",
+    "title": "韓 WP「소양급 군수지원함」",
+    "url": "https://ko.wikipedia.org/wiki/소양급_군수지원함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「軍需支援艦」の呼び名、釜山の作戦基地での就役式、積める物資（11,050 t、天池級の 2.3 倍以上）、コンテナの積み込み、推進の切り替えの利点に使う。軽荷 10,000 t・満載 22,000 t と書く（data は 10,105／22,500 t）"
+  },
+  {
+    "id": "KR-WJ-AOE2",
+    "kind": "web",
+    "title": "日 WP「昭陽 (補給艦)」",
+    "url": "https://ja.wikipedia.org/wiki/昭陽_(補給艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。起工（2015-07-13）と引き渡し（2018-09-07）の日に使う。満載 22,000 t と書く（data は 22,500 t）。2020-11 のフィリピンへの支援物資、2022-11 の海自の国際観艦式への参加の発表も書く（本文には使っていない）"
+  },
+  {
+    "id": "KR-WK-AOE1",
+    "kind": "web",
+    "title": "韓 WP「천지급 군수지원함」",
+    "url": "https://ko.wikipedia.org/wiki/천지급_군수지원함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。情報箱だけの短い頁（出典の求めの札つき）。全長 136 m・幅 17.8 m・吃水 6.5 m・乗員 130・40 mm 連装 2・20 mm バルカン 2・20 kt。全長の割れに使う"
+  },
+  {
+    "id": "KR-WJ-AOE1",
+    "kind": "web",
+    "title": "日 WP「天池級補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/天池級補給艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。HDA-8000 型の呼び名、全長 136 m・幅 18.2 m・満載 9,200 t、砲の艦ごとの違い、就役日（1992-01-04／1998-03-31／1998-08-31。data と違う）に使う"
+  },
+  {
+    "id": "KR-WE-ATS31",
+    "kind": "web",
+    "title": "英 WP「ROKS Tongyeong」",
+    "url": "https://en.wikipedia.org/wiki/ROKS_Tongyeong",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「ROKS Tongyeong (ATS-31)」から転送。寸法・速力・減圧室・ROV・曳航、就役 2014-12-30（data は 12-31）に使う"
+  },
+  {
+    "id": "KR-WK-ATS31",
+    "kind": "web",
+    "title": "韓 WP「ATS-31 통영」",
+    "url": "https://ko.wikipedia.org/wiki/ATS-31_통영",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。天安の沈没からの経緯、契約 2010-10、進水、引き渡しの遅れ、2016 年の引き揚げ（ロケットの残骸、リンクス 1030 m）に使う"
+  },
+  {
+    "id": "KR-WJ-ATS31",
+    "kind": "web",
+    "title": "日 WP「統営 (救難艦)」",
+    "url": "https://ja.wikipedia.org/wiki/統営_(救難艦)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。基準 3,500・満載 4,700 t、吃水 4.8 m、平沢級との関係、ソナーの問題と裁判の結末に使う。情報箱は「起工 2010 年 10 月」と書く（英・韓 WP は発注）"
+  },
+  {
+    "id": "KR-WE-ASR",
+    "kind": "web",
+    "title": "英 WP「Cheonghaejin-class submarine rescue ship」",
+    "url": "https://en.wikipedia.org/wiki/Cheonghaejin-class_submarine_rescue_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。諸元、DSRV の更新、起工 1994-12・進水 1995-10-17・就役 1996-11-30（data は 12-02）、引き揚げの実績に使う。満載は本文 4,300 t・情報箱 4,330 t"
+  },
+  {
+    "id": "KR-WE-ASR21",
+    "kind": "web",
+    "title": "英 WP「ROKS Cheonghaejin」",
+    "url": "https://en.wikipedia.org/wiki/ROKS_Cheonghaejin",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。進水 1995-10-18・就役 1996-12-02、2002 年の高速艇 357 号の引き揚げに使う"
+  },
+  {
+    "id": "KR-WK-ASR",
+    "kind": "web",
+    "title": "韓 WP「ASR-21 청해진」",
+    "url": "https://ko.wikipedia.org/wiki/ASR-21_청해진",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「청해진급 잠수함구조함」から転送。1992 年の建造決定、乗員 140、DSRV 457 m、1998・1999・2002 年の引き揚げ、セウォル号に使う"
+  },
+  {
+    "id": "KR-WJ-ASR",
+    "kind": "web",
+    "title": "日 WP「清海鎮 (ASR-21)」",
+    "url": "https://ja.wikipedia.org/wiki/清海鎮_(ASR-21)",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「清海鎮級潜水艦救難艦」から転送。スラスターの数、DSAR-5、飽和潜水の装置、パシフィック・リーチ、銀河 3 号の回収に使う。本文は発電機を 3 基、情報箱は 4 基と書く"
+  },
+  {
+    "id": "KR-N-NN20211110",
+    "kind": "web",
+    "title": "Naval News 2021-11-10（ASR-II「江華島」の進水）",
+    "url": "https://www.navalnews.com/naval-news/2021/11/dsme-launched-new-auxiliary-submarine-rescue-ship-asr-ii-for-rok-navy/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch の保存版と、curl で開いた原文を読んだ（2026-12-21 UTC）。短い番地 https://www.navalnews.com/?p=27224 から転送される。5,600 t・120 m・19 m・乗員 130、センターウェル、波高 4 m・水深 500 m、DSRV 17 人、契約 2018・起工 2020・引き渡し予定 2023、進水 2021-10-07（玉浦）に使う"
+  },
+  {
+    "id": "KR-N-BAIRD20250304",
+    "kind": "web",
+    "title": "Baird Maritime 2025-03-04（江華島の紹介）",
+    "url": "https://www.bairdmaritime.com/security/emergency-services/search-and-rescue/vessel-review-roks-ganghwado-republic-of-korea-navy-places-new-submarine-rescue-ship-into-service",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch で読んだ。速力 20 kt、UH-60 の発着、設計の開始 2015、清海鎮の波高 2 m の限界に使う。5,600 t を軽荷と書く。curl で原文も開いて値を照らした（2026-12-21 UTC）"
+  },
+  {
+    "id": "KR-N-DEFMIRROR20241104",
+    "kind": "web",
+    "title": "Defense Mirror 2024-11-04（江華島の引き渡し）",
+    "url": "https://www.defensemirror.com/news/38069/S_Korean_Navy_Receives_New_Submarine_Rescue_Ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch で読んだ。引き渡し 2024-11-01（巨済のハンファオーシャン）、契約 2018-12、年間の稼働 190 日→350 日、救難艦 4 隻に使う。curl で原文も開いて値を照らした（2026-12-21 UTC）"
+  },
+  {
+    "id": "KR-N-ASIAE20201230",
+    "kind": "web",
+    "title": "アジア経済 2020-12-30（情報収集艦の無人機）",
+    "url": "https://view.asiae.co.kr/en/article/2020123008543270220",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch の保存版（2026-10-27 08:52 UTC の写し）を読んだ。英語版の記事。新世紀・新紀元の役目と活動の海域、シャドー400 と S-100 の導入・墜落、2021 年の買い足しに使う。curl で原文も開いて値を照らした（2026-12-21 UTC）"
+  },
+  {
+    "id": "KR-N-BIZHANKOOK20260128",
+    "kind": "web",
+    "title": "ビズ韓国 2026-01-28（AGX-III の姿と日程）",
+    "url": "https://www.bizhankook.com/bk/article/31322",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch で読んだ。新世紀の船型（SWATH）と曳航ソナー、新紀元の国産曳航ソナー（伝聞の形）、AGX-III の 2 隻・2026〜2035 年・1 兆 9,719 億ウォンに使う。筆者は民間の研究委員。curl で原文も開いて値を照らした（2026-12-21 UTC）"
+  },
+  {
+    "id": "KR-N-MP-mulgae72",
+    "kind": "web",
+    "title": "Military Periscope「MULKAE-72 class utility landing craft (LCU)」",
+    "url": "https://www.militaryperiscope.com/weapons/naval-warfare/amphibious/mulkae-72-lcu-class/overview/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "有料の資料集（報道・分析記事と同じ扱い）。事実（値）だけを使い、本文は載せない",
+    "note": "WebFetch と、curl で開いた原文で読んだ（2026-12-21 UTC）。登録なしで見える冒頭だけ（HISTORICAL RECORD の札つき。説明文は 1 文目の途中で切れる）。LCU 1610 級の写しとの説明、72〜78（1979〜81 年）と 79（1997-09-30）・81（1997-10-31）・82（「Nov. 31」と誤記）の完成日に使う。79・81・82 を 72 級に入れており、data の級の切り方（ムルゲ 79 級）と違う"
+  },
+  {
     "id": "KP-WE-list",
     "kind": "web",
     "title": "英 WP「List of active ships of the Korean People's Navy」",
@@ -3960,6 +6491,386 @@
     "lang": "ja",
     "license": "運営の推定",
     "note": "読んだ出典に日本語・ハングルの表記が無い地名・艦名のかな・漢字の当て字と、艦名の読み（name_ja_kana）"
+  },
+  {
+    "id": "KP-WJ-najin",
+    "kind": "web",
+    "title": "日 WP「羅津級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/羅津級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。コラ級との関係、1000 トン超の初の国産艦、531・631 の進水と就役の年、1993-05 の日本海での撮影に使う。全長 102 m・3 基 3 軸 18,000 bhp・24 ノット・魚雷発射管 4 連装は data（英 WP、100 m・2 基 2 軸 15,000 bhp・26 ノット・3 連装）と割れる。脚注は『世界の艦船』"
+  },
+  {
+    "id": "KP-WK-najin",
+    "kind": "web",
+    "title": "韓 WP「나진급 호위함」",
+    "url": "https://ko.wikipedia.org/wiki/나진급_호위함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造は 2 隻だけ、531 は東海艦隊・631 は西海艦隊、進水と就役の年に使う。排水量 1,500 トン・全長 102 m・24 ノットは data と違う"
+  },
+  {
+    "id": "KP-WE-fugas",
+    "kind": "web",
+    "title": "英 WP「Fugas-class minesweeper」",
+    "url": "https://en.wikipedia.org/wiki/Fugas-class_minesweeper",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。ソ連時代の諸元と武装、T-8 Cheka の進水（1936-12-27）・就役（1938-11-02）・1953-12 の移管に使う。表は T-2 Tros も北朝鮮へ移管と書き、英 WP の一覧（現有 1 隻は旧 T-2）と合わせると、残る艦がどちらかは割れる"
+  },
+  {
+    "id": "KP-WJ-romeo",
+    "kind": "web",
+    "title": "日 WP「ロメオ型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/ロメオ型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2014-06 の第 167 部隊の視察に使う。北朝鮮の取得を 1973 年に 2 隻・国内建造 24 隻・運用 23 隻と書き、data（英 WP、輸入 7・組立 13・計 20）と割れる。脚注は『世界の艦船』増刊"
+  },
+  {
+    "id": "KP-N-38N-nampo",
+    "kind": "web",
+    "title": "38 North「New North Korean Helicopter Frigates Spotted」（Joseph S. Bermudez Jr.、2014-05-15）",
+    "url": "https://www.38north.org/2014/05/jbermudez051514/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "日付は英 WP の脚注と URL から。南浦と羅津の 2 隻の起工・進水の時期、対潜が主な役目との見立てに使う。排水量は 1,300 トンの推定（data は 1,300〜1,500）。進水の時期（2011〜2012）は英 WP の表の建造 2013〜2014 と合わない"
+  },
+  {
+    "id": "KP-WJ-sango",
+    "kind": "web",
+    "title": "日 WP「サンオ型潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/サンオ型潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「サンオ」の意味、主な役目、自爆装置、清津への配備、2004-01 の領海侵入に使う。水上 256 t・水中 277 t、全長 35.5 m、乗員 19 人、発射管 2 門か 4 門、建造 20〜32 隻?は data（英 WP、275／370 t・34 m・15 人・4 門・41 隻以上）と割れる。参考文献は『世界の艦船』増刊（2006）"
+  },
+  {
+    "id": "KP-WK-sango",
+    "kind": "web",
+    "title": "韓 WP「상어급 잠수함」",
+    "url": "https://ko.wikipedia.org/wiki/상어급_잠수함",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。就役を 1980 年代とする記述、魚雷発射管 2 門に使う。発射管の数は data（4 門）と割れる。建造 41・運用 40 は英 WP と合う"
+  },
+  {
+    "id": "KP-WJ-gangneung",
+    "kind": "web",
+    "title": "日 WP「江陵浸透事件」",
+    "url": "https://ja.wikipedia.org/wiki/江陵浸透事件",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。乗組員と工作員 26 人、工作員の回収中の座礁、掃討の終了日（1996-11-07）に使う。表の期間は 9 月 17 日から、本文の発生は 9 月 18 日"
+  },
+  {
+    "id": "KP-WJ-yono",
+    "kind": "web",
+    "title": "日 WP「ヨノ型潜水艇」",
+    "url": "https://ja.wikipedia.org/wiki/ヨノ型潜水艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。名の意味、韓国の調査団の見解（2010-05-20）、北朝鮮の否定、イランへの 3 隻（カディル型）、2016-03 の行方不明の報道に使う。全長 29.0 m・幅 9.9 m・乗員 32 人・排水量 110〜130 t、建造 1990 年代後半?・就役 2000 年代?、イラン輸出 3 隻は data（英 WP、20〜22 m・2.75 m・2 人＋6〜7 人、輸出 14 隻）と割れる"
+  },
+  {
+    "id": "KP-WJ-soju",
+    "kind": "web",
+    "title": "日 WP「ソジュ級ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/ソジュ級ミサイル艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。ソジュ級の諸元・武装・建造（1981〜1995、15〜17 隻）・配備（東海 6・西海 4）・砲艇型、オーサ I 型の供与（1968 年 12 隻、1972〜1983 年 4 隻）に使う。data はソジュ級の諸元を持たない。オーサ型の供与は data（英 WP、1968〜1973 年に 12 隻）と割れる。脚注は Jane's Fighting Ships 2015-2016、Conway's、The Military Balance 2026、ODIN"
+  },
+  {
+    "id": "KP-WJ-sinhung",
+    "kind": "web",
+    "title": "日 WP「シンフン級魚雷艇」",
+    "url": "https://ja.wikipedia.org/wiki/シンフン級魚雷艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。別名、原型、建造の時期、諸元と武装、2025-11 時点の 142 隻、配備に使う。data は諸元を持たず、隻数は 84（英 WP の一覧）。脚注は Jane's Fighting Ships 2015-2016、Conway's、The Military Balance 2026、ODIN"
+  },
+  {
+    "id": "KP-WE-sinhung",
+    "kind": "web",
+    "title": "英 WP「Sin Hung-class torpedo boat」",
+    "url": "https://en.wikipedia.org/wiki/Sin_Hung-class_torpedo_boat",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。全長 19.8 m・幅 3.4 m・満載 25 t、建造の終わり（1983）、少なくとも 120 隻、2016-10-05 の南浦沖の演習に使う。演習の脚注の記事の日付は 2015-12-07 で、本文の日付（2016-10-05）と合わない。隻数は data（84）と割れる"
+  },
+  {
+    "id": "KP-N-38N-kh35",
+    "kind": "web",
+    "title": "38 North「Korean People's Navy Tests New Anti-ship Cruise Missile」（Joseph S. Bermudez Jr.、2015-02-08）",
+    "url": "https://www.38north.org/2015/02/jbermudez020815/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "日付は英 WP の脚注と URL から。取得の道具が返した保存版の要約を読んだ。1 番艇の完成（1998 年ごろ）、約 6 隻、全長約 38.5 m・幅約 13 m、東海艦隊の 2 隻（元山・ムンチョン）に使う。記事は「ノンゴ」の名を使わず、双胴のミサイル高速艇と書く（英 WP がノンゴ級の出典に引く）。完成の時期と大きさは data（2000 年代、35／40 m・12 m）と割れる"
+  },
+  {
+    "id": "KP-WE-semisub",
+    "kind": "web",
+    "title": "英 WP「Semi-submersible naval vessel」",
+    "url": "https://en.wikipedia.org/wiki/Semi-submersible_naval_vessel",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。北朝鮮の半潜水艇の系譜（I-SILC からテドン B・C 型へ）、ベトナムとイランへの輸出、2002 年にテドン 5 隻がイランへ渡ったとの報道（Washington Times）に使う。Covert Shores のブログを引く"
+  },
+  {
+    "id": "KP-WE-kajami",
+    "kind": "web",
+    "title": "英 WP「Kajami-class torpedo boat」",
+    "url": "https://en.wikipedia.org/wiki/Kajami-class_torpedo_boat",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。テドン B 型のイランでの呼び名、2002-12-22 に 2 隻が渡ったとの報道、全長約 21 m・基準 30.4 t・推定 50 kt・軽魚雷 2 本（Jane's 2015-2016）に使う。data に諸元は無い。韓 WP は長さ 17 m・5〜15 t"
+  },
+  {
+    "id": "KP-WJ-hainan",
+    "kind": "web",
+    "title": "日 WP「海南型哨戒艇」",
+    "url": "https://ja.wikipedia.org/wiki/海南型哨戒艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。日本語の呼び名、設計の元が SO-1 型であること、航続 1800 海里・乗員 78 人・吃水 2.24 m に使う。data（英 WP）は 2000 海里・70 人・2.2 m"
+  },
+  {
+    "id": "KP-WR-201",
+    "kind": "web",
+    "title": "露 WP「Малые противолодочные корабли проекта 201」",
+    "url": "https://ru.wikipedia.org/wiki/Малые_противолодочные_корабли_проекта_201",
+    "retrieved": "2026-12-22",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。SO-1 型（ソ連の 201 型）の諸元・武装、192 隻の建造（1955〜1960）、北朝鮮を含む各国へ 83 隻、に使う。北朝鮮へ渡った数は書いていない。data に諸元は無い。建造の時期は表が 1955〜1960、本文が 1967 年までで食い違う"
+  },
+  {
+    "id": "KP-WE-062",
+    "kind": "web",
+    "title": "英 WP「Type 062 gunboat」",
+    "url": "https://en.wikipedia.org/wiki/Type_062_gunboat",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。上海 II 級の諸元・武装、上海 I 級との違い、中国海軍で 1990 年代の初めまで現役の艇があったこと、運用国に北朝鮮海軍があることに使う（北朝鮮で中国より長く使われた、とは書いていない）。機関の馬力が 1 基あたりか合計かは表から読めない。data に諸元は無い"
+  },
+  {
+    "id": "KP-WJ-sinpo-pc",
+    "kind": "web",
+    "title": "日 WP「シンポ級高速戦闘艇」",
+    "url": "https://ja.wikipedia.org/wiki/シンポ級高速戦闘艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。原型、艦級名の由来、諸元（Jane's 2015-2016 と別の 2 資料）、武装の型、シンナム級との呼び分けの割れ、建造の時期、艦番号 400 番台、2025 年に 30 隻現役（Gogin 2025・Military Balance 2026）に使う。data に諸元は無く、隻数は 18（英 WP 一覧）／2（韓 WP）"
+  },
+  {
+    "id": "KP-WK-kongbang",
+    "kind": "web",
+    "title": "韓 WP「공방급 공기부양정」",
+    "url": "https://ko.wikipedia.org/wiki/공방급_공기부양정",
+    "retrieved": "2026-12-22",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。I〜III 型の長さ・排水量、速力 50 kt、乗せる人数 35〜55 人、母港（龍淵郡 고암포・鉄山半島）に使う。頁の中で III 型の長さが 18.5 m と 18 m に割れる。出典の注が無い頁。本文は 고암포 を Koampo と書く（2012-02-09 の AFP・聯合の報道の綴り。保存版で確かめた）"
+  },
+  {
+    "id": "KP-N-NP-taechong",
+    "kind": "web",
+    "title": "navypedia「'Tae Chong I' large patrol craft」",
+    "url": "https://navypedia.org/ships/korea_north/kon_cf_taechong_1.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。テチョン I 型の設計の元・諸元・武装・乗員、7 隻（艦番号は 623・624 だけ）、1975〜1985 就役、1999-06-15 の損傷に使う。個人運営の艦艇データベースで、ほかの資料で確かめていない。II 型の頁は保存版で読めた（KP-N-NP-taechong2）。2026-12-22 にも原文は curl で 500（GlobalSecurity は 402）のまま開けず、取得の道具の保存版から値を一つずつ引いて解説の本文と照らした。本文の値は保存版と合う"
+  },
+  {
+    "id": "KP-N-NP-chongjin",
+    "kind": "web",
+    "title": "navypedia「'Chong Jin' fast attack craft (gun)」",
+    "url": "https://navypedia.org/ships/korea_north/kon_cf_chongjin.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。諸元・武装・乗員、55 隻建造（1975〜1980 年代）、1999-06-14 に 1 隻喪失、2019 年に 54 隻、に使う。同じ頁の中で喪失を書きながら「特記する出来事なし」ともある。2026-12-22 にも原文は curl で 500（GlobalSecurity は 402）のまま開けず、取得の道具の保存版から値を一つずつ引いて解説の本文と照らした。本文の値は保存版と合う。喪失の日（1999-06-14）は、テチョン I 型の頁が書く損傷の日（06-15）と 1 日違う"
+  },
+  {
+    "id": "KP-N-NP-chaho",
+    "kind": "web",
+    "title": "navypedia「'Chaho' fast attack craft (rocket)」",
+    "url": "https://navypedia.org/ships/korea_north/kon_cf_chaho.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。諸元・武装・乗員、66 隻建造（1974〜1970 年代末）、7 隻除籍、2019 年に 59 隻、23 mm 機関砲への換装に使う。2026-12-22 にも原文は curl で 500（GlobalSecurity は 402）のまま開けず、取得の道具の保存版から値を一つずつ引いて解説の本文と照らした。本文の値は保存版と合う"
+  },
+  {
+    "id": "KP-N-GS-chongjin",
+    "kind": "web",
+    "title": "GlobalSecurity「PB Chongjin Class」",
+    "url": "https://www.globalsecurity.org/military/world/dprk/p-chongjin.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl では本文が返らず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。全長 85.3 ft・幅 19 ft・吃水 6.6 ft・40 kt、戦車の砲塔の 85 mm 砲 1 門と 14.5 mm 連装 2 基に使う。全長は navypedia（27.7 m）と違う。2026-12-22 にも原文は curl で 500（GlobalSecurity は 402）のまま開けず、取得の道具の保存版から値を一つずつ引いて解説の本文と照らした。本文の値は保存版と合う"
+  },
+  {
+    "id": "KP-G-DIA1995",
+    "kind": "web",
+    "title": "米国防情報局「North Korea: The Foundations for Military Strength — Update 1995」第 4 章（FAS の写し）",
+    "url": "https://irp.fas.org/dia/product/knfms95/1510-101_chp4.html",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "米国政府の著作物（パブリックドメイン）。事実（値）だけを使う",
+    "note": "curl で本文を読んだ。1995-12 の資料。チャホ級は少なくとも 60 隻・122 mm の 30 連装か 40 連装・役目、コンバン II・III 型は 1988 年に量産開始・130 隻あまり、に使う"
+  },
+  {
+    "id": "KP-N-CSIS-hover1",
+    "kind": "web",
+    "title": "CSIS Beyond Parallel「North Korean Special Operations Forces: Hovercraft Bases (Part I)」（Joseph S. Bermudez Jr.、2018-01-25）",
+    "url": "https://beyondparallel.csis.org/north-korean-special-operations-forces-hovercraft-bases-part-1/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CSIS の著作物。数値の引用のみ",
+    "note": "curl で本文を読んだ。ホバークラフト導入の背景（1980 年代半ば）、約 140 隻（1990 年代半ば）、II 型 50 人・III 型 40 人・40〜50 kt、西海艦隊の 4 個戦隊（各 16〜18 隻）と Kibong-dong・Tasa-ri の基地に使う"
+  },
+  {
+    "id": "KP-N-NP-taechong2",
+    "kind": "web",
+    "title": "navypedia「'Tae Chong II' large patrol craft」",
+    "url": "https://navypedia.org/ships/korea_north/kon_cf_taechong_2.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で開けず、取得の道具が返した保存版（保存の日は不明）から値を引いた。テチョン II 型の 5 隻（艦番号は 515・574 だけ）、1985〜1995 就役、基準 400／満載 425 t、60.8×7.2×2.0 m、100 mm 単装 1・57 mm 連装 1・30 mm 連装 2・14.5 mm 連装 2 に使う。ほかの資料で確かめていない"
+  },
+  {
+    "id": "KP-G-DIA1991",
+    "kind": "web",
+    "title": "米国防情報局「North Korea: The Foundations for Military Strength」第 5 章 Military Forces（1991-10、FAS の写し）",
+    "url": "https://irp.fas.org/dia/product/knfms/knfms_chp5.html",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "米国政府の著作物（パブリックドメイン）。事実（値）だけを使う",
+    "note": "curl で本文を読んだ。1991-10 の資料。南浦型は約 100 隻建造・P-6 型魚雷艇の船体が元・40 kt・325 海里／19 kt・兵員 60 人まで・上陸は 2〜6 隻の小規模との見立て、ハンテ級は 8 隻・軽戦車 3〜4 両、に使う。英 WP の海軍の頁が引く Country Handbook は南浦型を 335 海里／28 kt・30 人とする（その PDF は FAS が遮断して読めなかった）"
+  },
+  {
+    "id": "KP-N-NP-nampo",
+    "kind": "web",
+    "title": "navypedia「'Nampo' landing craft」",
+    "url": "https://navypedia.org/ships/korea_north/kon_ls_nampo.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。満載 82 t（保存版は値を「満載」の欄の下に置く。基準の欄は空）、27.7×6.1×1.8 m、M50F-4×4（4800 hp）、40 kt、325 海里／19 kt、乗員 19、兵員 60、14.5 mm 連装 2、96 隻（1975〜1980 建造、2019 年に 96 隻）、チョンジン級の船体が元、に使う。個人運営の艦艇データベースで、ほかの資料で確かめていない。題は 1975-1988、表は 1975-1980 と頁の中で年が違う"
+  },
+  {
+    "id": "KP-N-NP-hantae",
+    "kind": "web",
+    "title": "navypedia「'Hantae' small landing ships」",
+    "url": "https://navypedia.org/ships/korea_north/kon_ls_hantae.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存は 2026-11-30）。基準 200／満載 350 t、48.0×6.5×2.0 m、ディーゼル 2 基（4350 hp）、18 kt、2000 海里／12 kt、乗員 36、25 mm 連装 4、戦車 3 両・兵員 350、10 隻（1983〜1987 完成、2019 年に現役）に使う。ほかの資料で確かめていない"
+  },
+  {
+    "id": "KP-N-NP-hanchon",
+    "kind": "web",
+    "title": "navypedia「'Hanchon' landing craft」",
+    "url": "https://navypedia.org/ships/korea_north/kon_ls_hanchon.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。満載 145 t、35.0×8.0×1.2 m、3D12×2（600 hp）、10 kt、600 海里／6 kt、乗員 16、25 mm 連装 1、戦車 2 両か兵員 200、7 隻（1980〜1985、2019 年に現役）、「大型の LCM」との呼び方、に使う。英 WP の一覧の 36 隻と大きく違う。ほかの資料で確かめていない"
+  },
+  {
+    "id": "KP-N-NP-hungnam",
+    "kind": "web",
+    "title": "navypedia「'Hungnam' landing craft」",
+    "url": "https://navypedia.org/ships/korea_north/kon_ls_hungnam.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。満載 70 t、17.0×4.4×1.2 m、ディーゼル 2 基（400 hp）、8 kt、乗員 6、14.5 mm 連装 2、車両 35 t か兵員 100、18 隻（1975〜1980、2019 年に現役）、中国の設計が元らしいとの記述、に使う。英 WP の一覧は 15 隻。ほかの資料で確かめていない"
+  },
+  {
+    "id": "KP-N-NP-yukto",
+    "kind": "web",
+    "title": "navypedia「'Yukto' minesweeping boats」",
+    "url": "https://navypedia.org/ships/korea_north/kon_ms_yukto.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 500 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。木造、I 型 満載 60 t・24.0 m、II 型 55 t・21.0 m、幅 4.0 m、吃水 1.7 m、ディーゼル 2 基（300 hp）、12 kt、乗員 16〜20、14.5 mm 連装 1、機雷 4、351 型レーダー、I 型 19 隻・II 型 5 隻（1980〜1987、2019 年に 24 隻）に使う。ほかの資料で確かめていない"
+  },
+  {
+    "id": "KP-N-GS-nampo",
+    "kind": "web",
+    "title": "GlobalSecurity「LCP Nampo Class」",
+    "url": "https://www.globalsecurity.org/military/world/dprk/l-nampo.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 402 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。全長 85.3 ft・幅 19 ft・吃水 6.6 ft・40 kt、14.5 mm 連装 2 基に使う。チョンジン級の頁（KP-N-GS-chongjin）と同じ寸法"
+  },
+  {
+    "id": "KP-N-GS-hantae",
+    "kind": "web",
+    "title": "GlobalSecurity「LCU Hantae Class」",
+    "url": "https://www.globalsecurity.org/military/world/dprk/l-hantae.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 402 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。全長 154.2 ft・幅 21.3 ft・吃水 5.6 ft・22.5 kt、14.5 mm 連装 4 基に使う。速力と砲の口径が navypedia（18 kt・25 mm）と違う"
+  },
+  {
+    "id": "KP-N-GS-hanchon",
+    "kind": "web",
+    "title": "GlobalSecurity「LCU Hanchon Class」",
+    "url": "https://www.globalsecurity.org/military/world/dprk/l-hanchon.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 402 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。全長 117.1 ft・幅 25.9 ft・吃水 3.9 ft・10 kt、砲は 14.5 mm（基数は要約に無い）に使う。砲の口径が navypedia（25 mm）と違う"
+  },
+  {
+    "id": "KP-N-GS-hungnam",
+    "kind": "web",
+    "title": "GlobalSecurity「LCM Hungnam Class」",
+    "url": "https://www.globalsecurity.org/military/world/dprk/l-hungnam.htm",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl は 402 で読めず、取得の道具が返した保存版の要約を読んだ（保存の日は不明）。全長 55.8 ft・幅 14.1 ft・吃水 3.9 ft・9 kt、14.5 mm 連装 2 基に使う。速力は navypedia が 8 kt"
+  },
+  {
+    "id": "KP-N-WS-aux",
+    "kind": "web",
+    "title": "The Searchers（Shipsearcher）「North Korean Navy – Auxiliaries and Other Ships」",
+    "url": "https://warsearcher.com/shipsearcher/korean-peoples-navy-north-korea-current-and-retired/north-korean-navy-auxiliaries-and-other-ships/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "curl で本文を読んだ（英 WP の一覧がコワン級 1 隻の出典にする頁。英 WP の脚注は 2020-12-19 付）。コワン級の全長 275 ft／83.8 m・排水量 2,100 t・双胴らしい・1980 年代に羅津で建造らしい・チャホの軍港に約 15 年分の衛星画像で写る、に使う。衛星画像から艦艇を見分ける個人運営のサイトで、識別は推定を含むと自分で断っている。同じサイトの揚陸艇の頁は、ハンテ・ハンチョン・フンナム・南浦の級名を本文に書いていなかった。このサイトだけが支える全長・排水量・建造の年代と場所は解説の本文に使っていない。本文に使うのは、チャホに写る船を本級と見立てていること・双胴らしいこと・識別は推定だと断っていること、だけ"
   },
   {
     "id": "RU-WE-LIST",
@@ -4278,6 +7189,206 @@
     "lang": "ja",
     "license": "CC BY-SA 4.0",
     "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。頁に「脚注の不足」の札がある。太平洋艦隊の基地（ヴィリュチンスクのルイバチー）と 955B の不採用に使う。2 番艦の就役日（2013-12-21）は英 WP（12-23）と違う"
+  },
+  {
+    "id": "RU-WJ-949",
+    "kind": "web",
+    "title": "日 WP「オスカー型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/オスカー型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。設計の依頼の年（1969）、949A 型の完成数（11 隻）、クルスクの事故に使う。英 WP は冒頭で「計 14 隻」と書くが表は 13 隻で、日 WP は完成 11 隻＋起工 3 隻（2 隻中止・1 隻は 09852 型へ）と書く"
+  },
+  {
+    "id": "RU-WJ-885",
+    "kind": "web",
+    "title": "日 WP「ヤーセン型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/ヤーセン型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。885M への番号替えの説明（2 番艦からの新しい原子炉とタービン）、発射筒の位置に使う。原子炉を KTP-6-185SP と書き、data（OK-650KPM、英 WP の情報欄）と違う。建造の再開は 2000 年 11 月とし、英 WP（2003 年に追加の資金）と違う。885M の発射筒は 10 本になる見込みと書く（data は 8）"
+  },
+  {
+    "id": "RU-WJ-971",
+    "kind": "web",
+    "title": "日 WP「アクラ型原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/アクラ型原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の経緯（945 型を元にした鋼の艦、1976-07 の指令、1977-09 の承認）に使う。脚注は Polmar・Polutov。出力を 5 万馬力、公試深度を 600 m と書き、data（4 万 3000 馬力、試験 480 m・最大運用 600 m）と違う"
+  },
+  {
+    "id": "RU-WJ-1164",
+    "kind": "web",
+    "title": "日 WP「スラヴァ級ミサイル巡洋艦」",
+    "url": "https://ja.wikipedia.org/wiki/スラヴァ級ミサイル巡洋艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の決定（1972-04-20）、起工が 1976 年に延びた事情、発射筒の配置、機関の方式に使う。脚注は Polutov 2010。機関を COGAG（排熱の蒸気タービン付き）と書き、data（COGOG）と呼び方が違う"
+  },
+  {
+    "id": "RU-WJ-1155",
+    "kind": "web",
+    "title": "日 WP「ウダロイ級駆逐艦」",
+    "url": "https://ja.wikipedia.org/wiki/ウダロイ級駆逐艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。当初 4000 トン級の計画が倍になった経緯、SS-N-14 の発射筒の位置に使う。頁に「出典の明記」の札（2026-03）がある"
+  },
+  {
+    "id": "RU-WJ-20380",
+    "kind": "web",
+    "title": "日 WP「ステレグシュチイ級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/ステレグシュチイ級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「ステレグシチー級フリゲート」はこの頁への転送。設計の受注と承認の月（2001-05・2001-12）、フルケ 2 の位置、発着甲板に使う。防衛省の呼び名を「ステレグシチー級」と書く。1 番艦の就役を 2008 年とする"
+  },
+  {
+    "id": "RU-WE-MONOMAKH",
+    "kind": "web",
+    "title": "英 WP「Russian submarine Vladimir Monomakh」",
+    "url": "https://en.wikipedia.org/wiki/Russian_submarine_Vladimir_Monomakh",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。太平洋艦隊の基地への到着（2016-09-26）、ブラヴァの斉射（2015-11・2020-12）、アクラ級 K-480 の船体の流用に使う。短い頁（stub）"
+  },
+  {
+    "id": "RU-WJ-20385",
+    "kind": "web",
+    "title": "日 WP「グレミャーシュチイ級フリゲート」",
+    "url": "https://ja.wikipedia.org/wiki/グレミャーシュチイ級フリゲート",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「ブイストルイ」の起工日（7 月 1 日。data と英 WP は 7 月 4 日）、吃水と速力の 2 通りの値（3.7 m／5 m、26／27 ノット）、統合マストの説明に使う。統幕の呼び名を「ステレグシチーII型フリゲート」と書く。レドゥートを「VLS×4基」と書き、data（16 セル）と数え方が違う。頁に「暫定記事名」の札がある"
+  },
+  {
+    "id": "RU-WJ-12341",
+    "kind": "web",
+    "title": "日 WP「ナヌチュカ型コルベット」",
+    "url": "https://ja.wikipedia.org/wiki/ナヌチュカ型コルベット",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。小型ミサイル艦という艦種ができた経緯、発射筒と対空ミサイルの位置、12341 型の建造数（18 隻）に使う。満載 730 トン・吃水 2.4 m と書き、data（671 トン・2.7 m）と違う。統幕の呼び名を「ナヌチカ級ミサイル護衛哨戒艇」と注に書く。運用の節は III 型を 21 隻とも書き、頁の中で数が合わない"
+  },
+  {
+    "id": "RU-WJ-12411",
+    "kind": "web",
+    "title": "日 WP「タランタル型コルベット」",
+    "url": "https://ja.wikipedia.org/wiki/タランタル型コルベット",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。設計局、12411 型の 1 番艇の完成（1980 年 3 月）と建造数（34 隻）、速力 41 ノットに使う。建造所をスレドネ・ネフスキー 11 隻・ハバロフスク 22 隻と書き、data（ヴィンペル造船所だけ）と違う。脚注がほとんど無い長い頁"
+  },
+  {
+    "id": "RU-WJ-1124",
+    "kind": "web",
+    "title": "日 WP「グリシャ型コルベット」",
+    "url": "https://ja.wikipedia.org/wiki/グリシャ型コルベット",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の開始（1963 年）と前の級との違い、対空ミサイルの発射機の位置に使う。頁に「出典の明記」の札（2025-11）がある。基準 950 トン・満載 1200 トンと書き、data（満載 980 トン）と違う。建造と就役の開始を 1966-12・1967-01 と書き、英 WP（1970 年から）と合わない"
+  },
+  {
+    "id": "RU-WJ-775",
+    "kind": "web",
+    "title": "日 WP「ロプーチャ級揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/ロプーチャ級揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。ロケット弾の発射機の書き方（20 連装。data は 30 連装）、775M 型 3 隻の就役日と艦隊に使う。頁に「出典の明記」の札（2021-03）がある。統幕の呼び名を「ロプチャー級戦車揚陸艦」と注に書く。冒頭は II 級を「775II 型」と書き、表は 775M と書く。基準 2200 トンは data（3450 トン）と違う"
+  },
+  {
+    "id": "RU-WJ-1171",
+    "kind": "web",
+    "title": "日 WP「タピール級揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/タピール級揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。開発の経緯（1959 年の設計開始、海運省の計画との統合）を英 WP と照らすのに使う。中身は英 WP とほぼ同じ。「サラトフ」は引き揚げの後に修理をやめて除籍と書く"
+  },
+  {
+    "id": "RU-WJ-1265",
+    "kind": "web",
+    "title": "日 WP「ソーニャ型掃海艇」",
+    "url": "https://ja.wikipedia.org/wiki/ソーニャ型掃海艇",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。計画名「ヤホント」と基地掃海艇という艦種、木の船体をガラス繊維で覆う造り、後期の艇の機関砲（AK-630 か AK-306 が 2 基）、建造数の別の説（1973〜1995 年に 80 隻以上）、2024 年時点のロシア海軍の 19 隻（ミリタリー・バランス 2025 を引く）に使う。満載 457 トン・2000 馬力・全長 48 m と書き、data（450 トン・2400 馬力・48.8 m）と違う。レーダーとソナーの型式は資料ごとに違うと本文が断る"
+  },
+  {
+    "id": "RU-WJ-864",
+    "kind": "web",
+    "title": "日 WP「ヴィシュニャ型情報収集艦」",
+    "url": "https://ja.wikipedia.org/wiki/ヴィシュニャ型情報収集艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「ヴィシニャ級情報収集艦」から転送。data と違う諸元（基準 2980 トン・満載 3396 トン、全長 94.4 m、16.5 ノット、乗員 151 人、12.5 ノットで 7900 海里）と対空ミサイルの型式（9K32 の 8 連装 2 基）を、値の割れとして書くのに使う。頁に「参照方法」の札（2011-05）がある。防衛省の表記を「ヴィシニャ級情報収集艦」と書く"
+  },
+  {
+    "id": "RU-WJ-1826",
+    "kind": "web",
+    "title": "日 WP「バルザム型情報収集艦」",
+    "url": "https://ja.wikipedia.org/wiki/バルザム型情報収集艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。「バルザム級情報収集艦」から転送。前の情報収集艦が漁船や測量船の改造だったこと、機関砲の照準が光学の方位盤であること、data と違う諸元（基準 3100 トン、乗員 200 人、16 ノットで 7000 海里、8000 馬力）に使う。脚注が無い。同型艦の表は「アジヤ」の就役を 1981-12-03、4 番艦の艦番号を 571 と書き、英 WP（1981-02-13、463）と違う"
+  },
+  {
+    "id": "RU-WE-320",
+    "kind": "web",
+    "title": "英 WP「Ob-class hospital ship」",
+    "url": "https://en.wikipedia.org/wiki/Ob-class_hospital_ship",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。data を作ったときに読めなかった艦級の頁。建造数（計画 5・完成 4・取り消し 1）、乗員の内訳（船員 124・医療 83）、病床 300 と非常時 650 人、手術室 3、主機（Zgoda-Sulzer 12ZV40/48 ディーゼル 2 基、1 基 7800 馬力、2 軸）、16 ノットで 1 万海里、オビの退役と解体、320 II 型（スヴィリ・イルティシュ）に使う。表の出力は 78,000 hp と書き、本文（7800 hp が 2 基）と合わない。造船所を Adolf Warski Shipyard と書く（イルティシュの頁は Adolf Barsky）。特徴の段に「要出典」の札（2022-05）がある"
+  },
+  {
+    "id": "RU-WJ-320",
+    "kind": "web",
+    "title": "日 WP「オビ級病院船」",
+    "url": "https://ja.wikipedia.org/wiki/オビ級病院船",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。手術室の数（集中治療室を含む 7 室）と、型の分け方（320A 型＝エニセイ・スヴィリ、B320 型＝イルティシュ）を、英 WP との割れとして書くのに使う。イルティシュの長さ 152.3 m・排水量 1 万 1570 トン、乗員の 3 通りの値など、data と違う値が並ぶ。造船所を「アドルフ・ワルスキー造船所」と書く"
+  },
+  {
+    "id": "RU-WJ-1559V",
+    "kind": "web",
+    "title": "日 WP「ボリス・チリキン級補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/ボリス・チリキン級補給艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。吃水 9.3 m（data は 9 m）を値の割れとして書くのに使う。表の建造所（ラウマ・レポラ、フィンランド）と建造期間（1973〜1979 年）はドゥブナ級の頁と同じ値で、同じ頁の同型艦の表（バルチック造船所、1970 年から）と合わない。本文には使っていない"
+  },
+  {
+    "id": "RU-WJ-DUBNA",
+    "kind": "web",
+    "title": "日 WP「ドゥブナ級補給艦」",
+    "url": "https://ja.wikipedia.org/wiki/ドゥブナ級補給艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。data と違う諸元（満載 1 万 1500 トンまたは 1 万 1185 トン、15.5 ノット）、艦の形と補給装置、太平洋艦隊の 2 隻が補給装置を降ろしたこと、ペチェンガの就役日（1979-01-10）、第 31 保障船舶旅団（母港ウラジオストク）に使う。航続距離 8200 海里を 12 ノットの値と書く。艦番号を 228・229・244・245 と書くが、統幕の発表では確かめられない。個艦の動きの段は長く、統幕の発表を多く引く"
   },
   {
     "id": "US-WE-CURRENT",
@@ -4658,5 +7769,185 @@
     "retrieved": "2026-12-12",
     "lang": "ja",
     "note": "部隊を名指しする出典の無い艦を、母港（太平洋の港）から太平洋艦隊の所属とした当てはめ"
+  },
+  {
+    "id": "US-WJ-CVN68",
+    "kind": "web",
+    "title": "日 WP「ニミッツ級航空母艦」",
+    "url": "https://ja.wikipedia.org/wiki/ニミッツ級航空母艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（エンタープライズの原子炉 8 基と建造費、1964 年の 2 基式、ミッドウェイ級 3 隻の代替、1967 年度計画、4 番艦と CVV の予算の経過）と、「ジョージ・ワシントン」が米空母で唯一の国外母港の艦という記述に使う。この版は「ニミッツ」の母港をブレマートンからノーフォーク（退役前の整備）へ移ったと書き、data（ブレマートン）と違う"
+  },
+  {
+    "id": "US-NN-20260411",
+    "kind": "web",
+    "title": "Naval News 2026-04「U.S. Forces Start Mine Clearance Mission in Strait of Hormuz」（米中央軍の発表の転載）",
+    "url": "https://www.navalnews.com/naval-news/2026/04/u-s-forces-start-mine-clearance-mission-in-strait-of-hormuz/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "取得の道具が返した保存版を読んだ。米中央軍の発表（2026-04-11）の転載で、DDG-121 と DDG-112 がホルムズ海峡を通ってペルシャ湾で動き、機雷を除く作業の準備を始めたと書く。米中央軍の頁（centcom.mil の 4457220）は取得できなかった"
+  },
+  {
+    "id": "US-USNI-20260411",
+    "kind": "web",
+    "title": "USNI News 2026-04-11「Two U.S. Warships Sail Through Strait of Hormuz to Establish New Route for Merchant Ships」",
+    "url": "https://news.usni.org/2026/04/11/two-u-s-warships-sail-through-strait-of-hormuz-to-establish-new-route-for-merchant-ships",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "2 隻は海峡を通ってペルシャ湾で動き、オマーン湾へ戻った。発表の言い方は「機雷を除く条件を整える」で、2 隻が機雷を処理したとは書かない。機雷の処理には LCS の対機雷パッケージ・アヴェンジャー級・爆発物処理の部隊を挙げる。同じ記事は、佐世保のアヴェンジャー級 2 隻（MCM-9・MCM-14）が今週、米中央軍へ向けて送り出され、南シナ海を通ってシンガポールに入港したこと、第5艦隊の報道官が 2 隻の行き先に答えなかったことも書く"
+  },
+  {
+    "id": "US-USNI-20260419",
+    "kind": "web",
+    "title": "USNI News 2026-04-19「U.S. Disables, Seizes Iranian Container Ship Attempting to Run Strait of Hormuz Blockade」",
+    "url": "https://news.usni.org/2026/04/19/u-s-disables-seizes-iranian-container-ship-attempting-to-run-strait-of-hormuz-blockade",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "英 WP「Arleigh Burke-class destroyer」の脚注の記事。米中央軍の発表として、スプルーアンス（DDG-111）が Mk 45 の砲でイラン船籍のコンテナ船 Touska の推進を止め、第31海兵遠征部隊が乗り込んだと書く。場所はアラビア海"
+  },
+  {
+    "id": "US-WJ-LHD1",
+    "kind": "web",
+    "title": "日 WP「ワスプ級強襲揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/ワスプ級強襲揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（LCAC とタラワ級の不適合、LHD の記号の由来、1979・1981・1984 年度の経過、8 番艦の設計変更）、8 番艦の電動機、イラク戦争の「ハリアー空母」、エセックスの F-35B 対応の改修に使う。この版は速力を最大 24 ノット、全長を 257.3 m と書き、data（22 ノット・257 m）と違う"
+  },
+  {
+    "id": "US-WJ-LPD17",
+    "kind": "web",
+    "title": "日 WP「サン・アントニオ級ドック型輸送揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/サン・アントニオ級ドック型輸送揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1988 年からの検討、1996 年度計画、契約の遅れ）、ステルスへの配慮とマスト、12 番艦からの設計変更、VLS の削除、SSDS に使う。この版は満載排水量 25,883 t、乗員 29＋351、上陸部隊 669＋101、レーダー SPS-48E と書き、data と違う"
+  },
+  {
+    "id": "US-WJ-LSD41",
+    "kind": "web",
+    "title": "日 WP「ホイッドビー・アイランド級ドック型揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/ホイッドビー・アイランド級ドック型揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。アンカレッジ級からの改設計、ウェルドックの長さと全長に占める割合、RAM の後日装備に使う。この版は AAV7 を 64 両、LCM(8) を 10 隻、速力 22 ノット、満載排水量 15,883〜16,568 t と書き、data と違う"
+  },
+  {
+    "id": "US-WJ-LSD49",
+    "kind": "web",
+    "title": "日 WP「ハーパーズ・フェリー級ドック型揚陸艦」",
+    "url": "https://ja.wikipedia.org/wiki/ハーパーズ・フェリー級ドック型揚陸艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。LSD-41 CV の呼び名、貨物の容積（1,133 m³ と 149 m³）、設計の 9 割が共通という記述、12 隻の検討と打ち切りに使う。この版は速力 22 ノット、乗員 21＋312 と書き、data（24.5 ノット・24＋397）と違う"
+  },
+  {
+    "id": "US-WJ-LCC19",
+    "kind": "web",
+    "title": "日 WP「ブルー・リッジ級揚陸指揮艦」",
+    "url": "https://ja.wikipedia.org/wiki/ブルー・リッジ級揚陸指揮艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造の理由（大戦期の改造艦の更新）、後継艦の計画の中止と 2039 年までの運用に使う。この版は乗員を士官 52＋下士官兵 790、満載排水量 18,400 t、吃水 8.8 m と書き、data と違う"
+  },
+  {
+    "id": "US-WJ-ESB3",
+    "kind": "web",
+    "title": "日 WP「ルイス・B・プラー級遠征海上基地」",
+    "url": "https://ja.wikipedia.org/wiki/ルイス・B・プラー級遠征海上基地",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。日本語の艦級名の表記が運営の当てた名と同じこと、LCAC を積めないという記述に使う。この版は基準排水量 81,435 t、乗員 144 名と書く（data に値なし）"
+  },
+  {
+    "id": "US-WJ-AS39",
+    "kind": "web",
+    "title": "日 WP「エモリー・S・ランド級潜水母艦」",
+    "url": "https://ja.wikipedia.org/wiki/エモリー・S・ランド級潜水母艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。日本語の艦級名の表記が運営の当てた名と同じこと、L・Y・スピア級の改正型でやや大型という記述、工作室・クレーンに使う。この版は兵装を 40 mm 機関砲 ×2・20 mm 機関砲 ×4・12.7 mm 機関銃 ×4 と書き、data（Mk 38 25 mm ×4）と違う"
+  },
+  {
+    "id": "US-WJ-MCM1",
+    "kind": "web",
+    "title": "日 WP「アヴェンジャー級掃海艦」",
+    "url": "https://ja.wikipedia.org/wiki/アヴェンジャー級掃海艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（ソ連の深深度機雷、外洋型の掃海艦）、掃討時の電動機に使う。この版は艦級名を「アヴェンジャー級」、MCM-7 を「パトリオット」と書き、data の表記（アベンジャー級・ペトリオット）と違う。満載排水量 1,379 t、速力 13.5 ノット、機銃 2 挺も data と違う"
+  },
+  {
+    "id": "US-WE-LSD47",
+    "kind": "web",
+    "title": "英 WP「USS Rushmore (LSD-47)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Rushmore_(LSD-47)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2021-11-17 に佐世保へ母港を移し、ジャーマンタウンに代わって第 11 揚陸戦隊に入ったという記述に使う。data はこの艦の母港がサンディエゴ（一覧）と佐世保（艦級の頁）に割れる"
+  },
+  {
+    "id": "US-WE-LSD48",
+    "kind": "web",
+    "title": "英 WP「USS Ashland (LSD-48)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Ashland_(LSD-48)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2023 年 4 月にサンディエゴへ母港を移したという記述に使う（頁は米太平洋艦隊の記事を引く）。data はこの艦の母港が佐世保（一覧）とサンディエゴ（艦級の頁）に割れる"
+  },
+  {
+    "id": "US-WE-LCC19-ship",
+    "kind": "web",
+    "title": "英 WP「USS Blue Ridge (LCC-19)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Blue_Ridge_(LCC-19)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。1979 年 12 月に第 7 艦隊の旗艦となり、以来横須賀に前方展開していること、トモダチ作戦への参加、2039 年までの運用の見込みに使う"
+  },
+  {
+    "id": "US-WE-ESB5",
+    "kind": "web",
+    "title": "英 WP「USS Miguel Keith」",
+    "url": "https://en.wikipedia.org/wiki/USS_Miguel_Keith",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2021-10-08 に佐世保へ着いたという記述に使う（頁は出発の年を 2020 年と書くが、就役が 2021-05 なので誤記とみて使わない）"
+  },
+  {
+    "id": "US-STRIPES-20260416",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-04-16「Navy mine-clearing ships depart Asia as Strait of Hormuz mission ramps up」",
+    "url": "https://www.stripes.com/theaters/asia_pacific/2026-04-16/navy-japan-minesweepers-hormuz-strait-21393177.html",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "取得の道具で読んだ。佐世保の「チーフ」「パイオニア」が 4 月 8 日ごろシンガポールに着き、10 日に出て、マラッカ海峡を北西へ進んだ（船の位置を追うサイトと艦船の写真のサイトによる）。行き先は公表されておらず、国防総省と第7艦隊は答えず、米中央軍は返事をしなかった"
+  },
+  {
+    "id": "US-USNI-20261001",
+    "kind": "web",
+    "title": "USNI News 2026-10-01「3 Navy Ships Decommissioned, Cruiser USS Robert Smalls Makes Final Homeport Change」",
+    "url": "https://news.usni.org/2026/10/01/3-navy-ships-decommissioned-cruiser-uss-robert-smalls-makes-final-homeport-change",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "取得の道具が返した保存版（2026-12-21 UTC 取得）を読んだ。「ジャーマンタウン」（LSD-42）は 2026-09-24 にサンディエゴの式で退役。英 WP の艦級の頁は 09-29（脚注なし）、艦の頁は情報欄が 09-24、本文が「09-29 に不活性化すると発表」（NAVADMIN 099/26）。同じ記事は CG-70 と CG-67 の退役、CG-62 の横須賀からサンディエゴへの母港替え、DDG-89 の横須賀着（2026-03-23）も書く"
   }
 ]
