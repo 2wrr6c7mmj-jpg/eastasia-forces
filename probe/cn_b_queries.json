@@ -1,0 +1,19 @@
+{
+ "CN-cls-074A": {"q": ["Type 074A landing", "Yubei class", "074A型"]},
+ "CN-cls-726": {"q": ["Type 726 LCAC", "Yuyi class LCAC", "726型气垫登陆艇", "Chinese LCAC Type 071"]},
+ "CN-cls-904": {"q": ["Type 904 stores ship", "Dayun class", "904型 补给舰"]},
+ "CN-cls-904A": {"q": ["Fuxianhu 888", "抚仙湖 888", "Danyao class"]},
+ "CN-cls-904B": {"q": ["Junshanhu 961", "Luguhu 962", "军山湖", "泸沽湖 962"]},
+ "CN-cls-908": {"q": ["Qinghaihu 885", "青海湖 885", "Fusu class", "Nancang 953"]},
+ "CN-cls-927-dongjian": {"q": ["Dongjian class", "Type 927 surveillance", "海洋监视船 780", "Type 927 ocean surveillance ship"]},
+ "CN-cls-909": {"q": ["Bi Sheng 891", "毕昇 891", "Dahua class", "Type 909 weapon trials"]},
+ "CN-cls-909A": {"q": ["Hua Luogeng 892", "华罗庚 892"]},
+ "CN-cls-910": {"q": ["Zhan Tianyou 893", "Li Siguang 894", "詹天佑 893", "李四光 894", "Type 910 trials ship"]},
+ "CN-cls-636A": {"q": ["Type 636A", "Shupang class", "Zhu Kezhen 872", "Qian Sanqiang", "Deng Jiaxian 874", "竺可桢 872", "钱三强 873", "海洋测量船 636A"]},
+ "CN-cls-081A": {"q": ["Type 081 minesweeper", "Wochi class", "081型 扫雷舰", "Zhangjiagang 805", "Jingjiang 810"]},
+ "CN-cls-082II": {"q": ["Type 082II", "Wozang class", "Huoqiu 804", "082II型"]},
+ "CN-cls-082": {"q": ["Type 082 minesweeper", "Wosao class", "082型 扫雷艇"]},
+ "CN-cls-022": {"q": ["Type 022 missile boat", "Houbei class", "022型 导弹艇"]},
+ "CN-cls-037IG": {"q": ["Houxin class", "Type 037IG", "037IG型", "Type 037 corvette", "Myanmar Navy Houxin"]},
+ "CN-cls-037IS": {"q": ["Haiqing class", "Type 037IS", "037IS型", "SLNS Parakramabahu P351", "Type 037 submarine chaser"]}
+}
