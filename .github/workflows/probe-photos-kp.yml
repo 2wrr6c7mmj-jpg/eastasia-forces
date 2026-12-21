@@ -1,0 +1,20 @@
+# 写真の候補を目で見るための読み取り専用の検索と取得（probe 枝だけ）。成果物（artifact）に置く。main には入れない
+name: probe-photos-kp
+on:
+  push:
+    branches: ['probe/photos-kp']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 probe/kp_photos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos-kp
+          path: out/
+          retention-days: 7
+          compression-level: 0
