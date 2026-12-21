@@ -1,11 +1,12 @@
-"""北朝鮮の艦級の写真の候補を Commons で探し（検索・カテゴリ）、縮小（幅 800px）を out/ に置く（probe 枝だけ）。
+"""北朝鮮の艦級の写真の候補を Commons で探し（検索・カテゴリ）、縮小（幅 960px）を out/ に置く（probe 枝だけ）。
 probe/kp_queries.json：{ 項目: { "q": [検索語], "cat": [カテゴリ], "file": [ファイル名] } }。結果は out/manifest.json"""
 import json, os, re, time, urllib.request, urllib.parse, urllib.error
 UA = 'photo-survey-script/0.1'
 API = 'https://commons.wikimedia.org/w/api.php'
 Q = json.load(open('probe/kp_queries.json'))
 MAXN = 24
-def get(url, tries=5):
+T0 = time.time(); BUDGET = 40 * 60
+def get(url, tries=3):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
@@ -21,7 +22,7 @@ def api(**p):
     p.update(format='json', formatversion='2')
     return json.loads(get(API + '?' + urllib.parse.urlencode(p)))
 def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
-II = dict(prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=800)
+II = dict(prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=960)
 def pages(kind, v):
     try:
         if kind == 'q':
@@ -62,7 +63,7 @@ for cid, spec in Q.items():
                        author=strip(md.get('Artist', {}).get('value'))[:200], credit=strip(md.get('Credit', {}).get('value'))[:300],
                        date=strip(md.get('DateTimeOriginal', {}).get('value'))[:60], desc=strip(md.get('ImageDescription', {}).get('value'))[:600],
                        cats=strip(md.get('Categories', {}).get('value'))[:400])
-            if n < MAXN and not re.search(r'\bNC\b|\bND\b|fair use', lic, re.I):
+            if n < MAXN and time.time() - T0 < BUDGET and not re.search(r'\bNC\b|\bND\b|fair use', lic, re.I):
                 try:
                     body = get(ii.get('thumburl') or ii['url']); time.sleep(1.5)
                     fn = f'{cid}__{n:02d}.jpg'; n += 1
