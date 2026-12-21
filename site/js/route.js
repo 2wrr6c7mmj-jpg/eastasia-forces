@@ -108,6 +108,11 @@ export function routeCountry(route) {
   }
   return COUNTRY_CODES.includes(p.country) ? p.country : DEFAULT_COUNTRY;
 }
+/** # がいま country の長い頁か（遅れて届いた解説を、読んでいる別の頁の上に描き直さないために確かめる） */
+export function onBookOf(hash, country) {
+  const r = parseHash(hash);
+  return r.page === 'book' && routeCountry(r) === country;
+}
 /** URL に付ける国の問い（中国は付けない） */
 export const countryParams = (country) => (country && country !== DEFAULT_COUNTRY && COUNTRY_CODES.includes(country) ? { country } : {});
 

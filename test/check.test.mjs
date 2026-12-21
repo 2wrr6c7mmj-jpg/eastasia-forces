@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, cpSync }
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount } from '../scripts/check.mjs';
-import { mergeBundle, insertSources, sourceGroup } from '../scripts/add-articles.mjs';
+import { mergeBundle, insertSources, sourceGroup, rowLabel } from '../scripts/add-articles.mjs';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -3352,8 +3352,12 @@ test('取り込み：すでに解説のある艦級・艦級の表に無い ID �
 test('取り込み：すでにある出典の記号・同じ URL の出典・束の中の重なり・どこにも無い記号は止める', () => {
   const d = examples();
   const we = d.sources.find((s) => s.id === 'WE-054A');
-  const a = merge(d, bundleOf(), [{ ...we }]);
-  assert.ok(a.stops.some((s) => s.includes('すでにある出典の記号：WE-054A')));
+  const a = merge(d, bundleOf(), [{ ...we, url: 'https://en.wikipedia.org/wiki/Other' }]);
+  assert.ok(a.stops.some((s) => s.includes('すでにある出典の記号で URL が違う：WE-054A')));
+  assert.equal(a.data, undefined);
+  // URL の無い行と URL のある行も「URL が違う」
+  const est = d.sources.find((s) => s.id === 'EST-OPS');
+  assert.ok(merge(d, bundleOf('CN-cls-054A', ['EST-OPS']), [{ ...est, url: 'https://ja.wikipedia.org/wiki/X' }]).stops.some((s) => s.includes('すでにある出典の記号で URL が違う：EST-OPS')));
   const b = merge(d, bundleOf('CN-cls-054A', ['WE-COPY']), [{ ...we, id: 'WE-COPY' }]);
   assert.ok(b.stops.some((s) => s.includes('同じ URL の出典がすでにある：WE-COPY → WE-054A')));
   const n = { id: 'WJ-N', kind: 'web', title: '日 WP「新」', url: 'https://ja.wikipedia.org/wiki/N', retrieved: '2026-12-22' };
@@ -3363,6 +3367,47 @@ test('取り込み：すでにある出典の記号・同じ URL の出典・束
   assert.ok(e.stops.some((s) => s.includes('出典の束の中で URL が重なる')));
   const f = merge(d, bundleOf('CN-cls-054A', ['WJ-MISSING']));
   assert.ok(f.stops.some((s) => s.includes('どこにも無い出典の記号：WJ-MISSING')));
+});
+
+test('取り込み：記号も URL も同じ出典がすでにあれば、すでにある行を使い、違う項目を知らせて進む（束どうしで同じ記事を持つとき）', () => {
+  const d = examples();
+  const we = d.sources.find((s) => s.id === 'WE-054A');
+  const r = merge(d, bundleOf('CN-cls-054A', ['WE-054A', 'WJ-N']), [
+    { ...we, note: '別の束が書いた note', retrieved: '2026-12-22' },
+    { id: 'WJ-N', kind: 'web', title: '日 WP「新」', url: 'https://ja.wikipedia.org/wiki/N', retrieved: '2026-12-22' },
+  ]);
+  assert.deepEqual(r.stops, []);
+  assert.deepEqual(r.added.sources, ['WJ-N'], '同じ出典は足さない');
+  assert.ok(r.notes.some((n) => n.includes('すでにある出典を使う：WE-054A（束の行と違う項目：') && n.includes('note') && n.includes('retrieved')), JSON.stringify(r.notes));
+  assert.deepEqual(r.data.sources.find((s) => s.id === 'WE-054A'), we, 'すでにある行は変えない');
+  assert.equal(r.data.sources.length, d.sources.length + 1);
+  // 全く同じ行なら違いを書かない。束の解説が引いていなくても「使っていない出典」とは言わない
+  const same = merge(d, bundleOf('CN-cls-054A', ['WE-001']), [{ ...we }]);
+  assert.deepEqual(same.stops, []);
+  assert.ok(same.notes.includes('すでにある出典を使う：WE-054A'));
+  assert.ok(!same.notes.some((n) => n.includes('使っていない出典')));
+  assert.deepEqual(same.added.sources, []);
+  // URL の無い出典（運営の推定）も、記号が同じで両方 URL が無ければ同じ出典
+  const est = d.sources.find((s) => s.id === 'EST-OPS');
+  assert.deepEqual(merge(d, bundleOf('CN-cls-054A', ['EST-OPS']), [{ ...est, note: '違う note' }]).stops, []);
+});
+
+test('取り込み：確かめで落ちたときの文に、番号だけでなく出典の記号・行の ID を添える', () => {
+  const d = examples();
+  const bad = { id: 'WJ-BAD', kind: 'blog', title: '日 WP「種類が違う」', url: 'https://ja.wikipedia.org/wiki/Bad', retrieved: '2026-12-22' };
+  const r = merge(d, bundleOf('CN-cls-054A', ['WJ-BAD']), [bad]);
+  const at = insertSources(d.sources, [bad], new Set(d.classes.map((c) => c.country))).findIndex((s) => s.id === 'WJ-BAD');
+  assert.ok(r.stops.some((s) => s.includes(`sources.json/${at}/kind（WJ-BAD） 形が違う`)), JSON.stringify(r.stops));
+  const future = merge(d, bundleOf('CN-cls-054A', ['WJ-F']), [{ ...bad, id: 'WJ-F', kind: 'web', retrieved: '2027-01-01' }]);
+  assert.ok(future.stops.some((s) => /sources\.json\/\d+\/retrieved（WJ-F） 未来の日付/.test(s)), JSON.stringify(future.stops));
+  // 解説の誤りは道筋に艦級の ID がある
+  const b = bundleOf();
+  b['CN-cls-054A'][1].asof = '2026-02-30';
+  assert.ok(merge(d, b).stops.some((s) => s.includes('/CN-cls-054A/1/asof ありえない日付')));
+  assert.equal(rowLabel(d, { file: 'classes.json', path: '/0/type/0' }), `（${d.classes[0].id}）`);
+  assert.equal(rowLabel(d, { file: 'examples/sources.json', path: '/0' }), `（${d.sources[0].id}）`);
+  assert.equal(rowLabel(d, { file: 'articles/CN.json', path: '/CN-cls-052D/0/v' }), '');
+  assert.equal(rowLabel(d, { file: 'sources.json', path: '/9999/id' }), '');
 });
 
 test('取り込み：確かめを通らない束（1 節目が概要でない・長すぎる・形が違う）は止める', () => {
@@ -3402,7 +3447,7 @@ test('取り込み：コマンドは束を置き場に書き、もう一度の�
     const again = run();
     assert.equal(again.status, 1);
     assert.match(again.stderr, /止めた：すでに解説のある艦級：CN-cls-054A/);
-    assert.match(again.stderr, /止めた：すでにある出典の記号：WJ-NEW/);
+    assert.match(again.stdout, /すでにある出典を使う：WJ-NEW/);
     assert.deepEqual([readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'), readFileSync(join(dir, 'ex/sources.json'), 'utf8')], after);
   } finally {
     rmSync(dir, { recursive: true, force: true });

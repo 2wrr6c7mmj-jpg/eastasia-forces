@@ -4,14 +4,15 @@
 // - <束>-sources.json：新しい出典の配列（sources.json と同じ形）。新しい出典が無ければ省く
 // 取り込む先：解説は articles/<国>.json（艦級の ID の頭の国。並びは classes.json の順）、
 // 出典は sources.json の同じ国のまとまり（記号の頭が国なら国、無ければ中国）の末尾。
-// 止める場合（何も書かない）：艦級の表に無い ID、すでに解説のある艦級、すでにある出典の記号・同じ URL の出典、
-// 束の中の重なり、どこにも無い出典の記号、取り込んだ後のデータが scripts/check.mjs を通らないとき。
+// 止める場合（何も書かない）：艦級の表に無い ID、すでに解説のある艦級、記号が同じで URL の違う出典、URL が同じで記号の違う出典、
+// 束の中の重なり、どこにも無い出典の記号、取り込んだ後のデータが scripts/check.mjs を通らないとき（誤りの文に出典の記号・艦級の ID を添える）。
+// 記号も URL も同じ出典がすでにあれば（先に入れた束と同じ記事）、すでにある行を使い、違う項目（note など）を知らせて進む。
 // 束の解説が使っていない新しい出典は取り込まず、知らせる（使われていない出典を増やさない）。
 // --dry は確かめだけで書かない。置き場の名が data なら公開データとして確かめる（scripts/check.mjs と同じ）。
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadData, checkData, ARTICLE_DIR, charCount } from './check.mjs';
+import { loadData, checkData, ARTICLE_DIR, charCount, KINDS } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -31,6 +32,16 @@ export function insertSources(sources, added, countries) {
     out.splice(at < 0 ? out.length : at + 1, 0, s);
   }
   return out;
+}
+
+/** 誤りの行の名（出典の記号・行の ID・艦種の記号）。番号（/414/kind）だけでは束のどの行か分からないので添える */
+export function rowLabel(data, e) {
+  const m = /^\/(\d+)(\/|$)/.exec(e.path ?? '');
+  if (!m) return '';
+  const hit = Object.entries(KINDS).find(([, k]) => e.file === k.file || String(e.file).endsWith(`/${k.file}`));
+  const row = hit && Array.isArray(data[hit[0]]) ? data[hit[0]][Number(m[1])] : null;
+  const name = row?.id ?? row?.code;
+  return name ? `（${name}）` : '';
 }
 
 /**
@@ -56,11 +67,21 @@ export function mergeBundle(data, bundle, bundleSources = [], options = {}) {
   const sourceById = new Map(data.sources.map((s) => [s.id, s]));
   const sourceByUrl = new Map(data.sources.filter((s) => s.url).map((s) => [s.url, s]));
   const newIds = new Set();
+  const same = new Set(); // 記号も URL も同じ行がすでにある出典（足さない）
   const newUrls = new Map();
   for (const s of bundleSources) {
     if (!s || typeof s.id !== 'string') { stops.push('出典の束に id の無い行がある'); continue; }
-    if (sourceById.has(s.id)) stops.push(`すでにある出典の記号：${s.id}（束の行を外し、解説はそのまま ${s.id} を引く）`);
-    else if (s.url && sourceByUrl.has(s.url)) stops.push(`同じ URL の出典がすでにある：${s.id} → ${sourceByUrl.get(s.url).id}（${s.url}）。束の解説の src を ${sourceByUrl.get(s.url).id} に直す`);
+    if (sourceById.has(s.id)) {
+      const old = sourceById.get(s.id);
+      if ((old.url ?? null) !== (s.url ?? null)) {
+        stops.push(`すでにある出典の記号で URL が違う：${s.id}（すでにある行 ${old.url ?? 'URL なし'}、束 ${s.url ?? 'URL なし'}）。別の出典なら束の記号を変える`);
+      } else {
+        // 記号も URL も同じ：すでにある行を使う（束の行は足さない）
+        const diff = [...new Set([...Object.keys(old), ...Object.keys(s)])].filter((k) => JSON.stringify(old[k]) !== JSON.stringify(s[k]));
+        notes.push(`すでにある出典を使う：${s.id}${diff.length ? `（束の行と違う項目：${diff.join('・')}。すでにある行のまま）` : ''}`);
+        same.add(s.id);
+      }
+    } else if (s.url && sourceByUrl.has(s.url)) stops.push(`同じ URL の出典がすでにある：${s.id} → ${sourceByUrl.get(s.url).id}（${s.url}）。束の解説の src を ${sourceByUrl.get(s.url).id} に直す`);
     if (newIds.has(s.id)) stops.push(`出典の束の中で記号が重なる：${s.id}`);
     if (s.url && newUrls.has(s.url)) stops.push(`出典の束の中で URL が重なる：${s.id} と ${newUrls.get(s.url)}`);
     newIds.add(s.id);
@@ -77,8 +98,8 @@ export function mergeBundle(data, bundle, bundleSources = [], options = {}) {
   }
   if (stops.length) return { stops: [...new Set(stops)], notes };
 
-  const addSources = bundleSources.filter((s) => cited.has(s.id));
-  for (const s of bundleSources) if (!cited.has(s.id)) notes.push(`束の解説が使っていない出典は取り込まない：${s.id}`);
+  const addSources = bundleSources.filter((s) => cited.has(s.id) && !same.has(s.id));
+  for (const s of bundleSources) if (!cited.has(s.id) && !same.has(s.id)) notes.push(`束の解説が使っていない出典は取り込まない：${s.id}`);
 
   const articles = Object.fromEntries(Object.entries(data.articles ?? {}).map(([cc, a]) => [cc, { ...a }]));
   const touched = new Set();
@@ -95,7 +116,7 @@ export function mergeBundle(data, bundle, bundleSources = [], options = {}) {
   const next = { ...data, articles, sources: insertSources(data.sources, addSources, countries) };
   const { errors } = checkData(next, options.files ?? {}, { publish: options.publish ?? true, today: options.today });
   if (errors.length) {
-    return { stops: errors.map((e) => `確かめを通らない：${e.file}${e.path} ${e.message}`), notes };
+    return { stops: errors.map((e) => `確かめを通らない：${e.file}${e.path}${rowLabel(next, e)} ${e.message}`), notes };
   }
   for (const [id, secs] of Object.entries(bundle)) notes.push(`${id}：${secs.length} 節・${secs.reduce((n, c) => n + charCount(c.v), 0)} 字`);
   return { stops: [], notes, data: next, countries: [...touched].sort(), added: { classes: Object.keys(bundle), sources: addSources.map((s) => s.id) } };

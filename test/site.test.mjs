@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
-import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry } from '../site/js/route.js';
+import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry, onBookOf } from '../site/js/route.js';
 import { COUNTRIES, COUNTRY_CODES } from '../site/js/labels.js';
 import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
@@ -2324,6 +2324,10 @@ test('解説：画面は長い頁を描く前にその国の解説だけを読�
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /fetch\(`\$\{DATA_BASE\}\$\{ARTICLE_DIR\}\$\{country\}\.json`\)\.then\(\(r\) => \(r\.ok \? r\.json\(\) : \{\}\)\)\.catch\(\(\) => \(\{\}\)\)/);
   assert.match(app, /if \(route\.page === 'book' && !db\.articlesLoaded\.has\(routeCountry\(route\)\)\) \{/);
+  // 読み終えたとき、# がまだその国の長い頁のときだけ描く（読み込みの間に移った別の頁を描き直さない）
+  const then = /fetchArticles\(country\)\.then\(\(a\) => \{([\s\S]*?)\}\);/.exec(app)[1];
+  assert.match(then, /if \(onBookOf\(location\.hash, country\)\) draw\(\);/);
+  assert.equal(countOf(then, 'draw()'), 1, '条件なしの draw() を置かない');
   assert.ok(!Object.values(DATA_FILES).some((f) => f.includes('articles')), '起動のときに全部の国の解説を読まない');
   assert.ok(app.includes('ARTICLE_INDEX'));
 });
@@ -2340,4 +2344,23 @@ test('使い方の頁：「解説」の説明（運営が書いた文・CC BY-SA
   const sec = /<h2>解説<\/h2>([\s\S]*?)<\/section>/.exec(html)[1];
   for (const w of ['続きを読む', '運営が書いた文章', 'Wikipedia', 'CC BY-SA 4.0', 'このデータベースの値に合わせ', '割れる', '確度', 'この節の出典']) assert.ok(sec.includes(w), w);
   assert.ok(html.indexOf('<h2>長い頁</h2>') < html.indexOf('<h2>解説</h2>') && html.indexOf('<h2>解説</h2>') < html.indexOf('<h2>値の印</h2>'));
+});
+
+test('解説：遅れて届いた解説で描き直すのは、# がまだその国の長い頁のときだけ（使い方・ほかの国・最初の画面へ移っていたら描かない）', () => {
+  // 再現：中国の長い頁 → #/book?country=JP（読み込み中）→ すぐ #/guide。読み終えても使い方の頁を描き直さない
+  assert.equal(onBookOf('#/guide', 'JP'), false);
+  assert.equal(onBookOf('#/', 'JP'), false);
+  assert.equal(onBookOf('#/?country=JP', 'JP'), false);
+  assert.equal(onBookOf('#/find?by=type&country=JP', 'JP'), false);
+  assert.equal(onBookOf('#/unit/JP-unit-jmsdf', 'JP'), false);
+  assert.equal(onBookOf('#/book', 'JP'), false, '中国の長い頁へ戻っていた');
+  assert.equal(onBookOf('#/book/CN-cls-055', 'JP'), false);
+  assert.equal(onBookOf('#/nope', 'JP'), false);
+  // まだその国の長い頁（別の節へ飛んでいても）なら描く
+  assert.equal(onBookOf('#/book?country=JP', 'JP'), true);
+  assert.equal(onBookOf('#/book/JP-cls-izumo', 'JP'), true);
+  assert.equal(onBookOf('#/book/part-src?country=JP', 'JP'), true);
+  assert.equal(onBookOf('#/class/JP-cls-izumo', 'JP'), true, '前の形の # も長い頁');
+  assert.equal(onBookOf('#/book', 'CN'), true);
+  assert.equal(onBookOf('#/book/CN-ship-101', 'CN'), true);
 });

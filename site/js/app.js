@@ -1,7 +1,7 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR, ARTICLE_INDEX } from './config.js';
-import { parseHash, hashOf, upOf, canonicalHash, routeCountry } from './route.js';
+import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf, addArticles } from './db.js';
@@ -112,12 +112,13 @@ function draw() {
   const canon = canonicalHash(location.hash);
   if (canon) history.replaceState(history.state, '', canon);
   const route = parseHash(location.hash);
-  // 長い頁は、その国の解説を読んでから描く（読み終えたら、そのときの # を描き直す）
+  // 長い頁は、その国の解説を読んでから描く。読み終えたとき、# がまだその国の長い頁のときだけ描く
+  // （読み込みの間に別の頁へ移っていたら、その頁はもう描いてあるので、描き直してスクロールを先頭へ戻さない）
   if (route.page === 'book' && !db.articlesLoaded.has(routeCountry(route))) {
     const country = routeCountry(route);
     fetchArticles(country).then((a) => {
-      addArticles(db, country, a);
-      draw();
+      if (!db.articlesLoaded.has(country)) addArticles(db, country, a);
+      if (onBookOf(location.hash, country)) draw();
     });
     return;
   }
