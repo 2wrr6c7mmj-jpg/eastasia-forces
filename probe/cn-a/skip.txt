@@ -1,0 +1,8 @@
+[Ii]nterior
+Type 071
+Type 075
+Type 001|Type 002|Type 003|Liaoning|Shandong|Fujian
+Type 726|Type 074|Type 067|Type 271
+Russia|India|Iran|Vietnam|Algeria|Poland|Romania|Soviet
+by name|by pennant
+Museum|museum

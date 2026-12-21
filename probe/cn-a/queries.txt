@@ -1,100 +1,31 @@
-004	cat	Type 004 aircraft carriers
-004	cat	Type 004 aircraft carrier
-004	search	Type 004 aircraft carrier China
-004	search	004型航空母舰
-076	cat	Type 076 landing helicopter docks
-076	cat	Type 076 landing helicopter dock
-076	cat	Sichuan (ship, 2024)
-076	cat	Type 076 amphibious assault ships
-076	search	Type 076 Sichuan
-076	search	076型两栖攻击舰
-076	search	四川舰
-054AG	search	054AG frigate
-054AG	search	frigate 543 PLA Navy
-054AG	search	Ordos 580 frigate
-094	cat	Type 094 submarines
-094	cat	Type 094 submarine
-094	cat	Jin class submarines
-094	search	Type 094 submarine
-094	search	Jin class submarine
-094	search	094型核潜艇
-094	search	Chinese ballistic missile submarine
-093	cat	Type 093 submarines
-093	cat	Type 093 submarine
-093	cat	Shang class submarines
-093	search	Type 093 submarine
-093	search	Shang class submarine
-093	search	093型核潜艇
-093	search	商級 潜水艦
-093	search	Chinese nuclear attack submarine
-095	cat	Type 095 submarines
-095	cat	Type 095 submarine
-095	search	Type 095 submarine
-096	cat	Type 096 submarines
-096	cat	Type 096 submarine
-096	search	Type 096 submarine
-092	cat	Type 092 submarines
-092	cat	Type 092 submarine
-092	cat	Xia class submarines
-092	search	Type 092 submarine
-092	search	Xia class submarine
-092	search	长征6号 核潜艇
-092	search	092型核潜艇
-039A	cat	Type 039A submarines
-039A	cat	Type 039A submarine
-039A	cat	Yuan class submarines
-039A	cat	Type 041 submarines
-039A	search	Type 039A submarine
-039A	search	Yuan class submarine
-039A	search	039B submarine
-039A	search	039C submarine
-039A	search	元級 潜水艦
-039A	search	Type 041 submarine
-039	cat	Type 039 submarines
-039	cat	Type 039 submarine
-039	cat	Song class submarines
-039	search	Type 039 submarine
-039	search	Song class submarine
-039	search	宋級 潜水艦
-035	cat	Type 035 submarines
-035	cat	Type 035 submarine
-035	cat	Ming class submarines
-035	search	Type 035 submarine
-035	search	Ming class submarine
-035	search	035型潜艇
-kilo	cat	Kilo class submarines of the People's Liberation Army Navy
-kilo	cat	Kilo class submarines of China
-kilo	cat	Kilo class submarines
-kilo	search	Kilo class submarine China
-kilo	search	Chinese Kilo submarine
-kilo	search	PLAN Kilo
-kilo	search	キロ級 潜水艦 中国
-kilo	search	Project 636 submarine China
-032	cat	Type 032 submarines
-032	cat	Type 032 submarine
-032	cat	Qing class submarines
-032	search	Type 032 submarine
-032	search	Qing class submarine
-032	search	032型潜艇
-072III	cat	Type 072III landing ships
-072III	cat	Type 072III landing ship
-072III	cat	Type 072III
-072III	cat	Yuting class landing ships
-072III	cat	Type 072 landing ships
-072III	search	Type 072III
-072III	search	Yuting class landing ship
-072III	search	Yuting-class
-072III	search	ユーティン級
-073A	cat	Type 073A landing ships
-073A	cat	Type 073A landing ship
-073A	cat	Type 073 landing ships
-073A	cat	Yunshu class landing ships
-073A	search	Type 073A
-073A	search	Yunshu class landing ship
-073A	search	Type 073 landing ship
-sub	cat	Submarines of the People's Liberation Army Navy
-sub	cat	Nuclear submarines of the People's Liberation Army Navy
-sub	cat	Amphibious warfare vessels of the People's Liberation Army Navy
-sub	search	PLA Navy submarine
-sub	search	中国海軍 潜水艦 統合幕僚監部
-sub	search	Chinese submarine surfaced
+catsearch	Type 093 submarine
+catsearch	Type 094 submarine
+catsearch	Type 092 submarine
+catsearch	Type 039 submarine
+catsearch	Type 035 submarine
+catsearch	Type 032 submarine
+catsearch	Type 076
+catsearch	Type 072 landing ship
+catsearch	Type 073 landing ship
+catsearch	Kilo class submarine China
+catsearch	Type 054A frigate
+search	Type 093 submarine
+search	Shang-class submarine
+search	Type 094 submarine
+search	Jin-class submarine
+search	Type 096 submarine
+search	Type 032 submarine
+search	Type 039A submarine
+search	Yuan-class submarine
+search	Type 072III landing ship
+search	Yuting-class landing ship
+search	Type 073A landing ship
+search	Type 076 landing helicopter dock
+search	Type 004 aircraft carrier
+search	Type 054A frigate 543
+search	insource:"統合幕僚監部" 潜水艦 中国
+search	insource:"mod.go.jp" submarine China
+search	insource:"mod.go.jp" landing ship China
+search	Chinese submarine surfaced East China Sea
+search	Long March 6 submarine
+search	Kilo-class submarine PLAN

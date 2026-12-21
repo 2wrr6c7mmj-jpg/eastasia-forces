@@ -1,5 +1,4 @@
-"""写真の候補を目で見るために、Commons を検索して（カテゴリ・語）、利用条件などの情報と縮小画像を out/ に置く（probe 枝だけ。main には入れない）。
-probe/cn-a/queries.txt：1 行に「鍵<TAB>cat または search または file<TAB>語」。probe/cn-a/width.txt：縮小の幅。
+"""写真の候補を目で見るために、Commons のカテゴリをたどり（roots.txt から下へ）、語でも探し（queries.txt）、利用条件などの情報と縮小画像を out/ に置く（probe 枝だけ。main には入れない）。
 1 件ずつ間を空けて取り、429・503 は Retry-After に従って取り直す。結果は out/manifest.json。"""
 import json, os, re, time, urllib.request, urllib.error, urllib.parse
 UA = 'photo-survey-script/0.1'
@@ -19,35 +18,57 @@ def get(url):
             if attempt < 5: time.sleep(10); continue
             return f'network: {e}', None
     return 'retry', None
+def api(p):
+    status, body = get(API + urllib.parse.urlencode(dict(p, action='query', format='json')))
+    d = json.loads(body) if body else {}
+    time.sleep(1.2)
+    return status, d
 def strip(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s or '')).strip()
-WIDTH = int(open(os.path.join(HERE, 'width.txt')).read().strip())
-os.makedirs('out', exist_ok=True); files = {}; log = []
-for line in open(os.path.join(HERE, 'queries.txt'), encoding='utf-8'):
-    if not line.strip() or line.startswith('#'): continue
-    key, kind, term = line.rstrip('\n').split('\t')
-    p = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': str(WIDTH),
-         'iiextmetadatafilter': 'LicenseShortName|LicenseUrl|Artist|DateTimeOriginal|Credit|ImageDescription|UsageTerms|ObjectName|Permission'}
-    if kind == 'cat': p.update(generator='categorymembers', gcmtitle='Category:' + term, gcmtype='file', gcmlimit='60')
-    elif kind == 'search': p.update(generator='search', gsrsearch=term, gsrnamespace='6', gsrlimit='40')
-    else: p.update(titles='File:' + term)
-    status, body = get(API + urllib.parse.urlencode(p)); n = 0
-    if body:
-        for pg in (json.loads(body).get('query', {}).get('pages', {}) or {}).values():
-            ii = (pg.get('imageinfo') or [None])[0]
-            if not ii or ii.get('mime') not in ('image/jpeg', 'image/png'): continue
-            n += 1; t = pg['title']
-            if t in files: files[t]['keys'].append(key); continue
-            em = {k: strip(v.get('value')) for k, v in (ii.get('extmetadata') or {}).items()}
-            if 'ImageDescription' in em: em['ImageDescription'] = em['ImageDescription'][:600]
-            files[t] = {'keys': [key], 'title': t, 'url': ii['url'], 'thumb': ii.get('thumburl'), 'w': ii['width'], 'h': ii['height'],
-                        'page': ii.get('descriptionurl'), 'meta': em}
-    log.append({'key': key, 'kind': kind, 'term': term, 'status': status, 'n': n}); time.sleep(1.5)
+def lines(n):
+    p = os.path.join(HERE, n)
+    return [l.rstrip('\n') for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')] if os.path.exists(p) else []
+WIDTH = int(lines('width.txt')[0]); MAXDEPTH = 4
+II = {'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': str(WIDTH),
+      'iiextmetadatafilter': 'LicenseShortName|LicenseUrl|Artist|DateTimeOriginal|Credit|ImageDescription|UsageTerms|Permission'}
+os.makedirs('out', exist_ok=True); files = {}; log = []; cats = {}
+def take(d, key):
+    n = 0
+    for pg in ((d.get('query') or {}).get('pages') or {}).values():
+        ii = (pg.get('imageinfo') or [None])[0]
+        if not ii or ii.get('mime') not in ('image/jpeg', 'image/png'): continue
+        n += 1; t = pg['title']
+        if t in files: files[t]['keys'].append(key); continue
+        em = {k: strip(v.get('value')) for k, v in (ii.get('extmetadata') or {}).items()}
+        if 'ImageDescription' in em: em['ImageDescription'] = em['ImageDescription'][:600]
+        files[t] = {'keys': [key], 'title': t, 'url': ii['url'], 'thumb': ii.get('thumburl'), 'w': ii['width'], 'h': ii['height'], 'page': ii.get('descriptionurl'), 'meta': em}
+    return n
+skip = re.compile('|'.join(lines('skip.txt')) or '^$')
+queue = [(c, 0) for c in lines('roots.txt')]
+while queue:
+    c, depth = queue.pop(0)
+    if c in cats or len(cats) > 400: continue
+    st, d = api({'list': 'categorymembers', 'cmtitle': 'Category:' + c, 'cmtype': 'subcat', 'cmlimit': '200'})
+    subs = [m['title'][9:] for m in (d.get('query') or {}).get('categorymembers', [])]
+    st2, d2 = api(dict(II, generator='categorymembers', gcmtitle='Category:' + c, gcmtype='file', gcmlimit='80'))
+    cats[c] = {'depth': depth, 'subs': subs, 'n': take(d2, 'cat:' + c), 'status': [st, st2], 'err': d.get('error') or d2.get('error')}
+    if depth < MAXDEPTH: queue += [(s, depth + 1) for s in subs if not skip.search(s)]
+for line in lines('queries.txt'):
+    kind, term = line.split('\t')
+    if kind == 'catsearch':
+        st, d = api({'list': 'search', 'srsearch': term, 'srnamespace': '14', 'srlimit': '30'})
+        log.append({'kind': kind, 'term': term, 'status': st, 'err': d.get('error'), 'hits': [m['title'] for m in (d.get('query') or {}).get('search', [])]})
+    elif kind == 'search':
+        st, d = api(dict(II, generator='search', gsrsearch=term, gsrnamespace='6', gsrlimit='30'))
+        log.append({'kind': kind, 'term': term, 'status': st, 'err': d.get('error'), 'n': take(d, 'q:' + term)})
+    else:
+        st, d = api(dict(II, titles='File:' + term)); log.append({'kind': kind, 'term': term, 'status': st, 'n': take(d, 'f:' + term)})
 for i, f in enumerate(files.values()):
+    if i >= 700: break
     status, body = get(f['thumb'] or f['url']); f['status'] = status
     if body:
         ext = 'png' if body[:4] == b'\x89PNG' else 'jpg'
         f['file'] = f'{i:04d}.{ext}'; open('out/' + f['file'], 'wb').write(body)
     else: print(f'::warning::取れない：{f["title"]}（{status}）')
-    time.sleep(1.2)
-json.dump({'queries': log, 'files': list(files.values())}, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
-print(f'::notice::取れた {sum(1 for f in files.values() if f.get("file"))} / {len(files)}')
+    time.sleep(1.0)
+json.dump({'cats': cats, 'queries': log, 'files': list(files.values())}, open('out/manifest.json', 'w'), ensure_ascii=False, indent=1)
+print(f'::notice::カテゴリ {len(cats)}、取れた {sum(1 for f in files.values() if f.get("file"))} / {len(files)}')
