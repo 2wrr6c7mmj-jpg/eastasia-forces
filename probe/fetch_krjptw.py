@@ -19,9 +19,14 @@ def get(url):
     return 'retry', None
 def api(**p):
     p.update(format='json', formatversion='2')
-    s, b = get(API + '?' + urllib.parse.urlencode(p)); time.sleep(1.5)
-    try: return json.loads(b) if b else {'_status': s}
-    except Exception: return {'_status': 'json'}
+    host = p.pop('host', None); url = (f'https://{host}/w/api.php' if host else API) + '?' + urllib.parse.urlencode(p)
+    for attempt in range(8):
+        s, b = get(url); time.sleep(1.5)
+        try: j = json.loads(b) if b else {'_status': s}
+        except Exception: j = {'_status': 'json'}
+        if j.get('error', {}).get('code') == 'cirrussearch-too-busy-error': time.sleep(6 + 4 * attempt); continue
+        return j
+    return j
 strip = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h or '')).strip()[:400]
 os.makedirs('out', exist_ok=True)
 Q = json.load(open('probe/queries-krjptw.json')); out = {}
@@ -36,6 +41,11 @@ for item, spec in Q.items():
         for sub in [m['title'] for m in ms if m['title'].startswith('Category:')][:6]:
             j2 = api(action='query', list='categorymembers', cmtitle=sub, cmtype='file', cmlimit='40')
             titles += [m['title'] for m in j2.get('query', {}).get('categorymembers', [])]
+    for host, page in spec.get('wp', []):
+        j = api(host=host, action='query', titles=page, redirects='1', prop='images', imlimit='100')
+        ims = [i['title'] for p in j.get('query', {}).get('pages', []) for i in p.get('images', [])]
+        ims = ['File:' + t.split(':', 1)[1] for t in ims]
+        log.append({'wp': host + ' ' + page, 'n': len(ims)}); titles += ims
     for q in spec.get('q', []):
         j = api(action='query', list='search', srsearch=q, srnamespace='6', srlimit='15')
         rs = j.get('query', {}).get('search', [])

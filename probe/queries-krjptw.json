@@ -1,13 +1,255 @@
 {
- "KR-cls-KSS-III-B2": {"q": ["Jang Yeong-sil submarine", "장영실함", "KSS-III Batch-II", "ROKS Jang Yeong-sil"], "cat": ["ROKS Jang Yeong-sil (SS-087)", "Jang Yeong-sil (SS-087)"]},
- "KR-cls-FFX-III": {"q": ["ROKS Chungnam FFG-828", "충남함 FFG", "Chungnam-class frigate", "FFX Batch III", "ROKS Gyeongbuk FFG-829", "FFG-828"], "cat": ["Chungnam-class frigates", "ROKS Chungnam (FFG-828)", "Chungnam class frigates", "FFX Batch III"]},
- "KR-cls-PKMR": {"q": ["Chamsuri-211", "PKMR-211", "PKX-B", "참수리-211", "PKMR patrol Korea", "Chamsuri 211 class patrol vessel"], "cat": ["Chamsuri-211-class patrol vessels", "Chamsuri-211 class patrol vessels", "PKX-B", "Chamsuri 211 class patrol vessels"]},
- "KR-cls-MLS-II": {"q": ["ROKS Nampo", "남포함", "Nampo-class minelayer", "MLS-570"], "cat": ["Nampo-class minelayers", "ROKS Nampo (MLS-570)", "Nampo class minelayers", "ROKS Nampo (MLS 570)"]},
- "KR-cls-ASR-II": {"q": ["ROKS Ganghwado", "강화도함", "ASR-22 Ganghwado", "Ganghwado submarine rescue"], "cat": ["ROKS Ganghwado (ASR-22)", "Ganghwado-class submarine rescue ships", "ROKS Ganghwado"]},
- "KR-cls-AGS-II": {"q": ["ROKS Singiwon", "신기원함", "Singiwon AGS", "Sin Kiwon ship"], "cat": ["ROKS Singiwon", "ROKS Singiwon (AGS-13)", "Singiwon-class"]},
- "KR-cls-AGS-I": {"q": ["ROKS Sinsegi", "신세기함", "Sinsegi AGS", "Sin Segi ship"], "cat": ["ROKS Sinsegi", "ROKS Sinsegi (AGS-12)", "Sinsegi-class"]},
- "KR-cls-LCU": {"q": ["물개 LCU", "Mulgae LCU", "ROKS LCU-87", "LCU-87 Korea", "ROK Navy LCU landing craft utility", "Mulgae-class"], "cat": ["Mulgae-class landing craft", "Mulgae class", "Landing craft of the Republic of Korea Navy", "Landing craft of South Korea"]},
- "KR-cls-LCU-L": {"q": ["LCU-79 Korea", "물개 79", "LCU/L Korea navy", "ROK Navy LCU-L", "LCU-85 Korea", "LCU 78 Mulgae"], "cat": ["Mulgae-79-class", "Amphibious warfare vessels of the Republic of Korea Navy"]},
- "JP-cls-asev": {"q": ["Aegis System Equipped Vessel", "イージス・システム搭載艦", "ASEV Japan", "JMSDF ASEV"], "cat": ["Aegis System Equipped Vessel", "Aegis System Equipped Vessels", "ASEV"]},
- "TW-cls-dawu": {"q": ["大武軍艦", "大武艦 ARS-571", "Da Wu ARS-571", "ROCS Da Wu", "ARS-571", "大武級救難艦", "Dawu rescue ship"], "cat": ["Da Wu (ARS-571)", "ROCS Da Wu (ARS-571)", "Da Wu class rescue and salvage ship", "Da Wu-class rescue and salvage ships", "Dawu-class rescue and salvage ships"]}
+ "KR-cls-KSS-III-B2": {
+  "q": [
+   "Jang Yeong-sil submarine",
+   "장영실함",
+   "KSS-III Batch-II"
+  ],
+  "wp": [
+   [
+    "ko.wikipedia.org",
+    "장영실함"
+   ],
+   [
+    "ko.wikipedia.org",
+    "장영실급 잠수함"
+   ],
+   [
+    "en.wikipedia.org",
+    "ROKS Jang Yeong-sil"
+   ]
+  ]
+ },
+ "KR-cls-FFX-III": {
+  "q": [
+   "Chungnam FFG-828",
+   "충남함",
+   "Chungnam-class frigate",
+   "FFX Batch III",
+   "Gyeongbuk FFG-829",
+   "경북함 FFG"
+  ],
+  "cat": [
+   "Chungnam class frigates"
+  ],
+  "wp": [
+   [
+    "en.wikipedia.org",
+    "Chungnam-class frigate"
+   ],
+   [
+    "ko.wikipedia.org",
+    "충남급 호위함"
+   ],
+   [
+    "en.wikipedia.org",
+    "ROKS Chungnam (FFG-828)"
+   ],
+   [
+    "ja.wikipedia.org",
+    "忠南級フリゲート"
+   ]
+  ]
+ },
+ "KR-cls-PKMR": {
+  "q": [
+   "Chamsuri-211",
+   "PKMR-211",
+   "PKX-B patrol",
+   "참수리-211",
+   "PKMR Korea navy",
+   "참수리 고속정 PKMR"
+  ],
+  "wp": [
+   [
+    "en.wikipedia.org",
+    "Chamsuri-211-class patrol vessel"
+   ],
+   [
+    "ko.wikipedia.org",
+    "참수리-211급 고속정"
+   ],
+   [
+    "en.wikipedia.org",
+    "PKX-B"
+   ],
+   [
+    "ko.wikipedia.org",
+    "검독수리-B급 고속정"
+   ]
+  ]
+ },
+ "KR-cls-MLS-II": {
+  "q": [
+   "ROKS Nampo",
+   "남포함",
+   "Nampo-class minelayer",
+   "Nampo MLS-570"
+  ],
+  "wp": [
+   [
+    "en.wikipedia.org",
+    "Nampo-class minelayer"
+   ],
+   [
+    "ko.wikipedia.org",
+    "남포급 기뢰부설함"
+   ],
+   [
+    "en.wikipedia.org",
+    "ROKS Nampo (MLS-570)"
+   ],
+   [
+    "ko.wikipedia.org",
+    "남포함"
+   ]
+  ]
+ },
+ "KR-cls-ASR-II": {
+  "q": [
+   "ROKS Ganghwado",
+   "강화도함",
+   "Ganghwado ASR"
+  ],
+  "wp": [
+   [
+    "en.wikipedia.org",
+    "ROKS Ganghwado"
+   ],
+   [
+    "ko.wikipedia.org",
+    "강화도함"
+   ],
+   [
+    "ko.wikipedia.org",
+    "강화도급 잠수함구조함"
+   ]
+  ]
+ },
+ "KR-cls-AGS-II": {
+  "q": [
+   "ROKS Singiwon",
+   "신기원함",
+   "Singiwon AGS"
+  ],
+  "wp": [
+   [
+    "ko.wikipedia.org",
+    "신기원함"
+   ],
+   [
+    "en.wikipedia.org",
+    "ROKS Singiwon"
+   ]
+  ]
+ },
+ "KR-cls-AGS-I": {
+  "q": [
+   "ROKS Sinsegi",
+   "신세기함",
+   "Sinsegi AGS"
+  ],
+  "wp": [
+   [
+    "ko.wikipedia.org",
+    "신세기함"
+   ],
+   [
+    "en.wikipedia.org",
+    "ROKS Sinsegi"
+   ]
+  ]
+ },
+ "KR-cls-LCU": {
+  "q": [
+   "물개급",
+   "Mulgae LCU",
+   "LCU-87 Mulgae",
+   "Republic of Korea Navy LCU Mulgae",
+   "Mulgae-class",
+   "해군 상륙정 물개"
+  ],
+  "cat": [
+   "Landing craft of the Republic of Korea Navy"
+  ],
+  "wp": [
+   [
+    "ko.wikipedia.org",
+    "물개급 상륙정"
+   ],
+   [
+    "ko.wikipedia.org",
+    "물개급 다목적 상륙정"
+   ],
+   [
+    "en.wikipedia.org",
+    "Mulgae-class landing craft"
+   ]
+  ]
+ },
+ "KR-cls-LCU-L": {
+  "q": [
+   "물개 79",
+   "LCU-79 Mulgae",
+   "Republic of Korea Navy LCU-L",
+   "ROK Navy landing craft utility Pohang LCU",
+   "LCU 78 Mulgae"
+  ]
+ },
+ "JP-cls-asev": {
+  "q": [
+   "Aegis System Equipped Vessel",
+   "イージス・システム搭載艦",
+   "ASEV Japan Aegis",
+   "イージスシステム搭載艦"
+  ],
+  "cat": [
+   "Aegis System Equipped Vessel"
+  ],
+  "wp": [
+   [
+    "en.wikipedia.org",
+    "Aegis system equipped vessels (ASEV)"
+   ],
+   [
+    "ja.wikipedia.org",
+    "イージス・システム搭載艦"
+   ],
+   [
+    "en.wikipedia.org",
+    "ASEV"
+   ]
+  ]
+ },
+ "TW-cls-dawu": {
+  "q": [
+   "大武軍艦",
+   "大武艦",
+   "Da Wu ARS-571",
+   "ROCS Da Wu",
+   "ARS-571",
+   "大武級救難艦",
+   "新型救難艦 海軍"
+  ],
+  "cat": [
+   "Da Wu (ARS-571)",
+   "ROCS Da Wu (ARS-571, 2023)",
+   "Da Wu-class rescue and salvage ships",
+   "Da Wu class rescue and salvage ship"
+  ],
+  "wp": [
+   [
+    "zh.wikipedia.org",
+    "大武級救難艦"
+   ],
+   [
+    "en.wikipedia.org",
+    "Da Wu-class rescue and salvage ship"
+   ],
+   [
+    "zh.wikipedia.org",
+    "大武軍艦 (ARS-571)"
+   ]
+  ]
+ }
 }
