@@ -2963,39 +2963,13 @@
     "retrieved": "2026-12-11"
   },
   {
-    "id": "CN-img-eq-346-1",
-    "country": "CN",
-    "depicts": [
-      "CN-eq-346"
-    ],
-    "caption": "346型。写っている艦・場所：052C 型 長春（150）の艦橋",
-    "basis": "米海軍の写真（2013）。説明は「“长春”号导弹驱逐舰舰桥」。艦橋の斜めの面の平面アレイが写る",
-    "conf": "medium",
-    "visually_checked": true,
-    "commons_file": "Bridge of CNS Changchun (DDG-150).jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Bridge_of_CNS_Changchun_(DDG-150).jpg",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Bridge_of_CNS_Changchun_%28DDG-150%29.jpg",
-    "width": 2426,
-    "height": 1931,
-    "author": "United States Navy",
-    "date": "2013-11-13",
-    "license": {
-      "code": "PD-USGov",
-      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
-      "url": "https://www.law.cornell.edu/uscode/text/17/105"
-    },
-    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
-    "modification": "可（条件なし）。加工したら書くとよい",
-    "retrieved": "2026-12-17"
-  },
-  {
     "id": "CN-img-eq-726-1",
     "country": "CN",
     "depicts": [
       "CN-eq-726"
     ],
     "caption": "726型 デコイ発射機。写っている艦・場所：054A 型 蕪湖（539）",
-    "basis": "説明に「Type 726-4 Decoy Launchers of the Wuhu (539)」。24 連の発射筒が写る",
+    "basis": "説明に「Type 726-4 Decoy Launchers of the Wuhu (539)」。発射筒の束が写る",
     "conf": "medium",
     "visually_checked": true,
     "commons_file": "Wuhu (539) Frigate - Type 726-4 Decoy.jpg",
@@ -3021,7 +2995,7 @@
       "CN-eq-726"
     ],
     "caption": "726型 デコイ発射機。写っている艦・場所：054A 型 邯鄲（579）、前から",
-    "basis": "説明に「Type 726-4 Decoy Launchers of the Handan (579)」。24 連の発射筒が写る",
+    "basis": "説明に「Type 726-4 Decoy Launchers of the Handan (579)」。発射筒の束が写る",
     "conf": "medium",
     "visually_checked": true,
     "commons_file": "Handan (579) Frigate - Type 726-4 Decoy - Front View.jpg",
@@ -3094,32 +3068,6 @@
     "retrieved": "2026-12-17"
   },
   {
-    "id": "CN-img-eq-H-PJ-87-1",
-    "country": "CN",
-    "depicts": [
-      "CN-eq-H-PJ-87"
-    ],
-    "caption": "H/PJ-87 100 mm 砲。写っている艦・場所：052C 型 西安（153）、RIMPAC 2016 の射撃",
-    "basis": "米海軍の写真（画像 ID 160717-N-QO326-001）。説明に「Xi’an fires the main gun」。艦首の主砲の射撃が写る",
-    "conf": "medium",
-    "visually_checked": true,
-    "commons_file": "China Conducts Gunnery Exercise at RIMPAC 2016 160717-N-QO326-001.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:China_Conducts_Gunnery_Exercise_at_RIMPAC_2016_160717-N-QO326-001.jpg",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/China_Conducts_Gunnery_Exercise_at_RIMPAC_2016_160717-N-QO326-001.jpg",
-    "width": 3000,
-    "height": 2000,
-    "author": "U.S. Navy",
-    "date": "2016-07-17",
-    "license": {
-      "code": "PD-USGov",
-      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
-      "url": "https://www.law.cornell.edu/uscode/text/17/105"
-    },
-    "credit": "写真：U.S. Navy、パブリックドメイン（Wikimedia Commons）",
-    "modification": "可（条件なし）。加工したら書くとよい",
-    "retrieved": "2026-12-17"
-  },
-  {
     "id": "CN-img-eq-HHQ-9B-1",
     "country": "CN",
     "depicts": [
@@ -3171,34 +3119,7 @@
     "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
     "modification": "可。変更したら書く",
     "retrieved": "2026-12-17",
-    "note": "輸出型 YJ-12E の展示で、艦載の状態ではない。確度は low"
-  },
-  {
-    "id": "CN-img-eq-YJ-17-1",
-    "country": "CN",
-    "depicts": [
-      "CN-eq-YJ-17"
-    ],
-    "caption": "鷹撃-17。写っている艦・場所：2025 年の閲兵の車載の模型",
-    "basis": "中国新聞社の動画からの切り出し。説明は「Mockup of the YJ-17」。弾体に「YJ-17」の字が写る",
-    "conf": "low",
-    "visually_checked": true,
-    "commons_file": "YJ17 2025 V-J Parade CNS.png",
-    "page_url": "https://commons.wikimedia.org/wiki/File:YJ17_2025_V-J_Parade_CNS.png",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/YJ17_2025_V-J_Parade_CNS.png",
-    "width": 1686,
-    "height": 812,
-    "author": "中国新闻社",
-    "date": "2025-09-06",
-    "license": {
-      "code": "CC-BY-4.0",
-      "name": "CC BY 4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
-    "modification": "可。変更したら書く",
-    "retrieved": "2026-12-17",
-    "note": "閲兵の模型で、艦載の状態ではない。確度は low"
+    "note": "輸出型 YJ-12E の展示で、艦載の状態ではない。確度は low。Commons の頁に license review が無い。中国新聞社の札は本体が CC BY 4.0、説明書きは 3.0"
   },
   {
     "id": "CN-img-eq-YJ-83-1",
@@ -3330,7 +3251,8 @@
     },
     "credit": "写真：Rhk111 ／ CC BY-SA 4.0（Wikimedia Commons）",
     "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
-    "retrieved": "2026-12-17"
+    "retrieved": "2026-12-17",
+    "note": "Commons の説明は舷側番号 554、このデータベースの番号は 572（ロシアの舷側番号は変わる）"
   },
   {
     "id": "JP-img-cls-izumo-1",
