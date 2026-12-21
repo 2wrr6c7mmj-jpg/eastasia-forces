@@ -2759,15 +2759,15 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の中国の写真は調べて選んだ 86 枚で、ロシアの装備の写真 10 枚と合わせて艦級 39・装備 21 に付く', () => {
+test('10：data/ の中国の写真とロシアの装備の写真は 107 枚で、艦級 39・装備 31 に付く（2026-12-17 に装備の写真 11 枚を足した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.length, 96);
+  assert.equal(d.media.length, 107);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
   assert.equal(cls.size, 39);
-  assert.equal(eq.size, 21);
+  assert.equal(eq.size, 31);
 });
 
 test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台湾・ロシア・北朝鮮の写真はどれも目視済みで、国ごとの艦級に付く', () => {
@@ -2856,6 +2856,19 @@ test('10：data/ の 926 型の写真は番号・艦名の割れを書いて med
   assert.ok(m926.basis.includes('割れる') && !m926.basis.includes('改番'));
   assert.equal(media(d, 'RU-img-eq-Fregat-2').date, '1988');
   assert.ok(!d.media.some((m) => m.depicts.includes('RU-eq-AK-176')));
+});
+
+test('装備の写真（2026-12-17）：足した 11 枚はどれも目視済みで、輸出先・陸上型・展示の写真は note に書いて確度を下げる', () => {
+  const d = loadPublished();
+  const ids = ['CN-img-eq-726-1', 'CN-img-eq-726-2', 'CN-img-eq-730-1', 'CN-img-eq-87-1', 'CN-img-eq-HHQ-9B-1',
+    'CN-img-eq-YJ-12-1', 'CN-img-eq-YJ-83-1', 'CN-img-eq-YJ-83-2', 'CN-img-eq-YJ-8-1', 'CN-img-eq-Yu-7-1', 'RU-img-eq-MR-184-1'];
+  for (const id of ids) assert.equal(media(d, id).visually_checked, true, id);
+  for (const id of ['CN-img-eq-HHQ-9B-1', 'CN-img-eq-YJ-12-1', 'CN-img-eq-YJ-8-1', 'CN-img-eq-Yu-7-1']) {
+    assert.equal(media(d, id).conf, 'low', id);
+    assert.ok(media(d, id).note, id);
+  }
+  for (const id of ['CN-img-eq-H-PJ-87-1', 'CN-img-eq-YJ-17-1', 'CN-img-eq-346-1']) assert.ok(!d.media.some((m) => m.id === id), `${id} は権利が確かめられず外した`);
+  assert.ok(media(d, 'CN-img-eq-HHQ-16-1').depicts.includes('CN-eq-H-AKJ-16'));
 });
 
 // ---- 段階 13a：名前の読み ----
