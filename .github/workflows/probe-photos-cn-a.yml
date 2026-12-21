@@ -1,0 +1,24 @@
+# 写真の候補を目で見るための読み取り専用の取得（probe 枝だけ）。Commons の検索結果と縮小を成果物（artifact）に置く。main には入れない
+name: probe-photos-cn-a
+
+on:
+  push:
+    branches: ['probe/photos-cn-a']
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - name: 写真を取る
+        run: python3 probe/cn-a/fetch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos-cn-a
+          path: out/
+          retention-days: 7
+          compression-level: 0
