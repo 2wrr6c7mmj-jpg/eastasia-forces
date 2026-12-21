@@ -1978,8 +1978,8 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
     assert.deepEqual(openDetails(html), [], m.id);
     // 畳んだ 1 行：「写真の出典」・作者・利用条件の短い名・写っている物の確度の印
     assert.ok(summary.includes('<span class="phsrc-l">写真の出典</span>'), m.id);
-    assert.ok(summary.includes(`<span class="phsrc-s">${esc(m.author)}</span>`), `${m.id}：畳んだ行に作者が無い`);
-    assert.ok(summary.includes(`<span class="phsrc-k">${esc(licenseShort(m.license))}</span>`), `${m.id}：畳んだ行に利用条件の短い名が無い`);
+    assert.ok(summary.includes(`<span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span>`), `${m.id}：畳んだ行に作者（title に全文）が無い`);
+    assert.ok(summary.includes(`<span class="phsrc-k" title="${esc(m.license.name)}">${esc(licenseShort(m.license))}</span>`), `${m.id}：畳んだ行の利用条件の短い名（title に全文）が無い`);
     assert.ok(licenseShort(m.license).length > 0 && licenseShort(m.license).length <= 14, `${m.id}：利用条件の短い名「${licenseShort(m.license)}」`);
     assert.equal(countOf(summary, `class="cf cf-${m.conf}"`), 1, m.id);
     assert.ok(!summary.includes('http'), `${m.id}：畳んだ行に URL が出ている`);
@@ -1994,7 +1994,10 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
   }
   // 利用条件の短い名：CC は名前のまま、ほかは略す
   assert.equal(licenseShort({ code: 'CC-BY-SA-4.0', name: 'CC BY-SA 4.0' }), 'CC BY-SA 4.0');
-  assert.equal(licenseShort({ code: 'PD-USGov', name: 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）' }), 'パブリックドメイン');
+  assert.equal(licenseShort({ code: 'PD-USGov', name: 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）' }), 'PD');
+  assert.equal(licenseShort({ code: 'PD-self', name: 'パブリックドメイン（作者が PD として公開）' }), 'PD');
+  // 短い名はどの写真でも 12 字まで（作者の名に幅を残す）
+  for (const m of db().media) assert.ok([...licenseShort(m.license)].length <= 12, `${m.id}：${licenseShort(m.license)}`);
   assert.equal(licenseShort({ code: 'PDL-1.0', name: '公共データ利用規約（第1.0版）（PDL1.0）' }), 'PDL1.0');
   assert.equal(licenseShort({ code: 'X-1', name: '名前（補足）' }), '名前');
   // 畳んだ 1 行は 1 行に収め、長い作者は省略記号。押せる高さ
