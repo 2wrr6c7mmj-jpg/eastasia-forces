@@ -52,6 +52,14 @@ function fillShip(details) {
   box.dataset.filled = '1';
 }
 
+/** 巻末の出典の部を開く（中身は開いたときに描く） */
+function openSources() {
+  const d = main.querySelector('#part-src > details.bk-srcfold');
+  if (!d) return;
+  d.open = true;
+  fill(d.querySelector('.bk-body[data-fill]'));
+}
+
 function setupBook() {
   observer?.disconnect();
   resetHolo();
@@ -74,6 +82,8 @@ function jump(id) {
     window.scrollTo(0, 0);
     return;
   }
+  // 巻末の出典は畳んであるので、出典の部・出典の行へ飛ぶときは先に開く（開かないと行に大きさが無く、飛べない）
+  if (loc.sec === 'part-src' || loc.row === 'part-src') openSources();
   if (loc.sec) fill(main.querySelector(`.bk-body[data-fill="${CSS.escape(loc.sec)}"]`));
   const el = document.getElementById(loc.row);
   if (!el) return;
@@ -147,6 +157,8 @@ main.addEventListener('error', (ev) => {
 // 個艦の行を開いたら中身を描く（toggle は伝わらないので捕まえる側で聞く）
 main.addEventListener('toggle', (ev) => {
   if (ev.target?.classList?.contains('bk-ship') && ev.target.open) fillShip(ev.target);
+  // 巻末の出典：開いたら中身を描く
+  if (ev.target?.classList?.contains('bk-srcfold') && ev.target.open) fill(ev.target.querySelector('.bk-body[data-fill]'));
 }, true);
 
 // 艦級の側面図・立体：押すと拡大の枠で開く（立体を横になぞった直後の click は開かない）

@@ -85,16 +85,18 @@ function claimCount(node) {
 }
 /**
  * 中身の高さの見込み（px）：[幅 720px 未満, 720px 以上]。描く前の場所取りで、描いたら差を詰める。
- * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真 1 枚）
+ * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真があれば）
  */
 export const EST = {
-  // 係数は 2026-12-16 の HUD の画面（値ごとの出典の記号は隠す・図の出典と諸元・武装などは畳む・狭い画面の写真は横の帯・広い画面は図が左で値が右）で
-  // 全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）
-  cls: { narrow: [439, 46, 7, 146], wide: [413, 43, 0, 20] },
-  eq: { narrow: [269, 0, 55, 175], wide: [277, 0, 53, 171] },
-  src: { narrow: 122, wide: 108 },
-  // 側面図：[図の幅, 出典の行と間]。高さは 図の幅 × 図の縦横比 ＋ 出典の行
-  prof: { narrow: [349, 120], wide: [591, 82] },
+  // 係数は 2026-12-22 の画面（写真・図の出典は畳んだ 1 行・値ごとの出典の記号は隠す・諸元・武装などは畳む・狭い画面の写真は横の帯・
+  // 広い画面は図が左で値が右・巻末の出典は畳む）で、7 か国の全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）。
+  // 写真は実物と同じ縦横比の絵を置いて測った。写真は狭い画面では横の帯 1 段なので、枚数でなく「あるか」で数える
+  cls: { narrow: [393, 47, 6.6, 252], wide: [264, 45, 0, 127] },
+  eq: { narrow: [275, 0, 53.5, 314], wide: [282, 0, 51.7, 377] },
+  // 巻末の出典の 1 件（部は畳んであり、開いたときの場所取りに使う）
+  src: { narrow: 120, wide: 112 },
+  // 側面図：[図の幅, 畳んだ出典の行]。高さは 図の幅 × 図の縦横比 ＋ 畳んだ「図の出典」の行
+  prof: { narrow: [349, 37], wide: [589, 37] },
   // 立体：[絵の幅, 畳んだ出典の行]。出典と作り方は畳んであるので、文の長さに依らない
   holo: { narrow: [349, 36], wide: [591, 36] },
 };
@@ -106,7 +108,7 @@ export function estimate(db, r) {
   const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
   const ships = (db.shipsByClass.get(r.id) ?? []).length;
   const claims = claimCount(r);
-  const photos = (db.mediaFor.get(r.id) ?? []).length;
+  const photos = (db.mediaFor.get(r.id) ?? []).length ? 1 : 0;
   const p = db.profiles?.get(r.id);
   const h = db.holo?.get(r.id);
   const prof = ([w, extra], ho) => (h ? holoEstimate(h, ho) : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
@@ -135,15 +137,15 @@ ${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db
   const eqs = eqList.map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${an(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
   const n = scope.sources.length;
   return `<div class="book" id="top" data-side="${sideOf(country)}">
-<header class="ph-head"><div class="kicker">${esc(countryInfo(country).title)}</div><h1>${eqList.length ? '艦艇と装備' : '艦艇'}</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に${eqList.length ? '装備編と' : ''}出典。値ごとの出典の記号は表示の設定で出せる</div></header>
+<header class="ph-head"><div class="kicker">${esc(countryInfo(country).title)}</div><h1>${eqList.length ? '艦艇と装備' : '艦艇'}</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に${eqList.length ? '装備編と' : ''}出典（押すと開く）。値ごとの出典の記号は表示の設定で出せる</div></header>
 ${toc}
 ${parts.join('\n')}
 ${eqList.length ? `<section class="bk-part" id="part-eq"><h2 class="bk-th">${an('part-eq')}<span class="bk-tja">装備編</span><span class="bk-n">${eqList.length}</span></h2>
 ${eqs.join('\n')}
 </section>` : ''}
-<section class="bk-part" id="part-src"><h2 class="bk-th">${an('part-src')}<span class="bk-tja">出典</span><span class="bk-n">${n}</span></h2>
+<section class="bk-part" id="part-src"><details class="bk-srcfold"><summary><h2 class="bk-th">${an('part-src')}<span class="bk-tja">出典</span><span class="bk-n">${n}</span></h2></summary>
 <div class="bk-body" data-fill="part-src" ${estAttr([n * EST.src.narrow, n * EST.src.wide])}></div>
-</section>
+</details></section>
 </div>`;
 }
 
@@ -187,7 +189,7 @@ export function figureHtml(db, id) {
  * 節の末尾の出典のまとめ（畳む）。値ごとの記号と時点は既定で隠すので、節で使った出典と時点の幅をここにまとめる。
  * 記号は巻末の出典のその行へ飛ぶ。records は艦級・装備・個艦の行（claim をたどる）
  */
-export function srcSummaryHtml(db, records, country) {
+export function srcSummaryHtml(db, records, country, label = 'この節の出典') {
   const used = new Map();
   const asof = new Map();
   for (const r of records) eachClaim(r, (c) => {
@@ -205,7 +207,7 @@ export function srcSummaryHtml(db, records, country) {
     const row = db.sourceById.get(s);
     return `<li><a class="srcsum-a" href="${esc(bookHref(s, country))}">${esc(s)}</a><span class="srcsum-t">${esc(row?.title ?? '')}</span>${span(s)}<span class="srcsum-n">${n} 件</span></li>`;
   });
-  return `<details class="srcsum"><summary><span>この節の出典</span><span class="srcsum-c">${used.size}</span></summary><ul>${items.join('')}</ul></details>`;
+  return `<details class="srcsum"><summary><span>${esc(label)}</span><span class="srcsum-c">${used.size}</span></summary><ul>${items.join('')}</ul></details>`;
 }
 
 
@@ -274,7 +276,7 @@ function classBody(db, c) {
   ]);
 }
 
-/** 個艦の行を開いたときの中身（写真が一番上） */
+/** 個艦の行を開いたときの中身（写真は出さない） */
 export function shipBody(db, id) {
   const s = db.byId.get(id);
   if (!s) return '';
@@ -349,8 +351,8 @@ export function shipGearHtml(db, cls) {
 function shipKv(db, s) {
   const ref = fRef(db);
   const name = shipNameParts(s);
+  // 個艦の行には写真を出さない（2026-12-22。写真は艦級・装備の節に出す。media.json の depicts の個艦は残す）
   return join([
-    galleryHtml(db.mediaFor.get(s.id), db.imgFiles),
     kv([
       claimsRow('艦級', s.class, { fmt: ref }),
       claimsRow('艦番号', s.hull_numbers, { fmt: fHull(db, s.country), qualOn: 'from' }),

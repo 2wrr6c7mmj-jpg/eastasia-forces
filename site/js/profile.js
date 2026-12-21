@@ -29,7 +29,7 @@ export function profileHtml(cls, p, name) {
   if (!p || !isLocalProfile(p.svg) || !(p.w > 0) || !(p.h > 0) || !p.credit) return '';
   return `<figure class="prof" data-prof="${esc(cls)}">
 <button type="button" class="prof-open" aria-haspopup="dialog" aria-label="側面図を拡大：${esc(name)}">${profileSvg(p, `${name}の側面図`)}<span class="prof-zoom" aria-hidden="true">拡大</span></button>
-<figcaption>${profileCreditHtml(p)}</figcaption>
+<figcaption><details class="figsrc"><summary>図の出典</summary>${profileCreditHtml(p)}</details></figcaption>
 </figure>`;
 }
 
@@ -110,7 +110,7 @@ export function holoDialogHtml(h, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
 <div class="holo-bar"><p class="holo-hint">指でなぞると回り、2 本指で拡大・縮小します（PC はドラッグとホイール）。艦の右舷の横の小さな形は、大きさの目安の乗用車（全長 4.5 m）</p><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button></div>
-<div class="prof-dc">${holoCaptionHtml(h)}</div>`;
+<div class="prof-dc"><details class="figsrc"><summary>形の出典と作り方</summary>${holoCaptionHtml(h)}</details></div>`;
 }
 
 /** 拡大の枠の中身 */
@@ -118,7 +118,7 @@ export function profileDialogHtml(p, name) {
   return `<div class="prof-dh"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　側面図</h2><button type="button" class="prof-x">閉じる ×</button></div>
 <p class="prof-hint">図は横に送って見られます</p>
 <div class="prof-big">${profileSvg(p, `${name}の側面図`)}</div>
-<div class="prof-dc">${profileCreditHtml(p)}</div>`;
+<div class="prof-dc"><details class="figsrc"><summary>図の出典</summary>${profileCreditHtml(p)}</details></div>`;
 }
 
 /** 枠ごとの状態：開いたボタン（閉じたらそこへ戻る）・積んだ履歴・閉じ方 */

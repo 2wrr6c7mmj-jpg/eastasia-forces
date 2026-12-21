@@ -18,7 +18,7 @@ import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOr
 import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
-import { photoHtml, galleryHtml, isOldCc, MISSING_TEXT } from '../site/js/media.js';
+import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT } from '../site/js/media.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
@@ -254,7 +254,8 @@ test('艦級の節・個艦の行：claim の数だけ確度の印がある', ()
   };
   for (const r of [...db().classes, ...db().ships]) {
     const html = page(hrefOf(r.id)).html;
-    const photos = (db().mediaFor.get(r.id) ?? []).length;
+    // 写真の確度の印は除く（個艦の行には写真を出さない）
+    const photos = /-ship-/.test(r.id) ? 0 : (db().mediaFor.get(r.id) ?? []).length;
     // 個艦の行：ピンインは出さず、艦級の兵装・装備（武装・搭載機器・搭載機）を添える
     const expected = /-ship-/.test(r.id) ? claimsIn(r) - (r.name_pinyin?.length ?? 0) + claimsIn(shipGearClaims(db().byId.get(homeClassOf(r)))) : claimsIn(r);
     assert.equal(countOf(html, 'class="cf cf-') - photos, expected, r.id);
@@ -465,7 +466,7 @@ test('写真：どの写真にも credit・利用条件の link・元の頁・�
 test('写真：頁に出る写真はどれも credit 付き', () => {
   const d = db();
   for (const [id, list] of d.mediaFor) {
-    if (!d.byId.has(id)) continue;
+    if (!d.byId.has(id) || /-ship-/.test(id)) continue; // 個艦の行には写真を出さない
     const html = page(hrefOf(id)).html;
     for (const m of list) assert.ok(html.includes(esc(m.credit)), `${id} の頁に ${m.id} の credit が無い`);
     assert.equal(countOf(html, '<figure class="photo">'), countOf(html, 'class="credit"'));
@@ -1308,12 +1309,12 @@ test('長い頁：見えた所から描いても、どの節・行の # も引�
   for (const r of [...d.classes, ...d.ships]) assert.ok(locate(d, r.id), r.id);
 });
 
-test('写真は各節（艦級・個艦・装備）の見出しのすぐ下、一番上（艦級の立体か側面図があれば、そのすぐ下）', () => {
+test('写真は各節（艦級・装備）の見出しのすぐ下、一番上（艦級の立体か側面図があれば、そのすぐ下）', () => {
   const d = db();
   let n = 0;
   for (const [id, list] of d.mediaFor) {
-    if (!d.byId.has(id) || !list.length) continue;
-    let body = /-ship-/.test(id) ? shipBody(d, id) : bookBody(d, id);
+    if (!d.byId.has(id) || !list.length || /-ship-/.test(id)) continue;
+    let body = bookBody(d, id);
     if (d.holo.has(id)) {
       assert.ok(body.startsWith(`<figure class="holo" data-holo="${id}">`), `${id} の立体が一番上に無い`);
       body = body.slice(body.indexOf('</figure>') + '</figure>'.length);
@@ -1952,10 +1953,160 @@ test('出典のまとめ：艦級・装備・個艦の節の末尾に畳んで�
   assert.equal(srcSummaryHtml(d, [{ id: 'X' }], 'CN'), '');
 });
 
-test('出典の記号を隠すのは長い頁の中だけ（部隊・場所の頁は値ごとの記号を出したまま）', () => {
+test('出典の記号と時点を隠すのは頁の中身（長い頁・部隊・場所の頁）の値の印だけ。使い方の頁の見本の記号は隠さない', () => {
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
-  assert.match(css, /html:not\(\[data-src="show"\]\) \.book \.meta \.src/);
-  assert.ok(!/html:not\(\[data-src="show"\]\) \.meta \.src/.test(css));
+  assert.match(css, /html:not\(\[data-src="show"\]\) #main \.meta \.src, html:not\(\[data-src="show"\]\) #main \.meta \.asof \{ display: none; \}/);
+  assert.ok(!/html:not\(\[data-src="show"\]\) \.(src|asof)/.test(css));
+  // 使い方の頁の見本（出典の記号・時点）は値の印（.meta）の外に置く
+  const guide = page('#/guide').html;
+  assert.ok(guide.includes('class="src"') && guide.includes('class="asof"') && !guide.includes('class="meta"'));
+});
+
+// ---- 出典の折りたたみ（2026-12-22）----
+
+/** html の中の、初めから開いている details の class の一覧 */
+const openDetails = (html) => [...html.matchAll(/<details class="([^"]+)"[^>]*\sopen/g)].map((m) => m[1]);
+
+test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1 行に作者と利用条件の短い名。開いた中に credit・条文・元の頁・題・根拠', () => {
+  for (const m of db().media) {
+    const html = photoHtml(m);
+    const cut = html.indexOf('</summary>');
+    const summary = html.slice(html.indexOf('<details class="phsrc"><summary>'), cut);
+    const inside = html.slice(cut, html.indexOf('</details>'));
+    assert.ok(summary.startsWith('<details class="phsrc"><summary>'), `${m.id}：写真の出典が畳まれていない`);
+    assert.equal(countOf(html, '<details'), 1, m.id);
+    assert.deepEqual(openDetails(html), [], m.id);
+    // 畳んだ 1 行：「写真の出典」・作者・利用条件の短い名・写っている物の確度の印
+    assert.ok(summary.includes('<span class="phsrc-l">写真の出典</span>'), m.id);
+    assert.ok(summary.includes(`<span class="phsrc-s">${esc(m.author)}</span>`), `${m.id}：畳んだ行に作者が無い`);
+    assert.ok(summary.includes(`<span class="phsrc-k">${esc(licenseShort(m.license))}</span>`), `${m.id}：畳んだ行に利用条件の短い名が無い`);
+    assert.ok(licenseShort(m.license).length > 0 && licenseShort(m.license).length <= 14, `${m.id}：利用条件の短い名「${licenseShort(m.license)}」`);
+    assert.equal(countOf(summary, `class="cf cf-${m.conf}"`), 1, m.id);
+    assert.ok(!summary.includes('http'), `${m.id}：畳んだ行に URL が出ている`);
+    // 開いた中：今までの表示を落とさない
+    for (const [what, s] of [['credit', `<div class="credit">${esc(m.credit)}</div>`], ['条文への link', `href="${esc(m.license.url)}"`], ['利用条件の名前', `>${esc(m.license.name)}<`], ['元の頁', `href="${esc(m.page_url)}"`], ['根拠', esc(m.basis)], ['改変の条件', esc(m.modification)]]) {
+      assert.ok(inside.includes(s), `${m.id}：開いた中に ${what} が無い`);
+    }
+    if (isOldCc(m.license.code)) assert.ok(inside.includes(`題：${esc(m.commons_file)}`), `${m.id}：開いた中に題が無い`);
+    // 畳みの外（写真の下）に credit・link の行を出さない
+    const outside = html.slice(html.indexOf('<figcaption>'), html.indexOf('<details class="phsrc">'));
+    assert.ok(!/credit|class="lic"|元の頁/.test(outside), m.id);
+  }
+  // 利用条件の短い名：CC は名前のまま、ほかは略す
+  assert.equal(licenseShort({ code: 'CC-BY-SA-4.0', name: 'CC BY-SA 4.0' }), 'CC BY-SA 4.0');
+  assert.equal(licenseShort({ code: 'PD-USGov', name: 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）' }), 'パブリックドメイン');
+  assert.equal(licenseShort({ code: 'PDL-1.0', name: '公共データ利用規約（第1.0版）（PDL1.0）' }), 'PDL1.0');
+  assert.equal(licenseShort({ code: 'X-1', name: '名前（補足）' }), '名前');
+  // 畳んだ 1 行は 1 行に収め、長い作者は省略記号。押せる高さ
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  const rule = (sel) => new RegExp(`${sel.replace(/[.>[\]]/g, '\\$&')} \\{([^}]+)\\}`).exec(css)?.[1] ?? '';
+  assert.match(rule('.phsrc > summary'), /display: flex;.*min-height: 34px;/);
+  assert.match(rule('.phsrc-s'), /min-width: 0;.*white-space: nowrap;.*text-overflow: ellipsis;/);
+  assert.match(rule('.phsrc-k'), /flex: none;.*white-space: nowrap;/);
+});
+
+test('出典の折りたたみ：個艦の行には写真を出さない（艦級・装備の節の写真は出す。個艦へ飛ぶ先は変わらない）', () => {
+  const d = db();
+  const withPhoto = [...d.mediaFor].filter(([id, list]) => /-ship-/.test(id) && d.byId.has(id) && list.length);
+  assert.ok(withPhoto.length > 50, '写真に写る個艦（depicts）はデータに残す');
+  for (const s of d.ships) {
+    const html = shipBody(d, s.id);
+    assert.ok(!/class="(photo|gallery|ph|ph ph-missing|phsrc)"/.test(html) && !html.includes(MISSING_TEXT), `${s.id} の行に写真が出ている`);
+    assert.ok(html.startsWith('<dl class="kv">'), `${s.id} の行が値の表から始まらない`);
+  }
+  // その写真は艦級の節に出ている
+  for (const [id, list] of withPhoto.slice(0, 20)) {
+    for (const m of list) {
+      const cls = m.depicts.find((x) => /-cls-/.test(x));
+      if (cls) assert.ok(bookBody(d, cls).includes(esc(m.credit)), `${m.id} が ${cls} の節に無い`);
+    }
+    assert.deepEqual(locate(d, id), { sec: homeClassOf(d.byId.get(id)), row: id });
+  }
+});
+
+test('出典の折りたたみ：側面図の出典・拡大の枠の出典も初めは畳む', async () => {
+  const { profileHtml, profileDialogHtml, holoDialogHtml } = await import('../site/js/profile.js');
+  const d = db();
+  const profOnly = [...d.profiles.keys()].filter((id) => !d.holo.has(id));
+  assert.ok(profOnly.length > 0);
+  for (const id of profOnly) {
+    const p = d.profiles.get(id);
+    const html = profileHtml(id, p, 'x');
+    assert.ok(html.includes('<figcaption><details class="figsrc"><summary>図の出典</summary><div class="prof-credit">'), `${id} の図の出典が畳まれていない`);
+    assert.deepEqual(openDetails(html), []);
+    assert.ok(html.includes(esc(p.credit)));
+  }
+  const p = d.profiles.get('CN-cls-055');
+  assert.ok(profileDialogHtml(p, 'x').includes('<div class="prof-dc"><details class="figsrc"><summary>図の出典</summary>'));
+  assert.ok(holoDialogHtml(d.holo.get('CN-cls-055'), 'x').includes('<div class="prof-dc"><details class="figsrc"><summary>形の出典と作り方</summary>'));
+});
+
+test('出典の折りたたみ：部隊・場所の頁は末尾に「この頁の出典」を畳んで置き、記号は巻末の出典へ飛ぶ', () => {
+  const d = db();
+  let n = 0;
+  for (const r of [...d.units, ...d.places]) {
+    const html = page(hrefOf(r.id)).html;
+    const used = new Set();
+    const walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if ('v' in x && Array.isArray(x.src)) x.src.forEach((s) => used.add(s)); else Object.values(x).forEach(walk); } };
+    walk(r);
+    if (!used.size) continue;
+    n++;
+    assert.match(html, /<details class="srcsum"><summary><span>この頁の出典<\/span><span class="srcsum-c">\d+<\/span><\/summary>/, r.id);
+    assert.ok(html.trimEnd().endsWith('</ul></details>'), `${r.id}：出典のまとめが頁の末尾に無い`);
+    assert.deepEqual(openDetails(html), [], r.id);
+    const hrefs = [...html.matchAll(/class="srcsum-a" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(new Set(hrefs.map((h) => parseHash(h).id)), used, r.id);
+    for (const h of hrefs) {
+      const route = parseHash(h);
+      assert.ok(locate(d, route.id, routeCountry(route)), `${r.id}：${h} の飛ぶ先が無い`);
+    }
+    // 確度の印は claim の数だけ出したまま
+    assert.ok(countOf(html, 'class="cf cf-') > 0, r.id);
+  }
+  assert.ok(n > 50);
+});
+
+test('出典の折りたたみ：巻末の出典は部ごと畳み、出典の部・出典の行へ飛ぶと開いてから飛ぶ', () => {
+  const d = db();
+  for (const country of COUNTRY_CODES) {
+    const sk = bookSkeleton(d, country);
+    const n = countryScope(d, country).sources.length;
+    assert.match(sk, new RegExp(`<section class="bk-part" id="part-src"><details class="bk-srcfold"><summary><h2 class="bk-th">.*?<span class="bk-tja">出典</span><span class="bk-n">${n}</span></h2></summary>\\s*<div class="bk-body" data-fill="part-src" [^>]*></div>\\s*</details></section>`), country);
+    assert.deepEqual(openDetails(sk), [], country);
+    assert.ok(!sk.includes('class="bk-src"'), `${country}：骨組みに出典の行が出ている`);
+  }
+  // 開いた中身は今までと同じ（記事名・URL・取得日・利用条件）
+  const body = bookBody(d, 'part-src', 'CN');
+  assert.equal(countOf(body, '<div class="bk-src" id="s-'), countryScope(d, 'CN').sources.length);
+  // 飛ぶ先：出典の行は出典の部の中、出典の部はそれ自身
+  assert.deepEqual(locate(d, 'WE-055', 'CN'), { sec: 'part-src', row: 's-WE-055' });
+  assert.deepEqual(locate(d, 'part-src', 'CN'), { sec: null, row: 'part-src' });
+  assert.deepEqual(parseHash('#/source/WE-055'), { page: 'book', id: 'WE-055', params: {} });
+  // 起動の側：飛ぶ前に出典の部を開き、見出しを押して開いたら中身を描く
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  const jump = app.slice(app.indexOf('function jump(id)'), app.indexOf('function draw()'));
+  assert.match(jump, /if \(loc\.sec === 'part-src' \|\| loc\.row === 'part-src'\) openSources\(\);/);
+  assert.ok(jump.indexOf('openSources()') < jump.indexOf('scrollIntoView'), '開く前に飛んでいる');
+  assert.match(app, /function openSources\(\) \{[^}]*d\.open = true;\s*fill\(d\.querySelector\('\.bk-body\[data-fill\]'\)\);/);
+  assert.match(app, /classList\?\.contains\('bk-srcfold'\) && ev\.target\.open\) fill\(/);
+});
+
+test('出典の折りたたみ：どの頁でも、出典・利用条件・作者の文は初めは畳まれている（開いた details が無い）', () => {
+  const d = db();
+  for (const country of COUNTRY_CODES) {
+    const scope = countryScope(d, country);
+    const all = [bookSkeleton(d, country), ...scope.classes.map((c) => bookBody(d, c.id, country)), ...scope.equipment.map((e) => bookBody(d, e.id, country))];
+    for (const html of all) {
+      assert.deepEqual(openDetails(html), []);
+      // 写真・図の credit は畳みの中にだけある
+      for (const cls of ['credit', 'prof-credit', 'holo-plan', 'holo-note']) {
+        for (const m of html.matchAll(new RegExp(`<div class="${cls}"`, 'g'))) {
+          const before = html.slice(0, m.index);
+          assert.ok(before.lastIndexOf('<details class="phsrc">') > before.lastIndexOf('</figure>') || before.lastIndexOf('<details class="figsrc">') > before.lastIndexOf('</figure>'), `${country}：.${cls} が畳みの外にある`);
+        }
+      }
+    }
+  }
 });
 
 test('探す画面：艦級・戦区・基地・部隊・個艦の選択はどれも 1 行 1 項目の一覧（札の並びではない）', () => {

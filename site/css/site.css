@@ -265,7 +265,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .credit { color: var(--muted); overflow-wrap: anywhere; }
 .lic { overflow-wrap: anywhere; }
 .ttl { color: var(--dim); overflow-wrap: anywhere; }
-.basis > summary { cursor: pointer; color: var(--muted); }
 .basis dl { display: grid; grid-template-columns: 3em 1fr; gap: 2px 8px; margin: 6px 0 0; }
 .basis dt { color: var(--dim); }
 .basis dd { margin: 0; color: var(--muted); }
@@ -418,7 +417,8 @@ body {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 48px 48px; background-position: -1px -1px;
 }
-html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book .meta .asof { display: none; }
+/* 値ごとの出典の記号と時点は、表示の設定で出さない限り隠す（長い頁・部隊・場所の頁。節・頁の末尾と巻末にまとめてある） */
+html:not([data-src="show"]) #main .meta .src, html:not([data-src="show"]) #main .meta .asof { display: none; }
 .meta { gap: 3px; }
 .cf { min-width: 1.5em; font-size: 9.5px; line-height: 14px; }
 
@@ -485,17 +485,25 @@ html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book 
 .holo figcaption, .prof figcaption { padding: 0; border-top: 1px solid var(--line); }
 .figsrc > summary { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; cursor: pointer; list-style: none; font: 11px var(--mono); letter-spacing: .06em; color: var(--dim); }
 .figsrc > summary::-webkit-details-marker { display: none; }
-.figsrc > summary::before { content: "▸"; color: var(--hud); }
+.figsrc > summary::before { content: "▸"; color: var(--hud, var(--accent-text)); }
 .figsrc[open] > summary::before { content: "▾"; }
 .figsrc[open] { padding: 0 10px 8px; }
 .figsrc[open] > summary { padding: 0; }
 .figsrc > .holo-plan, .figsrc > .holo-note, .figsrc > .holo-cap, .figsrc > .prof-credit, .figsrc > div { font-size: 12px; }
-.prof figcaption { padding: 4px 10px 6px; font-size: 11px; }
 .photo figcaption { padding: 6px 8px; gap: 2px; }
-.phsrc { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11px; }
-.phsrc .credit { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
-.phsrc .lic { flex: none; white-space: nowrap; }
-.basis > summary { font-size: 11px; }
+/* 写真の出典（畳む・1 行）：「写真の出典」・作者（長ければ省略記号）・利用条件の短い名・写っている物の確度の印。開くと credit・条文・元の頁・題・根拠 */
+.phsrc { font-size: 11px; min-width: 0; }
+.phsrc > summary { display: flex; align-items: center; gap: 6px; min-height: 34px; min-width: 0; cursor: pointer; list-style: none; color: var(--dim); }
+.phsrc > summary::-webkit-details-marker { display: none; }
+.phsrc > summary::before { content: "▸"; flex: none; color: var(--hud, var(--accent-text)); }
+.phsrc[open] > summary::before { content: "▾"; }
+.phsrc-l { flex: none; font-family: var(--mono); letter-spacing: .06em; }
+.phsrc-s { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.phsrc-k { flex: none; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.phsrc > summary > .cf { flex: none; }
+.phsrc > .credit, .phsrc > .lic, .phsrc > .ttl { font-size: 12px; margin: 0 0 3px; }
+.phsrc > .basis { margin: 8px 0 2px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; }
+.basis-h { color: var(--muted); }
 
 /* 写真：狭い画面では横に送る帯にして、節を縦に伸ばさない */
 @media (max-width: 719px) {
@@ -513,9 +521,9 @@ html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book 
 .srcsum { margin: 14px 0 4px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); }
 .srcsum > summary { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; cursor: pointer; list-style: none; font: 11px var(--mono); letter-spacing: .1em; color: var(--muted); }
 .srcsum > summary::-webkit-details-marker { display: none; }
-.srcsum > summary::before { content: "▸"; color: var(--hud); }
+.srcsum > summary::before { content: "▸"; color: var(--hud, var(--accent-text)); }
 .srcsum[open] > summary::before { content: "▾"; }
-.srcsum-c { color: var(--hud); }
+.srcsum-c { color: var(--hud, var(--accent-text)); }
 .srcsum ul { margin: 0; padding: 4px 10px 8px; list-style: none; border-top: 1px solid var(--line); }
 .srcsum li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 12px; }
 .srcsum-a { font-family: var(--mono); font-size: 11px; }
@@ -530,9 +538,6 @@ html:not([data-src="show"]) .book .meta .src, html:not([data-src="show"]) .book 
   .kv > dt { padding: 8px 8px 8px 0; font-size: 12px; }
   .kv > dd { padding: 6px 2px; }
 }
-.phsrc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.phsrc .lic { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.phsrc .credit { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .meta .note > summary { border-color: transparent; color: var(--dim); padding: 0 2px; text-decoration: underline dotted; text-underline-offset: 2px; }
 /* 広い画面：図と写真を左、値の節を右に（畳んだ節を開いても左右が入れ替わらないよう浮かせて組む）。個艦・出典のまとめは全幅 */
 @media (min-width: 1100px) {
@@ -568,3 +573,13 @@ body { min-height: 100vh; }
 .bk-body .sec.sec-fold { margin: 0; }
 .bk-body > .sec-fold + .sec-fold, .bk-body > .sec + .sec-fold { margin-top: 0; }
 
+
+/* 拡大の枠の出典も畳む */
+.prof-dc:has(> .figsrc) { padding: 0; }
+/* 巻末の出典：部ごと畳む（押すと開く。出典の記号・# で飛ぶと開いてからその行へ） */
+.bk-srcfold > summary { display: block; cursor: pointer; list-style: none; position: relative; }
+.bk-srcfold > summary::-webkit-details-marker { display: none; }
+.bk-srcfold > summary > .bk-th { padding-right: 34px; }
+.bk-srcfold:not([open]) > summary > .bk-th { margin-bottom: 0; }
+.bk-srcfold > summary::after { content: "＋"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 15px var(--mono); color: var(--hud, var(--accent-text)); }
+.bk-srcfold[open] > summary::after { content: "−"; }

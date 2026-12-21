@@ -1,7 +1,8 @@
-// 写真の表示。credit・利用条件（条文への link）・元の頁を必ず添える。切り抜かない。
+// 写真の表示。credit・利用条件（条文への link）・元の頁を必ず添える（写真の下の畳んだ「写真の出典」の中。畳んだ行には作者と利用条件の名前）。切り抜かない。
 // 画像は公開のときに取り込んだ縮小（このサイトの img/）を読む。取り込めなかった写真は画像を出さず、その旨を出す。
 import { esc, extLink } from './html.js';
 import { confBadge } from './claims.js';
+import { CONF_JA } from './labels.js';
 
 /** 写真を読み込めないときの文言 */
 export const MISSING_TEXT = '写真を読み込めません';
@@ -19,7 +20,22 @@ export function isOldCc(code) {
 const isLocalImg = (p) => typeof p === 'string' && /^img\/[A-Za-z0-9][A-Za-z0-9._-]*\.(jpg|png|gif|webp)$/.test(p);
 
 /**
- * 写真 1 枚（縮小・credit・利用条件・元の頁・題・確度と根拠）。
+ * 畳んだ 1 行に出す利用条件の短い名（全文の名前と条文への link は開いた中）。
+ * CC は名前のまま（CC BY-SA 4.0）。ほかは略した名。決まりの外の記号は、名前の括弧の前まで
+ */
+export function licenseShort(license) {
+  const code = license?.code ?? '';
+  if (/^PD-/.test(code)) return 'パブリックドメイン';
+  if (code === 'PDL-1.0') return 'PDL1.0';
+  if (code === 'GSTOU-2.0') return '政府標準利用規約 2.0';
+  if (code === 'OGL-UK-3.0') return 'OGL v3.0';
+  return String(license?.name ?? '').split('（')[0];
+}
+
+/**
+ * 写真 1 枚（縮小と、畳んだ「写真の出典」）。
+ * 畳んだ 1 行は「写真の出典」・作者（長ければ省略記号）・利用条件の短い名・写っている物の確度の印。
+ * 開くと credit・利用条件の名前（条文への link）・元の頁・題（CC 3.0 以前）と、写っている物の根拠。
  * src は取り込んだ画像の道筋（img/<写真の ID>.<拡張子>）。無ければ画像の代わりに「写真を読み込めません」を出す。
  * 押して開く先は Commons の頁（page_url）。
  */
@@ -32,14 +48,18 @@ export function photoHtml(m, { src } = {}) {
 ${img}
 <figcaption>
 ${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}
-<div class="phsrc"><span class="credit" title="${esc(m.credit)}">${esc(m.credit)}</span><span class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</span></div>
+<details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s">${esc(m.author)}</span><span class="phsrc-k">${esc(licenseShort(m.license))}</span>${confBadge(m.conf)}</summary>
+<div class="credit">${esc(m.credit)}</div>
+<div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</div>
 ${isOldCc(m.license.code) && m.commons_file ? `<div class="ttl">題：${esc(m.commons_file)}</div>` : ''}
-<details class="basis"><summary>写っている物 ${confBadge(m.conf)}</summary>
-<dl><dt>根拠</dt><dd>${esc(m.basis)}</dd>
+<div class="basis"><div class="basis-h">写っている物</div>
+<dl><dt>確度</dt><dd>${esc(CONF_JA[m.conf] ?? m.conf)}</dd>
+<dt>根拠</dt><dd>${esc(m.basis)}</dd>
 <dt>目視</dt><dd>${m.visually_checked ? '済' : '未'}</dd>
 ${m.date ? `<dt>撮影</dt><dd>${esc(m.date)}</dd>` : ''}
 ${m.note ? `<dt>注</dt><dd>${esc(m.note)}</dd>` : ''}
 <dt>改変</dt><dd>${esc(m.modification)}</dd></dl>
+</div>
 </details>
 </figcaption>
 </figure>`;
