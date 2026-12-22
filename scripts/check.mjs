@@ -7,6 +7,7 @@ import { join, relative, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
+import { isPdfUrl } from './fetch-images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_DIR = join(ROOT, 'schema');
@@ -268,8 +269,8 @@ for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
 /** Commons のファイルの頁と画像の URL の頭 */
 const COMMONS_PAGE = 'https://commons.wikimedia.org/wiki/File:';
 const COMMONS_UPLOAD_RE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)$/;
-/** PDF の中の写真（pdf_image）を取りに行ける先：統合幕僚監部の発表の PDF（scripts/fetch-images.mjs の PDF_URL_RE と同じ） */
-export const MEDIA_PDF_URL_RE = /^https:\/\/www\.mod\.go\.jp\/js\/[A-Za-z0-9_/.-]+\.pdf$/;
+/** PDF の中の写真（pdf_image）を取りに行ける先：統合幕僚監部の発表の PDF。決まりは取り込み（scripts/fetch-images.mjs の isPdfUrl）と同じ 1 つ */
+export const isMediaPdfUrl = isPdfUrl;
 /** PDF の中の写真の作者（いまは統幕だけ） */
 export const MEDIA_PDF_AUTHOR = '防衛省統合幕僚監部';
 /** CC BY・CC BY-SA（作者の名を credit に書く利用条件） */
@@ -1511,8 +1512,8 @@ function checkMedia(data, ids, rowsById, now, options, err) {
       if (m.license.code !== 'PDL-1.0') err('media', `/${i}/license/code`, `PDF の中の写真の利用条件は PDL-1.0 にする：${m.license.code}`);
       if (m.author !== MEDIA_PDF_AUTHOR) err('media', `/${i}/author`, `PDF の中の写真の作者は「${MEDIA_PDF_AUTHOR}」にする：${m.author}`);
       if (m.origin_url !== undefined) {
-        const okUrl = MEDIA_PDF_URL_RE.test(m.origin_url) || (!options.publish && EXAMPLE_HOST_RE.test(m.origin_url) && /\.pdf$/.test(m.origin_url));
-        if (!okUrl) err('media', `/${i}/origin_url`, `PDF の中の写真の元の URL が統幕の発表の PDF（https://www.mod.go.jp/js/….pdf）でない：${m.origin_url}`);
+        const okUrl = isMediaPdfUrl(m.origin_url) || (!options.publish && EXAMPLE_HOST_RE.test(m.origin_url) && /\.pdf$/.test(m.origin_url));
+        if (!okUrl) err('media', `/${i}/origin_url`, `PDF の中の写真の元の URL が統幕の発表の PDF（https://www.mod.go.jp/js/….pdf。「..」・重なった「/」・「%」は使えない）でない：${m.origin_url}`);
         if (m.page_url !== m.origin_url) err('media', `/${i}/page_url`, 'PDF の中の写真の頁（page_url）は発表の PDF（origin_url）と同じにする');
         // 発表の日：暦として正しく、未来でなく、PDF の名の日付（p20230418_04.pdf）と合う
         if (!isRealDate(pdf.released)) err('media', `/${i}/pdf_image/released`, `ありえない日付：${pdf.released}`);

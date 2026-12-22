@@ -41,6 +41,25 @@ export function thumbUrl(m, width = IMG_WIDTH) {
 
 /** 統幕の発表の PDF の URL（PDF を取りに行く先はここだけ） */
 export const PDF_URL_RE = /^https:\/\/www\.mod\.go\.jp\/js\/[A-Za-z0-9_/.-]+\.pdf$/;
+
+/**
+ * 統幕の発表の PDF の URL か。形（PDF_URL_RE）に加えて、道筋をさかのぼる書き方を弾く：
+ * 「..」「.」だけの段・重なった「/」・「%」（%2e・%2f など）があれば偽。
+ * URL として読み直した後も、同じ文字のまま・ホストが www.mod.go.jp・道筋が /js/ で始まることを確かめる
+ * （https://www.mod.go.jp/js/../j/press/a.pdf は本省の /j/press/ へ行くので弾く）
+ */
+export function isPdfUrl(url) {
+  if (typeof url !== 'string' || !PDF_URL_RE.test(url) || url.includes('%')) return false;
+  const path = url.slice('https://www.mod.go.jp'.length);
+  if (path.includes('//') || path.split('/').some((seg) => seg === '..' || seg === '.')) return false;
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  return u.href === url && u.protocol === 'https:' && u.hostname === 'www.mod.go.jp' && u.port === '' && u.username === '' && u.pathname.startsWith('/js/') && u.search === '' && u.hash === '';
+}
 /** PDF の大きさの上限（これを超える PDF は取り込まない） */
 export const PDF_MAX_BYTES = 40 * 1024 * 1024;
 
@@ -55,7 +74,9 @@ export function pdfSource(m) {
   const int = (v) => Number.isInteger(v) && v >= 1;
   const c = p.crop;
   const cropOk = c === undefined || (c && [c.x, c.y].every((v) => Number.isInteger(v) && v >= 0) && int(c.w) && int(c.h));
-  if (!PDF_URL_RE.test(m.origin_url ?? '') || !int(p.page) || !int(p.index) || !int(m.width) || !int(m.height) || !cropOk) return { bad: true };
+  if (!isPdfUrl(m.origin_url) || !int(p.page) || !int(p.index) || !int(m.width) || !int(m.height) || !cropOk) return { bad: true };
+  // 切り出す範囲が画像をはみ出す行は取り込まない（check.mjs が弾くことを当てにしない。道具は黙って小さい画像を出す）
+  if (c && (c.x + c.w > m.width || c.y + c.h > m.height)) return { bad: true };
   return { url: m.origin_url, page: p.page, index: p.index, crop: c ? { x: c.x, y: c.y, w: c.w, h: c.h } : null, width: m.width, height: m.height };
 }
 
@@ -259,7 +280,7 @@ export async function fetchImages(media, outDir, {
    * URL を 1 つ取る（間を空け、429・503 は待って取り直す）。check(res, buf) は中身の誤りの文（無ければ null）。
    * 返り値：{ buf } か { status }
    */
-  const download = async (url, accept, check) => {
+  const download = async (url, accept, check, redirect = 'follow') => {
     let status = null;
     let lastWait = 0;
     let buf = null;
@@ -270,7 +291,7 @@ export async function fetchImages(media, outDir, {
       try {
         res = await fetchFn(url, {
           headers: { 'User-Agent': USER_AGENT, Accept: accept },
-          redirect: 'follow',
+          redirect,
           signal: AbortSignal.timeout(timeoutMs),
         });
       } catch {
@@ -319,7 +340,7 @@ export async function fetchImages(media, outDir, {
       const got = await download(src.url, 'application/pdf', (res, body) => {
         if (body.length > PDF_MAX_BYTES) return `PDF が大きすぎる：${body.length} バイト`;
         return body.subarray(0, 5).toString('latin1') === '%PDF-' ? null : '中身が PDF でない';
-      });
+      }, 'manual'); // 転送は追わない（統幕の置き場の外へ連れて行かれない。転送は HTTP 3xx の失敗として数える）
       if (got.buf) {
         const path = join(work, `${pdfs.size}.pdf`);
         writeFileSync(path, got.buf);
@@ -341,7 +362,15 @@ export async function fetchImages(media, outDir, {
       const out = join(dir, 'out.jpg');
       tools.shrink(raw, out, { crop: src.crop, width });
       const buf = readFileSync(out);
-      return sniffExt(buf) === 'jpg' ? { buf } : { status: '縮めた画像が JPEG でない' };
+      if (sniffExt(buf) !== 'jpg') return { status: '縮めた画像が JPEG でない' };
+      // 出来た画像の大きさを確かめる（切り出した範囲か画像の全体を、幅 width までに縮めた大きさ）
+      const from = src.crop ?? { w: src.width, h: src.height };
+      const want = from.w > width ? { width, height: Math.round((from.h * width) / from.w) } : { width: from.w, height: from.h };
+      const got = tools.size(out);
+      if (got.width !== want.width || Math.abs(got.height - want.height) > 1) {
+        return { status: `縮めた画像の大きさが違う：${got.width}×${got.height}（見込みは ${want.width}×${want.height}）` };
+      }
+      return { buf };
     } catch {
       return { status: 'PDF の画像を取り出せない' };
     } finally {

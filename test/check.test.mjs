@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount, MEDIA_PDF_URL_RE } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount, isMediaPdfUrl } from '../scripts/check.mjs';
 import { mergeBundle, insertSources, sourceGroup, rowLabel } from '../scripts/add-articles.mjs';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
 
@@ -2790,7 +2790,11 @@ test('写真：PDF の中の写真は統幕の発表の PDF（PDL1.0・作者は
   // 公開データでは見本の URL も、統幕でない先の PDF も弾く。統幕の PDF は通る
   const f = examples();
   const q = media(f, 'CN-img-cls-092-1');
-  for (const [url, ok] of [['https://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', true], ['https://www.mod.go.jp/msdf/a/p20261201_01.pdf', false], ['http://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', false], ['https://www.mod.go.jp.example.net/js/p20261201_01.pdf', false]]) {
+  for (const [url, ok] of [['https://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', true], ['https://www.mod.go.jp/msdf/a/p20261201_01.pdf', false], ['http://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', false], ['https://www.mod.go.jp.example.net/js/p20261201_01.pdf', false],
+    // 道筋をさかのぼる書き方（本省の /j/press/ などへ行く）は弾く
+    ['https://www.mod.go.jp/js/../j/press/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/pdf/../../j/p20261201_01.pdf', false], ['https://www.mod.go.jp/js//pdf/p20261201_01.pdf', false],
+    ['https://www.mod.go.jp/js/./pdf/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/%2e%2e/j/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/..%2fj/p20261201_01.pdf', false],
+    ['https://www.mod.go.jp//js/pdf/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/pdf/2026/p20261201_01.v2.pdf', true]]) {
     q.origin_url = url;
     q.page_url = url;
     q.credit = `出典：防衛省統合幕僚監部ウェブサイト（${url}）、PDL1.0（${q.license.url}）`;
@@ -2918,7 +2922,7 @@ test('data/ の PDF の中の写真（pdf_image）は統幕の発表の PDF を�
   assert.ok(rows.length >= 3);
   assert.ok(rows.some((m) => m.pdf_image.crop), '切り出した写真が無い');
   for (const m of rows) {
-    assert.match(m.origin_url, MEDIA_PDF_URL_RE, m.id);
+    assert.ok(isMediaPdfUrl(m.origin_url), m.id);
     assert.equal(m.page_url, m.origin_url, m.id);
     assert.equal(m.author, '防衛省統合幕僚監部', m.id);
     assert.equal(m.credit, `出典：防衛省統合幕僚監部ウェブサイト（${m.origin_url}）、PDL1.0（${m.license.url}）`, m.id);

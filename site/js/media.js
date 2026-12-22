@@ -41,6 +41,9 @@ export function pageHref(m) {
   return Number.isInteger(page) && page >= 1 && !String(m.page_url).includes('#') ? `${m.page_url}#page=${page}` : m.page_url;
 }
 
+/** 畳んだ 1 行に出す、加工した写真の一語（全文は開いた中と title） */
+export const PROCESSED_SHORT = '切り出し';
+
 /**
  * 加工したことの表示（PDL1.0 第1.1.2：出典とは別に書く）。切り出した写真だけ。縮小だけなら出さない（null）
  */
@@ -75,7 +78,7 @@ export function photoHtml(m, { src } = {}) {
 ${img}
 <figcaption>
 ${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}
-<details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span><span class="phsrc-k" title="${esc(m.license?.name ?? '')}">${esc(licenseShort(m.license))}</span>${confBadge(m.conf)}</summary>
+<details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span><span class="phsrc-k" title="${esc(m.license?.name ?? '')}">${esc(licenseShort(m.license))}</span>${processed ? `<span class="phsrc-m" title="${esc(processed)}">${PROCESSED_SHORT}</span>` : ''}${confBadge(m.conf)}</summary>
 <div class="credit">${esc(m.credit)}</div>
 ${processed ? `<div class="credit processed">${esc(processed)}</div>` : ''}
 <div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(href, '元の頁')}</div>
