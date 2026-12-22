@@ -17,10 +17,14 @@ IDX = json.load(open(os.path.join(PROF, 'index.json'), encoding='utf-8'))
 PAD, W_INNER = 12, 976  # render.py：左右 12px の余白、全長が 976px
 
 
+CONF = {'high': 3, 'medium': 2, 'low': 1}
+
+
 def v(x):
-    """出典つきの値の並びから最初の値を取る。範囲なら大きい方。"""
+    """出典つきの値の並びから、確度の一番高い値（同じ確度なら最初）を取る。範囲なら大きい方。
+    出典の値が割れた艦級（喫水の欄に深さが書かれた一覧など）で、確度の低い値を使わないため"""
     if isinstance(x, list):
-        x = x[0]['v'] if x else None
+        x = max(x, key=lambda q: CONF.get(q.get('conf'), 0))['v'] if x else None
     if isinstance(x, dict):
         x = x.get('max') or x.get('min') or x.get('value')
     return x
