@@ -2,6 +2,7 @@
 // - 依存は足さない：.glb の入れ物（JSON と BIN の 2 つの塊）と位置（POSITION）の値だけを自分で読む
 // - 見るのは、節（node）の名前と並び・三角形の数・位置の範囲（全長・全幅・喫水）・禁じる中身（画像・圧縮・疎な値）
 // - 座標は艦級の立体と同じ向きで書く（x は艦尾からの m、y は水線 0 の高さ、z は右舷が +）。Blender との対応は profiles/tools/blender/README.md
+// - 節の並びだけの範囲（glbRange）：潜水艦は、全幅を艇体（船体の部分）の幅で見る。潜舵・横舵は艇体の幅を大きく超えるため
 // - 試験用の小さな .glb を Blender なしで作る道具（encodeGlb）もここに置く
 const MAGIC = 0x46546c67; // 'glTF'
 const CHUNK_JSON = 0x4e4f534a;
@@ -144,6 +145,25 @@ export function glbStats(buf) {
   for (const r of roots) walk(r, I, null);
   if (!tris) throw new Error('.glb に三角形が無い');
   return { nodes: out, min: lo, max: hi, tris, bytes: buf.length };
+}
+
+/**
+ * 節の名前の並び（names）と、その子孫の節を合わせた位置の範囲を返す（glbStats の返り値 st から）。
+ * 潜水艦の艇体の幅（船体の部分だけの z の幅）を、潜舵・横舵を除いて見るのに使う。返り値：{ min, max, nodes: 入った節の名前 }。面が 1 つも無ければ min・max は null
+ */
+export function glbRange(st, names) {
+  const want = new Set(names);
+  const byName = new Map(st.nodes.map((n) => [n.name, n]));
+  const inside = (n) => { for (let c = n; c; c = c.parent ? byName.get(c.parent) : null) if (want.has(c.name)) return true; return false; };
+  let min = null, max = null;
+  const nodes = [];
+  for (const n of st.nodes) {
+    if (!n.min || !inside(n)) continue;
+    nodes.push(n.name);
+    min ??= [Infinity, Infinity, Infinity]; max ??= [-Infinity, -Infinity, -Infinity];
+    for (let k = 0; k < 3; k++) { min[k] = Math.min(min[k], n.min[k]); max[k] = Math.max(max[k], n.max[k]); }
+  }
+  return { min, max, nodes };
 }
 
 /**
