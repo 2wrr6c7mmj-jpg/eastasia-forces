@@ -1,0 +1,617 @@
+{
+ "class": "TW-cls-yungjin",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "移管前の USS Falcon（MHC-59）、右舷の斜め上、航行中（U.S. Navy photo、日付なし）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0459.htm",
+   "license": "U.S. Navy photo（パブリックドメイン）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "移管前の USS Oriole（MHC-55）、右舷の艦首寄りの斜め上、航行中（U.S. Navy photo from Commander Mine Warfare Command、日付なし）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0455.htm",
+   "license": "U.S. Navy photo（パブリックドメイン）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "移管前の USS Oriole（MHC-55）、2003 年 2 月ごろ、コーパスクリスティの沖、正面（LCDR Rich Dodson, USN 提供）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0455.htm",
+   "license": "NavSource の説明文に利用条件の記載は無い。写真は持たず、読んだ数値だけを使う",
+   "license_url": "https://www.navsource.net/archives/11/0455.htm",
+   "date": "2003-02"
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "移管前の USS Falcon（MHC-59）、2000-11-04、アレクサンドリア、左舷の艦首（U.S. Navy photo 001104-N-5670G-001 by Alan P. Goldstein、パブリックドメイン）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0459.htm",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2000-11-04"
+  },
+  {
+   "id": "P5",
+   "kind": "photo",
+   "name": "台湾の永靖（MHC-1310）、2013-05-04、中正軍港、右舷の艦首（後ろに永安 MHC-1311）。Wikimedia Commons から NavSource に載った写真",
+   "url": "https://www.navsource.net/archives/11/0455.htm",
+   "license": "Wikimedia Commons の写真（NavSource の頁に作者・利用条件の記載は無い）。写真は持たず、読んだ数値だけを使う",
+   "license_url": "https://www.navsource.net/archives/11/0455.htm",
+   "date": "2013-05-04"
+  },
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "移管前の USS Falcon（MHC-59）、2000-11-06、ポトマック川、左舷の真横に近い（U.S. Navy photo 001104-N-4912M-006 by Don Montgomery, USN (Ret)、パブリックドメイン）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0459.htm",
+   "license": "U.S. Navy photo（パブリックドメイン）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2000-11-06"
+  },
+  {
+   "id": "P7",
+   "kind": "photo",
+   "name": "移管前の USS Falcon（MHC-59）、1997-06-01、進水の後、左舷の艦首寄り（Naval History and Heritage Command, Catalog No. L45-93.02.02）。NavSource 掲載",
+   "url": "https://www.navsource.net/archives/11/0459.htm",
+   "license": "Naval History and Heritage Command の写真（利用条件の記載は無い）。写真は持たず、読んだ数値だけを使う",
+   "license_url": "https://www.navsource.net/archives/11/0459.htm",
+   "date": "1997-06-01"
+  },
+  {
+   "id": "P8",
+   "kind": "photo",
+   "name": "Commons「ROCN Yung Jin (MHC-1310) Shipped in Zhongzheng Naval Base 20130504a」（玄史生、2013-05-04、右舷の前寄り）",
+   "url": "https://commons.wikimedia.org/wiki/File:ROCN_Yung_Jin_%28MHC-1310%29_Shipped_in_Zhongzheng_Naval_Base_20130504a.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "media": "TW-img-cls-yungjin-1",
+   "date": "2013-05-04"
+  }
+ ],
+ "src": "P5",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 8 枚（台湾の 2 枚と移管前の 6 枚）の点を同時に解いて読んだ：舷の縁の高さ（後ろの作業甲板 2.1 m、14.5〜19.2 m の斜めの黒い帯の所で上がり、前の甲板 4.44 m、艦首の先 5.1 m）・艦首の材（水線の 53.45 m から先 57 m へ）・艦尾の端（水線で約 0.55 m 前へ傾く）・甲板の縁の半幅（最大 5.38 m。外の黒い帯まで入れて 5.45 m）。艦首の断面は、移管前の写真（左舷の艦首、P4）の右舷の外形と、台湾の写真（右舷の艦首、P5）の左舷の外形の線に合わせた。高さ約 2 m に外板の折れ（下が開き、上が立つ）が写真に見えるが、曲面でならしている。全長はデータの 57 m に合わせた。水面下は推定（喫水はデータの 2.1 m。フォイト・シュナイダー推進器・舵は置かない）"
+  },
+  {
+   "node": "ss-transom",
+   "kind": "superstructure",
+   "name": "艦尾の端の傾いた面",
+   "src": "P6",
+   "conf": "B",
+   "note": "移管前の写真（左舷の真横に近い・左舷の艦首寄り・右舷の艦首寄り）：甲板の端から水線で 0.3〜0.7 m 前へ傾く"
+  },
+  {
+   "node": "ss-aft-upper",
+   "kind": "superstructure",
+   "name": "上甲板の後ろの端",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：右舷は舷の板が 16.8 m で終わり、そこから 12.55 m（中央寄り）へ斜めの縁。左舷は舷の板が 15.05 m まで（左舷の真横に近い写真）。左舷の側の斜めの縁は推定"
+  },
+  {
+   "node": "ss-house-low",
+   "kind": "superstructure",
+   "name": "甲板室の後ろの低い段",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り・左舷の真横に近い）：煙突のまわりの低い屋根 5.8 m、19.2 m から後ろの壁は斜め"
+  },
+  {
+   "node": "ss-house",
+   "kind": "superstructure",
+   "name": "甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り・左舷の真横に近い）：側面の壁は中心線から 3.73 m（舷との間は通路）、屋根 7.07 m。台湾の写真でも同じ壁が見える。扉・舷側の小物は省いた"
+  },
+  {
+   "node": "ss-tower",
+   "kind": "superstructure",
+   "name": "艦橋の下の塔",
+   "src": "P4",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首）と台湾の写真（右舷の艦首）：正面の幅 4 m、両脇の斜めの面。正面の壁は上へ約 0.15 の割合で後ろへ傾く（左舷の真横に近い写真）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首・正面・右舷の斜め上）：窓の下の縁 8.6 m、窓の帯は上へ外に傾く"
+  },
+  {
+   "node": "ss-bridge-roof",
+   "kind": "superstructure",
+   "name": "艦橋の屋根",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首・正面）：屋根の上の縁 9.75〜9.8 m、前の縁 41.0 m"
+  },
+  {
+   "node": "ss-bridge-aft",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの棟",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・左舷の真横に近い）：34.0〜35.9 m、半幅 2.5 m"
+  },
+  {
+   "node": "ss-wing-floor-stbd",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（右舷）の床",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）：張り出しの外の面 34.95〜38.1 m、下の縁 7.27 m"
+  },
+  {
+   "node": "ss-wing-floor-port",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（左舷）の床",
+   "src": "P4",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首・左舷の真横に近い）：右舷と同じ"
+  },
+  {
+   "node": "ss-casing",
+   "kind": "superstructure",
+   "name": "煙突の囲い",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り・左舷の真横に近い・左舷の艦首寄り）：後ろの壁は上へ前に傾き（5.8 m で 18.95 m、9.1 m で 19.8 m）、前の面は 24.75 m でほぼ垂直。上の縁は前へ少し上がる（9.1→9.3 m。前の角の高さは写真の間で 9.1〜9.5 m と割れるので、間を採った）。台湾の写真でも同じ形"
+  },
+  {
+   "node": "ss-funnel-flare",
+   "kind": "superstructure",
+   "name": "煙突の上の開いた縁",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り・左舷の真横に近い）：縁は後ろへ 18.25 m まで張り出し、幅は後ろ 5.7 m・前 3.4 m。縁の上の面は後ろが 10.06 m、前が 9.65 m で、前へ下がる"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト（下の柱）",
+   "src": "P6",
+   "conf": "B",
+   "note": "移管前の写真（左舷の真横に近い）で前後の幅（根元で 1.2 m、13 m から上で 0.7 m。前の縁は囲いの前の面にそろう）、台湾の写真（右舷の艦首）で左右の幅"
+  },
+  {
+   "node": "ss-crosstree",
+   "kind": "superstructure",
+   "name": "マストの横桁",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首・右舷の前寄り）：両端 ±3.75 m、上の面 16.0 m、下の面は中央が深い（0.6 m）。前後の幅と後ろへ寄る向きは移管前の写真（右舷の斜め上）"
+  },
+  {
+   "node": "ss-roof-box",
+   "kind": "superstructure",
+   "name": "甲板室の屋根の箱（マストの前）",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真（右舷の前寄り）で煙突の前に見える箱。位置は移管前の写真（右舷の艦首寄り）と合わせて読んだ（25.75〜26.65 m、上の縁 8.6 m）。中身は分からない"
+  },
+  {
+   "node": "ss-aft-box",
+   "kind": "superstructure",
+   "name": "上甲板の後ろの台",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：むちアンテナの根元の台。左舷の側は推定"
+  },
+  {
+   "node": "eq-fender",
+   "kind": "equipment",
+   "name": "舷の縁の黒い帯（両舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首・右舷の前寄り）と移管前の写真（左舷の真横に近い・右舷の艦首寄り）：甲板の縁の下を回り、14.5〜19.2 m で斜めに下がる。切れ目（3〜4・35〜36・47.6〜48.6・55.5 m の辺り）も写真のとおり"
+  },
+  {
+   "node": "eq-rails-main",
+   "kind": "equipment",
+   "name": "上甲板の縁の柵（両舷）",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真（右舷の艦首・右舷の前寄り）：舷の縁に沿う柱と横の綱。柱の間隔は大まか"
+  },
+  {
+   "node": "eq-rails-aft",
+   "kind": "equipment",
+   "name": "後ろの作業甲板の柵（両舷）",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真（右舷の前寄り）と移管前の写真（左舷の艦首寄り）。柱の間隔は大まか"
+  },
+  {
+   "node": "eq-wing-bulwark",
+   "kind": "equipment",
+   "name": "艦橋の張り出しの囲い（両舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首・正面）：外の面の上の縁 8.6 m、前の斜めの面は 8.8 m。前の角の近くの開口は暗い板で示した。後ろは横棒 2 本（推定）"
+  },
+  {
+   "node": "eq-wing-ports",
+   "kind": "equipment",
+   "name": "張り出しの囲いの開口（両舷）",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首）：前の角を回る四角い開口。穴は作れないので、面のすぐ外の薄い板で示した"
+  },
+  {
+   "node": "eq-wing-posts",
+   "kind": "equipment",
+   "name": "張り出しの下の柱（両舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（右舷の艦首寄り・右舷の斜め上）を合わせて読んだ"
+  },
+  {
+   "node": "eq-bridge-windows-front",
+   "kind": "equipment",
+   "name": "艦橋の正面の窓",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首）：5 枚。高さ 8.75〜9.32 m"
+  },
+  {
+   "node": "eq-bridge-windows-side",
+   "kind": "equipment",
+   "name": "艦橋の斜めの面・側面の窓と扉（両舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）で斜めの面に 3 枚。側面の窓と扉は移管前の写真（右舷の艦首寄り）で読んだ右舷の並び。左舷は同じと見た"
+  },
+  {
+   "node": "eq-roof-rail",
+   "kind": "equipment",
+   "name": "艦橋の屋根の柵",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首・右舷の前寄り）：上の横木 10.8 m。斜めの支えは省いた。後ろの棟の柵は推定"
+  },
+  {
+   "node": "eq-roof-dome",
+   "kind": "equipment",
+   "name": "白い球形の覆い（艦橋の屋根）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚（右舷の艦首・右舷の前寄り）で位置を読んだ：艦尾から 34.6 m・中心線上・中心の高さ 13.3 m・半径 0.75 m。衛星通信の覆いと見られる。柱の太さは推定"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー（覆いの柱）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：覆いのすぐ下の前（35.45 m、高さ 12.4 m）の幅約 1 m の棒形のアンテナ"
+  },
+  {
+   "node": "eq-roof-light",
+   "kind": "equipment",
+   "name": "艦橋の屋根の灯",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真 2 枚：柵の上に出る黒い灯具（探照灯と見られる）。形は推定"
+  },
+  {
+   "node": "eq-whip-fwd",
+   "kind": "equipment",
+   "name": "むちアンテナ（艦橋の屋根）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚と移管前の写真：艦尾から 39.5 m・中心線上、先 20.6 m"
+  },
+  {
+   "node": "eq-whip-mid",
+   "kind": "equipment",
+   "name": "むちアンテナ（甲板室の屋根・左舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚と移管前の写真：27.9 m・左舷 3.2 m、先 17.7 m"
+  },
+  {
+   "node": "eq-whip-aft",
+   "kind": "equipment",
+   "name": "むちアンテナ（後ろの台・右舷寄り）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚と移管前の写真：13.35 m・右舷 1.7 m、先 16.35 m。根元の箱の形は推定"
+  },
+  {
+   "node": "eq-whip-roof",
+   "kind": "equipment",
+   "name": "太いむちアンテナ（艦橋の後ろの棟）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：34.1 m・左舷 2.3 m、先 13.6 m の白い棒"
+  },
+  {
+   "node": "eq-aft-box-rail",
+   "kind": "equipment",
+   "name": "後ろの台の柵",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上）：上の横木 6.75 m。左舷の側は推定"
+  },
+  {
+   "node": "eq-mast-pole",
+   "kind": "equipment",
+   "name": "マスト（上の柱とはしご）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：横桁の上の細い柱（頂の桁 20.3 m）。はしごは右舷の側に見える"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの頂の桁と灯",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：頂の桁（両端 ±2.05 m、高さ 20.3 m）と両端の灯、17.7 m の細い桁"
+  },
+  {
+   "node": "eq-mast-arms",
+   "kind": "equipment",
+   "name": "マストの下の腕と灯",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：両端 ±2.1 m、高さ 12.6 m"
+  },
+  {
+   "node": "eq-crosstree-rails",
+   "kind": "equipment",
+   "name": "横桁の柵と小さい灯・柱",
+   "src": "P5",
+   "conf": "C",
+   "note": "台湾の写真 2 枚：桁の上の柵（上の横木 17.05 m）、両端の平たい灯、風向風速計の柱。形は大まか"
+  },
+  {
+   "node": "eq-radar-platform",
+   "kind": "equipment",
+   "name": "マストの前のレーダーの台",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（左舷の艦首寄り・左舷の真横に近い）：24.3〜26.3 m、床 13.85 m、柵の上 14.7 m"
+  },
+  {
+   "node": "eq-surface-radar",
+   "kind": "equipment",
+   "name": "対水上レーダー（マストの前）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：幅 2.2 m の青い棒形のアンテナ（25.7 m、高さ 15.1 m）。データの AN/SPS-64(V)9 は米海軍での値で、写真の物とは別の型と見られる"
+  },
+  {
+   "node": "eq-funnel-rim",
+   "kind": "equipment",
+   "name": "煙突の上の縁",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：後ろが高く前が低い縁。中は開いているが、浅いくぼみで示した"
+  },
+  {
+   "node": "eq-exhausts",
+   "kind": "equipment",
+   "name": "煙突の中の排気の管",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：白い曲がった管が 4〜5 本見える。4 本を大まかな位置に置いた。台湾の写真（右舷の前寄り）でも縁の上に先が出る"
+  },
+  {
+   "node": "eq-ladders",
+   "kind": "equipment",
+   "name": "煙突の脇の斜めのはしご（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・左舷の真横に近い）：低い屋根から甲板室の屋根へ上がる。段の数は推定"
+  },
+  {
+   "node": "eq-casing-doors",
+   "kind": "equipment",
+   "name": "煙突の囲いの扉（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・左舷の真横に近い）：マストの下の角の丸い扉。大きさは大まか"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の筒と台（両舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚で右舷の位置を読み（22.4 m・右舷 4 m・高さ 7.6 m）、移管前の写真（右舷の斜め上・左舷の真横に近い）と 0.3 m 以内で合った。台の形は大まか"
+  },
+  {
+   "node": "eq-side-booms",
+   "kind": "equipment",
+   "name": "甲板室の脇の横の棒（両舷）",
+   "src": "P8",
+   "conf": "C",
+   "note": "台湾の写真（右舷の前寄り）と移管前の写真（左舷の艦首寄り）：高さ 7.3 m の水平の棒と斜めの支え。舷からの出は推定"
+  },
+  {
+   "node": "eq-locker",
+   "kind": "equipment",
+   "name": "上甲板の後ろの戸棚",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：15.1〜16.35 m、上の縁 6.3 m。台湾の写真でも同じ所に戸棚が見える。左舷の側の面は推定"
+  },
+  {
+   "node": "eq-aft-drum",
+   "kind": "equipment",
+   "name": "上甲板の後ろの横の太鼓（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：索か管を巻く筒と見られる。足は推定"
+  },
+  {
+   "node": "eq-rhib",
+   "kind": "equipment",
+   "name": "複合艇と台",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・左舷の真横に近い・右舷の艦首寄り）：艦尾から 12.6〜17.5 m、中央より少し左舷寄り、高さ約 7.2 m。台湾の写真（右舷の前寄り）では、艇の後ろの端らしい物が同じ所に見える。台の形は推定"
+  },
+  {
+   "node": "eq-davit",
+   "kind": "equipment",
+   "name": "艇の揚げ降ろしの腕（左舷）",
+   "src": "P6",
+   "conf": "B",
+   "note": "移管前の写真（左舷の真横に近い・左舷の艦首寄り・右舷の斜め上）を合わせて読んだ：18.1 m・左舷 4.3 m に立つ箱（頂 9 m）から、艇の上へ腕が伸びて折れる（折れ目は 17 m・左舷 1.3 m・高さ 9.7 m）。箱の下の柱は推定"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "後ろの作業甲板の起重機（右舷）",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚：折りたたんだ腕の頭が 11.6 m・右舷 3.9 m・高さ 8.3 m、先の腕は下へ垂れて高さ 5.4 m まで。根元の位置は移管前の写真（右舷の艦首寄り・右舷の斜め上）と合わせた推定"
+  },
+  {
+   "node": "eq-sweep-float",
+   "kind": "equipment",
+   "name": "掃海具の浮き（橙）と架台（右舷）",
+   "src": "P8",
+   "conf": "B",
+   "note": "台湾の写真（右舷の前寄り）と移管前の写真（右舷の斜め上・右舷の艦首寄り）を合わせて読んだ：9.1〜12.4 m・右舷 4.1 m・高さ 2.6〜3.4 m。台湾の写真でも橙色の物が同じ所にある。架台の形は大まか"
+  },
+  {
+   "node": "eq-stern-frame",
+   "kind": "equipment",
+   "name": "艦尾の門形の枠と旗竿",
+   "src": "P7",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首寄り）と台湾の写真（右舷の前寄り）を合わせて読んだ：枠の幅 1.3 m・上の縁 3.9 m。旗竿の先は 7.15 m"
+  },
+  {
+   "node": "eq-stern-box",
+   "kind": "equipment",
+   "name": "艦尾の箱（左舷寄り）",
+   "src": "P7",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首寄り・左舷の真横に近い・右舷の斜め上）：上の縁 3.27 m。右舷の斜め上の写真とは前後が 0.6 m ほど違い、左舷の 2 枚に寄せた"
+  },
+  {
+   "node": "eq-bitts-aft",
+   "kind": "equipment",
+   "name": "係船柱（後ろの作業甲板）",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上）：艦尾の角の近く。左舷は推定"
+  },
+  {
+   "node": "eq-breakwater",
+   "kind": "equipment",
+   "name": "前甲板の波よけ（曲がった壁）",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：平面で前へ丸く張り出し、先は 47.2 m。上の縁は先で 5.5 m、後ろの端で 4.9 m。台湾の写真でも同じ壁が見える"
+  },
+  {
+   "node": "eq-sweep-reel",
+   "kind": "equipment",
+   "name": "前甲板の大きい巻き枠",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り・左舷の艦首寄り）と台湾の写真 2 枚を合わせて読んだ：中心 43.55 m・ほぼ中心線上・高さ 6.24 m、半径 1.1 m。支えの形は推定"
+  },
+  {
+   "node": "eq-winches",
+   "kind": "equipment",
+   "name": "波よけの内の巻き上げ機（3 つ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上・右舷の艦首寄り）：白い太鼓 3 つ。台湾の写真では波よけの陰に上だけ見える。大きさは大まか"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "錨の巻き上げ機",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（右舷の斜め上・右舷の艦首寄り）を合わせて読んだ：台 47.95〜49.4 m、横の太鼓の中心 49.1 m・高さ 5.9 m、左舷 1.55 m〜右舷 0.7 m"
+  },
+  {
+   "node": "eq-fore-fittings",
+   "kind": "equipment",
+   "name": "前甲板の箱・錨鎖の受け",
+   "src": "P1",
+   "conf": "C",
+   "note": "移管前の写真（右舷の斜め上）：白い箱（51 m・左舷）、錨鎖の先の板、平たいふた。形は大まか"
+  },
+  {
+   "node": "eq-bitts-fwd",
+   "kind": "equipment",
+   "name": "係船柱（前甲板）",
+   "src": "P1",
+   "conf": "B",
+   "note": "移管前の写真（右舷の斜め上）：両舷に 2 組ずつ（46.2 m・52.3 m）"
+  },
+  {
+   "node": "eq-bullnose",
+   "kind": "equipment",
+   "name": "艦首の索の輪",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真（右舷の艦首）と移管前の写真（正面・左舷の艦首）：艦首の先の丸い輪（中心の高さ 5.4 m）"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿と灯",
+   "src": "P5",
+   "conf": "B",
+   "note": "台湾の写真 2 枚と移管前の写真：56.5 m、先の灯 12.9 m。斜めの支え 2 本は移管前の写真（右舷の斜め上・左舷の艦首寄り）"
+  },
+  {
+   "node": "eq-duct",
+   "kind": "equipment",
+   "name": "塔の前の太い管（右舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "移管前の写真（正面）と台湾の写真（右舷の艦首）：右舷 2.3 m から中心線の近くへ渡る逆さの U の形の管（上の高さ 6.9 m）と箱。前後の位置は台湾の写真 2 枚から大まかに読んだ"
+  },
+  {
+   "node": "eq-vent",
+   "kind": "equipment",
+   "name": "塔の前の通風の筒",
+   "src": "P4",
+   "conf": "C",
+   "note": "移管前の写真（左舷の艦首）と台湾の写真（右舷の艦首）：巻き枠の左舷の隣に立つ筒、頂 7.5 m"
+  },
+  {
+   "node": "eq-side-davits",
+   "kind": "equipment",
+   "name": "舷の小さいダビット（両舷）",
+   "src": "P7",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首寄り・左舷の艦首）：40.1 m に立ち、前へ曲がる（頂 7.0 m）。台湾の写真（右舷の艦首）でも右舷の同じ所に見える"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨（左舷）",
+   "src": "P4",
+   "conf": "B",
+   "note": "移管前の写真（左舷の艦首）：左舷だけに見える。台湾の写真（右舷の艦首）でも左舷の外形に出る。外板のくぼみは作れないので、面のすぐ外に置いた"
+  }
+ ],
+ "note": "写真 8 枚（台湾の永靖の 2 枚と、移管前の USS Oriole の 2 枚・USS Falcon の 4 枚）の点を同時に解いて向きと形を決め、データの全長 57 m に合わせた。点のずれは平均 1〜3 画素、位置の幅は 0.1〜0.3 m ほど。真上の写真・衛星画像は無く、幅は艦首の写真（正面・左舷の艦首・右舷の艦首）と斜め上の写真で読んだ（外の黒い帯まで入れて 10.9 m で、データの全幅 11 m と合う）。艦橋の屋根の大きい探照灯 2 基は移管前の写真だけにあり、台湾の写真に無いので置いていない。白い球形の覆い・航海レーダー・マストの青いレーダーは台湾の写真で読んだ。移管前の写真で読んだ所は、部分ごとの注に「移管前の写真」と書いた。写真は持たず、読んだ数値だけを使っている。水面下は推定（喫水はデータの 2.1 m）。12.7 mm 機関銃・スティンガーの発射機は米海軍での値で、位置が写真で読めないので置いていない。推進器・舵・後ろの天幕・旗・索は作っていない"
+}

@@ -109,6 +109,11 @@ test('警告・一覧の試験：屋根と部品の根元・側面図の名残�
   assert.equal(r.status, 0, r.stderr);
 });
 
+test('粗い外形の道具：写真から読んだ数の外形の出典と長さ・全幅と喫水の決め方（python3、標準ライブラリだけ）', { skip: !hasPython && 'python3 が無い' }, () => {
+  const r = py(['-m', 'unittest', 'discover', '-s', 'test', '-p', 'holo_rough_test.py']);
+  assert.equal(r.status, 0, r.stderr);
+});
+
 test('holo_export.mjs：roof（高さを書いた部品の根元と真下の面）・auto（側面図の柱の幅）の値（052DL 型）', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'holo-export-')), 'e.json');
   const run = spawnSync('node', ['profiles/tools/holo_export.mjs', 'CN-cls-052DL', 'new', out], { cwd: ROOT, encoding: 'utf8' });
