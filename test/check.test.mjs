@@ -1667,7 +1667,8 @@ test('6：data/ の派生の艦級は、元データが分けて書いた値だ�
   assert.deepEqual(cls(data, '052DL').specs.displacement_full_t.map((c) => c.v), [7700, 7500]);
   // 頁が本型の値として分けて書いた項目だけ。寸法などを元の艦級から写さない
   assert.deepEqual(Object.keys(cls(data, '056A').specs), ['speed_kn', 'crew']);
-  assert.deepEqual(Object.keys(cls(data, '815A').specs), ['displacement_full_t']);
+  assert.deepEqual(Object.keys(cls(data, '815A').specs), ['displacement_t']);
+  assert.deepEqual(Object.keys(cls(data, '093A').specs), ['length_m', 'displacement_submerged_t', 'speed_submerged_kn']);
   assert.deepEqual(Object.keys(cls(data, '082I').specs), ['displacement_t']);
 });
 
