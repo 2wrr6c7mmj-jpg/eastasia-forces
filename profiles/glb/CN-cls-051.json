@@ -1,0 +1,303 @@
+{
+ "class": "CN-cls-051",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "drawing",
+   "name": "Shipbucket の図（作者 Gollevainen、Type 051 Jinan、1971 年の竣工時の姿、右舷の側面）。縮尺 2 画素＝1 フィート（1 画素 0.1524 m）の図から数値を読んだ（手を加えている）",
+   "url": "https://shipbucket.com/drawings/1718",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "D2",
+   "kind": "drawing",
+   "name": "Zhengdefu DF034（Chinese Navy Type 051 \"Hefei\" Guided-Missile Destroyer）の説明書の組み立て図・部品図（Trumpeter 04503・04505、WSN 04502・04503 の説明書の組み立て図も見た。どれも塗装図・平面図は無い）",
+   "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ形だけを使う"
+  }
+ ],
+ "src": "S1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "S1",
+   "conf": "C",
+   "note": "舷の縁の高さ（艦尾から中ほど 2.9 m の低い乾舷、艦首へ 7.4 m まで上がる）・艦尾の端・艦首の材（水線の 126.8 m から艦首の先 132.4 m へ）は Shipbucket の図の側面から読んだ。船底は図では −5.0 m だが、データの喫水 4.6 m に合わせた。甲板の縁の平面の形は材料が無く、駆逐艦の型からの推定（中ほどで最大、艦尾の端は最大の 6 割）。全幅はデータの推定の値 15.9 m に合わせてあり（下の端 15.1 m）、公表されている 051 型の幅（約 12.8 m）より広い。水面下・舷の開き・断面の丸みは駆逐艦の型の推定"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "後ろの甲板室と砲の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（27.0〜39.3 m、5.5 m まで）と上の覆いのある台（26.7〜39.5 m、5.5〜6.2 m）。幅は推定"
+  },
+  {
+   "node": "ss-aft-director-house",
+   "kind": "superstructure",
+   "name": "後ろの測距の台の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：箱（36.0〜38.7 m、6.2〜7.2 m）。幅は推定"
+  },
+  {
+   "node": "ss-mid-house",
+   "kind": "superstructure",
+   "name": "中ほどの甲板室と台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（49.3〜66.0 m、5.3 m まで）と上の覆いのある台（5.3〜6.1 m）。幅は推定"
+  },
+  {
+   "node": "ss-mid-radar-house",
+   "kind": "superstructure",
+   "name": "対空レーダーの柱の足元の箱",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：箱（57.0〜60.0 m、8.1 m まで）。幅は推定"
+  },
+  {
+   "node": "ss-mid-fwd-house",
+   "kind": "superstructure",
+   "name": "後ろのマストの足元の箱",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：箱（〜66.0 m、7.2 m まで）。後ろの端と幅は推定"
+  },
+  {
+   "node": "ss-aft-funnel",
+   "kind": "superstructure",
+   "name": "後ろの煙突（後ろへ傾く）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（足元 49.7〜54.6 m、後ろの縁 49.3 m・9.3 m、前の縁 53.5 m・11.0 m、頭は前上がりの斜めの面）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-funnel-base",
+   "kind": "superstructure",
+   "name": "前の煙突の足元の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（76.2 m から艦橋まで、6.7 m まで）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-funnel",
+   "kind": "superstructure",
+   "name": "前の煙突（後ろへ傾く）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（足元 76.3〜79.9 m（図では前の縁が 80.3 m でマストの脚と重なるので、脚の後ろまでとした）、後ろの縁 75.3 m・10.3 m、前の縁 79.4 m・12.6 m、頭は前上がりの斜めの面）。幅は推定"
+  },
+  {
+   "node": "ss-bridge-01",
+   "kind": "superstructure",
+   "name": "艦橋の下の段と前の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（艦橋の下から前の 37 mm 砲の台の前の端 103.7 m まで、上 6.2〜6.5 m）。幅と前へ細る形は推定"
+  },
+  {
+   "node": "ss-bridge-02",
+   "kind": "superstructure",
+   "name": "艦橋の中の段",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（〜94.0 m、10.8 m まで）。後ろの端は、図で格子のマストと重なって読めないので、マストの脚の前（82.8 m）とした（推定）。幅と前の角を落とした形は推定"
+  },
+  {
+   "node": "ss-bridge-03",
+   "kind": "superstructure",
+   "name": "操舵室の段",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：側面（83.0〜94.0 m、屋根 13.0〜13.2 m、窓 12 m）。幅は推定"
+  },
+  {
+   "node": "ss-director-deck",
+   "kind": "superstructure",
+   "name": "射撃指揮装置の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：覆いのある台（83〜89 m、13.2〜14.0 m）。幅は推定"
+  },
+  {
+   "node": "ss-aft-mast-platform",
+   "kind": "superstructure",
+   "name": "後ろのマストの台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：台（61.9〜65.7 m、16.0〜16.3 m）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-mast-platform",
+   "kind": "superstructure",
+   "name": "前のマストの台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：台（78.2〜83.6 m、20.0〜20.3 m）。幅は推定"
+  },
+  {
+   "node": "eq-gun-fwd",
+   "kind": "equipment",
+   "name": "前の主砲（130 mm 連装砲）の砲塔",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：砲塔（105.3〜112.7 m、上 8.5 m、前の面は斜め）。幅は説明書の組み立て図の砲塔の割合からの推定"
+  },
+  {
+   "node": "eq-gun-fwd-barrels",
+   "kind": "equipment",
+   "name": "前の主砲の砲身（2 本）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：砲身（114.7 m まで・約 7.5 m）。2 本の間は推定"
+  },
+  {
+   "node": "eq-gun-aft",
+   "kind": "equipment",
+   "name": "後ろの主砲（130 mm 連装砲）の砲塔",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：砲塔（17.3〜24.3 m、上 6.2 m、後ろ向き）。幅は推定"
+  },
+  {
+   "node": "eq-gun-aft-barrels",
+   "kind": "equipment",
+   "name": "後ろの主砲の砲身（2 本）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：砲身（15.4 m まで・約 5.2 m、後ろ向き）。2 本の間は推定"
+  },
+  {
+   "node": "eq-hy2-aft",
+   "kind": "equipment",
+   "name": "対艦ミサイルの 3 連装の発射機（後ろ）",
+   "src": "D2",
+   "conf": "C",
+   "note": "前後と高さは Shipbucket の図の側面（前上がりに傾く箱、足元 2.9 m）。最後に形を決めたのは説明書（Zhengdefu DF034）の組み立て図：3 本の筒を横に並べた発射機。筒の太さ・台は推定"
+  },
+  {
+   "node": "eq-hy2-fwd",
+   "kind": "equipment",
+   "name": "対艦ミサイルの 3 連装の発射機（前）",
+   "src": "D2",
+   "conf": "C",
+   "note": "前後と高さは Shipbucket の図の側面（前上がりに傾く箱、足元 2.9 m）。最後に形を決めたのは説明書（Zhengdefu DF034）の組み立て図：3 本の筒を横に並べた発射機。筒の太さ・台は推定"
+  },
+  {
+   "node": "eq-aft-mast",
+   "kind": "equipment",
+   "name": "後ろの格子のマスト",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：格子の柱（足元 61.4〜65.4 m、16.0 m で 62.3〜64.2 m）。左右の開きは説明書の組み立て図の 4 本脚の形からの推定"
+  },
+  {
+   "node": "eq-aft-mast-radar",
+   "kind": "equipment",
+   "name": "後ろのマストの上の小さいレーダー",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：台の上の小さい空中線（64〜67 m、16.3〜18.0 m）。形は図の外形からの簡略"
+  },
+  {
+   "node": "eq-fwd-mast",
+   "kind": "equipment",
+   "name": "前の格子のマスト",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：格子の柱（足元 80.0〜82.6 m、20.0 m で 80.6〜82.0 m）。左右の開きは推定"
+  },
+  {
+   "node": "eq-fwd-mast-top",
+   "kind": "equipment",
+   "name": "前のマストの上のレーダーと桁・竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：台の上の 2 つの空中線（79.2〜81.0 m・81.4〜83.5 m、約 23 m まで）、台の下の腕（78.3〜83.3 m・18.0 m）、後ろの竿（77.7 m、26.2 m まで）。横の桁の幅は推定"
+  },
+  {
+   "node": "eq-air-radar",
+   "kind": "equipment",
+   "name": "対空レーダー（マットレスの形の空中線）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：柱（58.9 m、12.4 m まで）と上の横長の格子（55.6〜62.0 m、13.0〜15.2 m）。図は面を真横から描いているので、面を舷へ向けた向きで置いた（回る空中線）。厚さは推定"
+  },
+  {
+   "node": "eq-director",
+   "kind": "equipment",
+   "name": "艦橋の上の射撃指揮装置",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：台の上の丸い胴（83.6〜87.4 m、15.5〜18.4 m）と前へ出る腕（88.5 m まで）。横の測距の腕の長さは説明書の組み立て図からの推定"
+  },
+  {
+   "node": "eq-aft-director",
+   "kind": "equipment",
+   "name": "後ろの測距の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：箱の上の柱と台（35.9〜38.9 m、9.0 m）、上の小さい物（10.8 m まで）。形は図の外形からの簡略"
+  },
+  {
+   "node": "eq-37mm-fwd",
+   "kind": "equipment",
+   "name": "前の 37 mm 連装機関砲と覆いのある台",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦橋の前の台（98.5〜103.8 m、6.5〜7.3 m）と砲（98〜101.5 m、8.5 m まで）。中心線に 1 基としたのは推定。形は図の外形からの簡略"
+  },
+  {
+   "node": "eq-37mm-aft",
+   "kind": "equipment",
+   "name": "後ろの 37 mm 連装機関砲",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：後ろの甲板室の上の砲（28.5〜32 m、6.2〜7.4 m、後ろ向き）。中心線に 1 基としたのは推定。形は図の外形からの簡略"
+  },
+  {
+   "node": "eq-aft-deck",
+   "kind": "equipment",
+   "name": "後ろの甲板の箱と丸い物",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：後ろの甲板の箱（13.2〜15.8 m、4.3 m まで）と丸い物（10.8〜12.0 m、4.2 m まで）。何か・幅・左右の位置は図で読めない（推定）"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "艦首の甲板の揚錨機と小さい物",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：前甲板の低い物（114〜116 m・119.2〜124.8 m に 3 つ）。何か・左右の位置は推定"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦首の竿（131.6 m、11.2 m まで）"
+  },
+  {
+   "node": "eq-ensign",
+   "kind": "equipment",
+   "name": "艦尾の旗竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦尾の端の竿（8.5 m まで）"
+  },
+  {
+   "node": "eq-whip",
+   "kind": "equipment",
+   "name": "操舵室の上の竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：竿（92.6 m、23 m まで）"
+  }
+ ],
+ "note": "Shipbucket の図（済南、1971 年の竣工時の姿、右舷の側面）から船体の側面・上部構造の段・煙突・マスト・装備の前後と高さを読んだ。説明書 5 本は組み立て図（斜めの絵）だけで寸法は読めず、装備の形（発射機の 3 本の筒・格子のマストの 4 本脚）と並びを見るのに使った。平面の材料が無いので、幅と左右の位置は推定で、配置は推定。全幅はデータの推定の値（15.9 m）に 5% 以内で合わせてあり、公表されている幅（約 12.8 m）より船体が広い。写真では照合していない"
+}
