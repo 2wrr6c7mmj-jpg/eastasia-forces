@@ -4,11 +4,47 @@
   {
    "id": "P1",
    "kind": "photo",
-   "name": "Commons「JS Kashima（TV-3508）departing from JMSDF Kure Base」（海上自衛隊 呉地方隊、左舷の斜め後ろ）",
-   "url": "https://commons.wikimedia.org/wiki/File:JS_Kashima%EF%BC%88TV-3508%EF%BC%89departing_from_JMSDF_Kure_Base.jpg",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "date": "2026-05-04"
+   "name": "DVIDS 8655548「PHOTOEX with Japanese Maritime Self Defense Force [Image 6 of 6]」（U.S. Navy photo by Seaman Gladjimi Balisage、パブリックドメイン。かしま、右舷の真横に近い全体）",
+   "url": "https://www.dvidshub.net/image/8655548",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2024-09-21"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 8655545「PHOTOEX with Japanese Maritime Self Defense Force [Image 3 of 6]」（U.S. Navy photo by Seaman Gladjimi Balisage、パブリックドメイン。手前のかしま、左舷の前）",
+   "url": "https://www.dvidshub.net/image/8655545",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2024-09-21"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 9404042「USS Jack H. Lucas (DDG 125) sails alongside Japan Maritime Self-Defense Force [Image 13 of 16]」（U.S. Navy photo by Petty Officer 3rd Class Cory Cuskaden、パブリックドメイン。手前のかしま、右舷の上からの全体）",
+   "url": "https://www.dvidshub.net/image/9404042",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2025-10-17"
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "DVIDS 7261823「SNMG2 conducts PASSEX with JMSDF [Image 1 of 3]」（U.S. Navy photo by Lt. Michelle Tucker、パブリックドメイン。手前のかしま、右舷の前）",
+   "url": "https://www.dvidshub.net/image/7261823",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2022-06-06"
+  },
+  {
+   "id": "P5",
+   "kind": "photo",
+   "name": "DVIDS 7261826「SNMG2 conducts PASSEX with JMSDF [Image 3 of 3]」（U.S. Navy photo by Lt. Michelle Tucker、パブリックドメイン。一番下のかしま、左舷の斜め上）",
+   "url": "https://www.dvidshub.net/image/7261826",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2022-06-06"
   },
   {
    "id": "W1",
@@ -20,320 +56,632 @@
   }
  ],
  "src": "P1",
- "conf": "C",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "W1",
-   "conf": "C",
-   "note": "甲板の縁の幅は衛星画像（呉の造船所の岸壁の本艦、長さの実測 143.6 m）、舷の縁の高さ（飛行甲板 4.5〜4.7 m、22.6〜35.1 m の斜めの段、中ほど 7.3 m、艦首 8.95 m）と水線での艦首の位置（135.8 m）は写真から読んだ。水線より下は型の推定（喫水 4.6 m）。艦尾の係船甲板の舷の開口・舵・推進器は作っていない"
+   "src": "P1",
+   "conf": "B",
+   "note": "かしま（TV-3508）の 2022〜2025 年の写真 4 枚の向きを、全長 143 m と舷の喫水標（20 cm ごとの数字）で縮尺を決めて解いた。高さ 0 は喫水 4.6 m の線で、黒い帯の上の縁を +0.65 m と置いた（±0.3 m）。舷の縁は飛行甲板 4.9 m、22〜36 m で上甲板 7.7 m へ上がり、艦首 9.7 m（前の版は 8.95 m）。艦首の材は水線で 134.6 m。艦尾の 14.4〜16 m までは窓の開いた係船の甲板（敷居 2.6 m）なので船体をそこで低くし、上の甲板と柱を別の節にした。艦尾の板は実艦では 1.3 m ほど前へ傾くが、敷居より上は立てて置いた。甲板の縁の幅は衛星画像と写真、水線より下は型の推定で、舵・推進器は置かない"
+  },
+  {
+   "node": "ss-stern-deck",
+   "kind": "superstructure",
+   "name": "飛行甲板の後ろの端（係船の甲板の屋根）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。屋根の下の縁 4.55 m"
   },
   {
    "node": "ss-hangar-low",
    "kind": "superstructure",
-   "name": "飛行甲板の前の甲板室（1 階）",
+   "name": "飛行甲板の前の段",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：扉のある後ろの面 27〜28 m、屋根 8.1 m。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。後ろの面 28.6 m、屋根 8.5 m、舷とほぼ同じ面"
   },
   {
    "node": "ss-aft-house",
    "kind": "superstructure",
-   "name": "後ろの甲板室（2 階）",
+   "name": "後ろの甲板室",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：30.0〜48.8 m、屋根 11.4 m。前の端 53.2 m は衛星画像。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。29.4〜49.2 m、屋根 11.35 m。44.8 m から前は外へ張り出す"
   },
   {
-   "node": "ss-aft-upper",
+   "node": "ss-aft-house-roof",
    "kind": "superstructure",
-   "name": "後ろの甲板室の上の段",
+   "name": "後ろの甲板室の屋根",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：屋根の上の一段高い壁と幕（40.5〜51.2 m、13.4 m まで）。左右の位置と幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）"
+  },
+  {
+   "node": "ss-aft-block",
+   "kind": "superstructure",
+   "name": "後ろの甲板室の前の高い箱",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。49.1〜52.4 m、壁の頂 13.0 m（幕の頂 14 m）。前の版より後ろの壁が高い"
   },
   {
    "node": "ss-mid-house",
    "kind": "superstructure",
-   "name": "煙突の足元の甲板室",
+   "name": "煙突の後ろの甲板室",
    "src": "P1",
-   "conf": "C",
-   "note": "写真：内火艇の奥の壁。屋根の高さと幅は推定。前後は衛星画像（後ろの甲板室との間のすき間 53.5〜55 m）"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。54.8〜64.5 m、屋根 10.5 m（幕の頂 11.45 m）"
+  },
+  {
+   "node": "ss-mid-low",
+   "kind": "superstructure",
+   "name": "短艇の奥の甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。煙突の足元から艦橋の構造まで。幅は推定"
+  },
+  {
+   "node": "ss-mid-deck",
+   "kind": "superstructure",
+   "name": "煙突の前の 01 甲板",
+   "src": "P3",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。72.3〜80 m、高さ 14 m"
   },
   {
    "node": "ss-bridge-low",
    "kind": "superstructure",
-   "name": "艦橋の構造（下の 2 階）",
+   "name": "艦橋の構造（1 階）",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：後ろの端 77.3 m、01 甲板 13.2 m。前の面の丸みは衛星画像の屋根の縁。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。80.4 m から。半幅 6.4 m"
+  },
+  {
+   "node": "ss-bridge-mid",
+   "kind": "superstructure",
+   "name": "艦橋の構造（2 階）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。屋根 13.85 m"
+  },
+  {
+   "node": "ss-deck-01",
+   "kind": "superstructure",
+   "name": "艦橋の構造の屋根の甲板",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。79.5〜98.6 m、高さ 14 m"
+  },
+  {
+   "node": "ss-sponson-aft",
+   "kind": "superstructure",
+   "name": "衛星通信の台の張り出し",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。79.5〜84 m、左右 ±8.9 m。下は丸く壁へ付く"
+  },
+  {
+   "node": "ss-sponson-mid",
+   "kind": "superstructure",
+   "name": "01 甲板の中ほどの張り出し",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。88.9〜93.2 m、左右 ±8.3 m"
   },
   {
    "node": "ss-fore-house",
    "kind": "superstructure",
-   "name": "艦橋の前の低い甲板室",
+   "name": "艦橋の前の甲板室",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：105.1〜111.9 m、屋根 11.4 m。幅は衛星画像（±5 m）"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。前の面 111 m（下は 111.4 m）、半幅 6.1 m、角は丸い。屋根 11.1 m"
+  },
+  {
+   "node": "ss-bridge-base",
+   "kind": "superstructure",
+   "name": "艦橋の下の壁",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。前の面の半幅 3.6 m、両脇は斜め"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。98.6〜105.7 m、屋根 15.2 m"
   },
   {
    "node": "ss-wing",
    "kind": "superstructure",
    "name": "艦橋の横の張り出し",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：94.3〜102.3 m、11.7〜13.2 m。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。97.8〜102.6 m、左右 ±8.65 m。下は丸く壁へ付く"
   },
   {
-   "node": "ss-bridge",
+   "node": "ss-upper-aft",
    "kind": "superstructure",
-   "name": "艦橋",
+   "name": "マストの前の甲板室",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：屋根の縁の幕の上 15.6 m（その下の屋根を 15.0 m と推定）。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。79.6〜88.4 m、屋根 16.5 m"
   },
   {
-   "node": "ss-upper",
+   "node": "ss-upper-fwd",
    "kind": "superstructure",
    "name": "艦橋の後ろの甲板室",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：マストの前の灰色の壁（16 m まで）。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。91.6〜98.6 m、屋根 16.45 m。前の甲板室との間（88.4〜91.6 m）はあいている"
   },
   {
    "node": "ss-mast-house",
    "kind": "superstructure",
    "name": "マストの足元の塔",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：上へ細る壁（79〜84.5 m、18.0 m まで）。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。79.5〜83.2 m（頂 18.4 m）、前の面は傾く"
   },
   {
-   "node": "eq-aft-radar",
+   "node": "ss-stern-posts",
    "kind": "equipment",
-   "name": "後ろの甲板室の屋根の小さい横棒のアンテナ",
+   "name": "艦尾の開口の柱と手すり",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：35 m、14 m まで。左右の位置は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。舷の開口は 0.7〜15 m、柱は 4.6 m と 9.6 m。左舷にも同じ開口が見える（P2）。艦尾の面の柱の数は推定"
   },
   {
-   "node": "ss-aft-wall",
+   "node": "eq-stern-gear",
    "kind": "equipment",
-   "name": "後ろの甲板室の屋根の縁の幕（両舷）",
+   "name": "係船の甲板の中の機器",
    "src": "P1",
    "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：手すりに掛けた幕（12.3 m まで）。右舷は写した"
+   "note": "開口の中に、索の巻き取りの車と箱が見える（P1・P3）。形・数・位置は推定、左舷は写し"
   },
   {
-   "node": "ss-bridge-wall",
+   "node": "eq-deck-net",
    "kind": "equipment",
-   "name": "艦橋の屋根の縁の幕",
+   "name": "飛行甲板のまわりの網（倒した姿）",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：上の縁 15.6 m"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。右舷で 0〜23 m に水平に張り出す（2024 年）。2025 年の写真（P3）では一部を立てている。艦尾の側は 0.9 m に詰めた。左舷は P2 で同じ"
   },
   {
-   "node": "ss-deck-wall",
+   "node": "eq-deck-marks",
    "kind": "equipment",
-   "name": "01 甲板の舷の幕（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：78.3〜95.9 m、14.5 m まで。右舷は写した"
+   "name": "飛行甲板の標識",
+   "src": "P5",
+   "conf": "B",
+   "note": "斜め上からの写真（P5、2022 年）と衛星画像の白い線：横の線、艦首へ開く斜めの線 2 本、枠、中心の線、5 m の破線"
   },
   {
-   "node": "ss-deck-ledge",
+   "node": "eq-stern-poles",
    "kind": "equipment",
-   "name": "01 甲板の張り出し（両舷）",
+   "name": "艦尾の細い柱 2 本",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：幕の下の張り出しと受け。右舷は写した。幅は推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。頂 10.3 m。左右の位置は P3 と合わせて右舷側（+3〜4.4 m）と読んだ"
   },
   {
-   "node": "eq-funnel",
+   "node": "eq-hangar-low-fit",
    "kind": "equipment",
-   "name": "煙突",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：61.1〜71.5 m、頭 17.8 m。衛星画像の暗い頭（64〜72 m、高さの分だけずれる）とも合う。幅は推定"
+   "name": "飛行甲板の前の段の手すり・はしご・箱",
+   "src": "P3",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。右舷の屋根の端に橙の箱。左舷は写し"
   },
   {
-   "node": "eq-funnel-pipes",
+   "node": "ss-aft-canvas",
    "kind": "equipment",
-   "name": "煙突の頭の排気筒（黒い筒）",
+   "name": "後ろの甲板室の屋根の幕",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：上の縁 18.6 m。数と並びは推定"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。写真のどれでも手すりに白い幕が張ってある"
   },
   {
-   "node": "eq-funnel-plat",
+   "node": "eq-aft-fit",
    "kind": "equipment",
-   "name": "煙突の横の台とホイップ アンテナ 2 本（左舷）",
+   "name": "後ろの甲板室の扉・管・箱（両舷）",
    "src": "P1",
    "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：前へ倒れた黒い棒 2 本（先は 28 m 前後）と台。右舷は写真で見えないので置かない"
-  },
-  {
-   "node": "eq-mast",
-   "kind": "equipment",
-   "name": "マスト（格子）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：足 79〜85 m・18.0 m、上の台 32.1 m。左右の幅は推定"
-  },
-  {
-   "node": "eq-mast-plat",
-   "kind": "equipment",
-   "name": "マストの台と桁・頂の柱",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：台 21・27.5・29.9・32.1 m、横桁 27.3・29.8 m（左右へ約 6 m）、頂 38.9 m。左右の幅は推定"
-  },
-  {
-   "node": "eq-ops14",
-   "kind": "equipment",
-   "name": "対空レーダー（OPS-14 の形の網のアンテナ）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：台の前（86 m）、22.3〜24.7 m の網の面、幅約 5.6 m。舷へ向けた。形式名はデータに無く、同じ形の艦からの見当"
-  },
-  {
-   "node": "eq-surf-radar",
-   "kind": "equipment",
-   "name": "対水上レーダーの横棒",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：84.7 m、28.8 m。向きは推定"
-  },
-  {
-   "node": "eq-mast-drum",
-   "kind": "equipment",
-   "name": "マストの筒形の覆い",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：82 m、30〜31.7 m"
-  },
-  {
-   "node": "eq-satcom",
-   "kind": "equipment",
-   "name": "衛星通信の覆い（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：83.8 m、中心 15.8 m。両舷にあることは衛星画像の白い丸 2 つ"
-  },
-  {
-   "node": "eq-dome-aft",
-   "kind": "equipment",
-   "name": "後ろの甲板室の前の端の小さい覆い（左舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：48.8 m、14.5 m"
-  },
-  {
-   "node": "eq-launch-port",
-   "kind": "equipment",
-   "name": "大型の内火艇（左舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）と衛星画像（左舷 67〜81 m）。幅は推定"
-  },
-  {
-   "node": "eq-boat-port",
-   "kind": "equipment",
-   "name": "後ろの艇（左舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：52〜65 m、12.5 m まで。幅は推定"
-  },
-  {
-   "node": "eq-launch-stbd",
-   "kind": "equipment",
-   "name": "大型の内火艇（右舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "左舷を写した（衛星画像でも右舷の 68〜77 m に艇）。幅は推定"
-  },
-  {
-   "node": "eq-boat-stbd",
-   "kind": "equipment",
-   "name": "後ろの艇（右舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "左舷を写した：52〜65 m、12.5 m まで。幅は推定"
-  },
-  {
-   "node": "eq-launch-cabin",
-   "kind": "equipment",
-   "name": "大型の内火艇の船室（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：13.8 m まで。右舷は写した"
-  },
-  {
-   "node": "eq-davit",
-   "kind": "equipment",
-   "name": "艇の吊り柱と受け（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：受けの足 75.6・68.1・62.5・54.9 m。上の腕の形は推定。右舷は写した"
+   "note": "右舷は P1 で見える物、左舷は写し。箱の種類は決めていない"
   },
   {
    "node": "eq-rafts",
    "kind": "equipment",
    "name": "救命いかだの筒と架（両舷）",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：5 つの筒（35.6〜45.4 m、10 m）。右舷は写した"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。5 列 2 段（2 列と 3 列の間があく）、35.5〜44.5 m、高さ 9.6〜11.1 m。軸は左右。左舷は P2 で同じ"
   },
   {
    "node": "eq-brow",
    "kind": "equipment",
-   "name": "舷梯（両舷）",
+   "name": "舷梯（両舷の前と後ろ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。36.2〜46.2 m と 80.8〜91.6 m の格子の桁。左舷は P2 で同じ"
+  },
+  {
+   "node": "eq-aft-roof-gear",
+   "kind": "equipment",
+   "name": "後ろの甲板室の屋根の装備（小型の起重機とみられる腕 2 つ・レーダーの横棒ほか）",
    "src": "P1",
    "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：80.7〜91.6 m と後ろの甲板室の横。右舷は写した"
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。前後は P1、左右は推定。種類は決めていない"
+  },
+  {
+   "node": "eq-block-poles",
+   "kind": "equipment",
+   "name": "高い箱の右舷の黒いアンテナ 2 本と小さい覆い",
+   "src": "P3",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。アンテナの頂 18.5 m（48.9・50.5 m）、覆いは左舷寄り（50.7 m、頂 15.7 m）"
+  },
+  {
+   "node": "ss-mid-canvas",
+   "kind": "equipment",
+   "name": "煙突の後ろの甲板室の幕",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "ss-mid-deck-canvas",
+   "kind": "equipment",
+   "name": "煙突の前の 01 甲板の幕",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "eq-mid-fit",
+   "kind": "equipment",
+   "name": "中ほどの甲板室の扉・管・箱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1 で見える物。艇の陰の壁は見当、左舷は写し"
+  },
+  {
+   "node": "eq-mid-roof",
+   "kind": "equipment",
+   "name": "煙突の後ろの屋根の装備",
+   "src": "P3",
+   "conf": "C",
+   "note": "P3 と P5 で屋根に箱・起重機の腕が見える。形と左右の位置は推定"
+  },
+  {
+   "node": "eq-funnel",
+   "kind": "equipment",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。63.2〜72.6 m、幅 ±3.15 m。頭は後ろ 18 m から前 19 m へまっすぐ上がり、角は丸い"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の頭の排気筒・弓なりの棒・継ぎ目",
+   "src": "P3",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。後ろの細い筒と前の太い筒（P1・P3）、弓なりの棒（P4）。数と左右の並びは一部推定"
+  },
+  {
+   "node": "eq-funnel-plat",
+   "kind": "equipment",
+   "name": "煙突の横の台・ホイップ アンテナ・はしご",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。左舷の台から太いホイップ 2 本が外へ傾く（先 27.2 m、63・66 m、左 −7 m。写真 4 枚で一致）。右舷は細い 1 本（先は約 24 m）"
+  },
+  {
+   "node": "eq-boat-stbd",
+   "kind": "equipment",
+   "name": "大型の作業艇（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。67〜78 m、艇底 11.35 m・縁 12.9 m"
+  },
+  {
+   "node": "eq-boat-port",
+   "kind": "equipment",
+   "name": "作業艇（左舷の後ろ）",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。左舷の後ろの吊り柱（54.9・61.9 m）の上。長さは右舷の艇と同じとみた"
+  },
+  {
+   "node": "eq-launch-port",
+   "kind": "equipment",
+   "name": "大型の内火艇（左舷の前）",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。68〜80.4 m、艇底 11.3 m。後ろの端は艇に隠れ、衛星画像（67〜81 m）に合わせた"
+  },
+  {
+   "node": "eq-boat-gear",
+   "kind": "equipment",
+   "name": "作業艇の腰掛け・機関の覆い・縁",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1 で縁の上に物と吊り索が見える。形は推定"
+  },
+  {
+   "node": "eq-launch-cabin",
+   "kind": "equipment",
+   "name": "大型の内火艇の船室",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。白い船室、屋根 14.4 m"
+  },
+  {
+   "node": "eq-launch-fit",
+   "kind": "equipment",
+   "name": "大型の内火艇の窓・縁・手すり",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）"
+  },
+  {
+   "node": "eq-davit",
+   "kind": "equipment",
+   "name": "短艇の吊り柱（右舷 2 本・左舷 4 本）",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。足は右舷 68.0・75.4 m、左舷 54.9・61.9・68.6・76.2 m。9.5 m で内へ折れて艇底を受ける。右舷は艇が 1 隻だけ（P1・P3。前の版は両舷 2 隻ずつ）。上の腕の形は推定"
+  },
+  {
+   "node": "ss-deck-canvas",
+   "kind": "equipment",
+   "name": "01 甲板の舷の幕（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。14〜15 m。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "eq-bridge-side",
+   "kind": "equipment",
+   "name": "艦橋の構造の側の窓・扉・管（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。角窓 6 つ（12.5 m の高さ）と通路の扉。左舷は写し"
+  },
+  {
+   "node": "eq-vents",
+   "kind": "equipment",
+   "name": "通路の通風筒と救命浮環（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。107〜110 m の茸形の筒。左右の位置は推定、左舷は写し"
+  },
+  {
+   "node": "ss-fore-canvas",
+   "kind": "equipment",
+   "name": "艦橋の前の甲板室の屋根の幕",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "eq-fore-side",
+   "kind": "equipment",
+   "name": "艦橋の前の甲板室の側の窓・はしご（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）"
+  },
+  {
+   "node": "eq-fore-windows",
+   "kind": "equipment",
+   "name": "艦橋の前の甲板室の前の窓",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。4 枚とみた（P1・P2・P3 で見える分）"
+  },
+  {
+   "node": "ss-bridge-canvas",
+   "kind": "equipment",
+   "name": "艦橋の屋根の幕",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。屋根の縁から 16.25 m まで。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の両脇の窓と縁の筋",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。窓の帯は 13.85〜14.4 m。斜めの面に 4 枚"
+  },
+  {
+   "node": "eq-bridge-front",
+   "kind": "equipment",
+   "name": "艦橋の前の窓・縁の筋・灯",
+   "src": "P4",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。窓 9 枚と数えた"
+  },
+  {
+   "node": "eq-wing-wall",
+   "kind": "equipment",
+   "name": "張り出しの縁の壁・双眼鏡・探照灯（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。壁の頂 13.5 m"
+  },
+  {
+   "node": "ss-upper-canvas",
+   "kind": "equipment",
+   "name": "上の甲板室の幕",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。写真のどれでも手すりに白い幕が張ってある"
+  },
+  {
+   "node": "eq-awning",
+   "kind": "equipment",
+   "name": "甲板室の間の天幕",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。88.4〜91 m に斜めの白い天幕。幅は推定"
+  },
+  {
+   "node": "eq-satcom",
+   "kind": "equipment",
+   "name": "衛星通信の大きい覆い（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。82.4 m・左右 ±7.8 m、15〜17.3 m"
+  },
+  {
+   "node": "eq-bridge-roof",
+   "kind": "equipment",
+   "name": "艦橋の屋根の小さい装備",
+   "src": "P4",
+   "conf": "C",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。白い小さい覆い（前の右の角、105.3 m・+5 m）は P2 と P4 で読んだ。ほかは位置を見当で置き、種類は決めていない"
+  },
+  {
+   "node": "eq-fcs",
+   "kind": "equipment",
+   "name": "射撃指揮装置と台",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。中心線の上、台 17.15 m（95.6〜99.9 m）、皿の中心 98.3 m・18.8 m、径 1.3 m。向きは前にした"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（格子）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。足 79.9・82.9 m（左右 ±2.2 m、18.4 m）、上 79.9・80.7 m（±0.75 m、32.2 m）。後ろの脚は垂直、前の脚が傾く"
+  },
+  {
+   "node": "eq-mast-plat",
+   "kind": "equipment",
+   "name": "マストの台と桁",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。台は 21.45・25.8・27.4・29.95・32.25 m、桁は 27.45 m（±5.65 m）と 30 m（±5.45 m）。桁の上の小さい空中線の種類は決めていない"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの頂の柱・丸い板・箱形の空中線",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。頂 39.2 m、丸い板 36.4 m（径 1.85 m）、四方へ向く小さい箱が 3 段"
+  },
+  {
+   "node": "eq-mast-drum",
+   "kind": "equipment",
+   "name": "マストの台の筒形の覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。82.4 m、30.2〜31.65 m、径 1.5 m"
+  },
+  {
+   "node": "eq-ops14",
+   "kind": "equipment",
+   "name": "対空レーダー（網の横長の面）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。86.3 m、22.65〜25 m、幅 5.7 m。前を向けた。形式名はデータに無い（OPS-14 の形）"
+  },
+  {
+   "node": "eq-surf-radar",
+   "kind": "equipment",
+   "name": "対水上レーダー（曲がった網の横長の面）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。84 m、28.7〜29.45 m、幅 3.9 m"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海用レーダーの横棒",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。85 m、26.7 m"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "主砲（62 口径 76 mm 単装速射砲）の砲塔",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。中心 118 m（前の版は 119.2 m）、頂 11 m、幅 2.9 m。前に縦の溝のある丸い覆い"
+  },
+  {
+   "node": "eq-gun-barrel",
+   "kind": "equipment",
+   "name": "主砲の砲身と台",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。砲身は写真と同じ仰角 24°、砲口 123.3 m・11.6 m"
   },
   {
    "node": "eq-gun-base",
    "kind": "equipment",
-   "name": "主砲の台",
+   "name": "主砲のまわりの丸い線と台",
    "src": "W1",
-   "conf": "C",
-   "note": "衛星画像：119 m の丸"
+   "conf": "B",
+   "note": "砲のまわりの甲板に白い丸い線（P5・衛星画像）。甲板の上の細い帯で示した"
   },
   {
    "node": "eq-foredeck",
    "kind": "equipment",
-   "name": "揚錨機と係船柱（両舷）",
-   "src": "W1",
-   "conf": "C",
-   "note": "衛星画像：揚錨機 126 m 前後の点の列。係船柱の位置は推定"
+   "name": "揚錨機・係船柱・索の受け",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。揚錨機の丸 2 つ（125.6 m）と箱は P1 と P5。係船柱と索の受けの位置は一部推定、左舷は写し"
+  },
+  {
+   "node": "eq-pulpit",
+   "kind": "equipment",
+   "name": "艦首の先の柵と索の受け",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。柵の頂 11.2 m"
+  },
+  {
+   "node": "eq-rail",
+   "kind": "equipment",
+   "name": "舷の手すり（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。高さ 1 m、横の線 3 本。短艇の吊り柱と舷梯の所はあける"
   },
   {
    "node": "eq-anchor",
    "kind": "equipment",
    "name": "錨（両舷）",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）：左舷の錨（136.5 m、5.7 m）。右舷は写した"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。135.6 m、高さ 5.7〜7.6 m"
   },
   {
-   "node": "eq-jacks",
+   "node": "eq-number",
    "kind": "equipment",
-   "name": "艦首と艦尾の旗ざお",
+   "name": "艦番号 3508（両舷）",
    "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）"
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。124.1〜133 m、高さ 4.45〜6.4 m"
   },
   {
-   "node": "eq-gun",
+   "node": "eq-torpedo",
    "kind": "equipment",
-   "name": "主砲（62 口径 76 mm 単装速射砲）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（呉の出港、左舷の斜め後ろ）（白い砲塔と砲身）と衛星画像（砲の台の丸 119 m）。形は部品の表"
+   "name": "短魚雷の 3 連装発射管（両舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "写真 4 枚の向きをまとめて解いて読んだ値（±0.3 m ほど）。右舷の通路の 61〜66 m、高さ 8.2〜9.3 m の筒（P1・P3）。左舷は写し。形は部品の表"
   }
  ],
- "note": "左舷の斜め後ろからの写真 1 枚の向きを、衛星画像で読んだ艦の外形（全長 143 m・甲板の幅・艇の位置）に合わせて解き、段の角と装備の前後・高さを読んだ。写真で見えない右舷・艦橋の前の面・幅は、対称の写しと推定"
+ "note": "かしま（TV-3508。初めから練習艦）の 2022〜2025 年の姿。米海軍の写真 4 枚の向きをまとめて解き、全長 143 m・舷の喫水標・衛星画像で縮尺を決めて、段と装備の位置を読んだ。斜め上からの 1 枚（2022 年）で甲板の線と屋根を確かめた。前の版は左舷の斜め後ろの写真 1 枚が元で、右舷と艦橋の前が推定だった。短艇は左舷 2 隻・右舷 1 隻、手すりの白い幕は写真の姿のまま。1 隻だけの艦級"
 }
