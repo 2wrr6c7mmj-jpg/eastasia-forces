@@ -2336,10 +2336,13 @@ test('出典の折りたたみ：個艦の行には写真を出さない（艦�
 test('出典の折りたたみ：側面図の出典・拡大の枠の出典も初めは畳む', async () => {
   const { profileHtml, profileDialogHtml, holoDialogHtml } = await import('../site/js/profile.js');
   const d = db();
-  const profOnly = [...d.profiles.keys()].filter((id) => !d.holo.has(id));
+  // 描いた艦級の全部に立体があるので、側面図の枠は立体の一覧を外した db（立体が読めないときの画面）で見る
+  const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
+  const noHolo = buildDb({ ...raw, profiles: buildProfiles(ROOT).index });
+  const profOnly = [...noHolo.profiles.keys()].filter((id) => !noHolo.holo.has(id));
   assert.ok(profOnly.length > 0);
   for (const id of profOnly) {
-    const p = d.profiles.get(id);
+    const p = noHolo.profiles.get(id);
     const html = profileHtml(id, p, 'x');
     assert.ok(html.includes('<figcaption><details class="figsrc"><summary>図の出典</summary><div class="prof-credit">'), `${id} の図の出典が畳まれていない`);
     assert.deepEqual(openDetails(html), []);
