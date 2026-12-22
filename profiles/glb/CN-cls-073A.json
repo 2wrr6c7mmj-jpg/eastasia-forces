@@ -1,0 +1,230 @@
+{
+ "class": "CN-cls-073A",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』のシルエット（側面の外形）",
+   "url": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+   "license": "パブリックドメイン（米国政府の著作物）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：艦尾の低い甲板（3.6 m、5 m まで）、主甲板 4.7 m、船首楼への斜面（68.3〜70.6 m）、艦首の先 8.05 m、艦首の材（水線の 80.5 m から先へ）。平面の幅は 072A 型の立体の平面を全長・全幅の比で縮めて流用（推定）。船首楼の後ろを、両舷が斜めで中の甲板は壁になる形にしたのは 072III 型と同じと見た推定。船底は喫水 2.5 m に合わせた推定。舵・推進器は材料が無いので置かない"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "上部構造の 1 段目（舷と一続き）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：後ろの面 5.1 m、上 6.25 m、前の面 35.4 m。幅は舷まであるとした（推定）"
+  },
+  {
+   "node": "ss-02",
+   "kind": "superstructure",
+   "name": "上部構造の 2 段目",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：上 7.5 m（19〜20 m で見える）、前の面。幅は推定"
+  },
+  {
+   "node": "ss-02-aft",
+   "kind": "superstructure",
+   "name": "2 段目の上の低い囲い",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：12.1〜18.2 m の、周りより 0.75 m 高い平らな所。何かは読めない（甲板室か舟艇）。幅は推定"
+  },
+  {
+   "node": "ss-03",
+   "kind": "superstructure",
+   "name": "上部構造の 3 段目",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：前の面（7.5 m で 34.95 m、9.9 m で 34.4 m）。後ろの面は煙突の影に隠れる（推定）。幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋の階",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：前の面が上へ向かって前へ傾く（9.9 m で 34.4 m、11.5 m で 35.0 m）、屋根 12.0 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-top",
+   "kind": "superstructure",
+   "name": "艦橋の屋根の前の高い所（後ろが斜め）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：31.05 m・12.0 m から 32.3 m・12.9 m へ上がる斜めの線と、前の面。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（後ろの面が斜め）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：後ろの面（7.5 m で 20.05 m、12.6 m で 21.83 m）、上 13.0〜13.5 m、前の面 25.2 m。煙突と読んだ。中心線の 1 本としたことと幅・角の落とし方は推定"
+  },
+  {
+   "node": "ss-mast-base",
+   "kind": "superstructure",
+   "name": "マストの台",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：26.5〜30.8 m・上 13.1 m の平らな所。幅は推定"
+  },
+  {
+   "node": "eq-mast-tower",
+   "kind": "equipment",
+   "name": "マストの塔",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：後ろの面 26.5〜26.85 m、前の面は 28.5 m から 27.7 m へ細る、19.4 m まで。幅は推定"
+  },
+  {
+   "node": "eq-mast-plat",
+   "kind": "equipment",
+   "name": "マストの台と腕",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：頂の台（19.4〜19.75 m、26.0〜28.7 m）、前へ出る腕 3 本（17.9・16.5・15.4 m）。幅と手すりは推定"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの頂の柱と細いアンテナ",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：頂の台の後ろの柱（25.2〜25.8 m、23.5 m まで）、細い棒（26.35 m、23.7 m まで）、マストの台の前の棒（30.9 m、15 m まで）"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー 2 基（回る横長のアンテナ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：頂の台の上（27.1〜29.4 m、21.4 m）と前の腕の上（28.8〜30.6 m、18.7 m）の横長の物。データのレーダー（753／756 型 航海・水上捜索）と読んだ。向きは横にした（推定）"
+  },
+  {
+   "node": "eq-bridge-win",
+   "kind": "equipment",
+   "name": "艦橋の前の窓",
+   "src": "E1",
+   "conf": "C",
+   "note": "前の傾いた面に窓が並ぶとした（位置は外形の傾いた面、窓は推定）"
+  },
+  {
+   "node": "eq-aft-posts",
+   "kind": "equipment",
+   "name": "2 段目の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：11.4〜12.1 m（9.1 m まで）の箱形、13.5 m（9.8 m まで）・18.2 m（9.2 m まで）の細い出っ張り。何かは読めない。横の位置は中心線に置いた（推定）"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "艦首の連装砲",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：砲塔（74.2〜77.1 m、7.8〜10.1 m）の前から斜め上へ出る砲身（78.2 m・10.4 m）。データの武装は 76 mm 連装 1 基（WE）と 57 mm 連装 2 基（WZ）で割れ、影絵には 1 基だけが見える。どちらかは読めないので口径は決めない"
+  },
+  {
+   "node": "eq-gun-turret",
+   "kind": "equipment",
+   "name": "艦首の連装砲の砲塔",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：砲塔の影（後ろの面 74.2 m、上 10.1 m、前の面 77.05 m）。幅は推定"
+  },
+  {
+   "node": "eq-fwd-post",
+   "kind": "equipment",
+   "name": "船首楼の前の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：70.6〜71.1 m の先細りの柱（14.8 m まで）と後ろへ出る短い腕（13.0 m）。横の腕は推定"
+  },
+  {
+   "node": "eq-fwd-box",
+   "kind": "equipment",
+   "name": "船首楼の後ろの端の箱",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：71.1〜72.0 m・8.4 m までの箱。幅は推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：73.0〜74.0 m の丸い出っ張り（8.65 m まで）。揚錨機と読んだ（推定）。両舷とした"
+  },
+  {
+   "node": "eq-main-items",
+   "kind": "equipment",
+   "name": "主甲板の小さい出っ張り",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：54.4〜56.7 m（5.6 m まで）・57.6 m・59.6〜60.3 m（5.3 m まで）の小さい凸。通風筒と読んだ（推定）。両舷とした横の位置は推定"
+  },
+  {
+   "node": "eq-fwd-house",
+   "kind": "equipment",
+   "name": "船首楼の後ろの低い甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：65.7〜68.5 m・5.6 m の平らな段（前は船首楼へ続く）。幅は推定"
+  },
+  {
+   "node": "eq-rail-main",
+   "kind": "equipment",
+   "name": "舷の手すり",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷に手すりがあるとした（影絵では読めない。072III 型・072A 型と同じ作りと見た推定）"
+  },
+  {
+   "node": "eq-rail-ss",
+   "kind": "equipment",
+   "name": "上部構造の手すり",
+   "src": "E1",
+   "conf": "C",
+   "note": "段の縁に手すりがあるとした（推定）"
+  },
+  {
+   "node": "eq-bow-door",
+   "kind": "equipment",
+   "name": "艦首の門扉の縁の線",
+   "src": "E1",
+   "conf": "C",
+   "note": "艦首に観音開きの扉があることは艦級の記事（中国語版ウィキペディア）から。線の形と位置は 072III 型の図を流用した推定。細い筒を外板に沿わせて表した"
+  },
+  {
+   "node": "eq-bitts",
+   "kind": "equipment",
+   "name": "係船柱",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷の縁の係船柱（数と位置は推定）"
+  }
+ ],
+ "note": "側面（前後・高さ）は ONI の識別ガイドの影絵の外形から読んだ。平面の材料が無いので、幅は全幅のデータと 072A 型の立体の平面からの推定。左右の配置・手すり・窓・係船柱も推定。Commons の写真（946・948）は取得の制限（HTTP 429）で見られず、使っていない"
+}
