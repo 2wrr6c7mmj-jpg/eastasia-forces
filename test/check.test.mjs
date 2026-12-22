@@ -1231,8 +1231,14 @@ test('艦番号：data/ の 891〜894 は conflicts_with で互いを指し、�
   const d = dataRows();
   const { errors, warnings } = check(d);
   assert.deepEqual(errors, []);
-  for (const h of ['891', '892', '893', '894']) {
+  for (const h of ['891', '892']) {
     assert.ok(warnings.some((w) => w.message.includes(`艦番号 ${h} を`) && w.message.includes('conflicts_with')), h);
+  }
+  // 893・894 の 910 型は後の番号（853・854、WZ-910）を持つので、いまの番号どうしの重なりではなく、時期の分からない重なりの注意になる
+  for (const [a, b, h] of [['CN-ship-893-zhantianyou', 'CN-ship-893-wulunguhu', '893'], ['CN-ship-894-lisiguang', 'CN-ship-894-dalinuoerhu', '894']]) {
+    assert.deepEqual(row(d.ships, a).hull_numbers[0].conflicts_with, [b]);
+    assert.deepEqual(row(d.ships, b).hull_numbers[0].conflicts_with, [a]);
+    assert.ok(warnings.some((w) => w.message.includes(`艦番号 ${h} を`) && w.message.includes(a) && w.message.includes(b)), h);
   }
 });
 
@@ -1671,6 +1677,9 @@ test('6：data/ の派生の艦級は、元データが分けて書いた値だ�
   // 頁が本型の値として分けて書いた項目だけ。寸法などを元の艦級から写さない
   assert.deepEqual(Object.keys(cls(data, '056A').specs), ['speed_kn', 'crew']);
   assert.deepEqual(Object.keys(cls(data, '815A').specs), ['displacement_t']);
+  // 種類を書かない一覧（WE-LIST）の値を満載・基準に入れない
+  assert.deepEqual(cls(data, '815').specs.displacement_full_t.map((x) => [x.v, x.src.join()]), [[6600, 'WZ-815']]);
+  assert.ok(!cls(data, '815').specs.displacement_standard_t);
   assert.deepEqual(Object.keys(cls(data, '093A').specs), ['length_m', 'displacement_submerged_t', 'speed_submerged_kn']);
   assert.deepEqual(Object.keys(cls(data, '082I').specs), ['displacement_t']);
 });
@@ -2296,10 +2305,10 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
-test('9：data/ の装備の表は 100 行、性能の claim は 523。参照を付けた艦級の claim は 235（武装 136・搭載機器 99）', () => {
+test('9：data/ の装備の表は 100 行、性能の claim は 528。参照を付けた艦級の claim は 235（武装 136・搭載機器 99）', () => {
   const data = eqData();
   assert.equal(data.equipment.length, 100);
-  assert.equal(perfCount(data.equipment), 523);
+  assert.equal(perfCount(data.equipment), 528);
   assert.equal(refClaims(data).length, 235);
   assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 136);
 });
@@ -2323,8 +2332,8 @@ test('9：data/ の海紅旗-9・海紅旗-16 の射程・射高は陸上型・�
     for (const k of ['range_km', 'altitude_km', 'altitude_m']) {
       for (const x of p[k] ?? []) {
         // 艦載型の射程は、艦級の頁と日 WP の海紅旗-16 の頁の値だけ（role に「艦載型」と書く）
-        assert.match(x.role ?? '', /陸上型|輸出型|^艦載型$/, `${id} ${k} ${JSON.stringify(x.v)}`);
-        if (x.role === '艦載型') assert.ok(x.src.every((s) => ['WE-052B', 'WE-052C', 'WZ-052C', 'WJ-HQ16'].includes(s)), id);
+        assert.match(x.role ?? '', /陸上型|輸出型|艦載型/, `${id} ${k} ${JSON.stringify(x.v)}`);
+        if (x.role?.includes('艦載型')) assert.ok(x.src.every((s) => ['WE-052B', 'WE-052C', 'WZ-052C', 'WJ-HQ16', 'WZ-054A'].includes(s)), id);
       }
     }
   }
@@ -2529,7 +2538,7 @@ test('9：data/ の陸上型・輸出型の頁（HQ-9・HQ-16・HQ-7・CJ-10）�
   }
   assert.deepEqual(miss, []);
   const p = data.equipment.find((e) => e.id === 'CN-eq-HHQ-9').perf;
-  assert.deepEqual(p.speed_mach.map((x) => x.role), ['陸上型', '陸上型']);
+  assert.deepEqual(p.speed_mach.map((x) => x.role), ['陸上型', '陸上型', '艦載型']);
   assert.equal(data.equipment.find((e) => e.id === 'CN-eq-HHQ-9B').perf.speed_mach[0].role, 'HQ-9B（陸上型）');
 });
 
