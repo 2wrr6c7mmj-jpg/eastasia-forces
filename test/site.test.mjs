@@ -1999,6 +1999,8 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
   // 短い名はどの写真でも 12 字まで（作者の名に幅を残す）
   for (const m of db().media) assert.ok([...licenseShort(m.license)].length <= 12, `${m.id}：${licenseShort(m.license)}`);
   assert.equal(licenseShort({ code: 'PDL-1.0', name: '公共データ利用規約（第1.0版）（PDL1.0）' }), 'PDL1.0');
+  assert.equal(licenseShort({ code: 'OGDL-TW-1.0', name: '政府資料開放授權條款－第1版（台湾の政府網站資料開放宣告）' }), '台湾 開放資料條款');
+  for (const code of ['PD-USGov', 'PDL-1.0', 'GSTOU-2.0', 'OGL-UK-3.0', 'OGDL-TW-1.0']) assert.ok([...licenseShort({ code, name: '' })].length <= 12, code);
   assert.equal(licenseShort({ code: 'X-1', name: '名前（補足）' }), '名前');
   // 畳んだ 1 行は 1 行に収め、長い作者は省略記号。押せる高さ
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');

@@ -2734,6 +2734,61 @@ test('写真：PDL1.0 は元の URL を持ち、credit を「出典：…（元�
   expectError(e, 'PDL1.0 の credit は');
 });
 
+/** 見本の写真 1 行を、台湾の政府資料開放授權條款の行に替える */
+function ogdlTw(d, originUrl = 'https://navy.mnd.gov.tw/NewsRoom/News_Info.aspx?ID=1&NID=1') {
+  const m = media(d, 'CN-img-cls-054A-1');
+  m.license = { code: 'OGDL-TW-1.0', name: '政府資料開放授權條款－第1版（台湾の政府網站資料開放宣告）', url: 'https://data.gov.tw/license' };
+  m.origin_url = originUrl;
+  m.credit = `出典：中華民國海軍（2025）「架空の題」（${originUrl}）、政府資料開放授權條款－第1版（https://data.gov.tw/license）`;
+  return m;
+}
+
+test('写真：台湾の政府資料開放授權條款は、宣告を確かめた網站の元の頁と顯名聲明の形の credit があれば通す', () => {
+  const d = examples();
+  ogdlTw(d);
+  expectNoError(d);
+  const e = examples();
+  const m = ogdlTw(e, 'https://www.mnd.gov.tw/news/mnd/1');
+  m.credit = m.credit.replace('中華民國海軍（', '中華民國國防部（');
+  expectNoError(e);
+});
+
+test('写真：台湾の政府資料開放授權條款で、元の頁が無い・宣告を確かめていない網站（軍聞社・Facebook）なら弾く', () => {
+  const d = examples();
+  delete ogdlTw(d).origin_url;
+  expectError(d, '政府資料開放授權條款の写真に元の頁の URL（origin_url）が無い');
+  for (const url of [
+    'https://mna.mnd.gov.tw/news/detail/?UserKey=1',
+    'https://www.facebook.com/photo?fbid=1',
+    'http://navy.mnd.gov.tw/NewsRoom/News_Info.aspx?ID=1&NID=1',
+    'https://navy.mnd.gov.tw.example.org/x',
+    'https://air.mnd.gov.tw/x',
+  ]) {
+    const e = examples();
+    ogdlTw(e, url);
+    expectError(e, '元の頁が、政府網站資料開放宣告を確かめた網站');
+  }
+});
+
+test('写真：台湾の政府資料開放授權條款の credit が顯名聲明の形でなければ弾く（機關・年・題・條款の URL）', () => {
+  const bad = [
+    (c) => c.replace('中華民國海軍（', '中華民國國防部（'),
+    (c) => c.replace('（2025）', ''),
+    (c) => c.replace('「架空の題」', ''),
+    (c) => c.replace('（https://data.gov.tw/license）', ''),
+    () => '写真：中華民國海軍 ／ 政府資料開放授權條款－第1版',
+  ];
+  for (const f of bad) {
+    const d = examples();
+    const m = ogdlTw(d);
+    m.credit = f(m.credit);
+    expectError(d, '政府資料開放授權條款の credit は');
+  }
+  const e = examples();
+  ogdlTw(e).license.url = 'https://data.gov.tw/';
+  expectError(e, '利用条件の URL が OGDL-TW-1.0 の条文と合わない');
+});
+
 test('写真：PD-self の利用条件の URL は写真の頁', () => {
   const d = examples();
   const m = media(d, 'CN-img-eq-346A-1');
