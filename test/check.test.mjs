@@ -3486,6 +3486,36 @@ test('解説：ファイル名が <国>.json でない・JSON として読めな
   }
 });
 
+const eqArt = (src) => [
+  { role: '概要', v: '装備の解説の見本（試験の文）。', src, conf: 'medium', asof: '2026-12-22' },
+  { role: '名前の由来', v: '由来の見本（試験の文）。', src, conf: 'low', asof: '2026-12-22' },
+];
+
+test('解説：装備の解説は articles/equipment.json に置き、装備の表の ID だけを受ける', () => {
+  const d = examples();
+  const eq = d.equipment[0];
+  const src = [d.sources[0].id];
+  d.articles.equipment = { [eq.id]: eqArt(src) };
+  expectNoError(d);
+  const a = examples();
+  a.articles.equipment = { 'CN-cls-054A': eqArt(src) };
+  expectError(a, '装備の表に無い ID：CN-cls-054A');
+  const b = examples();
+  b.articles.CN[eq.id] = eqArt(src);
+  expectError(b, `艦級の表に無い ID：${eq.id}`);
+});
+
+test('解説：「名前の由来」は 2 節目だけ', () => {
+  const d = examples();
+  const src = art(d)[0].src;
+  art(d).push({ ...eqArt(src)[1] });
+  if (art(d).length === 2) art(d).splice(1, 0, { ...eqArt(src)[1], role: '設計' });
+  expectError(d, '「名前の由来」は 2 節目に置く');
+  const ok = examples();
+  art(ok).splice(1, 0, eqArt(src)[1]);
+  expectNoError(ok);
+});
+
 // ---- 解説の束の取り込み（scripts/add-articles.mjs） ----
 
 const bundleOf = (id = 'CN-cls-054A', src = ['WE-054A']) => ({
@@ -3522,6 +3552,31 @@ test('取り込み：出典の足す場所（記号の頭が国ならその国�
   const out = insertSources(base, [{ id: 'WJ-2' }, { id: 'JP-C' }, { id: 'KR-B' }, { id: 'WJ-3' }], cs).map((s) => s.id);
   assert.deepEqual(out, ['WE-1', 'WZ-1', 'WJ-2', 'WJ-3', 'JP-A', 'JP-B', 'JP-C', 'KR-A', 'KR-B']);
   assert.equal(base.length, 5, '元の並びは変えない');
+});
+
+test('取り込み：装備の解説は articles.equipment に装備の表の順で入る', () => {
+  const d = examples();
+  const [e1, e2] = d.equipment;
+  const src = [d.sources[0].id];
+  const r = merge(d, { [e2.id]: eqArt(src), [e1.id]: eqArt(src) });
+  assert.deepEqual(r.stops, []);
+  assert.deepEqual(Object.keys(r.data.articles.equipment), [e1.id, e2.id]);
+  assert.deepEqual(r.countries, ['equipment']);
+});
+
+test('取り込み：addSections は、すでにある解説に節を足す（「名前の由来」は 2 節目、ほかは末尾。概要やほかの節は変えない）', () => {
+  const d = examples();
+  const id = 'CN-cls-052D';
+  const before = structuredClone(d.articles.CN[id]);
+  const opt = { publish: false, today: TODAY, addSections: true };
+  const src = before[0].src;
+  const add = [{ role: '試験の節', v: '末尾に足す節（試験の文）。', src, conf: 'low', asof: '2026-12-22' }, eqArt(src)[1]];
+  const r = mergeBundle(d, { [id]: add }, [], opt);
+  assert.deepEqual(r.stops, []);
+  assert.deepEqual(r.data.articles.CN[id], [before[0], add[1], ...before.slice(1), add[0]]);
+  assert.deepEqual(d.articles.CN[id], before, '元の data は変えない');
+  assert.ok(mergeBundle(r.data, { [id]: [add[1]] }, [], opt).stops.some((x) => x.includes(`同じ名の節がすでにある：${id}「名前の由来」`)));
+  assert.ok(mergeBundle(d, { 'CN-cls-054A': [add[1]] }, [], opt).stops.some((x) => x.includes('節を足す先の解説が無い：CN-cls-054A')));
 });
 
 test('取り込み：すでに解説のある艦級・艦級の表に無い ID は止める（何も足さない）', () => {
@@ -3622,7 +3677,7 @@ test('取り込み：コマンドは束を置き場に書き、もう一度の�
     assert.equal(readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'), before, '--dry は書かない');
     const first = run();
     assert.equal(first.status, 0, first.stderr);
-    assert.match(first.stdout, /取り込んだ：解説 1 艦級（CN）、新しい出典 1 件/);
+    assert.match(first.stdout, /取り込んだ：解説 1 件（CN）、新しい出典 1 件/);
     const cn = JSON.parse(readFileSync(join(dir, 'ex/articles/CN.json'), 'utf8'));
     assert.deepEqual(Object.keys(cn), ['CN-cls-052D', 'CN-cls-054A']);
     const srcText = readFileSync(join(dir, 'ex/sources.json'), 'utf8');

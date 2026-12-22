@@ -25,12 +25,16 @@ export const KINDS = {
   media: { file: 'media.json', schema: 'media.schema.json' },
 };
 
-/** 艦級の解説：国ごとのファイル（articles/<国>.json）。艦級の ID → 節の並び */
+/** 艦級の解説：国ごとのファイル（articles/<国>.json）。艦級の ID → 節の並び。装備の解説は articles/equipment.json の 1 つ */
 export const ARTICLE_DIR = 'articles';
 export const ARTICLE_SCHEMA = 'articles.schema.json';
 export const ARTICLE_FILE_RE = /^([A-Z]{2})\.json$/;
 /** 解説の 1 節目の名と、長さの上限（文字の数。1 節・1 艦級の全体） */
 export const ARTICLE_LEAD = '概要';
+/** 装備の解説のファイルの名（.json を除く）。読んだ data では articles.equipment */
+export const ARTICLE_EQ = 'equipment';
+/** 名前の由来の節（あれば 2 節目） */
+export const ARTICLE_ORIGIN = '名前の由来';
 export const ARTICLE_LIMITS = { section: 600, total: 2500 };
 /** 文字の数（サロゲートの組は 1 字） */
 export const charCount = (s) => [...String(s)].length;
@@ -142,9 +146,9 @@ export function loadData(dir) {
   if (existsSync(adir)) {
     for (const name of readdirSync(adir).sort()) {
       const file = relative(ROOT, join(adir, name)) || join(adir, name);
-      const m = ARTICLE_FILE_RE.exec(name);
+      const m = name === `${ARTICLE_EQ}.json` ? [name, ARTICLE_EQ] : ARTICLE_FILE_RE.exec(name);
       if (!m) {
-        errors.push({ file, path: '', message: `解説のファイル名は <国>.json（例：CN.json）：${name}` });
+        errors.push({ file, path: '', message: `解説のファイル名は <国>.json（例：CN.json）か equipment.json：${name}` });
         continue;
       }
       try {
@@ -1244,13 +1248,16 @@ export function checkData(data, files = {}, options = {}) {
     for (const [id, secs] of Object.entries(a)) {
       const p = `/${id}`;
       const row = rowsById.get(id);
-      if (ids.get(id) !== 'classes') aerr(p, `艦級の表に無い ID：${id}`);
+      if (country === ARTICLE_EQ) {
+        if (ids.get(id) !== 'equipment') aerr(p, `装備の表に無い ID：${id}`);
+      } else if (ids.get(id) !== 'classes') aerr(p, `艦級の表に無い ID：${id}`);
       else if (row.country !== country) aerr(p, `艦級の国（${row.country}）がファイルの国（${country}）と違う：${id}`);
       if (secs[0].role !== ARTICLE_LEAD) aerr(`${p}/0/role`, `1 節目は「${ARTICLE_LEAD}」：${JSON.stringify(secs[0].role)}`);
       const roles = new Set();
       let total = 0;
       secs.forEach((c, i) => {
         if (roles.has(c.role)) aerr(`${p}/${i}/role`, `節の名が重なる：${c.role}`);
+        if (c.role === ARTICLE_ORIGIN && i !== 1) aerr(`${p}/${i}/role`, `「${ARTICLE_ORIGIN}」は 2 節目に置く`);
         roles.add(c.role);
         const n = charCount(c.v);
         total += n;

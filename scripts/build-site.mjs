@@ -2,7 +2,7 @@
 // 使い方：node scripts/build-site.mjs [出力の置き場] [--images] [--cache <キャッシュの置き場>]
 // - site/ の中身をそのまま写す（index.html の {{SITE_NAME}} は site/js/config.js のサイト名に置き換える）
 // - data/ の JSON は空白を除いて写す（値は変えない）。data/README.md も写す
-// - 艦級の解説（data/articles/<国>.json）は data/ と一緒に写す。解説の無い国には空のファイルを置き、
+// - 解説：艦級の解説（data/articles/<国>.json）に、その国の頁に載る装備の解説（data/articles/equipment.json）を合わせて置く。解説の無い国には空のファイルを置き、
 //   解説が使う出典の一覧（国 → 出典の記号）を articles.json に置く（画面は開いた国の解説だけを読む）
 // - profiles/ の側面図（index.json の drawn）を profiles/<艦級>.<hash>.svg に、一覧を profiles.json に置く（scripts/profiles.mjs）。
 //   色はサイトの色の段に合わせて直す。出典の文字は図に残す
@@ -53,20 +53,22 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
     else put(rel, readFileSync(f));
   }
   for (const f of files(join(root, 'data'))) {
+    if (/^articles[\\/]/.test(relative(join(root, 'data'), f))) continue; // 解説は下で国ごとにまとめて置く
     const rel = join('data', relative(join(root, 'data'), f));
     if (f.endsWith('.json')) put(rel, JSON.stringify(JSON.parse(readFileSync(f, 'utf8'))));
     else if (f.endsWith('.md')) put(rel, readFileSync(f));
   }
   // 艦級の解説：どの国にもファイルを置き（無い国は空）、使う出典の一覧を作る
   const { COUNTRY_CODES } = await import(pathToFileURL(join(root, 'site/js/labels.js')).href);
-  const { articleSources } = await import(pathToFileURL(join(root, 'site/js/db.js')).href);
+  const { articleSources, buildDb, DATA_FILES, withEquipmentArticles } = await import(pathToFileURL(join(root, 'site/js/db.js')).href);
   const { ARTICLE_DIR, ARTICLE_INDEX } = await import(pathToFileURL(join(root, 'site/js/config.js')).href);
-  const articles = {};
-  for (const c of COUNTRY_CODES) {
-    const p = join(root, 'data', ARTICLE_DIR, `${c}.json`);
-    articles[c] = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
-    if (!existsSync(p)) put(join('data', ARTICLE_DIR, `${c}.json`), '{}');
-  }
+  const readArticles = (name) => {
+    const p = join(root, 'data', ARTICLE_DIR, `${name}.json`);
+    return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
+  };
+  const rowsDb = buildDb(Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, JSON.parse(readFileSync(join(root, 'data', f), 'utf8'))])));
+  const articles = withEquipmentArticles(rowsDb, Object.fromEntries(COUNTRY_CODES.map((c) => [c, readArticles(c)])), readArticles('equipment'));
+  for (const c of COUNTRY_CODES) put(join('data', ARTICLE_DIR, `${c}.json`), JSON.stringify(articles[c]));
   put(ARTICLE_INDEX, JSON.stringify(articleSources(articles)));
   const classIds = new Set(JSON.parse(readFileSync(join(root, 'data/classes.json'), 'utf8')).map((c) => c.id));
   const profiles = buildProfiles(root, classIds);

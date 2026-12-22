@@ -2446,15 +2446,16 @@ test('艦級の節：諸元・武装・搭載機器などは初めは畳み、�
 
 // ---- 艦級の解説 ----
 
-import { addArticles, articleSources } from '../site/js/db.js';
+import { addArticles, articleSources, withEquipmentArticles } from '../site/js/db.js';
 import { articleHtml, srcSummaryHtml as srcSummary } from '../site/js/book.js';
 import { ARTICLE_DIR, ARTICLE_INDEX } from '../site/js/config.js';
 
-/** data/articles/<国>.json を国ごとに読む（無い国は空） */
-const articlesByCountry = () => Object.fromEntries(COUNTRY_CODES.map((c) => {
-  const p = join(ROOT, 'data', ARTICLE_DIR, `${c}.json`);
-  return [c, existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {}];
-}));
+/** 国ごとの解説（公開の出力と同じ中身：data/articles/<国>.json に、その国の頁に載る装備の解説を合わせる） */
+const readArticles = (name) => {
+  const p = join(ROOT, 'data', ARTICLE_DIR, `${name}.json`);
+  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
+};
+const articlesByCountry = () => withEquipmentArticles(db(), Object.fromEntries(COUNTRY_CODES.map((c) => [c, readArticles(c)])), readArticles('equipment'));
 /** 解説を読んだ後の db（公開の出力と同じく、使う出典の一覧を渡し、国ごとの解説を足す）。countries を絞れば、その国だけ読んだ状態 */
 function dbWithArticles(countries = COUNTRY_CODES) {
   const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
@@ -2586,7 +2587,8 @@ test('解説：どの国の長い頁も、解説を足した後で骨組みと�
   let n = 0;
   for (const country of COUNTRY_CODES) {
     assert.ok(bookSkeleton(d, country).length > 0, country);
-    for (const c of countryScope(d, country).classes) {
+    const scope = countryScope(d, country);
+    for (const c of [...scope.classes, ...scope.equipment]) {
       const body = bookBody(d, c.id, country);
       assert.equal(body.includes('<section class="sec art">'), d.articles.has(c.id), c.id);
       if (d.articles.has(c.id)) n++;
@@ -2650,6 +2652,24 @@ test('解説：「続きを読む」は押せる大きさ（44px 以上）で、
   assert.match(/\.art-more > summary \{([^}]+)\}/.exec(css)[1], /min-height: 44px;/);
   assert.match(/\.bk-body \.art \.art-p \{([^}]+)\}/.exec(css)[1], /font-size: 14\.5px; line-height: 1\.85;/);
   assert.match(css, /\.art-more > summary::-webkit-details-marker \{ display: none; \}/);
+});
+
+test('解説：装備の節も、写真の後・「概要」の表の前に解説を出し、出典を「この節の出典」に数える。載せる国の頁だけ', () => {
+  const d = dbWithArticles([]);
+  const e = d.byId.get('RU-eq-AK-630');
+  const src = ['JP-WJ-izumo'];
+  const secs = [{ role: '概要', v: '装備の解説（試験の文）', src, conf: 'low', asof: '2026-12-22' }, { role: '名前の由来', v: '由来（試験の文）', src, conf: 'low', asof: '2026-12-22' }];
+  const by = withEquipmentArticles(d, { CN: {}, RU: {} }, { [e.id]: secs });
+  assert.deepEqual(by, { CN: { [e.id]: secs }, RU: {} }, 'ロシアの装備でも、載せている艦級の国の頁の解説に入る');
+  addArticles(d, 'RU', { [e.id]: secs });
+  assert.ok(!d.articles.has(e.id), '載せない国の頁には足さない');
+  const [n0] = estimate(d, e);
+  addArticles(d, 'CN', by.CN);
+  const body = bookBody(d, e.id, 'CN');
+  const at = body.indexOf('<section class="sec art"><h2>解説</h2>');
+  assert.ok(at >= 0 && at < body.indexOf('<h2>概要</h2>') && body.indexOf('class="gallery"') < at);
+  assert.ok(body.includes('（名前の由来）') && body.slice(body.indexOf('class="srcsum"')).includes('>JP-WJ-izumo</a>'));
+  assert.ok(estimate(d, e)[0] > n0, '高さの見込みに解説の分を足す');
 });
 
 test('使い方の頁：「解説」の説明（運営が書いた文・CC BY-SA 4.0・数字はデータベースの値・割れは割れと書く）', () => {

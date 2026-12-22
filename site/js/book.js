@@ -241,7 +241,7 @@ function specDigest(c) {
 }
 
 /**
- * 艦級の解説（写真のすぐ下・「概要」の表の上）。初めは 1 節目（概要）の本文だけを見せ、
+ * 艦級・装備の解説（写真のすぐ下・「概要」の表の上）。初めは 1 節目（概要）の本文だけを見せ、
  * 「続きを読む（節の名）」を押すと残りの節が小見出し付きで開く。確度の印は小見出しの横（1 節目は「解説」の見出しの下の本文の末尾）。
  * 値ごとの出典の記号と時点は、ほかの値と同じく表示の設定に従う（既定は隠す）。解説の無い艦級は何も出さない
  */
@@ -436,6 +436,7 @@ function eqBody(db, e, country) {
   return join([
     galleryHtml(db.mediaFor.get(e.id), db.imgFiles),
     labels.length ? `<p class="ns-note">${labels.map((l) => `<span class="chip chip-ns">${esc(l)}</span>`).join('')}<span>の札の値は艦載型の数字ではない</span></p>` : '',
+    articleHtml(db, e.id),
     sec('概要', kv([
       claimsRow('種類', e.kind, { fmt: fk }),
       claimsRow('名前', e.name_ja, { fmt: fText }),
@@ -448,7 +449,7 @@ function eqBody(db, e, country) {
     ]) + rowNote(e.note)),
     sec('性能', kv(perfRows)),
     sec(`載せている艦級 ${byCls.size}`, usersHtml, 'sec-wide'),
-    srcSummaryHtml(db, [e], country),
+    srcSummaryHtml(db, [e, db.articles?.get(e.id) ?? []], country),
   ]);
 }
 
