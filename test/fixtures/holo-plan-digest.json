@@ -52,17 +52,17 @@
   "digest": "ecb621c2306693c1"
  },
  "CN-cls-052DL": {
-  "input": "dc41f368ec888933",
-  "tris": 6924,
+  "input": "5577e359d9d782e1",
+  "tris": 6908,
   "segs": {
-   "b": 1561,
+   "b": 1546,
    "m": 1290,
    "d": 1273,
    "a": 30,
-   "sw": 15848,
+   "sw": 16258,
    "sa": 32
   },
-  "digest": "6aaedaeb3bd18261"
+  "digest": "94934e98356b45be"
  },
  "CN-cls-054A": {
   "input": "1446459bdd416607",
@@ -117,17 +117,17 @@
   "digest": "0273a7541aa81349"
  },
  "CN-cls-056A": {
-  "input": "21c20f17a36924c6",
+  "input": "935635f3fd7cbb29",
   "tris": 6128,
   "segs": {
    "b": 978,
    "m": 1220,
    "d": 1210,
    "a": 30,
-   "sw": 17554,
+   "sw": 18518,
    "sa": 56
   },
-  "digest": "bc16e1f7defe3c6a"
+  "digest": "84e9f1f2a1d38473"
  },
  "JP-cls-akizuki": {
   "input": "74ebab46f95cd36a",
