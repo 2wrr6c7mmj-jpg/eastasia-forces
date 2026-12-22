@@ -2,230 +2,703 @@
  "class": "TW-cls-perry",
  "sources": [
   {
+   "id": "P1",
+   "kind": "photo",
+   "name": "DVIDS 825968「USS Halyburton [Image 1 of 34]」（U.S. Navy photo by Petty Officer 2nd Class Jamar Perry、2012-12-22、パブリックドメイン）。USS Halyburton（FFG-40）の右舷の斜め前",
+   "url": "https://www.dvidshub.net/image/825968",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 1192199「USS Simpson activity [Image 1 of 4]」（U.S. Navy photo by Petty Officer 2nd Class SALT CEBE、2014-03-20、パブリックドメイン）。USS Simpson（FFG-56）の右舷の斜め前",
+   "url": "https://www.dvidshub.net/image/1192199",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 1148063「USS Taylor deploys [Image 2 of 4]」（U.S. Navy photo by Petty Officer 1st Class Marcus Stanley、2014-01-08、パブリックドメイン）。USS Taylor（FFG-50、のちの台湾の「銘傳」）の左舷の斜め後ろ",
+   "url": "https://www.dvidshub.net/image/1148063",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "DVIDS 970435「USS Nicholas operations [Image 2 of 2]」（U.S. Navy photo by Petty Officer 2nd Class Nicholas Scott, Digital Media、2013-01-20、パブリックドメイン）。USS Nicholas（FFG-47）の右舷の斜め後ろ",
+   "url": "https://www.dvidshub.net/image/970435",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P5",
+   "kind": "photo",
+   "name": "DVIDS 802196「Chicago Navy Week [Image 3 of 3]」（U.S. Navy photo by Mass Communication Specialist 1st Class Douglas Mappin、2012-08-14、パブリックドメイン）。USS De Wert（FFG-45）の右舷の斜め後ろ",
+   "url": "https://www.dvidshub.net/image/802196",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P6",
+   "kind": "photo",
+   "name": "DVIDS 1150500「USS Elrod deployment」（U.S. Navy photo by Petty Officer 3rd Class Amber Donnelly、2014-01-14、パブリックドメイン）。USS Elrod（FFG-55）の右舷の斜め前",
+   "url": "https://www.dvidshub.net/image/1150500",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P7",
+   "kind": "photo",
+   "name": "DVIDS 407884「USS Thach [Image 2 of 2]」（U.S. Navy photo by Stuart Phillips、2011-05-26、パブリックドメイン）。USS Thach（FFG-43）の右舷の斜め前",
+   "url": "https://www.dvidshub.net/image/407884",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P8",
+   "kind": "photo",
+   "name": "DVIDS 970434「USS Nicholas operations [Image 1 of 2]」（U.S. Navy photo by Petty Officer 2nd Class Nicholas Scott, Digital Media、2013-01-20、パブリックドメイン）。USS Nicholas（FFG-47）の艦尾",
+   "url": "https://www.dvidshub.net/image/970434",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P9",
+   "kind": "photo",
+   "name": "DVIDS 1192202「USS Simpson activity [Image 4 of 4]」（U.S. Navy photo by Petty Officer 2nd Class SALT CEBE、2014-03-20、パブリックドメイン）。USS Simpson（FFG-56）の艦尾",
+   "url": "https://www.dvidshub.net/image/1192202",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P10",
+   "kind": "photo",
+   "name": "DVIDS 1148062「USS Taylor deploys [Image 1 of 4]」（U.S. Navy photo by Petty Officer 1st Class Marcus Stanley、2014-01-08、パブリックドメイン）。USS Taylor（FFG-50）の格納庫と近接防御",
+   "url": "https://www.dvidshub.net/image/1148062",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P11",
+   "kind": "photo",
+   "name": "DVIDS 825950「USS Halyburton [Image 32 of 34]」（U.S. Navy photo by Petty Officer 2nd Class Jamar Perry、2012-12-27、パブリックドメイン）。USS Halyburton（FFG-40）の 76 mm 砲",
+   "url": "https://www.dvidshub.net/image/825950",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
    "id": "D1",
    "kind": "drawing",
    "name": "AFV Club SE70007（1/700 US Navy Oliver Hazard Perry class frigate、FFG-60）の説明書の塗装図（右舷の側面と平面）",
    "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
   }
  ],
- "src": "D1",
- "conf": "C",
+ "src": "P1",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "D1",
+   "src": "P1",
    "conf": "B",
-   "note": "甲板の縁の半幅（平面、最大 7.05 m）・舷の縁の高さ（艦尾 4.9 m、中ほど 4.8〜5.0 m、艦首の先 9.1 m）・艦尾の傾いた端（水線 3.2 m）・艦首の材（水線 130.5 m）・船底（−4.85 m）と艦首の下のソナーの膨らみ（−6.4 m）は図面から読んだ（図は水面下まで描く。台に隠れる所は線をつないだ）。断面の丸み・舵・推進器・軸は推定・置かない。2 巡目：艦首の舷の壁（121.8〜138.8 m、壁の上 7.85 m から 9.1 m、内の甲板 6.3 m から 8.3 m。後ろの端は 119〜121.8 m で甲板へ下ろした）を図面の側面の線から足した（壁の厚さ 0.25 m と後ろの端の斜めは推定）"
+   "note": "写真 7 枚（FFG-40・56・50・47・45・55・43）の向きをまとめて解いて読んだ：甲板の縁の高さ（艦尾 3.65 m・格納庫 3.75 m・中央 4.2 m・艦橋 5.2 m・舷の壁の段 6.55→7.8 m（艦尾から 118 m）・艦首の先 9.15 m）、艦首の材の水線（128.8 m）、艦尾の端（甲板で半幅 4.9 m、水線は 3.2 m）、甲板の縁の半幅（中央 7.0 m・艦橋 6.6 m・舷の壁の段 4.5 m）。前の版の図面（D1）は水線が艦尾の側で約 1 m 低かった。水面下の深さ・艦首の下のソナーの膨らみは図面 D1 とデータの喫水から、断面の丸みは型の推定。艦尾の外板は実艦では下へ約 0.7 m すぼむが、道具の型でまっすぐにした。舵・推進器は置かない"
   },
   {
-   "node": "ss-main",
+   "node": "ss-flightdeck",
    "kind": "superstructure",
-   "name": "上部構造（格納庫から艦橋の前まで）",
-   "src": "D1",
-   "conf": "B",
-   "note": "図面：側面の格納庫の後ろの壁（27.3 m）・屋根 10.0 m・前の壁（98.6〜99.0 m）と、平面の明るい屋根の外形（格納庫は舷近くまで、57〜72 m は中心線から 4.0 m、主マストの根元 5.8 m、艦橋の前の角を落とす）"
-  },
-  {
-   "node": "ss-bridge",
-   "kind": "superstructure",
-   "name": "艦橋の段",
-   "src": "D1",
+   "name": "飛行甲板（上甲板から一段高い）",
+   "src": "P8",
    "conf": "C",
-   "note": "図面：側面の艦橋の屋根 13.0 m と平面の六角の外形（88.6〜99.0 m）"
+   "note": "FFG-47・56 の艦尾の写真で、係船の甲板の前に高さ約 0.7 m の壁と一段高い甲板が見える。前後の位置は推定"
+  },
+  {
+   "node": "ss-flightdeck-fwd",
+   "kind": "superstructure",
+   "name": "飛行甲板の前の部分",
+   "src": "P8",
+   "conf": "C",
+   "note": "格納庫の前の甲板。高さは推定"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの壁 27.5 m・前の端 47.25 m・屋根 9.4 m・壁は舷とほぼ同じ面（半幅 6.94 m）。7 枚で合わせ、読みの差は 0.3 m ほど"
+  },
+  {
+   "node": "ss-mid-1",
+   "kind": "superstructure",
+   "name": "中央の甲板室（後ろ、砲の台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "壁の半幅は写真の窓（62.5 m で 3.65 m）・通風筒（52.6 m で 5.5 m、81 m で 5.0 m）の位置から。絞りの形は図面 D1。屋根は艦首へ上がる線を 0.1〜0.2 m の段で分けた"
+  },
+  {
+   "node": "ss-mid-2",
+   "kind": "superstructure",
+   "name": "中央の甲板室（中ほど）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mid-3",
+   "kind": "superstructure",
+   "name": "中央の甲板室（主マストの下）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mid-4",
+   "kind": "superstructure",
+   "name": "中央の甲板室（前の塔の下）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge-low",
+   "kind": "superstructure",
+   "name": "艦橋の下の段（前の面と両舷の張り出し）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の面 97.3 m（半幅 4.6 m）、斜めの面、舷まで出る側の板（95〜96.2 m、半幅 6.55 m）。FFG-40・55・43 の 3 枚で合わせた"
+  },
+  {
+   "node": "ss-wing-plate-s",
+   "kind": "superstructure",
+   "name": "艦橋の横の丸く切り欠いた側の板（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "切り欠きの線は FFG-40 の右舷の写真（89.8 m・6.05 m から 95 m・10.4 m）"
+  },
+  {
+   "node": "ss-wing-bulwark-s",
+   "kind": "superstructure",
+   "name": "艦橋のウイングの壁（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "上の縁 11.9 m。上の帯は少し外へ開く"
+  },
+  {
+   "node": "ss-wing-plate-p",
+   "kind": "superstructure",
+   "name": "艦橋の横の丸く切り欠いた側の板（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "切り欠きの線は FFG-40 の右舷の写真（89.8 m・6.05 m から 95 m・10.4 m）。FFG-50 の左舷の写真で同じ形"
+  },
+  {
+   "node": "ss-wing-bulwark-p",
+   "kind": "superstructure",
+   "name": "艦橋のウイングの壁（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "上の縁 11.9 m。上の帯は少し外へ開く"
+  },
+  {
+   "node": "ss-wheelhouse",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の面 97.25 m に窓 3 枚、両脇の斜めの面に 3 枚ずつ。側面の後ろの方の幅は推定"
+  },
+  {
+   "node": "ss-bridge-eave",
+   "kind": "superstructure",
+   "name": "操舵室の屋根のひさし",
+   "src": "P1",
+   "conf": "B",
+   "note": "縁 13.0〜13.1 m、上は内へ傾く"
+  },
+  {
+   "node": "ss-bridge-roof",
+   "kind": "superstructure",
+   "name": "操舵室の屋根の壁で囲った台",
+   "src": "P1",
+   "conf": "B",
+   "note": "壁の上 14.1〜14.2 m"
   },
   {
    "node": "ss-funnel",
    "kind": "superstructure",
    "name": "煙突",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の黒い頭の台形（10 m で 40〜47.3 m、12.5 m で 41.2〜46.5 m）と平面の楕円の囲い（中心線から 2.8 m）。2 巡目で平面の楕円の形にした"
+   "src": "P1",
+   "conf": "B",
+   "note": "外形は 4 枚の見かけの幅から（足元の前後 8.8 m・左右 4.3 m、上 11.85 m）"
   },
   {
-   "node": "eq-dome-mid",
-   "kind": "equipment",
-   "name": "主マストの後ろの覆い（三脚の上）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の白い球（13.5〜15.5 m）と下の脚（64.0〜65.9 m、13 m で集まる）、平面の円と四角の台（64.9 m）。脚は 3 本にした（前 1 本・後ろ 2 本、左右の開きは推定）"
+   "node": "eq-dome-mid-base",
+   "kind": "superstructure",
+   "name": "衛星通信の覆いの角錐の台",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40・50 の写真"
   },
   {
-   "node": "eq-dome-fwd",
-   "kind": "equipment",
-   "name": "主マストの後ろの覆い（前、三脚の上）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の白い球（14.6〜16.5 m、68.7 m）と三脚（67.2〜70.1 m、14.6 m で集まる）、平面の円と Y の形の脚（前 1 本・後ろ 2 本、中心線から 1.6 m）。成功級では雄風と重なるので省いたが、ペリー級には雄風が無いので置いた"
-  },
-  {
-   "node": "eq-dome-hangar",
-   "kind": "equipment",
-   "name": "格納庫の上の小さい覆い",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の白い球（13.7〜15.5 m、37.1 m）と平面の円（36.1 m）"
-  },
-  {
-   "node": "eq-mast-aft",
-   "kind": "equipment",
-   "name": "格納庫の上の柱",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の細い柱（30.1 m、24 m まで）"
-  },
-  {
-   "node": "eq-mast-funnel",
-   "kind": "equipment",
-   "name": "煙突の上の柱",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の細い柱（42.6 m、26.7 m まで）"
-  },
-  {
-   "node": "eq-mast-main-lattice",
-   "kind": "equipment",
-   "name": "主マストの格子（脚 4 本・筋かい・横の材）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の格子の塔（10 m で 73.5〜78.6 m、25 m で 74.3〜76.3 m、X の筋かい）。1 巡目の板の塔を格子にした。左右の開き（±2.2 m から ±0.9 m）・段の高さ・太さは推定"
-  },
-  {
-   "node": "eq-mast-main-top",
-   "kind": "equipment",
-   "name": "主マストの台・柱・桁と小さいアンテナ",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の下の台（25 m、70.9〜78.9 m）と台の上の白い覆い（77.1〜78.7 m）、上の台（28.0〜28.4 m、72.1〜78.2 m）、後ろの端の T の形の小さいアンテナ（72.0〜72.7 m、29.4〜29.8 m。SPS-55 と推定）、柱（37.4 m まで）と頂の横木（37.3 m）。平面の柱を横切る線（74.6〜75.2 m、中心線から 6.3 m）を桁と読み、高さは側面の柱の途中の横木（34.3 m）とした（推定）。台の幅は推定"
-  },
-  {
-   "node": "eq-mast-fwd-lattice",
-   "kind": "equipment",
-   "name": "前の塔の格子（脚 4 本・筋かい・横の材）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の格子の塔（83.7〜86.8 m、19.8 m まで、X の筋かい 3 段）。1 巡目の板の塔を格子にした。左右の開き（±1.5 m から ±1.3 m）は推定"
-  },
-  {
-   "node": "eq-stir",
-   "kind": "equipment",
-   "name": "射撃指揮レーダー（STIR）と台",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の台（19.75〜20.3 m）・台の柱・黒い皿（84.2〜86.0 m、21.5〜24.2 m）と前へ出る腕と三角の頭（88.9 m まで）、平面の前へ凹んだ三日月の皿（中心線から 3.3 m）。皿は 3 枚の板にした（曲がりの大きさは推定）"
-  },
-  {
-   "node": "eq-mk92-dome",
-   "kind": "equipment",
-   "name": "艦橋の上の射撃指揮装置の覆い（Mk 92）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の白い球（17.0〜19.3 m）と下の格子の台（91〜93.3 m で 13 m から細くなる）、平面の円（91.7 m）。台は円錐台にした"
-  },
-  {
-   "node": "eq-bridge-top",
-   "kind": "equipment",
-   "name": "艦橋の屋根の丸い台（両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の艦橋の屋根の両舷の八角（94〜96 m、中心線から 2〜3.8 m）と側面の低い箱（13.0〜13.8 m）。高さは推定"
-  },
-  {
-   "node": "eq-bridge-poles",
-   "kind": "equipment",
-   "name": "艦橋の屋根の柱 2 本",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の柱 2 本（97.6 m で 20.5 m まで、96.4 m で 17 m まで）。左右の位置は推定"
-  },
-  {
-   "node": "eq-slq32",
-   "kind": "equipment",
-   "name": "電子戦装置（SLQ-32、両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の艦橋の両舷の白い八角（89.6〜92.5 m、中心線から 3.6〜4.9 m）。側面の艦橋の上の箱（13〜15 m）。形は箱にした（厚み・高さは推定）"
-  },
-  {
-   "node": "eq-mk13-base",
-   "kind": "equipment",
-   "name": "Mk 13 発射機の弾庫の頂と台",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の発射機の大きい円（107.6 m、半径 2.7 m）と側面の黒い弾庫の頂（6.2〜6.8 m）。発射機の腕の高さ（9.3〜9.6 m）に合わせて台を 0.4 m 足した（推定）"
-  },
-  {
-   "node": "eq-hangar-doors",
-   "kind": "equipment",
-   "name": "格納庫の扉（2 枚）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の格納庫の後ろの壁（27.3 m、屋根 10.0 m）。ペリー級の 2 つ並んだ格納庫の扉として、壁の前に薄い板を置いた（幅・高さは推定）"
-  },
-  {
-   "node": "eq-boat-davits",
-   "kind": "equipment",
-   "name": "作業艇の吊り柱（両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の艇の上の吊り柱（66〜71.5 m、上部構造の壁から）。形・高さは推定"
-  },
-  {
-   "node": "eq-rafts",
-   "kind": "equipment",
-   "name": "救命筏の筒（両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の縞の筒（格納庫の屋根の縁の 42.5〜44.4・45.4〜47.2 m、艦橋の横の甲板の縁の 92.3〜93.6 m、中心線から 6.0〜6.8 m）。高さは推定"
+   "node": "eq-mast-platform-low",
+   "kind": "superstructure",
+   "name": "主マストの下の台（24.3 m）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の先（70.1 m・3.6 m）・前の先（78.7 m）・左舷の先（70.4 m・−3.7 m）を 2〜3 枚ずつで合わせた"
   },
   {
    "node": "eq-funnel-caps",
    "kind": "equipment",
-   "name": "煙突の排気口（2 本）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の煙突の中の 2 つの円（43.6〜44 m、中心線から 1.2 m）。高さは推定"
+   "name": "煙突の排気の筒（2 本）",
+   "src": "P1",
+   "conf": "B",
+   "note": "筒の中心 42.3・45.8 m、上 12.75 m（3 枚で合わせた）"
   },
   {
-   "node": "eq-deck-fittings",
+   "node": "eq-funnel-louvres",
    "kind": "equipment",
-   "name": "揚錨機・係船柱・艦尾の巻き揚げ機",
-   "src": "D1",
+   "name": "煙突の横の吸気の格子（両舷）",
+   "src": "P1",
    "conf": "C",
-   "note": "図面：平面の前甲板の円（119.3 m、鎖の先）と点の組（124.5 m・131.3 m）、艦尾の甲板の円（2.6 m）と点の組（3.3 m）。大きさは推定"
+   "note": "FFG-40・47 の写真で縦長の角の丸い格子が並ぶ。数と位置は右舷の写真、左舷は写し（推定）"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "P6",
+   "conf": "B",
+   "note": "前 3 枚・斜め 3 枚ずつ。その後ろの 2 枚ずつは位置が推定"
+  },
+  {
+   "node": "eq-wall-fittings-s",
+   "kind": "equipment",
+   "name": "右舷の壁の通風筒・扉・はしご・管・ロッカー・記章の板",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の右舷の写真（通風筒・窓・はしごの前後は 2〜4 枚で合わせた）。記章の板は米海軍の姿で、台湾で付くかは分からない"
+  },
+  {
+   "node": "eq-wall-fittings-p",
+   "kind": "equipment",
+   "name": "左舷の壁の扉・管・記章の板・小さい台",
+   "src": "P3",
+   "conf": "C",
+   "note": "FFG-50 テイラーの左舷の写真（台湾に渡った艦そのもの、2014 年）"
+  },
+  {
+   "node": "eq-hangar-side-s",
+   "kind": "equipment",
+   "name": "格納庫の右舷の窓と吸気の格子",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の写真で前後と高さを読み、FFG-47・45 で確かめた"
+  },
+  {
+   "node": "eq-hangar-side-p",
+   "kind": "equipment",
+   "name": "格納庫の左舷の窓と吸気の格子",
+   "src": "P3",
+   "conf": "A",
+   "note": "FFG-50 テイラーの左舷の写真で前後と高さを読んだ"
+  },
+  {
+   "node": "eq-hangar-doors",
+   "kind": "equipment",
+   "name": "格納庫の扉（2 枚、巻き上げ）と枠",
+   "src": "P3",
+   "conf": "A",
+   "note": "FFG-50 テイラーと FFG-47 の写真で、扉は中心線から 1.9〜6.25 m・上 8.25 m"
+  },
+  {
+   "node": "eq-hangar-aft",
+   "kind": "equipment",
+   "name": "着艦の管制室・はしご・灯・スピーカー（格納庫の後ろの壁）",
+   "src": "P4",
+   "conf": "B",
+   "note": "管制室の箱は中心線の両側 0.9 m・6.4〜8.7 m（FFG-50・47 で合う）。灯・スピーカーの数は写真、細かい位置は推定"
+  },
+  {
+   "node": "eq-ciws-base",
+   "kind": "equipment",
+   "name": "近接防御の台の室と着艦の姿勢の指示器",
+   "src": "P10",
+   "conf": "B",
+   "note": "FFG-50 の写真で、格納庫の屋根の後ろの縁の上の室（幅 3.7 m）と横に長い棒"
   },
   {
    "node": "eq-ciws",
    "kind": "equipment",
    "name": "近接防御（ファランクス）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の格納庫の屋根の後ろの台（28.6〜29.6 m）と平面の白い円（29.5 m）。砲身を後ろへ向けた（推定）。形は部品の表"
+   "src": "P10",
+   "conf": "B",
+   "note": "位置 30.1 m・覆いの上 14.26 m（5 枚で合わせた）。形は FFG-50 の近い写真の比から（横の光学装置は米海軍の Block 1B の姿）。砲身は後ろへ向けた"
   },
   {
    "node": "eq-mk75",
    "kind": "equipment",
    "name": "76 mm 砲（Mk 75、オート・メラーラ 76 mm）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の砲塔の円（55.2 m、半径 1.4 m）と側面の砲塔（53.5〜57 m、10〜12 m）・砲身（後ろへ 49.8 m まで）。形は部品の表"
+   "src": "P11",
+   "conf": "B",
+   "note": "砲塔の中心 54.8 m・上 11.9 m、砲口は後ろ向きで 48.5 m（4 枚）。丸い覆いと砲身の球は FFG-40 の射撃の写真（DVIDS 825950）の形"
   },
   {
    "node": "eq-mk13",
    "kind": "equipment",
-   "name": "Mk 13 単装発射機",
+   "name": "Mk 13 単装発射機（弾庫の頂・回る台・腕）",
    "src": "D1",
    "conf": "C",
-   "note": "図面：平面の発射機（107.8 m、腕は前へ 110 m まで）と側面の腕（9.3〜9.6 m）。形は部品の表"
+   "note": "写真（2011〜2014 年の米海軍）では発射機が撤去され、丸い蓋だけが残る。データの「台湾への移管の前に戻した」（英 WP）に従って置いた。位置（107.2 m）と腕（105〜110 m）は図面 D1、弾庫の丸い頂は写真の蓋（102〜110 m の間、直径約 6 m）。腕・台の形は推定"
+  },
+  {
+   "node": "eq-mk32-s",
+   "kind": "equipment",
+   "name": "Mk 32 3 連装魚雷発射管（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の右舷の写真で管の束が 57.7〜61.5 m"
+  },
+  {
+   "node": "eq-mk32-p",
+   "kind": "equipment",
+   "name": "Mk 32 3 連装魚雷発射管（左舷）",
+   "src": "P3",
+   "conf": "C",
+   "note": "FFG-50 の左舷の写真で、艇の甲板の下の覆いを掛けた物（64.7〜69.9 m）を発射管と読んだ（推定）"
+  },
+  {
+   "node": "eq-boat-deck",
+   "kind": "equipment",
+   "name": "艇の甲板（左舷だけ）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50 の左舷の写真：54〜74 m・上面約 6.9 m・舷の縁まで。右舷の写真（FFG-40・56・47）には無い。前の版は両舷に艇を置いていた"
+  },
+  {
+   "node": "eq-boat",
+   "kind": "equipment",
+   "name": "作業艇（複合艇、左舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50 の写真で 67.7〜74 m・上 9 m。吊り下げた姿"
+  },
+  {
+   "node": "eq-boat-crane",
+   "kind": "equipment",
+   "name": "艇のクレーン（左舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50 の写真で、柱 62.7 m・上 11.3 m、腕は前へ 68.8 m・12.3 m"
+  },
+  {
+   "node": "eq-dome-aft",
+   "kind": "equipment",
+   "name": "煙突の後ろの衛星通信の覆い（2 つ）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50 と 56 の写真で 2 つ（FFG-40・47・45 は 1 つ）。右の物の位置は 2 枚で合い、左の物の左右は推定。台湾へ移った後に残るかは分からない"
+  },
+  {
+   "node": "eq-dome-mid",
+   "kind": "equipment",
+   "name": "衛星通信の覆い（角錐の台の上）",
+   "src": "P1",
+   "conf": "B",
+   "note": "中心 64.2 m・上 14.2 m（5 枚）。米海軍の 2011〜2014 年の姿"
+  },
+  {
+   "node": "eq-dome-fwd",
+   "kind": "equipment",
+   "name": "衛星通信の覆い（傾いた柱の上）",
+   "src": "P1",
+   "conf": "B",
+   "note": "中心 67.2 m・上 15.7 m（6 枚）。米海軍の 2011〜2014 年の姿"
+  },
+  {
+   "node": "eq-stack-s",
+   "kind": "equipment",
+   "name": "右舷の補助の排気の筒",
+   "src": "P1",
+   "conf": "B",
+   "note": "中心 72.3 m・右舷 4.4 m・上 13.8 m（5 枚）。左舷の写真（FFG-50）では左舷に無い"
+  },
+  {
+   "node": "eq-searchlight",
+   "kind": "equipment",
+   "name": "大きい探照灯（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40・55・43 の右舷、FFG-50 の左舷の写真で円い灯。前後は 1 枚ずつの読みで 80〜84 m と開く（推定）"
+  },
+  {
+   "node": "eq-mast-main-lattice",
+   "kind": "equipment",
+   "name": "主マストの格子（脚 4 本・筋かい・太い導波管の筒・はしご）",
+   "src": "P1",
+   "conf": "B",
+   "note": "脚は 3 枚（FFG-40・56・45）の線から（10 m で前後 72.8〜77.8 m、25 m で 72.8〜75.3 m）。左右の開きは推定を含む。太い筒は中心線から右舷へ 0.7 m（4 枚）で、22 m の所で折れる"
+  },
+  {
+   "node": "eq-mast-house",
+   "kind": "equipment",
+   "name": "主マストの下の室とロッカー",
+   "src": "P3",
+   "conf": "C",
+   "note": "FFG-50 の左舷と FFG-40 の右舷の写真で、マストの足元の角ばった室と白いロッカー。大きさは推定"
+  },
+  {
+   "node": "eq-mast-platform-low-rail",
+   "kind": "equipment",
+   "name": "下の台の手すりと支え",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-satcom-mast",
+   "kind": "equipment",
+   "name": "マストの台の衛星通信の覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "中心 76.9 m・25.1 m（5 枚で 0.2 m 以内）"
+  },
+  {
+   "node": "eq-yard",
+   "kind": "equipment",
+   "name": "主マストの上の桁（両舷の先に前後へ延びる通路）",
+   "src": "P7",
+   "conf": "A",
+   "note": "両舷 5.2 m・前後 70.1〜77.7 m・27.4 m（7 枚で合わせた）。通路の間の渡りは 73 m（FFG-50・43）"
+  },
+  {
+   "node": "eq-yard-antennas",
+   "kind": "equipment",
+   "name": "桁の風向計・棒のアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "風向計は両舷の前の先、棒は左舷（FFG-40・56・43）"
+  },
+  {
+   "node": "eq-sps55",
+   "kind": "equipment",
+   "name": "対水上レーダー（SPS-55）",
+   "src": "P1",
+   "conf": "A",
+   "note": "76.0 m・28.7 m（6 枚で 0.1 m 以内）。向きは推定"
+  },
+  {
+   "node": "eq-mast-pole",
+   "kind": "equipment",
+   "name": "主マストの頂の柱（円い板・短い桁・小さいアンテナ・はしご）",
+   "src": "P1",
+   "conf": "A",
+   "note": "頂の円い板 35.2 m・73.9 m（6 枚で 0.2 m 以内）。前の版の図面は 37.4 m だった"
+  },
+  {
+   "node": "eq-gaff",
+   "kind": "equipment",
+   "name": "旗の斜めの棒（主マストの後ろ）",
+   "src": "P5",
+   "conf": "B",
+   "note": "先は 66 m・28 m（FFG-45・47・50 の 3 枚）"
+  },
+  {
+   "node": "eq-tower-fwd",
+   "kind": "equipment",
+   "name": "前の塔（SPS-49 の格子の台）",
+   "src": "P1",
+   "conf": "A",
+   "note": "脚は 3 枚の線（読みの差 0.1 m）：10 m で前後 82.6〜85.1 m、台は 19.4 m・中心 83.9 m（5 枚）。前の版はこの塔に STIR を、主マストに SPS-49 を置いていたが、写真では SPS-49 がこの塔にある"
   },
   {
    "node": "eq-sps49",
    "kind": "equipment",
-   "name": "対空レーダー（SPS-49）",
+   "name": "対空レーダー（SPS-49、網の反射鏡）",
+   "src": "P2",
+   "conf": "B",
+   "note": "軸 83.9 m、面は 21.9〜24.4 m・幅 7.3 m（FFG-56 の真正面に近い向きと FFG-40・45 の横向き）。面を前へ向けた。前の版は 1 枚の板で、主マストの上に置いていた"
+  },
+  {
+   "node": "eq-mk92-base",
+   "kind": "equipment",
+   "name": "射撃管制の覆いの台（格子の脚と円い台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "台 15.8 m（5 枚）"
+  },
+  {
+   "node": "eq-mk92-dome",
+   "kind": "equipment",
+   "name": "射撃管制装置の覆い（Mk 92 CAS）",
+   "src": "P1",
+   "conf": "A",
+   "note": "合わせ目の帯 91.1 m・18.0 m（7 枚で合わせた）。上が丸く下がすぼむ卵の形、直径 2.8 m"
+  },
+  {
+   "node": "eq-bridge-deck-rail",
+   "kind": "equipment",
+   "name": "操舵室の屋根の手すりと後ろの柱の室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-slq32",
+   "kind": "equipment",
+   "name": "電子戦装置（SLQ-32、両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "中心 90.2 m・両舷 4.2 m・14.5 m（5 枚）。台湾の 2 隻のデータに電子戦の行は無く、米海軍の姿"
+  },
+  {
+   "node": "eq-roof-ducts",
+   "kind": "equipment",
+   "name": "操舵室の後ろの傾いた筒（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "FFG-40・50・47 の写真で、覆いの台の後ろの両舷に傾いた角の筒。左右の距離は推定"
+  },
+  {
+   "node": "eq-bridge-antennas",
+   "kind": "equipment",
+   "name": "操舵室の屋根の航海レーダー・棒のアンテナ 2 本・小さい覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "棒の足元は 95.1・97.2 m、先 22.2 m（4〜5 枚）。小さい覆いは FFG-55・56 の写真"
+  },
+  {
+   "node": "eq-m2",
+   "kind": "equipment",
+   "name": "12.7 mm 機関銃（4 挺）",
+   "src": "P1",
+   "conf": "C",
+   "note": "データの数。覆いを掛けた銃らしい物が、操舵室の屋根の両脇と格納庫の屋根の後ろの両脇（FFG-40・50）に見える所へ置いた。向きは推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の筒（両舷の格納庫の屋根と艦橋の横）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の右舷（格納庫の屋根の前の縁に 4 本・艦橋の横に 2 本）、FFG-50 の左舷で同じ。前の版より前後を直した"
+  },
+  {
+   "node": "eq-wing-deck",
+   "kind": "equipment",
+   "name": "艦橋の横の甲板・柱・灯の箱（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の右舷と FFG-50 の左舷の写真：甲板 10.4 m、柱 2 本（90.4・92.8 m）、箱（88 m）"
+  },
+  {
+   "node": "eq-bridge-face",
+   "kind": "equipment",
+   "name": "艦橋の前の面の管・扉・灯",
+   "src": "P1",
+   "conf": "C",
+   "note": "FFG-40・43 の写真。左舷の扉の位置は推定"
+  },
+  {
+   "node": "eq-roof-rails",
+   "kind": "equipment",
+   "name": "上部構造の屋根の手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-rails",
+   "kind": "equipment",
+   "name": "上甲板の縁の手すり（中央・前甲板・艦尾）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-nets",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の倒れる網の枠（立てた姿、両舷）",
+   "src": "P9",
+   "conf": "B",
+   "note": "FFG-50・47・56 の写真：下の縁 3.6 m・上 5.0〜5.2 m、片舷に約 15 枚。実艦の枠は舷の外へ約 0.4 m 出るが、全幅のデータを超えないよう舷の内に収めた"
+  },
+  {
+   "node": "eq-flightdeck-fittings",
+   "kind": "equipment",
+   "name": "飛行甲板の着艦の拘束装置の溝",
    "src": "D1",
    "conf": "C",
-   "note": "図面：側面の主マストの上の台の前の端の縦の縁（78.0 m、28.5〜32.6 m）と給電の腕・台（76.7〜78 m）を、面を前後へ向けた SPS-49 と読んだ（推定）。形は部品の表"
+   "note": "左右 2 本の溝の位置は推定（写真に甲板の上から見た物が無い）"
+  },
+  {
+   "node": "eq-stern-deck",
+   "kind": "equipment",
+   "name": "艦尾の甲板の係船の金具・巻き揚げ機・旗竿",
+   "src": "P8",
+   "conf": "B",
+   "note": "FFG-47・56 の艦尾の写真。旗竿の先は 0 m・8.6 m（FFG-50）。旗竿の先は全長を変えないよう艦尾の端で止めた"
+  },
+  {
+   "node": "eq-stern-ports",
+   "kind": "equipment",
+   "name": "艦尾の端の曳航の口（左舷の大きい筒・右舷の 2 つの口）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50・47・56 の写真：大きい筒は左舷 2.2 m・3.1 m（データの曳航ソナー SQR-19A）、2 つの口は右舷 3.1・4.1 m・1.7 m"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・係船柱・鎖・ハッチ・艦首の旗竿",
+   "src": "D1",
+   "conf": "C",
+   "note": "揚錨機と係船柱は図面 D1 の円と点。旗竿は写真（137.1 m、先 14.1 m）"
+  },
+  {
+   "node": "eq-bulwark-stays",
+   "kind": "equipment",
+   "name": "艦首の舷の壁の内の支え",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50・47 の写真で壁の内に斜めの支えが並ぶ。間隔は推定"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨と錨の窪みの枠（右舷だけ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40・43・55 の右舷の写真で 122.4〜124.9 m・2.8〜4.25 m。左舷の写真（FFG-50）には見えない。窪みは作れないので枠と板で示した"
+  },
+  {
+   "node": "eq-hull-ports",
+   "kind": "equipment",
+   "name": "舷の小さい口と艦首の先の曳航の口",
+   "src": "P1",
+   "conf": "B",
+   "note": "艦首の先の口は 136.7 m・7.9 m（FFG-40・43・55）"
+  },
+  {
+   "node": "eq-hull-strake",
+   "kind": "equipment",
+   "name": "舷の細い当て材と排水の口（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "FFG-40 の右舷・FFG-50 の左舷の写真で 42〜86 m・2.3〜3.7 m の 2 本の線"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "格納庫の屋根の棒のアンテナ（3 本）",
+   "src": "P3",
+   "conf": "B",
+   "note": "FFG-50 テイラーの並び（右舷の後ろの隅・右舷 37 m・左舷 35 m）。ほかの艦は後ろの物が左舷にある。左右は 1 枚の写真の線の上で決めたので推定を含む。先は約 21 m"
+  },
+  {
+   "node": "eq-roof-boxes",
+   "kind": "equipment",
+   "name": "格納庫の屋根と砲の前のロッカーなど",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に見える箱。大きさは推定"
   },
   {
    "node": "eq-srboc",
@@ -233,24 +706,8 @@
    "name": "デコイの発射機（Mk 36 SRBOC、両舷）",
    "src": "D1",
    "conf": "C",
-   "note": "図面：平面の主マストの前の両舷の斜めの筒の束（79.3〜81.5 m、中心線から 4.3〜5.5 m）と側面の筒（10〜11 m）。形は部品の表（Mk 137）"
-  },
-  {
-   "node": "eq-boat",
-   "kind": "equipment",
-   "name": "作業艇（両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の艇（67〜71.5 m、8.3〜9.7 m）と平面の左舷の艇（65.4〜74.5 m、中心線から 4.5〜6.6 m）。形は部品の表（7 m の作業艇）"
-  },
-  {
-   "node": "eq-mk32",
-   "kind": "equipment",
-   "name": "Mk 32 3 連装魚雷発射管（両舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の上部構造の細い所（57〜72 m）の舷の甲板の灰色の管の束（62.1〜67.4 m、4.3〜5.6 m）。data の Mk 32 ×2 を両舷に 1 基ずつ置いた。中心線からの距離（上部構造の壁 4.0 m と舷の縁 7.05 m の間）・向き（管の口を前）は推定。形は部品の表"
+   "note": "図面：平面の主マストの前の両舷の斜めの筒の束（79.3〜81.5 m）。写真では筒の束がはっきり読めず、位置は図面のまま。高さは写真の屋根に合わせた。形は部品の表（Mk 137）"
   }
  ],
- "note": "台湾が米海軍から買ったペリー級の 2 隻（もとテイラー FFG-50・ゲイリー FFG-51）は長船体型なので、ペリー級の長船体（FFG-60）の模型の説明書の塗装図を正として、船体・上部構造・装備の形と前後・高さ・幅を図面から起こした。成功級（TW-cls-chengkung）と同じ図で、全長だけデータの 138 m に合わせて前後を一律に 0.994 倍した（部品の値の注は図の上の m のまま）。2 巡目（2026-12-17）で、砲・発射機・レーダー・デコイ・艇・魚雷発射管を共有の部品に替え、格子のマスト・STIR の皿・2 つの三脚の覆い・艦首の舷の壁・揚錨機などを図面から足した（成功級の 2 巡目と同じ読み）。成功級だけの雄風・40 mm 砲・20 mm 機関砲は置かない。写真との照合はしていない。説明書の図は持たず、読んだ数値だけを使っている"
+ "note": "台湾が買った 2 隻（もとテイラー FFG-50・ゲイリー FFG-51）と同じ長船体型の、米海軍時代（2011〜2014 年）の写真から作った。FFG-50 の写真（P3・P10）は台湾の「銘傳」になった艦そのもの。7 枚の写真のカメラの向きを、左右対称の艦の点（艦首・艦尾・格納庫の角・桁の先・覆いなど）と一緒に解き、点ごとに 2〜7 枚の視線の交わりで前後・左右・高さを出した（合った点の差は多くが 0.1〜0.4 m）。前の版（模型の説明書の塗装図 D1）から、水線を約 1 m 直し、SPS-49 を主マストの上から前の塔へ移し、艇を左舷だけにした。台湾へ移った後に違うと分かる所：Mk 13 発射機は写真の時点で撤去されていたが、データに従って戻した。分からない所（衛星通信の覆い・電子戦装置・近接防御の型など）は米海軍時代の姿のまま。データの STIR は、この時期の写真のどの艦にも見えず、台湾で戻した位置を示す材料も無いので置いていない。ハープーンは Mk 13 から撃つので別の発射筒は無い。艦番号は米海軍の物なので描かない"
 }
