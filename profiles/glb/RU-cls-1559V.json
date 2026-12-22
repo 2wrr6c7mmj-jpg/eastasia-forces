@@ -133,7 +133,7 @@
    "node": "ss-bridge-wing",
    "kind": "superstructure",
    "name": "艦橋の張り出し",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2・P3：舷まで出る囲い（17〜18.3 m）。幅は推定"
   },
@@ -141,7 +141,7 @@
    "node": "ss-bridge2",
    "kind": "superstructure",
    "name": "操舵室",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：窓の並ぶ段、屋根 20.1 m。幅は推定"
   },
@@ -157,7 +157,7 @@
    "node": "ss-top",
    "kind": "superstructure",
    "name": "艦橋の上の甲板室",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P1（34.4〜41.6 m）・P2（24.2 m まで）。幅は推定"
   },
@@ -237,15 +237,15 @@
    "node": "eq-gantries",
    "kind": "equipment",
    "name": "洋上補給の門形の柱（2 組）",
-   "src": "P1",
+   "src": "P4",
    "conf": "C",
-   "note": "写真 P1（67.4 m・91.4 m。頭の前後の腕）・P2・P3（左右 2 本の柱を梁で結ぶ門形、頭 23.3 m）。左右の間は P2 の見え方から 15 m ほどとした（推定）"
+   "note": "写真 P1（67.4 m・91.4 m。頭の前後の腕）・P2〜P4（左右 2 本の柱を梁で結ぶ門形、頭 23.3 m）。左右の間は P2 の見え方から 15 m ほどとした（推定）"
   },
   {
    "node": "eq-vents",
    "kind": "equipment",
    "name": "甲板室の上の通風筒",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：頭の広がった筒 2 つ（12.5 m）。左右 2 列は推定"
   },
@@ -253,7 +253,7 @@
    "node": "eq-cranes",
    "kind": "equipment",
    "name": "前甲板のクレーン（2 基）",
-   "src": "P1",
+   "src": "P3",
    "conf": "C",
    "note": "写真 P2・P3（2 基、頭 16.6 m、前へ倒した腕）・P1（124 m）。左右の間は推定"
   },
@@ -269,7 +269,7 @@
    "node": "eq-foremast",
    "kind": "equipment",
    "name": "前のマスト",
-   "src": "P1",
+   "src": "P3",
    "conf": "C",
    "note": "写真 P2・P3（25.5 m まで）・P1（124〜126 m）"
   },
@@ -277,7 +277,7 @@
    "node": "eq-mast-base",
    "kind": "equipment",
    "name": "主マストの足元の台",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：前へ張り出す台（24.4 m）と支え。横の幅は推定"
   },
@@ -285,7 +285,7 @@
    "node": "eq-mainmast",
    "kind": "equipment",
    "name": "主マスト（段違いの柱）",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2・P3：太い柱（33.6 m）から後ろへ横に出て、上の細い柱が 41 m まで立つ。前後の位置は P1（34.7〜39 m）。高さは P2 の倍率を直した値（1 割ほどの誤差がありうる）"
   },
@@ -293,7 +293,7 @@
    "node": "eq-mast-yards",
    "kind": "equipment",
    "name": "主マストの桁とアンテナ",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2・P3：上の柱の桁 3 段と 34.5 m の長い桁、前の台の横に長いアンテナ 2 つ（航海レーダーと見られる）。横の幅は推定"
   },
@@ -301,7 +301,7 @@
    "node": "eq-funnel-top",
    "kind": "equipment",
    "name": "煙突の頭の排気筒",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：頭の筒（26.8 m）。数と左右は推定"
   },
