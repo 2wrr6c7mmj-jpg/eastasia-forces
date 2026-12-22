@@ -1,0 +1,345 @@
+{
+ "class": "TW-cls-yungfeng",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「ROCN Yung Chia (MHC-1302) Shipped at No.7 East Pier, Zuoying Naval Base 20161112a」（玄史生、艦番号 1302、左舷の前、岸壁から）",
+   "url": "https://commons.wikimedia.org/wiki/File:ROCN_Yung_Chia_%28MHC-1302%29_Shipped_at_No.7_East_Pier%2C_Zuoying_Naval_Base_20161112a.jpg",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "media": "TW-img-cls-yungfeng-1",
+   "date": "2016-11-12"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 4756・7072・32246・25982・48925・52930、2018〜2026 年の公開）",
+   "where": "左営の内港の北・東・南の岸壁（22.698, 120.274 のあたり）の、同じ級の 10 隻分（のべ。艦番号は読めない。長さ約 50 m・操舵室の明るい四角の屋根・後ろの円い枠で見分け、57 m の永靖級や、41 m の閩江級と取り違えない）",
+   "gsd_m": 0.276,
+   "terms": "Esri World Imagery から読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定（写真と衛星画像に写らない所）"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "1302 の写真（左舷の前）のカメラを、左営の同じ級の衛星画像 10 隻分と一緒に解き、甲板の縁の高さ（艦首 4.4 m・艦橋の前 4.0 m・後ろの甲板 3.8 m）と艦首の材の線を読んだ。甲板の縁の平面は衛星画像 5 隻分の平均。艦尾の甲板は 12.3 m より後ろで 1 段低い（衛星画像：艇の上の面が 2.4 m なので 1.5 m と見た）。全長 49.9 m・全幅 9.8 m は解説の値で、測った値（50.1 m・9.7〜10.0 m）と 3% 以内で合う。喫水・水線の幅・水面下の形・艦尾の板は推定。水面下の探知機の覆い・推進器・舵は材料が無く作らない"
+  },
+  {
+   "node": "ss-house",
+   "kind": "superstructure",
+   "name": "甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：前の面 36.75 m・後ろの端 22.8 m・上の縁 6.25 m。幅（中心線から 3.55 m）は、衛星画像 1 隻の側面の下の縁と、写真の前の面の右舷の端から"
+  },
+  {
+   "node": "ss-01-overhang",
+   "kind": "superstructure",
+   "name": "甲板室の上の甲板の後ろの張り出し",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 3 隻：甲板室の上の甲板は 21.2 m まで後ろへ延び、写真の側面の壁の後ろの端（22.8 m）より長い。写真でも壁の後ろに、日かげと横の線が見える"
+  },
+  {
+   "node": "ss-wing-p",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：甲板室の前の角（36.75 m）から斜めに外へ出て、33 m まで続く囲い（6.2〜7.5 m）。衛星画像：外の縁は中心線から 4.3 m"
+  },
+  {
+   "node": "ss-wing-s",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（右舷）",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像：左舷と対になる囲いの縁（33〜36.6 m、中心線から 4.2 m）。高さは左舷と同じにした"
+  },
+  {
+   "node": "ss-wheel",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：前へ傾いた窓の面（下 36.55 m・上 36.85 m）と、窓の下の面。左右は衛星画像の屋根（中心線から 2.7 m）から"
+  },
+  {
+   "node": "ss-wheel-roof",
+   "kind": "superstructure",
+   "name": "操舵室の屋根",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：明るい四角（30.1〜36.9 m、幅 5.4 m、8.75 m）。写真：屋根の縁の線（8.7〜8.9 m）と合う"
+  },
+  {
+   "node": "ss-aft-upper",
+   "kind": "superstructure",
+   "name": "操舵室の後ろの室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：操舵室の後ろの 1 段低い室（27.2 m まで、7.6 m）。右舷は左右対称に置いた"
+  },
+  {
+   "node": "ss-aft-slope",
+   "kind": "superstructure",
+   "name": "操舵室の後ろの斜めの面",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：屋根の後ろの端から後ろの室の上へ下りる斜めの線"
+  },
+  {
+   "node": "eq-overhang-posts",
+   "kind": "equipment",
+   "name": "張り出しの柱",
+   "src": "E1",
+   "conf": "C",
+   "note": "推定：張り出しを受ける柱"
+  },
+  {
+   "node": "eq-windows-front",
+   "kind": "equipment",
+   "name": "操舵室の前の窓（5 枚）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：前へ傾いた 5 枚の窓（7.7〜8.45 m、1 枚の幅約 0.6 m）"
+  },
+  {
+   "node": "eq-windows-side",
+   "kind": "equipment",
+   "name": "操舵室の側の窓（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の窓 5 枚（31.3〜36.6 m）。右舷は対称に置いた"
+  },
+  {
+   "node": "eq-wing-panel",
+   "kind": "equipment",
+   "name": "左舷の張り出しの暗い四角",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：張り出しの側面の黒い四角（34.9〜36.1 m、6.5〜7.1 m）。開いた窓か覆いかは読めない"
+  },
+  {
+   "node": "eq-door-p",
+   "kind": "equipment",
+   "name": "甲板室の扉と丸窓（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の扉（32.8〜33.5 m）と丸窓"
+  },
+  {
+   "node": "eq-lifebuoys",
+   "kind": "equipment",
+   "name": "救命浮環（左舷の 3 つ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：赤い輪 3 つ。穴は作らず円い板で示した"
+  },
+  {
+   "node": "eq-front-reel",
+   "kind": "equipment",
+   "name": "甲板室の前の面の巻き枠",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：前の面の左舷寄りの横の筒（5.4〜6.1 m）。索か管の巻き枠と見た"
+  },
+  {
+   "node": "eq-wing-lamps",
+   "kind": "equipment",
+   "name": "張り出しの後ろの柱と灯（両舷）",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：操舵室の両脇の横の短い腕（33 m、8.6 m）。写真：左舷の白い柱（6.4〜8.7 m）"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（柱と支え）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：立った柱（頂 17.7 m）、台から操舵室の後ろへ下りる 2 本の斜めの支え、後ろの 2 本の縦の支え（どちらも左右の対と見て、中心線から 0.7 m）。柱は中心線に置いた。衛星画像でも台の位置が合う"
+  },
+  {
+   "node": "eq-radar-platform",
+   "kind": "equipment",
+   "name": "レーダーの台",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：マストの前へ張り出す台（24.1〜27.8 m、11.1 m）。衛星画像の 10 隻分：同じ高さの明るい塊（23〜27.3 m、幅約 1.7 m）"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：台の上の白い棒のアンテナ（長さ約 3 m と読んだ。棒がほぼ左右を向いた姿、12 m）"
+  },
+  {
+   "node": "eq-mast-yards",
+   "kind": "equipment",
+   "name": "マストの桁とアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：横の桁 2 段（13.4・14.4 m、長さ約 4.5 m）と、その上の短いアンテナ"
+  },
+  {
+   "node": "eq-lower-yard",
+   "kind": "equipment",
+   "name": "台の後ろの左舷の桁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：台の後ろの端から左舷へ出る横の桁（11 m、約 2.6 m）。右舷は見えない"
+  },
+  {
+   "node": "eq-loop",
+   "kind": "equipment",
+   "name": "マストの頂の輪のアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：頂の円い輪（直径約 1 m、18.2 m）。向きは推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命いかだの筒（両舷 2 つずつ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の甲板室の上の縁の白い筒 2 つ。衛星画像の 10 隻分：両舷に 2 つずつ（25・27 m、中心線から 4 m）"
+  },
+  {
+   "node": "eq-rail-main",
+   "kind": "equipment",
+   "name": "主甲板の手すり（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の甲板の縁の手すり（高さ約 1.1 m）。22 m より後ろと右舷は推定"
+  },
+  {
+   "node": "eq-rail-01",
+   "kind": "equipment",
+   "name": "甲板室の上の手すり（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：マストのまわりと後ろの端の手すり（7.3 m 前後）。線の並びは推定"
+  },
+  {
+   "node": "eq-gun-platform",
+   "kind": "equipment",
+   "name": "20 mm 機関砲の円い台",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：砲の下の低い壁（39.9〜42.7 m、5.05 m まで）。衛星画像の 10 隻分：同じ所の円（直径約 3 m）"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "20 mm 機関砲",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：円い台の上の機関砲（銃身は前へ向き、約 20 度上を向く。先は 42.4 m・6.6 m）。盾の形は推定"
+  },
+  {
+   "node": "eq-breakwater",
+   "kind": "equipment",
+   "name": "前部の甲板の V 字の波よけ",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：前へとがった V 字の線（43〜45.2 m、上の縁 5 m 前後。1 隻では影も写る）"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "錨の巻き揚げ機",
+   "src": "E1",
+   "conf": "C",
+   "note": "推定：写真の艦首の甲板に低い暗い物が見えるが、形と位置は読めない"
+  },
+  {
+   "node": "eq-bitts",
+   "kind": "equipment",
+   "name": "艦首の係船柱（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の 10 隻分：艦首の甲板の左右の白い点（45〜46.3 m、中心線から約 1.8 m）。形は推定"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：艦首の先の竿（旗は作らない）"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の艦首の暗い錨（47.5〜48.5 m、1.7〜2.7 m）。右舷は写真が無いので置かない"
+  },
+  {
+   "node": "eq-strake",
+   "kind": "equipment",
+   "name": "甲板の縁の下の帯（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：甲板の縁のすぐ下の、暗い帯（高さ約 0.46 m、艦首で 0.33 m）。22 m より後ろと右舷は推定"
+  },
+  {
+   "node": "eq-ring",
+   "kind": "equipment",
+   "name": "後部の円い枠",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：主甲板の後ろの、白と赤の円い輪（17.7 m、外の直径約 4 m・内の直径約 2.4 m、5.5 m）。掃海の電纜か索を巻いて置く枠と見た"
+  },
+  {
+   "node": "eq-crane-aft",
+   "kind": "equipment",
+   "name": "後部の甲板の起重機",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：後ろの低い甲板の前の端（11 m）から艦尾へ寝かせた腕（3.6 m まで、5〜5.6 m）。台と折り返しの形は推定"
+  },
+  {
+   "node": "eq-boat",
+   "kind": "equipment",
+   "name": "後部の左舷の白い艇",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の 10 隻分：低い甲板の左舷の白い細長い物（2.1〜7.7 m、幅約 1.3 m、上の面 2.4 m）。小さい艇と見た。艇首の向きは推定"
+  },
+  {
+   "node": "eq-boat-chocks",
+   "kind": "equipment",
+   "name": "白い艇の受け",
+   "src": "E1",
+   "conf": "C",
+   "note": "推定：艇を載せる受け"
+  },
+  {
+   "node": "eq-aft-port-gear",
+   "kind": "equipment",
+   "name": "後部の左舷の灰色の塊",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の 10 隻分：白い艇の前の、灰色の塊（8.3〜11.8 m、約 2.4 m）。遠隔操作の処分具の置き場と見たが、形は推定"
+  }
+ ],
+ "note": "1302（2016 年 11 月）の左舷の前の写真を正とし、写真に写らない艦尾と甲板の上の物は、左営の同じ級の衛星画像（のべ 10 隻分、見る向きの違う 6 版）で起こした。カメラと衛星画像の傾きは一緒に解いた（点のずれは写真で平均 1.4 画素、衛星画像で 0.1〜0.5 m）。全長 49.9 m・全幅 9.8 m は解説の値（TW-WE-yungfeng・TW-WZ-yungfeng）で、測った値（50.1 m・9.7〜10.0 m）と 3% 以内で合う。喫水 2.6 m は推定。艦ごとの細かい違いは分けていない。部分の注の m は縮める前の値（置いた位置は 0.3% 小さい）。旗・人・岸壁の物・艦番号は作らない"
+}

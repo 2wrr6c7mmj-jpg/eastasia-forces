@@ -1,0 +1,274 @@
+{
+ "class": "KR-cls-LCU-L",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "HJ 重工業の公式サイト（防衛事業・支援艦の頁）の写真（ムルゲ 91、左舷の斜め前の上から）",
+   "url": "https://www.hjsc.co.kr/defence/0203.asp",
+   "license": "著作物（HJ 重工業）。写真は持たず、読んだ数値だけを使う",
+   "license_url": "https://www.hjsc.co.kr/defence/0203.asp"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 44710・48925・18966・3026、ズーム 19）",
+   "where": "仁川の海軍の桟橋（37.462,126.595 のまわり）に着いた同じ形の艇（扉の縁から艇尾まで、版の順に 41.5・40.9・42.1・41.4 m。艇の番号は読めない）",
+   "gsd_m": 0.237,
+   "terms": "Esri World Imagery から甲板の縁と物の位置を読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体（艇首の扉と車両甲板の床を含む）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：主甲板の縁（1.15 m、艇尾の端は 0.95 m）・艇首の高い舷（2.6〜3.2 m）・34° で前へ倒れた平らな扉（上の縁 41.4 m・3.2 m、幅 4.7 m）。平面の幅は衛星画像の同じ艦級の舷の縁。車両甲板の床は主甲板の高さと見た（人の背 1.7 m と合う）。高さ 0 は写真の水線（黒い帯が 0.5 m 見える軽い姿）で、船底（−0.9 m）は推定"
+  },
+  {
+   "node": "ss-house-lower",
+   "kind": "superstructure",
+   "name": "甲板室の 1 段目（右舷寄り）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左の壁（12.1〜27.1 m、中心線から右舷へ約 1 m）と段の線（3.6 m）、前の面の幅。右の壁は前の面の右の角（少し斜めに落とした）から"
+  },
+  {
+   "node": "ss-wheelhouse",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左の壁（18.5〜27.1 m、屋根 5.6 m）と前の面。前の右の角は写真の細い窓から斜めに落とした"
+  },
+  {
+   "node": "ss-wheelhouse-roof",
+   "kind": "superstructure",
+   "name": "操舵室の屋根の庇",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：屋根の縁の線（17.9〜27.3 m、5.6 m）"
+  },
+  {
+   "node": "ss-lower-roof",
+   "kind": "superstructure",
+   "name": "低い甲板室の屋根の縁",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：屋根の縁の線（12〜18.4 m、3.6 m）"
+  },
+  {
+   "node": "ss-tower",
+   "kind": "superstructure",
+   "name": "甲板室の後ろの塔（大きい球の台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左の壁（10.3〜12.1 m、頂 4.0 m）。右の端は推定"
+  },
+  {
+   "node": "ss-fwd-walk-s",
+   "kind": "superstructure",
+   "name": "艇首の右舷の歩路の後ろの部分",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：右舷の車両甲板の壁の内の面と歩路の縁（30.5 m から前、2.5〜3.2 m）。左舷の高い舷は 34.2 m から前だけ。外の面は推定"
+  },
+  {
+   "node": "ss-fwd-box",
+   "kind": "superstructure",
+   "name": "操舵室の前の囲い（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：操舵室の前の灰色の板（前の端は垂直、上の縁 2.6〜2.75 m）。中心線から 3.5 m にあると置いた（左右の位置で前後が動く。1 m につき 1.3 m）"
+  },
+  {
+   "node": "eq-walk-fwd",
+   "kind": "equipment",
+   "name": "艇首の歩路（両舷、上へ反る）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の高い舷の上の縁と、右舷の歩路の縁"
+  },
+  {
+   "node": "eq-fender",
+   "kind": "equipment",
+   "name": "舷の縁の防舷材（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の棚の縁の帯（上の縁 1.15 m、艇尾で 1.4 m へ上がって端で 0.95 m）。右舷は対称"
+  },
+  {
+   "node": "eq-bow-ramp",
+   "kind": "equipment",
+   "name": "艇首の扉（上げた姿）と両脇の縁",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：平らな扉の面（傾き 34°）と、脇の斜めの縁"
+  },
+  {
+   "node": "eq-bulwark-p",
+   "kind": "equipment",
+   "name": "左舷の車両甲板の囲い（外の支え付き）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の囲い（7.1〜34.2 m、上の縁 2.6 m）と、外の縦の支え 12 本・平らな箱（8.6〜13.9 m）"
+  },
+  {
+   "node": "eq-bulwark-s",
+   "kind": "equipment",
+   "name": "右舷の囲い",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の右舷の縁に沿う帯と、写真に見える艇尾寄りの上の縁（2.6〜2.9 m）から。支えの位置は左舷と対称とした"
+  },
+  {
+   "node": "eq-house-fit",
+   "kind": "equipment",
+   "name": "甲板室の左の壁の扉・窓・浮環",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左の壁の扉の口・窓 3 枚・後ろの低い甲板室の口"
+  },
+  {
+   "node": "eq-bridge-win",
+   "kind": "equipment",
+   "name": "操舵室の前の窓（3 枚）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：前の面の窓。右の角の細い窓は斜めの面と見た"
+  },
+  {
+   "node": "eq-roof-rail",
+   "kind": "equipment",
+   "name": "操舵室の屋根の手すり",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：屋根の縁の柱（高さ 0.95 m）"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "20 mm 機関砲の砲塔（操舵室の屋根）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：台の上の丸い覆いの砲塔（中心 25.5 m、幅約 2.2 m、6.7〜8.0 m）。左右の位置は操舵室の中央と見た"
+  },
+  {
+   "node": "eq-gun-fit",
+   "kind": "equipment",
+   "name": "砲の台と砲身",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：円い台（5.7〜6.6 m）と、前へ出た砲身の束（先は 27.7 m）"
+  },
+  {
+   "node": "eq-roof-gear",
+   "kind": "equipment",
+   "name": "屋根の箱・探照灯・小さい球・空中線",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：砲の後ろの箱 2 つ・探照灯・径 0.45 m の白い球・細い空中線。左右の位置は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（柱・上下の台・航海レーダー・灯火 3 段）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：操舵室の屋根の後ろの柱（18.5 m、台 9.8 m・7.9 m）、前の細い柱の上の棒の形のレーダー（11.4 m）、後ろへ出た 3 つの灯。左右の位置と幅は推定"
+  },
+  {
+   "node": "eq-lower-roof-gear",
+   "kind": "equipment",
+   "name": "低い甲板室の屋根の筏・箱・排気筒",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根の上の白い平たい物とその下の箱（11.2〜14.2 m）・灰色の筒（16.3 m）。左右の位置は推定"
+  },
+  {
+   "node": "eq-lower-rail",
+   "kind": "equipment",
+   "name": "低い甲板室の屋根と塔の手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根の縁の柱。間隔は推定"
+  },
+  {
+   "node": "eq-satcom",
+   "kind": "equipment",
+   "name": "衛星通信の球（大）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：塔の上の大きい白い球（径 1.5 m、頂 7.3 m）。左右の位置は塔の中"
+  },
+  {
+   "node": "eq-bow-gear-p",
+   "kind": "equipment",
+   "name": "艇首の左舷の歩路の機器",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：左舷の歩路の上の低い機器（33.6〜37.5 m、2.7〜3.5 m）。形は推定"
+  },
+  {
+   "node": "eq-bow-gear-s",
+   "kind": "equipment",
+   "name": "艇首の右舷の歩路の機器",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：右舷の歩路の上の機器（32.2〜37.8 m）。形は推定"
+  },
+  {
+   "node": "eq-bow-rail",
+   "kind": "equipment",
+   "name": "艇首の右舷の手すり",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：右舷の歩路の縁の柱（高さ約 1 m）。左舷の縁には柱が見えない"
+  },
+  {
+   "node": "eq-fwd-locker",
+   "kind": "equipment",
+   "name": "操舵室の前の箱",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：操舵室の前の左寄りの灰色の箱"
+  },
+  {
+   "node": "eq-aft-crane",
+   "kind": "equipment",
+   "name": "艇尾の左舷の折り畳みクレーン",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：艇尾の左舷の台（4.5 m）と、前へ畳んだ腕（頂 4.9 m、先は 7.7 m）。点は舷側に平行な面（中心線から左舷へ 3 m）に落として読んだ"
+  },
+  {
+   "node": "eq-aframe",
+   "kind": "equipment",
+   "name": "艇尾の右舷の A 形の枠",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：青い覆いの奥に見える A 形の枠の上の部分（3.9〜6.2 m、頂 4.1 m。脚の開きは見えている所の傾きを延ばした）。足元と左右の位置は推定。機雷を扱う枠かどうかは写真では分からない"
+  },
+  {
+   "node": "eq-aft-gear",
+   "kind": "equipment",
+   "name": "艇尾の柱・灯・係船機",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：左舷の艇尾の灯の柱 2 本（頂 4.4 m・3.4 m）・門の形の支え・円い機器・短い柱。係船機の形は推定"
+  },
+  {
+   "node": "eq-stern-sill",
+   "kind": "equipment",
+   "name": "艇尾の横の段",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の 3 隻の艇尾にある横の線（艇尾から 1.8 m）。高さは推定"
+  }
+ ],
+ "note": "ムルゲ 91 の姿。写真 1 枚（左舷の斜め前）と、仁川の桟橋の同じ艦級の艇 3 隻の衛星画像から起こした。船体・扉・操舵室の位置は 79〜86 と見られる衛星画像の艇と合うが、屋根の上の物（球・筏・クレーン）は 91 だけの姿で、79〜86 は違う。右舷・艇尾・水面下は推定。高さ 0 は写真の水線（黒い帯が 0.5 m 見える軽い姿）。車両甲板の荷物（青い覆い）は作らない"
+}
