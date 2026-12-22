@@ -2318,7 +2318,7 @@
   {
    "node": "eq-deck-cranes",
    "name": "艇甲板の前のクレーン（両舷）",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "shapes": [
     {
@@ -2513,7 +2513,7 @@
   {
    "node": "eq-tanks",
    "name": "艦橋の上の黒い円筒",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "shapes": [
     {
@@ -2835,7 +2835,7 @@
   {
    "node": "eq-bow-boat",
    "name": "前甲板の艇",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "shapes": [
     {
@@ -2898,7 +2898,7 @@
   {
    "node": "eq-windlass",
    "name": "揚錨機と係船の機器",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "shapes": [
     {

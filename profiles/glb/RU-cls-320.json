@@ -211,7 +211,7 @@
    "node": "eq-deck-cranes",
    "kind": "equipment",
    "name": "艇甲板の前のクレーン（両舷）",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：93 m 付近の白い柱と後ろへ倒した腕（83 m まで）。左右の位置は推定"
   },
@@ -227,7 +227,7 @@
    "node": "eq-tanks",
    "kind": "equipment",
    "name": "艦橋の上の黒い円筒",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P1・P2：100〜104 m の黒い円筒 2 本（17.4 m まで）"
   },
@@ -275,7 +275,7 @@
    "node": "eq-bow-boat",
    "kind": "equipment",
    "name": "前甲板の艇",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P1・P2：船首楼の後ろの端の艇（覆いつき）。長さと左右は推定"
   },
@@ -283,7 +283,7 @@
    "node": "eq-windlass",
    "kind": "equipment",
    "name": "揚錨機と係船の機器",
-   "src": "P1",
+   "src": "P2",
    "conf": "C",
    "note": "写真 P2：船首楼の甲板の機器。形と左右は推定"
   },
