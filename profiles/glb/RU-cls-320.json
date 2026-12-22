@@ -2,299 +2,468 @@
  "class": "RU-cls-320",
  "sources": [
   {
-   "id": "P1",
+   "id": "J1",
    "kind": "photo",
-   "name": "統合幕僚監部の報道発表（2022-06-17）の写真「オビ級病院船」（イルティシュ。左舷のほぼ真横・低い位置から）",
-   "url": "https://www.mod.go.jp/js/pdf/2022/p20220617_03.pdf",
+   "name": "統合幕僚監部 報道発表資料 2014-10-03 の写真「オビ級病院船（IRTYSH）」（左舷の横）",
+   "url": "https://www.mod.go.jp/js/pdf/2014/p20141003.pdf",
    "license": "PDL1.0（公共データ利用規約 第1.0版）",
    "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
-   "date": "2022-06-17"
+   "date": "2014-10-03"
   },
   {
-   "id": "P2",
+   "id": "J2",
    "kind": "photo",
-   "name": "統合幕僚監部の報道発表（2013-09-24）の写真「オビ級病院船（IRTYSH）」（左舷の斜め上から）",
+   "name": "統合幕僚監部 報道発表資料 2018-08-31 の写真「オビ級病院船」（イルティシュ、右舷の後ろ寄り・水平に近い向き）",
+   "url": "https://www.mod.go.jp/js/pdf/2018/p20180831_01.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2018-08-31"
+  },
+  {
+   "id": "J3",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2013-09-24 の写真「オビ級病院船（IRTYSH）」（左舷の斜め上から）",
    "url": "https://www.mod.go.jp/js/pdf/2013/p20130924.pdf",
    "license": "PDL1.0（公共データ利用規約 第1.0版）",
    "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
    "date": "2013-09-24"
   }
  ],
- "src": "P1",
- "conf": "C",
+ "src": "J1",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：舷の縁（飛行甲板 6.3 m、遊歩甲板の開口の下の縁 5〜6.3 m、船首楼 7.7〜10 m）、艦首の材（水線 137 m → 甲板の先 145.7 m）、艦尾の端の丸み。甲板の縁の幅は写真 P2 の見え方と全幅 19.6 m からの推定。水面下（喫水 6.2 m）は型の推定"
+   "src": "J1",
+   "conf": "B",
+   "note": "統幕の 3 枚の写真（左舷 2・右舷 1）の向きを一緒に解いて読んだ。高さ 0 は白と赤の塗り分けの線（満載の水線と見た。写真の日の水面はこの線の少し下）。飛行甲板 6.65 m、遊歩甲板の開口の下の縁は中ほどが低い反り（22.9 m で 6.15 m、60〜76 m で 5.35 m、109.6 m で 6.4 m）、船首楼の舷の壁 8.15〜9.65 m。前の版は開口の後ろの端が 1 m ほど前、艦首の先が 0.35 m 高かった。水面下（喫水 6.2 m）は型の推定"
+  },
+  {
+   "node": "ss-band-fwd",
+   "kind": "superstructure",
+   "name": "舷の段の前の部分",
+   "src": "J1",
+   "conf": "A",
+   "note": "前の面 113.6 m"
   },
   {
    "node": "ss-prom-wall",
    "kind": "superstructure",
    "name": "遊歩甲板の奥の壁",
-   "src": "P1",
+   "src": "J1",
    "conf": "C",
-   "note": "写真 P1・P2：舷の柱の並びの奥の壁。奥行きは推定"
+   "note": "奥行きは推定"
   },
   {
-   "node": "ss-prom-aft",
+   "node": "ss-hangar",
    "kind": "superstructure",
-   "name": "遊歩甲板の後ろの舷の壁",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：開口の後ろの端（23〜24 m）。後ろの縁は斜め"
+   "name": "格納庫（飛行甲板に面した所）",
+   "src": "J2",
+   "conf": "B",
+   "note": "後ろの面 21.7 m に大きな扉。半幅は推定"
   },
   {
-   "node": "ss-prom-fwd",
+   "node": "ss-aft-cabin",
    "kind": "superstructure",
-   "name": "遊歩甲板の前の舷の壁",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：開口の前の端（115 m）から船首楼までの壁。前は船首楼の段（8.9 m）"
+   "name": "格納庫の扉の上の操作室",
+   "src": "J2",
+   "conf": "A",
+   "note": "後ろへ張り出す。屋根 15.35 m"
   },
   {
-   "node": "ss-tier1",
+   "node": "ss-deckhouse",
    "kind": "superstructure",
-   "name": "舷まで張り出す段",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：7.5〜10.3 m、後ろの縁は斜め（20 → 23 m）、前は 118 m。前の角の丸みは P2"
+   "name": "短艇甲板の甲板室",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-upper-deck",
+   "kind": "superstructure",
+   "name": "上の甲板（短艇の内側）",
+   "src": "J1",
+   "conf": "A",
+   "note": "12.75 m。半幅は推定"
   },
   {
    "node": "ss-tier2",
    "kind": "superstructure",
-   "name": "短艇甲板の段",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：短艇の内側の壁、屋根 13.2 m。幅は推定"
-  },
-  {
-   "node": "ss-tier2-aft",
-   "kind": "superstructure",
-   "name": "後ろの端の甲板室",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：23〜30 m、14.4 m まで（上は囲いのある台）。幅は推定"
+   "name": "前の上部構造（2 段目）",
+   "src": "J1",
+   "conf": "A"
   },
   {
    "node": "ss-tier2-roof",
    "kind": "superstructure",
-   "name": "短艇甲板の段の屋根（張り出し）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P2：赤い甲板の縁"
-  },
-  {
-   "node": "ss-tier2-fwd",
-   "kind": "superstructure",
-   "name": "前の上部構造（2 段目）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：93〜117 m、10.3〜13.4 m。幅は推定"
+   "name": "前の上部構造の 2 段目の屋根",
+   "src": "J3",
+   "conf": "B"
   },
   {
    "node": "ss-tier3",
    "kind": "superstructure",
    "name": "前の上部構造（3 段目）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：94〜117 m、屋根 15.8 m。幅は推定"
+   "src": "J1",
+   "conf": "A"
   },
   {
    "node": "ss-bridge",
    "kind": "superstructure",
-   "name": "艦橋の張り出し",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：111.6〜117.3 m の舷まで出る囲い。幅は推定"
+   "name": "艦橋（両舷の翼まで）",
+   "src": "J1",
+   "conf": "A",
+   "note": "窓は 14.9〜15.6 m"
+  },
+  {
+   "node": "ss-bridge-roof",
+   "kind": "superstructure",
+   "name": "前の上部構造の屋根",
+   "src": "J3",
+   "conf": "A",
+   "note": "屋根 15.5 m"
   },
   {
    "node": "ss-casing",
    "kind": "superstructure",
-   "name": "煙突の台",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：36〜51 m から上へ細くなる。幅は推定"
+   "name": "煙突の囲い",
+   "src": "J1",
+   "conf": "A",
+   "note": "後ろの低い部分とひと続き"
   },
   {
    "node": "ss-funnel",
    "kind": "superstructure",
    "name": "煙突",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：後ろの縁 38.4 → 40.5 m、前の縁 49.8 → 48 m、頭 19.6 m（全体は後ろへ寄る台形）。幅は P2 から推定"
+   "src": "J1",
+   "conf": "A",
+   "note": "前後の面が傾く。頭は 38.2〜45.6 m・20 m"
   },
   {
-   "node": "ss-house-mid",
+   "node": "ss-mid",
    "kind": "superstructure",
    "name": "中央の甲板室",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：60〜65 m、17 m。幅は推定"
+   "src": "J1",
+   "conf": "A"
   },
   {
-   "node": "ss-house-mid2",
+   "node": "ss-mid-low",
    "kind": "superstructure",
    "name": "中央の甲板室（低い段）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：65〜69.4 m、15.6 m。幅は推定"
+   "src": "J1",
+   "conf": "A"
   },
   {
-   "node": "ss-house-top",
+   "node": "ss-boat-s1",
    "kind": "superstructure",
-   "name": "艦橋の上の甲板室（後ろ）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：97〜100 m、18 m。幅は推定"
+   "name": "救命艇（右舷・後ろから 1）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-s2",
+   "kind": "superstructure",
+   "name": "救命艇（右舷・後ろから 2）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-s3",
+   "kind": "superstructure",
+   "name": "救命艇（右舷・後ろから 3）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-s4",
+   "kind": "superstructure",
+   "name": "救命艇（右舷・後ろから 4）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-sw1",
+   "kind": "superstructure",
+   "name": "白い艇（右舷）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-p1",
+   "kind": "superstructure",
+   "name": "救命艇（左舷・後ろから 1）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-p2",
+   "kind": "superstructure",
+   "name": "救命艇（左舷・後ろから 2）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-p3",
+   "kind": "superstructure",
+   "name": "救命艇（左舷・後ろから 3）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-p4",
+   "kind": "superstructure",
+   "name": "救命艇（左舷・後ろから 4）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-pw1",
+   "kind": "superstructure",
+   "name": "白い艇（左舷）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-boat-pw2",
+   "kind": "superstructure",
+   "name": "白い艇（左舷の後ろ）",
+   "src": "J1",
+   "conf": "A",
+   "note": "左舷だけ"
+  },
+  {
+   "node": "ss-cover-boat",
+   "kind": "superstructure",
+   "name": "上の甲板の覆いを掛けた艇",
+   "src": "J2",
+   "conf": "B",
+   "note": "2018 年からの写真に見える。左右は推定"
   },
   {
    "node": "ss-mast-house",
    "kind": "superstructure",
    "name": "主マストの台",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：106〜109 m、18.2 m。幅は推定"
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-house-top",
+   "kind": "superstructure",
+   "name": "屋根の後ろの甲板室",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-bow-boat-s",
+   "kind": "superstructure",
+   "name": "前甲板の艇（右舷）",
+   "src": "J2",
+   "conf": "A"
+  },
+  {
+   "node": "ss-bow-boat-p",
+   "kind": "superstructure",
+   "name": "前甲板の艇（左舷）",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-band",
+   "kind": "equipment",
+   "name": "遊歩甲板の上の舷の段（短艇甲板まで。反りに沿う）",
+   "src": "J1",
+   "conf": "A",
+   "note": "下の縁 7.3〜8.4 m・上 10.3〜11 m。中ほどが低い反りを板の列で表した。統幕の両舷の写真の向きを一緒に解いて読んだ"
   },
   {
    "node": "eq-prom-posts",
    "kind": "equipment",
-   "name": "遊歩甲板の柱（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：開口に並ぶ柱。数は間隔（約 3 m）からの推定"
+   "name": "遊歩甲板の柱・手すりと、吊り下げた舷梯",
+   "src": "J1",
+   "conf": "A",
+   "note": "柱の組の間隔は写真、細かい位置は写真に近い形"
+  },
+  {
+   "node": "eq-windows",
+   "kind": "equipment",
+   "name": "舷の段の角窓（2 つずつの組）・丸窓・遊歩甲板の奥の窓と扉",
+   "src": "J2",
+   "conf": "A",
+   "note": "角窓の組の間隔は両舷の写真。丸窓は写真に近い位置"
+  },
+  {
+   "node": "eq-marks",
+   "kind": "equipment",
+   "name": "舷の赤十字・赤い帯・艦名「ИРТЫШ」",
+   "src": "J2",
+   "conf": "A",
+   "note": "赤十字は 41 m・76.7 m・112 m。色は付かないので、薄い板の線で形だけを示した"
+  },
+  {
+   "node": "eq-side",
+   "kind": "equipment",
+   "name": "舷梯の口・艦尾の係船の口・錨・船首楼の線",
+   "src": "J2",
+   "conf": "A",
+   "note": "くぼみは作れないので、縁の枠と中の物を舷の面のすぐ外に置いて示した。錨は 134 m"
+  },
+  {
+   "node": "eq-helideck-marks",
+   "kind": "equipment",
+   "name": "飛行甲板の着艦の標識",
+   "src": "J3",
+   "conf": "A",
+   "note": "円の中心は艦尾から 6.9 m・外の円の半径 約 4 m（2013 年の斜め上からの写真）"
+  },
+  {
+   "node": "eq-helideck-rails",
+   "kind": "equipment",
+   "name": "飛行甲板の手すり・艦尾の旗竿",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-hangar-gear",
+   "kind": "equipment",
+   "name": "格納庫の扉・操作室の窓・階段",
+   "src": "J2",
+   "conf": "B",
+   "note": "扉の線は 2018 年の右舷の写真。艦尾からの真後ろの写真は無い"
+  },
+  {
+   "node": "eq-bridge",
+   "kind": "equipment",
+   "name": "艦橋の窓の帯・翼の箱・屋根の風よけの壁",
+   "src": "J2",
+   "conf": "A",
+   "note": "側面に 3 枚、角に 2 枚。前の面の窓の数（9 枚）は推定（真正面の写真が無い）"
+  },
+  {
+   "node": "eq-upper-gear",
+   "kind": "equipment",
+   "name": "上部構造の窓・扉・手すり・階段",
+   "src": "J1",
+   "conf": "B",
+   "note": "扉の位置と前の面の窓は写真に近い形"
   },
   {
    "node": "eq-funnel-top",
    "kind": "equipment",
-   "name": "煙突の頭の排気筒",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1：頭の黒い筒の並び（20.1 m）。数と左右は推定"
-  },
-  {
-   "node": "eq-boats",
-   "kind": "equipment",
-   "name": "救命艇（両舷に 4 隻ずつ）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：橙色の艇（長さ 7.7 m、中心の高さ 13.2 m）。左舷の写真で読み、右舷は P2 の奥に見える並びから同じとした。左右の位置は推定"
-  },
-  {
-   "node": "eq-boats-white",
-   "kind": "equipment",
-   "name": "白い艇（両舷に 2 隻ずつ）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：後ろの 2 隻の白い艇（長さ 7.8 m）。右舷は推定"
-  },
-  {
-   "node": "eq-davits",
-   "kind": "equipment",
-   "name": "艇の揚げ下ろしの柱（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：艇の間の柱（15.4 m まで）。形は推定"
-  },
-  {
-   "node": "eq-rafts",
-   "kind": "equipment",
-   "name": "短艇甲板の救命いかだの筒（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：艇の間の白い筒の並び。数と形は推定"
-  },
-  {
-   "node": "eq-deck-cranes",
-   "kind": "equipment",
-   "name": "艇甲板の前のクレーン（両舷）",
-   "src": "P2",
-   "conf": "C",
-   "note": "写真 P2：93 m 付近の白い柱と後ろへ倒した腕（83 m まで）。左右の位置は推定"
-  },
-  {
-   "node": "eq-mainmast",
-   "kind": "equipment",
-   "name": "主マスト",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：3 本の脚（18.2 → 24 m）、前へ出る台（23.7 m、109.6 m まで）と横に長いアンテナ、頂の柱 30 m。横の幅は推定"
-  },
-  {
-   "node": "eq-tanks",
-   "kind": "equipment",
-   "name": "艦橋の上の黒い円筒",
-   "src": "P2",
-   "conf": "C",
-   "note": "写真 P1・P2：100〜104 m の黒い円筒 2 本（17.4 m まで）"
-  },
-  {
-   "node": "eq-bridge-top",
-   "kind": "equipment",
-   "name": "艦橋の上の物",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：112〜116 m の柱と丸い物（18 m まで）、98 m の細い柱（23.5 m）。形と左右は推定"
+   "name": "煙突の頭の排気筒と帯の線・後ろの機器",
+   "src": "J1",
+   "conf": "A",
+   "note": "頭の黒い筒の並び。数は推定"
   },
   {
    "node": "eq-midmast",
    "kind": "equipment",
-   "name": "中央の柱",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：62 m、26.6 m まで"
+   "name": "中央の柱と通風筒・扉",
+   "src": "J1",
+   "conf": "A",
+   "note": "59.3 m、頂 27.5 m"
+  },
+  {
+   "node": "eq-davits-s",
+   "kind": "equipment",
+   "name": "艇の吊り柱と受け（右舷）",
+   "src": "J2",
+   "conf": "B",
+   "note": "柱の頂 16.3 m。形は写真に近い形"
+  },
+  {
+   "node": "eq-rafts-s",
+   "kind": "equipment",
+   "name": "救命いかだの筒（右舷）",
+   "src": "J2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-davits-p",
+   "kind": "equipment",
+   "name": "艇の吊り柱と受け（左舷）",
+   "src": "J1",
+   "conf": "B",
+   "note": "柱の頂 16.3 m。形は写真に近い形"
+  },
+  {
+   "node": "eq-rafts-p",
+   "kind": "equipment",
+   "name": "救命いかだの筒（左舷）",
+   "src": "J1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-cranes",
+   "kind": "equipment",
+   "name": "上の甲板のクレーン（両舷、折れた腕を後ろへ伸ばした姿）",
+   "src": "J1",
+   "conf": "A",
+   "note": "柱 90.7 m・折れ目 87 m（17.2 m）・先 79.3 m"
+  },
+  {
+   "node": "eq-cover-boat",
+   "kind": "equipment",
+   "name": "覆いを掛けた艇の屋根と台",
+   "src": "J2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mainmast",
+   "kind": "equipment",
+   "name": "主マスト（3 本の脚・台・頂の柱・航海レーダー）",
+   "src": "J1",
+   "conf": "A",
+   "note": "台 23.35 m（102.2〜107 m）、頂 29.9 m。何のレーダーかは装備の表に無い"
+  },
+  {
+   "node": "eq-tanks",
+   "kind": "equipment",
+   "name": "屋根の上の黒い円筒（2 本）",
+   "src": "J3",
+   "conf": "A",
+   "note": "97〜101 m。防舷材と見られるが、何かは出典に無い"
+  },
+  {
+   "node": "eq-roof-gear",
+   "kind": "equipment",
+   "name": "屋根の空中線・丸い覆い・小さい機器",
+   "src": "J2",
+   "conf": "B",
+   "note": "右舷寄りの大きな丸い覆いは 2018 年の写真。左右の位置は推定"
   },
   {
    "node": "eq-aftmast",
    "kind": "equipment",
    "name": "後ろの柱",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：27.8 m の柱（28 m）と 25 m の低い柱の上の横に長い物。横の幅は推定"
+   "src": "J1",
+   "conf": "A",
+   "note": "26.35 m、頂 28.8 m"
   },
   {
    "node": "eq-foremast",
    "kind": "equipment",
    "name": "前のマスト",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：123.4 m、24.2 m まで"
+   "src": "J1",
+   "conf": "A",
+   "note": "122 m、頂 23.9 m。前へ灯火の棚が並ぶ"
   },
   {
-   "node": "eq-bow-crane",
+   "node": "eq-bow-cranes",
    "kind": "equipment",
-   "name": "前甲板のクレーン",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：左舷の柱（12.3 m）と後ろへ上がる腕（119.4 m、13.9 m）。左右の位置は推定"
+   "name": "前甲板のクレーン（両舷）",
+   "src": "J1",
+   "conf": "A",
+   "note": "柱 124.2 m、腕は後ろの上へ 116.5 m・14.7 m"
   },
   {
-   "node": "eq-bow-boat",
+   "node": "eq-foredeck",
    "kind": "equipment",
-   "name": "前甲板の艇",
-   "src": "P2",
-   "conf": "C",
-   "note": "写真 P1・P2：船首楼の後ろの端の艇（覆いつき）。長さと左右は推定"
-  },
-  {
-   "node": "eq-windlass",
-   "kind": "equipment",
-   "name": "揚錨機と係船の機器",
-   "src": "P2",
-   "conf": "C",
-   "note": "写真 P2：船首楼の甲板の機器。形と左右は推定"
-  },
-  {
-   "node": "eq-bowstaff",
-   "kind": "equipment",
-   "name": "艦首の旗竿",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真 P1・P2：144.6 m、14.4 m まで"
+   "name": "前甲板の艇の覆い・舷の壁の控え・揚錨機・艦首の旗竿",
+   "src": "J1",
+   "conf": "B",
+   "note": "旗竿の頂 14.5 m。揚錨機の形は写真に近い形"
   }
  ],
- "note": "イルティシュの 2022 年の姿（構成は 2013 年の写真 P2 でも確かめた）。前後の位置と高さは P1 を全長 145.7 m に合わせて読んだ。P1 と P2 は見る角度が違い、中ほどの前後の位置が 4 m ほど食い違うので、間の値を取った（前後の位置は 2 m ほどの誤差がありうる）。飛行甲板の標示・搭載機は作らない。写真は持たず、読んだ数値だけを使っている（読んだ数値から加工して作成）。平面の材料が無く、幅と左右の位置は全幅のデータ・斜め上からの写真・艦種の型からの推定。水面下は型の推定で、舵・推進器・手すり・索は作らない"
+ "note": "イルティシュの 2013〜2018 年の姿。統幕の写真 3 枚（左舷 2・右舷 1）の向きを一緒に解いて、前後・高さ・左右を読んだ（点のずれは多くが 0.5 m 以内、艦尾の端だけ 1 m）。2020・2022・2023 年の統幕の写真でも同じ構成。高さ 0 は白と赤の塗り分けの線。遊歩甲板と短艇甲板の反りも作った。真上・真正面・真後ろの写真は無く、甲板室の半幅と上の小物の左右は推定を含む。舵・推進器・索・搭載機は作らない"
 }
