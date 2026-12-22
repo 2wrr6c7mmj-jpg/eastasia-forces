@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 298" width="1000" height="298" font-family="JetBrains Mono, monospace">
-<rect width="1000" height="298" fill="#061219"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" width="1000" height="226" font-family="JetBrains Mono, monospace">
+<rect width="1000" height="226" fill="#061219"/>
 <g transform="translate(0 0) scale(1)">
-<polygon points="12.0,274.0 12.0,196.7 353.6,196.7 373.1,153.7 548.8,153.7 568.3,102.2 656.2,102.2 675.7,16.3 695.2,16.3 714.7,102.2 753.8,153.7 792.8,184.6 988.0,174.3 949.0,274.0" fill="rgba(63,208,224,.07)" stroke="#5fe3f2" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<polygon points="12.0,202.0 12.0,146.3 353.6,146.3 373.1,115.4 548.8,115.4 568.3,78.3 656.2,78.3 675.7,16.4 695.2,16.4 714.7,78.3 753.8,115.4 792.8,137.7 988.0,130.2 949.0,202.0" fill="rgba(63,208,224,.07)" stroke="#5fe3f2" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
 </g>
-<line x1="0" y1="274" x2="1000" y2="274" stroke="#1f4250" stroke-dasharray="4 3"/>
+<line x1="0" y1="202" x2="1000" y2="202" stroke="#1f4250" stroke-dasharray="4 3"/>
 <text x="8" y="10" font-size="8" fill="#6f8791">側面図の元：運営の推定（図も写真も無いので、艦種の型「艦橋が前の支援艦」を全長・全幅に合わせた粗い外形）</text>
 </svg>
