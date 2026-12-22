@@ -2895,15 +2895,15 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の中国の写真とロシアの装備の写真は 110 枚で、艦級 41・装備 31 に付く（2026-12-17 に装備の写真 11 枚、2026-12-22 に統幕の PDF の写真 3 枚を足した）', () => {
+test('10：data/ の中国の写真とロシアの装備の写真は 125 枚で、艦級 44・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚を足した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.length, 110);
+  assert.equal(d.media.length, 125);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
-  assert.equal(cls.size, 41);
-  assert.equal(eq.size, 31);
+  assert.equal(cls.size, 44);
+  assert.equal(eq.size, 39);
 });
 
 test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台湾・ロシア・北朝鮮の写真はどれも目視済みで、国ごとの艦級に付く', () => {
@@ -2934,7 +2934,8 @@ test('data/ の PDF の中の写真（pdf_image）は統幕の発表の PDF を�
 test('10：data/ の写真は迷ったもの（使わない写真）を含まない', () => {
   const d = loadPublished();
   const files = new Set(d.media.map((m) => m.commons_file));
-  for (const f of ['LHD Sichuan.jpg', 'YJ-12 cropped.jpg', 'HQ-10 PLANS Suqian.jpg', 'PLANS Liaoning (CV-16) 20210404.jpg',
+  // 076 型の 2 枚（LHD Sichuan.jpg・Sichuanfirsttrial.jpg）は中国新聞社の動画の 1 こまで、利用条件と撮影元を確かめられない
+  for (const f of ['LHD Sichuan.jpg', 'Sichuanfirsttrial.jpg', 'YJ-12 cropped.jpg', 'HQ-10 PLANS Suqian.jpg', 'PLANS Liaoning (CV-16) 20210404.jpg',
     'People\'s Liberation Army Navy warship 793.jpg', 'PLANS Changbai Mountain (LPD-989) 20150826 2.jpg', 'Type 364 radar.jpg']) {
     assert.ok(!files.has(f), f);
   }
@@ -2982,10 +2983,10 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
   assert.ok(m.modification.includes('透かし'));
 });
 
-test('10：data/ の個艦は、写真で読んだ艦番号のある 48 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
+test('10：data/ の個艦は、写真で読んだ艦番号のある 51 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 48);
+  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 51);
   for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
     'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
     const m = media(d, id);
@@ -2999,13 +3000,14 @@ test('10：data/ の根拠は「同上」に頼らず書き出す', () => {
   for (const m of d.media) assert.ok(!m.basis.includes('同上'), m.id);
 });
 
-test('10：data/ の 926 型の写真は番号・艦名の割れを書いて medium、Fregat の 1988 年の写真は年だけ、AK-176 の写真は入れない', () => {
+test('10：data/ の 926 型の写真は番号・艦名の割れを書いて medium、Fregat の 1988 年の写真は年だけ、AK-176 は権利の弱い写真（Hiddensee AK-176 gun.jpg）を入れない', () => {
   const d = loadPublished();
   const m926 = media(d, 'CN-img-cls-926-1');
   assert.equal(m926.conf, 'medium');
   assert.ok(m926.basis.includes('割れる') && !m926.basis.includes('改番'));
   assert.equal(media(d, 'RU-img-eq-Fregat-2').date, '1988');
-  assert.ok(!d.media.some((m) => m.depicts.includes('RU-eq-AK-176')));
+  assert.ok(!d.media.some((m) => m.commons_file === 'Hiddensee AK-176 gun.jpg'));
+  for (const m of d.media.filter((x) => x.depicts.includes('RU-eq-AK-176'))) assert.equal(m.license.code.startsWith('CC-BY-SA'), true, m.id);
 });
 
 test('装備の写真（2026-12-17）：足した 11 枚はどれも目視済みで、輸出先・陸上型・展示の写真は note に書いて確度を下げる', () => {
@@ -3019,6 +3021,29 @@ test('装備の写真（2026-12-17）：足した 11 枚はどれも目視済み
   }
   for (const id of ['CN-img-eq-H-PJ-87-1', 'CN-img-eq-YJ-17-1', 'CN-img-eq-346-1']) assert.ok(!d.media.some((m) => m.id === id), `${id} は権利が確かめられず外した`);
   assert.ok(media(d, 'CN-img-eq-HHQ-16-1').depicts.includes('CN-eq-H-AKJ-16'));
+});
+
+test('探して見つかった写真（2026-12-22）：15 枚はどれも目視済みで、艦級 3・装備 8 に付く。別の艦・陸上型・原型は low、権利の根拠の弱い所は note に書く', () => {
+  const d = loadPublished();
+  const ids = ['CN-img-cls-kilo-1', 'CN-img-cls-kilo-2', 'CN-img-cls-073A-1', 'CN-img-cls-908-1',
+    'CN-img-eq-FQF-2500-1', 'CN-img-eq-FQF-2500-2', 'CN-img-eq-76-37mm-1', 'CN-img-eq-76-37mm-2', 'CN-img-eq-3200-1',
+    'CN-img-eq-H-PJ-45-1', 'CN-img-eq-H-PJ-45-2', 'CN-img-eq-346A-1', 'RU-img-eq-AK-176-1', 'CN-img-eq-CJ-10-1', 'RU-img-eq-Mineral-ME-1'];
+  for (const id of ids) assert.equal(media(d, id).visually_checked, true, id);
+  const rows = ids.map((id) => media(d, id));
+  const of = (kind) => new Set(rows.flatMap((m) => m.depicts.filter((x) => x.split('-')[1] === kind)));
+  assert.deepEqual([...of('cls')].sort(), ['CN-cls-073A', 'CN-cls-908', 'CN-cls-kilo']);
+  assert.equal(of('eq').size, 8);
+  // 個艦は艦番号を読めた 3 枚だけ
+  assert.deepEqual(rows.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).map((m) => m.id),
+    ['CN-img-cls-073A-1', 'CN-img-eq-FQF-2500-2', 'CN-img-eq-3200-1']);
+  for (const id of ['CN-img-eq-CJ-10-1', 'RU-img-eq-Mineral-ME-1']) {
+    assert.equal(media(d, id).conf, 'low', id);
+    assert.ok(media(d, id).note, id);
+  }
+  // 米軍の写真は撮影者の名が author にある
+  for (const m of rows.filter((x) => x.license.code === 'PD-USGov')) assert.match(m.author, /Miller|Rush|Kane/, m.id);
+  // 入れないと決めた行（模型・他国の同型艦・利用条件を確かめられない動画の 1 こま）が無い
+  for (const id of ['CN-img-cls-092-1', 'CN-img-cls-037IS-1', 'CN-img-cls-076-1', 'CN-img-cls-076-2']) assert.ok(!d.media.some((m) => m.id === id), id);
 });
 
 // ---- 段階 13a：名前の読み ----
