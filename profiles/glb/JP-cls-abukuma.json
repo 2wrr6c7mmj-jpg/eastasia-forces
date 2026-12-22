@@ -1,0 +1,362 @@
+{
+ "class": "JP-cls-abukuma",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「JS Chikuma (DE-233)」（海上自衛隊、艦番号 233、右舷の斜め前・上から、撮影日の記載なし）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Chikuma_%28DE-233%29.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "W1",
+   "kind": "satellite",
+   "name": "衛星画像（Esri World Imagery Wayback、版 20512）の、呉の桟橋の同じ艦級（長さの実測 109.5 m）",
+   "where": "呉（海上自衛隊の桟橋）",
+   "gsd_m": 0.247,
+   "terms": "Esri World Imagery。画像は保存・公開しない。甲板の縁の幅と前後の位置の数だけを読んだ"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "W1",
+   "conf": "C",
+   "note": "甲板の縁の幅は衛星画像（呉の同じ艦級、最大の幅 13.3 m。データの全幅は 13.0 と 13.4 m）、舷の縁の高さ（艦尾 4.3 m、中ほど 4.0 m、前の主砲 5.65 m、艦首 7.4 m）と水線での艦首の位置（103.1 m）は写真から読んだ。水線より下は型の推定（喫水 3.8 m）で、ソナーの覆い・舵・推進器は置かない"
+  },
+  {
+   "node": "ss-aft-low",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（1 階）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：後ろの端 22.9 m、屋根 6.9 m。幅は推定"
+  },
+  {
+   "node": "ss-aft-up",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（2 階）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：28.9〜34.5 m、屋根 9.0 m。幅は推定"
+  },
+  {
+   "node": "ss-boat-house",
+   "kind": "superstructure",
+   "name": "内火艇の内側の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：内火艇の奥の壁（屋根 8.5 m）。幅は推定"
+  },
+  {
+   "node": "ss-bridge-low",
+   "kind": "superstructure",
+   "name": "艦橋の構造（下の 2 階）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：60.4 m から、前の角 72.7 m（中心線から 4.5 m）、前の面 75.2 m。前の面の角の落としは写真の稜線と衛星画像の縁。幅は推定"
+  },
+  {
+   "node": "ss-bridge-aft",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：射撃指揮装置の塔の足元（11.4 m）。幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：窓の下の縁 11.6 m、屋根 12.6 m（上の壁の縁 13.3 m）、前の角 72.7 m。幅は推定"
+  },
+  {
+   "node": "ss-wing",
+   "kind": "superstructure",
+   "name": "艦橋の横の張り出し",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：63.3〜71.1 m、下の縁 9.2 m。幅は推定"
+  },
+  {
+   "node": "ss-mast-house",
+   "kind": "superstructure",
+   "name": "マストの下の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：60.4〜65.3 m、屋根 11.6 m。幅は推定"
+  },
+  {
+   "node": "ss-fcs-tower",
+   "kind": "superstructure",
+   "name": "射撃指揮装置の塔",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：66.8〜69.9 m、上の縁 14.1 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-wall",
+   "kind": "equipment",
+   "name": "艦橋の屋根の縁の壁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：上の縁 13.3 m"
+  },
+  {
+   "node": "ss-wing-wall",
+   "kind": "equipment",
+   "name": "張り出しの舷の壁（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：上の縁 9.9〜10.8 m。幅は推定"
+  },
+  {
+   "node": "eq-funnel-fwd",
+   "kind": "equipment",
+   "name": "前の煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：49.4〜54.0 m、頭 13.3 m。左右は中心線（衛星画像の暗い頭は高さの分だけ左舷へ写る）。幅は推定"
+  },
+  {
+   "node": "eq-funnel-aft",
+   "kind": "equipment",
+   "name": "後ろの煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：34.1〜38.9 m、頭 11.5 m。幅は推定"
+  },
+  {
+   "node": "eq-funnel-pipes",
+   "kind": "equipment",
+   "name": "煙突の頭の排気筒（前と後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：黒い頭の中の筒。数・大きさは推定"
+  },
+  {
+   "node": "eq-asroc",
+   "kind": "equipment",
+   "name": "アスロックの 8 連装発射機（74 式）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：箱 40.8〜46.0 m・6.6〜8.2 m、軸 43.1 m。幅は推定、衛星画像でも 42.5〜47.5 m に箱"
+  },
+  {
+   "node": "eq-mast-low",
+   "kind": "equipment",
+   "name": "マストの下の格子",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：足 59.5〜64.8 m・11.5 m、くびれ 14〜15 m、上へ開いて台（18.1 m）を受ける。左右の幅は推定"
+  },
+  {
+   "node": "eq-mast-up",
+   "kind": "equipment",
+   "name": "マストの上の格子",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：57.9〜61 m、18〜27 m。左右の幅は推定"
+  },
+  {
+   "node": "eq-mast-plat",
+   "kind": "equipment",
+   "name": "マストの台・桁・頂の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：台 18.1・22.9・27.1 m、小さい台 30.1 m、頂 32.6 m。桁の長さと左右の幅は推定"
+  },
+  {
+   "node": "eq-ops14",
+   "kind": "equipment",
+   "name": "対空レーダー（OPS-14C）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：台の前（64.2 m）、19.5〜22.0 m の網の面。写真と同じく舷へ向けた。幅 5.6 m は写真の見えかた"
+  },
+  {
+   "node": "eq-ops28",
+   "kind": "equipment",
+   "name": "対水上レーダー（OPS-28C）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：23 m の台の前の白い横棒（26.7 m）。写真と同じく舷へ向けた"
+  },
+  {
+   "node": "eq-mast-drum",
+   "kind": "equipment",
+   "name": "マストの上の台の筒形の覆い",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：60.4 m、27.7〜29.5 m"
+  },
+  {
+   "node": "eq-fcs",
+   "kind": "equipment",
+   "name": "主砲の射撃指揮装置（2 型-21）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：塔の上、皿の中心 68.8 m・16.2 m"
+  },
+  {
+   "node": "eq-mast-aft",
+   "kind": "equipment",
+   "name": "後ろのマスト（格子と柱）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：台 12.7 m、横棒のアンテナ 14.3 m、柱の頂 16.0 m。左右の幅は推定"
+  },
+  {
+   "node": "eq-ciws-base",
+   "kind": "equipment",
+   "name": "近接防御の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）と衛星画像：16.4 m。箱の幅は推定"
+  },
+  {
+   "node": "eq-gun-base",
+   "kind": "equipment",
+   "name": "主砲の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）"
+  },
+  {
+   "node": "eq-ssm",
+   "kind": "equipment",
+   "name": "艦対艦ミサイル（ハープーン）の 4 連装発射筒（両舷、舷へ向く）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：後ろの甲板室の 1 階の屋根（25 m 前後）に斜めの発射架が見える。筒の数はデータの 8 発、上げの角と左右の位置は推定"
+  },
+  {
+   "node": "eq-boat-stbd",
+   "kind": "equipment",
+   "name": "内火艇（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：右舷の覆いを掛けた艇（52.6〜59.9 m、9.6 m まで）。左舷は衛星画像の白い艇（52〜57 m）"
+  },
+  {
+   "node": "eq-boat-port",
+   "kind": "equipment",
+   "name": "内火艇（左舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：右舷の覆いを掛けた艇（52.6〜59.9 m、9.6 m まで）。左舷は衛星画像の白い艇（52〜57 m）"
+  },
+  {
+   "node": "eq-davit",
+   "kind": "equipment",
+   "name": "内火艇の吊り柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：柱の足 52.6・58.6 m。左右の位置は推定"
+  },
+  {
+   "node": "eq-boat-crane",
+   "kind": "equipment",
+   "name": "内火艇の内側の腕（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）の腕の見当。高さと左右の位置は推定"
+  },
+  {
+   "node": "eq-brow",
+   "kind": "equipment",
+   "name": "舷梯（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：59.2〜65.7 m、5.1 m まで。左舷は写した"
+  },
+  {
+   "node": "eq-breakwater",
+   "kind": "equipment",
+   "name": "前甲板の低い波よけ",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）（主砲の前の低い稜線）と衛星画像（91.7 m の線）。高さは推定"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "揚錨機と係船柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：揚錨機 96 m 前後。係船柱の左右の位置は推定"
+  },
+  {
+   "node": "eq-sterndeck",
+   "kind": "equipment",
+   "name": "艦尾の係船柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）。左右の位置は推定"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：右舷の錨（101.6 m、4.9 m）。左舷は写した"
+  },
+  {
+   "node": "eq-jacks",
+   "kind": "equipment",
+   "name": "艦首と艦尾の旗ざお",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "後ろの煙突の後ろのホイップ アンテナ（2 本）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：煙突の向こうの 2 本の細い柱。足の位置は推定"
+  },
+  {
+   "node": "eq-ciws",
+   "kind": "equipment",
+   "name": "近接防御（ファランクス）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：白い覆いの頂 9.3 m。形は部品の表。向き（艦尾へ）は推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "主砲（62 口径 76 mm 単装速射砲）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）と衛星画像：87.5 m、覆いの頂 8.9 m。形は部品の表（角のある覆いは大きさだけ）"
+  },
+  {
+   "node": "eq-torpedo",
+   "kind": "equipment",
+   "name": "短魚雷の 3 連装発射管（68 式、両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ちくま、右舷の斜め前・上から）：右舷の舷の発射管（28.0〜31.8 m）。左舷は写した。形は部品の表"
+  },
+  {
+   "node": "eq-satcom",
+   "kind": "equipment",
+   "name": "衛星通信の覆い（両舷）",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像：後ろの煙突の後ろの両脇の白い丸（33 m）。ちくまの古い写真には無い、後からの装備。高さは後ろの甲板室の屋根に置いた推定、形は部品の表"
+  }
+ ],
+ "note": "右舷の斜め上からの写真 1 枚の向きを、衛星画像で読んだ艦の外形（全長 109 m・甲板の幅）に合わせて解き、段の角と装備の前後・高さを読んだ。写真で見えない左舷・幅は、対称の写しと推定。角の読みの誤差は 0.5〜1 m ほどある"
+}

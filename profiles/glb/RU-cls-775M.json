@@ -1,0 +1,434 @@
+{
+ "class": "RU-cls-775M",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "drawing",
+   "name": "Shipbucket の図（作者 Eswube、Project 775-III (Ropucha)、BDK-54、1990 年の姿。右舷の側面図、2 画素＝1 フィート）",
+   "url": "https://shipbucket.com/drawings/5002",
+   "license": "CC BY-NC 4.0（非営利。図そのものは持ち込まず、側面の位置と高さを読んで立体に起こした＝手を加えている）"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2013-09-24）の写真（775 型、艦番号 066、左舷の前寄りの斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2013/p20130924.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）。写真は持たず、読んだ数値だけを使う（加工して作成）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2013-09-23"
+  }
+ ],
+ "src": "S1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "S1",
+   "conf": "C",
+   "note": "舷の縁の高さ（中ほど 4.95 m、艦首の先 8.35 m）・艦首の材（水線の 106.1 m から艦首の先へ）・船底の線（−2.1〜−3.5 m、艦尾は上がる）は図から。甲板の縁の幅は 775 型の立体（統幕の写真から読んだ値）を流用、中ほどは全幅のデータ 15 m。水線の下の断面・舷の開き・艦首の細まりは推定。水線下で水線より前へ出る小さい膨らみ（図で 107 m まで）は置いていない"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "01 甲板の層（舷と一続き）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：舷と続く層（上 7.5 m。前と後ろの端は斜めに切れる）。幅は全幅のデータ"
+  },
+  {
+   "node": "ss-01-ledge",
+   "kind": "superstructure",
+   "name": "01 甲板の後ろの張り出し",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：後ろへ張り出す甲板（26.0〜31.3 m、上 7.5 m）"
+  },
+  {
+   "node": "ss-aft-01",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（01 甲板の層）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：8.0〜26 m、上 7.8 m。艦尾へすぼまる平面は、図の 12.9・15.9 m の面の境と統幕の写真（左舷）から"
+  },
+  {
+   "node": "ss-01-inner",
+   "kind": "superstructure",
+   "name": "01 甲板の層の内の壁",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：張り出しの下の、扉のある内の壁（26.8〜31.3 m）。幅は推定"
+  },
+  {
+   "node": "ss-02",
+   "kind": "superstructure",
+   "name": "02 甲板の層（中央の甲板室）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：26.8〜62.2 m、上 10.1 m。幅は 775 型の立体（統幕の写真から読んだ値）を流用"
+  },
+  {
+   "node": "ss-03",
+   "kind": "superstructure",
+   "name": "03 甲板の層（煙突と艦橋の下）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：33.2〜51.8 m、上 12.5 m。幅は推定"
+  },
+  {
+   "node": "ss-03-fwd",
+   "kind": "superstructure",
+   "name": "艦橋の前の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：51.8〜58.1 m、上 12.5 m と、上の低い台。前の角の斜めの面は図の 56.9 m の境から。幅は 775 型の立体（統幕の写真から読んだ値）を流用"
+  },
+  {
+   "node": "ss-wing",
+   "kind": "superstructure",
+   "name": "艦橋の両舷の張り出し",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：43.8〜49.8 m、上 13.7 m の張り出し。幅は統幕の写真を見た推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：34.6〜52.3 m、上 15.3 m、前の窓の面は上へ張り出す。幅は 775 型の立体（統幕の写真から読んだ値）を流用"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：後ろの面 27.1〜27.3 m、前の面は 34 m から 32 m へ傾き、上の縁は後ろ 16.4 m・前 17.0 m。前の角の斜めの面は図の陰の境から。幅は 775 型の立体（統幕の写真から読んだ値）を流用"
+  },
+  {
+   "node": "ss-gunhouse",
+   "kind": "superstructure",
+   "name": "前の砲の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：上 8.3 m、前の端 74.4 m（775 型より 2.2 m 長い）。幅は 775 型の立体（統幕の写真から読んだ値）を流用"
+  },
+  {
+   "node": "ss-aft-gun",
+   "kind": "superstructure",
+   "name": "AK-630 の台の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：15.9〜20.4 m、上 10.7 m と張り出す板。幅は推定"
+  },
+  {
+   "node": "ss-aft-02",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（射撃指揮装置の台）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：20.4〜27.2 m、上 12.5 m。幅は推定"
+  },
+  {
+   "node": "ss-dir-tower",
+   "kind": "superstructure",
+   "name": "射撃指揮装置の塔",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：21.0〜23.0 m、12.5〜16.6 m の塔。幅は推定"
+  },
+  {
+   "node": "ss-mast-base",
+   "kind": "superstructure",
+   "name": "主マストの根元",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：34.6〜38.3 m、上 17.3 m。幅は推定"
+  },
+  {
+   "node": "eq-gun-fwd-base",
+   "kind": "equipment",
+   "name": "AK-176 の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：台の上 9.1 m。径は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "主マスト（格子の塔）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：格子の塔 17.3〜23.7 m、上の台 33.2〜38.1 m、前の腕 2 段、後ろの細い格子の柱（上 29.6 m）。左右の幅は推定"
+  },
+  {
+   "node": "eq-radome",
+   "kind": "equipment",
+   "name": "マストの上の丸い覆い",
+   "src": "S1",
+   "conf": "B",
+   "note": "図：35.0〜37.9 m、上 26.6 m の丸い覆い"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー（2 基）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：前の腕 2 段の上（中心 39.0 m・39.3 m）"
+  },
+  {
+   "node": "eq-director",
+   "kind": "equipment",
+   "name": "射撃指揮装置（後ろの塔の上）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：塔の上の装置（20.9〜22.8 m、上 18.9 m、椀は後ろ向き）。幅は推定"
+  },
+  {
+   "node": "eq-aft-sight",
+   "kind": "equipment",
+   "name": "塔の後ろの照準の装置",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：塔から後ろへ張り出す箱と筒（18.5〜21.0 m、15.0〜16.8 m）。何かは図からは決めていない"
+  },
+  {
+   "node": "eq-stack-small",
+   "kind": "equipment",
+   "name": "煙突の後ろの細い筒",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：26.2〜26.8 m、12.5〜16.2 m の暗い筒。幅は推定"
+  },
+  {
+   "node": "eq-bridge-screen",
+   "kind": "equipment",
+   "name": "艦橋の屋根の前の風よけ",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：52.0〜52.9 m、上 16.5 m の反った風よけ。左右は推定"
+  },
+  {
+   "node": "eq-bridge-win",
+   "kind": "equipment",
+   "name": "艦橋の窓",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：横の窓 3 つ（42.7・44.6・48.6 m）と前の窓の列（枚数と間隔は推定）"
+  },
+  {
+   "node": "eq-fwd-mast",
+   "kind": "equipment",
+   "name": "艦橋の上の前の柱",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：50.3 m、15.3〜21.7 m と前の灯の段。横の桁の長さは推定"
+  },
+  {
+   "node": "eq-df",
+   "kind": "equipment",
+   "name": "方位測定の輪のアンテナ",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：45.5 m、上 19.2 m。中心線に置いた（推定）"
+  },
+  {
+   "node": "eq-lights",
+   "kind": "equipment",
+   "name": "探照灯と灯（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：42.0・43.0・49.4 m の柱の上の箱と灯。左右の位置は推定（右舷の図を両舷に置いた）"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "艦橋の横のむち形アンテナ（右舷 3・左舷 1）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：40.9・43.6・47.6 m（上 22.0〜22.4 m）。左舷の 1 本は統幕の 775 型の写真（左舷）で見える物"
+  },
+  {
+   "node": "eq-whips-aft",
+   "kind": "equipment",
+   "name": "後ろのむち形アンテナ",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：21.0・23.0・28.6 m。左右の位置は推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "膨張式の救命いかだ（両舷 7＋6）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：31.6〜43 m に 7 個、49.4〜59 m に 6 個と、下の棚と柱。左舷は 775 型と同じとした（推定）"
+  },
+  {
+   "node": "eq-gangway",
+   "kind": "equipment",
+   "name": "舷梯（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：44.3〜55.4 m、7.75〜8.7 m"
+  },
+  {
+   "node": "eq-portholes",
+   "kind": "equipment",
+   "name": "舷の丸窓（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：01 甲板の層（6.65 m）と 02 甲板の層（9.1 m）の丸窓"
+  },
+  {
+   "node": "eq-doors",
+   "kind": "equipment",
+   "name": "甲板室の扉（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：扉の位置。左舷は右舷と同じとした（推定）"
+  },
+  {
+   "node": "eq-hatch",
+   "kind": "equipment",
+   "name": "前甲板の車両甲板のふた",
+   "src": "P1",
+   "conf": "C",
+   "note": "775 型の立体（統幕の写真から読んだ値）を流用。この型の図は側面だけで、確かめていない"
+  },
+  {
+   "node": "eq-bitts",
+   "kind": "equipment",
+   "name": "係船柱（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：舷の縁の低い係船の金物の前後の位置。左右の位置は推定"
+  },
+  {
+   "node": "eq-capstan",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・通風筒（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：94.1〜95.4 m の台、99.3 m の筒、103.7・106.6 m のきのこ形の筒。左右の位置と名前は推定"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨と錨の受け（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：96.7〜100 m、1.0〜4.3 m の四角い受けと錨。左舷は推定"
+  },
+  {
+   "node": "eq-jack",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：112.1 m、上 13.4 m と後ろの支え"
+  },
+  {
+   "node": "eq-flagstaff",
+   "kind": "equipment",
+   "name": "艦尾の旗竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：艦尾の傾いた旗竿（上 10.2 m）。艦尾の端より後ろへ出る先は、端の内に寄せた"
+  },
+  {
+   "node": "eq-stern-gate",
+   "kind": "equipment",
+   "name": "艦尾の門",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：艦尾の端から後ろへ出る枠（0.8〜4.9 m）。前後の出は 1.3 m のうち 0.3 m までにした（長さの決まりのため）。幅は推定"
+  },
+  {
+   "node": "eq-stair-aft",
+   "kind": "equipment",
+   "name": "後ろの甲板室の艦尾側の階段（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：6.5〜9 m の階段と 10.4〜11.5 m の箱。左右は推定"
+  },
+  {
+   "node": "eq-rail-bow",
+   "kind": "equipment",
+   "name": "前甲板の手すり（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：舷の縁の手すり（高さ約 1 m）。太さは見えるように太くした"
+  },
+  {
+   "node": "eq-rail-aft",
+   "kind": "equipment",
+   "name": "後甲板の手すり（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：舷の縁の手すり（高さ約 1 m）"
+  },
+  {
+   "node": "eq-rail-02",
+   "kind": "equipment",
+   "name": "上の甲板の手すり（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：02 甲板・艦橋の屋根・後ろの甲板室の屋根の手すり"
+  },
+  {
+   "node": "eq-screws",
+   "kind": "equipment",
+   "name": "推進器・軸・舵（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：舵 0.9〜2.7 m、推進器 5.9 m、軸 6〜12.5 m。2 軸はデータから。左右の位置は推定"
+  },
+  {
+   "node": "eq-fwd-shelter-s",
+   "kind": "equipment",
+   "name": "前甲板の囲い（右舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：78.8〜85.0 m、上 7.55 m の網目の囲い（中に装置）。側面図なので左右の位置と数は推定（両舷に置いた）。中の装置は図から決められないので置かない"
+  },
+  {
+   "node": "eq-fwd-shelter-p",
+   "kind": "equipment",
+   "name": "前甲板の囲い（左舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：78.8〜85.0 m、上 7.55 m の網目の囲い（中に装置）。側面図なので左右の位置と数は推定（両舷に置いた）。中の装置は図から決められないので置かない"
+  },
+  {
+   "node": "eq-stair-fwd",
+   "kind": "equipment",
+   "name": "02 甲板の前の階段（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：62.2〜63.4 m の傾いた階段。左右は推定"
+  },
+  {
+   "node": "eq-gun-fwd",
+   "kind": "equipment",
+   "name": "AK-176 76 mm 砲",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：砲塔 69.4〜72.7 m（下 9.1 m）、砲身の先 75.5 m。形は部品の表"
+  },
+  {
+   "node": "eq-ciws",
+   "kind": "equipment",
+   "name": "AK-630（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "図：後ろの甲板室の上の低い砲塔（16.3〜18.3 m、砲身は後ろ向き）。右舷の側面図なので、左右の位置はデータの 2 基から推定。形は部品の表"
+  }
+ ],
+ "note": "側面（前後の位置と高さ）は Shipbucket の図（作者 Eswube、BDK-54、1990 年の姿、CC BY-NC 4.0）から読み、手を加えて立体に起こした。平面の図も、この型の写真で確かめた物も無く、幅と左右の並びは 775 型の立体の数（統合幕僚監部の写真から読んだ値）の流用と推定（配置は推定）。775 型と違う所（76 mm 砲と台の長さ、AK-630 と台の甲板室、後ろの塔、主マストと丸い覆い、前甲板の囲い）は図から読んだ。全幅 15 m・喫水 3.7 m は 775 型の値"
+}

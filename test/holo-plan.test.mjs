@@ -119,6 +119,26 @@ test('平面：profiles/plan のファイルと ships.json の plan は同じ（
   }
 });
 
+test('派生の艦級の全幅・喫水：データに無ければ元の艦級（variant_of）の値を使い、est に記す（全長からの粗い推定にしない）', () => {
+  const classes = readJson('data/classes.json');
+  const seen = { beam_m: [], draft_m: [] };
+  for (const c of classes) {
+    const pid = c.variant_of?.[0]?.v, s = ship(c.id), p = ship(pid);
+    if (!pid || !s || !p) continue;
+    const pc = classes.find((x) => x.id === pid);
+    for (const [key, k, name] of [['beam_m', 'B', '全幅'], ['draft_m', 'T', '喫水']]) {
+      if (c.specs?.[key]?.length || !pc.specs?.[key]?.length) continue;
+      assert.equal(s[k], p[k], `${c.id}：${name}が元の艦級 ${pid} の値と違う（python3 profiles/tools/holo_data.py）`);
+      assert.ok(s.est.includes(name), `${c.id}：est に「${name}」が無い`);
+      assert.ok(!p.est.includes(name), `${pid}：データに${name}があるのに推定になっている`);
+      seen[key].push(c.id);
+    }
+  }
+  for (const id of ['CN-cls-052DL', 'CN-cls-726A', 'CN-cls-815A', 'CN-cls-903A', 'RU-cls-1124M']) assert.ok(seen.beam_m.includes(id), `${id} の全幅を見ていない`);
+  assert.ok(seen.draft_m.length >= 10, `喫水を見た艦級が ${seen.draft_m.length}`);
+  assert.equal(ship('CN-cls-052DL').B, 18);
+});
+
 test('平面の無い艦級：形の座標（0.001 m に丸めた digest）と三角形・線の数が今までの組み立て（平面を入れる前）と同じ', () => {
   // test/fixtures/holo-noplan-digest.json は平面を入れる前の holo-geom.js（PR #33 の main）で組んだ形。
   // 側面図を作り直した艦級は入力の hash が変わるので比べない（100 艦級以上は比べる）

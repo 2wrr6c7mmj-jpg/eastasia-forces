@@ -4,7 +4,7 @@
 - 座標は m。原点は艦の中央・水線、x は艦首が +、y は上が +
 - 外形は間引く（Shipbucket の画素の段差や写真の切り出しのぎざぎざを落とす）
 - 全長が無い艦級は geom/ の測った全長（Shipbucket の縮尺）を使い、est に「全長」を記す
-- 全幅・喫水が無い艦級は全長から推定し、est に記す
+- 全幅・喫水が無い艦級は、派生なら元の艦級（variant_of）の値、それも無ければ全長から推定し、est に記す
 - plan/<艦級>.json（主甲板より上の平面と幅。衛星画像・写真で測った値）があれば、その艦級に plan として付ける
 """
 import json, math, os, re
@@ -289,8 +289,15 @@ def main():
         B = v(sp.get('beam_m')); T = v(sp.get('draft_m')); est = ['全長'] if L_est else []
         if e.get('rough') in ('borrow', 'estimate'):
             est.append('外形')
+        pv = c.get('variant_of')
+        pv = v(pv) if isinstance(pv, list) else pv
+        psp = (C.get(pv) or {}).get('specs') or {}
+        if not B and v(psp.get('beam_m')):   # 派生の艦級：元の艦級の値（推定）
+            B = v(psp.get('beam_m')); est.append('全幅')
         if not B:
             B = round(L * (.1 if sub else .12), 1); est.append('全幅')
+        if not T and v(psp.get('draft_m')):
+            T = v(psp.get('draft_m')); est.append('喫水')
         if not T:
             T = round(L * (.08 if sub else .035), 1); est.append('喫水')
         ships.append({
