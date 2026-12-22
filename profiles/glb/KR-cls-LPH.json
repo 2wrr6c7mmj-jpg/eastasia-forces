@@ -2,166 +2,702 @@
  "class": "KR-cls-LPH",
  "sources": [
   {
+   "id": "P1",
+   "kind": "photo",
+   "name": "DVIDS 7288913「Republic of Korea Navy ship ROKS Marado (LPH 6112) Arrives for RIMPAC 22 [Image 1 of 7]」（U.S. Navy photo by Chief Petty Officer Joseph Buliavac。右舷の前）",
+   "url": "https://www.dvidshub.net/image/7288913",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2022-06-20"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 7311503「ROK Ship Enters At-Sea Phase of RIMPAC 2022」（U.S. Navy photo by Petty Officer 3rd Class Jeremy Lemmon。6112、左舷の横）",
+   "url": "https://www.dvidshub.net/image/7311503",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2022-07-11"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 8123688「ROK Dokdo (LPH-6111) Pulls Into Guam [Image 1 of 10]」（U.S. Navy photo by Petty Officer 1st Class Samantha Jetzer。6111、右舷の前）",
+   "url": "https://www.dvidshub.net/image/8123688",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "date": "2023-11-12"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery（Wayback 版 10842）の、鎮海の桟橋の独島級（全長の実測 200.6 m。艦尾に CIWS の台が無く、6111 とみられる）",
+   "where": "鎮海（北緯 35.134 度・東経 128.656 度）",
+   "gsd_m": 0.488,
+   "terms": "Esri World Imagery。画像は保存・公開しない。甲板の縁の幅と物の位置の数だけを読んだ"
+  },
+  {
    "id": "D1",
    "kind": "drawing",
    "name": "アカデミー 14216（1/700 ROKS DOKDO LPH-6111）の説明書の塗装図（右舷・左舷の側面と平面）",
    "license": "模型の説明書（著作物）。図と画像は持たず、図から読んだ数値だけを使う"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
   }
  ],
- "src": "D1",
- "conf": "C",
+ "src": "P1",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
-   "name": "船体（飛行甲板まで）",
-   "src": "D1",
+   "name": "船体（飛行甲板の舷の折れ目まで）",
+   "src": "P1",
+   "conf": "B",
+   "note": "6112 馬羅島の姿。写真 2 枚（右舷の前・左舷の横）の点を一緒に解いて読んだ：舷の折れ目の高さ 10.7 m・飛行甲板 12.9 m（図面の 14.0 m より 1.1 m 低い。水線は写真の喫水）、艦首の材（水線 189.2 m、折れ目 198.7 m）、舷の開き（中央は垂直、艦首で上へ開く）。艦尾は水面の上 2.25 m の段から上が前へ倒れる。平面は衛星画像（同じ形の 6111 とみられる艦）と図面。水面下（船底の線・球）は図面のまま、丸みは推定"
+  },
+  {
+   "node": "ss-deck",
+   "kind": "superstructure",
+   "name": "飛行甲板の縁の帯（折れ目から甲板まで）",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像の甲板の縁（艦首の角 197 m・半幅 7.0 m、先 199 m）と、写真の艦首の 3 つの面（帯の高さ 2.2 m）。写真では艦首の前の面の角が半幅 3〜4 m に見える"
+  },
+  {
+   "node": "ss-stern",
+   "kind": "superstructure",
+   "name": "艦尾の舷（下が前へ倒れる）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の艦尾の縁（高さ 2.3 m で 4.4 m、甲板で 0.7 m）"
+  },
+  {
+   "node": "ss-spon-s",
+   "kind": "superstructure",
+   "name": "右舷の前のドームの台",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真：173.6〜179.3 m の台。艦首の側は舷へ斜めに入る"
+  },
+  {
+   "node": "ss-boat-s",
+   "kind": "superstructure",
+   "name": "右舷の短艇の張り出し（箱）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真：前後 43〜60 m、高さ 6.4〜11.4 m、下は舷へ斜めに入る。前の面は斜め"
+  },
+  {
+   "node": "ss-stern-platform",
+   "kind": "superstructure",
+   "name": "艦尾の CIWS の台（左舷の角）",
+   "src": "P2",
    "conf": "C",
-   "note": "飛行甲板の平面（半幅 15.8 m。舷の外の通路・張り出しは置かない）と高さ（14.0 m）、艦尾の端・艦尾の浅い船底・船底（−6.55 m）・艦首の材の線は図面。艦首の球（水線の材より前へ 4.8 m 出る）は道具の船底の線（x ごとに 1 つ）で表せないので水線の材の位置で切った。水線の幅（舷の開き 6.5°）・水面下の丸み・艦首と艦尾の水線のすぼまりは推定。舵・推進器・軸・エレベーター（甲板と同じ高さ）は置かない"
+   "note": "左舷の写真で艦尾の後ろへ出る台（床の高さ 9 m）。写真では艦尾の端より 4〜5 m 後ろまで出ると読めるが、データの全長 199 m の 1% に収めるため 3 m ほど前へ寄せた。左右の位置は写真の向き 1 枚からの推定"
   },
   {
    "node": "ss-island-1",
    "kind": "superstructure",
    "name": "アイランド（1 段目）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面 59.2〜121.5 m・屋根 21.5 m。前の壁は側面（両舷）の斜め（甲板で 123.4 m、屋根で 121.5 m）、後ろの壁は甲板で 58.8 m。平面の幅（右舷 5.6 m から舷の縁まで。舷の外へ出る分は甲板の縁で止めた）"
-  },
-  {
-   "node": "ss-island-aft",
-   "kind": "superstructure",
-   "name": "後ろの煙突",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の斜めの壁（屋根 21.5 m で 67.6〜77.8 m、25.5 m で 68.45〜77.15 m）と頂の縁（25.5〜26.2 m）、平面の屋根（右舷 9.3〜15.2 m）と排気口の格子（3 つ）。煙突とみなしたのは平面の格子から。壁の左右の傾きは推定"
-  },
-  {
-   "node": "ss-radar-tower",
-   "kind": "superstructure",
-   "name": "SMART-L の台（塔）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の細る塔（21.5 m で 80.3〜85.8 m、26.3 m で 81.2〜84.7 m）。幅は平面のレーダーの影の中から推定"
-  },
-  {
-   "node": "ss-radar-deck",
-   "kind": "superstructure",
-   "name": "SMART-L の台（頂の八角の台）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の台（26.3〜27.3 m で 81.0〜84.9 m から 80.5〜85.3 m へ広がり、28.3 m まで縦の壁）。平面の八角と幅は推定"
-  },
-  {
-   "node": "ss-island-fwd",
-   "kind": "superstructure",
-   "name": "前の煙突",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の斜めの後ろの壁（21.5 m で 96.5 m、25.5 m で 97.3 m）と頂の縁（25.5〜26.2 m）、平面の屋根（右舷 10.35〜15.2 m）と 2 つの丸い排気口。前の壁は艦橋の段に付く。壁の左右の傾きは推定"
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：前の壁の足 122.4 m・後ろの壁の足 57.2 m（衛星画像 57.5〜121.5 m）、屋根 20.4 m、壁は上へ内に傾く（右舷 14.7 → 14.0 m、左舷 5.0 → 5.4 m）"
   },
   {
    "node": "ss-bridge",
    "kind": "superstructure",
    "name": "艦橋の段",
-   "src": "D1",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：屋根 22.7 m、後ろの端は 96.6 m から 94.3 m へ斜め。右舷は 6111 の写真でも同じ高さの段"
+  },
+  {
+   "node": "ss-aft-deckhouse",
+   "kind": "superstructure",
+   "name": "後ろの段（右舷、煙突の根元）",
+   "src": "P1",
    "conf": "C",
-   "note": "図面：側面 106.3〜122.4 m・屋根 24.0 m（前の窓の壁は上が前へ出る斜め、21.5 m で 121.8 m）、平面の幅（右舷 6.0 m から舷の縁まで）"
+   "note": "右舷の写真：アイランドの後ろの壁が 22.8 m まで続く（60.9 m）。内側の縁は推定"
+  },
+  {
+   "node": "ss-island-aft",
+   "kind": "superstructure",
+   "name": "後ろの煙突",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：頂 24.9 m、前後 68.2〜76.4 m、頂に暗い縁。左舷の写真では後ろの壁が 67.4 m まで斜めに下りる。幅は図面と写真"
+  },
+  {
+   "node": "ss-island-fwd",
+   "kind": "superstructure",
+   "name": "前の煙突",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：頂 24.7 m、前後 98.4〜108.6 m、頂に暗い縁。右舷の面は 20.3 m の切り欠きから立ち上がる"
+  },
+  {
+   "node": "ss-fun-fwd-side",
+   "kind": "superstructure",
+   "name": "前の煙突の右舷の壁",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷の写真：前の煙突の下で右舷の壁が一続きに 24 m まで上がる"
+  },
+  {
+   "node": "ss-fct",
+   "kind": "superstructure",
+   "name": "前の塔（多機能レーダーの前の面）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：前の面（足 121.5 m、頂 27.0 m で 120.5 m）、後ろは 25.5 m の低い段。右舷 6.3〜13.0 m"
+  },
+  {
+   "node": "ss-radar-tower",
+   "kind": "superstructure",
+   "name": "多機能レーダーの塔（柱）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：柱（78.5〜85.6 m）"
+  },
+  {
+   "node": "ss-radar-deck",
+   "kind": "superstructure",
+   "name": "多機能レーダーの塔（頂の台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚の角の点（高さ 27.15 m で 78.0〜85.0 m・右舷 6.1〜12.7 m、頂 31.15 m）から。下は柱へ斜めにすぼむ"
+  },
+  {
+   "node": "eqb-mast",
+   "kind": "superstructure",
+   "name": "マスト（塔）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：後ろの縁は 108.3 m から 110.5 m へ寄り、頂で後ろへ曲がって開き台を支える。前の縁は 113.1 → 112.7 m"
+  },
+  {
+   "node": "ss-bridge-front-wing",
+   "kind": "superstructure",
+   "name": "艦橋の前の張り出しの通路（胸壁）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真：右舷へ張り出す見張りの台（112.8〜121.6 m、高さ 19.6〜21.3 m）。奥行きは推定"
+  },
+  {
+   "node": "ss-bridge-front-walk",
+   "kind": "superstructure",
+   "name": "艦橋の前の通路",
+   "src": "P1",
+   "conf": "C",
+   "note": "前の写真で 2 段の窓の間を横に通る帯。奥行きは推定"
   },
   {
    "node": "ss-bridge-wing",
    "kind": "superstructure",
-   "name": "艦橋の張り出し（左舷側）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の艦橋の内側へ出る四角（112.6〜117.6 m、右舷 3.4 m まで）。高さは艦橋の窓の段から推定。アイランドの屋根（右舷 5.6 m まで）の外は甲板の上に張り出す"
+   "name": "艦橋の左舷の張り出し（航空管制の窓）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：113.9〜117.8 m、高さ 19〜22.7 m。下は壁へ斜め"
   },
   {
-   "node": "eq-smartl",
-   "kind": "equipment",
-   "name": "SMART-L レーダー（台・面・裏の骨組み）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の黒い面（28.3〜33 m、80.8〜85.0 m）、平面の影（右舷 7.8〜15.3 m、前の縁 84〜85 m の黒い帯と後ろへ丸い骨組み）。面を前へ向け、上を後ろへ 15 度倒した（向き・傾きは推定）"
+   "node": "ss-spon-p2-house",
+   "kind": "superstructure",
+   "name": "左舷の台の下の室",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：ドームの台の下の壁（80〜86 m）"
   },
   {
-   "node": "eq-funnel-grille",
-   "kind": "equipment",
-   "name": "煙突の頂の排気口（格子 3 つ・丸い口 2 つ）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の後ろの煙突の暗い四角（3 つの区画、69.6〜76.6 m、右舷 10.5〜14.1 m）と前の煙突の 2 つの円（101.2・104.4 m、右舷 12.8 m）。高さは推定"
+   "node": "ss-aft-control",
+   "kind": "superstructure",
+   "name": "後ろの管制所（左舷）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：上下 2 段の窓のある室（57.9〜64.2 m、屋根 22.95 m）。壁は上へ外に開く"
   },
   {
-   "node": "eq-mast",
-   "kind": "equipment",
-   "name": "マスト（塔）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の塔（24.0 m で 109.9〜113.7 m、38 m で 111.5〜113.0 m へ細る）。幅は平面から推定"
+   "node": "ss-spon-s2-house",
+   "kind": "superstructure",
+   "name": "右舷の中央の台の下の室と踊り場",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真：高さ 19.9 m の踊り場（80.6〜96.6 m）"
   },
   {
-   "node": "eq-mast-yards",
+   "node": "eq-gallery-p",
    "kind": "equipment",
-   "name": "マストの桁と台",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の前へ出る台（30.4 m で 113〜116.3 m、32.8 m で 113.2〜116.6 m）、横の桁（34.6〜35.0 m、平面の 110.5〜111.5 m を横切る帯、右舷 5.0〜15.6 m）。台の幅・桁の高さは推定"
+   "name": "左舷の舷の通路（甲板の外の帯）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：4.9〜168.6 m、下の縁の高さ 11.1〜11.6 m、104.5 m の継ぎ目。外の縁は衛星画像で半幅 16〜17.5 m（倒した柵を含む）だが、データの全幅 31 m に合わせて 15.6 m で止めた"
   },
   {
-   "node": "eq-mast-sensors",
+   "node": "eq-gallery-s",
    "kind": "equipment",
-   "name": "マストの台の機器（航海レーダー・光学センサー・空中線と推定）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の台の上の箱（114.6〜115.6 m で 30.8〜31.8 m、115.0〜116.0 m で 33.1〜33.9 m）と、頂の前の柱の上の箱（113.3 m、35〜37.6 m）。何の機器かは推定（data の SPS-95K・VAMPIR-MB・TACAN のどれかとみなした）"
+   "name": "右舷の舷の通路（甲板の外の帯）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真：段の位置 37.2・130.8・159.2 m と下の縁の高さ。外の縁は左舷と同じ扱い"
   },
   {
-   "node": "eq-mast-top",
+   "node": "eq-gallery-brackets-p",
    "kind": "equipment",
-   "name": "マストの頂部の台",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の頂部（107.5〜113.0 m、38〜40 m）。幅は推定"
+   "name": "左舷の通路の支え（三角）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の 54・86・150 m と艦尾の三角の張り出し"
   },
   {
-   "node": "eq-mw08",
+   "node": "eq-gallery-ribs",
    "kind": "equipment",
-   "name": "MW08 レーダー（台と面）",
-   "src": "D1",
+   "name": "通路の下の支えの列（右舷の前と艦尾、左舷）",
+   "src": "P3",
    "conf": "C",
-   "note": "図面：側面の頂の箱（107.6〜110.4 m、40.4〜42.4 m）。data の MW08 とみなした。面の向きは推定"
+   "note": "6111 の写真で右舷の前の通路の下に並ぶ支えが見える。間隔と左舷・艦尾の分は推定"
   },
   {
-   "node": "eq-ram-base",
+   "node": "eq-sponsons",
    "kind": "equipment",
-   "name": "RAM 発射機の台",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の発射機の下の台（24.0〜24.5 m）。大きさは推定"
+   "name": "甲板の縁の張り出し（ドームの台・錨泊の筏の台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の 32〜38.8 m と 168 m のドームの台、82〜88 m の低い台"
   },
   {
-   "node": "eq-dome-post",
+   "node": "eq-dome-deck-s",
    "kind": "equipment",
-   "name": "衛星通信のドームの柱",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面のドームの下の柱（96.1 m、21.5〜24.0 m）"
+   "name": "白いドーム（右舷の前）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真（甲板の縁、177.5 m 付近）。衛星画像では 175 m"
   },
   {
-   "node": "eq-crane",
+   "node": "eq-dome-deck-p1",
    "kind": "equipment",
-   "name": "クレーン（アイランドの前）",
-   "src": "D1",
+   "name": "白いドーム（左舷の前）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真"
+  },
+  {
+   "node": "eq-dome-deck-p2",
+   "kind": "equipment",
+   "name": "白いドーム（左舷の後ろ）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真"
+  },
+  {
+   "node": "eq-raft-p",
+   "kind": "equipment",
+   "name": "左舷の台の上の機器",
+   "src": "P2",
    "conf": "C",
-   "note": "図面：側面の台と柱（138.9〜141.3 m、14〜20.2 m）・腕（127〜138.6 m、18.7〜19.4 m）・斜めの支え（134.6 m の腕から 140 m の柱の 16.2 m へ）・前の休め台（130.4 m）、平面の位置（右舷 10.8〜13.4 m）。台・運転室の幅は推定"
+   "note": "左舷の写真の柵のある低い台。機器の種類は読めない"
+  },
+  {
+   "node": "eq-boat-p",
+   "kind": "equipment",
+   "name": "左舷の短艇の開口（縁と暗い奥・艇）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真（37.2〜46.6 m、高さ 7.6〜11.0 m）。開口は暗い板を舷の面のすぐ外に置いて示した（穴は作れない）。中の艇は形だけ"
+  },
+  {
+   "node": "eq-boat-s",
+   "kind": "equipment",
+   "name": "右舷の短艇の開口（縁と暗い奥・艇）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真（43.9〜54.8 m、高さ 7.3〜10.8 m）"
+  },
+  {
+   "node": "eq-door-p",
+   "kind": "equipment",
+   "name": "左舷の舷梯の扉",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の開いた扉（70 m、高さ 3.2〜5.6 m）"
+  },
+  {
+   "node": "eq-mooring",
+   "kind": "equipment",
+   "name": "艦首の係留の口（片舷 3 つ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "両舷の写真で同じ前後にある（183.9・190.4・195.0 m、高さ 11.0〜12.35 m）。右舷の写真の口と左舷の写真の口を同じ点として解いた"
+  },
+  {
+   "node": "eq-stern-port",
+   "kind": "equipment",
+   "name": "艦尾の係留の口",
+   "src": "P2",
+   "conf": "B",
+   "note": "両舷の写真の艦尾の角の口（0.9〜2.5 m、高さ 10.5〜12.1 m）"
+  },
+  {
+   "node": "eq-hull-windows-p",
+   "kind": "equipment",
+   "name": "左舷の舷の窓・格子・放水の口",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の画素から（通路の下の格子の列と、水線の近くの口）"
+  },
+  {
+   "node": "eq-hull-windows-s",
+   "kind": "equipment",
+   "name": "右舷の舷の窓・扉・放水の口",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真の画素から"
+  },
+  {
+   "node": "eq-stern-gate",
+   "kind": "equipment",
+   "name": "艦尾の門（泛水ドックの扉）",
+   "src": "EST",
+   "conf": "C",
+   "note": "艦尾を後ろから写した写真が無い。左舷の写真で見える艦尾の面の傾きに、独島級の泛水ドックの門を図面の艦型から置いた（幅と桁は推定）"
+  },
+  {
+   "node": "eq-stern-platform-rail",
+   "kind": "equipment",
+   "name": "艦尾の台の柵と箱",
+   "src": "P2",
+   "conf": "C",
+   "note": "左舷の写真の台の縁の柵と箱"
+  },
+  {
+   "node": "eq-stern-nets",
+   "kind": "equipment",
+   "name": "艦尾の角の張り出しと柵",
+   "src": "P1",
+   "conf": "B",
+   "note": "両舷の写真の艦尾の角の台と柵"
+  },
+  {
+   "node": "eq-nets-bow",
+   "kind": "equipment",
+   "name": "艦首の縁の網の枠",
+   "src": "P1",
+   "conf": "B",
+   "note": "両舷の写真と 6111 の写真：艦首の縁に立てた網の枠（高さ 1.25 m）"
+  },
+  {
+   "node": "eq-rails-s",
+   "kind": "equipment",
+   "name": "右舷の甲板の縁の手すり",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の写真：アイランドの横は細い柱の手すり、前と後ろは倒した網（低い枠で示した）"
+  },
+  {
+   "node": "eq-rails-p",
+   "kind": "equipment",
+   "name": "左舷の甲板の縁の倒した網",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像と左舷の写真：網を外へ倒している。低い枠で示した"
+  },
+  {
+   "node": "eq-ladders",
+   "kind": "equipment",
+   "name": "通路の端の梯子",
+   "src": "P1",
+   "conf": "B",
+   "note": "両舷の写真の通路の端の斜めの梯子"
+  },
+  {
+   "node": "eq-markings",
+   "kind": "equipment",
+   "name": "飛行甲板の標識（発着の場所 1〜5 の線と番号・縁の線）",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像（鎮海、2020 年代の版 10842）の白い線。番号は艦尾から 5〜1。厚さ 5 cm の板で示した"
   },
   {
    "node": "eq-elevators",
    "kind": "equipment",
-   "name": "エレベーター（甲板の板 2 枚）",
-   "src": "D1",
+   "name": "エレベーター 2 基（輪郭と標識）",
+   "src": "S1",
+   "conf": "B",
+   "note": "前（124.2〜141.2 m・右舷 −0.3〜9.6 m）は衛星画像の縁の線。後ろ（40〜57 m）は図面の輪郭と衛星画像の白い線（右舷 3.2 m）。甲板と同じ高さの物を薄い板で示した"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の頂の排気口",
+   "src": "S1",
    "conf": "C",
-   "note": "図面：平面の 2 つの角の丸い四角（後ろ 40.0〜57.5 m・右舷 −1.3〜8.0 m、前 124.4〜141.0 m・右舷 0〜10.0 m）。甲板と同じ高さの物を、輪郭が見えるよう 0.06 m の薄い板にした（推定）"
+   "note": "衛星画像と図面の平面で暗い四角 3 つ。高さは推定"
+  },
+  {
+   "node": "eq-mfstar-front",
+   "kind": "equipment",
+   "name": "多機能レーダー（前の面。丸い膨らみと八角の縁）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真：前の面の丸い膨らみ（径 4 m）と八角の縁。データの ELM-2248（MF-STAR）とみなした"
+  },
+  {
+   "node": "eq-mfstar-sides",
+   "kind": "equipment",
+   "name": "多機能レーダー（左右の面）",
+   "src": "P2",
+   "conf": "B",
+   "note": "両舷の写真：塔の左右の面の円と八角の縁。前の面は平らで、後ろの面は写真が無く置いていない"
+  },
+  {
+   "node": "eq-tower-top",
+   "kind": "equipment",
+   "name": "塔の頂の柵・台と回るアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：円すいの台の上の細い横のアンテナ（34.3 m、幅 4.4 m）と柵。何の機器かは読めない（SPS-95K・TACAN のどれか）"
+  },
+  {
+   "node": "eq-yard",
+   "kind": "equipment",
+   "name": "マストの桁（両舷）と端の機器",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真：桁の端は中心から 6 m ほど、端に円筒の機器（電波の探知とみられる）"
+  },
+  {
+   "node": "eq-mast-platform",
+   "kind": "equipment",
+   "name": "マストの頂の台と機器",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 2 枚：台（107.8〜114.9 m、高さ 34.6 m）と柵、レーダーの台"
+  },
+  {
+   "node": "eq-sps550k",
+   "kind": "equipment",
+   "name": "三次元レーダー（SPS-550K）のアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：マストの頂の台の上の横長の箱（幅 3.7 m・高さ 1.6 m）。データの SPS-550K とみなした。向きは右舷の前の写真の向き"
+  },
+  {
+   "node": "eq-mast-pole",
+   "kind": "equipment",
+   "name": "マストの頂の柱と桁",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 2 枚：柱（108.5 m、頂 42.5 m）、横の桁（40 m）、後ろへ出る円い機器"
+  },
+  {
+   "node": "eq-mast-arms",
+   "kind": "equipment",
+   "name": "マストの前の台 2 つ",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：前へ出る台（高さ 31 m、116 m まで）と、その上の小さい台（32.7 m）の機器"
+  },
+  {
+   "node": "eq-mast-ladder",
+   "kind": "equipment",
+   "name": "マストの前の梯子",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷の前の写真：前の面の梯子"
+  },
+  {
+   "node": "eq-navradar",
+   "kind": "equipment",
+   "name": "前の塔の上の航海レーダー",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：前の塔の屋根の格子のアンテナ（幅 3.4 m）と柵"
+  },
+  {
+   "node": "eq-bridge-front",
+   "kind": "equipment",
+   "name": "艦橋の前の窓の帯・ひさし",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真：上下 2 段の窓と、間の張り出し"
+  },
+  {
+   "node": "eq-bridge-side-p",
+   "kind": "equipment",
+   "name": "艦橋の左舷の窓",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の画素から"
+  },
+  {
+   "node": "eq-bridge-wing-win",
+   "kind": "equipment",
+   "name": "左舷の張り出しの窓",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真"
+  },
+  {
+   "node": "eq-spon-p1",
+   "kind": "equipment",
+   "name": "左舷の台（機器の箱と小さい球）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真（105.6〜110.2 m）"
+  },
+  {
+   "node": "eq-spon-p2",
+   "kind": "equipment",
+   "name": "左舷の台（大きいドーム）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真（79.8〜85.9 m、ドームの頂 25.5 m）"
+  },
+  {
+   "node": "eq-aft-control-win",
+   "kind": "equipment",
+   "name": "後ろの管制所の窓・柵・ドーム",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：窓 4×2、屋根のドーム（頂 25.2 m）と柵、横の小さいドーム（66 m）"
+  },
+  {
+   "node": "eq-stair-p",
+   "kind": "equipment",
+   "name": "左舷の外の階段",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真：後ろの管制所の前から飛行甲板へ下りる階段（66〜70.8 m と 60〜62 m）"
+  },
+  {
+   "node": "eq-spon-s1",
+   "kind": "equipment",
+   "name": "右舷の後ろのドームの台",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真（ドームの径 2.3 m）"
+  },
+  {
+   "node": "eq-spon-s2",
+   "kind": "equipment",
+   "name": "右舷の中央のドームの台",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真（ドームの径 2.4 m。煙突の前の台）"
+  },
+  {
+   "node": "eq-spon-s2-det",
+   "kind": "equipment",
+   "name": "踊り場の壁・柵・機器",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷の写真。室の奥行きは推定"
+  },
+  {
+   "node": "eq-spon-s3",
+   "kind": "equipment",
+   "name": "右舷の前の煙突の横の台（球と箱）",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真（球の径 1 m、箱の機器）"
+  },
+  {
+   "node": "eq-roof-domes",
+   "kind": "equipment",
+   "name": "屋根の小さいドーム",
+   "src": "P2",
+   "conf": "C",
+   "note": "左舷の写真（前の煙突の後ろの 3 つの白い球）と右舷の写真。左右の位置は推定"
+  },
+  {
+   "node": "eq-louvers-s",
+   "kind": "equipment",
+   "name": "右舷の壁の格子・小さい窓",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真の画素から"
+  },
+  {
+   "node": "eq-number-island",
+   "kind": "equipment",
+   "name": "アイランドの艦番号 6112（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "両舷の写真の番号の位置（右舷 89.3〜100 m、左舷 88.3〜97.8 m）と高さ 3.3 m"
+  },
+  {
+   "node": "eq-number-bow",
+   "kind": "equipment",
+   "name": "艦首の艦番号 6112（両舷）",
+   "src": "P2",
+   "conf": "B",
+   "note": "左舷の写真の番号（177.1〜184.4 m、高さ 6.2〜9.2 m）。右舷は同じ前後に置いた"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨と錨の台（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚（190〜191 m、高さ 5.5〜7.5 m）と 6111 の写真の形"
+  },
+  {
+   "node": "eq-ciws-base",
+   "kind": "equipment",
+   "name": "艦首の CIWS の台と箱",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真：CIWS の丸い台と周りの箱。艦首の機器は種類が読めない"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "クレーン（アイランドの前。腕は艦首の向き）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚：柱 134 m、腕の先 147.8 m・高さ 18 m、休めの柱 144 m。左右（右舷 11 m）は 2 枚が合う位置。図面（6111）は腕を艦尾へ向け、柱は 140 m"
+  },
+  {
+   "node": "eq-crane-frame",
+   "kind": "equipment",
+   "name": "クレーンの横の三角の枠",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷の前の写真（アイランドの前の枠）"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "空中線の棒",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚の画素から（前後と高さ）。艦尾の 1 本は衛星画像と右舷の写真"
+  },
+  {
+   "node": "eq-island-rails",
+   "kind": "equipment",
+   "name": "アイランドの屋根の手すり",
+   "src": "P2",
+   "conf": "B",
+   "note": "写真 2 枚の屋根の縁の手すり"
+  },
+  {
+   "node": "eq-island-base",
+   "kind": "equipment",
+   "name": "アイランドの足もとの扉と箱",
+   "src": "EST",
+   "conf": "C",
+   "note": "扉の位置は写真で読めず推定"
+  },
+  {
+   "node": "eq-stbd-door",
+   "kind": "equipment",
+   "name": "右舷の低い箱と器具",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷の写真の白い箱（53 m）と小さい物"
   },
   {
    "node": "eq-bulb",
@@ -170,14 +706,6 @@
    "src": "D1",
    "conf": "C",
    "note": "図面：側面の水線の下の球（先 193.6 m、−0.5〜−5.9 m）。断面を円とし、幅は推定。根元（184 m）は船体の中に入れた。1 巡目は道具の船底の線で表せず切っていた"
-  },
-  {
-   "node": "eq-bridge-roof",
-   "kind": "equipment",
-   "name": "艦橋の屋根の上の箱と小さい機器",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の艦橋の屋根の四角（112.3〜116.0 m、右舷 8.4〜10.9 m）と側面の低い箱（24〜24.8 m）、側面の前の煙突の前の小さい物（106.8〜108.4 m、24〜25.4 m）。何の機器かは不明。幅は推定"
   },
   {
    "node": "eq-rudders",
@@ -196,85 +724,21 @@
    "note": "図面：側面の推進器（12.0〜12.6 m）と艦尾へ下がる軸。2 軸とし、左右の位置（中心線から 4.5 m）・推進器の径（3.0 m）・高さ（中心 −5.0 m。1 巡目の船底の線に合わせて図より 0.6 m 下げた）は推定。羽根は円板にした"
   },
   {
-   "node": "eq-ciws-aft",
+   "node": "eq-phalanx-aft",
    "kind": "equipment",
-   "name": "ゴールキーパー 30 mm 機関砲（アイランドの後ろ）",
-   "src": "D1",
+   "name": "ファランクス 20 mm CIWS（艦尾の台）",
+   "src": "P2",
    "conf": "C",
-   "note": "図面：側面の 61〜63.5 m の砲（屋根から 24.8 m まで）と後ろへの砲身（58.5 m まで）、平面の位置（62.3 m、右舷 11.0 m）。砲身を後ろへ向けた。形は部品の表"
+   "note": "左舷の写真の艦尾の白い筒（頂 14 m）。前後は台と同じく寄せた。砲身は写真では後ろ向きだが、全長に収めるため左舷へ向けた。形は部品の表"
   },
   {
-   "node": "eq-ciws-bow",
+   "node": "eq-phalanx-fwd",
    "kind": "equipment",
-   "name": "ゴールキーパー 30 mm 機関砲（艦首）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の 192〜194.5 m の砲（飛行甲板から 17.5 m まで）と前への砲身、平面の円の中心（193.0 m、右舷 2.5 m）。形は部品の表"
-  },
-  {
-   "node": "eq-ram",
-   "kind": "equipment",
-   "name": "RAM 発射機（Mk 49、艦橋の上）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の 117〜120 m の箱（26.0〜27.2 m）と台、平面の四角（117〜121 m、右舷 8.5〜12.5 m）。data の RIM-116 RAM とみなしたのは形と位置からの推定。形は部品の表"
-  },
-  {
-   "node": "eq-dome-fwd",
-   "kind": "equipment",
-   "name": "衛星通信のドーム（前の煙突の後ろ）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の柱の上の白いドーム（96.1 m、頂 27.6 m）、平面の白い円（右舷 12.8 m）。形は部品の表"
-  },
-  {
-   "node": "eq-dome-aft",
-   "kind": "equipment",
-   "name": "衛星通信のドーム（後ろの煙突の横）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の低いドーム（66.5〜68.5 m、22〜24.5 m）、平面の白い円（67.3 m、右舷 8.3 m）。煙突の壁に当たらないよう右舷 7.85 m に寄せた。形は部品の表"
-  },
-  {
-   "node": "eq-dome-small-1",
-   "kind": "equipment",
-   "name": "小さいドーム（前の煙突の後ろ、内側）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の小さい白い円（96 m、右舷 9.6 m）。何の機器かは不明。形は部品の表"
-  },
-  {
-   "node": "eq-dome-small-2",
-   "kind": "equipment",
-   "name": "小さいドーム（SMART-L の台の前、右舷）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の白い円（88.5 m、右舷 14.5 m）と側面の台の上の小さい物（88.7〜90 m、21.5〜23 m）。何の機器かは不明。形は部品の表"
-  },
-  {
-   "node": "eq-dome-small-3",
-   "kind": "equipment",
-   "name": "小さいドーム（SMART-L の台の前、内側）",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：平面の白い円（88.5 m、右舷 7.2 m）と左舷の側面の台の上の小さい物（89.5〜90.5 m）。何の機器かは不明。形は部品の表"
-  },
-  {
-   "node": "eq-jackstaff",
-   "kind": "equipment",
-   "name": "艦首の旗竿",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の艦首の柱（197.5 m、14 m から上へ）。平面の位置は中心線とみなした（推定）。形は部品の表"
-  },
-  {
-   "node": "eq-stern-pole",
-   "kind": "equipment",
-   "name": "艦尾の柱",
-   "src": "D1",
-   "conf": "C",
-   "note": "図面：側面の艦尾の柱（2.2〜2.8 m、14〜22.5 m）。図の長さ（8.5 m）より部品は短い。平面の位置は中心線とみなした（推定）。形は部品の表"
+   "name": "ファランクス 20 mm CIWS（艦首）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真 2 枚（193 m、右舷 5〜6 m、頂 17〜18 m）。衛星画像（6111 のゴールキーパーの円）は右舷 1.5 m。形は部品の表"
   }
  ],
- "note": "模型の説明書の塗装図（6111 独島）を正として、船体・飛行甲板・アイランドの形と前後・高さを図面から起こした（所有者の決定 2026-12-16）。2 巡目（所有者の依頼「もう少し細かく作り込んで。装備とかもちゃんとおいて欲しい」）で、ゴールキーパー・RAM・衛星通信のドームを共有の部品に替え、煙突 2 本の斜めの壁と排気口・SMART-L の台と面・マストの桁と台・MW08・艦橋の張り出し・クレーン・エレベーター・艦首の球を図面から足した。アイランドは右舷。写真は確かめにだけ使い、図面と写真の違いは直していない（2 巡目は写真を見ていない）。図面で読めない幅（アイランドの上の段・マスト）と艦首の水面下の形は推定。艦載機・車両・舟艇・乗員は作らない。説明書の図は持たず、読んだ数値だけを使っている"
+ "note": "6112 馬羅島の 2022 年の姿（前の版は模型の説明書による 6111 独島の姿）。写真が両舷ともある 6112 に替えた。6111 とは、レーダー（6111 は SMART-L と MW08、6112 は面の固定した多機能レーダーと SPS-550K）、CIWS（6111 はゴールキーパー、6112 はファランクス）、後ろの管制所、クレーンの向きが違う。写真 2 枚の点（艦首の角・係留の口・塔とマストの角など 20 余り）を一緒に解いて前後・高さ・左右を読み、前後の目盛はアイランドの前の壁を図面と衛星画像の 121.5 m に合わせた。艦首の材の水線の点は右舷の写真で 1 m ほどずれが残る。甲板の平面と標識は衛星画像。データの K-VLS は写真で位置を決められず置いていない。艦尾を後ろから写した写真が無く、艦尾の門は推定。水面下は図面のまま。艦載機・車両・舟艇・乗員は作らない"
 }
