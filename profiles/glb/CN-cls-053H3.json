@@ -1,0 +1,305 @@
+{
+ "class": "CN-cls-053H3",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "drawing",
+   "name": "Shipbucket の図（作者 HomeSniper、Type 053H3 Jiangwei II、566 Huaihua、2020 年の姿）。図から数を読んで立体に起こした（手を加えた）",
+   "url": "https://shipbucket.com/drawings/11362",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「PLANS Yichang (FFG-564) 20190819」（統合幕僚監部、艦番号 564、右舷・斜め上）",
+   "url": "https://commons.wikimedia.org/wiki/File:PLANS_Yichang_(FFG-564)_20190819.jpg",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "media": "CN-img-cls-053H3-1",
+   "date": "2019-08-19"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「CNS Luoyang (FFG-527)」（統合幕僚監部、艦番号 527、右舷・斜め上。換装の前）",
+   "url": "https://commons.wikimedia.org/wiki/File:CNS_Luoyang_(FFG-527).jpg",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "media": "CN-img-cls-053H3-2"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定（図と写真で読めない物を、同じ系列の艦級の作りから置いた。位置・大きさは推定）"
+  }
+ ],
+ "src": "S1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "S1",
+   "conf": "C",
+   "note": "舷の縁の高さは Shipbucket の図の側面から読んだ（飛行甲板 5.0 m が艦尾から 19 m まで、その前の主甲板 4.1 m、前甲板は 4.1 m から艦首の先 6.4 m へ上がる。中ほどの舷の高い所は 01 甲板の層として別に置いた）。甲板の縁の半幅・艦首と艦尾の水線の端・水面下は、同じ系列の船体の 053H2G 型の立体の数を流用した（推定。053H2G 型の図面の平面から読んだままの幅で、全幅 12.4 m。053H2G 型の立体はこれを 1.05 倍している）。水面下は推定。舵・推進器・軸・艦尾の舷の開口は置かない"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "中ほどの舷の高い所（01 甲板の層、舷と一続き）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：舷が 01 甲板（6.3 m）まで立つ範囲（上の端 40.4〜81.0 m、前後の端は斜めに主甲板へ下りて 37.2 m・83.6 m）。写真（P1）でも舷の高い所の前後が斜めに落ちる。幅は船体の甲板の縁（053H2G 型の流用）"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：飛行甲板の前の箱（19.3〜34.5 m、屋根 9.1 m。後ろの壁は少し傾く）。幅は写真（P1・P2）の見え方から推定（両舷に通路を残す）"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：01 甲板から立つ煙突（下 43.8〜50.4 m、上 44.5〜49.7 m・12.6 m。後ろの面が前へ傾く）。幅は 053H2G 型の煙突に近い値（推定）"
+  },
+  {
+   "node": "ss-bridge-1",
+   "kind": "superstructure",
+   "name": "艦橋の下の段",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：01 甲板の上の段（55.7〜70.0 m、上 8.6 m）。幅と前の角の切れ方は写真（P1）の見え方から推定"
+  },
+  {
+   "node": "ss-bridge-2",
+   "kind": "superstructure",
+   "name": "艦橋（操舵室の段）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：操舵室の段（56.0〜70.2 m、屋根 11.0 m。前の面はほぼ垂直で窓の帯が 10.3〜10.8 m）。幅は推定"
+  },
+  {
+   "node": "ss-bridge-3",
+   "kind": "superstructure",
+   "name": "艦橋の上の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦橋の屋根の上の甲板室（56.5〜66.5 m、上 13.0 m）。幅は推定"
+  },
+  {
+   "node": "ss-bridge-4",
+   "kind": "superstructure",
+   "name": "マストの足元の甲板室（射撃指揮のレーダーの台）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：上の甲板室（58.6〜63.0 m、上 15.3 m）。幅は推定"
+  },
+  {
+   "node": "eq-fore-mast",
+   "kind": "equipment",
+   "name": "前のマスト（格子の塔・台・後ろの柱）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦橋の上の格子のマスト（足元 56.7〜58.8 m、台 20.9 m（54.2〜59.8 m）と 22.0 m、後ろの柱は 54.4 m で 27.6 m まで）。脚 4 本・枠・台に単純化した。後ろの脚は艦橋の屋根（11.0 m）、前の脚は上の甲板室の屋根から立つ。左右の幅と桁は写真（P1）の見え方から推定"
+  },
+  {
+   "node": "eq-search-radar",
+   "kind": "equipment",
+   "name": "マストの上の捜索レーダー",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：マストの上の台の上の網のアンテナ（56.8〜58.3 m、22.5〜24.0 m）。写真（P1）で横に長い網の形に写る。横幅は推定"
+  },
+  {
+   "node": "eq-fcr-fwd",
+   "kind": "equipment",
+   "name": "艦橋の上の射撃指揮のレーダー（皿）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：上の甲板室の屋根の機器（61.0〜63.0 m、15.3〜17.7 m。前向きの皿）。写真（P1）でも同じ位置に皿が写る。種類は読めない"
+  },
+  {
+   "node": "eq-dir-fwd",
+   "kind": "equipment",
+   "name": "艦橋の上の甲板室の前の照準の機器",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：甲板室の屋根の前寄りの小さい機器（64.9〜65.6 m、13.0〜15.2 m）。種類は読めない。左右は中心線（推定）"
+  },
+  {
+   "node": "eq-bridge-wings",
+   "kind": "equipment",
+   "name": "艦橋の両脇の翼（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（P1）：操舵室の前寄りの両脇に張り出す見張りの所。前後と高さは Shipbucket の図の手すりの段（8.6 m から）に合わせた推定"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓の帯（前の面）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：操舵室の前の面の窓（10.3〜10.8 m）。壁から少し出した板"
+  },
+  {
+   "node": "eq-funnel-cap",
+   "kind": "equipment",
+   "name": "煙突の頭（黒い縁）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：煙突の上の暗い縁（43.5〜49.8 m、12.5〜12.8 m）。写真（P1）でも黒い頭が写る。排気管は読めず置いていない"
+  },
+  {
+   "node": "eq-aft-mast",
+   "kind": "equipment",
+   "name": "後ろのマスト（柱と台）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：格納庫の前の柱（34.6 m、主甲板から 12.5 m まで）と台（33.8〜35.4 m、12.0 m）。写真（P1）でも格納庫と対艦ミサイルの間に柱とアンテナが写る"
+  },
+  {
+   "node": "eq-fcr-aft",
+   "kind": "equipment",
+   "name": "格納庫の屋根の射撃指揮の機器（台つき）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：屋根の上へ細まる台（26.2〜28.6 m、9.1〜11.3 m）・台の上の板（11.3〜11.6 m）・機器（13.1 m まで）。写真（P1）でも同じ位置に台と機器が写る。左右は中心線（推定）"
+  },
+  {
+   "node": "eq-cyl-dome",
+   "kind": "equipment",
+   "name": "格納庫の屋根の筒形の覆い",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：屋根の上の筒形の覆い（29.5〜31.3 m、10.5〜12.3 m）。写真（P1）で白い筒に写る。種類は読めない。左右は中心線（推定）"
+  },
+  {
+   "node": "eq-hangar-door",
+   "kind": "equipment",
+   "name": "格納庫の扉",
+   "src": "E1",
+   "conf": "C",
+   "note": "推定：格納庫の後ろの壁（Shipbucket の図の傾き）に沿う扉の板。幅と高さは推定"
+  },
+  {
+   "node": "eq-sam",
+   "kind": "equipment",
+   "name": "対空ミサイルの発射機（8 連装の箱）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図（2020 年の姿。HQ-7 から換装した後）：01 甲板の前の端の台（79.8〜80.8 m）と箱（78.8〜81.8 m、7.9〜8.7 m）。写真（P1）でも主砲の後ろに箱の発射機が写る。箱の幅は写真の見え方から推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "主砲（100 mm 連装砲）の砲塔",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：角ばった砲塔（87.8〜92.6 m、下 4.2 m、上の面 88.8〜90.8 m・8.2 m、前へ斜めに落ちる）。写真（P1）でも面で囲んだ砲塔が写る。幅は推定"
+  },
+  {
+   "node": "eq-gun-barrels",
+   "kind": "equipment",
+   "name": "主砲の砲身（2 本）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：砲身（92.3〜95.3 m、6.8 m）。図は側面で 1 本に見える。データの連装に合わせ 2 本にした（間隔は推定）"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命いかだの筒（艦橋の脇、両舷 5 本ずつ）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：01 甲板の舷の筒の並び（56〜65 m、6.4〜7.2 m）。写真（P1）でも艦橋の下の舷に白い筒が並ぶ。本数は図の読み"
+  },
+  {
+   "node": "eq-boat-cradle",
+   "kind": "equipment",
+   "name": "作業艇の架台（両舷）",
+   "src": "E1",
+   "conf": "C",
+   "note": "推定：煙突の脇の艇の下の架台"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "053H2G 型の立体の数を流用（100.4 m、中心線から 1.2 m）。Shipbucket の図でも前甲板の同じあたりに低い機器がある。高さは推定"
+  },
+  {
+   "node": "eq-staffs",
+   "kind": "equipment",
+   "name": "艦首の旗竿と艦尾の旗竿",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：艦首の旗竿（112 m、10 m まで）と艦尾の旗竿"
+  },
+  {
+   "node": "eq-helo-grid",
+   "kind": "equipment",
+   "name": "飛行甲板の着艦の格子",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真（P2）：飛行甲板の中ほどの円い印。位置は推定"
+  },
+  {
+   "node": "eq-air-radar",
+   "kind": "equipment",
+   "name": "後ろのマストの対空レーダーのアンテナ（八木の列）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：後ろのマストの上の枠のアンテナ（31.3〜37.8 m、13.5〜17.0 m）。形は部品の表（517 型）。図では前後を向くが、部品は横を向く形（回るアンテナ）"
+  },
+  {
+   "node": "eq-ssm-aft",
+   "kind": "equipment",
+   "name": "対艦ミサイルの発射機（後ろ、左舷向き）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：煙突の後ろの筒の束（39.7〜41.9 m、6.5〜10.4 m。横向きで端が見える）。写真（P1）でも煙突の前後に 1 基ずつ写る。向き（左舷）は 054A 型と同じ置き方の推定。形は部品の表"
+  },
+  {
+   "node": "eq-ssm-fwd",
+   "kind": "equipment",
+   "name": "対艦ミサイルの発射機（前、右舷向き）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：煙突の前の筒の束（51.6〜53.8 m、6.3〜10.3 m）。向き（右舷）は推定。形は部品の表"
+  },
+  {
+   "node": "eq-30mm",
+   "kind": "equipment",
+   "name": "30 mm 機関砲（格納庫の屋根、両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：格納庫の屋根の後ろ寄りの砲塔（22.5〜25.6 m、屋根から 1.9 m）。写真（P1）でも屋根の後ろの両脇に写る。左右と向き（後ろ向き）は推定。形は部品の表"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "作業艇（煙突の脇、両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：煙突の脇の艇（44.2〜50.3 m、7.0〜9.2 m）。写真（P1）でも右舷の煙突の下に艇が写る。形は部品の表（長さ 7.0 m の複合艇を借りた）。左右は推定"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "格納庫の屋根の空中線（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "Shipbucket の図：格納庫の屋根の後ろの細い空中線（20.8 m、19 m まで）。左右は推定。形は部品の表"
+  }
+ ],
+ "note": "053H3 型の図面（平面）は手元に無いので、Shipbucket の図（S1、566 懐化 2020 年の姿：対空ミサイルの発射機と機関砲を換装した後）の側面から、舷の線・上部構造の段・煙突・マスト・装備の前後と高さを読んで起こした。船体の平面の幅と水面下は、同じ系列の 053H2G 型の立体の数を流用した（推定）。左右の位置と幅は側面図で読めないので、写真（P1・P2、右舷の斜め上）の見え方からの推定（配置は推定）。図と写真は持たず、読んだ数値だけを使っている"
+}
