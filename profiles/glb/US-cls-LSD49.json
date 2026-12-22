@@ -1,0 +1,446 @@
+{
+ "class": "US-cls-LSD49",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "Shipbucket の図「Harpers Ferry」（2008 年の姿、作者 Minepagan）。右舷の側面から位置と形を読み、立体に起こした（手を加えた）",
+   "url": "https://shipbucket.com/drawings/9009",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 20512、2025-10-23 の公開）",
+   "where": "サンディエゴの米海軍基地の岸壁の艦（長さ 184 m と測れ、閉じた積荷の甲板からハーパーズ・フェリー級と見た。艦番号は読めない）",
+   "gsd_m": 0.251,
+   "terms": "Esri World Imagery から読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "ホイッドビー・アイランド級（US-cls-LSD41）の立体の数の流用と、運営の推定（幅・左右の位置・水面下の断面）"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷の縁の高さ（艦尾の通路の床 6.8 m、65 m から 9.7 m、114 m から 12.5 m、艦首の先 13.5 m）・艦首の材（水線 177.6 m）・船底（−6.4 m、艦尾へ −1.4 m まで上がる）は Shipbucket の側面。甲板の縁の半幅は US-cls-LSD41 の数を全長の比で流用。水面下の断面は推定。艦尾の門扉は面だけで開口は作らない"
+  },
+  {
+   "node": "ss-gallery-1",
+   "kind": "superstructure",
+   "name": "ヘリコプター甲板の下の囲い（後ろ）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の通路の奥の壁（4.2〜14.0 m）。通路の奥行きは推定。図で向こうが透ける所（1〜4・35.5〜37.5・60.4〜64.6 m）は空けた"
+  },
+  {
+   "node": "ss-gallery-2",
+   "kind": "superstructure",
+   "name": "ヘリコプター甲板の下の囲い（中）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の通路の奥の壁（29.4〜35.5 m）。通路の奥行きは推定。図で向こうが透ける所（1〜4・35.5〜37.5・60.4〜64.6 m）は空けた"
+  },
+  {
+   "node": "ss-gallery-3",
+   "kind": "superstructure",
+   "name": "ヘリコプター甲板の下の囲い（前）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の通路の奥の壁（37.5〜60.4 m）。通路の奥行きは推定。図で向こうが透ける所（1〜4・35.5〜37.5・60.4〜64.6 m）は空けた"
+  },
+  {
+   "node": "ss-gallery-solid",
+   "kind": "superstructure",
+   "name": "舷と一続きの壁（14.0〜29.4 m）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面で通路の開口が無い所。上の縁の弧の模様は作らない"
+  },
+  {
+   "node": "ss-gallery-fwd",
+   "kind": "superstructure",
+   "name": "クレーンの塔の下の囲い",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 64.6 m の柱から前"
+  },
+  {
+   "node": "ss-flight-deck",
+   "kind": "superstructure",
+   "name": "ヘリコプター甲板",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の甲板（10.1 m）と前の端（66.4 m）。両舷の網は作らず、幅は衛星画像の甲板の縁（両舷 約 13 m）"
+  },
+  {
+   "node": "ss-port-stack",
+   "kind": "superstructure",
+   "name": "左舷の後ろの塔（煙突を含む）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の塔（66.3 m から、前の壁は 9.7 m で 78.6 m・19 m で 75.2 m へ斜め、屋根 20.6 m）。衛星画像の左舷の塔（61〜75 m・左舷 8〜14 m。高い分だけ外へ倒れて写る）で左舷と読んだ"
+  },
+  {
+   "node": "ss-port-stack-cab",
+   "kind": "superstructure",
+   "name": "左舷の塔の後ろの張り出しの室（窓）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の窓のある箱（64.6〜66.8 m、16.2〜18.9 m）。飛行管制の室と見た"
+  },
+  {
+   "node": "ss-stbd-stack",
+   "kind": "superstructure",
+   "name": "右舷の煙突の塔",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の煙突（後ろの壁が 11.6 m で 96 m から 19.4 m で 100 m へ斜め、頂 27.0 m）。衛星画像で右舷（97〜103 m）と読んだ"
+  },
+  {
+   "node": "ss-aft-lower",
+   "kind": "superstructure",
+   "name": "上部構造（後ろの引っ込んだ段）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 105.6〜114.0 m。舷の側が 1 段奥に描かれているので両舷を内へ引っ込めた（幅は推定）。屋根 23.0 m"
+  },
+  {
+   "node": "ss-aft-balcony",
+   "kind": "superstructure",
+   "name": "上部構造の後ろの張り出しの床",
+   "src": "E1",
+   "conf": "C",
+   "note": "側面の床の線（17.5 m）。幅は推定"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "上部構造（前の大きな箱、舷と一続き）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の前の面（151.7 m）・後ろの面（114.0 m）・屋根（23.0 m）。幅は舷の縁（舷と一続き）"
+  },
+  {
+   "node": "ss-deckhouse",
+   "kind": "superstructure",
+   "name": "上の甲板室",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の 124.0 m から前、屋根 25.7 m。幅は衛星画像の青い屋根（両舷 約 7 m）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の窓の段（24.5〜25.0 m）と屋根（26.9 m）。幅は推定"
+  },
+  {
+   "node": "ss-ciws-house",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（ファランクスの台）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の箱（105.6〜109.0 m、屋根 28.8 m）。幅は推定"
+  },
+  {
+   "node": "ss-ram-house",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの台の下の室",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の扉のある箱（143.6〜147.0 m）。幅は推定"
+  },
+  {
+   "node": "ss-roof-house",
+   "kind": "superstructure",
+   "name": "上の甲板室の屋根の小さい室",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の箱（132.0〜134.9 m、28.3 m まで）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-house",
+   "kind": "superstructure",
+   "name": "艦首側の甲板室",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の箱（161.3 m まで、屋根 17.5 m）。幅は US-cls-LSD41 の数"
+  },
+  {
+   "node": "ss-fwd-house-2",
+   "kind": "superstructure",
+   "name": "艦首側の甲板室の上の段（ファランクスの台）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の箱（158.6 m まで、19.3 m）。幅は推定"
+  },
+  {
+   "node": "eq-bulb",
+   "kind": "equipment",
+   "name": "艦首の球状の膨らみ",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の膨らみ（先 180.1 m、−1.8〜−6.4 m）。幅は推定。船体の線で表せないので部品にした"
+  },
+  {
+   "node": "eq-fwd-house-box",
+   "kind": "equipment",
+   "name": "艦首側の甲板室の上の高い所",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の 151.7〜154.6 m、20.2 m まで。幅は推定"
+  },
+  {
+   "node": "eq-bridge-wings",
+   "kind": "equipment",
+   "name": "艦橋の翼（両舷）と前の庇",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の翼の壁（149〜152 m、24 m まで）と屋根の庇。外の端は推定"
+  },
+  {
+   "node": "eq-aft-platform",
+   "kind": "equipment",
+   "name": "後ろの甲板室の台とドームの足",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の張り出し（27 m）・門の形の足とその上の箱（109〜112.4 m、29.7 m）・ドーム（中心 32.2 m）。幅は推定"
+  },
+  {
+   "node": "eq-roof-pillar",
+   "kind": "equipment",
+   "name": "屋根の筒とドーム",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の箱（114.1〜115.2 m）とドーム（116.9 m・27.9 m）。左右の位置は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（主柱・前の柱・後ろの柱・斜材）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の主柱（124.6 m、47.6 m まで）・前の柱（129.2 m）・後ろへ開く斜めの柱と筋交い。左右の位置は推定"
+  },
+  {
+   "node": "eq-mast-plats",
+   "kind": "equipment",
+   "name": "マストの台・桁・頂の円板",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の台（28.3・31.5・34.2・39.3 m）と頂の円板（48 m）、下の台の上の格子の箱。桁（両舷 9 m）と台の幅は US-cls-LSD41 からの推定"
+  },
+  {
+   "node": "eq-mast-dome",
+   "kind": "equipment",
+   "name": "マストの上の台の衛星通信のドーム",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の白い球（中心 122 m・42.9 m、径 3 m）と台。衛星画像の大きい白い丸（117 m、高い分だけ左舷へ倒れて写る）"
+  },
+  {
+   "node": "eq-mast-radar-top",
+   "kind": "equipment",
+   "name": "マストの上の台の回転する空中線",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の網の短い面（125.6〜128.4 m、40.5〜41.4 m）。長さと型式は決めていない"
+  },
+  {
+   "node": "eq-mast-radar",
+   "kind": "equipment",
+   "name": "マストの前の対空レーダー（網の面と前へ出る給電の腕）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の網の面（127.9〜130 m、35.6〜39 m）と前へ伸びる腕（132.4 m まで）。横幅（約 7 m）は推定。SPS-49 と見られるが、決めていない"
+  },
+  {
+   "node": "eq-ram-plat",
+   "kind": "equipment",
+   "name": "RAM の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の足の付いた台（140.3〜147.6 m、28.4 m）。幅は衛星画像の枠（138〜146 m、約 5 m）"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "艦橋の脇・艦首・後ろのドーム",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面のドーム 3 つ（148.2 m・28.4 m、162.4 m・16.1 m、125.1 m・25.6 m）。162.4 m は衛星画像でも中心線の白い丸。ほかの左右の位置は推定"
+  },
+  {
+   "node": "eq-crane-house",
+   "kind": "equipment",
+   "name": "右舷のクレーンの室と台",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面の塔の手前の箱（68.2〜72 m、12.4 m まで）。衛星画像の右舷の四角（62〜69 m、右舷 4〜11 m）で右舷と読んだ。幅は推定"
+  },
+  {
+   "node": "eq-crane-boom",
+   "kind": "equipment",
+   "name": "クレーンの格子の腕（前へ倒した形）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の傾いた腕（69.8 m・13.2 m → 87 m・18.3 m）。衛星画像では艦の幅の向きに左舷へ振った姿で、右舷の根元が広い格子の腕と読んだ。索は作らない"
+  },
+  {
+   "node": "eq-gantry",
+   "kind": "equipment",
+   "name": "積荷の甲板の門の形の桁と柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の横の桁（86.6〜99.5 m、17.3〜18.5 m）と柱。両舷に 1 列ずつあると見たのは推定（右舷は腕の受け、左舷は艇の上）"
+  },
+  {
+   "node": "eq-cargo-house",
+   "kind": "equipment",
+   "name": "積荷の甲板の室",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の箱（90.8〜96.3 m、14.7 m まで、巻き上げの扉）。衛星画像の中心線の白と茶の四角（88〜94 m）。幅は推定"
+  },
+  {
+   "node": "eq-boat",
+   "kind": "equipment",
+   "name": "艇（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の黒い艇（87.5〜97.5 m、13〜15 m）と架台。衛星画像の左舷の長い艇（83〜94 m、左舷 7〜11 m）で左舷と読んだ"
+  },
+  {
+   "node": "eq-boat-stand",
+   "kind": "equipment",
+   "name": "艇の架台と操縦の室",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の格子の架台（89.6 m）。操縦の室と前の架台は推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の筒（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の白い筒の束（67〜71・97〜101・127〜128.7・140.2〜141.9・152〜153.6 m）。左舷は右舷と同じと推定"
+  },
+  {
+   "node": "eq-rafts-stack",
+   "kind": "equipment",
+   "name": "救命筏の筒（右舷の煙突の塔の横）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の白い筒の束（101.7〜105.5 m、12〜13.8 m）。左舷は塔が無いので置いていない"
+  },
+  {
+   "node": "eq-brow",
+   "kind": "equipment",
+   "name": "舷梯（両舷の通路の外、たたんだ形）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の格子の枠（52.4〜62.5 m、6.8〜8.0 m）と支え。左舷は推定"
+  },
+  {
+   "node": "eq-gallery-posts",
+   "kind": "equipment",
+   "name": "艦尾の通路の柱（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の縦の柱"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の錨（172.6〜175.3 m、8.2〜10.8 m）。舷の面に沿う左右の位置は船体の線から"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "艦首の甲板の機器（揚錨機・巻き上げ機・係船柱・通風筒）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の低い物（163.6〜165 m・168〜170 m・176〜177 m・180〜181 m）と曲がった通風筒（165〜166 m）。衛星画像で艦首の甲板の機器の並びを確かめた。左右の位置は推定"
+  },
+  {
+   "node": "eq-poles",
+   "kind": "equipment",
+   "name": "旗竿と棒の空中線",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の細い線（艦首 184.1 m、16.7・69.5・72.6・118.9 m）。左右の位置は推定"
+  },
+  {
+   "node": "eq-rudder-stbd",
+   "kind": "equipment",
+   "name": "舵（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の舵（4.6〜8.6 m、−1.4〜−6.3 m）。左右の位置は推定（データの 2 軸から）"
+  },
+  {
+   "node": "eq-rudder-port",
+   "kind": "equipment",
+   "name": "舵（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の舵（4.6〜8.6 m、−1.4〜−6.3 m）。左右の位置は推定（データの 2 軸から）"
+  },
+  {
+   "node": "eq-screws",
+   "kind": "equipment",
+   "name": "推進軸・支え・推進器",
+   "src": "E1",
+   "conf": "C",
+   "note": "側面の推進器（11.1 m、径 約 4 m）・軸・支え（12.7・20.8 m）。推進器は円板にした。左右の位置は推定"
+  },
+  {
+   "node": "eq-ciws-fwd",
+   "kind": "equipment",
+   "name": "前のファランクス 20 mm",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の白い覆いと前を向く砲身（156.7 m、19.3〜22.2 m）、衛星画像の中心線の白い物（154.5 m）。形は部品の表"
+  },
+  {
+   "node": "eq-ciws-aft",
+   "kind": "equipment",
+   "name": "後ろのファランクス 20 mm（後ろ向き）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の白い覆いと後ろを向く砲身（107.5 m、28.8〜31.7 m）。形は部品の表"
+  },
+  {
+   "node": "eq-ram",
+   "kind": "equipment",
+   "name": "RAM 発射機（Mk 49、艦橋の後ろ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の艦橋の後ろの台の上の箱（143.9〜146.7 m、30.7 m まで）、衛星画像の四角い枠の中の物（143 m）。形は部品の表"
+  },
+  {
+   "node": "eq-mk38",
+   "kind": "equipment",
+   "name": "25 mm 機関砲（Mk 38、両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の屋根の縁の砲（123.4 m、23 m）。左舷は右舷と同じと推定。砲身が全幅の決まりを越えないよう内へ寄せた。形は部品の表"
+  }
+ ],
+ "note": "側面（前後の位置と高さ）は Shipbucket の図（作者 Minepagan、Harpers Ferry、2008 年の姿、CC BY-NC 4.0）から読み、手を加えて立体に起こした。甲板の縁の幅は親のホイッドビー・アイランド級の立体の数を流用し、物の左右は衛星画像（サンディエゴ）で読んだ。ホイッドビー・アイランド級と違う所：短いウェルドックの前の積荷の甲板が閉じている・クレーンは右舷の 1 基・艦尾の舷の通路の開口・後ろのファランクスの台・艦首の球状の膨らみ。高さは図の水線からで、親の艦級の立体（模型の説明書）より 0.8〜1.9 m 低い（図の違いのまま）。RAM は図で読める艦橋の上の 1 基だけを置いた。ヘリコプター・舟艇（LCAC）・手すり・網は作らない。写真では照合していない"
+}
