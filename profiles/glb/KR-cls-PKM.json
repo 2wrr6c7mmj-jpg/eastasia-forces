@@ -1,0 +1,265 @@
+{
+ "class": "KR-cls-PKM",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Hunini 撮影「ROKS PKM-279 in Seogwipo Harbor」（2014-06-06、西帰浦、右舷のほぼ真横）",
+   "url": "https://commons.wikimedia.org/wiki/File:ROKS_PKM-279_in_Seogwipo_Harbor_20140606.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "media": "KR-img-cls-PKM-1",
+   "date": "2014-06-06"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "衛星画像（Esri World Imagery Wayback、版 20512）の、木浦の岸壁の同じ艦級 2 隻（長さの実測 36.4・36.9 m）",
+   "where": "木浦（34.7720 N 126.3901 E）",
+   "gsd_m": 0.245,
+   "terms": "Esri World Imagery。画像は保存・公開しない。甲板の縁の幅と物の位置の数だけを読んだ"
+  },
+  {
+   "id": "EST",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面は右舷のほぼ真横の写真（P1、279）：甲板の高さ 1.8〜2.0 m、艦首の材は水線 31.8 m → 先 33.1 m。写真の縮尺はデータの全長 33.1 m で決めた。衛星画像（S1）の実測は 36.4〜36.9 m（韓国でいう 37 m 級）で、データの全長が短いおそれがある：実物が 37 m なら、前後と高さは 1.12 倍になる。甲板の平面の形は S1、幅はデータの 6.92 m。船底と水線の幅は高速艇の型の推定"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "後ろの甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：13.9〜18.1 m、屋根 3.9 m。後ろの壁は少し傾く。左右の幅は衛星画像（S1）の概略"
+  },
+  {
+   "node": "ss-gun-deck",
+   "kind": "superstructure",
+   "name": "甲板室の上の低い段（後ろの砲とマストの台）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：14.4〜17.8 m、上の面 4.4 m。左右の幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋（屋根は前へ下がり、後ろの端は斜め）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：18.3〜22.6 m。前の面は後ろへ傾き、屋根は 4.6 m（前の縁）→ 5.1 m（後ろ寄り）。左右の幅は衛星画像（S1、約 5 m）の概略、前の隅を落としたのは推定"
+  },
+  {
+   "node": "ss-bridge-brow",
+   "kind": "superstructure",
+   "name": "艦橋の屋根の前の縁",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：窓の上の薄い縁が 22.6 m まで前へ出る。左右の形は推定"
+  },
+  {
+   "node": "eq-vulcan-aft",
+   "kind": "equipment",
+   "name": "20 mm 砲 シーバルカン（後ろの甲板）の覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：4.8〜7.1 m、2.7〜3.8 m。覆いの丸い側が艦尾を向く。幅は推定"
+  },
+  {
+   "node": "eq-vulcan-aft-base",
+   "kind": "equipment",
+   "name": "20 mm 砲（後ろの甲板）の台と砲身",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：台は手前の物に隠れて見えない。砲身は短い暗い線だけで、長さは推定"
+  },
+  {
+   "node": "eq-vulcan-mid",
+   "kind": "equipment",
+   "name": "20 mm 砲 シーバルカン（甲板室の上）の覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：13.9〜16.0 m、4.6〜5.7 m。艦尾を向く。幅は推定"
+  },
+  {
+   "node": "eq-vulcan-mid-base",
+   "kind": "equipment",
+   "name": "20 mm 砲（甲板室の上）の台と砲身",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：砲身は後ろ斜め上（約 30 度）を向き、先は 12.8 m・5.7 m"
+  },
+  {
+   "node": "eq-40mm-base",
+   "kind": "equipment",
+   "name": "前の 40 mm 砲の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：覆いの下の、甲板まで続く部分。径は推定"
+  },
+  {
+   "node": "eq-40mm-cover",
+   "kind": "equipment",
+   "name": "前の 40 mm 砲（帆布の覆いを掛けた姿）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：23.6〜28 m、2.6〜3.6 m の、帆布の覆いの輪郭。中の砲の向きは読めない。データの 40 mm 砲とみた。左右の幅は推定"
+  },
+  {
+   "node": "eq-40mm-dome",
+   "kind": "equipment",
+   "name": "前の 40 mm 砲の丸い部分（覆いの前の端）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：26.7〜28 m、頂 3.95 m の丸い暗い物。覆いの一部とみた"
+  },
+  {
+   "node": "eq-dome",
+   "kind": "equipment",
+   "name": "白い丸い覆い（衛星通信と見る）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：8.8 m、中心 3.7 m、径 1.1 m の白い球と、細い脚。用途と左右の位置（中心線）は推定。衛星画像（S1）の 1 隻では中心線の近くに白い点がある"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の筒（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：右舷の縁の近くの横にした白い筒（8.7〜9.9 m）。左舷は見えず、同じとみた"
+  },
+  {
+   "node": "eq-bottles",
+   "kind": "equipment",
+   "name": "縦の筒と台（甲板室の後ろ、右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：12.6〜13.4 m の 2 本の縦の筒と箱。何の物かは読めず、左右の位置は推定"
+  },
+  {
+   "node": "eq-stern-boxes",
+   "kind": "equipment",
+   "name": "艦尾の縁の箱（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：艦尾の縁に並ぶ箱（0.3〜3.3 m、高さ 0.6 m）。何の物かは読めない。左舷は見えないので置かない"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（柱と前後の桁）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：16.6〜17 m の 2 本に見える柱（4.4〜7.3 m）と、上の前後 1.9 m の台。3 本の脚と左右の桁は推定"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの上の柱（後ろへ傾く）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：マストの台の後ろ寄りから上へ伸びる細い柱（頂 9.6 m）。背景の建物と重なり、段の形は概略"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー（レイセオン 1645 と見る）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：17.3 m、頂 8.4 m の台と棒のアンテナ。棒の長さと向きは推定、型の名は運営の読み"
+  },
+  {
+   "node": "eq-director",
+   "kind": "equipment",
+   "name": "艦橋の屋根の照準装置",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：20〜20.6 m の屋根の上の、細かい物の集まり（頂 6 m）。照準装置とみて、箱と筒で示した"
+  },
+  {
+   "node": "eq-white-pole",
+   "kind": "equipment",
+   "name": "艦橋の屋根の白い柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：20.9 m、頂 7.1 m。左右の位置は推定"
+  },
+  {
+   "node": "eq-side-windows",
+   "kind": "equipment",
+   "name": "艦橋の脇の窓（両舷 2 枚ずつ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：右舷の窓 2 枚（20.5〜22 m、4〜4.5 m）。左舷は同じとみた"
+  },
+  {
+   "node": "eq-front-windows",
+   "kind": "equipment",
+   "name": "艦橋の前の窓",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：前の面は見えない。脇の窓と同じ高さに 3 枚とみた推定"
+  },
+  {
+   "node": "eq-doors",
+   "kind": "equipment",
+   "name": "艦橋と甲板室の右舷の扉",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：艦橋の扉（18.9〜19.5 m）と、甲板室の暗い口（14.4〜14.9 m）"
+  },
+  {
+   "node": "eq-portholes",
+   "kind": "equipment",
+   "name": "甲板室の丸い窓（右舷 2 つ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "P1：16.5 m と 17.6 m"
+  },
+  {
+   "node": "eq-exhaust",
+   "kind": "equipment",
+   "name": "舷の排気口（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：右舷の 7.6〜8.3 m の水線の近くの黒い所を排気口とみた。左舷は同じとみた"
+  },
+  {
+   "node": "eq-rail-bow",
+   "kind": "equipment",
+   "name": "艦首の手すり（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：艦首の縁の細い柱。高さと間隔は概略"
+  },
+  {
+   "node": "eq-rail-aft",
+   "kind": "equipment",
+   "name": "後ろの甲板の手すり（両舷と艦尾）",
+   "src": "P1",
+   "conf": "C",
+   "note": "P1：縁の細い柱。高さと間隔は概略"
+  },
+  {
+   "node": "eq-props",
+   "kind": "equipment",
+   "name": "推進器・軸・舵（2 軸）",
+   "src": "EST",
+   "conf": "C",
+   "note": "水面下は写真に写らない。データの MTU ×2 から 2 軸とみた推定"
+  }
+ ],
+ "note": "右舷のほぼ真横の写真（P1、PKM-279、2014 年）から前後と高さを読んだ。縮尺はデータの全長 33.1 m。衛星画像の同じ艦級は 36.4〜36.9 m と測れ、データの全長と 1 割違う（データの見直しが要る）。左右の幅は衛星画像（S1、2 隻）の概略とデータの幅 6.92 m で、斜めの写真が無いため上部構造の幅は確かでない。左舷は見えず、扉などは右舷だけに置いた。前の砲は帆布の覆いを掛けた姿。同じ艦級でも建造の時期で武装の並びが違い、これは 279 の姿。画像は持たず、読んだ数値だけを使っている"
+}
