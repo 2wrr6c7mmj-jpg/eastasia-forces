@@ -8,11 +8,12 @@
 - photo：写真・衛星画像・識別図から読んだ数（外形の書き方は drawing と同じ）。写真・図そのものは持たない。出典は写真の名と作者
 - borrow：同じ系統の艦級（from）の側面図を全長の比で伸ばして使う（流用）。出典は元の図のまま、文に「流用」を足す
 - estimate：図も写真も無い艦級に、艦種の型（TEMPLATES）を全長・全幅に合わせた外形（運営の推定）
-- length：側面図（profiles/svg）はあるが全長の無い艦級に、元の艦級（from）の全長を推定の全長として使う（外形は作らない）
+- length：側面図（profiles/svg）はあるが寸法の足りない艦級に、寸法だけを足す（外形は作らない）。
+  全長は元の艦級（from）の全長か、測った全長（length_m）を推定の全長として使う。全長がデータか geom/ にあれば要らない
 length のほかは profiles/holo/hand/<艦級>.svg と hand/index.json の行を書く（立体にだけ使い、側面図としては出さない）。
 全長の無い艦級は length_m か from の艦級の全長を使い、立体の est に「全長」が付く。borrow・estimate は est に「外形」が付く。
 どの作り方にも beam_m・draft_m（衛星画像などで測った推定の全幅・喫水）を書ける。使うのはデータに値が無いときだけで、est に「全幅」「喫水」が付く
-（holo_data.py の dims。測り方は note に書く）。
+（holo_data.py の dims。派生の艦級は、自分の値が無ければ元の艦級の値を継ぐ。測り方は note に書く）。
 """
 import json, os, re
 
@@ -66,11 +67,20 @@ def label(cid):
     return v(c.get('name_ja')) or v(c.get('name_local')) or cid
 
 
+def geom_length(cid):
+    """geom/ の全長（Shipbucket の縮尺で図から測った値）。無ければ None"""
+    p = os.path.join(PROF, 'geom', cid + '.json')
+    return json.load(open(p, encoding='utf-8')).get('length_m') if os.path.exists(p) else None
+
+
 def length(cid, e):
-    """全長と、推定か。classes.json ＞ 行の length_m ＞ from の艦級の全長"""
+    """全長と、推定か。classes.json ＞ geom/ ＞ 行の length_m ＞ from の艦級の全長（holo_data.py と同じ順）"""
     L = v((C[cid].get('specs') or {}).get('length_m'))
     if L:
         return L, False
+    L = geom_length(cid)
+    if L:
+        return L, True
     if e.get('length_m'):
         return e['length_m'], True
     fr = e.get('from')
@@ -119,7 +129,7 @@ def read_outline(cid, e, L):
         raise SystemExit(f'{cid}：外形の長さ {max(xs) - min(xs)} が全長 {L} と合わない')
     for k in ('author', 'name'):
         t = src.get(k)
-        if not t or re.search(r'[<>&"]|https?:|\.(?:png|jpe?g|webp|pdf)\b', t, re.I):
+        if not t or re.search(r'[<>&"]|https?:|\.(?:png|jpe?g|webp|pdf)\b', t, re.I | re.A):  # re.A：直後に日本語が続いても語の切れ目と見る
             raise SystemExit(f'{cid}：出典の {k} が無いか、< > & "・URL・画像のファイル名が入っている')
     lic, text = READ[e['kind']]
     return pts, {'kind': e['kind'], 'name': src['name'], 'author': src['author'], 'license': lic}, text.format(**src)

@@ -540,8 +540,9 @@ test('立体の粗い外形（tools/holo_rough.py）：説明書・写真から�
     if (e.kind === 'drawing' || e.kind === 'photo') {
       // 説明書・写真は数だけを持つ（図や画像の参照を持たない）
       assert.equal(row.source.license, e.kind === 'photo' ? 'photo-read' : 'model-manual', id);
+      assert.deepEqual([row.source.author, row.source.name], [e.source.author, e.source.name], `${id}：出典が hand/index.json と違う（python3 profiles/tools/holo_rough.py）`);
       assert.ok(Array.isArray(e.outline) && e.outline.length >= 4 && e.outline.every((p) => p.length === 2 && p.every(Number.isFinite)), id);
-      assert.ok(!/\.(png|jpe?g|pdf)\b/i.test(JSON.stringify(e)), `${id}：図のファイルを指している`);
+      assert.ok(!/\.(png|jpe?g|webp|pdf)\b/i.test(JSON.stringify(e)), `${id}：図のファイルを指している`);
     }
     if (e.kind === 'borrow') assert.ok(ids.has(e.from) && spec[e.from]?.kind !== 'borrow', `${id}：流用元 ${e.from} が無いか、流用の流用`);
   }

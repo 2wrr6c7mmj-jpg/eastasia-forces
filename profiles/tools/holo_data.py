@@ -3,8 +3,8 @@
 使い方: python3 profiles/tools/holo_data.py
 - 座標は m。原点は艦の中央・水線、x は艦首が +、y は上が +
 - 外形は間引く（Shipbucket の画素の段差や写真の切り出しのぎざぎざを落とす）
-- 全長が無い艦級は geom/ の測った全長（Shipbucket の縮尺）を使い、est に「全長」を記す
-- 全幅・喫水が無い艦級は、派生なら元の艦級（variant_of）の値、それも無ければ全長から推定し、est に記す
+- 全長が無い艦級は geom/ の測った全長（Shipbucket の縮尺）、それも無ければ粗い外形の行（holo_rough.json）の全長を使い、est に「全長」を記す
+- 全幅・喫水が無い艦級は、粗い外形の行に書いた測った値、無ければ派生の元の艦級（variant_of）の値、それも無ければ全長から推定し、est に記す（dims）
 - plan/<艦級>.json（主甲板より上の平面と幅。衛星画像・写真で測った値）があれば、その艦級に plan として付ける
 """
 import json, math, os, re
@@ -174,14 +174,14 @@ ROUGH = json.load(open(os.path.join(HERE, 'holo_rough.json'), encoding='utf-8'))
 CONF_DOWN = {'A': 'B', 'B': 'C', 'C': 'C'}
 
 
-def dims(L, sub, sp, psp, rg):
-    """全幅・喫水と、推定の印。データの値 ＞ 粗い外形の行（holo_rough.json）に書いた測った値 ＞ 派生の元の艦級の値 ＞ 全長からの推定"""
+def dims(L, sub, sp, psp, rg, prg):
+    """全幅・喫水と、推定の印。データの値 ＞ 粗い外形の行（holo_rough.json）に書いた測った値 ＞ 派生の元の艦級の値（データ ＞ 行） ＞ 全長からの推定"""
     B, T, est = v(sp.get('beam_m')), v(sp.get('draft_m')), []
     if not B:
-        B = rg.get('beam_m') or v(psp.get('beam_m')) or round(L * (.1 if sub else .12), 1)
+        B = rg.get('beam_m') or v(psp.get('beam_m')) or prg.get('beam_m') or round(L * (.1 if sub else .12), 1)
         est.append('全幅')
     if not T:
-        T = rg.get('draft_m') or v(psp.get('draft_m')) or round(L * (.08 if sub else .035), 1)
+        T = rg.get('draft_m') or v(psp.get('draft_m')) or prg.get('draft_m') or round(L * (.08 if sub else .035), 1)
         est.append('喫水')
     return B, T, est
 
@@ -306,7 +306,7 @@ def main():
         pv = c.get('variant_of')
         pv = v(pv) if isinstance(pv, list) else pv
         psp = (C.get(pv) or {}).get('specs') or {}
-        B, T, e2 = dims(L, sub, sp, psp, rg)
+        B, T, e2 = dims(L, sub, sp, psp, rg, ROUGH.get(pv) or {})
         est += e2
         ships.append({
             'id': cid, 'country': c['country'], 'name': label(c),
