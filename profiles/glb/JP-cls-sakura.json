@@ -1,0 +1,257 @@
+{
+ "class": "JP-cls-sakura",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "防衛装備庁の報道発表（2022-06-30「哨戒艦に係る調達の相手方の決定について」）の別添のイメージ図（右舷の前・斜め上から）。公表の予想図から数値を読んで加工して作成",
+   "url": "https://www.mod.go.jp/atla/pinup/pinup040630_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：絵のカメラの位置を、全長 95 m・全幅 12 m と艦尾の角・艦首・水線・艦橋の角の点から解いて、舷の縁（艦尾 4.2 m、艦首 7.2 m）・艦首の材（水線で 88.5 m）・艦尾の端（上で 0 m、水線で約 3.5 m へ切れ上がる）を読んだ。水面下は絵の赤い部分の線と喫水 4.2 m に合わせた。断面は型の推定（絵の「角型船型」の折れは作らない）"
+  },
+  {
+   "node": "ss-lower",
+   "kind": "superstructure",
+   "name": "上部構造（舷と一続きの壁、前は斜め）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：後ろの壁（下 23.7 m、上 25.1 m）・右舷の壁・前の斜めの面。左舷も同じと推定。舷の壁は船体の縁から続くが、縁のすぐ内に立てた"
+  },
+  {
+   "node": "ss-upper",
+   "kind": "superstructure",
+   "name": "上部構造の上の段（艦橋の後ろ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の一段内へ引いた壁（38.5 m から前、屋根 11.4 m）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋の窓の段（張り出し）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：窓のある段（10.3〜11.4 m）が両舷へ張り出す"
+  },
+  {
+   "node": "ss-gunhouse",
+   "kind": "superstructure",
+   "name": "砲の台の甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：屋根 7.4 m、前の面は 66.5 m から足元 69 m へ傾く"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト（四角の塔）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：下 38.9〜43.9 m、上 39〜41.2 m（15.9 m）"
+  },
+  {
+   "node": "ss-roof-box",
+   "kind": "superstructure",
+   "name": "艦橋の屋根の上の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：艦橋の屋根の傾いた箱（12.8 m まで）"
+  },
+  {
+   "node": "ss-crane-base",
+   "kind": "superstructure",
+   "name": "上部構造の後ろの箱（クレーンの根元、右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の一段高い箱（34.7〜38.9 m、屋根 11.6 m）"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓（斜めの面と横、両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：窓の並び"
+  },
+  {
+   "node": "eq-bridge-windows-front",
+   "kind": "equipment",
+   "name": "艦橋の窓（前の面）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：窓の並び"
+  },
+  {
+   "node": "eq-gun-house",
+   "kind": "equipment",
+   "name": "30 mm 機関砲の砲塔",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：「30mm 機関砲」の引き出しの砲塔（63.5〜66.5 m、7.4〜9.1 m）。機種は書かれていない"
+  },
+  {
+   "node": "eq-gun-barrel",
+   "kind": "equipment",
+   "name": "30 mm 機関砲の旋回部と砲身",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：砲身の先は 69 m"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの頂の台と腕木（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：塔の頂の台（16.1 m）と両舷へ約 3.4 m の腕"
+  },
+  {
+   "node": "eq-nav-radar-1",
+   "kind": "equipment",
+   "name": "航海レーダー（上）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：「航海レーダ」の引き出しの上の物"
+  },
+  {
+   "node": "eq-nav-radar-2",
+   "kind": "equipment",
+   "name": "航海レーダー（前の台）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：「航海レーダ」の引き出しの前の台（45.6 m まで、14.7 m）の物"
+  },
+  {
+   "node": "eq-mast-pole",
+   "kind": "equipment",
+   "name": "マストの後ろの細い柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：後ろへ傾いた柱と小さい箱（頂 19.6 m）"
+  },
+  {
+   "node": "eq-dome-aft",
+   "kind": "equipment",
+   "name": "丸い覆い（右舷の後ろ寄り）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：マストの右舷側の白い丸い覆い（径約 1.5 m）"
+  },
+  {
+   "node": "eq-dome-fwd",
+   "kind": "equipment",
+   "name": "丸い覆い（艦橋の屋根）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：艦橋の屋根の白い丸い覆い（径約 1.5 m、わずかに左舷寄り）"
+  },
+  {
+   "node": "eq-eo",
+   "kind": "equipment",
+   "name": "光学の照準の装置と棒",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：台の上の旋回する物（14 m まで）と棒"
+  },
+  {
+   "node": "eq-roof-cover",
+   "kind": "equipment",
+   "name": "艦橋の屋根の小さい覆い（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の屋根の縁の白い筒"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "多目的クレーン（しまった姿勢、横向き）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：「多目的クレーン」の引き出しの、上部構造の後ろの端の屋根の上に左右に渡した腕（10〜10.6 m）。根元の側は推定"
+  },
+  {
+   "node": "eq-louvres",
+   "kind": "equipment",
+   "name": "舷の吸気の格子（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の四角 3 つ（31.2〜37 m、7.0〜8.5 m）。左舷も同じと推定"
+  },
+  {
+   "node": "eq-side-door",
+   "kind": "equipment",
+   "name": "舷の大きい扉（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の縁取りの四角（25.2〜31.6 m、4.4〜6.2 m）。左舷も同じと推定"
+  },
+  {
+   "node": "eq-hangar-door",
+   "kind": "equipment",
+   "name": "多目的格納庫の扉",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：「多目的格納庫」の引き出しの後ろの壁。扉の大きさは推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機と係船の機器",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：前の甲板の 2 つの機器。形は推定"
+  },
+  {
+   "node": "eq-vent",
+   "kind": "equipment",
+   "name": "前の甲板のきのこ形の通気筒",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：前の甲板の白いきのこ形の物"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：艦首の右舷の錨。左舷も同じと推定"
+  },
+  {
+   "node": "eq-bulb",
+   "kind": "equipment",
+   "name": "艦首のバルブ",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：水面下の丸い張り出し（94 m あたりまで、下の端 −4.2 m）。幅は推定"
+  },
+  {
+   "node": "eq-rudders",
+   "kind": "equipment",
+   "name": "舵（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の舵。左舷も同じと推定"
+  },
+  {
+   "node": "eq-shafts",
+   "kind": "equipment",
+   "name": "軸と推進器（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "公表の予想図から：右舷の推進器（約 3 m の所）。推進器は円い板で示した。左舷・軸の支えは推定"
+  }
+ ],
+ "note": "公表の予想図（建造前の提案の絵）から作った推定の形。実艦はこの絵から変わっている所がありうる。絵のカメラの位置を全長・全幅から解いて前後・高さを読み、見えない左舷は対称とした"
+}
