@@ -1640,10 +1640,10 @@ test('確度：note に「推定」とある claim が high なら注意', () =>
 const stage6 = () => loadData(join(ROOT, 'data')).data;
 const cls = (data, k) => data.classes.find((c) => c.id === `CN-cls-${k}`);
 
-test('6：data/ の中国の艦級のうち 64 に諸元、48 に建造所がある', () => {
+test('6：data/ の中国の艦級のうち 70 に諸元、48 に建造所がある', () => {
   const data = stage6();
   const cn = data.classes.filter((c) => c.country === 'CN');
-  assert.equal(cn.filter((c) => c.specs).length, 64);
+  assert.equal(cn.filter((c) => c.specs).length, 70);
   assert.equal(cn.filter((c) => c.builders).length, 48);
 });
 
@@ -1663,11 +1663,16 @@ test('6：data/ の建造所はどれも造船所（kind: shipyard）を指し�
 
 test('6：data/ の派生の艦級は、元データが分けて書いた値だけを持つ', () => {
   const data = stage6();
-  for (const k of ['052DL', '093B', '903A', '904A', '904B', '909A', '081A']) assert.ok(cls(data, k).specs, `${k} に諸元が無い`);
-  for (const k of ['094A', '056A', '054AG', '956EM', '039B', '039C', '039G', '093A', '726A', '815A', '082I']) {
+  for (const k of ['052DL', '093B', '903A', '904A', '904B', '909A', '081A', '056A', '093A', '053H2G', '815A', '082I']) assert.ok(cls(data, k).specs, `${k} に諸元が無い`);
+  for (const k of ['094A', '054AG', '956EM', '039B', '039C', '039G', '726A']) {
     assert.ok(!cls(data, k).specs, `${k} に諸元がある（元データは分けて書いていない）`);
   }
   assert.deepEqual(cls(data, '052DL').specs.displacement_full_t.map((c) => c.v), [7700, 7500]);
+  // 頁が本型の値として分けて書いた項目だけ。寸法などを元の艦級から写さない
+  assert.deepEqual(Object.keys(cls(data, '056A').specs), ['speed_kn', 'crew']);
+  assert.deepEqual(Object.keys(cls(data, '815A').specs), ['displacement_t']);
+  assert.deepEqual(Object.keys(cls(data, '093A').specs), ['length_m', 'displacement_submerged_t', 'speed_submerged_kn']);
+  assert.deepEqual(Object.keys(cls(data, '082I').specs), ['displacement_t']);
 });
 
 test('6：data/ の「WE 値／WZ 値」は出典ごとに claim を分ける（001 の乗員、052D の機関・速力）', () => {
@@ -1686,10 +1691,14 @@ test('6：data/ の諸元に運営の推定（EST-OPS）を使っていない（
 
 test('6：data/ の出典が種類を書かない排水量は displacement_t に入れ、満載などに寄せない', () => {
   const data = stage6();
-  for (const k of ['051B', '052', '072III', '926', '037II']) {
+  for (const k of ['051B', '052', '926', '037II']) {
     assert.ok(cls(data, k).specs.displacement_t, k);
     assert.ok(!cls(data, k).specs.displacement_full_t, k);
   }
+  // 072III：種類を書かない英 WP の 7000 t は displacement_t のまま。満載は「満載」と書いた頁（中 WP・日 WP）の値だけ
+  const lst = cls(data, '072III').specs;
+  assert.deepEqual(lst.displacement_t.map((c) => [c.v, c.src.join(',')]), [[7000, 'WE-072III']]);
+  assert.deepEqual(lst.displacement_full_t.map((c) => [c.v, c.src.join(',')]), [[4800, 'WZ-072III'], [4877, 'WJ-072']]);
 });
 
 // ---- 段階 6 の審査の直し ----

@@ -1,6 +1,6 @@
 """立体の粗い外形の道具（profiles/tools/holo_rough.py・holo_data.py）の試験。標準ライブラリだけ。
 写真から読んだ数の外形（photo）の書き方の確かめと、全幅・喫水をどの値から決めるかを見る。"""
-import os, sys, unittest
+import json, os, sys, unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'profiles', 'tools'))
 import holo_data  # noqa: E402
@@ -11,6 +11,32 @@ SQUARE = [[0, 0], [0, 5], [100, 6], [98, 0]]
 
 def entry(**kw):
     return {'kind': 'photo', 'outline': SQUARE, 'source': {'author': '防衛省統合幕僚監部', 'name': '報道発表 2022-07-28 の写真'}, 'note': '試験用', **kw}
+
+
+class Crew(unittest.TestCase):
+    def q(self, val, role=None, src='A', conf='medium'):
+        return {'v': val, 'src': [src], 'conf': conf, **({'role': role} if role else {})}
+
+    def test_ranks_are_summed(self):
+        q = self.q
+        self.assertEqual(holo_data.crew([q(9, '士官'), q(100, '下士官・兵')]), 109)
+        self.assertEqual(holo_data.crew([q({'min': 9, 'max': 10}, '士官'), q(5, '上級下士官'), q(70, '兵')]), 85)
+        # 出典の違う内訳は混ぜない
+        self.assertEqual(holo_data.crew([q(9, '士官'), q(100, '下士官・兵'), q(8, '士官', 'B'), q(90, '下士官・兵', 'B')]), 109)
+
+    def test_whole_comes_first(self):
+        q = self.q
+        self.assertEqual(holo_data.crew([q(8, '士官', conf='high'), q(67)]), 67)
+        self.assertEqual(holo_data.crew([q(130, '基本'), q(440, '最大')]), 130)
+        self.assertIsNone(holo_data.crew(None))
+
+    def test_ships_json_has_no_officers_only(self):
+        # データの階級の role がどれも RANKS に入り、立体の行の乗員が士官だけの数でない
+        with open(os.path.join(holo_data.PROF, 'holo', 'ships.json'), encoding='utf-8') as f:
+            rows = {s['id']: s['crew'] for s in json.load(f)}
+        want = {'TW-cls-keelung': 363, 'TW-cls-perry': 205, 'TW-cls-kangding': 141, 'TW-cls-yungjin': 51,
+                'TW-cls-chunghai': 109, 'TW-cls-wuyi': 164, 'KR-cls-KSS-II': 27}
+        self.assertEqual({k: rows[k] for k in want}, want)
 
 
 class ReadOutline(unittest.TestCase):

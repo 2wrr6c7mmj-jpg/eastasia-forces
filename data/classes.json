@@ -567,6 +567,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 315.5,
+          "src": [
+            "WJ-002"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -878,6 +886,53 @@
           "asof": "2026-12-10",
           "note": "出力・軸数は不明"
         }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": {
+              "min": 8000,
+              "max": 10000
+            }
+          },
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 2000,
+          "qualifier": "approx",
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew_air": [
+        {
+          "v": 1000,
+          "qualifier": "approx",
+          "src": [
+            "WE-003"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -1092,6 +1147,16 @@
           "conf": "low",
           "asof": "2026-12-10",
           "note": "衛星画像からの推定"
+        },
+        {
+          "v": 340,
+          "qualifier": "approx",
+          "src": [
+            "WE-004"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "艦首ができた 2026-12 の時点"
         }
       ],
       "propulsion": [
@@ -1431,6 +1496,15 @@
           "conf": "low",
           "asof": "2026-12-10",
           "note": "陸戦隊"
+        },
+        {
+          "v": 1600,
+          "qualifier": "approx",
+          "src": [
+            "WJ-075"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -6460,6 +6534,68 @@
         "note": "2007〜2020 に全艦退役（多くは記念艦）"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 3670,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 132,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.8,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.6,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 32,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 280,
+          "src": [
+            "WE-051"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "051・051D・051DT・051Z・051G をまとめて 1 行にする（退役済み。番号の再使用を見分けるための参考）"
   },
   {
@@ -7050,6 +7186,24 @@
           "conf": "medium",
           "asof": "2026-12-10",
           "note": "推定"
+        }
+      ],
+      "crew": [
+        {
+          "v": 180,
+          "src": [
+            "WZ-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 190,
+          "src": [
+            "WJ-054A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -7646,12 +7800,37 @@
           "v": {
             "nmi": 8025
           },
+          "item": "航続",
           "src": [
             "WE-054"
           ],
           "conf": "low",
           "asof": "2026-12-10",
           "note": "推定"
+        },
+        {
+          "v": {
+            "nmi": 3800,
+            "at_kn": 18
+          },
+          "item": "航続",
+          "src": [
+            "WZ-054",
+            "WJ-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 190,
+          "src": [
+            "WZ-054",
+            "WJ-054"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -8467,6 +8646,39 @@
         "note": "2015 年に全艦退役。3 隻は海警へ、1 隻はスリランカへ"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 112,
+          "src": [
+            "WE-053H2G",
+            "WZ-053H2G",
+            "WJ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 2250,
+          "src": [
+            "WZ-053H2G",
+            "WJ-053H3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2393,
+          "src": [
+            "WE-053H2G"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "退役済み。番号の再使用を見分けるための参考"
   },
   {
@@ -8880,6 +9092,28 @@
         "note": "元データの見出しから。中国の型式名は「056型导弹护卫舰」で、種別は轻型护卫舰（中 WP の冒頭「中国人民解放军海军的一种轻型护卫舰」）"
       }
     ],
+    "specs": {
+      "speed_kn": [
+        {
+          "v": 28,
+          "src": [
+            "WZ-056A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 75,
+          "src": [
+            "WZ-056A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "CN-cls-056",
@@ -9546,6 +9780,14 @@
           ],
           "conf": "low",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 6675,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -9556,6 +9798,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 108.5,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -9617,6 +9867,14 @@
           ],
           "conf": "low",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 28,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "speed_surfaced_kn": [
@@ -9793,6 +10051,38 @@
         "note": "元データの見出しから"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 108.5,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": 6675,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 30,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "CN-cls-093",
@@ -9967,6 +10257,29 @@
           "conf": "medium",
           "asof": "2026-12-10"
         }
+      ],
+      "length_m": [
+        {
+          "v": 110,
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_submerged_t": [
+        {
+          "v": {
+            "min": 6700,
+            "max": 7000
+          },
+          "src": [
+            "WE-093"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -10113,6 +10426,27 @@
           "conf": "low",
           "asof": "2026-11",
           "note": "Janes の 122 m 型の 3 番艇進水の報道（WE-LIST の脚注）"
+        },
+        {
+          "v": 107,
+          "role": "1番艇",
+          "src": [
+            "WE-095"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": {
+            "min": 110,
+            "max": 115
+          },
+          "src": [
+            "N-NN2602"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "beam_m": [
@@ -10377,17 +10711,52 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 5100,
+          "role": "1・2番艦",
+          "src": [
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5600,
+          "role": "3番艦以降",
+          "src": [
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
         {
           "v": 98,
           "src": [
-            "WZ-091",
-            "WE-091"
+            "WZ-091"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 98,
+          "role": "1・2番艦",
+          "src": [
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 106,
+          "role": "3番艦以降",
+          "src": [
+            "WE-091"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -10658,6 +11027,17 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 22,
+          "src": [
+            "WE-092",
+            "WZ-092"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -11259,6 +11639,14 @@
           ],
           "conf": "high",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 2286,
+          "src": [
+            "WJ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -11281,6 +11669,14 @@
           ],
           "conf": "high",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 7.5,
+          "src": [
+            "WJ-039"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "draft_m": [
@@ -12249,6 +12645,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 6628,
+          "src": [
+            "WJ-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -12269,6 +12673,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 10,
+          "src": [
+            "WZ-032",
+            "WJ-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "draft_m": [
@@ -12289,6 +12702,28 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 14,
+          "src": [
+            "WZ-032",
+            "WJ-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 88,
+          "src": [
+            "WZ-032",
+            "WJ-032"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -12396,6 +12831,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 3700,
+          "src": [
+            "WZ-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "displacement_full_t": [
@@ -12406,6 +12849,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 5008,
+          "role": "2次",
+          "src": [
+            "WZ-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -12456,6 +12908,23 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 18,
+          "src": [
+            "WZ-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 20,
+          "role": "2次",
+          "src": [
+            "WZ-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -12479,6 +12948,24 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 68,
+          "src": [
+            "WZ-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 250,
+          "src": [
+            "WE-072A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -12728,6 +13215,53 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 113,
+          "src": [
+            "WZ-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 3430,
+          "src": [
+            "WZ-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4800,
+          "src": [
+            "WZ-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4877,
+          "src": [
+            "WJ-072"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 250,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "WE-072III"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -13027,10 +13561,11 @@
           "count": 180
         },
         "src": [
+          "WE-073",
           "WZ-073A"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-23"
       },
       {
         "v": {
@@ -13205,6 +13740,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 58.4,
+          "src": [
+            "WE-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -13257,6 +13800,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 56,
+          "src": [
+            "WE-074A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -13402,6 +13953,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 656,
+          "src": [
+            "WZ-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -13465,6 +14024,27 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "troops": [
+        {
+          "v": 250,
+          "role": "戦車 2 両と合わせて",
+          "src": [
+            "WE-074",
+            "WJ-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 350,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "WE-074"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -13667,6 +14247,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 40,
+          "src": [
+            "WJ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -13680,6 +14268,17 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 5,
+          "src": [
+            "WE-726",
+            "WZ-726"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -14740,6 +15339,56 @@
           "asof": "2026-12-10",
           "note": "一覧表の値"
         }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 10975,
+          "src": [
+            "WE-904"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 156.2,
+          "src": [
+            "WE-904"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 20.6,
+          "src": [
+            "WE-904"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "WE-904"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 240,
+          "src": [
+            "WE-904"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "builders": [
@@ -15488,6 +16137,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 9500,
+          "src": [
+            "WE-926"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -15612,6 +16269,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 11975,
+          "src": [
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "length_m": [
@@ -15623,6 +16289,15 @@
           "conf": "medium",
           "asof": "2026-12-10",
           "note": "元データは「156 m（512 ft）」"
+        },
+        {
+          "v": 156.2,
+          "src": [
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "propulsion": [
@@ -15666,6 +16341,28 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 20.6,
+          "src": [
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6.8,
+          "src": [
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ]
     },
@@ -15869,6 +16566,26 @@
           "conf": "low",
           "asof": "2026-12-10"
         }
+      ],
+      "length_m": [
+        {
+          "v": 90,
+          "src": [
+            "WE-927AGOS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 30,
+          "src": [
+            "WE-927AGOS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "note": "型式番号「927」が潜水艦支援艦（CN-cls-927-dakai）と重なる。出典の番号のまま、ID を艦の NATO 名で分ける"
@@ -15977,6 +16694,16 @@
           "conf": "medium",
           "asof": "2026-12-10",
           "note": "815 と 815A で違う可能性"
+        },
+        {
+          "v": 130,
+          "src": [
+            "WE-815",
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JS-20110608 の頁は読み直していない"
         }
       ],
       "beam_m": [
@@ -15987,6 +16714,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 16.4,
+          "src": [
+            "WE-815",
+            "JS-20110608"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JS-20110608 の頁は読み直していない"
         }
       ],
       "draft_m": [
@@ -16101,6 +16838,18 @@
         "note": "元データの見出しから"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 6600,
+          "src": [
+            "WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "CN-cls-815",
@@ -16501,6 +17250,85 @@
           "conf": "low",
           "asof": "2026-12-10"
         }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 6080,
+          "qualifier": "approx",
+          "src": [
+            "WZ-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 129.3,
+          "src": [
+            "WE-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "src": [
+            "WE-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "item": "航続",
+          "src": [
+            "WE-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": {
+            "nmi": 8000,
+            "at_kn": 14
+          },
+          "item": "航続",
+          "qualifier": "approx",
+          "src": [
+            "WZ-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "qualifier": "approx",
+          "src": [
+            "WZ-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 150,
+          "qualifier": "approx",
+          "src": [
+            "WZ-910"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "note": "909A 型の後継型だが型式が別なので、variant_of を付けず独立の行にする"
@@ -16585,6 +17413,75 @@
           ],
           "conf": "low",
           "asof": "2026-12-10"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 129.28,
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17.5,
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 15000,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 134,
+          "src": [
+            "WE-636",
+            "WZ-636"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     }
@@ -16930,6 +17827,16 @@
           "conf": "medium",
           "asof": "2026-12-10"
         }
+      ],
+      "displacement_t": [
+        {
+          "v": 575,
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -17090,6 +17997,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 6.8,
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "draft_m": [
@@ -17100,6 +18015,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 3.3,
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "power": [
@@ -17123,6 +18046,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 25,
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -17135,6 +18066,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        }
+      ],
+      "crew": [
+        {
+          "v": 40,
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -17181,6 +18122,19 @@
         "note": "元データの見出しから"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 400,
+          "qualifier": "min",
+          "src": [
+            "WE-082"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "CN-cls-082",
@@ -17924,6 +18878,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 65,
+          "src": [
+            "WZ-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -17964,6 +18926,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 32,
+          "src": [
+            "WZ-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -17972,11 +18942,23 @@
             "nmi": 750,
             "at_kn": 18
           },
+          "item": "航続",
           "src": [
             "WE-037"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "nmi": 1700
+          },
+          "item": "航続",
+          "src": [
+            "WZ-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -17987,6 +18969,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": 60,
+          "src": [
+            "WZ-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -18921,6 +19911,16 @@
           "asof": "2026-12-12",
           "qualifier": "approx",
           "note": "英 WP と公式の頁で値が割れる"
+        }
+      ],
+      "troops": [
+        {
+          "v": 400,
+          "src": [
+            "JP-WE-izumo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -20490,6 +21490,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 6.2,
+          "src": [
+            "JP-WJ-maya"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "propulsion": [
@@ -23761,6 +24769,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 82.0,
+          "src": [
+            "JP-WJ-oyashio"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -24001,6 +25017,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 14000,
+          "src": [
+            "JP-WJ-osumi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -26629,6 +27653,16 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "role": "しまかぜ"
+        },
+        {
+          "v": 4650,
+          "role": "しまかぜ",
+          "src": [
+            "JP-MOD-ts-shimakaze"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "displacement_full_t": [
@@ -26867,6 +27901,25 @@
           "asof": "2026-12-12",
           "role": "ガスタービン 1 基あたり"
         }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4050,
+          "src": [
+            "JP-WE-kashima"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "本文が満載と書く値。同じ頁の表は基準とする"
+        },
+        {
+          "v": 5400,
+          "src": [
+            "JP-WJ-kashima"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -27065,6 +28118,24 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は「4,250–6,200 英トン（4,318–6,299 t）満載」と幅で書く"
+        },
+        {
+          "v": 6200,
+          "src": [
+            "JP-WJ-asuka"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 4250,
+          "src": [
+            "JP-WJ-asuka"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -27283,6 +28354,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 155,
+          "qualifier": "approx",
+          "src": [
+            "JP-MOD-kurobe"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "draft_m": [
@@ -27294,6 +28375,24 @@
           "conf": "low",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は 8.5 m と書くが、全長 100 m の艦の喫水としては大きすぎ、深さの値の書き違いが疑われる"
+        },
+        {
+          "v": 4,
+          "qualifier": "approx",
+          "src": [
+            "JP-MOD-kurobe"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 3.97,
+          "src": [
+            "JP-WJ-kurobe"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "displacement_full_t": [
@@ -27308,6 +28407,26 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は「2,200–2,550 英トン（2,235–2,591 t）満載」と幅で書く"
+        },
+        {
+          "v": 2550,
+          "src": [
+            "JP-WJ-kurobe"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 2200,
+          "src": [
+            "JP-MOD-kurobe",
+            "JP-WJ-kurobe"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-kurobe の頁は読み直していない"
         }
       ]
     },
@@ -27451,6 +28570,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 140,
+          "qualifier": "approx",
+          "src": [
+            "JP-MOD-tenryu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "draft_m": [
@@ -27486,6 +28615,26 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は「2,450–2,750 英トン（2,489–2,794 t）満載」と幅で書く"
+        },
+        {
+          "v": 2750,
+          "src": [
+            "JP-WJ-tenryu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 2450,
+          "src": [
+            "JP-MOD-tenryu",
+            "JP-WJ-tenryu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-tenryu の頁は読み直していない"
         }
       ]
     },
@@ -27732,6 +28881,26 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は「5,540–6,900 英トン（5,629–7,011 t）満載」と幅で書く"
+        },
+        {
+          "v": 6900,
+          "src": [
+            "JP-WJ-chihaya"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 5450,
+          "src": [
+            "JP-MOD-chihaya",
+            "JP-WJ-chihaya"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-chihaya の頁は読み直していない"
         }
       ]
     },
@@ -27968,6 +29137,26 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は「5,600–7,100 英トン（5,690–7,214 t）満載」と幅で書く"
+        },
+        {
+          "v": 7100,
+          "src": [
+            "JP-WJ-chiyoda"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 5600,
+          "src": [
+            "JP-MOD-chiyoda",
+            "JP-WJ-chiyoda"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-chiyoda の頁は読み直していない"
         }
       ]
     },
@@ -28244,6 +29433,16 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は満載でなく「maximum」6,400 英トン（6,500 t）と書く"
+        },
+        {
+          "v": 4950,
+          "src": [
+            "JP-MOD-muroto",
+            "JP-WJ-muroto"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-muroto の頁は読み直していない"
         }
       ],
       "displacement_full_t": [
@@ -28255,6 +29454,14 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "英 WP の infobox は満載でなく「maximum」6,400 英トン（6,500 t）と書く"
+        },
+        {
+          "v": 6400,
+          "src": [
+            "JP-WJ-muroto"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -28447,6 +29654,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 19,
+          "src": [
+            "JP-MOD-shirase"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "crew": [
@@ -28457,6 +29673,46 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 179,
+          "src": [
+            "JP-WJ-shirase"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 180,
+          "qualifier": "approx",
+          "src": [
+            "JP-MOD-shirase"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 12650,
+          "src": [
+            "JP-MOD-shirase",
+            "JP-WJ-shirase"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "JP-MOD-shirase の頁は読み直していない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 22000,
+          "src": [
+            "JP-WJ-shirase"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -28554,6 +29810,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 3350,
+          "src": [
+            "JP-MOD-nichinan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "displacement_full_t": [
@@ -28614,6 +29879,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 18,
+          "src": [
+            "JP-MOD-nichinan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "crew": [
@@ -28927,6 +30201,26 @@
           "asof": "2026-12-12",
           "qualifier": "approx"
         }
+      ],
+      "speed_kn": [
+        {
+          "v": 16,
+          "src": [
+            "JP-WJ-akashi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4700,
+          "src": [
+            "JP-WJ-akashi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     }
   },
@@ -29043,6 +30337,48 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 45,
+          "role": "4番艦以降",
+          "src": [
+            "JP-WJ-hiuchi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 980,
+          "src": [
+            "JP-WJ-hiuchi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 1400,
+          "src": [
+            "JP-WJ-hiuchi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 5000,
+            "unit": "hp"
+          },
+          "src": [
+            "JP-WJ-hiuchi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -29118,6 +30454,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 1900,
+          "src": [
+            "JP-MOD-meimei-r07",
+            "JP-MOD-YOSAN2026"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "length_m": [
@@ -29178,6 +30524,19 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 18500,
+            "unit": "shp"
+          },
+          "src": [
+            "JP-WJ-sakura"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -29311,6 +30670,24 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 12000,
+          "src": [
+            "JP-WJ-asev"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 12000,
+          "qualifier": "approx",
+          "src": [
+            "JP-NN-20260327"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "length_m": [
@@ -29375,6 +30752,16 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "role": "1 基あたり（約）"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7,
+          "src": [
+            "JP-WJ-asev"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -29679,6 +31066,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 427,
+          "src": [
+            "JP-WJ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -29730,6 +31125,26 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "qualifier": "approx"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 549,
+          "src": [
+            "JP-WJ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 200,
+          "src": [
+            "JP-WJ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -33503,6 +34918,15 @@
           "conf": "medium",
           "asof": "2026-10-12",
           "note": "400 ft"
+        },
+        {
+          "v": 150,
+          "role": "2018年の整備後の海獅",
+          "src": [
+            "TW-WZ-guppy"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -33633,6 +35057,18 @@
           "conf": "medium",
           "asof": "2026-10-26",
           "qualifier": "approx"
+        },
+        {
+          "v": {
+            "min": 2460,
+            "max": 2950
+          },
+          "src": [
+            "TW-WE-haikun"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "見積もり"
         }
       ],
       "length_m": [
@@ -33712,6 +35148,17 @@
           ],
           "conf": "medium",
           "asof": "2026-10-26"
+        }
+      ],
+      "crew": [
+        {
+          "v": 60,
+          "qualifier": "min",
+          "src": [
+            "TW-WZ-haikun"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -33820,6 +35267,66 @@
           ],
           "conf": "medium",
           "asof": "2026-11-30"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 464.2,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 558.3,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 49.9,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 9.8,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 45,
+          "src": [
+            "TW-WZ-yungfeng"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -33933,6 +35440,14 @@
           ],
           "conf": "medium",
           "asof": "2026-11-02"
+        },
+        {
+          "v": 3.7,
+          "src": [
+            "TW-WZ-yungjin"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "propulsion": [
@@ -33953,6 +35468,14 @@
           ],
           "conf": "medium",
           "asof": "2026-11-02"
+        },
+        {
+          "v": 10,
+          "src": [
+            "TW-WZ-yungjin"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -34142,6 +35665,16 @@
           "conf": "medium",
           "asof": "2026-09-04"
         }
+      ],
+      "crew": [
+        {
+          "v": 17,
+          "src": [
+            "TW-WZ-minjiang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -34315,12 +35848,25 @@
           "v": {
             "km": 11000
           },
+          "item": "航続",
           "src": [
             "TW-WE-yushan"
           ],
           "conf": "medium",
           "asof": "2026-09-04",
           "note": "7,000 マイル（11,000 km）"
+        },
+        {
+          "v": {
+            "nmi": 7000,
+            "at_kn": 21
+          },
+          "item": "航続",
+          "src": [
+            "TW-WZ-yushan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -35073,6 +36619,14 @@
           "conf": "medium",
           "asof": "2026-11-30",
           "note": "一覧は empty と書く"
+        },
+        {
+          "v": 1820,
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "displacement_full_t": [
@@ -35083,6 +36637,64 @@
           ],
           "conf": "medium",
           "asof": "2026-11-30"
+        },
+        {
+          "v": 4850,
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.24,
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 12,
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 99.97,
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 9,
+          "role": "士官",
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 100,
+          "role": "下士官・兵",
+          "src": [
+            "TW-WZ-chunghai"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -35185,6 +36797,49 @@
           ],
           "conf": "medium",
           "asof": "2026-09-04"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 25000,
+            "unit": "hp"
+          },
+          "src": [
+            "TW-WZ-wuyi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20.8,
+          "src": [
+            "TW-WZ-wuyi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 18,
+          "role": "士官",
+          "src": [
+            "TW-WZ-wuyi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 146,
+          "role": "下士官・兵",
+          "src": [
+            "TW-WZ-wuyi"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -35604,6 +37259,39 @@
           "conf": "medium",
           "asof": "2026-09-04"
         }
+      ],
+      "draft_m": [
+        {
+          "v": 4.9,
+          "src": [
+            "TW-WZ-dawu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 12
+          },
+          "src": [
+            "TW-WZ-dawu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 65,
+          "src": [
+            "TW-WZ-dawu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "builders": [
@@ -35675,6 +37363,67 @@
           ],
           "conf": "medium",
           "asof": "2026-11-30"
+        },
+        {
+          "v": 3200,
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 93,
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.5,
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5,
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15.5,
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 12000,
+            "at_kn": 12
+          },
+          "src": [
+            "TW-WZ-takuan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -35733,6 +37482,61 @@
           ],
           "conf": "medium",
           "asof": "2026-11-30"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 42.1,
+          "qualifier": "approx",
+          "src": [
+            "TW-WZ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "出典は 138 フィート"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 8.8,
+          "qualifier": "approx",
+          "src": [
+            "TW-WZ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "出典は 29 フィート"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 339,
+          "src": [
+            "TW-WZ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 14,
+          "src": [
+            "TW-WZ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 400,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "TW-WZ-lcu"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -36568,6 +38372,14 @@
           "conf": "low",
           "asof": "2026-12-12",
           "note": "英 WP の情報箱の値。全幅・艦の大きさに比べて深い"
+        },
+        {
+          "v": 4.3,
+          "src": [
+            "KR-WJ-KDX2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
         }
       ],
       "propulsion": [
@@ -37526,6 +39338,28 @@
           "conf": "medium",
           "asof": "2026-12-12"
         }
+      ],
+      "speed_submerged_kn": [
+        {
+          "v": 20,
+          "src": [
+            "KR-WE-KSS3B2",
+            "KR-WK-KSS3B2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 50,
+          "src": [
+            "KR-WE-KSS3B2",
+            "KR-WK-KSS3B2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -38121,6 +39955,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 33,
+          "src": [
+            "KR-WE-KSS1",
+            "KR-WK-KSS1",
+            "KR-WJ-KSS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -39145,6 +40989,57 @@
           "conf": "medium",
           "asof": "2026-12-12"
         }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 3500,
+          "src": [
+            "KR-WK-FFX3",
+            "KR-WJ-FFX3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500
+          },
+          "src": [
+            "KR-WK-FFX3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 120,
+          "src": [
+            "KR-WK-FFX3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 125,
+          "src": [
+            "KR-WJ-FFX3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "src": [
+            "KR-WJ-FFX3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -39322,6 +41217,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 102,
+          "src": [
+            "KR-WK-ULSAN",
+            "KR-WJ-ULSAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -39332,6 +41236,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 11.5,
+          "src": [
+            "KR-WK-ULSAN",
+            "KR-WJ-ULSAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "draft_m": [
@@ -39371,6 +41284,15 @@
           "conf": "low",
           "asof": "2026-12-12",
           "note": "英 WP の本文の値。情報箱と割れる"
+        },
+        {
+          "v": 34,
+          "src": [
+            "KR-WK-ULSAN",
+            "KR-WJ-ULSAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -39379,11 +41301,25 @@
             "nmi": 8000,
             "at_kn": 16
           },
+          "item": "航続",
           "src": [
             "KR-WE-ULSAN"
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "nmi": 4000,
+            "at_kn": 15
+          },
+          "item": "航続",
+          "src": [
+            "KR-WK-ULSAN",
+            "KR-WJ-ULSAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -40659,6 +42595,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 34,
+          "role": "実際の最大",
+          "src": [
+            "KR-WJ-PKM"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -41711,6 +43656,118 @@
           "conf": "medium",
           "asof": "2026-12-12"
         }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 2600,
+          "src": [
+            "KR-WE-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2900,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4300,
+          "src": [
+            "KR-WE-LST1",
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4360,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 112.7,
+          "src": [
+            "KR-WE-LST1",
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.4,
+          "src": [
+            "KR-WE-LST1",
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.1,
+          "src": [
+            "KR-WE-LST1",
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 12800,
+            "unit": "hp"
+          },
+          "src": [
+            "KR-WE-LST1",
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 121,
+          "src": [
+            "KR-WE-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 363,
+          "src": [
+            "KR-WK-LST1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 2600,
+          "src": [
+            "KR-WK-LST1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
       ]
     },
     "armament": [
@@ -41880,6 +43937,104 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 27.9,
+          "src": [
+            "KR-WE-LSF2",
+            "KR-WK-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14.6,
+          "src": [
+            "KR-WE-LSF2",
+            "KR-WK-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 155,
+          "src": [
+            "KR-WE-LSF2",
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 100,
+          "src": [
+            "KR-WE-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 95,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "KR-WE-LSF2",
+            "KR-WK-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "km": 185,
+            "at_kn": 40
+          },
+          "src": [
+            "KR-WE-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 5,
+          "src": [
+            "KR-WK-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 150,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "KR-WK-LSF2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "英 WP の一覧は国産の LCAC と書く。633〜639 は「Not commissioned」の行で、進水・引き渡しの日と「起工」「契約」の印が食い違うので個艦に入れない。独島級に 2 隻を積む（英 WP「Dokdo-class amphibious assault ship」）"
   },
   {
@@ -41927,6 +44082,96 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 31.6,
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連・ロシアの艇を含む型全体の値"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14.8,
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連・ロシアの艇を含む型全体の値"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 151,
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連・ロシアの艇を含む型全体の値。出典は 149 英トン（151 トン）"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 50,
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連・ロシアの艇を含む型全体の値"
+        },
+        {
+          "v": 55,
+          "qualifier": "max",
+          "src": [
+            "KR-WK-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 100,
+            "at_kn": 50
+          },
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連・ロシアの艇を含む型全体の値"
+        }
+      ],
+      "crew": [
+        {
+          "v": 14,
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "troops": [
+        {
+          "v": 160,
+          "role": "荷 25 トンと合わせて",
+          "src": [
+            "KR-WE-LSF1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "英 WP の一覧はロシアから移った強襲用のホバークラフト（Project 12061E Murena-E）で、建造所を「Khabarovsk Shipyard」と書く。建造所はロシアの分のハバロフスクの造船所の行を指す（low。builders の note）",
     "builders": [
       {
@@ -42058,6 +44303,19 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500,
+            "at_kn": 13
+          },
+          "src": [
+            "KR-WJ-MLS2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -42280,6 +44538,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 3440,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -42353,6 +44619,24 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 150,
+          "src": [
+            "KR-WK-MLS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 2500,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -42840,6 +45124,15 @@
           "asof": "2026-12-12",
           "qualifier": "approx",
           "note": "英 WP の本文。40 とする資料もあると書く"
+        },
+        {
+          "v": 40,
+          "src": [
+            "KR-WE-MHC"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は「一部の資料」の値として伝える"
         }
       ]
     },
@@ -42987,6 +45280,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 6000,
+          "src": [
+            "KR-WE-LIST",
+            "KR-WJ-ATH"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -43064,11 +45366,25 @@
           "v": {
             "nmi": 6479.5
           },
+          "item": "航続",
           "src": [
             "KR-WE-ATH"
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "nmi": 7000,
+            "at_kn": 18
+          },
+          "item": "航続",
+          "src": [
+            "KR-WJ-ATH",
+            "KR-WK-ATH"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -43079,6 +45395,34 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 120,
+          "src": [
+            "KR-WJ-ATH"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 4500,
+          "src": [
+            "KR-WJ-ATH"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 4500,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -43230,6 +45574,22 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 10600,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 10000,
+          "src": [
+            "KR-WK-AOE2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "displacement_full_t": [
@@ -43240,6 +45600,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 22000,
+          "src": [
+            "KR-WE-LIST",
+            "KR-WK-AOE2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -43465,6 +45834,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 136,
+          "src": [
+            "KR-WJ-AOE1",
+            "KR-WK-AOE1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -43475,6 +45853,70 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 4200,
+          "role": "天池・大清",
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4180,
+          "role": "華川",
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 9170,
+          "role": "天池・大清",
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 9180,
+          "role": "華川",
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "KR-WE-AOE1",
+            "KR-WJ-AOE1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 4500
+          },
+          "src": [
+            "KR-WE-AOE1",
+            "KR-WJ-AOE1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -43603,6 +46045,85 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 107.5,
+          "src": [
+            "KR-WE-ATS31",
+            "KR-WK-ATS31",
+            "KR-WJ-ATS31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.8,
+          "src": [
+            "KR-WE-ATS31",
+            "KR-WK-ATS31",
+            "KR-WJ-ATS31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 21,
+          "src": [
+            "KR-WE-ATS31",
+            "KR-WK-ATS31",
+            "KR-WJ-ATS31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 3500,
+          "src": [
+            "KR-WE-ATS31",
+            "KR-WK-ATS31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 3500,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4710,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 3500,
+          "src": [
+            "KR-WJ-ATS31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "KR-place-dsme",
@@ -43623,7 +46144,7 @@
         "note": "32"
       }
     ],
-    "note": "艦種の記号は ATS（救難艦）。英 WP の一覧は ATS-II と書く。諸元は英 WP の一覧だけでは読めなかった"
+    "note": "艦種の記号は ATS（救難艦）。英 WP の一覧は ATS-II と書く"
   },
   {
     "id": "KR-cls-ASR-II",
@@ -43671,6 +46192,89 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 120,
+          "src": [
+            "KR-N-NN20211110",
+            "KR-N-BAIRD20250304"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "KR-N-BAIRD20250304 の頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 19,
+          "src": [
+            "KR-N-NN20211110",
+            "KR-N-BAIRD20250304"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "KR-N-BAIRD20250304 の頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "qualifier": "max",
+          "src": [
+            "KR-N-BAIRD20250304"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "qualifier": "approx",
+          "src": [
+            "KR-N-NN20211110",
+            "KR-N-BAIRD20250304"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "KR-N-BAIRD20250304 の頁は読み直していない"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 5600,
+          "src": [
+            "KR-N-NN20211110",
+            "KR-N-BAIRD20250304"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "KR-N-BAIRD20250304 の頁は読み直していない"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 5600,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 6800,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "KR-place-dsme",
@@ -43681,7 +46285,7 @@
         "asof": "2026-12-12"
       }
     ],
-    "note": "英 WP の一覧は ASR-II と書く。諸元は英 WP の一覧だけでは読めなかった"
+    "note": "英 WP の一覧は ASR-II と書く"
   },
   {
     "id": "KR-cls-ASR",
@@ -43729,6 +46333,117 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 4300,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WK-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4330,
+          "src": [
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 102.8,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WK-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.4,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WK-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.6,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WK-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18.5,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 9500,
+            "at_kn": 15
+          },
+          "src": [
+            "KR-WE-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "src": [
+            "KR-WE-ASR",
+            "KR-WJ-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 140,
+          "src": [
+            "KR-WK-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 4330,
+          "src": [
+            "KR-WE-ASR"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "KR-place-dsme",
@@ -43738,8 +46453,7 @@
         "conf": "medium",
         "asof": "2026-12-12"
       }
-    ],
-    "note": "諸元は英 WP の一覧だけでは読めなかった"
+    ]
   },
   {
     "id": "KR-cls-AGS-II",
@@ -43787,7 +46501,29 @@
         "asof": "2026-12-12"
       }
     ],
-    "note": "英 WP の一覧は AGX-II と書く。諸元は英 WP の一覧だけでは読めなかった"
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 3500,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 4600,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "英 WP の一覧は AGX-II と書く"
   },
   {
     "id": "KR-cls-AGS-I",
@@ -43835,7 +46571,29 @@
         "asof": "2026-12-12"
       }
     ],
-    "note": "英 WP の一覧は AGX-I と書く。諸元は英 WP の一覧だけでは読めなかった"
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 2850,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 3700,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "英 WP の一覧は AGX-I と書く"
   },
   {
     "id": "KR-cls-LCU",
@@ -43882,6 +46640,28 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 540,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 940,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "KR-place-hanjin",
@@ -43939,6 +46719,28 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "displacement_light_t": [
+        {
+          "v": 235,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 442,
+          "src": [
+            "KR-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "builders": [
       {
         "v": "KR-place-hanjin",
@@ -44384,6 +47186,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 102,
+          "src": [
+            "KP-WJ-najin"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -44427,6 +47237,17 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "value": 18000,
+            "unit": "bhp"
+          },
+          "src": [
+            "KP-WJ-najin"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "speed_kn": [
@@ -44437,6 +47258,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 24,
+          "src": [
+            "KP-WJ-najin"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -45603,6 +48432,58 @@
         "note": "一覧：1 隻、古いので予備役とみられる"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": {
+            "min": 490,
+            "max": 535
+          },
+          "src": [
+            "KP-WE-fugas"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連時代の値"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 62,
+          "src": [
+            "KP-WE-fugas"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連時代の値"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17.5,
+          "src": [
+            "KP-WE-fugas"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連時代の値"
+        }
+      ],
+      "crew": [
+        {
+          "v": {
+            "min": 52,
+            "max": 61
+          },
+          "src": [
+            "KP-WE-fugas"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "ソ連時代の値"
+        }
+      ]
+    },
     "note": "ソ連製。1953 年に移管（一覧）。沙里院級の元になった艦級（en）"
   },
   {
@@ -46409,6 +49290,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 256,
+          "src": [
+            "KP-WJ-sango"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "displacement_submerged_t": [
@@ -46419,6 +49308,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 277,
+          "src": [
+            "KP-WJ-sango"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -46429,6 +49326,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 35.5,
+          "src": [
+            "KP-WJ-sango"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -46501,6 +49406,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 19,
+          "src": [
+            "KP-WJ-sango"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "troops": [
@@ -46823,6 +49736,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 29.0,
+          "src": [
+            "KP-WJ-yono"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -46833,6 +49754,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 9.9,
+          "src": [
+            "KP-WJ-yono"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
         }
       ],
       "draft_m": [
@@ -46914,6 +49843,14 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "ほかに特殊部隊 6〜7 人"
+        },
+        {
+          "v": 32,
+          "src": [
+            "KP-WJ-yono"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
         }
       ],
       "troops": [
@@ -47046,6 +49983,16 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "role": "大型の型"
+        },
+        {
+          "v": 38.5,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-38N-kh35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "beam_m": [
@@ -47056,6 +50003,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 13,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-38N-kh35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "propulsion": [
@@ -47206,6 +50163,113 @@
         "note": "一覧は 10、ko（2025-04 版）は 15"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 42.5,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 43,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 7.5,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.7,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 269,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 220,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        }
+      ],
+      "crew": [
+        {
+          "v": 32,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 40,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 34,
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 600,
+            "at_kn": 30
+          },
+          "src": [
+            "KP-WJ-soju"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "北朝鮮製（一覧）"
   },
   {
@@ -47929,6 +50993,98 @@
         "note": "一覧：84（Sin Hung／Ku Song）"
       }
     ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 23,
+          "src": [
+            "KP-WJ-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 19.8,
+          "src": [
+            "KP-WE-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 4.9,
+          "src": [
+            "KP-WJ-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 3.4,
+          "src": [
+            "KP-WE-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.7,
+          "src": [
+            "KP-WJ-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 43,
+          "src": [
+            "KP-WJ-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 25,
+          "src": [
+            "KP-WE-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 20,
+          "src": [
+            "KP-WJ-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "KP-WJ-sinhung",
+            "KP-WE-sinhung"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "日 WP の一覧は「新興型魚雷艇」「クソン型魚雷艇」を別に挙げる"
   },
   {
@@ -47977,7 +51133,56 @@
         "asof": "2026-12-12",
         "note": "一覧：3。ko（2025-04 版）は約 50（推定）"
       }
-    ]
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 17,
+          "src": [
+            "KP-WK-kpn"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "どの型の値かは頁からは決まらない"
+        },
+        {
+          "v": 21,
+          "role": "B型（イランへの輸出）",
+          "qualifier": "approx",
+          "src": [
+            "KP-WE-kajami"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": {
+            "min": 5,
+            "max": 15
+          },
+          "src": [
+            "KP-WK-kpn"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は重さと書く。どの型の値かは頁からは決まらない"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 30.4,
+          "role": "B型（イランへの輸出）",
+          "src": [
+            "KP-WE-kajami"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "見積もり"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-hainan",
@@ -48117,11 +51322,24 @@
             "nmi": 2000,
             "at_kn": 14
           },
+          "item": "航続 14 ノット",
           "src": [
             "KP-WE-hainan"
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "nmi": 1800,
+            "at_kn": 14
+          },
+          "item": "航続 14 ノット",
+          "src": [
+            "KP-WJ-hainan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -48132,6 +51350,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 78,
+          "src": [
+            "KP-WJ-hainan"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -48316,7 +51542,153 @@
         "asof": "2026-12-12",
         "note": "一覧：12、ko も 12"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 385,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 400,
+          "role": "II型",
+          "src": [
+            "KP-N-NP-taechong2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 410,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 425,
+          "role": "II型",
+          "src": [
+            "KP-N-NP-taechong2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 59.8,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 60.8,
+          "role": "II型",
+          "src": [
+            "KP-N-NP-taechong2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 7.2,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.0,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 8800,
+            "unit": "hp"
+          },
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 2000,
+            "at_kn": 12
+          },
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 80,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-taechong"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-so1",
@@ -48365,6 +51737,96 @@
         "note": "一覧：19"
       }
     ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": {
+            "min": 170,
+            "max": 192
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 200,
+            "max": 218.5
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 39.64,
+            "max": 41.9
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": {
+            "min": 6.01,
+            "max": 6.08
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": {
+            "min": 1.81,
+            "max": 1.86
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 24,
+            "max": 27
+          },
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 27,
+          "src": [
+            "KP-WR-201"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "ソ連製（一覧）"
   },
   {
@@ -48415,6 +51877,81 @@
         "note": "一覧：13"
       }
     ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 135,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 38.78,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 5.41,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.55,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 28.5,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 750,
+            "at_kn": 16.5
+          },
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "crew": [
+        {
+          "v": 36,
+          "src": [
+            "KP-WE-062"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "note": "中国製（一覧）"
   },
   {
@@ -48464,6 +52001,133 @@
         "note": "一覧：54、ko は 52"
       }
     ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 82,
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 27.7,
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 26,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 85.3 フィート。頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.1,
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 5.8,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 19 フィート。頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.8,
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 2.0,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 6.6 フィート。頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 4800,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 325,
+            "at_kn": 19
+          },
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 24,
+          "src": [
+            "KP-N-NP-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "KP-N-NP-chongjin",
+            "KP-N-GS-chongjin"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    },
     "note": "183 型の派生で ZIS-S-53 砲と 2M-5 機関 2 基（一覧）"
   },
   {
@@ -48514,6 +52178,88 @@
         "note": "一覧：59"
       }
     ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 82,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 27.7,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.4,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.8,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 4800,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 24,
+          "src": [
+            "KP-N-NP-chaho"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    },
     "note": "183 型魚雷艇を元にした（一覧）"
   },
   {
@@ -48563,6 +52309,110 @@
         "note": "一覧：18、ko は 2"
       }
     ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 65,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 74,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 67,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        },
+        {
+          "v": 70,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 26,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        },
+        {
+          "v": 25.3,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        },
+        {
+          "v": 25.4,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁の注釈が挙げる別の資料の値"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.1,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.5,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ],
+      "crew": [
+        {
+          "v": 15,
+          "src": [
+            "KP-WJ-sinpo-pc"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "2015 年版のジェーン海軍年鑑を引く値"
+        }
+      ]
+    },
     "note": "艦級名「新浦」は潜水艦の新浦級（KP-cls-sinpo）と重なるので ID に種類を付けた。183 型の鋼製版（一覧）"
   },
   {
@@ -48611,7 +52461,111 @@
         "asof": "2026-12-12",
         "note": "一覧は隻数を書かない。ko は 130〜140"
       }
-    ]
+    ],
+    "specs": {
+      "troops": [
+        {
+          "v": 50,
+          "role": "II型",
+          "src": [
+            "KP-N-CSIS-hover1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 40,
+          "role": "III型",
+          "src": [
+            "KP-N-CSIS-hover1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 40,
+            "max": 50
+          },
+          "src": [
+            "KP-N-CSIS-hover1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 50,
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 23,
+          "role": "I型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 21,
+          "role": "II型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18,
+          "role": "III型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18.5,
+          "role": "III型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 35,
+          "role": "II型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 20,
+          "role": "III型",
+          "src": [
+            "KP-WK-kongbang"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-nampo-lcpa",
@@ -48660,6 +52614,108 @@
         "note": "一覧：48（Nampo A/B、LCPA）。ko は 26（LCP）"
       }
     ],
+    "specs": {
+      "speed_kn": [
+        {
+          "v": 40,
+          "src": [
+            "KP-G-DIA1991"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 325,
+            "at_kn": 19
+          },
+          "src": [
+            "KP-G-DIA1991"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "troops": [
+        {
+          "v": 60,
+          "qualifier": "max",
+          "src": [
+            "KP-G-DIA1991"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 30,
+          "qualifier": "max",
+          "src": [
+            "KP-WE-kpn"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 82,
+          "src": [
+            "KP-N-NP-nampo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 27.7,
+          "src": [
+            "KP-N-NP-nampo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 26,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-nampo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "出典は 85.3 フィート。頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.1,
+          "src": [
+            "KP-N-NP-nampo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 19,
+          "src": [
+            "KP-N-NP-nampo"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    },
     "note": "艦級名「南浦」はコルベットの南浦級（KP-cls-nampo-corvette）と重なるので ID に種類を付けた"
   },
   {
@@ -48709,7 +52765,145 @@
         "asof": "2026-12-12",
         "note": "一覧：36"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 145,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 35.0,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 35.7,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 117.1 フィート。頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 8.0,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 7.9,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 25.9 フィート。頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.2,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 1.2,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 3.9 フィート。頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 600,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 10,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 600,
+            "at_kn": 6
+          },
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 16,
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "troops": [
+        {
+          "v": 200,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "KP-N-NP-hanchon"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-hungnam",
@@ -48757,7 +52951,140 @@
         "asof": "2026-12-12",
         "note": "一覧：15"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 70,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.0,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 17,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 55.8 フィート。頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 4.4,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 4.3,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 14.1 フィート。頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.2,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 1.2,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 3.9 フィート。頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 400,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 8,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 9,
+          "src": [
+            "KP-N-GS-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 6,
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "troops": [
+        {
+          "v": 100,
+          "role": "兵だけを載せるとき",
+          "src": [
+            "KP-N-NP-hungnam"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-hantae",
@@ -48806,6 +53133,163 @@
         "note": "一覧は隻数を書かない。ko は Hantal급 6"
       }
     ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 200,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 350,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 48.0,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 47,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 154.2 フィート。頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 6.5,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 6.5,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 21.3 フィート。頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 2.0,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 1.7,
+          "qualifier": "approx",
+          "src": [
+            "KP-N-GS-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "出典は 5.6 フィート。頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 4350,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 22.5,
+          "src": [
+            "KP-N-GS-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 2000,
+            "at_kn": 12
+          },
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 36,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "troops": [
+        {
+          "v": 350,
+          "src": [
+            "KP-N-NP-hantae"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    },
     "note": "ko の「Hantal급」が同じ艦級かは出典に無い"
   },
   {
@@ -48854,7 +53338,114 @@
         "asof": "2026-12-12",
         "note": "一覧は隻数を書かない。日 WP の一覧はユクトI/II 型掃海艇 24"
       }
-    ]
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 60,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 55,
+          "role": "II型",
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 24.0,
+          "role": "I型",
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        },
+        {
+          "v": 21.0,
+          "role": "II型",
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 4.0,
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 1.7,
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 300,
+            "unit": "hp"
+          },
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 12,
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ],
+      "crew": [
+        {
+          "v": {
+            "min": 16,
+            "max": 20
+          },
+          "src": [
+            "KP-N-NP-yukto"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
+        }
+      ]
+    }
   },
   {
     "id": "KP-cls-kowan",
@@ -50794,6 +55385,15 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 34,
+          "src": [
+            "RU-WE-VARYAG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "「ヴァリャーグ」の単艦の頁の値"
         }
       ],
       "range": [
@@ -50807,6 +55407,18 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "nmi": 9000,
+            "at_kn": 15
+          },
+          "src": [
+            "RU-WE-VARYAG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "「ヴァリャーグ」の単艦の頁の値"
         }
       ],
       "crew": [
@@ -50818,6 +55430,17 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "別の値として 476〜529 も書かれる"
+        },
+        {
+          "v": {
+            "min": 476,
+            "max": 529
+          },
+          "src": [
+            "RU-WE-1164"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -52275,6 +56898,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 3.7,
+          "src": [
+            "RU-WJ-20385"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "propulsion": [
@@ -52308,6 +56939,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 26,
+          "src": [
+            "RU-WJ-20385"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -53014,6 +57653,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 41,
+          "src": [
+            "RU-WJ-12411"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -53629,6 +58276,18 @@
         "note": "カタカナは運営が当てた。綴りの出典：RU-WE-1124"
       }
     ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1055,
+          "src": [
+            "RU-WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "RU-cls-1124",
@@ -55108,6 +59767,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 457,
+          "src": [
+            "RU-WJ-1265"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -55347,6 +60014,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 3396,
+          "src": [
+            "RU-WJ-864"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -55357,6 +60032,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 94.4,
+          "src": [
+            "RU-WJ-864"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "beam_m": [
@@ -55421,6 +60104,37 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "元データ：146 (= 6 passengers)"
+        },
+        {
+          "v": 151,
+          "src": [
+            "RU-WJ-864"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 2980,
+          "src": [
+            "RU-WJ-864"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 7900,
+            "at_kn": 12.5
+          },
+          "src": [
+            "RU-WJ-864"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -55647,6 +60361,37 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 200,
+          "src": [
+            "RU-WJ-1826"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 3100,
+          "src": [
+            "RU-WJ-1826"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 7000,
+            "at_kn": 16
+          },
+          "src": [
+            "RU-WJ-1826"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -55848,6 +60593,18 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 16
+          },
+          "src": [
+            "RU-WE-320",
+            "RU-WJ-320"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -55858,6 +60615,20 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 7800,
+            "unit": "hp"
+          },
+          "role": "1 基あたり",
+          "src": [
+            "RU-WE-320"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -56011,6 +60782,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 9.3,
+          "src": [
+            "RU-WJ-1559V"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "propulsion": [
@@ -56083,6 +60862,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 90,
+          "src": [
+            "RU-WE-1559V"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -56288,6 +61077,22 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 11500,
+          "src": [
+            "RU-WJ-DUBNA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 11185,
+          "src": [
+            "RU-WJ-DUBNA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "length_m": [
@@ -56338,6 +61143,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 15.5,
+          "src": [
+            "RU-WJ-DUBNA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "range": [
@@ -56360,6 +61173,29 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "RU-WE-DUBNA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 6000,
+            "unit": "hp"
+          },
+          "src": [
+            "RU-WE-DUBNA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -62089,11 +66925,22 @@
       "test_depth_m": [
         {
           "v": 450,
+          "role": "最大",
           "src": [
             "US-WE-SSN688"
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 200,
+          "role": "運用",
+          "qualifier": "approx",
+          "src": [
+            "US-WE-SSN688"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -62388,6 +67235,28 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": {
+            "value": 52000,
+            "unit": "shp"
+          },
+          "src": [
+            "US-WJ-SSN21"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": {
+            "value": 45000,
+            "unit": "hp"
+          },
+          "src": [
+            "US-WE-SSN21"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "speed_submerged_kn": [
@@ -62418,6 +67287,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 610,
+          "src": [
+            "US-WJ-SSN21"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ],
       "crew": [
@@ -62428,6 +67305,14 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        },
+        {
+          "v": 131,
+          "src": [
+            "US-WJ-SSN21"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -62536,6 +67421,15 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "満載"
+        },
+        {
+          "v": 12158,
+          "src": [
+            "US-NAVY-FF-SSN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ],
       "length_m": [
@@ -62546,6 +67440,16 @@
           ],
           "conf": "medium",
           "asof": "2026-12-12"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.1,
+          "src": [
+            "US-WE-SSN23"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
         }
       ]
     },
@@ -62721,6 +67625,15 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "note": "士官 15・兵 140"
+        },
+        {
+          "v": 159,
+          "src": [
+            "US-NAVY-FF-SSBN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "頁は読み直していない"
         }
       ]
     },
@@ -62849,6 +67762,21 @@
         "asof": "2026-12-12"
       }
     ],
+    "specs": {
+      "troops": [
+        {
+          "v": 66,
+          "qualifier": "max",
+          "src": [
+            "US-WE-SSBN726",
+            "US-NAVY-FF-SSGN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23",
+          "note": "US-NAVY-FF-SSGN の頁は読み直していない"
+        }
+      ]
+    },
     "variant_of": [
       {
         "v": "US-cls-SSBN726",
