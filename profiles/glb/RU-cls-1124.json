@@ -6,8 +6,7 @@
    "kind": "drawing",
    "name": "Shipbucket の図「Russia, Pr.1124 Grisha-I Class」（作者 Gollevainen、MPK-147、1970 年の姿）。側面の図から前後と高さを読み、立体に起こした（手を加えている）",
    "url": "https://shipbucket.com/drawings/5334",
-   "license": "CC BY-NC 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   "license": "CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/）"
   },
   {
    "id": "D1",
@@ -104,9 +103,9 @@
    "node": "eq-vault",
    "kind": "equipment",
    "name": "艦尾の甲板室の丸い屋根（右舷）",
-   "src": "S1",
+   "src": "D1",
    "conf": "C",
-   "note": "図：側面の丸い山（18.2〜20.8 m、頂 5.8 m）。右舷に寄ることは統幕の写真（同系の艦）と説明書の完成図から。左右の位置と幅は推定"
+   "note": "説明書の完成図：甲板室の右舷寄りにある丸い屋根（統幕の写真の同系の艦でも右舷）。前後と高さは Shipbucket の図の側面の丸い山（18.2〜20.8 m、頂 5.8 m）。左右の位置と幅は推定"
   },
   {
    "node": "eq-aft-mast",
