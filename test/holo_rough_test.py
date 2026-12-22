@@ -64,6 +64,20 @@ class Length(unittest.TestCase):
             holo_rough.length('NONE', {'beam_m': 9})
 
 
+class ValueOf(unittest.TestCase):
+    """値が割れた艦級では、確度の高い値を使う（同じ確度なら最初）"""
+    def test_pick(self):
+        c = lambda *a: [{'v': x, 'conf': k} for x, k in a]
+        self.assertEqual(holo_data.v(c((14, 'low'), (5.4, 'medium'))), 5.4)
+        self.assertEqual(holo_data.v(c((15.9, 'low'), (8.1, 'medium'), (8.2, 'medium'))), 8.1)
+        self.assertEqual(holo_data.v(c((3, 'high'), (4, 'medium'))), 3)
+        self.assertEqual(holo_data.v(c(({'min': 5, 'max': 6}, 'low'))), 6)
+        self.assertEqual(holo_data.v([{'v': 7}]), 7)
+        self.assertIsNone(holo_data.v([]))
+        self.assertIsNone(holo_data.v(None))
+        self.assertIs(holo_rough.v, holo_data.v)
+
+
 class Dims(unittest.TestCase):
     def claim(self, x):
         return [{'v': x, 'src': ['S'], 'conf': 'low'}]

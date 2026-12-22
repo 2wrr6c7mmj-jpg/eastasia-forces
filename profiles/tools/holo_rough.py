@@ -17,6 +17,8 @@ length のほかは profiles/holo/hand/<艦級>.svg と hand/index.json の行�
 """
 import json, os, re
 
+from holo_data import v  # 出典つきの値から、確度の一番高い値を取る
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 PROF = os.path.join(ROOT, 'profiles')
@@ -52,14 +54,6 @@ TEMPLATES = {
 
 TEMPLATE_JA = {'combatant': '水上戦闘艦', 'aux_aft': '艦橋が後ろの支援艦', 'aux_fwd': '艦橋が前の支援艦', 'carrier': '全通甲板の艦',
                'sub': '潜水艦', 'lcac': 'エアクッション艇', 'landing_craft': '揚陸艇'}
-
-
-def v(x):
-    if isinstance(x, list):
-        x = x[0]['v'] if x else None
-    if isinstance(x, dict):
-        x = x.get('max') or x.get('min') or x.get('value')
-    return x
 
 
 def label(cid):
