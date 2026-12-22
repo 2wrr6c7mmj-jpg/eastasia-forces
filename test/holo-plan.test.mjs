@@ -121,16 +121,18 @@ test('平面：profiles/plan のファイルと ships.json の plan は同じ（
 
 test('派生の艦級の全幅・喫水：データに無ければ元の艦級（variant_of）の値を使い、est に記す（全長からの粗い推定にしない）', () => {
   const classes = readJson('data/classes.json');
+  // 粗い外形の行に書いた測った値：自分の行にあればそちらを使う（test/holo.test.mjs が見る）。元の艦級の行の値は継ぐ
+  const rough = readJson('profiles/tools/holo_rough.json').classes;
   const seen = { beam_m: [], draft_m: [] };
   for (const c of classes) {
     const pid = c.variant_of?.[0]?.v, s = ship(c.id), p = ship(pid);
     if (!pid || !s || !p) continue;
     const pc = classes.find((x) => x.id === pid);
     for (const [key, k, name] of [['beam_m', 'B', '全幅'], ['draft_m', 'T', '喫水']]) {
-      if (c.specs?.[key]?.length || !pc.specs?.[key]?.length) continue;
+      if (c.specs?.[key]?.length || rough[c.id]?.[key] || !(pc.specs?.[key]?.length || rough[pid]?.[key])) continue;
       assert.equal(s[k], p[k], `${c.id}：${name}が元の艦級 ${pid} の値と違う（python3 profiles/tools/holo_data.py）`);
       assert.ok(s.est.includes(name), `${c.id}：est に「${name}」が無い`);
-      assert.ok(!p.est.includes(name), `${pid}：データに${name}があるのに推定になっている`);
+      if (pc.specs?.[key]?.length) assert.ok(!p.est.includes(name), `${pid}：データに${name}があるのに推定になっている`);
       seen[key].push(c.id);
     }
   }
