@@ -2,14 +2,17 @@
 
 使い方: python3 profiles/tools/holo_rough.py   （続けて python3 profiles/tools/holo_data.py）
 
-入力は profiles/tools/holo_rough.json の classes（艦級 → 作り方）。作り方は 4 つ：
+入力は profiles/tools/holo_rough.json の classes（艦級 → 作り方）。作り方は 5 つ：
 - drawing：模型の説明書の側面の図から読んだ数（艦尾からの m・水線からの m の外形。潜水艦は艇底を 0）。
   図そのものは持たず、読んだ数だけを持つ（Blender の立体の入力と同じ扱い）。出典は説明書の名と作り手
+- photo：写真・衛星画像・識別図から読んだ数（外形の書き方は drawing と同じ）。写真・図そのものは持たない。出典は写真の名と作者
 - borrow：同じ系統の艦級（from）の側面図を全長の比で伸ばして使う（流用）。出典は元の図のまま、文に「流用」を足す
 - estimate：図も写真も無い艦級に、艦種の型（TEMPLATES）を全長・全幅に合わせた外形（運営の推定）
 - length：側面図（profiles/svg）はあるが全長の無い艦級に、元の艦級（from）の全長を推定の全長として使う（外形は作らない）
-drawing・borrow・estimate は profiles/holo/hand/<艦級>.svg と hand/index.json の行を書く（立体にだけ使い、側面図としては出さない）。
+length のほかは profiles/holo/hand/<艦級>.svg と hand/index.json の行を書く（立体にだけ使い、側面図としては出さない）。
 全長の無い艦級は length_m か from の艦級の全長を使い、立体の est に「全長」が付く。borrow・estimate は est に「外形」が付く。
+どの作り方にも beam_m・draft_m（衛星画像などで測った推定の全幅・喫水）を書ける。使うのはデータに値が無いときだけで、est に「全幅」「喫水」が付く
+（holo_data.py の dims。測り方は note に書く）。
 """
 import json, os, re
 
@@ -21,7 +24,12 @@ SPEC = json.load(open(os.path.join(HERE, 'holo_rough.json'), encoding='utf-8'))
 C = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'data', 'classes.json'), encoding='utf-8'))}
 IDX = json.load(open(os.path.join(PROF, 'index.json'), encoding='utf-8'))
 PAD, W_INNER = 12, 976  # holo_data.py・render.py と同じ（左右 12px、全長 976px）
-KINDS = {'drawing', 'borrow', 'estimate', 'length'}
+KINDS = {'drawing', 'photo', 'borrow', 'estimate', 'length'}
+# 読んだ数で外形を起こす作り方（図・写真は持たない）の、出典の利用条件と文。文は scripts/profiles.mjs・holo_data.py と同じ
+READ = {
+    'drawing': ('model-manual', '側面図の元：{author} の模型の説明書（{name}）の側面の図から読んだ数で起こした粗い外形（図は持たない）'),
+    'photo': ('photo-read', '側面図の元：{author} の写真・図（{name}）から読んだ数で起こした粗い外形（写真・図は持たない）'),
+}
 
 # 艦種の型：x は艦尾からの全長の割合、h は高さ。unit が B なら全幅の倍、L なら全長の倍。潜水艦（sub）は艇底が 0
 TEMPLATES = {
@@ -98,9 +106,23 @@ def write_svg(cid, pts, L, credit=None):
 
 def template_pts(cid, e, L):
     t = TEMPLATES[e['template']]
-    B = v((C[cid].get('specs') or {}).get('beam_m')) or round(L * (.1 if is_sub(cid) else .12), 1)  # holo_data.py と同じ推定
+    B = v((C[cid].get('specs') or {}).get('beam_m')) or e.get('beam_m') or round(L * (.1 if is_sub(cid) else .12), 1)  # holo_data.py と同じ推定
     u = min(B, L * .2) if t['unit'] == 'B' else L  # 幅の広い艦（双胴など）は全長の 2 割まで
     return [[round(x * L, 2), round(h * u, 2)] for x, h in t['pts']]
+
+
+def read_outline(cid, e, L):
+    """読んだ数の外形（drawing・photo）と、出典。長さ・出典の書き方を確かめる"""
+    pts, src = e['outline'], e['source']
+    xs = [p[0] for p in pts]
+    if abs(max(xs) - min(xs) - L) > L * .02:
+        raise SystemExit(f'{cid}：外形の長さ {max(xs) - min(xs)} が全長 {L} と合わない')
+    for k in ('author', 'name'):
+        t = src.get(k)
+        if not t or re.search(r'[<>&"]|https?:|\.(?:png|jpe?g|webp|pdf)\b', t, re.I):
+            raise SystemExit(f'{cid}：出典の {k} が無いか、< > & "・URL・画像のファイル名が入っている')
+    lic, text = READ[e['kind']]
+    return pts, {'kind': e['kind'], 'name': src['name'], 'author': src['author'], 'license': lic}, text.format(**src)
 
 
 def borrow_svg(cid, fr, hi):
@@ -134,13 +156,9 @@ def main():
         row = {'class': cid, 'method': 'hand', 'rough': kind, 'side': 'starboard'}
         if L_est:
             row['length_m'] = L
-        if kind == 'drawing':
-            pts = e['outline']
-            xs = [p[0] for p in pts]
-            if abs(max(xs) - min(xs) - L) > L * .02:
-                raise SystemExit(f'{cid}：外形の長さ {max(xs) - min(xs)} が全長 {L} と合わない')
-            write_svg(cid, pts, L, f"側面図の元：{e['source']['author']} の模型の説明書（{e['source']['name']}）の側面の図から読んだ数で起こした粗い外形（図は持たない）")
-            row['source'] = {'kind': 'drawing', 'name': e['source']['name'], 'author': e['source']['author'], 'license': 'model-manual'}
+        if kind in READ:
+            pts, row['source'], text = read_outline(cid, e, L)
+            write_svg(cid, pts, L, text)
         elif kind == 'estimate':
             write_svg(cid, template_pts(cid, e, L), L, f"側面図の元：運営の推定（図も写真も無いので、艦種の型「{TEMPLATE_JA[e['template']]}」を全長・全幅に合わせた粗い外形）")
             row['source'] = {'kind': 'estimate', 'template': e['template'], 'author': '運営', 'license': 'ops-estimate'}
