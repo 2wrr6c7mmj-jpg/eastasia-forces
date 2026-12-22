@@ -8258,64 +8258,6 @@
     "retrieved": "2026-12-14"
   },
   {
-    "id": "CN-img-cls-076-1",
-    "country": "CN",
-    "depicts": [
-      "CN-cls-076"
-    ],
-    "caption": "076型（四川）の進水式",
-    "basis": "Commons の説明「LHD Sichuan」と、滬東中華造船の進水式（2024-12-27）の全景。双艦橋と全通甲板が写る。艦番号は写真で読めない",
-    "conf": "medium",
-    "visually_checked": true,
-    "commons_file": "LHD Sichuan.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:LHD_Sichuan.jpg",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/LHD_Sichuan.jpg",
-    "width": 1861,
-    "height": 919,
-    "author": "中国新闻社",
-    "date": "2024-12-27",
-    "license": {
-      "code": "CC-BY-4.0",
-      "name": "CC BY 4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
-    "modification": "可。変更したら書く",
-    "origin_url": "https://www.youtube.com/watch?v=GvFLbPtCw7A",
-    "origin": "中国新聞社の YouTube の動画から（Commons の記載）",
-    "retrieved": "2026-12-22",
-    "note": "進水の時の姿（就役前）。艦番号を読めないので個艦は入れない。Commons の記載では艦は 51 四川。Commons の頁に license review が無い（中国新聞社の札だけ）。動画が中国新聞社の YouTube のチャンネルにあることは確かめたが、動画の CC BY の表示と、映像を撮ったのが中国新聞社かどうかは確かめられていない"
-  },
-  {
-    "id": "CN-img-cls-076-2",
-    "country": "CN",
-    "depicts": [
-      "CN-cls-076"
-    ],
-    "caption": "076型（四川）の最初の海上試験",
-    "basis": "Commons の説明「Type 076 Sichuan first trial」と、航行中の艦を斜め上から見た姿（全通甲板と双艦橋）。艦番号は写真で読めない",
-    "conf": "medium",
-    "visually_checked": true,
-    "commons_file": "Sichuanfirsttrial.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Sichuanfirsttrial.jpg",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Sichuanfirsttrial.jpg",
-    "width": 777,
-    "height": 478,
-    "author": "中国新闻社",
-    "date": "2025-11-16",
-    "license": {
-      "code": "CC-BY-4.0",
-      "name": "CC BY 4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "credit": "写真：中国新闻社 ／ CC BY 4.0（Wikimedia Commons）",
-    "modification": "可。変更したら書く",
-    "origin_url": "https://www.youtube.com/watch?v=DblbFllTLjY",
-    "origin": "中国新聞社の YouTube の動画から（Commons の記載）",
-    "retrieved": "2026-12-22",
-    "note": "動画の 1 こまで粗い（777×478）。艦番号を読めないので個艦は入れない。Commons の頁に license review が無い（中国新聞社の札だけ）。動画が中国新聞社の YouTube のチャンネルにあることは確かめたが、動画の CC BY の表示と、映像を撮ったのが中国新聞社かどうかは確かめられていない"
-  },
-  {
     "id": "CN-img-cls-kilo-1",
     "country": "CN",
     "depicts": [
@@ -8759,5 +8701,104 @@
     "origin": "Own work",
     "retrieved": "2026-12-22",
     "note": "中国海軍の 956E 型・051C 型の搭載品（輸出型 Mineral-ME）ではなく、ロシア海軍の同型艦の原型。ドームの名は説明に無く、運営の目視による。手前はモスキートの 4 連発射筒。確度は low"
+  },
+  {
+    "id": "CN-img-cls-636A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-636A"
+    ],
+    "caption": "636A型（シュパン級測量艦。艦首の艦名は「海洋二十五号」）",
+    "basis": "統幕の発表（シュパン級測量艦、艦番号「25」。2022-08-03 に久米島の北西で確認）と写真の説明「シュパン級測量艦（２５）」。写真の艦首の艦名「海洋二十五号」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2022-08-04"
+    },
+    "width": 1502,
+    "height": 498,
+    "author": "防衛省統合幕僚監部",
+    "date": "2022-08-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf",
+    "retrieved": "2026-12-22",
+    "note": "統幕の艦番号「25」（海洋二十五号）は ships.json の 636A 型の艦番号（872〜880）に無いので、個艦は入れていない"
+  },
+  {
+    "id": "CN-img-cls-904A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-904A"
+    ],
+    "caption": "904A型（ダンヤオ級補給艦）",
+    "basis": "統幕の発表（ダンヤオ級補給艦 1 隻。2015-06-10 に宮古島の南で確認）と写真の説明「ダンヤオ級補給艦（８８８）」",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "pdf_image": {
+      "page": 2,
+      "index": 1,
+      "released": "2015-06-10"
+    },
+    "width": 796,
+    "height": 197,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "retrieved": "2026-12-22",
+    "note": "小さく霞んだ写真で、艦番号を写真で読めない（説明は 888）ので、個艦は入れず、確度を medium にした"
+  },
+  {
+    "id": "CN-img-cls-904A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-904A"
+    ],
+    "caption": "904A型（ダンヤオ級補給艦。洋上補給中の後ろ姿）",
+    "basis": "統幕の発表（ダンヤオ級補給艦 1 隻。2015-06-10 に宮古島の南で確認）と写真の説明「ダンヤオ級補給艦（８８８）（右）と洋上補給中のルーヤンⅠ級ミサイル駆逐艦（１６９）（左）」の右の艦",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2015-06-10",
+      "crop": {
+        "x": 760,
+        "y": 0,
+        "w": 437,
+        "h": 270
+      }
+    },
+    "width": 1197,
+    "height": 500,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "retrieved": "2026-12-22",
+    "note": "元の写真は 2 隻（左が 052B 型の 169、右がダンヤオ級）で、右の艦だけを切り出した。艦番号を写真で読めない（説明は 888）ので、個艦は入れず、確度を medium にした"
   }
 ]
