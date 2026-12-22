@@ -499,6 +499,7 @@ html:not([data-src="show"]) #main .meta .src, html:not([data-src="show"]) #main 
 .phsrc[open] > summary::before { content: "▾"; }
 .phsrc-l { flex: none; font-family: var(--mono); letter-spacing: .06em; }
 .phsrc-s { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.phsrc-m { flex: none; white-space: nowrap; font-size: 12px; padding: 0 4px; border: 1px solid var(--line); color: var(--muted); }
 .phsrc-k { flex: none; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
 .phsrc > summary > .cf { flex: none; }
 .phsrc > .credit, .phsrc > .lic, .phsrc > .ttl { font-size: 12px; margin: 0 0 3px; }
