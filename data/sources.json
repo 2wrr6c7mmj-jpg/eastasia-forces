@@ -7949,5 +7949,195 @@
     "lang": "en",
     "license": "報道記事。事実（値）だけを使い、本文は載せない",
     "note": "取得の道具が返した保存版（2026-12-21 UTC 取得）を読んだ。「ジャーマンタウン」（LSD-42）は 2026-09-24 にサンディエゴの式で退役。英 WP の艦級の頁は 09-29（脚注なし）、艦の頁は情報欄が 09-24、本文が「09-29 に不活性化すると発表」（NAVADMIN 099/26）。同じ記事は CG-70 と CG-67 の退役、CG-62 の横須賀からサンディエゴへの母港替え、DDG-89 の横須賀着（2026-03-23）も書く"
+  },
+  {
+    "id": "US-WJ-SSN774",
+    "kind": "web",
+    "title": "日 WP「バージニア級原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/バージニア級原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1988 年の代替案の検討、1991 年の「センチュリオン」、1993 年末からの NSSN、比較した 3 案、1998 年度からの建造）と艦内配置（非貫通型マスト、発令所の移動、潜水員の区画）に使う。題は「バージニア級」で、data の name_ja「ヴァージニア級」と表記が違う。耐圧殻の鋼は HY-80 とする文献と HY-100 とする文献があると書く（本文には使っていない）"
+  },
+  {
+    "id": "US-WJ-SSN688",
+    "kind": "web",
+    "title": "日 WP「ロサンゼルス級原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/ロサンゼルス級原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1968 年 1 月の「エンタープライズ」の追尾、リッコーヴァーの働きかけ、1968-07-01 の承認）、設計の代償（潜航深度が 3/4、氷海の制約）、688i の前舵、搭載数に使う。この版は兵装の搭載数を計 26 基、速力を 32 ノットと書き、data（Mk 48 37 発、公表 25 ノット以上・報道 33 ノット以上）と違う"
+  },
+  {
+    "id": "US-WJ-SSN21",
+    "kind": "web",
+    "title": "日 WP「シーウルフ級原子力潜水艦」",
+    "url": "https://ja.wikipedia.org/wiki/シーウルフ級原子力潜水艦",
+    "retrieved": "2026-12-22",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。来歴（1979〜82 年の戦略の転換、1982 年 5 月の検討班、1983 年 12 月の要件、1992 年の取りやめの経過）、HY-100 の溶接のひび、発射管の口径の理由、BSY-2 から BYG-1 への換装、3 番艦の追加区画の位置に使う。この版は計画数 30 隻、出力 52,000 shp、潜航深度 610 m、乗員 131 人、水中排水量 9,150 t、弾庫 53 基分（本文は 50 基）と書き、data（29 隻は英 WP、57,000 shp、490 m、140 人、9,138 t）と違う。脚注は Friedman『U.S. Submarines Since 1945』と『世界の艦船』"
+  },
+  {
+    "id": "US-WE-SSN23",
+    "kind": "web",
+    "title": "英 WP「USS Jimmy Carter」",
+    "url": "https://en.wikipedia.org/wiki/USS_Jimmy_Carter",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。SSN-23 の発注（1996-06-29）、起工、1999-12-10 の改造の追加契約（8 億 8700 万ドル）、多任務プラットフォーム（約 2,500 トン）、操船用の装置、就役の場所、2005-11-09 のバンゴー着、2017 年の帰港、後継の計画に使う。諸元欄は満載 12,139 t・全長 138 m・幅 12.1 m・吃水 10.9 m・士官 15＋兵 126・25 ノット以上"
+  },
+  {
+    "id": "US-WE-SSN22",
+    "kind": "web",
+    "title": "英 WP「USS Connecticut (SSN-22)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Connecticut_(SSN-22)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2003・2011・2018 年の北極での行動、2008-01-30 のキトサップ着（第 5 潜水艦開発戦隊）、2021-10-02 の南シナ海での海山との衝突と解任、修理の予定（2027 年 9 月の復帰、2031 年の退役予定）に使う"
+  },
+  {
+    "id": "US-WE-SSN21-ship",
+    "kind": "web",
+    "title": "英 WP「USS Seawolf (SSN-21)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Seawolf_(SSN-21)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。起工から就役まで 7 年 9 か月が米潜水艦で最長という記述、2007-07-22 の母港の移動、2015 年と 2020 年の北極方面への展開に使う"
+  },
+  {
+    "id": "US-WE-SSN772",
+    "kind": "web",
+    "title": "英 WP「USS Greeneville」",
+    "url": "https://en.wikipedia.org/wiki/USS_Greeneville",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2001-02-09 の「えひめ丸」との衝突（死者 9 人の内訳、艦長の処分）に使う。2001-08 のサイパンでの座礁、2002-01 の「オグデン」との衝突も書く（本文には使っていない）。母港をパール・ハーバーと書く箇所があり、data（サンディエゴ）と違う"
+  },
+  {
+    "id": "US-WE-SSN724",
+    "kind": "web",
+    "title": "英 WP「USS Louisville (SSN-724)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Louisville_(SSN-724)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。1991-01-19 の紅海からのトマホーク発射（潜水艦で最初の実戦での発射）と 2003 年の 16 発に使う。同艦は 2021-03-09 に退役"
+  },
+  {
+    "id": "US-WE-SSN783",
+    "kind": "web",
+    "title": "英 WP「USS Minnesota (SSN-783)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Minnesota_(SSN-783)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2024-11-26 のグアムへの母港の移動（ヴァージニア級で最初の前方配備）に使う。就役後 2 年あまり造船所にとどまった配管の不具合も書く（本文には使っていない）"
+  },
+  {
+    "id": "US-WE-SSGN726",
+    "kind": "web",
+    "title": "英 WP「USS Ohio (SSGN-726)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Ohio_(SSGN-726)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。1 番艦の発注（1974-07-01）、最初の哨戒（1982-10）、改造の経過（2002-11 入渠、2006-02-07 復帰、2007-10-15 最初の任務）、2010-06-28 の同時浮上に使う"
+  },
+  {
+    "id": "US-WE-SSGN727",
+    "kind": "web",
+    "title": "英 WP「USS Michigan (SSGN-727)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Michigan_(SSGN-727)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2010-06-28 の同時浮上、2017-04-25 と 2023-06-15 の釜山入港に使う"
+  },
+  {
+    "id": "US-WE-SSGN728",
+    "kind": "web",
+    "title": "英 WP「USS Florida (SSGN-728)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Florida_(SSGN-728)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2011-03-19 のリビア攻撃（級で最初の実戦、トマホーク 93 発）に使う"
+  },
+  {
+    "id": "US-WE-SSBN737",
+    "kind": "web",
+    "title": "英 WP「USS Kentucky (SSBN-737)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Kentucky_(SSBN-737)",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。2023-07-18 の釜山入港（米 SSBN の韓国寄港は 40 年あまりぶり）に使う"
+  },
+  {
+    "id": "US-NAVY-FF-SSN",
+    "kind": "web",
+    "title": "米海軍 Fact File「Attack Submarines - SSN」",
+    "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/article/2169558/attack-submarines-ssn/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁の更新日は 2021-10-08。curl は 403 で、取得の道具（WebFetch）が返した保存版の要約で読んだ。任務、特殊部隊の支援の設備、シーウルフ級に VLS が無いこと、SSN-23 の値に使う。data と違う値：ヴァージニア級の水中排水量 約 7,800 t・乗員 132 人・1 番艦の就役 2004-10-03、ロサンゼルス級 全長 360 ft・約 6,900 t・乗員 143 人、SSN-23 水中 12,158 t、SSN-21・22 の母港 ブレマートン"
+  },
+  {
+    "id": "US-NAVY-FF-SSBN",
+    "kind": "web",
+    "title": "米海軍 Fact File「Fleet Ballistic Missile Submarines - SSBN」",
+    "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169580/fleet-ballistic-missile-submarines-ssbn",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁の更新日は 2025-02-27。取得の道具（WebFetch）が返した保存版の要約で読んだ。14 隻と母港（バンゴー 8・キングスベイ 6）、発射筒 20 本、海 77 日・港 35 日、搬入口 3 つ、乗員 2 組、コロンビア級の期限（2030-10）に使う。乗員を士官 15・兵 144 と書き、data（15・140）と違う"
+  },
+  {
+    "id": "US-NAVY-FF-SSGN",
+    "kind": "web",
+    "title": "米海軍 Fact File「Guided Missile Submarines - SSGN」",
+    "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169613/guided-missile-submarines-ssgn/",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "米国政府の職員が職務で作った著作物（パブリックドメイン）。値だけを使う",
+    "note": "頁の更新日は 2023-11-15。取得の道具（WebFetch）が返した保存版の要約で読んだ。1994 年の見直し、艦ごとの改造の時期、造船所の分担、22 本×7 発＝154 発、出入り用の 2 本、特殊部隊 66 人、通信の機器、乗員 2 組に使う。「ジョージア」の退役前の版で 4 隻を現役と書く"
+  },
+  {
+    "id": "US-WE-EHIMEMARU",
+    "kind": "web",
+    "title": "英 WP「Ehime Maru and USS Greeneville collision」",
+    "url": "https://en.wikipedia.org/wiki/Ehime_Maru_and_USS_Greeneville_collision",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。民間の招待客に見せるための緊急浮上だったこと、査問の結果（軍法会議にかけず、軍法会議によらない処分）、死者 9 人の内訳に使う。本文は沈むまで約 5 分、冒頭は 10 分以内と書く"
+  },
+  {
+    "id": "US-DEFTECH-20100709",
+    "kind": "web",
+    "title": "Military.com（Defense Tech）「U.S. Sends Tomahawk Missile Filled Subs to Western Pacific」（2010-07-09）",
+    "url": "https://www.military.com/defensetech/2010/07/09/u-s-sends-tomahawk-missile-filled-subs-to-western-pacific",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "著作権あり（事実の参照のみ）",
+    "note": "取得の道具（WebFetch）の要約で読んだ。2010-06-28 に SSGN 3 隻がスービック湾・釜山・ディエゴガルシアに現れたという Time 誌の報道の紹介。中国への合図という見方は記者のもので、米当局者は否定したと書く。艦名は書いていない"
+  },
+  {
+    "id": "US-USNI-20230616",
+    "kind": "web",
+    "title": "USNI News「Guided-Missile Submarine USS Michigan Pulls Into South Korea」（2023-06-16）",
+    "url": "https://news.usni.org/2023/06/16/guided-missile-submarine-uss-michigan-pulls-into-south-korea",
+    "retrieved": "2026-12-22",
+    "lang": "en",
+    "license": "著作権あり（事実の参照のみ）",
+    "note": "取得の道具（WebFetch）の要約で読んだ。「ミシガン」の釜山着は金曜（2023-06-16）と海軍が発表。英 WP「USS Michigan (SSGN-727)」は 15 日と書く"
   }
 ]

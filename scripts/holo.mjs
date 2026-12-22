@@ -16,7 +16,7 @@ import { profileMeta } from './profiles.mjs';
 import { deckLine, hullTopLine, bulwarkLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFlareMax } from '../site/js/holo-geom.js';
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
-import { glbStats } from './glb.mjs';
+import { glbStats, glbRange } from './glb.mjs';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -42,6 +42,20 @@ export const GLB_DIR = 'profiles/glb';
 export const GLB_MAX_BYTES = 1024 * 1024;
 /** 全長・全幅がデータの諸元と離れてよい割合（平面のデータの全長の決まりと同じ 5%） */
 export const GLB_SIZE_TOL = 0.05;
+/**
+ * 潜水艦（立体のデータの sub: true）の .glb 全体の幅（潜舵・横舵を出した姿の z の幅）の上限：データの全幅（艇体の幅）の何倍までか。
+ * 潜水艦は、全幅の 5% の確かめを艇体（船体の部分）の幅だけで見て、潜舵・横舵は図面どおりの幅で置く。
+ * 図面で測った実艦の例は 1.5〜1.6 倍（シーウルフ級：艇体 12.2 m に潜舵 18.1 m で 1.48 倍。アクラ級：艇体 13.4 m に潜舵 20.7 m・横舵 21.1 m で 1.54〜1.57 倍）。
+ * まだ測っていない艦級のために余裕を取って 2 倍。これを超える幅は、桁・単位の取り違えか、置き場所を誤った部品と見て止める
+ */
+export const GLB_SUB_SPAN_MAX = 2;
+/**
+ * 艇体の幅で見ない潜水艦（今までどおり .glb 全体の幅を 5% で見る）。データの全幅と、図面から起こした艇体の幅が 5% を超えて食い違う艦級。
+ * - CN-cls-094：データの全幅 13 m、図面の艇体 10.5 m（横舵の先を 12.6 m に延ばして合わせてある）
+ * - RU-cls-971：データの全幅 15.4 m、図面の艇体 13.4 m（潜舵・横舵の先を 15.8 m に詰めて合わせてある）
+ * データか図面のどちらを正とするかが決まり、艇体の幅が合えば、ここから外す（増やさない。試験が、要らなくなった行を止める）
+ */
+export const GLB_SUB_BEAM_LEGACY = new Set(['CN-cls-094', 'RU-cls-971']);
 /** .glb の部分の種類 */
 export const GLB_KINDS = { hull: '船体', superstructure: '上部構造', equipment: '装備' };
 const GLB_KEYS = new Set(['class', 'sources', 'src', 'conf', 'parts', 'note']);
@@ -926,7 +940,9 @@ export function holoGlb(buf, side, s, ctx = {}) {
   if (st.tris > HOLO_MAX_TRIS) fail(`三角形が ${st.tris} 枚で、${HOLO_MAX_TRIS} 枚を超える`);
   const len = st.max[0] - st.min[0], beam = st.max[2] - st.min[2];
   if (Math.abs(len - s.L) > s.L * GLB_SIZE_TOL) fail(`全長 ${len.toFixed(1)} m（x の幅）が、データの全長 ${s.L} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（x は艦尾からの m、艦首が +）`);
-  if (Math.abs(beam - s.B) > s.B * GLB_SIZE_TOL) fail(`全幅 ${beam.toFixed(1)} m（z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（z は右舷が +）`);
+  // 潜水艦は、全幅を艇体（船体の部分）の幅で見る（下で、部分を確かめた後に見る）。水上艦と、艇体の幅で見ない潜水艦は、.glb 全体の幅で見る
+  const subHull = s.sub === true && !GLB_SUB_BEAM_LEGACY.has(id);
+  if (!subHull && Math.abs(beam - s.B) > s.B * GLB_SIZE_TOL) fail(`全幅 ${beam.toFixed(1)} m（z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（z は右舷が +）`);
   if (Math.abs(st.min[0]) > s.L * 0.01) fail(`艦尾の端が x = ${st.min[0].toFixed(2)} m で、0（艦尾）から全長の 1% を超えて離れる`);
   if (st.min[1] >= 0 || st.max[1] <= 0 || st.min[1] < -(s.T * 1.3 + 0.5)) fail(`高さ y が ${st.min[1].toFixed(1)}〜${st.max[1].toFixed(1)} m で、水線 0・喫水 ${s.T} m の範囲（下は喫水の 1.3 倍＋0.5 m まで）と合わない（船体の下の端は水線より下。y は水線 0 の高さ）`);
   const src = readSources(side.sources, fail, ctx);
@@ -962,6 +978,14 @@ export function holoGlb(buf, side, s, ctx = {}) {
     if (partNodes.has(n.name) && n.parent && inPart(byName.get(n.parent))) fail(`部分の節 ${n.name} が、ほかの部分の節（${inPart(byName.get(n.parent))}）の中にある`);
     if (n.tris > 0 && !inPart(n)) fail(`面のある節 ${n.name} が、どの部分（parts）にも入らない（出典・確度が結べない）`);
   }
+  if (subHull) {
+    // 艇体の幅：船体の部分（kind: hull）の節とその子孫だけの z の幅。潜舵・横舵・司令塔は船体の部分に入れない（入れると艇体の幅が広がって止まる）
+    const hr = glbRange(st, side.parts.filter((p) => p.kind === 'hull').map((p) => p.node));
+    if (!hr.min) fail('船体（kind: hull）の部分に面が無い（潜水艦は艇体の幅を船体の部分で見る）');
+    const hb = hr.max[2] - hr.min[2];
+    if (Math.abs(hb - s.B) > s.B * GLB_SIZE_TOL) fail(`艇体の幅 ${hb.toFixed(1)} m（船体の部分の z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（潜水艦は艇体の幅で見る。潜舵・横舵は船体の部分に入れず、装備の部分にする）`);
+    if (beam > s.B * GLB_SUB_SPAN_MAX) fail(`全体の幅 ${beam.toFixed(1)} m（潜舵・横舵を含む z の幅）が、データの全幅 ${s.B} m の ${GLB_SUB_SPAN_MAX} 倍を超える`);
+  }
   for (const r of src.keys()) if (!used.has(r)) fail(`出典 ${r} が、艦級全体にも部分にも使われていない`);
   // 画面の出典の行：最後に形を決めた材料 1 つと、部分ごとの確度。C は推定、B は一部推定
   const label = (r) => `${r.name}${r.license ? `（${r.license}）` : ''}`;
@@ -971,7 +995,7 @@ export function holoGlb(buf, side, s, ctx = {}) {
   const links = [...used].map((r) => src.get(r)).filter((r) => r.url).map((r) => [r.name, r.url]);
   const est = side.parts.filter((p) => p.conf === 'C').map((p) => p.name);
   const part = side.parts.filter((p) => p.conf === 'B').map((p) => p.name);
-  const note = `立体は Blender で作った模型（glTF）で、全長・全幅はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
+  const note = `立体は Blender で作った模型（glTF）で、${subHull ? '全長と艇体の幅（潜舵・横舵を除く）' : '全長・全幅'}はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
   return { tris: st.tris, meta: { text, links, conf, est, part, note, parts: side.parts.map((p) => ({ name: p.name, kind: p.kind, conf: p.conf, src: p.src })) } };
 }
 
