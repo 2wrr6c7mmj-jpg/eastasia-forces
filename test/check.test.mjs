@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount } from '../scripts/check.mjs';
+import { checkData, checkDir, loadData, isRealDate, claimGroups, choiceOptions, unitCompatible, todayInTokyo, periodEdge, COUNT_IN_NAME_RE, ARTICLE_LEAD, ARTICLE_LIMITS, charCount, isMediaPdfUrl } from '../scripts/check.mjs';
 import { mergeBundle, insertSources, sourceGroup, rowLabel } from '../scripts/add-articles.mjs';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from '../scripts/kana.mjs';
 
@@ -2734,6 +2734,109 @@ test('写真：PDL1.0 は元の URL を持ち、credit を「出典：…（元�
   expectError(e, 'PDL1.0 の credit は');
 });
 
+test('写真：PDF の中の写真（pdf_image）の見本は通り、image_url も pdf_image も無い行は弾く', () => {
+  const d = examples();
+  const m = media(d, 'CN-img-cls-092-1');
+  assert.ok(m.pdf_image && m.image_url === undefined && m.commons_file === undefined);
+  expectNoError(d);
+  delete media(d, 'CN-img-eq-HHQ-9-1').image_url;
+  expectError(d, '画像の URL（image_url）も PDF の中の画像（pdf_image）も無い');
+});
+
+test('写真：PDF の中の写真に image_url・Commons の名を置く、頁・番号・発表の日・大きさが無ければ弾く', () => {
+  const a = examples();
+  media(a, 'CN-img-cls-092-1').image_url = 'https://www.example.org/press/a.jpg';
+  expectError(a, 'PDF の中の写真（pdf_image）に画像の URL（image_url）を置いている');
+  const b = examples();
+  media(b, 'CN-img-cls-092-1').commons_file = 'A.jpg';
+  expectError(b, 'PDF の中の写真（pdf_image）に Commons のファイル名を置いている');
+  for (const key of ['page', 'index', 'released']) {
+    const c = examples();
+    delete media(c, 'CN-img-cls-092-1').pdf_image[key];
+    expectError(c, `形が違う：must have required property '${key}'`);
+  }
+  for (const key of ['width', 'height', 'origin_url']) {
+    const c = examples();
+    delete media(c, 'CN-img-cls-092-1')[key];
+    expectError(c, `when property pdf_image is present（${key}）`);
+  }
+  const e = examples();
+  media(e, 'CN-img-cls-092-1').pdf_image.index = 0;
+  expectError(e, '形が違う：must be >= 1');
+  const f = examples();
+  media(f, 'CN-img-cls-092-1').pdf_image.sha = 'x';
+  expectError(f, '形が違う：must NOT have additional properties');
+});
+
+test('写真：PDF の中の写真は統幕の発表の PDF（PDL1.0・作者は統幕・頁は PDF と同じ）だけ', () => {
+  const a = examples();
+  const m = media(a, 'CN-img-cls-092-1');
+  m.origin_url = 'https://www.example.org/press/p20261201_01.html';
+  m.page_url = m.origin_url;
+  m.credit = `出典：防衛省統合幕僚監部ウェブサイト（${m.origin_url}）、PDL1.0（${m.license.url}）`;
+  expectError(a, 'PDF の中の写真の元の URL が統幕の発表の PDF');
+  const b = examples();
+  media(b, 'CN-img-cls-092-1').page_url = 'https://www.example.org/press/index.html';
+  expectError(b, 'PDF の中の写真の頁（page_url）は発表の PDF（origin_url）と同じにする');
+  const c = examples();
+  const n = media(c, 'CN-img-cls-092-1');
+  n.author = '架空の作者';
+  expectError(c, 'PDF の中の写真の作者は「防衛省統合幕僚監部」にする');
+  const e = examples();
+  const o = media(e, 'CN-img-cls-092-1');
+  o.license = { code: 'CC0-1.0', name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' };
+  o.credit = '写真：防衛省統合幕僚監部、CC0';
+  expectError(e, 'PDF の中の写真の利用条件は PDL-1.0 にする');
+  // 公開データでは見本の URL も、統幕でない先の PDF も弾く。統幕の PDF は通る
+  const f = examples();
+  const q = media(f, 'CN-img-cls-092-1');
+  for (const [url, ok] of [['https://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', true], ['https://www.mod.go.jp/msdf/a/p20261201_01.pdf', false], ['http://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf', false], ['https://www.mod.go.jp.example.net/js/p20261201_01.pdf', false],
+    // 道筋をさかのぼる書き方（本省の /j/press/ などへ行く）は弾く
+    ['https://www.mod.go.jp/js/../j/press/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/pdf/../../j/p20261201_01.pdf', false], ['https://www.mod.go.jp/js//pdf/p20261201_01.pdf', false],
+    ['https://www.mod.go.jp/js/./pdf/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/%2e%2e/j/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/..%2fj/p20261201_01.pdf', false],
+    ['https://www.mod.go.jp//js/pdf/p20261201_01.pdf', false], ['https://www.mod.go.jp/js/pdf/2026/p20261201_01.v2.pdf', true]]) {
+    q.origin_url = url;
+    q.page_url = url;
+    q.credit = `出典：防衛省統合幕僚監部ウェブサイト（${url}）、PDL1.0（${q.license.url}）`;
+    const errs = check(f, { publish: true }).errors.filter((x) => x.message.includes('PDF の中の写真の元の URL'));
+    assert.equal(errs.length === 0, ok, url);
+  }
+});
+
+test('写真：PDF の中の写真の発表の日（ありえない日・未来・PDF の名と違う・撮影日より前）を弾く', () => {
+  const a = examples();
+  media(a, 'CN-img-cls-092-1').pdf_image.released = '2026-02-30';
+  expectError(a, 'ありえない日付：2026-02-30');
+  const b = examples();
+  media(b, 'CN-img-cls-092-1').pdf_image.released = '2026-12-02';
+  expectError(b, '発表の日（2026-12-02）が PDF の名の日付（2026-12-01）と合わない');
+  const c = examples();
+  media(c, 'CN-img-cls-092-1').date = '2026-12-02';
+  expectError(c, '撮影日（2026-12-02）が発表の日（2026-12-01）より後');
+  const d = examples();
+  expectError(d, '発表の日が未来：2026-12-01', { today: '2026-11-30' });
+});
+
+test('写真：PDF の中の写真の切り出しが画像をはみ出す・全体と同じなら弾く。同じ画像・同じ切り出しの 2 行も弾く', () => {
+  const a = examples();
+  media(a, 'CN-img-cls-092-1').pdf_image.crop = { x: 400, y: 0, w: 600, h: 300 };
+  expectError(a, '切り出す範囲が画像（900×300）をはみ出す');
+  const b = examples();
+  media(b, 'CN-img-cls-092-1').pdf_image.crop = { x: 0, y: 0, w: 900, h: 300 };
+  expectError(b, '切り出す範囲が画像の全体');
+  const c = examples();
+  const copy = structuredClone(media(c, 'CN-img-cls-092-1'));
+  copy.id = 'CN-img-cls-092-2';
+  c.media.push(copy);
+  expectError(c, '同じ写真の行が重なる：https://www.example.org/press/p20261201_01.pdf の 2 頁 3 番');
+  // 同じ PDF の別の画像・同じ画像の別の切り出しは別の写真（頁の重なりにしない）
+  copy.pdf_image.index = 4;
+  expectNoError(c);
+  copy.pdf_image.index = 3;
+  copy.pdf_image.crop = { x: 0, y: 0, w: 300, h: 300 };
+  expectNoError(c);
+});
+
 test('写真：PD-self の利用条件の URL は写真の頁', () => {
   const d = examples();
   const m = media(d, 'CN-img-eq-346A-1');
@@ -2792,15 +2895,15 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の中国の写真とロシアの装備の写真は 107 枚で、艦級 39・装備 31 に付く（2026-12-17 に装備の写真 11 枚を足した）', () => {
+test('10：data/ の中国の写真とロシアの装備の写真は 125 枚で、艦級 44・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚を足した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.length, 107);
+  assert.equal(d.media.length, 125);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
-  assert.equal(cls.size, 39);
-  assert.equal(eq.size, 31);
+  assert.equal(cls.size, 44);
+  assert.equal(eq.size, 39);
 });
 
 test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台湾・ロシア・北朝鮮の写真はどれも目視済みで、国ごとの艦級に付く', () => {
@@ -2814,10 +2917,25 @@ test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台�
   }
 });
 
+test('data/ の PDF の中の写真（pdf_image）は統幕の発表の PDF を指し、発表の日・画像の大きさを持つ', () => {
+  const rows = loadPublished().media.filter((m) => m.pdf_image);
+  assert.ok(rows.length >= 3);
+  assert.ok(rows.some((m) => m.pdf_image.crop), '切り出した写真が無い');
+  for (const m of rows) {
+    assert.ok(isMediaPdfUrl(m.origin_url), m.id);
+    assert.equal(m.page_url, m.origin_url, m.id);
+    assert.equal(m.author, '防衛省統合幕僚監部', m.id);
+    assert.equal(m.credit, `出典：防衛省統合幕僚監部ウェブサイト（${m.origin_url}）、PDL1.0（${m.license.url}）`, m.id);
+    assert.ok(m.width > 0 && m.height > 0 && m.pdf_image.released <= m.retrieved, m.id);
+    assert.equal(m.visually_checked, true, m.id);
+  }
+});
+
 test('10：data/ の写真は迷ったもの（使わない写真）を含まない', () => {
   const d = loadPublished();
   const files = new Set(d.media.map((m) => m.commons_file));
-  for (const f of ['LHD Sichuan.jpg', 'YJ-12 cropped.jpg', 'HQ-10 PLANS Suqian.jpg', 'PLANS Liaoning (CV-16) 20210404.jpg',
+  // 076 型の 2 枚（LHD Sichuan.jpg・Sichuanfirsttrial.jpg）は中国新聞社の動画の 1 こまで、利用条件と撮影元を確かめられない
+  for (const f of ['LHD Sichuan.jpg', 'Sichuanfirsttrial.jpg', 'YJ-12 cropped.jpg', 'HQ-10 PLANS Suqian.jpg', 'PLANS Liaoning (CV-16) 20210404.jpg',
     'People\'s Liberation Army Navy warship 793.jpg', 'PLANS Changbai Mountain (LPD-989) 20150826 2.jpg', 'Type 364 radar.jpg']) {
     assert.ok(!files.has(f), f);
   }
@@ -2865,10 +2983,10 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
   assert.ok(m.modification.includes('透かし'));
 });
 
-test('10：data/ の個艦は、写真で読んだ艦番号のある 48 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
+test('10：data/ の個艦は、写真で読んだ艦番号のある 51 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 48);
+  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 51);
   for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
     'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
     const m = media(d, id);
@@ -2882,13 +3000,14 @@ test('10：data/ の根拠は「同上」に頼らず書き出す', () => {
   for (const m of d.media) assert.ok(!m.basis.includes('同上'), m.id);
 });
 
-test('10：data/ の 926 型の写真は番号・艦名の割れを書いて medium、Fregat の 1988 年の写真は年だけ、AK-176 の写真は入れない', () => {
+test('10：data/ の 926 型の写真は番号・艦名の割れを書いて medium、Fregat の 1988 年の写真は年だけ、AK-176 は権利の弱い写真（Hiddensee AK-176 gun.jpg）を入れない', () => {
   const d = loadPublished();
   const m926 = media(d, 'CN-img-cls-926-1');
   assert.equal(m926.conf, 'medium');
   assert.ok(m926.basis.includes('割れる') && !m926.basis.includes('改番'));
   assert.equal(media(d, 'RU-img-eq-Fregat-2').date, '1988');
-  assert.ok(!d.media.some((m) => m.depicts.includes('RU-eq-AK-176')));
+  assert.ok(!d.media.some((m) => m.commons_file === 'Hiddensee AK-176 gun.jpg'));
+  for (const m of d.media.filter((x) => x.depicts.includes('RU-eq-AK-176'))) assert.equal(m.license.code.startsWith('CC-BY-SA'), true, m.id);
 });
 
 test('装備の写真（2026-12-17）：足した 11 枚はどれも目視済みで、輸出先・陸上型・展示の写真は note に書いて確度を下げる', () => {
@@ -2902,6 +3021,29 @@ test('装備の写真（2026-12-17）：足した 11 枚はどれも目視済み
   }
   for (const id of ['CN-img-eq-H-PJ-87-1', 'CN-img-eq-YJ-17-1', 'CN-img-eq-346-1']) assert.ok(!d.media.some((m) => m.id === id), `${id} は権利が確かめられず外した`);
   assert.ok(media(d, 'CN-img-eq-HHQ-16-1').depicts.includes('CN-eq-H-AKJ-16'));
+});
+
+test('探して見つかった写真（2026-12-22）：15 枚はどれも目視済みで、艦級 3・装備 8 に付く。別の艦・陸上型・原型は low、権利の根拠の弱い所は note に書く', () => {
+  const d = loadPublished();
+  const ids = ['CN-img-cls-kilo-1', 'CN-img-cls-kilo-2', 'CN-img-cls-073A-1', 'CN-img-cls-908-1',
+    'CN-img-eq-FQF-2500-1', 'CN-img-eq-FQF-2500-2', 'CN-img-eq-76-37mm-1', 'CN-img-eq-76-37mm-2', 'CN-img-eq-3200-1',
+    'CN-img-eq-H-PJ-45-1', 'CN-img-eq-H-PJ-45-2', 'CN-img-eq-346A-1', 'RU-img-eq-AK-176-1', 'CN-img-eq-CJ-10-1', 'RU-img-eq-Mineral-ME-1'];
+  for (const id of ids) assert.equal(media(d, id).visually_checked, true, id);
+  const rows = ids.map((id) => media(d, id));
+  const of = (kind) => new Set(rows.flatMap((m) => m.depicts.filter((x) => x.split('-')[1] === kind)));
+  assert.deepEqual([...of('cls')].sort(), ['CN-cls-073A', 'CN-cls-908', 'CN-cls-kilo']);
+  assert.equal(of('eq').size, 8);
+  // 個艦は艦番号を読めた 3 枚だけ
+  assert.deepEqual(rows.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).map((m) => m.id),
+    ['CN-img-cls-073A-1', 'CN-img-eq-FQF-2500-2', 'CN-img-eq-3200-1']);
+  for (const id of ['CN-img-eq-CJ-10-1', 'RU-img-eq-Mineral-ME-1']) {
+    assert.equal(media(d, id).conf, 'low', id);
+    assert.ok(media(d, id).note, id);
+  }
+  // 米軍の写真は撮影者の名が author にある
+  for (const m of rows.filter((x) => x.license.code === 'PD-USGov')) assert.match(m.author, /Miller|Rush|Kane/, m.id);
+  // 入れないと決めた行（模型・他国の同型艦・利用条件を確かめられない動画の 1 こま）が無い
+  for (const id of ['CN-img-cls-092-1', 'CN-img-cls-037IS-1', 'CN-img-cls-076-1', 'CN-img-cls-076-2']) assert.ok(!d.media.some((m) => m.id === id), id);
 });
 
 // ---- 段階 13a：名前の読み ----

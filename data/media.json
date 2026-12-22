@@ -8256,5 +8256,549 @@
     "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
     "origin": "Own work（撮影者の自作）",
     "retrieved": "2026-12-14"
+  },
+  {
+    "id": "CN-img-cls-kilo-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-kilo"
+    ],
+    "caption": "キロ級（上海・黄浦江の岸壁）",
+    "basis": "作者の説明（中国海軍の潜水艦、上海の黄浦江の岸壁）と、キロ級の船体・セイルの形、艦尾の中国の旗。艦番号は写っていない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Sous-marin Huangpu river Shanghai.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sous-marin_Huangpu_river_Shanghai.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Sous-marin_Huangpu_river_Shanghai.JPG",
+    "width": 4592,
+    "height": 3056,
+    "author": "Bruno Corpet (Quoique)",
+    "date": "2013-05-09",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Bruno Corpet (Quoique) ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "作者の説明に型の名は無い（Commons のカテゴリは Type 636）。877EKM・636・636M のどれかは写真で決められない"
+  },
+  {
+    "id": "CN-img-cls-kilo-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-kilo"
+    ],
+    "caption": "キロ級（湛江の展示艦、365）",
+    "basis": "作者の説明（湛江軍博園の 365 号キロ級潜水艦）と、キロ級の船体・セイルの形、セイルの「中国人民解放军海军」の字。艦番号は縮小で読み切れない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "365号基洛级潜艇 3.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:365%E5%8F%B7%E5%9F%BA%E6%B4%9B%E7%BA%A7%E6%BD%9C%E8%89%87_3.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/365%E5%8F%B7%E5%9F%BA%E6%B4%9B%E7%BA%A7%E6%BD%9C%E8%89%87_3.jpg",
+    "width": 4000,
+    "height": 3000,
+    "author": "Lhzss8",
+    "date": "2026-10-02",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Lhzss8 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "退役後の展示艦（877EKM 型）。艦番号を写真で読み切れないので個艦（365）は入れない。撮影日は Exif の値"
+  },
+  {
+    "id": "CN-img-cls-073A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-073A",
+      "CN-ship-948",
+      "CN-ship-946"
+    ],
+    "caption": "073A型（948・946）",
+    "basis": "作者の説明（073A 型登陸艦 2 隻、舷号 946・948、長洲島の黄埔軍校の外の埠頭）と、写真の艦番号「948」「946」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-948",
+        "number": "948"
+      },
+      {
+        "ship": "CN-ship-946",
+        "number": "946"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "Two China PLA navy 073A landing ship.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Two_China_PLA_navy_073A_landing_ship.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Two_China_PLA_navy_073A_landing_ship.jpg",
+    "width": 4928,
+    "height": 3264,
+    "author": "Quitsky",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：Quitsky ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "撮影日は Commons に無い。艦首からの眺めで全景ではない"
+  },
+  {
+    "id": "CN-img-cls-908-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-908"
+    ],
+    "caption": "908型（青海湖）",
+    "basis": "米海軍の写真（2003-10-25、グアムのアプラ港を出る）。説明に PLAN oiler Qinghai Hu (AO 885)。左舷の後ろからの全景で、艦番号は写っていない",
+    "conf": "high",
+    "visually_checked": true,
+    "commons_file": "US Navy 031025-N-7293M-288 The People's Liberation Army Navy (PLAN) oiler Qinghai Hu (AO 885) gets underway from Apra Harbor, Guam.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_031025-N-7293M-288_The_People%27s_Liberation_Army_Navy_(PLAN)_oiler_Qinghai_Hu_(AO_885)_gets_underway_from_Apra_Harbor,_Guam.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/US_Navy_031025-N-7293M-288_The_People%27s_Liberation_Army_Navy_%28PLAN%29_oiler_Qinghai_Hu_%28AO_885%29_gets_underway_from_Apra_Harbor%2C_Guam.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Photographer's Mate 2nd Class Nathanael T. Miller",
+    "date": "2003-10-25",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy（U.S. Navy photo by Photographer's Mate 2nd Class Nathanael T. Miller）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 031025-N-7293M-288）",
+    "retrieved": "2026-12-22",
+    "note": "個艦（CN-ship-885）は depicts に入れない：艦は米海軍の説明による（写真に艦番号が写っていない）。岸壁に人が小さく写る"
+  },
+  {
+    "id": "CN-img-eq-FQF-2500-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-FQF-2500"
+    ],
+    "caption": "FQF 2500。写っている艦・場所：退役した 051 系の湛江（165）の展示（広東省湛江）",
+    "basis": "展示。説明に「165号湛江舰装载的反潜火箭筒FQF-2500」。写真の説明板の題が「FQF-2500型反潜火箭弹发射装置」と読める。12 連の発射機が大きく写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "165号湛江舰FQF-2500.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:165%E5%8F%B7%E6%B9%9B%E6%B1%9F%E8%88%B0FQF-2500.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/165%E5%8F%B7%E6%B9%9B%E6%B1%9F%E8%88%B0FQF-2500.jpg",
+    "width": 4000,
+    "height": 3000,
+    "author": "Lhzss8",
+    "date": "2026-10-02",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Lhzss8 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "052 型の搭載品ではなく、退役した 051 系の湛江（165）の同じ型の発射機の展示。165 は当方の 051 系の旧艦の ID と突き合わせていないので、個艦は depicts に入れない"
+  },
+  {
+    "id": "CN-img-eq-FQF-2500-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-FQF-2500",
+      "CN-ship-113"
+    ],
+    "caption": "FQF 2500。写っている艦・場所：052 型 青島（113）の前部、真珠湾（2006 年）",
+    "basis": "米海軍の写真（画像 ID 060910-N-0879R-012）。説明に「Chinese Navy destroyer Qingdao (DDG 113)」、舷側の艦番号「113」。100 mm 連装砲の右下に 12 連の対潜ロケット発射機の筒口が写る（乗員で一部が隠れる）。説明は装備の名を書かない",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-113",
+        "number": "113"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "US Navy 060910-N-0879R-012 Sailors aboard the Chinese Navy destroyer Qingdao (DDG 113) man the rails as they depart Pearl Harbor.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:US_Navy_060910-N-0879R-012_Sailors_aboard_the_Chinese_Navy_destroyer_Qingdao_(DDG_113)_man_the_rails_as_they_depart_Pearl_Harbor.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/US_Navy_060910-N-0879R-012_Sailors_aboard_the_Chinese_Navy_destroyer_Qingdao_%28DDG_113%29_man_the_rails_as_they_depart_Pearl_Harbor.jpg",
+    "width": 2100,
+    "height": 1500,
+    "author": "U.S. Navy photo by Chief Mass Communication Specialist David Rush",
+    "date": "2006-09-10",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（U.S. Navy photo by Chief Mass Communication Specialist David Rush）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 060910-N-0879R-012）",
+    "retrieved": "2026-12-22",
+    "note": "同じ写真に HQ-7 の発射機・100 mm 連装砲・37 mm 連装砲も写る。発射機の名（FQF 2500）は当方の艦級のデータによる"
+  },
+  {
+    "id": "CN-img-eq-76-37mm-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-76-37mm"
+    ],
+    "caption": "76型 37 mm 連装砲。写っている艦・場所：退役した 051 系の湛江（165）の展示（広東省湛江）",
+    "basis": "展示。説明に「165号湛江舰76型高射炮」。写真の説明板の題が「76式37毫米双管自动高射炮」と読める。連装の砲塔が大きく写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "165号湛江舰76型高射炮.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:165%E5%8F%B7%E6%B9%9B%E6%B1%9F%E8%88%B076%E5%9E%8B%E9%AB%98%E5%B0%84%E7%82%AE.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/165%E5%8F%B7%E6%B9%9B%E6%B1%9F%E8%88%B076%E5%9E%8B%E9%AB%98%E5%B0%84%E7%82%AE.jpg",
+    "width": 3000,
+    "height": 4000,
+    "author": "Lhzss8",
+    "date": "2026-10-02",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Lhzss8 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "退役した艦の展示。165 は当方の 051 系の旧艦の ID と突き合わせていないので、個艦は depicts に入れない"
+  },
+  {
+    "id": "CN-img-eq-76-37mm-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-76-37mm"
+    ],
+    "caption": "76型 37 mm 連装砲（76A型）。写っている艦・場所：052 型 青島（113）の舷側、真珠湾（2006 年）",
+    "basis": "米海軍の写真（画像 ID 060906-N-9643K-006）。説明に「destroyer Qingdao (DDG 113)」。登舷礼の乗員の上に、密閉型の連装砲塔（砲身 2 本）が写る。説明は装備の名を書かない。Commons のカテゴリは「H/PJ-76A 37mm Naval Gun」",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Qingdao (DDG 113) arrives in Pearl Harbor 060906-N-9643K-006 0TURN.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Qingdao_(DDG_113)_arrives_in_Pearl_Harbor_060906-N-9643K-006_0TURN.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Qingdao_%28DDG_113%29_arrives_in_Pearl_Harbor_060906-N-9643K-006_0TURN.jpg",
+    "width": 2055,
+    "height": 1500,
+    "author": "Chief Mass Communication Specialist Joe Kane, USN",
+    "date": "2006-09-06",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Navy／U.S. DoD（Chief Mass Communication Specialist Joe Kane, USN）、パブリックドメイン（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "米海軍の画像（ID 060906-N-9643K-006）",
+    "retrieved": "2026-12-22",
+    "note": "この写真には艦番号が写らないので、個艦は depicts に入れない（艦は説明による）。砲の名は Commons のカテゴリと当方のデータによる。Commons の出典欄の VIRIN は 060906-N-AA606-006、説明文の ID は 060906-N-9643K-006（どちらも米海軍の撮影者 Joe Kane の番号の形）"
+  },
+  {
+    "id": "CN-img-eq-3200-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-3200",
+      "CN-ship-521"
+    ],
+    "caption": "3200型 対潜ロケット。写っている艦・場所：053H3 型 嘉興（521）の艦首",
+    "basis": "説明に「(FFGHM 521) Jiaxing - Jiangwei class frigate」、艦首の艦番号「521」。前甲板に 6 連の対潜ロケット発射機 2 基が写る。説明は装備の名を書かない",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-521",
+        "number": "521"
+      }
+    ],
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Jiaxing 9.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Jiaxing_9.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jiaxing_9.jpg",
+    "width": 2272,
+    "height": 1704,
+    "author": "SteKrueBe",
+    "date": "2005",
+    "license": {
+      "code": "CC-BY-SA-3.0",
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "credit": "写真：SteKrueBe ／ CC BY-SA 3.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 3.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "発射機の名（3200型）は当方の 053H3 型のデータによる。霧でやや霞む"
+  },
+  {
+    "id": "CN-img-eq-H-PJ-45-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-H-PJ-45"
+    ],
+    "caption": "H/PJ-45 130 mm 砲。写っている艦・場所：052D 型 湛江（165）の前甲板、香港での一般公開（2025 年 7 月）",
+    "basis": "Commons のカテゴリが「H/PJ-45A 130mm Naval Gun」「PLANS Zhanjiang (DDG-165, 2019)」。単装の 130 mm 砲塔が大きく写る。説明は「山東艦航母編隊 visiting Hong Kong」とだけ書く",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "HK view PLANS Shandong (CV-17) 山東艦航母編隊 visiting Hong Kong July 2025 83.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HK_view_PLANS_Shandong_(CV-17)_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_83.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/HK_view_PLANS_Shandong_%28CV-17%29_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_83.jpg",
+    "width": 1200,
+    "height": 1600,
+    "author": "John Kwok Nagnm",
+    "date": "2025-07-07",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：John Kwok Nagnm ／ CC0 1.0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "この写真には艦番号が写らないので、個艦は depicts に入れない。艦は Commons のカテゴリと、同じ組の写真の艦橋の横断幕による"
+  },
+  {
+    "id": "CN-img-eq-H-PJ-45-2",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-H-PJ-45"
+    ],
+    "caption": "H/PJ-45 130 mm 砲（側面）。写っている艦・場所：052D 型 湛江（165）の前甲板、香港での一般公開（2025 年 7 月）",
+    "basis": "Commons のカテゴリが「H/PJ-45A 130mm Naval Gun」「PLANS Zhanjiang (DDG-165, 2019)」。砲塔の側面と砲身が大きく写る。説明は「山東艦航母編隊 visiting Hong Kong」とだけ書く",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "HK view PLANS Shandong (CV-17) 山東艦航母編隊 visiting Hong Kong July 2025 82.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HK_view_PLANS_Shandong_(CV-17)_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_82.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/HK_view_PLANS_Shandong_%28CV-17%29_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_82.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "John Kwok Nagnm",
+    "date": "2025-07-07",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：John Kwok Nagnm ／ CC0 1.0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "この写真には艦番号が写らないので、個艦は depicts に入れない。見学者が写り込む"
+  },
+  {
+    "id": "CN-img-eq-346A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-346A"
+    ],
+    "caption": "346A型。写っている艦・場所：052D 型 湛江（165）の艦橋、香港での一般公開（2025 年 7 月）",
+    "basis": "Commons のカテゴリが「PLANS Zhanjiang (DDG-165, 2019)」。艦橋の側面の大きな平らなアレイ面（右）が写る。横断幕に「湛」の字。説明は「山東艦航母編隊 visiting Hong Kong」とだけ書き、装備の名は書かない",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "HK view PLANS Shandong (CV-17) 山東艦航母編隊 visiting Hong Kong July 2025 85.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:HK_view_PLANS_Shandong_(CV-17)_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_85.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/HK_view_PLANS_Shandong_%28CV-17%29_%E5%B1%B1%E6%9D%B1%E8%89%A6%E8%88%AA%E6%AF%8D%E7%B7%A8%E9%9A%8A_visiting_Hong_Kong_July_2025_85.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "John Kwok Nagnm",
+    "date": "2025-07-07",
+    "license": {
+      "code": "CC0-1.0",
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "credit": "写真：John Kwok Nagnm ／ CC0 1.0（Wikimedia Commons）",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "レーダーの名（346A型）は当方の 052D 型のデータによる。同じ写真に 1130 型 CIWS も写る。この写真には艦番号が写らないので、個艦は depicts に入れない。見学者が写り込む"
+  },
+  {
+    "id": "RU-img-eq-AK-176-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-AK-176"
+    ],
+    "caption": "AK-176。写っている艦・場所：旧東ドイツ海軍のタランタル型 ヒデンゼー（米国の博物館船）",
+    "basis": "展示。Commons のカテゴリが「AK-176」、説明は「East German missile corvette Hiddensee」。艦首の 76 mm 単装砲塔が大きく写る",
+    "conf": "medium",
+    "visually_checked": true,
+    "commons_file": "Hiddensee-IMG 6149.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Hiddensee-IMG_6149.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Hiddensee-IMG_6149.jpg",
+    "width": 5616,
+    "height": 3744,
+    "author": "Rama",
+    "date": "2019-09-13",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Rama ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "中国海軍の 071 型の搭載品ではなく、旧東ドイツ海軍の艦（博物館船）の同じ型の砲。PR #11 で外した米海軍退役者の写真（Hiddensee AK-176 gun.jpg）とは別の、作者自身の CC BY-SA 4.0 の写真"
+  },
+  {
+    "id": "CN-img-eq-CJ-10-1",
+    "country": "CN",
+    "depicts": [
+      "CN-eq-CJ-10"
+    ],
+    "caption": "長剣-10。写っている艦・場所：陸上型の発射車（中国人民革命軍事博物館の展示）",
+    "basis": "陸上型。艦載型そのものではない。説明は「长剑-10巡航导弹发射车」（建軍 90 周年の展示）",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "CJ-10 Cruise missile 20170919.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CJ-10_Cruise_missile_20170919.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/CJ-10_Cruise_missile_20170919.jpg",
+    "width": 2700,
+    "height": 1800,
+    "author": "Tyg728",
+    "date": "2017-09-19",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "陸上型の発射車（3 連の発射筒）の展示で、艦載型そのものではない。弾体は写らない。確度は low"
+  },
+  {
+    "id": "RU-img-eq-Mineral-ME-1",
+    "country": "RU",
+    "depicts": [
+      "RU-eq-Mineral-ME"
+    ],
+    "caption": "Mineral-ME（原型の Mineral）。写っている艦・場所：ロシア海軍のソヴレメンヌイ級 ブイストルイの艦橋、ジャカルタ（2015 年 12 月）",
+    "basis": "説明は「SS-N-22 Sunburn SSM launchers of the Russian Navy DDG Bystryy」で、レーダーの名は書かない。艦橋の上の大きなドーム（NATO 名 Band Stand）が写り、956 型の配置からこれを Mineral のドームと読んだ（運営の目視）",
+    "conf": "low",
+    "visually_checked": true,
+    "commons_file": "Bystryy-Missiles.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bystryy-Missiles.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Bystryy-Missiles.JPG",
+    "width": 2736,
+    "height": 1824,
+    "author": "Lord Mountbatten",
+    "date": "2015-12-26",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Lord Mountbatten ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-22",
+    "note": "中国海軍の 956E 型・051C 型の搭載品（輸出型 Mineral-ME）ではなく、ロシア海軍の同型艦の原型。ドームの名は説明に無く、運営の目視による。手前はモスキートの 4 連発射筒。確度は low"
+  },
+  {
+    "id": "CN-img-cls-636A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-636A"
+    ],
+    "caption": "636A型（シュパン級測量艦。艦首の艦名は「海洋二十五号」）",
+    "basis": "統幕の発表（シュパン級測量艦、艦番号「25」。2022-08-03 に久米島の北西で確認）と写真の説明「シュパン級測量艦（２５）」。写真の艦首の艦名「海洋二十五号」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2022-08-04"
+    },
+    "width": 1502,
+    "height": 498,
+    "author": "防衛省統合幕僚監部",
+    "date": "2022-08-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2022/p20220804_01.pdf",
+    "retrieved": "2026-12-22",
+    "note": "統幕の艦番号「25」（海洋二十五号）は ships.json の 636A 型の艦番号（872〜880）に無いので、個艦は入れていない"
+  },
+  {
+    "id": "CN-img-cls-904A-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-904A"
+    ],
+    "caption": "904A型（ダンヤオ級補給艦）",
+    "basis": "統幕の発表（ダンヤオ級補給艦 1 隻。2015-06-10 に宮古島の南で確認）と写真の説明「ダンヤオ級補給艦（８８８）」",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "pdf_image": {
+      "page": 2,
+      "index": 1,
+      "released": "2015-06-10"
+    },
+    "width": 796,
+    "height": 197,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "retrieved": "2026-12-22",
+    "note": "小さく霞んだ写真で、艦番号を写真で読めない（説明は 888）ので、個艦は入れず、確度を medium にした"
+  },
+  {
+    "id": "CN-img-cls-904A-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-904A"
+    ],
+    "caption": "904A型（ダンヤオ級補給艦。洋上補給中の後ろ姿）",
+    "basis": "統幕の発表（ダンヤオ級補給艦 1 隻。2015-06-10 に宮古島の南で確認）と写真の説明「ダンヤオ級補給艦（８８８）（右）と洋上補給中のルーヤンⅠ級ミサイル駆逐艦（１６９）（左）」の右の艦",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2015-06-10",
+      "crop": {
+        "x": 760,
+        "y": 0,
+        "w": 437,
+        "h": 270
+      }
+    },
+    "width": 1197,
+    "height": 500,
+    "author": "防衛省統合幕僚監部",
+    "date": "2015-06-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
+    "retrieved": "2026-12-22",
+    "note": "元の写真は 2 隻（左が 052B 型の 169、右がダンヤオ級）で、右の艦だけを切り出した。艦番号を写真で読めない（説明は 888）ので、個艦は入れず、確度を medium にした"
   }
 ]
