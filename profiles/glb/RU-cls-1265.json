@@ -2,136 +2,339 @@
  "class": "RU-cls-1265",
  "sources": [
   {
-   "id": "S1",
-   "kind": "drawing",
-   "name": "Shipbucket の図（作者 Gollevainen、BT-123、1972 年の姿、右舷の側面）。図から前後と高さを読んで立体に起こした（手を加えた）",
-   "url": "https://shipbucket.com/drawings/5033",
-   "license": "CC BY-NC 4.0"
+   "id": "J1",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2018-09-03 の写真（ソニア級沿岸掃海艇 艦番号 593・553、左舷）",
+   "url": "https://www.mod.go.jp/js/pdf/2018/p20180903_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "J2",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2018-09-03 の写真（同 艦番号 560、左舷）",
+   "url": "https://www.mod.go.jp/js/pdf/2018/p20180903_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "J3",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2014-09-29 の写真（同 艦番号 553・560、左舷）",
+   "url": "https://www.mod.go.jp/js/pdf/2014/p20140929.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "J4",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2015-08-17 の写真（同 艦番号 593・525、左舷）",
+   "url": "https://www.mod.go.jp/js/pdf/2015/p20150817_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
   }
  ],
- "src": "S1",
- "conf": "C",
+ "src": "J1",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "S1",
-   "conf": "C",
-   "note": "舷の縁の高さ（後部の作業甲板 2.8 m、10〜12 m の斜めの段、前の甲板 4.1〜4.5 m、艦首 4.95 m）・艦尾の端（上 1.7〜2.8 m、水線で 1.0 m）・丸い艦首の材（水線で 47.2 m）・船底の線（−2.5 m、艦尾へ上がる）は図の側面から読んだ。平面の図が無いので、甲板の縁の半幅は全幅 8.8 m と掃海艇の船体の形からの推定、断面の丸みも推定。船底のソナーの膨らみ・舵・推進器・軸は置かない"
-  },
-  {
-   "node": "ss-aft-gun",
-   "kind": "superstructure",
-   "name": "後ろの砲の台",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の後ろの砲の下の箱（17.2〜20.0 m、上 6.0 m）。半幅は推定"
-  },
-  {
-   "node": "ss-aft-house",
-   "kind": "superstructure",
-   "name": "後ろの低い甲板室",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の 20.0〜24.4 m の低い段（上 5.9 m）。半幅は推定"
+   "src": "J1",
+   "conf": "B",
+   "note": "舷の縁（前の甲板 3.4〜4.2 m、9〜13.3 m の斜めの段、後ろの作業甲板 1.5 m。いずれも赤と灰の塗り分けの線から）・艦首の材（まっすぐ、線の所で 47.1 m）・艦尾の斜めの端は、統幕の左舷の写真 4 枚の向きを一緒に解いて読んだ。図（Shipbucket 5033）は舷の縁を約 0.6 m 高く、艦首の材を丸く描くが、写真を採った。甲板の半幅は全幅 8.8 m と写真の両舷の点から。水面下は Shipbucket の図 5033（作者 Gollevainen、CC BY-NC 4.0、https://shipbucket.com/drawings/5033 。手を加えた）の船底の線と型の推定。写真では塗り分けの線の下に赤い帯が 0.1〜0.4 m 見えるので、水線は線の 0.15 m 下に置いた"
   },
   {
    "node": "ss-01",
    "kind": "superstructure",
    "name": "甲板室（下の層）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の屋根の太い線（6.65 m、24.4〜34.2 m）と前の縦の面（35.8 m）。舷に手すりが描かれているので、半幅は舷から約 1.1 m 内の 3.3 m とした（推定）"
+   "src": "J1",
+   "conf": "B",
+   "note": "前の両角を落とす。統幕の左舷の写真の向きを一緒に解いて読んだ。半幅は甲板の縁からの引きと俯角から"
   },
   {
    "node": "ss-02",
    "kind": "superstructure",
    "name": "甲板室（上の層・艦橋）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の屋根 9.1〜9.3 m（25.4〜35.9 m）と前の窓の面（35.9 m）。半幅と前の角の落とし方は推定"
+   "src": "J1",
+   "conf": "B",
+   "note": "窓の段は前へ少し傾く。後ろの両角は斜めに落ちる（27.5 → 26 m）。統幕の左舷の写真の向きを一緒に解いて読んだ"
   },
   {
-   "node": "ss-bridge-top",
+   "node": "ss-bridge-roof",
    "kind": "superstructure",
-   "name": "艦橋の屋根の上の台形の物",
-   "src": "S1",
+   "name": "艦橋の屋根（前と両脇へ張り出す）",
+   "src": "J1",
+   "conf": "A",
+   "note": "屋根 8.0〜8.1 m。34〜36 m で両脇へ広がる段は写真"
+  },
+  {
+   "node": "ss-wing-deck",
+   "kind": "superstructure",
+   "name": "艦橋の両脇の通路と後ろの張り出しの床",
+   "src": "J1",
+   "conf": "A",
+   "note": "24.4〜35.0 m、高さ 5.8 m"
+  },
+  {
+   "node": "ss-aft-gun",
+   "kind": "superstructure",
+   "name": "後ろの砲の台の後ろの箱",
+   "src": "J1",
    "conf": "C",
-   "note": "図：側面の屋根の上の台形（32.1〜34.0 m、上 10.2 m）。何かは読めない。半幅は推定"
+   "note": "砲の台の下。前後は写真、半幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突を兼ねた箱（前へ傾く）",
+   "src": "J1",
+   "conf": "A",
+   "note": "17.6〜20.4 m、前の面は後ろへ傾く。半幅は推定"
+  },
+  {
+   "node": "ss-funnel-hood",
+   "kind": "superstructure",
+   "name": "煙突の頭の覆い（後ろへ張り出す）",
+   "src": "J1",
+   "conf": "A",
+   "note": "上の縁 7.4 m、後ろの下の角は斜め"
+  },
+  {
+   "node": "ss-funnel-case",
+   "kind": "superstructure",
+   "name": "煙突の左舷の出入り口の小さい箱",
+   "src": "J1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "煙突の後ろの低い甲板室",
+   "src": "J1",
+   "conf": "B",
+   "note": "15〜17.6 m、屋根 5.2 m。半幅は推定"
+  },
+  {
+   "node": "ss-aft-locker",
+   "kind": "superstructure",
+   "name": "低い甲板室の上の箱",
+   "src": "J1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mast-hut",
+   "kind": "superstructure",
+   "name": "マストの足元の箱",
+   "src": "J1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-boat",
+   "kind": "superstructure",
+   "name": "積んである艇（中部の右舷寄り）",
+   "src": "J1",
+   "conf": "B",
+   "note": "舳先は艦首向き。前後と高さは写真、左右は推定"
+  },
+  {
+   "node": "eq-wing-screen",
+   "kind": "equipment",
+   "name": "艦橋の両脇の通路の風よけと後ろの張り出しの手すり",
+   "src": "J1",
+   "conf": "A",
+   "note": "31.5〜34.9 m の外へ倒れた長い板は 4 枚の写真に写る。右舷は左舷の写し"
+  },
+  {
+   "node": "eq-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓・横の戸口・はしご",
+   "src": "J1",
+   "conf": "A",
+   "note": "横の窓 2 つ・開いた戸口・角の窓・はしごは写真。前の面の 4 枚は写真で正面が見えないので推定"
+  },
+  {
+   "node": "eq-house-gear",
+   "kind": "equipment",
+   "name": "甲板室の扉・浮環・箱・管・艦の紋章の板",
+   "src": "J3",
+   "conf": "B",
+   "note": "左舷の写真で読んだ。右舷は左舷の写し"
+  },
+  {
+   "node": "eq-aft-lockers",
+   "kind": "equipment",
+   "name": "後ろの張り出しの上の浮き・灯火と、下の戸棚",
+   "src": "J1",
+   "conf": "B",
+   "note": "右舷の戸棚は左舷の写し"
+  },
+  {
+   "node": "eq-roof-gear",
+   "kind": "equipment",
+   "name": "艦橋の屋根の羅針儀の台・探照灯・棒の空中線・手すり",
+   "src": "J1",
+   "conf": "B",
+   "note": "前後は写真、左右は推定。棒の長さは写真（先 12.8〜14.2 m）"
+  },
+  {
+   "node": "eq-signal-stand",
+   "kind": "equipment",
+   "name": "マストの前の受け皿の形の台",
+   "src": "J1",
+   "conf": "B",
+   "note": "斜めの板と灯火。何かは出典に無い"
   },
   {
    "node": "eq-mast",
    "kind": "equipment",
-   "name": "格子のマスト（4 本の脚・台・先の柱・桁）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の格子のマスト（屋根 9.2 m から 15.1 m の台まで、後ろの脚は 25.3〜25.5 m でほぼ垂直、前の脚は 28.1 m から 27.0 m へ傾く）、13.0 m・15.1 m の台、先の柱（18.4 m まで）と上の桁・3 本の棒（20 m まで）。脚の横の幅は推定。桁は図の向き（前後）に置いた"
+   "name": "格子のマスト（4 本の脚・2 段の台・頂の格子の柱・後ろへの桁）",
+   "src": "J1",
+   "conf": "A",
+   "note": "脚は 25.7〜27.4 m、台は 11.4 m と 13.4 m、頂は 17.9 m（いずれも塗り分けの線から）。横の幅は推定。図（Shipbucket）は頂の柱と桁を違う形に描く"
   },
   {
    "node": "eq-radar",
    "kind": "equipment",
-   "name": "対水上レーダー（Spin Trough）と敵味方識別の箱",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の台の上の棒のアンテナ（24.8〜27.8 m、16.05〜16.3 m）と前の小さな箱（27.2〜28.5 m、15.3〜15.6 m）。何かは装備の表（Spin Trough）による。図の向き（前後向き）に置いた"
+   "name": "航海・対水上レーダー（上の台）",
+   "src": "J1",
+   "conf": "A",
+   "note": "棒の空中線の向きは写真ごとに違う（回るもの）。装備の表の Spin Trough に当てたが、写真の形は細い棒で、後の航海レーダーの可能性がある"
   },
   {
-   "node": "eq-whips",
+   "node": "eq-iff",
    "kind": "equipment",
-   "name": "ホイップ・アンテナ（艦橋の上）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の細い柱（29.3 m は 16 m まで、34.8 m・35.8 m は 15 m まで）。舷の位置は推定"
+   "name": "マストの前の先の箱形のアンテナ（敵味方識別とみられる）",
+   "src": "J1",
+   "conf": "A"
   },
   {
    "node": "eq-gun-fwd",
    "kind": "equipment",
-   "name": "前の 30 mm 連装機関砲（AK-230）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の前甲板の砲塔（40.1〜41.6 m、上 6.95 m）と砲身（42.4 m まで、6.6 m）、下の円い台。何かは装備の表（30 mm 連装 ×1）による。形は図の輪郭からの単純な形（推定）"
+   "name": "前の 30 mm 機関砲",
+   "src": "J1",
+   "conf": "A",
+   "note": "台の下の筒・円い張り出し・ひだのある裾・丸い砲塔。装備の表は AK-230 連装 ×1 と 25 mm 連装 ×1 だが、写真の 553・560・593 は前後とも同じ 30 mm の砲塔で、砲身は太い 1 本に写る（AK-306 の形に近い）。写真の姿で作った"
   },
   {
    "node": "eq-gun-aft",
    "kind": "equipment",
-   "name": "後ろの 25 mm 連装機関砲（2M-3M、後ろ向き）",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の後ろの台の上の砲塔（18.2〜20.0 m、6.0〜8.1 m）と後ろへ向く砲身（16.5 m まで、7.6〜8.0 m）。何かは装備の表（25 mm 連装 ×1）による。2M-3M は砲身が上下に並ぶ。形は図の輪郭からの単純な形（推定）"
+   "name": "後ろの 30 mm 機関砲（後ろ向き）",
+   "src": "J1",
+   "conf": "A",
+   "note": "前と同じ砲塔。1972 年の姿の図では 25 mm 連装"
   },
   {
-   "node": "eq-stern-frame",
+   "node": "eq-reels",
    "kind": "equipment",
-   "name": "艦尾の吊り枠（両舷）と上の桁",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の艦尾の三角の枠（1.3〜3.6 m、頂点 6.9 m）。両舷の枠と上の桁の組にした（幅と組み方は推定）"
+   "name": "甲板の巻き胴（中部に 4 つ、艦橋の前に 2 つ）",
+   "src": "J1",
+   "conf": "A",
+   "note": "左舷の 3 つと艦橋の前の 2 つは写真。20.5 m の右舷寄りの大きい胴は 593 の写真だけに写る"
   },
   {
-   "node": "eq-reel",
+   "node": "eq-boat-davit",
    "kind": "equipment",
-   "name": "掃海具の巻き胴",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の斜めの段の上の大きな円（10.3〜12.5 m、3.4〜5.5 m）。巻き胴と読んだ（推定）。幅は推定"
+   "name": "艇の架台と吊り柱",
+   "src": "J2",
+   "conf": "B",
+   "note": "柱の左右は推定"
   },
   {
-   "node": "eq-davit",
+   "node": "eq-rafts",
    "kind": "equipment",
-   "name": "作業甲板の前の吊り柱",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の柱（13.4〜14.7 m、6.3 m まで）と後ろ上へ出る腕（12.9 m、6.9 m）。中心線に置いた（舷の位置は推定）"
+   "name": "膨張いかだの白い筒（舷ごとに 4 つ）と通風筒の頭",
+   "src": "J1",
+   "conf": "A",
+   "note": "位置は 593（2018 年）。560 では前の 3 つの間が違う。右舷は左舷の写し"
   },
   {
-   "node": "eq-jackstaff",
+   "node": "eq-funnel-gear",
    "kind": "equipment",
-   "name": "艦首の旗竿",
-   "src": "S1",
-   "conf": "C",
-   "note": "図：側面の艦首の柱（48.1 m、8.2 m まで）"
+   "name": "煙突の暗い窓・前のはしご・頭の上の手すりと棒の空中線・管",
+   "src": "J2",
+   "conf": "A",
+   "note": "頭の上の棒は 11.9 m まで"
+  },
+  {
+   "node": "eq-aft-house-gear",
+   "kind": "equipment",
+   "name": "低い甲板室の上の棚・手すり・箱",
+   "src": "J1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-fore-gear",
+   "kind": "equipment",
+   "name": "前甲板の旗竿・揚錨機・錨鎖・係船柱・艦橋の前の台",
+   "src": "J1",
+   "conf": "B",
+   "note": "旗竿（頂 7.9 m）と 37〜38.4 m の丸い台は写真。台の上の物が何かは出典に無い"
+  },
+  {
+   "node": "eq-reel-main",
+   "kind": "equipment",
+   "name": "掃海具の大きい巻き胴と上の弧の覆い",
+   "src": "J1",
+   "conf": "A",
+   "note": "中心 10.85 m・高さ 3.0 m、覆いの頂 4.4 m（塗り分けの線から）。前の版より 0.6 m 艦尾寄りで大きい。胴の上の橙色の浮きも写真。胴の幅は推定"
+  },
+  {
+   "node": "eq-winch",
+   "kind": "equipment",
+   "name": "掃海具の巻き上げ機（巻き胴の後ろ）",
+   "src": "J1",
+   "conf": "B",
+   "note": "写真に近い形"
+  },
+  {
+   "node": "eq-work-bulwark",
+   "kind": "equipment",
+   "name": "作業甲板の両舷の低い壁（内へ倒れる）と内の骨・下のすき間",
+   "src": "J1",
+   "conf": "A",
+   "note": "上の縁 2.3 m、9〜11.4 m は 2.6 m。下に水はけのすき間（1.5〜1.7 m）。後ろの作業甲板は図の 2.8 m でなく 1.5 m"
+  },
+  {
+   "node": "eq-aft-gear",
+   "kind": "equipment",
+   "name": "作業甲板の手すり・白い筒（掃海具とみられる）・艦尾の黒い筒 2 本・灯火の柱・枠",
+   "src": "J1",
+   "conf": "B",
+   "note": "前後と高さは写真、左右は推定"
+  },
+  {
+   "node": "eq-stern-crane",
+   "kind": "equipment",
+   "name": "艦尾の吊り柱（左舷寄り、箱形の柱と後ろへ折れた腕）",
+   "src": "J4",
+   "conf": "B",
+   "note": "頂 6.5 m。前の版は両舷に細い枠を置いたが、左舷の 4 枚では柱は 1 本だけが見え、反対舷にもう 1 本あれば見えるはずの高さに何も写らない。左右の位置は足元が低い壁に隠れる高さから"
+  },
+  {
+   "node": "eq-strakes",
+   "kind": "equipment",
+   "name": "舷の張り出しの帯（艦尾から 41.2 m まで）と上の縁",
+   "src": "J1",
+   "conf": "A",
+   "note": "帯は艦尾の甲板の縁から前へ続き、中部で低く艦首寄りで上がる"
+  },
+  {
+   "node": "eq-side-marks",
+   "kind": "equipment",
+   "name": "舷の丸窓・錨と錨の受けの縁・艦番号 593",
+   "src": "J1",
+   "conf": "A",
+   "note": "番号は 2018 年の 593。右舷は左舷の写し"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "甲板の縁の手すり",
+   "src": "J1",
+   "conf": "A"
   }
  ],
- "note": "Shipbucket の側面の図から、船体の舷の線・艦首艦尾・上部構造の段・装備の前後と高さを読んだ。平面の材料（図・衛星画像）が無いので、幅と配置の左右はすべて推定（全幅 8.8 m と船体の型から）。写真では照合していない。図は作者の作で、写真ではない"
+ "note": "太平洋艦隊の 593 の 2018 年の姿。統幕の左舷の写真 4 枚（560・593 の 2018 年、553 の 2014 年、593 の 2015 年）の向きを一緒に解き、前後・高さを読み直した（点のずれは多くが 0.2 m 以内）。前の版は図（Shipbucket、1972 年の姿）だけから起こしていて、舷の縁が約 0.6 m 高く、煙突が無く、後ろの砲・巻き胴・艦尾の吊り柱の形が違っていた。右舷・真上・艦尾からの写真は無く、右舷は左舷の写し、甲板の上の物の左右は推定を含む。舵・推進器は写真に無いので置かない"
 }
