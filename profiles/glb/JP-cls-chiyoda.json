@@ -1,0 +1,372 @@
+{
+ "class": "JP-cls-chiyoda",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「JS Chiyoda(ASR-404) left side view at Kawasaki Heavy Industries Kobe Shipyard November 11, 2017」（撮影 Hunini、艦番号 404、左舷のほぼ真横、就役前の艤装中）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Chiyoda%28ASR-404%29_left_side_view_at_Kawasaki_Heavy_Industries_Kobe_Shipyard_November_11,_2017.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "media": "JP-img-cls-chiyoda-1",
+   "date": "2017-11-11"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 20512、2025-10-23 の公開）",
+   "where": "横須賀の海上自衛隊の桟橋の艦（全長 128.6 m と測れ、飛行甲板の番号の終わりの「04」が読める。ちよだと見た）",
+   "gsd_m": 0.244,
+   "terms": "Esri World Imagery から読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "側面（主甲板の縁 3.8 m、艦尾から 95〜97 m の斜めの段、船首楼 6.6〜7.2 m、艦尾の傾いた端、艦首の材）は写真から。甲板の縁の半幅（艦首の丸い先を含む）は横須賀の衛星画像から（ちはやの衛星画像の値と 0.1〜0.3 m で合う）。喫水 5.2 m は三井 E&S の発表の値で、データ（ships.json）の喫水 9 m は深さの値と見る。水面下の断面は推定で、舵・推進器・スラスターの口は写真に写らないので置かない"
+  },
+  {
+   "node": "ss-upper-deck",
+   "kind": "superstructure",
+   "name": "上甲板の上の甲板（飛行甲板から艇の並ぶ所まで）",
+   "src": "P1",
+   "conf": "B",
+   "note": "高さ（写真の水面から 6.9 m、計画の水線から 6.6 m）と前の端（艦尾から 49 m）は写真、縁の幅は衛星画像から。甲板の印（塗装）は形にしない"
+  },
+  {
+   "node": "ss-gallery",
+   "kind": "superstructure",
+   "name": "飛行甲板の下の甲板室（舷の回廊の奥の壁）",
+   "src": "P1",
+   "conf": "C",
+   "note": "左舷の柱の奥に壁が見え、艦尾から 10 m より後ろは開いている。壁の奥行き（中心線から 7.4 m）は推定。右舷は対称とした"
+  },
+  {
+   "node": "ss-main-house",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの大きな甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真（左舷の壁は屋根まで一続き）、左右の壁（中心線から 7.9 m）は衛星画像の屋根の縁から。艦尾から 90.5〜97 m の上の部分は、衛星画像の屋根の左右の縁に合わせて ±7.0 m に細めた（細くなる高さは推定）。後ろの真ん中は、衛星画像の屋根の後ろの縁が写真の壁の端より約 2.3 m 前にあるので、中央の甲板より上を切れ込みにした"
+  },
+  {
+   "node": "ss-front-house",
+   "kind": "superstructure",
+   "name": "艦橋の下の甲板室（船首楼の上）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の壁は写真で艦尾から約 100.7 m（左の角）。衛星画像の屋根の前の縁の丸みに合わせ、真ん中を約 0.7 m 前へ出した"
+  },
+  {
+   "node": "ss-wing",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（左右のウイング）",
+   "src": "P1",
+   "conf": "C",
+   "note": "前後（艦尾から 92.8〜100.7 m）と厚さは写真から。端の左右（中心線から 9.4 m）は写真に写らないので、舷の線までとした推定"
+  },
+  {
+   "node": "ss-wheelhouse",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P1",
+   "conf": "B",
+   "note": "屋根の縁の壁の上 16.4 m（写真の水面から）。左右は衛星画像の屋根の縁から"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真、左右（根元で ±3.7 m、上の縁）は衛星画像の煙突の口から"
+  },
+  {
+   "node": "ss-funnel-cap",
+   "kind": "superstructure",
+   "name": "煙突の頭（黒い部分）",
+   "src": "P1",
+   "conf": "B",
+   "note": "上の縁は前が高い（写真）"
+  },
+  {
+   "node": "ss-side-wall",
+   "kind": "superstructure",
+   "name": "中央の舷側の甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真で舷と一続きに見える壁（艦尾から 56.5〜68.7 m）。右舷は対称とした"
+  },
+  {
+   "node": "ss-01-deck",
+   "kind": "superstructure",
+   "name": "中央の甲板（舷側の甲板室の上、艦橋の後ろまで）",
+   "src": "P1",
+   "conf": "B",
+   "note": "艦橋の後ろの開いた所の上を渡る縁が写真に見える"
+  },
+  {
+   "node": "ss-mid-house",
+   "kind": "superstructure",
+   "name": "中央の甲板の後ろの甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "前後と高さは写真から。左右の幅は推定"
+  },
+  {
+   "node": "ss-casing",
+   "kind": "superstructure",
+   "name": "煙突の前の囲い（中央の甲板室の後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真で艦尾から 48.5〜54.5 m・高さ 13 m（写真の水面から）まで、暗く入り組んだ物が見える。衛星画像では同じ所の真ん中に明るい四角がある。中身は読めないので、外形だけの箱で示した（左右の幅は推定）"
+  },
+  {
+   "node": "eq-mast-tower",
+   "kind": "equipment",
+   "name": "塔のマスト",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後の幅と高さは写真から。左右の幅は写真に写らないので、前後の幅より少し狭いとした推定"
+  },
+  {
+   "node": "eq-mast-platforms",
+   "kind": "equipment",
+   "name": "マストの台（4 段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "高さと前後の端は写真から。左右の幅は推定"
+  },
+  {
+   "node": "eq-mast-yards",
+   "kind": "equipment",
+   "name": "マストの左右の桁",
+   "src": "S1",
+   "conf": "C",
+   "note": "真横の写真では左右の長さが写らない。衛星画像の屋根の上に、写真の水面から約 29 m の高さの物が写る所（一番上の台と同じ高さ）で、左右へ約 13 m の細い明るい線が弱く見えるので、桁と見た。支えと端の物は推定"
+  },
+  {
+   "node": "eq-topmast",
+   "kind": "equipment",
+   "name": "マストの頂の柱と空中線",
+   "src": "P1",
+   "conf": "B",
+   "note": "高さと前後は写真から。種類は決められないので柱と玉で示した"
+  },
+  {
+   "node": "eq-radars",
+   "kind": "equipment",
+   "name": "マストの前の台の回る棒の空中線",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に、前の台の上の暗い塊が 2 つ見える。航海レーダーと見て棒の形にした（形は推定）"
+  },
+  {
+   "node": "eq-dome-platforms",
+   "kind": "equipment",
+   "name": "丸い覆いの台（両舷の張り出し）と支え",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後（艦尾から 80〜87 m）と高さは写真、左右の端は衛星画像から。支えの形は概略"
+  },
+  {
+   "node": "eq-satcom-domes",
+   "kind": "equipment",
+   "name": "衛星通信の丸い覆い（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は写真（差し渡し約 2.4 m、頂は写真の水面から 18.6 m）、右舷は衛星画像に同じ白い丸が写る"
+  },
+  {
+   "node": "eq-bridge-roof",
+   "kind": "equipment",
+   "name": "操舵室の屋根の小物（丸い灯・柱・手すり）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に写る左舷の柱と屋根の縁の手すり、衛星画像で両舷に写る白い丸（艦尾から 97 m）。右舷の手すりは対称とした"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "P1",
+   "conf": "B",
+   "note": "横の窓 3 枚と高さは写真から。前の面は写真に写らないので、横と同じ高さに窓の帯が続くとした推定（枚数と間隔は概略）"
+  },
+  {
+   "node": "eq-gantry",
+   "kind": "equipment",
+   "name": "中央の門形の構え（深海救難艇などを吊る所と見える）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後（艦尾から 57.5〜77.5 m）と 2 段の梁の高さは写真、左右の縁（中心線から 6.2 m）は衛星画像の左の縁から。右は対称、脚の左右の位置と筋交いは推定"
+  },
+  {
+   "node": "eq-winches",
+   "kind": "equipment",
+   "name": "門形の構えの上の巻揚げ機と滑車",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に写る塊の前後と高さに合わせた筒と箱。左右の位置と右舷側の物は写真で読めないので推定（衛星画像では中心線より左舷寄りに暗い塊が多い）"
+  },
+  {
+   "node": "eq-ball-poles",
+   "kind": "equipment",
+   "name": "門形の構えの上の、玉の付いた柱（2 本）と細い柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後と高さは写真から。左右は写らないので中心線に置いた（推定）"
+  },
+  {
+   "node": "eq-bar-antenna",
+   "kind": "equipment",
+   "name": "門形の構えの上の棒の空中線と格子の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に、長さ約 3 m の薄い板が横向きに写る"
+  },
+  {
+   "node": "eq-01-deck-gear",
+   "kind": "equipment",
+   "name": "中央の甲板の左舷の箱と筒",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に写る箱と白い筒の並び。奥行きは推定で、右舷は写らないので置かない"
+  },
+  {
+   "node": "eq-open-bay",
+   "kind": "equipment",
+   "name": "艦橋の後ろの開いた所の柱・台・機械（左舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に写る柱と台の前後・高さ。機械は暗くて形が読めないので箱で示した。柱だけ右舷にも置いた"
+  },
+  {
+   "node": "eq-side-frame",
+   "kind": "equipment",
+   "name": "煙突の前の舷側の枠（2 本ずつの明るい柱と梁）",
+   "src": "P1",
+   "conf": "C",
+   "note": "柱 4 本の前後と高さは写真の左舷から。梁の奥行きと右舷は推定"
+  },
+  {
+   "node": "eq-gallery-pillars",
+   "kind": "equipment",
+   "name": "舷の回廊の柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷の 12 本の前後は写真から。右舷は対称とした"
+  },
+  {
+   "node": "eq-deck-nets",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の柵（安全の網を立てた姿）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真では艦尾から 32 m までの縁に、高さ約 1.4 m の明るい帯が続く。網の目は作らず枠だけ"
+  },
+  {
+   "node": "eq-boat-cradles",
+   "kind": "equipment",
+   "name": "作業艇の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "艇を支える台は写真で読めないので、簡単な台で示した（推定）"
+  },
+  {
+   "node": "eq-aft-crane",
+   "kind": "equipment",
+   "name": "煙突の後ろの小さいクレーンと箱",
+   "src": "P1",
+   "conf": "C",
+   "note": "前後と高さは写真から。左右の位置は推定"
+  },
+  {
+   "node": "eq-funnel-details",
+   "kind": "equipment",
+   "name": "煙突の格子・横の帯・頂の管",
+   "src": "P1",
+   "conf": "B",
+   "note": "格子と帯は左舷の写真から（右舷は対称とした）。管の左右の位置は推定"
+  },
+  {
+   "node": "eq-stern",
+   "kind": "equipment",
+   "name": "艦尾の旗竿と、主甲板の後ろの係船の機械",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真で、艦尾の開いた所に係船の物が見える。形と位置は概略"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "船首楼の揚錨機・錨鎖・係船の柱",
+   "src": "S1",
+   "conf": "C",
+   "note": "揚錨機は衛星画像で艦尾から 115 m の左右に写り、写真でも同じ所に高さ 1.6 m の塊がある。形は概略"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨（両舷の艦首）",
+   "src": "P1",
+   "conf": "C",
+   "note": "左舷の錨の前後と高さは写真から。右舷は対称とした"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真では背景に重なって読みにくい。高さは概略"
+  },
+  {
+   "node": "eq-fore-rails",
+   "kind": "equipment",
+   "name": "船首楼の手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真に写る船首楼の縁の柵を概略の間隔で"
+  },
+  {
+   "node": "eq-side-rails",
+   "kind": "equipment",
+   "name": "主甲板の舷の手すり（艦橋の横）",
+   "src": "P1",
+   "conf": "C",
+   "note": "甲板室の横の通路の縁。間隔は概略"
+  },
+  {
+   "node": "eq-house-openings",
+   "kind": "equipment",
+   "name": "艦橋の後ろの甲板室の小さい口と扉",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷の写真から。丸い小さい口 4 つは右舷にも置き、扉 3 つは左舷だけに置いた"
+  },
+  {
+   "node": "eq-launch-s",
+   "kind": "equipment",
+   "name": "作業艇（右舷、11 m）",
+   "src": "S1",
+   "conf": "C",
+   "note": "位置は衛星画像の白い艇（艦尾から 38〜50 m）と、写真の左舷の艇の縁から。艇の形は共有の部品"
+  },
+  {
+   "node": "eq-launch-p",
+   "kind": "equipment",
+   "name": "作業艇（左舷、11 m）",
+   "src": "P1",
+   "conf": "C",
+   "note": "位置は衛星画像の白い艇（艦尾から 38〜50 m）と、写真の左舷の艇の縁から。艇の形は共有の部品"
+  }
+ ],
+ "note": "真横に近い写真 1 枚（幅 500 px、左舷）から前後と高さを、横須賀の衛星画像 1 枚から甲板の縁と屋根の縁の左右を読んで起こした。喫水は三井 E&S の発表（2018-03-20、https://www.mes.co.jp/news/2018/0320/ ）の 5.2 m を使った（全長 128.0 m・最大幅 20.0 m・深さ 9.0 m。データの喫水 9 m は深さの値と見る）。部分の注の「写真の水面から」の高さは、計画の水線より 0.2〜0.8 m 低い水面からの値。中央の門形の構えと機械は、写真で前後と高さが読める物だけを筒と箱で示し、左右の位置は推定。右舷は写真が無いので、対称とした物と置かなかった物がある（部分ごとの注）。写真は持たず、読んだ数値だけを使っている"
+}

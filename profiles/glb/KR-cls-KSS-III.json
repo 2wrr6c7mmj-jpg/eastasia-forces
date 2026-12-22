@@ -1,0 +1,305 @@
+{
+ "class": "KR-cls-KSS-III",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "DVIDS 9764330「The Republic of Korea Navy submarine ROKS Dosan ahn Chang-ho (SS-083) arrives at Pearl Harbor-Hickam for RIMPAC 2026 [Image 4 of 6]」（U.S. Navy photo by Petty Officer 2nd Class Analice Baker、右舷の斜め後ろ）",
+   "url": "https://www.dvidshub.net/image/9764330",
+   "date": "2026-06-21",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 9771538「International submarines arrive in Hawaii for RIMPAC 2026 [Image 3 of 4]」（U.S. Navy photo by Petty Officer 2nd Class Nicholas Russell、並んだ 3 隻の真ん中、右舷の後ろ）",
+   "url": "https://www.dvidshub.net/image/9771538",
+   "date": "2026-06-23",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 9823620「Republic of Korea submarine Dosan Ahn Changho (SS 083) departs Hawaii [Image 1 of 4]」（U.S. Navy photo by Chief Petty Officer Omar Dominquez、左舷の前から見た司令塔）",
+   "url": "https://www.dvidshub.net/image/9823620",
+   "date": "2026-06-20",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "H1",
+   "kind": "photo",
+   "name": "HD 現代重工業 特殊船事業部の冊子（2025 年版）、18 頁の写真（進水のころ、左舷の前・下から）",
+   "url": "https://naval-special.hhi.co.kr/Uploads/Brochure/Attachment/20250620153155_HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85%20%ED%8A%B9%EC%88%98%EC%84%A0%EC%82%AC%EC%97%85%EB%B6%80%20%ED%86%B5%ED%95%A9%EB%B8%8C%EB%A1%9C%EC%85%94.pdf",
+   "license": "著作物（冊子に載った写真）。写真は持たず、写真から読んだ数だけを使う",
+   "license_url": "https://naval-special.hhi.co.kr/Uploads/Brochure/Attachment/20250620153155_HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85%20%ED%8A%B9%EC%88%98%EC%84%A0%EC%82%AC%EC%97%85%EB%B6%80%20%ED%86%B5%ED%95%A9%EB%B8%8C%EB%A1%9C%EC%85%94.pdf"
+  },
+  {
+   "id": "H3",
+   "kind": "drawing",
+   "name": "HD 現代重工業 特殊船事業部の冊子（2025 年版）、18 頁の側面の影絵（HDS-3000）",
+   "url": "https://naval-special.hhi.co.kr/Uploads/Brochure/Attachment/20250620153155_HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85%20%ED%8A%B9%EC%88%98%EC%84%A0%EC%82%AC%EC%97%85%EB%B6%80%20%ED%86%B5%ED%95%A9%EB%B8%8C%EB%A1%9C%EC%85%94.pdf",
+   "license": "著作物。図は持たず、図から読んだ数だけを使う"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "艇体の下半分（艇側の張り出しを含む）",
+   "src": "H1",
+   "conf": "C",
+   "note": "艇側の長い張り出し（x 40〜74 m、側面のソナーの覆いと見る）は進水の写真：内の縁は胴の円（半径 3.85 m）の軸から 1.29 m 下、外の縁は 2.1〜2.2 m 下で、どちらも艇体の軸に平行に写る。外へ出る量はこの写真からは決まらないので、データの全幅 9.6 m をこの張り出しの幅とした（推定。耐圧殻の胴は直径 7.7 m）。張り出しの下は塀に隠れて写らず、艇底へ丸くつないだ（推定）。艇底の線は側面の影絵（軸から 4.7 m 下）で、水線からデータの喫水 7.62 m になる。張り出しの前後の断面は、艇首の輪郭に合う楕円（下の半径 4.66 m）を艇尾まで延ばした（推定）。上半分との境の線（軸から 1.29 m 下）は組み方の都合"
+  },
+  {
+   "node": "ss-hull-upper",
+   "kind": "superstructure",
+   "name": "艇体の上半分（耐圧殻の胴と甲板の覆い）",
+   "src": "P2",
+   "conf": "B",
+   "note": "胴（耐圧殻）の半径 3.85 m は、進水の写真の艇首の丸みの付け根の段の線が、この半径のとき艇体に直角の輪（x 72 m）になることから決めた。甲板の覆いの断面は写真の足掛けの枠・口・継ぎ目の線から：平らな上の面の幅 2.56 m、肩の丸み 0.75 m、深さ 0.41・1.1・1.5 m で半幅 1.93・2.27・2.41 m（それより下は傾きを延ばして胴の円につないだ）。上の面は軸から 5.23 m（水線から 2.34 m）。艇首の上の線・平面の丸み・覆いと胴の境のくぼみが艇首で消える所は進水の写真の輪郭に、後ろの下がり（x 9〜21 m）は入港の写真の上の線と影絵に合わせた"
+  },
+  {
+   "node": "ss-bow-lower",
+   "kind": "superstructure",
+   "name": "艇首の丸みの下半分",
+   "src": "H1",
+   "conf": "B",
+   "note": "進水の写真の艇首の輪郭（下は x 77 m のあたりまで写る）と、側面の影絵の艇首の下の線。後ろの端（x 74.0 m、張り出しの前の端）で艇体の下半分の断面と突き合わせた。境の線は組み方の都合"
+  },
+  {
+   "node": "ss-sail",
+   "kind": "superstructure",
+   "name": "司令塔（セイル）",
+   "src": "P1",
+   "conf": "B",
+   "note": "付け根 x 46.8〜62.5 m、上の面は軸から 9.98 m（甲板から 4.75 m）、幅 2.53 m。後ろは中心線のくさびの板（縁は上へ行くほど前へ寄る）と、その前の左右の壁（x 48.1 m から）に分かれ、壁は x 54 m へ向けて広がる。後ろの上は両舷とも切り欠かれ、下に斜めの棚がある。上の縁の角は後ろほど大きく落ち、前は丸い。前の縁は付け根で前へ細く広がる。どれも右舷の後ろの 2 枚と左舷の前の 1 枚で同じ形に解けた"
+  },
+  {
+   "node": "eq-stern-cone",
+   "kind": "equipment",
+   "name": "艇尾の円錐（推進器の付け根まで）",
+   "src": "H3",
+   "conf": "C",
+   "note": "側面の影絵の上下の線（x 2〜9 m で直径 1.1〜5.9 m）。水面の下なので写真には写らない。断面は円とした（推定）"
+  },
+  {
+   "node": "eq-rudder-upper",
+   "kind": "equipment",
+   "name": "艇尾の上の縦舵",
+   "src": "H3",
+   "conf": "B",
+   "note": "側面の影絵の形（後ろの縁 x 3.93 m、上の端は軸から 5.5 m で前後 2.8 m）。水面の上に出る所は入港・停泊の写真 2 枚と合う。厚さは停泊の写真からの目安"
+  },
+  {
+   "node": "eq-rudder-lower",
+   "kind": "equipment",
+   "name": "艇尾の下の縦舵",
+   "src": "H3",
+   "conf": "B",
+   "note": "側面の影絵の形（下の端は軸から 4.4 m 下、前の縁は x 7.8〜8.7 m）。固定の部分と動く部分の境は分からない。厚さは上の舵と同じとした（推定）"
+  },
+  {
+   "node": "eq-stern-planes",
+   "kind": "equipment",
+   "name": "艇尾の横舵",
+   "src": "E1",
+   "conf": "C",
+   "note": "十字の舵であることは、進水の写真の右の端に軸の高さの左舷の板が写ることから。先の幅（±4.8 m）・平面の形・厚さは推定で、前後は上の縦舵にそろえた"
+  },
+  {
+   "node": "eq-propeller",
+   "kind": "equipment",
+   "name": "推進器と軸",
+   "src": "H3",
+   "conf": "C",
+   "note": "側面の影絵の位置（x 0.8〜1.9 m）と半径 2.2 m。翼の数（7）・形・ねじれは推定（平らな板）"
+  },
+  {
+   "node": "eq-sail-plane-s",
+   "kind": "equipment",
+   "name": "潜舵（右舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さ（軸から 7.28 m）と先の位置（中心線から 4.0 m、x 56.9〜58.3 m）は写真 3 枚。付け根の前後は入港の写真と進水の写真。厚さ 0.34 m は離艦の写真"
+  },
+  {
+   "node": "eq-sail-plane-p",
+   "kind": "equipment",
+   "name": "潜舵（左舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "右舷と同じ形（離艦の写真で両舷、進水の写真で左舷が写る）"
+  },
+  {
+   "node": "eq-sail-plane-hubs",
+   "kind": "equipment",
+   "name": "潜舵の付け根の円い台",
+   "src": "P3",
+   "conf": "B",
+   "note": "離艦の写真で、板の付け根に見える円い台"
+  },
+  {
+   "node": "eq-mast-snorkel",
+   "kind": "equipment",
+   "name": "昇降マスト 1（吸排気と見る太い角の筒）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後 0.8 m・幅 0.44 m の角の筒。後ろ側は軸から 11.9 m より下で細くなる。左右の位置は写真 P1・P3 の 2 枚から。用途（吸排気）は形からの推定"
+  },
+  {
+   "node": "eq-mast-snorkel-top",
+   "kind": "equipment",
+   "name": "昇降マスト 1 の上の棒と丸い覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "筒の上の後ろの細い棒と前の丸い覆い。用途は分からない"
+  },
+  {
+   "node": "eq-mast-2",
+   "kind": "equipment",
+   "name": "昇降マスト 2（太い頭の筒）",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 55.0 m・中心線から左舷へ 0.47 m。太い頭（径 0.36 m）の上の端は軸から 15.1 m。用途は分からない"
+  },
+  {
+   "node": "eq-mast-3",
+   "kind": "equipment",
+   "name": "昇降マスト 3（航海レーダー）",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 55.8 m・左舷へ 0.41 m。上の横長の空中線を航海レーダーと見た。空中線の向きは写真のときの向きで、前後の丸みは推定"
+  },
+  {
+   "node": "eq-mast-4",
+   "kind": "equipment",
+   "name": "昇降マスト 4（頭のとがった筒、左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 57.0 m・左舷へ 0.42 m、先は軸から 15.0 m。用途（潜望鏡か電子光学の頭）は形からの推定"
+  },
+  {
+   "node": "eq-mast-5",
+   "kind": "equipment",
+   "name": "昇降マスト 5（頭のとがった筒、右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 57.1 m・右舷へ 0.40 m、先は軸から 14.3 m。用途（潜望鏡か電子光学の頭）は形からの推定"
+  },
+  {
+   "node": "eq-bridge-screen",
+   "kind": "equipment",
+   "name": "艦橋の風よけの板",
+   "src": "P3",
+   "conf": "B",
+   "note": "前の板の四つの角は離艦の写真（上の幅 1.15 m、下 0.96 m、上へ行くほど前へ出る）。横の板の後ろの端は入港の写真。中の床と口は人に隠れて見えないので作らない"
+  },
+  {
+   "node": "eq-sail-rungs",
+   "kind": "equipment",
+   "name": "司令塔の左舷の足掛け（11 段）",
+   "src": "P3",
+   "conf": "B",
+   "note": "離艦の写真に 10 段、進水の写真にも同じ列が写る（間隔 0.31 m。1 段は潜舵に隠れるので同じ間隔で置いた）。右舷には出っ張りが見えないので置かない"
+  },
+  {
+   "node": "eq-sail-rails",
+   "kind": "equipment",
+   "name": "司令塔の側の手すり（両舷）",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さは軸から 6.25 m。離艦の写真の左舷の 2 本と、停泊・入港の写真の右舷の線。支えの間隔は推定"
+  },
+  {
+   "node": "eq-sail-door-p",
+   "kind": "equipment",
+   "name": "司令塔の左舷の上の扉",
+   "src": "P3",
+   "conf": "B",
+   "note": "離艦の写真では外へ開いている（蝶番は前の側）。閉じた姿で壁に張った。高さは写真、前後の幅 0.75 m は開いた板の幅から"
+  },
+  {
+   "node": "eq-sail-windows",
+   "kind": "equipment",
+   "name": "司令塔の前の下の窓（舷灯、両舷）と小さい丸い口",
+   "src": "P3",
+   "conf": "B",
+   "note": "枠と中の 2 つの灯の箱は離艦の写真の左舷。右舷は同じ写真の左の端に窓の一部が写るので、左右対称とした。中心線の丸い口（径 0.11 m）も同じ写真"
+  },
+  {
+   "node": "eq-sail-stern-light",
+   "kind": "equipment",
+   "name": "司令塔の後ろの縁の灯",
+   "src": "P2",
+   "conf": "B",
+   "note": "くさびの縁を切り欠いた所に収まる箱と 2 つの灯、その上の小さい丸い物（用途は分からない）"
+  },
+  {
+   "node": "eq-sail-exhaust",
+   "kind": "equipment",
+   "name": "司令塔の後ろの上の切り欠きの細い口（両舷）",
+   "src": "P2",
+   "conf": "B",
+   "note": "切り欠きの壁の 2 つの暗い横長の口。用途は分からない"
+  },
+  {
+   "node": "eq-side-steps",
+   "kind": "equipment",
+   "name": "甲板の覆いの側の足掛けの枠（両舷、前後 2 組）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後 2 組・各 2 枚（x 22.6〜25.2 m と 62.2〜64.7 m、軸から 4.12〜4.83 m）。右舷は写真 P1・P2、左舷の前の組は P3 で確かめ、左舷の後ろの組は右舷と同じとした。中の桟の数は一部が推定"
+  },
+  {
+   "node": "eq-side-hole",
+   "kind": "equipment",
+   "name": "右舷の覆いの側の口",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 29.7 m・軸から 3.8 m、縦に長い暗い口。左舷に同じ物があるかは写真が無いので置かない。用途は分からない"
+  },
+  {
+   "node": "eq-vls-lids",
+   "kind": "equipment",
+   "name": "垂直発射管のふた（6 セル）",
+   "src": "P1",
+   "conf": "C",
+   "note": "入港の写真で、甲板の肩に掛かる継ぎ目が x 31.3・33.0・34.5・35.9 m にあり、前後 3 組と読める。左右 2 列（計 6）はデータの「6 セル」に合わせた推定。ふたの形は肩の線より先は推定"
+  },
+  {
+   "node": "eq-torpedo-doors",
+   "kind": "equipment",
+   "name": "魚雷発射管のふた（6 門）の縁",
+   "src": "H1",
+   "conf": "B",
+   "note": "進水の写真の左舷に写る 3 つの輪（上の段 2・下の段 1、径 0.57 m）を艇首の面に落とした位置。右舷は左右対称とした（データの発射管 6 門と合う）"
+  },
+  {
+   "node": "eq-bow-slit",
+   "kind": "equipment",
+   "name": "艇首の中心の縦の細い窓・角の窓・小さい口",
+   "src": "H1",
+   "conf": "B",
+   "note": "進水の写真で、艇首の中心線に並ぶ縦の細い窓・横長の角の窓・小さい丸い口。用途は分からない"
+  },
+  {
+   "node": "eq-bow-grids",
+   "kind": "equipment",
+   "name": "艇首の側の格子の口と四角いふた（両舷）",
+   "src": "H1",
+   "conf": "B",
+   "note": "進水の写真の左舷（格子は x 75.4〜76.8 m、軸から 0〜1.7 m 下。四角いふたは x 80.9〜81.4 m）。右舷は同じとした（推定）。用途は分からない"
+  }
+ ],
+ "note": "1 番艦（SS-083）の写真 3 枚（右舷の斜め後ろ・右舷の後ろ・左舷の前）と、造船会社の冊子の写真 1 枚（進水のころの艇首と左舷）を、4 枚に共通の点と司令塔の左右の対称で向きを一緒に解き、組んだ形を 4 枚に重ねて合わせた（司令塔・マスト・舵・艇首の丸みの輪郭は、おおむね 1〜3 画素で合う）。尺は全長 83.5 m。水面の下の艇尾は冊子の側面の影絵の線、艇側の張り出しの出と横舵は推定。写真の艦は 1 番艦だけで、同じ艦級のほかの艦は細部が違うことがある。昇降マストは入港の写真で上げていた 5 本を上げた姿で置いた。寸法の「x」は艇尾の端からの前後、「軸から」は艇体の軸からの高さ（水線は軸から 2.89 m 上）。画像は持たず、読んだ数値だけを使っている"
+}

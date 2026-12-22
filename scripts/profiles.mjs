@@ -37,12 +37,13 @@ export const PROFILE_LICENSES = {
   'PD-USGov': { name: 'パブリックドメイン（米国政府の著作物）', url: 'https://www.law.cornell.edu/uscode/text/17/105' },
   // 立体の粗い外形（profiles/holo/hand、tools/holo_rough.py）だけに使う。条文が無いので URL は無い。側面図としては出さない
   'model-manual': { name: '模型の説明書の図から読んだ数値だけを使う（図そのものは持たない）', url: null },
+  'photo-read': { name: '写真・図から読んだ数値だけを使う（写真・図そのものは持たない）', url: null },
   'ops-estimate': { name: '運営の推定', url: null },
 };
 
-/** 立体の粗い外形だけに使う出典の種類（模型の説明書から読んだ数・艦種の型の推定）。元の頁・利用条件の条文が無く、側面図としては出さない */
-export const ROUGH_KINDS = new Set(['drawing', 'estimate']);
-const ROUGH_LICENSES = { drawing: 'model-manual', estimate: 'ops-estimate' };
+/** 立体の粗い外形だけに使う出典の種類（模型の説明書から読んだ数・写真や識別図から読んだ数・艦種の型の推定）。元の頁・利用条件の条文が無く、側面図としては出さない */
+export const ROUGH_KINDS = new Set(['drawing', 'photo', 'estimate']);
+const ROUGH_LICENSES = { drawing: 'model-manual', photo: 'photo-read', estimate: 'ops-estimate' };
 
 const PD_TEXT = 'パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）';
 
@@ -71,6 +72,7 @@ export function profileCredit(row, svg) {
   const s = row.source;
   const lent = s.borrowed_from ? `（${s.borrowed_from} の図を流用）` : '';
   if (s.kind === 'drawing') return `側面図の元：${s.author} の模型の説明書（${s.name}）の側面の図から読んだ数で起こした粗い外形（図は持たない）${lent}`;
+  if (s.kind === 'photo') return `側面図の元：${s.author} の写真・図（${s.name}）から読んだ数で起こした粗い外形（写真・図は持たない）${lent}`;
   if (s.kind === 'estimate') return `側面図の元：${s.author}の推定（図も写真も無いので、艦種の型「${s.template}」を全長・全幅に合わせた粗い外形）${lent}`;
   if (s.kind === 'oni_guide') return `原図：${s.author}「${s.title}」（${s.date}、${PD_TEXT}）を元に外形を描いた`;
   if (s.kind === 'commons_source' || s.kind === 'commons') return `原写真：${s.author}（Wikimedia Commons、${PD_TEXT}）を元に外形を描いた`;

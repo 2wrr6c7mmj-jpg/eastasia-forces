@@ -1,0 +1,283 @@
+{
+ "class": "KR-cls-KSS-I",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "DVIDS 2764095「Republic of Korea Submarine ROKS Lee Eokgi (SS 071) Arrives at Joint Base Pearl Harbor-Hickam During RIMPAC 16 [Image 7 of 18]」（Canadian Forces photo by MCpl Mathieu Gaudreault、右舷の斜め後ろ）",
+   "url": "https://www.dvidshub.net/image/2764095",
+   "date": "2016-08-03",
+   "license": "パブリックドメイン（DVIDS の頁の表示）",
+   "license_url": "https://www.dvidshub.net/image/2764095"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 2764089「Republic of Korea Submarine ROKS Lee Eokgi (SS 071) Arrives at Joint Base Pearl Harbor-Hickam During RIMPAC 16 [Image 5 of 18]」（Canadian Forces photo by MCpl Mathieu Gaudreault、右舷の前）",
+   "url": "https://www.dvidshub.net/image/2764089",
+   "date": "2016-08-03",
+   "license": "パブリックドメイン（DVIDS の頁の表示）",
+   "license_url": "https://www.dvidshub.net/image/2764089"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 2757592「Forty Ships and Submarines Steam in Close Formation During RIMPAC - ROKS Lee Eokgi (SS 071) [Image 7 of 17]」（U.S. Navy photo by Petty Officer 1st Class Ace Rheaume、右舷のほぼ真横）",
+   "url": "https://www.dvidshub.net/image/2757592",
+   "date": "2016-07-28",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "DVIDS 2757607「Forty Ships and Submarines Steam in Close Formation During RIMPAC - ROKS Lee Eokgi (SS 071) [Image 14 of 17]」（U.S. Navy photo by Petty Officer 1st Class Ace Rheaume、左舷の前・斜め上）",
+   "url": "https://www.dvidshub.net/image/2757607",
+   "date": "2016-07-28",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "艇体（耐圧殻の胴と艇首の下半分）",
+   "src": "P1",
+   "conf": "C",
+   "note": "一番広い所は水面の下で写らない。写真で読めたのは、艇尾の胴の上の線（x 6〜15.8 m、甲板から 2.7〜1.27 m 下）、甲板の覆いの下の縁（通水の孔の列のすぐ下、甲板から 1.8 m 下・半幅 1.85 m）、x 13 m の胴の継ぎ目の弧（半径 3.6±0.7 m）。胴を円とみて、平行な所の上の端が甲板から 1.2 m 下、覆いの下の縁が胴に乗るとすると半径は約 3.1 m（±0.3 m）になるので、幅 6.2 m・艇底は水線から 5.6 m 下とした（推定）。艇尾の x 6 m より後ろと、艇首の下半分の丸みは推定。上の面に見える幅 1.2 m ほどの平らな帯は、円の断面を近似した組み方の都合"
+  },
+  {
+   "node": "ss-casing",
+   "kind": "superstructure",
+   "name": "甲板の覆い（艇首の丸みを含む）",
+   "src": "P2",
+   "conf": "B",
+   "note": "上の面の線（後ろは x 15.8 m・甲板から 1.27 m 下で胴に乗り、x 28 m で甲板の高さになる）と艇首の丸みは写真 4 枚。断面は右舷の前の写真の継ぎ目の線から：平らな上の面の幅 1.6 m、肩の丸み 0.41 m、甲板から 0.5・0.9・1.3・1.82 m 下で半幅 1.29・1.46・1.64・1.86 m。艇首の先は水線のあたりで一番前（x 56 m）に出る。水線より下の艇首は胴の幅へ滑らかに広げた（推定）"
+  },
+  {
+   "node": "ss-sail",
+   "kind": "superstructure",
+   "name": "司令塔（セイル）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後 x 26.8〜36.55 m、上の面は甲板から 3.6 m、幅 1.68 m（一番広い所は x 33 m）。後ろへ細く尖る。平面の形は右舷の前と左舷の斜め上の写真、側面は右舷の 2 枚"
+  },
+  {
+   "node": "eq-sail-edge-s",
+   "kind": "equipment",
+   "name": "司令塔の上の縁の板（後ろへ出る角、右舷）",
+   "src": "P4",
+   "conf": "B",
+   "note": "司令塔の上の縁に沿って後ろへ伸び、後ろの縁より 0.4 m 出る板。左舷の斜め上の写真で平面の形、右舷の写真で高さ"
+  },
+  {
+   "node": "eq-sail-edge-p",
+   "kind": "equipment",
+   "name": "司令塔の上の縁の板（後ろへ出る角、左舷）",
+   "src": "P4",
+   "conf": "B",
+   "note": "右舷の板と同じ形（左舷の斜め上の写真に両方が写る）"
+  },
+  {
+   "node": "eq-rudder-upper",
+   "kind": "equipment",
+   "name": "艇尾の上の縦舵",
+   "src": "P1",
+   "conf": "B",
+   "note": "水面の上に出る所（後ろの縁 x 2.2 m、上の端は甲板から 0.77 m 下で前後 2.1 m、前の縁は下へ行くほど前へ出る）は写真 4 枚。水面の下は同じ傾きで延ばした。厚さは推定。後ろの縁の位置は、写真から解いた全長の割り振りによる（±0.3 m）"
+  },
+  {
+   "node": "eq-rudder-lower",
+   "kind": "equipment",
+   "name": "艇尾の下の縦舵",
+   "src": "E1",
+   "conf": "C",
+   "note": "水面の下で写らない。上の舵を写して少し短くした（推定）"
+  },
+  {
+   "node": "eq-stern-planes",
+   "kind": "equipment",
+   "name": "艇尾の横舵",
+   "src": "E1",
+   "conf": "C",
+   "note": "水面の下で写らない。縦舵の上の横棒から左右へ張った索の向きを延ばした所（中心線から 3.6 m）を先とし、高さは艇体の軸、平面の形と厚さは推定"
+  },
+  {
+   "node": "eq-stern-wires",
+   "kind": "equipment",
+   "name": "縦舵の上の横棒と、横舵の先へ張った索",
+   "src": "P2",
+   "conf": "B",
+   "note": "縦舵の上の横棒と、左右の斜め下へ張った索は写真 P1・P2・P4 に写る。水面の下の付け所は推定"
+  },
+  {
+   "node": "eq-propeller",
+   "kind": "equipment",
+   "name": "推進器",
+   "src": "E1",
+   "conf": "C",
+   "note": "水面の下で写らない。位置・直径（4 m）・翼の数（7）・形は推定（平らな板）"
+  },
+  {
+   "node": "eq-mast-cone",
+   "kind": "equipment",
+   "name": "昇降マスト（円錐の空中線）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 31.5 m・左舷へ 0.35 m。円錐の先は甲板から 8.7 m。前後と左右は写真 4 枚、高さは 8 月の 2 枚（7 月の 2 枚とは上げた高さが違う）"
+  },
+  {
+   "node": "eq-mast-radar",
+   "kind": "equipment",
+   "name": "昇降マスト（航海レーダー）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 31.8 m・右舷へ 0.26 m。空中線の向きは右舷の前の写真のときの向き"
+  },
+  {
+   "node": "eq-mast-head",
+   "kind": "equipment",
+   "name": "昇降マスト（太い頭の筒。吸気筒と見る）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 32.0 m・左舷へ 0.53 m。頭の太い所は甲板から 6.4〜7.1 m。用途（吸気筒）は形からの推定"
+  },
+  {
+   "node": "eq-periscope-1",
+   "kind": "equipment",
+   "name": "潜望鏡 1（先の黒い細い筒）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 32.7 m・ほぼ中心線、先は甲板から 7.6 m。用途は形からの推定"
+  },
+  {
+   "node": "eq-periscope-2",
+   "kind": "equipment",
+   "name": "潜望鏡 2（細い筒）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 33.7 m・ほぼ中心線、先は甲板から 7.2 m。用途は形からの推定"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "竿の空中線（左右 2 本）",
+   "src": "P4",
+   "conf": "B",
+   "note": "艦橋の後ろの左右に立つ細い竿 2 本（x 34 m 付近、先は甲板から 6.4 m と 7.2 m）。横の小さい棒は写真の目安"
+  },
+  {
+   "node": "eq-sail-dome",
+   "kind": "equipment",
+   "name": "司令塔の上の小さい丸い覆い",
+   "src": "P4",
+   "conf": "C",
+   "note": "左舷の斜め上の写真に写る。高さは推定。用途は分からない"
+  },
+  {
+   "node": "eq-bridge-screen",
+   "kind": "equipment",
+   "name": "艦橋の風よけの枠と口",
+   "src": "P4",
+   "conf": "B",
+   "note": "艦橋を囲む枠（前へ開く）は左舷の斜め上と右舷の前の写真。中の口は人に隠れるので、平らな板で示した（推定）"
+  },
+  {
+   "node": "eq-sail-rails",
+   "kind": "equipment",
+   "name": "司令塔の側の手すり",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さは甲板から 0.92 m。両舷とも前後 2 本に分かれる（左舷は左舷の斜め上の写真）。支えの間隔は推定"
+  },
+  {
+   "node": "eq-sail-rungs",
+   "kind": "equipment",
+   "name": "司令塔の右舷の足掛け（11 段）",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 34.4 m に間隔 0.30 m で 11 段。左舷の写真には見えないので右舷だけに置いた"
+  },
+  {
+   "node": "eq-hull-rungs",
+   "kind": "equipment",
+   "name": "艇体の右舷の足掛け（2 列、5 段ずつ）",
+   "src": "P2",
+   "conf": "B",
+   "note": "x 34.4 m と 41.1 m の 2 列（右舷）。水線の近くの段は波に隠れるので、見える 5 段だけ置いた"
+  },
+  {
+   "node": "eq-sail-door",
+   "kind": "equipment",
+   "name": "司令塔の右舷の扉",
+   "src": "P1",
+   "conf": "B",
+   "note": "入港の写真で右舷の前の上に写る大きな扉（x 34.6〜35.5 m、甲板から 2.1〜3.4 m）。開いているので閉じた姿で張った。左舷には見えない"
+  },
+  {
+   "node": "eq-sail-lights",
+   "kind": "equipment",
+   "name": "舷灯の扉（両舷）と後ろの縁の灯",
+   "src": "P3",
+   "conf": "C",
+   "note": "両舷の小さな四角い扉（右舷は P3・左舷は P4 に写る）を舷灯の所と見た（推定）。後ろの縁の灯は P1"
+  },
+  {
+   "node": "eq-sail-panels",
+   "kind": "equipment",
+   "name": "司令塔の右舷の平らなふた",
+   "src": "P2",
+   "conf": "B",
+   "note": "右舷の前の写真と真横の写真に写る平らなふた 8 枚。左舷は同じ数が確かめられないので置かない"
+  },
+  {
+   "node": "eq-bow-dome",
+   "kind": "equipment",
+   "name": "艇首の甲板のソナーの覆い",
+   "src": "P1",
+   "conf": "B",
+   "note": "x 51.3 m・中心線、高さ 0.66 m。ソナーの覆いという用途は形と位置からの推定"
+  },
+  {
+   "node": "eq-deck-bollards",
+   "kind": "equipment",
+   "name": "甲板の縁の格納式の係船柱のふた",
+   "src": "P4",
+   "conf": "C",
+   "note": "左舷の斜め上の写真に写る丸いふた（司令塔の後ろと前に左右 2 組ずつ）。前の組の前後は推定"
+  },
+  {
+   "node": "eq-limber-holes",
+   "kind": "equipment",
+   "name": "覆いの下の縁の通水の孔の列",
+   "src": "P1",
+   "conf": "C",
+   "note": "覆いの下の縁（甲板から 1.71 m 下）に並ぶ黒い口。前後の並びは入港の写真の右舷で読み、波に隠れる所と左舷は同じとした（推定）"
+  },
+  {
+   "node": "eq-side-scoop",
+   "kind": "equipment",
+   "name": "艇首寄りの右舷の小さい覆い",
+   "src": "P1",
+   "conf": "C",
+   "note": "x 47.5 m・甲板から 0.4 m 下の右舷。左舷は写真で確かめられないので置かない。用途は分からない"
+  },
+  {
+   "node": "eq-side-recess",
+   "kind": "equipment",
+   "name": "司令塔の後ろの下の右舷の口",
+   "src": "P1",
+   "conf": "C",
+   "note": "x 25.9 m・甲板から 1.2 m 下の右舷の縦に長い暗い口。左舷は写真で確かめられないので置かない。用途は分からない"
+  }
+ ],
+ "note": "李億祺（SS-071）の 2016 年の写真 4 枚（右舷の斜め後ろ・右舷の前・右舷のほぼ真横・左舷の前の斜め上）の向きを、共通の点と水平線で一緒に解き、組んだ形を 4 枚に重ねて合わせた。左舷の後ろの斜め上から写した 2010 年の写真でも形を確かめた。輪郭は右舷の 3 枚とおおむね 1〜3 画素で合い、左舷の前の写真では司令塔の前の縁が 0.2〜0.3 m ずれる。尺は全長 56 m と足掛けの間隔 0.30 m。水面の下（艇体の下半分・舵の下・推進器）は写らないので推定で、艇体の幅（6.2 m）と喫水（5.6 m）も水面の上に出た胴の形からの見積もり。写真の艦は 1 隻だけで、同じ艦級のほかの艦は細部が違うことがある。昇降マストは写真で上げていた物を上げた姿で置いた。寸法の「x」は艇尾の端からの前後、「甲板から」は司令塔のわきの甲板からの高さ（水線は甲板から 1.82 m 下）。画像は持たず、読んだ数値だけを使っている"
+}
