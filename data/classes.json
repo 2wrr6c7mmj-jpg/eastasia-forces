@@ -3982,11 +3982,11 @@
             "CN-eq-517"
           ],
           "src": [
-            "WE-052C",
             "WZ-052C"
           ],
-          "conf": "high",
-          "asof": "2026-12-10"
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WE-052C は型を分けず 517 と書く"
         },
         {
           "v": {
@@ -4010,11 +4010,11 @@
             "CN-eq-344"
           ],
           "src": [
-            "WE-052C",
-            "WZ-052C"
+            "WE-052C"
           ],
-          "conf": "high",
-          "asof": "2026-12-10"
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ-052C は H/LJP-344A 型と書く"
         },
         {
           "v": {
@@ -4024,11 +4024,11 @@
             "CN-eq-347"
           ],
           "src": [
-            "WE-052C",
-            "WZ-052C"
+            "WE-052C"
           ],
-          "conf": "high",
-          "asof": "2026-12-10"
+          "conf": "medium",
+          "asof": "2026-12-10",
+          "note": "WZ-052C は挙げず、H/LJP-349 型の射撃管制レーダーを挙げる"
         },
         {
           "v": {
@@ -4054,19 +4054,18 @@
             "CN-eq-SJD-9"
           ],
           "src": [
-            "WE-052C",
             "WZ-052C"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "WE-052C は型式を書かず、艦首のソナーとだけ書く"
         },
         {
           "v": {
             "name": "曳航"
           },
           "src": [
-            "WE-052C",
-            "WZ-052C"
+            "WE-052C"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
@@ -4077,15 +4076,29 @@
           "v": {
             "name": "NRJ-6A"
           },
+          "item": "NRJ-6A／H/RJZ-726",
           "equipment": [
             "CN-eq-NRJ-6A"
           ],
           "src": [
-            "WE-052C",
-            "WZ-052C"
+            "WE-052C"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "H/RJZ-726"
+          },
+          "item": "NRJ-6A／H/RJZ-726",
+          "equipment": [
+            "CN-eq-726"
+          ],
+          "src": [
+            "WZ-052C"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-22"
         },
         {
           "v": {
@@ -4447,15 +4460,30 @@
           "v": {
             "name": "MR-750「Top Plate」"
           },
+          "item": "3 次元の対空レーダー",
           "equipment": [
             "RU-eq-MR-750"
           ],
           "src": [
-            "WE-052B",
             "WZ-052B"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "WZ は MR-750A と書く"
+        },
+        {
+          "v": {
+            "name": "Fregat MAE-3「Top Plate」"
+          },
+          "item": "3 次元の対空レーダー",
+          "equipment": [
+            "RU-eq-Fregat"
+          ],
+          "src": [
+            "WE-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-22"
         },
         {
           "v": {
@@ -4475,15 +4503,29 @@
           "v": {
             "name": "366"
           },
+          "item": "366／Mineral-ME",
           "equipment": [
             "CN-eq-366"
           ],
           "src": [
-            "WE-052B",
             "WZ-052B"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "Mineral-ME「Band Stand」"
+          },
+          "item": "366／Mineral-ME",
+          "equipment": [
+            "RU-eq-Mineral-ME"
+          ],
+          "src": [
+            "WE-052B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-22"
         },
         {
           "v": {
@@ -4507,8 +4549,7 @@
             "CN-eq-344"
           ],
           "src": [
-            "WE-052B",
-            "WZ-052B"
+            "WE-052B"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
@@ -4521,8 +4562,7 @@
             "CN-eq-347"
           ],
           "src": [
-            "WE-052B",
-            "WZ-052B"
+            "WE-052B"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
@@ -4537,11 +4577,11 @@
             "CN-eq-SRW210A"
           ],
           "src": [
-            "WE-052B",
-            "WZ-052B"
+            "WE-052B"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "WZ-052B は挙げず、RJZ-726 型の電子対抗システムと書く"
         },
         {
           "v": {
@@ -4552,11 +4592,11 @@
             "CN-eq-985"
           ],
           "src": [
-            "WE-052B",
-            "WZ-052B"
+            "WE-052B"
           ],
           "conf": "medium",
-          "asof": "2026-12-10"
+          "asof": "2026-12-10",
+          "note": "WZ-052B は挙げず、RJZ-726 型の電子対抗システムと書く"
         },
         {
           "v": {
@@ -4567,7 +4607,6 @@
             "CN-eq-726"
           ],
           "src": [
-            "WE-052B",
             "WZ-052B"
           ],
           "conf": "medium",
@@ -8078,7 +8117,6 @@
           "per_mount": 4,
           "count": 2
         },
-        "role": "改装後",
         "equipment": [
           "CN-eq-YJ-83"
         ],
@@ -8088,7 +8126,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "元データ：PLAN 改装後の武装"
+        "note": "改装で替わった装備には入らない（WE・WZ とも、替わったのは対空ミサイルと近接防御の砲だけとする）"
       },
       {
         "v": {
@@ -8132,7 +8170,6 @@
           "per_mount": 2,
           "count": 1
         },
-        "role": "改装後",
         "equipment": [
           "CN-eq-H-PJ-33"
         ],
@@ -8142,7 +8179,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-10",
-        "note": "元データ：PLAN 改装後の武装"
+        "note": "改装で替わった装備には入らない（WE・WZ とも、替わったのは対空ミサイルと近接防御の砲だけとする）"
       },
       {
         "v": {
@@ -8184,7 +8221,6 @@
           "count": 2,
           "rounds": 36
         },
-        "role": "改装後",
         "equipment": [
           "CN-eq-3200"
         ],
@@ -8194,7 +8230,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-11",
-        "note": "元データ：PLAN 改装後の武装。6 連・計 36 発は 2026-12-11 に取り直した WE-053H3 の書き方（WZ は書かない）"
+        "note": "改装で替わった装備には入らない（WE・WZ とも、替わったのは対空ミサイルと近接防御の砲だけとする）。計 36 発は WE の書き方"
       }
     ],
     "sensors": {
@@ -11371,11 +11407,11 @@
           "CN-eq-YJ-82"
         ],
         "src": [
-          "WE-039",
           "WZ-039"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "WE-039 は鷹撃-8 を積める見込みと書き、鷹撃-82 を挙げない"
       },
       {
         "v": {
@@ -11384,11 +11420,11 @@
           "name": "長纓（対潜ミサイル）"
         },
         "src": [
-          "WE-039",
           "WZ-039"
         ],
         "conf": "medium",
-        "asof": "2026-12-10"
+        "asof": "2026-12-10",
+        "note": "WE-039 は長纓-1 の水中発射の試験に成功したと書き、量産に入ったかは疑わしいとする"
       }
     ],
     "builders": [
@@ -12958,16 +12994,28 @@
           "v": {
             "name": "753／756型 航海・水上捜索"
           },
+          "item": "753／756型／760型・753C型",
           "equipment": [
             "CN-eq-753",
             "CN-eq-756"
           ],
           "src": [
-            "WE-073",
             "WZ-073A"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "760型・753C型"
+          },
+          "item": "753／756型／760型・753C型",
+          "src": [
+            "WE-073"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-22",
+          "note": "割れている"
         }
       ]
     },
@@ -14539,13 +14587,23 @@
     ],
     "name_nato": [
       {
-        "v": "Fuchi",
+        "v": "Fuchi II",
         "src": [
-          "WE-903"
+          "WE-903",
+          "WE-LIST"
         ],
         "conf": "medium",
-        "asof": "2026-12-10",
-        "note": "元データの見出しから"
+        "asof": "2026-12-22"
+      },
+      {
+        "v": "Fuchi",
+        "src": [
+          "WZ-903",
+          "WJ-903"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "903 型と分けずに同じ名を書く"
       }
     ],
     "name_nato_ja": [
@@ -14827,13 +14885,13 @@
     ],
     "name_nato": [
       {
-        "v": "Danyao",
+        "v": "Danyao II",
         "src": [
-          "WE-904"
+          "WE-904",
+          "WE-LIST"
         ],
         "conf": "medium",
-        "asof": "2026-12-10",
-        "note": "元データの見出しから"
+        "asof": "2026-12-22"
       }
     ],
     "name_nato_ja": [
@@ -17730,15 +17788,30 @@
           "v": {
             "name": "347G"
           },
+          "item": "347G／348G",
           "equipment": [
             "CN-eq-347"
           ],
           "src": [
-            "WZ-037II",
-            "WE-037"
+            "WZ-037II"
           ],
           "conf": "medium",
           "asof": "2026-12-10"
+        },
+        {
+          "v": {
+            "name": "348G"
+          },
+          "item": "347G／348G",
+          "equipment": [
+            "CN-eq-348"
+          ],
+          "src": [
+            "WE-037"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-22",
+          "note": "追尾のレーダー。WE は捜索を 348S とする"
         }
       ]
     },
@@ -31595,21 +31668,20 @@
       {
         "v": "濟陽級",
         "src": [
-          "TW-EST-OPS"
+          "TW-WZ-chiyang"
         ],
-        "conf": "low",
-        "asof": "2026-12-12",
-        "note": "漢字は中 WP の記事名（検索結果）から。頁の本文は開けなかった"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "済陽級",
         "src": [
-          "TW-EST-OPS"
+          "TW-WZ-chiyang"
         ],
-        "conf": "low",
-        "asof": "2026-12-12"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -32605,7 +32677,7 @@
         "asof": "2026-11-30"
       }
     ],
-    "note": "12 隻のうち 11 隻が退役し、1 隻（錦江 PGG-610）が残る（英 WP の情報欄）"
+    "note": "12 隻のうち 11 隻が退役し、1 隻が残る（英 WP の情報欄）。残るのは金江（PGG-610）で、1 番艦の錦江（PGG-603）は 2021-02-01 に退役した（中 WP）"
   },
   {
     "id": "TW-cls-kh6",
@@ -33246,13 +33318,23 @@
     ],
     "name_local": [
       {
-        "v": "Hai Shih",
+        "v": "海獅級",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-guppy"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "茄比級（GUPPY 級）の別名として載る。英 WP の一覧は Hai Shih と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海獅級",
+        "src": [
+          "TW-WZ-guppy"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -33473,7 +33555,7 @@
         "note": "前 6・後 4。砲はすべて撤去"
       }
     ],
-    "note": "1945〜1946 年に米海軍で就役したテンチ級を 1973 年に台湾が取得した。諸元は英 WP「USS Cutlass」の GUPPY II の欄（米海軍での値）。艦級の漢字名・日本語名は読めた頁に無いので置いていない。建造所は米国の分の場所の行（ポーツマス海軍工廠・クランプ造船所）を指す",
+    "note": "1945〜1946 年に米海軍で就役したテンチ級を 1973 年に台湾が取得した。諸元は英 WP「USS Cutlass」の GUPPY II の欄（米海軍での値）。建造所は米国の分の場所の行（ポーツマス海軍工廠・クランプ造船所）を指す",
     "builders": [
       {
         "v": "US-place-portsmouth-nsy",
@@ -33771,13 +33853,23 @@
     ],
     "name_local": [
       {
-        "v": "Yung Jin",
+        "v": "永靖級",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-yungjin"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "英 WP の一覧は Yung Jin と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "永靖級",
+        "src": [
+          "TW-WZ-yungjin"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -34432,13 +34524,23 @@
     ],
     "name_local": [
       {
-        "v": "Hsu Hai",
+        "v": "旭海",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-hsuhai"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "1 隻だけの級で、艦名。英 WP の一覧は Hsu Hai と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "旭海",
+        "src": [
+          "TW-WZ-hsuhai"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -34695,13 +34797,23 @@
     ],
     "name_local": [
       {
-        "v": "Chung He",
+        "v": "中和級",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-chungho"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "英 WP の一覧は Chung He と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中和級",
+        "src": [
+          "TW-WZ-chungho"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -34922,13 +35034,23 @@
     ],
     "name_local": [
       {
-        "v": "Chung Hai",
+        "v": "中海級",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-chunghai"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "英 WP の一覧は Chung Hai と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中海級",
+        "src": [
+          "TW-WZ-chunghai"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -35514,13 +35636,23 @@
     ],
     "name_local": [
       {
-        "v": "Da-Quan",
+        "v": "達觀",
         "src": [
-          "TW-WE-LIST"
+          "TW-WZ-takuan"
         ],
         "conf": "medium",
-        "asof": "2026-11-30",
-        "note": "繁体字の艦級名は読めた頁に無い。一覧の表記"
+        "asof": "2026-12-22",
+        "note": "1 隻だけの級で、艦名。英 WP の一覧は Da-Quan と書く"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "達観",
+        "src": [
+          "TW-WZ-takuan"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -37457,7 +37589,7 @@
         "asof": "2026-12-12"
       }
     ],
-    "note": "1 番艦（張英実）は 2025-10-22 進水、引き渡しは 2027 年の予定（英 WP）"
+    "note": "1 番艦（蔣英実）は 2025-10-22 進水、引き渡しは 2027 年の予定（英 WP）"
   },
   {
     "id": "KR-cls-KSS-II",
@@ -39849,7 +39981,7 @@
         "note": "785"
       }
     ],
-    "note": "現役の艦（782・783・785）は Batch-V・VI。建造所は英 WP の現役の表にある 2 隻のもの。退役・移管済みの艦（コロンビア・エジプト・ペルー・フィリピン・ベトナム）は艦番号の再使用が無いので入れない"
+    "note": "現役の艦（783・785）は Batch-VI。782 光明は 2025 年 12 月に退役した。建造所は英 WP の現役の表にある 2 隻のもの。退役・移管済みの艦（コロンビア・エジプト・ペルー・フィリピン・ベトナム）は艦番号の再使用が無いので入れない"
   },
   {
     "id": "KR-cls-PKG",
@@ -47767,13 +47899,13 @@
     ],
     "name_local": [
       {
-        "v": "Sin Hung / Ku Song",
+        "v": "신흥급",
         "src": [
-          "KP-WE-list"
+          "KP-WK-kpn"
         ],
-        "conf": "low",
-        "asof": "2026-12-12",
-        "note": "読んだ出典にハングルの表記が無いので、出典のローマ字の表記"
+        "conf": "medium",
+        "asof": "2025-04-09",
+        "note": "英 WP の一覧は Sin Hung／Ku Song と書く"
       }
     ],
     "name_ja": [
@@ -48351,13 +48483,13 @@
     ],
     "name_local": [
       {
-        "v": "Chaho",
+        "v": "차호급",
         "src": [
-          "KP-WE-list"
+          "KP-WK-kpn"
         ],
-        "conf": "low",
-        "asof": "2026-12-12",
-        "note": "読んだ出典にハングルの表記が無いので、出典のローマ字の表記"
+        "conf": "medium",
+        "asof": "2025-04-09",
+        "note": "英 WP の一覧は Chaho と書く"
       }
     ],
     "name_ja": [
@@ -48693,13 +48825,13 @@
     ],
     "name_local": [
       {
-        "v": "Yukto",
+        "v": "육토",
         "src": [
-          "KP-WE-list"
+          "KP-WK-kpn"
         ],
-        "conf": "low",
-        "asof": "2026-12-12",
-        "note": "読んだ出典にハングルの表記が無いので、出典のローマ字の表記"
+        "conf": "medium",
+        "asof": "2025-04-09",
+        "note": "英 WP の一覧は Yukto と書く"
       }
     ],
     "name_ja": [

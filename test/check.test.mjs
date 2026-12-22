@@ -1324,10 +1324,13 @@ test('4b：建造順の分からない 039C の艇は入れない', () => {
   assert.ok(!dataRows().ships.some((s) => s.id.startsWith('CN-ship-039C-')));
 });
 
-test('4b：636A の 9 隻は艦級・艦番号・艦名とも low', () => {
+test('4b：636A の 9 隻は、番号と艦名を 1 行ずつ結ぶ表が 3 つの頁（WE-LIST・WE-636・WZ-636）でそろうので艦級・艦番号・艦名とも medium', () => {
   const ships = dataRows().ships.filter((s) => s.class[0].v === 'CN-cls-636A');
   assert.equal(ships.length, 9);
-  for (const s of ships) for (const k of ['class', 'hull_numbers', 'name_ja']) assert.equal(s[k][0].conf, 'low', `${s.id} ${k}`);
+  for (const s of ships) for (const k of ['class', 'hull_numbers', 'name_ja']) {
+    assert.equal(s[k][0].conf, 'medium', `${s.id} ${k}`);
+    assert.deepEqual(s[k][0].src, ['WE-LIST', 'WE-636', 'WZ-636'], `${s.id} ${k}`);
+  }
 });
 
 test('4b：884 の旧番号は接頭辞（南運）付き、302・506 の就役は 1980 年代の幅', () => {
@@ -1948,12 +1951,12 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の中国の 57 艦級に 407 claim（武装 198・搭載機器 121・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを足した）', () => {
+test('7・8：data/ の中国の 57 艦級に 412 claim（武装 198・搭載機器 126・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
   const data = stage7();
   data.classes = data.classes.filter((c) => c.country === 'CN');
   assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 57);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
-  assert.deepEqual(EQUIP.map(n), [198, 121, 58, 8, 2, 20]);
+  assert.deepEqual(EQUIP.map(n), [198, 126, 58, 8, 2, 20]);
 });
 
 test('7・8：data/ の 003 のカタパルト数は運営の推定（EST-OPS）・medium・note に推定。high にすると弾く', () => {
@@ -2284,11 +2287,11 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
-test('9：data/ の装備の表は 100 行、性能の claim は 507。参照を付けた艦級の claim は 231（武装 136・搭載機器 95）', () => {
+test('9：data/ の装備の表は 100 行、性能の claim は 523。参照を付けた艦級の claim は 235（武装 136・搭載機器 99）', () => {
   const data = eqData();
   assert.equal(data.equipment.length, 100);
-  assert.equal(perfCount(data.equipment), 507);
-  assert.equal(refClaims(data).length, 231);
+  assert.equal(perfCount(data.equipment), 523);
+  assert.equal(refClaims(data).length, 235);
   assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 136);
 });
 
@@ -2304,12 +2307,16 @@ test('9：data/ の装備の ID は <国>-eq-<型式> で、国は開発・製�
   assert.equal(byId.get('CN-eq-YJ-18A').variant_of[0].v, 'CN-eq-YJ-18');
 });
 
-test('9：data/ の海紅旗-9・海紅旗-16 の射程・射高は陸上型・輸出型の数字として role を持つ', () => {
+test('9：data/ の海紅旗-9・海紅旗-16 の射程・射高は陸上型・輸出型・艦載型の別を role に持つ', () => {
   const data = eqData();
   for (const id of ['CN-eq-HHQ-9', 'CN-eq-HHQ-9B', 'CN-eq-HHQ-16']) {
     const p = data.equipment.find((e) => e.id === id).perf;
     for (const k of ['range_km', 'altitude_km', 'altitude_m']) {
-      for (const x of p[k] ?? []) assert.match(x.role ?? '', /陸上型|輸出型/, `${id} ${k} ${JSON.stringify(x.v)}`);
+      for (const x of p[k] ?? []) {
+        // 艦載型の射程は、艦級の頁と日 WP の海紅旗-16 の頁の値だけ（role に「艦載型」と書く）
+        assert.match(x.role ?? '', /陸上型|輸出型|^艦載型$/, `${id} ${k} ${JSON.stringify(x.v)}`);
+        if (x.role === '艦載型') assert.ok(x.src.every((s) => ['WE-052B', 'WE-052C', 'WZ-052C', 'WJ-HQ16'].includes(s)), id);
+      }
     }
   }
 });
@@ -2340,11 +2347,13 @@ test('9：data/ の型として決まる弾数は装備の行に置く（730・1
   assert.deepEqual(rounds('RU-eq-AK-630'), [[2000, 'AK-630M'], [1000, 'AK-630M の予備']]);
 });
 
-test('9：data/ の疑わしい数字は low のまま note に疑いを書いて載せる（鷹撃-18 の重さの WZ・海紅旗-10 の重さ）', () => {
+test('9：data/ の疑わしい数字は low のまま note に疑いを書いて載せる（海紅旗-10 の重さ）。鷹撃-18 の弾頭の重さを弾の重さに入れない', () => {
   const data = eqData();
   const yj18 = data.equipment.find((e) => e.id === 'CN-eq-YJ-18').perf.mass_kg;
-  assert.deepEqual(yj18.map((x) => [x.v, x.src.join(), x.conf]), [[1579, 'WE-YJ18', 'medium'], [{ min: 300, max: 330 }, 'WZ-YJ18', 'low']]);
-  assert.ok(yj18[1].note.includes('誤りのおそれ'));
+  // WZ-YJ18 の 300〜330 kg は「弹头量」（弾頭の重さ）の欄の値。弾の重さに入れない
+  assert.deepEqual(yj18.map((x) => [x.v, x.src.join(), x.conf]), [[1579, 'WE-YJ18', 'medium']]);
+  const wh = data.equipment.find((e) => e.id === 'CN-eq-YJ-18').perf.warhead_kg;
+  assert.deepEqual(wh.filter((x) => x.src.includes('WZ-YJ18')).map((x) => [x.v, x.conf]), [[{ min: 300, max: 330 }, 'low']]);
   const hq10 = data.equipment.find((e) => e.id === 'CN-eq-HHQ-10').perf.mass_kg[0];
   assert.equal(hq10.conf, 'low');
   assert.ok(hq10.note.includes('軽すぎる'));
