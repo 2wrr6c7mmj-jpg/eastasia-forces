@@ -516,22 +516,33 @@ test('拡大の枠を組み直しても「自動で回す」のボタンの受�
   assert.ok(!/rotBtn\?\.addEventListener/.test(js), '受け手を足し続ける');
 });
 
-test('立体の粗い外形（tools/holo_rough.py）：説明書から読んだ数・流用・推定の行と、崩れた出典を止める', () => {
+test('立体の粗い外形（tools/holo_rough.py）：説明書・写真から読んだ数・流用・推定の行と、崩れた出典を止める', () => {
   const spec = readJson('profiles/tools/holo_rough.json').classes;
   const hand = new Map(readJson('profiles/holo/hand/index.json').drawn.map((r) => [r.class, r]));
   const ids = new Set(ships.map((s) => s.id));
+  const specs = new Map(readJson('data/classes.json').map((c) => [c.id, c.specs]));
   for (const [id, e] of Object.entries(spec)) {
-    assert.ok(['drawing', 'borrow', 'estimate', 'length'].includes(e.kind), id);
+    assert.ok(['drawing', 'photo', 'borrow', 'estimate', 'length'].includes(e.kind), id);
     assert.ok(ids.has(id), `${id}：粗い外形を書いたのに立体の行が無い`);
+    // 測った全長・全幅・喫水：データに値が無いときだけ使い、推定の印を付ける
+    for (const [key, k, name] of [['length_m', 'L', '全長'], ['beam_m', 'B', '全幅'], ['draft_m', 'T', '喫水']]) {
+      if (e[key] === undefined) continue;
+      assert.ok(Number.isFinite(e[key]) && e[key] > 0, `${id}：${key} が数でない`);
+      if (specs.get(id)?.[key]?.length) continue;
+      const s = ships.find((x) => x.id === id);
+      assert.equal(s[k], e[key], `${id}：立体の行の${name}が holo_rough.json と合わない（python3 profiles/tools/holo_data.py）`);
+      assert.ok(s.est.includes(name), `${id}：${name}に推定の印が無い`);
+    }
     if (e.kind === 'length') continue;
     const row = hand.get(id);
     assert.ok(row && row.method === 'hand' && row.rough === e.kind, `${id}：hand/index.json の行が holo_rough.json と合わない`);
     assert.ok(typeof e.note === 'string' && e.note.length > 5, `${id}：注が無い`);
-    if (e.kind === 'drawing') {
-      // 説明書は数だけを持つ（図や画像の参照を持たない）
-      assert.equal(row.source.license, 'model-manual', id);
+    if (e.kind === 'drawing' || e.kind === 'photo') {
+      // 説明書・写真は数だけを持つ（図や画像の参照を持たない）
+      assert.equal(row.source.license, e.kind === 'photo' ? 'photo-read' : 'model-manual', id);
+      assert.deepEqual([row.source.author, row.source.name], [e.source.author, e.source.name], `${id}：出典が hand/index.json と違う（python3 profiles/tools/holo_rough.py）`);
       assert.ok(Array.isArray(e.outline) && e.outline.length >= 4 && e.outline.every((p) => p.length === 2 && p.every(Number.isFinite)), id);
-      assert.ok(!/\.(png|jpe?g|pdf)\b/i.test(JSON.stringify(e)), `${id}：図のファイルを指している`);
+      assert.ok(!/\.(png|jpe?g|webp|pdf)\b/i.test(JSON.stringify(e)), `${id}：図のファイルを指している`);
     }
     if (e.kind === 'borrow') assert.ok(ids.has(e.from) && spec[e.from]?.kind !== 'borrow', `${id}：流用元 ${e.from} が無いか、流用の流用`);
   }
@@ -542,5 +553,14 @@ test('立体の粗い外形（tools/holo_rough.py）：説明書から読んだ�
   assert.throws(() => profileMeta({ ...ok, source: { ...ok.source, license: 'CC-BY-4.0' } }, '<svg></svg>'), /利用条件/);
   assert.throws(() => profileMeta({ ...ok, source: { ...ok.source, license: 'ops-estimate' } }, '<svg></svg>'), /利用条件/);
   assert.throws(() => profileMeta({ ...ok, method: 'auto' }, '<svg></svg>'), /手描きの図/);
+  // 写真から読んだ数：利用条件は photo-read だけ。元の頁は持たず、作者と写真の名を出す
+  const photo = { class: 'X', method: 'hand', source: { kind: 'photo', author: 'A', name: 'N', license: 'photo-read' } };
+  const pm = profileMeta(photo, '<svg></svg>');
+  assert.equal(pm.page, null);
+  assert.equal(pm.credit, '側面図の元：A の写真・図（N）から読んだ数で起こした粗い外形（写真・図は持たない）');
+  assert.throws(() => profileMeta({ ...photo, source: { ...photo.source, license: 'model-manual' } }, '<svg></svg>'), /利用条件/);
+  assert.throws(() => profileMeta({ ...photo, source: { ...photo.source, license: 'CC-BY-4.0' } }, '<svg></svg>'), /利用条件/);
+  assert.throws(() => profileMeta({ ...ok, source: { ...ok.source, license: 'photo-read' } }, '<svg></svg>'), /利用条件/);
+  assert.throws(() => profileMeta({ ...photo, method: 'auto' }, '<svg></svg>'), /手描きの図/);
   assert.throws(() => profileMeta({ ...ok, source: { kind: 'jso_pdf', pdf: 'https://x.example/a.pdf', license: 'model-manual' } }, '<svg><text x="8" y="10">原写真：統幕</text></svg>'), /利用条件/);
 });
