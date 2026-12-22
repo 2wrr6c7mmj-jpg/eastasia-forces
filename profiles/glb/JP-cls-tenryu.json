@@ -1,0 +1,299 @@
+{
+ "class": "JP-cls-tenryu",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「ATS-4203 Tenryū」（Yokohama1998、艦番号 4203、右舷のほぼ真横。真横から約 11° 前寄り）",
+   "url": "https://commons.wikimedia.org/wiki/File:ATS-4203_Tenry%C5%AB.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "date": "2016-04-15"
+  },
+  {
+   "id": "W1",
+   "kind": "satellite",
+   "name": "衛星画像（Esri World Imagery Wayback、版 56102）の、呉の桟橋の艦（長さの実測 106.3 m、格納庫の上の大きい白い覆い・マストの下の両舷の覆い・前の砲の位置が写真と同じ。並びに短いくろべ型が居る）",
+   "where": "呉（海上自衛隊の桟橋）",
+   "gsd_m": 0.247,
+   "terms": "Esri World Imagery。画像は保存・公開しない。甲板の縁の幅と物の位置の数だけを読んだ"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体とヘリ甲板",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（ほぼ真横）：舷の縁の高さ（艦尾 4.5 m、中央 4.5〜4.9 m、艦首 6.6 m）・艦首の材（水線で 101.5 m）・艦尾の端。甲板の縁の半幅は衛星画像（W1）で、最大をデータの全幅 16.5 m にそろえた。データの喫水 8.6 m は、写真の中央の乾舷 約 4.7 m と合わせると深さ（型深さ）に当たる値とみられる（データの注にも書き違いの疑いがある）ので使わず、水線より下は喫水 4 m の推定。舵・推進器は置かない"
+  },
+  {
+   "node": "ss-01-lower",
+   "kind": "superstructure",
+   "name": "1 甲板の甲板室（舷から内へ引いた壁）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：01 甲板の張り出し（6.8 m）の下の暗い通路の奥の壁。左右の位置は推定"
+  },
+  {
+   "node": "ss-01-deck",
+   "kind": "superstructure",
+   "name": "01 甲板の張り出し（舷の側の通路の上）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：格納庫の壁の下の縁の線（29.9〜57.4 m、6.8〜7.0 m）。幅は衛星画像の格納庫の屋根の縁（中心線から約 6.6 m）"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫（ヘリ甲板の前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：後ろの縁（28.4 m、下は 29.9 m）、屋根（10.75 m）、前の縁（43.9 m）。幅は衛星画像の屋根の縁。後ろの扉は写真では見えないので作らない"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "格納庫と煙突の間の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：格納庫の前の一段引いた面（43.9〜46.9 m、10.7 m まで、窓 2 つ）。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：側面（46.4〜52.6 m、14.9 m まで）と前の面。幅は衛星画像の暗い頭の範囲（中心線の両側に約 2.7 m）"
+  },
+  {
+   "node": "ss-aft-of-gap",
+   "kind": "superstructure",
+   "name": "煙突の前の低い甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：53.6〜57.4 m、9.5 m まで。すぐ前は甲板まで空いたすき間（57.4〜59.6 m）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-1",
+   "kind": "superstructure",
+   "name": "前部の甲板室（1 段目、前は丸い）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：後ろの縁（59.65 m）と前の面（79.8 m）。前の丸い平面は衛星画像の屋根の前の縁の形"
+  },
+  {
+   "node": "ss-fwd-2",
+   "kind": "superstructure",
+   "name": "前部の甲板室（2 段目、舷の側の壁）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：右舷の平らな壁（59.65〜71.4 m、10.9 m の線まで）。左舷は右舷と同じとした"
+  },
+  {
+   "node": "ss-wheelhouse",
+   "kind": "superstructure",
+   "name": "艦橋（前は丸い）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：窓の帯（9.4〜10.35 m、前へ回り込む）と上の縁（11.9 m）。幅は衛星画像の屋根の縁（中心線から約 4.8 m）"
+  },
+  {
+   "node": "ss-fwd-3",
+   "kind": "superstructure",
+   "name": "マストの下の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：10.9 m の線の上の壁（後ろの部分は 12.9 m、64.4 m から前は 14.5 m まで）。幅は衛星画像の範囲からの推定"
+  },
+  {
+   "node": "ss-dome-platform-stbd",
+   "kind": "superstructure",
+   "name": "白い覆いの台（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：59.1〜64.5 m、13.1 m の張り出す台。左右の範囲は衛星画像"
+  },
+  {
+   "node": "ss-dome-platform-port",
+   "kind": "superstructure",
+   "name": "白い覆いの台（左舷）",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像：左舷にも白い覆いがある。台は右舷と同じとした"
+  },
+  {
+   "node": "ss-tower",
+   "kind": "superstructure",
+   "name": "マストの塔",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：59.1〜65.7 m から上で細り、20.7 m まで。左右の幅は推定"
+  },
+  {
+   "node": "eq-fwd-supports",
+   "kind": "equipment",
+   "name": "白い覆いの台の支え",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の台の下の影からの推定"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：右舷の側と前へ回り込む黒い窓の帯（9.4〜10.35 m）。枚数はおよそで、左舷は右舷と同じとした"
+  },
+  {
+   "node": "eq-mid-windows",
+   "kind": "equipment",
+   "name": "格納庫の前の面の窓",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：46 m の小さい四角 2 つ。左舷は右舷と同じとした"
+  },
+  {
+   "node": "eq-funnel-slit",
+   "kind": "equipment",
+   "name": "煙突の側の細い開口",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：13.5 m の細い横の黒い線。左舷は右舷と同じとした"
+  },
+  {
+   "node": "eq-dome-big",
+   "kind": "equipment",
+   "name": "大きい白い覆い（格納庫の屋根の左舷寄り）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（円い頭の筒、13.3〜17.0 m）と衛星画像の両方で読めた位置（32.9 m、左舷へ 5.2 m）。何の覆いかは読めない。下の台の形は推定"
+  },
+  {
+   "node": "eq-dome-mast",
+   "kind": "equipment",
+   "name": "白い覆い（マストの下の両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（右舷。中心 16.0 m）と衛星画像（両舷。中心線から約 5 m）で読めた。何の覆いかは読めない"
+  },
+  {
+   "node": "eq-dome-bridge",
+   "kind": "equipment",
+   "name": "白い覆い（艦橋の上の台）と台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（中心 15.35 m、台の下の面 14.3 m、柱）と衛星画像の両方で読めた位置（77.6 m）。何の覆いかは読めない"
+  },
+  {
+   "node": "eq-mast-lattice",
+   "kind": "equipment",
+   "name": "塔の上の格子のマスト",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：塔の頭（20.7 m）から 28 m までの格子。組み方と左右の幅は推定"
+  },
+  {
+   "node": "eq-mast-platforms",
+   "kind": "equipment",
+   "name": "マストの台と腕",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：26.1 m（57〜61 m）と 28.0 m（57.3〜62.9 m）の台。左右の幅は推定"
+  },
+  {
+   "node": "eq-topmast",
+   "kind": "equipment",
+   "name": "マストの頭の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：マストの後ろの細い柱（36.2 m まで）と頭の小さい皿、支え"
+  },
+  {
+   "node": "eq-director-low",
+   "kind": "equipment",
+   "name": "丸い機器（塔の前の下の段。射撃指揮装置とみられる）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：中心 22.7 m・径 約 2.4 m の丸い塊と、下の台（20.3 m）。データの射撃指揮装置（81式2型-22D）とみたのは運営の読み"
+  },
+  {
+   "node": "eq-antenna-high",
+   "kind": "equipment",
+   "name": "丸みのある機器（塔の前の上の段。レーダーとみられる）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：中心 24.7 m の塊（63〜65.7 m）と、下の台（22.1〜23.4 m）。データのレーダー OPS-14 とみたのは運営の読みで、形は写真の大きさに合わせた"
+  },
+  {
+   "node": "eq-aft-lattice",
+   "kind": "equipment",
+   "name": "格納庫の屋根の格子の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：37.9 m の三脚の形の柱（16.3 m まで）。左右の位置と組み方は推定"
+  },
+  {
+   "node": "eq-poles",
+   "kind": "equipment",
+   "name": "棒のアンテナ（煙突の前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：55.3 m と 56.4 m の細い柱（17.9 m・15.8 m まで）。左右の位置は推定"
+  },
+  {
+   "node": "eq-side-posts",
+   "kind": "equipment",
+   "name": "01 甲板の張り出しの柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：通路の柱の並び。間隔はおよそ"
+  },
+  {
+   "node": "eq-gun-base",
+   "kind": "equipment",
+   "name": "砲の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：砲塔の足元（6.2 m）。径は推定。衛星画像の周りの円は塗装とみて作らない"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像：前の甲板の暗い物（93〜94 m）。形と高さは推定"
+  },
+  {
+   "node": "eq-fwd-bitts",
+   "kind": "equipment",
+   "name": "前の甲板の係船柱",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像の小さい暗い点に合わせた推定"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：艦首の右舷の錨（99.8〜101.3 m、3.5〜4.7 m）。外板の面に沿わせた。左舷は右舷と同じとした。太さは推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "76 mm 単装砲（オート・メラーラ 76 mm）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：砲塔（85.6〜88.4 m、8.6 m まで）と前へ出る砲身。データの武装（1 門）。形は部品の表。砲身は水平に置く（写真ではわずかに上を向く）"
+  }
+ ],
+ "note": "てんりゅう（4203）の写真 1 枚（幅 500 px）と衛星画像 1 枚の、同じ物の点（艦首・艦尾の隅・水線・白い覆い 3 か所・砲・マスト）から写真の向きを解き、前後と高さを写真で、幅を衛星画像で読んだ。衛星画像では艦番号が読めず、長さと覆いの位置から艦級を読んだ。写真は小さく、背景の建物と重なる所（格納庫の屋根の縁・艦橋の上）は読み切れない。左舷の側の写真は無い。くろべ型とは覆い・塔・艦橋の形が違うので、形は写していない"
+}
