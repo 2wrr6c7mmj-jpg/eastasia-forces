@@ -1,0 +1,266 @@
+{
+ "class": "TW-cls-haishih",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "Shipbucket の図（作者 Darth Panda、Hai Shih、1973 年の姿、右舷の側面）。手を加えた：図から読んだ数で立体に起こした",
+   "url": "https://shipbucket.com/drawings/808",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "艇体（耐圧殻と両脇のタンクの覆い）",
+   "src": "D1",
+   "conf": "B",
+   "note": "艇底・艇尾の丸い端・丸い艇首（GUPPY II の改装後の形）の側面の線は図から 0.15 m 刻みで読んだ。高さの 0 は図の赤い塗りの上の縁で、艇底は −5.26 m。水線は、艇底がデータの喫水 5.2 m になる高さに置いた（wl_shift ＋0.06 m。塗り分けの線と 0.1 m 以内で合う）。平面の図は無く、半幅の前後の細り・断面は推定。全幅はデータの 7.4 m に合わせた（データの注：元の表記は 27 ft 4 in＝8.33 m で換算が合わない。建造時の欄は 8.33 m。実艦の艇体はこの立体より広い見込み）"
+  },
+  {
+   "node": "ss-casing",
+   "kind": "superstructure",
+   "name": "覆いの甲板（後ろの段）",
+   "src": "D1",
+   "conf": "B",
+   "note": "図：側面の下の縁の線（高さ 0.9 m）と甲板の線（艦尾から 8〜83 m、高さ 2.1 m）。前の端は艇首の艇体の中へ入る。幅（最大 4.1 m）は推定"
+  },
+  {
+   "node": "ss-casing-fwd",
+   "kind": "superstructure",
+   "name": "覆いの甲板（司令塔から前の少し高い所）",
+   "src": "D1",
+   "conf": "B",
+   "note": "図：側面の甲板の線が司令塔の下から前へ 2.1 m から 2.6 m へ上がる。幅は推定"
+  },
+  {
+   "node": "ss-sail",
+   "kind": "superstructure",
+   "name": "司令塔（セイル）",
+   "src": "D1",
+   "conf": "B",
+   "note": "図：側面の前後（根元 50.4〜62.5 m、上 52.3〜61.8 m。後ろの縁は前へ傾き、上の後ろに 0.5 m の段）と上の端 10.0 m。幅 2.4 m と水滴の平面は推定"
+  },
+  {
+   "node": "eq-rudder",
+   "kind": "equipment",
+   "name": "縦舵",
+   "src": "D1",
+   "conf": "B",
+   "note": "図：側面の前後 1.0〜5.7 m、下の端 −4.6 m。厚さは推定"
+  },
+  {
+   "node": "eq-stern-plane-s",
+   "kind": "equipment",
+   "name": "艇尾の横舵（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の前後 2.3〜4.2 m・高さ −2.5 m（縦舵を横切る細い線）。張り出し（中心線から 2.7 m）は推定"
+  },
+  {
+   "node": "eq-stern-plane-p",
+   "kind": "equipment",
+   "name": "艇尾の横舵（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の前後 2.3〜4.2 m・高さ −2.5 m（縦舵を横切る細い線）。張り出し（中心線から 2.7 m）は推定"
+  },
+  {
+   "node": "eq-propellers",
+   "kind": "equipment",
+   "name": "推進器（2 軸）と軸・支え",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の推進器（5.0 m、半径 0.85 m）と軸（14.6 m まで、高さ −2.5 m）。2 軸はテンチ級の形、中心線からの 1.45 m と翼の数（4）・支えは推定"
+  },
+  {
+   "node": "eq-bilge-keel-s",
+   "kind": "equipment",
+   "name": "ビルジキール（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 27.6〜68.9 m、高さ −4.2〜−4.5 m の細長い線。張り出し 0.4 m は推定"
+  },
+  {
+   "node": "eq-bilge-keel-p",
+   "kind": "equipment",
+   "name": "ビルジキール（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 27.6〜68.9 m、高さ −4.2〜−4.5 m の細長い線。張り出し 0.4 m は推定"
+  },
+  {
+   "node": "eq-keel-dome",
+   "kind": "equipment",
+   "name": "艇首の下のソナーの覆い",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 86.0〜89.0 m、下の端 −5.4 m の箱形の覆い。用途は形と位置からの推定、幅は推定"
+  },
+  {
+   "node": "eq-periscope",
+   "kind": "equipment",
+   "name": "潜望鏡（上げた姿）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 58.0 m（上の端 13.4 m）。太さは推定"
+  },
+  {
+   "node": "eq-radar",
+   "kind": "equipment",
+   "name": "司令塔の上の T 形のアンテナ",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 58.7 m（上の端 11.4 m）。向きは図のまま（前後）。太さは推定"
+  },
+  {
+   "node": "eq-antenna-base",
+   "kind": "equipment",
+   "name": "司令塔の上の後ろの空中線の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 54.9〜56.1 m の黒い台（上の端 10.5 m）。張った線は置かない"
+  },
+  {
+   "node": "eq-sail-staff",
+   "kind": "equipment",
+   "name": "司令塔の上の旗の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 60.1 m（上の端 12.4 m）。旗は置かない"
+  },
+  {
+   "node": "eq-bow-sonar-drum",
+   "kind": "equipment",
+   "name": "前甲板の太い筒（ソナーの覆い）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 80.4〜81.8 m（甲板の上 1.1 m）の筒。用途は形と位置からの推定。径は図の前後の幅、左右は中心線とした"
+  },
+  {
+   "node": "eq-buoys",
+   "kind": "equipment",
+   "name": "甲板の浮標（前後 2 つ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 11.8 m・84.4 m の真鍮色の頭（甲板の上 0.7 m）。左右は中心線とした"
+  },
+  {
+   "node": "eq-bollards",
+   "kind": "equipment",
+   "name": "係船の柱（5 か所）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 10.0・13.7・38.3・45.8・88.1 m の小さな柱。左右の位置と径は推定"
+  },
+  {
+   "node": "eq-capstans",
+   "kind": "equipment",
+   "name": "甲板の低い台（後ろ・司令塔の前・前甲板）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 17.1〜18.0 m・63.7 m・77.7〜78.9 m の低い出っ張り。左右は中心線、幅は推定"
+  },
+  {
+   "node": "eq-bow-plane-s",
+   "kind": "equipment",
+   "name": "艇首の潜舵（畳んだ姿）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 82.0〜84.6 m の台形の板（艇側に畳んだ姿）。外板に沿わせた。厚さは推定"
+  },
+  {
+   "node": "eq-bow-plane-p",
+   "kind": "equipment",
+   "name": "艇首の潜舵（畳んだ姿）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の 82.0〜84.6 m の台形の板（艇側に畳んだ姿）。外板に沿わせた。厚さは推定"
+  },
+  {
+   "node": "eq-tube-shutter-1-s",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 1 段目）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-tube-shutter-1-p",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 1 段目）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-tube-shutter-2-s",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 2 段目）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-tube-shutter-2-p",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 2 段目）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-tube-shutter-3-s",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 3 段目）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-tube-shutter-3-p",
+   "kind": "equipment",
+   "name": "艇首の魚雷発射管の扉（上から 3 段目）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇首の 3 段の扉の線（88.5 m から前）。片舷 3 枚で、データの前 6 門と合う"
+  },
+  {
+   "node": "eq-stern-shutter-1-s",
+   "kind": "equipment",
+   "name": "艇尾の魚雷発射管の扉（上から 1 段目）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇尾の 2 段の扉の線（0.9〜3.1 m）。片舷 2 枚で、データの後ろ 4 門と合う"
+  },
+  {
+   "node": "eq-stern-shutter-1-p",
+   "kind": "equipment",
+   "name": "艇尾の魚雷発射管の扉（上から 1 段目）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇尾の 2 段の扉の線（0.9〜3.1 m）。片舷 2 枚で、データの後ろ 4 門と合う"
+  },
+  {
+   "node": "eq-stern-shutter-2-s",
+   "kind": "equipment",
+   "name": "艇尾の魚雷発射管の扉（上から 2 段目）（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇尾の 2 段の扉の線（0.9〜3.1 m）。片舷 2 枚で、データの後ろ 4 門と合う"
+  },
+  {
+   "node": "eq-stern-shutter-2-p",
+   "kind": "equipment",
+   "name": "艇尾の魚雷発射管の扉（上から 2 段目）（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図：側面の艇尾の 2 段の扉の線（0.9〜3.1 m）。片舷 2 枚で、データの後ろ 4 門と合う"
+  }
+ ],
+ "note": "Shipbucket の図（右舷の側面、Hai Shih、1973 年の姿。GUPPY II の改装後）から、艇体・司令塔・舵・推進器・甲板の小物の前後と高さを読んで立体に起こした（図の全長をデータの 93.6 m に合わせ、1 画素 0.15 m）。平面の図が無いので、幅・断面は推定（確度 C）。全幅はデータの 7.4 m（換算の合わない値。建造時の欄は 8.33 m）に合わせたので、実艦より細い見込み。水線は、艇底がデータの喫水 5.2 m になる高さに置いた。同じ艦級の海豹（SS-792）の艇首は尖った形で、この立体は海獅（SS-791）の丸い艇首。張った空中線・手すり・旗は置いていない。写真では照合していない"
+}
