@@ -2,218 +2,444 @@
  "class": "CN-cls-926",
  "sources": [
   {
-   "id": "P1",
+   "id": "D1",
    "kind": "photo",
-   "name": "防衛省統合幕僚監部の報道発表（2016-06-17）の写真（ダーラオ級潜水艦救難艦 867、左舷の真横）。加工して作成（写真から数値を読んだ）",
+   "name": "DVIDS 2756048「Forty Ships and Submarines Steam in Close Formation During RIMPAC - Chang Dao (867)」（867 長島、右舷のほぼ横。右舷の前の斜め上の 2756374 も使った。U.S. Navy photo by Petty Officer 1st Class Ace Rheaume）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2756048",
+   "date": "2016-07-28"
+  },
+  {
+   "id": "D3",
+   "kind": "photo",
+   "name": "DVIDS 2772455「People’s Republic of China People’s Liberation Army (Navy) submarine rescue ship Chang Dao (867) departs Joint Base Pearl Harbor-Hickam following the conclusion of Rim of the Pacific 2016.」（867、左舷の前。U.S. Navy photo by Petty Officer 1st Class Rebecca Ives）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2772455",
+   "date": "2016-08-05"
+  },
+  {
+   "id": "D4",
+   "kind": "photo",
+   "name": "DVIDS 2756377・2756090「Forty Ships and Submarines Steam in Close Formation During RIMPAC - Chang Dao (867)」（867、左舷の前の斜め上と左舷の横。U.S. Navy photo by Petty Officer 1st Class Ace Rheaume）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2756377",
+   "date": "2016-07-28"
+  },
+  {
+   "id": "J1",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2016-06-17 の写真（ダーラオ級潜水艦救難艦 867、左舷のほぼ真横）",
    "url": "https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf",
-   "license": "PDL1.0（公共データ利用規約 第1.0版）",
-   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
-   "date": "2016-06-17"
+   "date": "2016-06-17",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "J2",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2012-10-04 の写真（864、右舷の斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2012/p20121004.pdf",
+   "date": "2012-10-04",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
   }
  ],
- "src": "P1",
- "conf": "C",
+ "src": "D4",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真（左舷の真横、遠くから）：艦尾の端はほぼ垂直、舷の縁（艦尾〜34 m は 4.9 m、34.6〜113 m は開いた通路の床 4.0 m）、船首楼（117.5 m から 8.6 m、先 9.0 m）、艦首の材（先 135 m・9.0 m から下へ）。写真は船体の下が波に隠れるので、高さは写真の読みに 3.0 m を足した（艦首の先・ヘリ甲板・煙突の高さが ONI の外形の 9.0・14.3・22.3 m と合う値）。水線の前後の端（0.6 m・128 m）は材の線の延長。幅は全幅 18.6 m と型から推定（平面の材料が無い）。水面下（喫水 4.7 m は推定の値）は推定。舵・推進器は置かない"
-  },
-  {
-   "node": "ss-gallery",
-   "kind": "superstructure",
-   "name": "舷の通路の内の壁（60〜113 m）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：舷の開いた通路（床 4.0 m、屋根 6.3 m）の奥。壁の位置は推定"
-  },
-  {
-   "node": "ss-01-deck",
-   "kind": "superstructure",
-   "name": "通路の屋根（01 甲板）",
-   "src": "P1",
+   "src": "D3",
    "conf": "B",
-   "note": "写真：34.6〜116 m の水平の帯（6.3〜6.6 m）。舷まで"
+   "note": "舷の低い上甲板（3.0〜3.75 m）と、117 m から前の船首楼（8.1 → 艦首の先 8.85 m）。艦首の材は水線 127 m。左舷 3 枚・右舷 2 枚の写真と統幕の写真の向きを一緒に解いて読んだ。前の版は高さに 3.0 m を足していたが、真珠湾の写真で水線が見え、舷の高さは艦尾で 3.05 m だった（1.9 m 高すぎた）。水面下と水線の幅は推定（喫水は推定の 4.7 m）"
   },
   {
-   "node": "ss-1",
+   "node": "ss-inner",
    "kind": "superstructure",
-   "name": "上部構造の 1・2 段目（大きい窓の段）",
-   "src": "P1",
+   "name": "舷の通路の内の壁",
+   "src": "D1",
    "conf": "C",
-   "note": "写真：59.5〜113.5 m、6.6〜11.3 m（大きい窓の帯 7.6〜8.5 m、丸窓 10.3 m）。舷の壁と面一と読んだ。幅は推定"
+   "note": "通路の奥行きは推定"
   },
   {
-   "node": "ss-2",
+   "node": "ss-shell",
    "kind": "superstructure",
-   "name": "上部構造の 3 段目（ヘリ甲板の下）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：62〜109.6 m、11.3〜14.0 m（62〜86 m は大きい窓の並ぶ囲い）。幅は推定"
+   "name": "上部構造の外板（窓の帯の段）",
+   "src": "D1",
+   "conf": "A",
+   "note": "61.1 m から前の外板。前の壁は上へ行くほど後ろへ傾く。2016 年の両舷の写真 6 枚の向きを一緒に解いて読んだ"
+  },
+  {
+   "node": "ss-shell-2",
+   "kind": "superstructure",
+   "name": "上部構造の上の段（艦橋の下）",
+   "src": "D4",
+   "conf": "A",
+   "note": "屋根は艦橋の下で 14.2 m、後ろへ低くなる"
+  },
+  {
+   "node": "ss-under-heli",
+   "kind": "superstructure",
+   "name": "飛行甲板の下の内の壁",
+   "src": "D1",
+   "conf": "B",
+   "note": "舷の側は開いた通路"
+  },
+  {
+   "node": "ss-front-low",
+   "kind": "superstructure",
+   "name": "艦橋の前の段",
+   "src": "D4",
+   "conf": "B",
+   "note": "前の面 114 m・屋根 9.4 m"
   },
   {
    "node": "ss-helideck",
    "kind": "superstructure",
-   "name": "ヘリ甲板",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：55.5〜79.5 m、14.0〜14.4 m（縁に網）。後ろの端は上部構造から張り出す。高さは ONI の外形の 14.3 m と合う。幅は推定"
+   "name": "飛行甲板",
+   "src": "D1",
+   "conf": "A",
+   "note": "後ろの端 56.7 m・高さ 13.2 m。後ろの 4 m あまりは下が空いている"
   },
   {
-   "node": "ss-funnel",
+   "node": "ss-bridge-2",
    "kind": "superstructure",
-   "name": "煙突",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：79.5〜87.6 m、頭 21.3 m（後ろ半分がわずかに低い）。1 本と読んだ。幅は推定"
+   "name": "操舵室の後ろの甲板室",
+   "src": "D4",
+   "conf": "B",
+   "note": "屋根 16.35 m、中心線から約 6 m"
   },
   {
-   "node": "ss-3",
+   "node": "ss-wheelhouse",
    "kind": "superstructure",
-   "name": "艦橋の段",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：86〜109.8 m、屋根 18.0 m（艦橋の窓 15.3〜16.6 m）。幅は推定"
+   "name": "操舵室",
+   "src": "D3",
+   "conf": "A",
+   "note": "中心線から 6.7 m、前は中ほどの平らな面と両側の斜めの面。窓の上のひさしは後ろへ傾く"
+  },
+  {
+   "node": "ss-funnel-s",
+   "kind": "superstructure",
+   "name": "煙突（右舷）",
+   "src": "D1",
+   "conf": "A",
+   "note": "左右に 1 本ずつ（中心線から 4.05〜6.3 m、上 20.1 m）"
+  },
+  {
+   "node": "ss-funnel-p",
+   "kind": "superstructure",
+   "name": "煙突（左舷）",
+   "src": "D3",
+   "conf": "A",
+   "note": "左右に 1 本ずつ（中心線から 4.05〜6.3 m、上 20.1 m）"
+  },
+  {
+   "node": "ss-mast-yard",
+   "kind": "superstructure",
+   "name": "マストの下の桁の台",
+   "src": "D3",
+   "conf": "A",
+   "note": "両舷へ 4.2 m"
+  },
+  {
+   "node": "ss-mast-plat",
+   "kind": "superstructure",
+   "name": "マストの上の台",
+   "src": "D3",
+   "conf": "A",
+   "note": "両舷へ 2.3 m"
   },
   {
    "node": "ss-aft-house",
    "kind": "superstructure",
-   "name": "後ろの甲板室（44〜50.5 m）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：44〜50.5 m、13.0 m まで。幅は推定"
+   "name": "飛行甲板の後ろの甲板室",
+   "src": "D1",
+   "conf": "A",
+   "note": "後ろの面 44.8 m・屋根 10.7 m"
   },
   {
-   "node": "eq-gallery-posts",
-   "kind": "equipment",
-   "name": "通路の柱（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：通路の柱の並び。間隔は読める所だけ。右舷は同じと置いた（推定）"
+   "node": "ss-boat-s",
+   "kind": "superstructure",
+   "name": "作業艇（右舷）",
+   "src": "D1",
+   "conf": "A",
+   "note": "両舷に 1 隻ずつ（50〜60 m）"
   },
   {
-   "node": "eq-helideck-braces",
-   "kind": "equipment",
-   "name": "ヘリ甲板の後ろの斜めの支え（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：張り出しを支える斜めの桁。右舷は同じと置いた（推定）"
+   "node": "ss-boat-p",
+   "kind": "superstructure",
+   "name": "作業艇（左舷）",
+   "src": "D3",
+   "conf": "A",
+   "note": "両舷に 1 隻ずつ（50〜60 m）"
   },
   {
-   "node": "eq-funnel-pipes",
+   "node": "ss-rescue-boat",
+   "kind": "superstructure",
+   "name": "救助艇（右舷、橙の艇）",
+   "src": "D1",
+   "conf": "A",
+   "note": "右舷だけ。左舷のこの位置には小さい吊り柱がある"
+  },
+  {
+   "node": "ss-foredeck",
+   "kind": "superstructure",
+   "name": "船首楼の後ろの甲板（通路の屋根の前）",
+   "src": "D4",
+   "conf": "B",
+   "note": "舷の外板とひと続き"
+  },
+  {
+   "node": "ss-fore-side-s",
+   "kind": "superstructure",
+   "name": "艦橋の前の両舷の壁（前へ低くなる）（右舷）",
+   "src": "D3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-fore-side-p",
+   "kind": "superstructure",
+   "name": "艦橋の前の両舷の壁（前へ低くなる）（左舷）",
+   "src": "D3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-gallery-roof",
    "kind": "equipment",
-   "name": "排気筒",
-   "src": "P1",
+   "name": "舷の通路の屋根（上甲板の上の床）",
+   "src": "D3",
+   "conf": "A",
+   "note": "41 m から前、艦首へ向かって高くなる（5.3 → 6.9 m）"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "D3",
+   "conf": "A",
+   "note": "前の面に 7 枚（中ほど 3 枚と斜めの面に 2 枚ずつ）、側面に 3 枚"
+  },
+  {
+   "node": "eq-bridge-wings",
+   "kind": "equipment",
+   "name": "艦橋の両舷の張り出しと手すり",
+   "src": "D3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-front-ports",
+   "kind": "equipment",
+   "name": "前の壁の角窓・扉",
+   "src": "D4",
+   "conf": "B",
+   "note": "上の段 4 枚・下の段 6 枚、その下の段の窓と両端の扉。左右の位置は写真 2 枚から"
+  },
+  {
+   "node": "eq-shell-windows",
+   "kind": "equipment",
+   "name": "上部構造の側面の大きい口と角窓、救命いかだ",
+   "src": "J1",
+   "conf": "A",
+   "note": "大きい口 6 つといかだの口は左舷のほぼ真横の写真（統幕）で読んだ。右舷も同じ並びを写真で確かめた。口は抜けないので枠で示した"
+  },
+  {
+   "node": "eq-gallery",
+   "kind": "equipment",
+   "name": "舷の通路の柱・手すり・舷梯・小さい吊り柱（両舷）",
+   "src": "D3",
+   "conf": "B",
+   "note": "格子の舷梯 2 本ずつ（64〜71 m と 92〜101 m）。扉と箱の位置は写真に近い形"
+  },
+  {
+   "node": "eq-heli-rails",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の柵と、下の通路の柱・手すり・支え",
+   "src": "D1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-deck-marks",
+   "kind": "equipment",
+   "name": "飛行甲板の標識",
+   "src": "J2",
    "conf": "C",
-   "note": "写真：頭の上の黒い筒の並び（22.5 m まで）。本数と位置は推定"
+   "note": "二重の円と前後の線（864 の 2012 年の写真の並び）。大きさは目安"
+  },
+  {
+   "node": "eq-funnel-tops",
+   "kind": "equipment",
+   "name": "煙突の排気筒と前の面の吸気口",
+   "src": "D4",
+   "conf": "A"
   },
   {
    "node": "eq-radome-aft",
    "kind": "equipment",
-   "name": "煙突の前の覆い",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：筒の台の上の球（88.9 m、中心 22.1 m）。中心線からの位置は推定"
-  },
-  {
-   "node": "eq-mast",
-   "kind": "equipment",
-   "name": "マスト（格子）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：格子の塔（96.3〜98.7 m、24.5 m まで）。桁の組み方と幅は推定"
-  },
-  {
-   "node": "eq-mast-top",
-   "kind": "equipment",
-   "name": "マストの台と頭の棒",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：2 段の台（21.0・23.3 m）と棒（27.2 m まで。ONI の外形は 28.3 m）。幅は推定"
+   "name": "衛星通信の覆い（台の上）",
+   "src": "D3",
+   "conf": "A",
+   "note": "87.6 m・中心の高さ 20.6 m、直径 2.35 m"
   },
   {
    "node": "eq-radome-bridge",
    "kind": "equipment",
-   "name": "艦橋の屋根の覆い",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：白い球（104 m、半径 1.0 m）。中心線からの位置は推定"
+   "name": "操舵室の上の白い覆い（左舷寄り）",
+   "src": "D3",
+   "conf": "A",
+   "note": "104.9 m・中心線から左舷へ 5.6 m、直径 2.1 m"
   },
   {
-   "node": "eq-boat-p",
+   "node": "eq-mast",
    "kind": "equipment",
-   "name": "短艇（左舷、50〜59 m）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：甲板室の前の大きい艇（8.4〜10.6 m）。艇体の断面は推定"
+   "name": "マスト（丸い柱）",
+   "src": "D3",
+   "conf": "A",
+   "note": "95.6 m。前の版の格子の塔は誤りで、太い丸い柱だった"
   },
   {
-   "node": "eq-boat-s",
+   "node": "eq-mast-gear",
    "kind": "equipment",
-   "name": "短艇（右舷、50〜59 m）",
-   "src": "P1",
-   "conf": "C",
-   "note": "左舷と同じと置いた（右舷の写真が無い。推定）"
+   "name": "マストの手すり・航海レーダー・空中線・頂の細い塔",
+   "src": "D3",
+   "conf": "A",
+   "note": "頂 31.4 m（撮影時の水線から）。小さい物は写真に近い形"
   },
   {
-   "node": "eq-boat-chocks",
+   "node": "eq-roof-gear",
    "kind": "equipment",
-   "name": "短艇の台（両舷）",
-   "src": "P1",
-   "conf": "C",
-   "note": "艇を甲板に付ける台（形は推定）"
+   "name": "操舵室と後ろの甲板室の屋根の機器（覆い・空中線・手すり・窓）",
+   "src": "D4",
+   "conf": "B"
   },
   {
-   "node": "eq-tower",
+   "node": "eq-aft-house-gear",
    "kind": "equipment",
-   "name": "後ろの格子の台（38〜42.6 m）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：格子の脚と平らな頂（13.8 m）。用途は読めない。中心線の上と置いた（推定）"
+   "name": "後ろの甲板室の上の巻き胴・手すり・扉",
+   "src": "D1",
+   "conf": "B",
+   "note": "屋根の上に丸い胴が並ぶ。数と位置は写真に近い形"
+  },
+  {
+   "node": "eq-boat-gear-s",
+   "kind": "equipment",
+   "name": "作業艇の吊り柱と受け台（右舷）",
+   "src": "D1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-boat-gear-p",
+   "kind": "equipment",
+   "name": "作業艇の吊り柱と受け台（左舷）",
+   "src": "D3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-rescue-boat-gear",
+   "kind": "equipment",
+   "name": "救助艇の操縦席と吊り柱（右舷）",
+   "src": "D1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-crane-port",
+   "kind": "equipment",
+   "name": "小さい旋回の吊り柱（左舷）",
+   "src": "D4",
+   "conf": "B",
+   "note": "48 m・中心線から左舷へ 7.6 m"
+  },
+  {
+   "node": "eq-side-deck-rails",
+   "kind": "equipment",
+   "name": "作業艇の甲板の手すり",
+   "src": "D3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-containers",
+   "kind": "equipment",
+   "name": "後甲板のコンテナと白い小屋（左舷寄り）",
+   "src": "D4",
+   "conf": "B",
+   "note": "2016 年の搭載物。任務で変わる物"
   },
   {
    "node": "eq-crane",
    "kind": "equipment",
-   "name": "後ろの甲板のクレーン",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：柱（31.5 m、12.5 m まで）・操作室・後ろへ伸びる腕（20.4 m まで、14 m）・下の桁。中心線の上と置いた（推定）"
+   "name": "後甲板のクレーン（腕を後ろへ倒した姿）",
+   "src": "D1",
+   "conf": "A",
+   "note": "柱 26.6 m・中心線から右舷へ 4.2 m。腕は 14.8 m まで、先で折れて戻る。前の版は中心線の上に置いていた"
+  },
+  {
+   "node": "eq-side-frame",
+   "kind": "equipment",
+   "name": "右舷の吊り枠（無人の潜水機などの上げ下ろし）と、その下の機器",
+   "src": "D1",
+   "conf": "A",
+   "note": "足 34.9 m と 38.2 m・中心線から 8.15 m、内へ倒れて頂 11.7 m"
+  },
+  {
+   "node": "eq-dsrv",
+   "kind": "equipment",
+   "name": "後甲板の深海救難艇と台・軌条",
+   "src": "D4",
+   "conf": "B",
+   "note": "中心線の上、14〜22.4 m。白い艇を赤い枠が囲む。軌条の長さは推定"
   },
   {
    "node": "eq-aframe",
    "kind": "equipment",
-   "name": "艦尾の門形の吊り枠（両舷の脚）",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：前へ倒れた脚（付け根 2.8 m → 頂 9.6 m・18 m）、頂の下の垂直の柱（8.6〜9.8 m）、油圧の腕とその台（15.4 m）。写真の時の角度で作った。左右の間隔は推定"
+   "name": "艦尾の門形の吊り枠（折れた脚・油圧の腕・頂の横桁・吊り具）",
+   "src": "D4",
+   "conf": "A",
+   "note": "脚の足 1.9 m・肩 5.7 m（11.9 m）・頂 7.0 m（15 m）、左右 ±4.0 m → ±2.7 m。写真の時の角度"
   },
   {
-   "node": "eq-aframe-top",
+   "node": "eq-aft-deck",
    "kind": "equipment",
-   "name": "吊り枠の頂の横桁",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：頂の横桁（8.6〜10.6 m、16.9〜18.1 m）。ONI の外形は 16.5 m。幅は推定"
-  },
-  {
-   "node": "eq-winch",
-   "kind": "equipment",
-   "name": "船首楼の巻き胴",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真：暗い胴（119〜122.5 m、8.7〜10.0 m）。向きと中心線からの位置は推定"
+   "name": "後甲板の手すり・係船柱・巻き胴・艦尾旗竿",
+   "src": "D4",
+   "conf": "B",
+   "note": "小さい物の数と位置は写真に近い形"
   },
   {
    "node": "eq-bow-pole",
    "kind": "equipment",
-   "name": "艦首の柱",
-   "src": "P1",
+   "name": "艦首の太い柱（はしご付き）と艦首旗竿",
+   "src": "D3",
+   "conf": "A",
+   "note": "柱 130.3 m・頂 17.1 m"
+  },
+  {
+   "node": "eq-hawser-drums",
+   "kind": "equipment",
+   "name": "船首楼の索の巻き胴",
+   "src": "D4",
    "conf": "B",
-   "note": "写真：太い柱（130.8 m、17 m まで。ONI の外形も 17.2 m）"
+   "note": "黒と橙の胴が横に並ぶ"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "船首楼の揚錨機・係船柱・手すりと、前の段の手すり",
+   "src": "D4",
+   "conf": "C",
+   "note": "形と数は写真に近い形"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨と錨口・索の口・舷の丸い印",
+   "src": "D3",
+   "conf": "A",
+   "note": "水線の近くの丸い 3 つは、艦首の横押しの推進器を示す印とみられる"
   }
  ],
- "note": "統幕の写真 1 枚（左舷の真横、遠くから。艦尾の端 0 m・艦首の先 135 m で縮尺を取った。1 画素 0.107 m）から、船体の側面の線・舷の通路・上部構造の段・ヘリ甲板・煙突・マスト・覆い・短艇・後ろのクレーン・艦尾の門形の吊り枠の前後と高さを読んだ。写真は船体の下が波に隠れるので、高さは読みに 3.0 m を足した（艦首の先・ヘリ甲板・煙突が ONI の外形と合う値）。平面の材料が無いので、幅と中心線からの位置はすべて推定。右舷は左舷と同じと置いた。水面下は推定。手すり・窓・いかだの容器・後ろの甲板の覆いを掛けた搭載物・艦橋の屋根の小さい覆い・格納庫（位置が読めない）は作らない。写真は持たず、読んだ数値だけを使っている"
+ "note": "867 長島の 2016 年の姿。6 巡目：前の版は統幕の遠い写真 1 枚だけで作っていて、水線が約 2 m 低く（舷が高すぎた）、マストが格子の塔、煙突が中央に 1 本、クレーンが中心線の上、などの違いがあった。米軍の公開写真 5 枚と統幕の写真 1 枚（右舷 2 枚・左舷 4 枚）の撮影の向きを、両舷で対になる点を使って一緒に解き（合わない分はほとんどの点で 5 画素以内、一部の点で 10 画素あまり、およそ 0.5 m）、前後・左右・高さを読み直した。右舷の橙の救助艇と吊り枠、左舷の小さい吊り柱とコンテナは片舷だけ。後甲板の搭載物（深海救難艇・コンテナ・小屋）は 2016 年 7 月の姿。艦ごとの違い：864 は 2012 年の写真で、作業艇が片舷に 2 隻、後ろの吊り枠の脚が真っすぐ。舷の口は抜けないので枠で示した。水面下は推定。写真は持たず、読んだ数値だけを使っている"
 }
