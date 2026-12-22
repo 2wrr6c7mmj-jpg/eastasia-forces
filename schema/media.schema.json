@@ -14,13 +14,19 @@
       "conf",
       "visually_checked",
       "page_url",
-      "image_url",
       "author",
       "license",
       "credit",
       "modification",
       "retrieved"
     ],
+    "dependentRequired": {
+      "pdf_image": [
+        "origin_url",
+        "width",
+        "height"
+      ]
+    },
     "properties": {
       "id": {
         "description": "<国>-img-<短い名>（例：CN-img-cls-052D-1）。国は country と同じ",
@@ -85,12 +91,67 @@
         "$ref": "defs.schema.json#/$defs/text"
       },
       "page_url": {
-        "description": "写真の頁（Commons ならファイルの頁）",
+        "description": "写真の頁（Commons ならファイルの頁。PDF の中の写真は発表の PDF＝origin_url）",
         "$ref": "#/$defs/url"
       },
       "image_url": {
-        "description": "画像そのものの URL",
+        "description": "画像そのものの URL。PDF の中の写真（pdf_image）には置かず、ほかの写真には必ず置く（scripts/check.mjs で確かめる）",
         "$ref": "#/$defs/url"
+      },
+      "pdf_image": {
+        "description": "統合幕僚監部の発表の PDF（origin_url）の中の画像。Commons に無い写真を、公開のときに PDF から取り出して縮める。置いたら image_url・commons_file は置かず、width・height に取り出した画像の大きさ（px）を書く",
+        "type": "object",
+        "required": [
+          "page",
+          "index",
+          "released"
+        ],
+        "properties": {
+          "page": {
+            "description": "PDF の頁（1 から）",
+            "type": "integer",
+            "minimum": 1
+          },
+          "index": {
+            "description": "その頁の中の画像の番号（1 から。`pdfimages -f <頁> -l <頁> -list` の並びの順。mask・smask の行も数える）",
+            "type": "integer",
+            "minimum": 1
+          },
+          "released": {
+            "description": "発表の日",
+            "$ref": "defs.schema.json#/$defs/fullDate"
+          },
+          "crop": {
+            "description": "切り出す範囲（取り出した画像の px。左上が 0,0）。置くと加工になり、画面に「加工して作成」と出る。縮小だけなら置かない",
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "w": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
       },
       "width": {
         "type": "integer",

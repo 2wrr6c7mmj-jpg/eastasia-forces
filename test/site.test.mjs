@@ -18,8 +18,8 @@ import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOr
 import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
-import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT } from '../site/js/media.js';
-import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason } from '../scripts/fetch-images.mjs';
+import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT, pageHref, processedText, PROCESSED_SHORT } from '../site/js/media.js';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
 import { esc } from '../site/js/html.js';
@@ -455,7 +455,7 @@ test('写真：どの写真にも credit・利用条件の link・元の頁・�
     assert.ok(html.includes(esc(m.credit)), `${m.id} の credit が無い`);
     assert.ok(html.includes(`href="${esc(m.license.url)}"`), `${m.id} の利用条件の link が無い`);
     assert.ok(html.includes(`>${esc(m.license.name)}<`), `${m.id} の利用条件の名前が無い`);
-    assert.ok(html.includes(`href="${esc(m.page_url)}"`), `${m.id} の元の頁が無い`);
+    assert.ok(html.includes(`href="${esc(pageHref(m))}"`), `${m.id} の元の頁が無い`);
     assert.ok(html.includes(esc(m.basis)), `${m.id} の根拠が無い`);
     assert.match(html, new RegExp(`cf cf-${m.conf}`));
     assert.ok(!/object-fit:\s*cover/.test(html));
@@ -485,8 +485,10 @@ test('写真：CC の 3.0 以前の判定と縮小の URL', () => {
   assert.equal(thumbUrl({ image_url: 'https://example.com/a.jpg' }), null);
   assert.ok([250, 330, 500, 960, 1280].includes(IMG_WIDTH), 'Wikimedia の標準の幅');
   for (const x of db().media) {
-    assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
-    assert.match(imgPath(x), new RegExp(`^img/${x.id}\\.[0-9a-f]{8}\\.${/\.png$/i.test(x.image_url) ? 'png' : 'jpg'}$`), x.id);
+    // PDF の中の写真は縮小の URL を持たず、いつも JPEG で置く
+    if (x.pdf_image) assert.equal(thumbUrl(x), null, x.id);
+    else assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
+    assert.match(imgPath(x), new RegExp(`^img/${x.id}\\.[0-9a-f]{8}\\.${/\.png$/i.test(x.image_url ?? '') ? 'png' : 'jpg'}$`), x.id);
   }
 });
 
@@ -494,7 +496,7 @@ test('写真：画像はこのサイトの img/ を読み、押すと Commons �
   for (const m of db().media) {
     const html = photoHtml(m, { src: imgPath(m) });
     assert.ok(html.includes(`<img src="${esc(imgPath(m))}"`), m.id);
-    assert.ok(html.includes(`<a class="ph" href="${esc(m.page_url)}"`), m.id);
+    assert.ok(html.includes(`<a class="ph" href="${esc(pageHref(m))}"`), m.id);
     assert.ok(!/<img src="https?:/.test(html), `${m.id} が外部の画像を読む`);
     assert.ok(!html.includes(MISSING_TEXT));
   }
@@ -541,7 +543,47 @@ const fakeRes = (status, { type = 'image/jpeg', body = 'JPEGDATA', raw = null, h
   },
 });
 const bodyOf = (p) => readFileSync(p).subarray(3).toString();
-const sampleMedia = (n) => db().media.slice(0, n);
+const sampleMedia = (n) => db().media.filter((m) => !m.pdf_image).slice(0, n);
+// PDF の中の写真の試験：道具を差し替える（OS の道具を使わない）。取り出した画像は「頁/番号」を中身に持つ JPEG の印つきの文字
+const PDF_BODY = Buffer.from('%PDF-1.4 fake');
+const pdfRes = (status = 200, body = PDF_BODY) => fakeRes(status, { type: 'application/pdf', raw: body });
+const fakePdfTools = ({ available = true, sizes = {}, sizeFn = null, log = [] } = {}) => ({
+  log,
+  last: null,
+  available: () => available,
+  extract(pdf, page, index, dir) {
+    log.push(['extract', readFileSync(pdf).toString(), page, index]);
+    this.last = { pdf: readFileSync(pdf).toString(), page, index };
+    if (index > 5) return null;
+    const p = join(dir, `x-00${index - 1}.jpg`);
+    writeFileSync(p, Buffer.concat([JPEG, Buffer.from(`${page}/${index}`)]));
+    return p;
+  },
+  size(file) {
+    const key = readFileSync(file).subarray(3).toString();
+    if (file.endsWith('out.jpg')) return this.outSize;
+    const got = sizeFn?.(this.last) ?? sizes[key] ?? { width: 900, height: 300 };
+    this.rawSize = { width: got.width, height: got.height };
+    return this.rawSize;
+  },
+  shrink(file, out, { crop, width }) {
+    log.push(['shrink', crop, width]);
+    // 本物の道具と同じ大きさを返す（切り出した範囲か全体を、幅 width までに縮める）
+    const from = crop ? { width: crop.w, height: crop.h } : this.rawSize;
+    this.outSize = from.width > width ? { width, height: Math.round((from.height * width) / from.width) } : from;
+    writeFileSync(out, Buffer.concat([JPEG, Buffer.from(`PDFIMG:${readFileSync(file).subarray(3)}:${crop ? [crop.x, crop.y, crop.w, crop.h].join(',') : 'full'}:${width}`)]));
+  },
+});
+const pdfRow = (id, over = {}, pdf = {}) => ({
+  id,
+  origin_url: 'https://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf',
+  page_url: 'https://www.mod.go.jp/js/pdf/2026/p20261201_01.pdf',
+  width: 900,
+  height: 300,
+  author: '防衛省統合幕僚監部',
+  pdf_image: { page: 2, index: 1, released: '2026-12-01', ...pdf },
+  ...over,
+});
 
 test('取り込み：成功した写真を img/<ID>.<拡張子> に書き、1 枚ずつ間を空ける', async () => {
   const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
@@ -810,14 +852,278 @@ test('取り込み：名乗り（User-Agent）はサイトの URL だけで、�
   }
 });
 
+test('PDF の写真：取りに行く先は統幕の発表の PDF だけ。鍵とファイル名は PDF・頁・番号・大きさ・切り出し・幅で決まる', () => {
+  const a = pdfRow('CN-img-x-1');
+  assert.deepEqual(pdfSource(a), { url: a.origin_url, page: 2, index: 1, crop: null, width: 900, height: 300 });
+  assert.equal(pdfSource({ id: 'x', image_url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg' }), null);
+  assert.match(imgPath(a), /^img\/CN-img-x-1\.[0-9a-f]{8}\.jpg$/);
+  for (const url of ['http://www.mod.go.jp/js/pdf/2026/p.pdf', 'https://www.mod.go.jp/msdf/p.pdf', 'https://www.mod.go.jp.example.net/js/p.pdf', 'https://www.example.org/press/p.pdf', 'https://www.mod.go.jp/js/pdf/p.pdf?x=1', 'https://www.mod.go.jp/js/pdf/p.html']) {
+    assert.ok(!PDF_URL_RE.test(url), url);
+    assert.ok(!isPdfUrl(url), url);
+    assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', { origin_url: url })), { bad: true }, url);
+    assert.equal(imgPath(pdfRow('CN-img-x-1', { origin_url: url })), null, url);
+  }
+  // 道筋をさかのぼる書き方は、形（文字の種類）が合っていても弾く：取得が統幕の置き場（/js/）の外へ行かない
+  for (const url of ['https://www.mod.go.jp/js/../j/press/p20150610_04.pdf', 'https://www.mod.go.jp/js/pdf/../../j/press/p.pdf', 'https://www.mod.go.jp/js//pdf/p.pdf', 'https://www.mod.go.jp//js/pdf/p.pdf', 'https://www.mod.go.jp/js/./pdf/p.pdf', 'https://www.mod.go.jp/js/pdf/..pdf/../p.pdf', 'https://www.mod.go.jp/js/%2e%2e/j/p.pdf', 'https://www.mod.go.jp/js/..%2Fj/p.pdf', 'https://www.mod.go.jp/js/pdf/p.pdf#x', 'https://www.mod.go.jp:8443/js/pdf/p.pdf', 'https://user@www.mod.go.jp/js/pdf/p.pdf', 'https://WWW.mod.go.jp/js/pdf/p.pdf', undefined, null, 5]) {
+    assert.ok(!isPdfUrl(url), String(url));
+    assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', { origin_url: url ?? 'x' })), { bad: true }, String(url));
+    assert.equal(sourceKey(pdfRow('CN-img-x-1', { origin_url: url ?? 'x' })), null, String(url));
+  }
+  for (const url of ['https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf', 'https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200428_04.pdf', 'https://www.mod.go.jp/js/pdf/2026/p20261201_01.v2.pdf', 'https://www.mod.go.jp/js/a..b/p.pdf']) {
+    assert.ok(isPdfUrl(url), url);
+    assert.equal(new URL(url).pathname.startsWith('/js/'), true, url);
+  }
+  // 切り出す範囲が画像をはみ出す行は、取り込みの側でも使わない
+  for (const crop of [{ x: 1100, y: 400, w: 437, h: 270 }, { x: 600, y: 0, w: 301, h: 300 }, { x: 0, y: 1, w: 900, h: 300 }]) {
+    assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', {}, { crop })), { bad: true }, JSON.stringify(crop));
+  }
+  assert.equal(pdfSource(pdfRow('CN-img-x-1', {}, { crop: { x: 600, y: 0, w: 300, h: 300 } })).bad, undefined);
+  assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', { width: undefined })), { bad: true });
+  assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', {}, { index: 0 })), { bad: true });
+  assert.deepEqual(pdfSource(pdfRow('CN-img-x-1', {}, { crop: { x: -1, y: 0, w: 10, h: 10 } })), { bad: true });
+  const keys = [a, pdfRow('CN-img-x-1', {}, { page: 3 }), pdfRow('CN-img-x-1', {}, { index: 2 }), pdfRow('CN-img-x-1', {}, { crop: { x: 0, y: 0, w: 450, h: 300 } }), pdfRow('CN-img-x-1', { width: 901 }), pdfRow('CN-img-x-1', { origin_url: 'https://www.mod.go.jp/js/pdf/2026/p20261201_02.pdf' })].map((m) => sourceKey(m));
+  assert.equal(new Set(keys).size, keys.length);
+  assert.notEqual(sourceKey(a), sourceKey(a, 330));
+  assert.equal(sourceKey(a), sourceKey({ ...a, caption: 'x', pdf_image: { ...a.pdf_image, released: '2026-12-02' } })); // 関わらない項目は鍵を変えない
+  assert.notEqual(mediaKey([a]), mediaKey([pdfRow('CN-img-x-1', {}, { index: 2 })]));
+  // Commons の行の鍵は前からの形（縮小の URL）のまま：前のキャッシュがそのまま使える
+  for (const m of sampleMedia(3)) assert.equal(sourceKey(m), thumbUrl(m));
+});
+
+test('PDF の写真：同じ PDF は 1 回だけ取り、頁と番号の画像を取り出して縮め、img/<ID>.<hash>.jpg に置く', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const a = pdfRow('CN-img-x-1');
+    const b = pdfRow('CN-img-x-2', {}, { index: 2, crop: { x: 100, y: 0, w: 600, h: 300 } });
+    const c = pdfRow('CN-img-x-3', { origin_url: 'https://www.mod.go.jp/js/pdf/2026/p20261202_01.pdf' }, { page: 4, index: 1 });
+    const [w] = sampleMedia(1);
+    const calls = [];
+    const sleeps = [];
+    const fetchFn = async (url, opt) => {
+      calls.push({ url, ua: opt.headers['User-Agent'], accept: opt.headers.Accept, redirect: opt.redirect });
+      return /\.pdf$/.test(url) ? pdfRes(200, Buffer.from(`%PDF-1.4 ${url}`)) : fakeRes(200);
+    };
+    const tools = fakePdfTools();
+    const r = await fetchImages([a, w, b, c], out, { fetchFn, sleep: async (ms) => sleeps.push(ms), delayMs: 1000, pdfTools: tools });
+    assert.deepEqual(r.failed, []);
+    // PDF は 2 つ、Commons の写真が 1 枚：通信は 3 回で、間を空ける。名乗りは同じ（サイトの URL だけ）
+    assert.deepEqual(calls.map((x) => x.url), [a.origin_url, thumbUrl(w), c.origin_url]);
+    assert.deepEqual(calls.map((x) => x.accept), ['application/pdf', 'image/*', 'application/pdf']);
+    assert.deepEqual(calls.map((x) => x.redirect), ['manual', 'follow', 'manual']); // PDF の取得は転送を追わない
+    assert.deepEqual([...new Set(calls.map((x) => x.ua))], [USER_AGENT]);
+    assert.deepEqual(sleeps, [1000, 1000]);
+    assert.equal(bodyOf(join(out, imgPath(a))), `PDFIMG:2/1:full:${IMG_WIDTH}`);
+    assert.equal(bodyOf(join(out, imgPath(b))), `PDFIMG:2/2:100,0,600,300:${IMG_WIDTH}`);
+    assert.equal(bodyOf(join(out, imgPath(c))), `PDFIMG:4/1:full:${IMG_WIDTH}`);
+    for (const m of [a, b, c]) assert.equal(r.files[m.id], imgPath(m));
+    // 取り出しは、取ってきたその PDF から
+    assert.deepEqual(tools.log.filter((x) => x[0] === 'extract').map((x) => x[1]), [`%PDF-1.4 ${a.origin_url}`, `%PDF-1.4 ${a.origin_url}`, `%PDF-1.4 ${c.origin_url}`]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('PDF の写真：道具が無ければ PDF の写真だけを飛ばし（PDF も取りに行かない）、ほかの写真は取り込む', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const a = pdfRow('CN-img-x-1');
+    const [w] = sampleMedia(1);
+    const asked = [];
+    const r = await fetchImages([a, w], out, { fetchFn: async (url) => { asked.push(url); return fakeRes(200); }, sleep: async () => {}, pdfTools: fakePdfTools({ available: false }) });
+    assert.deepEqual(asked, [thumbUrl(w)]);
+    assert.deepEqual(r.failed, [{ id: a.id, status: 'tool' }]);
+    assert.deepEqual(Object.keys(r.files), [w.id]);
+    assert.equal(warningLine(r.failed[0]), '::warning::写真を取り込めない：CN-img-x-1（PDF の道具が無い）');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('PDF の写真：PDF が取れない・PDF でない・画像が無い・大きさが行と違う・取り出しの失敗は、その写真を飛ばして数える', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const u = (n) => `https://www.mod.go.jp/js/pdf/2026/p2026120${n}_01.pdf`;
+    const gone1 = pdfRow('CN-img-x-1', { origin_url: u(1) });
+    const gone2 = pdfRow('CN-img-x-2', { origin_url: u(1) }, { index: 2 });
+    const html = pdfRow('CN-img-x-3', { origin_url: u(2) });
+    const none = pdfRow('CN-img-x-4', { origin_url: u(3) }, { index: 6 });
+    const size = pdfRow('CN-img-x-5', { origin_url: u(3) }, { index: 2 });
+    const boom = pdfRow('CN-img-x-6', { origin_url: u(3) }, { index: 3 });
+    const ok = pdfRow('CN-img-x-7', { origin_url: u(3) }, { index: 4 });
+    const bad = pdfRow('CN-img-x-8', { origin_url: 'https://www.example.org/a.pdf' });
+    const asked = [];
+    const fetchFn = async (url) => {
+      asked.push(url);
+      if (url === u(1)) return fakeRes(404, { type: 'text/html' });
+      if (url === u(2)) return fakeRes(200, { type: 'text/html', raw: Buffer.from('<html>ない</html>') });
+      return pdfRes();
+    };
+    const tools = fakePdfTools({ sizes: { '2/2': { width: 800, height: 300 } } });
+    const shrink = tools.shrink;
+    tools.shrink = (file, o, opt) => {
+      if (readFileSync(file).subarray(3).toString() === '2/3') throw new Error('壊れた画像');
+      shrink.call(tools, file, o, opt);
+    };
+    const r = await fetchImages([gone1, gone2, html, none, size, boom, ok, bad], out, { fetchFn, sleep: async () => {}, pdfTools: tools });
+    assert.deepEqual(asked, [u(1), u(2), u(3)]); // 取れなかった PDF を写真ごとに取り直さない
+    assert.deepEqual(r.failed, [
+      { id: gone1.id, status: 404 },
+      { id: gone2.id, status: 404 },
+      { id: html.id, status: '200 中身が PDF でない' },
+      { id: none.id, status: 'PDF の 2 頁に 6 番の画像が無い' },
+      { id: size.id, status: 'PDF の画像の大きさが行と違う：800×300（行は 900×300）' },
+      { id: boom.id, status: 'PDF の画像を取り出せない' },
+      { id: bad.id, status: 'URL' },
+    ]);
+    assert.deepEqual(Object.keys(r.files), [ok.id]);
+    assert.equal(failReason(404), 'HTTP 404');
+    assert.equal(failReason('200 中身が PDF でない'), 'HTTP 200 中身が PDF でない');
+    assert.equal(failReason('PDF の 2 頁に 6 番の画像が無い'), 'PDF の 2 頁に 6 番の画像が無い');
+    assert.deepEqual(readdirSync(join(out, 'img')), [imgPath(ok).slice(4)]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('PDF の写真：転送された PDF は追わず（HTTP 3xx の失敗）、はみ出す切り出し・道筋をさかのぼる URL は取りにも行かない。縮めた画像の大きさが見込みと違えば出さない', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    const moved = pdfRow('CN-img-x-1');
+    const over = pdfRow('CN-img-x-2', { origin_url: 'https://www.mod.go.jp/js/pdf/2026/p20261202_01.pdf' }, { crop: { x: 800, y: 200, w: 437, h: 270 } });
+    const up = pdfRow('CN-img-x-3', { origin_url: 'https://www.mod.go.jp/js/../j/press/p20261203_01.pdf' });
+    const asked = [];
+    const fetchFn = async (url, opt) => {
+      asked.push([url, opt.redirect]);
+      return fakeRes(302, { type: 'text/html', headers: { location: 'https://www.example.org/evil.pdf' } });
+    };
+    const r = await fetchImages([moved, over, up], out, { fetchFn, sleep: async () => {}, pdfTools: fakePdfTools() });
+    assert.deepEqual(asked, [[moved.origin_url, 'manual']]);
+    assert.deepEqual(r.failed, [{ id: moved.id, status: 302 }, { id: over.id, status: 'URL' }, { id: up.id, status: 'URL' }]);
+    assert.equal(failReason(302), 'HTTP 302');
+    assert.deepEqual(r.files, {});
+    // 道具が切り出しをはみ出して小さい画像を出しても（97×100 など）、見込みの大きさと違うので出さない
+    const cut = pdfRow('CN-img-x-4', {}, { crop: { x: 100, y: 0, w: 600, h: 300 } });
+    const tools = fakePdfTools();
+    const size = tools.size.bind(tools);
+    tools.size = (file) => (file.endsWith('out.jpg') ? { width: 97, height: 100 } : size(file));
+    const r2 = await fetchImages([cut], out, { fetchFn: async () => pdfRes(), sleep: async () => {}, pdfTools: tools });
+    assert.deepEqual(r2.failed, [{ id: cut.id, status: '縮めた画像の大きさが違う：97×100（見込みは 500×250）' }]);
+    assert.deepEqual(r2.files, {});
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('PDF の写真：キャッシュにあれば PDF を取らず、道具も使わない。切り出しが変われば取り直す。持ち時間を過ぎたら time', async () => {
+  const out1 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const out2 = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  const cacheDir = join(mkdtempSync(join(tmpdir(), 'eaf-cache-')), 'c');
+  try {
+    const a = pdfRow('CN-img-x-1');
+    const b = pdfRow('CN-img-x-2', {}, { index: 2 });
+    assert.equal(pdfNeeded([a, b, ...sampleMedia(2)], cacheDir), 2);
+    assert.equal(pdfNeeded(sampleMedia(2), cacheDir), 0);
+    await fetchImages([a, b], out1, { fetchFn: async () => pdfRes(), sleep: async () => {}, cacheDir, pdfTools: fakePdfTools() });
+    assert.equal(pdfNeeded([a, b], cacheDir), 0);
+    // 2 回目：道具が無くても、通信が無くても、キャッシュから出る
+    const none = { available: () => { throw new Error('道具を探した'); } };
+    const r2 = await fetchImages([a, b], out2, { fetchFn: async () => { throw new Error('取りに行った'); }, sleep: async () => {}, cacheDir, pdfTools: none });
+    assert.deepEqual(r2.cached, [a.id, b.id]);
+    assert.deepEqual(r2.failed, []);
+    assert.equal(bodyOf(join(out2, imgPath(a))), `PDFIMG:2/1:full:${IMG_WIDTH}`);
+    // b の切り出しが変わった：b だけ取り直す（PDF は 1 回）
+    const b2 = pdfRow('CN-img-x-2', {}, { index: 2, crop: { x: 0, y: 0, w: 450, h: 300 } });
+    assert.equal(pdfNeeded([a, b2], cacheDir), 1);
+    const asked = [];
+    const r3 = await fetchImages([a, b2], out2, { fetchFn: async (url) => { asked.push(url); return pdfRes(); }, sleep: async () => {}, cacheDir, pdfTools: fakePdfTools() });
+    assert.deepEqual(asked, [b2.origin_url]);
+    assert.deepEqual(r3.cached, [a.id]);
+    assert.equal(bodyOf(join(out2, imgPath(b2))), `PDFIMG:2/2:0,0,450,300:${IMG_WIDTH}`);
+    assert.ok(!existsSync(join(cacheDir, imgPath(b).slice(4))), '前の切り出しがキャッシュに残る');
+    // 持ち時間を過ぎたら PDF を取りに行かない
+    let t = 0;
+    const r4 = await fetchImages([a], out2, { fetchFn: async () => { throw new Error('取りに行った'); }, sleep: async () => {}, now: () => (t += 1000), budgetMs: 500, pdfTools: fakePdfTools() });
+    assert.deepEqual(r4.failed, [{ id: a.id, status: 'time' }]);
+  } finally {
+    for (const d of [out1, out2, dirname(cacheDir)]) rmSync(d, { recursive: true, force: true });
+  }
+});
+
+test('PDF の写真：OS の道具（pdfimages・ImageMagick）で、見本の PDF から画像を取り出し、切り出して幅 500px に縮める（道具が無ければ飛ばす）', async (t) => {
+  const tools = osPdfTools();
+  if (!tools.available()) return t.skip('pdfimages か ImageMagick が無い');
+  const out = mkdtempSync(join(tmpdir(), 'eaf-img-'));
+  try {
+    // 見本の PDF（test/fixtures/pdf-image.pdf）：1 頁に 1200×400 と 300×200 の画像（どちらも運営が作った無地の色の面）
+    const pdf = readFileSync(join(ROOT, 'test/fixtures/pdf-image.pdf'));
+    const big = pdfRow('CN-img-x-1', { width: 1200, height: 400 }, { page: 1, index: 1 });
+    const cut = pdfRow('CN-img-x-2', { width: 1200, height: 400 }, { page: 1, index: 1, crop: { x: 600, y: 0, w: 600, h: 400 } });
+    const small = pdfRow('CN-img-x-3', { width: 300, height: 200 }, { page: 1, index: 2 });
+    const wrong = pdfRow('CN-img-x-4', { width: 300, height: 200 }, { page: 1, index: 1 });
+    const none = pdfRow('CN-img-x-5', { width: 300, height: 200 }, { page: 1, index: 3 });
+    const r = await fetchImages([big, cut, small, wrong, none], out, { fetchFn: async () => pdfRes(200, pdf), sleep: async () => {} });
+    assert.deepEqual(r.failed, [
+      { id: wrong.id, status: 'PDF の画像の大きさが行と違う：1200×400（行は 300×200）' },
+      { id: none.id, status: 'PDF の 1 頁に 3 番の画像が無い' },
+    ]);
+    const sizeOf = (m) => tools.size(join(out, imgPath(m)));
+    assert.deepEqual(sizeOf(big), { width: 500, height: 167 });
+    assert.deepEqual(sizeOf(cut), { width: 500, height: 333 });
+    assert.deepEqual(sizeOf(small), { width: 300, height: 200 }); // 幅 500px 以下は広げない
+    for (const m of [big, cut, small]) assert.equal(sniffExt(readFileSync(join(out, imgPath(m)))), 'jpg', m.id);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('写真：PDF の中の写真は、押して開く先と「元の頁」が発表の PDF のその頁。発表の日を出し、切り出した写真にだけ「加工して作成」を出す', () => {
+  const base = db().media.find((m) => m.pdf_image && !m.pdf_image.crop);
+  const real = db().media.find((m) => m.pdf_image?.crop);
+  const commons = db().media.find((m) => !m.pdf_image);
+  assert.ok(base && real, 'PDF の中の写真（切り出しの有り・無し）が data/ に無い');
+  assert.equal(pageHref(base), `${base.origin_url}#page=${base.pdf_image.page}`);
+  assert.equal(pageHref(commons), commons.page_url);
+  const html = photoHtml(base, { src: imgPath(base) });
+  assert.equal(countOf(html, `href="${esc(pageHref(base))}"`), 2); // 画像と「元の頁」
+  assert.ok(html.includes(`<dt>発表</dt><dd>${base.pdf_image.released}</dd>`));
+  assert.ok(html.includes(`width="${base.width}" height="${base.height}"`));
+  assert.equal(processedText(base), null);
+  assert.ok(!html.includes('class="credit processed"'));
+  assert.ok(html.includes('>写真の出典<') && html.includes('title="防衛省統合幕僚監部"') && html.includes('>PDL1.0<'));
+  // 切り出した写真：credit とは別の行に「加工して作成」。画像の大きさは切り出した範囲
+  const cut = { ...base, pdf_image: { ...base.pdf_image, crop: { x: 10, y: 20, w: 300, h: 150 } } };
+  const cutHtml = photoHtml(cut, { src: imgPath(cut) });
+  assert.equal(processedText(cut), '防衛省統合幕僚監部ウェブサイトの写真を加工して作成（一部を切り出し）');
+  assert.ok(cutHtml.includes(`<div class="credit">${esc(cut.credit)}</div>\n<div class="credit processed">${processedText(cut)}</div>`));
+  assert.ok(cutHtml.includes('width="300" height="150"'));
+  // 畳んだ 1 行にも「切り出し」の一語（title に全文）。切り出していない写真・Commons の写真には出さない
+  const sum = (h) => h.slice(h.indexOf('<summary>'), h.indexOf('</summary>'));
+  assert.equal(PROCESSED_SHORT, '切り出し');
+  assert.ok(PROCESSED_SHORT.length <= 12);
+  assert.ok(sum(cutHtml).includes(`<span class="phsrc-k" title="${esc(cut.license.name)}">PDL1.0</span><span class="phsrc-m" title="${processedText(cut)}">切り出し</span>`));
+  assert.ok(!sum(html).includes('phsrc-m') && !sum(photoHtml(commons, { src: imgPath(commons) })).includes('phsrc-m'));
+  assert.ok(!sum(cutHtml).includes('http'));
+  assert.match(readFileSync(join(ROOT, 'site/css/site.css'), 'utf8'), /\.phsrc-m \{ flex: none; white-space: nowrap;/);
+  // 取り込めなかったときも、加工の表示と元の頁は残す
+  const miss = photoHtml(cut);
+  assert.ok(miss.includes(MISSING_TEXT) && miss.includes(processedText(cut)) && miss.includes(`href="${esc(pageHref(cut))}"`));
+  // Commons の写真には出さない。data/ の切り出した写真は、艦級の節に「加工して作成」が出る
+  assert.equal(processedText(commons), null);
+  const cls = real.depicts.find((x) => x.includes('-cls-'));
+  assert.ok(bookBody(db(), cls).includes(`<div class="credit processed">${processedText(real)}</div>`));
+});
+
 test('取り込み：組み立てに差し替えた関数を渡すと img/ と一覧が出力に入り、失敗は返り値に出る', async () => {
   const out = mkdtempSync(join(tmpdir(), 'eaf-site-'));
   try {
     const media = db().media;
     const bad = media[1].id;
     const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-    const fetchFn = async (url) => (url === thumbUrl(media[1]) ? fakeRes(404) : /\.png$/i.test(url) ? fakeRes(200, { type: 'image/png', raw: PNG }) : fakeRes(200));
-    const written = await buildSite(join(out, 'dist'), { images: true, imageOptions: { fetchFn, sleep: async () => {} } });
+    const fetchFn = async (url) => (url === thumbUrl(media[1]) ? fakeRes(404) : /\.pdf$/i.test(url) ? pdfRes(200, Buffer.from(`%PDF-1.4 ${url}`)) : /\.png$/i.test(url) ? fakeRes(200, { type: 'image/png', raw: PNG }) : fakeRes(200));
+    // PDF の中の写真は差し替えた道具で取り出す（大きさは、その PDF・頁・番号の行のとおりに返す）
+    const sizeFn = ({ pdf, page, index }) => media.find((m) => m.pdf_image && `%PDF-1.4 ${m.origin_url}` === pdf && m.pdf_image.page === page && m.pdf_image.index === index);
+    assert.ok(media.some((m) => m.pdf_image), 'PDF の中の写真が data/ に無い');
+    const written = await buildSite(join(out, 'dist'), { images: true, imageOptions: { fetchFn, sleep: async () => {}, pdfTools: fakePdfTools({ sizeFn }) } });
     const dist = join(out, 'dist');
     assert.equal(written.length, filesUnder(dist).length);
     assert.deepEqual(written.failedImages, [{ id: bad, status: 404 }]);
@@ -1984,7 +2290,7 @@ test('出典の折りたたみ：写真の出典は初めは畳み、畳んだ 1
     assert.equal(countOf(summary, `class="cf cf-${m.conf}"`), 1, m.id);
     assert.ok(!summary.includes('http'), `${m.id}：畳んだ行に URL が出ている`);
     // 開いた中：今までの表示を落とさない
-    for (const [what, s] of [['credit', `<div class="credit">${esc(m.credit)}</div>`], ['条文への link', `href="${esc(m.license.url)}"`], ['利用条件の名前', `>${esc(m.license.name)}<`], ['元の頁', `href="${esc(m.page_url)}"`], ['根拠', esc(m.basis)], ['改変の条件', esc(m.modification)]]) {
+    for (const [what, s] of [['credit', `<div class="credit">${esc(m.credit)}</div>`], ['条文への link', `href="${esc(m.license.url)}"`], ['利用条件の名前', `>${esc(m.license.name)}<`], ['元の頁', `href="${esc(pageHref(m))}"`], ['根拠', esc(m.basis)], ['改変の条件', esc(m.modification)]]) {
       assert.ok(inside.includes(s), `${m.id}：開いた中に ${what} が無い`);
     }
     if (isOldCc(m.license.code)) assert.ok(inside.includes(`題：${esc(m.commons_file)}`), `${m.id}：開いた中に題が無い`);
