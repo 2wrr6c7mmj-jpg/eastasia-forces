@@ -135,6 +135,16 @@ export function buildDb(raw) {
   return db;
 }
 
+/**
+ * 装備の解説（data/articles/equipment.json）を、装備を載せる国（eqCountries）の解説に合わせる：
+ * { 国: { 艦級の ID: [節] } } ＋ { 装備の ID: [節] } → { 国: { 艦級・装備の ID: [節] } }（公開の出力の articles/<国>.json の中身）
+ */
+export function withEquipmentArticles(db, articlesByCountry, eqArticles) {
+  const out = Object.fromEntries(Object.entries(articlesByCountry ?? {}).map(([c, a]) => [c, { ...a }]));
+  for (const [id, secs] of Object.entries(eqArticles ?? {})) for (const c of db.eqCountries.get(id) ?? []) if (out[c]) out[c][id] = secs;
+  return out;
+}
+
 /** 解説が使う出典の一覧：{ 国: { 艦級の ID: [節] } } → { 国: [出典の記号] }（公開の出力の articles.json の形） */
 export function articleSources(articlesByCountry) {
   const out = {};
@@ -155,8 +165,9 @@ export function addArticles(db, country, articles) {
   if (!articles || typeof articles !== 'object' || Array.isArray(articles)) return db;
   let added = false;
   for (const [id, secs] of Object.entries(articles)) {
-    const cls = db.byId.get(id);
-    if (!cls || !/-cls-/.test(id) || cls.country !== country || !Array.isArray(secs)) continue;
+    const row = db.byId.get(id);
+    const here = /-cls-/.test(id) ? row?.country === country : /-eq-/.test(id) && db.eqCountries.get(id)?.has(country);
+    if (!row || !here || !Array.isArray(secs)) continue;
     const ok = secs.filter((c) => c && typeof c.v === 'string' && c.v && typeof c.role === 'string' && Array.isArray(c.src));
     if (!ok.length) continue;
     db.articles.set(id, ok);
