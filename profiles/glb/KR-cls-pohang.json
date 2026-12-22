@@ -1,0 +1,318 @@
+{
+ "class": "KR-cls-pohang",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "drawing",
+   "name": "Shipbucket の図（作者 Darth Panda、Pohang Class の Cheonan、1989 年の姿。右舷の側面図、2 画素＝1 フィート）",
+   "url": "https://shipbucket.com/drawings/718",
+   "license": "CC BY-NC 4.0（非営利。図そのものは持ち込まず、側面の位置と高さを読んで立体に起こした＝手を加えている）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定（幅・平面の形・水面下の形。側面図に無い左右の位置は、全幅のデータと水上戦闘艦の船体の型から置いた）"
+  }
+ ],
+ "src": "S1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷の縁の線（艦尾 3.4 m、45 m で 3.6 m、艦首の先 5.3 m）・艦尾の端・水線より上の艦首の材（水線 84 m から先へ）は Shipbucket の図（S1）から読んだ。図は水線より上だけなので、船底の線はデータの喫水 2.9 m と蔚山級の図の船底の形からの推定。甲板の縁の半幅は全幅 10 m と船体の型からの推定。舵・推進器・ソナーの覆いは材料が無いので置かない"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "後部の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：16〜30.1 m、3.4〜5.8 m。前の部分より内にあり、手前に手すりと通路。幅は推定"
+  },
+  {
+   "node": "ss-aft-deck",
+   "kind": "superstructure",
+   "name": "後部の甲板室の上の甲板（張り出し）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：15.4〜30.1 m、5.8〜6.0 m の甲板。幅は推定"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "中央の上部構造（舷と一続き）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：30.1〜59.8 m が舷と同じ色で 6〜6.3 m まで続く。幅は舷の縁からわずかに内へ傾けた推定"
+  },
+  {
+   "node": "ss-main-top",
+   "kind": "superstructure",
+   "name": "中央の上部構造の屋根の段",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：屋根の線は前へ 6.05 m から 6.6 m まで上がる。幅は推定"
+  },
+  {
+   "node": "ss-fwd-house",
+   "kind": "superstructure",
+   "name": "前部の甲板室",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：59.8〜66.8 m、4.2〜6.6 m（舷より内）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-platform",
+   "kind": "superstructure",
+   "name": "前部の 40 mm 砲の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：62〜67.2 m、6.5〜6.85 m の板。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：31〜36 m（足元）から 31.8〜35.6 m（11.1 m）、上の面は前へ上がり 11.7 m。幅は推定"
+  },
+  {
+   "node": "ss-mid-house",
+   "kind": "superstructure",
+   "name": "煙突の前の機械室の箱",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：35.8〜41.9 m、上 9.7 m、横に格子の窓。幅は推定"
+  },
+  {
+   "node": "ss-02",
+   "kind": "superstructure",
+   "name": "艦橋の下の層",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：44.6〜60.6 m、6.2〜9.1 m。幅は推定"
+  },
+  {
+   "node": "ss-03",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの層",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：48.3〜56 m、9.1〜11.5 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：55.4〜60.7 m、9.1〜11.2 m、窓の段は 10.4〜11.1 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-roof",
+   "kind": "superstructure",
+   "name": "艦橋の屋根",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：屋根は 60.95 m まで、11.15〜11.6 m。幅は推定"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：47.5〜49.1 m、9.1〜16.5 m のほぼ縦の塔。幅は推定"
+  },
+  {
+   "node": "ss-mast-platform",
+   "kind": "superstructure",
+   "name": "マストの頂部の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：45.5〜50.2 m、16.5〜16.9 m。幅は推定"
+  },
+  {
+   "node": "eq-bridge-wing",
+   "kind": "equipment",
+   "name": "艦橋の下の横の張り出し（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：59〜61.7 m、6.6〜9.1 m の壁（前の下の角は斜め）。幅と左舷は推定"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：窓 57.9〜60.7 m、10.4〜11.1 m。前の面の数は推定"
+  },
+  {
+   "node": "eq-gun-fwd-base",
+   "kind": "equipment",
+   "name": "前部の 76 mm 砲の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：69.2〜71.8 m、4.6〜5.3 m"
+  },
+  {
+   "node": "eq-gun-aft-base",
+   "kind": "equipment",
+   "name": "後部の 76 mm 砲の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：7.9〜10.6 m、3.4〜4.1 m"
+  },
+  {
+   "node": "eq-dardo-fwd",
+   "kind": "equipment",
+   "name": "40 mm 連装砲（前部、ブレダ DARDO）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：台 63.2〜65.4 m（6.85〜7.5 m）、砲塔 62.9〜65.7 m（9.7 m まで）、砲身の先 68.1 m。形は図の丸い覆いに合わせた"
+  },
+  {
+   "node": "eq-dardo-aft",
+   "kind": "equipment",
+   "name": "40 mm 連装砲（後部、ブレダ DARDO）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：台 17.4〜19.6 m（6〜6.8 m）、砲塔 17.1〜19.9 m（8.9 m まで）、砲身の先 14.7 m"
+  },
+  {
+   "node": "eq-boat-s",
+   "kind": "equipment",
+   "name": "短艇（右舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：34〜42.7 m、7〜8.7 m（右舷）。左右の位置は推定"
+  },
+  {
+   "node": "eq-boat-p",
+   "kind": "equipment",
+   "name": "短艇（左舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：34〜42.7 m、7〜8.7 m（右舷）。左舷は右舷と同じと推定"
+  },
+  {
+   "node": "eq-boat-cradle",
+   "kind": "equipment",
+   "name": "短艇の台（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：36.3〜37.2 m と 41.3〜42 m の下の台。幅は推定"
+  },
+  {
+   "node": "eq-dome",
+   "kind": "equipment",
+   "name": "機械室の箱の上の丸い覆い",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：37〜38.6 m、10.5〜12.4 m の卵形の覆いと脚。左右の位置は推定"
+  },
+  {
+   "node": "eq-radome",
+   "kind": "equipment",
+   "name": "マストの頂部の丸い覆い（射撃指揮のレーダー）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：47〜49.5 m、17.7〜20.3 m の球と真ん中の帯。用途は推定"
+  },
+  {
+   "node": "eq-lattice-mast",
+   "kind": "equipment",
+   "name": "マストの後ろの格子の柱と桁",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：格子の柱 46.1〜46.8 m（17〜20.9 m）・頂部の桁（21.4 m）・横の腕。桁の左右の長さは推定"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "マストの前の航海レーダー",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：張り出し 48.8〜50.9 m（15〜15.6 m）・柱・アンテナ 49.8〜51.4 m（17.1〜17.5 m）。図のとおり前後へ長く置いた"
+  },
+  {
+   "node": "eq-eo-aft",
+   "kind": "equipment",
+   "name": "光学の射撃指揮装置（艦橋の後ろの層の上）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：柱 53.9〜54.6 m（11.6〜13.6 m）と頭 53.7〜54.9 m（14.6 m まで）。左右の位置は推定"
+  },
+  {
+   "node": "eq-eo-fwd",
+   "kind": "equipment",
+   "name": "艦橋の上の装置",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：59.1 m の丸い頭（13.6 m まで）・57.6 m と 56 m の柱。左右の位置は推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命いかだの筒（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：52.8〜55.1 m、9.3〜10.3 m。左舷は同じと推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機と係船の機器",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：74.6〜76 m（5.6 m まで）と 79.7〜80.8 m（5.6 m まで）。左右の位置は推定"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "主錨（両舷）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：82.4〜84 m、2.9〜4.5 m。左舷は同じと推定"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "ホイップアンテナ",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：25.5〜26 m・41.6 m・59.7 m・60.8 m。左右の位置と左舷は推定"
+  },
+  {
+   "node": "eq-gun-fwd",
+   "kind": "equipment",
+   "name": "76 mm 砲（前部、オート・メラーラ 76 mm）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：砲塔 69.1〜72 m、5.3〜7.6 m、砲身の先 76 m。形は部品の表"
+  },
+  {
+   "node": "eq-gun-aft",
+   "kind": "equipment",
+   "name": "76 mm 砲（後部、オート・メラーラ 76 mm）",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：砲塔 7.8〜10.7 m、4.1〜6.5 m、砲身の先 3.7 m。形は部品の表（砲塔は図より 0.3 m 低い）"
+  },
+  {
+   "node": "eq-torpedo",
+   "kind": "equipment",
+   "name": "3 連装の魚雷発射管",
+   "src": "S1",
+   "conf": "C",
+   "note": "側面図：28〜31.3 m、6.4〜7.5 m の筒を魚雷発射管と読んだ。左舷は同じと推定。形は部品の表"
+  }
+ ],
+ "note": "側面（前後の位置と高さ）は Shipbucket の図（作者 Darth Panda、Cheonan、1989 年の姿、CC BY-NC 4.0）から読み、手を加えて立体に起こした。図は同型艦の天安（PCC-772、2010 年に沈没）で、いま残る艦とは建造の時期が違い、装備の違いは読めていない（データにある対艦ミサイルは図に描かれていないので置いていない）。平面の図は無く、幅と左右の位置は全幅 10 m からの推定（配置は推定）。水面下は推定。写真・衛星画像では確かめていない。図は作者の作で写真ではない"
+}
