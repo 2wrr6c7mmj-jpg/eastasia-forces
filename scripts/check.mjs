@@ -259,12 +259,23 @@ export const MEDIA_LICENSES = {
   'PDL-1.0': { url: /^https:\/\/www\.digital\.go\.jp\/resources\/open_data\/public_data_license_v1\.0$/, label: 'PDL1.0' },
   'GSTOU-2.0': { url: /^https:\/\/www\.kantei\.go\.jp\/jp\/singi\/it2\/densi\/kettei\/gl2_betten_1\.pdf$/, label: '政府標準利用規約（第2.0版）' },
   'OGL-UK-3.0': { url: /^https:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/, label: 'Open Government Licence v3.0' },
+  'OGDL-TW-1.0': { url: /^https:\/\/data\.gov\.tw\/license$/, label: '政府資料開放授權條款－第1版' },
 };
 for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
   const re = v.replace('.', '\\.');
   MEDIA_LICENSES[`CC-BY-${v}`] = { url: new RegExp(`^https://creativecommons\\.org/licenses/by/${re}/(deed\\.[a-z-]+)?$`), label: `CC BY ${v}` };
   MEDIA_LICENSES[`CC-BY-SA-${v}`] = { url: new RegExp(`^https://creativecommons\\.org/licenses/by-sa/${re}/(deed\\.[a-z-]+)?$`), label: `CC BY-SA ${v}` };
 }
+/**
+ * 台湾の「政府網站資料開放宣告」で政府資料開放授權條款－第1版が掛かると確かめた頁（元の頁のホスト → 顯名聲明に書く提供機關）。
+ * 宣告は網站ごとで、同じ名前の頁でも中身が違う。軍聞社（mna.mnd.gov.tw）の宣告は「事前の授權なしに下載・轉貼・重製しない、
+ * 営利に使わない」とする別の文で、開放でない（2026-12-22 に読んだ）。Facebook などへの投稿にも宣告は掛からない。
+ * 足すときは、その網站の宣告の原文を読んでから
+ */
+export const OGDL_TW_HOSTS = {
+  'www.mnd.gov.tw': '中華民國國防部',
+  'navy.mnd.gov.tw': '中華民國海軍',
+};
 /** Commons のファイルの頁と画像の URL の頭 */
 const COMMONS_PAGE = 'https://commons.wikimedia.org/wiki/File:';
 const COMMONS_UPLOAD_RE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)$/;
@@ -1483,6 +1494,23 @@ function checkMedia(data, ids, rowsById, now, options, err) {
             err('media', `/${i}/credit`, 'PDL1.0 の credit は「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形にする（出典名を書く）');
           } else if (m.author === '防衛省統合幕僚監部' && name !== '防衛省統合幕僚監部ウェブサイト') {
             err('media', `/${i}/credit`, `統幕の写真の出典名は「防衛省統合幕僚監部ウェブサイト」にする：${name}`);
+          }
+        }
+      }
+      // 台湾の政府網站資料開放宣告：宣告を確かめた網站の元の頁を持ち、顯名聲明（提供機關・年・題・條款の URL）を credit に書く
+      if (m.license.code === 'OGDL-TW-1.0') {
+        let host = null;
+        try { const u = new URL(m.origin_url ?? ''); if (u.protocol === 'https:') host = u.hostname; } catch { /* 下で弾く */ }
+        const org = host && Object.hasOwn(OGDL_TW_HOSTS, host) ? OGDL_TW_HOSTS[host] : null;
+        if (!m.origin_url) err('media', `/${i}`, '政府資料開放授權條款の写真に元の頁の URL（origin_url）が無い');
+        else if (!org) {
+          err('media', `/${i}/origin_url`, `元の頁が、政府網站資料開放宣告を確かめた網站（${Object.keys(OGDL_TW_HOSTS).join('・')}）でない：${m.origin_url}`);
+        } else {
+          const head = `出典：${org}（`;
+          const tail = `（${m.origin_url}）、政府資料開放授權條款－第1版（${m.license.url}）`;
+          const mid = m.credit.startsWith(head) && m.credit.endsWith(tail) ? m.credit.slice(head.length, -tail.length) : null;
+          if (mid === null || !/^[0-9]{4}）「[^「」]+」$/.test(mid)) {
+            err('media', `/${i}/credit`, `政府資料開放授權條款の credit は「出典：${org}（年）「題」（元の URL）、政府資料開放授權條款－第1版（條款の URL）」の形にする`);
           }
         }
       }
