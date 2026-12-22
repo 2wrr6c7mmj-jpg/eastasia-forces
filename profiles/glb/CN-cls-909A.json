@@ -2,28 +2,19 @@
  "class": "CN-cls-909A",
  "sources": [
   {
-   "id": "P1",
-   "kind": "photo",
-   "name": "艤装中の 892 を左舷のほぼ真横から撮った写真（2011 年、撮影 HSH。china-defense.blogspot.com の記事「Photo of the day: Test Ship 892's new mounts」2011-03-13 に載る。艦首と艦尾は写真の外）",
-   "url": "https://china-defense.blogspot.com/2025/07/a-cleaner-picture-of-the-plan-test-ship.html",
-   "license": "著作物（利用条件の明示なし）。画像は持たず、写真から読んだ数値だけを使う",
-   "date": "2011-03"
+   "id": "R1",
+   "kind": "analysis",
+   "name": "運営の読み取り（艤装中の 892 を左舷のほぼ真横から撮った写真、2011 年、撮影 HSH。艦首と艦尾は写真の外。china-defense.blogspot.com の記事（2011-03-13「Test Ship 892 new mounts」、2012-07-29「DH-10 LACM on test ship 892」）に載る写真。写真は著作物で利用条件の明示が無いので、画像は持たず、読んだ数値だけを使う）"
   },
   {
-   "id": "P2",
-   "kind": "photo",
-   "name": "艤装中の 892 を右舷の艦首寄りの斜め上から撮った写真（2011 年、撮影 HSH。同じ記事に載る）",
-   "url": "https://china-defense.blogspot.com/2025/07/a-cleaner-picture-of-the-plan-test-ship.html",
-   "license": "著作物（利用条件の明示なし）。画像は持たず、写真から読んだ数値だけを使う",
-   "date": "2011-03"
+   "id": "R2",
+   "kind": "analysis",
+   "name": "運営の読み取り（艤装中の 892 を右舷の艦首寄りの斜め上から撮った写真、2011 年、撮影 HSH。china-defense.blogspot.com の記事（2011-03-13「Test Ship 892 new mounts」、2012-07-29「DH-10 LACM on test ship 892」）に載る写真。写真は著作物で利用条件の明示が無いので、画像は持たず、読んだ数値だけを使う）"
   },
   {
-   "id": "P3",
-   "kind": "photo",
-   "name": "892 の中央部を右舷の真横から撮った写真（2012 年、旅順。同じブログの記事「Photo of the day: DH-10 LACM on test ship 892」2012-07-29 に載る。撮影者の表記なし）",
-   "url": "https://china-defense.blogspot.com/2025/07/a-cleaner-picture-of-the-plan-test-ship.html",
-   "license": "著作物（利用条件の明示なし）。画像は持たず、写真から読んだ数値だけを使う",
-   "date": "2012-07"
+   "id": "R3",
+   "kind": "analysis",
+   "name": "運営の読み取り（892 の中央部を右舷の真横から撮った写真、2012 年、旅順、撮影者の表記なし。china-defense.blogspot.com の記事（2011-03-13「Test Ship 892 new mounts」、2012-07-29「DH-10 LACM on test ship 892」）に載る写真。写真は著作物で利用条件の明示が無いので、画像は持たず、読んだ数値だけを使う）"
   },
   {
    "id": "E1",
@@ -31,7 +22,7 @@
    "name": "運営の推定（写真に写らない艦首・艦尾・平面の幅・水面下。全長・全幅のデータと艦種の型から置いた）"
   }
  ],
- "src": "P1",
+ "src": "R1",
  "conf": "C",
  "parts": [
   {
@@ -46,7 +37,7 @@
    "node": "ss-bridge-low",
    "kind": "superstructure",
    "name": "艦橋の下の甲板室（舷と一続き）",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：艦橋の下の層（92.8〜99.0 m、上 12.7 m、前の面は後ろへ傾く）。前後の位置は、写真（約 9.6 画素／m。甲板の間隔 2.6 m から決めた）の艦橋の前の面を艦首から 30 m と仮に置いて測った（写真に艦首が写らないため。±5 m）。幅は舷の縁（右舷の斜めの写真で舷と一続きに見える）"
   },
@@ -54,7 +45,7 @@
    "node": "ss-bridge",
    "kind": "superstructure",
    "name": "艦橋",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：窓の段（屋根 15.3 m）。幅は推定（右舷の斜めの写真で両舷へ張り出して見える）"
   },
@@ -62,7 +53,7 @@
    "node": "ss-mid",
    "kind": "superstructure",
    "name": "艦橋の後ろの甲板室",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：艦橋の後ろの層（上 12.7 m）。幅は推定（舷の内に通路と短艇がある）"
   },
@@ -70,7 +61,7 @@
    "node": "ss-mid-up",
    "kind": "superstructure",
    "name": "艦橋の後ろの高い甲板室（マストの台）",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：灰色の高い箱（80.7〜89.4 m、屋根 17.9 m）。上へ細まる幅は右舷の斜めの写真からの推定"
   },
@@ -78,7 +69,7 @@
    "node": "ss-funnel",
    "kind": "superstructure",
    "name": "煙突の囲い",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：白い高い囲い（屋根 17.7 m、後ろの面は前へ傾く）。幅は推定"
   },
@@ -86,7 +77,7 @@
    "node": "ss-aft-low",
    "kind": "superstructure",
    "name": "煙突の後ろの甲板室",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：煙突の後ろの低い甲板室（上 約 11.6 m）。幅は推定"
   },
@@ -94,7 +85,7 @@
    "node": "ss-aft-tower",
    "kind": "superstructure",
    "name": "後ろの塔",
-   "src": "P3",
+   "src": "R3",
    "conf": "C",
    "note": "写真：2011 年は足場に囲まれた塔（66.2〜70.1 m、上 約 23.6 m）。上へ細まる形は 2012 年の右舷の写真（白い塔、上が黒い）から。幅は推定"
   },
@@ -102,7 +93,7 @@
    "node": "ss-dome-house",
    "kind": "superstructure",
    "name": "球形の覆いの下の甲板室",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：後ろの甲板の前の端の甲板室（55.2〜64.6 m、屋根 約 11.1 m）。幅は推定"
   },
@@ -110,7 +101,7 @@
    "node": "eq-dome-1",
    "kind": "equipment",
    "name": "白い球形の覆い（前）",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：甲板室の上の白い球（直径 約 3.5 m、中心の高さ 約 13.2 m）。892 の 2011 年の姿。左右の位置は中心線とした（推定）"
   },
@@ -118,7 +109,7 @@
    "node": "eq-dome-2",
    "kind": "equipment",
    "name": "白い覆い（後ろ）",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：球の後ろの少し小さい覆い（直径 約 2.8 m、上 約 13.75 m）。892 の 2011 年の姿。左右の位置は推定"
   },
@@ -126,7 +117,7 @@
    "node": "eq-dish",
    "kind": "equipment",
    "name": "艦橋の上の皿形のアンテナ",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：艦橋の屋根の上向きの皿（直径 約 2.5 m、上 約 18 m）。892 の 2011 年の姿（2012 年の写真ではこの位置に白い覆いがある）。皿は上向きの浅い円錐で表した"
   },
@@ -134,7 +125,7 @@
    "node": "eq-mast",
    "kind": "equipment",
    "name": "格子のマスト",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：高い甲板室の上の格子のマスト（根元 17.9 m、格子の上 約 25.7 m、柱の先 約 31.2 m）と、前の台の網の形の回るアンテナ（約 26.6〜27.7 m。横向きに置いた）。格子は 4 本の脚と横・斜めの桁で表した（桁の数は推定）"
   },
@@ -142,7 +133,7 @@
    "node": "eq-funnel-pipes",
    "kind": "equipment",
    "name": "煙突の排気の管",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：囲いの上の後ろ寄りの黒い管（上 約 18.6 m）。本数と左右の位置は推定"
   },
@@ -150,7 +141,7 @@
    "node": "eq-boat-port",
    "kind": "equipment",
    "name": "短艇（左舷、艦橋の後ろ）",
-   "src": "P1",
+   "src": "R1",
    "conf": "C",
    "note": "写真：左舷の甲板室の脇の小さな短艇（約 3.3 m）。形は箱で代えた"
   },
@@ -158,7 +149,7 @@
    "node": "eq-boat-stbd",
    "kind": "equipment",
    "name": "短艇（右舷、煙突の後ろ）",
-   "src": "P3",
+   "src": "R3",
    "conf": "C",
    "note": "写真（2012 年の右舷）：覆いを掛けた短艇（約 5.8 m）と架台。形は箱で代えた"
   },
@@ -166,7 +157,7 @@
    "node": "eq-fore-base",
    "kind": "equipment",
    "name": "前甲板の円い台（試験用の装備の台）",
-   "src": "P2",
+   "src": "R2",
    "conf": "C",
    "note": "写真（右舷の斜め上）：前甲板の中ほどの円い台（直径 約 4.4 m）。上に載る装備は試験ごとに替わるので置いていない。前後の位置は推定（±4 m）"
   }
