@@ -1,0 +1,316 @@
+{
+ "class": "KR-cls-LSF-II",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "HJ 重工業の公式サイト（防衛事業・高速上陸艇の頁）の写真（ソルゲ 631、左舷の斜め後ろの上から）",
+   "url": "https://www.hjsc.co.kr/defence/0202.asp",
+   "license": "著作物（HJ 重工業）。写真は持たず、読んだ数値だけを使う",
+   "license_url": "https://www.hjsc.co.kr/defence/0202.asp"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "Commons「Republic of Korea's LSF 631 operations 150329-N-EI510-039」（U.S. Navy photo by Seaman Scott Barnes、番号 631、左舷の斜め前の上から）",
+   "url": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea%27s_LSF_631_operations_150329-N-EI510-039.jpg",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "media": "KR-img-cls-LSF-II-1",
+   "date": "2015-03-29"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 20512・11475・49059、ズーム 19）",
+   "where": "釜山・影島の HJ 重工業の造船所の陸上（35.0981,129.0495）に置かれた、建造中・艤装中の同じ型の艇（版 20512 に 1 隻、11475 に 2 隻、49059 に 1 隻）。番号は読めない",
+   "gsd_m": 0.244,
+   "terms": "Esri World Imagery から船体の縁と物の位置を読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体（スカートの下の部分）",
+   "src": "P1",
+   "conf": "C",
+   "note": "浮上して走る姿。スカートの下の端を水線とした（組み立ての確かめのため 0.05 m だけ下げた）。全長 27.9 m・全幅 14.6 m は解説の値（data/articles/KR.json の KR-WE-LSF2・KR-WK-LSF2）。衛星画像で測った硬い船体（25.35×13.5 m）に、写真で測ったスカートの張り出し（艇尾 約 1.0 m・艇首 約 1.9 m・両舷 約 0.75 m ずつ、水面の取り方で 0.3 m ほど動く）を足すと約 28.2×15.0 m で、解説の値より 1%・3% 大きい。立体は解説の値に合わせ、張り出しを艇尾 1.1 m・艇首 1.45 m・両舷 0.52 m に詰めた。水しぶきに隠れるので、下のすぼまり方と指の形の縁は推定"
+  },
+  {
+   "node": "ss-bag-low",
+   "kind": "superstructure",
+   "name": "スカートの膨らんだ袋（下）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：左舷と艇尾のスカートの外の縁。膨らみの断面は推定"
+  },
+  {
+   "node": "ss-bag",
+   "kind": "superstructure",
+   "name": "スカートの膨らんだ袋（上）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：硬い船体の縁へ丸く入る形。膨らみの断面は推定。艇首の中央は甲板が下がる所なので切り欠いた"
+  },
+  {
+   "node": "ss-deck",
+   "kind": "superstructure",
+   "name": "硬い船体（貨物甲板と両舷の歩路）",
+   "src": "S1",
+   "conf": "B",
+   "note": "衛星画像：上部構造を付ける前の船体の縁（25.35×13.5 m、角は丸い）。甲板の高さ 2.1 m は写真"
+  },
+  {
+   "node": "ss-bow-slope",
+   "kind": "superstructure",
+   "name": "艇首へ下がる甲板",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：甲板の白と黄の線が 22.4 m で折れ、艇首の扉の下（25.2 m）で高さ 1.45〜1.5 m まで下がる。両脇の歩路は平らのまま"
+  },
+  {
+   "node": "ss-side-s",
+   "kind": "superstructure",
+   "name": "舷側の構造（機関と送風機の区画）（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の外の壁（5.75〜18.4 m、上 4.65 m。前後は硬い船体の艇尾の縁から）と右舷の内の壁（中心線から 3.7 m）。反対の舷・面は対称とした"
+  },
+  {
+   "node": "ss-side-p",
+   "kind": "superstructure",
+   "name": "舷側の構造（機関と送風機の区画）（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の外の壁（5.75〜18.4 m、上 4.65 m。前後は硬い船体の艇尾の縁から）と右舷の内の壁（中心線から 3.7 m）。反対の舷・面は対称とした"
+  },
+  {
+   "node": "ss-fan-aft-s",
+   "kind": "superstructure",
+   "name": "送風機の箱（後ろ）（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷の箱の頂（13.0〜14.8 m、5.6 m）、縦の後ろの面（5.1 m まで）と、その下の斜めの面"
+  },
+  {
+   "node": "ss-fan-aft-p",
+   "kind": "superstructure",
+   "name": "送風機の箱（後ろ）（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷の箱の頂（13.0〜14.8 m、5.6 m）、縦の後ろの面（5.1 m まで）と、その下の斜めの面"
+  },
+  {
+   "node": "ss-fan-fwd-s",
+   "kind": "superstructure",
+   "name": "送風機の箱（前）（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷の箱の頂（16.25〜18.1 m、5.6 m）、縦の後ろの面（4.8 m まで）と、その下の狭い斜めの面"
+  },
+  {
+   "node": "ss-fan-fwd-p",
+   "kind": "superstructure",
+   "name": "送風機の箱（前）（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷の箱の頂（16.25〜18.1 m、5.6 m）、縦の後ろの面（4.8 m まで）と、その下の狭い斜めの面"
+  },
+  {
+   "node": "ss-fwd-p",
+   "kind": "superstructure",
+   "name": "前の甲板室（左舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の外の壁（番号 631 のある所）と、少し後ろへ傾く平らな前の面。前の角は写真 2 枚の線の交わる所（下 22.8 m・上 22.4 m、差 0.2〜0.3 m）"
+  },
+  {
+   "node": "ss-cab-base",
+   "kind": "superstructure",
+   "name": "操縦室の下の甲板室（右舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：右舷の内の壁の波の板と、後ろへ傾く前の面。前の内の角は写真 2 枚の線の交わる所（下 22.9 m・上 22.5 m、差 0.1 m）"
+  },
+  {
+   "node": "ss-cab",
+   "kind": "superstructure",
+   "name": "操縦室（右舷の前）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：屋根の内の前と後ろの角（22.1 m・19.7 m、高さ 5.2〜5.3 m）を写真 2 枚の線の交わる所で決めた（差 0.02〜0.15 m）。外の面は推定"
+  },
+  {
+   "node": "eq-bow-bag",
+   "kind": "equipment",
+   "name": "艇首のスカートの袋",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真：艇首の扉の前に丸く膨らむ袋（上の縁 2.35 m）。断面の丸みは推定"
+  },
+  {
+   "node": "eq-bow-ramp",
+   "kind": "equipment",
+   "name": "艇首の扉（上げた姿）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：扉の内の面の横の桟と、上の縁（3.6 m、左右 4 m まで）、下の縁（1.4 m）。もう 1 枚の写真の外の面と合う"
+  },
+  {
+   "node": "eq-stern-ramp",
+   "kind": "equipment",
+   "name": "艇尾の扉（上げた姿）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：ダクトの間の扉（左右 2.25 m まで、上の縁 3.6 m）"
+  },
+  {
+   "node": "eq-stern-ledge",
+   "kind": "equipment",
+   "name": "艇尾の縁の段（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：ダクトの後ろの、黄と白の帯のある段"
+  },
+  {
+   "node": "eq-duct",
+   "kind": "equipment",
+   "name": "推進器のダクト（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷のダクトの後ろの縁（外の径 4.1 m、中心は高さ 4.45 m・中心線から 4.56 m）と、前の赤い縁（長さ約 1.35 m）。20 枚の板で組んだ"
+  },
+  {
+   "node": "eq-duct-base",
+   "kind": "equipment",
+   "name": "ダクトの台（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：ダクトの下の台。幅は推定"
+  },
+  {
+   "node": "eq-prop",
+   "kind": "equipment",
+   "name": "推進用のプロペラ（6 翼、両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：ダクトの中の翼と、後ろへ尖った中心の覆い。翼は 6 枚と読んだ（2 枚は舵に半分隠れる）。翼の幅とひねりは見た目から"
+  },
+  {
+   "node": "eq-rudder",
+   "kind": "equipment",
+   "name": "舵（ダクトの後ろに 2 枚ずつ、両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：ダクトの後ろの黒い縦の板（弦 0.6 m、2.8〜6.3 m）"
+  },
+  {
+   "node": "eq-shaft",
+   "kind": "equipment",
+   "name": "推進の軸の覆い（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：機関の区画からダクトの中心へ出る筒。ダクトを支える腕の数は推定"
+  },
+  {
+   "node": "eq-aft-frame",
+   "kind": "equipment",
+   "name": "機関の区画の後ろの骨組み（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の後ろの白い格子の枠（斜めに下がる面）"
+  },
+  {
+   "node": "eq-low-wall",
+   "kind": "equipment",
+   "name": "後ろの低い壁（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の後ろの低い壁（2.4〜6.9 m、上 3.1 m）。右舷は対称"
+  },
+  {
+   "node": "eq-exhaust",
+   "kind": "equipment",
+   "name": "主機の排気口（2 つずつ、両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：両舷の屋根の外寄りの箱（6.3〜7.6 m・8.3〜9.7 m、5.5 m まで）。左舷と右舷の読みの平均"
+  },
+  {
+   "node": "eq-roof-gear",
+   "kind": "equipment",
+   "name": "機関の屋根の開口の枠と筒（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根の白い枠と、送風機の箱の後ろの丸い筒（左舷と右舷の写りを左右対称として解いた）"
+  },
+  {
+   "node": "eq-fan-inlets",
+   "kind": "equipment",
+   "name": "送風機の丸い吸い込み口（2 つずつ、両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：箱の頂の丸い口（径 1.8 m、羽根付き）。前後の位置は写真 2 枚で合わせた"
+  },
+  {
+   "node": "eq-side-openings",
+   "kind": "equipment",
+   "name": "外の壁の扉と吸気の口（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：左舷の外の壁の縦の口（12.2〜13.1 m）・2 連の口（15.2〜16.5 m）・細い口（18.5〜19.0 m）。右舷は対称"
+  },
+  {
+   "node": "eq-inner-openings",
+   "kind": "equipment",
+   "name": "内の壁の扉と通気の口（両舷）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：右舷の内の壁の扉（12.1〜12.7 m・14.6〜15.9 m・18.1〜18.6 m）と、下半分の通気の格子。左舷は見えないので対称とした"
+  },
+  {
+   "node": "eq-cab-windows",
+   "kind": "equipment",
+   "name": "操縦室の窓と扉",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：内の面の窓 3 枚・下の小窓・扉。前の面の窓 3 枚はもう 1 枚の写真から（空を映して薄く、枚数は確度 C）"
+  },
+  {
+   "node": "eq-cab-top",
+   "kind": "equipment",
+   "name": "操縦室の屋根のレーダーと柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚の線の交わる所：横向きの白い棒（21.6 m、長さ 1.5 m、高さ 5.85 m）・丸い覆い・頂に球の付く細い柱（6.4 m）。小さい灯の形は推定"
+  },
+  {
+   "node": "eq-port-fwd-gear",
+   "kind": "equipment",
+   "name": "左舷の前の屋根の機器と灯の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚の線の交わる所：艇首へ傾いた柱（根元 21.3 m・頂 22.6 m で高さ 6.4 m）と、送風機の箱の前の白い丸い覆い（19.0 m、頂 5.5 m）。ほかの機器は箱にまとめた。形は推定"
+  },
+  {
+   "node": "eq-port-fwd-face",
+   "kind": "equipment",
+   "name": "左舷の前の面の機器",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真：前の面に並ぶ箱と丸い蓋。位置は前の面に落として読み、箱にまとめた"
+  },
+  {
+   "node": "eq-bow-rail",
+   "kind": "equipment",
+   "name": "艇首の両脇の手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：左舷の艇首の角の手すり（写真 2 枚とも上の縁が 3.5 m）と、右舷の扉の脇の枠。右舷の外側は対称とした"
+  }
+ ],
+ "note": "ソルゲ 631 の写真 2 枚と、同じ型の艇の衛星画像から起こした。硬い船体の長さと幅は衛星画像、上部構造・ダクト・舵・扉は写真。近い型の艇（海上自衛隊のエアクッション艇 1 号型）の値は写していない（送風機とダクトの位置は、測った値が海自の艇の図面の値とほぼ同じになった）。スカートの下の端・右舷の外の壁・左舷の内の壁は推定で、対称とした。機関銃は写真で見えないので置いていない。貨物甲板の線は形に無い"
+}
