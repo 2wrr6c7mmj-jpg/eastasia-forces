@@ -139,7 +139,7 @@ test('holo_export.mjs：roof（高さを書いた部品の根元と真下の面�
 
 // ---- holo_export.mjs の auto（側面図の柱の幅）が張り出す板（decks）・潜舵（fins）の面を取り違えない ----
 // 板・潜舵の面も名前の付かない押し出しの面で、柱の範囲に収まれば柱の面と見分けが付かなかった（板・潜舵は柱より先に G へ足されるので先に当たる）。
-// 052DL 型の平面に、柱（艦尾から約 78 m の高さ 5.9〜11.7 m、幅 2.33 m）の範囲に収まる潜舵（span 13）か板（半幅 6.5）を足して、柱の幅が変わらないことを見る
+// 052DL 型の平面に、柱（艦尾から約 78 m の高さ 5.9〜11.7 m、幅 2.16 m＝全幅 18 m の 12%）の範囲に収まる潜舵（span 13）か板（半幅 6.5）を足して、柱の幅が変わらないことを見る
 test('holo_export.mjs：auto の柱の幅は、柱の範囲に収まる潜舵・張り出す板の面と取り違えない', () => {
   const dir = mkdtempSync(join(tmpdir(), 'holo-export-auto-'));
   const base = readJson('profiles/holo/ships.json').find((s) => s.id === 'CN-cls-052DL').plan;
@@ -152,8 +152,8 @@ test('holo_export.mjs：auto の柱の幅は、柱の範囲に収まる潜舵・
   };
   const ref = exportAuto(base, 'ref');
   const mOf = (x) => ((x - ref.xa) * ref.length_m) / (ref.xb - ref.xa);   // 立体の x → 艦尾からの m
-  // 狙う柱：幅 2.33 m・高さ 5.9〜11.7 m の物（艦尾から約 78 m）
-  const target = ref.auto.find((a) => Math.abs(a.width - 2.33) < 1e-6 && a.y0 < 6 && a.y1 > 11);
+  // 狙う柱：幅 2.16 m・高さ 5.9〜11.7 m の物（艦尾から約 78 m）
+  const target = ref.auto.find((a) => Math.abs(a.width - 2.16) < 1e-6 && a.y0 < 6 && a.y1 > 11);
   assert.ok(target, '狙う柱が無い（試験の前提が変わった）');
   const a = mOf(target.ra) + 0.2, b = mOf(target.rb) - 0.2, ym = (target.y0 + target.y1) / 2;
   for (const [name, extra] of [
