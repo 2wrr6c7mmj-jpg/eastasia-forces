@@ -1225,10 +1225,9 @@
    {
     "id": "D1",
     "kind": "drawing",
-    "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』のシルエット「WOSAO I MSC」（側面の影絵。リポジトリの profiles/holo/ships.json の外形）",
+    "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』（2024-04）のシルエット「WOSAO I MSC」（側面の影絵。リポジトリの profiles/holo/ships.json の外形）",
     "url": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
-    "license": "パブリックドメイン（米国政府の著作物）",
-    "date": "2024-04"
+    "license": "パブリックドメイン（米国政府の著作物）"
    }
   ],
   "src": "D1",
