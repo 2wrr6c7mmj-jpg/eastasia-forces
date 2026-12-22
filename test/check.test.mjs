@@ -3717,3 +3717,11 @@ test('data/ の書式：sources.json と解説のファイルは、取り込み�
     assert.equal(text, `${JSON.stringify(JSON.parse(text), null, 2)}\n`, f);
   }
 });
+
+test('解説：どの艦級にも「名前の由来」の節がある。装備の解説も同じ', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'data/classes.json'), 'utf8'));
+  const bad = (rows) => Object.entries(rows).filter(([, secs]) => secs[1]?.role !== '名前の由来').map(([id]) => id);
+  const articles = Object.assign({}, ...readdirSync(join(ROOT, 'data/articles')).map((n) => JSON.parse(readFileSync(join(ROOT, 'data/articles', n), 'utf8'))));
+  assert.deepEqual(classes.map((c) => c.id).filter((id) => !articles[id]), [], '解説の無い艦級');
+  assert.deepEqual(bad(articles), [], '「名前の由来」の無い解説');
+});
