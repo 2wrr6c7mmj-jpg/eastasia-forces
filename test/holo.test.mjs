@@ -92,8 +92,8 @@ test('立体：立体の出る艦級と側面図のままの艦級（側面図�
   const d = db();
   const holo = ships.map((s) => s.id);
   const profOnly = drawn.map((r) => r.class).filter((c) => !d.holo.has(c));
-  assert.equal(holo.length, 230);
-  assert.deepEqual(profOnly.sort(), ['KP-cls-shanghai2']);
+  assert.equal(holo.length, 234);
+  assert.deepEqual(profOnly.sort(), []);
   for (const id of holo) assert.ok(classIds.has(id), id);
 });
 
