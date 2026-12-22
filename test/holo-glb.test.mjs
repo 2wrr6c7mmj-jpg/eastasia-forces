@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, mkdtempSync, rmSync, cpSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import vm from 'node:vm';
-import { glbStats, parseGlb, encodeGlb, boxTris } from '../scripts/glb.mjs';
+import { glbStats, glbRange, parseGlb, encodeGlb, boxTris } from '../scripts/glb.mjs';
 import {
-  buildHolo, holoGlb, threeBundle, gltfBundle, GLB_MAX_BYTES, GLB_SIZE_TOL, HOLO_MAX_TRIS, GLB_DIR, GLB_KINDS, HOLO_DIR, VENDOR_DIR,
+  buildHolo, holoGlb, threeBundle, gltfBundle, GLB_MAX_BYTES, GLB_SIZE_TOL, GLB_SUB_SPAN_MAX, GLB_SUB_BEAM_LEGACY, HOLO_MAX_TRIS, GLB_DIR, GLB_KINDS, HOLO_DIR, VENDOR_DIR,
 } from '../scripts/holo.mjs';
 import { buildGlbHolo } from '../site/js/holo-glb.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
@@ -128,6 +128,87 @@ test('.glb の確かめ：全長・全幅・艦尾・水線・喫水がデータ
   fails(shifted, goodSide(), /艦尾の端/);
   // 全体が水面の下（y の向き違い）・深すぎる喫水
   fails(encodeGlb([{ name: 'hull', tris: boxTris([0, -20, -B / 2], [L, -1, B / 2]) }, sup(), { name: 'eq-gun', tris: boxTris([95, 8, -1], [99, 11, 1]) }]), goodSide(), /水線 0/);
+});
+
+// ---- 潜水艦の全幅：艇体（船体の部分）の幅で見る ----
+const SUB = ships.find((s) => s.id === 'US-cls-SSN21');
+/** 潜水艦の試験用の形：艇体（半幅 hz）・司令塔・潜舵（全体の幅 span。planeParent を付ければその節の子にする） */
+const subGlb = (hz, span, { s = SUB, planeParent } = {}) => encodeGlb([
+  { name: 'hull', tris: boxTris([0, -5, -hz], [s.L, 3, hz]) },
+  { name: 'sup', tris: boxTris([60, 3, -1.5], [72, 10, 1.5]) },
+  { name: 'eq-gun', ...(planeParent ? { parent: planeParent } : {}), tris: boxTris([80, 0, -span / 2], [84, 0.4, span / 2]) },
+]);
+const subSide = (id = SUB.id) => ({ ...goodSide(), class: id });
+
+test('.glb：節の並びとその子孫だけの範囲を出す（glbRange）。親の変換も掛かり、面の無い並びは null', () => {
+  const st = glbStats(encodeGlb([
+    { name: 'hull', tris: boxTris([0, -5, -6], [100, 3, 6]) },
+    { name: 'keel', parent: 'hull', translation: [0, -1, 0], tris: boxTris([10, -5, -1], [20, -4, 1]) },
+    { name: 'planes', tris: boxTris([80, 0, -9], [84, 1, 9]) },
+  ]));
+  const r = glbRange(st, ['hull']);
+  assert.deepEqual(r.nodes, ['hull', 'keel']);
+  assert.deepEqual([r.min, r.max], [[0, -6, -6], [100, 3, 6]]);
+  assert.deepEqual(glbRange(st, ['planes']).max, [84, 1, 9]);
+  assert.deepEqual(glbRange(st, ['hull', 'planes']).min, [0, -6, -9]);
+  assert.deepEqual(glbRange(st, ['none']), { min: null, max: null, nodes: [] });
+  // 全体の範囲は変わらない（潜舵を含む）
+  assert.equal(st.max[2] - st.min[2], 18);
+});
+
+test('.glb の確かめ（潜水艦）：艇体の幅がデータの全幅から 5% を超えたら止まる（潜舵で全体の幅を合わせても通らない）', () => {
+  assert.equal(SUB.sub, true);
+  const B = SUB.B;
+  fails(subGlb(B * 1.06 / 2, B), subSide(), /艇体の幅.*5%/, SUB);
+  fails(subGlb(B * 0.94 / 2, B * 0.94), subSide(), /艇体の幅.*5%/, SUB);
+  // 細い艇体に、潜舵の先を延ばして全体の幅だけデータの全幅に合わせた形（今までの確かめなら通った）
+  fails(subGlb(B * 0.8 / 2, B), subSide(), /艇体の幅.*5%/, SUB);
+  // 4% は通る
+  assert.doesNotThrow(() => holoGlb(subGlb(B * 1.04 / 2, B), subSide(), SUB, {}));
+  assert.doesNotThrow(() => holoGlb(subGlb(B * 0.96 / 2, B), subSide(), SUB, {}));
+  // 潜舵を船体の部分の中（子の節）に入れると、艇体の幅に数えて止まる
+  fails(subGlb(B / 2, B * 1.5, { planeParent: 'hull' }), { ...subSide(), parts: subSide().parts.slice(0, 2) }, /艇体の幅.*5%/, SUB);
+});
+
+test('.glb の確かめ（潜水艦）：潜舵・横舵が艇体より広くても、艇体の幅が合えば通る。注記は艇体の幅と書く', () => {
+  const B = SUB.B;
+  // シーウルフ級の図面の幅：艇体 12.2 m に潜舵 18.1 m
+  const r = holoGlb(subGlb(12.2 / 2, 18.1), subSide(), SUB, {});
+  assert.match(r.meta.note, /全長と艇体の幅（潜舵・横舵を除く）はデータの諸元と 5% 以内/);
+  assert.doesNotThrow(() => holoGlb(subGlb(B / 2, B * 1.99), subSide(), SUB, {}));
+  // 水上艦の注記は今までのまま
+  assert.match(holoGlb(goodGlb(), goodSide(), S, {}).meta.note, /全長・全幅はデータの諸元と 5% 以内/);
+});
+
+test('.glb の確かめ（潜水艦）：全体の幅（潜舵・横舵を含む）がデータの全幅の 2 倍を超えたら止まる', () => {
+  assert.equal(GLB_SUB_SPAN_MAX, 2);
+  fails(subGlb(SUB.B / 2, SUB.B * 2.01), subSide(), /全体の幅.*2 倍を超える/, SUB);
+  fails(subGlb(SUB.B / 2, SUB.B * 10), subSide(), /全体の幅.*2 倍を超える/, SUB);
+});
+
+test('.glb の確かめ（水上艦）：今までどおり .glb 全体の幅で止まる（船体の幅が合っていても、張り出した部品で止まる）', () => {
+  assert.notEqual(S.sub, true);
+  const B = S.B;
+  const wide = (span) => encodeGlb([hull(), sup(), { name: 'eq-gun', tris: boxTris([95, 8, -span / 2], [99, 11, span / 2]) }]);
+  fails(wide(B * 1.5), goodSide(), /全幅 .*（z の幅）が、データの全幅 .* から 5% を超えて離れる/);
+  fails(wide(B * 1.06), goodSide(), /全幅.*5%/);
+  assert.doesNotThrow(() => holoGlb(wide(B * 1.04), goodSide(), S, {}));
+  // 同じ形でも、潜水艦の行なら通る（潜水艦かどうかは立体のデータの sub で決まる）
+  assert.doesNotThrow(() => holoGlb(wide(B * 1.5), goodSide(), { ...S, sub: true }, {}));
+});
+
+test('.glb の確かめ（潜水艦）：艇体の幅で見ない艦級（GLB_SUB_BEAM_LEGACY）は今までどおり全体の幅で見る。一覧は、要る艦級だけ', () => {
+  for (const id of GLB_SUB_BEAM_LEGACY) {
+    const s = ships.find((x) => x.id === id);
+    assert.ok(s?.sub === true, `${id} が潜水艦の立体のデータに無い`);
+    // 今までの確かめ：細い艇体でも全体の幅が合えば通り、全体が広ければ止まる
+    assert.doesNotThrow(() => holoGlb(subGlb(s.B * 0.8 / 2, s.B, { s }), subSide(id), s, {}));
+    fails(subGlb(s.B / 2, s.B * 1.5, { s }), subSide(id), /全幅.*5%/, s);
+    // 実の .glb の艇体の幅がデータの全幅と 5% 以内で合うようになったら、一覧から外す
+    const st = glbStats(readFileSync(join(ROOT, GLB_DIR, `${id}.glb`)));
+    const hr = glbRange(st, readJson(`${GLB_DIR}/${id}.json`).parts.filter((p) => p.kind === 'hull').map((p) => p.node));
+    assert.ok(Math.abs(hr.max[2] - hr.min[2] - s.B) > s.B * GLB_SIZE_TOL, `${id}：艇体の幅がデータの全幅と合っている。GLB_SUB_BEAM_LEGACY から外す`);
+  }
 });
 
 test('.glb の確かめ：出典・確度・部分の節の食い違いを止める（出典は最後に形を決めた材料 1 つ）', () => {
