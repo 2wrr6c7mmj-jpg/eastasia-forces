@@ -2199,8 +2199,10 @@ test('解説：値ごとの出典の記号と時点は値の印（.meta）の中
 });
 
 test('解説：解説の無い艦級は何も出さない。1 節だけの解説は「続きを読む」を出さない。文字は esc に通す', () => {
-  const d = artDb();
-  const none = d.classes.find((c) => !d.articles.has(c.id));
+  const d = { ...artDb(), articles: new Map(artDb().articles) };
+  // 全艦級に解説が入っているときは、写しから 1 艦級の解説を外して「無い艦級」を作る
+  const none = d.classes.find((c) => !d.articles.has(c.id)) ?? d.classes.find((c) => c.id === 'US-cls-SSN23');
+  d.articles.delete(none.id);
   assert.equal(articleHtml(d, none.id), '');
   assert.ok(!bookBody(d, none.id, none.country).includes('class="sec art"'));
   // 解説を読んでいない db でも同じ（どの節にも出ない）
@@ -2287,7 +2289,7 @@ test('解説：どの国の長い頁も、解説を足した後で骨組みと�
 
 test('解説：長い頁の高さの見込みに解説の分（閉じた所）を足す。解説の無い艦級は変わらない', () => {
   const plain = db();
-  const d = artDb();
+  const d = { ...artDb(), articles: new Map(artDb().articles) };
   for (const id of ['CN-cls-055', 'JP-cls-izumo', 'CN-cls-022']) {
     const [n0, w0] = estimate(plain, plain.byId.get(id));
     const [n1, w1] = estimate(d, d.byId.get(id));
@@ -2296,7 +2298,9 @@ test('解説：長い頁の高さの見込みに解説の分（閉じた所）�
     assert.ok(n1 - n0 >= EST.art.narrow[0] + Math.ceil(lead / EST.art.narrow[1]) * EST.art.narrow[2], id);
     assert.ok(w1 - w0 > 0 && w1 - w0 < n1 - n0, `${id}：広い画面は 1 行が長い分だけ低い`);
   }
-  const none = d.classes.find((c) => !d.articles.has(c.id));
+  // 全艦級に解説が入っているときは、写しから 1 艦級の解説を外して「無い艦級」を作る
+  const none = d.classes.find((c) => !d.articles.has(c.id)) ?? d.classes.find((c) => c.id === 'US-cls-SSN23');
+  d.articles.delete(none.id);
   assert.deepEqual(estimate(d, none), estimate(plain, plain.byId.get(none.id)));
   // 見本の 055 は、幅 390px で測った 357px・1280px で測った 232px と 4px までで合う
   const [n0, w0] = estimate(plain, plain.byId.get('CN-cls-055'));
