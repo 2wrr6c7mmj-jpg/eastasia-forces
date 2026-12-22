@@ -2109,7 +2109,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の台形の線（中心線から 4.0〜4.3 m）"
   },
   {
@@ -2303,7 +2303,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "図面の側面の台（49.7〜57.7 m、22.2〜24.5 m）。写真の後ろの出っ張りの高さ 22.6 m"
   },
   {
@@ -2338,7 +2338,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-mast-aft-bracket",
@@ -3057,7 +3057,7 @@
    "node": "eq-fwd-bulwark-ribs",
    "name": "囲む壁の内の支えと水はけの口",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -5373,7 +5373,7 @@
    "node": "eq-side-ports",
    "name": "舷の壁の 2 段の四角い口・丸窓・小さい金具（両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -8830,7 +8830,7 @@
    "node": "eq-bofors-p",
    "name": "40 mm 機関砲（ボフォース、左舷の窪み、艦尾向き）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -14589,7 +14589,7 @@
    "node": "eq-surface-radar",
    "name": "マストの後ろの台の回るレーダー（曲がった面）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -14778,7 +14778,7 @@
    "node": "eq-fc-mast",
    "name": "マストの後ろの射撃指揮レーダー（Castor-2C と推定）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -14893,7 +14893,7 @@
    "node": "eq-mast-front-box",
    "name": "マストの前の足元の箱と扉",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -15343,7 +15343,7 @@
    "node": "eq-hf2-a",
    "name": "雄風二型の 4 連装発射機（後ろ、左舷向き）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -16801,7 +16801,7 @@
    "node": "eq-decoy-s",
    "name": "デコイの発射機（右舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -16984,7 +16984,7 @@
    "node": "eq-decoy-p",
    "name": "デコイの発射機（左舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -17167,7 +17167,7 @@
    "node": "eq-rafts-mid",
    "name": "中ほどの両脇の救命筏の列",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -17644,7 +17644,7 @@
    "node": "eq-coaming-ribs",
    "name": "舷の壁の内の支え",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",

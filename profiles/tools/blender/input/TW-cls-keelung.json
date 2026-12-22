@@ -458,7 +458,7 @@
   "meta": {
    "name": "船体",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "舷の縁：主甲板は水線から 6.1 m でほぼ平ら、艦首の先 9.15 m、艦尾の低い甲板 3.4 m、主甲板から艦尾の甲板への弧は 22〜26 m。説明書の図 D1 では主甲板が水平なのに水線だけが艦首へ 2 m 下がって描かれているので、水線を主甲板と平行に置き直した（前の版は図の水線を正として艦首を 10.8 m にしていた）。Shipbucket の図 S1（主甲板より艦首が 2.9 m 高く、艦尾が 2.7 m 低い）と、同じ船体のタイコンデロガ級の写真から作った立体の形で確かめた。水線の高さそのものは 0.5 m ほどの幅がある。甲板の縁の半幅は D1 の平面、艦尾はタイコンデロガ級の写真との間。船底・艦首の下のソナーの膨らみは D1。断面の丸みは推定。舵・推進器・軸は置かない"
   }
  },
@@ -503,7 +503,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の斜めの線（艦尾の側が細く、26 m で舷いっぱい）と側面の後ろの壁。舷は弧で下がるので、弧の内にこの甲板の斜めの壁が見える"
   },
   {
@@ -546,7 +546,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "後ろの壁 33.5 m、屋根 9.2 m、後ろの角を落とす（平面・側面、エッチングの説明書の平面 D3 で同じ）"
   },
   {
@@ -589,7 +589,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-helo-fwd",
@@ -623,7 +623,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面とエッチングの説明書の平面（D3）で、格納庫の後ろの壁のすぐ後ろだけ舷いっぱいに広がる"
   },
   {
@@ -658,7 +658,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-aft-main",
@@ -716,7 +716,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "屋根 15.35 m（主甲板から 9.2 m。D1 と S1 が 0.3 m で合う）。平面は艇の甲板の所で細くなる"
   },
   {
@@ -791,7 +791,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-mid-low",
@@ -833,7 +833,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "下の段は通路のため内へ引く（組み立ての図で、上の段の斜めの板の下が開いている）"
   },
   {
@@ -900,7 +900,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "屋根 12.55 m（D1・S1）。斜めの縁は平面と D3 で同じ"
   },
   {
@@ -967,7 +967,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-fwd-aft",
@@ -1001,7 +1001,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "屋根 15.35 m（主甲板から 9.2 m）"
   },
   {
@@ -1036,7 +1036,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-bridge-low",
@@ -1078,7 +1078,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "前の面は 121.6 m（足元）から 120.7 m へ少し傾く（D1・S1）。角の落とし方は表紙の絵の見え方と平面"
   },
   {
@@ -1129,7 +1129,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "D3 の平面で、操舵室の両脇は張り出し（ウイング）の分だけ内へ引く"
   },
   {
@@ -1180,7 +1180,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "屋根の縁は前へ約 1.2 m 出る（D1 の側面）"
   },
   {
@@ -1215,7 +1215,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "上 21.75 m。D1 は主甲板から 15.7 m、S1 は 14.9 m。表紙の絵の比は D1 に近いので D1 を採った。壁は上へ少しすぼむ（表紙の絵）"
   },
   {
@@ -1266,7 +1266,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-house-aft-p",
@@ -1316,7 +1316,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の白い四角。高さは表紙の絵の比"
   },
   {
@@ -1510,7 +1510,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の角の丸い四角。上 20.8 m（D1）"
   },
   {
@@ -1704,7 +1704,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-house-fwd-s",
@@ -1754,7 +1754,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の白い四角と側面（18.9 m まで）"
   },
   {
@@ -1805,7 +1805,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-fwd-mast-house",
@@ -1897,7 +1897,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "組み立ての図の K5・K6"
   },
   {
@@ -1948,7 +1948,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-fwd-plat2",
@@ -1998,7 +1998,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-fwd-plat4",
@@ -2040,7 +2040,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-aft-plat2",
@@ -2090,7 +2090,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-aft-plat3",
@@ -2132,7 +2132,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-aft-plat4",
@@ -2174,7 +2174,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-aft-plat5",
@@ -2224,7 +2224,7 @@
     }
    ],
    "src": "D1",
-   "conf": "B"
+   "conf": "C"
   },
   {
    "node": "ss-blast-wedge",
@@ -2280,7 +2280,7 @@
    "node": "eq-funnel-aft-caps",
    "name": "後ろの煙突の排気の筒（6 本と細い 1 本）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -2541,7 +2541,7 @@
    "node": "eq-funnel-fwd-caps",
    "name": "前の煙突の排気の筒（6 本と細い 1 本）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -2802,7 +2802,7 @@
    "node": "eq-funnel-whips",
    "name": "煙突の脇の長いアンテナと台",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -3030,7 +3030,7 @@
    "node": "eq-louvres-aft",
    "name": "後ろの吸気の格子",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -6675,7 +6675,7 @@
    "node": "eq-louvres-fwd",
    "name": "前の吸気の格子",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -9564,7 +9564,7 @@
    "node": "eq-house-fittings",
    "name": "低い室の扉と、右舷の救命筏の筒 3 組",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -9912,7 +9912,7 @@
    "node": "eq-satcom",
    "name": "衛星通信の覆い（前の左舷の吸気の室の上、後ろの右舷の室の上）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -10035,7 +10035,7 @@
    "node": "eq-wall-fittings",
    "name": "舷の壁の扉・はしご・管・給油の口・格納した舷梯（両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -13088,7 +13088,7 @@
    "node": "eq-liferafts",
    "name": "膨張いかだの筒（両舷、2 組ずつ 4 台）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -14321,7 +14321,7 @@
    "node": "eq-mid-shields",
    "name": "中央の甲板室の斜めの囲いの板（両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -15059,7 +15059,7 @@
    "node": "eq-bridge-windows",
    "name": "操舵室の窓の帯",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -15590,7 +15590,7 @@
    "node": "eq-bridge-wings",
    "name": "艦橋のウイングの壁・台・双眼鏡・張り出しの箱（両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -15893,7 +15893,7 @@
    "node": "eq-oe82",
    "name": "円い衛星通信の空中線（艦橋の前の左舷、格納庫の屋根の後ろ）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -16013,7 +16013,7 @@
    "node": "eq-srboc",
    "name": "デコイの発射機（Mk 36 SRBOC と推定、艦橋の屋根の左舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -16339,7 +16339,7 @@
    "node": "eq-fwd-mast",
    "name": "前のマスト（柱・4 本脚の格子・筋かい・後ろの支え）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -17036,7 +17036,7 @@
    "node": "eq-fwd-yard",
    "name": "前のマストの横の桁（歩ける台）と中の桁・細いアンテナ",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -17583,7 +17583,7 @@
    "node": "eq-sps49",
    "name": "対空レーダー（SPS-49、網の反射鏡）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -19914,7 +19914,7 @@
    "node": "eq-spq9",
    "name": "白い丸い覆い（SPQ-9A と推定）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -19947,7 +19947,7 @@
    "node": "eq-spg60",
    "name": "射撃指揮レーダー（SPG-60 と推定、前のマストの台の前）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -20148,7 +20148,7 @@
    "node": "eq-aft-mast",
    "name": "後ろのマスト（柱・脚・筋かい）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -20673,7 +20673,7 @@
    "node": "eq-aft-mast-top",
    "name": "後ろのマストの頂の覆いと桁のアンテナ",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "dome",
@@ -20793,7 +20793,7 @@
    "node": "eq-sps48",
    "name": "3 次元の対空レーダー（SPS-48E）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -22116,7 +22116,7 @@
    "node": "eq-spg51-1",
    "name": "ミサイルの照射レーダー（SPG-51D、後ろのマストの台の上）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -22317,7 +22317,7 @@
    "node": "eq-spg51-2",
    "name": "ミサイルの照射レーダー（SPG-51D、後ろのマストの中の台）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -22982,7 +22982,7 @@
    "node": "eq-rails-upper",
    "name": "屋根と台の手すり",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -30272,7 +30272,7 @@
    "node": "eq-rails-deck",
    "name": "主甲板・艦尾の甲板の手すり",
    "src": "S1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -34166,7 +34166,7 @@
    "node": "eq-helo-nets",
    "name": "ヘリ甲板の縁の安全の網（倒した姿）",
    "src": "D3",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -36623,7 +36623,7 @@
    "node": "eq-helo-marks",
    "name": "ヘリ甲板の標識（円・斜めの線・縁の線）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -37682,7 +37682,7 @@
    "node": "eq-helo-house-fittings",
    "name": "ヘリ甲板の甲板室と発射機の甲板の扉・箱・給油の口",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -38563,7 +38563,7 @@
    "node": "eq-davits",
    "name": "艇の甲板・柱・吊り上げの腕（両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -39430,7 +39430,7 @@
    "node": "eq-boat-s",
    "name": "作業艇（右舷、複合艇）",
    "src": "S1",
-   "conf": "B",
+   "conf": "C",
    "note": "Shipbucket の 2005 年の図の黒い複合艇（71.5〜80 m）。説明書の図（米海軍の頃）は細長い艇",
    "levels": [
     {
@@ -39586,7 +39586,7 @@
    "node": "eq-boat-p",
    "name": "作業艇（左舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "平面の左舷の艇と、表紙の絵の操縦室のある艇（米海軍の頃の姿）。台湾での艇の種類は図で分からない",
    "levels": [
     {
@@ -39893,7 +39893,7 @@
    "node": "eq-gun-fwd",
    "name": "前の主砲の砲塔（Mk 45 127 mm、丸い覆い）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "置き場は側面と平面の間（1〜2 m 違う）。形はタイコンデロガ級の写真から作った丸い覆いの砲塔の写しで、S1・表紙の絵の丸い形と合う。前の版は角ばった Mod 4 の形だった",
    "levels": [
     {
@@ -40245,7 +40245,7 @@
    "node": "eq-gun-fwd-barrel",
    "name": "前の主砲の砲身と台",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -40326,7 +40326,7 @@
    "node": "eq-gun-aft",
    "name": "後ろの主砲の砲塔（Mk 45 127 mm、丸い覆い）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "置き場は側面と平面の間（1〜2 m 違う）。形はタイコンデロガ級の写真から作った丸い覆いの砲塔の写しで、S1・表紙の絵の丸い形と合う。前の版は角ばった Mod 4 の形だった",
    "levels": [
     {
@@ -40678,7 +40678,7 @@
    "node": "eq-gun-aft-barrel",
    "name": "後ろの主砲の砲身と台",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -40764,7 +40764,7 @@
    "node": "eq-mk26-fwd",
    "name": "前の Mk 26 発射機",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -40998,7 +40998,7 @@
    "node": "eq-mk26-aft",
    "name": "後ろの Mk 26 発射機（艦尾向き）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -41232,7 +41232,7 @@
    "node": "eq-blast-plates",
    "name": "発射機の後ろの曲がった板",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -41457,7 +41457,7 @@
    "node": "eq-ciws-fwd",
    "name": "前の近接防御（ファランクス、艦橋の屋根の右舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -41819,7 +41819,7 @@
    "node": "eq-ciws-aft",
    "name": "後ろの近接防御（ファランクス、格納庫の屋根の左舷の後ろ）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -42156,7 +42156,7 @@
    "node": "eq-harpoon-s",
    "name": "ハープーンの 4 連装発射機（右舷へ向く）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -42645,7 +42645,7 @@
    "node": "eq-harpoon-p",
    "name": "ハープーンの 4 連装発射機（左舷へ向く）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -43133,7 +43133,7 @@
    "node": "eq-pillars-mid",
    "name": "中央の甲板の縦の細い柱（2 本ずつ、両舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -43284,7 +43284,7 @@
    "node": "eq-slq32-s",
    "name": "電子戦装置（SLQ-32、右舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "組み立ての図の F11（角の落ちた箱）と平面の 96.4 m",
    "levels": [
     {
@@ -43351,7 +43351,7 @@
    "node": "eq-slq32-p",
    "name": "電子戦装置（SLQ-32、左舷）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "note": "組み立ての図の F11（角の落ちた箱）と平面の 96.4 m",
    "levels": [
     {
@@ -43418,7 +43418,7 @@
    "node": "eq-slq32-mounts",
    "name": "電子戦装置の張り出しと面",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "box",
@@ -43582,7 +43582,7 @@
    "node": "eq-deck-fittings",
    "name": "甲板の機器（揚錨機・錨の鎖・係船柱・昇降口・巻き胴）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "cyl",
@@ -45121,7 +45121,7 @@
    "node": "eq-deck-marks",
    "name": "甲板の標識（荷の吊り下ろしの四角と発射機の円）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -45922,7 +45922,7 @@
    "node": "eq-anchors",
    "name": "錨（右舷の舷と艦首の材）",
    "src": "D1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -46399,7 +46399,7 @@
    "node": "eq-numerals",
    "name": "艦首の舷の番号「1801」（基隆）",
    "src": "S1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -47380,7 +47380,7 @@
    "node": "eq-numerals-aft",
    "name": "艦尾の番号と、舷の四角い扉",
    "src": "S1",
-   "conf": "B",
+   "conf": "C",
    "shapes": [
     {
      "type": "obox",
@@ -48567,7 +48567,7 @@
    }
   ],
   "src": "D1",
-  "conf": "B",
+  "conf": "C",
   "note": "基隆級の写真は手元に無い。米海軍の頃のキッド級の説明書 3 つ（側面・平面・組み立ての図・表紙の絵）と、台湾での姿の Shipbucket の図（2005 年）を合わせて組み直した。前後と高さは D1 の側面、左右は D1・D3 の平面、台湾の姿（番号・右舷の複合艇・後ろの棒のレーダー）は Shipbucket。マストと煙突の高さは D1 と Shipbucket で 2〜6 m 違い、表紙の絵 2 枚の比に近い D1 を採った。タイコンデロガ級の写真から作った主砲・ハープーン、ペリー級の写真から作った SPS-49・ファランクスの形を写した（同じ装備）。大きく直した所：SPG-60 と読んでいた前のマストの上のレーダーは SPS-49、後ろのファランクスは塔でなく格納庫の屋根。Mk 32 魚雷発射管は船の中（両舷の扉の内）で外から見えず、12.7 mm 機関銃は図に位置が無いので置いていない。図は持たず、読んだ数値だけを使っている"
  }
 }
