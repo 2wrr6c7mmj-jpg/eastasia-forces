@@ -34982,33 +34982,59 @@
     ],
     "name_ja": [
       {
+        "v": "和平方舟",
+        "src": [
+          "WZ-920",
+          "WE-920"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "WZ はいまの艦名とし、WE は括弧に添える"
+      },
+      {
         "v": "岱山島",
         "src": [
-          "WE-920",
-          "WZ-920"
+          "WE-920"
         ],
-        "conf": "high",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "WE の艦名。WZ は就役した頃の名とする。艦名が出典で割れる"
       }
     ],
     "name_ja_kana": [
+      {
+        "v": "ホーピンファンジョウ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
+      },
       {
         "v": "ダイシャンダオ",
         "src": [
           "OPS-KANA"
         ],
         "conf": "medium",
-        "asof": "2026-12-11"
+        "asof": "2026-12-22"
       }
     ],
     "name_pinyin": [
+      {
+        "v": "Hépíngfāngzhōu",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
+      },
       {
         "v": "Dàishāndǎo",
         "src": [
           "OPS-KANA"
         ],
         "conf": "medium",
-        "asof": "2026-12-11"
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -35032,8 +35058,7 @@
         "conf": "medium",
         "asof": "2026-12-10"
       }
-    ],
-    "note": "「和平方舟」とも呼ばれる"
+    ]
   },
   {
     "id": "CN-ship-867-silufangzhou",
@@ -37443,10 +37468,12 @@
       {
         "v": "CN-cls-910",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
@@ -37456,21 +37483,24 @@
           "CN-ship-893-wulunguhu"
         ],
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
         "conf": "low",
-        "asof": "2026-12-10"
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "詹天佑",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37498,13 +37528,15 @@
         "v": "active",
         "from": "2012",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
-    "note": "艦番号 893 は 903A 型 2 次の烏倫古湖（WZ-903）と重なる。どちらかの番号は改番後か誤り。艦番号と艦名・就役年の対応は、元データの番号の範囲（893〜896）と並びの順で当てた（推測を含む）"
+    "note": "艦番号 893 は 903A 型 2 次の烏倫古湖（WZ-903）と重なる。どちらかの番号は改番後か誤り。WZ-910 は、艦番号が 893 から 853 に変わったと書く（日付は無い）"
   },
   {
     "id": "CN-ship-894-lisiguang",
@@ -37514,10 +37546,12 @@
       {
         "v": "CN-cls-910",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
@@ -37527,21 +37561,24 @@
           "CN-ship-894-dalinuoerhu"
         ],
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
         "conf": "low",
-        "asof": "2026-12-10"
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "李四光",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37569,13 +37606,15 @@
         "v": "active",
         "from": "2014",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
-    "note": "艦番号 894 は 903A 型 2 次の達里諾爾湖（WZ-903）と重なる。どちらかの番号は改番後か誤り。艦番号と艦名・就役年の対応は、元データの番号の範囲（893〜896）と並びの順で当てた（推測を含む）"
+    "note": "艦番号 894 は 903A 型 2 次の達里諾爾湖（WZ-903）と重なる。どちらかの番号は改番後か誤り。WZ-910 は、艦番号が 894 から 854 に変わったと書く（日付は無い）"
   },
   {
     "id": "CN-ship-895",
@@ -37585,31 +37624,36 @@
       {
         "v": "CN-cls-910",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "895",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "呉運鐸",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37637,13 +37681,15 @@
         "v": "active",
         "from": "2018",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
-    "note": "艦番号と艦名・就役年の対応は、元データの番号の範囲（893〜896）と並びの順で当てた（推測を含む）"
+    "note": "WZ-910 は、艦番号が 895 から 855 に変わったと書く（日付は無い）"
   },
   {
     "id": "CN-ship-896",
@@ -37653,31 +37699,36 @@
       {
         "v": "CN-cls-910",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "896",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "黄緯禄",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910",
+          "WZ-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37706,14 +37757,15 @@
         "qualifier": "min",
         "from": "2018",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-910"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "2018 年以降に就役"
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "2018 年以降に就役。WZ-910 は 2019 年とする"
       }
     ],
-    "note": "艦番号と艦名・就役年の対応は、元データの番号の範囲（893〜896）と並びの順で当てた（推測を含む）"
+    "note": "WZ-910 は、艦番号が 896 から 856 に変わったと書く（日付は無い）"
   },
   {
     "id": "CN-ship-872",
@@ -37723,31 +37775,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "872",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "竺可楨",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37769,8 +37826,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-873",
@@ -37780,31 +37836,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "873",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "銭学森",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37826,8 +37887,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-874",
@@ -37837,31 +37897,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "874",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "鄧稼先",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37883,8 +37948,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-875",
@@ -37894,31 +37958,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "875",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "銭三強",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37940,8 +38009,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-876",
@@ -37951,31 +38019,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "876",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "銭偉長",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -37998,8 +38071,7 @@
         "asof": "2026-12-11",
         "note": "人名の長は cháng"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-877",
@@ -38009,31 +38081,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "877",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "陳景潤",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -38055,8 +38132,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-878",
@@ -38066,31 +38142,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "878",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "王淦昌",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -38112,8 +38193,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-879",
@@ -38123,31 +38203,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "879",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "朱光亜",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -38169,8 +38254,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-880",
@@ -38180,31 +38264,36 @@
       {
         "v": "CN-cls-636A",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "hull_numbers": [
       {
         "v": "880",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja": [
       {
         "v": "茅以升",
         "src": [
-          "WE-LIST"
+          "WE-LIST",
+          "WE-636",
+          "WZ-636"
         ],
-        "conf": "low",
-        "asof": "2026-12-10",
-        "note": "元データの並びの順で当てた"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "name_ja_kana": [
@@ -38226,8 +38315,7 @@
         "conf": "low",
         "asof": "2026-12-11"
       }
-    ],
-    "note": "艦番号と艦名の対応は、元データの番号の範囲（872〜880）と艦名の並びの順で当てた（推測を含む）"
+    ]
   },
   {
     "id": "CN-ship-705",
@@ -62728,6 +62816,16 @@
         "asof": "2026-11-30"
       }
     ],
+    "name_local": [
+      {
+        "v": "金江",
+        "src": [
+          "TW-WZ-jinchiang"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
+      }
+    ],
     "name_latin": [
       {
         "v": "Jin Chiang",
@@ -62740,12 +62838,12 @@
     ],
     "name_ja": [
       {
-        "v": "チンチアン",
+        "v": "金江",
         "src": [
-          "TW-EST-OPS"
+          "TW-WZ-jinchiang"
         ],
-        "conf": "low",
-        "asof": "2026-12-12"
+        "conf": "medium",
+        "asof": "2026-12-22"
       }
     ],
     "status": [
@@ -65984,6 +66082,17 @@
         "asof": "2026-11-30"
       }
     ],
+    "name_local": [
+      {
+        "v": "永定",
+        "src": [
+          "TW-WZ-yungfeng"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "英 WP は Yung Nien と書き、艦名が出典で割れる"
+      }
+    ],
     "name_latin": [
       {
         "v": "Yung Nien",
@@ -66002,6 +66111,15 @@
         ],
         "conf": "low",
         "asof": "2026-12-12"
+      },
+      {
+        "v": "永定",
+        "src": [
+          "TW-WZ-yungfeng"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "艦名が出典で割れる"
       }
     ],
     "status": [
@@ -69780,13 +69898,22 @@
     ],
     "name_local": [
       {
+        "v": "장영실",
+        "src": [
+          "KR-WK-KSS3B2",
+          "KR-WE-KSS3B2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22"
+      },
+      {
         "v": "이봉창",
         "src": [
           "KR-WE-LIST"
         ],
-        "conf": "medium",
-        "asof": "2026-12-12",
-        "note": "英 WP の一覧の 087 の名。艦級の頁・USNI の名（Jang Yeong-sil）とは別の名"
+        "conf": "low",
+        "asof": "2026-11-30",
+        "note": "英 WP の一覧の 2026-11-30 の写しの 087 の名。いまの版に 087 は無い"
       }
     ],
     "name_latin": [
@@ -69813,20 +69940,30 @@
         "src": [
           "KR-WE-LIST"
         ],
-        "conf": "medium",
-        "asof": "2026-12-12",
-        "note": "英 WP の一覧の 087"
+        "conf": "low",
+        "asof": "2026-11-30",
+        "note": "英 WP の一覧の 2026-11-30 の写しの 087 の名。いまの版に 087 は無い"
       }
     ],
     "name_ja": [
+      {
+        "v": "蔣英実",
+        "src": [
+          "KR-WK-KSS3B2",
+          "KR-WE-KSS3B2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "頁の漢字「蔣英實」から"
+      },
       {
         "v": "李奉昌",
         "src": [
           "KR-WE-LIST"
         ],
-        "conf": "medium",
-        "asof": "2026-12-12",
-        "note": "英 WP の一覧の 087 の名"
+        "conf": "low",
+        "asof": "2026-11-30",
+        "note": "英 WP の一覧の 2026-11-30 の写しの 087 の名。いまの版に 087 は無い"
       }
     ],
     "status": [
@@ -69841,7 +69978,7 @@
         "from": "2025-10-22"
       }
     ],
-    "note": "艦名が出典で割れる。英 WP の一覧（2026-11-30 の写し）は 087 を「Lee Bong-chang（이봉창・李奉昌）」、契約済みの Batch-II の 1 番艦と書く。英 WP の艦級の頁と USNI は Batch-II の 1 番艦を「Jang Yeong-sil」と書き、USNI は艦番号を SS-087 と書く。張英実のハングル・漢字は読めた出典に無い"
+    "note": "韓 WP の艦級の頁は、海軍が 2025-07-31 の艦名制定委員会でこの艦名を選んだと書く。英 WP の一覧の 2026-11-30 の写しだけが 087 を李奉昌（Lee Bong-chang）としていた"
   },
   {
     "id": "KR-ship-072-sohnwonyil",
@@ -72939,15 +73076,49 @@
     "status": [
       {
         "v": "active",
+        "from": "1990-07-09",
+        "to": "2025-12",
         "src": [
-          "KR-WE-LIST"
+          "KR-WE-PCC",
+          "KR-WJ-PCC",
+          "KR-WK-PCC"
         ],
         "conf": "medium",
-        "asof": "2026-12-12",
-        "from": "1990-07-09"
+        "asof": "2026-12-22",
+        "note": "退役の日が出典で割れる（12-26・12-30・12-31）ので、月までにする"
+      },
+      {
+        "v": "retired",
+        "from": "2025-12-26",
+        "src": [
+          "KR-WJ-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "退役の日が出典で割れる"
+      },
+      {
+        "v": "retired",
+        "from": "2025-12-30",
+        "src": [
+          "KR-WK-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "退役の日が出典で割れる"
+      },
+      {
+        "v": "retired",
+        "from": "2025-12-31",
+        "src": [
+          "KR-WE-PCC"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-22",
+        "note": "退役の日が出典で割れる"
       }
     ],
-    "note": "英 WP の艦級の頁の現役の表には 783・785 だけが載り、782 は無い"
+    "note": "英 WP の一覧のいまの版の現役の表には 783・785 だけが載り、782 は無い"
   },
   {
     "id": "KR-ship-783-sinseong",

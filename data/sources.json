@@ -2148,12 +2148,13 @@
   {
     "id": "WJ-022",
     "kind": "web",
-    "title": "日 WP「022型ミサイル艇」",
-    "url": "https://ja.wikipedia.org/wiki/022型ミサイル艇",
+    "title": "日 WP「紅稗型ミサイル艇」",
+    "url": "https://ja.wikipedia.org/wiki/紅稗型ミサイル艇",
+    "revision": "109385812",
     "retrieved": "2026-12-22",
     "lang": "ja",
     "license": "CC BY-SA 4.0",
-    "note": "wikitext（action=raw）で 2026-12-22 時点の版を読んだ。版の番号は取れなかった。建造数を 82 隻（本文に 81 隻とも）と書き、英・中 WP の 60 隻と割れる。乗員 14 名も data（12）と割れる"
+    "note": "建造数を 82 隻（本文に 81 隻とも）と書き、英・中 WP の 60 隻と割れる。乗員 14 名も data（12）と割れる"
   },
   {
     "id": "WJ-001",
