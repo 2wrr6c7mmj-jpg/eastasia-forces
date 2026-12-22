@@ -1,0 +1,277 @@
+{
+ "class": "RU-cls-864",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2025-09-24）の写真「ヴィシニャ級情報収集艦（艦番号「208」）」（右舷のほぼ真横・低い位置から）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250924_03.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2025-09-24"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2025-08-15）の写真「ヴィシニャ級情報収集艦（艦番号「208」）」（右舷の真横・やや上から）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250815_01.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2025-08-15"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2025-06-09）の写真「ヴィシニャ級情報収集艦（艦番号「208」）」（右舷の斜め上から）",
+   "url": "https://www.mod.go.jp/js/pdf/2025/p20250609_01.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2025-06-09"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：舷の縁（艦尾 4.7 m、22 m から 6.4〜6.9 m に上がり、66〜69 m で 5 m へ斜めに下がって、艦首の先 6.6 m）、艦首の材（水線 86 m → 甲板の先 91.5 m）、艦尾の端の傾き。甲板の縁の幅は写真 P3 の見え方と全幅 14.6 m からの推定。水面下（喫水 4.5 m）は型の推定"
+  },
+  {
+   "node": "ss-well",
+   "kind": "superstructure",
+   "name": "後部の張り出しの下の甲板室",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P1・P2：12〜22 m の舷の切り欠きの奥の壁。奥行きは推定"
+  },
+  {
+   "node": "ss-well-roof",
+   "kind": "superstructure",
+   "name": "後部の張り出しの甲板",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：切り欠きの上の甲板の縁（6.2〜6.5 m）"
+  },
+  {
+   "node": "ss-aft",
+   "kind": "superstructure",
+   "name": "後ろの甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（屋根 8.7 m）・P2（17〜26 m の壁）。幅は P3 の側道の見え方から推定"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室（引っ込んだ壁）",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：26〜36 m の奥の壁。幅は推定"
+  },
+  {
+   "node": "ss-mid-roof",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室の屋根",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：8.4〜8.7 m の屋根の縁"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "前の上部構造（下の段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：屋根 8.4〜8.9 m、前の壁 63.5 m。幅は P3 の側道の見え方から推定"
+  },
+  {
+   "node": "ss-upper",
+   "kind": "superstructure",
+   "name": "前の上部構造（上の段・艦橋）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：46〜64 m、屋根 11.1 m。前の壁はわずかに前へ傾く。幅は推定"
+  },
+  {
+   "node": "ss-bridge-side",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し（窓のある側面）",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：右舷の前の角の斜めの壁と窓。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：後ろの縁は 31 m から 32.6 m へ傾き、前の縁 36.6 m、頭 12.3 m。幅は P3 から推定"
+  },
+  {
+   "node": "ss-fore",
+   "kind": "superstructure",
+   "name": "前甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：69〜75.7 m、屋根 7.2〜7.6 m。後ろは舷の斜めの縁に隠れる。幅は推定"
+  },
+  {
+   "node": "eq-bridge-bulwark",
+   "kind": "equipment",
+   "name": "艦橋の上の露天の囲い",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：60〜64 m、12.7 m までの囲いと細い柱。左右は推定"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の頭の排気筒",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：頭の小さな筒の並び。数と左右は推定"
+  },
+  {
+   "node": "eq-dome-aft",
+   "kind": "equipment",
+   "name": "大きな球形の覆い（後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：径 5.8 m、頭 16.7 m、台の径 4.6 m。208 番艦（クリル）の姿で、535 番艦には無い"
+  },
+  {
+   "node": "eq-dome-fwd",
+   "kind": "equipment",
+   "name": "大きな球形の覆い（前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：径 4.9 m、頭 15.9 m。208 番艦の姿"
+  },
+  {
+   "node": "eq-dome-small",
+   "kind": "equipment",
+   "name": "小さな覆い",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：後ろの大きな覆いの脇の小さな覆い 3 つ（46〜51 m、頭 12.3〜13.4 m）。左右は推定"
+  },
+  {
+   "node": "eq-mainmast",
+   "kind": "equipment",
+   "name": "主マスト（格子の塔）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：足元 40.4〜44.4 m、22.4 m まで細くなる格子。横の幅は推定"
+  },
+  {
+   "node": "eq-mainmast-plat",
+   "kind": "equipment",
+   "name": "主マストの台と桁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：前へ張り出す 3 段の台（17.4・19.9・22.4 m、46 m まで）と後ろへ出る桁。横の幅は推定"
+  },
+  {
+   "node": "eq-mainmast-pole",
+   "kind": "equipment",
+   "name": "主マストの頂の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：太い柱（33 m まで）と 30.1 m の丸い台"
+  },
+  {
+   "node": "eq-mainmast-ant",
+   "kind": "equipment",
+   "name": "主マストの台の上のアンテナ",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：台の上の筒・白い覆い・横に長い物（航海レーダーのアンテナと見られる）。形と左右は推定"
+  },
+  {
+   "node": "eq-aftmast",
+   "kind": "equipment",
+   "name": "後ろのマスト（格子の塔）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：足元 18.3〜21.3 m、19.3 m の台（16 m まで後ろへ出る）、頂の柱 26.7 m。横の幅は推定"
+  },
+  {
+   "node": "eq-bowmast",
+   "kind": "equipment",
+   "name": "艦首のマスト",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：89.6 m、19 m までの柱と前の支え"
+  },
+  {
+   "node": "eq-gun-base",
+   "kind": "equipment",
+   "name": "AK-630 の台（両舷の円い張り出し）",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2・P3：前甲板室の前の角の円い台。左右の間は推定"
+  },
+  {
+   "node": "eq-fore-posts",
+   "kind": "equipment",
+   "name": "前甲板室の上の筒形の物",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P1・P2：67〜70 m、8.5〜9 m までの筒の並び。名前は分からない。左右は推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命いかだの筒",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P1・P2：右舷の白い筒 5 つ。左舷は写真が無く、同じに写した（推定）"
+  },
+  {
+   "node": "eq-stern-gear",
+   "kind": "equipment",
+   "name": "艦尾の甲板の機器",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P1・P2：巻き取り機（7.5 m）・小さなクレーン（3 → 5.4 m）・細長いアンテナ 2 本。左右は推定"
+  },
+  {
+   "node": "eq-aft-davit",
+   "kind": "equipment",
+   "name": "後部のクレーンの腕",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：9.5〜13 m の斜めの腕と、張り出しの上の巻き取り機。形と左右は推定"
+  },
+  {
+   "node": "eq-bow-winches",
+   "kind": "equipment",
+   "name": "前甲板の巻き取り機と係船の機器",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：78 m と 81〜84 m の機器（高さ 7 m まで）。形と左右は推定"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "細長いアンテナ",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：66〜68 m の 2 本（14 m まで）、22 m・38 m の 1 本ずつ。左右は推定"
+  },
+  {
+   "node": "eq-ak630",
+   "kind": "equipment",
+   "name": "AK-630（両舷）",
+   "src": "P3",
+   "conf": "C",
+   "note": "写真 P2・P3：前甲板室の上の白い砲塔 2 基（73〜74 m）。形は部品の表"
+  }
+ ],
+ "note": "208 番艦（クリル）の 2025 年の姿。前後の位置と高さは P1 を全長 91.5 m に合わせて読み、P2・P3 で構成を確かめた。535 番艦（統合幕僚監部の報道発表 2026-01-05 の写真）には大きな球形の覆い 2 つが無く、小さな覆いが付く。写真は持たず、読んだ数値だけを使っている（読んだ数値から加工して作成）。平面の材料が無く、幅と左右の位置は全幅のデータ・斜め上からの写真・艦種の型からの推定。水面下は型の推定で、舵・推進器・手すり・索は作らない"
+}

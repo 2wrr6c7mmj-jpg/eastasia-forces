@@ -28,9 +28,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200428_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200428_04.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2020/p20200428_04.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -62,11 +62,11 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016.htm）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20161225_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016.htm",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20161225_02.pdf",
     "retrieved": "2026-12-11",
-    "note": "元の出典は統幕の 2016 年の発表の一覧の頁（個別の PDF の URL は Commons に無い）"
+    "note": "元の発表は 2016-12-25 の 2 本目の PDF（Commons の出典欄は一覧の頁だけを書く。PDF の中の写真と見比べて同じと確かめた。Commons の写真は色が調整されている）"
   },
   {
     "id": "CN-img-cls-002-1",
@@ -187,9 +187,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2023/press_pdf/p20230630_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230630_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2023/press_pdf/p20230630_04.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230630_04.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -283,9 +283,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150911_05.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -317,9 +317,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -385,9 +385,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20210825_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_06.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210825_06.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -412,9 +412,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2022/press_pdf/p20220620_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2022/press_pdf/p20220620_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2022/p20220620_01.pdf",
     "retrieved": "2026-12-11",
     "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-102）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
   },
@@ -447,9 +447,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20191128_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2019/p20191128_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20191128_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2019/p20191128_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -481,9 +481,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160524_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160524_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160524_02.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160524_02.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -549,9 +549,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211119_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20211119_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211119_03.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20211119_03.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -583,9 +583,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20210825_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210825_05.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210825_05.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -617,9 +617,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150612_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150612_06.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150612_06.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150612_06.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -651,9 +651,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150718_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150718_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150718_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150718_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -713,9 +713,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150610_04.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150610_04.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -747,9 +747,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2012/press_pdf/p20120508.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2012/p20120508.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2012/press_pdf/p20120508.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2012/p20120508.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -781,9 +781,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130725.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -815,9 +815,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2013/p20130725.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2013/press_pdf/p20130725.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2013/p20130725.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -967,9 +967,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160203_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160203_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160203_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160203_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1001,9 +1001,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160127_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160127_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160127_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160127_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1097,9 +1097,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1159,9 +1159,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20151214_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1193,9 +1193,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20151214_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20151214_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20151214_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1227,9 +1227,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190819_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2019/p20190819_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1261,9 +1261,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2014/press_pdf/p20140712.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2014/p20140712.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2014/press_pdf/p20140712.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2014/p20140712.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1398,9 +1398,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2017/press_pdf/p20170815_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2017/p20170815_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2017/press_pdf/p20170815_02.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2017/p20170815_02.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1432,9 +1432,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210901_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20210901_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210901_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210901_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1582,9 +1582,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150817_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150817_03.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150817_03.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1684,9 +1684,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190611_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2019/p20190611_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190611_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2019/p20190611_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1711,9 +1711,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210427_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20210427_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf",
     "retrieved": "2026-12-11",
     "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-901）は depicts に入れない：艦は発表文による（目視は未確認）。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
   },
@@ -1739,9 +1739,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200529_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2020/p20200529_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200529_02.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2020/p20200529_02.pdf",
     "retrieved": "2026-12-11",
     "note": "縮小画像の目視は未確認のため、確度を 1 段下げた（調べた側の確度は high）。個艦（CN-ship-886）は depicts に入れない：縮小画像の目視が未確認。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
   },
@@ -1808,9 +1808,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200319_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2020/p20200319_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2020/press_pdf/p20200319_02.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2020/p20200319_02.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1842,9 +1842,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2015/p20150911_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2015/press_pdf/p20150911_05.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2015/p20150911_05.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1876,9 +1876,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1910,9 +1910,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160617_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160617_01.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -1937,9 +1937,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160328_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2016/p20160328_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2016/press_pdf/p20160328_02.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2016/p20160328_02.pdf",
     "retrieved": "2026-12-11",
     "note": "個艦（CN-ship-121-changxingdao）は depicts に入れない：写真の艦番号 861 は当方のデータ（北救121 長興島）の艦番号に無い。個艦は写真で艦番号を読み、ships.json と合うときだけ入れる"
   },
@@ -2028,9 +2028,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2014/press_pdf/p20141213.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2014/p20141213.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2014/press_pdf/p20141213.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2014/p20141213.pdf",
     "retrieved": "2026-12-11"
   },
   {
@@ -2118,10 +2118,11 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（http://www.mod.go.jp/js/Press/press2009/press_pdf/p20090404_b.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2009/p20090404_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "http://www.mod.go.jp/js/Press/press2009/press_pdf/p20090404_b.pdf",
-    "retrieved": "2026-12-11"
+    "origin_url": "https://www.mod.go.jp/js/pdf/2009/p20090404_02.pdf",
+    "retrieved": "2026-12-11",
+    "note": "元の発表の PDF は置き場とファイル名が変わっている（Commons の出典欄は p20090404_b.pdf。いまの p20090404_02.pdf の中の写真と見比べて同じと確かめた）"
   },
   {
     "id": "CN-img-cls-037II-1",
@@ -7231,9 +7232,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
     "retrieved": "2026-12-12"
   },
   {
@@ -7265,9 +7266,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2021/press_pdf/p20211022_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
     "retrieved": "2026-12-12"
   },
   {
@@ -7334,9 +7335,9 @@
       "name": "公共データ利用規約（第1.0版）（PDL1.0）",
       "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
     },
-    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190716_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2019/p20190716_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
-    "origin_url": "https://www.mod.go.jp/js/Press/press2019/press_pdf/p20190716_01.pdf",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2019/p20190716_01.pdf",
     "retrieved": "2026-12-12"
   },
   {

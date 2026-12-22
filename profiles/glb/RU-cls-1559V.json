@@ -1,0 +1,342 @@
+{
+ "class": "RU-cls-1559V",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2013-08-14）の写真「ボリスチリキン級補給艦（BORIS BUTOMA）」（右舷の真横・やや上から）",
+   "url": "https://www.mod.go.jp/js/pdf/2013/p20130814.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2013-08-14"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2022-11-14）の写真「ボリス・チリキン級補給艦」（左舷のやや前寄り・低い位置から）",
+   "url": "https://www.mod.go.jp/js/pdf/2022/p20221114_02.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2022-11-14"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2022-01-04）の写真「ボリス・チリキン級補給艦」（左舷のやや前寄りから）",
+   "url": "https://www.mod.go.jp/js/pdf/2022/p20220104_01.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2022-01-04"
+  },
+  {
+   "id": "P4",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2024-10-23）の写真「ボリス・チリキン級補給艦」（右舷の後ろ寄りから。門形の柱の形を見た）",
+   "url": "https://www.mod.go.jp/js/pdf/2024/p20241023_01.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2024-10-23"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：舷の開口の前後（46〜112 m）と舷の縁。写真 P2：高さ（艦尾 7.7 m、中央の開口の下の縁 3.9〜4.1 m、艦首の先 12.3 m）と艦首の材の線（水線 157 m → 甲板の先 162.3 m）。水線の下で艦首が前へふくらむ形は作れていない（写真 P2 では水線の近くで前へ出る）。甲板の縁の幅は全幅 21.4 m と P1 の見え方からの推定。水面下（喫水 9 m）は型の推定"
+  },
+  {
+   "node": "ss-well",
+   "kind": "superstructure",
+   "name": "上甲板の下の内側の壁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：舷の開口の奥の壁。奥行きは推定"
+  },
+  {
+   "node": "ss-updeck",
+   "kind": "superstructure",
+   "name": "開口の上の甲板",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：開口の上の帯（7.5〜8.3 m）。幅は全幅に近いとした（推定）"
+  },
+  {
+   "node": "ss-white1",
+   "kind": "superstructure",
+   "name": "後部の上部構造（下の段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（10.7〜46 m）・P2（屋根 12.8 m）。幅は推定"
+  },
+  {
+   "node": "ss-poop",
+   "kind": "superstructure",
+   "name": "艦尾の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P3：4.5〜10.7 m、10.3 m まで。幅は推定"
+  },
+  {
+   "node": "ss-poop-top",
+   "kind": "superstructure",
+   "name": "艦尾の甲板室の上の段",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：7〜14 m、14 m 近くまで。形と幅は推定"
+  },
+  {
+   "node": "ss-boat",
+   "kind": "superstructure",
+   "name": "短艇甲板の段",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：艇の内側の壁。幅は推定"
+  },
+  {
+   "node": "ss-casing",
+   "kind": "superstructure",
+   "name": "煙突の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：19〜32 m、18.2 m まで。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（前後 21〜28.8 m → 頭 22〜27.8 m）・P2（頭 26 m）。幅は推定"
+  },
+  {
+   "node": "ss-funnel-lip",
+   "kind": "superstructure",
+   "name": "煙突の頭の縁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P2：頭の張り出した縁"
+  },
+  {
+   "node": "ss-bridge1",
+   "kind": "superstructure",
+   "name": "艦橋の構造（下の段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：前の壁 46 m。平面で前へふくらむ。幅は推定"
+  },
+  {
+   "node": "ss-bridge-wing",
+   "kind": "superstructure",
+   "name": "艦橋の張り出し",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2・P3：舷まで出る囲い（17〜18.3 m）。幅は推定"
+  },
+  {
+   "node": "ss-bridge2",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：窓の並ぶ段、屋根 20.1 m。幅は推定"
+  },
+  {
+   "node": "ss-behind",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：34〜38 m、18.7 m。幅は推定"
+  },
+  {
+   "node": "ss-top",
+   "kind": "superstructure",
+   "name": "艦橋の上の甲板室",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P1（34.4〜41.6 m）・P2（24.2 m まで）。幅は推定"
+  },
+  {
+   "node": "ss-house1",
+   "kind": "superstructure",
+   "name": "中央の甲板室（後ろ・通風筒つき）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（52〜57 m）・P2（10.9 m）。幅は推定"
+  },
+  {
+   "node": "ss-house2",
+   "kind": "superstructure",
+   "name": "補給の柱の下の甲板室（後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（63〜69 m）・P2（13.4 m）。幅は推定"
+  },
+  {
+   "node": "ss-house3",
+   "kind": "superstructure",
+   "name": "補給の柱の下の甲板室（前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（84〜90 m）・P2（10.9 m）。幅は推定"
+  },
+  {
+   "node": "ss-house4",
+   "kind": "superstructure",
+   "name": "中央の甲板室（前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（96〜104 m）・P2（13.6 m、後ろの壁は斜め）。幅は推定"
+  },
+  {
+   "node": "ss-house5",
+   "kind": "superstructure",
+   "name": "中央の甲板室（前の低い段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2。幅は推定"
+  },
+  {
+   "node": "ss-fore1",
+   "kind": "superstructure",
+   "name": "前甲板室（後ろの低い段）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（113〜121 m）・P2（10.6 m）。幅は推定"
+  },
+  {
+   "node": "ss-fore2",
+   "kind": "superstructure",
+   "name": "前甲板室（クレーンの台）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（121.5〜127.4 m）・P2（12.4 m）。幅は推定"
+  },
+  {
+   "node": "eq-fore3",
+   "kind": "equipment",
+   "name": "前甲板の円い甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（134〜141.6 m の角の丸い甲板室）・P2（12.2 m）。角の丸みと幅は推定"
+  },
+  {
+   "node": "eq-side-posts",
+   "kind": "equipment",
+   "name": "舷の開口の太い柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2：開口を分ける柱（57.4〜59.3 m・93〜95 m）"
+  },
+  {
+   "node": "eq-gantries",
+   "kind": "equipment",
+   "name": "洋上補給の門形の柱（2 組）",
+   "src": "P4",
+   "conf": "C",
+   "note": "写真 P1（67.4 m・91.4 m。頭の前後の腕）・P2〜P4（左右 2 本の柱を梁で結ぶ門形、頭 23.3 m）。左右の間は P2 の見え方から 15 m ほどとした（推定）"
+  },
+  {
+   "node": "eq-vents",
+   "kind": "equipment",
+   "name": "甲板室の上の通風筒",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：頭の広がった筒 2 つ（12.5 m）。左右 2 列は推定"
+  },
+  {
+   "node": "eq-cranes",
+   "kind": "equipment",
+   "name": "前甲板のクレーン（2 基）",
+   "src": "P3",
+   "conf": "C",
+   "note": "写真 P2・P3（2 基、頭 16.6 m、前へ倒した腕）・P1（124 m）。左右の間は推定"
+  },
+  {
+   "node": "eq-tanks",
+   "kind": "equipment",
+   "name": "前甲板の円筒",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1：113〜118 m の黒い円筒（2013 年の姿）。数と左右は推定"
+  },
+  {
+   "node": "eq-foremast",
+   "kind": "equipment",
+   "name": "前のマスト",
+   "src": "P3",
+   "conf": "C",
+   "note": "写真 P2・P3（25.5 m まで）・P1（124〜126 m）"
+  },
+  {
+   "node": "eq-mast-base",
+   "kind": "equipment",
+   "name": "主マストの足元の台",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：前へ張り出す台（24.4 m）と支え。横の幅は推定"
+  },
+  {
+   "node": "eq-mainmast",
+   "kind": "equipment",
+   "name": "主マスト（段違いの柱）",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2・P3：太い柱（33.6 m）から後ろへ横に出て、上の細い柱が 41 m まで立つ。前後の位置は P1（34.7〜39 m）。高さは P2 の倍率を直した値（1 割ほどの誤差がありうる）"
+  },
+  {
+   "node": "eq-mast-yards",
+   "kind": "equipment",
+   "name": "主マストの桁とアンテナ",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2・P3：上の柱の桁 3 段と 34.5 m の長い桁、前の台の横に長いアンテナ 2 つ（航海レーダーと見られる）。横の幅は推定"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の頭の排気筒",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真 P2：頭の筒（26.8 m）。数と左右は推定"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "救命艇（両舷に 2 隻ずつ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1（右舷：17.5〜27 m・28.7〜38 m）・P2（左舷、中心の高さ 15.8 m）。左右の位置は推定"
+  },
+  {
+   "node": "eq-davits",
+   "kind": "equipment",
+   "name": "艇の揚げ下ろしの腕（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1・P2。形は推定"
+  },
+  {
+   "node": "eq-aft-crane",
+   "kind": "equipment",
+   "name": "後部のクレーン",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1〜P3：12 m の黄色い柱（17.6 m）と前へ上がる腕。左右は推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機と係船の機器",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 P1〜P3：船首楼・艦尾の機器と艦首の旗竿（16.6 m）。形と左右は推定"
+  }
+ ],
+ "note": "前後の位置は真横の写真 P1（2013 年、ボリス・ブトマ）を全長 162.3 m に合わせて読み、高さは P2（2022 年）から読んだ。P2 は斜め前からで全長が縮んで写るので、高さは 0.92 倍に直した（推定の倍率）。写真は持たず、読んだ数値だけを使っている（読んだ数値から加工して作成）。平面の材料が無く、幅と左右の位置は全幅のデータ・斜め上からの写真・艦種の型からの推定。水面下は型の推定で、舵・推進器・手すり・索は作らない"
+}
