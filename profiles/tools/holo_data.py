@@ -30,6 +30,23 @@ def v(x):
     return x
 
 
+RANKS = {'士官', '上級下士官', '下士官', '兵', '下士官・兵'}
+
+
+def crew(x):
+    """乗員。全体の数（階級の role の無い値）があればそれ、階級ごとの内訳だけなら同じ出典の内訳を足す
+    （先頭の値を取ると士官だけの数になる）。範囲は大きい方を足す"""
+    x = x or []
+    whole = [q for q in x if q.get('role') not in RANKS]
+    if whole or not x:
+        return v(whole)
+    parts = {}
+    for q in x:
+        if q['src'] == x[0]['src']:
+            parts.setdefault(q['role'], []).append(q)
+    return sum(v(p) for p in parts.values())
+
+
 def nums(s):
     return [float(t) for t in re.findall(r'-?\d+(?:\.\d+)?', s)]
 
@@ -318,7 +335,7 @@ def main():
             'type': types[0] if types else '', 'sub': sub, 'method': e['method'],
             'L': L, 'B': B, 'T': T, 'est': est,
             'disp': v(sp.get('displacement_full_t')) or v(sp.get('displacement_standard_t')),
-            'speed': v(sp.get('speed_kn')), 'crew': v(sp.get('crew')),
+            'speed': v(sp.get('speed_kn')), 'crew': crew(sp.get('crew')),
             'outline': out, 'holes': holes[:160], 'lines': lines[:80],
             'arm': arm_lines(c), 'credit': credit(e), 'note': e.get('note', ''),
         })

@@ -189,7 +189,6 @@
    "method": "hand",
    "rough": "borrow",
    "side": "starboard",
-   "length_m": 110,
    "source": {
     "kind": "drawing",
     "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 093 型（改）の塗装図（右舷の側面）",
@@ -204,7 +203,6 @@
    "method": "hand",
    "rough": "borrow",
    "side": "starboard",
-   "length_m": 110,
    "source": {
     "kind": "drawing",
     "name": "Sphyrna HTP 7003「PLAN Type 093/094 Nuclear Power Submarine」1/700 の 093 型（改）の塗装図（右舷の側面）",
@@ -702,7 +700,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 27.7,
    "source": {
     "kind": "photo",
     "name": "North Korea Country Handbook（1997）の識別図（右舷の側面の線図と影絵）",
@@ -799,7 +796,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 59.8,
    "source": {
     "kind": "photo",
     "name": "North Korea Country Handbook（1997）の識別図（右舷の側面の線図と影絵）",
@@ -839,7 +835,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 107.5,
    "source": {
     "kind": "photo",
     "name": "HJ 重工業の公式サイトの写真（統営級 32）と、統営級 31 の進水式の写真（2012-09-04、CC BY-SA 2.0）",
@@ -934,7 +929,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 27.9,
    "source": {
     "kind": "photo",
     "name": "ソルゲ 631 の写真 2 枚（公式サイトの高速上陸艇の頁・2015-03-29 の撮影）",
@@ -948,7 +942,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 112.7,
    "source": {
     "kind": "photo",
     "name": "Seongin Bong (LST 685), 2010（パブリックドメイン）",
@@ -1137,7 +1130,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 100.0,
    "source": {
     "kind": "photo",
     "name": "中啓（LST-218）ほか同じ級の艦の写真、NavSource 掲載",
@@ -1190,7 +1182,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 42.1,
    "source": {
     "kind": "photo",
     "name": "481 の写真（2014-11-23、左営）と、同じ型の米軍の LCU の写真（2014-11-03・2017-01-29）",
@@ -1230,7 +1221,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 93.0,
    "source": {
     "kind": "photo",
     "name": "1601 の写真（2015-10-24、左営）",
@@ -1257,7 +1247,6 @@
    "method": "hand",
    "rough": "photo",
    "side": "starboard",
-   "length_m": 49.9,
    "source": {
     "kind": "photo",
     "name": "1302 の写真（2016-11-12、左営）",
