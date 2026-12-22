@@ -18,29 +18,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # 一時の計測（この PR の中だけ。次のコミットで消す）：公開の job で道具を入れる時間と、道具を使う試験の時間
-      - name: 計測：PDF の道具の有無
-        run: |
-          echo "::notice::計測：pdfimages=$(command -v pdfimages || echo なし) convert=$(command -v convert || echo なし) magick=$(command -v magick || echo なし)"
-      - name: 計測：PDF の道具を入れる
-        run: |
-          need=""
-          command -v pdfimages > /dev/null || need="$need poppler-utils"
-          command -v convert > /dev/null || command -v magick > /dev/null || need="$need imagemagick"
-          if [ -n "$need" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends $need
-          fi
-          echo "::notice::計測：入れた物：${need:-なし}"
-      - name: 計測：PDF の写真 3 枚を取り出す
-        run: |
-          node -e '
-          import("./scripts/fetch-images.mjs").then(async (f) => {
-            const media = JSON.parse(require("fs").readFileSync("data/media.json", "utf8")).filter((m) => m.pdf_image);
-            const t0 = Date.now();
-            const r = await f.fetchImages(media, "/tmp/pdf-probe");
-            console.log(`::notice::計測：PDF の写真 ${Object.keys(r.files).length} 枚・失敗 ${JSON.stringify(r.failed)}・${Date.now() - t0} ms`);
-          });'
       - run: npm test
 
   # main への push で、試験が通ったときだけ Cloudflare Pages へ直接アップロードする。
