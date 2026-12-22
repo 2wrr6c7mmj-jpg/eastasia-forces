@@ -2917,6 +2917,15 @@ test('各国の艦級の写真（2026-12-12）：日本・米国・韓国・台�
   }
 });
 
+test('統幕の写真の出典は、いまの置き場の PDF を指す（古い置き場 /js/Press/ は 404 になる。2026-12-22 に 40 行を直した）', () => {
+  const rows = loadPublished().media.filter((m) => m.author === '防衛省統合幕僚監部');
+  assert.ok(rows.length >= 60);
+  for (const m of rows) {
+    assert.match(m.origin_url, /^https:\/\/www\.mod\.go\.jp\/js\/pdf\/\d{4}\/p\d{8}[^/]*\.pdf$/, m.id);
+    assert.ok(m.credit.includes(m.origin_url), m.id);
+  }
+});
+
 test('data/ の PDF の中の写真（pdf_image）は統幕の発表の PDF を指し、発表の日・画像の大きさを持つ', () => {
   const rows = loadPublished().media.filter((m) => m.pdf_image);
   assert.ok(rows.length >= 3);
