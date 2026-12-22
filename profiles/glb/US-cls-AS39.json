@@ -1,0 +1,398 @@
+{
+ "class": "US-cls-AS39",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "Shipbucket の図「Emory S. Land」（1979 年の姿、作者 Jezza）。右舷の側面から位置と形を読み、立体に起こした（手を加えた）",
+   "url": "https://shipbucket.com/drawings/6990",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 20512、2025-10-23 の公開）",
+   "where": "グアム・アプラ港の岸壁の潜水艦母艦（エモリー・S・ランド級の艦型。艦番号は読めない）",
+   "gsd_m": 0.29,
+   "terms": "Esri World Imagery から読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定（左右の位置と幅、水面下の断面）"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "S1",
+   "conf": "C",
+   "note": "舷の縁の高さ（艦尾 7.5 m、10 m から 10.2 m、116 m から 13.2 m、艦首の先 16.9 m）・艦尾の丸み・艦首の材・船底（−7.6 m）は Shipbucket の側面。甲板の縁の半幅は衛星画像。水面下の断面は推定。艦首の舷の壁は作らず縁を甲板とした"
+  },
+  {
+   "node": "ss-inner-1",
+   "kind": "superstructure",
+   "name": "両舷の通路の内の壁（下の段）",
+   "src": "E1",
+   "conf": "C",
+   "note": "側面の通路の奥の壁（10.2〜12.9 m）。奥行き 2.2 m は推定"
+  },
+  {
+   "node": "ss-deck-1",
+   "kind": "superstructure",
+   "name": "両舷の通路の屋根の床（下の段、艦尾の甲板まで）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の横の線（0.8 m から、12.9〜13.2 m）。幅は衛星画像の甲板の縁"
+  },
+  {
+   "node": "ss-inner-2",
+   "kind": "superstructure",
+   "name": "両舷の通路の内の壁（上の段）",
+   "src": "E1",
+   "conf": "C",
+   "note": "側面の通路の奥の壁（上の段）。奥行きは推定"
+  },
+  {
+   "node": "ss-deck-2a",
+   "kind": "superstructure",
+   "name": "上の甲板（後ろ）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の横の線（23.8 m から、15.6 m）"
+  },
+  {
+   "node": "ss-deck-2b",
+   "kind": "superstructure",
+   "name": "上の甲板（中央）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の横の線（16.0 m）"
+  },
+  {
+   "node": "ss-deck-2c",
+   "kind": "superstructure",
+   "name": "上の甲板（前）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の横の線（16.4 m）"
+  },
+  {
+   "node": "ss-fore-house",
+   "kind": "superstructure",
+   "name": "艦首側の低い甲板室",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 165〜177.4 m、屋根 17.0 m。幅は推定"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "後ろの上部構造（煙突とクレーンの足元）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の 25.4〜59.3 m、屋根 18.9 m。幅は衛星画像（両舷 約 6 m）"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の後ろの壁が斜めの煙突（35.8〜42.8 m、頂 27.0 m）。幅は推定"
+  },
+  {
+   "node": "ss-funnel-box",
+   "kind": "superstructure",
+   "name": "煙突の後ろの箱",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の箱（33.0 m から、20.5 m）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-1",
+   "kind": "superstructure",
+   "name": "前の上部構造（1 段目）",
+   "src": "S1",
+   "conf": "B",
+   "note": "側面の 101.5 m から、屋根 18.5 m。幅は衛星画像の屋根の縁（倒れの分を引いて両舷 約 10 m）"
+  },
+  {
+   "node": "ss-fwd-2",
+   "kind": "superstructure",
+   "name": "前の上部構造（2 段目）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 109.2 m から、屋根 21.0 m。幅は推定"
+  },
+  {
+   "node": "ss-fwd-3",
+   "kind": "superstructure",
+   "name": "前の上部構造（3 段目）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 120.6 m から、屋根 23.3 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-base",
+   "kind": "superstructure",
+   "name": "艦橋の下の段",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 146.4〜160.1 m。幅は衛星画像の艦橋の屋根から"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋（窓の段は内へ引っ込む）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の艦橋（前の壁 160.1 m、窓 22.1〜23.0 m、屋根 24.7 m）。横幅は衛星画像の屋根（約 24 m）"
+  },
+  {
+   "node": "ss-bridge-top",
+   "kind": "superstructure",
+   "name": "艦橋の上の室",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 142.1〜153.7 m、屋根 25.9 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-front",
+   "kind": "superstructure",
+   "name": "艦橋の前の低い箱",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の 161.9 m まで、19.0 m。幅は推定"
+  },
+  {
+   "node": "eq-gallery-posts",
+   "kind": "equipment",
+   "name": "両舷の通路の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の縦の柱（約 4 m おき）"
+  },
+  {
+   "node": "eq-stern-deck-2",
+   "kind": "equipment",
+   "name": "艦尾の下の甲板の床",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の横の線（10.1 m、1〜10 m）。幅は推定"
+  },
+  {
+   "node": "eq-stern-roller",
+   "kind": "equipment",
+   "name": "艦尾の端の腕",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の艦尾の小さい腕（0〜1.7 m、4〜5.5 m）。幅は推定"
+  },
+  {
+   "node": "eq-post-aft",
+   "kind": "equipment",
+   "name": "後ろの傾いた太い柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の傾いた柱（47.4 m・18.9 m → 45.8 m・39.4 m）と頂の板"
+  },
+  {
+   "node": "eq-crane-post",
+   "kind": "equipment",
+   "name": "後ろのクレーンの柱（台と滑車）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の柱（57.7 m、38 m まで）と張り出しの台・滑車"
+  },
+  {
+   "node": "eq-crane-cab",
+   "kind": "equipment",
+   "name": "後ろのクレーンの機械室と運転室",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の箱（55.5〜61.8 m、23.2 m まで）と窓のある室。幅は推定"
+  },
+  {
+   "node": "eq-crane-boom",
+   "kind": "equipment",
+   "name": "後ろのクレーンの箱形の腕（前へ倒した形）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の長い腕（62〜106.5 m、20.2〜21.2 m）。左右の位置は中心線と推定（衛星画像では右舷へ振っている）。先の受けは推定。索は作らない"
+  },
+  {
+   "node": "eq-crane-fwd",
+   "kind": "equipment",
+   "name": "前のクレーン（格子の柱と、後ろへ倒した腕）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の格子の柱（135 m、28.4 m まで）・腕（109.4〜134 m、20.5 m）・窓のある室。衛星画像の右舷の寄り（中心線から約 8 m）は推定を含む"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "前のマスト（柱・台・頂の柱と円板）",
+   "src": "D1",
+   "conf": "B",
+   "note": "側面の柱（146.4 m、44.5 m まで）・台（44.6・35.6 m）・頂の柱（49.6 m まで）"
+  },
+  {
+   "node": "eq-mast-radar",
+   "kind": "equipment",
+   "name": "マストの上の台のレーダー",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の網の面（146.5〜149.5 m、46〜47 m）。長さと型式は決めていない"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "ドーム（艦橋の上の大きいものと、前の上部構造の 2 つ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の丸い覆い（151.3 m・径 3.6 m、122.6・126.1 m・径 1.7 m）。衛星画像の艦橋の屋根の大きい白い丸（152 m。高い分だけ左舷へ倒れて写る）。左右の位置は推定を含む"
+  },
+  {
+   "node": "eq-davit-frame",
+   "kind": "equipment",
+   "name": "後ろの上部構造の上の艇と吊り枠",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の枠（45.4〜55.3 m、23.5 m まで）。右舷に寄せたのは推定"
+  },
+  {
+   "node": "eq-boat-1",
+   "kind": "equipment",
+   "name": "艇（後ろの上部構造の上）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の艇（46〜55 m、20〜21.3 m）"
+  },
+  {
+   "node": "eq-boat-2",
+   "kind": "equipment",
+   "name": "大きい艇（上の甲板の中央）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の艇（80.8〜94.9 m、16.5〜18.2 m）。衛星画像では中央の両舷に艇のような物が並ぶ。右舷に置いたのは推定"
+  },
+  {
+   "node": "eq-boat-3",
+   "kind": "equipment",
+   "name": "小さい艇（大きい艇の上）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の艇（84〜91.8 m、19〜20.4 m）"
+  },
+  {
+   "node": "eq-boat-4",
+   "kind": "equipment",
+   "name": "膨張式の艇（前の上部構造の横）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の黒い艇（139〜146 m、17〜18.5 m）。衛星画像の右舷の赤い艇（133〜141 m、右舷 約 8 m）"
+  },
+  {
+   "node": "eq-boat-rests",
+   "kind": "equipment",
+   "name": "艇の架台と操縦の室",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の A 形の架台（84〜88.5 m）と台。操縦の室は推定"
+  },
+  {
+   "node": "eq-boat-crane",
+   "kind": "equipment",
+   "name": "前の艇のクレーン",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の曲がった腕（137.3〜142.2 m、21.2 m まで）"
+  },
+  {
+   "node": "eq-winch",
+   "kind": "equipment",
+   "name": "前の上部構造の上の巻き枠",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の丸い物（111.6 m、23 m まで）。左右の位置は推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の筒（両舷の通路の外）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の白い筒の束。左舷は右舷と同じと推定"
+  },
+  {
+   "node": "eq-brow",
+   "kind": "equipment",
+   "name": "舷梯と舷側の棒（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の格子の枠（60.6〜85.5 m、13.3〜14.6 m）。左舷は図に無い"
+  },
+  {
+   "node": "eq-boom-aft",
+   "kind": "equipment",
+   "name": "艦尾の舷側の長い棒",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の横の棒（8〜26 m、7.0 m。潜水艦の横付けの棒と見た）"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の錨（193〜195.5 m、11.6〜14.2 m）"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "艦首の甲板の機器（揚錨機・錨鎖・係船柱）",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の艦首の甲板の両舷 2 列の機器（180〜192 m）。高さは推定"
+  },
+  {
+   "node": "eq-heli-deck",
+   "kind": "equipment",
+   "name": "艦尾の甲板の四角（発着の枠の縁）",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の艦尾の甲板の白い四角（2〜11 m、幅 約 11.5 m）。塗った線を薄い板で示した"
+  },
+  {
+   "node": "eq-poles",
+   "kind": "equipment",
+   "name": "旗竿と棒の空中線",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の細い線（197.9 m、158.6 m）。左右の位置は推定"
+  },
+  {
+   "node": "eq-rudder",
+   "kind": "equipment",
+   "name": "舵",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の舵（2.2〜6.6 m、−7.8 m まで）"
+  },
+  {
+   "node": "eq-screw",
+   "kind": "equipment",
+   "name": "推進器・軸の覆い・支え",
+   "src": "D1",
+   "conf": "C",
+   "note": "側面の推進器（9.2 m、径 約 5.5 m）・軸・支え。データの 1 軸。推進器は円板にした"
+  }
+ ],
+ "note": "側面（前後の位置と高さ）は Shipbucket の図（作者 Jezza、Emory S. Land、1979 年の姿、CC BY-NC 4.0）から読み、手を加えて立体に起こした。甲板の縁の幅と上部構造の左右は衛星画像（グアム）。両舷の通路の奥行き・クレーンの左右の位置・水面下の断面は推定（配置は推定）。図は就役のころの姿で、今の姿とはマスト・艇・ドームの並びが違うことがある。Mk 38 機関砲は図に無く、位置を読めないので置いていない。写真では照合していない"
+}

@@ -1,0 +1,385 @@
+{
+ "class": "US-cls-LHA6",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「USS America (LHA-6) F-35B loaded」（U.S. Navy、2018-11-19、左舷の前の斜め上から）",
+   "url": "https://commons.wikimedia.org/wiki/File:USS_America_%28LHA-6%29_F-35B_loaded.jpg",
+   "license": "パブリックドメイン（米国政府の職員が職務で作った著作物）",
+   "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+   "media": "US-img-cls-LHA6-1",
+   "date": "2018-11-19"
+  },
+  {
+   "id": "S1",
+   "kind": "satellite",
+   "name": "Esri World Imagery Wayback（版 11475、2023-01-11 の公開と、版 12718、2026-12-17 の公開）",
+   "where": "佐世保の米海軍の岸壁の艦（飛行甲板の艦番号「6」と「7」が読める）",
+   "gsd_m": 0.25,
+   "terms": "Esri World Imagery から読み取った値だけを持つ。画像は保存・公開しない（Esri とすべての画像の提供元を表示する）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "ワスプ級（US-cls-LHD1）の立体の数の流用と、運営の推定"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体（飛行甲板まで）",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷・艦首・船底・水面下の線は US-cls-LHD1 の数を流用。直した所：飛行甲板の縁（衛星画像：後ろの端 5 m、後ろの角は 11.5 m まで斜めに落ちる、前の端は四角い）、艦尾の低い床（13.8 m、写真の真横の外形から）、艦尾の端は上が張り出して下へ前に傾く（門扉は無い）。半幅は全幅の決まりのため 16.1 m で切った"
+  },
+  {
+   "node": "ss-island",
+   "kind": "superstructure",
+   "name": "アイランド（1 段目：飛行甲板から艦橋の下まで）",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷側の壁（中心線から右舷へ 3.7 m、94.5〜143.6 m）は、写真の壁の根元の 3 点が飛行甲板の上で一直線にそろった所。屋根は写真で 27.5〜28.2 m。右舷側の壁は舷の縁まで（全幅の決まりで 15.6 m）"
+  },
+  {
+   "node": "ss-island-aft",
+   "kind": "superstructure",
+   "name": "アイランドの後ろの低い段",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の後ろの低い壁（85 m まで、屋根 24.0 m）。右舷側の端は推定"
+  },
+  {
+   "node": "ss-island-fwd",
+   "kind": "superstructure",
+   "name": "アイランドの前の低い段",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の壁の根元（右舷 6.6〜7.6 m）と屋根 23.3 m、衛星画像の前の端（約 167 m）"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋（窓の段が 1 段前へ出る）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の窓の段（27.3〜29.6 m）と屋根の縁（30.4 m）。後ろの端は推定"
+  },
+  {
+   "node": "ss-bridge-wing",
+   "kind": "superstructure",
+   "name": "艦橋の右舷の張り出し",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の右舷へ出た窓の箱。外の端は全幅の決まりで切った"
+  },
+  {
+   "node": "ss-pilot",
+   "kind": "superstructure",
+   "name": "艦橋の上の室（丸い台の足元）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の窓のある低い段。前後は衛星画像の丸い台の位置から（推定を含む）"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "アイランドの上の段（煙突とマストの足元）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の屋根の上の低い構造。高さと幅は推定"
+  },
+  {
+   "node": "ss-prifly-base",
+   "kind": "superstructure",
+   "name": "航空管制所の足元の段",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の後ろの上の段（31 m 付近まで）。右舷側の端は推定"
+  },
+  {
+   "node": "ss-prifly",
+   "kind": "superstructure",
+   "name": "航空管制所",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の傾いた窓の段（32〜33.9 m）。左舷側へ張り出す"
+  },
+  {
+   "node": "ss-funnel-fwd",
+   "kind": "superstructure",
+   "name": "前の煙突（外へ開く）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の右舷へ開いた煙突（頂 約 34.5 m）と衛星画像の黒い四角（105〜113・123〜132 m）。外の端は全幅の決まりで切った（写真では 19 m 付近まで出る）"
+  },
+  {
+   "node": "ss-funnel-aft",
+   "kind": "superstructure",
+   "name": "後ろの煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の右舷へ開いた煙突（頂 約 34.5 m）と衛星画像の黒い四角（105〜113・123〜132 m）。外の端は全幅の決まりで切った（写真では 19 m 付近まで出る）。後ろの煙突の形は前と同じと推定"
+  },
+  {
+   "node": "eq-bulb",
+   "kind": "equipment",
+   "name": "艦首の球状の膨らみ",
+   "src": "E1",
+   "conf": "C",
+   "note": "艦首の球状の膨らみは US-cls-LHD1 の数を流用（推定）"
+  },
+  {
+   "node": "eq-rudders",
+   "kind": "equipment",
+   "name": "舵（2 枚）",
+   "src": "E1",
+   "conf": "C",
+   "note": "US-cls-LHD1 の数を流用（推定）"
+  },
+  {
+   "node": "eq-shafts",
+   "kind": "equipment",
+   "name": "推進軸と推進器",
+   "src": "E1",
+   "conf": "C",
+   "note": "US-cls-LHD1 の数を流用（推定）。推進器は円板"
+  },
+  {
+   "node": "eq-exhaust",
+   "kind": "equipment",
+   "name": "煙突の頭の曲がった管",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の前の煙突の上の曲がった管。左右の位置は推定"
+  },
+  {
+   "node": "eq-round-platform",
+   "kind": "equipment",
+   "name": "前の艦橋の上の丸い台（下がすぼまる）",
+   "src": "P1",
+   "conf": "B",
+   "note": "衛星画像の丸い縁（131〜142 m）と写真の下がすぼまる台（34.5 m）"
+  },
+  {
+   "node": "eq-fwd-mast",
+   "kind": "equipment",
+   "name": "前のマスト（柱・台 2 つ・SPS-48 の後ろの柱）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の柱・台（37.6・40.5 m）・後ろの細い柱（49.4 m まで）・後ろの三角の支え。支えの足の位置は推定"
+  },
+  {
+   "node": "eq-main-mast",
+   "kind": "equipment",
+   "name": "後ろの高いマスト（柱・台・桁・上の台・頂の筒）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の柱と台（34・38.6・45.6 m）・桁（39.6 m）・丸い輪（43.5 m）・頂の筒（52〜53.6 m、TACAN と見た）。前後と左右は、写真の視線を真横の外形・衛星画像と合わせて決めた"
+  },
+  {
+   "node": "eq-mast-radome",
+   "kind": "equipment",
+   "name": "上の台の卵形の覆いと箱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の白い覆い（49 m まで）と台の上の箱。覆いの前後と左右は推定"
+  },
+  {
+   "node": "eq-big-dome",
+   "kind": "equipment",
+   "name": "アイランドの前の大きいドーム",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の大きい白いドーム（径 約 4 m、頂 26.1 m）"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信のドーム（アイランドの前の壁の 2 つ・屋根の 3 つ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の白いドーム。前の壁の 2 つは張り出しの台の上。前後と左右は写真の視線からの推定"
+  },
+  {
+   "node": "eq-roof-gear",
+   "kind": "equipment",
+   "name": "屋根の低い物（箱・通風筒）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真のマストの間の箱。位置と大きさは推定"
+  },
+  {
+   "node": "eq-elevators",
+   "kind": "equipment",
+   "name": "舷の昇降機（2 基、上げた姿）",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の左舷の昇降機（77.2〜92.4 m）と右舷の後ろの昇降機（25.8〜41.4 m）。舷の外への張り出し（約 12 m）は全幅の決まりのため 16.75 m で切り、甲板の上へ 0.06 m 出した板で枠を示した"
+  },
+  {
+   "node": "eq-elevator-wells",
+   "kind": "equipment",
+   "name": "昇降機の下の舷の開口の枠",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の左舷の昇降機の前へ続く開口（上 14〜15 m、下 6.4 m、前の端 99 m）。右舷は同じと推定。開口は作らず板で示した"
+  },
+  {
+   "node": "eq-bow-fascia",
+   "kind": "equipment",
+   "name": "艦首の飛行甲板の下の帯（張り出しの下の角）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の艦首の、飛行甲板の縁の下で一度折れる帯（高さ 約 3 m）。後ろへ向かって舷に溶ける。帯の下の高さは写真の視線から 16.5 m 付近"
+  },
+  {
+   "node": "eq-catwalks",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の通路（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の左舷の縁の下の通路と、衛星画像の縁の物の並び。幅は全幅の決まりで切った"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "舷の救命筏の筒（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の左舷の縁の下の白い筒の並び（約 220〜231 m から後ろ、14〜16.5 m）と、衛星画像の両舷の白い点の並び（165〜232 m）"
+  },
+  {
+   "node": "eq-stern-deck",
+   "kind": "equipment",
+   "name": "艦尾の低い床の縁と支えの柱",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の飛行甲板の後ろの低い床（0〜5 m）。柱は推定"
+  },
+  {
+   "node": "eq-ciws-port-base",
+   "kind": "equipment",
+   "name": "艦尾の左舷の角の台",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の左舷の後ろの角の灰色の台（2〜10 m）。高さは推定"
+  },
+  {
+   "node": "eq-aft-dome",
+   "kind": "equipment",
+   "name": "左舷の後ろの縁の大きいドーム",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真と衛星画像の左舷の後ろの白いドーム（36.7 m、径 約 3.4 m）。実際は舷の外（中心線から約 19 m、頂 17 m 付近）にあるが、全幅の決まりのため縁の内へ寄せ、甲板に当たらない高さへ上げた"
+  },
+  {
+   "node": "eq-port-sponson",
+   "kind": "equipment",
+   "name": "左舷の中央の張り出し（Mk 38 の台）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の左舷の丸い張り出し（約 138 m、9.5〜12 m）。外への出は全幅の決まりで切った"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "錨（両舷）",
+   "src": "E1",
+   "conf": "C",
+   "note": "写真の艦首の両舷の錨。位置は US-cls-LHD1 の数を流用"
+  },
+  {
+   "node": "eq-bow-lip",
+   "kind": "equipment",
+   "name": "飛行甲板の前の端の丸い縁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の艦首の丸い縁"
+  },
+  {
+   "node": "eq-ciws-fwd",
+   "kind": "equipment",
+   "name": "ファランクス 20 mm（艦橋の上）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の艦橋の屋根の白い覆い（30.9〜34.3 m）。形は部品の表"
+  },
+  {
+   "node": "eq-ciws-aft",
+   "kind": "equipment",
+   "name": "ファランクス 20 mm（艦尾の左舷の角）",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の左舷の後ろの角の白い物。ファランクスと見たのは運営の読み（データの ×2）。形は部品の表"
+  },
+  {
+   "node": "eq-ram-fwd",
+   "kind": "equipment",
+   "name": "RAM（Mk 49）アイランドの前の段",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の前の段の先の傾いた箱（26.4 m まで）。形は部品の表"
+  },
+  {
+   "node": "eq-ram-aft",
+   "kind": "equipment",
+   "name": "RAM（Mk 49）艦尾",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の艦尾の低い床の左舷寄りの物。RAM と見たのは運営の読み（データの ×2）。形は部品の表"
+  },
+  {
+   "node": "eq-mk29-fwd",
+   "kind": "equipment",
+   "name": "ESSM 8 連装（Mk 29）アイランドの前の段",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の前の段の四角い箱 2 つ（25.5 m 付近）。形は部品の表"
+  },
+  {
+   "node": "eq-mk29-aft",
+   "kind": "equipment",
+   "name": "ESSM 8 連装（Mk 29）艦尾",
+   "src": "S1",
+   "conf": "C",
+   "note": "衛星画像の艦尾の低い床の白い箱。Mk 29 と見たのは運営の読み（データの ×2）。形は部品の表"
+  },
+  {
+   "node": "eq-sps48",
+   "kind": "equipment",
+   "name": "AN/SPS-48 3 次元対空レーダー",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の前のマストの上の大きい四角い面（42〜46.7 m）。形は部品の表"
+  },
+  {
+   "node": "eq-sps49",
+   "kind": "equipment",
+   "name": "AN/SPS-49 2 次元対空レーダー",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の後ろのマストの後ろの曲がった網の面。前後の位置は視線からの推定。形は部品の表"
+  },
+  {
+   "node": "eq-spq9",
+   "kind": "equipment",
+   "name": "AN/SPQ-9B 対水上レーダー",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の後ろのマストの張り出しの台の上の空中線。SPQ-9B と見たのは運営の読み。形は部品の表"
+  },
+  {
+   "node": "eq-mk38",
+   "kind": "equipment",
+   "name": "Mk 38 25 mm 機関砲（左舷の中央）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の左舷の張り出しの上の物。Mk 38 と見たのは運営の読み（データの ×3。残る 2 基の位置は読めず置いていない）。砲身は全幅の決まりのため前へ向けた。形は部品の表"
+  }
+ ],
+ "note": "アイランド・マスト・装備の高さは米海軍の写真（2018-11-19）から、平面の位置は衛星画像（佐世保の「6」と「7」）から読んだ。船体の線・飛行甲板の高さ（19.5 m）・水面下はワスプ級の立体の数を流用した（推定）。ワスプ級と違う所：艦尾にウェルドックの門扉が無い・後ろの昇降機は右舷の後ろ・左舷の昇降機の前の舷の開口・大きいドームのあるアイランドの前の低い段・外へ開いた煙突・前の艦橋の上の丸い台。飛行甲板は実艦では約 36 m の幅だが、データの全幅 32 m の 5% の決まりに入れるため両舷 16.1 m で切った（昇降機・通路・張り出しも同じ所で切った）。艦載機・車両は作らない"
+}
