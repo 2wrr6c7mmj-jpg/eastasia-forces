@@ -268,6 +268,10 @@ for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
 /** Commons のファイルの頁と画像の URL の頭 */
 const COMMONS_PAGE = 'https://commons.wikimedia.org/wiki/File:';
 const COMMONS_UPLOAD_RE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)$/;
+/** PDF の中の写真（pdf_image）を取りに行ける先：統合幕僚監部の発表の PDF（scripts/fetch-images.mjs の PDF_URL_RE と同じ） */
+export const MEDIA_PDF_URL_RE = /^https:\/\/www\.mod\.go\.jp\/js\/[A-Za-z0-9_/.-]+\.pdf$/;
+/** PDF の中の写真の作者（いまは統幕だけ） */
+export const MEDIA_PDF_AUTHOR = '防衛省統合幕僚監部';
 /** CC BY・CC BY-SA（作者の名を credit に書く利用条件） */
 const CC_BY_RE = /^CC-BY(?:-SA)?-[0-9.]+$/;
 
@@ -1399,11 +1403,12 @@ function commonsName(s) {
 
 /**
  * 20. 参考写真（出典と同じ扱いの行。id と country だけを求め、service は持たない。ROW_KINDS に入れない）：ID・depicts の参照・個艦と艦級の組・利用条件の許可リストと版・credit・
- *     Commons の名と URL・重なり・日付・目視の未確認と確度
+ *     Commons の名と URL・PDF の中の写真（統幕の PDF・頁と番号・発表の日・切り出し）・重なり・日付・目視の未確認と確度
  */
 function checkMedia(data, ids, rowsById, now, options, err) {
   const seenPage = new Map();
   const seenFile = new Map();
+  const seenPdf = new Map();
   data.media.forEach((m, i) => {
     // ID は全体で重ならず、頭の国が country と合う
     if (ids.has(m.id)) err('media', `/${i}/id`, `ID が重なる：${m.id}`);
@@ -1498,8 +1503,44 @@ function checkMedia(data, ids, rowsById, now, options, err) {
       if (seenFile.has(m.commons_file)) err('media', `/${i}/commons_file`, `同じ写真の行が重なる：${m.commons_file}（${seenFile.get(m.commons_file)} と 1 行にまとめ、depicts に並べる）`);
       seenFile.set(m.commons_file, m.id);
     }
-    if (seenPage.has(m.page_url)) err('media', `/${i}/page_url`, `同じ頁の写真の行が重なる：${m.page_url}（${seenPage.get(m.page_url)}）`);
-    seenPage.set(m.page_url, m.id);
+    // PDF の中の写真：統幕の発表の PDF の、頁と画像の番号で 1 枚が決まる
+    const pdf = m.pdf_image;
+    if (pdf !== undefined) {
+      if (m.image_url !== undefined) err('media', `/${i}/image_url`, 'PDF の中の写真（pdf_image）に画像の URL（image_url）を置いている');
+      if (m.commons_file !== undefined) err('media', `/${i}/commons_file`, 'PDF の中の写真（pdf_image）に Commons のファイル名を置いている');
+      if (m.license.code !== 'PDL-1.0') err('media', `/${i}/license/code`, `PDF の中の写真の利用条件は PDL-1.0 にする：${m.license.code}`);
+      if (m.author !== MEDIA_PDF_AUTHOR) err('media', `/${i}/author`, `PDF の中の写真の作者は「${MEDIA_PDF_AUTHOR}」にする：${m.author}`);
+      if (m.origin_url !== undefined) {
+        const okUrl = MEDIA_PDF_URL_RE.test(m.origin_url) || (!options.publish && EXAMPLE_HOST_RE.test(m.origin_url) && /\.pdf$/.test(m.origin_url));
+        if (!okUrl) err('media', `/${i}/origin_url`, `PDF の中の写真の元の URL が統幕の発表の PDF（https://www.mod.go.jp/js/….pdf）でない：${m.origin_url}`);
+        if (m.page_url !== m.origin_url) err('media', `/${i}/page_url`, 'PDF の中の写真の頁（page_url）は発表の PDF（origin_url）と同じにする');
+        // 発表の日：暦として正しく、未来でなく、PDF の名の日付（p20230418_04.pdf）と合う
+        if (!isRealDate(pdf.released)) err('media', `/${i}/pdf_image/released`, `ありえない日付：${pdf.released}`);
+        else {
+          if (pdf.released > now) err('media', `/${i}/pdf_image/released`, `発表の日が未来：${pdf.released}`);
+          const named = /\/p(\d{4})(\d{2})(\d{2})[^/]*\.pdf$/.exec(m.origin_url);
+          if (named && `${named[1]}-${named[2]}-${named[3]}` !== pdf.released) {
+            err('media', `/${i}/pdf_image/released`, `発表の日（${pdf.released}）が PDF の名の日付（${named[1]}-${named[2]}-${named[3]}）と合わない`);
+          }
+          if (m.date !== undefined && isRealDate(m.date) && lowerBound(m.date) > pdf.released) {
+            err('media', `/${i}/date`, `撮影日（${m.date}）が発表の日（${pdf.released}）より後`);
+          }
+        }
+        const c = pdf.crop;
+        if (c && m.width && m.height) {
+          if (c.x + c.w > m.width || c.y + c.h > m.height) err('media', `/${i}/pdf_image/crop`, `切り出す範囲が画像（${m.width}×${m.height}）をはみ出す`);
+          else if (c.w === m.width && c.h === m.height) err('media', `/${i}/pdf_image/crop`, '切り出す範囲が画像の全体（切り出さないなら crop を置かない）');
+        }
+        const key = `${m.origin_url}#${pdf.page}/${pdf.index}/${c ? [c.x, c.y, c.w, c.h].join(',') : ''}`;
+        if (seenPdf.has(key)) err('media', `/${i}/pdf_image`, `同じ写真の行が重なる：${m.origin_url} の ${pdf.page} 頁 ${pdf.index} 番（${seenPdf.get(key)} と 1 行にまとめ、depicts に並べる）`);
+        seenPdf.set(key, m.id);
+      }
+    } else {
+      if (m.image_url === undefined) err('media', `/${i}`, '画像の URL（image_url）も PDF の中の画像（pdf_image）も無い');
+      // 1 つの PDF に写真が何枚もあるので、頁の重なりは Commons などの行でだけ見る
+      if (seenPage.has(m.page_url)) err('media', `/${i}/page_url`, `同じ頁の写真の行が重なる：${m.page_url}（${seenPage.get(m.page_url)}）`);
+      seenPage.set(m.page_url, m.id);
+    }
     if (options.publish) {
       for (const key of ['page_url', 'image_url', 'origin_url']) {
         if (m[key] && EXAMPLE_HOST_RE.test(m[key])) err('media', `/${i}/${key}`, `公開データに見本の URL がある：${m[key]}`);

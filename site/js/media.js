@@ -1,3 +1,4 @@
+// 統幕の発表の PDF から取り出した写真（pdf_image）は、押して開く先と「元の頁」が発表の PDF のその頁。切り出した写真には「加工して作成」を credit の下に出す。
 // 写真の表示。credit・利用条件（条文への link）・元の頁を必ず添える（写真の下の畳んだ「写真の出典」の中。畳んだ行には作者と利用条件の名前）。切り抜かない。
 // 画像は公開のときに取り込んだ縮小（このサイトの img/）を読む。取り込めなかった写真は画像を出さず、その旨を出す。
 import { esc, extLink } from './html.js';
@@ -33,16 +34,42 @@ export function licenseShort(license) {
 }
 
 /**
+ * 写真の頁への link の先。PDF の中の写真は、発表の PDF のその頁（#page=<頁>）
+ */
+export function pageHref(m) {
+  const page = m.pdf_image?.page;
+  return Number.isInteger(page) && page >= 1 && !String(m.page_url).includes('#') ? `${m.page_url}#page=${page}` : m.page_url;
+}
+
+/**
+ * 加工したことの表示（PDL1.0 第1.1.2：出典とは別に書く）。切り出した写真だけ。縮小だけなら出さない（null）
+ */
+export function processedText(m) {
+  if (!m.pdf_image?.crop) return null;
+  return `${m.author}ウェブサイトの写真を加工して作成（一部を切り出し）`;
+}
+
+/** 画面に出す画像の大きさ（切り出した写真は切り出した範囲） */
+function shownSize(m) {
+  const c = m.pdf_image?.crop;
+  if (c) return { width: c.w, height: c.h };
+  return m.width && m.height ? { width: m.width, height: m.height } : null;
+}
+
+/**
  * 写真 1 枚（縮小と、畳んだ「写真の出典」）。
  * 畳んだ 1 行は「写真の出典」・作者（長ければ省略記号。title に全文）・利用条件の短い名（title に名前の全文）・写っている物の確度の印。
  * 開くと credit・利用条件の名前（条文への link）・元の頁・題（CC 3.0 以前）と、写っている物の根拠。
  * src は取り込んだ画像の道筋（img/<写真の ID>.<拡張子>）。無ければ画像の代わりに「写真を読み込めません」を出す。
- * 押して開く先は Commons の頁（page_url）。
+ * 押して開く先は Commons の頁（page_url）。PDF の中の写真は発表の PDF のその頁。
  */
 export function photoHtml(m, { src } = {}) {
   const alt = m.caption ?? m.commons_file ?? '';
+  const href = pageHref(m);
+  const size = shownSize(m);
+  const processed = processedText(m);
   const img = isLocalImg(src)
-    ? `<a class="ph" href="${esc(m.page_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${m.width && m.height ? ` width="${m.width}" height="${m.height}"` : ''}></a>`
+    ? `<a class="ph" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${size ? ` width="${size.width}" height="${size.height}"` : ''}></a>`
     : missingHtml();
   return `<figure class="photo">
 ${img}
@@ -50,13 +77,15 @@ ${img}
 ${m.caption ? `<div class="cap">${esc(m.caption)}</div>` : ''}
 <details class="phsrc"><summary><span class="phsrc-l">写真の出典</span><span class="phsrc-s" title="${esc(m.author)}">${esc(m.author)}</span><span class="phsrc-k" title="${esc(m.license?.name ?? '')}">${esc(licenseShort(m.license))}</span>${confBadge(m.conf)}</summary>
 <div class="credit">${esc(m.credit)}</div>
-<div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(m.page_url, '元の頁')}</div>
+${processed ? `<div class="credit processed">${esc(processed)}</div>` : ''}
+<div class="lic">${extLink(m.license.url, m.license.name)}<span class="sep">｜</span>${extLink(href, '元の頁')}</div>
 ${isOldCc(m.license.code) && m.commons_file ? `<div class="ttl">題：${esc(m.commons_file)}</div>` : ''}
 <div class="basis"><div class="basis-h">写っている物</div>
 <dl><dt>確度</dt><dd>${esc(CONF_JA[m.conf] ?? m.conf)}</dd>
 <dt>根拠</dt><dd>${esc(m.basis)}</dd>
 <dt>目視</dt><dd>${m.visually_checked ? '済' : '未'}</dd>
 ${m.date ? `<dt>撮影</dt><dd>${esc(m.date)}</dd>` : ''}
+${m.pdf_image?.released ? `<dt>発表</dt><dd>${esc(m.pdf_image.released)}</dd>` : ''}
 ${m.note ? `<dt>注</dt><dd>${esc(m.note)}</dd>` : ''}
 <dt>改変</dt><dd>${esc(m.modification)}</dd></dl>
 </div>

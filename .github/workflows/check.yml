@@ -60,7 +60,7 @@ jobs:
         if: steps.keys.outputs.ok == 'true'
         run: npm ci --omit=dev
       # 写真の縮小は Actions のキャッシュに残し、前回の分を戻して足りない分だけ取り込む。
-      # 鍵は media.json の取り込みに関わる部分（写真の ID・画像の URL・幅）の hash
+      # 鍵は media.json の取り込みに関わる部分（写真の ID・画像の URL・幅。PDF の中の写真は PDF・頁・番号・大きさ・切り出し）の hash
       - name: 写真のキャッシュの鍵
         id: imgkey
         if: steps.keys.outputs.ok == 'true'
@@ -73,7 +73,32 @@ jobs:
           path: .img-cache
           key: img-${{ steps.imgkey.outputs.media }}
           restore-keys: img-
-      # 写真の縮小画像を Wikimedia から 1 枚ずつ取り込む（鍵は渡さない）。
+      # 統幕の発表の PDF の中の写真（media.json の pdf_image）は、PDF から取り出して縮めるのに OS の道具が要る
+      # （poppler の pdfimages と ImageMagick。npm の依存は足さない）。
+      # キャッシュに無い PDF の写真があるときだけ入れる（いつもは入れない＝公開の時間は延びない）。
+      # 入れられなくても公開は止めない（PDF の写真だけが「PDF の道具が無い」の ::warning になり、次の公開で取り直す）
+      - name: PDF の写真のうち取り出しの要る枚数
+        id: pdfneed
+        if: steps.keys.outputs.ok == 'true'
+        run: echo "n=$(node scripts/fetch-images.mjs --pdf-needed .img-cache)" >> "$GITHUB_OUTPUT"
+      - name: PDF から写真を取り出す道具を入れる（poppler・ImageMagick）
+        if: steps.keys.outputs.ok == 'true' && steps.pdfneed.outputs.n != '0'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          need=""
+          command -v pdfimages > /dev/null || need="$need poppler-utils"
+          command -v convert > /dev/null || command -v magick > /dev/null || need="$need imagemagick"
+          if [ -n "$need" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends $need
+          fi
+          if command -v pdfimages > /dev/null && { command -v convert > /dev/null || command -v magick > /dev/null; }; then
+            echo "::notice::PDF の写真 ${{ steps.pdfneed.outputs.n }} 枚を取り出す道具がそろった（入れた物：${need:-なし}）"
+          else
+            echo "::warning::PDF から写真を取り出す道具を入れられない（PDF の写真は次の公開に回す）"
+          fi
+      # 写真の縮小画像を Wikimedia から 1 枚ずつ取り込む（鍵は渡さない）。PDF の中の写真は PDF を取り、画像を取り出して縮める。
       # キャッシュに同じ ID・同じ URL の画像があれば取り直さない。今の media.json に無い写真は出力にもキャッシュにも残さない。
       # 取り込めなかった写真は ::warning 注釈に出し、公開は止めない
       - name: 出力の組み立て（写真の取り込みを含む）
