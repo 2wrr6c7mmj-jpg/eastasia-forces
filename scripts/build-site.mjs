@@ -9,6 +9,7 @@
 // - profiles/holo/ の立体のデータを艦級ごとに holo/<艦級>.<hash>.json に、一覧を holo.json に、
 //   描く道具（npm の three）を vendor/three.<hash>.js に置く（scripts/holo.mjs）
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
+//   統幕の発表の PDF の中の写真（pdf_image のある行）は、PDF を取って画像を取り出し、同じ幅に縮める（OS の pdfimages と ImageMagick。無ければその写真だけ飛ばす）。
 //   取り込めた写真の一覧は img-files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
