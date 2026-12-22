@@ -1,0 +1,243 @@
+{
+ "class": "JP-cls-kurobe",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "Commons「JS Kurobe (ATS-4202) at Port of Kure 20140915」（Hunini、艦番号 4202、真横）から切り出した側面の輪郭（profiles/holo/ships.json の外形）",
+   "url": "https://commons.wikimedia.org/wiki/File:JS_Kurobe_(ATS-4202)_at_Port_of_Kure_20140915.JPG",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "date": "2014-09-15"
+  },
+  {
+   "id": "W1",
+   "kind": "satellite",
+   "name": "衛星画像（Esri World Imagery Wayback、版 20512）の、呉の桟橋の艦（長さの実測 98.8 m、後ろのヘリ甲板・前の砲と塔の位置が写真の輪郭と同じ）",
+   "where": "呉（海上自衛隊の桟橋）",
+   "gsd_m": 0.247,
+   "terms": "Esri World Imagery。画像は保存・公開しない。甲板の縁の幅と物の位置の数だけを読んだ"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "C",
+   "note": "舷の縁の高さ（ヘリ甲板 4.85 m、78 m で 6.3 m、艦首 6.8 m）・艦首の材（水線で 97.1 m）・艦尾の端は、真横の写真の輪郭から読んだ（27〜78 m の縁は上部構造に隠れるので、間を滑らかにつないだ推定）。甲板の縁の半幅は衛星画像で読み、最大をデータの全幅 16.5 m にそろえた。データの喫水 8.5 m は大きすぎて値の書き違いが疑われる（データの注）ので使わず、水線より下は喫水 4 m の推定。舵・推進器は置かない"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫（ヘリ甲板の前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：後ろの壁（27.4 m）、屋根（13.5 m）、前の端（41.4 m）。幅は衛星画像の屋根の縁（約 11.3 m）"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "中央の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：煙突の前後の低い所（12.2 m）。幅は、衛星画像で両脇に通路と艇が見えることからの推定"
+  },
+  {
+   "node": "ss-mid-step",
+   "kind": "superstructure",
+   "name": "煙突の後ろの段",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：43.3〜46 m の 13.7 m の段。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：46.1〜54.2 m、16.9 m まで。煙突とみたのは運営の読み。衛星画像ではこの辺りに左右へずれた明るい面が 2 つあるが、1 本か 2 本かは読めないので、1 つの塊にした"
+  },
+  {
+   "node": "ss-fwd",
+   "kind": "superstructure",
+   "name": "前部の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：後ろの壁（57.6 m）と前の壁（77.8 m）。幅と前の角の斜めは衛星画像の屋根の縁の形から"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋の段（前の壁は上へ張り出す）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：前の壁が 11.8 m から上で前へ張り出す（14.2 m で 78.1 m）、屋根 14.8 m。艦橋とみたのは運営の読み。窓は作らない"
+  },
+  {
+   "node": "ss-roof",
+   "kind": "superstructure",
+   "name": "艦橋の屋根の上の小さい室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：67.6〜72 m、16.7 m まで。幅は推定"
+  },
+  {
+   "node": "ss-tower",
+   "kind": "superstructure",
+   "name": "マストの塔",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：58.0〜64.3 m の太い塔が 22.4 m まで。幅は推定"
+  },
+  {
+   "node": "eq-roof-item",
+   "kind": "equipment",
+   "name": "艦橋の屋根の室の上の物",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：70.5〜71.5 m、18.2 m まで。何かは読めない"
+  },
+  {
+   "node": "eq-dome-fwd",
+   "kind": "equipment",
+   "name": "白い丸い覆い（艦橋の屋根の前）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：73.3〜75.1 m、16.5 m まで。衛星画像の白い丸（径約 1.7 m）と同じ物とみた。左右の位置は、画像の傾きを直した推定。何の覆いかは読めない"
+  },
+  {
+   "node": "eq-dome-aft",
+   "kind": "equipment",
+   "name": "小さい白い丸い覆い（艦橋の屋根の後ろ）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：66〜67 m、16.1 m まで。衛星画像の小さい白い丸と同じ物とみた。左右の位置は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（塔の後ろの幹）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：22.4〜27.7 m の幹（58〜61 m）。幅は推定"
+  },
+  {
+   "node": "eq-mast-arms",
+   "kind": "equipment",
+   "name": "マストの台と桁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：後ろへ出る腕（55.3〜58 m、26.3〜27.4 m）と前へ出る台（60.6〜62.2 m、27.4 m）、塔の途中の台（18.6 m）。横桁の長さは推定"
+  },
+  {
+   "node": "eq-mast-head",
+   "kind": "equipment",
+   "name": "マストの頭の幹",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：27.7 m から細り、31 m まで。幅は推定"
+  },
+  {
+   "node": "eq-mast-top",
+   "kind": "equipment",
+   "name": "マストの頭の桁と柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：30.2〜30.6 m の桁（56.3〜58.4 m）と 32.5 m までの柱 2 本"
+  },
+  {
+   "node": "eq-radar-top",
+   "kind": "equipment",
+   "name": "マストの前の台の上のレーダー",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：60.8〜62.4 m、27.7〜29 m の塊。レーダーのアンテナとみたのは運営の読み（データにレーダーの名は無い）。形は推定"
+  },
+  {
+   "node": "eq-dome-main",
+   "kind": "equipment",
+   "name": "塔の前の大きな丸い物（覆いのある射撃指揮装置とみられる）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：62.7〜65.8 m、23.2〜26.1 m の角の丸い塊と、その下の台。何かは運営の読み。左右の幅は前後と同じとみた"
+  },
+  {
+   "node": "eq-aft-mast",
+   "kind": "equipment",
+   "name": "格納庫の上の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：35.2 m の細い柱（20.8 m まで）と頭の台"
+  },
+  {
+   "node": "eq-hangar-roof",
+   "kind": "equipment",
+   "name": "格納庫の屋根の物",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：28.4〜32 m（14.6 m まで）・33.8〜34.5 m（15.9 m まで）・36〜37 m（15.1 m まで）。何かは読めない。左右の位置と幅は推定"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "棒のアンテナ",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：31.6 m（16.2 m まで）・41 m（18.5 m まで）・47 m（17.6 m まで）・77 m（16.9 m まで）の細い線。左右の位置は推定"
+  },
+  {
+   "node": "eq-gun-base",
+   "kind": "equipment",
+   "name": "砲の台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：砲塔の足元（6.4〜6.7 m）。径は推定。衛星画像では、周りの甲板に径約 10.5 m の円が描かれている（塗装とみて作らない）"
+  },
+  {
+   "node": "eq-boat-cradle",
+   "kind": "equipment",
+   "name": "右舷の作業艇の架台と揚げ降ろしの柱",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像の艇の位置に合わせた推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：前の甲板の低い塊（90〜90.8 m、7.5 m まで）。形と幅は推定"
+  },
+  {
+   "node": "eq-aft-bitts",
+   "kind": "equipment",
+   "name": "ヘリ甲板の縁の低い物",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：艦尾（3.5〜4 m）と 17.7 m の低い突起（5.7 m まで）。係船の金物とみて両舷の縁に置いた推定"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "76 mm 単装砲（オート・メラーラ 76 mm）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真の輪郭：前の甲板の砲塔（81.5〜85 m、8.8 m まで）と砲身（88 m まで）。データの武装（オート・メラーラ 76 mm 1 門）。形は部品の表。砲身は水平に置く"
+  },
+  {
+   "node": "eq-boat-stbd",
+   "kind": "equipment",
+   "name": "右舷の作業艇（複合艇）",
+   "src": "W1",
+   "conf": "C",
+   "note": "衛星画像：右舷の白い艇（46〜52 m 付近、長さ約 6 m）。高さと架台は推定。形は部品の表（7 m）"
+  }
+ ],
+ "note": "真横の写真から切り出した側面の輪郭（影絵。全長に合わせた縮尺）を正として前後と高さを、衛星画像で幅を読んだ。輪郭の内側の線（窓・扉・段の境）は読めないので作っていない。幅・装備の形の多くと、水線より下は推定。衛星画像では艦番号が読めず、艦級は形と長さから読んだ。写真そのものは今回は見直していない"
+}
