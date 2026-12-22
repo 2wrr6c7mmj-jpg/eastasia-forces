@@ -2,185 +2,459 @@
  "class": "RU-cls-12341",
  "sources": [
   {
-   "id": "O1",
-   "kind": "drawing",
-   "name": "米海軍情報局（ONI）『Russian Federation Navy 2019 Recognition and Identification Guide』のシルエット（profiles/holo/ships.json の外形。縮尺は全長 59.3 m に合わせてある）",
-   "url": "https://www.oni.navy.mil/ONI-Reports/Threat-Recce-Posters/",
-   "license": "パブリックドメイン（米国政府の著作物）"
-  },
-  {
    "id": "P1",
    "kind": "photo",
-   "name": "統合幕僚監部 2019-07-16 発表の写真（ナヌチカⅢ級、艦番号 423 スメルチ、左舷の斜め上から。統幕の PDF https://www.mod.go.jp/js/pdf/2019/p20190716_01.pdf から取った）",
-   "url": "https://commons.wikimedia.org/wiki/File:Russian_corvette_Smerch_(423),_after_upgrades_(2019).jpg",
-   "date": "2019-07-15",
+   "name": "統合幕僚監部 報道発表資料 2019-07-16（https://www.mod.go.jp/js/pdf/2019/p20190716_01.pdf）の写真（ナヌチカⅢ級、艦番号 423、左舷の斜め上から）",
+   "url": "https://www.mod.go.jp/js/pdf/2019/p20190716_01.pdf",
+   "date": "2019-07-16",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2019-10-01（https://www.mod.go.jp/js/pdf/2019/p20191001_01.pdf）の写真（ナヌチカⅢ級、艦番号 423、右舷の真横、水平線が写る）",
+   "url": "https://www.mod.go.jp/js/pdf/2019/p20191001_01.pdf",
+   "date": "2019-10-01",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "統合幕僚監部 報道発表資料 2017-06-19（https://www.mod.go.jp/js/pdf/2017/p20170619_01.pdf）の写真（ナヌチカⅢ級、艦番号 409 左舷の斜め前・450 左舷の横）",
+   "url": "https://www.mod.go.jp/js/pdf/2017/p20170619_01.pdf",
+   "date": "2017-06-19",
    "license": "公共データ利用規約（第1.0版）（PDL1.0）",
    "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
   }
  ],
- "src": "O1",
- "conf": "C",
+ "src": "P1",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
    "kind": "hull",
    "name": "船体",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形（側面の影絵）：艦尾の切れ上がり（艦尾の端 2.2 m から水線の 0.95 m）・甲板の高さ（艦尾 3.7 m、前甲板 4.6〜4.9 m）・艦首の材（水線の 56.2 m から先へ）。影絵は水線より上だけなので、船底は喫水 2.7 m からの推定。平面の図が無く、甲板の縁の半幅は全幅 12.6 m と統幕の写真（斜め上から）の見え方からの推定。断面の丸みは推定。舵・推進器は置かない"
+   "src": "P2",
+   "conf": "B",
+   "note": "舷の縁の高さ（艦尾 2.75 m → 中ほど 3.0 m → 艦首の先 4.84 m）は 423 の水平線の写る真横の写真（2019 年 10 月）から。前の版（ONI の影絵から）は艦尾が 0.95 m、艦首の甲板が 0.2〜0.5 m 高かった。甲板の縁の形は斜め上の写真（2019 年 7 月）で、一番広い所を全幅 12.6 m に合わせて読んだ。艦尾は下の縁 1.45 m から水線の 1.8 m へ切れ上がる。水面下は喫水 2.7 m からの推定"
   },
   {
    "node": "ss-aft-house",
    "kind": "superstructure",
-   "name": "後ろの甲板室（舷の壁は傾く）",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：屋根 6.0 m（9〜24 m）。舷へ傾いて広がる壁と平面の形は統幕の写真の見え方からの推定"
+   "name": "後ろの長い甲板室",
+   "src": "P1",
+   "conf": "A",
+   "note": "八角に近い平面。一番広い所は 22〜23 m（中心線から 5.1 m）、前と後ろへ絞る。屋根 5.2 m。前の版は角を落とした箱で、後ろの端が 0.5 m、幅の広い所の位置が違った"
+  },
+  {
+   "node": "ss-ak630-deck",
+   "kind": "superstructure",
+   "name": "AK-630 の一段高い甲板",
+   "src": "P1",
+   "conf": "A",
+   "note": "後ろの端は丸く、甲板室の後ろへ少し張り出す"
+  },
+  {
+   "node": "ss-vent-aft",
+   "kind": "superstructure",
+   "name": "指揮装置の塔の後ろの箱",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの面が傾く"
+  },
+  {
+   "node": "ss-vent-fwd",
+   "kind": "superstructure",
+   "name": "マストの後ろの大きい箱",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-mid-low",
+   "kind": "superstructure",
+   "name": "発射機の間の甲板室（下の段）",
+   "src": "P1",
+   "conf": "B",
+   "note": "上の段の張り出しの陰で、壁の位置は目安"
   },
   {
    "node": "ss-mid-house",
    "kind": "superstructure",
-   "name": "マストの下の甲板室",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：後ろの壁（24.3 m から上へ前に傾く）と 8.6 m の甲板。発射機の内側で幅が狭いことは統幕の写真から。幅は推定"
+   "name": "発射機の間の甲板室（上の段）",
+   "src": "P1",
+   "conf": "A",
+   "note": "横の壁は上へ外に張り出す（中心線から 2.85 → 3.5 m）。屋根 7.9 m。後ろの面は前へ傾く"
   },
   {
    "node": "ss-fwd-house",
    "kind": "superstructure",
-   "name": "艦橋の前の甲板室（斜めの面で舷へ広がる）",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：屋根 7.6 m（40.3〜43.5 m）と前の斜めの壁（43.5 m・6.7 m から 44.6 m・4.6 m）。舷へ広がる斜めの面は統幕の写真の見え方からの推定"
+   "name": "艦橋の前の甲板室",
+   "src": "P1",
+   "conf": "A",
+   "note": "前の面は 44.1 m（甲板）から後ろへ傾く。中心線から 1.9 m。前の版は中心線から 5.0 m まで広がる形で、実艦の 2 倍を超える幅だった"
+  },
+  {
+   "node": "ss-fwd-house-top",
+   "kind": "superstructure",
+   "name": "艦橋の前の甲板室の前の縁",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-bulwark-s",
+   "kind": "superstructure",
+   "name": "前の甲板室の上の囲い（右舷）",
+   "src": "P1",
+   "conf": "A",
+   "note": "前へ開いて傾く囲い（上の先 43.3 m・高さ 7.5 m）。中は空いている"
+  },
+  {
+   "node": "ss-bulwark-p",
+   "kind": "superstructure",
+   "name": "前の甲板室の上の囲い（左舷）",
+   "src": "P1",
+   "conf": "A",
+   "note": "前へ開いて傾く囲い（上の先 43.3 m・高さ 7.5 m）。中は空いている"
   },
   {
    "node": "ss-bridge",
    "kind": "superstructure",
-   "name": "艦橋",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：前の壁（36.8 m・8.6 m から 35.7 m・11.7 m へ後ろに傾く）と屋根 11.5 m。幅は統幕の写真からの推定"
+   "name": "艦橋の塔",
+   "src": "P1",
+   "conf": "A",
+   "note": "上へ細くなる塔の上に、窓の段が外へ張り出す。屋根 10.95 m。窓は側面 3・斜め 2・前 3"
   },
   {
-   "node": "ss-mid-roof",
+   "node": "ss-aft-bridge-house",
    "kind": "superstructure",
-   "name": "艦橋の後ろの段",
-   "src": "O1",
+   "name": "艦橋の後ろの甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "屋根 9.75 m"
+  },
+  {
+   "node": "ss-aft-bridge-top",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの甲板室の上の段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-wing-s",
+   "kind": "superstructure",
+   "name": "艦橋の横の見張り所の囲い（右舷）",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-wing-p",
+   "kind": "superstructure",
+   "name": "艦橋の横の見張り所の囲い（左舷）",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "ss-deflector",
+   "kind": "superstructure",
+   "name": "艦橋の前の台形の囲い",
+   "src": "P1",
    "conf": "C",
-   "note": "ONI の外形：28.6〜32.2 m の屋根 11.2 m。幅は推定"
+   "note": "423 の両方の写真に見える。450・409・418 の写真には無く、近代化で足した物とみられる。左右の範囲は推定（斜め上の写真で左舷の側の縁は中心線の近く）"
+  },
+  {
+   "node": "ss-popgroup-base",
+   "kind": "superstructure",
+   "name": "ポップ・グループの台",
+   "src": "P1",
+   "conf": "A",
+   "note": "箱の台の上に広がった床"
   },
   {
    "node": "ss-fcs-tower",
    "kind": "superstructure",
    "name": "バス・ティルトの塔",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：16.6〜18.5 m の塔（上 8.3 m）。幅は推定"
+   "src": "P1",
+   "conf": "A",
+   "note": "17.6〜20.1 m・高さ 7.1 m"
   },
   {
-   "node": "eq-bass-tilt",
+   "node": "ss-mast-top",
+   "kind": "superstructure",
+   "name": "マストの上の台",
+   "src": "P1",
+   "conf": "A",
+   "note": "25.6〜29.4 m"
+  },
+  {
+   "node": "eq-ak176-turret",
+   "kind": "superstructure",
+   "name": "AK-176 76 mm 砲（砲塔）",
+   "src": "P1",
+   "conf": "A",
+   "note": "砲塔 3.8〜7.2 m・頂 6.2 m、砲身は艦尾へ。形は同じ砲を積むタランタル III 級の、大きく写った真横の写真で作った物を向きを変えて置いた（423 の写真と輪郭を比べた）"
+  },
+  {
+   "node": "eq-bridge-windows",
    "kind": "equipment",
-   "name": "MR-123 射撃指揮レーダー（バス・ティルト）",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：台（16.0〜19.2 m、8.3〜8.5 m）と丸い覆い（16.5〜18.2 m、頂 10.6 m）"
+   "name": "艦橋の窓",
+   "src": "P3",
+   "conf": "A",
+   "note": "409（2017 年）の左舷の斜め前の写真で枚数を数えた"
+  },
+  {
+   "node": "eq-radome-ring",
+   "kind": "equipment",
+   "name": "バンド・スタンドの台の輪",
+   "src": "P1",
+   "conf": "A"
   },
   {
    "node": "eq-band-stand",
    "kind": "equipment",
    "name": "バンド・スタンドの覆い",
-   "src": "O1",
-   "conf": "B",
-   "note": "ONI の外形：艦橋の上の覆い（32.5〜35.6 m、頂 15.6 m）。筒の上に丸い頂の形は統幕の写真で見た"
-  },
-  {
-   "node": "eq-ak630-base",
-   "kind": "equipment",
-   "name": "AK-630 の丸い台",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：機関砲の下の段（上 5.9 m）。丸い台であることは統幕の写真から。径は推定"
-  },
-  {
-   "node": "eq-ak176-base",
-   "kind": "equipment",
-   "name": "AK-176 の台",
    "src": "P1",
-   "conf": "C",
-   "note": "統幕の写真：砲の下の丸い台。径と高さは推定"
+   "conf": "A",
+   "note": "34.8 m・直径 3.5 m・頂 14.45 m。写真どうしの前後の読みは 34.3〜35.4 m に割れ、間を取った。前の版より 1.15 m 低い"
+  },
+  {
+   "node": "eq-pop-group",
+   "kind": "equipment",
+   "name": "ポップ・グループ（4K33 の射撃指揮レーダー）",
+   "src": "P1",
+   "conf": "B",
+   "note": "40.6 m・頂 10.0 m。上の網の皿 1 枚と前の小さい皿 3 枚。細部は写真に近い形"
+  },
+  {
+   "node": "eq-fcs-platform",
+   "kind": "equipment",
+   "name": "バス・ティルトの丸い台と手すり",
+   "src": "P1",
+   "conf": "A",
+   "note": "直径 3.1 m・高さ 7.3 m"
+  },
+  {
+   "node": "eq-bass-tilt",
+   "kind": "equipment",
+   "name": "MR-123 射撃指揮レーダー（バス・ティルト）",
+   "src": "P1",
+   "conf": "A",
+   "note": "太い筒の覆い（直径 1.55 m）を後ろの上へ向けた写真の姿。前の版は縦の丸い覆いで、形が違った"
+  },
+  {
+   "node": "eq-tower-boxes",
+   "kind": "equipment",
+   "name": "塔の両脇の箱とはしご",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷を読み、右舷へ写した"
   },
   {
    "node": "eq-mast",
    "kind": "equipment",
-   "name": "格子のマスト",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：マスト（足元 25〜28.4 m、台 15.6 m で 23.8〜30.3 m、頂の台 19.8 m、柱の先 21 m）。格子であることは統幕の写真から。脚の開き・幅・材の太さ・桁は推定"
+   "name": "格子のマスト（4 本の脚と斜めの材）",
+   "src": "P1",
+   "conf": "A",
+   "note": "前の脚 29.2 m（後ろの甲板室の上から）、後ろの脚 25.6 m（7.9 m の甲板から）。上の台 15.8 m"
   },
   {
    "node": "eq-nav-radar",
    "kind": "equipment",
-   "name": "マストの頂の航海レーダー（ピール・ペア）",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：頂の台の前の棒（27〜28.8 m、19.3〜19.8 m）。向きと幅は推定"
-  },
-  {
-   "node": "eq-sa-n-4",
-   "kind": "equipment",
-   "name": "SA-N-4 の発射機の格納筒（蓋を閉じた姿）",
+   "name": "上の台の航海レーダーと手すり",
    "src": "P1",
-   "conf": "C",
-   "note": "統幕の写真：前甲板の丸い筒と蓋。前後は ONI の外形の低い段（45〜47.8 m、上 5.0 m）から。径は推定"
+   "conf": "A",
+   "note": "棒の空中線は約 2 m（前の版より長い）"
   },
   {
-   "node": "eq-capstan",
+   "node": "eq-mast-arms",
    "kind": "equipment",
-   "name": "揚錨機",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：前甲板の小さい突起（53.5〜54 m、上 5.4 m）。統幕の写真で揚錨機を見た"
+   "name": "マストの前と後ろへ出る腕（航海レーダーと小さい覆い）",
+   "src": "P1",
+   "conf": "A",
+   "note": "前の先 30.4 m・後ろの先 24.2 m、高さ 14.3 m"
   },
   {
-   "node": "eq-jackstaff",
+   "node": "eq-mast-arrays",
    "kind": "equipment",
-   "name": "艦首の旗竿",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：艦首の先の柱（8.7 m まで）"
+   "name": "マストの両脇の丸い台とアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "423 は台の上に細長いアンテナ、450・409 は球の覆いで、艦（近代化の前後）で違う。423 の姿で置いた。左舷を読み、右舷へ写した"
   },
   {
-   "node": "eq-ak176",
+   "node": "eq-mast-pole",
    "kind": "equipment",
-   "name": "AK-176 76 mm 砲",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：艦尾の砲塔（4.3〜7.5 m、上 6.7 m）と艦尾へ向く砲身（先 1.5 m、高さ 5.5 m）。形は部品の表"
+   "name": "マストの頂の格子の柱・腕・輪のアンテナ",
+   "src": "P1",
+   "conf": "B",
+   "note": "先 20.0 m。前の腕の先 28.9 m、後ろに方向探知の輪とみられる物。横の桁の長さは 409 の斜め前の写真からの目安"
   },
   {
-   "node": "eq-ak630",
+   "node": "eq-mid-gear",
    "kind": "equipment",
-   "name": "AK-630 30 mm 機関砲",
-   "src": "O1",
-   "conf": "C",
-   "note": "ONI の外形：9〜11.5 m、上 7.2 m。形は部品の表"
+   "name": "中ほどの甲板室の丸い張り出し・手すり・扉・浮環・後ろの見張り台",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷を読んだ。後ろの丸い見張り台は右舷だけに見える"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "長い棒の空中線",
+   "src": "P1",
+   "conf": "B",
+   "note": "423 の艦橋の前後の 4 本と、後ろの甲板室の 2 本。先の高さは写真で薄く、目安"
   },
   {
    "node": "eq-kh35-aft",
    "kind": "equipment",
    "name": "Kh-35（ウラン）の 4 連装発射機（後ろ、両舷）",
    "src": "P1",
-   "conf": "C",
-   "note": "統幕の写真（423 スメルチ、近代化の後）：マストの横の舷の甲板に、艦首へ向けて上向きの 4 連装発射機。前後・左右の位置は写真の見え方からの推定。右舷は写した。形は部品の表"
+   "conf": "A",
+   "note": "筒の後ろの端 28.6 m（高さ 4.7 m）から前の端 32.1 m（6.8 m）へ上向き、前へ行くほど内へ寄る。左舷は斜め上の写真、右舷は真横の写真で読んだ"
   },
   {
    "node": "eq-kh35-fwd",
    "kind": "equipment",
    "name": "Kh-35（ウラン）の 4 連装発射機（前、両舷）",
    "src": "P1",
-   "conf": "C",
-   "note": "統幕の写真：艦橋の横の舷の甲板。位置は写真の見え方からの推定。右舷は写した。形は部品の表"
+   "conf": "A",
+   "note": "後ろの組と同じ形で 6.8 m 前。423（近代化の後）だけの姿で、450・409・418 の写真は P-120 の 3 連装の発射筒"
+  },
+  {
+   "node": "eq-ak176-gear",
+   "kind": "equipment",
+   "name": "AK-176 の台の輪・砲身・照準の覆い・扉",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-ak630",
+   "kind": "equipment",
+   "name": "AK-630 30 mm 機関砲",
+   "src": "P1",
+   "conf": "A",
+   "note": "9.8 m・頂 6.75 m、砲身は艦尾へ。丸い頭と円錐の胴"
+  },
+  {
+   "node": "eq-sa-n-4",
+   "kind": "equipment",
+   "name": "SA-N-4（4K33 オサ-M）の発射機の格納筒（蓋を閉じた姿）",
+   "src": "P1",
+   "conf": "A",
+   "note": "46.0 m・外の輪の直径 4.1 m、丸い蓋の直径 2.7 m"
+  },
+  {
+   "node": "eq-pk",
+   "kind": "equipment",
+   "name": "囮弾の発射機（両舷 2 組ずつ）",
+   "src": "P1",
+   "conf": "A",
+   "note": "22.9 m に上向き、15.0 m に後ろ向き。細い筒の束"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命筏の白い筒",
+   "src": "P1",
+   "conf": "A",
+   "note": "423 の左舷の斜め上の写真の並び（塔の前に 4 つ、後ろに 3 つ）。右舷の側は写真で隠れ、置いていない"
+  },
+  {
+   "node": "eq-aft-house-fittings",
+   "kind": "equipment",
+   "name": "後ろの甲板室の扉・はしご・浮環・通風筒・灯火の柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷を読み、右舷へ写した。灯火の柱は 11.6 m"
+  },
+  {
+   "node": "eq-gangway",
+   "kind": "equipment",
+   "name": "舷梯（左舷の甲板に寝かせた姿）",
+   "src": "P1",
+   "conf": "A",
+   "note": "14.2〜19.2 m。左舷だけ"
+  },
+  {
+   "node": "eq-stern-gear",
+   "kind": "equipment",
+   "name": "艦尾の巻き上げ機・旗竿・係船柱・通風筒",
+   "src": "P1",
+   "conf": "B",
+   "note": "旗竿は後ろへ傾く。7.3 m の左舷の丸い物は布の覆いの付いた機器"
+  },
+  {
+   "node": "eq-breakwater",
+   "kind": "equipment",
+   "name": "前甲板の波よけ（V 字）",
+   "src": "P1",
+   "conf": "A",
+   "note": "50.4 m の中心線から 48.2 m・中心線から 2.3 m へ"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機・錨鎖・係船柱・通風筒",
+   "src": "P1",
+   "conf": "A",
+   "note": "揚錨機 53.7 m。423 の写真の並び。右舷は左舷の写し"
+  },
+  {
+   "node": "eq-fwd-hatch",
+   "kind": "equipment",
+   "name": "前甲板の昇降口（左舷）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿と先の下の錨",
+   "src": "P1",
+   "conf": "A",
+   "note": "旗竿の先 8.8 m。艦首の先の下に黒い錨とみられる物"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P1",
+   "conf": "A",
+   "note": "左舷 5・右舷 4"
+  },
+  {
+   "node": "eq-bow-step",
+   "kind": "equipment",
+   "name": "艦首の舷の小さい張り出し（両舷）",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-spray-strake",
+   "kind": "equipment",
+   "name": "艦首の舷の水切りの線と小さい受け板（両舷）",
+   "src": "P1",
+   "conf": "A",
+   "note": "艦首の材の 1.15 m から後ろへ下がり、39 m あたりで水線に近づく"
+  },
+  {
+   "node": "eq-hull-number",
+   "kind": "equipment",
+   "name": "舷の番号 423（両舷）",
+   "src": "P1",
+   "conf": "A",
+   "note": "右舷 43.8〜48.3 m、左舷 49.0〜44.5 m"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "甲板の縁の手すり",
+   "src": "P1",
+   "conf": "A",
+   "note": "柱の間は約 1.95 m。線は写真では細い索なので、細い棒で示した"
   }
  ],
- "note": "ONI の外形（側面の影絵）から前後と高さを読み、統幕の写真（423 スメルチ、斜め上から 1 枚）で平面の形と配置を見た。平面の図が無く、幅・左右の位置・斜めの面は推定（配置は推定）。対艦ミサイルは写真の姿（近代化の後の Kh-35 の 4 連装 ×4）で置いた。P-120 の 3 連装発射機を積む姿ではない。説明書（DML 7012）は箱の裏の小さい絵だけで、数は読めなかった。図と写真は持たず、読んだ数値だけを使っている"
+ "note": "統幕の公表の写真 4 枚（423 の左舷の斜め上・右舷の真横、450 と 409 の左舷）の向きを一緒に解き、423（近代化の後、Kh-35 の 4 連装 ×4）の 2019 年の姿で作り直した。前の版は ONI の影絵と写真 1 枚からの推定だった。高さは水平線の写る真横の写真を正とした。写真どうしの前後の読みは中ほどで最大 1 m 割れ（バンド・スタンド・バス・ティルト）、間を取った。450・409・418 は P-120 の 3 連装の発射筒・マストの球の覆いを持ち、艦橋の前の台形の囲いが無い姿で、この立体とは違う。右舷の細部は多くを左舷から写した。水面下は推定。写真と図は持たず、読んだ数値だけを使っている"
 }
