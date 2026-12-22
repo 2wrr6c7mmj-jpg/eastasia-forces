@@ -1,0 +1,198 @@
+{
+ "class": "CN-cls-074A",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』のシルエット（側面の外形）",
+   "url": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+   "license": "パブリックドメイン（米国政府の著作物）"
+  },
+  {
+   "id": "E1",
+   "kind": "analysis",
+   "name": "運営の推定"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体（双胴の艦首より後ろ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：艦尾の端、甲板 2.4〜2.95 m。平面の幅は全幅 10.8 m に合わせた推定（浜に乗り上げる艇なので前まで幅を保つ）。船底は推定の喫水 2.2 m に合わせた。双胴の艦首は別の節（ss-bow-stbd・ss-bow-port）。舵・推進器は材料が無いので置かない"
+  },
+  {
+   "node": "ss-bow-stbd",
+   "kind": "superstructure",
+   "name": "双胴の艦首（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：船首楼の段（46.1 m・2.95 m から 47.2 m・4.4 m へ上がる）、上 4.4〜4.6 m、艦首の材（水線の 59.1 m から先の 63 m へ）。艦首が双胴で中央に扉があることは艦級の記事（中国語版ウィキペディア）から。胴の幅（約 3.3 m）と間（約 4 m）・形は推定"
+  },
+  {
+   "node": "ss-bow-port",
+   "kind": "superstructure",
+   "name": "双胴の艦首（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：船首楼の段（46.1 m・2.95 m から 47.2 m・4.4 m へ上がる）、上 4.4〜4.6 m、艦首の材（水線の 59.1 m から先の 63 m へ）。艦首が双胴で中央に扉があることは艦級の記事（中国語版ウィキペディア）から。胴の幅（約 3.3 m）と間（約 4 m）・形は推定"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "上部構造の 1 段目（右舷寄り）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：後ろの斜めの線（2.5 m で 14 m、4.05 m で 16.65 m）、上 5.05 m、前の斜めの線（3.05 m で 40.6 m、4.05 m で 39.2 m）。右舷に寄ることは艦級の記事（中国語版ウィキペディア）から。幅 3.5 m は推定"
+  },
+  {
+   "node": "ss-02",
+   "kind": "superstructure",
+   "name": "上部構造の 2 段目と艦橋（右舷寄り）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：後ろの面 20.5 m、前の面（6.2 m で 38.8 m、7.5 m で 39.2 m）、屋根 8.1 m。幅は推定"
+  },
+  {
+   "node": "ss-bridge-top",
+   "kind": "superstructure",
+   "name": "艦橋の屋根（後ろが斜め）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：36 m・8.3 m から 37.2 m・9.4 m へ上がる線と前の面 38.9 m。幅は推定"
+  },
+  {
+   "node": "ss-stern-house",
+   "kind": "superstructure",
+   "name": "艦尾の低い甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：6.1〜9.3 m（3.05 m）と 7.2〜8.75 m（4.4 m）の 2 段の影。機械室の出入口と読んだ（推定）。幅は推定"
+  },
+  {
+   "node": "eq-bow-ramp",
+   "kind": "equipment",
+   "name": "艦首の中央の扉（道板を立てて納めた形）",
+   "src": "E1",
+   "conf": "C",
+   "note": "双胴の間の扉と折りたたみ式の道板があることは艦級の記事（中国語版ウィキペディア）から。置いた所・大きさ・形は推定（開いた形にはしていない）"
+  },
+  {
+   "node": "eq-bridge-win",
+   "kind": "equipment",
+   "name": "艦橋の窓",
+   "src": "E1",
+   "conf": "C",
+   "note": "艦橋の前と両側に窓が並ぶとした（推定）"
+  },
+  {
+   "node": "eq-mast-tower",
+   "kind": "equipment",
+   "name": "マスト",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：裾の広がる柱（8.1 m で 32.7〜35 m、14.8 m で 33.6〜34.4 m）。横の位置は上部構造の中ほど（推定）"
+  },
+  {
+   "node": "eq-mast-arms",
+   "kind": "equipment",
+   "name": "マストの腕と細いアンテナ",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：頂の台（14.8 m）と後ろの棒（32.8 m、16.8 m まで）、前へ出る腕 3 本（10.4・12.9・13.7 m）。横の桁は推定"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー（回る横長のアンテナ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：頂の横長の物（33.4〜34.5 m、15.9 m）。航海レーダーと読んだ。向きは横にした（推定）"
+  },
+  {
+   "node": "eq-roof-items",
+   "kind": "equipment",
+   "name": "上部構造の屋根の物",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：22.6〜23.8 m（9.8 m まで）の箱、25.7 m の頭の丸い柱、29〜30.8 m（9.2 m まで）の箱、35.6〜36.1 m の柱、細い棒 2 本。何かは読めない。横の位置は推定"
+  },
+  {
+   "node": "eq-aft-ss-item",
+   "kind": "equipment",
+   "name": "上部構造の後ろの段の物",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：18.4〜19.8 m の、中ほどのくびれた物（7.3 m まで）。通風筒と読んだ（推定）"
+  },
+  {
+   "node": "eq-guns",
+   "kind": "equipment",
+   "name": "14.5 mm 機銃 2（双胴の艦首の上）",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：51.8〜53.7 m の影（6.2 m まで）と斜め上へ出る銃身（54.1 m・6.5 m）。何かはデータの武装（14.5 mm 機銃 2）。双胴の上に 1 つずつとした（推定）"
+  },
+  {
+   "node": "eq-bow-items",
+   "kind": "equipment",
+   "name": "双胴の艦首の上の機器",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：56.1〜56.8 m（5.5 m）・57.2 m（5.6 m）・58.4 m（5.1 m）・59.6〜60.2 m（5.4 m）の凸。揚錨機・係船柱と読んだ（推定）。両舷とした"
+  },
+  {
+   "node": "eq-stern-winch",
+   "kind": "equipment",
+   "name": "艦尾の巻き上げ機",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：3.3〜4.95 m（3.4 m まで）と 4.0〜4.7 m の柱（4.35 m まで）。艦尾の錨の巻き上げ機と読んだ（推定）。幅は推定"
+  },
+  {
+   "node": "eq-deck-items",
+   "kind": "equipment",
+   "name": "甲板の物",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：11.7〜13.0 m（3.3 m まで）の箱と 41.3〜42.3 m（3.6 m まで）の凸。何かは読めない。横の位置は推定"
+  },
+  {
+   "node": "eq-stern-staff",
+   "kind": "equipment",
+   "name": "艦尾の旗竿",
+   "src": "D1",
+   "conf": "C",
+   "note": "外形：0.9 m の細い棒（4.1 m まで）"
+  },
+  {
+   "node": "eq-rail-main",
+   "kind": "equipment",
+   "name": "舷の手すり",
+   "src": "E1",
+   "conf": "C",
+   "note": "舷に手すりがあるとした（影絵では読めない。推定）"
+  },
+  {
+   "node": "eq-rail-bow",
+   "kind": "equipment",
+   "name": "双胴の艦首の手すり",
+   "src": "E1",
+   "conf": "C",
+   "note": "双胴の縁に手すりがあるとした（推定）"
+  },
+  {
+   "node": "eq-rail-ss",
+   "kind": "equipment",
+   "name": "上部構造の屋根の手すり",
+   "src": "E1",
+   "conf": "C",
+   "note": "屋根の縁に手すりがあるとした（推定）"
+  }
+ ],
+ "note": "側面（前後・高さ）は ONI の識別ガイドの影絵の外形から読んだ。平面の図も写真も無いので、右舷に寄せた上部構造と双胴の艦首・中央の扉は、艦級の記事（出典の付いていない中国語版ウィキペディアの記述）に従い、幅と形は推定。手すり・窓も推定"
+}
