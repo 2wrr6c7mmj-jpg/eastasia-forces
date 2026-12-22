@@ -14,6 +14,7 @@ Blender では X = x、Y = −z（左舷が +）、Z = h に置く。書き出�
   x の列で持ち、断面（水面下は超楕円、水面上は舷の開き）を x ごとに組んで曲面にする。断面の型（flare・n・bow）は表で持つ
 - blocks：上部構造。高さごとの半幅の列（levels）を下から上へつなぐ（同じ block の levels は点の数をそろえる）。前後・幅の違う段で、壁の傾きが出る
 - parts：装備。箱（box）・筒（cyl。円錐台も）・覆い（dome：筒の上に半球）・球（sphere）を、位置と回転で置く
+- wl_shift：水線のずらし（m、無ければ 0）。組んだ後に全部の節を同じ量だけ上下にずらす（負で沈める）。潜水艦で、艇体の軸を高さ 0 として読んだ数のまま、艇底を −喫水に置く
 - 節の名前は node。横の JSON（--side）の parts の node と結ぶ
 """
 import argparse, json, math, os, subprocess, sys, tempfile
@@ -255,6 +256,14 @@ def build(inp):
                         pass
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
             new_object(m['node'], bm)
+    # 水線のずらし（wl_shift、m）：組んだ後に、全部の節を同じ量だけ上下にずらす（負で沈める）。
+    # 艇体の軸を高さ 0 として図面から読んだ潜水艦を、数を書き換えずに実艦の浮上時の水線へ置く（船体の断面は高さ 0 で上下を分けて組むので、
+    # 一番広い所が水線より下にある円い艇体は、入力の高さを書き換えるだけでは組めない）。無ければ今までと同じ
+    dz = inp.get('wl_shift', 0)
+    if dz:
+        for o in sc.objects:
+            if o.type == 'MESH':
+                o.data.transform(Matrix.Translation((0, 0, dz)))
 
 
 def export(path):
