@@ -1,0 +1,283 @@
+{
+ "class": "CN-cls-901",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China People's Liberation Army Navy (PLAN) 2024 Recognition and Identification Guide』のシルエット（今の立体の側面図）",
+   "url": "https://www.oni.navy.mil/ONI-Reports/Foreign-Naval-Capabilities/China",
+   "license": "パブリックドメイン"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2026-12-21）の写真 i-005（艦番号 901、艦首左・やや斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261221_02.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "統合幕僚監部の報道発表（2021-04-27）の写真 i-009（艦番号 965、艦首右・斜め上）",
+   "url": "https://www.mod.go.jp/js/pdf/2021/p20210427_01.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2021-04-27"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：舷の縁の高さ（艦尾から 200 m まで 10.2 m、船首楼 13.0〜13.4 m）、艦尾の端の傾き（8.7 m → 水線 5.7 m）、艦首の材（水線 231.5 m → 甲板の先 241 m）。写真 2 枚で船首楼への上がり方を確かめた（上がり始めの位置は写真からの推定）。平面の材料が無く、甲板の縁の幅は全幅 32 m と船体の型からの推定。水面下（喫水 10.8 m）・舷の開きは推定で、球状艦首・舵・推進器・艦尾の係船の開口は作らない"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "格納庫（後ろの上部構造の下の段。舷は船体と面一）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：後ろの壁（29.4 m → 30 m へ傾く）と前の壁 80 m。写真 2 枚で舷が船体と面一で 18.6 m の縁まで立つ。舷の作業艇の窪み（写真で約 43〜66 m）は作らない"
+  },
+  {
+   "node": "ss-hangar-top",
+   "kind": "superstructure",
+   "name": "格納庫の上の段",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：屋根 21.0 m（30.8〜80 m）。写真（斜め上）で舷から内へ引く。引く幅は推定"
+  },
+  {
+   "node": "ss-funnel-aft",
+   "kind": "superstructure",
+   "name": "後ろの煙突",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：足元 53〜63.1 m、頭 54〜62.1 m（26.6 m）。写真 2 枚で窓の並ぶ箱形と黒い頭。幅は写真（斜め上）からの推定"
+  },
+  {
+   "node": "ss-funnel-fwd",
+   "kind": "superstructure",
+   "name": "前の煙突",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：足元 67.2〜79.4 m、頭 68〜78.2 m（27.1 m）。写真 2 枚で窓の並ぶ箱形と黒い頭。幅は写真（斜め上）からの推定"
+  },
+  {
+   "node": "ss-mid-1",
+   "kind": "superstructure",
+   "name": "中央の甲板室の 1 段目（補給の場所）",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真（斜め上）：格納庫と艦橋の間を埋める甲板室と、その外の舷の通路。屋根の高さ（13.9 m）と幅は推定"
+  },
+  {
+   "node": "ss-mid-2a",
+   "kind": "superstructure",
+   "name": "中央の甲板室の 2 段目（89〜95 m）",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：ポストの間の 17.7 m の線。写真（斜め上）で箱形の甲板室。前後と幅は推定"
+  },
+  {
+   "node": "ss-mid-2b",
+   "kind": "superstructure",
+   "name": "中央の甲板室の 2 段目（102〜123 m）",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：17.7 m の線（99.8〜125.5 m）。写真（斜め上）で箱形の甲板室。前後と幅は推定"
+  },
+  {
+   "node": "ss-mid-2c",
+   "kind": "superstructure",
+   "name": "中央の甲板室の 2 段目（130〜158 m）",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：17.7 m の線（128.2〜159.7 m）。写真（斜め上）で箱形の甲板室の並び。前後と幅は推定"
+  },
+  {
+   "node": "ss-bridge-1",
+   "kind": "superstructure",
+   "name": "艦橋の構造の下の段",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：後ろの壁 172 m、前の壁（203.8 m → 20.6 m で 202.6 m へ傾く）、屋根 20.6 m。写真 2 枚で舷はほぼ船体の幅。幅は推定"
+  },
+  {
+   "node": "ss-bridge-2",
+   "kind": "superstructure",
+   "name": "操舵室の段",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：前の壁（193.7 m → 192.9 m）。写真 2 枚で窓の列と両舷の張り出し。段の高さ（24.2 m）と幅は写真からの推定"
+  },
+  {
+   "node": "ss-bridge-3",
+   "kind": "superstructure",
+   "name": "艦橋の上の段",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：屋根 27.2 m（183.6〜193 m）。幅は推定"
+  },
+  {
+   "node": "ss-fwd-house",
+   "kind": "superstructure",
+   "name": "艦橋の前の甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：203.8〜211.5 m、屋根 14.8 m。幅は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（塔）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：後ろの縁（172 m → 37.8 m で 173.4 m）と前の縁（27.9 m で 178.6 m → 175.4 m）。写真 2 枚で先細りの塔。幅は推定"
+  },
+  {
+   "node": "eq-mast-gear",
+   "kind": "equipment",
+   "name": "マストの台・桁・頂の柱",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：頂の台（37.8 m）・柱（44.7 m まで）・前へ出る台の並び（29.9・32.2・34.5・36.2 m）と頂の箱。幅は推定"
+  },
+  {
+   "node": "eq-mast-radars",
+   "kind": "equipment",
+   "name": "マストの台のレーダー",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：前へ出る台の先の物（180 m、35.8〜37 m と 34.5 m）。アンテナの形（横長の板）は推定。データに搭載機器の欄が無く、種類は当てていない"
+  },
+  {
+   "node": "eq-funnel-tops",
+   "kind": "equipment",
+   "name": "煙突の頭の排気筒",
+   "src": "P2",
+   "conf": "C",
+   "note": "写真（斜め上）：黒い頭。排気筒の本数と並びは推定"
+  },
+  {
+   "node": "eq-satcom-mast",
+   "kind": "equipment",
+   "name": "前の煙突の後ろ寄りの柱と衛星通信の覆い",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：太い柱と台（30.7 m）、球（75.4〜79.1 m、34.1 m まで）。写真 2 枚で黒い柱の上の白い球"
+  },
+  {
+   "node": "eq-satcom-aft",
+   "kind": "equipment",
+   "name": "格納庫の上の衛星通信の覆い",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：球（45〜48.4 m、25.2 m まで）。写真 2 枚で白い球。中心線に置いた（推定）"
+  },
+  {
+   "node": "eq-gantry-1",
+   "kind": "equipment",
+   "name": "補給のポスト 1（門形、給油、86 m）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：柱（83.6〜86.9 m、27.0 m まで）と頭の台（81.2〜88.6 m）。写真（斜め上）で両舷の柱と頭の台の門形。両舷の間隔と台の幅は推定"
+  },
+  {
+   "node": "eq-gantry-1-hoses",
+   "kind": "equipment",
+   "name": "補給のポスト 1の給油の蛇管の束（両舷の前後）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚：柱の前後に下がる黒い蛇管の束。束を箱にした"
+  },
+  {
+   "node": "eq-gantry-2",
+   "kind": "equipment",
+   "name": "補給のポスト 2（門形、給油、98 m）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：柱（97.0〜99.8 m、27.2 m まで）と頭の台（94.9〜102.0 m）。写真（斜め上）で両舷の柱と頭の台の門形。両舷の間隔と台の幅は推定"
+  },
+  {
+   "node": "eq-gantry-2-hoses",
+   "kind": "equipment",
+   "name": "補給のポスト 2の給油の蛇管の束（両舷の前後）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚：柱の前後に下がる黒い蛇管の束。束を箱にした"
+  },
+  {
+   "node": "eq-gantry-4",
+   "kind": "equipment",
+   "name": "補給のポスト 4（門形、給油、161 m）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：柱（159.7〜162.4 m、28.3 m まで）と頭の台（157.7〜165.2 m）。写真（斜め上）で両舷の柱と頭の台の門形。両舷の間隔と台の幅は推定"
+  },
+  {
+   "node": "eq-gantry-4-hoses",
+   "kind": "equipment",
+   "name": "補給のポスト 4の給油の蛇管の束（両舷の前後）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚：柱の前後に下がる黒い蛇管の束。束を箱にした"
+  },
+  {
+   "node": "eq-gantry-3",
+   "kind": "equipment",
+   "name": "補給のポスト 3（門形、物資、127 m）",
+   "src": "D1",
+   "conf": "B",
+   "note": "ONI のシルエット：柱（125.5〜128.2 m、27.8 m まで）と頭（124.6 m から）。写真 2 枚で細い柱を組んだ門形。両舷の間隔は推定"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "中央のクレーン",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：台（107.5〜110.4 m、21.3 m まで）と前へ倒した腕（先は 123.7 m）。写真（斜め上）では腕を起こしている。中心線に置いた（推定）"
+  },
+  {
+   "node": "eq-bridge-wings",
+   "kind": "equipment",
+   "name": "操舵室の張り出し（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真 2 枚：操舵室の両舷の張り出し。大きさは推定"
+  },
+  {
+   "node": "eq-windlass",
+   "kind": "equipment",
+   "name": "揚錨機と係船の機器",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：艦首の甲板の物（218.7〜219.8 m、14.5 m まで と 225.4 m）。形と左右の位置は推定"
+  },
+  {
+   "node": "eq-staffs",
+   "kind": "equipment",
+   "name": "艦首旗竿と艦尾旗竿",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：艦首・艦尾の竿。高さは推定"
+  },
+  {
+   "node": "eq-ciws-fwd",
+   "kind": "equipment",
+   "name": "近接防御（H/PJ-13＝AK-630 系、前の 2 基）",
+   "src": "D1",
+   "conf": "C",
+   "note": "ONI のシルエット：艦橋の前の台の上の物（197〜199.3 m、21.9 m まで）を、データの H/PJ-13（4 基）の前の 2 基とした。両舷の位置は推定。形は部品の表（AK-630）"
+  }
+ ],
+ "note": "前後の位置と高さは ONI のシルエット（今の立体の側面図、全長 241 m に合わせたもの）から読み、段の分け方・門形のポスト・煙突 2 本・舷の面は統合幕僚監部の報道発表の写真 2 枚（左舷のやや斜め上と右舷の斜め上）で確かめた。平面の材料（図・衛星画像）が無く、幅と左右の位置は全幅と斜めの写真からの推定。水面下は推定。格納庫の舷の作業艇の窪み・飛行甲板の標示・手すり・索・補給の蛇管の細部・艦載機は作らない。写真は持たず、読んだ数だけを使っている"
+}
