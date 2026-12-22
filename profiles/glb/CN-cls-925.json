@@ -1,0 +1,243 @@
+{
+ "class": "CN-cls-925",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "防衛省統合幕僚監部の報道発表（2016-03-28）の写真（ダージャン級潜水艦救難艦 861、右舷・斜め上）。加工して作成（写真から数値を読んだ）",
+   "url": "https://www.mod.go.jp/js/pdf/2016/p20160328_02.pdf",
+   "license": "PDL1.0（公共データ利用規約 第1.0版）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+   "date": "2016-03-28"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真（右舷、斜め上から約 9°）：丸い艦尾（0 m、縁 6.2 m）、舷の縁（艦尾〜24 m は 5.4〜5.8 m、26〜128 m は 4.5 m）、船首楼の段（128〜131.5 m）と船首楼の縁（7.4 m → 先 9.7 m）、艦首の材（水線 146.2 m → 先 156 m）。水線は船体中央の赤い帯の上の縁に合わせた（艦尾と艦首は波で読めない）。幅は推定の全幅 18.7 m と型から（平面の材料が無い）。水面下（喫水 5.5 m は推定の値）・水線のすぼまり・舷の開きは推定。舵・推進器は置かない"
+  },
+  {
+   "node": "ss-helideck",
+   "kind": "superstructure",
+   "name": "ヘリ甲板（艦尾、下は開いた甲板）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：甲板の板の手前の縁（3.2〜31.5 m、8.3〜8.8 m）と発着の円（中心 15.5 m）。板は舷まで。幅は船体の幅から推定"
+  },
+  {
+   "node": "ss-passage",
+   "kind": "superstructure",
+   "name": "上甲板の舷の通路の内の壁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：上甲板（4.5 m）の舷は柱の並ぶ開いた通路（6.9 m まで）。内の壁の位置は推定"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "上部構造の 1 段目（舷の壁と面一）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：31.5 m から前、6.9〜10.3 m。前の面は丸い（明るい面が 86〜88.5 m に回り込む）。丸みと幅は推定"
+  },
+  {
+   "node": "ss-02-aft",
+   "kind": "superstructure",
+   "name": "上部構造の 2・3 段目（後ろ、短艇の内）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：31.5〜65 m、屋根 14.7 m。舷の側は短艇といかだの甲板（10.3 m）。壁の位置は推定"
+  },
+  {
+   "node": "ss-02-fwd",
+   "kind": "superstructure",
+   "name": "上部構造の 2・3 段目（前、舷の壁と面一）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：後ろの端が斜め（64.5 m → 66.5 m）、屋根 14.7 m、前の面は丸くわずかに後ろへ倒れる。幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋の段",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：72.5 m から前、屋根 17.8 m（中心線寄りの物は斜め上から見た分を引いた）。幅と前の面は推定"
+  },
+  {
+   "node": "ss-aft-house-1",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（31.5〜39.5 m）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根 17.6 m。幅は推定"
+  },
+  {
+   "node": "ss-aft-house-2",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（43.5〜49.5 m）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根 19.6 m（上に手すり）。幅は推定"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：後ろの面が斜め（足元 63.3 m → 頭 65.2 m）、前の面はほぼ垂直（71.6 → 71.2 m）、頭 21.6 m。幅は推定"
+  },
+  {
+   "node": "ss-funnel-cap",
+   "kind": "superstructure",
+   "name": "煙突の黒い頭",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：後ろへ張り出す黒い縁（63.2〜71.5 m）。幅は推定"
+  },
+  {
+   "node": "ss-crane-house",
+   "kind": "superstructure",
+   "name": "前の甲板のクレーンの台",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：100.5〜108 m、頂上 11.5 m。幅は推定"
+  },
+  {
+   "node": "eq-helideck-posts",
+   "kind": "equipment",
+   "name": "ヘリ甲板の柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：板を支える柱（右舷で 4 本を読んだ）。左舷は同じと置いた（推定）"
+  },
+  {
+   "node": "eq-passage-posts",
+   "kind": "equipment",
+   "name": "通路の柱（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：通路の柱の並び。間隔は読める所だけ。左舷は同じと置いた（推定）"
+  },
+  {
+   "node": "eq-radome-aft",
+   "kind": "equipment",
+   "name": "後ろの大きい覆い",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：白い球（40.9 m、半径 1.15 m）と筒の台。中心線からの位置は推定"
+  },
+  {
+   "node": "eq-mast-aft",
+   "kind": "equipment",
+   "name": "後ろのマスト（格子）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：格子の塔（足元 50〜53.6 m、23.3 m で 51〜52.8 m）。桁の組み方と幅は推定"
+  },
+  {
+   "node": "eq-mast-aft-top",
+   "kind": "equipment",
+   "name": "後ろのマストの頭",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：頭の空中線の塊（26 m 近くまで）。形は推定"
+  },
+  {
+   "node": "eq-boat-1-s",
+   "kind": "equipment",
+   "name": "短艇（右舷、1）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：吊り柱に掛かる艇（31.6〜40.0 m、12.9〜15.0 m）。艇体の断面は推定"
+  },
+  {
+   "node": "eq-boat-1-p",
+   "kind": "equipment",
+   "name": "短艇（左舷、1）",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷と同じと置いた（左舷の写真が無い。推定）"
+  },
+  {
+   "node": "eq-boat-2-s",
+   "kind": "equipment",
+   "name": "短艇（右舷、2）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：吊り柱に掛かる艇（43.0〜54.0 m、12.9〜15.0 m）。艇体の断面は推定"
+  },
+  {
+   "node": "eq-boat-2-p",
+   "kind": "equipment",
+   "name": "短艇（左舷、2）",
+   "src": "P1",
+   "conf": "C",
+   "note": "右舷と同じと置いた（左舷の写真が無い。推定）"
+  },
+  {
+   "node": "eq-davits",
+   "kind": "equipment",
+   "name": "短艇の吊り柱と台（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：艇の前後の柱。形は推定"
+  },
+  {
+   "node": "eq-mast-main",
+   "kind": "equipment",
+   "name": "主マスト（格子）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：格子の塔（足元 76〜79.6 m、27.7 m で 77〜78.6 m）。桁の組み方と幅は推定"
+  },
+  {
+   "node": "eq-mast-main-top",
+   "kind": "equipment",
+   "name": "主マストの台・レーダーの桁・頭の棒",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：前へ張り出す台と小さい覆い（21.5 m）、2 段の台（24・26 m）、航海レーダーの桁（30.7 m）、後ろの棒（34.2 m まで）。幅は推定"
+  },
+  {
+   "node": "eq-radome-fwd",
+   "kind": "equipment",
+   "name": "艦橋の上の前の覆い",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：白い球（半径 1.0 m）。写真では 86 m・中心 18.4 m に見える。屋根（17.8 m）に載せるため 85.4 m・19.1 m に置いた。中心線からの位置は推定"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "前の甲板のクレーンの腕",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：折れた腕（付け根 104.5 m → 肘 116.5 m・13.2 m → 先 122.5 m・8.8 m）、後ろの支え、腕を受ける柱（118.8 m）。腕の幅は推定"
+  },
+  {
+   "node": "eq-foremast",
+   "kind": "equipment",
+   "name": "船首楼の段の柱",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：柱（127.4 m、16.4 m まで）と横桁。中心線の上と置いた（推定）"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真：155.2 m、13.6 m まで"
+  }
+ ],
+ "note": "統幕の写真 1 枚（右舷、斜め上から約 9°。艦尾の端 0 m・艦首の先 156 m で縮尺を取った。1 画素 0.059 m）から、船体の側面の線・ヘリ甲板・上部構造の段・煙突・2 本の格子のマスト・覆い・短艇・前の甲板のクレーンの前後と高さを読んだ。ONI の外形は写真より 15〜20% 高く（艦首の先 12〜13 m・マスト 36 m）、縮尺の無い影絵なので写真を採った。平面の材料が無いので、幅と中心線からの位置はすべて推定。左舷は右舷と同じと置いた。水面下は推定。手すり・窓・いかだの容器・前の甲板の小さい吊り柱と箱・錨の機器・艦載機は作らない。写真は持たず、読んだ数値だけを使っている"
+}
