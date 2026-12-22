@@ -1,0 +1,305 @@
+{
+ "class": "JP-cls-hashidate",
+ "sources": [
+  {
+   "id": "D1",
+   "kind": "drawing",
+   "name": "海上自衛隊「特務艇はしだて」の冊子の側面図（左舷、線の図）。加工して作成（図から数値を読んだ）",
+   "url": "https://www.mod.go.jp/msdf/yokosuka/assets/pdf/butai/hashidate.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "海上自衛隊「特務艇はしだて」の冊子の表紙の写真（右舷の前・斜め上）。加工して作成（写真から形と数値を読んだ）",
+   "url": "https://www.mod.go.jp/msdf/yokosuka/assets/pdf/butai/hashidate.pdf",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+  }
+ ],
+ "src": "D1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面（側面）：舷の縁（艦尾から 2.4 m、前の甲板の舷の壁は 3.2〜3.7 m）・艦首の材・平らな船底（−1.59 m）と艦尾の切れ上がりを読んだ。艦尾の端は平ら。平面の図は無いので、半幅は全幅 9.4 m と斜め上の写真の艦首の細り方からの推定。水面下の断面の丸みは推定。データの喫水（約 2 m）は舵の下の端の深さに当たる"
+  },
+  {
+   "node": "ss-1dk",
+   "kind": "superstructure",
+   "name": "1 甲板の甲板室（舷と一続き）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：舷の灰色の縁（2.4 m）から 01 甲板（4.28 m）まで。後ろの壁は 1.4 m から 2.75 m へ傾く。舷と一続きなのは写真で見た"
+  },
+  {
+   "node": "ss-fwd",
+   "kind": "superstructure",
+   "name": "前の甲板室（内へ引いた壁、前は斜め）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：舷の壁の切れ目（43.7〜49.3 m）の内の壁と、前の斜めの線。幅は写真の見え方からの推定"
+  },
+  {
+   "node": "ss-bridge-deck",
+   "kind": "superstructure",
+   "name": "艦橋の甲板の張り出しと囲いの壁（前は丸い）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 40.2〜48.25 m、上の縁 5.13 m。前が丸いのは写真で見た。幅は推定"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "艦橋",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の艦橋（42.5〜46.3 m、屋根の下 5.92 m。前の窓の壁は上でわずかに前へ出る）。幅は写真からの推定"
+  },
+  {
+   "node": "ss-01",
+   "kind": "superstructure",
+   "name": "艦橋の後ろの甲板室",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 32.8〜42.5 m、4.28〜5.92 m。幅は写真からの推定"
+  },
+  {
+   "node": "ss-roof",
+   "kind": "superstructure",
+   "name": "艦橋と甲板室の屋根（張り出し）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の薄い屋根（前の端 47.07 m、5.92〜6.13 m）。前が丸いのは写真で見た。幅は推定"
+  },
+  {
+   "node": "ss-funnel-house-stbd",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 15.0〜19.7 m。左右に分かれるのは写真で見た。幅は推定"
+  },
+  {
+   "node": "ss-roof-side-stbd",
+   "kind": "superstructure",
+   "name": "煙突の下と日よけの枠の屋根の縁（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の薄い屋根の線が 14.8 m まで続く。写真では中が空いた枠。幅は推定"
+  },
+  {
+   "node": "ss-funnel-roof-stbd",
+   "kind": "superstructure",
+   "name": "煙突の足元の屋根（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の屋根の線。幅は推定"
+  },
+  {
+   "node": "ss-funnel-stbd",
+   "kind": "superstructure",
+   "name": "煙突（右舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の煙突（15.7〜18.7 m、頭 7.8 m、黒い縁は 7.35 m から）。両舷に 1 本ずつで断面が長円なのは写真で見た。左右の位置は推定"
+  },
+  {
+   "node": "ss-funnel-house-port",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 15.0〜19.7 m。左右に分かれるのは写真で見た。幅は推定"
+  },
+  {
+   "node": "ss-roof-side-port",
+   "kind": "superstructure",
+   "name": "煙突の下と日よけの枠の屋根の縁（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の薄い屋根の線が 14.8 m まで続く。写真では中が空いた枠。幅は推定"
+  },
+  {
+   "node": "ss-funnel-roof-port",
+   "kind": "superstructure",
+   "name": "煙突の足元の屋根（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の屋根の線。幅は推定"
+  },
+  {
+   "node": "ss-funnel-port",
+   "kind": "superstructure",
+   "name": "煙突（左舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の煙突（15.7〜18.7 m、頭 7.8 m、黒い縁は 7.35 m から）。両舷に 1 本ずつで断面が長円なのは写真で見た。左右の位置は推定"
+  },
+  {
+   "node": "eq-awning-posts",
+   "kind": "equipment",
+   "name": "日よけの枠の柱（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の柱 5 本（20.2〜32.1 m）と上の横の棒（6.56 m）"
+  },
+  {
+   "node": "eq-awning-beams",
+   "kind": "equipment",
+   "name": "日よけの枠の梁",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：両舷の枠を結ぶ梁。前後の位置は図面の柱に合わせた"
+  },
+  {
+   "node": "eq-side-windows",
+   "kind": "equipment",
+   "name": "1 甲板の舷の窓（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の角の丸い四角 11 個（3.15〜3.91 m）。前の物は写真では壁の開口に見えるが、奥行きは読めないので薄い板で示した"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "艦橋の窓",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：前の丸い壁に並ぶ窓。高さは図面の窓（5.2〜5.7 m）。枚数は推定"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "マスト（柱と後ろの控え）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の柱（37.7〜38.2 m、10.7 m まで）と上の細い柱（15.5 m まで、先は 16.3 m）"
+  },
+  {
+   "node": "eq-mast-platform",
+   "kind": "equipment",
+   "name": "マストの前の台",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の前へ張り出す台 2 段（11.2 m と 9.8 m）。幅は推定"
+  },
+  {
+   "node": "eq-nav-radar",
+   "kind": "equipment",
+   "name": "航海レーダー（回転する棒のアンテナ）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の台の上の横の棒（長さ 2.3 m）"
+  },
+  {
+   "node": "eq-mast-yards",
+   "kind": "equipment",
+   "name": "マストの上の腕木（両舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：マストの上の「Y」の形の腕（幅約 6 m は写真からの推定）"
+  },
+  {
+   "node": "eq-mast-aft-antennas",
+   "kind": "equipment",
+   "name": "マストの後ろの小さい腕",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の細い柱の後ろの T の形"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "艦橋の屋根の棒のアンテナ（左舷寄り）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 2 本（45.3 m・46.4 m）。左舷寄りは写真で見た。中心線からの距離は推定"
+  },
+  {
+   "node": "eq-roof-rail",
+   "kind": "equipment",
+   "name": "艦橋の屋根の手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根の縁の手すり。高さは推定"
+  },
+  {
+   "node": "eq-roof-rail-front",
+   "kind": "equipment",
+   "name": "艦橋の屋根の前の手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：屋根の前の丸い縁の手すり。高さは推定"
+  },
+  {
+   "node": "eq-aft-rail",
+   "kind": "equipment",
+   "name": "01 甲板の後ろの手すり",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：01 甲板の縁の手すり。高さは推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "膨張式の救命いかだの筒（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の 3 個（4.7〜7.2 m）と受け台。両舷に置いたのと左右の位置は推定"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗ざお",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の艦首の柱（5.8 m まで）と控え"
+  },
+  {
+   "node": "eq-ensign-staff",
+   "kind": "equipment",
+   "name": "艦尾の旗ざお",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の艦尾の旗ざおと控え。旗は作らない"
+  },
+  {
+   "node": "eq-rudders",
+   "kind": "equipment",
+   "name": "舵（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の舵（1.2〜2.5 m、下の端 −2.04 m）。両舷の位置は 2 軸からの推定"
+  },
+  {
+   "node": "eq-shafts",
+   "kind": "equipment",
+   "name": "軸と推進器（両舷）",
+   "src": "D1",
+   "conf": "C",
+   "note": "図面：側面の軸と推進器（3.7 m）。推進器は円い板で示した。2 軸の左右の位置と軸の支えは推定"
+  },
+  {
+   "node": "eq-covered-boat",
+   "kind": "equipment",
+   "name": "白い覆いの掛かった物（艇と見える、横向き）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：前の甲板室のすぐ前に横向きに置かれた、白い覆いの長い物。横の吊り柱から艇と見た。大きさは写真からの推定"
+  },
+  {
+   "node": "eq-davit",
+   "kind": "equipment",
+   "name": "前の甲板の吊り柱（右舷）",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真：前の甲板の右舷の、上で曲がる白い柱。位置と高さは写真からの推定"
+  }
+ ],
+ "note": "海上自衛隊が公表した冊子の側面図（全長 62.0 m で縮尺）から前後と高さを読んだ。平面の図は無いので、幅と左右の位置は全幅 9.4 m と写真からの推定"
+}
