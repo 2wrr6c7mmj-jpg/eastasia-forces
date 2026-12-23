@@ -1,0 +1,76 @@
+{
+  "aircraft": "TW-ac-OH-58D",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）OH-58D の三面図"
+    },
+    {
+      "id": "ph",
+      "name": "台湾陸軍の OH-58D（630 号機）の飛行中の写真（Defence Blog、2026 年 3 月の記事に載る）を見て形を読んだ",
+      "url": "https://defence-blog.com/?p=93154",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "側面と平面は FM 44-80 の図から。図に無い回転翼の上の照準装置、背の大きな覆い、排気の覆い、赤外線の妨害装置は、台湾陸軍機の斜め前からの写真を高さの比で直して足した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆い・妨害装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sight",
+      "name": "回転翼の上の照準装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "武装の架",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "ソリ",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

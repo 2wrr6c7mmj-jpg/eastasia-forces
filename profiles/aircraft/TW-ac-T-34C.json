@@ -1,0 +1,58 @@
+{
+  "aircraft": "TW-ac-T-34C",
+  "sources": [
+    {
+      "id": "nasa",
+      "name": "NASA の T-34C の真横の写真（ED05-0133-10、2005 年）",
+      "url": "https://www.nasa.gov/aeronautics/t-34c-mission-support-aircraft/",
+      "license": "米国政府の著作物（形の確かめに見ただけ）"
+    },
+    {
+      "id": "pima",
+      "name": "ピマ航空宇宙博物館の T-34C の写真",
+      "url": "https://pimaair.org/museum-aircraft/beechcraft-t-34c/",
+      "license": "形の確かめに見ただけ"
+    }
+  ],
+  "src": "nasa",
+  "conf": "B",
+  "note": "飛行中の真横の写真から側面を読み、全長に合わせた。主翼と尾翼の平面は写真の見え方と全幅からの推定。脚は展示機の写真から",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "nasa",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "天蓋・アンテナ",
+      "src": "nasa",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆い・プロペラ・排気管",
+      "src": "nasa",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "nasa",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "nasa",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "pima",
+      "conf": "C"
+    }
+  ]
+}

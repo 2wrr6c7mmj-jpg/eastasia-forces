@@ -1,0 +1,64 @@
+{
+  "aircraft": "TW-ac-S-70C",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "台湾海軍の S-70C(M) の写真（Naval News、2025 年 2 月の記事）を見て形を読んだ",
+      "url": "https://www.navalnews.com/naval-news/2025/02/taiwan-revives-mh-60r-acquisition-program-as-president-pledges-to-raise-defense-spending/",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "B",
+  "note": "海軍の S-70C(M) の姿。胴体・尾部・エンジンの並びは米陸軍の三面図（UH-60A）を下敷きに、写真で機首の下のレーダー・ふくらんだ窓・尾輪などの位置を合わせた。空軍の救難型はレーダーの覆いが無く、尾輪が機体の後ろの端にある。写真に写らない右側の後ろは推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・窓・兵装架",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}
