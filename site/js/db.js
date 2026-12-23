@@ -306,10 +306,10 @@ export function nameOf(db, id) {
   return firstValue(r.name_ja) ?? id;
 }
 
-/** 機種の名：「J-15 殲-15（ジエン）」（装備と同じ形。型式・漢字の名・読み。同じ名は 1 度だけ） */
+/** 機種の名：「J-15 殲-15（ジエン）」（装備と同じ形。型式・漢字の名・読み。同じ名は 1 度だけ。見出しの名が英字の型式で始まる機種は、その名だけ） */
 export function acLabel(a) {
   const ja = firstValue(a.name_ja) ?? '';
   const des = a.names?.find((c) => c.v.kind === 'designation')?.v.name;
   const kana = a.name_reading?.find((c) => ja.startsWith(c.v.of))?.v.kana;
-  return `${des && des !== ja ? `${des} ` : ''}${ja}${kana ? `（${kana}）` : ''}`;
+  return `${des && des !== ja && !/^[A-Za-z]/.test(ja) ? `${des} ` : ''}${ja}${kana ? `（${kana}）` : ''}`;
 }
