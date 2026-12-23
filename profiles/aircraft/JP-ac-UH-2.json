@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-UH-2",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "量産初号機の納入式の写真（真横）・飛行中の写真を見て形を読んだ（乗りものニュース）",
+      "url": "https://trafficnews.jp/post/120166",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）UH-1N（212） の三面図"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "真横の写真から側面を読み、全長 13.1 m（回転翼を含まない）に合わせた。回転翼を含む全長・全高は、元の系列の Bell 412 の値と比べた。断面と尾部は元の系列の UH-1N の三面図で補った",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "ソリ",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

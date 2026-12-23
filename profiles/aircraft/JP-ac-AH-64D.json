@@ -1,0 +1,88 @@
+{
+  "aircraft": "JP-ac-AH-64D",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）AH-64A アパッチ の三面図"
+    },
+    {
+      "id": "ph",
+      "name": "陸自の AH-64D の写真を見て、マストの上のレーダーと D 型の頬の張り出しを読んだ（乗りものニュース）",
+      "url": "https://trafficnews.jp/post/119221",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "AH-64A の三面図に、D 型の太い頬の張り出しとマストの上のロングボウ レーダーを足した。全長は回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と頬の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "radar",
+      "name": "マストの上のレーダー",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "照準装置・アンテナ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

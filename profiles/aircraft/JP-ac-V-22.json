@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-V-22",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "ヘリコプター搭載護衛艦「いせ」に降りる陸自の V-22 の写真を見て形を読んだ（Naval News）",
+      "url": "https://www.navalnews.com/naval-news/2023/09/japanese-v-22-lands-on-jmsdf-vessel-for-the-first-time/",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "米軍が撮影した陸自の V-22 の写真（DVIDS）でも形を確かめた。回転翼を上に向けた離着陸の姿。全幅は左右の回転翼の先まで。側面は写真から読み、全長・全高・回転翼の直径をデータに合わせた。右の回転翼と左の回転翼は鏡の形で、逆向きに回る",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "sponson",
+      "name": "両脇の張り出し",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "nacelle",
+      "name": "ナセル",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "左右の回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ・給油管",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

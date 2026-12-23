@@ -22733,5 +22733,556 @@
     "retrieved": "2026-12-23",
     "lang": "en",
     "license": "米国政府の発表。事実だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-WE-CH47",
+    "kind": "web",
+    "title": "英 WP「Boeing CH-47 Chinook」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_CH-47_Chinook",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-V22",
+    "kind": "web",
+    "title": "英 WP「Bell Boeing V-22 Osprey」",
+    "url": "https://en.wikipedia.org/wiki/Bell_Boeing_V-22_Osprey",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-V22",
+    "kind": "web",
+    "title": "日 WP「V-22 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/V-22_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-AH64",
+    "kind": "web",
+    "title": "英 WP「Boeing AH-64 Apache」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_AH-64_Apache",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-AH64D",
+    "kind": "web",
+    "title": "日 WP「AH-64D (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/AH-64D_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-412",
+    "kind": "web",
+    "title": "英 WP「Bell 412」",
+    "url": "https://en.wikipedia.org/wiki/Bell_412",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-AH1",
+    "kind": "web",
+    "title": "日 WP「AH-1 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/AH-1_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-AH1",
+    "kind": "web",
+    "title": "英 WP「Bell AH-1 Cobra」",
+    "url": "https://en.wikipedia.org/wiki/Bell_AH-1_Cobra",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-OH1",
+    "kind": "web",
+    "title": "英 WP「Kawasaki OH-1」",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_OH-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-UH1",
+    "kind": "web",
+    "title": "英 WP「Bell UH-1 Iroquois」",
+    "url": "https://en.wikipedia.org/wiki/Bell_UH-1_Iroquois",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-KHI-CH47",
+    "kind": "web",
+    "title": "川崎重工「CH-47J/JA Helicopter」",
+    "url": "https://global.kawasaki.com/en/mobility/air/helicopters/ch_47j.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "製造者の頁。事実（値）だけを使い、本文は載せない",
+    "note": "寸法は JA 型のもの"
+  },
+  {
+    "id": "JP-KHI-OH1",
+    "kind": "web",
+    "title": "川崎重工「OH-1 Light Observation Helicopter」",
+    "url": "https://global.kawasaki.com/en/mobility/air/helicopters/oh_1.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "製造者の頁。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN99737",
+    "kind": "web",
+    "title": "乗りものニュース「鼻が黒いのは性能向上の証 覚えれば簡単 自衛隊「チヌーク」ヘリの識別ポイントとは」",
+    "url": "https://trafficnews.jp/post/99737",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN527290",
+    "kind": "web",
+    "title": "乗りものニュース「「またチヌーク!?」 自衛隊なぜいま再び“ご長寿ヘリ”を爆買いするのか？」",
+    "url": "https://trafficnews.jp/post/527290/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN520833",
+    "kind": "web",
+    "title": "乗りものニュース「防衛省・自衛隊 ご長寿ヘリコプターの最新モデルを“爆買い” 日米で共同生産へ」",
+    "url": "https://trafficnews.jp/post/520833",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN105316",
+    "kind": "web",
+    "title": "乗りものニュース「ハデさには欠けるかもしれない多用途ヘリUH-1Jが陸自のヘリで最も多く配備されるワケ」",
+    "url": "https://trafficnews.jp/post/105316",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN105316-3",
+    "kind": "web",
+    "title": "乗りものニュース「ハデさには欠けるかもしれない多用途ヘリUH-1Jが陸自のヘリで最も多く配備されるワケ」（3 頁目）",
+    "url": "https://trafficnews.jp/post/105316/3",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN120166",
+    "kind": "web",
+    "title": "乗りものニュース「回転翼4枚 エンジン2基が特徴 スバル新型ヘリ「UH-2」量産初号機を陸上自衛隊に納入」",
+    "url": "https://trafficnews.jp/post/120166",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN122898",
+    "kind": "web",
+    "title": "乗りものニュース「スバル新型ヘリの高機動っぷりがスゴイ！ UH-2「ハヤブサ」」",
+    "url": "https://trafficnews.jp/post/122898",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN132204",
+    "kind": "web",
+    "title": "乗りものニュース「“令和の陸自ヘリ” 新型機「UH-2」調達数が爆増へ！」",
+    "url": "https://trafficnews.jp/post/132204",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN108414",
+    "kind": "web",
+    "title": "乗りものニュース「自衛隊 新多用途ヘリコプター「UH-2」開発完了し運用スタート 防衛省」",
+    "url": "https://trafficnews.jp/post/108414",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN121181",
+    "kind": "web",
+    "title": "乗りものニュース「エンジンも日本製 純国産機OH-1「ニンジャ」初飛行-1996.8.6」",
+    "url": "https://trafficnews.jp/post/121181",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN121181-2",
+    "kind": "web",
+    "title": "乗りものニュース「エンジンも日本製 純国産機OH-1「ニンジャ」初飛行-1996.8.6」（2 頁目）",
+    "url": "https://trafficnews.jp/post/121181/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN79627",
+    "kind": "web",
+    "title": "乗りものニュース「陸自の攻撃ヘリAH-64D「アパッチ・ロングボウ」とは？ 導入の経緯とその特徴」",
+    "url": "https://trafficnews.jp/post/79627",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN79627-2",
+    "kind": "web",
+    "title": "乗りものニュース「陸自の攻撃ヘリAH-64D「アパッチ・ロングボウ」とは？」（2 頁目）",
+    "url": "https://trafficnews.jp/post/79627/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN119221",
+    "kind": "web",
+    "title": "乗りものニュース「戦闘ヘリの頭脳？ 陸自AH-64D「アパッチ」頭の“コブ”の役割とは」",
+    "url": "https://trafficnews.jp/post/119221",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN642418",
+    "kind": "web",
+    "title": "乗りものニュース「陸自の戦闘ヘリ「全廃」して大丈夫？ 3月末にコブラ部隊が激変…」",
+    "url": "https://trafficnews.jp/post/642418",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN564000",
+    "kind": "web",
+    "title": "乗りものニュース「自衛隊「オスプレイ」ついに佐賀空港に降りた！」",
+    "url": "https://trafficnews.jp/post/564000",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-SUBARU-UH2",
+    "kind": "print",
+    "title": "SUBARU「陸上自衛隊新多用途ヘリコプター（UH-2）量産初号機の初飛行を実施」（2022-05-20）",
+    "url": "https://www.subaru.co.jp/pdf/news/2022_0520_2_2022-05-19-161940.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "製造者の発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-SUBARU-412EPX",
+    "kind": "print",
+    "title": "SUBARU「SUBARU BELL 412EPX」（製品の案内）",
+    "url": "https://aerospace.subaru.co.jp/412epx/assets/pdf/SUBARUBELL412EPX_jp.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "製造者の案内。事実（値）だけを使い、本文は載せない",
+    "note": "民間型の値。海面上・標準大気などの条件つき"
+  },
+  {
+    "id": "JP-GSDF-HACHINOHE18",
+    "kind": "print",
+    "title": "陸上自衛隊 八戸駐屯地広報紙「八戸」第18号（2026-05-29）",
+    "url": "https://www.mod.go.jp/gsdf/neae/hachinohe/sozai/kouhousi/hachinohe_sinbun18.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20241027",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「陸上自衛隊機の与那国駐屯地における機体の一部損傷について」（2024-10-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20241027_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-MOD-V22SAGA",
+    "kind": "print",
+    "title": "防衛省「陸上自衛隊Ｖ－２２オスプレイの移駐完了について」（2025-08-12）",
+    "url": "https://www.mod.go.jp/j/press/news/2025/08/12a.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-NN-V22ISE",
+    "kind": "web",
+    "title": "Naval News「Japanese V-22 Lands on JMSDF Vessel for the First Time」（2023-09）",
+    "url": "https://www.navalnews.com/naval-news/2023/09/japanese-v-22-lands-on-jmsdf-vessel-for-the-first-time/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-C4-OH1",
+    "kind": "web",
+    "title": "C4Defence「Japan’s Ninja Helicopters Back on the Air」（2019-03）",
+    "url": "https://www.c4defence.com/en/japans-ninja-helicopters-back-on-the-air/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-AW229192",
+    "kind": "web",
+    "title": "Aviation Wire「陸自の新多用途ヘリ UH-2、開発完了」（2021-06）",
+    "url": "https://www.aviationwire.jp/?p=229192",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-N-TN105316-2",
+    "kind": "web",
+    "title": "乗りものニュース「ハデさには欠けるかもしれない多用途ヘリUH-1Jが陸自のヘリで最も多く配備されるワケ」（2 頁目）",
+    "url": "https://trafficnews.jp/post/105316/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-WE-AH1W",
+    "kind": "web",
+    "title": "英 WP「Bell AH-1 SuperCobra」",
+    "url": "https://en.wikipedia.org/wiki/Bell_AH-1_SuperCobra",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-AH1Z",
+    "kind": "web",
+    "title": "英 WP「Bell AH-1Z Viper」",
+    "url": "https://en.wikipedia.org/wiki/Bell_AH-1Z_Viper",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-UH1Y",
+    "kind": "web",
+    "title": "英 WP「Bell UH-1Y Venom」",
+    "url": "https://en.wikipedia.org/wiki/Bell_UH-1Y_Venom",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WJ-AH1W",
+    "kind": "web",
+    "title": "日 WP「AH-1W (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/AH-1W_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-AH1Z",
+    "kind": "web",
+    "title": "日 WP「AH-1Z (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/AH-1Z_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-UH1Y",
+    "kind": "web",
+    "title": "日 WP「UH-1Y (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/UH-1Y_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WZ-CH47",
+    "kind": "web",
+    "title": "中 WP「CH-47契努克直升機」",
+    "url": "https://zh.wikipedia.org/wiki/CH-47%E5%A5%91%E5%8A%AA%E5%85%8B%E7%9B%B4%E5%8D%87%E6%A9%9F",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WK-AH64",
+    "kind": "web",
+    "title": "韓 WP「AH-64 아파치」",
+    "url": "https://ko.wikipedia.org/wiki/AH-64_%EC%95%84%ED%8C%8C%EC%B9%98",
+    "retrieved": "2026-12-24",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-STRIPES-20261130",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-11-30「Army confirms deactivation of permanent Apache squadron in South Korea」",
+    "url": "https://www.stripes.com/branches/army/2026-11-30/army-apache-squadron-korea-deactivated-23619515.html",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-DV-9084933",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2025-05-30、横田の第 21 特殊作戦飛行隊の CV-22）",
+    "url": "https://www.dvidshub.net/image/9084933/353-sow-showcases-cv-22-osprey-afsoc-spouses",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-8056289",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2023-10-03、沖縄を飛ぶ HMLA-169 の UH-1Y と AH-1Z）",
+    "url": "https://www.dvidshub.net/image/8056289/hmla-169-formation-flight",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-8694926",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2024-10-11、普天間の上空を飛ぶ HMLA-367 の UH-1Y と AH-1Z）",
+    "url": "https://www.dvidshub.net/image/8694926/hmla-367-holds-formation-flight",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "KR-N-kt-ah1",
+    "kind": "web",
+    "title": "The Korea Times 2026-09-10「Engine shutdown caused fatal Army helicopter crash in Feb.: military」",
+    "url": "https://www.koreatimes.co.kr/southkorea/defense/20260910/engine-shutdown-caused-fatal-army-helicopter-crash-in-feb-military",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-bd-ah64",
+    "kind": "web",
+    "title": "Breaking Defense 2025-07「South Korea puts brakes on follow-on Apache acquisition: Reports」",
+    "url": "https://breakingdefense.com/2025/07/south-korea-puts-brakes-on-follow-on-apache-acquisition-reports/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-vm-ch47",
+    "kind": "web",
+    "title": "Vertical「South Korea upgrades its Chinook fleet」",
+    "url": "https://verticalmag.com/news/south-korea-upgrades-its-chinook-fleet/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-kt-ch47",
+    "kind": "web",
+    "title": "The Korea Times 2023-07-06「Korea to purchase 18 CH-47F Chinook choppers from Boeing」",
+    "url": "https://www.koreatimes.co.kr/southkorea/defense/20230706/korea-to-purchase-18-ch-47f-chinook-choppers-from-boeing",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-ah64",
+    "kind": "web",
+    "title": "中央社 2018-07-17（AH-64E の全戦力の式典）",
+    "url": "https://www.cna.com.tw/news/firstnews/201807170067.aspx",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-ah64",
+    "kind": "web",
+    "title": "NOWnews 2018「阿帕契全戰備捍衛海岸」",
+    "url": "https://www.nownews.com/news/2687163",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-ch47",
+    "kind": "web",
+    "title": "NOWnews「波音交付首架CH-47F Block II直升機 將服役至2060年」",
+    "url": "https://www.nownews.com/news/6461999",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-tt-ch47",
+    "kind": "web",
+    "title": "Taipei Times 2002-06-03「New Chinook helicopters to give army the lift it needs」",
+    "url": "https://www.taipeitimes.com/News/taiwan/archives/2002/06/03/0000138752",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ltn-ah1w",
+    "kind": "web",
+    "title": "自由時報 2021-01（AH-1W の技術支援の契約）",
+    "url": "https://news.ltn.com.tw/news/politics/breakingnews/3411884",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-ah1w",
+    "kind": "web",
+    "title": "NOWnews「服役33年！國軍首款攻擊專用直升機 超級眼鏡蛇戰力強」",
+    "url": "https://www.nownews.com/news/6628900",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ft-ah1w",
+    "kind": "web",
+    "title": "Focus Taiwan 2026-07-16「AH-1W attack helicopters rehearse deep-defense maneuver in Tainan」",
+    "url": "https://focustaiwan.tw/politics/202607160014",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-sherpa",
+    "kind": "web",
+    "title": "中央社 2022-09-19「強化空投能力 陸軍採購衛星定位精準傘具系統」",
+    "url": "https://cna.com.tw/news/aipl/202209190061.aspx",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
   }
 ]
