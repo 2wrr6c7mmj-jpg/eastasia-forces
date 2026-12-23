@@ -6,7 +6,7 @@ import { hashOf, routeCountry, countryParams } from './route.js';
 import { currentValues, firstValue, fmtN, confBadge } from './claims.js';
 import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
-import { gearIndex, gearList, gearEquipment } from './gear.js';
+import { gearIndex, gearList, gearEquipment, gearText } from './gear.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
 import { bookOrder, bookHref, eqOrder } from './book.js';
@@ -403,7 +403,7 @@ export function eqResults(db, p) {
   const q = norm(p.q).trim();
   if (!q) return step('種類', rowList(groups.map((g) => ({ href: href({ g: g.group }), name: esc(g.label), side: `${fmtN(g.items.length)} 件` }))));
   // まとめ名のほかに、艦級の側の元の書き方・装備の別名でも当てる
-  const hit = (x) => matches(x.id ? eqText(db.byId.get(x.id)) + norm(x.name) : norm([x.key, ...gearIndex(db).get(x.key).uses.map((u) => u.claim.v.name)].join(' ')), q);
+  const hit = (x) => matches(x.id ? eqText(db.byId.get(x.id)) + norm(x.name) : gearText(gearIndex(db).get(x.key)), q);
   const out = groups.map((g) => ({ ...g, items: g.items.filter(hit) })).filter((g) => g.items.length);
   return out.length ? out.map((g) => step(`${g.label} ${g.items.length}`, rowList(g.items.map((x) => eqRow(x, country, href))))).join('') : '<p class="none">該当なし</p>';
 }
@@ -424,20 +424,30 @@ function byEq(db, p, country) {
 function gearEnd(db, g, country) {
   const eq = gearEquipment(db, g.key);
   const uses = [...g.uses, ...(eq ? (db.eqUsedBy.get(eq.id) ?? []) : [])];
-  const by = new Map();
-  for (const u of uses) {
-    if (!by.has(u.cls)) by.set(u.cls, new Map());
-    const { v } = u.claim;
-    const text = `${u.claim.role ? `${u.claim.role}：` : ''}${v.name}${v.count !== undefined ? ` ${countText(v.count, u.claim)}` : ''}`;
-    by.get(u.cls).set(text, u.claim.conf);
-  }
-  const row = (c) => ({ ...classRow(db, c, esc(bookHref(c.id, c.country))), name: `${esc(classLabel(c))}<span class="gear-as">${[...by.get(c)].map(([t, conf]) => `<span>${esc(t)} ${confBadge(conf)}</span>`).join('')}</span>` });
-  const list = sortClasses(db, [...by.keys()]);
-  const here = list.filter((c) => c.country === country);
+  const table = (list) => {
+    const by = new Map();
+    for (const u of list) {
+      if (!by.has(u.cls)) by.set(u.cls, new Map());
+      const { v } = u.claim;
+      const text = `${u.claim.role ? `${u.claim.role}：` : ''}${v.name}${v.designation ? `（${v.designation}）` : ''}${v.count !== undefined ? ` ${countText(v.count, u.claim)}` : ''}${/撤去|未搭載|計画/.test(u.claim.note ?? '') ? `　注：${u.claim.note}` : ''}`;
+      by.get(u.cls).set(text, u.claim.conf);
+    }
+    const row = (c) => ({ ...classRow(db, c, esc(bookHref(c.id, c.country))), name: `${esc(classLabel(c))}<span class="gear-as">${[...by.get(c)].map(([t, conf]) => `<span>${esc(t)} ${confBadge(conf)}</span>`).join('')}</span>` });
+    return (cty) => {
+      const l = sortClasses(db, [...by.keys()].filter((c) => c.country === cty));
+      return { n: l.length, html: l.length ? rowList(l.map(row)) : '' };
+    };
+  };
+  const direct = table(uses);
+  const inside = table(g.inside.filter((u) => !uses.some((x) => x.cls === u.cls)));
+  const block = (cty, title, title2) => {
+    const [a, b] = [direct(cty), inside(cty)];
+    return step(`${title} ${a.n}`, a.html) + step(`${title2} ${b.n}`, b.html);
+  };
   return join([
     eq ? `<p class="fgo-row">${goChip(eq.id, `${esc(eqLabel(eq))} の性能`, [...db.eqCountries.get(eq.id)][0])}</p>` : '',
-    step(`載せている艦級 ${here.length}`, here.length ? rowList(here.map(row)) : '<p class="none">この国の艦級にはありません</p>'),
-    ...COUNTRIES.filter((c) => c.code !== country).map((c) => [c, list.filter((x) => x.country === c.code)]).filter(([, l]) => l.length).map(([c, l]) => step(`${c.name} ${l.length}`, rowList(l.map(row)))),
+    block(country, '載せている艦級', '発射機などの名前の中に書かれている艦級') || `<p class="none">${esc(countryInfo(country).title)}の艦級のデータには、この名前がありません</p>`,
+    ...COUNTRIES.filter((c) => c.code !== country).map((c) => block(c.code, c.name, `${c.name}（発射機などの名前の中）`)),
   ]);
 }
 

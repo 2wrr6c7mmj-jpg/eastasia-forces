@@ -2804,7 +2804,7 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
 
 // ---- 装備から探す ----
 
-import { gearKey, isGeneric, gearIndex, gearEquipment } from '../site/js/gear.js';
+import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys, SAME_AS } from '../site/js/gear.js';
 import { equipmentGroups, eqResults } from '../site/js/finder.js';
 
 test('装備のまとめ名：書き方の揺れは束ね、別の装備は束ねない。型の書かれていない物を見分ける', () => {
@@ -2874,4 +2874,27 @@ test('艦級の節の武装・搭載機器の名前：性能の節の無い装�
 test('最初の画面の探し方の札：例の文が長い国でも、札の幅を画面の半分に収める（横にはみ出さない）', () => {
   const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
   assert.match(css, /\.paths \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+});
+
+test('装備から：発射機などの名前の中に書かれた装備も、段を分けて並べる。部分一致では引かない', () => {
+  assert.deepEqual(innerKeys('Mk 41 VLS（SM-2 Block IIIB/IV・SM-3 Block IB・SM-6 Block I）').slice(0, 2), ['SM-2', 'SM-3']);
+  assert.deepEqual(innerKeys('トマホーク・ハープーン・Mk 48').sort(), ['Mk 48 魚雷', 'トマホーク', 'ハープーン'].sort());
+  assert.deepEqual(innerKeys('Mk 48 用 21 in 魚雷発射管'), ['Mk 48 魚雷']);
+  assert.deepEqual(innerKeys('Mk 46 Mod 2 30 mm'), []);
+  assert.deepEqual(innerKeys('SeaRAM'), []);
+  const d = db();
+  const has = (key, cls) => gearIndex(d).get(key).inside.some((u) => u.cls.id === cls);
+  for (const [k, c] of [['SM-2', 'KR-cls-KDX-III'], ['SM-3', 'KR-cls-KDX-III-B2'], ['SM-6', 'KR-cls-KDX-III-B2'], ['ESSM', 'JP-cls-murasame'], ['トマホーク', 'US-cls-SSN21'], ['Mk 48 魚雷', 'US-cls-SSN21']]) assert.ok(has(k, c), `${k} ${c}`);
+  for (const g of gearIndex(d).values()) for (const u of g.inside) assert.ok(!g.uses.some((x) => x.cls === u.cls), `${g.key} ${u.cls.id} が 2 つの段に出る`);
+  const html = page(hashOf('find', null, { by: 'eq', country: 'KR', eq: 'SM-2' })).html;
+  assert.match(html, /発射機などの名前の中に書かれている艦級 \d/);
+  assert.ok(hrefsIn(html).includes('#/book/KR-cls-KDX-III'));
+});
+
+test('装備から：性能の節へ結ぶのは確かめた名前だけ（NATO 名・混ざった呼び名の一致では結ばない）', () => {
+  const d = db();
+  for (const [k, id] of Object.entries(SAME_AS)) assert.ok(gearIndex(d).has(k) && d.byId.has(id), `${k} ${id}`);
+  for (const k of ['344型', '362型', 'Band Stand', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
+  // 撤去の注は出す
+  assert.match(page(hashOf('find', null, { by: 'eq', country: 'RU', eq: 'AK-630' })).html, /注：[^<]*撤去/);
 });

@@ -27,6 +27,7 @@ const ALIASES = [
   [/シースパロー発射機$/, 'シースパロー発射機'],
   [/^SM-2/, 'SM-2'],
   [/^SM-3/, 'SM-3'],
+  [/^SM-6/, 'SM-6'],
   [/^(?:オート・メラーラ|OTO ?メラーラ|OTO Melara|Otobreda).*76 ?mm/, 'オート・メラーラ 76 mm 砲'],
   [/^(?:オート・メラーラ|OTO ?メラーラ).*127 ?mm|^127 mm\/54 オート・メラーラ/, 'オート・メラーラ 127 mm 砲'],
   [/Mk 45(?: |$)/, 'Mk 45 127 mm 砲'],
@@ -61,6 +62,7 @@ const ALIASES = [
   [/^Don[- ]2/, 'Don-2'],
   [/^(\d+[A-Z]*型) ?(?:レーダー|Pot Head|Square Tie)$/, (m) => m[1]],
   [/^CAS /, 'CAS'],
+  [/^S-10(?: |$)/, 'S-10 水中航走式機雷掃討具'],
   [/^MW ?08$/, 'MW08'],
   [/^ST-?1802$/, 'ST-1802'],
   [/^(?:Mk 36(?: |$)|SRBOC$|Mk 137(?: |$))/, 'Mk 36 SRBOC'],
@@ -87,6 +89,7 @@ export const isGeneric = (key) => !/\d式/.test(key) && key.replace(GENERIC_WORD
 
 /** 種類のまとまり（EQ_GROUPS の鍵） */
 export function gearGroup(field, v, key) {
+  if (/掃討具/.test(key)) return 'mine';
   if (field === 'radar' || field === 'fire_control') return 'radar';
   if (field === 'sonar' || field === 'ew') return field;
   if (/HELIOS|ODIN|Coyote|^21KM$|^81式$|礼砲|魚雷・ミサイル|各種/.test(key)) return 'other';
@@ -105,7 +108,25 @@ export function gearGroup(field, v, key) {
 export const groupOfKind = (kind) => EQ_GROUPS.find((g) => g.kinds.includes(kind))?.key ?? 'other';
 
 /**
- * 名前だけの装備の索引：まとめ名 → { key, group, generic, uses: [{ cls, claim }] }。
+ * 名前の中に書かれたほかの装備：「Mk 41 VLS（SM-2 Block IIIB/IV・SM-6）」の SM-2 と SM-6、「トマホーク・ハープーン・Mk 48」の 3 つ。
+ * 部分一致では引かない（「RAM」が SeaRAM に、「Mk 46」が 30 mm 砲に当たる）。区切って、1 つずつまとめ名にする
+ */
+export function innerKeys(name) {
+  const s = String(name ?? '');
+  const inner = [...s.matchAll(/（([^（）]*)）/g)].flatMap((m) => m[1].split(/[・、／]/));
+  const outer = s.replace(/（[^（）]*）/g, '');
+  const parts = /・/.test(outer) ? outer.split('・') : [];
+  // 「Mk 48 用 21 in 魚雷発射管」「Mk 141 ハープーン発射機」
+  const m = /^(Mk \d+) 用 .*魚雷発射管/.exec(outer);
+  if (m) parts.push(m[1]);
+  if (/ハープーン発射機/.test(outer)) parts.push('ハープーン');
+  // 名前の中の「Mk 46・Mk 48」は魚雷（発射機の Mk 48 は、名前の頭にだけ書かれる）
+  return [...new Set([...inner, ...parts].map((x) => gearKey(x.trim().replace(/^(Mk (?:46|48))(?: Mod ?\d+)?(?: 魚雷)?$/, '$1 魚雷'))))].filter((k) => k && k !== gearKey(s));
+}
+
+/**
+ * 名前だけの装備の索引：まとめ名 → { key, group, generic, uses: [{ cls, claim }], inside: [{ cls, claim }] }。
+ * inside は、発射機などほかの装備の名前の中に書かれている分。
  * 性能の頁へ結んだ claim（equipment のある物）は、装備の行で引けるので入れない
  */
 export function gearIndex(db) {
@@ -117,8 +138,16 @@ export function gearIndex(db) {
       for (const claim of get(cls) ?? []) {
         if (claim.equipment?.length || !claim.v?.name) continue;
         const key = gearKey(claim.v.name);
-        if (!out.has(key)) out.set(key, { key, group: gearGroup(field, claim.v, key), generic: isGeneric(key), uses: [] });
+        if (!out.has(key)) out.set(key, { key, group: gearGroup(field, claim.v, key), generic: isGeneric(key), uses: [], inside: [] });
         out.get(key).uses.push({ cls, claim });
+      }
+    }
+  }
+  for (const g of [...out.values()]) {
+    for (const u of g.uses) {
+      for (const k of innerKeys(u.claim.v.name)) {
+        const to = out.get(k);
+        if (to && !to.generic && !to.uses.some((x) => x.cls === u.cls)) to.inside.push(u);
       }
     }
   }
@@ -126,20 +155,32 @@ export function gearIndex(db) {
   return out;
 }
 
-/** まとめ名と同じ名の、性能まで調べた装備の行（別名も見る）。無ければ null */
-export function gearEquipment(db, key) {
-  db._gearEq ??= new Map(db.equipment.flatMap((e) => [...(e.name_ja ?? []).map((c) => c.v), ...(e.names ?? []).filter((c) => c.v.kind !== 'origin' && c.v.kind !== 'land_based').map((c) => c.v.name)].map((n) => [gearKey(n), e])));
-  return db._gearEq.get(key) ?? null;
-}
+/**
+ * 名前だけの装備 → 性能まで調べた装備の行。同じ物と確かめた名前だけを書く。
+ * 別名が一致するだけでは結ばない（「Band Stand」は型の違うレーダーにも使われ、「344型」「362型」は出典の書き方が混ざっている）
+ */
+export const SAME_AS = {
+  'AK-630': 'RU-eq-AK-630',
+  'AK-176 76 mm': 'RU-eq-AK-176',
+  'AK-130 130 mm': 'RU-eq-AK-130',
+  '352型': 'CN-eq-352',
+};
+export const gearEquipment = (db, key) => db.byId.get(SAME_AS[key]) ?? null;
 
 /** 国の装備の一覧：[{ group, label, items: [{ id | key, name, n（艦級の数）, generic }] }]。型の分かる物・艦級の多い順 */
 export function gearList(db, country, equipmentOf, labelOf, collator) {
   const items = [];
   for (const e of equipmentOf) items.push({ id: e.id, name: labelOf(e), group: groupOfKind(firstValue(e.kind)), n: new Set((db.eqUsedBy.get(e.id) ?? []).filter((u) => u.cls.country === country).map((u) => u.cls.id)).size, generic: false });
   for (const g of gearIndex(db).values()) {
-    const n = new Set(g.uses.filter((u) => u.cls.country === country).map((u) => u.cls.id)).size;
+    const n = new Set([...g.uses, ...g.inside].filter((u) => u.cls.country === country).map((u) => u.cls.id)).size;
     if (n) items.push({ key: g.key, name: g.key, group: g.group, n, generic: g.generic });
   }
   items.sort((a, b) => a.generic - b.generic || b.n - a.n || collator.compare(a.name, b.name));
   return EQ_GROUPS.map((g) => ({ group: g.key, label: g.label, items: items.filter((x) => x.group === g.key) })).filter((g) => g.items.length);
 }
+
+/** 装備の名前の探す文字：書き方の揺れ（空白・ハイフン・中黒）を落とした形も添える */
+export const gearText = (g) => {
+  const t = [g.key, ...g.uses.flatMap((u) => [u.claim.v.name, u.claim.v.designation ?? ''])].join(' ').normalize('NFKC').toLowerCase();
+  return `${t} ${t.replace(/[-・]|(?<=[a-z]) (?=\d)/g, '')}`;
+};
