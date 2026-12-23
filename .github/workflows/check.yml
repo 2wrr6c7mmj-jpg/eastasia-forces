@@ -12,8 +12,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
           cache: npm
@@ -48,9 +48,9 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::notice::CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID が無いので公開を飛ばす"
           fi
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         if: steps.keys.outputs.ok == 'true'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         if: steps.keys.outputs.ok == 'true'
         with:
           node-version: 22
@@ -68,7 +68,7 @@ jobs:
       - name: 写真のキャッシュを戻す
         id: imgrestore
         if: steps.keys.outputs.ok == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .img-cache
           key: img-${{ steps.imgkey.outputs.media }}
@@ -113,7 +113,7 @@ jobs:
       - name: 写真のキャッシュを残す
         if: steps.keys.outputs.ok == 'true' && steps.imgrestore.outputs.cache-matched-key != steps.imgsave.outputs.key
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .img-cache
           key: ${{ steps.imgsave.outputs.key }}
