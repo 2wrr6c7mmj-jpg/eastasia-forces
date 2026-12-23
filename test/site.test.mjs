@@ -560,7 +560,7 @@ const fakePdfTools = ({ available = true, sizes = {}, sizeFn = null, log = [] } 
   extract(pdf, page, index, dir) {
     log.push(['extract', readFileSync(pdf).toString(), page, index]);
     this.last = { pdf: readFileSync(pdf).toString(), page, index };
-    if (index > 5) return null;
+    if (index > 9) return null;
     const p = join(dir, `x-00${index - 1}.jpg`);
     writeFileSync(p, Buffer.concat([JPEG, Buffer.from(`${page}/${index}`)]));
     return p;
