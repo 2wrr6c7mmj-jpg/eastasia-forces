@@ -1,0 +1,63 @@
+{
+  "aircraft": "CN-ac-Tu-154",
+  "sources": [
+    {
+      "id": "js",
+      "name": "統合幕僚監部の発表の写真（報道に載った B-4015）を見て推した寸法",
+      "url": "https://www.ettoday.net/news/20180102/1084357.htm"
+    },
+    {
+      "id": "wp",
+      "name": "英語版 Wikipedia の全長・全幅・全高",
+      "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-154",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "js",
+  "conf": "C",
+  "note": "三面図が手に入らず、航空自衛隊が撮った電子偵察型（B-4015）の真横に近い写真の割合を、データの全長・全幅・全高に合わせた推定。翼の平面は後退角と全幅からの推定で、三面図とは比べていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と主脚の筒",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "sigint",
+      "name": "胴体下の長い覆い",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "js",
+      "conf": "C"
+    }
+  ]
+}

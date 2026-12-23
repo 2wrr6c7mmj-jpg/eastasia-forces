@@ -1,0 +1,70 @@
+{
+  "aircraft": "CN-ac-KJ-500",
+  "sources": [
+    {
+      "id": "photo",
+      "name": "The War Zone の記事（2023-04-05）に載る実機の写真（形を読んだだけで、写真は載せていない）",
+      "url": "https://www.twz.com/air/chinas-massive-fleet-of-radar-planes-and-the-strategy-behind-it",
+      "license": "著作権あり（形の確かめに見ただけ）"
+    },
+    {
+      "id": "js-fq",
+      "name": "統合幕僚監部の発表 2026-03-30 の写真（Y-9 哨戒機の真横）",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20260330_01.pdf",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）An-12 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "photo",
+  "conf": "C",
+  "note": "受油用の棒の無い基本型。円盤の直径は中 WP の約 7.8 m、高さと位置は写真からの推定。胴体の割り付けは同じ系列の真横の写真、主翼は An-12 の三面図による。全幅は基の Y-9 の 38 m にした（出典の 1 つは約 40 m）",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ・レドーム",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと 6 枚羽根のプロペラ",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js-fq",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "背の円盤のレドーム",
+      "src": "photo",
+      "conf": "C"
+    }
+  ]
+}

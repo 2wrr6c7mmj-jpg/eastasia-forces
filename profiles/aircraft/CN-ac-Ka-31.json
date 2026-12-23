@@ -1,0 +1,63 @@
+{
+  "aircraft": "CN-ac-Ka-31",
+  "sources": [
+    {
+      "id": "cma",
+      "name": "Chinese Military Aviation の Ka-31 の写真（真横・斜め前。形を読むのにだけ使い、写真は載せない）",
+      "url": "https://chinese-military-aviation.blogspot.com/p/helicopters-ii.html"
+    },
+    {
+      "id": "js",
+      "name": "統合幕僚監部の発表（2021-10-22）の Ka-28・Ka-27 の写真",
+      "url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+      "license": "公共データ利用規約（第1.0版）"
+    }
+  ],
+  "src": "cma",
+  "conf": "C",
+  "note": "Ka-28 と同じ胴を元に、中国海軍の機体の写真から形を読み、回転翼の直径に合わせた。幅と断面は推定。全長は回転翼を広げた長さで、胴は回転翼の円の中に収まる",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体・エンジンの覆い",
+      "src": "cma",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "空気取り入れ口・排気口",
+      "src": "cma",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cma",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "二重反転の回転翼",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・張り出し・アンテナ",
+      "src": "cma",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "胴の下に畳んだレーダーのアンテナ",
+      "src": "cma",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cma",
+      "conf": "C"
+    }
+  ]
+}

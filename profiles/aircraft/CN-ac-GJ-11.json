@@ -1,0 +1,43 @@
+{
+  "aircraft": "CN-ac-GJ-11",
+  "sources": [
+    {
+      "id": "photo",
+      "name": "公開された写真（2026 年 11 月に公表された真上からの映像、2019 年・2025 年の式典の展示機、2013 年の試作機の横）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://news.bjd.com.cn/2026/11/14/12030547.shtml",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "photo",
+  "conf": "C",
+  "note": "全幅 14 m は Grey Dynamics の推定。平面形は真上からの映像の縦横の比から出し、長さは報じられた推定の全長 11.63 m に合わせた。全高の値は見つからず、2013 年の試作機の横からの写真の比で約 2.8 m と置いた。脚の位置と腹の兵器倉の線も推定",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "吸気口・排気口・兵器倉の線",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "photo",
+      "conf": "C"
+    }
+  ]
+}

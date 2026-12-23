@@ -1,0 +1,77 @@
+{
+  "aircraft": "CN-ac-Z-21",
+  "sources": [
+    {
+      "id": "twz",
+      "name": "TWZ が載せた試験飛行の Z-21 の写真 3 枚（2024 年 3 月、中国のネットの写真。形を読むのにだけ使い、写真は載せない）",
+      "url": "https://www.twz.com/land/chinas-new-heavy-attack-helicopter-spotted-for-the-first-time"
+    },
+    {
+      "id": "ar",
+      "name": "Army Recognition が載せた Z-21 の写真（2026 年 6 月、斜め前。同上）",
+      "url": "https://armyrecognition.com/news/aerospace-news/2026/chinas-new-z-21-heavy-attack-helicopter-emerges-as-a-potential-competitor-to-the-u-s-ah-64e-apache"
+    }
+  ],
+  "src": "twz",
+  "conf": "C",
+  "note": "公式の寸法も図面も出ていないので、大きさ・幅・細部は写真からの推定。回転翼は Z-20 と同じ直径 16 m と仮定した",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体・頬の張り出し",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの筒・排気口",
+      "src": "ar",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "回転翼",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "機首の光学装置・マスト上のレーダー",
+      "src": "ar",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "ar",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "twz",
+      "conf": "C"
+    }
+  ]
+}

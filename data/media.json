@@ -8838,5 +8838,259 @@
     "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230410_01.pdf",
     "retrieved": "2026-12-23",
     "note": "2 機の所を切り出した。撮影は 2023-04-07〜09 の間"
+  },
+  {
+    "id": "CN-img-ac-Y-8-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Y-8"
+    ],
+    "caption": "Y-8 電子戦機（胴体の前に大きな覆いのある Y-8G とみられる機体）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－８）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2023-12-14",
+      "crop": {
+        "x": 300,
+        "y": 180,
+        "w": 1540,
+        "h": 560
+      }
+    },
+    "width": 2057,
+    "height": 1298,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-Y-9-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Y-9"
+    ],
+    "caption": "Y-9 情報収集機（腹の下に長い覆いのある機体）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－９情報収集機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-10-28",
+      "crop": {
+        "x": 220,
+        "y": 240,
+        "w": 1100,
+        "h": 390
+      }
+    },
+    "width": 1445,
+    "height": 951,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
+    "retrieved": "2026-12-23",
+    "note": "同じ「Ｙ－９情報収集機」でも 2024-03-12 の発表の機体とは形が違う。腹の下にアンテナを持つ Y-9DZ の特徴に合うが、発表は型の名を書いていない"
+  },
+  {
+    "id": "CN-img-ac-Y-9JB-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Y-9JB"
+    ],
+    "caption": "Y-9 情報収集機（胴体の側面に細長い覆いのある機体）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－９情報収集機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-03-12",
+      "crop": {
+        "x": 70,
+        "y": 340,
+        "w": 1650,
+        "h": 520
+      }
+    },
+    "width": 1932,
+    "height": 1216,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-KQ-200-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-KQ-200"
+    ],
+    "caption": "Y-9 哨戒機（KQ-200）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－９哨戒機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2024-10-28",
+      "crop": {
+        "x": 340,
+        "y": 310,
+        "w": 660,
+        "h": 240
+      }
+    },
+    "width": 1391,
+    "height": 954,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-Ka-28-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Ka-28"
+    ],
+    "caption": "054A 型フリゲートから飛んだ Ka-28（2021 年 10 月、伊豆諸島の近く）",
+    "basis": "統幕の発表の写真の説明「中国海軍艦艇ジャンカイⅡ級フリゲート搭載ヘリコプター Ｋａ－２８」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+    "pdf_image": {
+      "page": 7,
+      "index": 1,
+      "released": "2021-10-22",
+      "crop": {
+        "x": 85,
+        "y": 0,
+        "w": 250,
+        "h": 136
+      }
+    },
+    "width": 418,
+    "height": 136,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-H-6-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-H-6"
+    ],
+    "caption": "沖縄本島と宮古島の間を通って太平洋へ出た H-6 爆撃機（2024 年 3 月 12 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｈ－６爆撃機①）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2024-03-12",
+      "crop": {
+        "x": 150,
+        "y": 350,
+        "w": 1610,
+        "h": 470
+      }
+    },
+    "width": 1955,
+    "height": 1231,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf",
+    "retrieved": "2026-12-23",
+    "note": "発表は H-6 とだけ書き、派生は書いていない。固い機首の覆いがあり、受油プローブは見えない"
+  },
+  {
+    "id": "CN-img-ac-Y-20-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Y-20"
+    ],
+    "caption": "中露の爆撃機の共同飛行に合流した Y-20 空中給油機（2024 年 11 月 30 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－２０空中給油機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "pdf_image": {
+      "page": 7,
+      "index": 1,
+      "released": "2024-11-30",
+      "crop": {
+        "x": 190,
+        "y": 250,
+        "w": 991,
+        "h": 390
+      }
+    },
+    "width": 1181,
+    "height": 849,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "retrieved": "2026-12-23"
   }
 ]

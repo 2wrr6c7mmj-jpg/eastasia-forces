@@ -1,0 +1,46 @@
+{
+  "aircraft": "CN-ac-WZ-8",
+  "sources": [
+    {
+      "id": "photo",
+      "name": "2019 年 10 月の式典の写真（斜め上・真横・下から）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://www.twz.com/30121/chinas-high-speed-recon-drone-is-rocket-powered-and-all-about-doing-what-satellites-cant",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "photo",
+  "conf": "C",
+  "note": "全長・全幅は Naval News、全高は Global Military の推定値。台車に載った展示機の写真を推定の全長・全幅に合わせて平面形を出した。高さと脚の長さ、前脚の位置は写真で見えにくく推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と主翼",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "ロケットの噴射口",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "翼端の垂直尾翼",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "つり金具・窓・舵面の線",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "photo",
+      "conf": "C"
+    }
+  ]
+}

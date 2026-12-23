@@ -1,0 +1,57 @@
+{
+  "aircraft": "CN-ac-Z-11",
+  "sources": [
+    {
+      "id": "wj",
+      "name": "日本語版 Wikipedia「Z-11 (航空機)」の諸元",
+      "url": "https://ja.wikipedia.org/wiki/Z-11_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "twz",
+      "name": "TWZ「中国軍のヘリの案内」の Z-11WB の写真（中国のネットの写真、斜め前。形を読むのにだけ使い、写真は載せない）",
+      "url": "https://www.twz.com/air/chinas-military-helicopters-a-guide"
+    }
+  ],
+  "src": "twz",
+  "conf": "C",
+  "note": "Z-11WB の斜めの写真から形を読み、Z-11 の全長（回転翼を含む）・胴の長さ・幅・高さに合わせた。機首に光学装置の無い、ふつうの型にした。細かい位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの空気取り入れ口・排気口",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "回転翼",
+      "src": "wj",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "ソリの脚",
+      "src": "twz",
+      "conf": "C"
+    }
+  ]
+}

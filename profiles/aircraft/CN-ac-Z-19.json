@@ -1,0 +1,68 @@
+{
+  "aircraft": "CN-ac-Z-19",
+  "sources": [
+    {
+      "id": "twz",
+      "name": "TWZ「中国軍のヘリの案内」の Z-19 の真横の写真（中国のネットの写真。形を読むのにだけ使い、写真は載せない）",
+      "url": "https://www.twz.com/air/chinas-military-helicopters-a-guide"
+    },
+    {
+      "id": "cm",
+      "name": "中国軍網の Z-19 の写真（2019-12-20 掲載、正面。同上）",
+      "url": "http://eng.chinamil.com.cn/MEDIA/PhotosChina/9700514.html"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）DAUPHIN 2 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "twz",
+  "conf": "C",
+  "note": "真横の写真から側面の形を、正面の写真から幅を読み、全長 12 m に合わせた。マスト上のレーダーを付けた型。断面は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "空気取り入れ口・排気口",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼・尾部の囲い",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "回転翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・光学装置・マスト上のレーダー",
+      "src": "twz",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm",
+      "conf": "C"
+    }
+  ]
+}

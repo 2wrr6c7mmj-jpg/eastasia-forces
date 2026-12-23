@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-JH-7",
+  "sources": [
+    {
+      "id": "cm",
+      "name": "中国軍網 英語版（2025・2026 年）殲轟-7A の側面・正面の写真（形の確かめだけに使用）",
+      "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16499212.html",
+      "license": "引用（形の参照のみ）"
+    },
+    {
+      "id": "pp",
+      "name": "人民網 英語版（2025 年）殲轟-7A の飛行中の写真（形の確かめだけに使用）",
+      "url": "https://en.people.cn/n3/2025/1112/c90000-20389510.html",
+      "license": "引用（形の参照のみ）"
+    }
+  ],
+  "src": "cm",
+  "conf": "C",
+  "note": "JH-7A の形。側面と平面は飛行中と地上の斜め横の写真、高さと左右の位置は正面の写真から読み、全長（ピトー管を含む 22.32 m）・全幅 12.8 m・全高 6.22 m に合わせた。主翼と水平尾翼の弦、胴体の断面は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "pp",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "pp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "pp",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機関砲・アンテナ・ピトー管",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm",
+      "conf": "C"
+    }
+  ]
+}
