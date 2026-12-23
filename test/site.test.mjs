@@ -560,7 +560,7 @@ const fakePdfTools = ({ available = true, sizes = {}, sizeFn = null, log = [] } 
   extract(pdf, page, index, dir) {
     log.push(['extract', readFileSync(pdf).toString(), page, index]);
     this.last = { pdf: readFileSync(pdf).toString(), page, index };
-    if (index > 5) return null;
+    if (index > 9) return null;
     const p = join(dir, `x-00${index - 1}.jpg`);
     writeFileSync(p, Buffer.concat([JPEG, Buffer.from(`${page}/${index}`)]));
     return p;
@@ -952,7 +952,7 @@ test('PDF の写真：PDF が取れない・PDF でない・画像が無い・�
     const gone1 = pdfRow('CN-img-x-1', { origin_url: u(1) });
     const gone2 = pdfRow('CN-img-x-2', { origin_url: u(1) }, { index: 2 });
     const html = pdfRow('CN-img-x-3', { origin_url: u(2) });
-    const none = pdfRow('CN-img-x-4', { origin_url: u(3) }, { index: 6 });
+    const none = pdfRow('CN-img-x-4', { origin_url: u(3) }, { index: 10 });
     const size = pdfRow('CN-img-x-5', { origin_url: u(3) }, { index: 2 });
     const boom = pdfRow('CN-img-x-6', { origin_url: u(3) }, { index: 3 });
     const ok = pdfRow('CN-img-x-7', { origin_url: u(3) }, { index: 4 });
@@ -976,7 +976,7 @@ test('PDF の写真：PDF が取れない・PDF でない・画像が無い・�
       { id: gone1.id, status: 404 },
       { id: gone2.id, status: 404 },
       { id: html.id, status: '200 中身が PDF でない' },
-      { id: none.id, status: 'PDF の 2 頁に 6 番の画像が無い' },
+      { id: none.id, status: 'PDF の 2 頁に 10 番の画像が無い' },
       { id: size.id, status: 'PDF の画像の大きさが行と違う：800×300（行は 900×300）' },
       { id: boom.id, status: 'PDF の画像を取り出せない' },
       { id: bad.id, status: 'URL' },

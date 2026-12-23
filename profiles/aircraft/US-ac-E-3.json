@@ -1,0 +1,76 @@
+{
+  "aircraft": "US-ac-E-3",
+  "sources": [
+    {
+      "id": "faa",
+      "name": "米連邦航空局 AC 150/5325-5A（1968 年）の 707-300B型の側面・正面の寸法図",
+      "url": "https://rosap.ntl.bts.gov/view/dot/70362/dot_70362_DS1.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）E-3A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "E-3の写真（DVIDS、米軍撮影）",
+      "url": "https://www.dvidshub.net/image/9651495",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "faa",
+  "conf": "B",
+  "note": "707-300B 型の寸法図と E-3A の三面図から機体を読み、回転レドームの直径 9.1 m・厚さ 1.8 m と支柱を写真で確かめた。E-3A の側面図は上下に伸びているので、胴の高さは寸法図と写真に合わせた",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "faa",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "faa",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "faa",
+      "conf": "C"
+    },
+    {
+      "node": "rotodome",
+      "name": "回転レドームと支柱",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sensors",
+      "name": "センサーと通信のアンテナの覆い",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

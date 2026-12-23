@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-UH-60P",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dp",
+      "name": "The Defense Post の記事（2025-09-11）に載る UH-60P の写真",
+      "url": "https://thedefensepost.com/2025/09/11/south-korea-black-hawk-improvement/amp/",
+      "license": "形の確かめに見ただけ（写真は載せていない）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "三面図は UH-60A のもの。UH-60P は UH-60L を基にした型で、外形は同じとみて使った。空中受油の管・増槽・機首のレーダーの無い汎用型の姿。特殊作戦に使う機体や空軍の HH-60P には、増槽や機首の赤外線センサーを付けたものがある",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ・鏡の枠",
+      "src": "dp",
+      "conf": "C"
+    }
+  ]
+}

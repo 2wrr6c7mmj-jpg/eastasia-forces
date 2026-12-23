@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-RC-800",
+  "sources": [
+    {
+      "id": "arg",
+      "name": "Aircraft Recognition Guide の写真（ホーカー 800）",
+      "url": "https://www.aircraftrecognitionguide.com/bae125-series",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "nd",
+      "name": "ニューデイリーの記事（2020-04-28）に載る、飛んでいる RC-800B（白頭）の写真",
+      "url": "https://www.newdaily.co.kr/site/data/html/2020/04/28/2020042800186.amp.html",
+      "license": "形の確かめに見ただけ（写真は載せていない）"
+    }
+  ],
+  "src": "arg",
+  "conf": "B",
+  "note": "信号情報を集める RC-800B（白頭）の姿。胴体と翼は、同型のホーカー 800 のほぼ真横の写真から読んで全長・全幅に合わせた。腹の前の角ばった覆い、尾部の下の箱形の覆い、背と腹のアンテナは、飛んでいる機体の写真 1 枚から位置と大きさを推定した。画像を撮る金剛とは腹の覆いの形が違う",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "arg",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "十字形の尾翼",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "pods",
+      "name": "腹のアンテナの覆い",
+      "src": "nd",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "nd",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "arg",
+      "conf": "C"
+    }
+  ]
+}

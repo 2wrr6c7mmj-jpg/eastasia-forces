@@ -1,0 +1,76 @@
+{
+  "aircraft": "US-ac-CH-53E",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "CH-53E のほぼ真横（荷をつり下げて飛ぶ姿）と正面の写真を見て形を読んだ（DVIDS。米海兵隊撮影）",
+      "url": "https://dvidshub.net/image/21601/ch-53e-super-stallion",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）CH-53（2 発の D 型） の三面図"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "三面図は前の世代の CH-53D のものなので、機首・風防・増槽の形だけを借り、3 基のエンジン、7 枚の回転翼、左へ傾いた尾翼、右の折れ曲がった水平安定板、長くなった胴体は E 型の写真から直した。全長は回転翼を含む値にそろえ、尾部回転翼を斜め十字に止めた姿なので 3% ほど短い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "3 基のエンジンと覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "sponson",
+      "name": "両脇の張り出し",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tanks",
+      "name": "外の増槽",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "7 枚の主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "傾いた尾翼と水平安定板",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・受油管・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

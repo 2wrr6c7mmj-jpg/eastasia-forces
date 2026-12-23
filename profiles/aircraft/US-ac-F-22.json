@@ -1,0 +1,76 @@
+{
+  "aircraft": "US-ac-F-22",
+  "sources": [
+    {
+      "id": "dv9081649",
+      "name": "米海軍航空戦闘開発センターの F-22 の正投影の絵（上面）",
+      "url": "https://www.dvidshub.net/image/9081649",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dv9081643",
+      "name": "米海軍航空戦闘開発センターの F-22 の正投影の絵（左側面）",
+      "url": "https://www.dvidshub.net/image/9081643",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dv9081641",
+      "name": "米海軍航空戦闘開発センターの F-22 の正投影の絵（後面）",
+      "url": "https://www.dvidshub.net/image/9081641",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dv9081672",
+      "name": "米海軍航空戦闘開発センターの F-22 の正投影の絵（下面）",
+      "url": "https://www.dvidshub.net/image/9081672",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "dv9081649",
+  "conf": "B",
+  "note": "正投影の絵（上・下・横・後ろ）を全長 18.92 m・全幅 13.56 m・全高 5.08 m に合わせて読んだ。絵には脚が無いので、脚の位置と長さ、腹の高さは推定。兵器倉の扉は閉じた姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "dv9081643",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "天蓋",
+      "src": "dv9081643",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "dv9081649",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "dv9081641",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "推力偏向の排気口",
+      "src": "dv9081641",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "扉の線・光学窓",
+      "src": "dv9081672",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv9081643",
+      "conf": "C"
+    }
+  ]
+}

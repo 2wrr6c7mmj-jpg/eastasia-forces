@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-B-1B",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）B-1B の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "B-1B の写真（DVIDS、米軍撮影、アンダーセン空軍基地）",
+      "url": "https://www.dvidshub.net/image/8860600",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "主翼をいちばん前へ広げた姿。FM 44-80 の三面図から読んだ。側面図・平面図の機首の先に描かれた細い棒は写真の機体に無いので除いて全長に合わせた。空気取り入れ口の中と脚の位置は写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と固定翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "可変翼（前へ広げた姿）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと空気取り入れ口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・安定板・爆弾倉の扉",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

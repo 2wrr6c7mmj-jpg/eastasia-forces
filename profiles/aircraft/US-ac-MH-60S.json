@@ -1,0 +1,64 @@
+{
+  "aircraft": "US-ac-MH-60S",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "厚木の第 12 海上戦闘ヘリコプター飛行隊の MH-60S の写真を見て形を読んだ（DVIDS。米海軍撮影）",
+      "url": "https://dvidshub.net/image/8230803/golden-falcons-hsc-12-conduct-flight-operations",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "B",
+  "note": "陸軍の UH-60 と同じ、尾輪が尾の端にあり両側に大きな引き戸を持つ胴体。米陸軍の三面図（UH-60A）を下敷きに、機首の下の赤外線の目、囮の射出器、窓の銃などを MH-60S の写真から足した。短い翼（武装の架）は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "センサー・窓・銃",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

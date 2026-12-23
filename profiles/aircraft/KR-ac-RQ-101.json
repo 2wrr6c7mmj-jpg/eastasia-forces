@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-RQ-101",
+  "sources": [
+    {
+      "id": "gm",
+      "name": "GlobalMilitary.net の RQ-101 の横の絵",
+      "url": "https://www.globalmilitary.net/aircraft/rq-101/",
+      "license": "形の確かめに見ただけ（絵は載せていない）"
+    },
+    {
+      "id": "jn",
+      "name": "Janes の記事（2025-01-08）に載る、滑走路の RQ-101 の写真（KAI）",
+      "url": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/south-korea-upgrades-night-intruder-300-uav",
+      "license": "形の確かめに見ただけ（写真は載せていない）"
+    },
+    {
+      "id": "hd",
+      "name": "ヘラルド経済の記事（2024-08-11）に載る、整備中の RQ-101 の写真",
+      "url": "https://heraldk.com/2024/08/11/%e5%8c%97-%eb%b0%b1%eb%91%90%c2%b7%ea%b8%88%ea%b0%95-%ed%95%b4%ed%82%b9%e2%80%a6%ed%95%9c%ea%b5%ad%ea%b5%b0%ec%9d%98-%ec%a0%95%ec%b0%b0%ea%b8%b0%eb%8a%94%ec%8b%a0%eb%8c%80%ec%9b%90%ec%9d%98/",
+      "license": "形の確かめに見ただけ（写真は載せていない）"
+    }
+  ],
+  "src": "gm",
+  "conf": "C",
+  "note": "側面の輪郭は横向きの絵から読み、全長 4.8 m・全幅 6.4 m・全高 1.5 m に合わせた。2 本の桁の間隔、主翼の弦、尾部の枠、脚は、滑走路での写真 2 枚から推定した。全長には機首の細い棒を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "gm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "カメラとアンテナ",
+      "src": "hd",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "gm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "jn",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "桁と尾翼",
+      "src": "jn",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "jn",
+      "conf": "C"
+    }
+  ]
+}
