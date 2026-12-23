@@ -9092,5 +9092,131 @@
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
     "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
     "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-J-16-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-J-16"
+    ],
+    "caption": "東シナ海から日本海へ向かう爆撃機に合流した殲-16（J-16）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｊ－１６）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf",
+    "pdf_image": {
+      "page": 5,
+      "index": 1,
+      "released": "2024-11-29"
+    },
+    "width": 1388,
+    "height": 900,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-J-16-2",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-J-16"
+    ],
+    "caption": "Y-20 空中給油機（左）と殲-16（J-16）2 機",
+    "basis": "統幕の発表の写真の説明「対象機（Ｙ－２０空中給油機及びＪ－１６戦闘機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "pdf_image": {
+      "page": 5,
+      "index": 1,
+      "released": "2024-11-30"
+    },
+    "width": 1411,
+    "height": 914,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-Z-18-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Z-18"
+    ],
+    "caption": "早期警戒レーダーを下ろして飛ぶ直-18（2021 年 4 月 27 日）",
+    "basis": "統幕の発表の写真の説明「Z-18 早期警戒ﾍﾘｺﾌﾟﾀｰ 1機」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2022/p20220415_02.pdf",
+    "pdf_image": {
+      "page": 9,
+      "index": 3,
+      "released": "2022-04-15"
+    },
+    "width": 205,
+    "height": 140,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2022/p20220415_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2022/p20220415_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-Z-18-2",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-Z-18"
+    ],
+    "caption": "空母「山東」の直-18J（2023 年 4 月）",
+    "basis": "統幕の発表の写真の説明「クズネツォフ級空母「山東」搭載ヘリコプター（Ｚ－１８Ｊ）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2023/p20230425_01.pdf",
+    "pdf_image": {
+      "page": 2,
+      "index": 3,
+      "released": "2023-04-25",
+      "crop": {
+        "x": 300,
+        "y": 45,
+        "w": 200,
+        "h": 95
+      }
+    },
+    "width": 604,
+    "height": 170,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230425_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230425_01.pdf",
+    "retrieved": "2026-12-23"
   }
 ]

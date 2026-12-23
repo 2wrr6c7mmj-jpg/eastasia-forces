@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-J-11",
+  "sources": [
+    {
+      "id": "nawdc-j11",
+      "name": "NAWDC「Shenyang J-11 Top Orthographic View」（DVIDS 9081386）",
+      "url": "https://www.dvidshub.net/image/9081386",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "nawdc-su33",
+      "name": "NAWDC の Su-33 の正投影の絵（DVIDS 9065052 ほか。胴体の断面と高さ）",
+      "url": "https://www.dvidshub.net/image/9065052",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "nawdc-j11",
+  "conf": "B",
+  "note": "単座の J-11（Su-27SK と同じ形）。平面は J-11 の上面図、側面は同じ系統の Su-33 の絵から。Su-27 の三面図（米陸軍 FM 44-80）と重ねて確かめた。機首の先の棒（ピトー管）は 21.9 m の外に約 0.9 m 出る。兵装は付けない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "nawdc-j11",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "吸気口とエンジン",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機首と背の細部",
+      "src": "nawdc-j11",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防・天蓋と赤外線捜索追尾装置",
+      "src": "nawdc-su33",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "nawdc-j11",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "nawdc-j11",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "nawdc-su33",
+      "conf": "C"
+    }
+  ]
+}
