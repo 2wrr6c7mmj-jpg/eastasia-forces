@@ -115,14 +115,14 @@ vec3 M(vec3 c){return vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.25;}
 void main(){
   vec2 c=vUv-.5;vec2 uv=.5+c*(1.+.035*dot(c,c));
   float tear=step(abs(uv.y-uGY),.03)*uGl;uv.x+=tear*.03*sin(uT*90.);float tear2=step(abs(uv.y-fract(uGY+.37)),.012)*uGl;uv.x-=tear2*.02;
-  uv.x+=(h(vec2(floor(uv.y*uRes.y/(2.*uPR)),floor(uT*30.)))-.5)*.0026*(1.+uGl*4.);
-  float ca=(.0016+uGl*.004);
+  uv.x+=(h(vec2(floor(uv.y*uRes.y/(2.*uPR)),floor(uT*30.)))-.5)*.0008*(1.+uGl*14.);
+  float ca=(.0008+uGl*.0048);
   vec4 a=S(uv+vec2(ca,0.)),b=S(uv),d=S(uv-vec2(ca,0.));
   vec3 bg=mix(vec3(.027,.035,.047),vec3(.067,.094,.129),smoothstep(0.,1.,vUv.y));
   vec3 col=mix(bg,M(vec3(a.r,b.g,d.b)),vec3(a.a,b.a,d.a));
   col+=M((a.rgb*a.a+d.rgb*d.a)*.5)*.22;
-  vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.13;
-  col*=.84+.16*sin(gl_FragCoord.y/uPR*3.14159);
+  vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.06;
+  col*=.92+.08*sin(gl_FragCoord.y/uPR*3.14159);
   col*=.86+.14*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
   col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.08+uGl*.06);
   col*=1.-.55*dot(c,c);
@@ -134,7 +134,7 @@ export class Viewer {
     const r = new THREE.WebGLRenderer({ antialias: false, alpha: false, preserveDrawingBuffer: true });
     r.localClippingEnabled = true;
     this.renderer = r;
-    this.rt = new THREE.WebGLRenderTarget(4, 4);
+    this.rt = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); // 細い線と小さい部品がつぶれないよう、1 画素を 4 点で描く（WebGL2 のとき）
     this.post = new THREE.ShaderMaterial({
       uniforms: { tS: { value: this.rt.texture }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uT: { value: 3 }, uGl: { value: 0 }, uGY: { value: 0.5 }, uRes: { value: new THREE.Vector2(1, 1) }, uPR: { value: 1 } },
       vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -209,12 +209,13 @@ export class Viewer {
 
   /** 描く大きさ（CSS の px と画素の比） */
   setSize(w, h, pr) {
+    this.cssH = h;
     const key = `${w}x${h}@${pr}`;
     if (this.size !== key) {
       this.size = key;
       this.renderer.setPixelRatio(pr);
       this.renderer.setSize(w, h, false);
-      this.rt.setSize(Math.max(1, Math.round(w * pr * 0.8)), Math.max(1, Math.round(h * pr * 0.8)));
+      this.rt.setSize(Math.max(1, Math.round(w * pr)), Math.max(1, Math.round(h * pr)));
       this.post.uniforms.uRes.value.set(w * pr, h * pr);
       this.post.uniforms.uPR.value = pr;
       this.camera.aspect = w / h;
@@ -234,11 +235,25 @@ export class Viewer {
     return out.add(this.target);
   }
 
+  /** 線の濃さと太さを、画面での艦の大きさに合わせる（js/holo-glb.js の lineLod。.glb の立体だけ） */
+  tuneLines() {
+    const cam = this.camera, h = this.cssH || 1;
+    const ppm = h / (2 * Math.tan((cam.fov * Math.PI) / 360) * Math.max(1, cam.position.distanceTo(this.target)));
+    for (const m of this.cur?.mats ?? []) {
+      const k = m.userData.lod?.(ppm);
+      const op = m.userData.op * (k ? k.op : 1) * (m.userData.flick ?? 1);
+      m.opacity = op;
+      if (k) m.linewidth = k.w;
+      if (m.userData.line) m.userData.line.visible = op > 0.01;
+    }
+  }
+
   /** 1 枚描く。t は時刻（秒、走査線とちらつきの種）、gl はちらつきの強さ */
   render(t = 3, gl = 0) {
     const r = this.renderer;
     this.post.uniforms.uT.value = t;
     this.post.uniforms.uGl.value = gl;
+    this.tuneLines();
     r.setClearColor(0, 0);
     r.setRenderTarget(this.rt); r.clear(); r.render(this.scene, this.camera);
     r.setRenderTarget(null); r.render(this.postScene, this.postCam);
@@ -560,7 +575,7 @@ export async function mountHoloDialog(dlg, cls) {
     if (!reduce) {
       if (t > glAt) { glEnd = t + 0.08 + Math.random() * 0.25; glAt = t + 0.8 + Math.random() * 2.2; v.post.uniforms.uGY.value = 0.2 + Math.random() * 0.6; }
       gl = t < glEnd ? 1 : 0;
-      for (const m of b.mats) m.opacity = m.userData.op * (gl ? 0.4 + Math.random() * 0.6 : 0.82 + Math.random() * 0.18);
+      for (const m of b.mats) m.userData.flick = gl ? 0.4 + Math.random() * 0.6 : 0.82 + Math.random() * 0.18;
     }
     if (intro) {
       const u = ease(clamp(t / 2.8));
@@ -588,7 +603,7 @@ export function unmountHoloDialog() {
   if (v) {
     v.clip.line.constant = 1e5;
     v.clip.fill.constant = 1e5;
-    for (const m of v.cur?.mats ?? []) m.opacity = m.userData.op;
+    for (const m of v.cur?.mats ?? []) m.userData.flick = 1;
     v.renderer.domElement.remove();
     v.size = '';
   }
