@@ -8,6 +8,17 @@ import { fillMat } from './holo-geom.js';
 const EDGE_DEG = 14;
 
 /**
+ * 線の濃さと太さを、画面での大きさ（ppm：1 m が何 px か）に合わせる。
+ * 形が細かいので、小さく映るときに線をそのまま引くと艦が塗りつぶしに見える。小さいときは線を細く薄くして面の明暗で形を見せ、寄ると線がはっきりする。
+ * gap は線どうしの間（m）。面の上の細い線（輪切り）にだけ付け、間が 2 px に満たなければ引かない
+ */
+export function lineLod(ppm, gap = 0) {
+  const c = (x, a, b) => Math.min(b, Math.max(a, x));
+  if (gap) return { op: c((gap * ppm - 2) / 4, 0, 1), w: 0.8 };
+  return { op: c(0.16 + ppm * 0.075, 0.2, 1), w: c(0.45 + ppm * 0.08, 0.5, 1.4) };
+}
+
+/**
  * 読み込んだ glTF の scene（data.glb）から立体を組む。返り値は js/holo-geom.js の buildHolo と同じ形
  * （G・mats・segs・H・L・B・carPos・xa・xb。deck・auto・parts・partErrors は空）
  */
@@ -56,9 +67,11 @@ export function buildGlbHolo(THREE, data, clip = {}) {
   }
   // 面の上の細い線：側面は水平の輪切り、甲板は横の輪切り（js/holo-geom.js と同じ間隔）
   const sl = { w: [], a: [] };
+  let gap = 0;
   {
     const A = new THREE.Vector3(), Bv = new THREE.Vector3(), Cv = new THREE.Vector3(), nn = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
     const sy = Math.max(0.3, Math.min(0.6, L * 0.0035)), sx = Math.max(0.7, L * 0.0075);
+    gap = sy;
     const vs = [A, Bv, Cv];
     const cut = (ax, step, arr) => {
       const v = vs.map((p) => p.getComponent(ax)), lo = Math.min(...v), hi = Math.max(...v);
@@ -81,15 +94,16 @@ export function buildGlbHolo(THREE, data, clip = {}) {
     });
   }
   const mats = [], segs = {};
-  const addLines = (name, arr, col, w, op, lineClip) => {
+  const addLines = (name, arr, col, w, op, lineClip, lod = 0) => {
     segs[name] = arr.length / 6;
     if (!arr.length || !THREE.LineSegmentsGeometry) return;
     const g = new THREE.LineSegmentsGeometry(); g.setPositions(arr);
     const m = new THREE.LineMaterial({ color: col, linewidth: w, transparent: true, opacity: op, clippingPlanes: lineClip ? [lineClip] : [] }); m.userData.op = op; mats.push(m);
-    const o = new THREE.LineSegments2(g, m); o.renderOrder = 2; G.add(o);
+    if (lod !== null) m.userData.lod = (ppm) => lineLod(ppm, lod);
+    const o = new THREE.LineSegments2(g, m); o.renderOrder = 2; m.userData.line = o; G.add(o);
   };
-  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
-  addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
+  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line, null);
+  addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line, gap); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill, gap);
   return { G, mats, segs, H, L, B, carPos, xa: -L / 2, xb: L / 2, deck: [], auto: [], parts: [], partErrors: [], glb: true };
 }
 

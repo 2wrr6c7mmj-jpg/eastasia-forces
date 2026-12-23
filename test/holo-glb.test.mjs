@@ -10,7 +10,7 @@ import { glbStats, glbRange, parseGlb, encodeGlb, boxTris } from '../scripts/glb
 import {
   buildHolo, holoGlb, threeBundle, gltfBundle, GLB_MAX_BYTES, GLB_SIZE_TOL, GLB_SUB_SPAN_MAX, GLB_SUB_BEAM_LEGACY, HOLO_MAX_TRIS, GLB_DIR, GLB_KINDS, HOLO_DIR, VENDOR_DIR,
 } from '../scripts/holo.mjs';
-import { buildGlbHolo } from '../site/js/holo-glb.js';
+import { buildGlbHolo, lineLod } from '../site/js/holo-glb.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
 import { holoHtml, holoCaptionHtml, isLocalGlb } from '../site/js/profile.js';
 import { Viewer, setupHolo, loadModel, loadGltf, setGlbCaption } from '../site/js/holo.js';
@@ -489,3 +489,33 @@ test('Blender の道具：座標の決まりを道具と README に書き、bpy 
 });
 
 test.after(() => { if (tmp) rmSync(tmp, { recursive: true, force: true }); });
+
+test('線の濃さと太さ：小さく映るときは細く薄く、輪切りは間が 2 px に満たなければ引かない。寄ると元の濃さと太さに戻る', () => {
+  const far = lineLod(1), near = lineLod(20);
+  assert.ok(far.op < 0.3 && far.w < 0.7, '全長 300 m ほどの艦を幅 390px で見たとき');
+  assert.deepEqual(near, { op: 1, w: 1.4 });
+  let was = lineLod(0);
+  for (let p = 0.5; p < 30; p += 0.5) { const k = lineLod(p); assert.ok(k.op >= was.op && k.w >= was.w, `${p} px/m`); was = k; }
+  assert.equal(lineLod(1, 0.6).op, 0);
+  assert.equal(lineLod(2 / 0.5, 0.5).op, 0, '間がちょうど 2 px');
+  assert.ok(lineLod(2.1 / 0.5, 0.5).op > 0);
+  assert.equal(lineLod(20, 0.3).op, 1);
+});
+
+test('線の調整：描くたびに艦との距離で決め直し、.glb でない立体と乗用車の線は元の濃さのまま', () => {
+  const mat = (lod) => ({ opacity: 1, linewidth: 1.4, userData: { op: 0.5, line: { visible: true }, ...(lod ? { lod } : {}) } });
+  const edge = mat((p) => lineLod(p)), slice = mat((p) => lineLod(p, 0.6)), car = mat(null);
+  const at = (d, flick) => {
+    for (const m of [edge, slice, car]) m.userData.flick = flick;
+    Viewer.prototype.tuneLines.call({ camera: { fov: 30, position: { distanceTo: () => d } }, target: {}, cssH: 220, cur: { mats: [edge, slice, car] } });
+  };
+  at(600);
+  assert.ok(edge.opacity < 0.15 && edge.linewidth < 0.7);
+  assert.equal(slice.userData.line.visible, false);
+  assert.equal(car.opacity, 0.5); assert.equal(car.linewidth, 1.4);
+  at(20);
+  assert.equal(edge.opacity, 0.5); assert.equal(edge.linewidth, 1.4);
+  assert.equal(slice.userData.line.visible, true);
+  at(20, 0.4);
+  assert.equal(edge.opacity, 0.2); assert.equal(car.opacity, 0.2);
+});
