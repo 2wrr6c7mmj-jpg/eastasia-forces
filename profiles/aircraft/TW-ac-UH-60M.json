@@ -1,0 +1,64 @@
+{
+  "aircraft": "TW-ac-UH-60M",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "台湾陸軍の UH-60M の写真（公視、2019 年 10 月）と UH-60M の案内資料（製造元）を見て形を読んだ",
+      "url": "https://news.pts.org.tw/article/452479",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "胴体・尾部・エンジン・脚は米陸軍の三面図（UH-60A）。UH-60M の幅の広い、先が後ろと下へ折れる羽根と、自衛装置は写真と案内資料から足した。羽根の先の形と自衛装置の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ・自衛装置",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

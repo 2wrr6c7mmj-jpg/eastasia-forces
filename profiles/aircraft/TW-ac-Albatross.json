@@ -1,0 +1,64 @@
+{
+  "aircraft": "TW-ac-Albatross",
+  "sources": [
+    {
+      "id": "cna",
+      "name": "離陸する海軍の鋭鳶（9712 号機）の写真（中央社、2019 年 1 月）",
+      "url": "https://focustaiwan.tw/politics/201901240016",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "pts",
+      "name": "後ろから見た鋭鳶の写真（公共電視、2019 年 1 月）",
+      "url": "https://news.pts.org.tw/article/420711",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "db",
+      "name": "格納庫の鋭鳶の写真（Defence Blog、2019 年 1 月）",
+      "url": "https://defence-blog.com/?p=39311",
+      "license": "形の確かめに見ただけ"
+    }
+  ],
+  "src": "cna",
+  "conf": "C",
+  "note": "鋭鳶（一型）の姿。離陸直後のほぼ真横の写真から側面を読み、全長に合わせた。機首の計測管は全長に含めていない。主翼の平面とブームの間隔は斜めと後ろの写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "db",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "双ブームと尾翼",
+      "src": "pts",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "旋回塔・アンテナ",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "pts",
+      "conf": "C"
+    }
+  ]
+}

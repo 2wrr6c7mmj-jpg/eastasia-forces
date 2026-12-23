@@ -45148,5 +45148,3212 @@
         "asof": "2026-12-23"
       }
     ]
+  },
+  {
+    "id": "TW-ac-P-3C",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "asw",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-pts-p3-1112"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "recon",
+        "note": "洋上の見張り",
+        "src": [
+          "TW-N-pts-p3-1112",
+          "TW-N-pts-p3-1116"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "P-3C",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "P-3C",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "オライオン",
+          "kind": "nickname"
+        },
+        "note": "台湾の報道は「獵戶座」と書く",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-ft-mq12"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（第6混合聯隊、屏東基地）",
+        "note": "英語版 Wikipedia は使う軍を海軍とするが、台湾の報道はどれも空軍とする",
+        "src": [
+          "TW-N-now-slow"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ロッキード（米国）",
+        "src": [
+          "JP-WE-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2017-12-01",
+        "role": "部隊の編成式",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-pts-p3-1112"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2013-09",
+        "role": "引き渡しの始まり",
+        "note": "9 月末",
+        "src": [
+          "TW-N-now-slow"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 12,
+        "note": "調達数。米海軍で保管されていた機体を整備し直した",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-pts-p3-1112",
+          "JP-WE-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 11,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 35.61,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 30.38,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 10.27,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 27892,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 61235,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T56-A-14 ターボプロップ ×4",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3660,
+          "note": "4,910 軸馬力（相当）",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 761,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 8600,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 12,
+          "role": "台湾の報道の値",
+          "note": "2013 年の報道は「12 時間を超える」とする",
+          "src": [
+            "TW-N-now-slow",
+            "TW-N-pts-p3-2013",
+            "TW-N-pts-p3-1116"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 17,
+          "role": "最大とみられる値",
+          "note": "台湾の研究者の説明。英語版 Wikipedia は、エンジン 2 基だけで飛んだときに 17 時間 12 分とする",
+          "src": [
+            "TW-N-ft-mq12",
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 926,
+          "note": "500 海里",
+          "src": [
+            "TW-N-pts-p3-2013",
+            "TW-N-pts-p3-1116"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "Mk 46 短魚雷"
+        },
+        "equipment": [
+          "US-eq-Mk-46"
+        ],
+        "src": [
+          "TW-N-pts-p3-2013"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "ハープーン対艦ミサイル"
+        },
+        "equipment": [
+          "US-eq-Harpoon"
+        ],
+        "src": [
+          "TW-N-pts-p3-2013",
+          "TW-N-pts-p3-1112",
+          "TW-N-pts-p3-1116"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地・対艦",
+          "name": "マーベリック空対地ミサイル"
+        },
+        "src": [
+          "TW-N-pts-p3-1112",
+          "TW-N-pts-p3-1116"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "機雷",
+          "name": "機雷"
+        },
+        "src": [
+          "TW-N-pts-p3-2013"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "ソノブイ 84 本",
+        "note": "海に落として潜水艦の音を拾う使い捨てのブイ。後ろの腹に 48 本、機内に 36 本",
+        "src": [
+          "TW-N-now-slow"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "赤外線の探知装置",
+        "src": [
+          "TW-N-pts-p3-2013",
+          "TW-N-pts-p3-1116"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "磁気探知機（尾部）",
+        "src": [
+          "TW-N-pts-p3-1116"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は海上自衛隊の P-3C と同じ物を使う"
+  },
+  {
+    "id": "TW-ac-E-2K",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "aew",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "E-2K",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "E-2K",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "E-2T",
+          "kind": "variant"
+        },
+        "note": "最初に買った 4 機の、改修前の名",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ホークアイ",
+          "kind": "nickname"
+        },
+        "note": "台湾の報道は「鷹眼」と書く",
+        "src": [
+          "JP-WE-E2",
+          "TW-N-ltn-e2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-tt-e2",
+          "TW-N-now-e2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（第6混合聯隊、屏東基地）",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-ltn-e2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ノースロップ・グラマン（米国）",
+        "src": [
+          "TW-N-tt-e2",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "E-2C ホークアイ",
+        "src": [
+          "JP-WE-E2",
+          "TW-N-ltn-e2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1995-11",
+        "role": "E-2T",
+        "note": "4 機を受け取った月。台湾の報道も 1995 年とする",
+        "src": [
+          "JP-WE-E2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2006-04",
+        "role": "新しく造った E-2K",
+        "note": "2 機の配備の式典。台湾の報道には 2004 年や 2005 年に加わったとする物もある",
+        "src": [
+          "JP-WE-E2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 5,
+        "note": "2025 年 2 月に使える数。2022 年 11 月の事故で 1 機を失った",
+        "src": [
+          "TW-N-tt-e2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 6,
+        "role": "調達数",
+        "src": [
+          "TW-N-tvbs-e2",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 5,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.6,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 24.56,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.58,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 18234,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 26082,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 650,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 10600,
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 6,
+          "role": "空母から",
+          "note": "E-2 の一般の値",
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 8,
+          "role": "陸上の基地から",
+          "note": "E-2 の一般の値",
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T56-A-427 ターボプロップ ×2",
+          "note": "E-2C の値",
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3800,
+          "note": "5,100 軸馬力",
+          "src": [
+            "JP-WE-E2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "sensors": [
+      {
+        "v": "AN/APS-145 捜索レーダー",
+        "note": "E-2T についての記述。背の円盤の中で回る",
+        "src": [
+          "JP-WE-E2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "戦術データリンク",
+        "note": "台湾軍の「博勝」と呼ばれる通信網につながる",
+        "src": [
+          "TW-N-now-slow"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "E-2T",
+          "text": "1995 年に受け取った 4 機。退役した E-2B の部品を使って造り、電子装置は当時の E-2C と同じ水準にした。T は台湾を表す。"
+        },
+        "src": [
+          "JP-WE-E2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "E-2K",
+          "text": "2006 年に加わった 2 機と、同じ水準に改修した E-2T の 4 機。プロペラの羽根が 4 枚から 8 枚に替わり、計算機も新しい。"
+        },
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-E2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は航空自衛隊の E-2 と同じ物を使う。発展型の E-2D の姿なので、E-2K とは細かな所が違う"
+  },
+  {
+    "id": "TW-ac-C-130H",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "transport",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-now-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ew",
+        "note": "1 機だけの C-130HE",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-udn-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "C-130H",
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-C130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "C-130H",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-now-slow",
+          "JP-WE-C130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "C-130HE",
+          "kind": "variant"
+        },
+        "note": "電子戦の装置を積んだ機体。報道での呼び名は「天干機」と「法老機」の 2 通りがある",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-yam-c130",
+          "TW-N-yam-c130-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ハーキュリーズ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-C130",
+          "TW-N-now-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-udn-c130",
+          "TW-N-now-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（第6混合聯隊、屏東基地）",
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-udn-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ロッキード（米国）",
+        "src": [
+          "TW-N-now-c130",
+          "JP-WE-C130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1986",
+        "note": "最初の 12 機が年末に届いた",
+        "src": [
+          "TW-N-now-c130",
+          "TW-N-now-slow"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 19,
+        "role": "輸送機",
+        "note": "1997 年に 1 機を事故で失った",
+        "src": [
+          "TW-N-now-c130",
+          "TW-N-udn-c130",
+          "TW-N-yam-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 1,
+        "role": "電子戦機 C-130HE",
+        "note": "機番 1351",
+        "src": [
+          "TW-N-udn-c130",
+          "TW-N-yam-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 21,
+        "role": "調達数",
+        "note": "輸送機 20 機と電子戦機 1 機",
+        "src": [
+          "TW-N-udn-c130"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 5,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 29.79,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 40.41,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 11.66,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 34382,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 70307,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T56-A-15 ターボプロップ ×4",
+          "src": [
+            "JP-WE-C130",
+            "TW-N-yam-c130"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3420,
+          "note": "4,590 軸馬力",
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 590,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3800,
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 10000,
+          "note": "空荷のとき",
+          "src": [
+            "JP-WE-C130"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "C-130HE",
+          "text": "米国の業者が電子戦の装置を積んだ 1 機。輸送の部隊とは別の、第20電戦大隊に属する。"
+        },
+        "src": [
+          "TW-N-now-slow",
+          "TW-N-udn-c130"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は航空自衛隊の C-130 と同じ物を使う"
+  },
+  {
+    "id": "TW-ac-S-70C",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "helicopter",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "asw",
+        "note": "海軍の S-70C(M)",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-N-now-s70"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "sar",
+        "note": "空軍の S-70C",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "S-70C",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "S-70C",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-cna-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C(M)",
+          "kind": "variant"
+        },
+        "note": "海軍の対潜型",
+        "src": [
+          "TW-N-now-s70",
+          "TW-N-ar-mh60r"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C(M)-1",
+          "kind": "variant"
+        },
+        "src": [
+          "TW-N-now-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C(M)-2",
+          "kind": "variant"
+        },
+        "src": [
+          "TW-N-now-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C(M)-1/2",
+          "kind": "variant"
+        },
+        "note": "2 つの型をまとめた書き方",
+        "src": [
+          "TW-N-ar-mh60r"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C-1",
+          "kind": "variant"
+        },
+        "note": "空軍の救難型",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "S-70C-6",
+          "kind": "variant"
+        },
+        "note": "空軍の救難型。夜の捜索ができる",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "サンダーホーク",
+          "kind": "nickname"
+        },
+        "note": "海軍型の英語での呼び名",
+        "src": [
+          "TW-N-fg-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ブルーホーク",
+          "kind": "nickname"
+        },
+        "note": "空軍型の英語での呼び名",
+        "src": [
+          "TW-WE-UH60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "神鷹",
+          "kind": "nickname"
+        },
+        "note": "海軍型の台湾での呼び名",
+        "src": [
+          "TW-N-now-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "海鷗",
+          "kind": "nickname"
+        },
+        "note": "空軍型の台湾での呼び名",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "SH-60 シーホーク",
+          "kind": "variant"
+        },
+        "note": "艦の搭載機の資料での書き方。元の機種の名",
+        "src": [
+          "TW-WE-panshih"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "シーホーク",
+          "kind": "variant"
+        },
+        "note": "艦の搭載機の資料での書き方",
+        "src": [
+          "TW-WE-yushan"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "role": "海軍の S-70C(M)",
+        "src": [
+          "TW-N-tt-s70",
+          "TW-N-ar-mh60r"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "retired",
+        "role": "空軍の救難型",
+        "note": "2018 年 8 月の後に第一線を退いたという記事による。退役の式や日付は出典に無い",
+        "src": [
+          "TW-N-storm-uh60"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾海軍（反潜航空大隊）",
+        "note": "部隊の名は中央社の別の記事とも合う",
+        "src": [
+          "TW-N-cna-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "台湾空軍（救護隊）",
+        "note": "2018 年から UH-60M に交代",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "シコルスキー（米国）",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-N-fg-s70"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "S-70（UH-60・SH-60 の輸出型）",
+        "src": [
+          "TW-WE-UH60",
+          "TW-N-cna-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1990-07",
+        "role": "海軍の S-70C(M)-1",
+        "note": "最初の引き渡し（7 月 19 日）",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2000-04",
+        "role": "海軍の S-70C(M)-2",
+        "note": "受け取りの始まり",
+        "src": [
+          "TW-WE-UH60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1986-06",
+        "role": "空軍の S-70C",
+        "src": [
+          "TW-WE-UH60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 17,
+        "role": "海軍",
+        "note": "21 機から事故で 4 機を失った",
+        "src": [
+          "TW-N-tt-s70",
+          "TW-N-ar-mh60r"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 21,
+        "role": "海軍の調達数",
+        "note": "S-70C(M)-1 が 10 機、S-70C(M)-2 が 11 機",
+        "src": [
+          "TW-N-now-s70",
+          "TW-N-tt-s70"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 18,
+        "role": "空軍の調達数",
+        "note": "1986 年に 14 機、1998 年に 4 機",
+        "src": [
+          "TW-WE-UH60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 19.76,
+          "role": "回転翼を含む",
+          "note": "S-70・UH-60 の頁の値",
+          "src": [
+            "TW-WE-S70",
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 16.36,
+          "note": "S-70・UH-60 の頁の値",
+          "src": [
+            "TW-WE-S70",
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.33,
+          "note": "S-70 の頁の値。海軍型の値は出典に無い",
+          "src": [
+            "TW-WE-S70"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-401 ターボシャフト ×2",
+          "role": "海軍型",
+          "note": "別の記事は、S-70C(M)-1 は民間向け、S-70C(M)-2 は強力な軍用のエンジンと書く",
+          "src": [
+            "TW-N-cna-s70"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "短魚雷"
+        },
+        "src": [
+          "TW-N-cna-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "捜索レーダー",
+        "role": "海軍型",
+        "src": [
+          "TW-N-cna-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "吊り下げソナー",
+        "role": "海軍型",
+        "src": [
+          "TW-N-cna-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ソノブイ",
+        "role": "海軍型",
+        "note": "音を出して探る型と、聞くだけの型",
+        "src": [
+          "TW-N-cna-s70"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "1 つの行に、海軍の対潜型 S-70C(M) と空軍の救難型 S-70C をまとめた。立体は海軍の姿"
+  },
+  {
+    "id": "TW-ac-UH-60M",
+    "country": "TW",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "双発。兵員と物資を運ぶ",
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "transport",
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-N-udn-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "sar",
+        "note": "空軍救護隊の機体",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "UH-60M",
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "UH-60M",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ブラックホーク",
+          "kind": "nickname"
+        },
+        "note": "台湾では「黑鷹」",
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-cna-ah1",
+          "TW-N-udn-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾陸軍（航空特戦指揮部の航空旅）",
+        "src": [
+          "TW-N-cna-ah1",
+          "TW-N-udn-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "台湾空軍（救護隊）",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "内政部空中勤務総隊",
+        "note": "警察・消防の航空を担う役所の部隊",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "シコルスキー（米国）",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "S-70",
+        "src": [
+          "TW-N-cna-uh60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2019-10-30",
+        "role": "陸軍の部隊の編成式",
+        "note": "任務を全部こなせる段階（完全な作戦能力）になったと発表した日",
+        "src": [
+          "TW-N-pts-uh60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2016",
+        "role": "引き渡しの始まり",
+        "src": [
+          "TW-N-now-uh60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2019-01",
+        "role": "空軍への移管の完了",
+        "src": [
+          "TW-N-cna-uh60"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 60,
+        "role": "調達数",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 30,
+        "role": "陸軍",
+        "src": [
+          "TW-N-pts-uh60",
+          "TW-N-storm-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 15,
+        "role": "空軍に渡した数",
+        "note": "2020 年 1 月 2 日の事故で 1 機を失った",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 15,
+        "role": "空中勤務総隊に渡した数",
+        "note": "2018 年に蘭嶼の沖で 1 機を失った",
+        "src": [
+          "TW-N-cna-uh60",
+          "TW-N-storm-uh60",
+          "TW-WE-UH60"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 4,
+          "note": "操縦士 2 名と、機付きの兵 2 名",
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 19.76,
+          "role": "回転翼を含む",
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15.27,
+          "role": "回転翼を除く",
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 16.36,
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.13,
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5675,
+          "note": "12,511 ポンド",
+          "src": [
+            "TW-WE-UH60",
+            "TW-N-lm-uh60m"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 9979,
+          "note": "22,000 ポンド",
+          "src": [
+            "TW-WE-UH60",
+            "TW-N-lm-uh60m"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-701D ターボシャフト ×2",
+          "src": [
+            "TW-N-lm-uh60m",
+            "TW-WE-UH60"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 294,
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 590,
+          "note": "頁の「戦闘航続」の値。片道か往復かの区別は書いていない",
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 5800,
+          "src": [
+            "TW-WE-UH60"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "立体は、米陸軍の UH-60A の三面図に UH-60M の羽根と装備を足して作った"
+  },
+  {
+    "id": "TW-ac-OH-58D",
+    "country": "TW",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "src": [
+          "TW-N-db-oh58",
+          "TW-WE-OH58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "recon",
+        "src": [
+          "TW-N-db-oh58",
+          "TW-N-avi-oh58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "OH-58D",
+        "src": [
+          "TW-N-db-oh58",
+          "TW-WE-OH58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "OH-58D",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-db-oh58",
+          "TW-WE-OH58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "カイオワ・ウォリアー",
+          "kind": "nickname"
+        },
+        "note": "台湾では「戰搜直升機」（戦闘捜索ヘリコプター）と呼ぶ",
+        "src": [
+          "TW-N-db-oh58",
+          "TW-N-army-oh58",
+          "TW-N-cna-ah1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "2026 年 3 月の報道では、2 年以内に退役させる計画",
+        "src": [
+          "TW-N-db-oh58",
+          "TW-N-cna-ah1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾陸軍（航空第601旅・第602旅）",
+        "src": [
+          "TW-N-cna-s70",
+          "TW-N-cna-ah1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル（米国）",
+        "src": [
+          "TW-N-aft-oh58",
+          "TW-WE-OH58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "OH-58A（ベル 206 の軍用型）",
+        "src": [
+          "TW-N-avi-oh58"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 20,
+        "note": "別のサイトの数を引いた記事の値。台湾の軍の発表ではない。全体の数か、2 つの航空旅のそれぞれの数かもはっきりしない",
+        "src": [
+          "TW-N-avi-oh58"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-N-army-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 12.85,
+          "role": "回転翼を含む",
+          "note": "42 フィート 2 インチ",
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 10.67,
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 3.93,
+          "src": [
+            "TW-WE-OH58"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2.73,
+          "note": "日本語版 Wikipedia の値。どこまでの高さかは書いていない。Airforce Technology は 7 フィート 10 インチ（約 2.39 m）とする",
+          "src": [
+            "TW-WJ-OH58"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 1737,
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 2495,
+          "note": "出典では総重量",
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T703-AD-700A ターボシャフト ×1",
+          "src": [
+            "TW-WE-OH58",
+            "TW-N-aft-oh58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 485,
+          "note": "650 軸馬力",
+          "src": [
+            "TW-WE-OH58",
+            "TW-N-aft-oh58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 240,
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 260,
+          "note": "140 海里。Airforce Technology の頁には 145 海里と 345 マイルの 2 つの値がある",
+          "src": [
+            "TW-WE-OH58"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 4575,
+          "src": [
+            "TW-N-aft-oh58",
+            "TW-WE-OH58"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 2,
+          "src": [
+            "TW-WE-OH58"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "ロケット弾",
+          "name": "2.75 インチ（70 mm）ハイドラ ロケット弾"
+        },
+        "src": [
+          "TW-N-army-oh58",
+          "TW-N-avi-oh58",
+          "TW-N-cna-ah1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "ヘルファイア対戦車ミサイル"
+        },
+        "note": "米陸軍の機体の説明",
+        "src": [
+          "TW-N-aft-oh58",
+          "TW-N-army-oh58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "機関銃",
+          "name": "12.7 mm 機関銃 ×1"
+        },
+        "note": "米陸軍の機体の説明",
+        "src": [
+          "TW-N-avi-oh58",
+          "TW-N-aft-oh58",
+          "TW-WE-OH58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "回転翼の上の照準装置",
+        "note": "赤外線カメラ、暗い所に強いテレビカメラ、レーザーの測距・照射装置を球の中に収める",
+        "src": [
+          "TW-N-army-oh58",
+          "TW-N-avi-oh58"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "レーダー警報装置 AN/APR-39(V)1・AN/APR-44(V)3 と、レーザー探知装置 AN/AVR-2A(V)1",
+        "note": "台湾の機体についての記述",
+        "src": [
+          "TW-N-avi-oh58"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/ALQ-144 赤外線妨害装置",
+        "note": "台湾の機体についての記述",
+        "src": [
+          "TW-N-avi-oh58"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体の側面と平面は米陸軍の識別教範の図、上の照準装置と背の覆いは台湾陸軍機の写真から"
+  },
+  {
+    "id": "TW-ac-T-34C",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "trainer",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-N-now-t34a"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "T-34C",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "T-34C",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-udn-t34",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "メンター",
+          "kind": "nickname"
+        },
+        "note": "台湾では「導師」",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ターボメンター",
+          "kind": "nickname"
+        },
+        "note": "C 型だけの呼び名",
+        "src": [
+          "TW-WJ-T34"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-now-t34b",
+          "TW-N-pts-t34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（飛行訓練指揮部、岡山基地）",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-N-now-t34b"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ビーチクラフト（米国）",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "T-34A/B（ピストンエンジンの型）",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1973-09-21",
+        "role": "T-34C",
+        "src": [
+          "TW-WJ-T34"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1985",
+        "note": "引き渡しは 1984 年に始まったとする報道がある",
+        "src": [
+          "TW-N-now-t34a",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 49,
+        "role": "調達数",
+        "src": [
+          "TW-N-udn-t34",
+          "TW-N-now-t34a",
+          "TW-WE-T34"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 40,
+        "note": "英語版 Wikipedia の現役の数。いつの数かは書いていない。2026 年 6 月に 1 機を失った",
+        "src": [
+          "TW-WE-T34"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 8.75,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 10.16,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 2.92,
+          "src": [
+            "TW-WE-T34",
+            "TW-WJ-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 16.69,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 1343,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 1950,
+          "src": [
+            "TW-WE-T34",
+            "TW-WJ-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "PT6A-25 ターボプロップ ×1",
+          "src": [
+            "TW-WE-T34",
+            "TW-N-udn-t34"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 410,
+          "note": "550 軸馬力",
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 396,
+          "role": "巡航の最大",
+          "note": "高度 17,000 フィート（約 5,200 m）",
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1311,
+          "src": [
+            "TW-WE-T34",
+            "TW-WJ-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 9100,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 7.5,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 6,
+          "src": [
+            "TW-WE-T34"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "立体は NASA の T-34C の真横の写真から作った"
+  },
+  {
+    "id": "TW-ac-Albatross",
+    "country": "TW",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "uav",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-WE-Albatross"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "recon",
+        "note": "洋上の見張り",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-N-pts-alb"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "鋭鳶",
+        "note": "台湾での表記は「銳鳶」",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-WE-Albatross"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "鋭鳶",
+          "kind": "nickname"
+        },
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-WE-Albatross"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "アルバトロス",
+          "kind": "nickname"
+        },
+        "note": "英語での呼び名 Albatross。アホウドリの意味",
+        "src": [
+          "TW-WE-Albatross"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "中翔二号",
+          "kind": "designation"
+        },
+        "note": "英語版は Chung Xiang II",
+        "src": [
+          "TW-WE-Albatross"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "鋭鳶二型",
+          "kind": "variant"
+        },
+        "src": [
+          "TW-N-cna-alb26",
+          "TW-N-ltn-alb"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "role": "一型",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-N-udn-alb"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "planned",
+        "role": "二型",
+        "note": "2026 年から 2029 年の予算で 32 機を買う計画",
+        "src": [
+          "TW-N-cna-alb26"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾海軍（海上戦術偵搜大隊）",
+        "note": "2017 年 9 月に陸軍から移った",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-N-pts-alb"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "国家中山科学研究院（台湾）",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-WE-Albatross"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 32,
+        "qualifier": "min",
+        "note": "頁は「32 機より多い」とする",
+        "src": [
+          "TW-WE-Albatross"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": {
+          "min": "2010",
+          "max": "2014"
+        },
+        "note": "2026 年 1 月の報道は「16 年近く使っている」とし、英語版 Wikipedia は 2014 年に陸軍に 32 機があったと書く",
+        "src": [
+          "TW-N-udn-alb",
+          "TW-WE-Albatross"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 26,
+        "note": "2020 年 5 月に改善を終えた全機の数",
+        "src": [
+          "TW-N-cna-alb20",
+          "TW-WE-Albatross"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 32,
+        "role": "2014 年の陸軍の数",
+        "src": [
+          "TW-WE-Albatross"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 5.3,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20",
+            "TW-WE-Albatross"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 8.6,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20",
+            "TW-N-ltn-alb",
+            "TW-WE-Albatross"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 12,
+          "role": "二型",
+          "src": [
+            "TW-N-ltn-alb"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 1.6,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 317,
+          "role": "一型",
+          "note": "出典では総重量",
+          "src": [
+            "TW-WE-Albatross"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 55,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 180,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 4000,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20",
+            "TW-WE-Albatross"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1200,
+          "role": "一型",
+          "note": "英語版 Wikipedia は 180 km とするが、何の距離かは書いていない",
+          "src": [
+            "TW-N-ltn-alb"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2000,
+          "role": "二型",
+          "src": [
+            "TW-N-ltn-alb"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 12,
+          "role": "一型",
+          "src": [
+            "TW-N-cna-alb20",
+            "TW-WE-Albatross"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 16,
+          "role": "二型",
+          "src": [
+            "TW-N-cna-alb26",
+            "TW-N-ltn-alb"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "sensors": [
+      {
+        "v": "カメラの旋回塔（昼夜）",
+        "note": "二型は海を探すレーダーや船舶の識別装置も積める",
+        "src": [
+          "TW-N-ltn-alb",
+          "TW-N-pts-alb"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "鋭鳶二型",
+          "text": "翼の幅を 12 m に広げ、16 時間飛べる新しい型。操縦の電波は 300 km まで届く。ソノブイの筒や攻撃用の小型無人機を翼の下に吊る構成も公開された。"
+        },
+        "src": [
+          "TW-N-cna-alb26",
+          "TW-N-ltn-alb"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は一型の姿"
+  },
+  {
+    "id": "TW-ac-Teng-Yun",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "uav",
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-WE-TengYun"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "recon",
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-N-ltn-ty22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "騰雲",
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-WE-TengYun"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "騰雲",
+          "kind": "nickname"
+        },
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-WE-TengYun"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Teng Yun",
+          "kind": "nickname"
+        },
+        "note": "英語では Cloud Rider とも訳す",
+        "src": [
+          "TW-N-janes-ty",
+          "TW-WE-TengYun"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "騰雲二型",
+          "kind": "variant"
+        },
+        "src": [
+          "TW-N-ltn-ty22",
+          "TW-N-ltn-ty23"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "trials",
+        "note": "二型は 2024 年 5 月に軍の評価試験を終えたが、量産の契約は出典に無い。一型は採用されなかった",
+        "src": [
+          "TW-N-udn-ty",
+          "TW-N-cna-ty22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（評価試験。採用は計画の段階）",
+        "src": [
+          "TW-N-udn-ty"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "国家中山科学研究院（台湾）",
+        "src": [
+          "TW-N-janes-ty",
+          "TW-WE-TengYun"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2018-04",
+        "note": "英語版 Wikipedia は「2018 年より前」とし、機体は 2015 年に公開されている",
+        "src": [
+          "TW-N-now-ty"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 4,
+        "note": "2022 年 6 月まで。一型 2 機と二型 2 機。一型の 1 機は 2021 年 2 月に墜落した",
+        "src": [
+          "TW-N-ltn-ty22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 8,
+          "role": "一型",
+          "src": [
+            "TW-N-janes-ty"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 18,
+          "role": "一型",
+          "src": [
+            "TW-N-janes-ty"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 7620,
+          "role": "一型",
+          "note": "25,000 フィート",
+          "src": [
+            "TW-N-janes-ty"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 24,
+          "role": "一型の公表値",
+          "src": [
+            "TW-N-janes-ty",
+            "TW-WE-TengYun"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 20,
+          "role": "二型",
+          "qualifier": "approx",
+          "note": "2022 年 3 月までの試験で 24 時間近く飛んだという報道もある",
+          "src": [
+            "TW-N-ltn-ty23"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1100,
+          "role": "二型",
+          "note": "操縦の電波や衛星で導ける半径",
+          "src": [
+            "TW-N-ltn-ty23"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "TPE331 ターボプロップ ×1",
+          "role": "二型",
+          "note": "MQ-9 と同じ系列",
+          "src": [
+            "TW-N-now-ty"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "sensors": [
+      {
+        "v": "カメラ（可視・赤外線）",
+        "src": [
+          "TW-N-ltn-ty23"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "合成開口レーダー",
+        "note": "雲や夜でも地上や海面を画像にするレーダー",
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-N-udn-ty"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "電子偵察の装置",
+        "src": [
+          "TW-N-ltn-ty23",
+          "TW-N-udn-ty"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "騰雲一型",
+          "text": "2015 年の展示会で公開された最初の型。力が足りず電子装置の信頼性にも不安があり、空軍は採用しなかった。"
+        },
+        "src": [
+          "TW-N-now-ty",
+          "TW-WE-TengYun",
+          "TW-N-cna-ty22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "騰雲二型",
+          "text": "2019 年に公開された型。機体と翼を大きくし、MQ-9 と同じ系列のエンジンに替えた。衛星を通した操縦と自動の離着陸ができる。"
+        },
+        "src": [
+          "TW-N-now-ty",
+          "TW-N-cna-ty22",
+          "TW-N-ltn-ty23"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は二型の展示機の写真から作った。二型の寸法は公表されていないので、一型の全長と全幅に合わせてある"
+  },
+  {
+    "id": "TW-ac-MQ-9B",
+    "country": "TW",
+    "service": "air",
+    "kind": [
+      {
+        "v": "uav",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "recon",
+        "src": [
+          "TW-N-ft-mq12"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "MQ-9B",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "MQ-9B",
+          "kind": "designation"
+        },
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "スカイガーディアン",
+          "kind": "nickname"
+        },
+        "src": [
+          "TW-N-ft-mq9",
+          "TW-N-ft-mq3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "SkyGuardian",
+          "kind": "nickname"
+        },
+        "src": [
+          "TW-N-ft-mq9",
+          "TW-N-ft-mq3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "trials",
+        "note": "最初の 2 機は 2026 年 12 月 8 日に空軍へ引き渡されたが、任務に就く前に評価と試験が続く",
+        "asof": "2026-12-23",
+        "src": [
+          "TW-N-ft-mq12"
+        ],
+        "conf": "medium"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾空軍（花蓮基地）",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ジェネラル・アトミクス（米国）",
+        "src": [
+          "JP-WE-MQ9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "MQ-9 リーパー",
+        "src": [
+          "JP-WE-MQ9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2026-09-14",
+        "role": "台湾での最初の飛行試験",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2026-12-08",
+        "role": "空軍への引き渡し式",
+        "src": [
+          "TW-N-ft-mq12"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 2,
+        "note": "2026 年 12 月に受け取り済みの数",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9",
+          "JP-WE-MQ9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "調達数",
+        "note": "残る 2 機は 2027 年の予定",
+        "src": [
+          "TW-N-ft-mq12",
+          "TW-N-ft-mq9",
+          "JP-WE-MQ9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 11.4,
+          "note": "海上自衛隊の MQ-9B の値",
+          "src": [
+            "JP-MOD-KANOYA2025"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 24.1,
+          "note": "海上自衛隊の MQ-9B の値",
+          "src": [
+            "JP-MOD-KANOYA2025"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 3.7,
+          "note": "海上自衛隊の MQ-9B の値",
+          "src": [
+            "JP-MOD-KANOYA2025"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 30,
+          "qualifier": "min",
+          "note": "台湾の研究者の説明",
+          "src": [
+            "TW-N-ft-mq12"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "立体は海上自衛隊が導入する MQ-9B（シーガーディアン）と同じ物を使う。腹の下の海洋監視レーダーが台湾の機体に付くかは出典で確かめられていない"
   }
 ]

@@ -17814,5 +17814,500 @@
     "retrieved": "2026-12-23",
     "lang": "en",
     "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-WE-T34",
+    "kind": "web",
+    "title": "英 WP「Beechcraft T-34 Mentor」",
+    "url": "https://en.wikipedia.org/wiki/Beechcraft_T-34_Mentor",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WE-S70",
+    "kind": "web",
+    "title": "英 WP「Sikorsky S-70」",
+    "url": "https://en.wikipedia.org/wiki/Sikorsky_S-70",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WE-UH60",
+    "kind": "web",
+    "title": "英 WP「Sikorsky UH-60 Black Hawk」",
+    "url": "https://en.wikipedia.org/wiki/Sikorsky_UH-60_Black_Hawk",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WE-OH58",
+    "kind": "web",
+    "title": "英 WP「Bell OH-58 Kiowa」",
+    "url": "https://en.wikipedia.org/wiki/Bell_OH-58_Kiowa",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WE-Albatross",
+    "kind": "web",
+    "title": "英 WP「NCSIST Albatross」",
+    "url": "https://en.wikipedia.org/wiki/NCSIST_Albatross",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WE-TengYun",
+    "kind": "web",
+    "title": "英 WP「NCSIST Teng Yun」",
+    "url": "https://en.wikipedia.org/wiki/NCSIST_Teng_Yun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WJ-T34",
+    "kind": "web",
+    "title": "日 WP「T-34 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/T-34_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-WJ-OH58",
+    "kind": "web",
+    "title": "日 WP「OH-58 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/OH-58_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TW-N-now-slow",
+    "kind": "web",
+    "title": "NOWnews 2024-02-13（空軍の低速機の部隊：C-130H・E-2K・P-3C）",
+    "url": "https://www.nownews.com/news/6361544",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-p3-2013",
+    "kind": "web",
+    "title": "公共電視 2013-11-01（P-3C の 1 号機の引き渡し）",
+    "url": "https://news.pts.org.tw/article/253986",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-p3-1112",
+    "kind": "web",
+    "title": "公共電視 2017-11-12（P-3C の部隊編成の前の報道）",
+    "url": "https://news.pts.org.tw/article/376600",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-p3-1116",
+    "kind": "web",
+    "title": "公共電視 2017-11-16（P-3C の公開取材）",
+    "url": "https://news.pts.org.tw/article/377091",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-tt-e2",
+    "kind": "web",
+    "title": "Taipei Times 2025-02-05（E-2D の調達の計画）",
+    "url": "https://www.taipeitimes.com/News/front/archives/2025/02/05/2003831340",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-tvbs-e2",
+    "kind": "web",
+    "title": "TVBS 2024-08-05（E-2K の寿命と E-2D）",
+    "url": "https://news.tvbs.com.tw/politics/2575042",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ltn-e2",
+    "kind": "web",
+    "title": "Taipei Times／自由時報 2024-02-25（E-2K の改修の覚書）",
+    "url": "https://news.ltn.com.tw/news/focus/breakingnews/4588810",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-e2",
+    "kind": "web",
+    "title": "NOWnews 2025-08-08（E-2D の売却の見送り）",
+    "url": "https://www.nownews.com/news/6717318",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-c130",
+    "kind": "web",
+    "title": "NOWnews 2024-06-03（C-130 の部隊と改修の計画）",
+    "url": "https://www.nownews.com/news/6441247",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-udn-c130",
+    "kind": "web",
+    "title": "聯合新聞網 2026-06-08（C-130H の改修をやめて C-130J を買う）",
+    "url": "https://udn.com/news/story/10930/9553596",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-yam-c130",
+    "kind": "web",
+    "title": "上報（蕃新聞に載る）2025-12-19（C-130 の改修の打ち切り）",
+    "url": "https://n.yam.com/Article/20251219646816",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-yam-c130-2024",
+    "kind": "web",
+    "title": "上報（蕃新聞に載る）2024-05-30（C-130H の改修の予算）",
+    "url": "https://n.yam.com/Article/20240530641160",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ar-mh60r",
+    "kind": "web",
+    "title": "Army Recognition 2026-10（MH-60R と C-130J の要望の受理）",
+    "url": "https://www.armyrecognition.com/news/aerospace-news/2026/us-accepts-taiwans-preliminary-request-for-up-to-20-mh-60r-seahawk-helicopters-to-counter-chinese-submarines",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-s70",
+    "kind": "web",
+    "title": "中央社 2022-06-22（S-70C の事故と機体の説明）",
+    "url": "https://www.cna.com.tw/news/aipl/202206220350.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-s70",
+    "kind": "web",
+    "title": "NOWnews 2020-03-02（S-70C(M) の機数と型の違い）",
+    "url": "https://www.nownews.com/news/3963686",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-tt-s70",
+    "kind": "web",
+    "title": "Taipei Times 2025-10-07（MH-60R の調達の計画）",
+    "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/10/07/2003845074",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-fg-s70",
+    "kind": "web",
+    "title": "FlightGlobal 1997-07-16「More S-70s for Taiwan」",
+    "url": "https://flightglobal.com/more-s-70s-for-taiwan/5105.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-uh60",
+    "kind": "web",
+    "title": "中央社 2019-04-07（空軍救護隊の UH-60M と S-70C）",
+    "url": "https://www.cna.com.tw/news/aipl/201904070088.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-storm-uh60",
+    "kind": "web",
+    "title": "風傳媒 2019-04-01（60 機の UH-60M の分け方）",
+    "url": "https://www.storm.mg/article/1126528",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-uh60",
+    "kind": "web",
+    "title": "NOWnews 2018-02-06（UH-60M の調達と空軍救護隊）",
+    "url": "https://www.nownews.com/news/2697067",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-uh60",
+    "kind": "web",
+    "title": "公共電視 2019-10-30（UH-60M の部隊編成と UH-1H の退役）",
+    "url": "https://news.pts.org.tw/article/452479",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-udn-uh60",
+    "kind": "web",
+    "title": "聯合新聞網 2026-07-17（UH-60M の空中補給の訓練）",
+    "url": "https://udn.com/news/story/10930/9634012",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-lm-uh60m",
+    "kind": "web",
+    "title": "製造元の UH-60M の案内資料",
+    "url": "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/black-hawk/sikorsky-UH60M-brochure.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-db-oh58",
+    "kind": "web",
+    "title": "Defence Blog 2026-03-30（OH-58D を無人機に置き換える計画）",
+    "url": "https://defence-blog.com/?p=93154",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-avi-oh58",
+    "kind": "web",
+    "title": "The Aviationist 2024-06-27（台湾の OH-58D の役割）",
+    "url": "https://theaviationist.com/2024/06/27/the-role-of-taiwanese-oh-58d/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-aft-oh58",
+    "kind": "web",
+    "title": "Airforce Technology「OH-58D Kiowa Warrior」",
+    "url": "https://www.airforce-technology.com/projects/oh-58d-kiowa-warrior/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-army-oh58",
+    "kind": "web",
+    "title": "米陸軍「OH-58D Kiowa Warrior」（装備の紹介）",
+    "url": "https://www.army.mil/article/137587/oh_58d_kiowa_warrior",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-ah1",
+    "kind": "web",
+    "title": "中央社 2026-03-18（602 旅の恒春での実弾射撃）",
+    "url": "https://www.cna.com.tw/news/aipl/202603180092.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-udn-t34",
+    "kind": "web",
+    "title": "聯合新聞網 2026-06-02（T-34C の事故と後継機）",
+    "url": "https://udn.com/news/story/10930/9540082",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-t34a",
+    "kind": "web",
+    "title": "NOWnews 2026-06-02（T-34C の事故の歴史）",
+    "url": "https://www.nownews.com/news/6842445",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-t34b",
+    "kind": "web",
+    "title": "NOWnews 2026-06-14（T-34C の飛行の再開）",
+    "url": "https://www.nownews.com/news/6846473",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-t34",
+    "kind": "web",
+    "title": "公共電視 2026-06-08（T-34C の後継機の日程）",
+    "url": "https://news.pts.org.tw/article/811976",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-alb20",
+    "kind": "web",
+    "title": "中央社 2020-05-17（鋭鳶の全機の改善）",
+    "url": "https://www.cna.com.tw/news/aipl/202005170123.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-alb26",
+    "kind": "web",
+    "title": "中央社 2026-08-31（鋭鳶二型 32 機の調達）",
+    "url": "https://cna.com.tw/news/aipl/202608310191.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ltn-alb",
+    "kind": "web",
+    "title": "自由時報 2024-08-25（鋭鳶二型の性能）",
+    "url": "https://news.ltn.com.tw/news/politics/paper/1663549",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-pts-alb",
+    "kind": "web",
+    "title": "公共電視 2019-01-24（鋭鳶の公開）",
+    "url": "https://news.pts.org.tw/article/420711",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-udn-alb",
+    "kind": "web",
+    "title": "聯合新聞網 2026-01-29（太麻里の鋭鳶）",
+    "url": "https://udn.com/news/story/10930/9296007",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-janes-ty",
+    "kind": "web",
+    "title": "Janes 2019-08-16（騰雲の新しい型の公開）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/tadte-2019-taiwans-ncsist-unveils-new-male-class-uav-development",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ltn-ty23",
+    "kind": "web",
+    "title": "自由時報 2023-02-17（騰雲二型のエンジンと評価試験）",
+    "url": "https://news.ltn.com.tw/news/politics/breakingnews/4213952",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ltn-ty22",
+    "kind": "web",
+    "title": "自由時報 2022-06-26（騰雲二型の周回飛行）",
+    "url": "https://news.ltn.com.tw/news/politics/breakingnews/3972334",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-udn-ty",
+    "kind": "web",
+    "title": "聯合新聞網 2026-07-19（騰雲二型の調達の構想）",
+    "url": "https://udn.com/news/story/10930/9637116",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-now-ty",
+    "kind": "web",
+    "title": "NOWnews 2021-02-19（騰雲の墜落と開発の経緯）",
+    "url": "https://www.nownews.com/news/5192379",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-ty22",
+    "kind": "web",
+    "title": "中央社 2022-04-03（騰雲二型の開発試験）",
+    "url": "https://www.cna.com.tw/news/aipl/202204030155.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-cna-ty23",
+    "kind": "web",
+    "title": "中央社 2023-03-14（騰雲二型の滑走路の逸脱）",
+    "url": "https://www.cna.com.tw/news/aipl/202303140140.aspx",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ft-mq12",
+    "kind": "web",
+    "title": "Focus Taiwan 2026-12-08（MQ-9B の最初の 2 機の引き渡し式）",
+    "url": "https://focustaiwan.tw/politics/202612080024",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ft-mq9",
+    "kind": "web",
+    "title": "Focus Taiwan 2026-09-14（MQ-9B の飛行試験）",
+    "url": "https://focustaiwan.tw/politics/202609140008",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TW-N-ft-mq3",
+    "kind": "web",
+    "title": "Focus Taiwan 2026-03-22（米国での MQ-9B の納入式）",
+    "url": "https://focustaiwan.tw/politics/202603220004",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
   }
 ]
