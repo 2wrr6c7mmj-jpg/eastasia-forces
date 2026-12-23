@@ -111,6 +111,12 @@ export const groupOfKind = (kind) => EQ_GROUPS.find((g) => g.kinds.includes(kind
  * 名前の中に書かれたほかの装備：「Mk 41 VLS（SM-2 Block IIIB/IV・SM-6）」の SM-2 と SM-6、「トマホーク・ハープーン・Mk 48」の 3 つ。
  * 部分一致では引かない（「RAM」が SeaRAM に、「Mk 46」が 30 mm 砲に当たる）。区切って、1 つずつまとめ名にする
  */
+const INNER_ALIASES = { 海竜: '海竜 戦術対地ミサイル', 'SQS-53C': 'AN/SQS-53', 'SPQ-9B': 'AN/SPQ-9', 'JM61R-MS': 'JM61R-MS 20 mm', 'Mk 141': 'Mk 141 ハープーン発射機' };
+const innerKey = (x) => {
+  const t = x.trim().replace(/^(?:後に|現在は|\d+ 番艇以降は) ?/, '');
+  // 名前の中の「Mk 46・Mk 48」は魚雷（発射機の Mk 48 は、名前の頭にだけ書かれる）
+  return INNER_ALIASES[t] ?? gearKey(t.replace(/^(Mk (?:46|48))(?: Mod ?\d+)?(?: 魚雷)?$/, '$1 魚雷'));
+};
 export function innerKeys(name) {
   const s = String(name ?? '');
   const inner = [...s.matchAll(/（([^（）]*)）/g)].flatMap((m) => m[1].split(/[・、／]/));
@@ -120,8 +126,7 @@ export function innerKeys(name) {
   const m = /^(Mk \d+) 用 .*魚雷発射管/.exec(outer);
   if (m) parts.push(m[1]);
   if (/ハープーン発射機/.test(outer)) parts.push('ハープーン');
-  // 名前の中の「Mk 46・Mk 48」は魚雷（発射機の Mk 48 は、名前の頭にだけ書かれる）
-  return [...new Set([...inner, ...parts].map((x) => gearKey(x.trim().replace(/^(Mk (?:46|48))(?: Mod ?\d+)?(?: 魚雷)?$/, '$1 魚雷'))))].filter((k) => k && k !== gearKey(s));
+  return [...new Set([...inner, ...parts].map(innerKey))].filter((k) => k && k !== gearKey(s));
 }
 
 /**

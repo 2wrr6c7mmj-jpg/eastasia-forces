@@ -429,7 +429,7 @@ function gearEnd(db, g, country) {
     for (const u of list) {
       if (!by.has(u.cls)) by.set(u.cls, new Map());
       const { v } = u.claim;
-      const text = `${u.claim.role ? `${u.claim.role}：` : ''}${v.name}${v.designation ? `（${v.designation}）` : ''}${v.count !== undefined ? ` ${countText(v.count, u.claim)}` : ''}${/撤去|未搭載|計画/.test(u.claim.note ?? '') ? `　注：${u.claim.note}` : ''}`;
+      const text = `${u.claim.role ? `${u.claim.role}：` : ''}${v.name}${v.designation ? `（${v.designation}）` : ''}${v.count !== undefined ? ` ${countText(v.count, u.claim)}` : ''}${/撤去|外した|未搭載|計画|予定|全艦の値ではない/.test(u.claim.note ?? '') ? `　注：${u.claim.note}` : ''}`;
       by.get(u.cls).set(text, u.claim.conf);
     }
     const row = (c) => ({ ...classRow(db, c, esc(bookHref(c.id, c.country))), name: `${esc(classLabel(c))}<span class="gear-as">${[...by.get(c)].map(([t, conf]) => `<span>${esc(t)} ${confBadge(conf)}</span>`).join('')}</span>` });

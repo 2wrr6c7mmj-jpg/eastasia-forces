@@ -2884,7 +2884,7 @@ test('装備から：発射機などの名前の中に書かれた装備も、�
   assert.deepEqual(innerKeys('SeaRAM'), []);
   const d = db();
   const has = (key, cls) => gearIndex(d).get(key).inside.some((u) => u.cls.id === cls);
-  for (const [k, c] of [['SM-2', 'KR-cls-KDX-III'], ['SM-3', 'KR-cls-KDX-III-B2'], ['SM-6', 'KR-cls-KDX-III-B2'], ['ESSM', 'JP-cls-murasame'], ['トマホーク', 'US-cls-SSN21'], ['Mk 48 魚雷', 'US-cls-SSN21']]) assert.ok(has(k, c), `${k} ${c}`);
+  for (const [k, c] of [['SM-2', 'KR-cls-KDX-III'], ['SM-3', 'KR-cls-KDX-III-B2'], ['SM-6', 'KR-cls-KDX-III-B2'], ['ESSM', 'JP-cls-murasame'], ['トマホーク', 'US-cls-SSN21'], ['Mk 48 魚雷', 'US-cls-SSN21'], ['海竜 戦術対地ミサイル', 'KR-cls-FFX-II'], ['AN/SQS-53', 'JP-cls-atago'], ['AN/SPQ-9', 'JP-cls-atago'], ['カリブル', 'RU-cls-971'], ['JM61R-MS 20 mm', 'JP-cls-enoshima'], ['Mk 141 ハープーン発射機', 'TW-cls-keelung']]) assert.ok(has(k, c), `${k} ${c}`);
   for (const g of gearIndex(d).values()) for (const u of g.inside) assert.ok(!g.uses.some((x) => x.cls === u.cls), `${g.key} ${u.cls.id} が 2 つの段に出る`);
   const html = page(hashOf('find', null, { by: 'eq', country: 'KR', eq: 'SM-2' })).html;
   assert.match(html, /発射機などの名前の中に書かれている艦級 \d/);
@@ -2897,4 +2897,5 @@ test('装備から：性能の節へ結ぶのは確かめた名前だけ（NATO 
   for (const k of ['344型', '362型', 'Band Stand', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
   // 撤去の注は出す
   assert.match(page(hashOf('find', null, { by: 'eq', country: 'RU', eq: 'AK-630' })).html, /注：[^<]*撤去/);
+  assert.match(page(hashOf('find', null, { by: 'eq', country: 'KP', eq: 'Drum Tilt' })).html, /注：[^<]*外した/);
 });
