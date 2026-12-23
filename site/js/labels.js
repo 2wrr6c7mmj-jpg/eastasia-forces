@@ -42,7 +42,13 @@ export const EQ_KIND_JA = {
   radar_nav: '航海レーダー',
   sonar: 'ソナー',
   ew: '電子戦',
-  decoy: 'デコイ発射機',
+  decoy: 'デコイ',
+  mine: '機雷',
+  mcm: '掃海具・機雷掃討具',
+  laser: 'レーザー兵器',
+  eo: '光学・赤外線',
+  fcs: '射撃管制装置',
+  other: 'そのほか',
 };
 /** 装備の種類のまとまり（「装備から」探す画面。kinds は性能まで調べた装備の種類） */
 export const EQ_GROUPS = [
@@ -51,11 +57,11 @@ export const EQ_GROUPS = [
   { key: 'asw', label: '対潜ロケット・爆雷', kinds: ['asw_weapon'] },
   { key: 'gun', label: '砲・近接防御', kinds: ['gun', 'ciws'] },
   { key: 'launcher', label: 'VLS・発射機', kinds: ['vls', 'launcher'] },
-  { key: 'radar', label: 'レーダー・射撃管制', kinds: ['radar_search', 'radar_fc', 'radar_nav'] },
+  { key: 'radar', label: 'レーダー・射撃管制', kinds: ['radar_search', 'radar_fc', 'radar_nav', 'eo', 'fcs'] },
   { key: 'sonar', label: 'ソナー', kinds: ['sonar'] },
   { key: 'ew', label: '電子戦・デコイ', kinds: ['ew', 'decoy'] },
-  { key: 'mine', label: '機雷・掃海具', kinds: [] },
-  { key: 'other', label: 'そのほか', kinds: [] },
+  { key: 'mine', label: '機雷・掃海具', kinds: ['mine', 'mcm'] },
+  { key: 'other', label: 'そのほか', kinds: ['laser', 'other'] },
 ];
 
 export const NAME_KIND_JA = {

@@ -4047,6 +4047,3417 @@
     "note": "艦級の名前の由来に使う（地名）"
   },
   {
+    "id": "WE-PHALANX",
+    "kind": "web",
+    "title": "英 WP「Phalanx CIWS」",
+    "url": "https://en.wikipedia.org/wiki/Phalanx_CIWS",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392912662",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-RAM",
+    "kind": "web",
+    "title": "英 WP「RIM-116 Rolling Airframe Missile」",
+    "url": "https://en.wikipedia.org/wiki/RIM-116_Rolling_Airframe_Missile",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1381708756",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK41",
+    "kind": "web",
+    "title": "英 WP「Mark 41 vertical launching system」",
+    "url": "https://en.wikipedia.org/wiki/Mark_41_vertical_launching_system",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1385403901",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK45",
+    "kind": "web",
+    "title": "英 WP「5-inch/54-caliber Mark 45 gun」",
+    "url": "https://en.wikipedia.org/wiki/5-inch/54-caliber_Mark_45_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1381693419",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK48",
+    "kind": "web",
+    "title": "英 WP「Mark 48 torpedo」",
+    "url": "https://en.wikipedia.org/wiki/Mark_48_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388064442",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK46",
+    "kind": "web",
+    "title": "英 WP「Mark 46 torpedo」",
+    "url": "https://en.wikipedia.org/wiki/Mark_46_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1375682594",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK32",
+    "kind": "web",
+    "title": "英 WP「Mark 32 surface vessel torpedo tubes」",
+    "url": "https://en.wikipedia.org/wiki/Mark_32_surface_vessel_torpedo_tubes",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1370385052",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HARPOON",
+    "kind": "web",
+    "title": "英 WP「Harpoon (missile)」",
+    "url": "https://en.wikipedia.org/wiki/Harpoon_(missile)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1386461328",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-TOMAHAWK",
+    "kind": "web",
+    "title": "英 WP「Tomahawk missile」",
+    "url": "https://en.wikipedia.org/wiki/Tomahawk_missile",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392950379",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-RIM66",
+    "kind": "web",
+    "title": "英 WP「RIM-66 Standard」",
+    "url": "https://en.wikipedia.org/wiki/RIM-66_Standard",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1376180595",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-RIM67",
+    "kind": "web",
+    "title": "英 WP「RIM-67 Standard」",
+    "url": "https://en.wikipedia.org/wiki/RIM-67_Standard",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1383887738",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SM3",
+    "kind": "web",
+    "title": "英 WP「RIM-161 Standard Missile 3」",
+    "url": "https://en.wikipedia.org/wiki/RIM-161_Standard_Missile_3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390060108",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SM6",
+    "kind": "web",
+    "title": "英 WP「RIM-174 Standard ERAM」",
+    "url": "https://en.wikipedia.org/wiki/RIM-174_Standard_ERAM",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1371483451",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-ESSM",
+    "kind": "web",
+    "title": "英 WP「RIM-162 ESSM」",
+    "url": "https://en.wikipedia.org/wiki/RIM-162_ESSM",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388947639",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-RIM7",
+    "kind": "web",
+    "title": "英 WP「RIM-7 Sea Sparrow」",
+    "url": "https://en.wikipedia.org/wiki/RIM-7_Sea_Sparrow",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390008273",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-ASROC",
+    "kind": "web",
+    "title": "英 WP「RUR-5 ASROC」",
+    "url": "https://en.wikipedia.org/wiki/RUR-5_ASROC",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1370994260",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-VLASROC",
+    "kind": "web",
+    "title": "英 WP「RUM-139 VL-ASROC」",
+    "url": "https://en.wikipedia.org/wiki/RUM-139_VL-ASROC",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1389587905",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-OTO76",
+    "kind": "web",
+    "title": "英 WP「OTO Melara 76 mm」",
+    "url": "https://en.wikipedia.org/wiki/OTO_Melara_76_mm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392492420",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-OTO127C",
+    "kind": "web",
+    "title": "英 WP「Otobreda 127/54 Compact」",
+    "url": "https://en.wikipedia.org/wiki/Otobreda_127/54_Compact",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1361871540",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-OTO127LW",
+    "kind": "web",
+    "title": "英 WP「Otobreda 127/64」",
+    "url": "https://en.wikipedia.org/wiki/Otobreda_127/64",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1368807214",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK13",
+    "kind": "web",
+    "title": "英 WP「Mark 13 missile launcher」",
+    "url": "https://en.wikipedia.org/wiki/Mark_13_missile_launcher",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1349661796",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK26",
+    "kind": "web",
+    "title": "英 WP「Mark 26 missile launcher」",
+    "url": "https://en.wikipedia.org/wiki/Mark_26_missile_launcher",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1376336264",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-STINGER",
+    "kind": "web",
+    "title": "英 WP「FIM-92 Stinger」",
+    "url": "https://en.wikipedia.org/wiki/FIM-92_Stinger",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388591113",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NSM",
+    "kind": "web",
+    "title": "英 WP「Naval Strike Missile」",
+    "url": "https://en.wikipedia.org/wiki/Naval_Strike_Missile",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392970451",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HELIOS",
+    "kind": "web",
+    "title": "英 WP「HELIOS」",
+    "url": "https://en.wikipedia.org/wiki/High_Energy_Laser_with_Integrated_Optical-dazzler_and_Surveillance",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1356458119",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-LASER",
+    "kind": "web",
+    "title": "英 WP「Laser weapon（ODIN の項）」",
+    "url": "https://en.wikipedia.org/wiki/AN/SEQ-4_ODIN",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388498914",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-AGS",
+    "kind": "web",
+    "title": "英 WP「Advanced Gun System」",
+    "url": "https://en.wikipedia.org/wiki/Advanced_Gun_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1369866755",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-LRHW",
+    "kind": "web",
+    "title": "英 WP「Long-Range Hypersonic Weapon」",
+    "url": "https://en.wikipedia.org/wiki/Intermediate-Range_Conventional_Prompt_Strike",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388289469",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-COYOTE",
+    "kind": "web",
+    "title": "英 WP「Raytheon Coyote」",
+    "url": "https://en.wikipedia.org/wiki/Raytheon_Coyote",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390221973",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-BOFORS57",
+    "kind": "web",
+    "title": "英 WP「Bofors 57 mm L/70」",
+    "url": "https://en.wikipedia.org/wiki/Bofors_57_mm_L/70_naval_artillery_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1389106498",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HELLFIRE",
+    "kind": "web",
+    "title": "英 WP「AGM-114 Hellfire」",
+    "url": "https://en.wikipedia.org/wiki/AGM-114_Hellfire",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1387534416",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-M2",
+    "kind": "web",
+    "title": "英 WP「M2 Browning」",
+    "url": "https://en.wikipedia.org/wiki/M2_Browning",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391323438",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NAVALMINE",
+    "kind": "web",
+    "title": "英 WP「Naval mine」",
+    "url": "https://en.wikipedia.org/wiki/Naval_mine",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391019537",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-CAPTOR",
+    "kind": "web",
+    "title": "英 WP「CAPTOR mine」",
+    "url": "https://en.wikipedia.org/wiki/CAPTOR_mine",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391018120",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-TRIDENT2",
+    "kind": "web",
+    "title": "英 WP「UGM-133 Trident II」",
+    "url": "https://en.wikipedia.org/wiki/UGM-133_Trident_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392356789",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-HARPOON",
+    "kind": "web",
+    "title": "日 WP「ハープーン (ミサイル)」",
+    "url": "https://ja.wikipedia.org/wiki/ハープーン_(ミサイル)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111810778",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SEASPARROW",
+    "kind": "web",
+    "title": "日 WP「シースパロー」",
+    "url": "https://ja.wikipedia.org/wiki/RIM-7_シースパロー",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111260180",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "NW-MK45-54",
+    "kind": "web",
+    "title": "NavWeaps「USA 5\"/54 Mark 45」",
+    "url": "https://www.navweaps.com/Weapons/WNUS_5-54_mk45.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NW-MK45-62",
+    "kind": "web",
+    "title": "NavWeaps「USA 5\"/62 Mark 45」",
+    "url": "https://www.navweaps.com/Weapons/WNUS_5-62_mk45.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NW-MK38",
+    "kind": "web",
+    "title": "NavWeaps「USA 25 mm Mark 38」",
+    "url": "https://www.navweaps.com/Weapons/WNUS_25mm_mk38.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NW-BUSHMASTER2",
+    "kind": "web",
+    "title": "NavWeaps「30 mm Bushmaster II」",
+    "url": "https://www.navweaps.com/Weapons/WNUS_30mm_BushmasterII.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "SF-MK46GWS",
+    "kind": "web",
+    "title": "seaforces.org「Mk.46 30mm gun weapon system」",
+    "url": "https://www.seaforces.org/wpnsys/SURFACE/Mk-46-gun-weapon-system.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "DS-M66",
+    "kind": "web",
+    "title": "designation-systems「RIM-66 Standard MR」",
+    "url": "https://designation-systems.net/dusrm/m-66.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "DS-M156",
+    "kind": "web",
+    "title": "designation-systems「RIM-156 Standard SM-2ER Block IV」",
+    "url": "https://designation-systems.net/dusrm/m-156.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "DS-M84",
+    "kind": "web",
+    "title": "designation-systems「AGM/RGM/UGM-84 Harpoon」",
+    "url": "https://designation-systems.net/dusrm/m-84.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "FAS-MK29",
+    "kind": "web",
+    "title": "FAS「MK 29 Guided Missile Launching System」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/mk-29.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "HELIS-MK29",
+    "kind": "web",
+    "title": "Helis「Mk 29 8-cell Sea Sparrow」",
+    "url": "https://www.helis.com/database/sys/50/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "FAS-SLQ48",
+    "kind": "web",
+    "title": "FAS「AN/SLQ-48 Mine Neutralization Vehicle」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-slq-48.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "WE-SPY1",
+    "kind": "web",
+    "title": "英 WP「AN/SPY-1」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPY-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1365671877",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SPY1",
+    "kind": "web",
+    "title": "日 WP「AN/SPY-1」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SPY-1",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111612636",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPY6",
+    "kind": "web",
+    "title": "英 WP「AN/SPY-6」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPY-6",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1365671938",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SPY6",
+    "kind": "web",
+    "title": "日 WP「AN/SPY-6」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SPY-6",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111855354",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPY7",
+    "kind": "web",
+    "title": "英 WP「Long Range Discrimination Radar（AN/SPY-7）」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPY-7",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391176973",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SPY7",
+    "kind": "web",
+    "title": "日 WP「AN/SPY-7」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SPY-7",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110940630",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPG62",
+    "kind": "web",
+    "title": "英 WP「AN/SPG-62」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPG-62",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1380568621",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SPG62",
+    "kind": "web",
+    "title": "日 WP「Mk.99 ミサイル射撃指揮装置（AN/SPG-62）」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SPG-62",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "105352320",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS48",
+    "kind": "web",
+    "title": "英 WP「AN/SPS-48」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-48",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1392761908",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS49",
+    "kind": "web",
+    "title": "英 WP「AN/SPS-49」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-49",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1328046210",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SPS49",
+    "kind": "web",
+    "title": "日 WP「AN/SPS-49」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SPS-49",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111851648",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS10",
+    "kind": "web",
+    "title": "英 WP「AN/SPS-10」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-10",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1344098638",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS55",
+    "kind": "web",
+    "title": "英 WP「AN/SPS-55」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-55",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1328063959",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS67",
+    "kind": "web",
+    "title": "英 WP「AN/SPS-67」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-67",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1361289162",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "FAS-SPS64",
+    "kind": "web",
+    "title": "FAS「AN/SPS-64」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-sps-64.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-SPS73",
+    "kind": "web",
+    "title": "FAS「AN/SPS-73(V)12 Radar Set」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-sps-73.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WE-MILEL-AG",
+    "kind": "web",
+    "title": "英 WP「List of military electronics of the United States: A–G」",
+    "url": "https://en.wikipedia.org/wiki/List_of_military_electronics_of_the_United_States:_A–G",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390648720",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MILEL-MZ",
+    "kind": "web",
+    "title": "英 WP「List of military electronics of the United States: M–Z」",
+    "url": "https://en.wikipedia.org/wiki/List_of_military_electronics_of_the_United_States:_M–Z",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390418196",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPQ9",
+    "kind": "web",
+    "title": "英 WP「AN/SPQ-9」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPQ-9",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1327903819",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SQS53",
+    "kind": "web",
+    "title": "英 WP「AN/SQS-26（SQS-53）」",
+    "url": "https://en.wikipedia.org/wiki/AN/SQS-53",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388636360",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SQS53",
+    "kind": "web",
+    "title": "日 WP「AN/SQS-26（SQS-53）」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SQS-53",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "106148879",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SQQ89",
+    "kind": "web",
+    "title": "英 WP「AN/SQQ-89」",
+    "url": "https://en.wikipedia.org/wiki/AN/SQQ-89",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1328240229",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "FAS-SQR19",
+    "kind": "web",
+    "title": "FAS「AN/SQR-19 Tactical Towed Array Sonar」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-sqr-19.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-SQS56",
+    "kind": "web",
+    "title": "FAS「AN/SQS-56 Sonar」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-sqs-56.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WJ-SQS56",
+    "kind": "web",
+    "title": "日 WP「AN/SQS-56」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SQS-56",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "95742265",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SLQ32",
+    "kind": "web",
+    "title": "英 WP「AN/SLQ-32 electronic warfare suite」",
+    "url": "https://en.wikipedia.org/wiki/AN/SLQ-32_electronic_warfare_suite",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1382453601",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SLQ25",
+    "kind": "web",
+    "title": "英 WP「AN/SLQ-25 Nixie」",
+    "url": "https://en.wikipedia.org/wiki/AN/SLQ-25_Nixie",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1337512849",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SRBOC",
+    "kind": "web",
+    "title": "英 WP「Mark 36 SRBOC」",
+    "url": "https://en.wikipedia.org/wiki/Mark_36_SRBOC",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1374397157",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NULKA",
+    "kind": "web",
+    "title": "英 WP「Nulka」",
+    "url": "https://en.wikipedia.org/wiki/Nulka",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1374397118",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPG51",
+    "kind": "web",
+    "title": "英 WP「AN/SPG-51」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPG-51",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1333532028",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPG60",
+    "kind": "web",
+    "title": "英 WP「AN/SPG-60」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPG-60",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1327901077",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK92",
+    "kind": "web",
+    "title": "英 WP「Mark 92 Guided Missile Fire Control System」",
+    "url": "https://en.wikipedia.org/wiki/Mark_92_Guided_Missile_Fire_Control_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1383355725",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPN46",
+    "kind": "web",
+    "title": "英 WP「AN/SPN-46」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPN-46",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1330475313",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "FAS-SPN43",
+    "kind": "web",
+    "title": "FAS「AN/SPN-43」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-spn-43.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-SPN41",
+    "kind": "web",
+    "title": "FAS「AN/SPN-41」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-spn-41.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WE-SPN35",
+    "kind": "web",
+    "title": "英 WP「AN/SPN-35」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPN-35",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1327901454",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "FAS-MK91",
+    "kind": "web",
+    "title": "FAS「MK91 Guided Missile Fire Control System」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/mk-91.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-MK23",
+    "kind": "web",
+    "title": "FAS「MK 23 Target Acquisition System」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/mk-23.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WE-SPY3",
+    "kind": "web",
+    "title": "英 WP「AN/SPY-3」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPY-3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1365673014",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SPS77",
+    "kind": "web",
+    "title": "英 WP「Giraffe radar（AN/SPS-77）」",
+    "url": "https://en.wikipedia.org/wiki/AN/SPS-77",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1384710454",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK34",
+    "kind": "web",
+    "title": "英 WP「Mark 34 Gun Weapon System」",
+    "url": "https://en.wikipedia.org/wiki/Mark_34_Gun_Weapon_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1324031845",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "MILAERO-MK20",
+    "kind": "web",
+    "title": "Military Aerospace「L3Harris to build electro-optical gun sights」",
+    "url": "https://www.militaryaerospace.com/sensors/article/14211646/electro-optical-gun-sights-navy-destroyers",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TWZ-MK59",
+    "kind": "web",
+    "title": "TWZ「US Navy Destroyers And Royal Navy Ships Use These Big Blow-Up Anti-Ship Missile Decoys」",
+    "url": "https://www.twz.com/26899/us-navy-destroyers-and-royal-navy-ships-use-these-big-blow-up-anti-ship-missile-decoys",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "L3H-TB37",
+    "kind": "web",
+    "title": "L3Harris「Surface Ship TB-37 Multi-Function Towed Arrays」",
+    "url": "https://l3harris.com/all-capabilities/surface-ship-tb-37-multi-function-towed-arrays",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WE-SPERRY",
+    "kind": "web",
+    "title": "英 WP「Sperry Marine」",
+    "url": "https://en.wikipedia.org/wiki/Sperry_Marine",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390678812",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-BQQ5",
+    "kind": "web",
+    "title": "英 WP「Los Angeles-class submarine（AN/BQQ-5）」",
+    "url": "https://en.wikipedia.org/wiki/AN/BQQ-5",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1382027743",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "FAS-BQQ5",
+    "kind": "web",
+    "title": "FAS「AN/BQQ-5 Sonar」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-bqq-5.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-BQQ6",
+    "kind": "web",
+    "title": "FAS「BQQ-6 Passive Sonar」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-bqq-6.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-BQS15",
+    "kind": "web",
+    "title": "FAS「AN/BQS-15」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-bqs-15.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-BQR19",
+    "kind": "web",
+    "title": "FAS「AN/BQR-19」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-bqr-19.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-TB16",
+    "kind": "web",
+    "title": "FAS「TB-16 Fat Line Towed Array」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/tb-16.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "FAS-BPS15",
+    "kind": "web",
+    "title": "FAS「AN/BPS-15(H) Submarine Navigation Radar」",
+    "url": "https://man.fas.org/dod-101/sys/ship/weaps/an-bps-15.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "WJ-SSM2",
+    "kind": "web",
+    "title": "日 WP「17式艦対艦誘導弾」",
+    "url": "https://ja.wikipedia.org/wiki/17式艦対艦誘導弾",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110940179",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-TYPE12T",
+    "kind": "web",
+    "title": "日 WP「12式短魚雷」",
+    "url": "https://ja.wikipedia.org/wiki/12式短魚雷",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110940149",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-07VLA",
+    "kind": "web",
+    "title": "日 WP「07式垂直発射魚雷投射ロケット」",
+    "url": "https://ja.wikipedia.org/wiki/07式垂直発射魚雷投射ロケット",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110411608",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-TYPE73T",
+    "kind": "web",
+    "title": "日 WP「73式短魚雷」",
+    "url": "https://ja.wikipedia.org/wiki/73式短魚雷",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "103530424",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SSM1B",
+    "kind": "web",
+    "title": "日 WP「90式艦対艦誘導弾」",
+    "url": "https://ja.wikipedia.org/wiki/90式艦対艦誘導弾",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111567408",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-TYPE97T",
+    "kind": "web",
+    "title": "日 WP「97式短魚雷」",
+    "url": "https://ja.wikipedia.org/wiki/97式短魚雷",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "106867807",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-TYPE89T",
+    "kind": "web",
+    "title": "日 WP「89式魚雷」",
+    "url": "https://ja.wikipedia.org/wiki/89式魚雷",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110940478",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-TYPE18T",
+    "kind": "web",
+    "title": "日 WP「18式魚雷」",
+    "url": "https://ja.wikipedia.org/wiki/18式魚雷",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "108364384",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SSM12",
+    "kind": "web",
+    "title": "日 WP「12式地対艦誘導弾」",
+    "url": "https://ja.wikipedia.org/wiki/12式地対艦誘導弾",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "112175565",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-MK32",
+    "kind": "web",
+    "title": "日 WP「68式3連装短魚雷発射管」",
+    "url": "https://ja.wikipedia.org/wiki/68式3連装短魚雷発射管",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110356347",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-MK48VLS",
+    "kind": "web",
+    "title": "日 WP「Mk 48 (ミサイル発射機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mk_48_(ミサイル発射機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111673052",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-M61",
+    "kind": "web",
+    "title": "日 WP「M61 バルカン」",
+    "url": "https://ja.wikipedia.org/wiki/M61_バルカン",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111647837",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MK42",
+    "kind": "web",
+    "title": "英 WP「5-inch/54-caliber Mark 42 gun」",
+    "url": "https://en.wikipedia.org/wiki/5-inch/54-caliber_Mark_42_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1377753250",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "NW-JM61",
+    "kind": "web",
+    "title": "NavWeaps「Japan 20 mm Machine Gun JM61-M」",
+    "url": "https://navweaps.com/Weapons/WNJAP_20mm-76_Gatling.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作物。数値の引用のみ"
+  },
+  {
+    "id": "GS-MK105",
+    "kind": "web",
+    "title": "GlobalSecurity「MK-105 Magnetic Minesweeping Gear（訓練計画）」",
+    "url": "https://www.globalsecurity.org/military/library/policy/navy/ntsp/MARK105.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作物。数値の引用のみ"
+  },
+  {
+    "id": "AR-S10",
+    "kind": "web",
+    "title": "Army Recognition「MAST Asia 2017 MHI showcasing its S-10 mine hunting UUV」",
+    "url": "https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2017/mast-asia-2017-mhi-showcasing-its-s-10-mine-hunting-uuv",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作物。数値の引用のみ"
+  },
+  {
+    "id": "WK-K745",
+    "kind": "web",
+    "title": "韓 WP「청상어 어뢰」",
+    "url": "https://ko.wikipedia.org/wiki/청상어_어뢰",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "revision": "41492315",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-K745",
+    "kind": "web",
+    "title": "英 WP「K745 Blue Shark」",
+    "url": "https://en.wikipedia.org/wiki/K745_LW",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1364820948",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SSM25",
+    "kind": "web",
+    "title": "日 WP「25式地対艦誘導弾」",
+    "url": "https://ja.wikipedia.org/wiki/25式地対艦誘導弾",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "112151372",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-MK42",
+    "kind": "web",
+    "title": "日 WP「Mk 42 5インチ砲」",
+    "url": "https://ja.wikipedia.org/wiki/Mk_42_5インチ砲",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110590163",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-FCS3",
+    "kind": "web",
+    "title": "日 WP「FCS-3」",
+    "url": "https://ja.wikipedia.org/wiki/FCS-3",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111855426",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-FCS2",
+    "kind": "web",
+    "title": "日 WP「FCS-2」",
+    "url": "https://ja.wikipedia.org/wiki/FCS-2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111878670",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OPS28",
+    "kind": "web",
+    "title": "日 WP「OPS-28」",
+    "url": "https://ja.wikipedia.org/wiki/OPS-28",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111878747",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OPS24",
+    "kind": "web",
+    "title": "日 WP「OPS-24」",
+    "url": "https://ja.wikipedia.org/wiki/OPS-24",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110356636",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OPS20",
+    "kind": "web",
+    "title": "日 WP「OPS-20」",
+    "url": "https://ja.wikipedia.org/wiki/OPS-20",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110941095",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OPS18",
+    "kind": "web",
+    "title": "日 WP「OPS-18」",
+    "url": "https://ja.wikipedia.org/wiki/OPS-18",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "92424991",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OPS14",
+    "kind": "web",
+    "title": "日 WP「OPS-14」",
+    "url": "https://ja.wikipedia.org/wiki/OPS-14",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "112253014",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SONAR",
+    "kind": "web",
+    "title": "日 WP「海上自衛隊のソナー」",
+    "url": "https://ja.wikipedia.org/wiki/海上自衛隊のソナー",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "112163345",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-OQS4",
+    "kind": "web",
+    "title": "日 WP「OQS-4」",
+    "url": "https://ja.wikipedia.org/wiki/OQS-4",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "111878588",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SQS36",
+    "kind": "web",
+    "title": "日 WP「AN/SQS-17」",
+    "url": "https://ja.wikipedia.org/wiki/AN/SQS-36",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "88730986",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-UQQ2",
+    "kind": "web",
+    "title": "日 WP「AN/UQQ-2 SURTASS」",
+    "url": "https://ja.wikipedia.org/wiki/SURTASS",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "106448493",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-NOLQ2",
+    "kind": "web",
+    "title": "日 WP「NOLQ-2」",
+    "url": "https://ja.wikipedia.org/wiki/NOLQ-2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "109133907",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-NOLQ3",
+    "kind": "web",
+    "title": "日 WP「NOLQ-3」",
+    "url": "https://ja.wikipedia.org/wiki/NOLQ-3",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110356674",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-NOLR8",
+    "kind": "web",
+    "title": "日 WP「NOLR-8」",
+    "url": "https://ja.wikipedia.org/wiki/NOLR-8",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "108542639",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "OICINC-SB2112",
+    "kind": "web",
+    "title": "Oceanic Imaging Consultants「SeaBeam 2112」",
+    "url": "https://oicinc.com/multibeam_seabeam2112.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（事実の値だけを引用）"
+  },
+  {
+    "id": "NN-OQQ25",
+    "kind": "web",
+    "title": "Naval News「OKI to supply OQQ-25 towed sonars」",
+    "url": "https://www.navalnews.com/naval-news/2026/07/oki-to-supply-oqq-25-towed-sonars-for-australias-upgraded-mogami-frigates/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（事実の値だけを引用）"
+  },
+  {
+    "id": "WE-MBES",
+    "kind": "web",
+    "title": "英 WP「Multibeam echosounder」",
+    "url": "https://en.wikipedia.org/wiki/SeaBeam",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390690114",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-CSTAR",
+    "kind": "web",
+    "title": "英 WP「SSM-700K C-Star」",
+    "url": "https://en.wikipedia.org/wiki/SSM-700K_C-Star",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1382625994"
+  },
+  {
+    "id": "WE-KVLS",
+    "kind": "web",
+    "title": "英 WP「Korean vertical launching system」",
+    "url": "https://en.wikipedia.org/wiki/Korean_Vertical_Launching_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1361034151"
+  },
+  {
+    "id": "WE-HYUNMOO3",
+    "kind": "web",
+    "title": "英 WP「Hyunmoo-3」",
+    "url": "https://en.wikipedia.org/wiki/Hyunmoo-3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1373121036"
+  },
+  {
+    "id": "WE-HYUNMOO",
+    "kind": "web",
+    "title": "英 WP「Hyunmoo」",
+    "url": "https://en.wikipedia.org/wiki/Hyunmoo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1389681511"
+  },
+  {
+    "id": "WE-KSAAM",
+    "kind": "web",
+    "title": "英 WP「K-SAAM」",
+    "url": "https://en.wikipedia.org/wiki/K-SAAM",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1364818731"
+  },
+  {
+    "id": "WE-REDSHARK",
+    "kind": "web",
+    "title": "英 WP「K745A1 Red Shark」",
+    "url": "https://en.wikipedia.org/wiki/K745A1_Red_Shark",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1365645004"
+  },
+  {
+    "id": "WE-WHITESHARK",
+    "kind": "web",
+    "title": "英 WP「K731 White Shark」",
+    "url": "https://en.wikipedia.org/wiki/K731_White_Shark",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1346447212"
+  },
+  {
+    "id": "WE-KMSAM",
+    "kind": "web",
+    "title": "英 WP「M-SAM」",
+    "url": "https://en.wikipedia.org/wiki/KM-SAM",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1391384717"
+  },
+  {
+    "id": "WE-LSAM",
+    "kind": "web",
+    "title": "英 WP「L-SAM」",
+    "url": "https://en.wikipedia.org/wiki/L-SAM",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1391384607"
+  },
+  {
+    "id": "WE-SUT",
+    "kind": "web",
+    "title": "英 WP「SUT torpedo」",
+    "url": "https://en.wikipedia.org/wiki/SUT_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1381316217"
+  },
+  {
+    "id": "WE-MISTRAL",
+    "kind": "web",
+    "title": "英 WP「Mistral (missile)」",
+    "url": "https://en.wikipedia.org/wiki/Mistral_(missile)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1388191564"
+  },
+  {
+    "id": "WE-DARDO",
+    "kind": "web",
+    "title": "英 WP「DARDO」",
+    "url": "https://en.wikipedia.org/wiki/DARDO",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1389200170"
+  },
+  {
+    "id": "WE-BOFORS70",
+    "kind": "web",
+    "title": "英 WP「Bofors 40 mm L/70」",
+    "url": "https://en.wikipedia.org/wiki/Bofors_40_mm_Automatic_Gun_L/70",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1392846892"
+  },
+  {
+    "id": "WE-DC",
+    "kind": "web",
+    "title": "英 WP「Depth charge」",
+    "url": "https://en.wikipedia.org/wiki/Depth_charge",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1378370582"
+  },
+  {
+    "id": "WE-GOALKEEPER",
+    "kind": "web",
+    "title": "英 WP「Goalkeeper CIWS」",
+    "url": "https://en.wikipedia.org/wiki/Goalkeeper_CIWS",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1381285617"
+  },
+  {
+    "id": "WE-ROKNWPN",
+    "kind": "web",
+    "title": "英 WP「List of Republic of Korea Navy weaponry」",
+    "url": "https://en.wikipedia.org/wiki/List_of_Republic_of_Korea_Navy_weaponry",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1380236764"
+  },
+  {
+    "id": "WE-HWIA",
+    "kind": "web",
+    "title": "英 WP「Hyundai WIA」",
+    "url": "https://en.wikipedia.org/wiki/Hyundai_WIA",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1390865569"
+  },
+  {
+    "id": "WK-CSTAR",
+    "kind": "web",
+    "title": "韓 WP「SSM-700K 해성」",
+    "url": "https://ko.wikipedia.org/wiki/SSM-700K_해성",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41268301"
+  },
+  {
+    "id": "WK-KVLS",
+    "kind": "web",
+    "title": "韓 WP「한국형 수직발사체계」",
+    "url": "https://ko.wikipedia.org/wiki/한국형_수직발사체계",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41918936"
+  },
+  {
+    "id": "WK-HYUNMOO3",
+    "kind": "web",
+    "title": "韓 WP「현무-3」",
+    "url": "https://ko.wikipedia.org/wiki/현무-3",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41880766"
+  },
+  {
+    "id": "WK-HYUNMOO4",
+    "kind": "web",
+    "title": "韓 WP「현무-4」",
+    "url": "https://ko.wikipedia.org/wiki/현무-4",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41480451"
+  },
+  {
+    "id": "WK-KSAAM",
+    "kind": "web",
+    "title": "韓 WP「해궁」",
+    "url": "https://ko.wikipedia.org/wiki/해궁",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41880775"
+  },
+  {
+    "id": "WK-TIGERSHARK",
+    "kind": "web",
+    "title": "韓 WP「범상어 어뢰」",
+    "url": "https://ko.wikipedia.org/wiki/범상어_어뢰",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "41923211"
+  },
+  {
+    "id": "WK-HAERYONG",
+    "kind": "web",
+    "title": "韓 WP「해룡 (미사일)」",
+    "url": "https://ko.wikipedia.org/wiki/해룡_(미사일)",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "39428275"
+  },
+  {
+    "id": "WK-CIWS2",
+    "kind": "web",
+    "title": "韓 WP「CIWS-II」",
+    "url": "https://ko.wikipedia.org/wiki/CIWS-II",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "revision": "42756616"
+  },
+  {
+    "id": "CSIS-HS2",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Haeseong II」",
+    "url": "https://missilethreat.csis.org/missile/haeseong-ii/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "CSIS-HS3",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Haeseong III」",
+    "url": "https://missilethreat.csis.org/missile/haeseong-iii/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "TWZ-KVLS",
+    "kind": "web",
+    "title": "TWZ「South Korea’s New Destroyer Is Designed To Fire Ballistic Missiles」",
+    "url": "https://www.twz.com/news-features/south-koreas-new-destroyer-is-designed-to-fire-ballistic-missiles",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "NAVWEAPS-EMERLEC",
+    "kind": "web",
+    "title": "NavWeaps「30 mm Emerlec-30」",
+    "url": "https://navweaps.com/Weapons/WNUS_30mm_Emerlec.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "WSN-EMERLEC",
+    "kind": "web",
+    "title": "Weaponsystems.net「30mm Emerlec EE-30」",
+    "url": "https://weaponsystems.net/system/1555-30mm%20Emerlec%20EE-30",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "NAVWEAPS-BREDA40",
+    "kind": "web",
+    "title": "NavWeaps「40 mm/70 Breda」",
+    "url": "https://navweaps.com/Weapons/WNIT_4cm-70_Breda.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "ASIAE-WIA",
+    "kind": "web",
+    "title": "アジア経済（韓国）「At the Naval Gun Factory」",
+    "url": "https://www.asiae.co.kr/en/article/2021070512104068269",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "WE-MW08",
+    "kind": "web",
+    "title": "英 WP「MW08」",
+    "url": "https://en.wikipedia.org/wiki/MW08",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1206939562",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SMART-L",
+    "kind": "web",
+    "title": "英 WP「SMART-L」",
+    "url": "https://en.wikipedia.org/wiki/SMART-L",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390979865",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MFSTAR",
+    "kind": "web",
+    "title": "英 WP「EL/M-2248 MF-STAR」",
+    "url": "https://en.wikipedia.org/wiki/EL/M-2248_MF-STAR",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1354887347",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MASS",
+    "kind": "web",
+    "title": "英 WP「Multi Ammunition Softkill System」",
+    "url": "https://en.wikipedia.org/wiki/Multi_Ammunition_Softkill_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1368842018",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-STIR",
+    "kind": "web",
+    "title": "英 WP「STIR (radar)」",
+    "url": "https://en.wikipedia.org/wiki/STIR_(radar)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1334239172",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RT-STIR",
+    "kind": "web",
+    "title": "Radartutorial「STIR」",
+    "url": "https://www.radartutorial.eu/19.kartei/07.naval/karte068.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "RT-DA08",
+    "kind": "web",
+    "title": "Radartutorial「DA 08」",
+    "url": "https://www.radartutorial.eu/19.kartei/07.naval/karte074.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "RT-SPS95K",
+    "kind": "web",
+    "title": "Radartutorial「SPS-95K」",
+    "url": "https://www.radartutorial.eu/19.kartei/07.naval/karte031.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "RT-ST1802",
+    "kind": "web",
+    "title": "Radartutorial「ST1802」",
+    "url": "https://www.radartutorial.eu/19.kartei/11.ancient2/karte094.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "RT-S1810",
+    "kind": "web",
+    "title": "Radartutorial「S 1810」",
+    "url": "https://www.radartutorial.eu/19.kartei/11.ancient4/karte067.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "SAAB-CEROS200",
+    "kind": "web",
+    "title": "Saab「CEROS 200」製品資料",
+    "url": "https://www.saab.com/contentassets/669f85167100453889741aff1fb6cd2d/ceros-200.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "MP-PHS32",
+    "kind": "web",
+    "title": "Military Periscope「PHS-32」",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/sonars/phs-32/overview",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "MP-CSU83",
+    "kind": "web",
+    "title": "Military Periscope「CSU 83」",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/sonars/csu-83/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "MP-DSQS21",
+    "kind": "web",
+    "title": "Military Periscope「DSQS-21」",
+    "url": "https://www.militaryperiscope.com/weapons/electronics/sonars/dsqs-21/overview/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "NN-PKG-PIP",
+    "kind": "web",
+    "title": "Naval News「PKG の性能向上」（2024）",
+    "url": "https://www.navalnews.com/naval-news/2024/12/hj-heavy-industries-to-upgrade-rok-navys-pkg-patrol-vessels/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "NN-DOKDO-PIP",
+    "kind": "web",
+    "title": "Naval News「独島の性能向上」（2024）",
+    "url": "https://www.navalnews.com/naval-news/2024/10/south-korea-to-upgrade-its-amphibious-assault-ship-roks-dokdo/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "NN-KR-EW2",
+    "kind": "web",
+    "title": "Naval News「韓国海軍の次期電子戦装置」（2022）",
+    "url": "https://www.navalnews.com/naval-news/2022/09/south-korean-companies-zero-in-on-rok-navy-ew-program/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "JANES-SPS550K",
+    "kind": "web",
+    "title": "Janes「仁川級のレーダー性能向上」（2025）",
+    "url": "https://www.janes.com/osint-insights/defence-news/c4isr/south-korea-upgrades-navys-incheon-class-frigate-radar",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "DM-SPS550K",
+    "kind": "web",
+    "title": "Defense Mirror「仁川級の捜索レーダー改修」（2025）",
+    "url": "https://defensemirror.com/news/39853/South_Korea___s_DAPA_Finishes_Incheon_Class_Frigate_Search_Radar_Upgrade",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "MAILY-SPS540K",
+    "kind": "web",
+    "title": "쉘든의 밀리터리「SPS-540K/560K」（個人の配信記事）",
+    "url": "https://maily.so/sheldon/posts/y92ze9jnoep",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "MAILY-SPS550K",
+    "kind": "web",
+    "title": "쉘든의 밀리터리「SPS-550K」（個人の配信記事）",
+    "url": "https://maily.so/sheldon/posts/4wdr9jx9zlx",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "ASIAE-STX",
+    "kind": "web",
+    "title": "アジア経済「STX 엔진のレーダー」（2026）",
+    "url": "https://view.asiae.co.kr/article/2026032508583459462",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "IMAEIL-SONAR",
+    "kind": "web",
+    "title": "毎日新聞（大邱）「LIG ネクスワンのソナー」（2024）",
+    "url": "https://www.imaeil.com/page/view/2024112713420903488",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "DAUM-SONATA",
+    "kind": "web",
+    "title": "Daum「韓国の艦艇用電子戦装置の国産化」",
+    "url": "https://v.daum.net/v/8BniC6j3cp",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "NAMU-SQR220K",
+    "kind": "web",
+    "title": "ナムウィキ「SQR-220K」（利用者編集の Wiki）",
+    "url": "https://namu.moe/w/SQR-220K",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "SEAFORCES-ULSAN",
+    "kind": "web",
+    "title": "Seaforces「Ulsan class frigate」",
+    "url": "https://www.seaforces.org/marint/Republic-Korea-Navy/Frigate/Ulsan-class-FF.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件（事実の数値だけを引用）"
+  },
+  {
+    "id": "WE-HF3",
+    "kind": "web",
+    "title": "英 WP「Hsiung Feng III」",
+    "url": "https://en.wikipedia.org/wiki/Hsiung_Feng_III",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1335053885",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-HF3",
+    "kind": "web",
+    "title": "中 WP「雄風三型反艦飛彈」",
+    "url": "https://zh.wikipedia.org/wiki/雄風三型反艦飛彈",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "95709182",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "CSIS-HF3",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Hsiung Feng III」",
+    "url": "https://missilethreat.csis.org/missile/hsiung-feng-iii/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の事実だけを引用）"
+  },
+  {
+    "id": "WE-HF2",
+    "kind": "web",
+    "title": "英 WP「Hsiung Feng II」",
+    "url": "https://en.wikipedia.org/wiki/Hsiung_Feng_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1333627760",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-HF2",
+    "kind": "web",
+    "title": "中 WP「雄風二型反艦飛彈」",
+    "url": "https://zh.wikipedia.org/wiki/雄風二型反艦飛彈",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "91645938",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "CSIS-HF2",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Hsiung Feng II」",
+    "url": "https://missilethreat.csis.org/missile/hsiung-feng-ii/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の事実だけを引用）"
+  },
+  {
+    "id": "WE-HF1",
+    "kind": "web",
+    "title": "英 WP「Hsiung Feng I」",
+    "url": "https://en.wikipedia.org/wiki/Hsiung_Feng_I",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1308668251",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-HF1",
+    "kind": "web",
+    "title": "中 WP「雄風一型反艦飛彈」",
+    "url": "https://zh.wikipedia.org/wiki/雄風一型反艦飛彈",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "91645933",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-TC2",
+    "kind": "web",
+    "title": "英 WP「Sky Sword II」",
+    "url": "https://en.wikipedia.org/wiki/Sky_Sword_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1368817156",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-TC2",
+    "kind": "web",
+    "title": "中 WP「天劍二型飛彈」",
+    "url": "https://zh.wikipedia.org/wiki/天劍二型飛彈",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "91645705",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-TC2N",
+    "kind": "web",
+    "title": "中 WP「海劍二防空飛彈系統」",
+    "url": "https://zh.wikipedia.org/wiki/海劍二防空飛彈系統",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "96108111",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SEAORYX",
+    "kind": "web",
+    "title": "英 WP「Sea Oryx」",
+    "url": "https://en.wikipedia.org/wiki/Sea_Oryx",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1337515435",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-SEAORYX",
+    "kind": "web",
+    "title": "中 WP「海劍羚飛彈系統」",
+    "url": "https://zh.wikipedia.org/wiki/海劍羚飛彈系統",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "91645804",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-T75",
+    "kind": "web",
+    "title": "中 WP「T-75 20毫米機砲」",
+    "url": "https://zh.wikipedia.org/wiki/T-75_20毫米機砲",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "90021125",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-T74",
+    "kind": "web",
+    "title": "中 WP「T74排用機槍」",
+    "url": "https://zh.wikipedia.org/wiki/T74排用機槍",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "revision": "95670390",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MIM72",
+    "kind": "web",
+    "title": "英 WP「MIM-72 Chaparral」",
+    "url": "https://en.wikipedia.org/wiki/MIM-72_Chaparral",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1381002003",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TVBS-HUAYANG",
+    "kind": "web",
+    "title": "TVBS 新聞網「國造「華陽」垂直發射系統曝光」（2025-07-18）",
+    "url": "https://news.tvbs.com.tw/politics/2922608",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "各サイトの利用条件による（数値の事実だけを引用）"
+  },
+  {
+    "id": "WE-BOFORS-L60",
+    "kind": "web",
+    "title": "英 WP「Bofors 40 mm L/60 gun」",
+    "url": "https://en.wikipedia.org/wiki/Bofors_40_mm_L/60_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1389251690",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-MPQ90",
+    "kind": "web",
+    "title": "英 WP「CS/MPQ-90 Bee Eye」",
+    "url": "https://en.wikipedia.org/wiki/CS/MPQ-90_Bee_Eye",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1379793889",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-T997",
+    "kind": "web",
+    "title": "英 WP「Type 997 Artisan radar」",
+    "url": "https://en.wikipedia.org/wiki/Type_997_Artisan_radar",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1368247321",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NA30S",
+    "kind": "web",
+    "title": "英 WP「NA-30S Mk2」",
+    "url": "https://en.wikipedia.org/wiki/NA-30S_Mk2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1353802470",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "LDO-NA30S",
+    "kind": "web",
+    "title": "Leonardo「NA-30S MK2」資料（MM08444 03-20）",
+    "url": "https://electronics.leonardo.com/documents/16277707/18395518/NA30S_MK2_LQ_mm08444_.pdf?t=1633694024304",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "LDO-RADAR",
+    "kind": "web",
+    "title": "Leonardo「Radar Systems」資料（MM08027 10-22）",
+    "url": "https://electronics.leonardo.com/documents/16277707/0/Radar+Systems+(MM08027+10-22).pdf?t=1680261832552",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "FI-CASTOR",
+    "kind": "web",
+    "title": "Forecast International「Castor 2B/C/J」（2003-05、2004 年に保管扱い）",
+    "url": "https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=746",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "RT-CASTOR2",
+    "kind": "web",
+    "title": "Radartutorial「Castor 2」",
+    "url": "https://www.radartutorial.eu/19.kartei/07.naval/karte081.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "MP-DRBV26",
+    "kind": "web",
+    "title": "Military Periscope「DRBV 26 Jupiter II」（公開の冒頭部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/drbv-26-jupiter-ii/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "MP-TRITONG",
+    "kind": "web",
+    "title": "Military Periscope「TRS 3050 Triton G」（公開の冒頭部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/trs-3050-triton-g/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "MP-ZW07",
+    "kind": "web",
+    "title": "Military Periscope「ZW07」（公開の冒頭部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/zw07/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "MP-DUUX5",
+    "kind": "web",
+    "title": "Military Periscope「DUUX 5 Fenelon」（公開の冒頭部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/sonars/duux-5-fenelon/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "THALES-CAPTAS1",
+    "kind": "web",
+    "title": "Thales「CAPTAS-1」の解説",
+    "url": "https://www.thalesgroup.com/en/news-centre/insights/defence/naval/captas-1-revolutionising-anti-submarine-warfare-small-vessels",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "SAFRAN-PASEONS",
+    "kind": "web",
+    "title": "Safran「PASEO NS」製品頁",
+    "url": "https://www.safran-group.com/fr/produits-services/paseo-ns-systeme-electro-optique-surveillance-conduite-tir-application-navales",
+    "retrieved": "2026-12-23",
+    "lang": "fr",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "ELBIT-UWSIGINT",
+    "kind": "web",
+    "title": "Elbit Systems「Underwater SIGINT」",
+    "url": "https://elbitsystems.com/naval/naval-ew-sigint/esm-elint-comint/underwater-sigint",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用の範囲で事実のみ。本文は転載しない"
+  },
+  {
+    "id": "WE-KH35",
+    "kind": "web",
+    "title": "英 WP「Kh-35」",
+    "url": "https://en.wikipedia.org/wiki/Kh-35",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1390395835"
+  },
+  {
+    "id": "WR-KH35",
+    "kind": "web",
+    "title": "露 WP「Х-35」",
+    "url": "https://ru.wikipedia.org/wiki/Х-35",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156343416"
+  },
+  {
+    "id": "WR-RBU1200",
+    "kind": "web",
+    "title": "露 WP「РБУ-1200」",
+    "url": "https://ru.wikipedia.org/wiki/РБУ-1200",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "153174775"
+  },
+  {
+    "id": "WE-AK230",
+    "kind": "web",
+    "title": "英 WP「AK-230」",
+    "url": "https://en.wikipedia.org/wiki/AK-230",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1362810336"
+  },
+  {
+    "id": "WR-AK230",
+    "kind": "web",
+    "title": "露 WP「АК-230」",
+    "url": "https://ru.wikipedia.org/wiki/АК-230",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "152263137"
+  },
+  {
+    "id": "WE-IGLA",
+    "kind": "web",
+    "title": "英 WP「9K38 Igla」",
+    "url": "https://en.wikipedia.org/wiki/9K38_Igla",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1390932761"
+  },
+  {
+    "id": "WR-IGLA",
+    "kind": "web",
+    "title": "露 WP「Игла (ПЗРК)」",
+    "url": "https://ru.wikipedia.org/wiki/Игла_(переносной_зенитный_ракетный_комплекс)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "151347938"
+  },
+  {
+    "id": "WE-VERBA",
+    "kind": "web",
+    "title": "英 WP「9K333 Verba」",
+    "url": "https://en.wikipedia.org/wiki/9K333_Verba",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1390060628"
+  },
+  {
+    "id": "WR-VERBA",
+    "kind": "web",
+    "title": "露 WP「Верба (ПЗРК)」",
+    "url": "https://ru.wikipedia.org/wiki/Верба_(переносной_зенитный_ракетный_комплекс)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156260885"
+  },
+  {
+    "id": "WE-BULAVA",
+    "kind": "web",
+    "title": "英 WP「RSM-56 Bulava」",
+    "url": "https://en.wikipedia.org/wiki/RSM-56_Bulava",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1389701958"
+  },
+  {
+    "id": "WE-RPK2",
+    "kind": "web",
+    "title": "英 WP「RPK-2 Viyuga」",
+    "url": "https://en.wikipedia.org/wiki/RPK-2_Viyuga",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1379704173"
+  },
+  {
+    "id": "WR-RPK2",
+    "kind": "web",
+    "title": "露 WP「РПК-2 «Вьюга»」",
+    "url": "https://ru.wikipedia.org/wiki/РПК-2_«Вьюга»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "155888357"
+  },
+  {
+    "id": "WE-RPK6",
+    "kind": "web",
+    "title": "英 WP「RPK-6 Vodopad」",
+    "url": "https://en.wikipedia.org/wiki/RPK-6_Vodopad",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1368943214"
+  },
+  {
+    "id": "WR-RPK6",
+    "kind": "web",
+    "title": "露 WP「РПК-6М «Водопад»」",
+    "url": "https://ru.wikipedia.org/wiki/РПК-6М_«Водопад»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156331345"
+  },
+  {
+    "id": "WE-P700",
+    "kind": "web",
+    "title": "英 WP「P-700 Granit」",
+    "url": "https://en.wikipedia.org/wiki/P-700_Granit",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1370296173"
+  },
+  {
+    "id": "WR-P700",
+    "kind": "web",
+    "title": "露 WP「П-700 «Гранит»」",
+    "url": "https://ru.wikipedia.org/wiki/П-700_«Гранит»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156360987"
+  },
+  {
+    "id": "WE-POSEIDON",
+    "kind": "web",
+    "title": "英 WP「Poseidon (unmanned underwater vehicle)」",
+    "url": "https://en.wikipedia.org/wiki/Status-6_Oceanic_Multipurpose_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1392467186"
+  },
+  {
+    "id": "WR-POSEIDON",
+    "kind": "web",
+    "title": "露 WP「Посейдон (подводный аппарат)」",
+    "url": "https://ru.wikipedia.org/wiki/Посейдон_(подводный_аппарат)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "155538857"
+  },
+  {
+    "id": "WE-3S14",
+    "kind": "web",
+    "title": "英 WP「3S14」",
+    "url": "https://en.wikipedia.org/wiki/3S14",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1385577991"
+  },
+  {
+    "id": "WE-ZIRCON",
+    "kind": "web",
+    "title": "英 WP「3M22 Zircon」",
+    "url": "https://en.wikipedia.org/wiki/3M22_Zircon",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1386976857"
+  },
+  {
+    "id": "WE-ONIKS",
+    "kind": "web",
+    "title": "英 WP「P-800 Oniks」",
+    "url": "https://en.wikipedia.org/wiki/P-800_Oniks",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1386766863"
+  },
+  {
+    "id": "WR-ONIKS",
+    "kind": "web",
+    "title": "露 WP「П-800 «Оникс»」",
+    "url": "https://ru.wikipedia.org/wiki/П-800_«Оникс»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "151962890"
+  },
+  {
+    "id": "WE-RK55",
+    "kind": "web",
+    "title": "英 WP「RK-55」",
+    "url": "https://en.wikipedia.org/wiki/RK-55",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1384168808"
+  },
+  {
+    "id": "WR-GRANAT",
+    "kind": "web",
+    "title": "露 WP「С-10 «Гранат»」",
+    "url": "https://ru.wikipedia.org/wiki/С-10_«Гранат»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156088967"
+  },
+  {
+    "id": "WE-STRELA2",
+    "kind": "web",
+    "title": "英 WP「9K32 Strela-2」",
+    "url": "https://en.wikipedia.org/wiki/9K32_Strela-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1389503781"
+  },
+  {
+    "id": "WE-STRELA3",
+    "kind": "web",
+    "title": "英 WP「9K34 Strela-3」",
+    "url": "https://en.wikipedia.org/wiki/9K34_Strela-3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1380479640"
+  },
+  {
+    "id": "WE-P1000",
+    "kind": "web",
+    "title": "英 WP「P-500 Bazalt / P-1000 Vulkan」",
+    "url": "https://en.wikipedia.org/wiki/P-1000_Vulkan",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1354196137"
+  },
+  {
+    "id": "WR-P1000",
+    "kind": "web",
+    "title": "露 WP「П-1000 «Вулкан»」",
+    "url": "https://ru.wikipedia.org/wiki/П-1000_«Вулкан»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156360988"
+  },
+  {
+    "id": "WR-OSAM",
+    "kind": "web",
+    "title": "露 WP「Оса-М」",
+    "url": "https://ru.wikipedia.org/wiki/Оса-М",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156322915"
+  },
+  {
+    "id": "WE-RBU6000",
+    "kind": "web",
+    "title": "英 WP「RBU-6000」",
+    "url": "https://en.wikipedia.org/wiki/RBU-6000",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1374973465"
+  },
+  {
+    "id": "WR-RBU6000",
+    "kind": "web",
+    "title": "露 WP「РБУ-6000」",
+    "url": "https://ru.wikipedia.org/wiki/РБУ-6000",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "148235851"
+  },
+  {
+    "id": "WE-AK100",
+    "kind": "web",
+    "title": "英 WP「AK-100 (naval gun)」",
+    "url": "https://en.wikipedia.org/wiki/AK-100_(naval_gun)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1380071734"
+  },
+  {
+    "id": "WR-AK100",
+    "kind": "web",
+    "title": "露 WP「АК-100」",
+    "url": "https://ru.wikipedia.org/wiki/АК-100",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "136048919"
+  },
+  {
+    "id": "WE-METEL",
+    "kind": "web",
+    "title": "英 WP「Metel Anti-Ship Complex」",
+    "url": "https://en.wikipedia.org/wiki/SS-N-14_Silex",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1379637679"
+  },
+  {
+    "id": "WR-RASTRUB",
+    "kind": "web",
+    "title": "露 WP「Раструб-Б」",
+    "url": "https://ru.wikipedia.org/wiki/Раструб-Б",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "148235690"
+  },
+  {
+    "id": "WE-TOR",
+    "kind": "web",
+    "title": "英 WP「Tor missile system（3K95 Kinzhal の節）」",
+    "url": "https://en.wikipedia.org/wiki/3K95_Kinzhal",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1391281500"
+  },
+  {
+    "id": "WR-KINZHAL",
+    "kind": "web",
+    "title": "露 WP「Кинжал (зенитный ракетный комплекс)」",
+    "url": "https://ru.wikipedia.org/wiki/Кинжал_(зенитный_ракетный_комплекс)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "151059116"
+  },
+  {
+    "id": "WR-21K",
+    "kind": "web",
+    "title": "露 WP「21-КМ（21-К）」",
+    "url": "https://ru.wikipedia.org/wiki/21-КМ",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "152841454"
+  },
+  {
+    "id": "WR-A190",
+    "kind": "web",
+    "title": "露 WP「А-190」",
+    "url": "https://ru.wikipedia.org/wiki/А-190",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "155925732"
+  },
+  {
+    "id": "WR-A192",
+    "kind": "web",
+    "title": "露 WP「А-192」",
+    "url": "https://ru.wikipedia.org/wiki/А-192",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "155924633"
+  },
+  {
+    "id": "WR-REDUT",
+    "kind": "web",
+    "title": "露 WP「Редут (зенитный ракетный комплекс)」",
+    "url": "https://ru.wikipedia.org/wiki/Редут_(зенитный_ракетный_комплекс)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "151952018"
+  },
+  {
+    "id": "WR-PAKET",
+    "kind": "web",
+    "title": "露 WP「Пакет-НК」",
+    "url": "https://ru.wikipedia.org/wiki/Пакет-НК",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "146369719"
+  },
+  {
+    "id": "WE-P120",
+    "kind": "web",
+    "title": "英 WP「P-120 Malakhit」",
+    "url": "https://en.wikipedia.org/wiki/P-120_Malakhit",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1387341374"
+  },
+  {
+    "id": "WE-P270",
+    "kind": "web",
+    "title": "英 WP「P-270 Moskit」",
+    "url": "https://en.wikipedia.org/wiki/P-270_Moskit",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1390133346"
+  },
+  {
+    "id": "WR-P270",
+    "kind": "web",
+    "title": "露 WP「П-270」",
+    "url": "https://ru.wikipedia.org/wiki/П-270",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156099887"
+  },
+  {
+    "id": "WE-P15",
+    "kind": "web",
+    "title": "英 WP「P-15 Termit」",
+    "url": "https://en.wikipedia.org/wiki/P-15_Termit",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1391167247"
+  },
+  {
+    "id": "WR-P15",
+    "kind": "web",
+    "title": "露 WP「П-15」",
+    "url": "https://ru.wikipedia.org/wiki/П-15",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "154110425"
+  },
+  {
+    "id": "WR-AK725",
+    "kind": "web",
+    "title": "露 WP「АК-725」",
+    "url": "https://ru.wikipedia.org/wiki/АК-725",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "153559986"
+  },
+  {
+    "id": "WR-AK306",
+    "kind": "web",
+    "title": "露 WP「АК-306」",
+    "url": "https://ru.wikipedia.org/wiki/АК-306",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "152189343"
+  },
+  {
+    "id": "WR-2M3",
+    "kind": "web",
+    "title": "露 WP「2М-3」",
+    "url": "https://ru.wikipedia.org/wiki/2М-3",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "153216574"
+  },
+  {
+    "id": "WR-GRADM",
+    "kind": "web",
+    "title": "露 WP「А-215」",
+    "url": "https://ru.wikipedia.org/wiki/А-215",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "155556801"
+  },
+  {
+    "id": "WE-BM21",
+    "kind": "web",
+    "title": "英 WP「BM-21 Grad」",
+    "url": "https://en.wikipedia.org/wiki/BM-21_Grad",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1389289275"
+  },
+  {
+    "id": "MIL-266M",
+    "kind": "web",
+    "title": "Мілітарний「Морський тральщик “Черкаси” U-311」",
+    "url": "https://militarnyi.com/uk/articles/morskyj-tralshhyk-cherkasy-u311/",
+    "retrieved": "2026-12-23",
+    "lang": "uk",
+    "license": "© 媒体（事実のみ参照）"
+  },
+  {
+    "id": "DIC-1265",
+    "kind": "web",
+    "title": "Академик（露 WP の写し）「Тральщики проекта 1265」",
+    "url": "https://dic.academic.ru/dic.nsf/ruwiki/1878367",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-MRG1",
+    "kind": "web",
+    "title": "露 WP「МРГ-1」",
+    "url": "https://ru.wikipedia.org/wiki/МРГ-1",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "147806104"
+  },
+  {
+    "id": "WE-OTVET",
+    "kind": "web",
+    "title": "英 WP「Otvet」",
+    "url": "https://en.wikipedia.org/wiki/Otvet",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1380055537"
+  },
+  {
+    "id": "WR-UGST",
+    "kind": "web",
+    "title": "露 WP「УГСТ」",
+    "url": "https://ru.wikipedia.org/wiki/УГСТ",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "146271635"
+  },
+  {
+    "id": "WE-TYPE53",
+    "kind": "web",
+    "title": "英 WP「Type 53 torpedo」",
+    "url": "https://en.wikipedia.org/wiki/Type_53_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1337515822"
+  },
+  {
+    "id": "WE-YU4",
+    "kind": "web",
+    "title": "英 WP「Yu-4 torpedo」",
+    "url": "https://en.wikipedia.org/wiki/Yu-4_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1377906178"
+  },
+  {
+    "id": "WE-YU1",
+    "kind": "web",
+    "title": "英 WP「Yu-1 torpedo」",
+    "url": "https://en.wikipedia.org/wiki/Yu-1_torpedo",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1262516593"
+  },
+  {
+    "id": "MP-AMD1000",
+    "kind": "web",
+    "title": "Military Periscope「AMD-1000 bottom influence mine」",
+    "url": "https://www.militaryperiscope.com/weapons/naval-minestorpedoes/mines/amd-1000-bottom-influence-mine/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "© GovExec（事実のみ参照）"
+  },
+  {
+    "id": "VALKA-AMD",
+    "kind": "web",
+    "title": "valka.cz「AMD-500, AMD-1000」",
+    "url": "https://www.armedconflicts.com/AMD-500-AMD-1000-t104163",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確かめていない（事実のみ参照）"
+  },
+  {
+    "id": "WE-KPV",
+    "kind": "web",
+    "title": "英 WP「KPV heavy machine gun」",
+    "url": "https://en.wikipedia.org/wiki/KPV_heavy_machine_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391101541",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-FURKE",
+    "kind": "web",
+    "title": "露 WP「Фуркэ」",
+    "url": "https://ru.wikipedia.org/wiki/Фуркэ",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "147989764",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-PODKAT",
+    "kind": "web",
+    "title": "露 WP「Подкат」",
+    "url": "https://ru.wikipedia.org/wiki/Подкат_(радиолокационная_станция)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "146481039",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-FREGAT-MA",
+    "kind": "web",
+    "title": "露 WP「Фрегат-МА」",
+    "url": "https://ru.wikipedia.org/wiki/Фрегат-МА_(радиолокационная_станция)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "140502901",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-MR103",
+    "kind": "web",
+    "title": "露 WP「МР-103」",
+    "url": "https://ru.wikipedia.org/wiki/МР-103",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "154096179",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-ZASLON",
+    "kind": "web",
+    "title": "露 WP「Заслон」",
+    "url": "https://ru.wikipedia.org/wiki/Заслон_(корабельный_радиолокационный_комплекс)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "152704802",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-3R41-RLS",
+    "kind": "web",
+    "title": "露 WP「3Р41」",
+    "url": "https://ru.wikipedia.org/wiki/3Р41_(радиолокационная_станция)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "154729971",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-BAGIRA",
+    "kind": "web",
+    "title": "露 WP「МР-123-02/3」",
+    "url": "https://ru.wikipedia.org/wiki/МР-123-02/3_(радиолокационная_станция)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "138296568",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-PUMA",
+    "kind": "web",
+    "title": "露 WP「Пума（РЛСУ）」",
+    "url": "https://ru.wikipedia.org/wiki/Пума_(РЛСУ)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "136368759",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-DON",
+    "kind": "web",
+    "title": "露 WP「Дон（レーダー）」",
+    "url": "https://ru.wikipedia.org/wiki/Дон_(радиолокационная_станция)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "138451215",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-PR1155",
+    "kind": "web",
+    "title": "露 WP「1155 型大型対潜艦」",
+    "url": "https://ru.wikipedia.org/wiki/Большие_противолодочные_корабли_проекта_1155",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "156083339",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-PARCHIM",
+    "kind": "web",
+    "title": "英 WP「Parchim-class corvette」",
+    "url": "https://en.wikipedia.org/wiki/Parchim-class_corvette",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1387637519",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-TALWAR",
+    "kind": "web",
+    "title": "英 WP「Talwar-class frigate」",
+    "url": "https://en.wikipedia.org/wiki/Talwar-class_frigate",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1388077006",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NATO-NAMES",
+    "kind": "web",
+    "title": "英 WP「List of NATO reporting names for equipment」",
+    "url": "https://en.wikipedia.org/wiki/List_of_NATO_reporting_names_for_equipment",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1387405565",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-RADARLIST",
+    "kind": "web",
+    "title": "英 WP「List of radars」",
+    "url": "https://en.wikipedia.org/wiki/List_of_radars",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1383471331",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "QSL-SOVRADAR",
+    "kind": "web",
+    "title": "QSL.net（N9ZIA）「Soviet Radars」",
+    "url": "https://www.qsl.net/n/n9zia/soviet_radars.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RT-MR123",
+    "kind": "web",
+    "title": "radartutorial「МР-123 Вымпел」",
+    "url": "https://www.radartutorial.eu/19.kartei/11.ancient7/karte090.ru.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RT-3TS25E",
+    "kind": "web",
+    "title": "radartutorial「3Ts-25E」",
+    "url": "https://www.radartutorial.eu/19.kartei/07.naval2/en/karte006.en.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "ROE-RADAR",
+    "kind": "web",
+    "title": "Rosoboronexport の艦載電子装置カタログ（3Ts-25E・Vaygach-U の頁。key.aero に置かれた写し）",
+    "url": "https://www.key.aero/sites/keyaero/files/comment_forum/2010/07/20/3Ts-25E%20Garpun%20radar.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RUSARMY-MR800",
+    "kind": "web",
+    "title": "RusArmy「МР-800」",
+    "url": "https://rusarmy.com/pvo/pvo_vmf/rls_mr-800.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RUSARMY-GARPUN",
+    "kind": "web",
+    "title": "RusArmy「Гарпун-Б」",
+    "url": "https://rusarmy.com/pvo/pvo_vmf/rls_garpun-b.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "WUNDER-1164",
+    "kind": "web",
+    "title": "wunderwaffe「1164 型の兵装」",
+    "url": "https://wunderwaffe.narod.ru/WeaponBook/1164/04.htm",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "ANDKIN-1164",
+    "kind": "web",
+    "title": "and-kin2008「пр.1164」",
+    "url": "http://and-kin2008.narod.ru/pr1164.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "ANDKIN-1234",
+    "kind": "web",
+    "title": "and-kin2008「пр.1234」",
+    "url": "https://and-kin2008.narod.ru/pr1234.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "ANDKIN-266",
+    "kind": "web",
+    "title": "and-kin2008「пр.266」（205 型・266 型の MR-104 の記述）",
+    "url": "https://and-kin2008.narod.ru/pr266.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "ANDKIN-20380",
+    "kind": "web",
+    "title": "and-kin2008「пр.20380」",
+    "url": "https://and-kin2008.narod.ru/pr20380.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "MISSILERY-URAN",
+    "kind": "web",
+    "title": "missilery.info「Уран」",
+    "url": "https://missilery.info/missile/uran",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "MP-PEELPAIR",
+    "kind": "web",
+    "title": "Military Periscope「Peel Pair」（公開部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/peel-pair/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "MP-STRUTPAIR",
+    "kind": "web",
+    "title": "Military Periscope「Strut Pair」（公開部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/strut-pair/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "WE-T351",
+    "kind": "web",
+    "title": "英 WP「Type 351 Radar」",
+    "url": "https://en.wikipedia.org/wiki/Type_351_Radar",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1226355236",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "NE-NAJIN",
+    "kind": "web",
+    "title": "Naval Encyclopedia「Najin class frigate」",
+    "url": "https://naval-encyclopedia.com/cold-war/north-korea/najin-class-frigate.php",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の参照のみ）"
+  },
+  {
+    "id": "WE-USTINOV",
+    "kind": "web",
+    "title": "英 WP「Russian cruiser Marshal Ustinov」",
+    "url": "https://en.wikipedia.org/wiki/Russian_cruiser_Marshal_Ustinov",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1385910580"
+  },
+  {
+    "id": "WE-MOMA",
+    "kind": "web",
+    "title": "英 WP「Moma-class survey ship」",
+    "url": "https://en.wikipedia.org/wiki/Moma-class_survey_ship",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "revision": "1392982803"
+  },
+  {
+    "id": "WR-971",
+    "kind": "web",
+    "title": "露 WP「Подводные лодки проекта 971 «Щука-Б»」",
+    "url": "https://ru.wikipedia.org/wiki/Подводные_лодки_проекта_971_«Щука-Б»",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "156103457"
+  },
+  {
+    "id": "WR-POLINOM",
+    "kind": "web",
+    "title": "露 WP「Полином (гидроакустическая станция)」",
+    "url": "https://ru.wikipedia.org/wiki/Полином_(ГАК)",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "93442136"
+  },
+  {
+    "id": "WR-864",
+    "kind": "web",
+    "title": "露 WP「Разведывательные корабли проекта 864」",
+    "url": "https://ru.wikipedia.org/wiki/Разведывательные_корабли_проекта_864",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "revision": "154124912"
+  },
+  {
+    "id": "RSHIPS-1124",
+    "kind": "web",
+    "title": "russianships.info「Project 1124」",
+    "url": "https://russianships.info/eng/warships/project_1124.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-1155",
+    "kind": "web",
+    "title": "russianships.info「Project 1155」",
+    "url": "https://russianships.info/eng/warships/project_1155.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-1164",
+    "kind": "web",
+    "title": "russianships.info「Project 1164」",
+    "url": "https://russianships.info/eng/warships/project_1164.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-1265",
+    "kind": "web",
+    "title": "russianships.info「Project 1265」",
+    "url": "https://russianships.info/eng/warships/project_1265.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-20380",
+    "kind": "web",
+    "title": "russianships.info「Project 20380」",
+    "url": "https://russianships.info/eng/warships/project_20380.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-971",
+    "kind": "web",
+    "title": "russianships.info「Project 971」",
+    "url": "https://russianships.info/eng/submarines/project_971.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "RSHIPS-885",
+    "kind": "web",
+    "title": "russianships.info「Project 885」",
+    "url": "https://russianships.info/eng/submarines/project_885.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "ANDKIN-1124",
+    "kind": "web",
+    "title": "and-kin2008「pr1124」（個人の艦艇解説サイト）",
+    "url": "http://and-kin2008.narod.ru/pr1124.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "ANDKIN-1241",
+    "kind": "web",
+    "title": "and-kin2008「pr1241」（個人の艦艇解説サイト）",
+    "url": "http://and-kin2008.narod.ru/pr1241.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "ANDKIN-1265",
+    "kind": "web",
+    "title": "and-kin2008「pr1265」（個人の艦艇解説サイト）",
+    "url": "http://and-kin2008.narod.ru/pr1265.html",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "出典を示して事実を参照（本文は転載しない）"
+  },
+  {
+    "id": "WE-C101",
+    "kind": "web",
+    "title": "英 WP「C-101」",
+    "url": "https://en.wikipedia.org/wiki/C-101",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1327419750",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-FN6",
+    "kind": "web",
+    "title": "英 WP「FN-6」",
+    "url": "https://en.wikipedia.org/wiki/FN-6",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1383646092",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-PANTSIR",
+    "kind": "web",
+    "title": "英 WP「Pantsir missile system」",
+    "url": "https://en.wikipedia.org/wiki/Pantsir_missile_system",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391639895",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-PANTSIR-M",
+    "kind": "web",
+    "title": "英 WP「Pantsir-M」",
+    "url": "https://en.wikipedia.org/wiki/Pantsir-M",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1354639387",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WR-PANTSIR-M",
+    "kind": "web",
+    "title": "露 WP「Панцирь-М」",
+    "url": "https://ru.wikipedia.org/wiki/Панцирь-М",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "151812937",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-KUMSONG3",
+    "kind": "web",
+    "title": "英 WP「Kumsong-3」",
+    "url": "https://en.wikipedia.org/wiki/Kumsong-3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1321688206",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HWASAL2",
+    "kind": "web",
+    "title": "英 WP「Hwasal-2」",
+    "url": "https://en.wikipedia.org/wiki/Hwasal-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1359935054",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-PUKGUKSONG1",
+    "kind": "web",
+    "title": "英 WP「Pukguksong-1」",
+    "url": "https://en.wikipedia.org/wiki/Pukguksong-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1379979260",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-PUKGUKSONG3",
+    "kind": "web",
+    "title": "英 WP「Pukguksong-3」",
+    "url": "https://en.wikipedia.org/wiki/Pukguksong-3",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1353758629",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "CSIS-KN11",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Pukguksong-1 (KN-11)」",
+    "url": "https://missilethreat.csis.org/missile/kn-11/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の参照のみ）"
+  },
+  {
+    "id": "CSIS-PUKGUKSONG3",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Pukguksong-3 (KN-26)」",
+    "url": "https://missilethreat.csis.org/missile/pukguksong-3/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の参照のみ）"
+  },
+  {
+    "id": "CSIS-KUMSONG3",
+    "kind": "web",
+    "title": "CSIS Missile Threat「Kumsong-3 (KN-19)」",
+    "url": "https://missilethreat.csis.org/missile/kumsong-3-kh-35-variant/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の参照のみ）"
+  },
+  {
+    "id": "JMOD-DPRK-BM",
+    "kind": "web",
+    "title": "防衛省「北朝鮮による核・弾道ミサイル開発について」",
+    "url": "https://www.mod.go.jp/j/surround/pdf/dprk_bm_b.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公共データ利用規約（出典を書いて利用）"
+  },
+  {
+    "id": "WR-BMB2",
+    "kind": "web",
+    "title": "露 WP「БМБ-2」",
+    "url": "https://ru.wikipedia.org/wiki/БМБ-2",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "revision": "146417317",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "SEAFORCES-B515",
+    "kind": "web",
+    "title": "seaforces.org「B515/ILAS-3 torpedo tubes」",
+    "url": "https://www.seaforces.org/wpnsys/SURFACE/B515-ILAS-3-torpedo-tubes.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "各サイトの利用条件による（数値の参照のみ）"
+  },
+  {
+    "id": "WE-TYPE61-25",
+    "kind": "web",
+    "title": "英 WP「Type 61 25 mm AAA gun」",
+    "url": "https://en.wikipedia.org/wiki/Type_61_25_mm_AAA_gun",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1344396838",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-AK257",
+    "kind": "web",
+    "title": "英 WP「AK-257」（転送先の「AZP S-60」）",
+    "url": "https://en.wikipedia.org/wiki/AK-257",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1389904309",
+    "license": "CC BY-SA 4.0"
+  },
+  {
     "id": "JP-WE-mogami",
     "kind": "web",
     "title": "英 WP「Mogami-class frigate」",

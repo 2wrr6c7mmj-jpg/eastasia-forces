@@ -146,6 +146,14 @@ export function buildDb(raw) {
   return db;
 }
 
+/** 装備の節を開く国：country の頁に載っていればそのまま。無ければ作った国の頁、それも無ければ載せる国の 1 つ目 */
+export function eqHome(db, id, country) {
+  const cs = db.eqCountries.get(id);
+  if (!cs || cs.has(country)) return country;
+  const made = id.slice(0, 2);
+  return cs.has(made) ? made : [...cs][0];
+}
+
 /**
  * 装備の解説（data/articles/equipment.json）を、装備を載せる国（eqCountries）の解説に合わせる：
  * { 国: { 艦級の ID: [節] } } ＋ { 装備の ID: [節] } → { 国: { 艦級・装備の ID: [節] } }（公開の出力の articles/<国>.json の中身）

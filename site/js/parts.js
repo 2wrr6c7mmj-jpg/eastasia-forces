@@ -4,15 +4,15 @@ import { hrefOf, hashOf, countryParams } from './route.js';
 import {
   renderClaims, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
 } from './claims.js';
-import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA, countryInfo } from './labels.js';
-import { nameOf, unitPath, shipHull, acIdOf } from './db.js';
+import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA, DEFAULT_COUNTRY, countryInfo } from './labels.js';
+import { nameOf, eqHome, unitPath, shipHull, acIdOf } from './db.js';
 import { gearKey, gearIndex } from './gear.js';
 import { shipParts, hullText, hullNumberText } from './names.js';
 
 // ---- 小さな部品 ----
 
 /** 行への link。country は長い頁の国（装備・出典の飛ぶ先をその国の頁にする） */
-export const link = (db, id, country) => (db.byId.has(id) ? `<a href="${hrefOf(id, country)}">${esc(nameOf(db, id))}</a>` : `<span class="mono">${esc(id)}</span>`);
+export const link = (db, id, country) => (db.byId.has(id) ? `<a href="${hrefOf(id, eqHome(db, id, country))}">${esc(nameOf(db, id))}</a>` : `<span class="mono">${esc(id)}</span>`);
 export const sec = (title, body, cls = '') => (body ? `<section class="sec${cls ? ` ${cls}` : ''}"><h2>${esc(title)}</h2>${body}</section>` : '');
 export const kv = (rows) => {
   const rs = rows.filter(([, v]) => v);
@@ -193,7 +193,7 @@ export function eqRows(db, list) {
     const alt = (e.names ?? []).filter((n) => ['designation', 'nato', 'export'].includes(n.v.kind)).map((n) => n.v.name);
     const used = new Set((db.eqUsedBy.get(e.id) ?? []).map((u) => u.cls.id)).size;
     const ns = Object.values(e.perf ?? {}).flat().some((c) => nonShipborneLabel(c.role));
-    return `<a class="row" href="${hrefOf(e.id)}">
+    return `<a class="row" href="${hrefOf(e.id, eqHome(db, e.id, DEFAULT_COUNTRY))}">
 <span class="c-type">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span>
 <span class="c-name">${esc(nameOf(db, e.id))}${ns ? ' <span class="chip chip-ns">艦載型以外の数字</span>' : ''}</span>
 <span class="c-nato">${esc([...new Set(alt)].slice(0, 3).join('・'))}</span>

@@ -4,7 +4,7 @@ import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf, bookHref, countryParams } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
-import { buildDb, DATA_FILES, nameOf, addArticles, addAircraftArticles } from './db.js';
+import { buildDb, DATA_FILES, nameOf, eqHome, addArticles, addAircraftArticles } from './db.js';
 import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
@@ -191,7 +191,15 @@ function draw() {
   // 前の形の URL は、今の形に書き直す（履歴は増やさない）
   const canon = canonicalHash(location.hash);
   if (canon) history.replaceState(history.state, '', canon);
-  const route = parseHash(location.hash);
+  let route = parseHash(location.hash);
+  // 国の付いていない装備の URL は、その装備を載せる国の頁へ
+  if (route.page === 'book' && /-eq-/.test(route.id ?? '')) {
+    const home = eqHome(db, route.id, routeCountry(route));
+    if (home !== routeCountry(route)) {
+      history.replaceState(history.state, '', bookHref(route.id, home));
+      route = parseHash(location.hash);
+    }
+  }
   // 長い頁は、その国の解説を読んでから描く。読み終えたとき、# がまだその国の長い頁のときだけ描く
   // （読み込みの間に別の頁へ移っていたら、その頁はもう描いてあるので、描き直してスクロールを先頭へ戻さない）
   if (route.page === 'book' && !db.articlesLoaded.has(routeCountry(route))) {

@@ -5,7 +5,7 @@
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry, hashOf, countryParams } from './route.js';
 import { confBadge, srcLinks, renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
-import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
+import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, COUNTRIES, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
 import { galleryHtml } from './media.js';
 import { profileHtml, holoHtml, INLINE_RATIO } from './profile.js';
@@ -519,10 +519,18 @@ function eqBody(db, e, country) {
     if (!fields.has(u.field)) fields.set(u.field, new Set());
     for (const x of group) fields.get(u.field).add(x);
   }
-  const gear = fGear(db, country);
-  const noSelf = (v, c) => gear(v, { ...c, equipment: (c.equipment ?? []).filter((x) => x !== e.id) });
-  const usersHtml = [...byCls].map(([id, fields]) => `<div class="user"><div class="user-h">${link(db, id)}</div>${
-    [...fields.values()].map((set) => renderClaims([...set], { fmt: noSelf, list: true })).join('')}</div>`).join('');
+  // ほかの国の艦級の値は、link も出典もその国の頁へ
+  const userHtml = (cty) => ([id, fields]) => withSourceCountry(cty, () => {
+    const gear = fGear(db, cty);
+    const noSelf = (v, c) => gear(v, { ...c, equipment: (c.equipment ?? []).filter((x) => x !== e.id) });
+    return `<div class="user"><div class="user-h">${link(db, id)}</div>${
+    [...fields.values()].map((set) => renderClaims([...set], { fmt: noSelf, list: true })).join('')}</div>`;
+  });
+  // この国の艦級を先に。ほかの国の艦級は国の名で区切る
+  const usersHtml = [...COUNTRIES.filter((c) => c.code === country), ...COUNTRIES.filter((c) => c.code !== country)].map((c) => {
+    const l = [...byCls].filter(([id]) => db.byId.get(id).country === c.code);
+    return l.length ? `${c.code === country ? '' : `<h4 class="user-c">${esc(c.name)} ${l.length}</h4>`}${l.map(userHtml(c.code)).join('')}` : '';
+  }).join('');
   const fcUsers = db.eqFcUsers.get(e.id) ?? [];
   const variants = db.eqVariants.get(e.id) ?? [];
   return join([

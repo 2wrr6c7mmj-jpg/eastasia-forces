@@ -2305,17 +2305,17 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
-test('9：data/ の装備の表は 100 行、性能の claim は 528。参照を付けた艦級の claim は 235（武装 136・搭載機器 99）', () => {
+test('9：data/ の装備の表は 527 行、性能の claim は 2965。参照を付けた艦級の claim は 1244（武装 665・搭載機器 579）', () => {
   const data = eqData();
-  assert.equal(data.equipment.length, 100);
-  assert.equal(perfCount(data.equipment), 528);
-  assert.equal(refClaims(data).length, 235);
-  assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 136);
+  assert.equal(data.equipment.length, 527);
+  assert.equal(perfCount(data.equipment), 2965);
+  assert.equal(refClaims(data).length, 1244);
+  assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 665);
 });
 
-test('9：data/ の装備の ID は <国>-eq-<型式> で、国は開発・製造の国（ロシア・フランスの装備）', () => {
+test('9：data/ の装備の ID は <国>-eq-<型式> で、国は開発・製造の国', () => {
   const data = eqData();
-  for (const e of data.equipment) assert.match(e.id, /^(CN|RU|FR)-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$/);
+  for (const e of data.equipment) assert.match(e.id, /^(AU|CN|DE|ES|FR|GB|IL|IT|JP|KP|KR|NL|NO|RU|SE|TW|US)-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$/);
   for (const id of ['RU-eq-AK-130', 'RU-eq-3M-54E', 'RU-eq-3S90M', 'RU-eq-S-300FM', 'FR-eq-DUBV-23']) assert.ok(data.equipment.some((e) => e.id === id), id);
   // 派生は元の行を指し、元の行は派生でない
   const byId = new Map(data.equipment.map((e) => [e.id, e]));
