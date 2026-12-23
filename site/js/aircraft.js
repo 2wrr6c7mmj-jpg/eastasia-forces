@@ -75,7 +75,7 @@ function body(db, a) {
     fold('武装', a.armament ? renderClaims(a.armament, { fmt: arm, list: true }) : '', esc([...new Set((a.armament ?? []).map((c) => c.v.section))].join('・'))),
     fold('レーダー・センサー', a.sensors ? renderClaims(a.sensors, { fmt: fText, list: true }) : '', ''),
     a.variants ? sec('派生型', kv(a.variants.map((c) => [c.v.name, `${esc(c.v.text)} <span class="meta">${confBadge(c.conf)}</span>`]))) : '',
-    ships.length ? sec('載せている艦', kv(ships.map(([c, l]) => [nameOf(db, c.id), `${link(db, c.id)} ${l.map((x) => `${esc(x.v.name)}${x.v.count !== undefined ? ` ×${esc(numQual(numText(x.v.count), x.qualifier))}` : ''}`).join('・')}`]))) : '',
+    ships.length ? sec('載せている艦', kv(ships.map(([c, l]) => [firstValue(c.name_local) ?? '艦級', `${link(db, c.id)} ${renderClaims(l, { fmt: (v, x) => `${esc(v.name)}${v.count !== undefined ? ` <span class="n">×${esc(numQual(numText(v.count), x.qualifier))}</span>` : ''}`, list: true })}`]))) : '',
     srcSummaryHtml(db, [a, db.articles?.get(a.id) ?? []], a.country, 'この頁の出典'),
   ]);
 }

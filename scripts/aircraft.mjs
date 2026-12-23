@@ -52,9 +52,10 @@ export function aircraftGlb(buf, side, row) {
   const main = src.get(side.src);
   const est = parts.filter((p) => p.conf === 'C').map((p) => p.name);
   const mid = parts.filter((p) => p.conf === 'B').map((p) => p.name);
+  const others = [...used].filter((u) => u !== side.src).map((u) => src.get(u).name);
   return {
     tris: st.tris,
-    text: `最後に形を決めた材料は ${main.name}${main.license ? `（${main.license}）` : ''}。確度 ${side.conf}（${parts.map((p) => `${p.name} ${p.conf}`).join('／')}）`,
+    text: `最後に形を決めた材料は ${main.name}${main.license ? `（${main.license}）` : ''}。確度 ${side.conf}（${parts.map((p) => `${p.name} ${p.conf}`).join('／')}）${others.length ? `。ほかの材料：${others.join('／')}` : ''}`,
     links: [...used].map((u) => src.get(u)).filter((s) => /^https:/.test(s.url)).map((s) => [s.name, s.url]),
     conf: side.conf,
     note: `${side.note ? `${side.note}。` : ''}${est.length ? `推定の部分（確度 C）：${est.join('／')}。` : ''}${mid.length ? `一部推定の部分（確度 B）：${mid.join('／')}。` : ''}武装は付けていない姿で、概略です`,

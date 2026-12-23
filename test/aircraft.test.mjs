@@ -56,6 +56,11 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
   assert.equal(title, nameOf(d, J15));
   for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この頁の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
   assert.ok(!html.includes('undefined'));
+  // 載せている艦：同じ項目の割れ（002 型の 24 と 36）は「割れ」と出し、足し算に見せない
+  const ships = html.slice(html.indexOf('<h2>載せている艦</h2>'));
+  assert.match(ships, /CN-cls-002[\s\S]*?割れ[\s\S]*?CN-cls-003/);
+  // 主な材料のほかの材料も名前を出す
+  assert.ok(html.includes('ほかの材料：中国軍網'));
   assert.ok(page(d, '#/aircraft/CN-ac-none').notfound);
   assert.equal(upOf(parseHash(`#/aircraft/${J15}`)), '#/aircraft');
   assert.equal(upOf(parseHash('#/aircraft')), '#/');

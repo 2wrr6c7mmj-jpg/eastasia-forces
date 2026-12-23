@@ -265,7 +265,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - `names` の `designation`・`variant` と `name_ja` は、艦級の搭載機（`classes.json` の `aircraft`）の名前から機種の頁へ飛ぶのにも使います（ぴったり同じ名だけ。「殲-15／殲-35」は ／ ごと）。機種の頁の「載せている艦」も、同じ名前から引きます
 - 1 機ごとの行は作りません（機体の番号の公開情報が断片的なため）
 - 解説は `articles/aircraft.json`（形は艦級の解説と同じ）。機種の頁だけが読みます
-- 立体は `profiles/aircraft/`。読んだ数（`input/<機種>.json`）から `profiles/tools/aircraft/build_aircraft.py`（Python と numpy だけ。Blender は要らない）で `.glb` を組み、横の `<機種>.json` に出典と確度を書きます。`scripts/aircraft.mjs` が、全長・全幅・全高がデータと 5% 以内・車輪が地面に付く・左右がそろう・部分ごとに出典があることを確かめます。写真や図はリポジトリに入れません
+- 立体は `profiles/aircraft/`。読んだ数（`input/<機種>.json`）から `profiles/tools/aircraft/build_aircraft.py`（Python と numpy だけ。Blender は要らない）で `.glb` を組み、横の `<機種>.json` に出典と確度を書きます。`scripts/aircraft.mjs` が、全長・全幅・全高がデータと 5% 以内・車輪が地面に付く・左右がそろう・部分ごとに出典があることを確かめます。組んだ後に `check_touch.py` で部品の浮きを見ます。写真や図はリポジトリに入れません
 - 画面は `#/aircraft`（一覧）と `#/aircraft/<ID>`（機種の頁）。`site/js/aircraft.js`
 
 ### 日付
