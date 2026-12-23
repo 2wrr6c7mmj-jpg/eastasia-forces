@@ -133,7 +133,7 @@ export function hrefOf(id, country = DEFAULT_COUNTRY) {
  * 絞る画面は 1 つ前の条件（最後の条件を外す）、部隊・場所の頁はその探し方、それ以外（長い頁など）は最初の頁。
  * 中国以外の国の画面なら、行き先にもその国を付ける
  */
-const FIND_STEPS = { type: ['type', 'cls'], class: ['cls'], hull: ['n'], base: ['th', 'base'], unit: ['unit'] };
+const FIND_STEPS = { type: ['type', 'cls'], class: ['cls'], hull: ['n'], base: ['th', 'base'], unit: ['unit'], eq: ['g', 'eq'] };
 export function upOf(route) {
   if (!route || route.page === 'home') return null;
   // 選んだ国は上の画面にも付ける（検索・使い方は国を持たない）

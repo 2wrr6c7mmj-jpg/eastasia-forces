@@ -44,15 +44,18 @@ export const EQ_KIND_JA = {
   ew: '電子戦',
   decoy: 'デコイ発射機',
 };
-/** 装備の一覧の絞り込み（種類のまとまり） */
+/** 装備の種類のまとまり（「装備から」探す画面。kinds は性能まで調べた装備の種類） */
 export const EQ_GROUPS = [
-  { key: 'missile', label: 'ミサイル', kinds: ['sam', 'asm', 'ballistic', 'asw_weapon'] },
-  { key: 'torpedo', label: '魚雷', kinds: ['torpedo'] },
-  { key: 'gun', label: '砲', kinds: ['gun', 'ciws'] },
-  { key: 'launcher', label: '発射機', kinds: ['vls', 'launcher', 'decoy'] },
-  { key: 'radar', label: 'レーダー', kinds: ['radar_search', 'radar_fc', 'radar_nav'] },
+  { key: 'missile', label: 'ミサイル・ロケット', kinds: ['sam', 'asm', 'ballistic'] },
+  { key: 'torpedo', label: '魚雷・発射管', kinds: ['torpedo'] },
+  { key: 'asw', label: '対潜ロケット・爆雷', kinds: ['asw_weapon'] },
+  { key: 'gun', label: '砲・近接防御', kinds: ['gun', 'ciws'] },
+  { key: 'launcher', label: 'VLS・発射機', kinds: ['vls', 'launcher'] },
+  { key: 'radar', label: 'レーダー・射撃管制', kinds: ['radar_search', 'radar_fc', 'radar_nav'] },
   { key: 'sonar', label: 'ソナー', kinds: ['sonar'] },
-  { key: 'ew', label: '電子戦', kinds: ['ew'] },
+  { key: 'ew', label: '電子戦・デコイ', kinds: ['ew', 'decoy'] },
+  { key: 'mine', label: '機雷・掃海具', kinds: [] },
+  { key: 'other', label: 'そのほか', kinds: [] },
 ];
 
 export const NAME_KIND_JA = {

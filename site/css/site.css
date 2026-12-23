@@ -307,7 +307,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .cty:hover { border-color: var(--accent); text-decoration: none; }
 .cty .fn { font: 11px var(--mono); color: var(--dim); }
 .cty[aria-current] { border-color: var(--accent); color: var(--accent-text); background: var(--accent-face); }
-.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
 .path:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .path { display: flex; flex-direction: column; gap: 2px; padding: 14px 14px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); border-radius: 2px; }
 .path:hover { border-color: var(--accent); text-decoration: none; }
@@ -687,3 +687,9 @@ body { min-height: 100vh; }
 .toc-g h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0 6px; background: var(--bg); color: var(--muted); font-size: 13px; letter-spacing: .06em; }
 .toc-l .trow[aria-current] { background: var(--accent-face); }
 @media (min-width: 720px) { .toc-dlg { width: 440px; border-right: 1px solid var(--line-2); } .toc-c { flex-wrap: wrap; } }
+
+/* 装備から探す：艦級の行に、出典の書き方・数・確度を添える */
+.gear-as { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.trow .tn > .chip { margin-left: 8px; vertical-align: 1px; }
+.glink { color: inherit; border-bottom: 1px dotted var(--line-2); }
+.glink:hover { color: var(--accent-text); text-decoration: none; border-color: var(--accent); }

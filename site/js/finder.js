@@ -1,21 +1,23 @@
-// 最初の画面（国の選択と 5 つの探し方）と、条件の札を押して絞る画面（#/find?by=…）。
+// 最初の画面（国の選択と 6 つの探し方）と、条件の札を押して絞る画面（#/find?by=…）。
 // 札を押すほど条件が足され、最後は長い頁（#/book/<ID>）の節・行へ飛ぶ。
 // どの画面も選んだ国（routeCountry。国を選ぶまでは中国）の分だけを出す。
 import { esc, join } from './html.js';
 import { hashOf, routeCountry, countryParams } from './route.js';
-import { currentValues, firstValue, fmtN } from './claims.js';
+import { currentValues, firstValue, fmtN, confBadge } from './claims.js';
 import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
+import { gearIndex, gearList, gearEquipment } from './gear.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
-import { head, searchBox, sortShips, collator, statusesHtml } from './parts.js';
-import { bookOrder, bookHref } from './book.js';
+import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
+import { bookOrder, bookHref, eqOrder } from './book.js';
 import { searchAll, searchSections } from './search.js';
-import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText } from './names.js';
+import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText, eqLabel } from './names.js';
 
 /** 探し方：[鍵, 名, 例]。例は中国のもの（ほかの国はデータから作る：pathExample） */
 export const FIND_PATHS = [
   ['type', '艦種記号から', 'CV・DDG・FFG・SSN …'],
   ['class', '艦級から', 'レンハイ級・ルーヤンⅢ級 …'],
+  ['eq', '装備から', 'YJ-18A・HHQ-9・346A型 …'],
   ['hull', '艦番号から', '101・535・北救121 …'],
   ['base', '基地から', '戦区 → 基地 → 艦'],
   ['unit', '部隊から', '海軍 → 戦区 → 支隊 → 艦'],
@@ -74,6 +76,7 @@ const hullShips = (db, country) => countryScope(db, country).ships.filter((s) =>
 /** 国で使える探し方（艦番号・母港・部隊の無い国では、その探し方を出さない） */
 export function pathsFor(db, country) {
   return FIND_PATHS.filter(([k]) => {
+    if (k === 'eq') return equipmentGroups(db, country).length > 0;
     if (k === 'hull') return hullShips(db, country).length > 0;
     if (k === 'base') return baseIndex(db, country).size > 0;
     if (k === 'unit') return topUnit(db, country) !== null;
@@ -107,6 +110,7 @@ export function pathExample(db, country, key) {
     }
     return more(picks.map((p) => hullNumberText(p.country, p.prefix, p.number)));
   }
+  if (key === 'eq') return more(equipmentGroups(db, country).filter((g) => ['missile', 'gun', 'radar'].includes(g.group)).map((g) => g.items[0].name));
   if (key === 'base') return '基地 → 艦';
   if (key === 'unit') {
     // 最上位の部隊の名 → 下の部隊の階層（同じ階層名は 1 つ）→ 艦
@@ -382,4 +386,59 @@ function byUnit(db, p, country) {
   };
 }
 
-export const FINDERS = { type: byType, class: byClass, hull: byHull, base: byBase, unit: byUnit };
+// 装備から：種類 → 装備 → 載せている艦級。性能まで調べた装備は、長い頁のその装備の節へ飛ぶ
+/** 国の装備の、種類ごとの一覧（1 度だけ作る） */
+export function equipmentGroups(db, country) {
+  db._gearLists ??= new Map();
+  if (!db._gearLists.has(country)) db._gearLists.set(country, gearList(db, country, eqOrder(db, country), eqLabel, collator));
+  return db._gearLists.get(country);
+}
+const eqHref = (country) => (params) => findHref({ by: 'eq', ...params }, country);
+const eqRow = (x, country, href) => ({ href: x.id ? esc(bookHref(x.id, country)) : href({ g: x.group, eq: x.key }), name: `${esc(x.name)}${x.id ? '<span class="chip">性能あり</span>' : ''}`, side: x.n ? `${fmtN(x.n)} 艦級` : '' });
+/** 装備の名前で絞った結果か、種類の一覧（打つたびに #results に描き直す） */
+export function eqResults(db, p) {
+  const country = routeCountry({ params: p });
+  const href = eqHref(country);
+  const groups = equipmentGroups(db, country);
+  const q = norm(p.q).trim();
+  if (!q) return step('種類', rowList(groups.map((g) => ({ href: href({ g: g.group }), name: esc(g.label), side: `${fmtN(g.items.length)} 件` }))));
+  // まとめ名のほかに、艦級の側の元の書き方・装備の別名でも当てる
+  const hit = (x) => matches(x.id ? eqText(db.byId.get(x.id)) + norm(x.name) : norm([x.key, ...gearIndex(db).get(x.key).uses.map((u) => u.claim.v.name)].join(' ')), q);
+  const out = groups.map((g) => ({ ...g, items: g.items.filter(hit) })).filter((g) => g.items.length);
+  return out.length ? out.map((g) => step(`${g.label} ${g.items.length}`, rowList(g.items.map((x) => eqRow(x, country, href))))).join('') : '<p class="none">該当なし</p>';
+}
+function byEq(db, p, country) {
+  const href = eqHref(country);
+  const groups = equipmentGroups(db, country);
+  const g = groups.find((x) => x.group === p.g);
+  const one = p.eq ? gearIndex(db).get(p.eq) : null;
+  const group = g ?? groups.find((x) => x.group === one?.group);
+  const conds = group ? [cond(esc(group.label), href({}))] : [];
+  if (one) return { conds: [...conds, cond(esc(one.key), href(group ? { g: group.group } : {}))], body: gearEnd(db, one, country) };
+  if (g) return { conds, body: [false, true].map((gen) => step(gen ? '型の書かれていない物' : g.label, ((l) => (l.length ? rowList(l.map((x) => eqRow(x, country, href))) : ''))(g.items.filter((x) => x.generic === gen)))).join('') };
+  const cty = country === DEFAULT_COUNTRY ? '' : `<input type="hidden" name="country" value="${esc(country)}" data-f>`;
+  const form = `<form class="filters gsearch" data-list="find" role="search"><input type="hidden" name="by" value="eq" data-f>${cty}${searchBox(p.q ?? '', '装備の名前で絞る')}</form>`;
+  return { body: `${form}<div id="results">${eqResults(db, { ...p, ...countryParams(country) })}</div>` };
+}
+/** 装備を選んだ後：載せている艦級（この国 → ほかの国）。艦級ごとに出典の書き方・数・確度を添える */
+function gearEnd(db, g, country) {
+  const eq = gearEquipment(db, g.key);
+  const uses = [...g.uses, ...(eq ? (db.eqUsedBy.get(eq.id) ?? []) : [])];
+  const by = new Map();
+  for (const u of uses) {
+    if (!by.has(u.cls)) by.set(u.cls, new Map());
+    const { v } = u.claim;
+    const text = `${u.claim.role ? `${u.claim.role}：` : ''}${v.name}${v.count !== undefined ? ` ${countText(v.count, u.claim)}` : ''}`;
+    by.get(u.cls).set(text, u.claim.conf);
+  }
+  const row = (c) => ({ ...classRow(db, c, esc(bookHref(c.id, c.country))), name: `${esc(classLabel(c))}<span class="gear-as">${[...by.get(c)].map(([t, conf]) => `<span>${esc(t)} ${confBadge(conf)}</span>`).join('')}</span>` });
+  const list = sortClasses(db, [...by.keys()]);
+  const here = list.filter((c) => c.country === country);
+  return join([
+    eq ? `<p class="fgo-row">${goChip(eq.id, `${esc(eqLabel(eq))} の性能`, [...db.eqCountries.get(eq.id)][0])}</p>` : '',
+    step(`載せている艦級 ${here.length}`, here.length ? rowList(here.map(row)) : '<p class="none">この国の艦級にはありません</p>'),
+    ...COUNTRIES.filter((c) => c.code !== country).map((c) => [c, list.filter((x) => x.country === c.code)]).filter(([, l]) => l.length).map(([c, l]) => step(`${c.name} ${l.length}`, rowList(l.map(row)))),
+  ]);
+}
+
+export const FINDERS = { type: byType, class: byClass, eq: byEq, hull: byHull, base: byBase, unit: byUnit };
