@@ -1,0 +1,58 @@
+{
+  "aircraft": "KR-ac-F-4",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）F-4 ファントム II の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "F-4E の三面図をなぞった。図は脚を収めた姿なので、脚は写真と諸元を頼りに出した姿で足し、地面からの高さは全高に合わせた。韓国が使った F-4D と RF-4C は機首の形が違い、機首の下の機関砲の覆いが無い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機関砲の口・アンテナ・継ぎ目",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部と尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と支え",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

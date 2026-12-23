@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-UH-60",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "三面図は UH-60A のもの。UH-60L は同じ外形で、UH-60M は主回転翼の羽根の先が違う。救難型の HH-60G・HH-60W にある受油の管、機首のレーダー、大きな燃料タンクは付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ・自衛装置",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

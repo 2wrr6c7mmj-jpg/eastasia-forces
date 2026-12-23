@@ -1,0 +1,46 @@
+{
+  "aircraft": "US-ac-B-2",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）B-2 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "B-2 の写真（DVIDS、米軍撮影、アンダーセン空軍基地）",
+      "url": "https://www.dvidshub.net/image/4067842",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "FM 44-80 の三面図から平面形・横の輪郭・正面の厚みを読んだ。エンジンの空気取り入れ口と排気口・窓・脚は写真からの推定で、口の中と排気の経路の形は概略",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "機体（全翼）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆いと口",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・舵面と扉の線",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

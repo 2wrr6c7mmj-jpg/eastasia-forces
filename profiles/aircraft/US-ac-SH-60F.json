@@ -1,0 +1,64 @@
+{
+  "aircraft": "US-ac-SH-60F",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "同じ海軍型の胴体を持つ MH-60R の写真（DVIDS）で、尾輪・尾翼・扉の位置を見た。SH-60F の写真は使っていない",
+      "url": "https://www.dvidshub.net/image/7515087/flight-exercise",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "米陸軍の三面図（UH-60A）の胴体を海軍型（前へ寄った尾輪、矩形の水平安定板）に直した推定の姿。腹の捜索レーダーと磁気探知機を外し、つり下げソナーの穴を付けた。細部は SH-60F の写真と見比べていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "つり下げソナー・兵装架・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

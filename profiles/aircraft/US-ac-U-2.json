@@ -1,0 +1,70 @@
+{
+  "aircraft": "US-ac-U-2",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "U-2S の写真（DVIDS、米軍撮影、2026 年、嘉手納基地）",
+      "url": "https://www.dvidshub.net/image/9613169",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA の ER-2 の資料（FS-2022-11-046-AFRC）の写真",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/06/fs-2022-11-046-afrc.pdf",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "三面図が無いので、真横に近い写真から横の輪郭を読み、平面形は同じ系統の ER-2 の写真と翼幅から推定した。翼の下の大きな荷物入れと、地上で使い離陸すると外れる補助輪を付けた姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "空気取り入れ口と排気口",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "nasa",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "荷物入れとセンサーの覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚と補助輪",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "アンテナ",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

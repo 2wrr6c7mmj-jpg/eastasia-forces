@@ -19841,5 +19841,1333 @@
     "retrieved": "2026-12-23",
     "lang": "ja",
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "US-WE-B1",
+    "kind": "web",
+    "title": "英 WP「Rockwell B-1 Lancer」",
+    "url": "https://en.wikipedia.org/wiki/Rockwell_B-1_Lancer",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-B2",
+    "kind": "web",
+    "title": "英 WP「Northrop B-2 Spirit」",
+    "url": "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-B52",
+    "kind": "web",
+    "title": "英 WP「Boeing B-52 Stratofortress」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-U2",
+    "kind": "web",
+    "title": "英 WP「Lockheed U-2」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_U-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-KC135",
+    "kind": "web",
+    "title": "英 WP「Boeing KC-135 Stratotanker」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-RC135",
+    "kind": "web",
+    "title": "英 WP「Boeing RC-135」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_RC-135",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-E3",
+    "kind": "web",
+    "title": "英 WP「Boeing E-3 Sentry」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_E-3_Sentry",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-E6",
+    "kind": "web",
+    "title": "英 WP「Boeing E-6 Mercury」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_E-6_Mercury",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-B1",
+    "kind": "web",
+    "title": "日 WP「B-1 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/B-1_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-B2",
+    "kind": "web",
+    "title": "日 WP「B-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/B-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-B52",
+    "kind": "web",
+    "title": "日 WP「B-52 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/B-52_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-U2",
+    "kind": "web",
+    "title": "日 WP「U-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/U-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-KC135",
+    "kind": "web",
+    "title": "日 WP「KC-135 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/KC-135_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-RC135",
+    "kind": "web",
+    "title": "日 WP「RC-135 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/RC-135_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-E3",
+    "kind": "web",
+    "title": "日 WP「E-3 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/E-3_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-E6",
+    "kind": "web",
+    "title": "日 WP「E-6 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/E-6_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-AFM-ALM26",
+    "kind": "print",
+    "title": "Air & Space Forces Magazine「Almanac 2026：Weapons & Platforms」（2026 年 6 月）",
+    "url": "https://www.airandspaceforces.com/app/uploads/2026/06/Almanac2026_Weapons-Platforms-1.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-BTFJP",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「B-1s Deploy to Misawa for First Ever Bomber Task Force Based in Japan」（2025 年 4 月）",
+    "url": "https://www.airandspaceforces.com/b-1s-japan-first-ever-bomber-task-force/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AVST-MISAWA",
+    "kind": "web",
+    "title": "The Aviationist「Misawa BTF’s B-1Bs Continue Exercises」（2025-11-26）",
+    "url": "https://theaviationist.com/2025/11/26/usaf-bomber-task-forces-japan-spain/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-B2GUAM",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「PHOTOS: B-2 Bombers Land on Guam for First Time in 5 Years」（2024 年 6 月）",
+    "url": "https://www.airandspaceforces.com/photos-b-2-bombers-guam-valiant-shield/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AVST-B52ROK",
+    "kind": "web",
+    "title": "The Aviationist「U.S. B-52 Strategic Bomber Makes First Landing in South Korea In 35 Years」（2023-10-17）",
+    "url": "https://theaviationist.com/2023/10/17/b-52-south-korea-first-landing/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-B52JP",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「B-52s, Japanese Fighters Fly Together After China and Russia Fly Bomber Patrol」（2025 年 12 月）",
+    "url": "https://www.airandspaceforces.com/usaf-b-52s-japanese-fighters-chinese-threats",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-U2FY27",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「U-2 Fleet, Half of A-10s Would Retire」（2026 年 4 月）",
+    "url": "https://www.airandspaceforces.com/u-2-fleet-half-of-a-10s-would-retire-air-force-plans-to-add-108-planes-in-27/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-U2SAVE",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「U-2 Would Avoid Chopping Block Under Draft Spending Bill」（2026 年 6 月）",
+    "url": "https://www.airandspaceforces.com/u-2-avoid-chopping-block-draft-spending-bill/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-STRIPES-NK17",
+    "kind": "web",
+    "title": "Stars and Stripes「Nuke-sniffer, ballistic recon aircraft deploy to Okinawa」（2017 年 9 月）",
+    "url": "https://stripes.com/news/nuke-sniffer-ballistic-recon-aircraft-deploy-to-okinawa-amid-rising-tensions-with-n-korea-1.486700",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-AFM-E3DMG",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「What Options Does the Air Force Have for E-3 Taken Out by Iran?」（2026 年）",
+    "url": "https://www.airandspaceforces.com/air-force-damaged-e-3-iran-options",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-TWZ-E130",
+    "kind": "web",
+    "title": "The War Zone「Navy ‘Doomsday Plane’ Fleet To Almost Double In Size With New E-130Js」（2026 年）",
+    "url": "https://www.twz.com/air/navy-doomsday-plane-fleet-to-almost-double-in-size-with-new-e-130js",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "参照のみ（転載なし）"
+  },
+  {
+    "id": "US-DVIDS-N557996",
+    "kind": "web",
+    "title": "DVIDS「909th ARS: Strength in every connection」",
+    "url": "https://www.dvidshub.net/news/printable/557996",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DVIDS-9613169",
+    "kind": "web",
+    "title": "DVIDS（米軍の広報）の写真の説明「U-2 Dragon Lady lands at Kadena」",
+    "url": "https://www.dvidshub.net/image/9613169",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DVIDS-6294136",
+    "kind": "web",
+    "title": "DVIDS（米軍の広報）の写真の説明「Kadena aircraft participate in Exercise Westpac Rumrunner」",
+    "url": "https://www.dvidshub.net/image/6294136",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DVIDS-8909624",
+    "kind": "web",
+    "title": "DVIDS（米軍の広報）の写真の説明「The watchful eye of Kadena」",
+    "url": "https://www.dvidshub.net/image/8909624",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "JS-20230219",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2023-02-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230219_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250509",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2025-05-09）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250509_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20251116-2",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2025-11-16）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20251116_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20251118",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2025-11-18）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20251118_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20251211",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2025-12-11）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20251211_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20260219",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米共同訓練の実施について」（2026-02-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260219_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250712",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「日米韓共同訓練の実施について」（2025-07-12）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250712_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "US-WE-F15",
+    "kind": "web",
+    "title": "英 WP「McDonnell Douglas F-15 Eagle」",
+    "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-F15EX",
+    "kind": "web",
+    "title": "英 WP「Boeing F-15EX Eagle II」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_F-15EX_Eagle_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-F22",
+    "kind": "web",
+    "title": "英 WP「Lockheed Martin F-22 Raptor」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-22_Raptor",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-FA18E",
+    "kind": "web",
+    "title": "英 WP「Boeing F/A-18E/F Super Hornet」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_F/A-18E/F_Super_Hornet",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-EA18G",
+    "kind": "web",
+    "title": "英 WP「Boeing EA-18G Growler」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_EA-18G_Growler",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-A10",
+    "kind": "web",
+    "title": "英 WP「Fairchild Republic A-10 Thunderbolt II」",
+    "url": "https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-AV8B",
+    "kind": "web",
+    "title": "英 WP「McDonnell Douglas AV-8B Harrier II」",
+    "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_AV-8B_Harrier_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-F15",
+    "kind": "web",
+    "title": "日 WP「F-15 (戦闘機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-15_(戦闘機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-F15EX",
+    "kind": "web",
+    "title": "日 WP「F-15EX (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-15EX_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-F22",
+    "kind": "web",
+    "title": "日 WP「F-22 (戦闘機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-22_(戦闘機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-FA18E",
+    "kind": "web",
+    "title": "日 WP「F/A-18E/F (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/F/A-18E/F_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-A10",
+    "kind": "web",
+    "title": "日 WP「A-10 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/A-10_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-AV8B",
+    "kind": "web",
+    "title": "日 WP「AV-8B (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/AV-8B_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-EA18G",
+    "kind": "web",
+    "title": "日 WP「EA-18G (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/EA-18G_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-ASF-20261115",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「Kadena Gets First Permanent F-15EX in Boost to USAF’s Pacific Airpower」（2026-11）",
+    "url": "https://www.airandspaceforces.com/kadena-first-permanent-f-15ex-arrives/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-ASF-KADENA-ROT",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「First F-15EX at Kadena Signals End in Sight for Fighter Rotations」（2026）",
+    "url": "https://www.airandspaceforces.com/first-f-15ex-kadena-end-in-sight-fighter-rotations/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-ASF-F22-KADENA",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「F-22s Arrive at Kadena as Base Awaits Delayed F-15EXs」（2026-05）",
+    "url": "https://www.airandspaceforces.com/f-22s-arrive-kadena-delayed-f-15exs/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-ASF-A10-KOREA",
+    "kind": "web",
+    "title": "Air & Space Forces Magazine「USAF Will Withdraw A-10s from Final Overseas Base in Korea in 2025」（2024-11）",
+    "url": "https://www.airandspaceforces.com/usaf-withdraw-a-10-korea-2025/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-DN-20261116",
+    "kind": "web",
+    "title": "Defense News「First permanently assigned F-15EXs touch down at Kadena Air Base」（2026-11-16）",
+    "url": "https://www.defensenews.com/air/2026/11/16/first-permanently-assigned-f-15exs-touch-down-at-kadena-air-base/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-STRIPES-20261125",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-11-25「F-15EX Eagle II」（嘉手納基地での会見）",
+    "url": "https://www.stripes.com/branches/air_force/2026-11-25/kadena-okinawa-air-force-eagle-ex-23572058.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-STRIPES-20261027",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-10-27（嘉手納基地の戦闘機の交代配備）",
+    "url": "https://www.stripes.com/branches/air_force/2026-10-27/fighter-squadron-rotations-kadena-okinawa-23274756.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-STRIPES-20261214",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-12-14（第5空母航空団の岩国への帰還）",
+    "url": "https://www.stripes.com/branches/navy/2026-12-14/iwakuni-carrier-wing-5-george-washington-23754353.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-NN-CVW5-202411",
+    "kind": "web",
+    "title": "Naval News 2024-11-24「USS George Washington’s Carrier Air Wing Returns to Japan with New Additions: F-35C and CMV-22B」",
+    "url": "https://www.navalnews.com/naval-news/2024/11/uss-george-washingtons-carrier-air-wing-returns-to-japan-with-new-additions-f-35c-and-cmv-22b/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-BD-AV8B-202606",
+    "kind": "web",
+    "title": "Breaking Defense 2026-06（海兵隊の AV-8B の最終飛行）",
+    "url": "https://breakingdefense.com/2026/06/marine-corps-harrier-completes-final-flight-following-southcom-deployment/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-DV-PI21",
+    "kind": "web",
+    "title": "DVIDS「36th Wing and 525th Fighter Squadron reunite during Pacific Iron 21」",
+    "url": "https://www.dvidshub.net/news/401566/36th-wing-and-525th-fighter-squadron-reunite-during-pacific-iron-21",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-CVW5-2017",
+    "kind": "web",
+    "title": "DVIDS「MCAS Iwakuni welcomes the first jet squadrons from Carrier Air Wing Five」",
+    "url": "https://www.dvidshub.net/image/3981756",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-CVW5-2025",
+    "kind": "web",
+    "title": "DVIDS「CVW-5 Returns to MCAS Iwakuni」",
+    "url": "https://www.dvidshub.net/image/9447665",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-VAQ131-2020",
+    "kind": "web",
+    "title": "DVIDS「VAQ-131 Completes 1st Expeditionary Deployment」",
+    "url": "https://www.dvidshub.net/news/382934/vaq-131-completes-1st-expeditionary-deployment",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-VAQ131-2025",
+    "kind": "web",
+    "title": "DVIDS「U.S. Navy Task Force 70, Electronic Attack Squadron (VAQ) 131 join Japan Maritime Self-Defense Force for bilateral training after memorandum signing」",
+    "url": "https://www.dvidshub.net/news/494979/us-navy-task-force-70-electronic-attack-squadron-vaq-131-join-japan-maritime-self-defense-force-bilateral-training-after",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-A10-INACT",
+    "kind": "web",
+    "title": "DVIDS「25th FS & 25th FGS Inactivation Ceremony」",
+    "url": "https://www.dvidshub.net/image/9349560/25th-fs-25th-fgs-inactivation-ceremony",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-A10-LAST",
+    "kind": "web",
+    "title": "DVIDS「Last Draggins depart Osan」",
+    "url": "https://www.dvidshub.net/image/9386923/last-draggins-depart-osan",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-VMA311",
+    "kind": "web",
+    "title": "DVIDS「VMA-311 says sayonara to Japan」",
+    "url": "https://www.dvidshub.net/news/236784/vma-311-says-sayonara-japan",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-VMA311-MEU",
+    "kind": "web",
+    "title": "DVIDS「Veteran pilot, Houston native, recalls Harrier’s success during jet’s farewell tour」",
+    "url": "https://www.dvidshub.net/news/245405/veteran-pilot-houston-native-recalls-harriers-success-during-jets-farewell-tour",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-VMA513",
+    "kind": "web",
+    "title": "DVIDS「VMA-513 draws end to 69 years of service」",
+    "url": "https://www.dvidshub.net/image/948973",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米軍の発表（DVIDS）。米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-WJ-SH60",
+    "kind": "web",
+    "title": "日 WP「SH-60 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/SH-60_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-CH53E",
+    "kind": "web",
+    "title": "日 WP「CH-53E (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/CH-53E_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WJ-CH53K",
+    "kind": "web",
+    "title": "日 WP「CH-53K (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/CH-53K_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-SH60",
+    "kind": "web",
+    "title": "英 WP「Sikorsky SH-60 Seahawk」",
+    "url": "https://en.wikipedia.org/wiki/Sikorsky_SH-60_Seahawk",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-USAABJ",
+    "kind": "web",
+    "title": "英 WP「U.S. Army Aviation Battalion Japan」",
+    "url": "https://en.wikipedia.org/wiki/U.S._Army_Aviation_Battalion_Japan",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-CH53E",
+    "kind": "web",
+    "title": "英 WP「Sikorsky CH-53E Super Stallion」",
+    "url": "https://en.wikipedia.org/wiki/Sikorsky_CH-53E_Super_Stallion",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-CH53K",
+    "kind": "web",
+    "title": "英 WP「Sikorsky CH-53K King Stallion」",
+    "url": "https://en.wikipedia.org/wiki/Sikorsky_CH-53K_King_Stallion",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-GINOWAN-2023",
+    "kind": "web",
+    "title": "宜野湾市「まちのど真ん中にある普天間飛行場」（2023 年の冊子）",
+    "url": "https://www.city.ginowan.lg.jp/material/files/group/36/2023panfuall.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "宜野湾市の刊行物。事実（値）だけを使い、本文は載せない",
+    "note": "「数字で見る普天間飛行場」の常駐機の表を読んだ"
+  },
+  {
+    "id": "US-OKINAWA-FUTENMA",
+    "kind": "web",
+    "title": "沖縄県「普天間基地の概要」",
+    "url": "https://www.pref.okinawa.jp/site/chijiko/kichitai/6980.html",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "沖縄県の頁。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-STRIPES-20261124",
+    "kind": "web",
+    "title": "Stars and Stripes 2026-11-24「US Army helicopters from South Korea conduct first live-fire training in Japan」",
+    "url": "https://www.stripes.com/branches/army/2026-11-24/army-aviation-camp-fuji-usfk-23569699.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-TWZ-20260429",
+    "kind": "web",
+    "title": "The War Zone 2026-04-29「Confidence In CH-53K King Stallion Grows Ahead Of First Operational Deployment」",
+    "url": "https://www.twz.com/air/confidence-in-ch-53k-king-stallion-grows-ahead-of-first-operational-deployment",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-ARMY-291188",
+    "kind": "web",
+    "title": "米陸軍「US Army Aviation demonstrates long-range capability during Talon Reach exercise」（2026 年 3 月の演習）",
+    "url": "https://www.army.mil/article/291188",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-ARMY-279945",
+    "kind": "web",
+    "title": "米陸軍「Local children’s home residents interact with Soldiers, tour helicopter」（2024 年 9 月、キャンプ座間）",
+    "url": "https://www.army.mil/article/279945/local_childrens_home_residents_interact_with_soldiers_tour_helicopter",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-7515087",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2022-11-16、富士山の近くを飛ぶ HSM-51 の MH-60R）",
+    "url": "https://www.dvidshub.net/image/7515087/flight-exercise",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-9418687",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2025-11-20、厚木で給油する HSM-51 の MH-60R）",
+    "url": "https://www.dvidshub.net/image/9418687/helicopter-maritime-squadron-hsm-51-routine-flight-operations",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-8230803",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2024-01-31、神奈川県の上空を飛ぶ HSC-12 の MH-60S）",
+    "url": "https://dvidshub.net/image/8230803/golden-falcons-hsc-12-conduct-flight-operations",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-8734205",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2024-10-29、グアムを離陸する HSC-12 の MH-60S）",
+    "url": "https://dvidshub.net/image/8734205/hsc-12-flies-during-sunset-guam",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-9533505",
+    "kind": "web",
+    "title": "DVIDS 写真の説明（2026-01-29、普天間の上空を飛ぶ HMH-466 の CH-53E）",
+    "url": "https://www.dvidshub.net/image/9533505/hmh-466-marines-establish-adgr-during-nansei-sword-26",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "US-DV-462613",
+    "kind": "web",
+    "title": "DVIDS「HH60Ws move to Kadena」（2024 年 1 月、米空軍第 18 航空団）",
+    "url": "https://www.dvidshub.net/news/462613/hh60ws-move-kadena",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "米国政府の著作物（公有）"
+  },
+  {
+    "id": "KR-WE-F4",
+    "kind": "web",
+    "title": "英 WP「McDonnell Douglas F-4 Phantom II」",
+    "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WE-F4OP",
+    "kind": "web",
+    "title": "英 WP「McDonnell Douglas F-4 Phantom II non-U.S. operators」",
+    "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II_non-U.S._operators",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WJ-F4",
+    "kind": "web",
+    "title": "日 WP「F-4 (戦闘機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-4_(戦闘機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WE-RQ101",
+    "kind": "web",
+    "title": "英 WP「KAI RQ-101 Songgolmae」",
+    "url": "https://en.wikipedia.org/wiki/KAI_RQ-101_Songgolmae",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WE-ROKAAV",
+    "kind": "web",
+    "title": "英 WP「Republic of Korea Army aviation」",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Korea_Army_aviation",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WE-MD500D",
+    "kind": "web",
+    "title": "英 WP「MD500 Defender」",
+    "url": "https://en.wikipedia.org/wiki/MD500_Defender",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-WE-ROKAF",
+    "kind": "web",
+    "title": "英 WP「Republic of Korea Air Force」",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Korea_Air_Force",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US-WE-C130J",
+    "kind": "web",
+    "title": "英 WP「Lockheed Martin C-130J Super Hercules」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_C-130J_Super_Hercules",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KR-N-TWZ-F4",
+    "kind": "web",
+    "title": "TWZ「F-4 Phantom Vanishes Into Retirement After 55 Years Of South Korean Service」（2024-06-07）",
+    "url": "https://twz.com/air/f-4-phantom-vanishes-into-retirement-after-after-55-years-of-south-korean-service",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-AVI-F4",
+    "kind": "web",
+    "title": "The Aviationist「Farewell to a Legend: South Korea's Final F-4 Phantom Takes Flight in Historic Ceremony」（2024-06-14）",
+    "url": "https://theaviationist.com/2024/06/14/south-korea-phantom-retires/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-F4",
+    "kind": "web",
+    "title": "アジア経済「Phantom Retires After 55 Years of Service」（2024-06-07）",
+    "url": "https://www.asiae.co.kr/en/article/2024060708214403372",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-KT-F4",
+    "kind": "web",
+    "title": "The Korea Times「South Korea bids farewell to legendary F-4 Phantom fighter jet」（2024-06-07）",
+    "url": "https://www.koreatimes.co.kr/www/nation/2024/06/113_376182.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-UNIT-P3",
+    "kind": "web",
+    "title": "The Unit Report「The 61st Naval Aviation Group: Korean Sub Busters」（2025-02-07）",
+    "url": "https://www.theunitreport.com/post/the-61st-naval-aviation-group-korean-sub-busters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-FG-P3CK",
+    "kind": "web",
+    "title": "FlightGlobal「South Korea finally receives its first batch of P-3CKs」（2010-03-03）",
+    "url": "https://flightglobal.com/south-korea-finally-receives-its-first-batch-of-p-3cks/92291.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-KT-P3CK",
+    "kind": "web",
+    "title": "The Korea Times「S. Korean Navy to Receive New Patrol Aircraft」（2010-02-22）",
+    "url": "https://www.koreatimes.co.kr/southkorea/defense/20100222/s-korean-navy-to-receive-new-patrol-aircraft",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-P3",
+    "kind": "web",
+    "title": "アジア経済「Navy to Resume P-3C Flight Training Tomorrow」（2025-07-09）",
+    "url": "https://www.asiae.co.kr/en/article/2025070915113588025",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-NT-P3",
+    "kind": "web",
+    "title": "ニューストマト（P-3CK の事故の調査結果、2025-11）",
+    "url": "https://newstomato.com/ReadNews.aspx?no=1281562",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-KH-P3",
+    "kind": "web",
+    "title": "京郷新聞（P-3CK の事故から 1 年、2026-05-29）",
+    "url": "https://www.khan.co.kr/article/202605291123001/",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-HB-P3",
+    "kind": "web",
+    "title": "The Herald Business「Navy's P-3CK patrol planes to retire from 2030」（2026-10-19）",
+    "url": "https://biz.heraldcorp.com/article/10906713",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-MT-P3",
+    "kind": "web",
+    "title": "マネートゥデイ（P-3C の性能改良の優先交渉先、2026-11-09）",
+    "url": "https://www.mt.co.kr/en/industry/2026/11/09/2026110918552869414",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-FG-C130A",
+    "kind": "web",
+    "title": "FlightGlobal「South Korea buys four new C-130Js」（2010-12-02）",
+    "url": "https://www.flightglobal.com/south-korea-buys-four-new-c-130js/97225.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-FG-C130B",
+    "kind": "web",
+    "title": "FlightGlobal「Lockheed completes C-130J deliveries to Seoul」（2014-06-03）",
+    "url": "https://flightglobal.com/lockheed-completes-c-130j-deliveries-to-seoul/113377.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-C130",
+    "kind": "web",
+    "title": "アジア経済「Decision on Large Transport Aircraft Model Within This Year」（2022-06-13）",
+    "url": "https://www.asiae.co.kr/en/article/2022061314052984703",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-JN-C130",
+    "kind": "web",
+    "title": "Janes「Hanwha contracted to improve South Korean C-130s」（2023-06-20）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/hanwha-contracted-to-improve-south-korean-c-130s",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-KT-C390",
+    "kind": "web",
+    "title": "The Korea Times「Air Force receives 1st C-390 transport jet」（2026-12-15）",
+    "url": "https://www.koreatimes.co.kr/southkorea/defense/20261215/air-force-receives-1st-c-390-transport-jet-under-procurement-deal-with-brazil",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-RQ4",
+    "kind": "web",
+    "title": "アジア経済「Global Hawk Operational Rate at 50% Last Year」（2022-10-25）",
+    "url": "https://www.asiae.co.kr/en/article/2022102509353881726",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-JN-RQ4",
+    "kind": "web",
+    "title": "Janes「US delivers fourth and final RQ-4 Global Hawk UAV to RoKAF」（2020-10-15）",
+    "url": "https://www.janes.com/osint-insights/defence-news/us-delivers-fourth-and-final-rq-4-global-hawk-uav-to-rokaf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-AFT-39W",
+    "kind": "web",
+    "title": "Airforce Technology「South Korea establishes new air force reconnaissance unit」（2020-11-03）",
+    "url": "https://www.airforce-technology.com/news/south-korea-establishes-new-air-force-reconnaissance-unit/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-39W",
+    "kind": "web",
+    "title": "アジア経済「Establishment of the Air Force 39th Reconnaissance Wing... Why?」（2020-11-03）",
+    "url": "https://www.asiae.co.kr/en/article/2020110307121774050",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-ASIA-CLS",
+    "kind": "web",
+    "title": "アジア経済（グローバルホークの後方支援の費用、2020-04-22）",
+    "url": "https://cm.asiae.co.kr/en/article/2020042209090148505",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-AMR-MUAV",
+    "kind": "web",
+    "title": "Asian Military Review「South Korea rolls out first production MUAV」（2026-04-16）",
+    "url": "https://www.asianmilitaryreview.com/2026/04/south-korea-rolls-out-first-production-muav-foc/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-FG-MH60",
+    "kind": "web",
+    "title": "FlightGlobal「South Korea takes delivery of first naval MH-60R」（2025-03-07）",
+    "url": "https://www.flightglobal.com/helicopters/south-korea-takes-delivery-of-first-naval-mh-60r/162114.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-MH60",
+    "kind": "web",
+    "title": "アジア経済「Seahawk Deployed for First Mission to Counter North Korean Submarines」（2026-04-01）",
+    "url": "https://www.asiae.co.kr/en/article/2026040108581971833",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-JN-MH60",
+    "kind": "web",
+    "title": "Janes「South Korea's navy begins operational deployment of MH-60R Seahawks」（2026-04-02）",
+    "url": "https://www.janes.com/osint-insights/defence-news/defence/south-koreas-navy-begins-operational-deployment-of-mh-60r-seahawks",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-TDP-MH60",
+    "kind": "web",
+    "title": "The Defense Post（MH-60R の追加の取得、2026-09-17）",
+    "url": "https://thedefensepost.com/2026/09/17/south-korea-seahawk/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-FG-UH60",
+    "kind": "web",
+    "title": "FlightGlobal「Korean Air triumphs in UH-60 upgrade bid」（2025-04-23）",
+    "url": "https://flightglobal.com/helicopters/korean-air-triumphs-in-uh-60-upgrade-bid/162700.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-JN-UH60",
+    "kind": "web",
+    "title": "Janes「Korean Air wins tender to upgrade UH-60P helicopters」（2025-04-23）",
+    "url": "https://www.janes.com/osint-insights/defence-news/defence/korean-air-wins-tender-to-upgrade-uh-60p-helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-UH60",
+    "kind": "web",
+    "title": "アジア経済「Korean Air Wins 1 Trillion Won 'Black Hawk' Upgrade Contract」（2025-04-23）",
+    "url": "https://www.asiae.co.kr/en/article/2025042309581928033",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-TDP-UH60",
+    "kind": "web",
+    "title": "The Defense Post（UH/HH-60 の性能改良、2025-09-11）",
+    "url": "https://thedefensepost.com/2025/09/11/south-korea-black-hawk-improvement/amp/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-MA-MD500",
+    "kind": "web",
+    "title": "Military Africa「South Korea donates MD500 Defenders helicopters to Kenya」（2024-01-31）",
+    "url": "https://military.africa/?p=24438",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-WN-MD500",
+    "kind": "web",
+    "title": "withnews（退役した 500MD のケニアへの引き渡し、2026-10-28）",
+    "url": "https://car.withnews.kr/military/kenya-500md-8-helicopters?amp=1",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-SG-MD500",
+    "kind": "web",
+    "title": "世界日報（陸軍の攻撃ヘリの世代交代、2016-12-04）",
+    "url": "https://www.segye.com/newsView/20161203000466",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-MD500",
+    "kind": "web",
+    "title": "アジア経済（練習ヘリの候補、2020-12-09）",
+    "url": "https://www.asiae.co.kr/en/article/2020120910115857509",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-ASIA-KAL",
+    "kind": "web",
+    "title": "アジア経済「Korean Air, Responsible for Overhaul and Maintenance of US Military Aircraft for 40 Years」（2023-03-14）",
+    "url": "https://cm.asiae.co.kr/en/article/2023031311231630373",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-JN-LAH",
+    "kind": "web",
+    "title": "Janes「South Korea planning LAH replacement of legacy helicopters」（2023-12-19）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/south-korea-planning-lah-replacement-of-legacy-helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-BIZ-RC800",
+    "kind": "web",
+    "title": "Bizjets of War「Eyes on Baekdu」（2024-10-18）",
+    "url": "https://bizjetsofwar.substack.com/p/eyes-on-baekdu",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "個人の分析の頁。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ND-RC800",
+    "kind": "web",
+    "title": "ニューデイリー（米韓の偵察機の同時飛行、2020-04-28）",
+    "url": "https://www.newdaily.co.kr/site/data/html/2020/04/28/2020042800186.amp.html",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-HK-RC800",
+    "kind": "web",
+    "title": "ヘラルド経済（白頭・金剛の資料のハッキング、2024-08-11）",
+    "url": "https://heraldk.com/2024/08/11/%e5%8c%97-%eb%b0%b1%eb%91%90%c2%b7%ea%b8%88%ea%b0%95-%ed%95%b4%ed%82%b9%e2%80%a6%ed%95%9c%ea%b5%ad%ea%b5%b0%ec%9d%98-%ec%a0%95%ec%b0%b0%ea%b8%b0%eb%8a%94%ec%8b%a0%eb%8c%80%ec%9b%90%ec%9d%98/",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-SEOUL-RC800",
+    "kind": "web",
+    "title": "ソウル新聞（白頭事業の性能の問題、1998-10-15）",
+    "url": "https://www.seoul.co.kr/news/1998/10/15/19981015018002",
+    "retrieved": "2026-12-23",
+    "lang": "ko",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-ASIA-RC800",
+    "kind": "web",
+    "title": "アジア経済「The Baekdu Reconnaissance Aircraft Developed by KAI」（2021-12-17）",
+    "url": "https://www.asiae.co.kr/en/article/2021121710043912130",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-ASIA-RC2000",
+    "kind": "web",
+    "title": "アジア経済「Upgraded Baekdu Reconnaissance Aircraft to Be Deployed This Year」（2025-07-30）",
+    "url": "https://cm.asiae.co.kr/en/article/2025073006435829164",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-ASIA-RQ101",
+    "kind": "web",
+    "title": "アジア経済「Unmanned Aerial Vehicle Songgolmae... Complete Replacement of Obsolete Parts」（2025-01-07）",
+    "url": "https://www.asiae.co.kr/en/article/2025010709401933195",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない",
+    "note": "元の韓国語記事の機械翻訳の英語版で読んだ"
+  },
+  {
+    "id": "KR-N-JN-RQ101",
+    "kind": "web",
+    "title": "Janes「South Korea upgrades Night Intruder 300 UAV」（2025-01-08）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/south-korea-upgrades-night-intruder-300-uav",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KR-N-GM-RQ101",
+    "kind": "web",
+    "title": "GlobalMilitary.net「RQ-101 Night Intruder」",
+    "url": "https://www.globalmilitary.net/aircraft/rq-101/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "集計の頁。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "US-WJ-C130J",
+    "kind": "web",
+    "title": "日 WP「C-130J (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/C-130J_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
   }
 ]

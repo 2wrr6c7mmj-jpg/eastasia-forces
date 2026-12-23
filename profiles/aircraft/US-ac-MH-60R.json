@@ -1,0 +1,64 @@
+{
+  "aircraft": "US-ac-MH-60R",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "厚木の第 51 海洋打撃ヘリコプター飛行隊の MH-60R の真横の写真を見て形を読んだ（DVIDS。米海軍撮影）",
+      "url": "https://www.dvidshub.net/image/7515087/flight-exercise",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "B",
+  "note": "胴体・尾部・エンジンの並びは米陸軍の三面図（UH-60A）を下敷きに、前へ寄った尾輪、腹のレーダー、機首の上へ突き出た赤外線の目、角ばった電波探知の箱、左の増槽、ソノブイの発射口を MH-60R の写真から足した。全長と全高は回転翼を含む値にそろえた",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・ソノブイ・増槽",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

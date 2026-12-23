@@ -10015,5 +10015,77 @@
     "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210912_01.pdf",
     "retrieved": "2026-12-23",
     "note": "胴体に民間の登録番号とロシア語の「飛行検査とシステム」の文字がある。発表は所属を書いていない"
+  },
+  {
+    "id": "US-img-ac-B-1B-1",
+    "country": "US",
+    "depicts": [
+      "US-ac-B-1B"
+    ],
+    "caption": "航空自衛隊の戦闘機と飛ぶ B-1B（2025 年 11 月 15 日、日本海の上）",
+    "basis": "統幕の発表の写真の説明「参加部隊（米軍）：Ｂ－１Ｂ×１機」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20251116_02.pdf",
+    "pdf_image": {
+      "page": 1,
+      "index": 6,
+      "released": "2025-11-16",
+      "crop": {
+        "x": 155,
+        "y": 20,
+        "w": 355,
+        "h": 160
+      }
+    },
+    "width": 632,
+    "height": 464,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20251116_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20251116_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "US-img-ac-B-52H-1",
+    "country": "US",
+    "depicts": [
+      "US-ac-B-52H"
+    ],
+    "caption": "航空自衛隊の F-15 と飛ぶ B-52H（2025 年 12 月 10 日、日本海の上）",
+    "basis": "統幕の発表の写真の説明「参加部隊（米軍）：Ｂ－５２×２機」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20251211_01.pdf",
+    "pdf_image": {
+      "page": 1,
+      "index": 6,
+      "released": "2025-12-11",
+      "crop": {
+        "x": 245,
+        "y": 255,
+        "w": 515,
+        "h": 220
+      }
+    },
+    "width": 791,
+    "height": 550,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20251211_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20251211_01.pdf",
+    "retrieved": "2026-12-23"
   }
 ]

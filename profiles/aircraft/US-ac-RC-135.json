@@ -1,0 +1,64 @@
+{
+  "aircraft": "US-ac-RC-135",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "嘉手納基地の RC-135V/Wの写真（DVIDS、米軍撮影）",
+      "url": "https://www.dvidshub.net/image/6294136",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "faa",
+      "name": "米連邦航空局 AC 150/5325-5A（1968 年）の 707-100型の側面・正面の寸法図",
+      "url": "https://rosap.ntl.bts.gov/view/dot/70362/dot_70362_DS1.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "RC-135V/W の形。機体は KC-135 と同じ骨格で、長い機首・両わきの膨らみ・背中と腹のアンテナを真横の写真から読んだ。機首の長さは写真からの推定で、全長がデータの値より約 2% 長い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "faa",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "センサーと通信のアンテナの覆い",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}
