@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-JL-9",
+  "sources": [
+    {
+      "id": "cm-jl9",
+      "name": "中国軍網の JL-9 の写真（海軍航空大学、2026 年 5 月。人民網に載ったもの）",
+      "url": "https://en.people.cn/n3/2026/0602/c90000-20463106.html",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "cm-jl9b",
+      "name": "中国軍網の JL-9 を真下から見た写真（空軍西安飛行学院、2026 年 3 月。人民網に載ったもの）",
+      "url": "https://en.people.cn/n3/2026/0316/c90000-20436467.html",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "cm-jl9",
+  "conf": "C",
+  "note": "写真から側面と平面を読み、全長 14.555 m（機首の棒を除く）・全幅 8.32 m・全高 4.105 m に合わせた。機首の棒は付けていない。公開の三面図は使っていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cm-jl9",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドームの継ぎ目・アンテナ",
+      "src": "cm-jl9",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "排気口",
+      "src": "cm-jl9",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "cm-jl9b",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cm-jl9b",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "cm-jl9",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm-jl9",
+      "conf": "C"
+    }
+  ]
+}

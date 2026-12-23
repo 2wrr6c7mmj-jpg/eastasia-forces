@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-BZK-005",
+  "sources": [
+    {
+      "id": "js1",
+      "name": "統幕の発表の写真（2026-10-19）",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261019_06.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "js2",
+      "name": "統幕の発表の写真（2025-02-26）",
+      "url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "wp",
+      "name": "中 WP「BZK-005」の BZK-005E の寸法",
+      "url": "https://zh.wikipedia.org/wiki/BZK-005",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "js1",
+  "conf": "C",
+  "note": "真横の写真（2026-10-19）の比を全長に合わせた。機首の下にレーダーの覆いがある型。寸法は派生の BZK-005E の値。平面の形と脚は斜めの写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js1",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダーの覆い・旋回塔・アンテナ",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "js2",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "双ブームと尾翼",
+      "src": "js1",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "wp",
+      "conf": "C"
+    }
+  ]
+}

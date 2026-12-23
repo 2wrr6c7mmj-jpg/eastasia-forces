@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-Y-5",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） An-2 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "元の An-2 の三面図から読み、尾輪を地面に付けて機首を上げた駐機の姿にした。図の高さの倍率は全高 5.35 m（中国語版 Wikipedia）に合わせてから傾けたので、立体の全高は英語版 Wikipedia の An-2 の 4.1 m に近い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "上下の主翼と支柱",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "操縦席の窓",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

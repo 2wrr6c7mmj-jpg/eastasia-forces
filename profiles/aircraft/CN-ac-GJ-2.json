@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-GJ-2",
+  "sources": [
+    {
+      "id": "js1",
+      "name": "統幕の発表の写真（2025-02-26）",
+      "url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「CAIG Wing Loong II」の寸法",
+      "url": "https://en.wikipedia.org/wiki/CAIG_Wing_Loong_II",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "js1",
+  "conf": "C",
+  "note": "ほぼ真横の写真（2025-02-26）の比を全長に合わせた。腹びれ・脚は翼竜2 の報道写真を見て推定。翼端は、中国空軍の型に上へ曲がった小翼が無いとする英 WP に合わせた。主翼の平面は諸元からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js1",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "旋回塔・アンテナ・懸架装置",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字の尾翼",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "wp",
+      "conf": "C"
+    }
+  ]
+}

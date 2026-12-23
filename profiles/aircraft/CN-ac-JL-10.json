@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-JL-10",
+  "sources": [
+    {
+      "id": "cm-jl10",
+      "name": "中国軍網の JL-10 の写真（海軍航空大学、2020 年 4 月。Global Times に載ったもの）",
+      "url": "https://www.globaltimes.cn/page/202005/1187837.shtml",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "gt-l15",
+      "name": "編隊飛行の L-15 を下から見た写真（Global Times、2019 年 11 月の南昌の催し）",
+      "url": "https://www.globaltimes.cn/page/202003/1181985.shtml",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "cm-jl10",
+  "conf": "C",
+  "note": "写真から側面と平面を読み、全長 12.27 m・全幅 9.48 m・全高 4.81 m に合わせた。公開の三面図は使っていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cm-jl10",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "ピトー管・アンテナ",
+      "src": "cm-jl10",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前縁の張り出し",
+      "src": "gt-l15",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "排気口",
+      "src": "cm-jl10",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cm-jl10",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "cm-jl10",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm-jl10",
+      "conf": "C"
+    }
+  ]
+}

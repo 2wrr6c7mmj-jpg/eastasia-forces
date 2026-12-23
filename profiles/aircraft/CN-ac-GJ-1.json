@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-GJ-1",
+  "sources": [
+    {
+      "id": "ab",
+      "name": "AFTERBURNER「CAIG Wing Loong I / Chengdu GJ-1」（2017 年のモスクワ航空ショーの実物大の模型の写真）",
+      "url": "https://afterburner.com.pl/?p=10870",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「CAIG Wing Loong」の寸法",
+      "url": "https://en.wikipedia.org/wiki/CAIG_Wing_Loong",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "ab",
+  "conf": "C",
+  "note": "実物大の模型の斜め前の写真を見て、諸元の全長・全幅・全高に合わせた。真横や真上の写真は使っていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ab",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "旋回塔・アンテナ・懸架装置",
+      "src": "ab",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字の尾翼",
+      "src": "ab",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "ab",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ab",
+      "conf": "C"
+    }
+  ]
+}

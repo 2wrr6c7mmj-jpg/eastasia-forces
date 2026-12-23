@@ -16135,5 +16135,530 @@
     "retrieved": "2026-12-23",
     "lang": "ja",
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "WE-BZK005",
+    "kind": "web",
+    "title": "英 WP「Harbin BZK-005」",
+    "url": "https://en.wikipedia.org/wiki/Harbin_BZK-005",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-BZK005",
+    "kind": "web",
+    "title": "中 WP「BZK-005」",
+    "url": "https://zh.wikipedia.org/wiki/BZK-005",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-TB001",
+    "kind": "web",
+    "title": "英 WP「Tengden TB-001」",
+    "url": "https://en.wikipedia.org/wiki/Tengden_TB-001",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-WZ7",
+    "kind": "web",
+    "title": "日 WP「WZ-7 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/WZ-7_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-WZ7",
+    "kind": "web",
+    "title": "中 WP「無偵-7」",
+    "url": "https://zh.wikipedia.org/wiki/無偵-7",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-WZ10",
+    "kind": "web",
+    "title": "英 WP「Chengdu WZ-10」",
+    "url": "https://en.wikipedia.org/wiki/Chengdu_WZ-10",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-WZ10",
+    "kind": "web",
+    "title": "中 WP「无侦-10」",
+    "url": "https://zh.wikipedia.org/wiki/无侦-10",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-GJ1",
+    "kind": "web",
+    "title": "英 WP「CAIG Wing Loong」",
+    "url": "https://en.wikipedia.org/wiki/CAIG_Wing_Loong",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-GJ1",
+    "kind": "web",
+    "title": "日 WP「翼竜 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/翼竜_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-GJ1",
+    "kind": "web",
+    "title": "中 WP「翼龙系列无人机」",
+    "url": "https://zh.wikipedia.org/wiki/翼龙系列无人机",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-GJ2",
+    "kind": "web",
+    "title": "英 WP「CAIG Wing Loong II」",
+    "url": "https://en.wikipedia.org/wiki/CAIG_Wing_Loong_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "CMA-UAV1",
+    "kind": "web",
+    "title": "Chinese Military Aviation「UAV/UCAV」",
+    "url": "https://chinese-military-aviation.blogspot.com/p/uav.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "中国軍機の愛好家のブログ。機番や配備の数は写真などからの推定を含む"
+  },
+  {
+    "id": "CMA-UAV2",
+    "kind": "web",
+    "title": "Chinese Military Aviation「UAV/UCAV II」",
+    "url": "https://chinese-military-aviation.blogspot.com/p/uavucav-ii.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "中国軍機の愛好家のブログ。機番や配備の数は写真などからの推定を含む"
+  },
+  {
+    "id": "ARMSNET-BZK007",
+    "kind": "web",
+    "title": "ARMSNET「BZK-007 (Sunshine)」",
+    "url": "https://armsnet.duckdns.org/equipment/db0dabba-e52b-40f5-e555-08de6e3c1543",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "装備のデータベース。写真の出どころを米陸軍 TRADOC の ODIN と書く"
+  },
+  {
+    "id": "MI-WZ10",
+    "kind": "web",
+    "title": "ミッチェル航空宇宙研究所（米国）の諸元の頁「WZ-10」",
+    "url": "https://www.mitchellaerospacepower.org/?p=14838",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "MI-BZK005",
+    "kind": "web",
+    "title": "ミッチェル航空宇宙研究所（米国）の諸元の頁「BZK-005」",
+    "url": "https://www.mitchellaerospacepower.org/?p=14830",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NIDS-239",
+    "kind": "print",
+    "title": "防衛研究所 NIDS コメンタリー第 239 号「中国の無人機 TB-001 が弾道ミサイルの着弾に関与していた可能性について」（2022-10-04）",
+    "url": "https://www.nids.mod.go.jp/publication/commentary/pdf/commentary239.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "防衛研究所の著作物。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JS-20210825",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「推定中国機の東シナ海における飛行について」（2021-08-25）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210825_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20210826",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国機の東シナ海及び太平洋における飛行について」（2021-08-26）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210826_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20220316-2",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国機の動向について」（2022-03-16）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220316_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20220805",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国機の動向について」（2022-08-05）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220805_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20230101",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2023-01-01）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230101_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20240326",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2024-03-26）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240326_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20240527",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2024-05-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240527_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20240625",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2024-06-25）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240625_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20240730",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2024-07-30）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240730_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250226",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2025-02-26）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250424",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機の動向について」（2025-04-24）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250424_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "WE-Y7",
+    "kind": "web",
+    "title": "英 WP「Xi'an Y-7」",
+    "url": "https://en.wikipedia.org/wiki/Xi%27an_Y-7",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Y7",
+    "kind": "web",
+    "title": "日 WP「Y-7 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Y-7_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Y7",
+    "kind": "web",
+    "title": "中 WP「運-7」",
+    "url": "https://zh.wikipedia.org/wiki/运-7",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-KJ600",
+    "kind": "web",
+    "title": "英 WP「Xi'an KJ-600」",
+    "url": "https://en.wikipedia.org/wiki/Xi%27an_KJ-600",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-KJ600",
+    "kind": "web",
+    "title": "日 WP「KJ-600 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/KJ-600",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-KJ600",
+    "kind": "web",
+    "title": "中 WP「空警-600」",
+    "url": "https://zh.wikipedia.org/wiki/空警-600",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Y5",
+    "kind": "web",
+    "title": "英 WP「Antonov An-2（Shijiazhuang Y-5 の転送先）」",
+    "url": "https://en.wikipedia.org/wiki/Shijiazhuang_Y-5",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Y5",
+    "kind": "web",
+    "title": "日 WP「An-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/An-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Y5",
+    "kind": "web",
+    "title": "中 WP「运-5」",
+    "url": "https://zh.wikipedia.org/wiki/运-5",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Y12",
+    "kind": "web",
+    "title": "英 WP「Harbin Y-12」",
+    "url": "https://en.wikipedia.org/wiki/Harbin_Y-12",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Y12",
+    "kind": "web",
+    "title": "日 WP「Y-12 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Y-12_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Y12",
+    "kind": "web",
+    "title": "中 WP「運-12」",
+    "url": "https://zh.wikipedia.org/wiki/运-12",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-CJ6",
+    "kind": "web",
+    "title": "英 WP「Nanchang CJ-6」",
+    "url": "https://en.wikipedia.org/wiki/Nanchang_CJ-6",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-CJ6",
+    "kind": "web",
+    "title": "日 WP「CJ-6 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/CJ-6_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-CJ6",
+    "kind": "web",
+    "title": "中 WP「初教-6」",
+    "url": "https://zh.wikipedia.org/wiki/初教-6",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-JL8",
+    "kind": "web",
+    "title": "英 WP「Hongdu JL-8」",
+    "url": "https://en.wikipedia.org/wiki/Hongdu_JL-8",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-JL8",
+    "kind": "web",
+    "title": "日 WP「JL-8 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/JL-8_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-JL8",
+    "kind": "web",
+    "title": "中 WP「教练-8」",
+    "url": "https://zh.wikipedia.org/wiki/教练-8",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-JL9",
+    "kind": "web",
+    "title": "英 WP「Guizhou JL-9」",
+    "url": "https://en.wikipedia.org/wiki/Guizhou_JL-9",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-JL9",
+    "kind": "web",
+    "title": "日 WP「JL-9 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/JL-9_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-JL9",
+    "kind": "web",
+    "title": "中 WP「教练-9」",
+    "url": "https://zh.wikipedia.org/wiki/教练-9",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-JL10",
+    "kind": "web",
+    "title": "中 WP「教练-10」",
+    "url": "https://zh.wikipedia.org/wiki/教练-10",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "GT-20251109",
+    "kind": "web",
+    "title": "Global Times 2025-11-09（空警-600 の愛称と設計）",
+    "url": "https://www.globaltimes.cn/page/202511/1347735.shtml",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CD-20250903",
+    "kind": "web",
+    "title": "China Daily 2025-09-03（軍事パレードの空警-600）",
+    "url": "https://www.chinadaily.com.cn/a/202509/03/WS68b7e588a3108622abc9ea7f.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "GT-20220227",
+    "kind": "web",
+    "title": "Global Times 2022-02-27（空挺部隊の運-12）",
+    "url": "https://www.globaltimes.cn/page/202202/1253343.shtml",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "GT-20210815",
+    "kind": "web",
+    "title": "Global Times 2021-08-15（操縦学生の訓練の課程）",
+    "url": "https://www.globaltimes.cn/page/202108/1231514.shtml",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "GT-20200309",
+    "kind": "web",
+    "title": "Global Times 2020-03-09（石家荘飛行学院の JL-10）",
+    "url": "https://www.globaltimes.cn/page/202003/1181985.shtml",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "GT-20200509",
+    "kind": "web",
+    "title": "Global Times 2020-05-09（海軍航空大学の JL-10 の写真）",
+    "url": "https://www.globaltimes.cn/page/202005/1187837.shtml",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-20260602",
+    "kind": "web",
+    "title": "中国軍網 2026-06-02（人民網の転載。海軍航空大学の JL-9）",
+    "url": "https://en.people.cn/n3/2026/0602/c90000-20463106.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "CM-20260316",
+    "kind": "web",
+    "title": "中国軍網 2026-03-16（人民網の転載。空軍西安飛行学院の JL-9）",
+    "url": "https://en.people.cn/n3/2026/0316/c90000-20436467.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
   }
 ]

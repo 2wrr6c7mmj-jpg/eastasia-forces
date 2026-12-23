@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-WZ-10",
+  "sources": [
+    {
+      "id": "js1",
+      "name": "統幕の発表の写真（2024-05-27）",
+      "url": "https://www.mod.go.jp/js/pdf/2024/p20240527_01.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「Chengdu WZ-10」の寸法",
+      "url": "https://en.wikipedia.org/wiki/Chengdu_WZ-10",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "js1",
+  "conf": "C",
+  "note": "真横の写真（2024-05-27）の比を全長に合わせた。尾翼の開き・吸気口・脚は 2021・2022 年の展示の報道写真を見て推定。主翼の平面は諸元からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js1",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "背のエンジン",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字の尾翼",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "アンテナの覆い・窓",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "wp",
+      "conf": "C"
+    }
+  ]
+}

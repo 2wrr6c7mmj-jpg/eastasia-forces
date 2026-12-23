@@ -1,0 +1,76 @@
+{
+  "aircraft": "CN-ac-KJ-600",
+  "sources": [
+    {
+      "id": "cm-kj600",
+      "name": "中国軍網の KJ-600 の写真（福建の甲板、2025 年。Global Times の記事に載ったもの）",
+      "url": "https://www.globaltimes.cn/page/202511/1347735.shtml",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "db-kj600",
+      "name": "飛行中の KJ-600 を下から見た写真（Defence Blog、2024 年 3 月）",
+      "url": "https://defence-blog.com/new-chinese-kj-600-radar-plane-seen-in-new-images/",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "twz-kj600",
+      "name": "機首の写真と衛星画像（The War Zone、2022 年 7 月）",
+      "url": "https://www.twz.com/our-first-clear-look-at-chinas-kj-600-carrier-based-radar-planes-nose",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "cm-kj600",
+  "conf": "C",
+  "note": "全長 18.14 m・全幅 25 m・全高 5.72 m（Wikipedia）に合わせ、形は写真から推した。公開の三面図は無い。似た配置の E-2C の図は、部品の並び方の参考にだけ使った",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "cm-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドームの継ぎ目・アンテナ・着艦フック",
+      "src": "cm-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "db-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "cm-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "rotodome",
+      "name": "背の円盤形レドームと支柱",
+      "src": "cm-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼（垂直 4 枚）",
+      "src": "db-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "操縦席の窓",
+      "src": "twz-kj600",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm-kj600",
+      "conf": "C"
+    }
+  ]
+}
