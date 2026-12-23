@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { loadData, checkData } from '../scripts/check.mjs';
 import { aircraftGlb, buildAircraft } from '../scripts/aircraft.mjs';
 import { encodeGlb, boxTris } from '../scripts/glb.mjs';
-import { buildDb, DATA_FILES, addAircraftArticles, addArticles, nameOf, acIdOf } from '../site/js/db.js';
+import { acLabel, buildDb, DATA_FILES, addAircraftArticles, addArticles, nameOf, acIdOf } from '../site/js/db.js';
 import { render } from '../site/js/views.js';
 import { bookBody } from '../site/js/book.js';
 import { hrefOf, parseHash, upOf } from '../site/js/route.js';
@@ -138,4 +138,11 @@ test('航空機の束の取り込み：足す・置き換える・記号の取�
   assert.deepEqual(renameSrc({ x: [{ v: 'B', src: ['A', 'B', 'C'] }] }, same), { x: [{ v: 'B', src: ['A', 'C'] }] });
   assert.deepEqual(merge([{ id: 'a', v: 1 }], [{ id: 'b' }, { id: 'a', v: 2 }]), [{ id: 'a', v: 2 }, { id: 'b' }]);
   assert.throws(() => merge([{ id: 'a', title: 'x', url: 'u' }], [{ id: 'a', title: 'y', url: 'u' }], ['title', 'url']), /別の出典/);
+});
+
+test('航空機の見出し：漢字・カナの名には型式を添え、英字の型式の名には添えない', () => {
+  const row = (ja, des) => ({ name_ja: [{ v: ja }], names: [{ v: { name: des, kind: 'designation' } }] });
+  assert.equal(acLabel(row('Tu-95', 'Tu-95MS')), 'Tu-95');
+  assert.equal(acLabel(row('殲-15', 'J-15')), 'J-15 殲-15');
+  assert.equal(acLabel(row('オリオン', 'Orion')), 'Orion オリオン');
 });
