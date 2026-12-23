@@ -51,7 +51,7 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
   assert.equal(nameOf(d, J15), 'J-15 殲-15（ジエン）');
   assert.equal(hrefOf(J15), `#/aircraft/${J15}`);
   assert.ok(page(d, '#/aircraft').html.includes(hrefOf(J15)));
-  assert.match(page(d, '#/aircraft?country=JP').html, /まだありません/);
+  assert.match(page(buildDb({ ...raw(), aircraft: [] }), '#/aircraft?country=JP').html, /まだありません/);
   const { html, title } = page(d, `#/aircraft/${J15}`);
   assert.equal(title, nameOf(d, J15));
   for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この頁の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
@@ -69,16 +69,17 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
 test('航空機：最初の画面から一覧へ行ける（機種のある国だけ）。検索で当たる', () => {
   const d = db();
   assert.ok(page(d, '#/').html.includes('航空機から'));
-  assert.ok(!page(d, '#/?country=JP').html.includes('航空機から'));
-  for (const q of ['J-15', '殲-15', '飛鯊', 'ジエン']) assert.deepEqual(searchAll(d, q).aircraft.map((a) => a.id), [J15], q);
+  assert.ok(!page(buildDb({ ...raw(), aircraft: [] }), '#/').html.includes('航空機から'));
+  for (const q of ['J-15', '殲-15', '飛鯊', 'ジエン']) assert.ok(searchAll(d, q).aircraft.some((a) => a.id === J15), q);
 });
 
 test('航空機：艦級の搭載機の名前から機種の頁へ飛ぶ。頁の無い機種（殲-35）には付けない', () => {
-  const d = db();
+  const d = buildDb({ ...raw(), aircraft: raw().aircraft.filter((a) => a.id === J15) });
   const html = bookBody(d, 'CN-cls-001');
   assert.ok(html.includes(`href="#/aircraft/${J15}">殲-15</a>／殲-35`), '「殲-15／殲-35」は殲-15 だけが link');
   assert.equal(acIdOf(d, '殲-15T'), J15);
   assert.equal(acIdOf(d, '殲-35'), null);
+  assert.equal(acIdOf(d, 'J-15', 'JP'), null, 'ほかの国の艦級からは飛ばない');
 });
 
 test('航空機：解説を足しても、国の長い頁の解説を読んだ印は付かない（後から読んでも両方残る）', () => {
@@ -107,4 +108,31 @@ test('航空機の立体：公開の形と、崩れた形を弾くこと', () =>
   bad(ok, { ...side, conf: 'D' }, /確度/);
   bad(ok, { ...side, aircraft: 'CN-ac-Y' }, /機種と違う/);
   bad(ok, { ...side, parts: [{ ...side.parts[0], src: 'z' }] }, /sources に無い/);
+});
+
+test('航空機：全機種の頁が崩れずに描ける。どの機種にも解説があり、1 節目は概要', () => {
+  const d = db();
+  for (const a of d.aircraft) {
+    const { html } = page(d, hrefOf(a.id));
+    assert.ok(!/undefined|\[object|NaN/.test(html), a.id);
+    assert.equal(d.articles.get(a.id)?.[0].role, '概要', a.id);
+  }
+});
+
+test('航空機の立体：回転翼の幅・データの無い寸法・same_as の決まり', () => {
+  const side = { aircraft: 'CN-ac-X', sources: [{ id: 's', name: '図', url: 'https://example.org/' }], src: 's', conf: 'B', parts: [{ node: 'airframe', name: '胴体', src: 's', conf: 'B' }] };
+  const glb = (w) => encodeGlb([{ name: 'airframe', tris: boxTris([0, 0, -w / 2], [20, 5, w / 2]) }]);
+  const heli = { id: 'CN-ac-X', specs: { length_m: [{ v: 20 }], rotor_diameter_m: [{ v: 16 }], height_m: [{ v: 5 }] } };
+  assert.ok(aircraftGlb(glb(13.9), side, heli));
+  assert.throws(() => aircraftGlb(glb(10), side, heli), /回転翼/);
+  const uav = { id: 'CN-ac-X', specs: { length_m: [{ v: 20 }], span_m: [{ v: 14 }] } };
+  assert.throws(() => aircraftGlb(glb(14), side, uav), /全高/);
+  assert.ok(aircraftGlb(glb(14), { ...side, no_data: ['height_m'] }, uav));
+  assert.throws(() => aircraftGlb(glb(14), { ...side, no_data: ['height_m', 'span_m'] }, uav), /no_data の span_m/);
+});
+
+test('航空機の束の取り込み：足す・置き換える・記号の取り合いを止める', async () => {
+  const { merge } = await import('../scripts/add-aircraft.mjs');
+  assert.deepEqual(merge([{ id: 'a', v: 1 }], [{ id: 'b' }, { id: 'a', v: 2 }]), [{ id: 'a', v: 2 }, { id: 'b' }]);
+  assert.throws(() => merge([{ id: 'a', title: 'x', url: 'u' }], [{ id: 'a', title: 'y', url: 'u' }], ['title', 'url']), /別の出典/);
 });

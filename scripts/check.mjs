@@ -64,6 +64,7 @@ export const LIST_FIELDS = new Set([
   'equipment/names',
   'equipment/name_reading',
   'aircraft/names',
+  'aircraft/operators',
   'aircraft/name_reading',
   'aircraft/armament',
   'aircraft/sensors',

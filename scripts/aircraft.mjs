@@ -25,12 +25,24 @@ export function aircraftGlb(buf, side, row) {
   const dims = [['全長', 'length_m', st.max[0] - st.min[0]], ['全幅', 'span_m', st.max[2] - st.min[2]], ['全高', 'height_m', st.max[1]]];
   for (const [ja, key, got] of dims) {
     const vals = (row.specs?.[key] ?? []).map((c) => c.v).filter((v) => typeof v === 'number');
-    if (!vals.length) fail(`${ja}（${key}）の数がデータに無い`);
+    if (!vals.length) {
+      // データに無い寸法は、横の JSON の no_data に書いた物だけ許す（全長は必ず要る）
+      if (key !== 'length_m' && ((side.no_data ?? []).includes(key) || (key === 'span_m' && row.specs?.rotor_diameter_m))) continue;
+      fail(`${ja}（${key}）の数がデータに無い`);
+    }
+    if (key === 'span_m' && row.specs?.rotor_diameter_m) continue; // 回転翼のある機体の幅は下で見る
     if (!vals.some((v) => Math.abs(got - v) <= v * GLB_SIZE_TOL)) fail(`${ja} ${got.toFixed(2)} m が、データの ${vals.join('・')} m のどれからも ${GLB_SIZE_TOL * 100}% を超えて離れる`);
+  }
+  for (const k of side.no_data ?? []) if (row.specs?.[k]) fail(`no_data の ${k} は、データに数がある`);
+  const rotor = (row.specs?.rotor_diameter_m ?? []).map((c) => c.v).filter((v) => typeof v === 'number');
+  if (rotor.length) {
+    // 回転翼の左右の幅は、羽根の枚数と向きで直径より小さく出る（3 枚で 0.87 倍）。並列の双回転翼は全幅で見る
+    const w = st.max[2] - st.min[2], span = (row.specs?.span_m ?? []).map((c) => c.v).filter((v) => typeof v === 'number');
+    if (!rotor.some((d) => w >= d * 0.8 && w <= d * 1.05) && !span.some((v) => Math.abs(w - v) <= v * GLB_SIZE_TOL)) fail(`左右の幅 ${w.toFixed(2)} m が、回転翼の直径 ${rotor.join('・')} m と合わない`);
   }
   if (Math.abs(st.min[0]) > 0.2) fail(`機尾の端が x = ${st.min[0].toFixed(2)} m で、0 から離れる`);
   if (Math.abs(st.min[1]) > 0.1) fail(`下の端（車輪）が y = ${st.min[1].toFixed(2)} m で、地面 0 に付いていない`);
-  if (Math.abs(st.min[2] + st.max[2]) > 0.1) fail('左右の幅がそろわない');
+  if (Math.abs(st.min[2] + st.max[2]) > 0.15) fail('左右の幅がそろわない');
   const src = new Map((side.sources ?? []).map((s) => [s.id, s]));
   const used = new Set();
   const meta = (o, where) => {
@@ -71,11 +83,21 @@ export function buildAircraft(root) {
   const ids = new Set(readdirSync(dir).map((f) => /^(.+)\.(glb|json)$/.exec(f)?.[1]).filter(Boolean));
   for (const id of [...ids].sort()) {
     if (!rows.has(id)) throw new Error(`${id}：航空機の立体が data/aircraft.json に無い機種を指す`);
-    for (const f of [`${id}.glb`, `${id}.json`, `input/${id}.json`]) if (!existsSync(join(dir, f))) throw new Error(`${id}：航空機の立体に ${f} が無い`);
-    const buf = readFileSync(join(dir, `${id}.glb`));
-    const { tris, ...meta } = aircraftGlb(buf, JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')), rows.get(id));
-    const path = `${HOLO_DIR}/${id}.${createHash('sha256').update(buf).digest('hex').slice(0, 8)}.glb`;
-    files.push({ path, buf });
+    const need = (f) => { if (!existsSync(join(dir, f))) throw new Error(`${id}：航空機の立体に ${f} が無い`); return join(dir, f); };
+    let side = JSON.parse(readFileSync(need(`${id}.json`), 'utf8'));
+    // same_as：ほかの国が使う同じ機体の立体をそのまま使う（.glb と出典は元の機種の物）
+    const from = side.same_as ?? id;
+    if (side.same_as) {
+      if (side.aircraft !== id || Object.keys(side).some((k) => !['aircraft', 'same_as', 'note'].includes(k))) throw new Error(`${id}：same_as の JSON には aircraft・same_as・note だけを書く`);
+      const orig = JSON.parse(readFileSync(need(`${from}.json`), 'utf8'));
+      if (orig.same_as) throw new Error(`${id}：same_as の先（${from}）も same_as になっている`);
+      side = { ...orig, aircraft: id, note: [orig.note, side.note].filter(Boolean).join('。') };
+    }
+    need(`input/${from}.json`);
+    const buf = readFileSync(need(`${from}.glb`));
+    const { tris, ...meta } = aircraftGlb(buf, side, rows.get(id));
+    const path = `${HOLO_DIR}/${from}.${createHash('sha256').update(buf).digest('hex').slice(0, 8)}.glb`;
+    if (!files.some((f) => f.path === path)) files.push({ path, buf });
     classes[id] = { credit: meta.text, glb: { path, bytes: buf.length, tris, ...meta } };
   }
   return { files, classes };

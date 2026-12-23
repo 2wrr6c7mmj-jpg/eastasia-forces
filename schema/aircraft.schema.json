@@ -22,6 +22,7 @@
         "$ref": "defs.schema.json#/$defs/country"
       },
       "service": {
+        "description": "主に使う軍種（ほかの軍種は operators に並べる）",
         "$ref": "defs.schema.json#/$defs/service"
       },
       "kind": {
@@ -35,6 +36,7 @@
             "v": {
               "enum": [
                 "fighter",
+                "attack",
                 "bomber",
                 "asw",
                 "aew",
@@ -43,8 +45,10 @@
                 "tanker",
                 "transport",
                 "helicopter",
+                "sar",
                 "uav",
-                "trainer"
+                "trainer",
+                "other"
               ]
             }
           },
@@ -95,6 +99,10 @@
       "status": {
         "$ref": "defs.schema.json#/$defs/classStatusClaims"
       },
+      "operators": {
+        "description": "使っている軍・部隊（一覧。例：中国海軍航空兵）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
       "maker": {
         "description": "製造者",
         "$ref": "defs.schema.json#/$defs/textClaims"
@@ -132,6 +140,10 @@
           },
           "span_m": {
             "description": "全幅（展張・折り畳みは role で分ける）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "rotor_diameter_m": {
+            "description": "主回転翼の直径（ヘリ・ティルトローター）",
             "$ref": "defs.schema.json#/$defs/quantityClaims"
           },
           "height_m": {
@@ -201,6 +213,14 @@
           "engine": {
             "description": "エンジン",
             "$ref": "defs.schema.json#/$defs/textClaims"
+          },
+          "power_kw": {
+            "description": "出力（1 基。軸馬力の機体）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "endurance_h": {
+            "description": "滞空時間",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
           }
         },
         "additionalProperties": false,

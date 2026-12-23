@@ -31,10 +31,11 @@ export function aircraftRows(db, list) {
 }
 
 /** 要点の札 */
-const FACTS = ['length_m', 'span_m', 'height_m', 'weight_max_to_kg', 'speed_mach', 'combat_radius_km'];
+const FACTS = ['length_m', 'span_m', 'rotor_diameter_m', 'height_m', 'weight_max_to_kg', 'speed_mach', 'speed_kmh', 'combat_radius_km', 'range_km', 'endurance_h'];
+const FACTS_MAX = 6;
 function factsHtml(a) {
   const label = new Map(AC_SPEC_FIELDS.map(([k, l, u]) => [k, [l, u]]));
-  const tiles = FACTS.filter((k) => a.specs?.[k]?.length).map((k) => {
+  const tiles = FACTS.filter((k) => a.specs?.[k]?.length && !(k === 'speed_kmh' && a.specs.speed_mach)).slice(0, FACTS_MAX).map((k) => {
     const [l, u] = label.get(k);
     const x = a.specs[k][0];
     const own = a.specs[k].filter((c) => c.role === x.role);
@@ -45,7 +46,7 @@ function factsHtml(a) {
 
 /** 載せている艦級：[艦級, 搭載機の claim の並び]（名前がこの機種か派生の名に当たる物） */
 export function carriersOf(db, id) {
-  return db.classes.map((c) => [c, (c.aircraft ?? []).filter((x) => String(x.v?.name).split('／').some((n) => acIdOf(db, n) === id))]).filter(([, l]) => l.length);
+  return db.classes.map((c) => [c, (c.aircraft ?? []).filter((x) => String(x.v?.name).split('／').some((n) => acIdOf(db, n, c.country) === id))]).filter(([, l]) => l.length);
 }
 
 function body(db, a) {
@@ -63,6 +64,7 @@ function body(db, a) {
       claimsRow('名前', a.name_ja, { fmt: fText }),
       claimsRow('別名', a.names?.filter((c) => c.v.kind !== 'variant'), { fmt: (v) => `${esc(v.name)} <span class="lbl">${esc(AC_NAME_KIND_JA[v.kind] ?? v.kind)}</span>`, list: true }),
       claimsRow('読み', a.name_reading, { fmt: fReading, list: true }),
+      claimsRow('使っている軍', a.operators, { fmt: fText, list: true }),
       claimsRow('状態', a.status, { fmt: fStatus, qualOn: 'from' }),
       claimsRow('製造', a.maker, { fmt: fText }),
       claimsRow('元の機体', a.derived_from, { fmt: fText }),
@@ -87,11 +89,14 @@ export function aircraftView(db, route) {
     const list = aircraftOf(db, country);
     return {
       title: '航空機',
-      html: `${head('航空機', '', esc(countryInfo(country).title))}${list.length ? aircraftRows(db, list) : '<p class="none">この国の機種はまだありません</p>'}`,
+      html: `${head('航空機', '', esc(countryInfo(country).name))}${list.length ? Object.entries(AC_KIND_JA).map(([k, ja]) => {
+        const l = list.filter((a) => firstValue(a.kind) === k);
+        return l.length ? sec(`${ja} ${l.length}`, aircraftRows(db, l)) : '';
+      }).join('') : '<p class="none">この国の機種はまだありません</p>'}`,
     };
   }
   const a = db.byId.get(route.id);
   if (!a || !/-ac-/.test(a.id)) return null;
-  const crumb = `<a href="${esc(hashOf('home', null, countryParams(a.country)))}">${esc(countryInfo(a.country).title)}</a> <span class="sep">›</span> <a href="${esc(hashOf('aircraft', null, countryParams(a.country)))}">航空機</a>`;
+  const crumb = `<a href="${esc(hashOf('home', null, countryParams(a.country)))}">${esc(countryInfo(a.country).name)}</a> <span class="sep">›</span> <a href="${esc(hashOf('aircraft', null, countryParams(a.country)))}">航空機</a>`;
   return withSourceCountry(a.country, () => ({ title: nameOf(db, a.id), html: `${head(esc(nameOf(db, a.id)), '', crumb)}<div class="ac-body">${body(db, a)}</div>` }));
 }

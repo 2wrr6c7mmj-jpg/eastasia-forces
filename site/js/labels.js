@@ -71,17 +71,17 @@ export const NAME_KIND_JA = {
 
 /** 航空機の種類（一覧の並びの順） */
 export const AC_KIND_JA = {
-  fighter: '戦闘機', bomber: '爆撃機', asw: '対潜哨戒機', aew: '早期警戒機', recon: '偵察・情報収集機', ew: '電子戦機',
-  tanker: '空中給油機', transport: '輸送機', helicopter: 'ヘリコプター', uav: '無人機', trainer: '練習機',
+  fighter: '戦闘機', attack: '攻撃機・戦闘爆撃機', bomber: '爆撃機', asw: '対潜哨戒機', aew: '早期警戒機', recon: '偵察・情報収集機', ew: '電子戦機',
+  tanker: '空中給油機', transport: '輸送機', helicopter: 'ヘリコプター', sar: '救難・飛行艇', uav: '無人機', trainer: '練習機', other: 'その他',
 };
 export const AC_NAME_KIND_JA = { designation: '型式', nickname: '愛称', nato: 'NATO 名', variant: '派生' };
 /** 航空機の諸元：[鍵, 名, 単位] */
 export const AC_SPEC_FIELDS = [
-  ['crew', '乗員', '名'], ['length_m', '全長', 'm'], ['span_m', '全幅', 'm'], ['height_m', '全高', 'm'], ['wing_area_m2', '翼面積', 'm²'],
+  ['crew', '乗員', '名'], ['length_m', '全長', 'm'], ['span_m', '全幅', 'm'], ['rotor_diameter_m', '主回転翼の直径', 'm'], ['height_m', '全高', 'm'], ['wing_area_m2', '翼面積', 'm²'],
   ['weight_empty_kg', '空虚重量', 'kg'], ['weight_normal_to_kg', '通常の離陸重量', 'kg'], ['weight_max_to_kg', '最大離陸重量', 'kg'], ['fuel_internal_kg', '機内燃料', 'kg'],
-  ['engine', 'エンジン', ''], ['thrust_kn', '推力', 'kN'], ['speed_mach', '最大速度（マッハ）', ''], ['speed_kmh', '最大速度', 'km/h'],
+  ['engine', 'エンジン', ''], ['thrust_kn', '推力', 'kN'], ['power_kw', '出力', 'kW'], ['speed_mach', '最大速度（マッハ）', ''], ['speed_kmh', '最大速度', 'km/h'],
   ['ceiling_m', '実用上昇限度', 'm'], ['climb_ms', '上昇率', 'm/s'], ['g_limit', '荷重制限', 'G'],
-  ['range_km', '航続距離', 'km'], ['combat_radius_km', '戦闘行動半径', 'km'], ['payload_kg', '最大の搭載量', 'kg'], ['hardpoints', '外部の搭載箇所', 'か所'],
+  ['range_km', '航続距離', 'km'], ['combat_radius_km', '戦闘行動半径', 'km'], ['endurance_h', '滞空時間', '時間'], ['payload_kg', '最大の搭載量', 'kg'], ['hardpoints', '外部の搭載箇所', 'か所'],
 ];
 
 export const CAPACITY_KIND_JA = { load: '搭載', replenishment: '補給' };

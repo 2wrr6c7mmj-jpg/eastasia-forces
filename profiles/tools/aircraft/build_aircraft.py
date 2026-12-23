@@ -13,6 +13,7 @@
     box    lo・hi の箱
     wheel  車輪。c＝中心、r＝半径、w＝幅
     rod    a・b を結ぶ丸棒。r＝半径
+    rotor  回転翼・プロペラ。c＝中心、r＝半径、blades＝枚数、chord＝翼弦、axis＝回転の軸（y＝主回転翼、x＝プロペラ、z＝尾部回転翼）、angle＝1 枚目の向き（度。主回転翼は 0 で機首の向き、左右がそろう）、t＝厚さ、root＝根元の位置（半径の比）、droop＝先の垂れ（m）
 mirror が真なら左にも写す（名前の後ろに -l を付ける）。group は確度と出典を結ぶ部分の名（節の親）。
 """
 import argparse
@@ -170,7 +171,28 @@ def wheel(p):
     return loft(rings)
 
 
-SHAPES = {'body': body, 'plate': plate, 'tube': tube, 'poly': lambda p: loft(p['rings']), 'box': box, 'rod': rod, 'wheel': wheel}
+def rotor(p):
+    c, r, n = np.array(p['c'], float), p['r'], p['blades']
+    ax = {'x': ((0, 1, 0), (0, 0, 1), (1, 0, 0)), 'y': ((1, 0, 0), (0, 0, 1), (0, 1, 0)), 'z': ((1, 0, 0), (0, 1, 0), (0, 0, 1))}[p.get('axis', 'y')]
+    e1, e2, k = (np.array(q, float) for q in ax)
+    ch, t, root, droop, tw = p['chord'], p.get('t', p['chord'] * .1), p.get('root', .12), p.get('droop', 0), math.radians(p.get('pitch', 0))
+    V, F = [], []
+    for b in range(n):
+        a = math.radians(p.get('angle', 0)) + 2 * math.pi * b / n
+        d = math.cos(a) * e1 + math.sin(a) * e2
+        q = -math.sin(a) * e1 + math.cos(a) * e2
+        u, w = math.cos(tw) * q + math.sin(tw) * k, -math.sin(tw) * q + math.cos(tw) * k
+        rings = []
+        for f, s in ((root, .55), (root + .1, 1), (.6, 1), (.95, 1), (1, p.get('tip', .7))):
+            o = c + d * r * f - k * droop * f * f
+            rings.append([o - u * ch * s / 2, o - w * t / 2, o + u * ch * s / 2, o + w * t / 2])
+        v, fs = loft(rings)
+        F += [tuple(i + len(V) for i in q3) for q3 in outward(v, fs)]
+        V += list(v)
+    return np.array(V), F
+
+
+SHAPES = {'rotor': rotor, 'body': body, 'plate': plate, 'tube': tube, 'poly': lambda p: loft(p['rings']), 'box': box, 'rod': rod, 'wheel': wheel}
 
 
 def outward(v, f):

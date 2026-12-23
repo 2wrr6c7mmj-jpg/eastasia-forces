@@ -267,6 +267,8 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - 1 機ごとの行は作りません（機体の番号の公開情報が断片的なため）
 - 解説は `articles/aircraft.json`（形は艦級の解説と同じ）。機種の頁だけが読みます
 - 立体は `profiles/aircraft/`。読んだ数（`input/<機種>.json`）から `profiles/tools/aircraft/build_aircraft.py`（Python と numpy だけ。Blender は要らない）で `.glb` を組み、横の `<機種>.json` に出典と確度を書きます。`scripts/aircraft.mjs` が、全長・全幅・全高がデータと 5% 以内・車輪が地面に付く・左右がそろう・部分ごとに出典があることを確かめます。組んだ後に `check_touch.py` で部品の浮きを見ます。写真や図はリポジトリに入れません
+- 同じ機体をほかの国が使うときは、`<機種>.json` に `{"aircraft", "same_as": "<元の機種>"}` だけを書き、`.glb` を写さない。データに無い寸法は `no_data` に書く
+- 何機種もまとめて足すときは、束の置き場に `aircraft.json`・`articles.json`・`sources.json`・`media.json` と `profiles/` を作り、`node scripts/add-aircraft.mjs <束の置き場>` で取り込む
 - 画面は `#/aircraft`（一覧）と `#/aircraft/<ID>`（機種の頁）。`site/js/aircraft.js`
 
 ### 日付
