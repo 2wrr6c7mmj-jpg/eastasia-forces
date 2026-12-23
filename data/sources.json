@@ -9544,6 +9544,16 @@
     "note": "名前の由来を読んだ"
   },
   {
+    "id": "JP-MHI-MOD",
+    "kind": "web",
+    "title": "三菱重工「自走式デコイおよび発射装置」",
+    "url": "https://www.mhi.com/jp/products/defense/mobile_decoy_and_launching_system.html",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "三菱重工のサイトの利用条件による（事実のみを参照）",
+    "note": "2026-12-23 に本文を読んだ。自走式デコイの役目の説明に使う"
+  },
+  {
     "id": "TW-WE-LIST",
     "kind": "web",
     "title": "英 WP「List of Republic of China Navy ships」",
@@ -12066,6 +12076,28 @@
     "note": "興南の位置と読み、もとの市を読んだ"
   },
   {
+    "id": "KP-WE-name-hzkj",
+    "kind": "web",
+    "title": "英 WP「H/ZKJ」",
+    "url": "https://en.wikipedia.org/wiki/H/ZKJ",
+    "retrieved": "2026-12-23",
+    "revision": "1358747834",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "型式の記号の頭文字の意味を読んだ"
+  },
+  {
+    "id": "KP-WE-name-type",
+    "kind": "web",
+    "title": "英 WP「Type (designation)」",
+    "url": "https://en.wikipedia.org/wiki/Type_(designation)",
+    "retrieved": "2026-12-23",
+    "revision": "1377782997",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "中国の「式」の番号の付け方を読んだ"
+  },
+  {
     "id": "RU-WE-LIST",
     "kind": "web",
     "title": "英 WP「List of active Russian Navy ships」",
@@ -12901,6 +12933,397 @@
     "lang": "en",
     "license": "CC BY-SA 4.0",
     "note": "鉱物の色の変わり方と名の由来を読んだ"
+  },
+  {
+    "id": "RU-WR-name-bagira",
+    "kind": "web",
+    "title": "露 WP「Багира」",
+    "url": "https://ru.wikipedia.org/wiki/Багира",
+    "retrieved": "2026-12-23",
+    "revision": "155770988",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "名の元を読んだ"
+  },
+  {
+    "id": "RU-WR-name-don",
+    "kind": "web",
+    "title": "露 WP「Дон」",
+    "url": "https://ru.wikipedia.org/wiki/Дон",
+    "retrieved": "2026-12-23",
+    "revision": "156782377",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WR-name-pechora",
+    "kind": "web",
+    "title": "露 WP「Печора」",
+    "url": "https://ru.wikipedia.org/wiki/Печора",
+    "retrieved": "2026-12-23",
+    "revision": "153429827",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "名の元の川"
+  },
+  {
+    "id": "RU-WR-name-vaygach",
+    "kind": "web",
+    "title": "露 WP「Вайгач」",
+    "url": "https://ru.wikipedia.org/wiki/Вайгач",
+    "retrieved": "2026-12-23",
+    "revision": "156614501",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "名の元の島"
+  },
+  {
+    "id": "RU-WT-name-albatros",
+    "kind": "web",
+    "title": "露 Wiktionary「альбатрос」",
+    "url": "https://ru.wiktionary.org/wiki/альбатрос",
+    "retrieved": "2026-12-23",
+    "revision": "15069397",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-argument",
+    "kind": "web",
+    "title": "露 Wiktionary「аргумент」",
+    "url": "https://ru.wiktionary.org/wiki/аргумент",
+    "retrieved": "2026-12-23",
+    "revision": "14658040",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-bars",
+    "kind": "web",
+    "title": "露 Wiktionary「барс」",
+    "url": "https://ru.wiktionary.org/wiki/барс",
+    "retrieved": "2026-12-23",
+    "revision": "14663323",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-baza",
+    "kind": "web",
+    "title": "露 Wiktionary「база」",
+    "url": "https://ru.wiktionary.org/wiki/база",
+    "retrieved": "2026-12-23",
+    "revision": "12853555",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-flag",
+    "kind": "web",
+    "title": "露 Wiktionary「флаг」",
+    "url": "https://ru.wiktionary.org/wiki/флаг",
+    "retrieved": "2026-12-23",
+    "revision": "13186131",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-fregat",
+    "kind": "web",
+    "title": "露 Wiktionary「фрегат」",
+    "url": "https://ru.wiktionary.org/wiki/фрегат",
+    "retrieved": "2026-12-23",
+    "revision": "15098570",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-garpun",
+    "kind": "web",
+    "title": "露 Wiktionary「гарпун」",
+    "url": "https://ru.wiktionary.org/wiki/гарпун",
+    "retrieved": "2026-12-23",
+    "revision": "15073871",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-monument",
+    "kind": "web",
+    "title": "露 Wiktionary「монумент」",
+    "url": "https://ru.wiktionary.org/wiki/монумент",
+    "retrieved": "2026-12-23",
+    "revision": "15081987",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-podkat",
+    "kind": "web",
+    "title": "露 Wiktionary「подкат」",
+    "url": "https://ru.wiktionary.org/wiki/подкат",
+    "retrieved": "2026-12-23",
+    "revision": "14882198",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-puma",
+    "kind": "web",
+    "title": "露 Wiktionary「пума」",
+    "url": "https://ru.wiktionary.org/wiki/пума",
+    "retrieved": "2026-12-23",
+    "revision": "12739650",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-rubka",
+    "kind": "web",
+    "title": "露 Wiktionary「рубка」",
+    "url": "https://ru.wiktionary.org/wiki/рубка",
+    "retrieved": "2026-12-23",
+    "revision": "14951449",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-rys",
+    "kind": "web",
+    "title": "露 Wiktionary「рысь」",
+    "url": "https://ru.wiktionary.org/wiki/рысь",
+    "retrieved": "2026-12-23",
+    "revision": "13406814",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-topaz",
+    "kind": "web",
+    "title": "露 Wiktionary「топаз」",
+    "url": "https://ru.wiktionary.org/wiki/топаз",
+    "retrieved": "2026-12-23",
+    "revision": "14989693",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-volna",
+    "kind": "web",
+    "title": "露 Wiktionary「волна」",
+    "url": "https://ru.wiktionary.org/wiki/волна",
+    "retrieved": "2026-12-23",
+    "revision": "15110940",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-voskhod",
+    "kind": "web",
+    "title": "露 Wiktionary「восход」",
+    "url": "https://ru.wiktionary.org/wiki/восход",
+    "retrieved": "2026-12-23",
+    "revision": "15073368",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-vympel",
+    "kind": "web",
+    "title": "露 Wiktionary「вымпел」",
+    "url": "https://ru.wiktionary.org/wiki/вымпел",
+    "retrieved": "2026-12-23",
+    "revision": "14694479",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WT-name-zaslon",
+    "kind": "web",
+    "title": "露 Wiktionary「заслон」",
+    "url": "https://ru.wiktionary.org/wiki/заслон",
+    "retrieved": "2026-12-23",
+    "revision": "14742348",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "語の意味を読んだ"
+  },
+  {
+    "id": "RU-WK-name-smelyj",
+    "kind": "web",
+    "title": "露語版ウィクショナリー「смелый」",
+    "url": "https://ru.wiktionary.org/wiki/смелый",
+    "retrieved": "2026-12-23",
+    "revision": "15068176",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-amfora",
+    "kind": "web",
+    "title": "露 WP「Амфора」",
+    "url": "https://ru.wikipedia.org/wiki/Амфора",
+    "retrieved": "2026-12-23",
+    "revision": "156353723",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-anapa",
+    "kind": "web",
+    "title": "露 WP「Анапа」",
+    "url": "https://ru.wikipedia.org/wiki/Анапа",
+    "retrieved": "2026-12-23",
+    "revision": "156778353",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-bizan",
+    "kind": "web",
+    "title": "露 WP「Бизань」",
+    "url": "https://ru.wikipedia.org/wiki/Бизань",
+    "retrieved": "2026-12-23",
+    "revision": "141247802",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-braslet",
+    "kind": "web",
+    "title": "露 WP「Браслет」",
+    "url": "https://ru.wikipedia.org/wiki/Браслет",
+    "retrieved": "2026-12-23",
+    "revision": "151296664",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-irtysh",
+    "kind": "web",
+    "title": "露 WP「Иртыш」",
+    "url": "https://ru.wikipedia.org/wiki/Иртыш",
+    "retrieved": "2026-12-23",
+    "revision": "156669129",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-koltso",
+    "kind": "web",
+    "title": "露 WP「Кольцо」",
+    "url": "https://ru.wikipedia.org/wiki/Кольцо",
+    "retrieved": "2026-12-23",
+    "revision": "156018440",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-lan",
+    "kind": "web",
+    "title": "露 WP「Лань」",
+    "url": "https://ru.wikipedia.org/wiki/Лань",
+    "retrieved": "2026-12-23",
+    "revision": "153278428",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-mezen",
+    "kind": "web",
+    "title": "露 WP「Мезень」",
+    "url": "https://ru.wikipedia.org/wiki/Мезень",
+    "retrieved": "2026-12-23",
+    "revision": "144434058",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-pelamida",
+    "kind": "web",
+    "title": "露 WP「Пеламида」",
+    "url": "https://ru.wikipedia.org/wiki/Пеламида",
+    "retrieved": "2026-12-23",
+    "revision": "150116669",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-polinom",
+    "kind": "web",
+    "title": "露 WP「Полином」",
+    "url": "https://ru.wikipedia.org/wiki/Полином",
+    "retrieved": "2026-12-23",
+    "revision": "154274156",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-ros",
+    "kind": "web",
+    "title": "露 WP「Рось」",
+    "url": "https://ru.wikipedia.org/wiki/Рось",
+    "retrieved": "2026-12-23",
+    "revision": "151868938",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-serna",
+    "kind": "web",
+    "title": "露 WP「Серна」",
+    "url": "https://ru.wikipedia.org/wiki/Серна",
+    "retrieved": "2026-12-23",
+    "revision": "156437827",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-skat",
+    "kind": "web",
+    "title": "露 WP「Скат」",
+    "url": "https://ru.wikipedia.org/wiki/Скат",
+    "retrieved": "2026-12-23",
+    "revision": "154558063",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-vinetka",
+    "kind": "web",
+    "title": "露 WP「Виньетка」",
+    "url": "https://ru.wikipedia.org/wiki/Виньетка",
+    "retrieved": "2026-12-23",
+    "revision": "143205628",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-name-zarya",
+    "kind": "web",
+    "title": "露 WP「Заря」",
+    "url": "https://ru.wikipedia.org/wiki/Заря",
+    "retrieved": "2026-12-23",
+    "revision": "154901586",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
   },
   {
     "id": "US-WE-CURRENT",
@@ -13976,5 +14399,351 @@
     "lang": "ja",
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
     "note": "写真の説明「クズネツォフ級空母「山東」搭載戦闘機（J-15）」と、艦載戦闘機・艦載ヘリの発着艦の数え方を読んだ"
+  },
+  {
+    "id": "WE-name-mark",
+    "kind": "web",
+    "title": "英 WP「Mark (designation)」",
+    "url": "https://en.wikipedia.org/wiki/Mark_(designation)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390934338",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-jetds",
+    "kind": "web",
+    "title": "英 WP「Joint Electronics Type Designation System」",
+    "url": "https://en.wikipedia.org/wiki/Joint_Electronics_Type_Designation_System",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1380555775",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-missile-designation",
+    "kind": "web",
+    "title": "英 WP「1963 United States Tri-Service rocket and guided missile designation system」",
+    "url": "https://en.wikipedia.org/wiki/1963_United_States_Tri-Service_rocket_and_guided_missile_designation_system",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1362813602",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-phalanx",
+    "kind": "web",
+    "title": "英 WP「Phalanx」",
+    "url": "https://en.wikipedia.org/wiki/Phalanx",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1384354487",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-tomahawk",
+    "kind": "web",
+    "title": "英 WP「Tomahawk (axe)」",
+    "url": "https://en.wikipedia.org/wiki/Tomahawk_(axe)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1391615620",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-trident",
+    "kind": "web",
+    "title": "英 WP「Trident」",
+    "url": "https://en.wikipedia.org/wiki/Trident",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390237103",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-oto-melara",
+    "kind": "web",
+    "title": "英 WP「OTO Melara」",
+    "url": "https://en.wikipedia.org/wiki/OTO_Melara",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "revision": "1390459906",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-seishiki",
+    "kind": "web",
+    "title": "日 WP「制式名称」",
+    "url": "https://ja.wikipedia.org/wiki/制式名称",
+    "retrieved": "2026-12-23",
+    "revision": "108360973",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-ASROC",
+    "kind": "web",
+    "title": "日 WP「アスロック」",
+    "url": "https://ja.wikipedia.org/wiki/アスロック",
+    "retrieved": "2026-12-23",
+    "revision": "112261776",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-RWS",
+    "kind": "web",
+    "title": "日 WP「RWS」",
+    "url": "https://ja.wikipedia.org/wiki/RWS",
+    "retrieved": "2026-12-23",
+    "revision": "110941197",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "MP-MK105",
+    "kind": "web",
+    "title": "Military Periscope「Mk 105 airborne mine countermeasures system」",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/electronic-support-measureselectronic-warfare/mk-105-airborne-mine/overview",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作物。事実の参照のみ"
+  },
+  {
+    "id": "WJ-JMSDF-EW",
+    "kind": "web",
+    "title": "日 WP「海上自衛隊の電子戦装置」",
+    "url": "https://ja.wikipedia.org/wiki/海上自衛隊の電子戦装置",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "revision": "110356468",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-bofors",
+    "kind": "web",
+    "title": "英 WP「Bofors」",
+    "url": "https://en.wikipedia.org/wiki/Bofors",
+    "retrieved": "2026-12-23",
+    "revision": "1390388550",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-vulcan",
+    "kind": "web",
+    "title": "英 WP「M61 Vulcan」",
+    "url": "https://en.wikipedia.org/wiki/M61_Vulcan",
+    "retrieved": "2026-12-23",
+    "revision": "1390399575",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-LOCKON2018",
+    "title": "英 WP「2018 Japan–South Korea radar lock-on dispute」",
+    "url": "https://en.wikipedia.org/wiki/2018_Japan%E2%80%93South_Korea_radar_lock-on_dispute",
+    "revision": "1383769459",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "kind": "web",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "MAILY-SONATA",
+    "title": "쉘든의 밀리터리「SLQ-200K SONATA」（個人の配信記事）",
+    "url": "https://maily.so/sheldon/posts/l8do79wezgq",
+    "lang": "ko",
+    "license": "著作権は発行者（事実の参照のみ）",
+    "kind": "web",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "WE-CAPTAS4",
+    "kind": "web",
+    "title": "英 WP「CAPTAS-4」",
+    "url": "https://en.wikipedia.org/wiki/CAPTAS-4",
+    "retrieved": "2026-12-23",
+    "revision": "1379773869",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-name-grau",
+    "kind": "web",
+    "title": "英 WP「GRAU」",
+    "url": "https://en.wikipedia.org/wiki/GRAU",
+    "retrieved": "2026-12-23",
+    "revision": "1391748906",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-vulkan",
+    "kind": "web",
+    "title": "英 Wiktionary「вулкан」",
+    "url": "https://en.wiktionary.org/wiki/%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD",
+    "retrieved": "2026-12-23",
+    "revision": "96468577",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-zircon",
+    "kind": "web",
+    "title": "英 Wiktionary「циркон」",
+    "url": "https://en.wiktionary.org/wiki/%D1%86%D0%B8%D1%80%D0%BA%D0%BE%D0%BD",
+    "retrieved": "2026-12-23",
+    "revision": "96501839",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-granat",
+    "kind": "web",
+    "title": "英 Wiktionary「гранат」",
+    "url": "https://en.wiktionary.org/wiki/%D0%B3%D1%80%D0%B0%D0%BD%D0%B0%D1%82",
+    "retrieved": "2026-12-23",
+    "revision": "96470193",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-rastrub",
+    "kind": "web",
+    "title": "英 Wiktionary「раструб」",
+    "url": "https://en.wiktionary.org/wiki/%D1%80%D0%B0%D1%81%D1%82%D1%80%D1%83%D0%B1",
+    "retrieved": "2026-12-23",
+    "revision": "96492511",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-uragan",
+    "kind": "web",
+    "title": "英 Wiktionary「ураган」",
+    "url": "https://en.wiktionary.org/wiki/%D1%83%D1%80%D0%B0%D0%B3%D0%B0%D0%BD",
+    "retrieved": "2026-12-23",
+    "revision": "96500026",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-fizik",
+    "kind": "web",
+    "title": "英 Wiktionary「физик」",
+    "url": "https://en.wiktionary.org/wiki/%D1%84%D0%B8%D0%B7%D0%B8%D0%BA",
+    "retrieved": "2026-12-23",
+    "revision": "96500589",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-futlyar",
+    "kind": "web",
+    "title": "英 Wiktionary「футляр」",
+    "url": "https://en.wiktionary.org/wiki/%D1%84%D1%83%D1%82%D0%BB%D1%8F%D1%80",
+    "retrieved": "2026-12-23",
+    "revision": "96501027",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-shlagbaum",
+    "kind": "web",
+    "title": "英 Wiktionary「шлагбаум」",
+    "url": "https://en.wiktionary.org/wiki/%D1%88%D0%BB%D0%B0%D0%B3%D0%B1%D0%B0%D1%83%D0%BC",
+    "retrieved": "2026-12-23",
+    "revision": "96502921",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-paket",
+    "kind": "web",
+    "title": "英 Wiktionary「пакет」",
+    "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B0%D0%BA%D0%B5%D1%82",
+    "retrieved": "2026-12-23",
+    "revision": "96486517",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-fort",
+    "kind": "web",
+    "title": "英 Wiktionary「форт」",
+    "url": "https://en.wiktionary.org/wiki/%D1%84%D0%BE%D1%80%D1%82",
+    "retrieved": "2026-12-23",
+    "revision": "96500840",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-osa",
+    "kind": "web",
+    "title": "英 Wiktionary「оса」",
+    "url": "https://en.wiktionary.org/wiki/%D0%BE%D1%81%D0%B0",
+    "retrieved": "2026-12-23",
+    "revision": "96485784",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-klinok",
+    "kind": "web",
+    "title": "英 Wiktionary「клинок」",
+    "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%BB%D0%B8%D0%BD%D0%BE%D0%BA",
+    "retrieved": "2026-12-23",
+    "revision": "96476589",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-kinzhal",
+    "kind": "web",
+    "title": "英 Wiktionary「кинжал」",
+    "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BD%D0%B6%D0%B0%D0%BB",
+    "retrieved": "2026-12-23",
+    "revision": "96476347",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-redut",
+    "kind": "web",
+    "title": "英 Wiktionary「редут」",
+    "url": "https://en.wiktionary.org/wiki/%D1%80%D0%B5%D0%B4%D1%83%D1%82",
+    "retrieved": "2026-12-23",
+    "revision": "95835394",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WT-name-ogonek",
+    "kind": "web",
+    "title": "英 Wiktionary「огонёк」",
+    "url": "https://en.wiktionary.org/wiki/%D0%BE%D0%B3%D0%BE%D0%BD%D1%91%D0%BA",
+    "retrieved": "2026-12-23",
+    "revision": "96485109",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "MP-BANDSTAND",
+    "kind": "web",
+    "title": "Military Periscope「Band Stand」（公開部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/band-stand/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "MP-FRONTDOOR",
+    "kind": "web",
+    "title": "Military Periscope「Front Door/Front Piece」（公開部分）",
+    "url": "https://www.militaryperiscope.com/weapons/sensorselectronics/naval-radars/front-doorfront-piece/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
   }
 ]
