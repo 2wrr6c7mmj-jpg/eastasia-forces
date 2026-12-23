@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-UH-1J",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）UH-1 イロコイ の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "全長は回転翼を含む。三面図は元の UH-1 のもので、UH-1J で変わった細部（計器・アンテナなど）は写していない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い・排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "ソリ",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

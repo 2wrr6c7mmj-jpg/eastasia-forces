@@ -1,0 +1,52 @@
+{
+  "aircraft": "JP-ac-CH-47J",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）CH-47 の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "張り出し（燃料タンク）の小さい CH-47J の姿。張り出しが大きく、機首に気象レーダーを持つ CH-47JA・CH-47J（LR）とは形が違う。全長は回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と前後の塔",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "両脇の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "前後の回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

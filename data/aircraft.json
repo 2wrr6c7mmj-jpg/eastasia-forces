@@ -106417,5 +106417,6228 @@
         "asof": "2026-12-23"
       }
     ]
+  },
+  {
+    "id": "JP-ac-CH-47J",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "大型の輸送ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "transport",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "CH-47J",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "CH-47J",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "CH-47JA",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "チヌーク",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-N-TN99737",
+          "JP-N-TN520833"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Chinook",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業（ボーイングのライセンス）",
+        "src": [
+          "JP-KHI-CH47",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "CH-47D（米陸軍）",
+        "src": [
+          "JP-KHI-CH47",
+          "JP-N-TN527290"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1986-01",
+        "role": "CH-47J の 1 号機",
+        "note": "米国での飛行。4 月に川崎重工へ送られた",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 51,
+        "role": "陸上自衛隊（J・JA）",
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 15,
+        "role": "航空自衛隊（J）",
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 110,
+        "qualifier": "min",
+        "note": "川崎重工が陸空の自衛隊に納めた J・JA の合計（110 機超）",
+        "src": [
+          "JP-KHI-CH47",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 34,
+        "role": "陸自の CH-47J",
+        "note": "1995 年まで。35 機目から JA",
+        "src": [
+          "JP-N-TN527290"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "role": "陸上自衛隊",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5,
+          "role": "航空自衛隊",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 30.2,
+          "role": "回転翼を含む",
+          "note": "JA 型",
+          "src": [
+            "JP-KHI-CH47"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15.5,
+          "role": "胴体（回転翼を含まない）・CH-47J（陸自）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15.9,
+          "role": "胴体（回転翼を含まない）・CH-47JA と空自の CH-47J",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.8,
+          "role": "胴体の幅・CH-47J（陸自）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4.8,
+          "role": "胴体の幅・CH-47JA と空自の CH-47J",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 18.3,
+          "note": "前後に 1 つずつ",
+          "src": [
+            "JP-KHI-CH47"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.7,
+          "src": [
+            "JP-KHI-CH47"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T55 系 ターボシャフト ×2",
+          "note": "双発は防衛白書、系列は英 WP の CH-47 の項",
+          "src": [
+            "JP-WP2026-S9",
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 278,
+          "role": "CH-47J（陸自）",
+          "qualifier": "approx",
+          "note": "出典は約 150 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 259,
+          "role": "CH-47JA",
+          "qualifier": "approx",
+          "note": "出典は約 140 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 296,
+          "role": "空自の CH-47J",
+          "qualifier": "approx",
+          "note": "出典は約 160 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "CH-47J",
+          "text": "CH-47D をもとにした最初の型。航空自衛隊は、大きな燃料タンクと気象レーダーを備えた後期の機体も CH-47J と呼ぶ"
+        },
+        "src": [
+          "JP-N-TN99737",
+          "JP-N-TN527290"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "CH-47JA",
+          "text": "陸上自衛隊の改良型。両脇の燃料タンクを大きくして航続距離を延ばし、機首に気象レーダーを備える。機首の下に赤外線の監視装置を付けられる"
+        },
+        "src": [
+          "JP-N-TN99737",
+          "JP-WE-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "CH-47JA 国際任務対応機",
+          "text": "海外派遣を考えた陸自だけの仕様。エンジンの防塵フィルターを改良し、ミサイルをそらすチャフ・フレアの発射装置の台と、12.7 mm 重機関銃の銃座を付けられる"
+        },
+        "src": [
+          "JP-N-TN99737"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "CH-47JA ブロック II",
+          "text": "2025 年 2 月にボーイングが 17 機の受注を発表した最新型。機体を強め、燃料タンクを改めた航続距離延伸型で、ボーイングと川崎重工が共同で造る"
+        },
+        "src": [
+          "JP-N-TN520833"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "輸送人員は陸自の J・JA が 55 人、空自の J が 48 人（防衛白書）"
+  },
+  {
+    "id": "JP-ac-UH-1J",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "多用途ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-UH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "UH-1J",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-UH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "UH-1J",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-UH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ヒューイ",
+          "kind": "nickname"
+        },
+        "note": "UH-1 系列の通称 Huey",
+        "src": [
+          "JP-WE-UH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "後継の UH-2 への置き換えが進む",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-UH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "富士重工業（現 SUBARU、ベルのライセンス）",
+        "src": [
+          "JP-WE-UH1",
+          "JP-N-TN79627"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "UH-1H",
+        "src": [
+          "JP-WE-UH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1993",
+        "src": [
+          "JP-WE-UH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 93,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 130,
+        "src": [
+          "JP-WE-UH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.62,
+          "role": "回転翼を含む・元の UH-1H",
+          "note": "英 WP は 17.618 m",
+          "src": [
+            "JP-WE-UH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 12.7,
+          "role": "胴体（回転翼を含まない）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 2.8,
+          "note": "回転翼を含まない幅",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "note": "元の UH-1H の値",
+          "src": [
+            "JP-WE-UH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.41,
+          "note": "元の UH-1H の値（4.407 m、尾部回転翼が回っているとき）",
+          "src": [
+            "JP-WE-UH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T53-L-703 ターボシャフト ×1",
+          "note": "単発は防衛白書",
+          "src": [
+            "JP-WE-UH1",
+            "JP-WP2026-S9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1343,
+          "src": [
+            "JP-WE-UH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 204,
+          "qualifier": "approx",
+          "note": "出典は約 110 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "UH-1H（日本製）",
+          "text": "富士重工業が HU-1B に続いて造った型。のちにエンジンなどを改めた UH-1J に移った"
+        },
+        "src": [
+          "JP-WE-UH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "輸送人員は 11 人（防衛白書）"
+  },
+  {
+    "id": "JP-ac-UH-2",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "多用途ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "UH-2",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "UH-2",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ハヤブサ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-N-TN122898"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UH-X",
+          "kind": "designation"
+        },
+        "note": "開発の段階の呼び名",
+        "src": [
+          "JP-N-AW229192"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "SUBARU BELL 412EPX",
+          "kind": "variant"
+        },
+        "note": "土台を同じくする民間型",
+        "src": [
+          "JP-N-TN120166",
+          "JP-SUBARU-UH2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-N-TN108414"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "SUBARU",
+        "src": [
+          "JP-SUBARU-UH2",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "SUBARU BELL 412EPX（米ベル・テキストロンと共同開発）",
+        "src": [
+          "JP-SUBARU-UH2",
+          "JP-N-TN120166"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2022-05-19",
+        "role": "量産初号機",
+        "src": [
+          "JP-SUBARU-UH2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2022-05-20",
+        "role": "量産初号機",
+        "note": "報道の日付。SUBARU の発表は 5 月 19 日",
+        "src": [
+          "JP-N-TN120166"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2021-06",
+        "role": "開発の完了と部隊使用の承認",
+        "src": [
+          "JP-N-TN108414",
+          "JP-N-AW229192"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2022-06-30",
+        "role": "量産初号機の納入の発表",
+        "src": [
+          "JP-N-TN120166"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 21,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 39,
+        "role": "契約済みの数",
+        "note": "2024 年 4 月の陸自の発表",
+        "src": [
+          "JP-N-TN132204"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 13.1,
+          "role": "胴体（回転翼を含まない）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 17.09,
+          "role": "回転翼を含む・元の系列の Bell 412",
+          "note": "日 WP は 17.1 m",
+          "src": [
+            "JP-WE-412"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 2.9,
+          "note": "回転翼を含まない幅",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.02,
+          "role": "元の系列の Bell 412",
+          "src": [
+            "JP-WE-412"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.57,
+          "role": "元の系列の Bell 412",
+          "src": [
+            "JP-WE-412"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 3091,
+          "role": "民間型 412EPX",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 5534,
+          "role": "民間型 412EPX・機内搭載時",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5897,
+          "role": "民間型 412EPX・機外つり下げ時",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "PT6T-9 ターボシャフト ×2（2 基で 1 組の双発）",
+          "note": "型は民間型 412EPX の案内、双発は防衛白書",
+          "src": [
+            "JP-SUBARU-412EPX",
+            "JP-WP2026-S9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 241,
+          "qualifier": "approx",
+          "note": "出典は約 130 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 259,
+          "role": "民間型 412EPX",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 669,
+          "role": "民間型 412EPX",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 3.8,
+          "role": "民間型 412EPX",
+          "src": [
+            "JP-SUBARU-412EPX"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "輸送人員は 11 人（防衛白書）。防衛省は約 20 年で約 150 機を調達する考え"
+  },
+  {
+    "id": "JP-ac-AH-1S",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "note": "対戦車ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-1S",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-1S",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "コブラ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-N-TN642418",
+          "JP-N-TN79627"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Cobra",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "AH-1F",
+          "kind": "variant"
+        },
+        "note": "陸自の AH-1S は、米陸軍の AH-1F とほぼ同じ段階の型",
+        "src": [
+          "JP-WE-AH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "用途廃止を進めている。2026 年 3 月に第 2 対戦車ヘリコプター隊が廃止された",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "富士重工業（現 SUBARU、ベルのライセンス）",
+        "src": [
+          "JP-N-TN642418",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "AH-1（米陸軍の攻撃ヘリ。UH-1 から作られた）",
+        "src": [
+          "JP-N-TN79627",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1982",
+        "role": "陸自への配備",
+        "src": [
+          "JP-N-TN79627"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 34,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 90,
+        "note": "1981〜1998 年度の調達",
+        "src": [
+          "JP-N-TN642418",
+          "JP-N-TN79627",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 89,
+        "note": "英 WP は 1984〜2000 年の生産を 89 機とする",
+        "src": [
+          "JP-WE-AH1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WP2026-S9",
+            "JP-WE-AH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 16,
+          "role": "回転翼を含む",
+          "note": "元の AH-1G の値（53 フィート）",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 13.6,
+          "role": "胴体（回転翼を含まない）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.6,
+          "note": "回転翼を含まない幅",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 13.4,
+          "note": "元の AH-1G の値（44 フィート）",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.11,
+          "note": "元の AH-1G の値",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T53-K-703 ターボシャフト ×1（川崎重工業がライセンス生産）",
+          "note": "単発は防衛白書",
+          "src": [
+            "JP-WE-AH1",
+            "JP-WP2026-S9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 222,
+          "qualifier": "approx",
+          "note": "出典は約 120 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "調達の始まりは 1981 年度"
+  },
+  {
+    "id": "JP-ac-AH-64D",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "note": "陸自の呼び方は戦闘ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-64D",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-64D",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "アパッチ・ロングボウ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN79627"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Apache Longbow",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "AH-64DJP",
+          "kind": "variant"
+        },
+        "note": "製造者が付けた日本向けの名。陸自は使わない",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "2022 年 12 月の防衛力整備計画で、無人機に役割を移して廃止する方針",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-AH64D"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "富士重工業（現 SUBARU、ボーイングのライセンス）",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "AH-64A アパッチ（米陸軍）",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN79627-2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2006",
+        "role": "陸自への納入の始まり",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN79627",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 12,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 13,
+        "role": "陸自の調達",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64",
+          "JP-N-TN79627"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 62,
+        "role": "初めの計画",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN79627"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 50,
+        "role": "初めの計画",
+        "note": "英 WP。日本語の資料は 62 機",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "note": "前席が射撃手、後席が操縦士",
+          "src": [
+            "JP-WP2026-S9",
+            "JP-WJ-AH64D"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.76,
+          "role": "回転翼を含む",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 17.73,
+          "role": "回転翼を含む・元の AH-64A",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15,
+          "role": "胴体（回転翼を含まない）",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 5.7,
+          "note": "回転翼を含まない幅",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "src": [
+            "JP-WJ-AH64D",
+            "JP-WE-AH64"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.95,
+          "role": "レーダーの頂まで",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3.87,
+          "role": "元の AH-64A",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5353,
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 10101,
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-IHI-701C ターボシャフト ×2（GE の T700 を IHI がライセンス生産）",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 276,
+          "role": "水平飛行",
+          "note": "149 ノット",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 278,
+          "role": "防衛白書の最大速度",
+          "qualifier": "approx",
+          "note": "出典は約 150 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 9,
+          "note": "541 m/分を直した",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 490,
+          "role": "機内の燃料だけ",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1896,
+          "role": "回送（増槽あり）",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M230 30 mm 機関砲"
+        },
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "JP-WJ-AH64D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-92 スティンガー"
+        },
+        "note": "日本向けの機体で積めるようにした",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70 ロケット弾"
+        },
+        "src": [
+          "JP-WJ-AH64D"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "AN/APG-78 ロングボウ レーダー（ミリ波、マストの上）",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN119221"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "機首の照準装置（M-TADS）と操縦用の暗視装置（PNVS）",
+        "src": [
+          "JP-WJ-AH64D",
+          "JP-N-TN79627-2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ]
+  },
+  {
+    "id": "JP-ac-OH-1",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "recon",
+        "note": "観測ヘリコプター",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "OH-1",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "OH-1",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ニンジャ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-N-TN121181",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XOH-1",
+          "kind": "variant"
+        },
+        "note": "試作機",
+        "src": [
+          "JP-WE-OH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "偵察用の無人機に役割を移して廃止する方針",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業（主契約。富士重工業・三菱重工業が協力）",
+        "src": [
+          "JP-N-TN121181",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1996-08-06",
+        "src": [
+          "JP-N-TN121181",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2000-01",
+        "role": "量産初号機の引き渡し",
+        "note": "月は英 WP",
+        "src": [
+          "JP-WE-OH1",
+          "JP-N-TN121181"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 25,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 38,
+        "note": "試作の 4 機を含む",
+        "src": [
+          "JP-N-TN121181-2",
+          "JP-WE-OH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WP2026-S9",
+            "JP-WE-OH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 13.4,
+          "role": "回転翼を含む",
+          "src": [
+            "JP-KHI-OH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 12,
+          "role": "胴体（回転翼を含まない）",
+          "src": [
+            "JP-WP2026-S9",
+            "JP-WE-OH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.3,
+          "note": "回転翼を含まない幅。胴体そのものの幅は約 1 m",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 11.6,
+          "src": [
+            "JP-KHI-OH1",
+            "JP-WE-OH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 3.8,
+          "src": [
+            "JP-KHI-OH1",
+            "JP-WE-OH1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 2450,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 4000,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "TS1-M-10 ターボシャフト ×2（三菱重工業）",
+          "note": "双発は防衛白書",
+          "src": [
+            "JP-WE-OH1",
+            "JP-WP2026-S9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 660,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 278,
+          "role": "英 WP の最大速度",
+          "note": "150 ノット",
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 259,
+          "role": "防衛白書の最大速度",
+          "qualifier": "approx",
+          "note": "出典は約 140 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 550,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 720,
+          "role": "回送",
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 4880,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 132,
+          "note": "短い翼の下の 4 か所の合計",
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 4,
+          "src": [
+            "JP-WE-OH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "空対空",
+          "name": "91 式携帯地対空誘導弾の空対空型（4 発）"
+        },
+        "note": "短い翼の外側",
+        "src": [
+          "JP-WE-OH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "操縦席の後ろの上の観測装置（赤外線・カラーテレビ・レーザー測距）",
+        "src": [
+          "JP-WE-OH1",
+          "JP-N-TN121181-2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ]
+  },
+  {
+    "id": "JP-ac-V-22",
+    "country": "JP",
+    "service": "army",
+    "kind": [
+      {
+        "v": "transport",
+        "note": "回転翼の向きを変えて飛ぶティルトローター機",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "V-22",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "V-22",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "オスプレイ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-MOD-V22SAGA",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Osprey",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "V-22B ブロック C",
+          "kind": "variant"
+        },
+        "note": "米政府が日本への売却を認めたときの名",
+        "src": [
+          "JP-WJ-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-MOD-V22SAGA"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "陸上自衛隊（輸送航空隊）",
+        "src": [
+          "JS-20241027",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル・ボーイング",
+        "src": [
+          "JP-WE-V22",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2017-08",
+        "role": "日本向けの 1 号機",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2020-07-10",
+        "role": "木更津駐屯地に 1 機目が到着",
+        "src": [
+          "JP-WJ-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 17,
+        "note": "2026 年 3 月 31 日現在（防衛白書）",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-MOD-V22SAGA",
+          "JP-WJ-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.5,
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 17.48,
+          "role": "英 WP",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 25.78,
+          "role": "左右の回転翼の先まで",
+          "note": "英 WP は 25.776 m",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 25.54,
+          "role": "左右の回転翼の先まで",
+          "note": "日 WP。英 WP より 0.24 m 狭い",
+          "src": [
+            "JP-WJ-V22"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15.5,
+          "role": "回転翼を含まない幅",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 13.97,
+          "role": "翼の幅",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5.61,
+          "role": "折り畳み",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 11.61,
+          "note": "左右に 1 つずつ",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 11.58,
+          "note": "左右に 1 つずつ",
+          "src": [
+            "JP-WJ-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 6.73,
+          "role": "ナセルを上に向けたとき",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 6.63,
+          "role": "ナセルを上に向けたとき",
+          "src": [
+            "JP-WJ-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 14432,
+          "role": "英 WP",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15032,
+          "role": "日 WP",
+          "src": [
+            "JP-WJ-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 23859,
+          "role": "垂直の離陸",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 25855,
+          "role": "短い滑走の離陸",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T406-AD-400（AE 1107C）ターボシャフト ×2（ロールス・ロイス）",
+          "src": [
+            "JP-WE-V22",
+            "JP-WJ-V22"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 4590,
+          "note": "日 WP は 4,586 kW",
+          "src": [
+            "JP-WE-V22",
+            "JP-WJ-V22"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 519,
+          "role": "防衛白書の最大速度",
+          "qualifier": "approx",
+          "note": "出典は約 280 ノット",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 509,
+          "role": "英 WP の最大速度",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 720,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1628,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 7600,
+          "role": "英 WP",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7925,
+          "role": "日 WP",
+          "src": [
+            "JP-WJ-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "note": "輸送人員は 24 人（防衛白書）"
+  },
+  {
+    "id": "US-ac-CH-47",
+    "country": "US",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "大型の輸送ヘリコプター",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "transport",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "CH-47F",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "CH-47F",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CH-47",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "チヌーク",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Chinook",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "MH-47G",
+          "kind": "variant"
+        },
+        "note": "特殊作戦向けの型",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-CH47",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "アメリカ陸軍",
+        "src": [
+          "JP-WE-CH47",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "第 2 戦闘航空旅団（韓国キャンプ・ハンフリーズ）",
+        "src": [
+          "US-ARMY-291188",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "CH-47D",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1961-09-21",
+        "role": "量産前の機体（YHC-1B）",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2001",
+        "role": "CH-47F",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2006-10-23",
+        "role": "CH-47F の量産型",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1962",
+        "role": "最初の型",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "1982",
+        "role": "CH-47D",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 465,
+        "role": "米陸軍の CH-47F",
+        "note": "2025 年 1 月",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "note": "CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 30.14,
+          "role": "回転翼を含む",
+          "note": "英 WP は 30.142 m。CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.6,
+          "role": "胴体（回転翼を含まない）",
+          "note": "CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.78,
+          "role": "胴体の幅",
+          "note": "CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 18.3,
+          "qualifier": "approx",
+          "note": "60 フィート。前後に 1 つずつ。CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.69,
+          "note": "英 WP は 5.685 m。CH-47F",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 11148,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 24494,
+          "note": "表は総重量として書く",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 10886,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T55-GA-714A ターボシャフト ×2",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3529,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 310,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 740,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 2252,
+          "role": "回送",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 306,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 6100,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 7.73,
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "機関銃",
+          "name": "M240 7.62 mm 機関銃など（3 丁まで）"
+        },
+        "note": "傾斜板と両肩の窓",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "CH-47F ブロック II",
+          "text": "積める重さを増やす改良型。最大離陸重量を 24,500 kg に引き上げる計画"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "MH-47G",
+          "text": "陸軍の特殊作戦部隊の型。大きな燃料タンクなどを備えた MH-47E に似て、電子機器を新しくした"
+        },
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "兵士 33〜55 人、または担架 24 台を運べる"
+  },
+  {
+    "id": "US-ac-MV-22",
+    "country": "US",
+    "service": "marines",
+    "kind": [
+      {
+        "v": "transport",
+        "note": "回転翼の向きを変えて飛ぶティルトローター機",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "MV-22B",
+        "src": [
+          "JP-WE-V22",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "MV-22B",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-V22",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "MV-22",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "オスプレイ",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WJ-V22",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Osprey",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CV-22B",
+          "kind": "variant"
+        },
+        "note": "空軍の特殊作戦向けの型",
+        "src": [
+          "JP-WE-V22",
+          "US-DV-9084933"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CMV-22B",
+          "kind": "variant"
+        },
+        "note": "海軍の空母への輸送の型",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-V22",
+          "US-DV-9084933"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "アメリカ海兵隊（MV-22B）",
+        "src": [
+          "JP-WE-V22",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "アメリカ空軍（CV-22B）",
+        "src": [
+          "JP-WE-V22",
+          "US-DV-9084933"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "アメリカ海軍（CMV-22B）",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "第 21 特殊作戦飛行隊（横田、CV-22）",
+        "src": [
+          "US-DV-9084933",
+          "JP-WE-V22"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル・ボーイング",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "XV-15（実験機）",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1989-03-19",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2007-06-13",
+        "role": "海兵隊",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2009",
+        "role": "空軍の CV-22B",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2021",
+        "role": "海軍の CMV-22B",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 24,
+        "role": "普天間飛行場の MV-22B",
+        "note": "2023 年の宜野湾市の冊子",
+        "src": [
+          "US-GINOWAN-2023"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 41,
+        "role": "海軍の CMV-22B",
+        "note": "2026 年。ほかに 6 機を発注",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 400,
+        "role": "全部の型の合計",
+        "note": "2020 年",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 3,
+            "max": 4
+          },
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.48,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 19.09,
+          "role": "折り畳み",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 25.78,
+          "role": "左右の回転翼の先まで",
+          "note": "英 WP は 25.776 m",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 13.97,
+          "role": "翼の幅",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 5.61,
+          "role": "折り畳み",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 11.61,
+          "note": "左右に 1 つずつ",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 6.73,
+          "role": "ナセルを上に向けたとき",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 14432,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 23859,
+          "role": "垂直の離陸",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 25855,
+          "role": "短い滑走の離陸",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T406-AD-400 ターボシャフト ×2（ロールス・ロイス）",
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 4590,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 509,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1628,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 720,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 7600,
+          "src": [
+            "JP-WE-V22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "機関銃",
+          "name": "M240 7.62 mm または M2 12.7 mm 機関銃"
+        },
+        "note": "後ろの傾斜板。取り外せる",
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "MV-22B",
+          "text": "海兵隊の型。CH-46 ヘリコプターに替わって兵士や物資を運ぶ"
+        },
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CV-22B",
+          "text": "空軍の特殊作戦向けの型。横田基地に第 21 特殊作戦飛行隊がある"
+        },
+        "src": [
+          "JP-WE-V22",
+          "US-DV-9084933"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CMV-22B",
+          "text": "海軍の型。燃料を増やし、陸から空母へ人や荷を運ぶ"
+        },
+        "src": [
+          "JP-WE-V22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "座席で 24 人、床に乗せて 32 人を運べる"
+  },
+  {
+    "id": "US-ac-AH-64",
+    "country": "US",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "JP-WE-AH64",
+          "US-ARMY-291188"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WE-AH64",
+          "US-ARMY-291188"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-64E",
+        "src": [
+          "JP-WE-AH64",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-64E",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "AH-64D",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "AH-64",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "アパッチ・ガーディアン",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Apache",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-AH64",
+          "US-STRIPES-20261124"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "アメリカ陸軍",
+        "src": [
+          "JP-WE-AH64",
+          "US-ARMY-291188"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "第 2 航空連隊第 4 大隊（韓国キャンプ・ハンフリーズ）",
+        "src": [
+          "US-ARMY-291188"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "ヒューズ・ヘリコプターズ",
+        "role": "1975〜1984 年",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "マクドネル・ダグラス",
+        "role": "1984〜1997 年",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1975-09-30",
+        "role": "試作機",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1986-04",
+        "role": "AH-64A",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "1997-03",
+        "role": "AH-64D の引き渡し",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2013-11-27",
+        "role": "AH-64E の初期作戦能力",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 750,
+        "role": "D 型と E 型の合計",
+        "note": "2025 年 1 月",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 590,
+        "role": "AH-64E",
+        "qualifier": "approx",
+        "note": "2025 年 1 月の推定",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 160,
+        "role": "AH-64D",
+        "qualifier": "approx",
+        "note": "2025 年 1 月の推定",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 2700,
+        "role": "世界の合計",
+        "qualifier": "min",
+        "note": "2024 年 3 月",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.73,
+          "role": "回転翼を含む",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.06,
+          "role": "胴体（回転翼を含まない）",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.95,
+          "role": "レーダーの頂まで",
+          "note": "レーダーを載せた AH-64D の値",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 3.87,
+          "role": "レーダーを含まない高さ",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-701D ターボシャフト ×2",
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1487,
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5165,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 10433,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 293,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 476,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1896,
+          "role": "回送",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 6100,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M230 30 mm 機関砲"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70 ロケット弾"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "AN/APG-78 ロングボウ レーダー（回転翼の軸の上）",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "AH-64A",
+          "text": "最初の量産型。2012 年 7 月に部隊から外れ、AH-64D に改造された"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "AH-64D",
+          "text": "軸の上にロングボウ レーダーを載せられる型"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "AH-64E",
+          "text": "エンジンと伝動装置を強め、無人機を操れるようにした型。2012 年まで AH-64D ブロック III と呼ばれた"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "US-ac-AH-1Z",
+    "country": "US",
+    "service": "marines",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "US-WE-AH1Z",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "US-WE-AH1Z",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-1Z",
+        "src": [
+          "US-WE-AH1Z",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-1Z",
+          "kind": "designation"
+        },
+        "src": [
+          "US-WE-AH1Z",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "ヴァイパー",
+          "kind": "nickname"
+        },
+        "src": [
+          "US-WJ-AH1Z",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Viper",
+          "kind": "nickname"
+        },
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "AH-1W/Z",
+          "kind": "variant"
+        },
+        "note": "前の型の AH-1W とまとめた書き方。AH-1W は 2020 年 10 月に海兵隊から退いた",
+        "src": [
+          "US-WE-AH1Z",
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "US-WE-AH1Z",
+          "US-DV-8694926"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "アメリカ海兵隊",
+        "src": [
+          "US-WE-AH1Z",
+          "US-DV-8694926"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "AH-1W スーパーコブラ",
+        "src": [
+          "US-WE-AH1Z",
+          "US-WJ-AH1Z"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2000-12-08",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2010-09-30",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 12,
+        "role": "普天間飛行場",
+        "note": "2023 年の宜野湾市の冊子",
+        "src": [
+          "US-GINOWAN-2023"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 189,
+        "role": "海兵隊向け",
+        "note": "2022 年 11 月に最後の機体を納めた",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 195,
+        "role": "輸出を含む合計",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.75,
+          "role": "回転翼を含む",
+          "note": "日 WP は 17.8 m",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.6,
+          "note": "48 フィート",
+          "src": [
+            "US-WJ-AH1Z",
+            "US-WE-AH1Z"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.37,
+          "src": [
+            "US-WE-AH1Z",
+            "US-WJ-AH1Z"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5579,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 8391,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 2615,
+          "role": "短い翼に付ける物の合計",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-401C ターボシャフト ×2",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 300,
+          "role": "巡航",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 411,
+          "role": "超えてはならない速度",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 690,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 232,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 6100,
+          "qualifier": "min",
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 14.2,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 6,
+          "src": [
+            "US-WE-AH1Z"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M197 20 mm 機関砲"
+        },
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地・対艦",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地・対艦",
+          "name": "AGM-179 JAGM"
+        },
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-9 サイドワインダー"
+        },
+        "note": "翼の先",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70・APKWS II ロケット弾"
+        },
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "機首の照準装置（TSS、赤外線とテレビ）",
+        "src": [
+          "US-WE-AH1Z"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "US-ac-UH-1Y",
+    "country": "US",
+    "service": "marines",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "多用途ヘリコプター",
+        "src": [
+          "US-WE-UH1Y",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "UH-1Y",
+        "src": [
+          "US-WE-UH1Y",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "UH-1Y",
+          "kind": "designation"
+        },
+        "src": [
+          "US-WE-UH1Y",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "ヴェノム",
+          "kind": "nickname"
+        },
+        "src": [
+          "US-WJ-UH1Y",
+          "US-GINOWAN-2023"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Venom",
+          "kind": "nickname"
+        },
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "US-WE-UH1Y",
+          "US-DV-8694926"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "アメリカ海兵隊",
+        "src": [
+          "US-WE-UH1Y",
+          "US-DV-8694926"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル・テキストロン",
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "UH-1N ツインヒューイ",
+        "src": [
+          "US-WE-UH1Y",
+          "US-WJ-UH1Y"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2001-12-20",
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2008-08-08",
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 6,
+        "role": "普天間飛行場",
+        "note": "2023 年の宜野湾市の冊子",
+        "src": [
+          "US-GINOWAN-2023"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 160,
+        "role": "海兵隊向け",
+        "src": [
+          "US-WE-UH1Y",
+          "US-WE-AH1Z"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.78,
+          "role": "回転翼を含む",
+          "src": [
+            "US-WE-UH1Y",
+            "US-WJ-UH1Y"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.88,
+          "src": [
+            "US-WE-UH1Y",
+            "US-WJ-UH1Y"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.45,
+          "note": "14 フィート 7 インチ。日 WP は 4.5 m と丸める",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5371,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 8391,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 3021,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-401C ターボシャフト ×2",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1363,
+          "role": "2 分 30 秒まで",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1153,
+          "role": "連続",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 304,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 293,
+          "role": "巡航",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 240,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 3.3,
+          "note": "3 時間 18 分",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 6100,
+          "qualifier": "min",
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 12.8,
+          "src": [
+            "US-WE-UH1Y"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70・APKWS II ロケット弾"
+        },
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "機関銃",
+          "name": "M240D・GAU-17/A・GAU-21 のどれか"
+        },
+        "note": "両側の扉",
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "機首の下の赤外線センサー（FLIR）",
+        "src": [
+          "US-WE-UH1Y"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "10 人分の座席か、担架 6 台を載せられる"
+  },
+  {
+    "id": "KR-ac-AH-64E",
+    "country": "KR",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "JP-WE-AH64",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WE-AH64",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-64E",
+        "src": [
+          "JP-WE-AH64",
+          "KR-WK-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-64E",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "KR-WK-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "アパッチ・ガーディアン",
+          "kind": "nickname"
+        },
+        "src": [
+          "KR-WK-AH64",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Apache Guardian",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-AH64",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "韓国陸軍",
+        "src": [
+          "JP-WE-AH64",
+          "KR-WK-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-AH64",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2016-05-27",
+        "role": "最初の 4 機の引き渡しの発表",
+        "src": [
+          "KR-WK-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2017-01",
+        "role": "36 機の配備の完了",
+        "src": [
+          "KR-WK-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 36,
+        "src": [
+          "JP-WE-AH64",
+          "KR-N-bd-ah64",
+          "KR-WK-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.73,
+          "role": "回転翼を含む",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.06,
+          "role": "胴体（回転翼を含まない）",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.95,
+          "role": "レーダーの頂まで",
+          "note": "レーダーを載せた AH-64D の値",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 3.87,
+          "role": "レーダーを含まない高さ",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-701D ターボシャフト ×2",
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1487,
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M230 30 mm 機関砲"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "KR-WK-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "KR-WK-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70 ロケット弾"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-92 スティンガー"
+        },
+        "note": "韓国の求めで、AH-64E に積む力が戻された",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "KR-ac-AH-1S",
+    "country": "KR",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "KR-N-kt-ah1",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "KR-N-kt-ah1",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-1S",
+        "src": [
+          "KR-N-kt-ah1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-1S",
+          "kind": "designation"
+        },
+        "note": "Breaking Defense は AH-1 と書く",
+        "src": [
+          "KR-N-kt-ah1",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "コブラ",
+          "kind": "nickname"
+        },
+        "src": [
+          "KR-N-kt-ah1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Cobra",
+          "kind": "nickname"
+        },
+        "src": [
+          "KR-N-kt-ah1",
+          "KR-N-bd-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "2026 年 9 月の時点。退役を早める事を検討している",
+        "src": [
+          "KR-N-kt-ah1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "韓国陸軍",
+        "src": [
+          "KR-N-kt-ah1",
+          "JP-WE-AH1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル",
+        "src": [
+          "JP-WE-AH1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1988",
+        "role": "導入",
+        "src": [
+          "KR-N-kt-ah1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "1991",
+        "role": "配備",
+        "src": [
+          "KR-N-kt-ah1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 16,
+          "role": "回転翼を含む",
+          "note": "元の AH-1G の値（53 フィート）",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.6,
+          "role": "回転翼を含まない幅・日本の AH-1S の値",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 13.4,
+          "note": "元の AH-1G の値（44 フィート）",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.11,
+          "note": "元の AH-1G の値",
+          "src": [
+            "JP-WE-AH1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "保有数を書いた、確かめられる資料は見つかっていない"
+  },
+  {
+    "id": "KR-ac-CH-47D",
+    "country": "KR",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "大型の輸送ヘリコプター",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "transport",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-kt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "CH-47D",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "CH-47D",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "HH-47D",
+          "kind": "variant"
+        },
+        "note": "空軍の捜索救難の型",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "チヌーク",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-kt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Chinook",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-kt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "KR-N-vm-ch47",
+          "KR-N-kt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "韓国陸軍",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "韓国空軍（HH-47D）",
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-CH47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 30,
+        "role": "陸軍の CH-47D・DLR",
+        "note": "2022 年ごろの記事",
+        "src": [
+          "KR-N-vm-ch47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 11,
+        "role": "空軍の HH-47D",
+        "note": "2022 年ごろの記事",
+        "src": [
+          "KR-N-vm-ch47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": 40,
+        "role": "合計",
+        "qualifier": "min",
+        "note": "2023 年 7 月の記事",
+        "src": [
+          "KR-N-kt-ch47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "note": "頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 30.14,
+          "role": "回転翼を含む",
+          "note": "英 WP は 30.142 m。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.6,
+          "role": "胴体（回転翼を含まない）",
+          "note": "頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.78,
+          "role": "胴体の幅",
+          "note": "頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 18.3,
+          "qualifier": "approx",
+          "note": "60 フィート。前後に 1 つずつ。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.69,
+          "note": "英 WP は 5.685 m。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "HH-47D",
+          "text": "空軍の捜索救難の型。清州の第 6 探索救助飛行戦隊にある"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CH-47F",
+          "text": "新しく買う型。18 機を 2023 年に契約した"
+        },
+        "src": [
+          "KR-N-kt-ch47",
+          "KR-N-vm-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "TW-ac-AH-64E",
+    "country": "TW",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-64E",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-64E",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "アパッチ・ガーディアン",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "阿帕契",
+          "kind": "nickname"
+        },
+        "note": "台湾での呼び名",
+        "src": [
+          "TW-N-cna-ah64",
+          "TW-N-now-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Apache Guardian",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾陸軍航空特戦指揮部 第 601 旅（桃園・龍潭）",
+        "src": [
+          "TW-N-cna-ah64",
+          "TW-N-now-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-now-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2013-11-05",
+        "role": "最初の 6 機の受領",
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2014-10",
+        "role": "30 機の受領の完了",
+        "src": [
+          "TW-N-cna-ah64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "2018-07-17",
+        "role": "全作戦能力の獲得",
+        "src": [
+          "TW-N-cna-ah64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 29,
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64",
+          "TW-N-now-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 30,
+        "role": "台湾が買った数",
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64",
+          "TW-N-now-ah64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.73,
+          "role": "回転翼を含む",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.06,
+          "role": "胴体（回転翼を含まない）",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.95,
+          "role": "レーダーの頂まで",
+          "note": "レーダーを載せた AH-64D の値",
+          "src": [
+            "JP-WJ-AH64D"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 3.87,
+          "role": "レーダーを含まない高さ",
+          "note": "頁の諸元の表は AH-64A/D の値",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-GE-701D ターボシャフト ×2",
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1487,
+          "role": "AH-64E",
+          "src": [
+            "JP-WE-AH64"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M230 30 mm 機関砲"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "JP-WE-AH64",
+          "TW-N-cna-ah64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70 ロケット弾"
+        },
+        "src": [
+          "JP-WE-AH64"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "ロングボウ レーダー（回転翼の軸の上）",
+        "src": [
+          "TW-N-cna-ah64",
+          "JP-WE-AH64"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "TW-ac-AH-1W",
+    "country": "TW",
+    "service": "army",
+    "kind": [
+      {
+        "v": "attack",
+        "src": [
+          "US-WE-AH1W",
+          "TW-N-ltn-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "helicopter",
+        "src": [
+          "US-WE-AH1W",
+          "TW-N-ltn-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "AH-1W",
+        "src": [
+          "US-WE-AH1W",
+          "TW-N-ltn-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "AH-1W",
+          "kind": "designation"
+        },
+        "src": [
+          "US-WE-AH1W",
+          "TW-N-ltn-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "スーパーコブラ",
+          "kind": "nickname"
+        },
+        "src": [
+          "TW-WJ-AH1W",
+          "US-WE-AH1W"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "超級眼鏡蛇",
+          "kind": "nickname"
+        },
+        "note": "台湾での呼び名",
+        "src": [
+          "TW-N-now-ah1w"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "Super Cobra",
+          "kind": "nickname"
+        },
+        "src": [
+          "US-WE-AH1W",
+          "TW-N-ft-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TW-N-ft-ah1w",
+          "TW-N-now-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾陸軍航空特戦指揮部",
+        "src": [
+          "TW-N-now-ah1w",
+          "TW-N-ft-ah1w"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ベル",
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "AH-1T",
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1986-03",
+        "role": "米海兵隊への引き渡しの始まり",
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "1993",
+        "role": "台湾への引き渡しの始まり",
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 61,
+        "note": "2021 年 1 月の報道",
+        "src": [
+          "TW-N-ltn-ah1w"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 63,
+        "role": "台湾が買った数",
+        "note": "42 機と 21 機",
+        "src": [
+          "TW-N-ltn-ah1w",
+          "TW-N-now-ah1w",
+          "US-WE-AH1W"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 17.68,
+          "role": "回転翼を含む",
+          "src": [
+            "US-WE-AH1W",
+            "TW-WJ-AH1W"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 14,
+          "role": "胴体（回転翼を含まない）",
+          "qualifier": "approx",
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 3.28,
+          "role": "短い翼の幅",
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 14.63,
+          "src": [
+            "TW-WJ-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 13.89,
+          "note": "英 WP の値。同じ表の回転翼の面積は前の AH-1J の直径と合う",
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.19,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 4.44,
+          "src": [
+            "TW-WJ-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 4627,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 6690,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T700-401 ターボシャフト ×2",
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1260,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 350,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 587,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 520,
+          "role": "機内の燃料だけ",
+          "src": [
+            "TW-WJ-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 3700,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 8.2,
+          "src": [
+            "US-WE-AH1W"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M197 20 mm 機関砲"
+        },
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "AGM-114 ヘルファイア"
+        },
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-9 サイドワインダー"
+        },
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ハイドラ70 ロケット弾"
+        },
+        "src": [
+          "US-WE-AH1W"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "武装は AH-1W が積める物。台湾がどれを持つかを示すものではない"
+  },
+  {
+    "id": "TW-ac-CH-47SD",
+    "country": "TW",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "大型の輸送ヘリコプター",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "transport",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "CH-47SD",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "CH-47SD",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "CH-47 チヌーク",
+          "kind": "designation"
+        },
+        "note": "艦に載る機種の一覧での書き方",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "チヌーク",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "契努克",
+          "kind": "nickname"
+        },
+        "note": "台湾での呼び名",
+        "src": [
+          "TW-WZ-CH47",
+          "TW-N-now-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "name": "スーパー D",
+          "kind": "nickname"
+        },
+        "note": "CH-47SD の通称",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-now-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "note": "2024 年の報道。同年 5 月の総統就任式で大きな旗をつって飛んだ",
+        "src": [
+          "TW-N-now-ch47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "operators": [
+      {
+        "v": "台湾陸軍",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ボーイング",
+        "src": [
+          "JP-WE-CH47",
+          "TW-N-tt-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "CH-47D",
+        "src": [
+          "JP-WE-CH47",
+          "TW-WZ-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2002-05",
+        "role": "最初の 3 機の到着",
+        "note": "6 月 3 日の記事が「先週」と書く",
+        "src": [
+          "TW-N-tt-ch47"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "built": [
+      {
+        "v": 9,
+        "role": "台湾が買った数",
+        "src": [
+          "TW-N-tt-ch47",
+          "TW-N-now-ch47",
+          "TW-WZ-CH47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "note": "頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 30.14,
+          "role": "回転翼を含む",
+          "note": "英 WP は 30.142 m。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15.6,
+          "role": "胴体（回転翼を含まない）",
+          "note": "頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 18.3,
+          "qualifier": "approx",
+          "note": "60 フィート。前後に 1 つずつ。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.69,
+          "note": "英 WP は 5.685 m。頁の諸元の表は CH-47F の値",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "engine": [
+        {
+          "v": "T55 系 ターボシャフト ×2",
+          "note": "型は中 WP が T55-GA-714A、NOWnews が T55-L-714A と書く",
+          "src": [
+            "TW-WZ-CH47",
+            "TW-N-now-ch47"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3529,
+          "note": "4,733 馬力。中 WP と NOWnews も同じ馬力を書く",
+          "src": [
+            "JP-WE-CH47"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "ボーイング 234",
+          "text": "CH-47SD の前に使っていた民間型。3 機を 1985 年に買い、CH-47SD と入れ替えた"
+        },
+        "src": [
+          "TW-N-tt-ch47",
+          "TW-N-now-ch47"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "2008 年 12 月に 1 機がエンジンの故障で不時着し、機体が大きく壊れた。いまの保有数を書いた資料は見つかっていない"
   }
 ]

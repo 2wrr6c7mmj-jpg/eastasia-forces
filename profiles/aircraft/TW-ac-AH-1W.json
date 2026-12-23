@@ -1,0 +1,76 @@
+{
+  "aircraft": "TW-ac-AH-1W",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）AH-1W スーパーコブラ の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "FM 44-80 の AH-1W の三面図から。回転翼の直径は 14.63 m で組んだ。全長は回転翼を含む。短い翼の下の筒は図の姿で、台湾の機体の実際の搭載を示すものではない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと回転翼の塔",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "照準装置・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と発射筒",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "ソリ",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "aircraft": "TW-ac-CH-47SD",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）CH-47 の三面図"
+    },
+    {
+      "id": "zh",
+      "name": "CH-47SD の説明（大きい燃料タンク、気象レーダーのための長い機首）。中 WP「CH-47契努克直升機」",
+      "url": "https://zh.wikipedia.org/wiki/CH-47%E5%A5%91%E5%8A%AA%E5%85%8B%E7%9B%B4%E5%8D%87%E6%A9%9F",
+      "license": "CC BY-SA 4.0（説明の文だけを使った）"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "CH-47 の三面図の胴体に、大きい張り出し（燃料タンク）と気象レーダーの入った長い機首を足した。張り出しの幅は、同じく大きいタンクを持つ日本の CH-47JA の胴体の幅 4.8 m に合わせた推定。全長は回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と前後の塔",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "大きい張り出し",
+      "src": "zh",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "前後の回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "気象レーダーの機首",
+      "src": "zh",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}
