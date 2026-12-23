@@ -12,7 +12,7 @@ import {
   claimGroups, choiceOptions, renderClaims, rangeCompatible, fmtN, numText, numQual, dateText, dateQual, periodText,
   nonShipborneLabel, NON_SHIPBORNE_LABELS,
 } from '../site/js/claims.js';
-import { buildDb, DATA_FILES, countryScope, eachClaim as eachClaimOf } from '../site/js/db.js';
+import { buildDb, DATA_FILES, eqHome, countryScope, eachClaim as eachClaimOf } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId, shipGearClaims, homeClass as homeClassOf } from '../site/js/book.js';
 import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
@@ -120,9 +120,10 @@ test('# の組み方は読み方と往復する', () => {
 
 test('どの行にも直接の link がある（艦級・個艦・装備）', () => {
   for (const r of [...db().classes, ...db().ships, ...db().equipment]) {
-    const out = page(hrefOf(r.id));
+    const home = eqHome(db(), r.id); // 装備は載せる国の頁
+    const out = page(hrefOf(r.id, home));
     assert.ok(!out.notfound, `${r.id} の頁が無い`);
-    assert.ok(locate(db(), r.id), `${r.id} の飛ぶ先が無い`);
+    assert.ok(locate(db(), r.id, home), `${r.id} の飛ぶ先が無い`);
   }
 });
 
@@ -1322,7 +1323,7 @@ test('装備の頁：装備の行の claim の数だけ確度の印がある（�
     return 0;
   };
   for (const e of db().equipment) {
-    const html = page(hrefOf(e.id)).html;
+    const html = page(hrefOf(e.id, eqHome(db(), e.id))).html;
     const cut = html.indexOf('<h2>載せている艦級');
     const head = cut < 0 ? html : html.slice(0, cut);
     // 写真の「写っている物」の確度の印は除く
@@ -2606,8 +2607,9 @@ test('解説：どの国の長い頁も、解説を足した後で骨組みと�
       if (d.articles.has(c.id)) n++;
     }
   }
-  assert.equal(n, d.articles.size);
+  // 装備の解説は、載せる国のどの頁にも出る（2 つ以上の国の頁に出る装備がある）
   assert.equal(n, Object.values(articlesByCountry()).reduce((k, a) => k + Object.keys(a).length, 0), 'data の解説がすべて出る');
+  assert.ok(n >= d.articles.size);
 });
 
 test('解説：長い頁の高さの見込みに解説の分（閉じた所）を足す。解説の無い艦級は変わらない', () => {
@@ -2668,11 +2670,12 @@ test('解説：「続きを読む」は押せる大きさ（44px 以上）で、
 
 test('解説：装備の節も、写真の後・「概要」の表の前に解説を出し、出典を「この節の出典」に数える。載せる国の頁だけ', () => {
   const d = dbWithArticles([]);
-  const e = d.byId.get('RU-eq-AK-630');
+  const e = d.byId.get('FR-eq-DUBV-23'); // 中国の艦級だけが載せる外国の装備
+  assert.deepEqual([...d.eqCountries.get(e.id)], ['CN']);
   const src = ['JP-WJ-izumo'];
   const secs = [{ role: '概要', v: '装備の解説（試験の文）', src, conf: 'low', asof: '2026-12-22' }, { role: '名前の由来', v: '由来（試験の文）', src, conf: 'low', asof: '2026-12-22' }];
   const by = withEquipmentArticles(d, { CN: {}, RU: {} }, { [e.id]: secs });
-  assert.deepEqual(by, { CN: { [e.id]: secs }, RU: {} }, 'ロシアの装備でも、載せている艦級の国の頁の解説に入る');
+  assert.deepEqual(by, { CN: { [e.id]: secs }, RU: {} }, '外国の装備でも、載せている艦級の国の頁の解説に入る');
   addArticles(d, 'RU', { [e.id]: secs });
   assert.ok(!d.articles.has(e.id), '載せない国の頁には足さない');
   const [n0] = estimate(d, e);
@@ -2804,7 +2807,7 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
 
 // ---- 装備から探す ----
 
-import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys } from '../site/js/gear.js';
+import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys, hasPerf } from '../site/js/gear.js';
 import { equipmentGroups, eqResults } from '../site/js/finder.js';
 
 test('装備のまとめ名：書き方の揺れは束ね、別の装備は束ねない。型の書かれていない物を見分ける', () => {
@@ -2844,30 +2847,53 @@ test('装備から：どの国でも選べ、艦級に載る武装・搭載機�
   }
   const eqh = (p) => hashOf('find', null, { by: 'eq', ...p });
   assert.ok(hrefsIn(page('#/find?by=eq&country=JP').html).includes(eqh({ country: 'JP', g: 'gun' })));
-  assert.ok(hrefsIn(page('#/find?by=eq&country=JP&g=gun').html).includes(eqh({ country: 'JP', g: 'gun', eq: 'ファランクス CIWS' })));
+  const guns = hrefsIn(page('#/find?by=eq&country=JP&g=gun').html);
+  assert.ok(guns.includes('#/book/US-eq-Mk-15?country=JP'), '性能まで調べた装備は、その国の長い頁の節へ');
+  assert.ok(guns.some((h) => h.startsWith('#/find?by=eq&country=JP&g=gun&eq=')), '型の書かれていない物は艦級の一覧へ');
+  assert.ok(hrefsIn(page('#/find?by=eq&g=missile').html).includes('#/book/CN-eq-HHQ-9'));
+  // 前の URL（まとめ名）は、性能の行ができた後も、載せている艦級の一覧として開ける
   const h3 = page(eqh({ country: 'JP', eq: 'トマホーク' })).html;
-  for (const u of gearIndex(d).get('トマホーク').uses) assert.ok(hrefsIn(h3).includes(`#/book/${u.cls.id}`), u.cls.id);
+  assert.equal(gearEquipment(d, 'トマホーク')?.id, 'US-eq-Tomahawk');
+  for (const u of d.eqUsedBy.get('US-eq-Tomahawk')) assert.ok(hrefsIn(h3).includes(`#/book/${u.cls.id}`), u.cls.id);
   assert.match(h3, /<h2>米国 \d+<\/h2>/, 'ほかの国で載せている艦級も並べる');
   assert.match(h3, /class="cf cf-/, '艦級ごとに確度の印を添える');
-  assert.ok(hrefsIn(page('#/find?by=eq&g=missile').html).includes('#/book/CN-eq-HHQ-9'), '性能まで調べた装備は長い頁の節へ');
-  assert.equal(gearEquipment(d, 'AK-630')?.id, 'RU-eq-AK-630');
+  assert.ok(hrefsIn(h3).includes('#/book/US-eq-Tomahawk?country=JP'), '性能へ');
+});
+
+test('装備の節の「載せている艦級」：この国の艦級が先、ほかの国は国の名で区切り、link と出典はその国の頁へ', () => {
+  const d = db();
+  const html = bookBody(d, 'US-eq-Mk-15', 'JP');
+  const at = html.indexOf('<h2>載せている艦級');
+  const users = html.slice(at);
+  assert.match(users, /<h4 class="user-c">米国 \d+<\/h4>/);
+  assert.ok(users.indexOf('#/book/JP-cls-') < users.indexOf('class="user-c"'));
+  for (const h of hrefsIn(users)) { const r = parseHash(h); if (r.page === 'book' && r.id) assert.ok(locate(d, r.id, routeCountry(r)), h); }
+  // 国の付いていない link は、載せる国の頁に読み替える
+  assert.equal(eqHome(d, 'US-eq-Mk-15', 'CN'), 'US');
+  assert.equal(eqHome(d, 'US-eq-Mk-15', 'JP'), 'JP');
+  assert.ok(hrefsIn(page('#/search?q=Phalanx').html).includes('#/book/US-eq-Mk-15?country=US'));
 });
 
 test('装備から：打って絞ると、まとめ名・元の書き方・別名で当たる。文字は esc を通す', () => {
   const d = db();
   const r = (country, q) => eqResults(d, { by: 'eq', country, q });
   assert.ok(r('JP', 'そんな装備は無い').includes('該当なし'));
-  assert.ok(r('JP', 'ファランクス').includes('ファランクス CIWS'));
-  assert.ok(r('KR', '海星').includes('SSM-700K'));
+  assert.ok(r('JP', 'ファランクス').includes('#/book/US-eq-Mk-15?country=JP'));
+  assert.ok(r('KR', '海星').includes('KR-eq-'));
+  assert.ok(r('KP', 'golf ball').includes('Golf Ball'), '性能の行の無い装備も当たる');
   assert.ok(r('CN', '海紅旗').includes('#/book/CN-eq-HHQ-9"'));
   assert.ok(!r('US', '<img src=x>').includes('<img'));
   assert.equal(upOf(parseHash(hashOf('find', null, { by: 'eq', country: 'JP', g: 'gun', eq: 'AK-630' }))), '#/find?by=eq&country=JP&g=gun');
-  assert.ok(searchAll(d, 'トマホーク').gear.some((g) => g.key === 'トマホーク'), '全体の検索でも当たる');
-  assert.ok(homeHits(d, { q: 'トマホーク' }).includes('装備（載せている艦級）'));
+  assert.ok(searchAll(d, 'トマホーク').equipment.some((e) => e.id === 'US-eq-Tomahawk'), '全体の検索でも当たる');
+  assert.ok(searchAll(d, 'Golf Ball').gear.some((g) => g.key === 'Golf Ball'));
+  assert.ok(homeHits(d, { q: 'Golf Ball' }).includes('装備（載せている艦級）'));
 });
 
 test('艦級の節の武装・搭載機器の名前：性能の節の無い装備は、載せている艦級の一覧へ飛べる', () => {
-  assert.ok(hrefsIn(bookBody(db(), 'JP-cls-maya')).includes(hashOf('find', null, { by: 'eq', country: 'JP', eq: 'ファランクス CIWS' })));
+  assert.ok(hrefsIn(bookBody(db(), 'JP-cls-maya')).includes('#/book/US-eq-Mk-15?country=JP'), '性能の節へ');
+  const g = [...gearIndex(db()).values()].find((x) => !x.generic);
+  const c = g.uses[0].cls;
+  assert.ok(hrefsIn(bookBody(db(), c.id)).includes(hashOf('find', null, { by: 'eq', ...countryParams(c.country), eq: g.key })), `${c.id} ${g.key}`);
   assert.ok(!bookBody(db(), 'RU-cls-971').includes('>533 mm 魚雷発射管</a>'), '総称には付けない');
 });
 
@@ -2883,18 +2909,31 @@ test('装備から：発射機などの名前の中に書かれた装備も、�
   assert.deepEqual(innerKeys('Mk 46 Mod 2 30 mm'), []);
   assert.deepEqual(innerKeys('SeaRAM'), []);
   const d = db();
-  const has = (key, cls) => gearIndex(d).get(key).inside.some((u) => u.cls.id === cls);
-  for (const [k, c] of [['SM-2', 'KR-cls-KDX-III'], ['SM-3', 'KR-cls-KDX-III-B2'], ['SM-6', 'KR-cls-KDX-III-B2'], ['ESSM', 'JP-cls-murasame'], ['トマホーク', 'US-cls-SSN21'], ['Mk 48 魚雷', 'US-cls-SSN21'], ['海竜 戦術対地ミサイル', 'KR-cls-FFX-II'], ['AN/SQS-53', 'JP-cls-atago'], ['AN/SPQ-9', 'JP-cls-atago'], ['カリブル', 'RU-cls-971'], ['JM61R-MS 20 mm', 'JP-cls-enoshima'], ['Mk 141 ハープーン発射機', 'TW-cls-keelung']]) assert.ok(has(k, c), `${k} ${c}`);
+  // 名前の中の装備も、性能の行に結んであれば、その装備の「載せている艦級」に入る
+  const has = (id, cls) => (d.eqUsedBy.get(id) ?? []).some((u) => u.cls.id === cls);
+  for (const [k, c] of [['US-eq-SM-2', 'KR-cls-KDX-III'], ['US-eq-SM-3', 'KR-cls-KDX-III-B2'], ['US-eq-SM-6', 'KR-cls-KDX-III-B2'], ['US-eq-ESSM', 'JP-cls-murasame'], ['US-eq-Tomahawk', 'US-cls-SSN21'], ['US-eq-Mk-48', 'US-cls-SSN21'], ['US-eq-SQS-53', 'JP-cls-atago'], ['US-eq-Mk-141', 'TW-cls-keelung']]) assert.ok(has(k, c), `${k} ${c}`);
   for (const g of gearIndex(d).values()) for (const u of g.inside) assert.ok(!g.uses.some((x) => x.cls === u.cls), `${g.key} ${u.cls.id} が 2 つの段に出る`);
-  const html = page(hashOf('find', null, { by: 'eq', country: 'KR', eq: 'SM-2' })).html;
-  assert.match(html, /発射機などの名前の中に書かれている艦級 \d/);
-  assert.ok(hrefsIn(html).includes('#/book/KR-cls-KDX-III'));
 });
 
 test('装備から：性能の節へ結ぶのは確かめた名前だけ（NATO 名・混ざった呼び名の一致では結ばない）', () => {
   const d = db();
-  for (const k of ['344型', '362型', 'Band Stand', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
+  for (const k of ['344型', '362型', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
   // 撤去の注は出す
   assert.match(page(hashOf('find', null, { by: 'eq', country: 'RU', eq: 'AK-630' })).html, /注：[^<]*撤去/);
   assert.match(page(hashOf('find', null, { by: 'eq', country: 'KP', eq: 'Drum Tilt' })).html, /注：[^<]*外した/);
+});
+
+test('装備の名：型式と名前が同じ名なら 2 度並べない', () => {
+  const d = db();
+  assert.equal(eqLabel(d.byId.get('NL-eq-MW08')), 'MW08');
+  assert.equal(eqLabel(d.byId.get('JP-eq-Type-89-Torpedo')), 'G-RX2 89式魚雷');
+  for (const e of d.equipment) { const [a, b] = eqLabel(e).split(' '); assert.notEqual(a, b, e.id); }
+});
+
+test('装備の行：性能の role に出典の名を書かない（書くと、出典どうしの割れが割れと出ない）。「性能あり」は値のある装備だけ', () => {
+  const d = db();
+  for (const e of d.equipment) for (const [k, cs] of Object.entries(e.perf ?? {})) for (const c of cs) assert.ok(!/(?:英|日|露|韓|中|独|仏) WP|Wikipedia|別の出典/.test(c.role ?? ''), `${e.id} ${k} ${c.role}`);
+  assert.ok(hasPerf(d.byId.get('US-eq-Mk-15')));
+  const thin = d.equipment.find((e) => e.kind[0].v === 'ew' && e.perf);
+  assert.ok(!hasPerf(thin), thin.id);
 });

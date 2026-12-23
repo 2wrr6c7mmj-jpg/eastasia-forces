@@ -117,7 +117,10 @@ export function eqParts(e) {
   const name = firstValue(e.name_ja) ?? e.id;
   const des = (e.names ?? []).find((n) => n.v.kind === 'designation')?.v.name ?? null;
   const reading = (e.name_reading ?? []).find((r) => name === r.v.of || name.startsWith(`${r.v.of}-`));
-  return { designation: des && des !== name ? des : null, name, kana: reading?.v.kana ?? null };
+  // 型式と名前の片方がもう片方を含むなら（MW 08 と MW08、Mk 49 GMLS と Mk 49）、同じ名を 2 度並べない
+  const key = (x) => x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const twice = des && (key(name).includes(key(des)) || key(des).includes(key(name)));
+  return { designation: des && !twice ? des : null, name, kana: reading?.v.kana ?? null };
 }
 /** 装備の名（文字）：YJ-82 鷹撃-82（インジー） */
 export function eqLabel(e) {

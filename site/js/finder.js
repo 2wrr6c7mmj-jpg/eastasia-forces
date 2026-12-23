@@ -7,7 +7,7 @@ import { currentValues, firstValue, fmtN, confBadge } from './claims.js';
 import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
 import { gearIndex, gearList, gearEquipment, gearText, groupOfKind } from './gear.js';
-import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
+import { nameOf, eqHome, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
 import { bookOrder, bookHref, eqOrder } from './book.js';
 import { searchAll, searchSections } from './search.js';
@@ -394,7 +394,7 @@ export function equipmentGroups(db, country) {
   return db._gearLists.get(country);
 }
 const eqHref = (country) => (params) => findHref({ by: 'eq', ...params }, country);
-const eqRow = (x, country, href) => ({ href: x.id ? esc(bookHref(x.id, country)) : href({ g: x.group, eq: x.key }), name: `${esc(x.name)}${x.id ? '<span class="chip">性能あり</span>' : ''}`, side: x.n ? `${fmtN(x.n)} 艦級` : '' });
+const eqRow = (x, country, href) => ({ href: x.id ? esc(bookHref(x.id, country)) : href({ g: x.group, eq: x.key }), name: `${esc(x.name)}${x.perf ? '<span class="chip">性能あり</span>' : ''}`, side: x.n ? `${fmtN(x.n)} 艦級` : '' });
 /** 装備の名前で絞った結果か、種類の一覧（打つたびに #results に描き直す） */
 export function eqResults(db, p) {
   const country = routeCountry({ params: p });
@@ -447,7 +447,7 @@ function gearEnd(db, g, country) {
     return step(`${title} ${a.n}`, a.html) + step(`${title2} ${b.n}`, b.html);
   };
   return join([
-    eq ? `<p class="fgo-row">${goChip(eq.id, `${esc(eqLabel(eq))} の性能`, [...db.eqCountries.get(eq.id)][0])}</p>` : '',
+    eq ? `<p class="fgo-row">${goChip(eq.id, `${esc(eqLabel(eq))} の性能`, eqHome(db, eq.id, country))}</p>` : '',
     block(country, '載せている艦級', '発射機などの名前の中に書かれている艦級') || `<p class="none">${esc(countryInfo(country).title)}の艦級のデータには、この名前がありません</p>`,
     ...COUNTRIES.filter((c) => c.code !== country).map((c) => block(c.code, c.name, `${c.name}（発射機などの名前の中）`)),
   ]);

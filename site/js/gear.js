@@ -178,10 +178,14 @@ export function gearEquipment(db, key) {
   return ids.length === 1 && !isGeneric(key) ? db.byId.get(ids[0]) ?? null : null;
 }
 
+/** 性能の値があるか（名前・役目・開発元・配備の年だけの行は「性能あり」にしない） */
+const NOT_PERF = new Set(['function', 'developer', 'category', 'ioc', 'launch', 'mode']);
+export const hasPerf = (e) => Object.keys(e.perf ?? {}).some((k) => !NOT_PERF.has(k));
+
 /** 国の装備の一覧：[{ group, label, items: [{ id | key, name, n（艦級の数）, generic }] }]。型の分かる物・艦級の多い順 */
 export function gearList(db, country, equipmentOf, labelOf, collator) {
   const items = [];
-  for (const e of equipmentOf) items.push({ id: e.id, name: labelOf(e), group: groupOfKind(firstValue(e.kind)), n: new Set((db.eqUsedBy.get(e.id) ?? []).filter((u) => u.cls.country === country).map((u) => u.cls.id)).size, generic: false });
+  for (const e of equipmentOf) items.push({ id: e.id, perf: hasPerf(e), name: labelOf(e), group: groupOfKind(firstValue(e.kind)), n: new Set((db.eqUsedBy.get(e.id) ?? []).filter((u) => u.cls.country === country).map((u) => u.cls.id)).size, generic: false });
   for (const g of gearIndex(db).values()) {
     const n = new Set([...g.uses, ...g.inside].filter((u) => u.cls.country === country).map((u) => u.cls.id)).size;
     if (n) items.push({ key: g.key, name: g.key, group: g.group, n, generic: g.generic });
