@@ -256,10 +256,10 @@
   {
    "node": "eq-tower-fit",
    "kind": "equipment",
-   "name": "塔の左の壁の口と管",
+   "name": "塔の左の壁の帯と管",
    "src": "P1",
    "conf": "C",
-   "note": "写真：塔の左の壁。人と荷物に隠れ、口の位置は推定"
+   "note": "写真：塔の左の壁の横の帯と角の管。下の方は人と荷物に隠れて読めない"
   },
   {
    "node": "eq-bulwark-p",
@@ -332,14 +332,6 @@
    "src": "P1",
    "conf": "C",
    "note": "右舷は写真に無く、左舷と同じ所と推定"
-  },
-  {
-   "node": "eq-ramp-ribs",
-   "kind": "equipment",
-   "name": "艇首の扉の内側の桟",
-   "src": "P1",
-   "conf": "C",
-   "note": "写真では扉の外の面だけが見える。内側の桟は推定"
   },
   {
    "node": "eq-aft-crane",
