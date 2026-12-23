@@ -114,8 +114,8 @@ function loadData(path) {
   return dataP.get(path);
 }
 
-/** 画面の大きさを決める長さ（m）。小さな艇は 40 m として小さく見せ、航空機は 1 機で画面いっぱいに見せる */
-const viewLen = (b) => (b.aircraft ? b.L * 1.02 : Math.max(b.L, 40));
+/** 画面の大きさを決める長さ（m）。小さな艇は 40 m として小さく見せ、航空機は 1 機で画面いっぱいに見せる（幅の広い機体は翼や回転翼の先が切れないだけ離れる） */
+const viewLen = (b) => (b.aircraft ? Math.max(b.L * 1.02, Math.hypot(b.L, b.B) * 0.88) : Math.max(b.L, 40));
 
 // ---- 描き場（1 つだけ） ----
 const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
