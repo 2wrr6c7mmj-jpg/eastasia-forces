@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchImages, writeImgIndex, warningLine } from './fetch-images.mjs';
 import { buildProfiles, PROFILE_INDEX } from './profiles.mjs';
 import { buildHolo, HOLO_INDEX } from './holo.mjs';
+import { buildAircraft } from './aircraft.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -69,13 +70,21 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   const rowsDb = buildDb(Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, JSON.parse(readFileSync(join(root, 'data', f), 'utf8'))])));
   const articles = withEquipmentArticles(rowsDb, Object.fromEntries(COUNTRY_CODES.map((c) => [c, readArticles(c)])), readArticles('equipment'));
   for (const c of COUNTRY_CODES) put(join('data', ARTICLE_DIR, `${c}.json`), JSON.stringify(articles[c]));
-  put(ARTICLE_INDEX, JSON.stringify(articleSources(articles)));
+  // 航空機の解説：1 つのファイルのまま置き（機種の頁だけが読む）、使う出典は機種の国の分に数える
+  const acArticles = readArticles('aircraft');
+  put(join('data', ARTICLE_DIR, 'aircraft.json'), JSON.stringify(acArticles));
+  const withAc = Object.fromEntries(Object.entries(articles).map(([c, a]) => [c, { ...a, ...Object.fromEntries(Object.entries(acArticles).filter(([id]) => rowsDb.byId.get(id)?.country === c)) }]));
+  put(ARTICLE_INDEX, JSON.stringify(articleSources(withAc)));
   const classIds = new Set(JSON.parse(readFileSync(join(root, 'data/classes.json'), 'utf8')).map((c) => c.id));
   const profiles = buildProfiles(root, classIds);
   for (const f of profiles.files) put(f.path, f.buf);
   put(PROFILE_INDEX, JSON.stringify(profiles.index));
   const holo = buildHolo(root, classIds);
   for (const f of holo.files) put(f.path, f.buf);
+  // 航空機の立体（.glb だけ）を同じ一覧に足す
+  const planes = buildAircraft(root);
+  for (const f of planes.files) put(f.path, f.buf);
+  Object.assign(holo.index.classes, planes.classes);
   put(HOLO_INDEX, JSON.stringify(holo.index));
   let imgFiles = {};
   let failedImages = [];

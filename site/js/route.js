@@ -16,6 +16,7 @@ export const PAGES = {
   ship: true,
   eq: 'optional', // 前の形：#/eq は装備編、#/eq/<ID> は長い頁のその装備
   places: false,
+  aircraft: 'optional', // 航空機の一覧と機種の頁
   place: true,
   units: false,
   unit: true,
@@ -96,7 +97,7 @@ export function hashOf(page, id = null, params = {}) {
 
 /** 行の ID の国（艦級・個艦・部隊・場所の ID の頭。「国と範囲」の国だけ）。装備・出典などは null */
 export function idCountry(id) {
-  const m = /^([A-Z]{2})-(cls|ship|unit|place)-/.exec(String(id ?? ''));
+  const m = /^([A-Z]{2})-(cls|ship|unit|place|ac)-/.exec(String(id ?? ''));
   return m && COUNTRY_CODES.includes(m[1]) ? m[1] : null;
 }
 /** 頁の国：行の ID（飛ぶ先・艦級・部隊・基地・戦区）の国 → 問いの country → 中国 */
@@ -125,6 +126,7 @@ export function bookHref(id, country = DEFAULT_COUNTRY) {
 export function hrefOf(id, country = DEFAULT_COUNTRY) {
   if (/^[A-Z]{2}-unit-/.test(id)) return hashOf('unit', id);
   if (/^[A-Z]{2}-place-/.test(id)) return hashOf('place', id);
+  if (/^[A-Z]{2}-ac-/.test(id)) return hashOf('aircraft', id);
   return bookHref(id, country); // 艦級・個艦・装備・出典は長い頁の節・行
 }
 
@@ -148,7 +150,8 @@ export function upOf(route) {
   }
   if (route.page === 'unit') return hashOf('find', null, { by: 'unit', ...cp, unit: route.id });
   if (route.page === 'place') return hashOf('find', null, { by: 'base', ...cp });
-  if (route.page === 'book') return hashOf('home', null, cp);
+  if (route.page === 'aircraft' && route.id) return hashOf('aircraft', null, cp);
+  if (route.page === 'book' || route.page === 'aircraft') return hashOf('home', null, cp);
   return hashOf('home');
 }
 

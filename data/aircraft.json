@@ -1,0 +1,985 @@
+[
+  {
+    "id": "CN-ac-J-15",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "艦上の多用途戦闘機",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "殲-15",
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "J-15",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "飛鯊",
+          "kind": "nickname"
+        },
+        "note": "中国語で「飛ぶサメ」",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flying Shark",
+          "kind": "nickname"
+        },
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-X2",
+          "kind": "nato"
+        },
+        "note": "英 WP の本文。頁の中で Flanker-K とも書く",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-K",
+          "kind": "nato"
+        },
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15S",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15T",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15D",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15DH",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15DT",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "殲",
+          "kana": "ジエン",
+          "pinyin": "Jiān"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "of": "飛鯊",
+          "kana": "フェイシャー",
+          "pinyin": "Fēishā"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "瀋陽飛機工業集団",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "T-10K（Su-33 の試作機）と殲-11B",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2009-08-31",
+        "role": "J-15",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2012-11-03",
+        "role": "J-15S",
+        "note": "英 WP の本文は 11 月 3 日か 4 日と書く",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2016-07",
+        "role": "J-15T",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2016-10",
+        "role": "J-15D",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2021-04",
+        "role": "J-15D",
+        "note": "中 WP の J-15D の節。英 WP の 2016-10 と合わない",
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2013-12",
+        "role": "J-15",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2012",
+        "role": "J-15",
+        "note": "情報欄。本文は 2013 年 12 月に標準の塗装の機体が見つかったと書く",
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2022-07",
+        "role": "J-15S",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2024-10",
+        "role": "J-15T・J-15D",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 60,
+        "role": "J-15",
+        "note": "2026 年。英 WP が The Military Balance 2026 から引く数",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 50,
+        "role": "J-15T",
+        "qualifier": "min",
+        "note": "同上（50+）",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 6,
+        "role": "J-15D",
+        "note": "同上",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 116,
+        "qualifier": "min",
+        "note": "情報欄（116+）",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 128,
+        "qualifier": "min",
+        "note": "情報欄（2025 年まで、128+）。内訳は J-15A/B 74・J-15T 51・J-15DH 2・J-15DT 1 で、試作機 18 機は別",
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 1,
+            "max": 2
+          },
+          "note": "複座は J-15S・J-15D",
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 21.185,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 22.28,
+          "note": "中 WP の 21.185 m より約 1.1 m 長い",
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 14.7,
+          "role": "展張",
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7.4,
+          "role": "折り畳み",
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.92,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 67.84,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 17500,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18400,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 27000,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 25000,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 33000,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 9800,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "AL-31F 系 ターボファン ×2",
+          "role": "初期の機体",
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦扇-10（WS-10B）ターボファン ×2",
+          "role": "2022 年ごろからの機体",
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦扇-10H ターボファン ×2",
+          "role": "後期の機体",
+          "note": "中 WP は「後期に WS-10H へ換装」と書き、年は書かない",
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": {
+            "min": 122.6,
+            "max": 135
+          },
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 125.57,
+          "role": "1 基・アフターバーナー使用時",
+          "note": "AL-31F3。情報欄は渦扇-10H を 132 kN と並べる",
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 74.5,
+          "role": "1 基・AL-31F3・アフターバーナーなし",
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2.17,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2300,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2551,
+          "note": "技術規格の節。同じ頁の情報欄は 2,300 km/h",
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 18000,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 20000,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3500,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3000,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1270,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1250,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 246,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 325,
+          "src": [
+            "WZ-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 8,
+          "src": [
+            "WE-J15"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 6500,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 12,
+          "src": [
+            "WE-J15",
+            "WZ-J15"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GSh-30-1 30 mm 機関砲（150 発）"
+        },
+        "note": "J-15D は外している（中 WP）",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-15（PL-15）"
+        },
+        "note": "J-15T・J-15D（英 WP）",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-12（PL-12）"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-10（PL-10）"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-9（PL-9）"
+        },
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-8（PL-8）"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-83K（YJ-83K）"
+        },
+        "note": "空中発射型。英 WP は 2026 年 7 月に、福建の J-15T が 4 発を積んだ写真が出たと書く",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23",
+        "equipment": [
+          "CN-eq-YJ-83"
+        ]
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-15（YJ-15）"
+        },
+        "note": "超音速。英 WP は 2026 年 2 月の米海軍協会の報道を引く",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-62"
+        },
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23",
+        "equipment": [
+          "CN-eq-YJ-62"
+        ]
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "鷹撃-91（YJ-91）"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "雷電-10（LD-10）"
+        },
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "KD-88"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "AKF-98"
+        },
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "各種の爆弾"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "各種の航空ロケット弾"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "その他",
+          "name": "空中給油ポッド（同型機への給油）"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "その他",
+          "name": "電子戦ポッド"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "1493 型 パルスドップラー レーダー",
+        "role": "J-15",
+        "src": [
+          "WE-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "アクティブ電子走査アレイ（AESA）レーダー",
+        "role": "J-15T・J-15D",
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "赤外線捜索追尾装置",
+        "role": "J-15・J-15T",
+        "note": "J-15D は外している",
+        "src": [
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "殲-15S",
+          "text": "複座型。訓練・攻撃のほか、電子戦機の母体になった"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15T",
+          "text": "カタパルト発艦に対応した改良型。前脚を太くして発艦用の棒を付け、レーダーを AESA に替え、機首のピトー管をなくした。スキージャンプからも発艦できる。以前は報道で J-15B と呼ばれた"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15DH",
+          "text": "複座の電子戦機。スキージャンプ発艦用。機関砲と赤外線捜索追尾装置を外した"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-15DT",
+          "text": "電子戦機のカタパルト対応型。2025 年 8 月に試験飛行の姿が見つかった"
+        },
+        "src": [
+          "WE-J15",
+          "WZ-J15"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "諸元の多くは推定（英 WP は諸元の節の題に estimated と書く）。立体は単座の J-15（スキージャンプ発艦の型）"
+  }
+]

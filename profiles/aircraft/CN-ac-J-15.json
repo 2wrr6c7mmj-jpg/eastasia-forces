@@ -1,0 +1,18 @@
+{
+  "aircraft": "CN-ac-J-15",
+  "sources": [
+    { "id": "dvids-su33", "name": "米海軍 NAWDC「Su-33」の正投影の図 6 面（DVIDS 9065052・9065055・9065056・9065063・9065075・9065103）", "url": "https://www.dvidshub.net/image/9065063/su-33-top", "license": "パブリックドメイン（DVIDS の表示）" },
+    { "id": "cm-j15-taxi", "name": "中国軍網の J-15 の写真（2024-01-02・2026-01-28 撮影ほか。脚の位置と形を読むのにだけ使い、写真は載せない）", "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16443253.html" }
+  ],
+  "src": "dvids-su33",
+  "conf": "B",
+  "note": "Su-33 の図から形を読み、全幅 14.7 m・全長 21.185 m・全高 5.92 m に合わせた",
+  "parts": [
+    { "node": "airframe", "name": "胴体・吸気口・エンジン", "src": "dvids-su33", "conf": "B" },
+    { "node": "canopy", "name": "風防・赤外線捜索追尾装置", "src": "dvids-su33", "conf": "B" },
+    { "node": "wing", "name": "主翼・前翼", "src": "dvids-su33", "conf": "B" },
+    { "node": "tail", "name": "尾翼", "src": "dvids-su33", "conf": "B" },
+    { "node": "details", "name": "ピトー管・アンテナ・着艦フック", "src": "dvids-su33", "conf": "C" },
+    { "node": "gear", "name": "脚", "src": "cm-j15-taxi", "conf": "C" }
+  ]
+}

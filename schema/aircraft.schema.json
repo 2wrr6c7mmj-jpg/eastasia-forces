@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aircraft.schema.json",
+  "title": "航空機の機種",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "country",
+      "service",
+      "kind",
+      "name_ja",
+      "names"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "defs.schema.json#/$defs/aircraftId"
+      },
+      "country": {
+        "description": "使う国（開発・製造の国と違うときは note に書く）",
+        "$ref": "defs.schema.json#/$defs/country"
+      },
+      "service": {
+        "$ref": "defs.schema.json#/$defs/service"
+      },
+      "kind": {
+        "description": "機種の種類",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "enum": [
+                "fighter",
+                "bomber",
+                "asw",
+                "aew",
+                "recon",
+                "ew",
+                "tanker",
+                "transport",
+                "helicopter",
+                "uav",
+                "trainer"
+              ]
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "name_ja": {
+        "description": "日本語の呼び名（中国の機種は漢字：殲-15）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "names": {
+        "description": "別名（一覧）",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "type": "object",
+              "required": [
+                "name",
+                "kind"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "defs.schema.json#/$defs/text"
+                },
+                "kind": {
+                  "description": "designation＝型式、nickname＝愛称、nato＝NATO 名、variant＝派生の名（艦級の搭載機の名前から引くのにも使う）",
+                  "enum": [
+                    "designation",
+                    "nickname",
+                    "nato",
+                    "variant"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "name_reading": {
+        "$ref": "defs.schema.json#/$defs/readingClaims"
+      },
+      "status": {
+        "$ref": "defs.schema.json#/$defs/classStatusClaims"
+      },
+      "maker": {
+        "description": "製造者",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "derived_from": {
+        "description": "元の機体",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "first_flight": {
+        "description": "初飛行（型は role）",
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "in_service": {
+        "description": "配備の始まり（型は role）",
+        "$ref": "defs.schema.json#/$defs/dateClaims"
+      },
+      "inventory": {
+        "description": "保有数（型は role）",
+        "$ref": "defs.schema.json#/$defs/quantityClaims"
+      },
+      "built": {
+        "description": "生産数",
+        "$ref": "defs.schema.json#/$defs/quantityClaims"
+      },
+      "specs": {
+        "type": "object",
+        "properties": {
+          "crew": {
+            "description": "乗員",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "length_m": {
+            "description": "全長",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "span_m": {
+            "description": "全幅（展張・折り畳みは role で分ける）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "height_m": {
+            "description": "全高（脚を出して置いた姿）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "wing_area_m2": {
+            "description": "翼面積",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "weight_empty_kg": {
+            "description": "空虚重量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "weight_normal_to_kg": {
+            "description": "通常の離陸重量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "weight_max_to_kg": {
+            "description": "最大離陸重量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "fuel_internal_kg": {
+            "description": "機内燃料",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "thrust_kn": {
+            "description": "推力（1 基。使い方は role）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "speed_mach": {
+            "description": "最大速度（マッハ）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "speed_kmh": {
+            "description": "最大速度（km/h）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "ceiling_m": {
+            "description": "実用上昇限度",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "range_km": {
+            "description": "航続距離",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "combat_radius_km": {
+            "description": "戦闘行動半径",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "climb_ms": {
+            "description": "上昇率",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "g_limit": {
+            "description": "荷重制限（+G）",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "payload_kg": {
+            "description": "最大の搭載量",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "hardpoints": {
+            "description": "外部の搭載箇所の数",
+            "$ref": "defs.schema.json#/$defs/quantityClaims"
+          },
+          "engine": {
+            "description": "エンジン",
+            "$ref": "defs.schema.json#/$defs/textClaims"
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "armament": {
+        "description": "武装（一覧）",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "type": "object",
+              "required": [
+                "section",
+                "name"
+              ],
+              "properties": {
+                "section": {
+                  "description": "種類（空対空・対艦など）",
+                  "$ref": "defs.schema.json#/$defs/text"
+                },
+                "name": {
+                  "$ref": "defs.schema.json#/$defs/text"
+                }
+              },
+              "additionalProperties": false
+            },
+            "equipment": {
+              "$ref": "defs.schema.json#/$defs/equipmentRefs"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "sensors": {
+        "description": "レーダー・センサー（一覧。型は role）",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
+      "variants": {
+        "description": "派生型（一覧）",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "$ref": "defs.schema.json#/$defs/claimMeta",
+          "properties": {
+            "v": {
+              "type": "object",
+              "required": [
+                "name",
+                "text"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "defs.schema.json#/$defs/text"
+                },
+                "text": {
+                  "$ref": "defs.schema.json#/$defs/text"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "note": {
+        "$ref": "defs.schema.json#/$defs/text"
+      }
+    },
+    "additionalProperties": false
+  }
+}

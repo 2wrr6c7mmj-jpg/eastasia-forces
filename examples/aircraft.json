@@ -1,0 +1,76 @@
+[
+  {
+    "id": "CN-ac-EX-1",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "fighter",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-01-01"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "見本-1",
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-01-01"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "EX-1",
+          "kind": "designation"
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-01-01"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 20,
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-01-01"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 14,
+          "role": "展張",
+          "src": [
+            "EX-1"
+          ],
+          "conf": "low",
+          "asof": "2026-01-01"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "空対空",
+          "name": "見本ミサイル"
+        },
+        "src": [
+          "EX-1"
+        ],
+        "conf": "low",
+        "asof": "2026-01-01"
+      }
+    ]
+  }
+]
