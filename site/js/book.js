@@ -3,7 +3,7 @@
 // 飛ぶ先は locate で節と行を引き、その節を先に描いてから飛ぶ。
 // 長い頁は国ごと（#/book?country=JP）。その国の艦級と、その国の艦級が載せる装備、その国の行が使う出典を載せる。
 import { esc, extLink, join } from './html.js';
-import { bookHref, idCountry, routeCountry } from './route.js';
+import { bookHref, idCountry, routeCountry, hashOf, countryParams } from './route.js';
 import { confBadge, srcLinks, renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
 import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
@@ -88,24 +88,24 @@ function claimCount(node) {
  * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真があれば）
  */
 export const EST = {
-  // 係数は 2026-12-22 の画面（写真・図の出典は畳んだ 1 行・値ごとの出典の記号は隠す・諸元・武装などは畳む・狭い画面の写真は横の帯・
-  // 広い画面は図が左で値が右・巻末の出典は畳む）で、7 か国の全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）。
-  // 写真は実物と同じ縦横比の絵を置いて測った。写真は狭い画面では横の帯 1 段なので、枚数でなく「あるか」で数える
-  cls: { narrow: [393, 47, 6.6, 252], wide: [264, 45, 0, 127] },
-  eq: { narrow: [275, 0, 53.5, 314], wide: [282, 0, 51.7, 377] },
+  // 係数は 2026-12-23 の画面（要点の札と道筋・立体は幅いっぱい・写真・図の出典は畳んだ 1 行・値ごとの出典の記号は隠す・諸元・武装などは畳む・狭い画面の写真は横の帯・
+  // 広い画面は写真が左で値が右・巻末の出典は畳む）で、7 か国の全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）。
+  // 写真の分だけは 2026-12-22 の測り（実物と同じ縦横比の絵を置いた）を元にした見積もり。写真は狭い画面では横の帯 1 段なので、枚数でなく「あるか」で数える
+  cls: { narrow: [610, 45, 5.8, 252], wide: [500, 45, 4.1, 100] },
+  eq: { narrow: [315, 0, 56, 314], wide: [273, 0, 49, 377] },
   // 巻末の出典の 1 件（部は畳んであり、開いたときの場所取りに使う）
   src: { narrow: 120, wide: 112 },
   // 側面図：[図の幅, 畳んだ出典の行]。高さは 図の幅 × 図の縦横比 ＋ 畳んだ「図の出典」の行
-  prof: { narrow: [349, 37], wide: [589, 37] },
+  prof: { narrow: [390, 37], wide: [1230, 37] },
   // 立体：[絵の幅, 畳んだ出典の行]。出典と作り方は畳んであるので、文の長さに依らない
-  holo: { narrow: [349, 36], wide: [591, 36] },
+  holo: { narrow: [390, 38], wide: [1230, 38] },
   // 解説（閉じた所）：[見出しと余白, 1 行の字数, 1 行の高さ, 「続きを読む」の字数]。広い画面は図の右の段に入る
-  // 係数は見本の 5 艦級を幅 390px と 1280px で描いて測った高さに合わせた（2026-12-22。5 つとも差は 4px まで）
-  art: { narrow: [50, 26, 27, 6], wide: [54, 43, 27, 6] },
+  // 1 行の字数と高さは本文 15px（2026-12-23）のもの
+  art: { narrow: [59, 30, 28, 6], wide: [63, 46, 28, 6] },
 };
 /** 立体の高さの見込み（絵 ＋ 畳んだ出典の行） */
-export function holoEstimate(h, [w, cap]) {
-  return w * INLINE_RATIO + cap;
+export function holoEstimate(h, [w, cap], wide = 0) {
+  return w * INLINE_RATIO[wide] + cap;
 }
 export function estimate(db, r) {
   const k = /-eq-/.test(r.id) ? EST.eq : EST.cls;
@@ -114,15 +114,26 @@ export function estimate(db, r) {
   const photos = (db.mediaFor.get(r.id) ?? []).length ? 1 : 0;
   const p = db.profiles?.get(r.id);
   const h = db.holo?.get(r.id);
-  const prof = ([w, extra], ho) => (h ? holoEstimate(h, ho) : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
-  const f = ([a, b, c, d], pr, ho, ar) => Math.round(a + b * ships + c * claims + d * photos + prof(pr, ho) + articleEstimate(db, r.id, ar));
-  return [f(k.narrow, EST.prof.narrow, EST.holo.narrow, EST.art.narrow), f(k.wide, EST.prof.wide, EST.holo.wide, EST.art.wide)];
+  const prof = ([w, extra], ho, wide) => (h ? holoEstimate(h, ho, wide ? 1 : 0) : p && p.w > 0 ? (w * p.h) / p.w + extra : 0);
+  const f = (w) => {
+    const [a, b, c, d] = k[w];
+    return Math.round(a + b * ships + c * claims + d * photos + prof(EST.prof[w], EST.holo[w], w === 'wide') + articleEstimate(db, r.id, EST.art[w]));
+  };
+  return [f('narrow'), f('wide')];
 }
 const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 
+/** 見出しの上の道筋：国 → 艦種の一覧（押すとそこへ移る） */
+function crumbs(db, c) {
+  const cp = countryParams(c.country);
+  const code = primaryType(c);
+  const type = db.typeByCode.get(code);
+  return `<nav class="crumbs" aria-label="道筋"><a href="${esc(hashOf('home', null, cp))}">${esc(countryInfo(c.country).title)}</a>${
+    type ? `<span class="sep">›</span><a href="${esc(hashOf('find', null, { by: 'type', ...cp, type: code }))}">${esc(code)} ${esc(type.name_ja)}</a>` : ''}</nav>`;
+}
 function classHead(db, c) {
   const n = (db.shipsByClass.get(c.id) ?? []).length;
-  return `<h3 class="bk-h">${anchor(c.id, c.country)}<span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span></h3>`;
+  return `${crumbs(db, c)}<h3 class="bk-h">${anchor(c.id, c.country)}<span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span></h3>`;
 }
 
 /** 国の本の骨組みの HTML */
@@ -217,7 +228,7 @@ export function srcSummaryHtml(db, records, country, label = 'この節の出典
 /**
  * 畳んだ節（艦級の諸元・武装など。初めは閉じ、見出しの横に短い要約）。開くと中身
  */
-export const fold = (title, body, digest = '') => (body ? `<details class="sec sec-fold"><summary><h2>${esc(title)}</h2>${digest ? `<span class="fold-d">${digest}</span>` : ''}</summary>${body}</details>` : '');
+export const fold = (title, body, digest = '', k = '') => (body ? `<details class="sec sec-fold"${k ? ` data-k="${k}"` : ''}><summary><h2>${esc(title)}</h2>${digest ? `<span class="fold-d">${digest}</span>` : ''}</summary>${body}</details>` : '');
 /** 一覧の項目の数（item ごとに 1 つ） */
 const itemsN = (claims) => {
   if (!claims?.length) return '';
@@ -254,7 +265,7 @@ export function articleHtml(db, id) {
     ? `<details class="art-more"><summary><span class="art-more-l">続きを読む</span><span class="art-more-n">（${esc(rest.map((c) => c.role).join('・'))}）</span></summary>${
       rest.map((c) => `<h3 class="art-h">${esc(c.role)}${confBadge(c.conf)}</h3><p class="art-p">${esc(c.v)}${artMeta(c)}</p>`).join('')}</details>`
     : '';
-  return `<section class="sec art"><h2>解説</h2><p class="art-p">${esc(lead.v)}<span class="art-c">${confBadge(lead.conf)}</span>${artMeta(lead)}</p>${more}</section>`;
+  return `<section class="sec art" data-k="art"><h2>解説</h2><p class="art-p">${esc(lead.v)}<span class="art-c">${confBadge(lead.conf)}</span>${artMeta(lead)}</p>${more}</section>`;
 }
 /** 解説の高さの見込み（閉じた所）：[見出しと「続きを読む」の行, 1 行の字数, 1 行の高さ]。本文は 1 節目だけを数える */
 function articleEstimate(db, id, [base, perLine, lineH, moreChars]) {
@@ -263,6 +274,76 @@ function articleEstimate(db, id, [base, perLine, lineH, moreChars]) {
   const lines = (n) => Math.ceil(n / perLine);
   const more = secs.length > 1 ? lines(moreChars + secs.slice(1).reduce((n, c) => n + [...c.role].length + 1, 0)) * 21 + 22 : 0;
   return base + lines([...secs[0].v].length) * lineH + more;
+}
+
+/** 武装・搭載機器などの要約：名前の並び（長ければ CSS で省略）。1 項目（item）は 1 つ */
+function namesDigest(claims) {
+  const seen = new Set();
+  const names = [];
+  for (const c of claims ?? []) {
+    const name = c.v?.name;
+    if (!name || seen.has(name) || (c.item !== undefined && seen.has(`#${c.item}`))) continue;
+    seen.add(name);
+    if (c.item !== undefined) seen.add(`#${c.item}`);
+    names.push(name);
+  }
+  return esc(names.join('・'));
+}
+
+// ---- 要点：節の頭に、代表の値を札で並べる（全部の値と注は諸元・武装の節）----
+
+/** VLS の項目か（セルの数があり、種類・項目名・名前のどれかで VLS と分かるもの） */
+const isVls = (c) => c.v?.cells !== undefined && (c.v.kind === 'vls' || c.v.section === 'VLS' || /VLS|Mk ?4[18]/.test(c.v.name ?? ''));
+/** 1 つの諸元の要点：役目の無い先頭の値（無ければ役目を添えた先頭の値）。割れは印を付ける */
+function fact(claims, unit) {
+  if (!claims?.length) return null;
+  const plain = claims.filter((x) => x.role === undefined);
+  const role = plain.length ? undefined : claims[0].role;
+  const own = plain.length ? plain : claims.filter((x) => x.role === role);
+  const x = own[0];
+  return { v: numQual(numText(x.v, unit), x.qualifier), conf: x.conf, split: claimGroups(own).some((g) => g.split), role };
+}
+/** VLS のセルの数：項目ごとに 1 つ、前後や種類で分かれていれば「32＋64 セル」。役目の付いた値だけなら先頭の役目の分 */
+function vlsFact(c) {
+  const all = (c.armament ?? []).filter(isVls);
+  if (!all.length || all.some((x) => x.choice !== undefined)) return null;
+  const plain = all.filter((x) => x.role === undefined);
+  const role = plain.length ? undefined : all[0].role;
+  const groups = claimGroups(all.filter((x) => x.role === role), { list: true });
+  const one = (g) => {
+    const x = g.claims[0];
+    return `${numQual(numText(x.v.cells), x.v.count === undefined ? x.qualifier : undefined)}${x.v.count > 1 ? `×${x.v.count}` : ''}`;
+  };
+  const conf = ['low', 'medium', 'high'].find((k) => groups.some((g) => g.claims[0].conf === k));
+  return { v: `${groups.map(one).join('＋')} セル`, conf, split: groups.some((g) => g.split), role };
+}
+const FACT_DISPL = ['displacement_full_t', 'displacement_submerged_t', 'displacement_t', 'displacement_standard_t', 'displacement_normal_t', 'displacement_surfaced_t', 'displacement_light_t'];
+const FACT_SPEED = ['speed_kn', 'speed_submerged_kn', 'speed_surfaced_kn'];
+/** 要点の値：[名, { v, conf, split, role }] の並び */
+export function factsOf(db, c) {
+  const s = c.specs ?? {};
+  const label = new Map(SPEC_FIELDS.map(([k, l, u]) => [k, [l, u]]));
+  const pick = (keys) => {
+    const k = keys.find((x) => s[x]?.length);
+    return k ? [label.get(k)[0], fact(s[k], label.get(k)[1])] : null;
+  };
+  return [pick(FACT_DISPL), pick(['length_m']), pick(['beam_m']), pick(FACT_SPEED), pick(['crew']), ['VLS', vlsFact(c)]].filter((x) => x && x[1]);
+}
+/** 要点の札と、節の中へ飛ぶ札（押すと畳んだ節を開いてそこへ送る。js/app.js） */
+function factsHtml(db, c) {
+  const ships = db.shipsByClass.get(c.id) ?? [];
+  const act = ships.filter((x) => currentValues(x.status).includes('active')).length;
+  const tiles = factsOf(db, c).map(([l, f]) => `<div class="fact"><dt>${esc(l)}</dt><dd>${esc(f.v)}<span class="fact-m">${confBadge(f.conf)}${f.split ? '<span class="split-badge">割れ</span>' : ''}${f.role ? `<span class="lbl">${esc(f.role)}</span>` : ''}</span></dd></div>`);
+  if (ships.length) tiles.push(`<div class="fact"><dt>就役中／全体</dt><dd>${act}<span class="fact-s">／${ships.length} 隻</span></dd></div>`);
+  const go = [
+    db.articles?.get(c.id)?.length && ['art', '解説'],
+    Object.keys(c.specs ?? {}).length && ['specs', '諸元'],
+    c.armament?.length && ['arm', '武装'],
+    Object.values(c.sensors ?? {}).some((x) => x?.length) && ['sens', '搭載機器'],
+    c.aircraft?.length && ['air', '搭載機'],
+    ships.length && ['ships', `個艦 ${ships.length}`],
+  ].filter(Boolean);
+  return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この艦級の中で飛ぶ">${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
 }
 
 function classBody(db, c) {
@@ -280,6 +361,7 @@ function classBody(db, c) {
     .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true }));
   return join([
     figureHtml(db, c.id),
+    factsHtml(db, c),
     galleryHtml(db.mediaFor.get(c.id), db.imgFiles),
     articleHtml(db, c.id),
     sec('概要', kv([
@@ -292,15 +374,15 @@ function classBody(db, c) {
       claimsRow('派生の元', c.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
     ]) + rowNote(c.note)),
-    fold('諸元', kv(specs), specDigest(c)),
+    fold('諸元', kv(specs), specDigest(c), 'specs'),
     fold('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : '', itemsN(c.builders)),
-    fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true }) : '', itemsN(c.armament)),
-    fold('搭載機器', kv(sensors), itemsN(Object.values(c.sensors ?? {}).flat())),
-    fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : '', itemsN(c.aircraft)),
+    fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true }) : '', namesDigest(c.armament), 'arm'),
+    fold('搭載機器', kv(sensors), namesDigest(Object.values(c.sensors ?? {}).flat()), 'sens'),
+    fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : '', namesDigest(c.aircraft), 'air'),
     fold('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : '', itemsN(c.aviation_facilities)),
     fold('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : '', itemsN(c.boats)),
     fold('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : '', itemsN(c.capacity)),
-    sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', 'sec-wide'),
+    sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', 'sec-wide').replace('<section ', '<section data-k="ships" '),
     srcSummaryHtml(db, [c, db.articles?.get(c.id) ?? []], c.country),
   ]);
 }

@@ -394,8 +394,7 @@ test('見た目：側面図は押せる（拡大の印）、狭い画面の拡�
   assert.match(rule('.prof-open'), /width: 100%/);
   assert.match(rule('.prof-big'), /overflow-x: auto/);
   assert.match(rule('.prof-big .prof-svg'), /width: max\(100%, 960px\)/);
-  assert.match(rule('.prof-dlg'), /width: min\(1400px, calc\(100vw - 16px\)\)/);
-  assert.match(rule('.prof-dlg'), /max-height: calc\(100dvh - 16px\)/);
+  assert.match(rule('.prof-dlg'), /width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0;/); // 画面いっぱい
   assert.ok(Number(/min-height: (\d+)px/.exec(rule('.prof-x'))[1]) >= 44);
   assert.match(rule('.prof-credit'), /overflow-wrap: anywhere/);
   // 出典の文字は 12px（図の中の文字は小さいので、読める大きさで添える）

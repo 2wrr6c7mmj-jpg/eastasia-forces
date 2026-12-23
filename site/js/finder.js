@@ -9,6 +9,7 @@ import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.j
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, collator, statusesHtml } from './parts.js';
 import { bookOrder, bookHref } from './book.js';
+import { searchAll, searchSections } from './search.js';
 import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText } from './names.js';
 
 /** 探し方：[鍵, 名, 例]。例は中国のもの（ほかの国はデータから作る：pathExample） */
@@ -133,6 +134,14 @@ export function countryCounts(db, country) {
 
 // ---- 最初の画面 ----
 
+/** 最初の画面の検索の候補（打つたびに出す。種類ごとに HOME_HITS 件まで、残りは検索の頁へ） */
+export const HOME_HITS = 5;
+export function homeHits(db, params) {
+  const r = searchAll(db, params.q);
+  if (!r) return '';
+  return `<div class="hits">${searchSections(db, r, HOME_HITS)}${r.total ? `<p class="fgo-row"><a class="fchip fgo" href="${esc(hashOf('search', null, { q: params.q }))}">すべての結果 ${fmtN(r.total)} 件<span class="go" aria-hidden="true">→</span></a></p>` : '<p class="none">該当なし</p>'}</div>`;
+}
+
 export function home(db, route = { params: {} }) {
   const country = routeCountry(route);
   const n = countryCounts(db, country);
@@ -141,10 +150,11 @@ export function home(db, route = { params: {} }) {
   // 題の下：使い方（ほかのサイトへの link は上の帯だけに置く）
   const links = `<nav class="homelinks" aria-label="案内"><a href="${hashOf('guide')}">使い方</a></nav>`;
   const html = `<header class="ph-head"><h1>${esc(SITE_NAME)}</h1>${links}</header>
+<form class="filters gsearch" data-go="search" data-live="home-hits" role="search">${searchBox(route.params.q ?? '', '艦名・艦番号・装備（055、南昌、HHQ-9）')}</form>
+<div id="home-hits">${route.params.q ? homeHits(db, route.params) : ''}</div>
 ${ctys}
 <nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}</nav>
-<p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>
-<form class="filters gsearch small" data-go="search" role="search">${searchBox('', '文字で探す（055、南昌、HHQ-9）')}</form>`;
+<p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>`;
   return { title: '', html };
 }
 
@@ -176,7 +186,7 @@ function byType(db, p, country) {
     return {
       conds,
       body: join([
-        step('艦級', rowList(g.classes.map((x) => classRow(db, x, href({ type: g.code, cls: x.id }))))),
+        step('艦級', rowList(g.classes.map((x) => classRow(db, x, esc(bookHref(x.id, country)))))),
         `<p class="fgo-row">${goChip(`type-${g.code}`, `${esc(g.code)} の節へ`, country)}</p>`,
       ]),
     };
@@ -208,7 +218,7 @@ function classEnd(db, c) {
 function byClass(db, p, country) {
   const c = db.byId.get(p.cls);
   if (!c || !/-cls-/.test(c.id) || c.country !== country) {
-    const groups = bookOrder(db, country).map((g) => step(`${g.code === '_other' ? '' : `${g.code} `}${g.ja}`, rowList(g.classes.map((x) => classRow(db, x, findHref({ by: 'class', cls: x.id }, country))))));
+    const groups = bookOrder(db, country).map((g) => step(`${g.code === '_other' ? '' : `${g.code} `}${g.ja}`, rowList(g.classes.map((x) => classRow(db, x, esc(bookHref(x.id, country)))))));
     return { body: groups.join('') };
   }
   return { conds: [cond(esc(classLabel(c)), findHref({ by: 'class' }, country))], body: classEnd(db, c) };

@@ -265,17 +265,17 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
     n++;
   }
   assert.equal(n, ships.length);
-  // 見込みの高さは立体の分（幅 × 9/16 ＋ 出典の行）
+  // 見込みの高さは立体の分（幅 × 縦横比 ＋ 出典の行）
   const raw = Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(join('data', f))]));
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（375px）は実際に描くと 立体の枠 349 × INLINE_RATIO（約 196px）＋ 畳んだ「形の出典と作り方」の行（2026-12-16 に測って 36px）。
+  // 055（390px）は 画面いっぱいの幅 390 × 3/4（約 293px）＋ 畳んだ「形の出典と作り方」の行と枠線（38px）。
   // 出典と作り方は畳んであるので、見込みは文の長さに依らない（前の test/holo-heights/ の実測との突き合わせは要らなくなった）
-  assert.ok(Math.abs(n1 - n0 - (349 * INLINE_RATIO + 36)) <= 2, `055 の見込み ${n1 - n0}`);
+  assert.ok(Math.abs(n1 - n0 - (390 * INLINE_RATIO[0] + 38)) <= 2, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 300);
   for (const id of d.holo.keys()) {
-    assert.equal(holoEstimate(d.holo.get(id), EST.holo.narrow), 349 * INLINE_RATIO + EST.holo.narrow[1], id);
+    assert.equal(holoEstimate(d.holo.get(id), EST.holo.narrow), 390 * INLINE_RATIO[0] + EST.holo.narrow[1], id);
     assert.ok(bookBody(d, id).includes('<details class="figsrc"><summary>形の出典と作り方</summary>'), `${id} の出典が畳まれていない`);
   }
 });
@@ -351,12 +351,17 @@ test('見た目と動き：節の立体は縦のなぞりで頁を送り、横�
     return css.slice(i, css.indexOf('}', i));
   };
   assert.match(rule('.holo-open'), /touch-action: pan-y/);
-  assert.match(rule('.holo-open'), /aspect-ratio: 16 \/ 9/);
-  assert.equal(INLINE_RATIO, 9 / 16);
+  // 縦横比：狭い画面 4:3・1100px 以上 5:2（高さの見込みの INLINE_RATIO と同じ）
+  assert.match(rule('.holo-open'), /aspect-ratio: 4 \/ 3/);
+  assert.match(css, /@media \(min-width: 1100px\) \{[\s\S]*?\.holo-open \{ aspect-ratio: 5 \/ 2; \}/);
+  assert.deepEqual(INLINE_RATIO, [3 / 4, 2 / 5]);
   assert.match(rule('.holo-open'), /cursor: zoom-in/);
   assert.match(rule('.holo-stage'), /touch-action: none/);
   assert.ok(Number(/min-height: (\d+)px/.exec(rule('.holo-rot'))[1]) >= 44);
-  assert.match(css, /\.prof, \.holo \{ max-width: 720px; \}/);
+  // 狭い画面の節の立体は端から端まで。拡大の枠は余白なしの画面いっぱい
+  assert.match(css, /\.bk-cls > \.bk-body > \.holo, [^{]+\{ margin-left: -12px; margin-right: -12px;/);
+  assert.match(rule('.prof-dlg.holo-dlg'), /width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0;/);
+  assert.match(rule('.holo-stage'), /position: absolute; inset: 0/);
   const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /let autoRot = !reduce;/, '動きを減らす設定で自動の回転を止めない');
@@ -368,6 +373,31 @@ test('見た目と動き：節の立体は縦のなぞりで頁を送り、横�
   const views = readFileSync(join(ROOT, 'site/js/views.js'), 'utf8');
   assert.match(views, /sec\('立体と側面図'/);
   assert.match(views, /横になぞる/);
+});
+
+test('拡大の枠の操作：回す・動かす・寄る・船底まで回れる・元に戻す。視点のボタンは置かず、閉じるときに元へ片づける', () => {
+  const html = holoDialogHtml(built().index.classes['CN-cls-055'], '055');
+  for (const w of ['class="holo-rot"', '>元に戻す</button>', 'class="holo-fs" aria-pressed="false" hidden', '閉じる ×', '2 本指で拡大と移動', '右ドラッグで移動']) assert.ok(html.includes(w), w);
+  for (const w of ['真上', '艦首', '艦尾']) assert.ok(!html.includes(`>${w}</button>`), w);
+  const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
+  assert.match(js, /controls\.enablePan = true/);
+  assert.match(js, /controls\.maxPolarAngle = Math\.PI - 0\.25/);
+  assert.match(js, /if \(tall\) setRot\(false\)/, '縦長の画面で勝手に回って横へはみ出す');
+  assert.match(js, /st\.dlg\.onkeydown = null/);
+  assert.match(js, /v\.under\.intensity = 0/);
+  // 演出（走査線・ざらつき・ちらつき）は残す（所有者、2026-12-23）
+  for (const w of ['sin(gl_FragCoord.y/uPR*3.14159)', 'h(gl_FragCoord.xy+', 'uGl']) assert.ok(js.includes(w), w);
+});
+
+test('節の立体：マウスは縦のなぞりでも回り、上下の角は海面より上に収める', () => {
+  const env = fakeEnv();
+  const fig = { dataset: {} };
+  const target = { closest: (sel) => (sel === '.holo-open' ? { closest: () => fig } : null), setPointerCapture() {} };
+  env.on.pointerdown({ target, pointerType: 'mouse', button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 1, pointerId: 1, clientX: 0, clientY: 50 });
+  assert.ok(Number(fig.dataset.el) > 0.4, fig.dataset.el);
+  env.on.pointermove({ target, pointerType: 'mouse', buttons: 1, pointerId: 1, clientX: 0, clientY: -900 });
+  assert.ok(Number(fig.dataset.el) > 0, '海面の下へ回った');
 });
 
 test('乗用車の文：絵は艦と同じ国の色なので、色（橙）で書かない', () => {

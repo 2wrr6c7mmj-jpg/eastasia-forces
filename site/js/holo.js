@@ -5,7 +5,7 @@
 // - データは艦級ごとの小さな JSON（holo/<艦級>.<hash>.json）で、見えてきた節の分だけ読む
 // - WebGL の描き場は 1 つだけ作り、節の立体は描いた絵を節の canvas に写す（節がいくつあっても WebGL の数は増えない）。
 //   見えなくなった節の canvas は空にしてメモリを返し、また見えたら描き直す
-// - 節の立体は横になぞると回る（縦のなぞりは頁の送り）。押すと拡大の枠で開き、指で回す・2 本指で拡大縮小する
+// - 節の立体は横になぞると回る（縦のなぞりは頁の送り。マウスは縦にも回る）。押すと画面いっぱいの枠で開き、指で回す・2 本指で拡大縮小と移動
 // - 動きを減らす設定（prefers-reduced-motion）では、立ち上げの動き・自動の回転・ちらつきを出さない
 // - 描けない端末（WebGL が無い・道具を読めない）では、側面図があれば側面図に替える。WebGL の有無は道具を読む前に確かめる。
 //   替えて高さが変わった分は、長い頁の節を描いたときと同じ決まり（js/scroll.js の scrollDelta）で送り直し、見ている所を動かさない
@@ -17,8 +17,14 @@ import { scrollDelta } from './scroll.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
 export const KEEP_BUILT = 4;
-/** 斜め上から見る向き（艦の長さ 180 m のときの位置） */
-const ISO = [158, 60, 172];
+/** 斜め上から見る向き（艦の長さ 180 m のときの、見る所からの距離・横の角・上からの角） */
+const ISO = { r: 241, az: Math.atan2(172, 158), el: 0.32 };
+/** 縦長の画面で開いたときの向き：艦首を手前にして、縦に長く見せる（dir は見る所からの向き） */
+const TALL_DIR = [150, 120, 58];
+/** 横長の画面で開いたときの向き */
+const WIDE_DIR = [158, 82, 172];
+/** 節の立体の、上下の角の限り（マウスで上下に回すとき。海面の下へは行かない） */
+const EL_MIN = 0.03, EL_MAX = 1.45;
 /** 横になぞったときの回り方（1 px あたりの角度） */
 export const DRAG_RAD_PER_PX = 0.012;
 /** 矢印キー 1 回の回り方 */
@@ -111,21 +117,21 @@ function loadData(path) {
 const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec4 S(vec2 u){return texture2D(tS,u);}
-vec3 M(vec3 c){return vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.25;}
+vec3 M(vec3 c){return vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.45;}
 void main(){
   vec2 c=vUv-.5;vec2 uv=.5+c*(1.+.035*dot(c,c));
   float tear=step(abs(uv.y-uGY),.03)*uGl;uv.x+=tear*.03*sin(uT*90.);float tear2=step(abs(uv.y-fract(uGY+.37)),.012)*uGl;uv.x-=tear2*.02;
   uv.x+=(h(vec2(floor(uv.y*uRes.y/(2.*uPR)),floor(uT*30.)))-.5)*.0008*(1.+uGl*14.);
   float ca=(.0008+uGl*.0048);
   vec4 a=S(uv+vec2(ca,0.)),b=S(uv),d=S(uv-vec2(ca,0.));
-  vec3 bg=mix(vec3(.027,.035,.047),vec3(.067,.094,.129),smoothstep(0.,1.,vUv.y));
+  vec3 bg=vec3(.024,.027,.034)+uTint*.012;
   vec3 col=mix(bg,M(vec3(a.r,b.g,d.b)),vec3(a.a,b.a,d.a));
   col+=M((a.rgb*a.a+d.rgb*d.a)*.5)*.22;
   vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.06;
-  col*=.92+.08*sin(gl_FragCoord.y/uPR*3.14159);
-  col*=.86+.14*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
-  col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.08+uGl*.06);
-  col*=1.-.55*dot(c,c);
+  col*=.94+.06*sin(gl_FragCoord.y/uPR*3.14159);
+  col*=.93+.07*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
+  col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.05+uGl*.05);
+  col*=1.-.42*dot(c,c);
   gl_FragColor=vec4(col,1.);}`;
 
 export class Viewer {
@@ -149,6 +155,8 @@ export class Viewer {
     scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x05070a, 0.42));
     const d = new THREE.DirectionalLight(0xffffff, 1.35); d.position.set(70, 110, 95); scene.add(d);
     const d2 = new THREE.DirectionalLight(0x8fa3b5, 0.45); d2.position.set(-90, 40, -70); scene.add(d2);
+    // 海面の下から見るときだけ点ける明かり（船底を見せる）
+    this.under = new THREE.DirectionalLight(0xffffff, 0); this.under.position.set(40, -110, 60); scene.add(this.under);
     // 海面：暗い面で水線より下を沈める
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.MeshBasicMaterial({ color: 0x0a0e13, transparent: true, opacity: 0.86, depthWrite: false }));
     sea.rotation.x = -Math.PI / 2; sea.renderOrder = 10; scene.add(sea);
@@ -226,13 +234,39 @@ export class Viewer {
   }
 
   /** 艦の全長が画面に収まる、斜め上からの位置（az は縦の軸まわりの角度） */
-  isoPosition(az, out = new this.T.Vector3()) {
+  isoPosition(az, out = new this.T.Vector3(), el = ISO.el) {
     const b = this.cur;
     const k = Math.max(b.L, 40) / 180;
     const cam = this.camera;
-    const f = Math.max(1, Math.tan(((cam.aspect < 1.2 ? 20 : 24) * Math.PI) / 180) / (Math.tan((cam.fov * Math.PI) / 360) * cam.aspect));
-    out.set(ISO[0] * k * f, ISO[1] * k * f, ISO[2] * k * f).applyAxisAngle(new this.T.Vector3(0, 1, 0), az);
-    return out.add(this.target);
+    // 横長の画面では、上下に収まる距離（上から見るほど艦が縦に長く映るので離れる）
+    const tall = (Math.sin(el) * 195 + 35) / (2 * ISO.r * Math.tan((cam.fov * Math.PI) / 360));
+    const f = Math.max(tall, Math.tan(((cam.aspect < 1.2 ? 20 : 24) * Math.PI) / 180) / (Math.tan((cam.fov * Math.PI) / 360) * cam.aspect));
+    const r = ISO.r * k * f, a = ISO.az - az;
+    return out.set(r * Math.cos(el) * Math.cos(a), r * Math.sin(el), r * Math.cos(el) * Math.sin(a)).add(this.target);
+  }
+
+  /** dir の向きから見て、艦の全体が画面に収まる一番近い位置（上下は操作の帯の分を空ける） */
+  fitPosition(dir, out = new this.T.Vector3()) {
+    const THREE = this.T, b = this.cur, cam = this.camera;
+    const d = new THREE.Vector3(...dir).normalize();
+    const c = new THREE.PerspectiveCamera(cam.fov, cam.aspect, cam.near, cam.far);
+    const p = new THREE.Vector3();
+    const fits = (r) => {
+      c.position.copy(d).multiplyScalar(r).add(this.target);
+      c.lookAt(this.target);
+      c.updateMatrixWorld();
+      for (const x of [-b.L / 2, b.L / 2]) for (const y of [0, b.H]) for (const z of [-b.B / 2, b.B / 2]) {
+        // 高い所（マスト）は艦の中ほどにあるので、端の角は甲板の高さで見る
+        p.set(x, y ? b.H * 0.4 : 0, z).applyMatrix4(c.matrixWorldInverse);
+        if (p.z > -1) return false;
+        p.applyMatrix4(c.projectionMatrix);
+        if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.74) return false;
+      }
+      return true;
+    };
+    let lo = b.L * 0.1, hi = b.L * 8;
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
+    return out.copy(d).multiplyScalar(hi).add(this.target);
   }
 
   /** 線の濃さと太さを、画面での艦の大きさに合わせる（js/holo-glb.js の lineLod。.glb の立体だけ） */
@@ -254,6 +288,9 @@ export class Viewer {
     this.post.uniforms.uT.value = t;
     this.post.uniforms.uGl.value = gl;
     this.tuneLines();
+    // 近い側の端を艦の手前まで寄せる（遠くから見たとき、重なった面が縞に見えないよう奥行きの細かさを保つ）
+    const cam = this.camera, near = Math.max(0.5, (cam.position.length() - (this.cur?.L ?? 0) * 0.75) * 0.8);
+    if (Math.abs(cam.near - near) > near * 0.05) { cam.near = near; cam.updateProjectionMatrix(); }
     r.setClearColor(0, 0);
     r.setRenderTarget(this.rt); r.clear(); r.render(this.scene, this.camera);
     r.setRenderTarget(null); r.render(this.postScene, this.postCam);
@@ -281,6 +318,14 @@ export function setupHolo({ db, nameOf, doc = document, win = window, root, pin 
       }
     }, { rootMargin: '600px 0px' });
   }
+  // 画面の幅が変わったら（端末を横にしたなど）、描いた節の立体を新しい大きさで描き直す
+  let t = 0, w0 = win.innerWidth;
+  win.addEventListener?.('resize', () => {
+    if (win.innerWidth === w0) return; // スマホの帯の出入り（高さだけ）では描き直さない
+    w0 = win.innerWidth;
+    win.clearTimeout(t);
+    t = win.setTimeout(() => { for (const fig of doc.querySelectorAll('figure.holo[data-drawn]')) redraw(fig); }, 200);
+  });
 }
 
 /** 頁が描き直されたら、前の頁の節の立体を見張るのをやめる */
@@ -378,11 +423,11 @@ async function drawInline(fig) {
 function paint(fig, v, cls, data) {
   const cv = fig.querySelector('canvas.holo-cv');
   const w = Math.max(1, Math.round(cv.clientWidth || cv.parentElement?.clientWidth || 360));
-  const hh = Math.max(1, Math.round(w * INLINE_RATIO));
+  const hh = Math.max(1, Math.round(cv.clientHeight || w * INLINE_RATIO[0]));
   const pr = Math.min(ctx.win.devicePixelRatio || 1, 2);
   v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
   v.setSize(w, hh, pr);
-  v.camera.position.copy(v.isoPosition(Number(fig.dataset.az) || 0));
+  v.camera.position.copy(v.isoPosition(Number(fig.dataset.az) || 0, undefined, fig.dataset.el ? Number(fig.dataset.el) : undefined));
   v.camera.lookAt(v.target);
   v.render(3, 0);
   if (cv.width !== Math.round(w * pr)) cv.width = Math.round(w * pr);
@@ -409,7 +454,7 @@ function onPointerDown(ev) {
   const btn = ev.target.closest?.('.holo-open');
   if (!btn || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
   const fig = btn.closest('figure.holo');
-  ctx.drag = { fig, id: ev.pointerId, x: ev.clientX, y: ev.clientY, az: Number(fig.dataset.az) || 0, moved: false };
+  ctx.drag = { fig, id: ev.pointerId, x: ev.clientX, y: ev.clientY, az: Number(fig.dataset.az) || 0, el: Number(fig.dataset.el) || ISO.el, moved: false };
 }
 function onPointerMove(ev) {
   const d = ctx.drag;
@@ -422,11 +467,13 @@ function onPointerMove(ev) {
   }
   const dx = ev.clientX - d.x, dy = ev.clientY - d.y;
   if (!d.moved) {
-    if (Math.abs(dx) < DRAG_SLOP || Math.abs(dx) < Math.abs(dy)) return;
+    // 指の縦のなぞりは頁の送り。マウスは縦にも回す
+    if (ev.pointerType === 'mouse' ? Math.hypot(dx, dy) < DRAG_SLOP : Math.abs(dx) < DRAG_SLOP || Math.abs(dx) < Math.abs(dy)) return;
     d.moved = true;
     ev.target.setPointerCapture?.(ev.pointerId);
   }
   d.fig.dataset.az = String(d.az + dx * DRAG_RAD_PER_PX);
+  if (ev.pointerType === 'mouse') d.fig.dataset.el = String(Math.min(EL_MAX, Math.max(EL_MIN, d.el + dy * DRAG_RAD_PER_PX * 0.6)));
   redraw(d.fig);
 }
 function onPointerUp(ev) {
@@ -548,47 +595,103 @@ export async function mountHoloDialog(dlg, cls) {
     v.setSize(w, hh, Math.min(ctx.win.devicePixelRatio || 1, 2));
   };
   size();
+  const tall = stage.clientWidth < stage.clientHeight * 0.8;
+  // 縦長の画面では艦首を手前に大きく見せて始め、自動では回さない（横を向くとはみ出すため。ボタンで回すと、収まる所まで離れる）
+  if (tall) setRot(false);
   const controls = new THREE.OrbitControls(v.camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.2; controls.rotateSpeed = 0.9; controls.enablePan = false;
-  controls.maxPolarAngle = Math.PI * 0.495;
-  controls.minDistance = b.L * 0.35; controls.maxDistance = b.L * 4;
-  controls.target.copy(v.target);
-  controls.addEventListener('start', () => { intro = false; setRot(false); });
-  st.controls = controls;
-  if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(size); st.ro.observe(stage); }
-  // 立ち上げ：上から降りてきて、艦尾から描き出す（動きを減らす設定では、すぐ斜め上から）
-  const iso = v.isoPosition(0);
-  const from = v.target.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(Math.max(b.L, 40) / 180));
-  v.camera.position.copy(reduce ? iso : from);
+  controls.enableDamping = true; controls.dampingFactor = 0.14; controls.rotateSpeed = 0.9;
+  controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1;
+  controls.minPolarAngle = 0.02; controls.maxPolarAngle = Math.PI - 0.25; // 真上から、海面の下の船底まで
+  controls.minDistance = Math.max(4, b.L * 0.04); controls.maxDistance = b.L * 5;
+  controls.target = v.target; // 動かした所を、線の太さの計算（tuneLines）と共有する
+  const home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR), homeT = v.target.clone();
+  // 立ち上げ：上から降りてきて、艦尾から描き出す（動きを減らす設定では、すぐ始めの向きから）
+  const from = homeT.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(Math.max(b.L, 40) / 180));
+  v.camera.position.copy(reduce ? home : from);
   const T0 = ctx.win.performance.now();
+  const now = () => (ctx.win.performance.now() - T0) / 1000;
+  /** カメラの動き（立ち上げ・元に戻す）。触ったらやめる */
+  let move = { from, fromT: homeT, t0: 0, dur: 2.8 };
+  controls.addEventListener('start', () => { intro = false; setRot(false); dlg.classList?.add('holo-touched'); });
+  st.controls = controls;
+  const reset = dlg.querySelector('.holo-reset');
+  if (reset) {
+    reset.onclick = () => {
+      setRot(false);
+      if (reduce) { v.camera.position.copy(home); v.target.copy(homeT); return; }
+      move = { from: v.camera.position.clone(), fromT: v.target.clone(), t0: now(), dur: 0.7 };
+      intro = true;
+    };
+  }
+  const up = new THREE.Vector3(0, 1, 0);
+  setupFullscreen(dlg);
+  // 矢印キーで回し、＋・− で寄る・離れる（PC）
+  dlg.onkeydown = (ev) => {
+    const o = v.camera.position.clone().sub(v.target), s = new THREE.Spherical().setFromVector3(o);
+    if (ev.key === 'ArrowLeft') s.theta -= KEY_RAD / 2;
+    else if (ev.key === 'ArrowRight') s.theta += KEY_RAD / 2;
+    else if (ev.key === 'ArrowUp') s.phi = Math.max(controls.minPolarAngle, s.phi - KEY_RAD / 2);
+    else if (ev.key === 'ArrowDown') s.phi = Math.min(controls.maxPolarAngle, s.phi + KEY_RAD / 2);
+    else if (ev.key === '+' || ev.key === '=' || ev.key === ';') s.radius = Math.max(controls.minDistance, s.radius * 0.85);
+    else if (ev.key === '-') s.radius = Math.min(controls.maxDistance, s.radius / 0.85);
+    else return;
+    ev.preventDefault();
+    intro = false;
+    setRot(false);
+    v.camera.position.setFromSpherical(s).add(v.target);
+  };
+  if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(size); st.ro.observe(stage); }
   let glAt = 2, glEnd = 0;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (x) => Math.max(0, Math.min(1, x));
-  const up = new THREE.Vector3(0, 1, 0);
+  /** 見る所が艦から離れすぎないよう、艦のまわりの箱に収める（カメラも同じだけ戻す） */
+  const keepNear = () => {
+    const c = v.target.clone();
+    c.set(Math.max(-b.L * 0.6, Math.min(b.L * 0.6, c.x)), Math.max(-b.H * 0.6, Math.min(b.H * 1.3, c.y)), Math.max(-b.L * 0.3, Math.min(b.L * 0.3, c.z)));
+    const d = c.clone().sub(v.target);
+    if (d.lengthSq() > 0) { v.target.add(d); v.camera.position.add(d); }
+  };
   const frame = () => {
     if (st.stop || ctx.lost) return;
-    const t = reduce ? 99 : (ctx.win.performance.now() - T0) / 1000;
+    const t = reduce ? 99 : now();
     const half = (b.L / 2) * 1.06;
     v.clip.line.constant = t > 1.8 ? 1e5 : -half + 2 * half * ease(clamp((t - 0.5) / 1.3));
     v.clip.fill.constant = t > 2.2 ? 1e5 : -half + 2 * half * ease(clamp((t - 0.9) / 1.3));
     let gl = 0;
     if (!reduce) {
-      if (t > glAt) { glEnd = t + 0.08 + Math.random() * 0.25; glAt = t + 0.8 + Math.random() * 2.2; v.post.uniforms.uGY.value = 0.2 + Math.random() * 0.6; }
-      gl = t < glEnd ? 1 : 0;
-      for (const m of b.mats) m.userData.flick = gl ? 0.4 + Math.random() * 0.6 : 0.82 + Math.random() * 0.18;
+      // ちらつき：ときどき短く。形を見る邪魔にならない間隔と強さにする
+      if (t > glAt) { glEnd = t + 0.08 + Math.random() * 0.16; glAt = t + 3 + Math.random() * 5; v.post.uniforms.uGY.value = 0.2 + Math.random() * 0.6; }
+      gl = t < glEnd ? 0.8 : 0;
+      for (const m of b.mats) m.userData.flick = gl ? 0.55 + Math.random() * 0.45 : 0.9 + Math.random() * 0.1;
     }
     if (intro) {
-      const u = ease(clamp(t / 2.8));
-      v.camera.position.lerpVectors(from, iso, u);
+      const u = ease(clamp((t - move.t0) / move.dur));
+      v.camera.position.lerpVectors(move.from, home, u);
+      v.target.lerpVectors(move.fromT, homeT, u);
       if (u >= 1) intro = false;
     } else if (autoRot) {
-      v.camera.position.sub(controls.target).applyAxisAngle(up, 0.0025).add(controls.target);
+      const o = v.camera.position.sub(v.target).applyAxisAngle(up, 0.0025);
+      // 縦長の画面では、横を向いても収まる所まで少しずつ離れる
+      if (tall && o.length() < v.isoPosition(0).distanceTo(v.target)) o.multiplyScalar(1.02);
+      o.add(v.target);
     }
     controls.update();
+    keepNear();
+    v.under.intensity = v.camera.position.y < 0 ? 2.2 : 0;
     v.render(t, gl);
     st.raf = ctx.win.requestAnimationFrame(frame);
   };
   frame();
+}
+
+/** 「全画面」のボタン：ブラウザの帯も隠す。使えない端末（iPhone など）ではボタンを出さない（枠はもう画面いっぱい） */
+function setupFullscreen(dlg) {
+  const { doc } = ctx;
+  const btn = dlg.querySelector('.holo-fs'), box = dlg.querySelector('.holo-full');
+  if (!btn || !box?.requestFullscreen || !doc.fullscreenEnabled) return;
+  btn.hidden = false;
+  btn.onclick = () => { (doc.fullscreenElement ? doc.exitFullscreen() : box.requestFullscreen()).catch(() => { btn.hidden = true; }); };
+  box.onfullscreenchange = () => btn.setAttribute('aria-pressed', String(!!doc.fullscreenElement));
 }
 
 /** 枠を閉じたら立体を片づける（節の立体の描き直しを続ける） */
@@ -596,6 +699,8 @@ export function unmountHoloDialog() {
   const st = ctx?.dialog;
   if (!st) return;
   st.stop = true;
+  st.dlg.onkeydown = null;
+  st.dlg.classList?.remove('holo-touched');
   ctx.win.cancelAnimationFrame?.(st.raf);
   st.ro?.disconnect();
   st.controls?.dispose();
@@ -604,6 +709,7 @@ export function unmountHoloDialog() {
     v.clip.line.constant = 1e5;
     v.clip.fill.constant = 1e5;
     for (const m of v.cur?.mats ?? []) m.userData.flick = 1;
+    v.under.intensity = 0;
     v.renderer.domElement.remove();
     v.size = '';
   }

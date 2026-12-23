@@ -1,7 +1,7 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR, ARTICLE_INDEX } from './config.js';
-import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf } from './route.js';
+import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf, bookHref, countryParams } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf, addArticles } from './db.js';
@@ -11,11 +11,13 @@ import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
 import { openProfile, closeProfileByHistory } from './profile.js';
+import { barHtml, tocHtml, tocListHtml, currentIndex } from './bar.js';
 import { setupHolo, observeHolos, resetHolo, justDragged, holoHooks } from './holo.js';
 
 const main = document.getElementById('main');
 setupDisplay();
 const back = document.querySelector('.tback');
+const bar = document.querySelector('.bar');
 let db = null;
 let observer = null;
 /** 描いている長い頁の国 */
@@ -27,6 +29,59 @@ for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEven
 
 // 戻るボタン（このサイトの中で進んだ数を履歴の state に持つ。site/js/back.js）
 const nav = createBackNav(window);
+
+// ---- 見ていた所：別の頁へ移る前に履歴の state に書き、戻ったらそこから見せる ----
+// 送りの位置は自分で戻す（長い頁は高さが後から変わるので、節の ID と、その頭からの送りで持つ）
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+/** 長い頁の節（艦級・装備。上から順） */
+let secs = [];
+const NOW_LINE = 130;
+const secIndex = () => currentIndex(secs.length, (i) => secs[i].getBoundingClientRect().top, NOW_LINE);
+
+/** 見ている所を、いまの履歴の state に書く（URL は変えない） */
+function remember() {
+  if (!db) return;
+  const st = { ...(history.state ?? {}), eafY: window.scrollY };
+  delete st.eafAt;
+  if (main.dataset.view === 'book') {
+    const el = secs[secIndex()];
+    if (el) {
+      st.eafAt = {
+        id: el.id,
+        off: Math.round(-el.getBoundingClientRect().top),
+        ships: [...el.querySelectorAll('.bk-ship[open]')].map((x) => x.id),
+        folds: [...el.querySelectorAll('.sec-fold[open]')].map((x) => x.dataset.k).filter(Boolean),
+      };
+    }
+  }
+  history.replaceState(st, '');
+}
+/** state に書いた所を 1 度だけ取り出す（書いたままにすると、後の描き直しで古い所へ飛ぶ） */
+function takeRemembered() {
+  const { eafY, eafAt, ...rest } = history.state ?? {};
+  if (eafY === undefined && !eafAt) return null;
+  history.replaceState(rest, '');
+  return { y: eafY ?? 0, at: eafAt ?? null };
+}
+/** 長い頁の、見ていた所へ戻る。節が無ければ偽 */
+function restoreInBook({ y, at }) {
+  if (!at) {
+    window.scrollTo(0, y); // 目次など、最初の節より上
+    return true;
+  }
+  const el = document.getElementById(at.id);
+  if (!el) return false;
+  fill(el.querySelector('.bk-body[data-fill]'));
+  for (const f of el.querySelectorAll('.sec-fold')) if (at.folds?.includes(f.dataset.k)) f.open = true;
+  for (const s of el.querySelectorAll('.bk-ship')) {
+    if (!at.ships?.includes(s.id)) continue;
+    s.open = true;
+    fillShip(s);
+  }
+  window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top + at.off);
+  pin = el;
+  return true;
+}
 
 // ---- 長い頁：見えてきた所から描く ----
 
@@ -63,6 +118,7 @@ function openSources() {
 function setupBook() {
   observer?.disconnect();
   resetHolo();
+  secs = [...main.querySelectorAll('.bk-cls, .bk-eq')];
   const bodies = main.querySelectorAll('.bk-body[data-fill]');
   for (const el of bodies) el.style.minHeight = `${estimateFor(el.dataset, window.innerWidth)}px`;
   if ('IntersectionObserver' in window) {
@@ -126,8 +182,11 @@ function draw() {
   // 同じ国の長い頁の中の行き来は描き直さず、飛ぶだけ
   if (route.page === 'book' && main.dataset.view === 'book' && bookCountry === routeCountry(route)) {
     document.title = route.id ? `${nameOf(db, route.id)}｜${SITE_NAME}` : SITE_NAME;
-    if (route.id) jump(route.id);
-    else window.scrollTo(0, 0);
+    const seen = takeRemembered();
+    if (!seen || !restoreInBook(seen)) {
+      if (route.id) jump(route.id);
+      else window.scrollTo(0, 0);
+    }
     setBack(route);
     return;
   }
@@ -136,20 +195,154 @@ function draw() {
   main.dataset.view = r.book ? 'book' : route.page;
   bookCountry = r.book ? r.country : null;
   document.title = r.title ? `${r.title}｜${SITE_NAME}` : SITE_NAME;
-  setBack(route);
-  window.scrollTo(0, 0);
+  const seen = takeRemembered();
+  window.scrollTo(0, r.book ? 0 : seen?.y ?? 0);
   if (r.book) {
     setupBook();
-    if (r.jump) jump(r.jump);
+    if (!(seen && restoreInBook(seen)) && r.jump) jump(r.jump);
   } else {
     observer?.disconnect();
+    secs = [];
   }
+  setBack(route);
+  // 検索の頁は、開いたらすぐ打てるようにする
+  if (route.page === 'search' && !route.params.q) main.querySelector('input[type="search"]')?.focus();
 }
 function setBack(route) {
   if (!back) return;
   const up = upOf(route);
   back.hidden = !up; // 最初の頁では出さない
   if (up) back.setAttribute('href', up);
+  drawBar(route, up);
+}
+
+// ---- 画面の下の帯と目次 ----
+function drawBar(route, up) {
+  if (!bar) return;
+  bar.hidden = !up;
+  document.body.classList.toggle('has-bar', !!up);
+  if (!up) return;
+  const book = route.page === 'book';
+  bar.classList.toggle('bar-book', book);
+  bar.innerHTML = barHtml({ book, up });
+  shown = undefined;
+  if (book) markNow();
+}
+/** 帯に出している節の番号 */
+let shown;
+/** いま読んでいる節の名を帯に出す */
+function markNow() {
+  const i = secIndex();
+  if (i === shown) return;
+  shown = i;
+  const el = bar.querySelector('.bar-now');
+  if (el) el.textContent = i < 0 ? '目次' : nameOf(db, secs[i].id);
+  for (const b of bar.querySelectorAll('[data-step]')) b.disabled = !secs[Math.max(i, -1) + Number(b.dataset.step)];
+}
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking || !secs.length) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    if (secs.length && !bar.hidden) markNow();
+  });
+}, { passive: true });
+
+/** 前・次の節へ。履歴には積まない（「戻る」を何度も押さなくてよいように、いまの項目の URL を書き換える） */
+function stepTo(d) {
+  const el = secs[secIndex() + d];
+  if (!el) return;
+  const { eafY, eafAt, ...rest } = history.state ?? {};
+  history.replaceState(rest, '', bookHref(el.id, bookCountry));
+  document.title = `${nameOf(db, el.id)}｜${SITE_NAME}`;
+  jump(el.id);
+  markNow();
+}
+
+let toc = null;
+/** 目次の枠を開く。開くときに履歴を 1 つ積み、「戻る」では枠だけを閉じる */
+function openToc() {
+  if (toc?.dlg.open) return;
+  remember();
+  const dlg = toc?.dlg ?? document.body.appendChild(document.createElement('dialog'));
+  if (!toc) {
+    dlg.className = 'toc-dlg';
+    dlg.setAttribute('aria-labelledby', 'toc-title');
+    dlg.addEventListener('click', (ev) => {
+      if (ev.target === dlg || ev.target.closest('.toc-x')) {
+        dlg.close();
+        return;
+      }
+      const a = ev.target.closest('a[data-toc]');
+      if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      // 積んである履歴の項目を、そのまま飛ぶ先の項目にする
+      toc.byHistory = true;
+      dlg.close();
+      history.replaceState({ eafDepth: (nav.depth() ?? 0) + 1 }, '', a.getAttribute('href'));
+      nav.boot();
+      draw();
+    });
+    dlg.addEventListener('input', (ev) => {
+      dlg.querySelector('.toc-l').innerHTML = tocListHtml(db, bookCountry, ev.target.value, secs[secIndex()]?.id ?? null);
+      dlg.querySelector('.toc-l').scrollTop = 0;
+    });
+    dlg.addEventListener('close', () => {
+      if (!toc.byHistory) history.back();
+      dlg.innerHTML = '';
+    });
+  }
+  toc = { dlg, byHistory: false };
+  history.pushState({ ...(history.state ?? {}), eafToc: 1 }, '');
+  dlg.innerHTML = tocHtml(db, bookCountry, secs[secIndex()]?.id ?? null);
+  dlg.showModal();
+  // 枠が開いたら、いま読んでいる節の行を真ん中に見せる（文字の欄には移さない：スマホでキーボードが出て一覧が隠れる）
+  dlg.querySelector('.toc-x').focus();
+  dlg.querySelector('.toc-l [aria-current]')?.scrollIntoView({ block: 'center' });
+}
+/** 履歴が動いたとき、開いている目次を閉じる */
+function closeTocByHistory() {
+  if (!toc?.dlg.open) return;
+  toc.byHistory = true;
+  toc.dlg.close();
+}
+bar?.addEventListener('click', (ev) => {
+  if (ev.target.closest('.bar-back')) {
+    if (nav.onClick()) ev.preventDefault();
+    return;
+  }
+  if (ev.target.closest('.bar-toc')) openToc();
+  const st = ev.target.closest('[data-step]');
+  if (st) stepTo(Number(st.dataset.step));
+});
+// 頁の中の link で移る前と、このサイトを離れる前に、見ている所を書いておく
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest?.('a[href^="#"]');
+  if (a && !a.closest('dialog') && !a.matches('.bar-back, .tback') && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) remember();
+}, true);
+window.addEventListener('pagehide', remember);
+
+// 関連サイト（狭い画面では 1 つのボタンにまとめる）
+const sites = document.querySelector('.tsites');
+if (sites) {
+  const list = document.getElementById('tsites');
+  const open = (yes) => {
+    list.classList.toggle('open', yes);
+    sites.setAttribute('aria-expanded', String(yes));
+  };
+  sites.addEventListener('click', () => open(!list.classList.contains('open')));
+  document.addEventListener('pointerdown', (ev) => { if (!list.contains(ev.target) && !sites.contains(ev.target)) open(false); }, true);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') open(false); });
+}
+
+/** 最初の画面の検索：打つたびに候補だけを描き直す（# に文字を残し、候補から戻っても消えないようにする） */
+function onLive(form) {
+  const q = form.querySelector('input[name="q"]').value.trim();
+  const country = routeCountry(parseHash(location.hash));
+  history.replaceState(history.state, '', hashOf('home', null, { ...countryParams(country), q }));
+  const box = document.getElementById(form.dataset.live);
+  if (box) box.innerHTML = RESULTS[form.dataset.live](db, { q });
 }
 
 /** 絞り込みを # に書き、結果だけを描き直す（入力の場所を保つ） */
@@ -157,6 +350,7 @@ function onFilter(form) {
   const params = {};
   for (const el of form.querySelectorAll('[data-f]')) if (el.value.trim() !== '') params[el.name] = el.value.trim();
   if (form.dataset.go) {
+    remember();
     location.hash = hashOf(form.dataset.go, null, params);
     return;
   }
@@ -181,6 +375,16 @@ main.addEventListener('toggle', (ev) => {
   if (ev.target?.classList?.contains('bk-srcfold') && ev.target.open) fill(ev.target.querySelector('.bk-body[data-fill]'));
 }, true);
 
+// 艦級の要点の下の札：その節を開いて送る
+main.addEventListener('click', (ev) => {
+  const b = ev.target.closest?.('.facts-go [data-go]');
+  const el = b?.closest('.bk-body')?.querySelector(`[data-k="${CSS.escape(b.dataset.go)}"]`);
+  if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.scrollIntoView({ block: 'start' });
+  pin = el;
+});
+
 // 艦級の側面図・立体：押すと拡大の枠で開く（立体を横になぞった直後の click は開かない）
 main.addEventListener('click', (ev) => {
   const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
@@ -191,6 +395,7 @@ main.addEventListener('click', (ev) => {
 // 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま
 window.addEventListener('popstate', () => {
   closeProfileByHistory(document);
+  closeTocByHistory();
 });
 
 // 艦種の記号の訳
@@ -212,14 +417,15 @@ back?.addEventListener('click', (ev) => {
 let timer = 0;
 main.addEventListener('input', (ev) => {
   const form = ev.target.closest('form.filters');
-  if (!form || form.dataset.go) return;
+  if (!form || (form.dataset.go && !form.dataset.live)) return;
   clearTimeout(timer);
-  timer = setTimeout(() => onFilter(form), ev.target.tagName === 'SELECT' ? 0 : 150);
+  timer = setTimeout(() => (form.dataset.live ? form.isConnected && onLive(form) : onFilter(form)), ev.target.tagName === 'SELECT' ? 0 : 150);
 });
 main.addEventListener('submit', (ev) => {
   const form = ev.target.closest('form.filters');
   if (!form) return;
   ev.preventDefault();
+  clearTimeout(timer);
   onFilter(form);
   document.activeElement?.blur?.();
 });
@@ -247,6 +453,7 @@ async function boot() {
   nav.boot();
   window.addEventListener('hashchange', () => {
     closeProfileByHistory(document); // 頁が変わるなら、開いている側面図の枠は閉じる
+    closeTocByHistory();
     nav.onHashChange();
     draw();
   });
