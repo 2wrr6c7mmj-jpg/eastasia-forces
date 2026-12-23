@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-AW159",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "韓国海軍の AW159 の写真（Army Recognition、2017 年）",
+      "url": "https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2017/pictures-rok-navy-first-four-aw-159-wildcat-naval-helicopters-now-operational",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "ph2",
+      "name": "米強襲揚陸艦に降りる韓国海軍の AW159 の写真（DVIDS、米軍撮影、2023 年）",
+      "url": "https://www.dvidshub.net/image/8027222/uss-america-commemorates-73rd-anniversary-battle-incheon",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "寸法の図面は手元に無い。元の機体のリンクスの三面図（米陸軍 FM 44-80）で並びを見たうえで、全長と回転翼の直径をデータに合わせ、角ばった尾部・排気口・水平安定板・機首を、韓国海軍の機体の写真から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと排気口",
+      "src": "ph2",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼（先の広い翼）",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部と水平安定板",
+      "src": "ph2",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・レーダー・センサー・兵装架",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

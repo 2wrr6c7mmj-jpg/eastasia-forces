@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-P-8A",
+  "sources": [
+    {
+      "id": "b737",
+      "name": "ボーイングの空港計画用の資料 D6-58325-7（2025 年）737-800 の 3 面の寸法図",
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737NG_REV_C.pdf",
+      "license": "数を読むためだけに使った（図の転載なし）"
+    },
+    {
+      "id": "ph",
+      "name": "米海軍の P-8A の写真（DVIDS、三沢基地の離陸 2022 年ほか）",
+      "url": "https://www.dvidshub.net/image/7168181/p-8a-poseidon-takes-off-misawa-air-base",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "b737",
+  "conf": "B",
+  "note": "胴体・尾翼・エンジンは 737-800 の寸法図から読み、地上高の表に合わせた。斜めの翼端は、全幅 37.64 m に合わせて写真から推した。兵器倉・受油口・アンテナ・尾翼の先の膨らみは写真を見て足した。光学センサーは下ろした姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "b737",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と斜めの翼端",
+      "src": "b737",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "b737",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "b737",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・受油口・アンテナ・兵装架",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "b737",
+      "conf": "B"
+    },
+    {
+      "node": "bay",
+      "name": "兵器倉",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

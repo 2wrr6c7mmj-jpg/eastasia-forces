@@ -1,0 +1,82 @@
+{
+  "aircraft": "KR-ac-F-15K",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）F-15 EAGLE の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dv3340473",
+      "name": "米軍撮影の写真：2017 年 4 月、群山基地を地上走行する韓国空軍の F-15K（形の確かめだけに使用）",
+      "url": "https://www.dvidshub.net/image/3340473",
+      "license": "米国政府の著作物（公有）。写真は載せない"
+    },
+    {
+      "id": "dv9418726",
+      "name": "米軍撮影の写真：2025 年 11 月、群山基地を地上走行する韓国空軍の F-15K（形の確かめだけに使用）",
+      "url": "https://www.dvidshub.net/image/9418726",
+      "license": "米国政府の著作物（公有）。写真は載せない"
+    },
+    {
+      "id": "dv10095271",
+      "name": "米軍撮影の写真：嘉手納基地を地上走行する F-15EX の真横（同じ 2 人乗りの系列）（形の確かめだけに使用）",
+      "url": "https://www.dvidshub.net/image/10095271",
+      "license": "米国政府の著作物（公有）。写真は載せない"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "2 人乗りで、胴体の横に密着型の燃料タンクを付けた F-15K の姿。三面図（F-15）を全長 19.43 m・全幅 13.05 m・全高 5.63 m に合わせて読み、天蓋の枠と脚の前後の位置は同じ系列の F-15EX の真横の写真で、左の吸気口の下の目標指示ポッドと密着タンクは韓国空軍の F-15K の写真で確かめた。密着タンクの断面・兵装の支え・ポッドの寸法は写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・目標指示ポッド・機関砲・アンテナ",
+      "src": "dv3340473",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "dv10095271",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv10095271",
+      "conf": "C"
+    },
+    {
+      "node": "cft",
+      "name": "密着型の燃料タンク",
+      "src": "dv9418726",
+      "conf": "C"
+    }
+  ]
+}

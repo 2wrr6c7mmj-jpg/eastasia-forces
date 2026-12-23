@@ -1,0 +1,58 @@
+{
+  "aircraft": "TW-ac-AT-3",
+  "sources": [
+    {
+      "id": "cna",
+      "name": "中央社と Airforce Technology の写真（AT-3 の地上滑走の斜め横、展示機の斜め前・斜め後ろ。形の確かめだけに使用）",
+      "url": "https://www.cna.com.tw/news/aipl/202508050107.aspx",
+      "license": "写真は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "cna",
+  "conf": "C",
+  "note": "公開の三面図が手元に無いので、斜め横からの写真を機首・尾・左右の車輪の位置で側面に直して前後と高さを読み、全長 12.9 m（ピトー管を含む）・全幅 10.46 m・全高 4.36 m に合わせた。主翼は諸元の翼面積に合う弦にした。胴の断面と尾翼の幅は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機首・アンテナ",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと吸気口",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cna",
+      "conf": "C"
+    }
+  ]
+}

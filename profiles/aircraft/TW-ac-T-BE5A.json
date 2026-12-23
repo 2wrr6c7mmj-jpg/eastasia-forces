@@ -1,0 +1,58 @@
+{
+  "aircraft": "TW-ac-T-BE5A",
+  "sources": [
+    {
+      "id": "cna",
+      "name": "中央社ほかの写真（勇鷹の地上の真横と、飛行中の下面。形の確かめだけに使用）",
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/09/24/2003864834",
+      "license": "写真は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "cna",
+  "conf": "C",
+  "note": "公開の三面図が手元に無いので、真横に近い写真から側面を、飛行中の下面の写真から平面を読み、後ろの胴と排気口は元になった F-CK-1 の立体を使って組んだ。全長 14.5 m（ピトー管を含む）・全幅 9.2 m・全高 4.6 m に合わせた。胴の断面と脚の左右の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・アンテナ",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cna",
+      "conf": "C"
+    }
+  ]
+}

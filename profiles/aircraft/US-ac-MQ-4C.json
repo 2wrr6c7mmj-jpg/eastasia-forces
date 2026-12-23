@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-MQ-4C",
+  "sources": [
+    {
+      "id": "dv",
+      "name": "米軍の写真（DVIDS、岩国の MQ-4C のほぼ真横、2022 年）",
+      "url": "https://www.dvidshub.net/image/7313482",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「Northrop Grumman MQ-4C Triton」の寸法",
+      "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_MQ-4C_Triton",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "dv",
+  "conf": "C",
+  "note": "岩国で撮られたほぼ真横の写真から側面を読み、諸元の全長・全幅・全高に合わせた。主翼と V 字尾翼の平面は RQ-4B と同じとした推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "dv",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "背のエンジン",
+      "src": "dv",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字尾翼",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レーダーの覆い・旋回塔・アンテナ",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv",
+      "conf": "C"
+    }
+  ]
+}

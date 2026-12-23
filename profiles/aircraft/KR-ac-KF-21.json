@@ -1,0 +1,76 @@
+{
+  "aircraft": "KR-ac-KF-21",
+  "sources": [
+    {
+      "id": "ar-dim",
+      "name": "Army Recognition の KF-21 の頁の寸法の付いた正面と側面の図（形の確かめだけに使用）",
+      "url": "https://www.armyrecognition.com/military-products/air/fighter/kf-21-boramae",
+      "license": "図・写真は載せない（形の参照のみ）"
+    },
+    {
+      "id": "ar-top",
+      "name": "Army Recognition の KF-21 の頁の飛行中の斜め上からの写真 3 枚（形の確かめだけに使用）",
+      "url": "https://www.armyrecognition.com/military-products/air/fighter/kf-21-boramae",
+      "license": "図・写真は載せない（形の参照のみ）"
+    },
+    {
+      "id": "ar-side",
+      "name": "Army Recognition の KF-21 の頁の地上展示の機首側の真横の写真（形の確かめだけに使用）",
+      "url": "https://www.armyrecognition.com/military-products/air/fighter/kf-21-boramae",
+      "license": "図・写真は載せない（形の参照のみ）"
+    },
+    {
+      "id": "ns",
+      "name": "2021 年 4 月の公開の式典の正面の映像（Naked Science 掲載。形の確かめだけに使用）",
+      "url": "https://naked-science.ru/article/tech/fotogalereya-prezentatsiya-novogo-yuzhnokorejskogo-istrebitelya-kf-21",
+      "license": "映像は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "ar-side",
+  "conf": "C",
+  "note": "1 人乗りの試作機の形。公開の三面図が手元に無いので、前後の位置と高さは寸法の付いた図と真横に近い写真、主翼と尾翼の平面は斜め上からの写真を翼端・付け根・排気口の位置で正投影に直して読み、全長 16.9 m・全幅 11.2 m・全高 4.7 m に合わせた。こうして作った主翼の面積は、報じられている 46.5 m2 と 3% ほどの差に収まる。胴の断面と脚の左右の位置は推定。2 人乗りは天蓋が後ろへ長い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "ns",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "ar-side",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "光学照準装置・機関砲・アンテナ",
+      "src": "ar-top",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "ar-top",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ar-top",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ar-top",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ar-dim",
+      "conf": "C"
+    }
+  ]
+}

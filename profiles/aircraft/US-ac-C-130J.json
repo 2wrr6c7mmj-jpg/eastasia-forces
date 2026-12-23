@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-C-130J",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） C-130 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "横田の C-130J の写真（DVIDS、米軍撮影）",
+      "url": "https://www.dvidshub.net/image/8195007/yokotas-c-130j-super-hercules",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "長胴型 C-130J-30 の姿。元の C-130 の三面図に、主翼の前で 2.54 m・後ろで 2.03 m の胴を足し、エンジンとプロペラを J 型に直した。前後の伸ばし方の配分は推定。全高に合わせて持ち上げ、脚を足した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と主脚の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ（6 枚羽根）",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

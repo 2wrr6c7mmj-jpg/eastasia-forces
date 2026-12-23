@@ -1,0 +1,64 @@
+{
+  "aircraft": "TW-ac-Mirage-2000",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MIRAGE 2000 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "cna",
+      "name": "中央社の写真（新竹基地の幻象 2000。機首・風防・脚の形の確かめだけに使用）",
+      "url": "https://focustaiwan.tw/politics/202611010005",
+      "license": "写真は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "1 人乗りの Mirage 2000-5EI の形。三面図（初期の型）を、前後と左右・上下の倍率をそろえて全長 14.36 m・全幅 9.13 m・全高 5.20 m に合わせ、機首のレドーム（ピトー管が無く長い）は台湾の機体の写真に合わせて直した。脚の前後の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・アンテナ・機関砲",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "垂直尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cna",
+      "conf": "C"
+    }
+  ]
+}

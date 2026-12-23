@@ -1,0 +1,58 @@
+{
+  "aircraft": "KR-ac-CN-235",
+  "sources": [
+    {
+      "id": "casa",
+      "name": "製造者（EADS CASA）の CN-235-300 の資料の三面図（米国の森林火災の機関 NIFC が公開した評価書に収録）",
+      "url": "https://www.nifc.gov/sites/default/files/blm/aviation/BLMsmkj/CN235Report.pdf",
+      "license": "数を読むためだけに使った（図の転載なし）"
+    },
+    {
+      "id": "ph",
+      "name": "同型の米沿岸警備隊 HC-144 の写真（DVIDS）",
+      "url": "https://www.dvidshub.net/image/4351733/coast-guard-air-station-cape-cod-hc-144-ocean-sentry",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "casa",
+  "conf": "B",
+  "note": "CN-235-300 の三面図から読んだ。韓国の CN-235-100・-220 と機体の寸法は同じ。エンジンの排気口・窓・アンテナは写真を見て足した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "casa",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "casa",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "casa",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "casa",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚と張り出し",
+      "src": "casa",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

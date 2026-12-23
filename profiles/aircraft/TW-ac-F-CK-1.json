@@ -1,0 +1,58 @@
+{
+  "aircraft": "TW-ac-F-CK-1",
+  "sources": [
+    {
+      "id": "cna",
+      "name": "中央社ほかの写真（F-CK-1C の地上滑走の真横（AIN 掲載）と飛行中の斜め下。形の確かめだけに使用）",
+      "url": "https://www.ainonline.com/aviation-news/defense/2018-03-20/taiwans-ching-kuo-upgrade-complete-sead-role-next",
+      "license": "写真は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "cna",
+  "conf": "C",
+  "note": "1 人乗りの F-CK-1C の形。公開の三面図が手元に無いので、真横に近い写真から側面を、斜め下からの写真を機首・排気口・翼端の位置で正投影に直して平面を読み、全長（ピトー管を含む 14.48 m、除けば 14.21 m）と全幅 9.46 m に合わせた。胴の断面と脚の左右の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・アンテナ・機関砲",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の発射レール",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cna",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cna",
+      "conf": "C"
+    }
+  ]
+}

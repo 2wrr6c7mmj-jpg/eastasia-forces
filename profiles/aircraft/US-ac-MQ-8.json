@@ -1,0 +1,63 @@
+{
+  "aircraft": "US-ac-MQ-8",
+  "sources": [
+    {
+      "id": "dv",
+      "name": "米軍の写真（DVIDS、コロナドの甲板の MQ-8C、2018 年）",
+      "url": "https://www.dvidshub.net/image/4538452",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）の OH-58D の三面図（同じ系統の機体の平面の参考）",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "wp",
+      "name": "Naval Technology「MQ-8C Fire Scout Unmanned Aerial System」の寸法",
+      "url": "https://www.naval-technology.com/projects/mq-8c-fire-scout-unmanned-aerial-system"
+    }
+  ],
+  "src": "dv",
+  "conf": "C",
+  "note": "MQ-8C の姿。甲板の斜め前の写真と、同じ系統の OH-58D の三面図の平面から割合を推し、諸元に合わせた推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と尾部の梁",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと変速機の覆い",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼と尾部回転翼",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "旋回塔・アンテナ・扉",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "そり",
+      "src": "dv",
+      "conf": "C"
+    }
+  ]
+}
