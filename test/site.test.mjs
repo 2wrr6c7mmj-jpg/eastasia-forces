@@ -2729,6 +2729,20 @@ test('要点：代表の値を約・以上・割れと確度つきで出す。VL
   assert.equal(of('CN-cls-052').VLS, undefined, 'VLS の無い艦級に出さない');
 });
 
+test('要点の乗員：士官と兵の内訳しか無いときは、士官だけを全体のように見せず全部を並べる', () => {
+  const d = db();
+  const crew = (id) => Object.fromEntries(factsOf(d, d.byId.get(id)))['乗員'].v;
+  assert.equal(crew('TW-cls-keelung'), '士官 31／下士官・兵 332 名');
+  let n = 0;
+  for (const c of d.classes) {
+    const cs = c.specs?.crew ?? [];
+    if (!cs.length || cs.some((x) => x.role === undefined) || !cs.every((x) => /士官|兵/.test(x.role))) continue;
+    n++;
+    for (const x of cs) assert.ok(crew(c.id).includes(x.role), `${c.id} ${x.role}`);
+  }
+  assert.ok(n >= 9);
+});
+
 test('要点の札：飛ぶ先の節が必ずある', () => {
   const d = dbWithArticles();
   let n = 0;
@@ -2779,5 +2793,8 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
   assert.match(app, /history\.scrollRestoration = 'manual'/);
   assert.match(app, /if \(a && !a\.closest\('dialog'\)[^;]*remember\(\);/);
   assert.match(app, /if \(!\(seen && restoreInBook\(seen\)\) && r\.jump\) jump\(r\.jump\);/);
+  // 開いていた畳みは種類を問わず覚える（解説の「続きを読む」が閉じると、節が縮んで違う艦級へ飛ぶ）
+  assert.match(app, /foldsOf = \(el\) => \[\.\.\.el\.querySelectorAll\('details'\)\]/);
+  assert.match(app, /folds: openOf\(foldsOf\(el\)\)/);
   assert.match(app, /window\.scrollTo\(0, r\.book \? 0 : seen\?\.y \?\? 0\);/);
 });

@@ -303,6 +303,16 @@ function fact(claims, unit) {
   const x = own[0];
   return { v: numQual(numText(x.v, unit), x.qualifier), conf: x.conf, split: claimGroups(own).some((g) => g.split), role };
 }
+/** 乗員が「士官 31・下士官・兵 332」のような内訳だけのとき、1 つを全体のように見せず全部を並べる（足し合わせない） */
+function crewFact(claims) {
+  if (!claims?.length || claims.some((x) => x.role === undefined) || !claims.every((x) => /士官|兵/.test(x.role))) return fact(claims, '名');
+  const groups = claimGroups(claims);
+  return {
+    v: `${groups.map((g) => `${g.role} ${numQual(numText(g.claims[0].v), g.claims[0].qualifier)}`).join('／')} 名`,
+    conf: ['low', 'medium', 'high'].find((k) => groups.some((g) => g.claims[0].conf === k)),
+    split: groups.some((g) => g.split),
+  };
+}
 /** VLS のセルの数：項目ごとに 1 つ、前後や種類で分かれていれば「32＋64 セル」。役目の付いた値だけなら先頭の役目の分 */
 function vlsFact(c) {
   const all = (c.armament ?? []).filter(isVls);
@@ -327,7 +337,7 @@ export function factsOf(db, c) {
     const k = keys.find((x) => s[x]?.length);
     return k ? [label.get(k)[0], fact(s[k], label.get(k)[1])] : null;
   };
-  return [pick(FACT_DISPL), pick(['length_m']), pick(['beam_m']), pick(FACT_SPEED), pick(['crew']), ['VLS', vlsFact(c)]].filter((x) => x && x[1]);
+  return [pick(FACT_DISPL), pick(['length_m']), pick(['beam_m']), pick(FACT_SPEED), ['乗員', crewFact(s.crew)], ['VLS', vlsFact(c)]].filter((x) => x && x[1]);
 }
 /** 要点の札と、節の中へ飛ぶ札（押すと畳んだ節を開いてそこへ送る。js/app.js） */
 function factsHtml(db, c) {

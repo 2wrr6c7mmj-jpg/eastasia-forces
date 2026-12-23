@@ -36,11 +36,26 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 /** 長い頁の節（艦級・装備。上から順） */
 let secs = [];
 const NOW_LINE = 130;
-const secIndex = () => currentIndex(secs.length, (i) => secs[i].getBoundingClientRect().top, NOW_LINE);
+/** 矢印・目次・# で飛んだ先の節（頁の底では、節の頭が画面の上まで来ないことがある） */
+let landed = -1;
+for (const ev of ['wheel', 'touchmove', 'keydown']) window.addEventListener(ev, () => { landed = -1; }, { passive: true });
+/** いま読んでいる節の番号。飛んだ直後は飛んだ先の節、自分で頁の底まで送ったら最後の節 */
+function secIndex() {
+  const i = currentIndex(secs.length, (k) => secs[k].getBoundingClientRect().top, NOW_LINE);
+  const top = secs[landed]?.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight) return landed;
+  if (secs.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) return secs.length - 1;
+  return i;
+}
+/** 節の中の畳み（個艦の行の中の物を除く）。開いているかを並びの番号で覚える */
+const foldsOf = (el) => [...el.querySelectorAll('details')].filter((x) => !x.closest('.bk-sbody') && !x.classList.contains('bk-ship'));
+const openOf = (list) => list.map((x, i) => (x.open ? i : -1)).filter((i) => i >= 0);
+/** いま描いている頁の #（履歴が動いても # が同じなら hashchange は来ないので、見分けに使う） */
+let curHash = '';
 
 /** 見ている所を、いまの履歴の state に書く（URL は変えない） */
 function remember() {
-  if (!db) return;
+  if (!db || document.querySelector('dialog[open]')) return; // 枠を開いている間の履歴の項目は、枠のためのもの
   const st = { ...(history.state ?? {}), eafY: window.scrollY };
   delete st.eafAt;
   if (main.dataset.view === 'book') {
@@ -49,12 +64,12 @@ function remember() {
       st.eafAt = {
         id: el.id,
         off: Math.round(-el.getBoundingClientRect().top),
-        ships: [...el.querySelectorAll('.bk-ship[open]')].map((x) => x.id),
-        folds: [...el.querySelectorAll('.sec-fold[open]')].map((x) => x.dataset.k).filter(Boolean),
+        folds: openOf(foldsOf(el)),
+        ships: [...el.querySelectorAll('.bk-ship[open]')].map((x) => [x.id, openOf([...x.querySelectorAll('.bk-sbody details')])]),
       };
     }
   }
-  history.replaceState(st, '');
+  try { history.replaceState(st, ''); } catch { /* 短い間に書きすぎると断る端末がある。次に書く */ }
 }
 /** state に書いた所を 1 度だけ取り出す（書いたままにすると、後の描き直しで古い所へ飛ぶ） */
 function takeRemembered() {
@@ -72,11 +87,13 @@ function restoreInBook({ y, at }) {
   const el = document.getElementById(at.id);
   if (!el) return false;
   fill(el.querySelector('.bk-body[data-fill]'));
-  for (const f of el.querySelectorAll('.sec-fold')) if (at.folds?.includes(f.dataset.k)) f.open = true;
+  foldsOf(el).forEach((f, i) => { f.open = !!at.folds?.includes(i); });
+  const ships = new Map(at.ships ?? []);
   for (const s of el.querySelectorAll('.bk-ship')) {
-    if (!at.ships?.includes(s.id)) continue;
-    s.open = true;
+    s.open = ships.has(s.id);
+    if (!s.open) continue;
     fillShip(s);
+    [...s.querySelectorAll('.bk-sbody details')].forEach((f, i) => { f.open = ships.get(s.id).includes(i); });
   }
   window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top + at.off);
   pin = el;
@@ -149,6 +166,7 @@ function jump(id) {
   }
   el.scrollIntoView({ block: 'start' });
   pin = el;
+  landed = secs.indexOf(el.closest('.bk-cls, .bk-eq'));
   el.classList.add('hit');
   setTimeout(() => el.classList.remove('hit'), 1600);
 }
@@ -178,6 +196,8 @@ function draw() {
     });
     return;
   }
+  curHash = location.hash;
+  landed = -1;
   closeTips(document);
   // 同じ国の長い頁の中の行き来は描き直さず、飛ぶだけ
   if (route.page === 'book' && main.dataset.view === 'book' && bookCountry === routeCountry(route)) {
@@ -235,12 +255,16 @@ function markNow() {
   const i = secIndex();
   if (i === shown) return;
   shown = i;
-  const el = bar.querySelector('.bar-now');
-  if (el) el.textContent = i < 0 ? '目次' : nameOf(db, secs[i].id);
+  const el = bar?.querySelector('.bar-now');
+  if (!el) return;
+  el.textContent = i < 0 ? '目次' : nameOf(db, secs[i].id);
   for (const b of bar.querySelectorAll('[data-step]')) b.disabled = !secs[Math.max(i, -1) + Number(b.dataset.step)];
 }
 let ticking = false;
+let restTimer = 0;
 window.addEventListener('scroll', () => {
+  clearTimeout(restTimer);
+  restTimer = setTimeout(remember, 400); // 止まったら、見ている所を書いておく（読み直し・進むでも戻れる）
   if (ticking || !secs.length) return;
   ticking = true;
   requestAnimationFrame(() => {
@@ -255,6 +279,7 @@ function stepTo(d) {
   if (!el) return;
   const { eafY, eafAt, ...rest } = history.state ?? {};
   history.replaceState(rest, '', bookHref(el.id, bookCountry));
+  curHash = location.hash;
   document.title = `${nameOf(db, el.id)}｜${SITE_NAME}`;
   jump(el.id);
   markNow();
@@ -294,7 +319,8 @@ function openToc() {
     });
   }
   toc = { dlg, byHistory: false };
-  history.pushState({ ...(history.state ?? {}), eafToc: 1 }, '');
+  const { eafY, eafAt, ...st } = history.state ?? {};
+  history.pushState({ ...st, eafToc: 1 }, '');
   dlg.innerHTML = tocHtml(db, bookCountry, secs[secIndex()]?.id ?? null);
   dlg.showModal();
   // 枠が開いたら、いま読んでいる節の行を真ん中に見せる（文字の欄には移さない：スマホでキーボードが出て一覧が隠れる）
@@ -303,9 +329,10 @@ function openToc() {
 }
 /** 履歴が動いたとき、開いている目次を閉じる */
 function closeTocByHistory() {
-  if (!toc?.dlg.open) return;
+  if (!toc?.dlg.open) return false;
   toc.byHistory = true;
   toc.dlg.close();
+  return true;
 }
 bar?.addEventListener('click', (ev) => {
   if (ev.target.closest('.bar-back')) {
@@ -341,6 +368,7 @@ function onLive(form) {
   const q = form.querySelector('input[name="q"]').value.trim();
   const country = routeCountry(parseHash(location.hash));
   history.replaceState(history.state, '', hashOf('home', null, { ...countryParams(country), q }));
+  curHash = location.hash;
   const box = document.getElementById(form.dataset.live);
   if (box) box.innerHTML = RESULTS[form.dataset.live](db, { q });
 }
@@ -356,6 +384,7 @@ function onFilter(form) {
   }
   const list = form.dataset.list;
   history.replaceState(history.state, '', hashOf(list, null, params));
+  curHash = location.hash;
   const box = document.getElementById('results');
   if (box && RESULTS[list]) box.innerHTML = RESULTS[list](db, params);
 }
@@ -394,8 +423,15 @@ main.addEventListener('click', (ev) => {
 });
 // 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま
 window.addEventListener('popstate', () => {
-  closeProfileByHistory(document);
-  closeTocByHistory();
+  const closed = [closeProfileByHistory(document), closeTocByHistory()].some(Boolean);
+  // # の同じ項目どうしの行き来（目次でいまの節を選んだ後の「戻る」など）は hashchange が来ないので、ここで見ていた所へ戻す
+  if (closed || !db || location.hash !== curHash) return;
+  nav.boot();
+  const seen = takeRemembered();
+  if (!seen) return;
+  if (main.dataset.view === 'book') restoreInBook(seen);
+  else window.scrollTo(0, seen.y);
+  markNow();
 });
 
 // 艦種の記号の訳
@@ -458,5 +494,7 @@ async function boot() {
     draw();
   });
   draw();
+  // 目次・立体を開いたまま読み直した：枠は無いので、枠のために積んだ履歴の項目を戻す
+  if (history.state?.eafToc || history.state?.eafProf) history.back();
 }
 boot();

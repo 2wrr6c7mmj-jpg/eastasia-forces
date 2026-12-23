@@ -384,6 +384,8 @@ test('拡大の枠の操作：回す・動かす・寄る・船底まで回れ�
   assert.match(js, /controls\.maxPolarAngle = Math\.PI - 0\.25/);
   assert.match(js, /if \(tall\) setRot\(false\)/, '縦長の画面で勝手に回って横へはみ出す');
   assert.match(js, /st\.dlg\.onkeydown = null/);
+  assert.match(js, /if \(ev\.altKey \|\| ev\.ctrlKey \|\| ev\.metaKey\) return;/, 'ブラウザのキー操作を奪う');
+  assert.match(js, /ResizeObserver\(onResize\)/, '持ち替えたとき始めの向きを計算し直さない');
   assert.match(js, /v\.under\.intensity = 0/);
   // 演出（走査線・ざらつき・ちらつき）は残す（所有者、2026-12-23）
   for (const w of ['sin(gl_FragCoord.y/uPR*3.14159)', 'h(gl_FragCoord.xy+', 'uGl']) assert.ok(js.includes(w), w);

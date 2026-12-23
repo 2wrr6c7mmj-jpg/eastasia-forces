@@ -246,14 +246,14 @@ export class Viewer {
   }
 
   /** dir の向きから見て、艦の全体が画面に収まる一番近い位置（上下は操作の帯の分を空ける） */
-  fitPosition(dir, out = new this.T.Vector3()) {
+  fitPosition(dir, out = new this.T.Vector3(), at = this.target) {
     const THREE = this.T, b = this.cur, cam = this.camera;
     const d = new THREE.Vector3(...dir).normalize();
     const c = new THREE.PerspectiveCamera(cam.fov, cam.aspect, cam.near, cam.far);
     const p = new THREE.Vector3();
     const fits = (r) => {
-      c.position.copy(d).multiplyScalar(r).add(this.target);
-      c.lookAt(this.target);
+      c.position.copy(d).multiplyScalar(r).add(at);
+      c.lookAt(at);
       c.updateMatrixWorld();
       for (const x of [-b.L / 2, b.L / 2]) for (const y of [0, b.H]) for (const z of [-b.B / 2, b.B / 2]) {
         // 高い所（マスト）は艦の中ほどにあるので、端の角は甲板の高さで見る
@@ -266,7 +266,7 @@ export class Viewer {
     };
     let lo = b.L * 0.1, hi = b.L * 8;
     for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
-    return out.copy(d).multiplyScalar(hi).add(this.target);
+    return out.copy(d).multiplyScalar(hi).add(at);
   }
 
   /** 線の濃さと太さを、画面での艦の大きさに合わせる（js/holo-glb.js の lineLod。.glb の立体だけ） */
@@ -579,7 +579,7 @@ export async function mountHoloDialog(dlg, cls) {
     if (st.stop) return;
     const p = ctx.db.profiles?.get(cls);
     stage.innerHTML = `<p class="holo-msg">この端末では立体を表示できません</p>${p ? `<div class="prof-big">${profileSvg(p, `${ctx.nameOf(cls)}の側面図`)}</div>` : ''}`;
-    rotBtn?.remove();
+    for (const e of [rotBtn, dlg.querySelector('.holo-reset'), dlg.querySelector('.holo-hint')]) e?.remove();
     return;
   }
   if (st.stop || ctx.dialog !== st) return;
@@ -595,7 +595,8 @@ export async function mountHoloDialog(dlg, cls) {
     v.setSize(w, hh, Math.min(ctx.win.devicePixelRatio || 1, 2));
   };
   size();
-  const tall = stage.clientWidth < stage.clientHeight * 0.8;
+  const isTall = () => stage.clientWidth < stage.clientHeight * 0.8;
+  let tall = isTall();
   // 縦長の画面では艦首を手前に大きく見せて始め、自動では回さない（横を向くとはみ出すため。ボタンで回すと、収まる所まで離れる）
   if (tall) setRot(false);
   const controls = new THREE.OrbitControls(v.camera, canvas);
@@ -604,7 +605,8 @@ export async function mountHoloDialog(dlg, cls) {
   controls.minPolarAngle = 0.02; controls.maxPolarAngle = Math.PI - 0.25; // 真上から、海面の下の船底まで
   controls.minDistance = Math.max(4, b.L * 0.04); controls.maxDistance = b.L * 5;
   controls.target = v.target; // 動かした所を、線の太さの計算（tuneLines）と共有する
-  const home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR), homeT = v.target.clone();
+  const homeT = v.target.clone();
+  let home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR, undefined, homeT);
   // 立ち上げ：上から降りてきて、艦尾から描き出す（動きを減らす設定では、すぐ始めの向きから）
   const from = homeT.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(Math.max(b.L, 40) / 180));
   v.camera.position.copy(reduce ? home : from);
@@ -614,19 +616,26 @@ export async function mountHoloDialog(dlg, cls) {
   let move = { from, fromT: homeT, t0: 0, dur: 2.8 };
   controls.addEventListener('start', () => { intro = false; setRot(false); dlg.classList?.add('holo-touched'); });
   st.controls = controls;
+  const goHome = () => {
+    if (reduce) { v.camera.position.copy(home); v.target.copy(homeT); return; }
+    move = { from: v.camera.position.clone(), fromT: v.target.clone(), t0: now(), dur: 0.7 };
+    intro = true;
+  };
   const reset = dlg.querySelector('.holo-reset');
-  if (reset) {
-    reset.onclick = () => {
-      setRot(false);
-      if (reduce) { v.camera.position.copy(home); v.target.copy(homeT); return; }
-      move = { from: v.camera.position.clone(), fromT: v.target.clone(), t0: now(), dur: 0.7 };
-      intro = true;
-    };
-  }
+  if (reset) reset.onclick = () => { setRot(false); goHome(); };
+  // 大きさが変わったら始めの向きを計算し直す。端末を縦横に持ち替えたときは、はみ出さないようその向きへ動かす
+  const onResize = () => {
+    size();
+    const was = tall;
+    tall = isTall();
+    home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR, undefined, homeT);
+    if (was !== tall) { if (tall) setRot(false); goHome(); }
+  };
   const up = new THREE.Vector3(0, 1, 0);
   setupFullscreen(dlg);
   // 矢印キーで回し、＋・− で寄る・離れる（PC）
   dlg.onkeydown = (ev) => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return; // ブラウザの戻る・文字の拡大縮小
     const o = v.camera.position.clone().sub(v.target), s = new THREE.Spherical().setFromVector3(o);
     if (ev.key === 'ArrowLeft') s.theta -= KEY_RAD / 2;
     else if (ev.key === 'ArrowRight') s.theta += KEY_RAD / 2;
@@ -640,7 +649,7 @@ export async function mountHoloDialog(dlg, cls) {
     setRot(false);
     v.camera.position.setFromSpherical(s).add(v.target);
   };
-  if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(size); st.ro.observe(stage); }
+  if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(onResize); st.ro.observe(stage); }
   let glAt = 2, glEnd = 0;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (x) => Math.max(0, Math.min(1, x));

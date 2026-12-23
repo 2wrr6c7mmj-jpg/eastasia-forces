@@ -364,7 +364,7 @@ test('拡大の枠：開くと履歴を 1 つ積み、戻る（popstate）で枠
   assert.ok(!f.dlg.open);
   // 画面の側：popstate と hashchange で枠を閉じる
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
-  assert.match(app, /addEventListener\('popstate', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
+  assert.match(app, /addEventListener\('popstate', \(\) => \{\n\s+const closed = \[closeProfileByHistory\(document\), closeTocByHistory\(\)\]/);
   assert.match(app, /addEventListener\('hashchange', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
   assert.match(app, /openProfile\(document, fig, db, \(id\) => nameOf\(db, id\), window\)/);
 });
