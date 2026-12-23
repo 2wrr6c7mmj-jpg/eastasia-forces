@@ -1,0 +1,68 @@
+{
+  "aircraft": "CN-ac-Z-10",
+  "sources": [
+    {
+      "id": "cm",
+      "name": "中国軍網の Z-10 の写真（2026-06-27 掲載、真横。形を読むのにだけ使い、写真は載せない）",
+      "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16470161.html"
+    },
+    {
+      "id": "cm2",
+      "name": "中国軍網の Z-10 の写真（2019-06-05・2023-09-12 掲載、斜め前。同上）",
+      "url": "http://eng.chinamil.com.cn/MEDIA/PhotosChina/16251696.html"
+    }
+  ],
+  "src": "cm",
+  "conf": "C",
+  "note": "真横の写真から側面の形を読み、全長 14.2 m に合わせた。排気口が横を向く型。幅と断面は斜めの写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの筒・排気口",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "回転翼",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "光学装置・窓・アンテナ",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "cm2",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "cm2",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm",
+      "conf": "C"
+    }
+  ]
+}

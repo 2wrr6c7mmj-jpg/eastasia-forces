@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-H-6",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Tu-16 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "js",
+      "name": "統合幕僚監部の発表の写真（2024-03-12・2024-10-20）を見て推した寸法",
+      "url": "https://www.mod.go.jp/js/pdf/2024/p20240312_01.pdf",
+      "license": "PDL1.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "D-30KP-2 のエンジンに替えた H-6K・H-6J の姿。元の Tu-16 の三面図から胴体・翼・尾翼を読み、機首・吸気口と排気口・背中と腹の覆い・翼下の柱は統合幕僚監部の 2024 年 3 月 12 日と 10 月 20 日の写真から推した。機首の上に受油プローブのある H-6N や、ガラスの機首の古い型ではない。写真の機体がどの派生かを発表は書いていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と主脚の筒",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・レドーム・覆い",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "pylons",
+      "name": "翼下の柱",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

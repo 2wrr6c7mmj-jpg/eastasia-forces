@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-J-8",
+  "sources": [
+    {
+      "id": "gt",
+      "name": "環球時報（2026 年）殲-8F の下面の写真（形の確かめだけに使用）",
+      "url": "https://www.globaltimes.cn/page/202612/1376787.shtml",
+      "license": "引用（形の参照のみ）"
+    },
+    {
+      "id": "cdb",
+      "name": "China Defense Blog（2009 年）殲偵-8F の真横の写真（形の確かめだけに使用）",
+      "url": "https://china-defense.blogspot.com/2009/04/jz-8f.html",
+      "license": "引用（形の参照のみ）"
+    }
+  ],
+  "src": "cdb",
+  "conf": "C",
+  "note": "J-8F・JZ-8F の形。胴体・尾翼・脚の前後と高さは真横の写真、主翼と水平尾翼の平面は下面の写真から読み、J-8II の全長（ピトー管を含む 21.39 m）・全幅・全高に合わせた。胴体の幅と断面は推定。腹びれは地上で右に折り畳んだ姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cdb",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "受油の棒・機関砲・アンテナ",
+      "src": "gt",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "gt",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "cdb",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "gt",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cdb",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cdb",
+      "conf": "C"
+    }
+  ]
+}

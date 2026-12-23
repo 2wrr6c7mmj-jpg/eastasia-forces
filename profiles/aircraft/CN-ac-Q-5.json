@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-Q-5",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Q-5 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "Q-5 の三面図から読み、Q-5IA の全長 16.74 m（機首の棒を含む形で合わせた）・全幅・全高に合わせた。脚と吸気口の中は推定。増槽は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機関砲・ピトー管",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

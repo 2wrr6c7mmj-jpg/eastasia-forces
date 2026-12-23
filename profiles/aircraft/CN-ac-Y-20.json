@@ -1,0 +1,57 @@
+{
+  "aircraft": "CN-ac-Y-20",
+  "sources": [
+    {
+      "id": "js",
+      "name": "統合幕僚監部の発表の写真（2024-11-30、Y-20 空中給油機のほぼ真横の 1 枚）を見て推した寸法",
+      "url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+      "license": "PDL1.0"
+    },
+    {
+      "id": "ph",
+      "name": "人民網（2026-12-04）と中国新聞網英語版（2016-07-08）の報道写真を見て推した寸法",
+      "url": "https://en.people.cn/n3/2026/1204/c90000-20526258.html"
+    }
+  ],
+  "src": "js",
+  "conf": "C",
+  "note": "D-30KP-2 の細いエンジンを付けた輸送型 Y-20A の姿。三面図が無いので、統合幕僚監部の写真と報道写真の割合を、データの全長 47 m・全幅 50 m・全高 15 m に合わせた推定。給油型 YY-20 の給油ポッドと、Y-20B の太いエンジンは付けていない。翼の平面と脚の前後の位置は特に不確か",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・レドーム",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-J-10",
+  "sources": [
+    {
+      "id": "cm",
+      "name": "中国軍網 英語版（2024〜2026 年）殲-10C の真横・正面の写真（形の確かめだけに使用）",
+      "url": "http://eng.chinamil.com.cn/MEDIA/PhotosChina/16398862.html",
+      "license": "引用（形の参照のみ）"
+    },
+    {
+      "id": "cd",
+      "name": "中国日報（2025 年）殲-10CE の展示模型の写真（形の確かめだけに使用）",
+      "url": "https://www.chinadaily.com.cn/a/202506/17/WS6850bb7aa310a04af22c6a01.html",
+      "license": "引用（形の参照のみ）"
+    }
+  ],
+  "src": "cm",
+  "conf": "C",
+  "note": "J-10C の形。前後と高さは真横の写真、左右の位置は正面の写真から読み、全長 16.9 m・全幅 9.8 m・全高 5.7 m に合わせた。真上から見た写真が無く、主翼と前翼の平面は真横の写真の前後の位置と全幅からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・受油の棒・アンテナ",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と赤外線の目",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前翼",
+      "src": "cd",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm",
+      "conf": "C"
+    }
+  ]
+}

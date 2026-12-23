@@ -1,6 +1,6 @@
 // 航空機の束を取り込む：node scripts/add-aircraft.mjs <束の置き場> [...]
 // 束の置き場：aircraft.json（行の並び）・articles.json（機種の ID → 節）・sources.json・media.json（どれも無ければ飛ばす）と、profiles/（<ID>.glb・<ID>.json・input/<ID>.json）。
-// すでにある ID の行は置き換え、無い行は終わりに足す。出典は同じ記号で中身（題・URL）が違えば止める。
+// すでにある ID の行は置き換え、無い行は終わりに足す。出典は同じ記号で頁（URL）が違えば止める。同じ頁なら先の行を残す。
 import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,7 @@ export function merge(rows, add, same) {
 export function addBundle(dir, root = ROOT) {
   const d = (f) => join(root, 'data', f);
   const planes = read(join(dir, 'aircraft.json'), []);
-  save(d('sources.json'), merge(read(d('sources.json')), read(join(dir, 'sources.json'), []), ['title', 'url']));
+  save(d('sources.json'), merge(read(d('sources.json')), read(join(dir, 'sources.json'), []), ['url']));
   save(d('media.json'), merge(read(d('media.json')), read(join(dir, 'media.json'), [])));
   save(d('aircraft.json'), merge(read(d('aircraft.json')), planes));
   save(d('articles/aircraft.json'), { ...read(d('articles/aircraft.json'), {}), ...read(join(dir, 'articles.json'), {}) });

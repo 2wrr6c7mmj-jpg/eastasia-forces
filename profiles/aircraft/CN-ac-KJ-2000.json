@@ -1,0 +1,63 @@
+{
+  "aircraft": "CN-ac-KJ-2000",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Il-76 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-kj",
+      "name": "空警-2000 の報道写真（中国新聞網 2009 年 11 月 4 日ほか）を見て推した寸法",
+      "url": "https://www.chinanews.com/tp/news/2009/11-04/1946441.shtml"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "Il-76 と同じ機体に、固定の円盤レドーム（直径 14 m）と 2 本の柱、尾部の下の板、機首上の膨らみを足した。円盤の高さ・位置と尾部の板は写真からの推定。写真に受油プローブが見えないので付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・機首のレーダー・尾部",
+      "src": "ph-kj",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "円盤レドーム",
+      "src": "ph-kj",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

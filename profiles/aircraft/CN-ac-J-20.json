@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-J-20",
+  "sources": [
+    {
+      "id": "photo",
+      "name": "公開された飛行中・地上の写真（2025 年 9 月の式典の真下からの影、量産機の横・斜め）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://en.people.cn/n3/2025/0903/c90000-20361702.html",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "photo",
+  "conf": "C",
+  "note": "全長・全幅・全高は Wikipedia が引く値。三面図の公表が無いので、真下から写った影を全長・全幅に合わせて平面形（前翼・主翼・尾の張り出し）を出し、横と斜めの写真で高さと尾翼の傾きを読んだ推定。基本型（1 人乗り）の形で、背を盛り上げた J-20A・2 人乗りの J-20S とは操縦席の後ろが違う",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "天蓋",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前翼",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼と腹びれ",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと排気口",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "光学装置・扉の線",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "photo",
+      "conf": "C"
+    }
+  ]
+}

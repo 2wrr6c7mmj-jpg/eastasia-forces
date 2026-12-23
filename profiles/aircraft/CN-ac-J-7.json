@@ -1,0 +1,70 @@
+{
+  "aircraft": "CN-ac-J-7",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MiG-21 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "gt",
+      "name": "環球時報（2021 年）殲-7 の離陸の写真（形の確かめだけに使用）",
+      "url": "https://globaltimes.cn/page/202301/1284429.shtml",
+      "license": "引用（形の参照のみ）"
+    },
+    {
+      "id": "we",
+      "name": "英語版・日本語版・中国語版 Wikipedia の殲-7 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Chengdu_J-7",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "二段デルタ翼の J-7E・J-7G。元の MiG-21 の三面図から胴・尾翼・脚を読み、J-7E の寸法（ピトー管を含む全長 14.88 m・全幅 8.32 m・全高 4.11 m）に合わせた。図は機首の太い後期の型なので、機首と背は細く直した。主翼の折れ目の位置と前縁の角度、機首の棒の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機首の円すい・機関砲・ピトー管",
+      "src": "gt",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "gt",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼（二段デルタ）",
+      "src": "we",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "gt",
+      "conf": "C"
+    }
+  ]
+}
