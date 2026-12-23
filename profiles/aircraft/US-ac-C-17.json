@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-C-17",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） C-17A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「Boeing C-17 Globemaster III」の寸法",
+      "url": "https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "三面図は脚を上げて描いてあるので 0.7 m 持ち上げ、全高に合わせて脚を足した。脚の前後の位置と、ナセルの太さは推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体・主脚の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の小翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "T 字尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚（14 輪）",
+      "src": "wp",
+      "conf": "C"
+    }
+  ]
+}

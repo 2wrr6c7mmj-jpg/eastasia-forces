@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-KUH-1",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "韓国陸軍の KUH-1 の横からの写真（Janes の記事、2024 年）",
+      "url": "https://www.janes.com/osint-insights/defence-news/defence/republic-of-korea-army-completes-surion-acquisition",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "ph2",
+      "name": "韓国陸軍の KUH-1 の前からの写真（Defence Blog、2024 年）",
+      "url": "https://defence-blog.com/?p=74573",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "陸軍の輸送型の姿。寸法の図面は手元に無く、写真で比を読んで、主回転翼と尾部回転翼の直径、尾部回転翼を含む全高をデータに合わせた。全長はデータの値より 1% ほど短い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと排気の覆い",
+      "src": "ph2",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・センサー・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

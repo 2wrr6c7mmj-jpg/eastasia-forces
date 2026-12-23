@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-KC-330",
+  "sources": [
+    {
+      "id": "a340",
+      "name": "エアバスの空港計画用の資料（2013 年）A340-200 の 3 面の寸法図",
+      "url": "https://skybrary.aero/sites/default/files/bookshelf/2372.pdf",
+      "license": "数を読むためだけに使った（図の転載なし）"
+    },
+    {
+      "id": "ph",
+      "name": "韓国空軍の KC-330 の写真（アジア経済、2023 年の給油訓練）",
+      "url": "https://www.asiae.co.kr/en/article/2023041310244451609",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "a340",
+  "conf": "B",
+  "note": "A330 の 3 面の寸法図が手元に無く、胴の断面と翼が同じ系列の A340-200 の図から読んで、A330-200 の全長・全高に合わせた。エンジンと給油ブームは写真からの推定。ブームはたたんだ姿。韓国の機体は胴の下のブームだけで、主翼の下の給油ポッドは付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "a340",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の板",
+      "src": "a340",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "a340",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ・視認装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "a340",
+      "conf": "B"
+    },
+    {
+      "node": "boom",
+      "name": "給油ブーム",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

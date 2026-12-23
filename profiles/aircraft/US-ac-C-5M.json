@@ -1,0 +1,58 @@
+{
+  "aircraft": "US-ac-C-5M",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） C-5 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "wp",
+      "name": "英 WP「Lockheed C-5 Galaxy」の寸法",
+      "url": "https://en.wikipedia.org/wiki/Lockheed_C-5_Galaxy",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "三面図は脚を上げて描いてあるので、縦を 0.95 倍して持ち上げ、全高に合わせて脚を足した。エンジンは C-5M で載せ替えた太いナセルの推定。主脚の車輪の並びと前後の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体・翼の付け根の覆い・主脚の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン（C-5M の姿）",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "T 字尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚（28 輪）",
+      "src": "wp",
+      "conf": "C"
+    }
+  ]
+}

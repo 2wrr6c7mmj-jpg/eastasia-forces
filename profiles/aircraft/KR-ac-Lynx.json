@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-Lynx",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）LYNX の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "韓国海軍のスーパーリンクスの写真（DVIDS、米軍撮影、2017 年）",
+      "url": "https://www.dvidshub.net/image/3193855/170222-n-hi376-027",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "リンクスの三面図から、胴体・尾部・回転翼の並びを読み、全長に合わせた。図はソリの付いた陸軍型なので、車輪の脚と、機首のレーダー・光学センサーは、韓国海軍の機体の写真から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼（先の広い翼）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・レーダー・センサー・兵装架",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

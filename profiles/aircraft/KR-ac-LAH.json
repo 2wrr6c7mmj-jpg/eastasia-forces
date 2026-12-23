@@ -1,0 +1,64 @@
+{
+  "aircraft": "KR-ac-LAH",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "韓国陸軍の LAH の写真（Defense Mirror と アジア経済、2024 年 12 月の引き渡しの報道）",
+      "url": "https://defensemirror.com/news/38526/South_Korean_Army_Receives_First_Two_Light_Armed_Helicopters",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "寸法の図面は手元に無い。同じ系列のドーファン 2 の三面図（米陸軍 FM 44-80）で胴と尾部の並びを見たうえで、全長・全高・回転翼の直径をデータに合わせ、機首のセンサーと機関砲、覆い、垂直尾翼、兵装の腕を韓国陸軍の機体の写真から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "ダクトの中の尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・センサー・兵装の腕",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機首の下の 20 mm 機関砲",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}
