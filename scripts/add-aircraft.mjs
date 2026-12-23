@@ -21,13 +21,28 @@ export function merge(rows, add, same) {
   return out;
 }
 
+/** 束の出典のうち、同じ頁（URL）がすでに別の記号で入っている物を、入っている記号に読み替える表 */
+export function sameSources(have, add) {
+  const ids = new Set(have.map((s) => s.id)), byUrl = new Map();
+  for (const s of have) if (s.url && !byUrl.has(s.url)) byUrl.set(s.url, s.id);
+  return new Map(add.filter((s) => s.url && !ids.has(s.id) && byUrl.has(s.url)).map((s) => [s.id, byUrl.get(s.url)]));
+}
+/** 値の中の src の記号を読み替える（同じ記号が 2 つになれば 1 つにする） */
+export function renameSrc(v, map) {
+  if (Array.isArray(v)) return v.map((x) => renameSrc(x, map));
+  if (!v || typeof v !== 'object') return v;
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'src' && Array.isArray(x) ? [...new Set(x.map((i) => map.get(i) ?? i))] : renameSrc(x, map)]));
+}
+
 export function addBundle(dir, root = ROOT) {
   const d = (f) => join(root, 'data', f);
-  const planes = read(join(dir, 'aircraft.json'), []);
-  save(d('sources.json'), merge(read(d('sources.json')), read(join(dir, 'sources.json'), []), ['url']));
+  const have = read(d('sources.json')), srcs = read(join(dir, 'sources.json'), []);
+  const same = sameSources(have, srcs);
+  const planes = renameSrc(read(join(dir, 'aircraft.json'), []), same);
+  save(d('sources.json'), merge(have, srcs.filter((s) => !same.has(s.id)), ['url']));
   save(d('media.json'), merge(read(d('media.json')), read(join(dir, 'media.json'), [])));
   save(d('aircraft.json'), merge(read(d('aircraft.json')), planes));
-  save(d('articles/aircraft.json'), { ...read(d('articles/aircraft.json'), {}), ...read(join(dir, 'articles.json'), {}) });
+  save(d('articles/aircraft.json'), { ...read(d('articles/aircraft.json'), {}), ...renameSrc(read(join(dir, 'articles.json'), {}), same) });
   let n = 0;
   for (const sub of ['', 'input']) {
     const from = join(dir, 'profiles', sub);
