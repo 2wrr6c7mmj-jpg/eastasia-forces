@@ -1,0 +1,64 @@
+{
+  "aircraft": "RU-ac-Su-57",
+  "sources": [
+    {
+      "id": "patent",
+      "name": "スホーイの特許の図（複座型の平面・側面・正面。TWZ の記事に載ったもの）を見て形を読んだ。図そのものは使っていない",
+      "url": "https://www.twz.com/air/two-seat-variant-of-russias-su-57-felon-fighter-materializes",
+      "license": "図は載せない（形の確かめだけ）"
+    },
+    {
+      "id": "photo",
+      "name": "2024 年の珠海の航空ショーの写真（人民網に載った中国軍網の写真）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://en.people.cn/n3/2024/1108/c90000-20239372.html",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "patent",
+  "conf": "C",
+  "note": "平面形と側面は複座型の特許図から読み、操縦席は単座の量産型の写真に合わせた推定。全長 20.1 m・全幅 14.1 m・全高 4.6 m。胴の下の内部兵器倉 2 つと、主翼の付け根の下の兵器倉は、扉の線と覆いで示した。脚の位置と長さ、排気口の太さは写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "patent",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前縁の動く部分",
+      "src": "patent",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "吸気口とエンジン",
+      "src": "patent",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "patent",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防・天蓋と赤外線捜索追尾装置",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "兵器倉・レドーム・扉の線",
+      "src": "photo",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "photo",
+      "conf": "C"
+    }
+  ]
+}

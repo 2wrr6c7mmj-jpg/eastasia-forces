@@ -1,0 +1,60 @@
+{
+  "aircraft": "KP-ac-Saetbyol-9",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "The War Zone の記事の写真（北朝鮮の国営メディアの公開写真、2023 年 7 月）",
+      "url": "https://www.twz.com/interpreting-north-koreas-look-alike-global-hawk-reaper-drones",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "rfa",
+      "name": "RFA 2025-04-02（CSIS の寸法の見積もり）",
+      "url": "https://www.rfa.org/english/korea/2025/04/02/north-korea-uncrewed-aerial-vehicle/"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "公開写真を見て形を推定し、報道が伝えた見積もり（全長約 9 m・翼幅約 20 m）に合わせた。真横や真上の写真も図面も手元に無いので、断面・主翼の弦・尾翼の大きさ・全高はどれも推定。写真ではミサイルと爆弾をつるしていたが、立体には懸架装置だけを付けた",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "rfa",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "Y 字の尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "旋回塔・アンテナ・懸架装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

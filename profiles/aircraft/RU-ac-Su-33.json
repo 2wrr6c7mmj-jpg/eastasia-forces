@@ -1,0 +1,58 @@
+{
+  "aircraft": "RU-ac-Su-33",
+  "sources": [
+    {
+      "id": "nawdc-su33",
+      "name": "NAWDC の Su-33 の正投影の絵 6 面（DVIDS 9065052 ほか）",
+      "url": "https://www.dvidshub.net/image/9065052",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "nawdc-su33",
+  "conf": "B",
+  "note": "NAWDC の上・右・正面の絵の輪郭をなぞり、全幅 14.7 m に合わせた。機首の先の棒（ピトー管）を含めた長さは 21.49 m。J-15 の立体もこの絵を土台にしている。主翼は広げた姿で、折り畳みの線を入れた。絵は脚をしまった姿なので、脚の位置と長さは推定。兵装は付けない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "吸気口とエンジン",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機首・背・着艦フック",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防・天蓋と赤外線捜索追尾装置",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前翼",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "nawdc-su33",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "nawdc-su33",
+      "conf": "C"
+    }
+  ]
+}

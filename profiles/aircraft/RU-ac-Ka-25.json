@@ -1,0 +1,64 @@
+{
+  "aircraft": "RU-ac-Ka-25",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "モスクワの展示機の Ka-25PLO をほぼ真横から撮った写真（all-andorra.com）から、側面を読んだ",
+      "url": "https://all-andorra.com/a-soviet-ka-25-plo-shipborne-antisubmarine-helicopter-from-1965/",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "ph2",
+      "name": "Ka-25 の写真 6 枚（weaponsystems.net）で、3 枚の垂直尾翼・脚・幅を確かめた",
+      "url": "https://weaponsystems.net/system/1484-Kamov%20Ka-25",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "対潜型 Ka-25PL（Ka-25BSh）の姿。側面は写真から読み、幅と断面は推定。全長は回転翼の円の端から端まで（胴は回転翼の円より短い）",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "二重反転の回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph2",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "機首の下のレーダー",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

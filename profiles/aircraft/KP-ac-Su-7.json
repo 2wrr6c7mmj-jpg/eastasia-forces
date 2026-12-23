@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-Su-7",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Su-7B の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "we",
+      "name": "英語版 Wikipedia の Su-7 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-7",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "Su-7B の三面図から胴・主翼・尾翼を読み、データの寸法に合わせた。図には脚が無く、地面からの高さは全高から決めた推定。脚と機関砲の細かい位置も推定。兵装は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機首の円すい・ピトー管・機関砲",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "we",
+      "conf": "C"
+    }
+  ]
+}

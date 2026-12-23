@@ -1,0 +1,52 @@
+{
+  "aircraft": "RU-ac-Tu-160",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Tu-160 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "主翼をいちばん広げた姿（全幅 55.7 m）。三面図は主翼が全長に対して短く描かれ、図のとおりだと全幅が 45 m ほどになるので、胴・尾翼・エンジンは図の比率、主翼と固定翼の付け根はデータの全幅に合わせて外へ伸ばした。空気取り入れ口の中・脚の位置と車輪の大きさは推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼（広げた姿）",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと空気取り入れ口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・覆い・弾倉の扉",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

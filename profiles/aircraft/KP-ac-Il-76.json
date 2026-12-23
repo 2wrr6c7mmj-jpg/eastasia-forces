@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-Il-76",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Il-76 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "The War Zone 2025 年 3 月の記事の写真（北朝鮮の国営メディアの離陸の写真と、3 月 14 日の衛星画像）",
+      "url": "https://www.twz.com/air/first-north-korean-airborne-early-warning-jet-flies-kim-shows-off-interior",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "2025 年 3 月に公開された早期警戒型の姿。機体は Il-76 の三面図から読み、背の固定の円盤と 2 本の柱、尾部の下の板を足した。円盤の直径 12 m・高さ・位置は、公開された写真と衛星画像を Il-76 の寸法と比べた推定。円盤の上下の三角の面は、見やすいように少し浮かせてある（実機では塗り分け）。輸送型には円盤と柱が無い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・機首のレーダー・尾部の板",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "円盤レドーム",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "aircraft": "RU-ac-Mi-26",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-26 の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "側面・平面・正面を三面図から読んだ。8 枚羽根の主回転翼、右の 5 枚の尾部回転翼、2 輪ずつの主脚を入れた。尾部回転翼の高さは図のとおりで、諸元の高さ（主回転翼の頭まで）より高い。全長は回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sensors",
+      "name": "機首のレーダーの覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}

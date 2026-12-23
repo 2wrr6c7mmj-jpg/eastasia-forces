@@ -1,0 +1,70 @@
+{
+  "aircraft": "RU-ac-Su-30SM",
+  "sources": [
+    {
+      "id": "js-su30",
+      "name": "統合幕僚監部の発表のロシア軍の Su-30 の写真（2025-12-09）",
+      "url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "nawdc-j11",
+      "name": "NAWDC「Shenyang J-11 Top Orthographic View」（DVIDS 9081386。主翼と胴の平面）",
+      "url": "https://www.dvidshub.net/image/9081386",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "nawdc-su33",
+      "name": "NAWDC の Su-33 の正投影の絵（DVIDS 9065063 ほか。前翼と胴の断面）",
+      "url": "https://www.dvidshub.net/image/9065063",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "js-su30",
+  "conf": "C",
+  "note": "複座の胴・天蓋・垂直尾翼は統幕の写真と、同じ系統の J-16 の立体から。主翼は J-11、前翼と付け根の張り出しは Su-33 の上面図の形を当てた推定。推力偏向の排気口はまっすぐ後ろを向けた。機首の先の棒（ピトー管）は全長の外に約 0.9 m 出る。兵装は付けない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js-su30",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "吸気口とエンジン",
+      "src": "nawdc-su33",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機首と背の細部",
+      "src": "js-su30",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防・天蓋と赤外線捜索追尾装置",
+      "src": "js-su30",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前翼",
+      "src": "nawdc-j11",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js-su30",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "nawdc-su33",
+      "conf": "C"
+    }
+  ]
+}

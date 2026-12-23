@@ -1,0 +1,82 @@
+{
+  "aircraft": "RU-ac-Mi-8",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-8 の三面図"
+    },
+    {
+      "id": "ph",
+      "name": "沿海地方の陸軍航空連隊が 2018 年に受け取った Mi-8AMTSh の写真（Army Recognition）から、尖った機首・機首の下の球・防塵装置・左の尾部回転翼・兵装の枠を読んだ",
+      "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2018/russia-s-far-east-air-regiment-receives-new-mi-8amtsh-helicopters",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "極東の部隊が使う、尖った機首と後ろの傾斜板の Mi-8AMTSh の姿。胴の真ん中・尾・回転翼は Mi-8 の三面図、機首と後ろの扉は写真から推定。窓の多い丸い機首の Mi-8MT・Mi-8MTV とは形が違う。全長は前後の回転翼の端から端まで",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sensors",
+      "name": "機首のレーダーの覆い・光学照準装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "外の燃料タンク",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "兵装の枠",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

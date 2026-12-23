@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-Mi-8",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-8 の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "丸い窓の並ぶ輸送型 Mi-8T の姿。Mi-8 の三面図から読んだ。尾部回転翼は右側に置き、エンジンの前の防塵装置は付けていない。Mi-17 では尾部回転翼が左へ移る。立体の全長は回転翼を、全高は尾部回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "外の燃料タンク",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・兵装架",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

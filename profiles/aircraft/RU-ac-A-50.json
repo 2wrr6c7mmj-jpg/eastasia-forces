@@ -1,0 +1,69 @@
+{
+  "aircraft": "RU-ac-A-50",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）A-50 と Il-76 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-js",
+      "name": "統合幕僚監部の発表の写真（2025 年 12 月 9 日の A-50）で見た形",
+      "url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "元の Il-76 と A-50 の三面図から読んだ。円盤の直径（10.8 m）と位置は A-50 の図から取った。全長は受油プローブの先まで。初期の A-50 の姿で、A-50U との外見の違いは付けていない。脚・覆いの細部は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・覆い・三角の板",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "円盤レドーム",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "probe",
+      "name": "受油プローブ",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

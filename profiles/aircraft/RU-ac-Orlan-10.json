@@ -1,0 +1,49 @@
+{
+  "aircraft": "RU-ac-Orlan-10",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "発射台に載せた機体の写真（Shephard Media の太平洋艦隊の記事）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://www.shephardmedia.com/news/uv-online/russian-pacific-fleet-receives-orlan-10-uavs",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "斜め後ろから撮った写真の比と、データの全長・全幅から推した形。脚は無く、発射台で打ち出してパラシュートで降りるので、腹の下の発射用の金具を地面に置いた高さで描いた。全高は推定",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "カメラ・アンテナ・発射用の金具",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

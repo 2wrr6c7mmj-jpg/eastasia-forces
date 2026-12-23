@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-J-6",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MiG-19 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "we",
+      "name": "英語版 Wikipedia の J-6・MiG-19 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Shenyang_J-6",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "J-6 の元になった MiG-19 の三面図から胴・主翼・尾翼を読み、J-6 の寸法（機首の棒を含む全長 14.64 m・全幅 9 m・全高 3.885 m）に合わせた。脚・機関砲・兵装の支えの細かい位置は推定。増槽は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "双発の排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機関砲・ピトー管",
+      "src": "we",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "we",
+      "conf": "C"
+    }
+  ]
+}

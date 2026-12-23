@@ -1,0 +1,58 @@
+{
+  "aircraft": "RU-ac-Su-34",
+  "sources": [
+    {
+      "id": "nawdc-su34",
+      "name": "NAWDC の Su-34 の正投影の絵 6 面（DVIDS 9081728 ほか）",
+      "url": "https://www.dvidshub.net/image/9081728",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "nawdc-su34",
+  "conf": "B",
+  "note": "NAWDC の上・右・正面の絵の輪郭をなぞり、全長 23.34 m・全幅 14.7 m・全高 6.09 m に合わせた。絵は脚をしまった姿なので、脚（前 2 輪、主脚は前後に並ぶ 2 輪）の位置と長さは推定。機首の先の棒（ピトー管）は 23.34 m の外に約 0.8 m 出る。兵装は付けない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "nawdc-su34",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "操縦室の窓",
+      "src": "nawdc-su34",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "機首と背の細部",
+      "src": "nawdc-su34",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "吸気口とエンジン",
+      "src": "nawdc-su34",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と前翼",
+      "src": "nawdc-su34",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "nawdc-su34",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "nawdc-su34",
+      "conf": "C"
+    }
+  ]
+}

@@ -9470,5 +9470,550 @@
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
     "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
     "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Su-35S-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Su-35S"
+    ],
+    "caption": "日本海で爆撃機に合流したロシア軍の Su-35",
+    "basis": "統幕の発表の写真の説明「対象機（Ｓｕ－３５）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf",
+    "pdf_image": {
+      "page": 8,
+      "index": 1,
+      "released": "2024-11-29",
+      "crop": {
+        "x": 300,
+        "y": 430,
+        "w": 1280,
+        "h": 520
+      }
+    },
+    "width": 2032,
+    "height": 1385,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241129_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Su-30SM-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Su-30SM"
+    ],
+    "caption": "日本海で確認されたロシア軍の Su-30",
+    "basis": "統幕の発表の写真の説明「対象機（Ｓｕ－３０戦闘機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf",
+    "pdf_image": {
+      "page": 10,
+      "index": 2,
+      "released": "2025-12-09",
+      "crop": {
+        "x": 360,
+        "y": 70,
+        "w": 1240,
+        "h": 391
+      }
+    },
+    "width": 2093,
+    "height": 461,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf",
+    "retrieved": "2026-12-23",
+    "note": "PDF では 1 枚の写真が上下 3 つに分かれて入っていて、その中央。発表は「Su-30」とだけ書き、細かい型は書いていない"
+  },
+  {
+    "id": "RU-img-ac-Su-30SM-2",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Su-30SM"
+    ],
+    "caption": "日本海を飛ぶロシア軍の Su-30（右）と Tu-95 爆撃機",
+    "basis": "統幕の発表の写真の説明「対象機（Tu-95爆撃機及びSu-30戦闘機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "pdf_image": {
+      "page": 5,
+      "index": 1,
+      "released": "2025-01-30",
+      "crop": {
+        "x": 100,
+        "y": 260,
+        "w": 980,
+        "h": 280
+      }
+    },
+    "width": 1290,
+    "height": 813,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-01",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "retrieved": "2026-12-23",
+    "note": "発表は「Su-30」とだけ書き、細かい型は書いていない"
+  },
+  {
+    "id": "RU-img-ac-Su-34-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Su-34"
+    ],
+    "caption": "オホーツク海を飛ぶロシア軍の Su-34",
+    "basis": "統幕の発表の写真の説明「対象機（Ｓｕ－３４戦闘爆撃機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2020/p20200227_03.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 2,
+      "released": "2020-02-27",
+      "crop": {
+        "x": 640,
+        "y": 190,
+        "w": 880,
+        "h": 223
+      }
+    },
+    "width": 2199,
+    "height": 413,
+    "author": "防衛省統合幕僚監部",
+    "date": "2020-02",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2020/p20200227_03.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2020/p20200227_03.pdf",
+    "retrieved": "2026-12-23",
+    "note": "PDF では 1 枚の写真が上下 4 つに分かれて入っていて、その上から 2 つ目"
+  },
+  {
+    "id": "RU-img-ac-Tu-95-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Tu-95"
+    ],
+    "caption": "北海道の知床岬沖から宗谷海峡へ飛んだ Tu-95 爆撃機（2025 年 1 月 30 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Tu-95爆撃機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2025-01-30",
+      "crop": {
+        "x": 60,
+        "y": 330,
+        "w": 1900,
+        "h": 600
+      }
+    },
+    "width": 2016,
+    "height": 1402,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-01",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Tu-95-2",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Tu-95"
+    ],
+    "caption": "中国の H-6 と共同で飛んだ Tu-95 爆撃機（2024 年 11 月 30 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｔｕ－９５）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "pdf_image": {
+      "page": 9,
+      "index": 1,
+      "released": "2024-11-30",
+      "crop": {
+        "x": 240,
+        "y": 360,
+        "w": 860,
+        "h": 290
+      }
+    },
+    "width": 1392,
+    "height": 929,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-11",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241130_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Tu-142-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Tu-142"
+    ],
+    "caption": "日本海を飛ぶ Tu-142 哨戒機。尾翼の先に磁気探知機の棒が見える（2023 年 12 月 14 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｔｕ－１４２）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf",
+    "pdf_image": {
+      "page": 6,
+      "index": 1,
+      "released": "2023-12-14",
+      "crop": {
+        "x": 40,
+        "y": 350,
+        "w": 2140,
+        "h": 680
+      }
+    },
+    "width": 2208,
+    "height": 1388,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Tu-142-2",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Tu-142"
+    ],
+    "caption": "日本を回るように飛んだ Tu-142 哨戒機（2024 年 9 月 12 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ｔｕ－１４２哨戒機①）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240912_02.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-09-12",
+      "crop": {
+        "x": 320,
+        "y": 370,
+        "w": 1050,
+        "h": 340
+      }
+    },
+    "width": 1631,
+    "height": 989,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240912_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240912_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Il-38-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Il-38"
+    ],
+    "caption": "日本海を飛ぶ Il-38 哨戒機（2025 年 1 月 30 日）",
+    "basis": "統幕の発表の写真の説明「対象機（IL-38哨戒機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "pdf_image": {
+      "page": 6,
+      "index": 1,
+      "released": "2025-01-30",
+      "crop": {
+        "x": 90,
+        "y": 330,
+        "w": 1680,
+        "h": 540
+      }
+    },
+    "width": 1777,
+    "height": 1265,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-01",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Il-38-2",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Il-38"
+    ],
+    "caption": "背中に箱形のアンテナを立てた Il-38 哨戒機。改修型の Il-38N と見られる（2025 年 7 月 29 日）",
+    "basis": "統幕の発表の写真の説明「対象機（ＩＬ－３８哨戒機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250729_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2025-07-29",
+      "crop": {
+        "x": 200,
+        "y": 215,
+        "w": 500,
+        "h": 185
+      }
+    },
+    "width": 835,
+    "height": 580,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-07",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250729_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250729_01.pdf",
+    "retrieved": "2026-12-23",
+    "note": "発表は IL-38 とだけ書き、型は書いていない"
+  },
+  {
+    "id": "RU-img-ac-Il-20-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Il-20"
+    ],
+    "caption": "日本海を南下した Il-20 情報収集機（2023 年 9 月 15 日）",
+    "basis": "統幕の発表の写真の説明「対象機（ＩＬ－２０情報収集機②）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2023-09-15",
+      "crop": {
+        "x": 70,
+        "y": 360,
+        "w": 1980,
+        "h": 560
+      }
+    },
+    "width": 2062,
+    "height": 1412,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Il-20-2",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Il-20"
+    ],
+    "caption": "オホーツク海から太平洋へ出た Il-20 情報収集機（2023 年 9 月 15 日）",
+    "basis": "統幕の発表の写真の説明「対象機（ＩＬ－２０情報収集機①）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2023-09-15",
+      "crop": {
+        "x": 80,
+        "y": 280,
+        "w": 1500,
+        "h": 540
+      }
+    },
+    "width": 1687,
+    "height": 1166,
+    "author": "防衛省統合幕僚監部",
+    "date": "2023-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-A-50-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-A-50"
+    ],
+    "caption": "日本海で確認された A-50 早期警戒管制機（2025 年 12 月 9 日）",
+    "basis": "統幕の発表の写真の説明「対象機（Ａ－５０早期警戒管制機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf",
+    "pdf_image": {
+      "page": 8,
+      "index": 1,
+      "released": "2025-12-09",
+      "crop": {
+        "x": 280,
+        "y": 260,
+        "w": 450,
+        "h": 200
+      }
+    },
+    "width": 1040,
+    "height": 718,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-12",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20251209_05.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-Ka-27-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-Ka-27"
+    ],
+    "caption": "ステレグシチー級フリゲートから飛んだ Ka-27（2021 年 10 月、伊豆諸島の近く）",
+    "basis": "統幕の発表の写真の説明「ロシア海軍艦艇ステレグシチー級フリゲート搭載ヘリコプター Ｋａ－２７」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+    "pdf_image": {
+      "page": 7,
+      "index": 2,
+      "released": "2021-10-22",
+      "crop": {
+        "x": 320,
+        "y": 0,
+        "w": 1040,
+        "h": 536
+      }
+    },
+    "width": 1559,
+    "height": 536,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20211022_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "RU-img-ac-An-26-1",
+    "country": "RU",
+    "depicts": [
+      "RU-ac-An-26"
+    ],
+    "caption": "知床岬の領海の上空を飛んだロシアの An-26（2021 年 9 月 12 日、航空自衛隊撮影。機体の表記は民間の登録番号）",
+    "basis": "統幕の発表の写真の説明「対象機（Ａｎ－２６）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2021/p20210912_01.pdf",
+    "pdf_image": {
+      "page": 2,
+      "index": 1,
+      "released": "2021-09-12",
+      "crop": {
+        "x": 640,
+        "y": 440,
+        "w": 1260,
+        "h": 590
+      }
+    },
+    "width": 2199,
+    "height": 1649,
+    "author": "防衛省統合幕僚監部",
+    "date": "2021-09",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2021/p20210912_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2021/p20210912_01.pdf",
+    "retrieved": "2026-12-23",
+    "note": "胴体に民間の登録番号とロシア語の「飛行検査とシステム」の文字がある。発表は所属を書いていない"
   }
 ]

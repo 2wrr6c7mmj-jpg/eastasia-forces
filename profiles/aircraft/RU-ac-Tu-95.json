@@ -1,0 +1,69 @@
+{
+  "aircraft": "RU-ac-Tu-95",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Tu-95 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-js",
+      "name": "統合幕僚監部の発表の写真（2025 年 1 月 30 日・2026 年 11 月 19 日の Tu-95）を真横に近い姿として測った比率",
+      "url": "https://www.mod.go.jp/js/pdf/2026/p20261119_01.pdf"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "Tu-95MS の姿。主翼・尾翼・エンジンの位置は、機首がガラス張りの古い型を描いた Tu-95 の三面図から読み、機首・尾部と胴の下の覆いは統幕の写真に合わせた。全長は受油プローブの先まで。脚の位置と車輪の大きさは推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph-js",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと二重反転プロペラ・主脚の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "turret",
+      "name": "尾部の銃座",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・受油プローブ・覆い",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "レーダーの覆い",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}
