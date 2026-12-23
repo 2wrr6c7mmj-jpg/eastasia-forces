@@ -1,0 +1,52 @@
+{
+  "aircraft": "JP-ac-P-3C",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）P-3C の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "識別教範の P-3C の三面図から読み、データの全長・全幅・全高に合わせた。図は脚を上げた姿なので、脚と地面からの高さは推定。機首下のセンサーと主翼下の吊り下げ柱の位置も推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と MAD ブーム",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・センサー・投下口・吊り下げ柱",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

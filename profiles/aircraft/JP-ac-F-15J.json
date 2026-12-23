@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-F-15J",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）F-15 EAGLE の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "dv6872888",
+      "name": "米軍撮影の写真：2021 年 9 月、千歳基地を地上走行する F-15J の真横（形の確かめだけに使用）",
+      "url": "https://www.dvidshub.net/image/6872888",
+      "license": "米国政府の著作物（公有）。写真は載せない"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "1 人乗りの F-15J の形。三面図（F-15）を全長 19.43 m・全幅 13.05 m・全高 5.63 m に合わせて読んだ。三面図の天蓋は 2 人乗りに近い長い形なので、1 人乗りの短い形に直した。天蓋の枠と前脚の位置は、航空自衛隊の F-15J の真横の写真で確かめた。主脚と細部は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・機関砲・アンテナ・着陸拘束フック",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "dv6872888",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

@@ -31778,5 +31778,5360 @@
       }
     ],
     "note": "推力は中 WP の値の単位と意味（1 基か 2 基の合計か）が読み取れないので載せていない"
+  },
+  {
+    "id": "JP-ac-F-15J",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "制空戦闘機。昼夜・天候を問わず要撃に使う",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "F-15J",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "F-15J",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-15",
+          "kind": "designation"
+        },
+        "note": "航空自衛隊の表記",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "イーグル",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-15DJ",
+          "kind": "variant"
+        },
+        "note": "2 人乗り",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-15J改",
+          "kind": "variant"
+        },
+        "note": "近代化改修機を航空雑誌などがまとめて呼ぶ名。正式の名ではない",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-15MJ",
+          "kind": "variant"
+        },
+        "note": "近代化改修機の海外での呼び名",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Japanese Super Interceptor",
+          "kind": "variant"
+        },
+        "note": "68 機を対象にする能力向上型の、米国側の呼び名。略して JSI",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第2航空団 第201・第203飛行隊（千歳）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第6航空団 第303・第306飛行隊（小松）",
+        "note": "第303飛行隊は 2025 年 4 月から F-35A への更新が始まった（日 WP の F-35 の頁）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J",
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第5航空団 第305飛行隊（新田原）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第9航空団 第204・第304飛行隊（那覇）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第23飛行隊（新田原、教育）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "航空戦術教導団 飛行教導群（小松）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "飛行開発実験団（岐阜）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第1術科学校（浜松）",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "三菱重工業（ライセンス生産）",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "マクダネル・ダグラス",
+        "note": "原型機の開発元。最初の J 型 2 機と DJ 型 12 機を製造した",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "F-15C/D",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1980-06-04",
+        "note": "米国で造られた 1 号機",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1981-12-07",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 200,
+        "note": "2026 年 3 月 31 日の時点（防衛白書）。F-15J と F-15DJ の計。日 WP の 2025 年 3 月末の数も同じ。英 WP は 2020 年の内訳を F-15J 155 機・F-15DJ 45 機とする",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 213,
+        "role": "計",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 165,
+        "role": "F-15J",
+        "note": "完成品の輸入 2・ノックダウン 8・ライセンス生産 155。英 WP の派生型の節は 141 機と書き、計の 213 機と合わない",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 48,
+        "role": "F-15DJ",
+        "note": "完成品の輸入 12・ノックダウン 8・ライセンス生産 28。英 WP の派生型の節は 37 機と書く",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 1,
+            "max": 2
+          },
+          "note": "2 人乗りは F-15DJ",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 19.43,
+          "note": "日 WP は 19.4 m と丸める",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 13.05,
+          "note": "日 WP は 13.1 m と丸める",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.63,
+          "note": "日 WP は 5.6 m と丸める",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 56.5,
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 12700,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 20200,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 30845,
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 6100,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "F100-IHI-100 ターボファン ×2",
+          "role": "初めの機体",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "F100-IHI-220E ターボファン ×2",
+          "role": "生産の終わりごろの機体と、順に載せ替えた機体",
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 111.2,
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 77.62,
+          "role": "1 基・アフターバーナーなし",
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2.5,
+          "src": [
+            "JP-WE-F15J",
+            "JP-WJ-F15J"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2650,
+          "role": "高空",
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1450,
+          "role": "低空",
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 20000,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 19000,
+          "src": [
+            "JP-WJ-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1900,
+          "src": [
+            "JP-WJ-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 254,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 10,
+          "src": [
+            "JP-WE-F15J"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "JM61A1 20 mm 機関砲（940 発）"
+        },
+        "note": "右の主翼の付け根",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "99式空対空誘導弾（AAM-4・AAM-4B）"
+        },
+        "note": "中射程。改修した機体で使う",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "04式空対空誘導弾（AAM-5）"
+        },
+        "note": "短射程。改修した機体で使う",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "90式空対空誘導弾（AAM-3）"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-7F/M スパロー"
+        },
+        "note": "中射程",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-9L サイドワインダー"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "AGM-158B JASSM-ER"
+        },
+        "note": "能力向上型に載せる計画の長射程ミサイル。日 WP は JASSM とだけ書く",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "Mk 82 爆弾（500 ポンド）"
+        },
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "AN/APG-63 レーダー",
+        "role": "近代化改修の前",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/APG-63(V)1 レーダー",
+        "role": "近代化改修機",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/APG-82(V)1 AESA レーダー",
+        "role": "能力向上型（計画）",
+        "note": "2019 年に米国が売却を認めた品目",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "J/APR-4 レーダー警戒装置",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "J/ALQ-8 電波妨害装置",
+        "note": "DJ 型は載せていない",
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ヘルメット装着式表示装置（JHMCS）",
+        "role": "近代化改修機",
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "F-15J",
+          "text": "1 人乗り。165 機"
+        },
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-15DJ",
+          "text": "2 人乗りの訓練用。48 機。J/ALQ-8 など一部の機器を省く"
+        },
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "近代化改修機",
+          "text": "J-MSIP 機（電子機器を改めた中・後期の生産機）を対象に、レーダーと計算機を替え、AAM-4・AAM-5 やデータリンク（リンク 16）を使えるようにした。計画は試改修の 2 機を含めて 94 機"
+        },
+        "src": [
+          "JP-WJ-F15J"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "能力向上型（JSI）",
+          "text": "近代化改修を済ませた 1 人乗りの 68 機が対象。新しいレーダーと電子戦装置を載せ、長射程のミサイルを使えるようにする"
+        },
+        "src": [
+          "JP-WE-F15J",
+          "JP-WJ-F15J"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "諸元は 1 人乗りの F-15J のもの"
+  },
+  {
+    "id": "JP-ac-F-2",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "対艦攻撃を重視した多用途の戦闘機。開発時の区分は支援戦闘機",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "F-2",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "F-2",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "バイパーゼロ",
+          "kind": "nickname"
+        },
+        "note": "非公式の愛称",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "平成の零戦",
+          "kind": "nickname"
+        },
+        "note": "非公式の愛称",
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-2A",
+          "kind": "variant"
+        },
+        "note": "1 人乗り",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-2B",
+          "kind": "variant"
+        },
+        "note": "2 人乗り",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XF-2A",
+          "kind": "variant"
+        },
+        "note": "1 人乗りの試作機",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XF-2B",
+          "kind": "variant"
+        },
+        "note": "2 人乗りの試作機",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第7航空団 第3飛行隊（百里）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第8航空団 第6・第8飛行隊（築城）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第4航空団 第21飛行隊（松島、教育）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "飛行開発実験団（岐阜）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第1術科学校（浜松）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "三菱重工業",
+        "note": "主契約。ロッキード・マーティンが後ろの胴体や主翼の一部を受け持った",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "F-16C/D ブロック 40",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1995-10-07",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2000",
+        "note": "量産 1 号機の納入は 2000 年 9 月 25 日、最初の部隊の発足は同年 10 月 2 日（日 WP）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 90,
+        "role": "2026 年 3 月末",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 91,
+        "role": "2025 年 3 月末",
+        "note": "日 WP は試作機を含むと書く。同年 8 月 7 日に F-2A 1 機が墜落した",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 98,
+        "role": "計",
+        "note": "試作機 4 機を含む",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 62,
+        "role": "F-2A",
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 32,
+        "role": "F-2B",
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "試作機",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 1,
+            "max": 2
+          },
+          "note": "2 人乗りは F-2B",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 15.52,
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 10.8,
+          "role": "翼端の発射装置を含まない",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 11.13,
+          "role": "翼端の発射装置を含む",
+          "note": "英 WP は 11.125 m",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.96,
+          "note": "公式サイトは 5.0 m とする（日 WP）",
+          "src": [
+            "JP-WJ-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 34.84,
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 9527,
+          "role": "F-2A",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 9633,
+          "role": "F-2B",
+          "src": [
+            "JP-WE-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 13459,
+          "note": "外に何も付けない状態",
+          "src": [
+            "JP-WE-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 22100,
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "F110-IHI-129 ターボファン ×1",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 131.23,
+          "role": "アフターバーナー使用時",
+          "note": "英 WP は 131 kN",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 75.62,
+          "role": "アフターバーナーなし",
+          "note": "英 WP は 76 kN",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2,
+          "qualifier": "approx",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2124,
+          "src": [
+            "JP-WE-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 18000,
+          "src": [
+            "JP-WE-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 4000,
+          "role": "空輸時",
+          "src": [
+            "JP-WJ-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 830,
+          "note": "450 海里。ASM-2 を 4 発、AAM-3 を 2 発、600 ガロンの増槽を 2 本積んだとき。英 WP は 833 km 以上",
+          "src": [
+            "JP-WJ-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "src": [
+            "JP-WJ-F2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 8085,
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 11,
+          "note": "翼端 2・翼の下 8・胴体の下 1",
+          "src": [
+            "JP-WE-F2",
+            "JP-WJ-F2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "M61A2 20 mm 機関砲"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "93式空対艦誘導弾（ASM-2）"
+        },
+        "note": "最大 4 発",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "80式空対艦誘導弾（ASM-1）"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "ASM-3"
+        },
+        "note": "英 WP は武装に並べるが、日 WP は射程が短いため実戦配備されず、射程を延ばした型の開発に移ったと書く",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "99式空対空誘導弾（AAM-4）"
+        },
+        "note": "中射程。改修した機体で使う",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "04式空対空誘導弾（AAM-5）"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "90式空対空誘導弾（AAM-3）"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-7 スパロー"
+        },
+        "note": "中射程",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-9L サイドワインダー"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "JDAM・LJDAM 誘導爆弾"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "91式爆弾用誘導装置（GCS-1）付きの爆弾"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "Mk 82 爆弾（500 ポンド）"
+        },
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "ロケット弾",
+          "name": "70 mm ロケット弾"
+        },
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "J/APG-1 AESA レーダー",
+        "role": "初めの型",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "J/APG-2 AESA レーダー",
+        "role": "AAM-4 に対応した改修機",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "J/ASQ-2 統合電子戦システム",
+        "note": "F-2B では簡単にしてある",
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "J/AAQ-2 赤外線前方監視装置（外付け）",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/AAQ-33 スナイパー 照準ポッド",
+        "src": [
+          "JP-WE-F2",
+          "JP-WJ-F2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "F-2A",
+          "text": "1 人乗りの戦闘機。量産は 62 機"
+        },
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-2B",
+          "text": "2 人乗りの訓練用。量産は 32 機。後席の分だけ燃料と電子機器が少ない"
+        },
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "能力向上改修機",
+          "text": "計算機を新しくし、リンク 16 のデータリンクや LJDAM を使えるようにする。2020 年度から 2026 年度までの予算で 40 機分"
+        },
+        "src": [
+          "JP-WJ-F2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "寸法は F-2A のもの"
+  },
+  {
+    "id": "JP-ac-F-35",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "ステルスの多用途戦闘機",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "F-35",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "F-35",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-35A",
+          "kind": "variant"
+        },
+        "note": "ふつうの滑走路で離着陸する型",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-35B",
+          "kind": "variant"
+        },
+        "note": "短い距離で発艦し、垂直に着艦できる型。いずも型護衛艦で使う",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ライトニング II",
+          "kind": "nickname"
+        },
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第3航空団 第301・第302飛行隊（三沢、F-35A）",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第6航空団 第303飛行隊（小松、F-35A）",
+        "note": "2025 年 4 月に最初の 3 機が着いた",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第5航空団 臨時F-35B飛行隊（新田原、F-35B）",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ロッキード・マーティン",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "三菱重工業（日本での最終組み立て）",
+        "note": "日本の 5 号機から、小牧南工場で組み立てて検査する",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "X-35（実証機）",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2006-12-15",
+        "role": "F-35A",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2008-07-11",
+        "role": "F-35B",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2008-06-11",
+        "role": "F-35B",
+        "src": [
+          "JP-WE-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2018-01-26",
+        "role": "F-35A・航空自衛隊",
+        "note": "三沢基地に 1 機が着き、臨時の飛行隊に配備された日",
+        "src": [
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2019-03-29",
+        "role": "F-35A・航空自衛隊の初期の作戦能力の獲得",
+        "src": [
+          "JP-WE-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2025-08-07",
+        "role": "F-35B・航空自衛隊",
+        "note": "新田原基地に最初の 3 機が着いた日",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 46,
+        "role": "F-35A",
+        "note": "2026 年 3 月末。英 WP は 2025 年 12 月に A 型・B 型の計で 47 機とする",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 8,
+        "role": "F-35B",
+        "note": "2026 年 3 月末",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 1,
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 15.67,
+          "role": "F-35A",
+          "note": "英 WP は 51.4 フィート（15.7 m）",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 15.61,
+          "role": "F-35B",
+          "note": "英 WP は 51.2 フィート（15.6 m）",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 10.67,
+          "note": "35 フィート。F-35A・F-35B とも",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.39,
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4.36,
+          "role": "F-35B",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 42.74,
+          "note": "F-35A・F-35B とも",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 13290,
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 14651,
+          "role": "F-35B",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 14729,
+          "role": "F-35B",
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 22471,
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 31751,
+          "role": "F-35A",
+          "qualifier": "approx",
+          "note": "約 70,000 ポンド。英 WP の型の比較表は 31,800 kg 級",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 29900,
+          "role": "F-35A",
+          "note": "英 WP の諸元の節（65,918 ポンド）。同じ頁の比較表と合わない",
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 27216,
+          "role": "F-35B",
+          "qualifier": "approx",
+          "note": "約 60,000 ポンド。英 WP は 27,200 kg 級",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 8278,
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 6123,
+          "role": "F-35B",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "F135-PW-100 ターボファン ×1",
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "F135-PW-600 ターボファン ×1（胴体の前のリフトファンも回す）",
+          "role": "F-35B",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 191.27,
+          "role": "F-35A・アフターバーナー使用時",
+          "note": "英 WP は 43,000 ポンド（190 kN）",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 124.55,
+          "role": "F-35A・アフターバーナーなし",
+          "note": "英 WP は 28,000 ポンド（120 kN）",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 182.38,
+          "role": "F-35B・アフターバーナー使用時",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 120.1,
+          "role": "F-35B・アフターバーナーなし",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 1.6,
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 1931,
+          "qualifier": "approx",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1976,
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 15000,
+          "note": "50,000 フィート",
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 19240,
+          "note": "「最大上昇可能高度」。英 WP より 4 km ほど高い",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 2200,
+          "role": "F-35A",
+          "qualifier": "min",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2800,
+          "role": "F-35A",
+          "note": "英 WP の諸元の節。同じ頁の比較表は 2,200 km 以上",
+          "src": [
+            "JP-WE-F35"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1667,
+          "role": "F-35B",
+          "qualifier": "min",
+          "note": "英 WP は 1,700 km 以上と丸める",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1239,
+          "role": "F-35A",
+          "note": "機内の燃料だけで対地攻撃",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 935,
+          "role": "F-35B",
+          "note": "機内の燃料だけ。日 WP は「935 km を超える」とする",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "role": "F-35A",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7,
+          "role": "F-35B",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 8165,
+          "role": "F-35A",
+          "note": "英 WP は 8,200 kg・8,160 kg と丸める",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 6804,
+          "role": "F-35B",
+          "note": "英 WP は 6,800 kg と丸める",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 4,
+          "role": "機内の兵器倉",
+          "src": [
+            "JP-WE-F35",
+            "JP-WJ-F35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7,
+          "role": "機外",
+          "note": "主翼の下 6・胴体の下 1。英 WP は主翼の下の 6 か所だけを数える",
+          "src": [
+            "JP-WJ-F35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GAU-22/A 25 mm 機関砲（180 発）"
+        },
+        "note": "英 WP の本文は 182 発とも書く。F-35A だけ。F-35B は外付けのポッドを使う（220 発）",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-120 AMRAAM"
+        },
+        "note": "機内に積める。中射程",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "AIM-9X サイドワインダー"
+        },
+        "note": "短射程",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "JSM"
+        },
+        "note": "F-35A の機内に積める。F-35B の機内には入らない。英 WP は組み込みの途中と書く",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "JDAM 誘導爆弾"
+        },
+        "note": "F-35A は 2,000 ポンドの型を機内に 2 発",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "AN/APG-81 AESA レーダー",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/AAQ-40 EOTS（機首の下の光学照準装置）",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/AAQ-37 DAS（機体の周りの 6 か所の赤外線センサー）",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "AN/ASQ-239 電子戦装置",
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "F-35A",
+          "text": "ふつうの滑走路で離着陸する型。日本の取得の計画は 105 機"
+        },
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "F-35B",
+          "text": "下へ向くノズルとリフトファンで、短い距離の離陸と垂直の着陸ができる型。燃料と搭載量は A 型より少ない。日本の取得の計画は 42 機"
+        },
+        "src": [
+          "JP-WE-F35",
+          "JP-WJ-F35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は F-35A の形。F-35B は操縦席の後ろの背が盛り上がり、上に吸気の扉がある。武装は出典が機種の武装として挙げる物のうち主な物で、日本が取得した物の一覧ではない"
+  },
+  {
+    "id": "JP-ac-T-4",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "trainer",
+        "note": "中等練習機。連絡や曲技飛行にも使う",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "T-4",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "T-4",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ドルフィン",
+          "kind": "nickname"
+        },
+        "note": "非公式の愛称",
+        "src": [
+          "JP-WJ-T4"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XT-4",
+          "kind": "variant"
+        },
+        "note": "試作機",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "戦技研究仕様機",
+          "kind": "variant"
+        },
+        "note": "ブルーインパルスの機体",
+        "src": [
+          "JP-WJ-T4"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第1航空団 第31・第32教育飛行隊（浜松）",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第13飛行教育団（芦屋）",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "第4航空団 第11飛行隊「ブルーインパルス」（松島）",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "各地の戦闘機部隊と司令部支援飛行隊（連絡用）",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業",
+        "note": "主契約。三菱重工業・富士重工業が分担した",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1985-07-29",
+        "role": "試作機",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1988-06-28",
+        "role": "量産機",
+        "src": [
+          "JP-WE-T4"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1988-07-28",
+        "role": "部隊使用の承認",
+        "src": [
+          "JP-WJ-T4"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1988-09",
+        "role": "量産機の納入の始まり",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 208,
+        "role": "量産機",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "試作機",
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 13,
+          "role": "機首のピトー管を含む",
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 11.96,
+          "role": "胴体だけ",
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 9.94,
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.6,
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 21,
+          "note": "同じ頁の縦横比 4.7 と全幅から求めた面積に合う",
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 30.84,
+          "note": "全幅 9.94 m と合わせると縦横比が 3.2 になり、英 WP の 4.7 と合わない",
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 3700,
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3840,
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 7500,
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "F3-IHI-30 ターボファン ×2",
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 16.32,
+          "role": "1 基",
+          "note": "同じ頁の本文は 15.7 kN と書く",
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 16.4,
+          "role": "1 基",
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 0.907,
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 1038,
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1036,
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 15240,
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 14815,
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1668,
+          "role": "増槽 2 本",
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1297,
+          "role": "機内の燃料だけ",
+          "src": [
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 51,
+          "note": "日 WP は毎分 3,078 m",
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 7.33,
+          "note": "外に何も付けない状態",
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 3,
+          "note": "翼の下 2・胴体の下 1",
+          "src": [
+            "JP-WE-T4",
+            "JP-WJ-T4"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5,
+          "note": "諸元の節（翼の下 4・胴体の下 1）。同じ頁の本文は 3 か所と書く",
+          "src": [
+            "JP-WE-T4"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "XT-4",
+          "text": "試作機。飛行試験用に 4 機"
+        },
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "T-4",
+          "text": "量産型。練習機・連絡機"
+        },
+        "src": [
+          "JP-WE-T4",
+          "JP-WJ-T4"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "戦技研究仕様機",
+          "text": "ブルーインパルスの機体。風防の強化、方向舵の動く範囲の拡大、低い高度の警報装置、煙を出す装置などを加えた。機体の構造とエンジンは量産型と同じ"
+        },
+        "src": [
+          "JP-WJ-T4"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "固定の武装は無く、航空自衛隊では武装せずに使う"
+  },
+  {
+    "id": "JP-ac-P-1",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "asw",
+        "note": "固定翼の哨戒機。対潜・対水上の監視に使う",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "P-1",
+        "src": [
+          "JP-WJ-P1",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "P-1",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XP-1",
+          "kind": "variant"
+        },
+        "note": "試作機",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "P-X",
+          "kind": "designation"
+        },
+        "note": "開発中の計画の名",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-1",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WE-P1",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "海上自衛隊",
+        "src": [
+          "JP-WE-P1",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業",
+        "src": [
+          "JP-WE-P1",
+          "KHI-179"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2007-09-28",
+        "role": "XP-1",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2012-09-25",
+        "role": "量産 1 号機",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2013-03-29",
+        "note": "最初の 2 機が厚木航空基地に着いた日",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 40,
+        "note": "2026 年 3 月 31 日の時点",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 11,
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 38,
+          "src": [
+            "JP-WE-P1",
+            "KHI-179",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 35.4,
+          "src": [
+            "JP-WE-P1",
+            "KHI-179",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 12.1,
+          "src": [
+            "JP-WE-P1",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 79700,
+          "note": "川崎技報は 79.7 トンを「基本離陸重量」と書く",
+          "src": [
+            "JP-WE-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 60,
+          "role": "1 基",
+          "src": [
+            "JP-WE-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 996,
+          "role": "最大",
+          "note": "日 WP はマッハ 0.89 と併記。防衛白書の最大速度は概数で 450 ノット（時速約 830 km）",
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 833,
+          "role": "巡航",
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 13520,
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 8000,
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 2500,
+          "src": [
+            "JP-WE-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 9000,
+          "qualifier": "min",
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 8,
+          "role": "主翼の下",
+          "note": "ほかに胴体の中の爆弾倉（8 か所）がある",
+          "src": [
+            "JP-WE-P1",
+            "JP-WJ-P1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "IHI F7-10 ターボファン ×4",
+          "src": [
+            "JP-WE-P1",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対艦",
+          "name": "91 式空対艦誘導弾（ASM-1C）"
+        },
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "AGM-84 ハープーン"
+        },
+        "equipment": [
+          "US-eq-Harpoon"
+        ],
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "AGM-65 マーベリック"
+        },
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "97 式短魚雷"
+        },
+        "equipment": [
+          "JP-eq-Type-97-Torpedo"
+        ],
+        "src": [
+          "JP-WE-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "12 式短魚雷"
+        },
+        "equipment": [
+          "JP-eq-Type-12-Torpedo"
+        ],
+        "src": [
+          "JP-WE-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "Mk 46 短魚雷"
+        },
+        "equipment": [
+          "US-eq-Mk-46"
+        ],
+        "src": [
+          "JP-WE-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "対潜爆弾"
+        },
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "機雷",
+          "name": "機雷"
+        },
+        "src": [
+          "JP-WE-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "HPS-106 アクティブ・フェーズドアレイ・レーダー（東芝。アンテナ 3 面）",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "HAQ-2 光学・赤外線センサー",
+        "note": "ふだんは機首の中に納め、使うときに外へ出す",
+        "src": [
+          "JP-WE-P1",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "HSQ-102 磁気探知機（MAD。機尾の棒の中）",
+        "note": "カナダの CAE の ASQ-508(V) を三菱電機がライセンス生産",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "HLR-109B 電波探知装置（ESM）",
+        "note": "胴体の上の 2 つの半球形の覆い",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "HQA-7 音響処理装置",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ソノブイの投下口 38 個",
+        "note": "P-3C より 10 個少ないが、すべて機内から装填できる",
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "XP-1",
+          "text": "試作機。2 機がつくられた"
+        },
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-1",
+          "text": "試作 1 号機を 2015 年 6 月に改修した多用途機"
+        },
+        "src": [
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "電子作戦機",
+          "text": "電波情報と画像情報を遠くから集める機体。EP-3 の後継として 2024 年度から開発"
+        },
+        "src": [
+          "MF-224937",
+          "JP-WJ-P1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "2026 年 3 月に那覇へも配備が始まった。P-3C からの更新が続いている"
+  },
+  {
+    "id": "JP-ac-P-3C",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "asw",
+        "note": "海自は 1998 年ごろに呼び名を「対潜哨戒機」から「哨戒機」に改めた",
+        "src": [
+          "JP-WE-P3",
+          "JP-WJ-P3",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "P-3C",
+        "src": [
+          "JP-WJ-P3",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "P-3C",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-P3",
+          "JP-WJ-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "オライオン",
+          "kind": "nickname"
+        },
+        "note": "英語の Orion の読み",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "OP-3C",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "EP-3",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-3C",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-3D",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WP2026-S9",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "海上自衛隊",
+        "src": [
+          "JP-WE-P3",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業（ライセンス生産）",
+        "role": "98 機",
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ロッキード（米国）",
+        "role": "はじめの 3 機",
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "L-188 エレクトラ（ロッキードの旅客機）",
+        "src": [
+          "JP-WE-P3",
+          "JP-WJ-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1958-08-19",
+        "role": "P-3 の原型機 YP3V-1",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1968",
+        "role": "P-3C の原型機",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1981-12-25",
+        "role": "厚木への到着",
+        "note": "米国でつくられた 3 機",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1983-03-30",
+        "role": "最初の P-3C 部隊（第 6 航空隊）",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 24,
+        "role": "P-3C",
+        "note": "2026 年 3 月 31 日の時点",
+        "src": [
+          "JP-WP2026-S9",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 5,
+        "role": "EP-3",
+        "note": "2026 年の記事",
+        "src": [
+          "NN-P1DJI",
+          "GM-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "OP-3C",
+        "note": "2026 年の記事",
+        "src": [
+          "NN-P1DJI",
+          "GM-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 3,
+        "role": "UP-3D",
+        "note": "2026 年の記事",
+        "src": [
+          "NN-P1DJI",
+          "GM-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 1,
+        "role": "UP-3C",
+        "note": "2026 年の記事",
+        "src": [
+          "NN-P1DJI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 101,
+        "role": "海自が受け取った P-3C",
+        "note": "米国製 3 機と川崎重工業製 98 機",
+        "src": [
+          "JP-WJ-P3",
+          "NN-P1DJI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 11,
+          "note": "任務で変わる。UP-3C は最少 5 人、EP-3 は最多 15 人",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 35.61,
+          "note": "防衛白書は 35.6 m",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 30.38,
+          "note": "防衛白書は 30.4 m",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 10.27,
+          "note": "元の値は 10.274 m。日 WP と川崎技報は 10.3 m",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 120.77,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 27892,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 30300,
+          "src": [
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 61235,
+          "role": "通常",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 63390,
+          "role": "通常",
+          "src": [
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 64410,
+          "role": "過積載",
+          "note": "142,000 ポンド。日 WP は 64,000 kg と丸める",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3660,
+          "role": "1 基（ジェットの推力を含めた換算の出力）",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 761,
+          "role": "最大",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 607,
+          "role": "巡航",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 8600,
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 6751,
+          "role": "短魚雷 4 発と対艦ミサイル 4 発を積んだとき",
+          "src": [
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 8950,
+          "role": "空輸時",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 2491,
+          "note": "現場で 3 時間の哨戒をするとき",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 9.9,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 17.2,
+          "note": "元の値は 17 時間 12 分。エンジン 2 基だけを使うとき",
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 9100,
+          "src": [
+            "JP-WE-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 10,
+          "role": "主翼の下",
+          "note": "ほかに胴体の中の爆弾倉（8 か所）がある",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "アリソン T56-A-14 ターボプロップ ×4",
+          "note": "4 枚羽根のプロペラ",
+          "src": [
+            "JP-WE-P3",
+            "JP-WJ-P3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "短魚雷・対潜爆弾"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "AGM-84 ハープーン"
+        },
+        "equipment": [
+          "US-eq-Harpoon"
+        ],
+        "src": [
+          "JP-WE-P3",
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "機雷",
+          "name": "機雷"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "磁気探知機（MAD。機尾の棒の中）",
+        "src": [
+          "JP-WE-P3",
+          "JP-WJ-P3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ソノブイの投下口 48 個",
+        "note": "飛行中に機内から装填できるのは 3 個",
+        "src": [
+          "JP-WJ-P1",
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "合成開口レーダー・画像伝送装置・自動船舶識別装置",
+        "note": "後からの改修で追加",
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "OP-3C",
+          "text": "画像データ収集機。余った P-3C の 5 機を国内で改造した。1 機は 2014 年の大雪で格納庫の屋根が落ちて失われた"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "EP-3",
+          "text": "電子戦データ収集機。1991 年から 1998 年にかけて 5 機を用意した"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-3C",
+          "text": "装備試験機。1994 年に 1 機"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "UP-3D",
+          "text": "電子戦訓練支援機。1998 年から 2000 年にかけて 3 機"
+        },
+        "src": [
+          "JP-WJ-P3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "P-1 への更新が進み、数が減っている。EP-3 と OP-3C などの派生型は岩国の第 81 航空隊が使う"
+  },
+  {
+    "id": "JP-ac-US-2",
+    "country": "JP",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "sar",
+        "note": "水陸両用の救難飛行艇",
+        "src": [
+          "JP-WE-US2",
+          "JP-WJ-US2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "US-2",
+        "src": [
+          "JP-WJ-US2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "US-2",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-US2",
+          "JP-WJ-US2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "US-1A改",
+          "kind": "variant"
+        },
+        "note": "開発中の呼び名",
+        "src": [
+          "JP-WJ-US2",
+          "AW-305726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "US-2i",
+          "kind": "variant"
+        },
+        "note": "インド向けに提案された型",
+        "src": [
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WJ-US2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "海上自衛隊",
+        "src": [
+          "JP-WE-US2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "新明和工業",
+        "src": [
+          "JP-WE-US2",
+          "JP-WJ-US2",
+          "AW-305726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "US-1A 救難飛行艇",
+        "src": [
+          "JP-WE-US2",
+          "JP-WJ-US2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2003-12-18",
+        "src": [
+          "JP-WJ-US2",
+          "AW-305726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2007-03",
+        "note": "岩国の第 71 航空隊への配備。量産の 1 号機は 2009 年 2 月 19 日の納入",
+        "src": [
+          "JP-WJ-US2",
+          "AW-305726"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 7,
+        "note": "2026 年 3 月 31 日の時点",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 9,
+        "note": "試作の 2 機を含む。9 機目は 2026 年 2 月の納入",
+        "src": [
+          "NN-660076",
+          "AR-US2-2026"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 11,
+          "src": [
+            "JP-WE-US2",
+            "JP-WJ-US2",
+            "OPRF-US2",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 33.25,
+          "note": "防衛白書と製造者の資料は 33.3 m",
+          "src": [
+            "JP-WJ-US2",
+            "OPRF-US2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 33.46,
+          "src": [
+            "JP-WE-US2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 33.15,
+          "note": "防衛白書と製造者の資料は 33.2 m",
+          "src": [
+            "JP-WE-US2",
+            "JP-WJ-US2",
+            "OPRF-US2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 9.8,
+          "src": [
+            "JP-WE-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 10.06,
+          "src": [
+            "JP-WJ-US2",
+            "OPRF-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 135.8,
+          "src": [
+            "JP-WE-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 25630,
+          "src": [
+            "JP-WE-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 47700,
+          "role": "陸上",
+          "src": [
+            "JP-WE-US2",
+            "JP-WJ-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 43000,
+          "role": "水上",
+          "src": [
+            "JP-WJ-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 3424,
+          "role": "1 基",
+          "src": [
+            "JP-WE-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 580,
+          "role": "最大",
+          "src": [
+            "JP-WJ-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 560,
+          "role": "最大",
+          "src": [
+            "JP-WE-US2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 480,
+          "role": "巡航",
+          "note": "日 WP は約 470 km/h",
+          "src": [
+            "JP-WE-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 9150,
+          "qualifier": "min",
+          "note": "30,000 フィート。日 WP は、公表されていない値だと断っている",
+          "src": [
+            "JP-WJ-US2"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7195,
+          "src": [
+            "JP-WE-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 4500,
+          "src": [
+            "SM-OF2020",
+            "OPRF-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4700,
+          "src": [
+            "JP-WE-US2",
+            "JP-WJ-US2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "ロールス・ロイス AE2100J ターボプロップ ×4",
+          "note": "6 枚羽根のプロペラ。ほかに、翼へ空気を吹き出すための小型エンジン 1 基",
+          "src": [
+            "JP-WE-US2",
+            "JP-WJ-US2",
+            "SM-OF2020"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "sensors": [
+      {
+        "v": "前方監視赤外線装置（FLIR。三菱電機）",
+        "note": "前部胴体の左の扉から外へ出して使う",
+        "src": [
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "波高計",
+        "note": "波の高さと長さを自動で測る",
+        "src": [
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "US-1A改",
+          "text": "試作機の 2 機（9901・9902）。後に US-2 となった"
+        },
+        "src": [
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "US-2i",
+          "text": "インドへの輸出に向けて提案された型"
+        },
+        "src": [
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "消防飛行艇",
+          "text": "海や湖の上を滑りながら水をくみ、最大 15 トンを運ぶ案。検討の段階"
+        },
+        "src": [
+          "JP-WE-US2",
+          "JP-WJ-US2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "1 機（9905）は 2015 年 4 月の事故で失われ、試作 1 号機（9901）は 2024 年 8 月に除籍された"
+  },
+  {
+    "id": "JP-ac-C-1",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "transport",
+        "note": "中型の戦術輸送機",
+        "src": [
+          "JP-WE-C1",
+          "JP-WJ-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "C-1",
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "C-1",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-C1",
+          "JP-WJ-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XC-1",
+          "kind": "variant"
+        },
+        "note": "試作機",
+        "src": [
+          "JP-WJ-C1",
+          "AW-317290"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "EC-1",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "C-1FTB",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "note": "飛行を終えたのは 2025 年 3 月 14 日。防衛白書の 2026 年 3 月末の表にも行が無い",
+        "src": [
+          "JP-WJ-C1",
+          "AVIA-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-C1",
+          "JP-WJ-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業",
+        "role": "量産機",
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "日本航空機製造",
+        "role": "設計と試作の 2 機",
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1970-11-12",
+        "role": "試作 1 号機",
+        "src": [
+          "JP-WJ-C1",
+          "AW-312314"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1971-01-16",
+        "role": "試作 2 号機",
+        "src": [
+          "AW-317290",
+          "AVIA-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1973-04",
+        "role": "試験運用の始まり",
+        "src": [
+          "JP-WJ-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1976-02",
+        "role": "正規の運用の始まり",
+        "note": "1975 年 4 月から定期便に使った",
+        "src": [
+          "JP-WJ-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 7,
+        "role": "2022 年 3 月",
+        "src": [
+          "JP-WJ-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 2,
+        "role": "2025 年版の防衛白書",
+        "note": "飛行を終えた後も帳簿に残った数とみられる",
+        "src": [
+          "AVIA-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 31,
+        "note": "試作の 2 機を含む",
+        "src": [
+          "JP-WJ-C1",
+          "AW-317290",
+          "AVIA-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 5,
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1",
+            "AW-312314"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 29,
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 30.6,
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 9.99,
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 120.5,
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 23320,
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 23220,
+          "src": [
+            "JP-WE-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 45000,
+          "src": [
+            "JP-WJ-C1",
+            "AW-312314",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 38700,
+          "src": [
+            "JP-WE-C1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 64.5,
+          "role": "1 基",
+          "note": "英 WP は 64 kN",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 830,
+          "role": "最大",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 806,
+          "role": "最大（重さ 35,450 kg、高度 7,620 m）",
+          "src": [
+            "JP-WE-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 650,
+          "role": "巡航",
+          "note": "英 WP は 657 km/h",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 11600,
+          "note": "英 WP は 11,580 m",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 2400,
+          "role": "荷物なし",
+          "src": [
+            "JP-WJ-C1",
+            "AW-312314"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2185,
+          "role": "荷物 6.5 トン",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1500,
+          "role": "荷物 8 トン",
+          "src": [
+            "JP-WJ-C1",
+            "AW-312314"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3353,
+          "role": "燃料を最大に積み、荷物 2.3 トン",
+          "src": [
+            "JP-WE-C1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 17.75,
+          "src": [
+            "JP-WE-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 11900,
+          "role": "最大",
+          "src": [
+            "JP-WJ-C1",
+            "AW-312314"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 8100,
+          "role": "標準",
+          "note": "英 WP は 8,000 kg",
+          "src": [
+            "JP-WJ-C1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "プラット・アンド・ホイットニー JT8D-9 ターボファン ×2",
+          "src": [
+            "JP-WE-C1",
+            "JP-WJ-C1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "sensors": [
+      {
+        "v": "J/ALQ-5 電波妨害装置",
+        "role": "EC-1",
+        "note": "2011 年度からは能力を高めた J/ALQ-5 改",
+        "src": [
+          "JP-WJ-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "EC-1",
+          "text": "電子戦の訓練のために電波妨害装置を積んだ機体。量産機の 21 号機を改造した 1 機だけ。機首・胴体の後ろ・側面に大きなアンテナの覆いを持つ。2025 年 3 月 13 日に飛行を終えた"
+        },
+        "src": [
+          "JP-WJ-C1",
+          "AVIA-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "C-1FTB",
+          "text": "試作 1 号機を使った空中の試験機。P-1 のエンジンなどを試した。2025 年 3 月 14 日に飛行を終え、2026 年 3 月に解体された"
+        },
+        "src": [
+          "JP-WJ-C1",
+          "AVIA-C1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "飛鳥",
+          "text": "C-1 を基にした短距離離着陸の実験機。航空宇宙技術研究所が 1 機をつくった"
+        },
+        "src": [
+          "JP-WE-C1",
+          "JP-WJ-C1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "後継は C-2。立体は輸送型の姿で、EC-1 の形ではない"
+  },
+  {
+    "id": "JP-ac-C-2",
+    "country": "JP",
+    "service": "air",
+    "kind": [
+      {
+        "v": "transport",
+        "note": "大型の戦術輸送機",
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "C-2",
+        "src": [
+          "JP-WJ-C2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "C-2",
+          "kind": "designation"
+        },
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "C-X",
+          "kind": "designation"
+        },
+        "note": "開発中の計画の名",
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XC-2",
+          "kind": "variant"
+        },
+        "note": "試作機",
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "RC-2",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XEC-2",
+          "kind": "variant"
+        },
+        "src": [
+          "JP-WJ-C2",
+          "AVIA-XEC2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "EC-2",
+          "kind": "variant"
+        },
+        "note": "XEC-2 の通称",
+        "src": [
+          "JP-WE-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "ブルーホエール",
+          "kind": "nickname"
+        },
+        "note": "美保基地で付けられた愛称。英語で Blue Whale（シロナガスクジラ）",
+        "src": [
+          "JP-WJ-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "JP-WP2026-S9",
+          "JP-WE-C2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "航空自衛隊",
+        "src": [
+          "JP-WE-C2",
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "川崎重工業",
+        "src": [
+          "JP-WE-C2",
+          "KHI-179"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2010-01-26",
+        "role": "XC-2",
+        "src": [
+          "JP-WJ-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2018-02-08",
+        "role": "RC-2",
+        "note": "英 WP は 2018 年 2 月 6 日に改造されたと書く",
+        "src": [
+          "JP-WJ-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2026-03-17",
+        "role": "XEC-2",
+        "src": [
+          "NN-651959",
+          "AW-340132"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2017-03-28",
+        "role": "C-2",
+        "note": "美保基地の第 403 飛行隊に 3 機。量産 1 号機の引き渡しは 2016 年 6 月 30 日",
+        "src": [
+          "JP-WJ-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2020-10-01",
+        "role": "RC-2",
+        "src": [
+          "JP-WJ-C2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 18,
+        "note": "2026 年 3 月 31 日の時点。用途は「輸送」で、RC-2 の行は表に無い",
+        "src": [
+          "JP-WP2026-S9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 2,
+            "max": 5
+          },
+          "note": "日 WP は操縦士 2 人と空中輸送員 1 人とする",
+          "src": [
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 43.9,
+          "src": [
+            "JP-WE-C2",
+            "KHI-179",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 44.4,
+          "src": [
+            "JP-WE-C2",
+            "KHI-179",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 14.2,
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 240,
+          "src": [
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 69000,
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 141000,
+          "note": "英 WP は 141,400 kg",
+          "src": [
+            "JP-WJ-C2",
+            "KHI-179"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 265.7,
+          "role": "1 基",
+          "src": [
+            "JP-WE-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 222.4,
+          "role": "1 基",
+          "note": "元の値は 50,000 ポンド（22,680 kg）",
+          "src": [
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 0.82,
+          "role": "最大",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2",
+            "JP-WP2026-S9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 0.81,
+          "role": "巡航",
+          "src": [
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 920,
+          "role": "最大",
+          "src": [
+            "JP-WE-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 890,
+          "role": "巡航",
+          "src": [
+            "JP-WE-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 13100,
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 9800,
+          "role": "荷物なし",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7600,
+          "role": "荷物 20 トン",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5700,
+          "role": "荷物 30 トン",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4500,
+          "role": "荷物 36 トン",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 36000,
+          "role": "最大（荷重 2.25G まで）",
+          "note": "英 WP は最大 37.6 トンとも書く",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 32000,
+          "role": "荷重 2.5G まで",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "GE CF6-80C2K1F ターボファン ×2",
+          "src": [
+            "JP-WE-C2",
+            "JP-WJ-C2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "v": {
+          "name": "RC-2",
+          "text": "電波情報収集機。試作 2 号機を改造し、機首・胴体・尾翼にアンテナの覆いを足した。2020 年 10 月に入間基地へ配備。YS-11EB の後継で、4 機の計画"
+        },
+        "src": [
+          "JP-WE-C2",
+          "JP-WJ-C2",
+          "NN-651959"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "XEC-2（スタンド・オフ電子戦機）",
+          "text": "相手の武器が届かない遠くから電波を妨げる機体。量産 1 号機を改造し、2026 年 3 月 17 日に初飛行。同年 6 月に飛行開発実験団へ配備され、試験中"
+        },
+        "src": [
+          "JP-WJ-C2",
+          "NN-651959",
+          "AW-340132",
+          "AVIA-XEC2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "P-1 と同時に開発された。立体は輸送型の姿で、RC-2 の形ではない"
   }
 ]

@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-F-2",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）F-16 FIGHTING FALCON の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "lm",
+      "name": "ロッキード・マーティンの F-2 の頁の写真（試作機の斜め下、飛行中の真横、正面。形の確かめだけに使用）",
+      "url": "https://www.lockheedmartin.com/en-us/products/f-2.html",
+      "license": "写真は載せない（形の参照のみ）"
+    }
+  ],
+  "src": "lm",
+  "conf": "C",
+  "note": "1 人乗りの F-2A の形。胴の断面と高さは元になった F-16 の三面図、機首・天蓋・主翼・尾翼・腹びれの前後の位置は F-2 の写真から読み、全長 15.52 m・全幅 10.8 m・全高 4.96 m に合わせた。こうして作った主翼の面積は、諸元の 34.84 m2 と 2% ほどの差に収まる。脚の前後の位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レドーム・アンテナ・機関砲",
+      "src": "lm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼・腹びれ・制動傘の箱",
+      "src": "lm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と天蓋",
+      "src": "lm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の発射レール",
+      "src": "lm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "lm",
+      "conf": "C"
+    }
+  ]
+}
