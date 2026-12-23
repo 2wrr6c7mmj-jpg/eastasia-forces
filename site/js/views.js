@@ -9,7 +9,7 @@ import {
   link, sec, kv, claimsRow, head, rowNote, count, searchBox, filterForm, fText, fRef,
   sortClasses, shipRows, classRows,
 } from './parts.js';
-import { home, find, hullResults, homeHits } from './finder.js';
+import { home, find, hullResults, eqResults, homeHits } from './finder.js';
 import { searchAll, searchSections } from './search.js';
 import { book, srcSummaryHtml } from './book.js';
 
@@ -90,6 +90,7 @@ function guide() {
     sec('探す', `<ul class="plain">
 <li>艦種記号から：記号 → 艦級。記号は戦闘艦艇と補助艦艇に分けて並びます</li>
 <li>艦級から：艦種ごとの艦級。押すとその艦級の節へ移ります</li>
+<li>装備から：種類 → 装備 → 載せている艦級。ほかの国で載せている艦級も並びます。書き方の違う同じ装備は 1 つにまとめ、艦級ごとに出典の書き方を添えます。「性能あり」の付いた装備は、押すと性能の節へ移ります</li>
 <li>艦番号から：番号を打つか、桁の札を 1 桁ずつ押す</li>
 <li>基地から：基地 → 母港の個艦（中国は戦区 → 基地）</li>
 <li>部隊から：海軍から下の部隊へたどる</li>
@@ -150,7 +151,7 @@ export const VIEWS = {
   notfound: () => notfound(),
 };
 /** 絞り込みの結果だけを描く関数 */
-export const RESULTS = { search: searchResults, find: (db, p) => (p.by === 'hull' ? hullResults(db, p) : ''), 'home-hits': homeHits };
+export const RESULTS = { search: searchResults, find: (db, p) => (p.by === 'hull' ? hullResults(db, p) : p.by === 'eq' ? eqResults(db, p) : ''), 'home-hits': homeHits };
 
 /** route → { title, html } */
 export function render(db, route) {

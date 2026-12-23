@@ -56,7 +56,7 @@ function findHashes(d) {
   const out = ['#/find?by=nope'];
   for (const country of COUNTRY_CODES) {
     const f = (params) => findHash(country, params);
-    for (const by of ['type', 'class', 'hull', 'base', 'unit']) out.push(f({ by }));
+    for (const by of ['type', 'class', 'eq', 'hull', 'base', 'unit']) out.push(f({ by }));
     for (const g of bookOrder(d, country)) {
       out.push(f({ by: 'type', type: g.code }));
       for (const c of g.classes) out.push(f({ by: 'type', type: g.code, cls: c.id }), f({ by: 'class', cls: c.id }));
@@ -1644,9 +1644,9 @@ test('写真は各節（艦級・装備）の見出しのすぐ下、一番上�
   assert.ok(n > 10);
 });
 
-test('条件の画面：最初の画面は一番上に文字の検索（打つと候補）、その下に国と 5 つの探し方', () => {
+test('条件の画面：最初の画面は一番上に文字の検索（打つと候補）、その下に国と 6 つの探し方', () => {
   const html = page('#/').html;
-  assert.deepEqual(FIND_PATHS.map(([k]) => k), ['type', 'class', 'hull', 'base', 'unit']);
+  assert.deepEqual(FIND_PATHS.map(([k]) => k), ['type', 'class', 'eq', 'hull', 'base', 'unit']);
   for (const [k, t] of FIND_PATHS) assert.ok(html.includes(`<a class="path" href="#/find?by=${k}"><span class="t">${t}</span>`), k);
   assert.match(html, /form class="filters gsearch" data-go="search" data-live="home-hits"/);
   assert.ok(html.indexOf('gsearch') < html.indexOf('class="ctys"') && html.indexOf('class="ctys"') < html.indexOf('class="paths"'));
@@ -1940,7 +1940,7 @@ test('国：最初の画面で国を選べ、国ごとの隻数が分かる。�
   // 国の問いの無い最初の画面は中国
   assert.match(cty(page('#/').html), /<a class="cty" href="#\/" aria-current="true">中国</);
   // 探し方は国にあるものだけ（韓国は母港の記載が無いので「基地から」を出さない）
-  assert.deepEqual(pathsFor(d, 'CN').map(([k]) => k), ['type', 'class', 'hull', 'base', 'unit']);
+  assert.deepEqual(pathsFor(d, 'CN').map(([k]) => k), ['type', 'class', 'eq', 'hull', 'base', 'unit']);
   assert.ok(!pathsFor(d, 'KR').some(([k]) => k === 'base'));
   assert.ok(!page('#/?country=KR').html.includes('by=base'));
   assert.match(page('#/find?by=base&country=KR').html, /母港の記載のある艦はありません/);
@@ -2800,4 +2800,102 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
   assert.match(app, /foldsOf = \(el\) => \[\.\.\.el\.querySelectorAll\('details'\)\]/);
   assert.match(app, /folds: openOf\(foldsOf\(el\)\)/);
   assert.match(app, /window\.scrollTo\(0, r\.book \? 0 : seen\?\.y \?\? 0\);/);
+});
+
+// ---- 装備から探す ----
+
+import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys, SAME_AS } from '../site/js/gear.js';
+import { equipmentGroups, eqResults } from '../site/js/finder.js';
+
+test('装備のまとめ名：書き方の揺れは束ね、別の装備は束ねない。型の書かれていない物を見分ける', () => {
+  const same = (...l) => assert.equal(new Set(l.map(gearKey)).size, 1, l.map(gearKey).join('／'));
+  same('ファランクス CIWS', 'ファランクス 20 mm', '20 mm ファランクス Block 1B CIWS');
+  same('ハープーン', 'RGM-84 ハープーン', 'UGM-84L ハープーン Block II', 'サブ・ハープーン');
+  same('AN/SPS-49', 'AN/SPS-49(V)5 2 次元対空', 'SPS-49A(V)1');
+  same('Mk 45 Mod 4 127 mm/62', '127 mm/62 Mk 45 Mod 4');
+  same('OPS-28', 'OPS-28C/D');
+  const diff = (a, b) => assert.notEqual(gearKey(a), gearKey(b), `${a}・${b}`);
+  diff('Mk 48', 'Mk 48 魚雷'); // 発射機と魚雷
+  diff('Mk 41 VLS', 'Mk 48 Mod 2 VLS');
+  diff('SM-2MR', 'SM-3');
+  diff('SeaRAM', 'RAM 発射機');
+  diff('OQS-4', 'OQS-102 艦首');
+  diff('OPS-14', 'OPS-14/24'); // どちらか分からない
+  diff('トマホーク', 'トマホーク・ハープーン・Mk 48');
+  diff('Mk 46 魚雷', 'Mk 46 Mod 2 30 mm');
+  diff('AK-630', 'AK-306 CIWS');
+  for (const g of ['533 mm 魚雷発射管', '航海レーダー', '機雷', '37 mm', '曳航', 'VLS', '12.7 mm 機関銃']) assert.ok(isGeneric(gearKey(g)), g);
+  for (const g of ['89式魚雷', 'OPS-20', '雄風二型', 'カリブル', 'HU-606 533 mm 魚雷発射管', '66式 57 mm']) assert.ok(!isGeneric(gearKey(g)), g);
+});
+
+test('装備から：どの国でも選べ、艦級に載る武装・搭載機器のどれからも、その艦級に行ける', () => {
+  const d = db();
+  for (const country of COUNTRY_CODES) {
+    assert.ok(page(`#/?country=${country}`).html.includes('装備から'), country);
+    const listed = new Set(equipmentGroups(d, country).flatMap((g) => g.items.map((x) => x.key ?? x.id)));
+    for (const c of countryScope(d, country).classes) {
+      for (const claim of [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]) {
+        if (claim.equipment?.length) { for (const e of claim.equipment) assert.ok(listed.has(e), `${c.id} ${e}`); continue; }
+        const key = gearKey(claim.v.name);
+        assert.ok(listed.has(key), `${c.id} ${claim.v.name}`);
+        assert.ok(gearIndex(d).get(key).uses.some((u) => u.cls === c));
+      }
+    }
+  }
+  const eqh = (p) => hashOf('find', null, { by: 'eq', ...p });
+  assert.ok(hrefsIn(page('#/find?by=eq&country=JP').html).includes(eqh({ country: 'JP', g: 'gun' })));
+  assert.ok(hrefsIn(page('#/find?by=eq&country=JP&g=gun').html).includes(eqh({ country: 'JP', g: 'gun', eq: 'ファランクス CIWS' })));
+  const h3 = page(eqh({ country: 'JP', eq: 'トマホーク' })).html;
+  for (const u of gearIndex(d).get('トマホーク').uses) assert.ok(hrefsIn(h3).includes(`#/book/${u.cls.id}`), u.cls.id);
+  assert.match(h3, /<h2>米国 \d+<\/h2>/, 'ほかの国で載せている艦級も並べる');
+  assert.match(h3, /class="cf cf-/, '艦級ごとに確度の印を添える');
+  assert.ok(hrefsIn(page('#/find?by=eq&g=missile').html).includes('#/book/CN-eq-HHQ-9'), '性能まで調べた装備は長い頁の節へ');
+  assert.equal(gearEquipment(d, 'AK-630')?.id, 'RU-eq-AK-630');
+});
+
+test('装備から：打って絞ると、まとめ名・元の書き方・別名で当たる。文字は esc を通す', () => {
+  const d = db();
+  const r = (country, q) => eqResults(d, { by: 'eq', country, q });
+  assert.ok(r('JP', 'そんな装備は無い').includes('該当なし'));
+  assert.ok(r('JP', 'ファランクス').includes('ファランクス CIWS'));
+  assert.ok(r('KR', '海星').includes('SSM-700K'));
+  assert.ok(r('CN', '海紅旗').includes('#/book/CN-eq-HHQ-9"'));
+  assert.ok(!r('US', '<img src=x>').includes('<img'));
+  assert.equal(upOf(parseHash(hashOf('find', null, { by: 'eq', country: 'JP', g: 'gun', eq: 'AK-630' }))), '#/find?by=eq&country=JP&g=gun');
+  assert.ok(searchAll(d, 'トマホーク').gear.some((g) => g.key === 'トマホーク'), '全体の検索でも当たる');
+  assert.ok(homeHits(d, { q: 'トマホーク' }).includes('装備（載せている艦級）'));
+});
+
+test('艦級の節の武装・搭載機器の名前：性能の節の無い装備は、載せている艦級の一覧へ飛べる', () => {
+  assert.ok(hrefsIn(bookBody(db(), 'JP-cls-maya')).includes(hashOf('find', null, { by: 'eq', country: 'JP', eq: 'ファランクス CIWS' })));
+  assert.ok(!bookBody(db(), 'RU-cls-971').includes('>533 mm 魚雷発射管</a>'), '総称には付けない');
+});
+
+test('最初の画面の探し方の札：例の文が長い国でも、札の幅を画面の半分に収める（横にはみ出さない）', () => {
+  const css = readFileSync(join(ROOT, 'site/css/site.css'), 'utf8');
+  assert.match(css, /\.paths \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+});
+
+test('装備から：発射機などの名前の中に書かれた装備も、段を分けて並べる。部分一致では引かない', () => {
+  assert.deepEqual(innerKeys('Mk 41 VLS（SM-2 Block IIIB/IV・SM-3 Block IB・SM-6 Block I）').slice(0, 2), ['SM-2', 'SM-3']);
+  assert.deepEqual(innerKeys('トマホーク・ハープーン・Mk 48').sort(), ['Mk 48 魚雷', 'トマホーク', 'ハープーン'].sort());
+  assert.deepEqual(innerKeys('Mk 48 用 21 in 魚雷発射管'), ['Mk 48 魚雷']);
+  assert.deepEqual(innerKeys('Mk 46 Mod 2 30 mm'), []);
+  assert.deepEqual(innerKeys('SeaRAM'), []);
+  const d = db();
+  const has = (key, cls) => gearIndex(d).get(key).inside.some((u) => u.cls.id === cls);
+  for (const [k, c] of [['SM-2', 'KR-cls-KDX-III'], ['SM-3', 'KR-cls-KDX-III-B2'], ['SM-6', 'KR-cls-KDX-III-B2'], ['ESSM', 'JP-cls-murasame'], ['トマホーク', 'US-cls-SSN21'], ['Mk 48 魚雷', 'US-cls-SSN21'], ['海竜 戦術対地ミサイル', 'KR-cls-FFX-II'], ['AN/SQS-53', 'JP-cls-atago'], ['AN/SPQ-9', 'JP-cls-atago'], ['カリブル', 'RU-cls-971'], ['JM61R-MS 20 mm', 'JP-cls-enoshima'], ['Mk 141 ハープーン発射機', 'TW-cls-keelung']]) assert.ok(has(k, c), `${k} ${c}`);
+  for (const g of gearIndex(d).values()) for (const u of g.inside) assert.ok(!g.uses.some((x) => x.cls === u.cls), `${g.key} ${u.cls.id} が 2 つの段に出る`);
+  const html = page(hashOf('find', null, { by: 'eq', country: 'KR', eq: 'SM-2' })).html;
+  assert.match(html, /発射機などの名前の中に書かれている艦級 \d/);
+  assert.ok(hrefsIn(html).includes('#/book/KR-cls-KDX-III'));
+});
+
+test('装備から：性能の節へ結ぶのは確かめた名前だけ（NATO 名・混ざった呼び名の一致では結ばない）', () => {
+  const d = db();
+  for (const [k, id] of Object.entries(SAME_AS)) assert.ok(gearIndex(d).has(k) && d.byId.has(id), `${k} ${id}`);
+  for (const k of ['344型', '362型', 'Band Stand', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
+  // 撤去の注は出す
+  assert.match(page(hashOf('find', null, { by: 'eq', country: 'RU', eq: 'AK-630' })).html, /注：[^<]*撤去/);
+  assert.match(page(hashOf('find', null, { by: 'eq', country: 'KP', eq: 'Drum Tilt' })).html, /注：[^<]*外した/);
 });
