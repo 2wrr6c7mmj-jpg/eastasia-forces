@@ -1,0 +1,52 @@
+{
+  "aircraft": "JP-ac-U-125A",
+  "sources": [
+    {
+      "id": "arg",
+      "name": "Aircraft Recognition Guide の写真（ホーカー 800・U-125A）",
+      "url": "https://www.aircraftrecognitionguide.com/bae125-series",
+      "license": "形の確かめに見ただけ"
+    }
+  ],
+  "src": "arg",
+  "conf": "B",
+  "note": "同型のホーカー 800 のほぼ真横の写真から側面を読み、U-125A の写真で腹のレーダーの覆いと観測窓を足して、全長・全幅に合わせた。主翼の平面と胴の幅は諸元からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "arg",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "十字形の尾翼",
+      "src": "arg",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダーの覆い・窓・アンテナ",
+      "src": "arg",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "arg",
+      "conf": "C"
+    }
+  ]
+}

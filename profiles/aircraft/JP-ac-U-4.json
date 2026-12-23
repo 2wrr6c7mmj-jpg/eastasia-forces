@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-U-4",
+  "sources": [
+    {
+      "id": "g3",
+      "name": "NASA ラングレー研究所のガルフストリーム III の案内（2020 年）の側面図",
+      "url": "https://airbornescience.nasa.gov/sites/default/files/Gulfstream%20III%20Brochure%2C%202020%2C%20V7.pdf",
+      "license": "米国政府の資料"
+    },
+    {
+      "id": "ph-c20g",
+      "name": "ガルフストリーム IV（米海兵隊の C-20G）の写真（DVIDS、米軍撮影）",
+      "url": "https://www.dvidshub.net/image/4870198/mcas-kaneohe-bays-new-c-20g-gulfstream",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "g3",
+  "conf": "C",
+  "note": "ガルフストリーム IV の三面図が手に入らず、同じ胴体・尾翼を持つ III の側面図から読んで、主翼の前の胴を延ばした。平面の形は全幅・後退角・翼面積からの推定。右側の大きな貨物扉は U-4 の特徴で、位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "g3",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と先の小翼",
+      "src": "g3",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "ph-c20g",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "g3",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph-c20g",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph-c20g",
+      "conf": "C"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "aircraft": "JP-ac-TC-90",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "FM 44-80 のキングエアの三面図から読み、全長・全幅・全高に合わせた。図は初期のキングエアなので、客室の窓の数は TC-90 の写真に合わせた",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

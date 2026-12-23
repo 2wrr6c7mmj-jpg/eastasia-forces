@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-C-130",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） C-130 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-c130",
+      "name": "航空自衛隊の C-130H の写真（DVIDS、米軍撮影）",
+      "url": "https://www.dvidshub.net/image/10056869/bs27-1-kadena-teams-up-with-jasdf-aeromedical-evacuation",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "C-130H の姿。三面図は脚を上げて描いてあるので、全高 11.66 m に合わせて持ち上げ、脚を足した。翼の下の増槽の大きさと位置は推定。海上自衛隊の C-130R も機体の形はほぼ同じ",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と主脚の張り出し",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ（4 枚羽根）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tanks",
+      "name": "翼の下の増槽",
+      "src": "ph-c130",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph-c130",
+      "conf": "C"
+    }
+  ]
+}

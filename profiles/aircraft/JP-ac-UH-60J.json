@@ -1,0 +1,70 @@
+{
+  "aircraft": "JP-ac-UH-60J",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "空中受油中の航空自衛隊の UH-60J の写真（米空軍撮影、DVIDS）と、海上自衛隊機の写真を見て形を読んだ",
+      "url": "https://www.dvidshub.net/image/3516670/exercise-teak-jet",
+      "license": "米国政府の著作物（写真は載せていない）"
+    }
+  ],
+  "src": "ph",
+  "conf": "B",
+  "note": "空中受油の管を持つ航空自衛隊の姿。胴体・尾部・エンジン・脚は米陸軍の三面図（UH-60A）を下敷きに、機首の気象レーダーと赤外線センサー、増槽、受油の管を写真から足した。陸上自衛隊の UH-60JA には受油の管が無い",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・受油管・窓",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tanks",
+      "name": "増槽と支柱",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

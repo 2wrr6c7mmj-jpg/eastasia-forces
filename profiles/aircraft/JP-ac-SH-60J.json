@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-SH-60J",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）UH-60A の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "海上自衛隊の SH-60J 8295・8253・8271 号機の写真（seaforces.org に載る海上自衛隊の写真）を見て形を読んだ",
+      "url": "https://seaforces.org/marint/Japan-Maritime-Self-Defense-Force/AIRCRAFT/Mitsubishi-SH-60J.htm",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "B",
+  "note": "胴体・尾部・エンジンの並びは米陸軍の三面図（UH-60A）を下敷きに、SH-60J の真横の写真で尾輪・レーダー・ESM・磁気探知機などの位置を合わせた。左舷のソノブイの発射口は、SH-60B にならう 25 基という出典から推した位置に置いた。赤外線カメラの無い、艦載の姿とした。全長と全高は回転翼を含む値にそろえた",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・窓・兵装架",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

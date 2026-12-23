@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-T-5",
+  "sources": [
+    {
+      "id": "gar",
+      "name": "Global Aviation Resource の写真（小月、2013 年）",
+      "url": "https://www.globalaviationresource.com/v2/2014/04/18/aviation-feature-japan-pt-4-ozuki-and-hofu-kita-air-bases/",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "tn",
+      "name": "乗りものニュースの写真（ホワイトアローズ、2019 年）",
+      "url": "https://trafficnews.jp/photo/89447",
+      "license": "形の確かめに見ただけ"
+    }
+  ],
+  "src": "gar",
+  "conf": "C",
+  "note": "斜め前からの写真を胴の軸に合わせて回し、側面を読んで全長に合わせた。平面は斜め上からの写真から。胴の幅と地上の姿勢は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "gar",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "天蓋・アンテナ",
+      "src": "gar",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆いとプロペラ",
+      "src": "gar",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "tn",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "gar",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "gar",
+      "conf": "C"
+    }
+  ]
+}

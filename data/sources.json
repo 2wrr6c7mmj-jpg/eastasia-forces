@@ -17021,5 +17021,798 @@
     "retrieved": "2026-12-23",
     "lang": "ja",
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-WJ-SH60J",
+    "kind": "web",
+    "title": "日 WP「SH-60J (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/SH-60J_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-H60",
+    "kind": "web",
+    "title": "英 WP「Mitsubishi H-60」",
+    "url": "https://en.wikipedia.org/wiki/Mitsubishi_H-60",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-SH60K",
+    "kind": "web",
+    "title": "日 WP「SH-60K (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/SH-60K_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-SH60L",
+    "kind": "web",
+    "title": "日 WP「SH-60L (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/SH-60L_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-UH60J",
+    "kind": "web",
+    "title": "日 WP「UH-60J (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/UH-60J_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-AW101",
+    "kind": "web",
+    "title": "英 WP「AgustaWestland AW101」",
+    "url": "https://en.wikipedia.org/wiki/AgustaWestland_AW101",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-AW101",
+    "kind": "web",
+    "title": "日 WP「アグスタウェストランド AW101」",
+    "url": "https://ja.wikipedia.org/wiki/アグスタウェストランド_AW101",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-MHI-SH60K",
+    "kind": "web",
+    "title": "三菱重工「哨戒ヘリコプタ SH-60K」（製品の頁）",
+    "url": "https://www.mhi.com/jp/products/defense/sh60k_patrol_helicopter.html",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-SH60L",
+    "kind": "web",
+    "title": "三菱重工「SH-60L Maritime Patrol Helicopter」（製品の頁）",
+    "url": "https://www.mhi.com/business/products-services/space-defense/defense-aircraft/sh-60l-maritime-patrol-helicopter",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-SH60L-2021",
+    "kind": "web",
+    "title": "三菱重工「回転翼哨戒機（能力向上型）の試作機を納入」（2021-09-28）",
+    "url": "https://www.mhi.com/jp/news/21092802.html",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-SH60L-FF",
+    "kind": "web",
+    "title": "三菱重工「回転翼哨戒機（能力向上型）の飛行試験を開始」（2021-05-12）",
+    "url": "https://www.mhi.com/jp/news/21051201.html",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-UH60J",
+    "kind": "web",
+    "title": "三菱重工「救難ヘリコプタ UH-60J」（製品の頁）",
+    "url": "https://www.mhi.com/jp/business/products-services/space-defense/defense-aircraft/uh-60j-rescue-helicopter",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-UH60JA",
+    "kind": "web",
+    "title": "三菱重工「多用途ヘリコプタ UH-60JA」（製品の頁）",
+    "url": "https://www.mhi.com/jp/business/products-services/space-defense/defense-aircraft/uh-60ja-utility-helicopter",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-TR425",
+    "kind": "print",
+    "title": "三菱重工技報 第42巻第5号（2005年）「SH-60K 哨戒ヘリコプタの開発」",
+    "url": "https://www.mhi.com/jp/technology/review/sites/g/files/jwhtju2326/files/tr/pdf/425/425208.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MHI-TR624",
+    "kind": "print",
+    "title": "Mitsubishi Heavy Industries Technical Review Vol.62 No.4（2025年12月）「Development and Mass Production of SH-60L」",
+    "url": "https://www.mhi.com/technology/review/pdf/e624/e624110.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-KHI-MCH101",
+    "kind": "web",
+    "title": "川崎重工「MCH/CH-101 Helicopter」（製品の頁）",
+    "url": "https://global.kawasaki.com/en/mobility/air/helicopters/mch_101.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "公式の頁・発表。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MSDF-20240709",
+    "kind": "print",
+    "title": "海上幕僚監部「海上自衛隊のヘリコプター墜落事故について」（2024-07-09。航空事故調査報告書の概要）",
+    "url": "https://www.mod.go.jp/msdf/release/202407/20240709_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-TN-136687",
+    "kind": "web",
+    "title": "乗りものニュース「自衛隊最後の『ハデ派手ブラックホーク』後継はいったい何に？」（2024年12月）",
+    "url": "https://trafficnews.jp/post/136687",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-TN-130018",
+    "kind": "web",
+    "title": "乗りものニュース「海自ヘリSH-60K初の派生型『救難仕様』デビュー」（2023年12月）",
+    "url": "https://trafficnews.jp/post/130018",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-TN-133753",
+    "kind": "web",
+    "title": "乗りものニュース「南海の孤島に海自の最新救難ヘリが初配備」（2024年7月）",
+    "url": "https://trafficnews.jp/post/133753",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-MF-UH60JA",
+    "kind": "web",
+    "title": "Motor Fan「陸上自衛隊：多用途ヘリコプター『UH-60JA』、海自や空自でも救難機として運用中の高性能機体」",
+    "url": "https://motor-fan.jp/mf/article/42218/",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-NN-SH60L",
+    "kind": "web",
+    "title": "Naval News「Japan completes new SH-60L naval combat helicopter development」（2023-12-29）",
+    "url": "https://www.navalnews.com/naval-news/2023/12/japan-completes-new-sh-60l-naval-combat-helicopter-development/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-SF-MCH101",
+    "kind": "web",
+    "title": "seaforces.org「Kawasaki CH-101 / MCH-101」",
+    "url": "https://seaforces.org/marint/Japan-Maritime-Self-Defense-Force/AIRCRAFT/Kawasaki-MCH-101.htm",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-FG-MCH101",
+    "kind": "web",
+    "title": "FlightGlobal「Japan receives first MCH-101 for minesweeping mission」（2015-03-11）",
+    "url": "https://www.flightglobal.com/japan-receives-first-mch-101-for-minesweeping-mission/116193.article",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-WE-E2",
+    "kind": "web",
+    "title": "英 WP「Northrop Grumman E-2 Hawkeye」",
+    "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_E-2_Hawkeye",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-E2",
+    "kind": "web",
+    "title": "日 WP「E-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/E-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-E767",
+    "kind": "web",
+    "title": "英 WP「Boeing E-767」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_E-767",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-E767",
+    "kind": "web",
+    "title": "日 WP「E-767 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/E-767_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-KC767",
+    "kind": "web",
+    "title": "英 WP「Boeing KC-767」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_KC-767",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-KC767",
+    "kind": "web",
+    "title": "日 WP「KC-767 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/KC-767_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-KC46",
+    "kind": "web",
+    "title": "英 WP「Boeing KC-46 Pegasus」",
+    "url": "https://en.wikipedia.org/wiki/Boeing_KC-46_Pegasus",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-KC46",
+    "kind": "web",
+    "title": "日 WP「KC-46 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/KC-46_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-C130",
+    "kind": "web",
+    "title": "英 WP「Lockheed C-130 Hercules」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-C130",
+    "kind": "web",
+    "title": "日 WP「C-130 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/C-130_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-GIV",
+    "kind": "web",
+    "title": "英 WP「Gulfstream IV」",
+    "url": "https://en.wikipedia.org/wiki/Gulfstream_IV",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-GIV",
+    "kind": "web",
+    "title": "日 WP「ガルフストリーム IV」",
+    "url": "https://ja.wikipedia.org/wiki/ガルフストリーム_IV",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-PLAN2026",
+    "kind": "print",
+    "title": "「防衛力整備計画」（2026-12-18 閣議決定）",
+    "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/boueiryoku_seibi_keikaku.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-357012",
+    "kind": "web",
+    "title": "Aviation Wire「空自KC-767、用途廃止へ 世界で8機のみ、KC-46Aの取得推進」（2026-12-19）",
+    "url": "https://www.aviationwire.jp/archives/357012",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-355127",
+    "kind": "web",
+    "title": "Aviation Wire「KC-46、米空軍から15機追加受注 世界で203機に」（2026-11-25）",
+    "url": "https://www.aviationwire.jp/archives/355127",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-346168",
+    "kind": "web",
+    "title": "Aviation Wire「空自KC-46A、百里基地に5機配備へ 滑走路延長」（2026-06-26）",
+    "url": "https://www.aviationwire.jp/archives/346168",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-662004",
+    "kind": "web",
+    "title": "乗りものニュース「海自唯一の4発輸送機の後継はどれに？」（2026-05-05）",
+    "url": "https://trafficnews.jp/post/662004",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-599621",
+    "kind": "web",
+    "title": "乗りものニュース「海自の輸送機、後継機選定へ」（2025-10-30）",
+    "url": "https://trafficnews.jp/post/599621",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-644325",
+    "kind": "web",
+    "title": "乗りものニュース「空自、E-2C/D の機内を公開」（2026-03-16）",
+    "url": "https://trafficnews.jp/post/644325",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-130132",
+    "kind": "web",
+    "title": "乗りものニュース「空自の飛行警戒管制部隊、創設 40 周年」（2023-12-26）",
+    "url": "https://trafficnews.jp/post/130132/4",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-116538",
+    "kind": "web",
+    "title": "乗りものニュース「空自の KC-767 がウクライナ向けの物資を運んだ理由」（2022-03-12）",
+    "url": "https://trafficnews.jp/post/116538/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-643043",
+    "kind": "web",
+    "title": "乗りものニュース「KC-767 がモルディブへ出発」（2026-03-11）",
+    "url": "https://trafficnews.jp/post/643043",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-127361",
+    "kind": "web",
+    "title": "乗りものニュース「日本とイタリアの KC-767」（2023-08-06）",
+    "url": "https://trafficnews.jp/post/127361",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-88292",
+    "kind": "web",
+    "title": "乗りものニュース「KC-46A と KC-767 の違い」（2019-08-04）",
+    "url": "https://trafficnews.jp/post/88292/2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "TN-102231",
+    "kind": "web",
+    "title": "乗りものニュース「空自の要人機 U-4」（2020-11-27）",
+    "url": "https://trafficnews.jp/post/102231",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "JW-60202",
+    "kind": "web",
+    "title": "航空新聞社「空自、パラオ・フィリピンで U-4 の運航訓練」（2023-01-12）",
+    "url": "https://www.jwing.net/news/60202",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "JP-WE-T5",
+    "kind": "web",
+    "title": "英 WP「Fuji T-5」",
+    "url": "https://en.wikipedia.org/wiki/Fuji_T-5",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-T5",
+    "kind": "web",
+    "title": "日 WP「T-5 (練習機)」",
+    "url": "https://ja.wikipedia.org/wiki/T-5_(練習機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-T7",
+    "kind": "web",
+    "title": "英 WP「Fuji T-7」",
+    "url": "https://en.wikipedia.org/wiki/Fuji_T-7",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-T7",
+    "kind": "web",
+    "title": "日 WP「T-7 (練習機)」",
+    "url": "https://ja.wikipedia.org/wiki/T-7_(練習機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-H400",
+    "kind": "web",
+    "title": "英 WP「Hawker 400」",
+    "url": "https://en.wikipedia.org/wiki/Hawker_400",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-KA",
+    "kind": "web",
+    "title": "英 WP「Beechcraft King Air」",
+    "url": "https://en.wikipedia.org/wiki/Beechcraft_King_Air",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-TC90",
+    "kind": "web",
+    "title": "日 WP「TC-90 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/TC-90_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-H800",
+    "kind": "web",
+    "title": "英 WP「Hawker 800」",
+    "url": "https://en.wikipedia.org/wiki/Hawker_800",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-U125",
+    "kind": "web",
+    "title": "日 WP「U-125 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/U-125_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-RQ4",
+    "kind": "web",
+    "title": "英 WP「Northrop Grumman RQ-4 Global Hawk」",
+    "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_RQ-4_Global_Hawk",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-RQ4",
+    "kind": "web",
+    "title": "日 WP「RQ-4 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/RQ-4_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-MQ9",
+    "kind": "web",
+    "title": "英 WP「General Atomics MQ-9 Reaper」",
+    "url": "https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-VBAT",
+    "kind": "web",
+    "title": "英 WP「Shield AI MQ-35 V-BAT」",
+    "url": "https://en.wikipedia.org/wiki/Shield_AI_MQ-35_V-BAT",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-LR2",
+    "kind": "web",
+    "title": "日 WP「LR-2」",
+    "url": "https://ja.wikipedia.org/wiki/LR-2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WB-LR2",
+    "kind": "web",
+    "title": "Weblio 辞書「LR-2」（陸上自衛隊装備品ギャラリーの転載の部分）",
+    "url": "https://www.weblio.jp/content/lr2",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "陸上自衛隊の装備の紹介。事実（値）だけを使う"
+  },
+  {
+    "id": "JP-TX-K350I",
+    "kind": "print",
+    "title": "Beechcraft「King Air 350i Product Card」",
+    "url": "https://africair.com/wp-content/uploads/2018/02/King_Air_350i_ProductCard.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "製造者の資料。事実（値）だけを使う"
+  },
+  {
+    "id": "JP-MOD-T400-2021",
+    "kind": "print",
+    "title": "防衛省「航空自衛隊美保基地から浜松基地への第41教育飛行隊の移動について」（2021 年 10 月）",
+    "url": "https://www.mod.go.jp/rdb/s-kanto/effort/adjustment/images/031008_t400rensyuuki.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-MOD-KANOYA2025",
+    "kind": "print",
+    "title": "防衛省「滞空型UAV（シーガーディアン）の鹿屋航空基地への配備について」（2025 年 8 月）",
+    "url": "https://www.mod.go.jp/rdb/kyushu/effort/info/kanoya/pdf/070829uav.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-MOD-YOSAN2027R",
+    "kind": "print",
+    "title": "防衛省「令和9年度概算要求の概要」（2026-08-31）",
+    "url": "https://www.mod.go.jp/j/budget/yosan_gaiyo/fy2027/yosan_20260831.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-ASDF-20260306",
+    "kind": "print",
+    "title": "航空幕僚監部「新潟救難隊所属U-125Aに係る事故調査結果について」（2026-03-06）",
+    "url": "https://www.mod.go.jp/asdf/news/20260306.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-ASDF-20260428",
+    "kind": "print",
+    "title": "航空幕僚監部「Japan-U.S. Bilateral Search and Rescue Training (Cope Angel 26)」（2026-04-28）",
+    "url": "https://www.mod.go.jp/asdf/news/20260428E.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-ASDF-20260918",
+    "kind": "print",
+    "title": "航空幕僚監部「三沢基地所属RQ-4B（グローバルホーク）の墜落について（第5報）」（2026-09-18）",
+    "url": "https://www.mod.go.jp/asdf/news/20260918-1.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JP-JS-20261113",
+    "kind": "print",
+    "title": "統合幕僚監部「令和8年10月の急患輸送実績について」（2026-11-13）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20261113_05.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "note": "速報値。LR-2 の 7 件は明細から数えた"
+  },
+  {
+    "id": "AW-313705",
+    "kind": "web",
+    "title": "Aviation Wire の記事（次期初等練習機に T-6 を選定、2024-11-29）",
+    "url": "https://www.aviationwire.jp/archives/313705",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "AW-350580",
+    "kind": "web",
+    "title": "Aviation Wire の記事（空自の RQ-4B、鳥取沖で墜落と推定、2026-09-15）",
+    "url": "https://www.aviationwire.jp/archives/350580",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "AW-352928",
+    "kind": "web",
+    "title": "Aviation Wire の記事（RQ-4B の機体の引き揚げの終了、2026-10-23 の発表）",
+    "url": "https://www.aviationwire.jp/archives/352928",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-134174",
+    "kind": "web",
+    "title": "乗りものニュースの記事（TC-90・LC-90 の後継、2024-08）",
+    "url": "https://trafficnews.jp/post/134174",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-112223",
+    "kind": "web",
+    "title": "乗りものニュースの記事（第41教育飛行隊の浜松への移動、2021-11）",
+    "url": "https://trafficnews.jp/post/112223",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-671192",
+    "kind": "web",
+    "title": "乗りものニュースの記事（LR-2 の南大東島からの急患輸送、2026-05）",
+    "url": "https://trafficnews.jp/post/671192",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-548034",
+    "kind": "web",
+    "title": "乗りものニュースの記事（航空救難団、2025-05）",
+    "url": "https://trafficnews.jp/post/548034",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-126727",
+    "kind": "web",
+    "title": "乗りものニュースの記事（自衛隊向け RQ-4B の 3 番機、2023-06-30）",
+    "url": "https://trafficnews.jp/post/126727",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-123340",
+    "kind": "web",
+    "title": "乗りものニュースの記事（偵察航空隊の新編、2022-12）",
+    "url": "https://trafficnews.jp/post/123340",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-501259",
+    "kind": "web",
+    "title": "乗りものニュースの記事（海自の MQ-9B の取得、2024-12）",
+    "url": "https://trafficnews.jp/post/501259",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-501419",
+    "kind": "web",
+    "title": "乗りものニュースの記事（海自の艦載型の小型 UAV、2024-12）",
+    "url": "https://trafficnews.jp/post/501419",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-614417",
+    "kind": "web",
+    "title": "乗りものニュースの記事（海自の VBAT 初号機の納品、2025-12）",
+    "url": "https://trafficnews.jp/post/614417",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "TN-673117",
+    "kind": "web",
+    "title": "乗りものニュースの記事（海自の V-BAT の艦上実習、2026-06）",
+    "url": "https://trafficnews.jp/post/673117",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "NN-AEW-202606",
+    "kind": "web",
+    "title": "Naval News「Japan considers AEW radar pod for MQ-9B SeaGuardian drones」（2026-06-09）",
+    "url": "https://www.navalnews.com/naval-news/2026/06/japan-considers-aew-radar-pod-for-mq-9b-seaguardian-drones/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "DM-U125A-2023",
+    "kind": "web",
+    "title": "Defense Mirror「Japan to Replace U-125A Planes with Satellite-based Radio Equipment for SAR Missions」（2023-01）",
+    "url": "https://defensemirror.com/news/33393/Japan_to_Replace_U_125A_Planes_with_Satellite_based_Radio_Equipment_for_SAR_Missions",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文は載せない"
   }
 ]

@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-MQ-9B",
+  "sources": [
+    {
+      "id": "mod",
+      "name": "防衛省の説明資料（鹿屋、2025 年 8 月）の写真と諸元",
+      "url": "https://www.mod.go.jp/rdb/kyushu/effort/info/kanoya/pdf/070829uav.pdf",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "dv1",
+      "name": "米軍の写真（DVIDS、MQ-9 シーガーディアン、2021 年）",
+      "url": "https://www.dvidshub.net/image/6611007",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    }
+  ],
+  "src": "mod",
+  "conf": "C",
+  "note": "防衛省の資料のほぼ真横の写真から側面を読み、全長に合わせた。主翼の平面は諸元と斜め上の写真からの推定。腹の下に海洋監視レーダーの覆いを付けた姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "mod",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の小翼",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字尾翼と腹びれ",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レーダーの覆い・旋回塔・アンテナ",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "mod",
+      "conf": "C"
+    }
+  ]
+}

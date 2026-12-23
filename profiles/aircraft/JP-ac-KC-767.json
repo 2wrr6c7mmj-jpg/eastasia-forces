@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-KC-767",
+  "sources": [
+    {
+      "id": "b767",
+      "name": "ボーイングの空港計画用の資料 D6-58328（2021 年）767-200・-200ER の 3 面の寸法図",
+      "url": "https://aviation.hawaii.gov/wp-content/uploads/2025/06/767.pdf",
+      "license": "数を読むためだけに使った（図の転載なし）"
+    },
+    {
+      "id": "ph",
+      "name": "航空自衛隊の KC-767 の写真（乗りものニュース、2022・2023 年）",
+      "url": "https://trafficnews.jp/photo/116538",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "b767",
+  "conf": "B",
+  "note": "機体は 767-200ER の寸法図から読み、機尾の下の給油ブームと遠隔視認装置を写真を見て足した。ブームはたたんだ姿",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "boom",
+      "name": "給油ブームと視認装置",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

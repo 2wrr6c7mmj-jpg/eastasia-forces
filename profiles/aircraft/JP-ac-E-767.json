@@ -1,0 +1,64 @@
+{
+  "aircraft": "JP-ac-E-767",
+  "sources": [
+    {
+      "id": "b767",
+      "name": "ボーイングの空港計画用の資料 D6-58328（2021 年）767-200・-200ER の 3 面の寸法図",
+      "url": "https://aviation.hawaii.gov/wp-content/uploads/2025/06/767.pdf",
+      "license": "数を読むためだけに使った（図の転載なし）"
+    },
+    {
+      "id": "ph",
+      "name": "航空自衛隊の E-767 の写真（DVIDS、米軍撮影、2025 年。円盤の前後の位置は乗りものニュースの写真でも確かめた）",
+      "url": "https://www.dvidshub.net/image/9127425/jasdf-e-767-arrives-red-flag-alaska-25-2",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "b767",
+  "conf": "B",
+  "note": "機体は 767-200ER の寸法図から読み、背中の回転レドーム（直径 9.14 m・厚さ 1.83 m）と支柱を写真を見て足した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "b767",
+      "conf": "B"
+    },
+    {
+      "node": "rotodome",
+      "name": "回転レドームと支柱",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

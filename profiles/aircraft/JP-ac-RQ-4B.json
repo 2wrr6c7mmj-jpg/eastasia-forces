@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-RQ-4B",
+  "sources": [
+    {
+      "id": "dv1",
+      "name": "米軍の写真（DVIDS、三沢の RQ-4B、2022 年）",
+      "url": "https://www.dvidshub.net/image/7090963",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    },
+    {
+      "id": "dv2",
+      "name": "米軍の写真（DVIDS、地上走行の RQ-4、2023 年）",
+      "url": "https://www.dvidshub.net/image/7824946",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    }
+  ],
+  "src": "dv1",
+  "conf": "C",
+  "note": "斜め前・斜め横の写真から比を読み、諸元の全長・全幅・全高に合わせた。主翼と V 字尾翼の平面は諸元と写真からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "背のエンジン",
+      "src": "dv2",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字尾翼",
+      "src": "dv2",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "センサーの覆い・アンテナ",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv1",
+      "conf": "C"
+    }
+  ]
+}
