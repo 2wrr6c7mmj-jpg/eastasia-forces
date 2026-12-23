@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-P-1",
+  "sources": [
+    {
+      "id": "dv",
+      "name": "米軍の写真（DVIDS 8525543・8512428・8512438、2024 年のハワイの P-1）",
+      "url": "https://www.dvidshub.net/image/8525543",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "khi",
+      "name": "川崎技報 第 179 号（2018 年）の P-1・C-2 の記事の絵（P-1 と C-2 の共通の部分の図）",
+      "url": "https://global.kawasaki.com/en/corp/rd/magazine/179/pdf/n179en13.pdf",
+      "license": "著作権あり（形の確かめに見ただけ）"
+    }
+  ],
+  "src": "dv",
+  "conf": "C",
+  "note": "三面図が手に入らないので、横と前から撮った写真の比を読み、データの全長・全幅・全高に合わせて組んだ。主翼と水平尾翼の平面の形は写真と川崎技報の絵からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と MAD ブーム",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "khi",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン 4 基",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・レーダー・アンテナ",
+      "src": "dv",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv",
+      "conf": "C"
+    }
+  ]
+}

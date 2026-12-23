@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-C-1",
+  "sources": [
+    {
+      "id": "aw",
+      "name": "Aviation Wire の記事（2024 年 11 月）に載る C-1 の写真（形を読んだだけで、写真は載せていない）",
+      "url": "https://www.aviationwire.jp/archives/312314",
+      "license": "著作権あり（形の確かめに見ただけ）"
+    },
+    {
+      "id": "tn",
+      "name": "乗りものニュースの記事（2020 年 11 月）に載る C-1 の正面の写真（形を読んだだけで、写真は載せていない）",
+      "url": "https://trafficnews.jp/post/101824",
+      "license": "著作権あり（形の確かめに見ただけ）"
+    }
+  ],
+  "src": "aw",
+  "conf": "C",
+  "note": "三面図が手に入らないので、横・前・斜め下から撮った写真の比を読み、データの全長・全幅・全高と、胴体の直径 3.8 m・主翼の後退角 20 度に合わせて組んだ。輸送型の姿で、機首と胴体に大きな膨らみのある EC-1 の形ではない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と主脚の張り出し",
+      "src": "aw",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "aw",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン 2 基",
+      "src": "tn",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "T 字の尾翼",
+      "src": "aw",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・レーダー覆いの継ぎ目",
+      "src": "aw",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "tn",
+      "conf": "C"
+    }
+  ]
+}

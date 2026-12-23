@@ -16660,5 +16660,366 @@
     "retrieved": "2026-12-23",
     "lang": "en",
     "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JP-WE-F15J",
+    "kind": "web",
+    "title": "英 WP「Mitsubishi F-15J」",
+    "url": "https://en.wikipedia.org/wiki/Mitsubishi_F-15J",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-F15J",
+    "kind": "web",
+    "title": "日 WP「F-15J (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-15J_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-F2",
+    "kind": "web",
+    "title": "英 WP「Mitsubishi F-2」",
+    "url": "https://en.wikipedia.org/wiki/Mitsubishi_F-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-F2",
+    "kind": "web",
+    "title": "日 WP「F-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-F35",
+    "kind": "web",
+    "title": "英 WP「Lockheed Martin F-35 Lightning II」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-F35",
+    "kind": "web",
+    "title": "日 WP「F-35 (戦闘機)」",
+    "url": "https://ja.wikipedia.org/wiki/F-35_(戦闘機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-T4",
+    "kind": "web",
+    "title": "英 WP「Kawasaki T-4」",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_T-4",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-T4",
+    "kind": "web",
+    "title": "日 WP「T-4 (練習機)」",
+    "url": "https://ja.wikipedia.org/wiki/T-4_(練習機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WP2026-S9",
+    "kind": "web",
+    "title": "防衛省『令和8年版 防衛白書』資料9「主要航空機の保有数・性能諸元」",
+    "url": "https://www.mod.go.jp/j/press/wp/wp2026/backdata/siryo09.csv",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "note": "2026 年 3 月 31 日現在の国有財産台帳の数。速度はノットの概数"
+  },
+  {
+    "id": "JP-WE-P1",
+    "kind": "web",
+    "title": "英 WP「Kawasaki P-1」",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_P-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-P1",
+    "kind": "web",
+    "title": "日 WP「P-1 (哨戒機)」",
+    "url": "https://ja.wikipedia.org/wiki/P-1_(哨戒機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-P3",
+    "kind": "web",
+    "title": "英 WP「Lockheed P-3 Orion」",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_P-3_Orion",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-P3",
+    "kind": "web",
+    "title": "日 WP「P-3 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/P-3_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-US2",
+    "kind": "web",
+    "title": "英 WP「ShinMaywa US-2」",
+    "url": "https://en.wikipedia.org/wiki/ShinMaywa_US-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-US2",
+    "kind": "web",
+    "title": "日 WP「US-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/US-2_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-C1",
+    "kind": "web",
+    "title": "英 WP「Kawasaki C-1」",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_C-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-C1",
+    "kind": "web",
+    "title": "日 WP「C-1 (輸送機)」",
+    "url": "https://ja.wikipedia.org/wiki/C-1_(輸送機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WE-C2",
+    "kind": "web",
+    "title": "英 WP「Kawasaki C-2」",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_C-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JP-WJ-C2",
+    "kind": "web",
+    "title": "日 WP「C-2 (航空機・日本)」",
+    "url": "https://ja.wikipedia.org/wiki/C-2_(航空機・日本)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KHI-179",
+    "kind": "print",
+    "title": "川崎技報 第 179 号（2018 年 10 月）「Maritime Patrol Aircraft P-1 and Cargo Aircraft C-2」",
+    "url": "https://global.kawasaki.com/en/corp/rd/magazine/179/pdf/n179en13.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "SM-OF2020",
+    "kind": "print",
+    "title": "新明和工業の講演資料「救難飛行艇（US-2）」（海洋フォーラム、2020 年 6 月 18 日）",
+    "url": "https://www.spf.org/global-data/opri/20200618_Ocean_Forum_Slides.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "OPRF-US2",
+    "kind": "print",
+    "title": "海洋政策研究財団 海洋情報特報「海上自衛隊の救難飛行艇 US-2」（2013 年 11 月 11 日）",
+    "url": "https://www.spf.org/oceans/wp/wp-content/uploads/2014/01/d6feaecdf42d1eeafe44b6bd63fa1c57.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-326441",
+    "kind": "web",
+    "title": "Aviation Wire「P-1、不具合と部品不足で稼働率低下 会計検査院が指摘」（2025-06-28）",
+    "url": "https://www.aviationwire.jp/archives/326441",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-305726",
+    "kind": "web",
+    "title": "Aviation Wire「海自US-2、試作1号機が除籍式 誕生の地・新明和甲南工場で」（2024 年 8 月）",
+    "url": "https://www.aviationwire.jp/archives/305726",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-312314",
+    "kind": "web",
+    "title": "Aviation Wire「C-1最終31号機、銀ちゃん・カモノハシ勢ぞろいでラストフライト」（2024-11-09）",
+    "url": "https://www.aviationwire.jp/archives/312314",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-317290",
+    "kind": "web",
+    "title": "Aviation Wire「入間基地、C-1試作2号機に『フェニックス』特別塗装 24年度で退役」（2025 年 1 月）",
+    "url": "https://www.aviationwire.jp/archives/317290",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AW-340132",
+    "kind": "web",
+    "title": "Aviation Wire「空自、スタンド・オフ電子戦機の初飛行写真公開」（2026 年 3 月）",
+    "url": "https://www.aviationwire.jp/archives/340132",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "NN-P1DJI",
+    "kind": "web",
+    "title": "乗りものニュース「海自P-1哨戒機が海外初の実任務へ！」（2026-08-05、carview! の転載）",
+    "url": "https://carview.yahoo.co.jp/news/detail/03d168f5ee0874b4497c425bff5a833784a26f22/",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "NN-660076",
+    "kind": "web",
+    "title": "乗りものニュース「海自が誇る『日の丸飛行艇』内部が映像で公開！」（2026-04-27）",
+    "url": "https://trafficnews.jp/post/660076",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "NN-101824",
+    "kind": "web",
+    "title": "乗りものニュース「運用終了の足音も… 国産初双発ジェット輸送機『C-1』の半世紀」（2020 年 11 月）",
+    "url": "https://trafficnews.jp/post/101824",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "NN-651959",
+    "kind": "web",
+    "title": "乗りものニュース「無数のレドームが異様！ 空自の新“カモノハシ”」（2026-04-04）",
+    "url": "https://trafficnews.jp/post/651959",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "NN-684680",
+    "kind": "web",
+    "title": "乗りものニュース「空自屈指の『秘匿性高すぎ部隊』じつは2026年春に“ひそかな大改編”やってた!?」（2026-07-07）",
+    "url": "https://trafficnews.jp/post/684680",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "MF-224937",
+    "kind": "web",
+    "title": "Motor Fan「国産哨戒機P-1をベースに新型『電子作戦機』開発がスタート」（2024-05-05）",
+    "url": "https://motor-fan.jp/article/224937/",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "GM-P3",
+    "kind": "web",
+    "title": "GlobalMilitary.net「P-3 Orion Fleet Down to 101 Aircraft in 12 Countries」（2026-10-06）",
+    "url": "https://www.globalmilitary.net/news/p3-orion-fleet-down-to-101-aircraft-12-countries-half-2022-size/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AR-US2-2026",
+    "kind": "web",
+    "title": "Army Recognition「Japan to build new factory in Kobe to continue production of US-2」（2026-11-18）",
+    "url": "https://www.armyrecognition.com/news/aerospace-news/2026/japan-to-build-new-factory-in-kobe-to-continue-production-of-us-2-amphibious-aircraft-by-2029",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AVIA-C1",
+    "kind": "web",
+    "title": "The Aviationist「End of an Era: JASDF Dismantles C-1 Prototype 002」（2026-07-28）",
+    "url": "https://theaviationist.com/2026/07/28/jasdf-dismantles-c-1-prototype-002/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "AVIA-XEC2",
+    "kind": "web",
+    "title": "The Aviationist「Japan’s XEC-2 Stand-Off Jammer Aircraft Begins Operational Flight Testing」（2026-07-17）",
+    "url": "https://theaviationist.com/2026/07/17/japan-xec-2-operational-flight-testing/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "引用（事実の参照のみ）"
+  },
+  {
+    "id": "JS-20211023",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国及びロシア海軍艦艇の動向について」（2021-10-23）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20211023_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20211101-2",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2021-11-01）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20211101_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20221201-4",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2022-12-01）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20221201_04.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
   }
 ]

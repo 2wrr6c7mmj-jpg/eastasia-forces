@@ -2641,7 +2641,7 @@ test('解説：公開の出力に、どの国の解説のファイル（無い�
     for (const c of COUNTRY_CODES) {
       assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', 'data', ARTICLE_DIR, `${c}.json`), 'utf8')), all[c], c);
     }
-    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', ARTICLE_INDEX), 'utf8')), articleSources({ ...all, CN: { ...all.CN, ...readJson('data/articles/aircraft.json') } })); // 航空機の解説の出典は機種の国に数える
+    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', ARTICLE_INDEX), 'utf8')), articleSources(Object.fromEntries(COUNTRY_CODES.map((c) => [c, { ...all[c], ...Object.fromEntries(Object.entries(readJson('data/articles/aircraft.json')).filter(([id]) => id.startsWith(`${c}-ac-`))) }])))); // 航空機の解説の出典は機種の国に数える
     // 解説を classes.json に混ぜない（長い頁はその国の分だけを読む）
     assert.ok(!readFileSync(join(out, 'dist/data/classes.json'), 'utf8').includes(all.CN['CN-cls-055'][0].v.slice(0, 20)));
   } finally {
