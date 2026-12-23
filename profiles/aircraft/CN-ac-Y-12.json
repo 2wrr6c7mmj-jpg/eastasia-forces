@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-Y-12",
+  "sources": [
+    {
+      "id": "cm-y12",
+      "name": "中国軍網の空挺部隊の Y-12 の写真（2021 年。Defense Mirror の記事に載ったもの）",
+      "url": "https://defensemirror.com/news/31462/Chinese_Airborne_Troops_Receive_New_Y_12_transport_Aircraft",
+      "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "aft-y12",
+      "name": "Y-12 を下と斜め前から見た写真（Airforce Technology）",
+      "url": "https://www.airforce-technology.com/projects/harbiny12twinenginet/",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "cm-y12",
+  "conf": "C",
+  "note": "部隊の機体の真横に近い写真から側面を読み、平面は下からの写真と諸元から推した。プロペラは軍用の型の 4 枚羽根",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "cm-y12",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と支柱",
+      "src": "aft-y12",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "aft-y12",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cm-y12",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cm-y12",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "cm-y12",
+      "conf": "C"
+    }
+  ]
+}

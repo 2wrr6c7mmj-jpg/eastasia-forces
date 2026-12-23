@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-CJ-6",
+  "sources": [
+    {
+      "id": "mil-cj6",
+      "name": "民間に渡った CJ-6A の真横と斜めの写真（MilitaryAircraft.de、2010 年撮影）",
+      "url": "https://militaryaircraft.de/pictures/military/aircraft/Nanchang/CJ-6A.html",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "mil-cj6",
+  "conf": "C",
+  "note": "真横の写真から側面の輪郭を読み、全長 8.46 m・全幅 10.22 m に合わせた。主翼の平面は写真と諸元から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "アンテナ・ピトー管",
+      "src": "mil-cj6",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "mil-cj6",
+      "conf": "C"
+    }
+  ]
+}

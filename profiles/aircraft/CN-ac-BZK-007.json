@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-BZK-007",
+  "sources": [
+    {
+      "id": "js1",
+      "name": "統幕の発表の写真（2022-03-16）",
+      "url": "https://www.mod.go.jp/js/pdf/2022/p20220316_02.pdf",
+      "license": "PDL1.0（公共データ利用規約 第1.0版）"
+    },
+    {
+      "id": "arm",
+      "name": "ARMSNET「BZK-007」の寸法",
+      "url": "https://armsnet.duckdns.org/equipment/db0dabba-e52b-40f5-e555-08de6e3c1543",
+      "license": "数値だけを使う"
+    }
+  ],
+  "src": "js1",
+  "conf": "C",
+  "note": "小さい写真（2022-03-16、機体の幅は約 80 画素）の側面の形を、諸元の全長・全高に合わせて縮めた。平面の形は諸元の全幅からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "背の膨らみ・旋回塔",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "arm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "js1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "固定脚",
+      "src": "js1",
+      "conf": "C"
+    }
+  ]
+}

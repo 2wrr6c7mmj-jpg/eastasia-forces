@@ -9218,5 +9218,257 @@
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
     "origin_url": "https://www.mod.go.jp/js/pdf/2023/p20230425_01.pdf",
     "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-BZK-005-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-BZK-005"
+    ],
+    "caption": "BZK-005 偵察型無人機（機首の下にレーダーの覆いがある型）",
+    "basis": "統幕の発表の写真の説明「対象機（ＢＺＫ－００５偵察型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2025-02-26",
+      "crop": {
+        "x": 640,
+        "y": 520,
+        "w": 820,
+        "h": 400
+      }
+    },
+    "width": 2026,
+    "height": 1324,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-02",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-BZK-007-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-BZK-007"
+    ],
+    "caption": "BZK-007 偵察型無人機",
+    "basis": "統幕の発表の写真の説明「対象機（偵察型無人機ＢＺＫ－００７）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2022/p20220316_02.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2022-03-16",
+      "crop": {
+        "x": 170,
+        "y": 110,
+        "w": 165,
+        "h": 110
+      }
+    },
+    "width": 509,
+    "height": 360,
+    "author": "防衛省統合幕僚監部",
+    "date": "2022-03",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2022/p20220316_02.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2022/p20220316_02.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-TB-001-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-TB-001"
+    ],
+    "caption": "TB-001 偵察／攻撃型無人機",
+    "basis": "統幕の発表の写真の説明「対象機（ＴＢ－００１偵察／攻撃型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250424_01.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2025-04-24",
+      "crop": {
+        "x": 330,
+        "y": 280,
+        "w": 860,
+        "h": 440
+      }
+    },
+    "width": 1659,
+    "height": 1102,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250424_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250424_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-WZ-7-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-WZ-7"
+    ],
+    "caption": "無偵-7（WZ-7）。前後の翼が菱形につながる",
+    "basis": "統幕の発表の写真の説明「対象機（ＷＺ－７偵察型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240625_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-06-25",
+      "crop": {
+        "x": 900,
+        "y": 560,
+        "w": 310,
+        "h": 210
+      }
+    },
+    "width": 2093,
+    "height": 1352,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-06",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240625_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240625_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-WZ-7-2",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-WZ-7"
+    ],
+    "caption": "無偵-7（WZ-7）。翼端の小さな翼が見える",
+    "basis": "統幕の発表の写真の説明「対象機（ＷＺ－７偵察型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240730_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-07-30",
+      "crop": {
+        "x": 680,
+        "y": 480,
+        "w": 250,
+        "h": 180
+      }
+    },
+    "width": 1658,
+    "height": 974,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-07",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240730_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240730_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-WZ-10-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-WZ-10"
+    ],
+    "caption": "無偵-10（発表の呼び名は WL-10）",
+    "basis": "統幕の発表の写真の説明「対象機（ＷＬ－１０偵察／攻撃型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2024/p20240527_01.pdf",
+    "pdf_image": {
+      "page": 3,
+      "index": 1,
+      "released": "2024-05-27",
+      "crop": {
+        "x": 330,
+        "y": 300,
+        "w": 630,
+        "h": 280
+      }
+    },
+    "width": 1265,
+    "height": 832,
+    "author": "防衛省統合幕僚監部",
+    "date": "2024-05",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2024/p20240527_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20240527_01.pdf",
+    "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-ac-GJ-2-1",
+    "country": "CN",
+    "depicts": [
+      "CN-ac-GJ-2"
+    ],
+    "caption": "攻撃-2（GJ-2）偵察／攻撃型無人機",
+    "basis": "統幕の発表の写真の説明「対象機（ＧＪ－２偵察／攻撃型無人機）」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+    "pdf_image": {
+      "page": 4,
+      "index": 1,
+      "released": "2025-02-26",
+      "crop": {
+        "x": 110,
+        "y": 110,
+        "w": 260,
+        "h": 130
+      }
+    },
+    "width": 505,
+    "height": 341,
+    "author": "防衛省統合幕僚監部",
+    "date": "2025-02",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2025/p20250226_01.pdf",
+    "retrieved": "2026-12-23"
   }
 ]

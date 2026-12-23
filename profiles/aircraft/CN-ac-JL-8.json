@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-JL-8",
+  "sources": [
+    {
+      "id": "cir-k8",
+      "name": "飛行中の K-8（ミャンマー空軍）を横と下から見た写真（Centre for Information Resilience の識別の手引き）",
+      "url": "https://www.myanmarwitness.org/aircraft/k-8",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "cir-k8",
+  "conf": "C",
+  "note": "同じ機体の輸出型 K-8 の写真から側面と平面を読み、全長 11.6 m（機首の棒の先まで）・全幅 9.63 m・全高 4.21 m に合わせた。脚は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "ピトー管・アンテナ",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "排気口",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "cir-k8",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "cir-k8",
+      "conf": "C"
+    }
+  ]
+}
