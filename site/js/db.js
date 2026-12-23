@@ -32,8 +32,8 @@ export function eachClaim(node, fn) {
 }
 
 const acKey = (n) => String(n ?? '').normalize('NFKC').replace(/\s/g, '').toLowerCase();
-/** 搭載機の名前 → 機種の ID（ぴったり同じ名だけ。無ければ null） */
-export const acIdOf = (db, name) => db.acByName?.get(acKey(name)) ?? null;
+/** 搭載機の名前と艦級の国 → その国の機種の ID（ぴったり同じ名だけ。無ければ null） */
+export const acIdOf = (db, name, country = DEFAULT_COUNTRY) => db.acByName?.get(`${country}|${acKey(name)}`) ?? null;
 
 export function buildDb(raw) {
   const db = { ...raw };
@@ -43,7 +43,10 @@ export function buildDb(raw) {
   // 航空機の名（漢字の名・型式・派生の名）→ 機種の ID。艦級の搭載機の名前から機種の頁へ飛ぶのに使う
   db.acByName = new Map();
   for (const a of db.aircraft) {
-    for (const n of [...a.name_ja.map((c) => c.v), ...a.names.filter((c) => ['designation', 'variant'].includes(c.v.kind)).map((c) => c.v.name)]) db.acByName.set(acKey(n), a.id);
+    for (const n of [...a.name_ja.map((c) => c.v), ...a.names.filter((c) => ['designation', 'variant'].includes(c.v.kind)).map((c) => c.v.name)]) {
+      const k = `${a.country}|${acKey(n)}`;
+      if (!db.acByName.has(k)) db.acByName.set(k, a.id); // 同じ名が 2 機種にあれば先の行
+    }
   }
   db.sourceById = new Map(raw.sources.map((s) => [s.id, s]));
   setSourceTitles(new Map(raw.sources.map((s) => [s.id, s.title])));
