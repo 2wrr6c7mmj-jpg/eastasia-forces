@@ -6,7 +6,7 @@ import { hashOf, routeCountry, countryParams } from './route.js';
 import { currentValues, firstValue, fmtN, confBadge } from './claims.js';
 import { SITE_NAME } from './config.js';
 import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.js';
-import { gearIndex, gearList, gearEquipment, gearText } from './gear.js';
+import { gearIndex, gearList, gearEquipment, gearText, groupOfKind } from './gear.js';
 import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
 import { bookOrder, bookHref, eqOrder } from './book.js';
@@ -411,7 +411,9 @@ function byEq(db, p, country) {
   const href = eqHref(country);
   const groups = equipmentGroups(db, country);
   const g = groups.find((x) => x.group === p.g);
-  const one = p.eq ? gearIndex(db).get(p.eq) : null;
+  // 名前だけだった装備に性能の行ができると、まとめ名の索引から消える。前の URL は、結んだ装備の「載せている艦級」として開く
+  const known = p.eq && !gearIndex(db).has(p.eq) ? gearEquipment(db, p.eq) : null;
+  const one = known ? { key: p.eq, group: groupOfKind(firstValue(known.kind)), uses: [], inside: [] } : p.eq ? gearIndex(db).get(p.eq) : null;
   const group = g ?? groups.find((x) => x.group === one?.group);
   const conds = group ? [cond(esc(group.label), href({}))] : [];
   if (one) return { conds: [...conds, cond(esc(one.key), href(group ? { g: group.group } : {}))], body: gearEnd(db, one, country) };

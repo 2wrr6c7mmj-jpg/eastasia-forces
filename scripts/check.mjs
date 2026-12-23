@@ -79,15 +79,15 @@ const REF_FIELDS = {
 };
 
 /** 装備の種類（equipment.json の kind） */
-export const WEAPON_KINDS = ['sam', 'asm', 'ballistic', 'asw_weapon', 'torpedo', 'gun', 'ciws', 'vls', 'launcher'];
-export const SENSOR_KINDS = ['radar_search', 'radar_fc', 'radar_nav', 'sonar', 'ew', 'decoy'];
+export const WEAPON_KINDS = ['sam', 'asm', 'ballistic', 'asw_weapon', 'torpedo', 'gun', 'ciws', 'vls', 'launcher', 'mine', 'mcm', 'laser', 'decoy', 'other'];
+export const SENSOR_KINDS = ['radar_search', 'radar_fc', 'radar_nav', 'sonar', 'ew', 'decoy', 'mcm', 'eo', 'fcs', 'other'];
 /** 艦級の claim の側 → 参照してよい装備の種類 */
 export const EQUIPMENT_KINDS_FOR = {
   armament: WEAPON_KINDS,
-  'sensors.radar': ['radar_search', 'radar_fc', 'radar_nav'],
-  'sensors.sonar': ['sonar'],
-  'sensors.ew': ['ew', 'decoy'],
-  'sensors.fire_control': ['radar_fc'],
+  'sensors.radar': ['radar_search', 'radar_fc', 'radar_nav', 'eo', 'other'],
+  'sensors.sonar': ['sonar', 'mcm', 'fcs', 'other'],
+  'sensors.ew': ['ew', 'decoy', 'eo', 'other'],
+  'sensors.fire_control': ['radar_fc', 'radar_search', 'eo', 'fcs'],
 };
 /** 艦載型でない数字の札（role に含める語）。札の無い値は艦載型（または型を分けない）の数字と読む */
 export const NON_SHIPBORNE_LABELS = ['陸上型', '輸出型', '空中発射型'];

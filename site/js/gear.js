@@ -161,16 +161,22 @@ export function gearIndex(db) {
 }
 
 /**
- * 名前だけの装備 → 性能まで調べた装備の行。同じ物と確かめた名前だけを書く。
- * 別名が一致するだけでは結ばない（「Band Stand」は型の違うレーダーにも使われ、「344型」「362型」は出典の書き方が混ざっている）
+ * まとめ名 → 性能まで調べた装備の行。艦級の側でその名の claim がどれも指している装備が、ちょうど 1 つのとき。
+ * 別名の一致では結ばない（「Band Stand」は型の違うレーダーにも使われ、「344型」「362型」は出典の書き方が混ざっている）
  */
-export const SAME_AS = {
-  'AK-630': 'RU-eq-AK-630',
-  'AK-176 76 mm': 'RU-eq-AK-176',
-  'AK-130 130 mm': 'RU-eq-AK-130',
-  '352型': 'CN-eq-352',
-};
-export const gearEquipment = (db, key) => db.byId.get(SAME_AS[key]) ?? null;
+export function gearEquipment(db, key) {
+  if (!db._gearEq) {
+    db._gearEq = new Map();
+    for (const cls of db.classes) for (const [, get] of FIELDS) for (const claim of get(cls) ?? []) {
+      if (!claim.equipment?.length || !claim.v?.name) continue;
+      const k = gearKey(claim.v.name);
+      const have = db._gearEq.get(k);
+      db._gearEq.set(k, have ? have.filter((id) => claim.equipment.includes(id)) : claim.equipment);
+    }
+  }
+  const ids = db._gearEq.get(key) ?? [];
+  return ids.length === 1 && !isGeneric(key) ? db.byId.get(ids[0]) ?? null : null;
+}
 
 /** 国の装備の一覧：[{ group, label, items: [{ id | key, name, n（艦級の数）, generic }] }]。型の分かる物・艦級の多い順 */
 export function gearList(db, country, equipmentOf, labelOf, collator) {

@@ -2804,7 +2804,7 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
 
 // ---- 装備から探す ----
 
-import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys, SAME_AS } from '../site/js/gear.js';
+import { gearKey, isGeneric, gearIndex, gearEquipment, innerKeys } from '../site/js/gear.js';
 import { equipmentGroups, eqResults } from '../site/js/finder.js';
 
 test('装備のまとめ名：書き方の揺れは束ね、別の装備は束ねない。型の書かれていない物を見分ける', () => {
@@ -2893,7 +2893,6 @@ test('装備から：発射機などの名前の中に書かれた装備も、�
 
 test('装備から：性能の節へ結ぶのは確かめた名前だけ（NATO 名・混ざった呼び名の一致では結ばない）', () => {
   const d = db();
-  for (const [k, id] of Object.entries(SAME_AS)) assert.ok(gearIndex(d).has(k) && d.byId.has(id), `${k} ${id}`);
   for (const k of ['344型', '362型', 'Band Stand', 'Square Tie']) assert.equal(gearEquipment(d, k), null, k);
   // 撤去の注は出す
   assert.match(page(hashOf('find', null, { by: 'eq', country: 'RU', eq: 'AK-630' })).html, /注：[^<]*撤去/);

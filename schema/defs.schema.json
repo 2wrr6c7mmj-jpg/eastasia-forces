@@ -111,7 +111,7 @@
       "pattern": "^[A-Z]{2}-eq-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$"
     },
     "equipmentKind": {
-      "description": "装備の種類。sam＝艦対空ミサイル、asm＝対艦・対地ミサイル（巡航を含む）、ballistic＝弾道ミサイル（対艦弾道・SLBM）、asw_weapon＝対潜ミサイル・対潜ロケット、torpedo＝魚雷、gun＝砲、ciws＝近接防御火器、vls＝垂直発射装置、launcher＝発射機、radar_search＝捜索・多機能レーダー、radar_fc＝射撃管制レーダー、radar_nav＝航海レーダー、sonar＝ソナー、ew＝電子戦（警戒受信・妨害・ESM）、decoy＝デコイ発射機",
+      "description": "装備の種類。sam＝艦対空ミサイル、asm＝対艦・対地ミサイル（巡航を含む）、ballistic＝弾道ミサイル（対艦弾道・SLBM）、asw_weapon＝対潜ミサイル・対潜ロケット、torpedo＝魚雷、gun＝砲、ciws＝近接防御火器、vls＝垂直発射装置、launcher＝発射機、radar_search＝捜索・多機能レーダー、radar_fc＝射撃管制レーダー、radar_nav＝航海レーダー、sonar＝ソナー、ew＝電子戦（警戒受信・妨害・ESM）、decoy＝デコイ・デコイ発射機、mine＝機雷、mcm＝機雷戦の機材（掃海具・掃討具・敷設装置）、laser＝レーザー兵器、eo＝光学・赤外線の監視・照準・追尾、fcs＝射撃管制・武器管制の装置（特定のレーダーでないもの）、other＝ほか（敵味方識別・航法・着艦誘導など）",
       "enum": [
         "sam",
         "asm",
@@ -127,7 +127,13 @@
         "radar_nav",
         "sonar",
         "ew",
-        "decoy"
+        "decoy",
+        "mine",
+        "mcm",
+        "laser",
+        "eo",
+        "fcs",
+        "other"
       ]
     },
     "equipmentRefs": {
