@@ -165,6 +165,8 @@ export function gearIndex(db) {
  * 別名の一致では結ばない（「Band Stand」は型の違うレーダーにも使われ、「344型」「362型」は出典の書き方が混ざっている）
  */
 export function gearEquipment(db, key) {
+  // どの装備とも決めなかった claim が同じ名に残っていれば、結ばない（同じ「EOTS」でも型の分からない艦級がある）
+  if (gearIndex(db).has(key)) return null;
   if (!db._gearEq) {
     db._gearEq = new Map();
     for (const cls of db.classes) for (const [, get] of FIELDS) for (const claim of get(cls) ?? []) {

@@ -2937,3 +2937,15 @@ test('装備の行：性能の role に出典の名を書かない（書くと�
   const thin = d.equipment.find((e) => e.kind[0].v === 'ew' && e.perf);
   assert.ok(!hasPerf(thin), thin.id);
 });
+
+test('装備から：型を決めなかった claim の残る名は、性能の行へ結ばない', () => {
+  const d = db();
+  assert.ok(gearIndex(d).has('EOTS'));
+  assert.equal(gearEquipment(d, 'EOTS'), null);
+  assert.ok(!page(hashOf('find', null, { by: 'eq', country: 'KR', eq: 'EOTS' })).html.includes('の性能</a>'));
+  assert.equal(eqHome(d, 'AU-eq-Nulka', 'CN'), 'US'); // 表に無い国の装備は、載せる国の頁で開く
+});
+
+test('装備の行：公開の文に作業の言葉を残さない', () => {
+  for (const e of db().equipment) for (const w of ['この束', '担当', '検品', '艦級の側', '元データは', '共通の ID', 'data の']) assert.ok(!JSON.stringify(e).includes(w), `${e.id}「${w}」`);
+});

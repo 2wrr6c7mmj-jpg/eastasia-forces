@@ -25775,7 +25775,10 @@
           "JP-WE-osumi"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       }
     ],
     "sensors": {
@@ -26119,7 +26122,10 @@
           "JP-WE-hayabusa"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       }
     ],
     "sensors": {
@@ -26433,7 +26439,10 @@
           "JP-WE-uraga"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       },
       {
         "v": {
@@ -34571,7 +34580,10 @@
           "TW-WE-tuochiang"
         ],
         "conf": "medium",
-        "asof": "2026-11-30"
+        "asof": "2026-11-30",
+        "equipment": [
+          "US-eq-M2"
+        ]
       },
       {
         "v": {
@@ -34684,7 +34696,10 @@
           "TW-WE-tuochiang"
         ],
         "conf": "medium",
-        "asof": "2026-11-30"
+        "asof": "2026-11-30",
+        "equipment": [
+          "US-eq-M2"
+        ]
       },
       {
         "v": {
@@ -34800,7 +34815,10 @@
           "TW-WE-tuochiang"
         ],
         "conf": "medium",
-        "asof": "2026-11-30"
+        "asof": "2026-11-30",
+        "equipment": [
+          "US-eq-M2"
+        ]
       },
       {
         "v": {
@@ -44386,7 +44404,10 @@
           "KR-WE-PKM"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       }
     ],
     "sensors": {
@@ -65108,7 +65129,10 @@
           "US-WE-DDG51"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       },
       {
         "v": {
@@ -65312,7 +65336,7 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "equipment": [
-            "US-eq-Nulka"
+            "AU-eq-Nulka"
           ]
         },
         {
@@ -66736,7 +66760,7 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "equipment": [
-            "US-eq-Nulka"
+            "AU-eq-Nulka"
           ]
         }
       ]
@@ -67082,7 +67106,7 @@
           "conf": "medium",
           "asof": "2026-12-12",
           "equipment": [
-            "US-eq-Nulka"
+            "AU-eq-Nulka"
           ]
         }
       ]
@@ -68292,7 +68316,10 @@
           "US-WE-LSD41"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       }
     ],
     "aviation_facilities": [
@@ -68594,7 +68621,10 @@
           "US-WE-LSD49"
         ],
         "conf": "medium",
-        "asof": "2026-12-12"
+        "asof": "2026-12-12",
+        "equipment": [
+          "US-eq-M2"
+        ]
       }
     ],
     "boats": [
