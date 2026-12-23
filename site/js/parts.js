@@ -4,7 +4,7 @@ import { hrefOf } from './route.js';
 import {
   renderClaims, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
 } from './claims.js';
-import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA } from './labels.js';
+import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA, countryInfo } from './labels.js';
 import { nameOf, unitPath, shipHull } from './db.js';
 import { shipParts, hullText, hullNumberText } from './names.js';
 
@@ -136,9 +136,12 @@ export function specificUnits(db, ids) {
   return ids.filter((a) => !ids.some((b) => b !== a && unitPath(db, b).some((u) => u.id === a)));
 }
 
-export function shipRows(db, ships, { showClass = true, showUnit = true, showPort = false } = {}) {
+/** 国の名の札（全部の国をまとめて引く検索の行に付ける） */
+const cty = (r) => `<span class="c-cty">${esc(countryInfo(r.country).name)}</span>`;
+
+export function shipRows(db, ships, { showClass = true, showUnit = true, showPort = false, showCountry = false, sorted = false } = {}) {
   if (!ships.length) return '<p class="none">該当なし</p>';
-  const rows = sortShips(db, ships).map((s) => {
+  const rows = (sorted ? ships : sortShips(db, ships)).map((s) => {
     const cls = currentValues(s.class);
     const unit = specificUnits(db, currentValues(s.unit));
     const port = currentValues(s.homeport);
@@ -146,7 +149,7 @@ export function shipRows(db, ships, { showClass = true, showUnit = true, showPor
     return `<a class="row" href="${hrefOf(s.id)}">
 <span class="c-hull">${esc(hullText(pt) || '—')}</span>
 <span class="c-name">${esc(pt.name ? `${pt.name}${pt.kana ? `（${pt.kana}）` : ''}` : pt.order ? `${pt.order}番艦` : '')}</span>
-${showClass ? `<span class="c-cls">${esc(cls.map((id) => nameOf(db, id)).join('／'))}</span>` : ''}
+${showClass ? `<span class="c-cls">${showCountry ? cty(s) : ''}${esc(cls.map((id) => nameOf(db, id)).join('／'))}</span>` : ''}
 <span class="c-st">${statusesHtml(s.status)}</span>
 ${showUnit ? `<span class="c-sub">${esc(unit.map((id) => nameOf(db, id)).join('／'))}</span>` : ''}
 ${showPort ? `<span class="c-sub">${esc(port.map((id) => nameOf(db, id)).join('／'))}</span>` : ''}
@@ -156,7 +159,7 @@ ${showPort ? `<span class="c-sub">${esc(port.map((id) => nameOf(db, id)).join('�
 }
 
 
-export function classRows(db, list) {
+export function classRows(db, list, { showCountry = false } = {}) {
   if (!list.length) return '<p class="none">該当なし</p>';
   return `<div class="rows classes">${list.map((c) => {
     const ships = db.shipsByClass.get(c.id) ?? [];
@@ -165,7 +168,7 @@ export function classRows(db, list) {
     return `<a class="row" href="${hrefOf(c.id)}">
 <span class="c-type">${esc(code ?? '')}</span>
 <span class="c-name">${esc(nameOf(db, c.id))}</span>
-<span class="c-nato">${esc(currentValues(c.name_nato).join('／'))}</span>
+<span class="c-nato">${showCountry ? cty(c) : ''}${esc(currentValues(c.name_nato).join('／'))}</span>
 <span class="c-st">${statusesHtml(c.status)}</span>
 <span class="c-cnt">${ships.length ? `<span class="num">${act}</span>／${ships.length}` : ''}</span>
 </a>`;

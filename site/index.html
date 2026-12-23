@@ -13,15 +13,19 @@
 </head>
 <body>
 <header class="top">
+  <a class="tback" href="#/" aria-label="戻る" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8 10 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>戻る</span></a>
   <a class="brand" href="#/"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg><span data-site-name>{{SITE_NAME}}</span></a>
-  <a class="tsite" href="https://notam-watch.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="NOTAM Watch（新しいタブ）"><span class="tl">NOTAM Watch</span><span class="ts">NOTAM</span><span class="tx">↗</span></a>
-  <a class="tsite" href="https://observatory-watch.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="東アジア情勢観測（新しいタブ）"><span class="tl">東アジア情勢観測</span><span class="ts">情勢観測</span><span class="tx">↗</span></a>
-  <a class="tsite" href="https://dprk-bm-log.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="北朝鮮の発射記録（新しいタブ）"><span class="tl">北朝鮮の発射記録</span><span class="ts">北朝鮮</span><span class="tx">↗</span></a>
+  <button class="tsites" type="button" aria-expanded="false" aria-controls="tsites" aria-label="関連サイト" title="関連サイト"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <nav class="tsites-l" id="tsites" aria-label="関連サイト">
+    <a class="tsite" href="https://notam-watch.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="NOTAM Watch（新しいタブ）"><span class="tl">NOTAM Watch</span><span class="ts">NOTAM</span><span class="tx">↗</span></a>
+    <a class="tsite" href="https://observatory-watch.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="東アジア情勢観測（新しいタブ）"><span class="tl">東アジア情勢観測</span><span class="ts">情勢観測</span><span class="tx">↗</span></a>
+    <a class="tsite" href="https://dprk-bm-log.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="北朝鮮の発射記録（新しいタブ）"><span class="tl">北朝鮮の発射記録</span><span class="ts">北朝鮮</span><span class="tx">↗</span></a>
+  </nav>
   <button class="tdisp" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="dset" aria-label="表示の設定" title="表示の設定"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
   <a class="tsearch" href="#/search" aria-label="検索"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5"/></svg></a>
-  <a class="tback" href="#/" aria-label="戻る" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8 10 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>戻る</span></a>
 </header>
 <main id="main"><p class="loading">読み込み中</p></main>
 <noscript><p class="err">JavaScript を有効にしてください</p></noscript>
+<nav class="bar" aria-label="移動" hidden></nav>
 </body>
 </html>

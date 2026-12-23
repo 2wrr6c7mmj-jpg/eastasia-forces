@@ -6,10 +6,11 @@ import { firstValue, withSourceCountry } from './claims.js';
 import { PLACE_KIND_JA, COUNTRIES } from './labels.js';
 import { nameOf, unitDescendants, placeDescendants, unitPath, rowCountry } from './db.js';
 import {
-  link, sec, kv, claimsRow, head, rowNote, norm, count, searchBox, filterForm, fText, fRef,
-  claimTexts, classText, shipText, eqText, matches, sortClasses, shipRows, classRows, eqRows,
+  link, sec, kv, claimsRow, head, rowNote, count, searchBox, filterForm, fText, fRef,
+  sortClasses, shipRows, classRows,
 } from './parts.js';
-import { home, find, hullResults } from './finder.js';
+import { home, find, hullResults, homeHits } from './finder.js';
+import { searchAll, searchSections } from './search.js';
 import { book, srcSummaryHtml } from './book.js';
 
 // 文字の検索（小さく残す）
@@ -18,22 +19,9 @@ function search(db, route) {
   return { title: '検索', html: `${head('検索')}${filterForm('search', [searchBox(q, '055、南昌、HHQ-9、青島')])}<div id="results">${searchResults(db, route.params)}</div>` };
 }
 function searchResults(db, params) {
-  const q = params.q ?? '';
-  if (!norm(q).trim()) return '<p class="none">文字を入れてください</p>';
-  const cls = db.classes.filter((c) => matches(classText(db, c), q));
-  const ships = db.ships.filter((s) => matches(shipText(s), q));
-  const eq = db.equipment.filter((e) => matches(eqText(e), q));
-  const units = db.units.filter((u) => matches(norm([u.id, claimTexts(u.name_ja), claimTexts(u.name_local), claimTexts(u.name_en)].join(' ')), q));
-  const places = db.places.filter((p) => matches(norm([p.id, claimTexts(p.name_ja), claimTexts(p.name_local)].join(' ')), q));
-  const simple = (list) => `<div class="rows">${list.map((r) => `<a class="row" href="${hrefOf(r.id)}"><span class="c-name">${esc(nameOf(db, r.id))}</span></a>`).join('')}</div>`;
-  return join([
-    count(cls.length + ships.length + eq.length + units.length + places.length),
-    sec(`艦級 ${cls.length}`, cls.length ? classRows(db, sortClasses(db, cls)) : ''),
-    sec(`個艦 ${ships.length}`, ships.length ? shipRows(db, ships) : ''),
-    sec(`装備 ${eq.length}`, eq.length ? eqRows(db, eq) : ''),
-    sec(`部隊 ${units.length}`, units.length ? simple(units) : ''),
-    sec(`場所 ${places.length}`, places.length ? simple(places) : ''),
-  ]);
+  const r = searchAll(db, params.q);
+  if (!r) return '<p class="none">文字を入れてください</p>';
+  return count(r.total) + searchSections(db, r);
 }
 
 // 場所（出典の記号は場所の国の長い頁の巻末へ）
@@ -100,15 +88,18 @@ function guide() {
     head('使い方'),
     sec('国を選ぶ', `<p>最初の画面の上に ${COUNTRIES.length} か国（${esc(COUNTRIES.map((c) => c.name).join('・'))}）が並び、横の数はその国の隻数です。押した国の分が、探し方と長い頁に出ます。</p>`),
     sec('探す', `<ul class="plain">
-<li>艦種記号から：記号 → 艦級 → 個艦。記号は戦闘艦艇と補助艦艇に分けて並びます</li>
-<li>艦級から：艦種ごとの艦級 → 個艦</li>
+<li>艦種記号から：記号 → 艦級。記号は戦闘艦艇と補助艦艇に分けて並びます</li>
+<li>艦級から：艦種ごとの艦級。押すとその艦級の節へ移ります</li>
 <li>艦番号から：番号を打つか、桁の札を 1 桁ずつ押す</li>
 <li>基地から：基地 → 母港の個艦（中国は戦区 → 基地）</li>
 <li>部隊から：海軍から下の部隊へたどる</li>
 </ul>
-<p>選んだ条件は上に並び、押すとその条件を外します。艦級か個艦を押すと、長い頁のその場所へ移ります。右上の虫眼鏡で、艦名・艦番号・装備の名前を文字で探せます。</p>`),
+<p>選んだ条件は上に並び、押すとその条件を外します。艦級か個艦を押すと、長い頁のその場所へ移ります。最初の画面の一番上か右上の虫眼鏡で、艦名・艦番号・装備の名前を文字で探せます。最初の画面では、打つたびに候補が出ます。</p>`),
+    sec('戻る', `<p>「戻る」は、スマホでは画面の下の帯の左、PC では左上にあります。1 つ前の画面の、見ていた所へ戻ります。艦級の見出しの上の道筋（国・艦種）を押すと、その一覧へ移ります。ブラウザの戻るも同じ動きです。</p>`),
     sec('長い頁', `<p>国ごとに 1 本の頁で、艦種の順に艦級の節が並び、各節の終わりに個艦の行があります。巻末は装備編と出典です。最初の画面の「はじめから通して読む」から開きます。</p>
 <ul class="plain">
+<li>画面の下の帯に、いま読んでいる艦級の名前が出ます。押すと目次が開き、艦級・装備・艦名・艦番号で絞って飛べます。横の矢印は前と次の艦級です</li>
+<li>艦級の節の頭に、排水量・全長・速力などの要点と、解説・諸元・武装・個艦へ飛ぶ札があります。要点は代表の値で、出典で割れる値には「割れ」が付きます。全部の値は諸元と武装にあります</li>
 <li>個艦の行を押すと開き、艦級・艦番号・艦名と読み・所属・母港・兵装と装備・状態が出ます。兵装と装備は艦級の節と同じ値です</li>
 <li><button type="button" class="tcode" aria-expanded="false">DDG<span class="tip" role="tooltip">ミサイル駆逐艦</span></button> 艦種の記号は押すと日本語の訳が出ます</li>
 <li><span class="anchor">#</span> その節・行への link です</li>
@@ -137,7 +128,7 @@ function guide() {
 <li>「写真の出典」の行の右の印は、写っている物の確度です。開くと「写っている物」の根拠・目で確かめたかが出ます</li>
 </ul>`),
     sec('立体と側面図', `<ul class="plain">
-<li>艦級の写真の上に、艦級の立体を出しています。横になぞる（PC はドラッグか左右の矢印キー）と回り、縦になぞると頁が送られます。押すと大きく開き、指でなぞって回し、2 本指で拡大・縮小できます（PC はドラッグとホイール）。「閉じる」・図の外・スマホの「戻る」で閉じます</li>
+<li>艦級の写真の上に、艦級の立体を出しています。横になぞる（PC はドラッグか左右の矢印キー）と回り、縦になぞると頁が送られます。PC ではドラッグで上下にも回ります。押すと画面いっぱいに開きます。1 本指で回し、2 本指で拡大・縮小と移動ができます（PC はドラッグで回す、ホイールで拡大、右ドラッグで移動。矢印キーと ＋・− でも動きます）。水面の下へ回ると船底が見えます。「元に戻す」で始めの向きに戻り、「閉じる」かブラウザの「戻る」で頁に戻ります</li>
 <li>立体は側面図と全長・全幅・喫水から起こした推定で、幅・断面・上部構造の奥行きは概略です。色は国で分けています（中国・ロシア・北朝鮮は赤、日本・米国・韓国は青、台湾は緑）。艦の右舷の横の海面に置いた小さな形は、大きさの目安の乗用車（全長 4.5 m）です（絵は艦と同じ国の色）。動きを減らす設定の端末では、立ち上げの動きと自動の回転を出しません</li>
 <li>立体のデータの無い艦級と、立体を描けない端末では、艦を真横から見た外形の図（側面図）を出します。押すと大きく開き、狭い画面では図を横に送って見られます</li>
 <li>図は Shipbucket の線図、写真、米海軍情報局（ONI）の識別ガイドのシルエットから外形を描いたものです。立体・図の下の「形の出典と作り方」「図の出典」を押すと、元の図・写真の作者と利用条件、元の頁への link が出ます</li>
@@ -159,7 +150,7 @@ export const VIEWS = {
   notfound: () => notfound(),
 };
 /** 絞り込みの結果だけを描く関数 */
-export const RESULTS = { search: searchResults, find: (db, p) => (p.by === 'hull' ? hullResults(db, p) : '') };
+export const RESULTS = { search: searchResults, find: (db, p) => (p.by === 'hull' ? hullResults(db, p) : ''), 'home-hits': homeHits };
 
 /** route → { title, html } */
 export function render(db, route) {

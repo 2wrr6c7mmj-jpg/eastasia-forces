@@ -364,7 +364,7 @@ test('拡大の枠：開くと履歴を 1 つ積み、戻る（popstate）で枠
   assert.ok(!f.dlg.open);
   // 画面の側：popstate と hashchange で枠を閉じる
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
-  assert.match(app, /addEventListener\('popstate', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
+  assert.match(app, /addEventListener\('popstate', \(\) => \{\n\s+const closed = \[closeProfileByHistory\(document\), closeTocByHistory\(\)\]/);
   assert.match(app, /addEventListener\('hashchange', \(\) => \{\n\s+closeProfileByHistory\(document\);/);
   assert.match(app, /openProfile\(document, fig, db, \(id\) => nameOf\(db, id\), window\)/);
 });
@@ -394,8 +394,7 @@ test('見た目：側面図は押せる（拡大の印）、狭い画面の拡�
   assert.match(rule('.prof-open'), /width: 100%/);
   assert.match(rule('.prof-big'), /overflow-x: auto/);
   assert.match(rule('.prof-big .prof-svg'), /width: max\(100%, 960px\)/);
-  assert.match(rule('.prof-dlg'), /width: min\(1400px, calc\(100vw - 16px\)\)/);
-  assert.match(rule('.prof-dlg'), /max-height: calc\(100dvh - 16px\)/);
+  assert.match(rule('.prof-dlg'), /width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0;/); // 画面いっぱい
   assert.ok(Number(/min-height: (\d+)px/.exec(rule('.prof-x'))[1]) >= 44);
   assert.match(rule('.prof-credit'), /overflow-wrap: anywhere/);
   // 出典の文字は 12px（図の中の文字は小さいので、読める大きさで添える）
