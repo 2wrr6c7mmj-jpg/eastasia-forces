@@ -166,7 +166,8 @@ export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
   if (dlg.open) return dlg;
   const st = { opener: fig.querySelector(holo ? '.holo-open' : '.prof-open'), win, pushed: false, byHistory: false, holo: !!holo, hooks };
   if (win?.history?.pushState) {
-    win.history.pushState({ ...(win.history.state ?? {}), eafProf: cls }, '');
+    const { eafY, eafAt, ...rest } = win.history.state ?? {}; // 見ていた所は、元の項目にだけ持つ
+    win.history.pushState({ ...rest, eafProf: cls }, '');
     st.pushed = true;
   }
   state.set(dlg, st);

@@ -52,10 +52,14 @@ const foldsOf = (el) => [...el.querySelectorAll('details')].filter((x) => !x.clo
 const openOf = (list) => list.map((x, i) => (x.open ? i : -1)).filter((i) => i >= 0);
 /** いま描いている頁の #（履歴が動いても # が同じなら hashchange は来ないので、見分けに使う） */
 let curHash = '';
+/** 送りが止まるのを待つ時計 */
+let restTimer = 0;
 
 /** 見ている所を、いまの履歴の state に書く（URL は変えない） */
 function remember() {
-  if (!db || document.querySelector('dialog[open]')) return; // 枠を開いている間の履歴の項目は、枠のためのもの
+  clearTimeout(restTimer);
+  // 枠を開いている間の履歴の項目は、枠のためのもの。# がもう変わっていれば、描いてあるのは前の頁（解説の読み込みを待っている間など）
+  if (!db || document.querySelector('dialog[open]') || location.hash !== curHash) return;
   const st = { ...(history.state ?? {}), eafY: window.scrollY };
   delete st.eafAt;
   if (main.dataset.view === 'book') {
@@ -261,7 +265,6 @@ function markNow() {
   for (const b of bar.querySelectorAll('[data-step]')) b.disabled = !secs[Math.max(i, -1) + Number(b.dataset.step)];
 }
 let ticking = false;
-let restTimer = 0;
 window.addEventListener('scroll', () => {
   clearTimeout(restTimer);
   restTimer = setTimeout(remember, 400); // 止まったら、見ている所を書いておく（読み直し・進むでも戻れる）
@@ -417,9 +420,16 @@ main.addEventListener('click', (ev) => {
 // 艦級の側面図・立体：押すと拡大の枠で開く（立体を横になぞった直後の click は開かない）
 main.addEventListener('click', (ev) => {
   const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
-  if (fig && db) openProfile(document, fig, db, (id) => nameOf(db, id), window);
+  // 開く前に見ている所を書く（閉じると、この項目へ戻って読み直すため）
+  if (fig && db) {
+    remember();
+    openProfile(document, fig, db, (id) => nameOf(db, id), window);
+  }
   const hfig = ev.target.closest?.('.holo-open')?.closest('.holo');
-  if (hfig && db && !justDragged(hfig)) openProfile(document, hfig, db, (id) => nameOf(db, id), window, holoHooks);
+  if (hfig && db && !justDragged(hfig)) {
+    remember();
+    openProfile(document, hfig, db, (id) => nameOf(db, id), window, holoHooks);
+  }
 });
 // 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま
 window.addEventListener('popstate', () => {

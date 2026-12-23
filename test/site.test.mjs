@@ -2793,6 +2793,9 @@ test('戻る：移る前に見ていた所を履歴に書き、戻ったらそ�
   assert.match(app, /history\.scrollRestoration = 'manual'/);
   assert.match(app, /if \(a && !a\.closest\('dialog'\)[^;]*remember\(\);/);
   assert.match(app, /if \(!\(seen && restoreInBook\(seen\)\) && r\.jump\) jump\(r\.jump\);/);
+  // # が変わった後（次の頁の読み込み待ち）に前の頁の位置を書かない。立体・側面図は開く前に書く
+  assert.match(app, /location\.hash !== curHash\) return;/);
+  assert.equal([...app.matchAll(/remember\(\);\n\s+openProfile\(/g)].length, 2);
   // 開いていた畳みは種類を問わず覚える（解説の「続きを読む」が閉じると、節が縮んで違う艦級へ飛ぶ）
   assert.match(app, /foldsOf = \(el\) => \[\.\.\.el\.querySelectorAll\('details'\)\]/);
   assert.match(app, /folds: openOf\(foldsOf\(el\)\)/);
