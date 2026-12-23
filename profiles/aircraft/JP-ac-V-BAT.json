@@ -1,0 +1,61 @@
+{
+  "aircraft": "JP-ac-V-BAT",
+  "sources": [
+    {
+      "id": "dv1",
+      "name": "米軍の写真（DVIDS、飛行中の VBAT、2021 年）",
+      "url": "https://www.dvidshub.net/image/6797157",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    },
+    {
+      "id": "dv2",
+      "name": "米軍の写真（DVIDS、甲板で運ぶ V-BAT、2023 年）",
+      "url": "https://www.dvidshub.net/image/7808777",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    }
+  ],
+  "src": "dv1",
+  "conf": "C",
+  "note": "胴を立てて発着する機体だが、飛ぶ向き（胴が水平）に置いた。全長は着陸脚の先から機首まで。写真から比を読み、諸元の全長・全幅に合わせた。高さは推定",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "センサー・アンテナ",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "ダクトとエンジン",
+      "src": "dv2",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "舵",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "着陸脚",
+      "src": "dv1",
+      "conf": "C"
+    }
+  ]
+}

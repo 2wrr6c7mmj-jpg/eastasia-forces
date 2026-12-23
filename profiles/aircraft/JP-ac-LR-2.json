@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-LR-2",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "wp",
+      "name": "日 WP「LR-2」の寸法",
+      "url": "https://ja.wikipedia.org/wiki/LR-2",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "C",
+  "note": "FM 44-80 のキングエア B200 の三面図から読み、350 系に合わせて客室を約 0.9 m 延ばし、窓・4 枚羽根・翼端の小翼を足して全長・全幅・全高に合わせた。アンテナの位置は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と翼端の小翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "T 字尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "wp",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

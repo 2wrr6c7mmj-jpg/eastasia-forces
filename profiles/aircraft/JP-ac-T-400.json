@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-T-400",
+  "sources": [
+    {
+      "id": "mod",
+      "name": "防衛省「第41教育飛行隊の移動について」（2021 年 10 月）の写真と諸元",
+      "url": "https://www.mod.go.jp/rdb/s-kanto/effort/adjustment/images/031008_t400rensyuuki.pdf",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "dv1",
+      "name": "米軍の写真（DVIDS、T-1A の正面）",
+      "url": "https://www.dvidshub.net/image/9225846",
+      "license": "形の確かめに見ただけ（米国政府の著作物）"
+    }
+  ],
+  "src": "mod",
+  "conf": "C",
+  "note": "同型の T-1A の正面の写真と、T-400・T-1A の斜め横の写真から比を読み、諸元の全長・全幅・全高に合わせた。主翼の平面は諸元からの推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "dv1",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "T 字尾翼",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・アンテナ",
+      "src": "mod",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "dv1",
+      "conf": "C"
+    }
+  ]
+}

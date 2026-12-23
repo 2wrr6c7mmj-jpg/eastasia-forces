@@ -1,0 +1,70 @@
+{
+  "aircraft": "JP-ac-E-2",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年） E-2C の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-e2d",
+      "name": "E-2D の写真（DVIDS、米軍撮影、2025 年。岩国の部隊の機体）",
+      "url": "https://www.dvidshub.net/image/9338152/vaw-125-e2d-hawkeyes-takeoff-freedom-edge-25",
+      "license": "形の確かめにだけ使った（転載なし）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "E-2D の姿。元の E-2C の三面図は脚を上げて描いてあるので、全高 5.58 m に合わせて持ち上げ、脚を足した。機体の輪郭は E-2C と同じとして、プロペラを 8 枚羽根にし、支柱・背の空気取り入れ口を写真に合わせた。写真の機体にある機首上の受油プローブは付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "操縦席と窓",
+      "src": "ph-e2d",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ（8 枚羽根）",
+      "src": "ph-e2d",
+      "conf": "C"
+    },
+    {
+      "node": "rotodome",
+      "name": "回転レドームと支柱",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼（垂直 4 枚）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "アンテナ・窓・着艦フック",
+      "src": "ph-e2d",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph-e2d",
+      "conf": "C"
+    }
+  ]
+}

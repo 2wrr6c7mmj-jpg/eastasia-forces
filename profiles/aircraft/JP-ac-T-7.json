@@ -1,0 +1,58 @@
+{
+  "aircraft": "JP-ac-T-7",
+  "sources": [
+    {
+      "id": "gar",
+      "name": "Global Aviation Resource の写真（防府北、2013 年）",
+      "url": "https://www.globalaviationresource.com/v2/2014/04/18/aviation-feature-japan-pt-4-ozuki-and-hofu-kita-air-bases/",
+      "license": "形の確かめに見ただけ"
+    },
+    {
+      "id": "aw",
+      "name": "Aviation Wire の写真（岐阜、2024 年）",
+      "url": "https://www.aviationwire.jp/archives/313705",
+      "license": "形の確かめに見ただけ"
+    }
+  ],
+  "src": "gar",
+  "conf": "B",
+  "note": "ほぼ真横の写真から側面を読み、全長に合わせた。平面は斜め上からの写真、地上の姿勢は駐機の写真から推した。胴の幅は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "gar",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "天蓋・アンテナ",
+      "src": "gar",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆いとプロペラ",
+      "src": "gar",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "aw",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "gar",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "aw",
+      "conf": "C"
+    }
+  ]
+}
