@@ -1624,7 +1624,7 @@ test('写真は各節（艦級・装備）の見出しのすぐ下、一番上�
   const d = db();
   let n = 0;
   for (const [id, list] of d.mediaFor) {
-    if (!d.byId.has(id) || !list.length || /-ship-/.test(id)) continue;
+    if (!d.byId.has(id) || !list.length || /-(ship|ac)-/.test(id)) continue; // 航空機の頁は test/aircraft.test.mjs
     let body = bookBody(d, id);
     if (d.holo.has(id)) {
       assert.ok(body.startsWith(`<figure class="holo" data-holo="${id}">`), `${id} の立体が一番上に無い`);
@@ -2639,7 +2639,7 @@ test('解説：公開の出力に、どの国の解説のファイル（無い�
     for (const c of COUNTRY_CODES) {
       assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', 'data', ARTICLE_DIR, `${c}.json`), 'utf8')), all[c], c);
     }
-    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', ARTICLE_INDEX), 'utf8')), articleSources(all));
+    assert.deepEqual(JSON.parse(readFileSync(join(out, 'dist', ARTICLE_INDEX), 'utf8')), articleSources({ ...all, CN: { ...all.CN, ...readJson('data/articles/aircraft.json') } })); // 航空機の解説の出典は機種の国に数える
     // 解説を classes.json に混ぜない（長い頁はその国の分だけを読む）
     assert.ok(!readFileSync(join(out, 'dist/data/classes.json'), 'utf8').includes(all.CN['CN-cls-055'][0].v.slice(0, 20)));
   } finally {

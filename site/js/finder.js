@@ -11,6 +11,7 @@ import { nameOf, unitPath, unitDescendants, placeDescendants, countryScope } fro
 import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
 import { bookOrder, bookHref, eqOrder } from './book.js';
 import { searchAll, searchSections } from './search.js';
+import { aircraftOf } from './aircraft.js';
 import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText, eqLabel } from './names.js';
 
 /** 探し方：[鍵, 名, 例]。例は中国のもの（ほかの国はデータから作る：pathExample） */
@@ -146,6 +147,12 @@ export function homeHits(db, params) {
   return `<div class="hits">${searchSections(db, r, HOME_HITS)}${r.total ? `<p class="fgo-row"><a class="fchip fgo" href="${esc(hashOf('search', null, { q: params.q }))}">すべての結果 ${fmtN(r.total)} 件<span class="go" aria-hidden="true">→</span></a></p>` : '<p class="none">該当なし</p>'}</div>`;
 }
 
+/** 航空機の一覧への行（機種のある国だけ） */
+function acPath(db, country) {
+  const list = aircraftOf(db, country);
+  return list.length ? `<a class="path" href="${esc(hashOf('aircraft', null, countryParams(country)))}"><span class="t">航空機から</span><span class="ex">${esc(list.slice(0, 3).map((a) => nameOf(db, a.id)).join('・'))}</span></a>` : '';
+}
+
 export function home(db, route = { params: {} }) {
   const country = routeCountry(route);
   const n = countryCounts(db, country);
@@ -157,7 +164,7 @@ export function home(db, route = { params: {} }) {
 <form class="filters gsearch" data-go="search" data-live="home-hits" role="search">${searchBox(route.params.q ?? '', '艦名・艦番号・装備（055、南昌、HHQ-9）')}</form>
 <div id="home-hits">${route.params.q ? homeHits(db, route.params) : ''}</div>
 ${ctys}
-<nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}</nav>
+<nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}${acPath(db, country)}</nav>
 <p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>`;
   return { title: '', html };
 }

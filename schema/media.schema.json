@@ -39,13 +39,13 @@
         "pattern": "^[A-Z]{2}$"
       },
       "depicts": {
-        "description": "写っている物の ID（艦級・装備・個艦）。個艦は写真で艦番号を読み、ships.json と合うときだけ（hull_numbers_read に書く）",
+        "description": "写っている物の ID（艦級・装備・個艦・航空機の機種）。個艦は写真で艦番号を読み、ships.json と合うときだけ（hull_numbers_read に書く）",
         "type": "array",
         "minItems": 1,
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "pattern": "^[A-Z]{2}-(cls|eq|ship)-\\S+$"
+          "pattern": "^[A-Z]{2}-(cls|eq|ship|ac)-\\S+$"
         }
       },
       "caption": {

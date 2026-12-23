@@ -5,7 +5,7 @@ import {
   renderClaims, numText, numQual, dateText, dateQual, fmtN, currentValues, firstValue, nonShipborneLabel,
 } from './claims.js';
 import { STATUS_JA, EQ_KIND_JA, NAME_KIND_JA, CAPACITY_KIND_JA, SERVICE_JA, countryInfo } from './labels.js';
-import { nameOf, unitPath, shipHull } from './db.js';
+import { nameOf, unitPath, shipHull, acIdOf } from './db.js';
 import { gearKey, gearIndex } from './gear.js';
 import { shipParts, hullText, hullNumberText } from './names.js';
 
@@ -55,7 +55,9 @@ export const fGear = (db, country) => (v, c) => {
   if (v.section) parts.push(`<span class="sect">${esc(v.section)}</span>`);
   // 性能の節の無い装備は、名前から「この装備を載せている艦級」へ（総称には付けない）
   const g = c.equipment?.length ? null : gearIndex(db).get(gearKey(v.name));
-  const label = g && !g.generic ? `<a class="glink" href="${esc(hashOf('find', null, { by: 'eq', ...countryParams(country), eq: g.key }))}">${esc(v.name)}</a>` : esc(v.name);
+  // 航空機の頁のある機種は、名前からその頁へ（「殲-15／殲-35」は ／ ごと）
+  const planes = String(v.name).split('／').map((n) => [n, acIdOf(db, n)]);
+  const label = planes.some(([, id]) => id) ? planes.map(([n, id]) => (id ? `<a class="glink" href="${esc(hrefOf(id))}">${esc(n)}</a>` : esc(n))).join('／') : g && !g.generic ? `<a class="glink" href="${esc(hashOf('find', null, { by: 'eq', ...countryParams(country), eq: g.key }))}">${esc(v.name)}</a>` : esc(v.name);
   parts.push(`<span class="nm">${label}${v.designation ? `<span class="des">（${esc(v.designation)}）</span>` : ''}</span>`);
   const nums = [];
   if (v.per_mount !== undefined) nums.push(`${numText(v.per_mount)} 連装`);

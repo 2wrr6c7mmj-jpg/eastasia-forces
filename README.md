@@ -259,6 +259,15 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - 参照先の種類は claim の側と合わせます。武装は `sam`・`asm`・`ballistic`・`asw_weapon`・`torpedo`・`gun`・`ciws`・`vls`・`launcher`、レーダーは `radar_search`・`radar_fc`・`radar_nav`、ソナーは `sonar`、電子戦は `ew`・`decoy`、射撃管制は `radar_fc` です
 - `equipment` は武装・搭載機器の claim でだけ使えます（搭載機・舟艇などでは形が違う）
 
+### 航空機（`aircraft.json`）
+1 行 1 機種です。ID は `<国>-ac-<型式>`（`CN-ac-J-15`）。派生型は別の行にせず、`variants`（名と説明）に並べ、値の違う所（初飛行・保有数など）は `role` で分けます。形が大きく違う派生は、後で別の行に分けてもかまいません。
+
+- `names` の `designation`・`variant` と `name_ja` は、艦級の搭載機（`classes.json` の `aircraft`）の名前から機種の頁へ飛ぶのにも使います（ぴったり同じ名だけ。「殲-15／殲-35」は ／ ごと）。機種の頁の「載せている艦」も、同じ名前から引きます
+- 1 機ごとの行は作りません（機体の番号の公開情報が断片的なため）
+- 解説は `articles/aircraft.json`（形は艦級の解説と同じ）。機種の頁だけが読みます
+- 立体は `profiles/aircraft/`。読んだ数（`input/<機種>.json`）から `profiles/tools/aircraft/build_aircraft.py`（Python と numpy だけ。Blender は要らない）で `.glb` を組み、横の `<機種>.json` に出典と確度を書きます。`scripts/aircraft.mjs` が、全長・全幅・全高がデータと 5% 以内・車輪が地面に付く・左右がそろう・部分ごとに出典があることを確かめます。写真や図はリポジトリに入れません
+- 画面は `#/aircraft`（一覧）と `#/aircraft/<ID>`（機種の頁）。`site/js/aircraft.js`
+
 ### 日付
 
 日付は `YYYY`・`YYYY-MM`・`YYYY-MM-DD` のどれかか、幅 `{ "min": "2015-03", "max": "2016-02" }`（福建の起工）です。日付の `qualifier` は `approx`＝頃、`min`＝以後、`max`＝以前です（湖北の就役「2025-08-01 以前」は `{ "v": "2025-08-01", "qualifier": "max" }`）。順序の確かめでは、`max` は早い側を、`min` は遅い側を開いたものとし、`approx` は前後 1 年に広げて比べます。

@@ -1,0 +1,105 @@
+// 航空機（data/aircraft.json・画面・立体）の試験
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { loadData, checkData } from '../scripts/check.mjs';
+import { aircraftGlb, buildAircraft } from '../scripts/aircraft.mjs';
+import { encodeGlb, boxTris } from '../scripts/glb.mjs';
+import { buildDb, DATA_FILES, addAircraftArticles, addArticles, nameOf, acIdOf } from '../site/js/db.js';
+import { render } from '../site/js/views.js';
+import { bookBody } from '../site/js/book.js';
+import { hrefOf, parseHash, upOf } from '../site/js/route.js';
+import { searchAll } from '../site/js/search.js';
+import { AC_KIND_JA, AC_SPEC_FIELDS } from '../site/js/labels.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const J15 = 'CN-ac-J-15';
+const raw = () => Object.fromEntries(Object.entries(DATA_FILES).map(([k, f]) => [k, readJson(`data/${f}`)]));
+const planes = buildAircraft(ROOT);
+function db() {
+  return addAircraftArticles(buildDb({ ...raw(), holo: { classes: planes.classes } }), readJson('data/articles/aircraft.json'));
+}
+const page = (d, hash) => render(d, parseHash(hash));
+
+const fresh = () => structuredClone(loadData(join(ROOT, 'data')).data);
+function expectError(data, text) {
+  const { errors } = checkData(data, {}, { publish: true });
+  assert.ok(errors.some((e) => e.message.includes(text)), `「${text}」の誤りが出ない：${errors.map((e) => e.message).join(' / ')}`);
+}
+
+test('航空機：崩れたデータを弾く（知らない種類・無い装備・出典の無い値・読みの写し違い・無い機種の解説）', () => {
+  let d = fresh(); d.aircraft[0].kind[0].v = 'ufo'; expectError(d, '形が違う');
+  d = fresh(); d.aircraft[0].id = 'CN-cls-J-15'; expectError(d, '形が違う');
+  d = fresh(); d.aircraft[0].armament.find((c) => c.equipment).equipment = ['CN-eq-none']; expectError(d, '装備の表に無い ID');
+  d = fresh(); d.aircraft[0].specs.length_m[0].src = ['NO-SUCH']; expectError(d, '出典の表に無い記号');
+  d = fresh(); d.aircraft[0].name_reading[0].v.kana = 'ジャン'; expectError(d, '読みが、ピンイン');
+  d = fresh(); d.aircraft[0].name_reading[0].v.of = '轟'; expectError(d, '読む部分');
+  d = fresh(); d.articles.aircraft['CN-ac-none'] = d.articles.aircraft[J15]; expectError(d, '航空機の表に無い ID');
+});
+
+test('航空機：種類と諸元の項目に、画面の名が全部ある', () => {
+  const p = readJson('schema/aircraft.schema.json').items.properties;
+  assert.deepEqual(p.kind.items.properties.v.enum.toSorted(), Object.keys(AC_KIND_JA).toSorted());
+  assert.deepEqual(Object.keys(p.specs.properties).toSorted(), AC_SPEC_FIELDS.map(([k]) => k).toSorted());
+});
+
+test('航空機：一覧と機種の頁。立体・写真・解説・諸元・載せている艦・出典が出る', () => {
+  const d = db();
+  assert.equal(nameOf(d, J15), 'J-15 殲-15（ジエン）');
+  assert.equal(hrefOf(J15), `#/aircraft/${J15}`);
+  assert.ok(page(d, '#/aircraft').html.includes(hrefOf(J15)));
+  assert.match(page(d, '#/aircraft?country=JP').html, /まだありません/);
+  const { html, title } = page(d, `#/aircraft/${J15}`);
+  assert.equal(title, nameOf(d, J15));
+  for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この頁の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
+  assert.ok(!html.includes('undefined'));
+  assert.ok(page(d, '#/aircraft/CN-ac-none').notfound);
+  assert.equal(upOf(parseHash(`#/aircraft/${J15}`)), '#/aircraft');
+  assert.equal(upOf(parseHash('#/aircraft')), '#/');
+});
+
+test('航空機：最初の画面から一覧へ行ける（機種のある国だけ）。検索で当たる', () => {
+  const d = db();
+  assert.ok(page(d, '#/').html.includes('航空機から'));
+  assert.ok(!page(d, '#/?country=JP').html.includes('航空機から'));
+  for (const q of ['J-15', '殲-15', '飛鯊', 'ジエン']) assert.deepEqual(searchAll(d, q).aircraft.map((a) => a.id), [J15], q);
+});
+
+test('航空機：艦級の搭載機の名前から機種の頁へ飛ぶ。頁の無い機種（殲-35）には付けない', () => {
+  const d = db();
+  const html = bookBody(d, 'CN-cls-001');
+  assert.ok(html.includes(`href="#/aircraft/${J15}">殲-15</a>／殲-35`), '「殲-15／殲-35」は殲-15 だけが link');
+  assert.equal(acIdOf(d, '殲-15T'), J15);
+  assert.equal(acIdOf(d, '殲-35'), null);
+});
+
+test('航空機：解説を足しても、国の長い頁の解説を読んだ印は付かない（後から読んでも両方残る）', () => {
+  const d = db();
+  assert.equal(d.articlesLoaded.size, 0);
+  addArticles(d, 'CN', readJson('data/articles/CN.json'));
+  assert.ok(d.articles.has(J15) && d.articles.has('CN-cls-055'));
+});
+
+test('航空機の立体：公開の形と、崩れた形を弾くこと', () => {
+  const h = planes.classes[J15];
+  assert.equal(h.data, undefined);
+  assert.match(h.glb.path, /^holo\/CN-ac-J-15\.[0-9a-f]{8}\.glb$/);
+  assert.ok(h.glb.tris > 5000);
+  const row = { id: 'CN-ac-X', specs: { length_m: [{ v: 20 }], span_m: [{ v: 14 }], height_m: [{ v: 5 }] } };
+  const side = { aircraft: 'CN-ac-X', sources: [{ id: 's', name: '図', url: 'https://example.org/' }], src: 's', conf: 'B', parts: [{ node: 'airframe', name: '胴体', src: 's', conf: 'B' }] };
+  const glb = (lo, hi, name = 'airframe') => encodeGlb([{ name, tris: boxTris(lo, hi) }]);
+  const ok = glb([0, 0, -7], [20, 5, 7]);
+  assert.equal(aircraftGlb(ok, side, row).tris, 12);
+  const bad = (b, s, re) => assert.throws(() => aircraftGlb(b, s, row), re);
+  bad(glb([0, 0, -7], [23, 5, 7]), side, /全長/);
+  bad(glb([0, 0, -9], [20, 5, 9]), side, /全幅/);
+  bad(glb([0, 1, -7], [20, 5, 7]), side, /地面/);
+  bad(glb([0, 0, -6], [20, 5, 8]), side, /左右/);
+  bad(glb([0, 0, -7], [20, 5, 7], 'wing'), side, /節 wing/);
+  bad(ok, { ...side, conf: 'D' }, /確度/);
+  bad(ok, { ...side, aircraft: 'CN-ac-Y' }, /機種と違う/);
+  bad(ok, { ...side, parts: [{ ...side.parts[0], src: 'z' }] }, /sources に無い/);
+});

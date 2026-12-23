@@ -55,6 +55,7 @@ export function holoGlbHtml(h) {
  * .glb の欄（始めは隠す）を並べ、js/holo.js が使った方だけ見せる
  */
 export function holoCaptionHtml(h) {
+  if (h.data === undefined) return holoGlbHtml(h); // 航空機：.glb だけを持つ（戻る先の組み立てが無い）
   const std = `${profileCreditHtml(h)}${holoPlanHtml(h)}${holoPartsHtml(h)}${holoNoteHtml(h)}`;
   const glb = h.glb ? holoGlbHtml(h) : '';
   return glb ? `<div class="holo-cap" data-glb-std>${std}</div><div class="holo-cap" data-glb hidden>${glb}</div>` : std;
@@ -98,7 +99,7 @@ export function holoNoteHtml(h) {
  * 中身（canvas）は見えてきたときに js/holo.js が描く。データが無い・道筋が崩れているときは何も出さない。
  */
 export function holoHtml(cls, h, name) {
-  if (!h || !isLocalHolo(h.data) || !h.credit) return '';
+  if (!h || !(isLocalHolo(h.data) || (h.data === undefined && isLocalGlb(h.glb?.path))) || !h.credit) return '';
   return `<figure class="holo" data-holo="${esc(cls)}">
 <button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">⛶ 全画面</span><span class="holo-tip" aria-hidden="true">なぞると回る・押すと画面いっぱい</span></button>
 <figcaption><details class="figsrc"><summary>形の出典と作り方</summary>${holoCaptionHtml(h)}</details></figcaption>
