@@ -18309,5 +18309,1537 @@
     "retrieved": "2026-12-23",
     "lang": "en",
     "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-WE-kpaf",
+    "kind": "web",
+    "title": "英 WP「Korean People's Army Air Force」",
+    "url": "https://en.wikipedia.org/wiki/Korean_People%27s_Army_Air_Force",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MIG29",
+    "kind": "web",
+    "title": "英 WP「Mikoyan MiG-29」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan_MiG-29",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-SU25",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-25」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-25",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MIG23",
+    "kind": "web",
+    "title": "英 WP「Mikoyan-Gurevich MiG-23」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-23",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MIG21",
+    "kind": "web",
+    "title": "英 WP「Mikoyan-Gurevich MiG-21」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MIG19",
+    "kind": "web",
+    "title": "英 WP「Mikoyan-Gurevich MiG-19」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-19",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-J6",
+    "kind": "web",
+    "title": "英 WP「Shenyang J-6」",
+    "url": "https://en.wikipedia.org/wiki/Shenyang_J-6",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MIG17",
+    "kind": "web",
+    "title": "英 WP「Mikoyan-Gurevich MiG-17」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-17",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-IL28",
+    "kind": "web",
+    "title": "英 WP「Ilyushin Il-28」",
+    "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-28",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-SU7",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-7」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-7",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-kpaf",
+    "kind": "web",
+    "title": "日 WP「朝鮮人民軍空軍」",
+    "url": "https://ja.wikipedia.org/wiki/朝鮮人民軍空軍",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MIG29",
+    "kind": "web",
+    "title": "日 WP「MiG-29 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/MiG-29_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MIG23",
+    "kind": "web",
+    "title": "日 WP「MiG-23 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/MiG-23_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MIG19",
+    "kind": "web",
+    "title": "日 WP「MiG-19 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/MiG-19_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-J6",
+    "kind": "web",
+    "title": "日 WP「J-6 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/J-6_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MIG17",
+    "kind": "web",
+    "title": "日 WP「MiG-17 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/MiG-17_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-SU25",
+    "kind": "web",
+    "title": "日 WP「Su-25 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-25_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-IL28",
+    "kind": "web",
+    "title": "日 WP「Il-28 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Il-28_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "MOD-WP2026-KP",
+    "kind": "print",
+    "title": "防衛省『令和8年版 防衛白書』第I部第3章第4節（朝鮮半島）",
+    "url": "https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08010304.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "KP-N-AC-kpaf",
+    "kind": "web",
+    "title": "AeroCorner「North Korea's Air Force in 2026」（2026-10-04）",
+    "url": "https://aerocorner.com/blog/north-korea-air-force/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "IISS（2020 年）・FlightGlobal（2025 年）・米国防情報局（1991・2021 年）・韓国の国防白書の推定を並べた記事"
+  },
+  {
+    "id": "KP-N-GM-kpaf",
+    "kind": "web",
+    "title": "GlobalMilitary.net「Korean People's Army Air Force」",
+    "url": "https://www.globalmilitary.net/air_forces/prk",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "公開の資料をまとめた頁。2026 年 1 月 1 日の時点の推定"
+  },
+  {
+    "id": "KP-N-TWZ-kpaf80",
+    "kind": "web",
+    "title": "The War Zone「北朝鮮空軍の 80 周年で示された空中発射の誘導兵器」（2025 年）",
+    "url": "https://www.twz.com/air/analyzing-north-koreas-new-air-launched-guided-weapons",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-ADN-sunchon",
+    "kind": "web",
+    "title": "Air Data News「North Korea displays MiG-29 and Su-25 jets with new weapons, but modernization remains uncertain」（2026-12-06）",
+    "url": "https://www.airdatanews.com/north-korea-displays-mi-g-29-and-su-25-jets-with-new-weapons-but-modernization-remains-uncertain/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-JANES-aam",
+    "kind": "web",
+    "title": "Janes「North Korea flexes new air-to-air missile at exercise」（2025-05-21）",
+    "url": "https://www.janes.com/osint-insights/defence-news/defence/north-korea-flexes-new-air-to-air-missile-at-exercise",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-JANES-2026",
+    "kind": "web",
+    "title": "Janes「North Korea shows apparent deployment of new air-launched weapons」（2026-12-02）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/air/north-korea-shows-apparent-deployment-of-new-air-launched-weapons",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-KJD-kpaf80",
+    "kind": "web",
+    "title": "Korea JoongAng Daily「Kim Jong-un pledges new missions, assets for air force as branch marks 80th anniversary」（2025-11-30）",
+    "url": "https://www.koreajoongangdaily.com/korea/kim-jong-un-pledges-new-missions-assets-for-air-force-as-branch-marks-80th-anniversary/12052237",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-TUR-su7",
+    "kind": "web",
+    "title": "The Unit Report「North Korean Su-7 Fitters break cover」（2025-01-21）",
+    "url": "https://www.theunitreport.com/post/north-korean-su-7-fitters-break-cover",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-ORYX-su7",
+    "kind": "web",
+    "title": "Stijn Mitzer・Joost Oliemans「North Korea's forgotten aircraft: The Su-7」（2014-09）",
+    "url": "https://europafb.blogspot.com/2014/09/north-korea-forgotten-aircraft-su-7.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・分析記事。事実（値）だけを使い、本文は載せない",
+    "note": "2 人の署名のある記事を載せたブログの頁"
+  },
+  {
+    "id": "KP-WE-AN2",
+    "kind": "web",
+    "title": "英 WP「Antonov An-2」",
+    "url": "https://en.wikipedia.org/wiki/Antonov_An-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-AN24",
+    "kind": "web",
+    "title": "英 WP「Antonov An-24」",
+    "url": "https://en.wikipedia.org/wiki/Antonov_An-24",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MI2",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-2」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-2",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MI4",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-4」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-4",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MI8",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-8」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-8",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MI14",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-14」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-14",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-MD500",
+    "kind": "web",
+    "title": "英 WP「MD Helicopters MD 500」",
+    "url": "https://en.wikipedia.org/wiki/MD_Helicopters_MD_500",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-SB4",
+    "kind": "web",
+    "title": "英 WP「Saetbyol-4」",
+    "url": "https://en.wikipedia.org/wiki/Saetbyol-4",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WE-SB9",
+    "kind": "web",
+    "title": "英 WP「Saetbyol-9」",
+    "url": "https://en.wikipedia.org/wiki/Saetbyol-9",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-KPAF",
+    "kind": "web",
+    "title": "日 WP「朝鮮人民軍空軍」",
+    "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E4%BA%BA%E6%B0%91%E8%BB%8D%E7%A9%BA%E8%BB%8D",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MI2",
+    "kind": "web",
+    "title": "日 WP「Mi-2 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-2_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-WJ-MI14",
+    "kind": "web",
+    "title": "日 WP「Mi-14 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-14_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KP-EST-AC",
+    "kind": "analysis",
+    "title": "運営の推定（北朝鮮の航空機の寸法）",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "note": "三面図や公開写真から読んだ、回転翼や尾翼の先までの長さ・高さと、円盤の直径。求め方は claim の note に書く"
+  },
+  {
+    "id": "KP-N-TWZ-AEW1",
+    "kind": "web",
+    "title": "TWZ「Our Best Look At North Korea's New Early-Warning Radar Plane」（2025 年 3 月）",
+    "url": "https://www.twz.com/air/our-best-look-at-north-koreas-new-early-warning-radar-plane",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-TWZ-AEW2",
+    "kind": "web",
+    "title": "TWZ「First North Korean Airborne Early Warning Jet Flies, Kim Shows Off Interior」（2025 年 3 月）",
+    "url": "https://www.twz.com/air/first-north-korean-airborne-early-warning-jet-flies-kim-shows-off-interior",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-RFA-0306",
+    "kind": "web",
+    "title": "RFA 2025-03-06（北朝鮮の早期警戒機の衛星画像）",
+    "url": "https://rfa.org/english/korea/2025/03/06/north-korea-military-aircraft-radar-russia-china/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-RFA-0327",
+    "kind": "web",
+    "title": "RFA 2025-03-27（早期警戒機の公開）",
+    "url": "https://rfa.org/english/korea/2025/03/27/north-korea-first-airborne-warning-plane/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-RFA-0402",
+    "kind": "web",
+    "title": "RFA 2025-04-02（無人機についての CSIS の見積もり）",
+    "url": "https://www.rfa.org/english/korea/2025/04/02/north-korea-uncrewed-aerial-vehicle/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-TWZ-UAV1",
+    "kind": "web",
+    "title": "TWZ「Interpreting North Korea's Look-Alike Global Hawk, Reaper Drones」（2023 年 7 月）",
+    "url": "https://www.twz.com/interpreting-north-koreas-look-alike-global-hawk-reaper-drones",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-TWZ-UAV2",
+    "kind": "web",
+    "title": "TWZ「North Korea's Most Advanced Drones Reemerge, Solid Fuel IRBM Tested」（2024 年 1 月）",
+    "url": "https://www.twz.com/north-koreas-most-advanced-drones-reemerge-solid-fuel-irbm-tested",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-AV-UAV",
+    "kind": "web",
+    "title": "The Aviationist 2023-08-01「North Korea Debuts New Global Hawk, Reaper Copies」",
+    "url": "https://theaviationist.com/2023/08/01/north-korea-drones/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-TWZ-AN2",
+    "kind": "web",
+    "title": "TWZ「One Of North Korea's Most Dangerous Weapons Is The Ancient An-2 Biplane」",
+    "url": "https://www.twz.com/13851/north-koreas-recent-drills-featured-one-its-most-dangerous-weapons-the-ancient-an-2-biplane",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-AV-H500",
+    "kind": "web",
+    "title": "The Aviationist 2013-07-30（軍事パレードのヒューズ 500E）",
+    "url": "https://theaviationist.com/2013/07/30/dprk-h500e/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "KP-N-ACW-H500",
+    "kind": "web",
+    "title": "Arms Control Wonk「Berlin Games: A Tale of Hughes Helicopters, Diplomats, and North Korea's Arms-trading Networks」（2022 年 4 月）",
+    "url": "https://www.armscontrolwonk.com/archive/1215568/berlin-games-a-tale-of-hughes-helicopters-diplomats-and-north-koreas-arms-trading-networks/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "英国の公文書と CIA の報告書を引く"
+  },
+  {
+    "id": "RU-WE-SU27",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-27」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-27",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-SU30",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-30」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-30",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-SU33",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-33」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-33",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-SU34",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-34」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-34",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-SU57",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-57」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-57",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-SU27",
+    "kind": "web",
+    "title": "日 WP「Su-27 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-27_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-SU30",
+    "kind": "web",
+    "title": "日 WP「Su-30 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-30_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-SU33",
+    "kind": "web",
+    "title": "日 WP「Su-33 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-33_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-SU34",
+    "kind": "web",
+    "title": "日 WP「Su-34 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-34_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-SU57",
+    "kind": "web",
+    "title": "日 WP「Su-57 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-57_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-11ARMY",
+    "kind": "web",
+    "title": "英 WP「11th Air and Air Defence Forces Army」",
+    "url": "https://en.wikipedia.org/wiki/11th_Air_and_Air_Defence_Forces_Army",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-NAVAV",
+    "kind": "web",
+    "title": "英 WP「Russian Naval Aviation」",
+    "url": "https://en.wikipedia.org/wiki/Russian_Naval_Aviation",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JS-20200227",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア機のオホーツク海における飛行について」（2020-02-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2020/p20200227_03.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250130",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2025-01-30）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "MWM-20261125",
+    "kind": "web",
+    "title": "Military Watch Magazine「New Footage Shows Russian Su-35 Long Range Air Superiority Fighters in Far Eastern Operations」（2026-11-25）",
+    "url": "https://militarywatchmagazine.com/article/new-footage-russian-su35-far-east",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "TWZ-20261124",
+    "kind": "web",
+    "title": "TWZ「Seoul Scrambles F-15Ks As Russian Warplanes Come Within Seconds Of Crossing Into South Korean Airspace」（2026-11-24）",
+    "url": "https://www.twz.com/air/seoul-scrambles-f-15ks-as-russian-warplanes-come-within-seconds-of-crossing-into-south-korean-airspace",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "ZM-20261126",
+    "kind": "web",
+    "title": "Zona Militar「Russian Su-57s join strategic bomber patrols over the Sea of Japan, prompting South Korean response」（2026-11-26）",
+    "url": "https://www.zona-militar.com/en/2026/11/26/russian-su-57s-join-strategic-bomber-patrols-over-the-sea-of-japan-prompting-south-korean-response/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "MIL-SU57",
+    "kind": "web",
+    "title": "Militarnyi「Russia Concentrates Most of Its Su-57 Fleet at a Single Airbase」（2026-02-11）",
+    "url": "https://militarnyi.com/en/news/russia-concentrates-most-of-its-su-57-fleet/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）",
+    "note": "ウクライナの防衛メディア。2026 年 2 月 9 日の衛星画像（AviVector）の数を伝える"
+  },
+  {
+    "id": "DB-SU57",
+    "kind": "web",
+    "title": "Defence Blog「Russia concentrates Su-57 fighters near Chinese border」（2026-02-11）",
+    "url": "https://defence-blog.com/?p=90975",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）",
+    "note": "Militarnyi の記事と同じ衛星画像に基づく"
+  },
+  {
+    "id": "DB-SU34",
+    "kind": "web",
+    "title": "Defence Blog「New Su-34 bomber-fighters were delivered to aviation unit of the Eastern Military District」（2016-06-03）",
+    "url": "https://defence-blog.com/new-su-34-bomber-fighters-were-delivered-to-aviation-unit-of-the-eastern-russian-military-district/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "TWZ-SU57D",
+    "kind": "web",
+    "title": "TWZ「Two-Seat Variant Of Russia’s Su-57 Felon Fighter Materializes」（2026-05-18）",
+    "url": "https://www.twz.com/air/two-seat-variant-of-russias-su-57-felon-fighter-materializes",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "RU-WE-Tu95",
+    "kind": "web",
+    "title": "英 WP「Tupolev Tu-95」",
+    "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-95",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-Tu142",
+    "kind": "web",
+    "title": "英 WP「Tupolev Tu-142」",
+    "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-142",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-Tu160",
+    "kind": "web",
+    "title": "英 WP「Tupolev Tu-160」",
+    "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-160",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-Tu22M",
+    "kind": "web",
+    "title": "英 WP「Tupolev Tu-22M」",
+    "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-22M",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-Il38",
+    "kind": "web",
+    "title": "英 WP「Ilyushin Il-38」",
+    "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-38",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-Il18",
+    "kind": "web",
+    "title": "英 WP「Ilyushin Il-18」",
+    "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-18",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-A50",
+    "kind": "web",
+    "title": "英 WP「Beriev A-50」",
+    "url": "https://en.wikipedia.org/wiki/Beriev_A-50",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-Tu95",
+    "kind": "web",
+    "title": "日 WP「Tu-95 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Tu-95_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-Tu142",
+    "kind": "web",
+    "title": "日 WP「Tu-142 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Tu-142_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-Tu160",
+    "kind": "web",
+    "title": "日 WP「Tu-160 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Tu-160_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-Tu22M",
+    "kind": "web",
+    "title": "日 WP「Tu-22M (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Tu-22M_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-Il38",
+    "kind": "web",
+    "title": "日 WP「Il-38 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Il-38_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-A50",
+    "kind": "web",
+    "title": "日 WP「A-50 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/A-50_(%E8%88%AA%E7%A9%BA%E6%A9%9F)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-N-MIL20261130",
+    "kind": "web",
+    "title": "Militarnyi「Russia Has Only 24 of 55 Pre-War Tupolev Tu-95MS Bombers Still Operational」（2026-11-30）",
+    "url": "https://militarnyi.com/en/news/24-of-55-russian-pre-war-tu-95ms-bombers-operational/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない",
+    "note": "AviVector の衛星画像の分析を伝える記事"
+  },
+  {
+    "id": "RU-N-TWZ20250602",
+    "kind": "web",
+    "title": "The War Zone「What Ukraine's Unprecedented Drone Attack Means For Russia's Bomber Force」（2025-06-02）",
+    "url": "https://www.twz.com/air/what-ukraines-unprecedented-drone-attack-means-for-russian-bomber-force",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "RU-N-EMP20260616",
+    "kind": "web",
+    "title": "Euromaidan Press「Russia started war with 41 Tu-22M3 irreplaceable bombers. It may have nine left」（2026-06-16）",
+    "url": "https://euromaidanpress.com/2026/06/16/russia-started-war-with-41-tu-22m3-irreplaceble-bombers-it-may-have-nine-left/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない",
+    "note": "Defense Express の見積もりを伝える記事"
+  },
+  {
+    "id": "RU-N-AR-Il20M",
+    "kind": "web",
+    "title": "Army Recognition「Ilyushin Il-20M」",
+    "url": "https://armyrecognition.com/military-products/air/other/electronic-warfare/ilyushin-il-20m",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "RU-N-KEY-Il20M",
+    "kind": "web",
+    "title": "Key.Aero「The ears of Chkalovsky: Russia's Il-20M spy planes」",
+    "url": "https://www.key.aero/article/ears-chkalovsky-russias-il-20m-spy-planes",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない",
+    "note": "無料で読める冒頭だけを使った"
+  },
+  {
+    "id": "RU-N-TAV20261119",
+    "kind": "web",
+    "title": "The Aviationist「Taiwan and Japan Intercept Russian Tu-95 Bombers Flying Back from Vietnam」（2026-11-19）",
+    "url": "https://theaviationist.com/2026/11/19/taiwan-japan-intercept-russian-tu-95/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "RU-N-TAV20251224",
+    "kind": "web",
+    "title": "The Aviationist「Ukrainian Drone Strike Reportedly Destroys Rare Russian Il-38N ASW Aircraft」（2025-12-24）",
+    "url": "https://theaviationist.com/2025/12/24/drone-strike-on-il-38n/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "RU-N-AR-Il38N",
+    "kind": "web",
+    "title": "Army Recognition「Russian Navy Pacific Fleet Naval Aviation Received its Fifth Il-38N Maritime Patrol Aircraft」（2015 年）",
+    "url": "https://armyrecognition.com/archives/archives-naval-defense/naval-defense-2015/russian-navy-pacific-fleet-naval-aviation-received-its-fifth-il-38n-maritime-patrol-aircraft",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "RU-N-DT-Il38N",
+    "kind": "web",
+    "title": "DefenceTalk「Russia Upgrades Pacific Fleet Naval Aviation」",
+    "url": "https://defencetalk.com/russia-upgrades-pacific-fleet-naval-aviation-66058",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "著作権は各社。事実だけを使い、本文も写真も載せない"
+  },
+  {
+    "id": "JS-20140224",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア機の日本海における飛行について」（2014-02-24）",
+    "url": "https://www.mod.go.jp/js/pdf/2014/p20140224_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20220524",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国及びロシア軍用機の動向について」（2022-05-24）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220524_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20230915-7",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2023-09-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230915_07.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20240912",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2024-09-12）",
+    "url": "https://www.mod.go.jp/js/pdf/2024/p20240912_02.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20250729",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2025-07-29）",
+    "url": "https://www.mod.go.jp/js/pdf/2025/p20250729_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20260327",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2026-03-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260327_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20260627",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国軍機及びロシア軍機の動向について」（2026-06-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260627_03.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20260727",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2026-07-27）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20260727_03.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20261119",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア軍機の動向について」（2026-11-19）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20261119_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "RU-WE-KA25",
+    "kind": "web",
+    "title": "英 WP「Kamov Ka-25」",
+    "url": "https://en.wikipedia.org/wiki/Kamov_Ka-25",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-KA50",
+    "kind": "web",
+    "title": "英 WP「Kamov Ka-50」",
+    "url": "https://en.wikipedia.org/wiki/Kamov_Ka-50",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MI24",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-24」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-24",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MI26",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-26」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-26",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MI28",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-28」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-28",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-CHITA",
+    "kind": "web",
+    "title": "英 WP「Chita Northwest (air base)」",
+    "url": "https://en.wikipedia.org/wiki/Chita_Northwest_(air_base)",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-KA25",
+    "kind": "web",
+    "title": "日 WP「Ka-25 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Ka-25_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-KA50",
+    "kind": "web",
+    "title": "日 WP「Ka-50 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Ka-50_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-MI24",
+    "kind": "web",
+    "title": "日 WP「Mi-24 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-24_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-MI26",
+    "kind": "web",
+    "title": "日 WP「Mi-26 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-26_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WJ-MI28",
+    "kind": "web",
+    "title": "日 WP「Mi-28 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-28_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-KA27",
+    "kind": "web",
+    "title": "露 WP「Ка-27」",
+    "url": "https://ru.wikipedia.org/wiki/Ка-27",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-KA29",
+    "kind": "web",
+    "title": "露 WP「Ка-29」",
+    "url": "https://ru.wikipedia.org/wiki/Ка-29",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-KA31",
+    "kind": "web",
+    "title": "露 WP「Ка-31」",
+    "url": "https://ru.wikipedia.org/wiki/Ка-31",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WR-KA52",
+    "kind": "web",
+    "title": "露 WP「Ка-52」",
+    "url": "https://ru.wikipedia.org/wiki/Ка-52",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-AR-KA29PF",
+    "kind": "web",
+    "title": "Army Recognition「Russian Pacific Fleet’s Naval Aviation to receive upgraded Ka-29 helicopters in 2017」（2016-12-31）",
+    "url": "https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2016/russian-pacific-fleet-s-naval-aviation-to-receive-upgraded-ka-29-helicopters-in-2017",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-KA29GREN",
+    "kind": "web",
+    "title": "Army Recognition「Russian Navy Ka-29 Helicopter Tested Aboard Project 11711 Landing Ship Ivan Gren」（2017-12）",
+    "url": "https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2017/russian-navy-ka-29-helicopter-tested-aboard-project-11711-landing-ship-ivan-gren",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-DM-KA29",
+    "kind": "web",
+    "title": "DefenseMirror「Russian Navy Receives Modernized Ka-29 and Ka-27M Helicopters」（2018-01）",
+    "url": "https://defensemirror.com/news/21812/Russian_Navy_Receives_Modernized_Ka_29_and_Ka_27M_Helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-SH-KA29",
+    "kind": "web",
+    "title": "Shephard「Ka-29 and Ka-27M deliveries continue」（2018-01-23）",
+    "url": "https://www.shephardmedia.com/news/defence-helicopter/russia-receives-modernised-ka-29-and-ka-27m/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AIN-KA29",
+    "kind": "web",
+    "title": "AIN「Russia Resurrects Stored Ka-29s」（2019-07-29）",
+    "url": "https://www.ainonline.com/aviation-news/defense/2019-07-29/russia-resurrects-stored-ka-29s",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない",
+    "note": "公開されている冒頭だけを読んだ"
+  },
+  {
+    "id": "RU-W1-2026",
+    "kind": "web",
+    "title": "1.ru「Pilots saved Mi-8 and Ka-27 helicopters from a missile strike by a mock enemy in Primorye」（2026-04-24）",
+    "url": "https://www1.ru/en/news/2026/04/24/piloty-spasli-vertolioty-mi-8-i-ka-27-ot-raketnogo-udara-uslovnogo-protivnika-v-primore.amp.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-KEY-KA31",
+    "kind": "web",
+    "title": "Key.Aero「Black Sea Fleet naval pilots begin Ka-31R flight training」（2020）",
+    "url": "https://www.key.aero/article/black-sea-fleet-kamov-ka-31r-pilot-training-begins-keyaero",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AIN-KA31",
+    "kind": "web",
+    "title": "AIN「Russian Navy Inducts Kamov Ka-31R」（2020-03-25）",
+    "url": "https://www.ainonline.com/aviation-news/defense/2020-03-25/russian-navy-inducts-kamov-ka-31r",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない",
+    "note": "公開されている冒頭だけを読んだ"
+  },
+  {
+    "id": "RU-AR-KA52EMD",
+    "kind": "web",
+    "title": "Army Recognition「Russia’s Eastern Military District to receive 22 Ka-52 Alligator attack helicopters in 2015」（2015-01-14）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2015/russias-eastern-military-district-to-receive-22-ka-52-alligator-attack-helicopters-in-2015",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-EMD2015",
+    "kind": "web",
+    "title": "Army Recognition「Russia Eastern Military District receives two new Kamov Ka-52 and three Mil Mi-AMTSh helicopters」（2015-11-24）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2015/russia-eastern-military-district-receives-two-new-kamov-ka-52-and-three-mil-mi-amtsh-helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-MI8FE",
+    "kind": "web",
+    "title": "Army Recognition「Russia’s Far East Air Regiment receives new Mi-8AMTSh helicopters」（2018-01）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2018/russia-s-far-east-air-regiment-receives-new-mi-8amtsh-helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-MI8EMD",
+    "kind": "web",
+    "title": "Army Recognition「Russian Eastern Military District receives new batch of Mi-8AMTSh choppers」（2017-05-30）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2017/russian-eastern-military-district-receives-new-batch-of-mi-8amtsh-choppers",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-MI26ARC",
+    "kind": "web",
+    "title": "Army Recognition「Mi-26 and Mi-8AMTSh deliver 1000 tons of Arctic cargoes」（2019-04-25）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2019/mi-26-and-mi-8amtsh-deliver-1000-tons-of-arctic-cargoes",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-AAB",
+    "kind": "web",
+    "title": "Army Recognition「Russian MoD details new Army Aviation Brigades」（2017-07-02）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2017/russian-mod-details-new-army-aviation-brigades",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-AR-MI28SIB",
+    "kind": "web",
+    "title": "Army Recognition「First Mi-28NM combat helicopter unit to be formed in East Siberia」（2017-07）",
+    "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2017/first-mi-28nm-combat-helicopter-unit-to-be-formed-in-east-siberia",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-LENTA-MI28",
+    "kind": "web",
+    "title": "Lenta.ru「СМИ узнали о создании в Забайкалье вертолетного полка с новыми машинами Ми-28НМ」（2017-07-13）",
+    "url": "https://lenta.ru/news/2017/07/13/vertol/",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-MT-EMD",
+    "kind": "web",
+    "title": "The Moscow Times「Eastern Military District to Receive More Than 40 Helicopters This Year」（2013-11-26）",
+    "url": "https://www.themoscowtimes.com/2013/11/26/eastern-military-district-to-receive-more-than-40-helicopters-this-year-a29948",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-ER-MI35",
+    "kind": "web",
+    "title": "EastRussia「В Приморье появятся шесть боевых вертолетов」（2014-08-01）",
+    "url": "https://www.eastrussia.ru/news/v_primore_poyavyatsya_shest_boevykh_vertoletov/",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-ER-VVO",
+    "kind": "web",
+    "title": "EastRussia「Вертолетчики ВВО провели летно-тактические учения в Хабаровском крае」（2018-06-20）",
+    "url": "https://www.eastrussia.ru/news/vertoletchiki-vvo-proveli-letno-takticheskie-ucheniya-v-khabarovskom-krae/",
+    "retrieved": "2026-12-23",
+    "lang": "ru",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-TWZ-MI28",
+    "kind": "web",
+    "title": "The War Zone「Russia’s Mi-28 Havoc Attack Helicopter Has Tiny Crew Compartment To Pick Up Downed Pilots」（2026-02-23）",
+    "url": "https://www.twz.com/air/russias-mi-28-havoc-attack-helicopter-has-tiny-crew-compartment-to-pick-up-downed-pilots",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "JS-20261016",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「２０２６年度上半期までの緊急発進実施状況について」（2026-10-16）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20261016_07.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "MOD-20231031",
+    "kind": "print",
+    "title": "防衛省の報道発表「推定ロシア機による領空侵犯について」（2023-10-31）",
+    "url": "https://www.mod.go.jp/j/press/news/2023/10/31a.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "EST-AC-RUHELI",
+    "kind": "analysis",
+    "title": "運営の推定（ロシアのヘリコプターの寸法）",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "note": "三面図・写真の比と、ほかの出典の諸元から求めた大きさ。求め方は claim の note に書く"
+  },
+  {
+    "id": "RU-DM-MI35",
+    "kind": "web",
+    "title": "DefenseMirror「Russian Military District Receives Mi-35M Combat Helicopters」",
+    "url": "https://www.defensemirror.com/news/12346/Russian_Military_District_Receives_Mi_35M_Combat_Helicopters",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "利用条件の表示を確認していない。数値と事実だけを引き、本文は写さない"
+  },
+  {
+    "id": "RU-WE-SU24",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-24」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-24",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-MIG31",
+    "kind": "web",
+    "title": "英 WP「Mikoyan MiG-31」",
+    "url": "https://en.wikipedia.org/wiki/Mikoyan_MiG-31",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-AN12",
+    "kind": "web",
+    "title": "英 WP「Antonov An-12」",
+    "url": "https://en.wikipedia.org/wiki/Antonov_An-12",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-AN26",
+    "kind": "web",
+    "title": "英 WP「Antonov An-26」",
+    "url": "https://en.wikipedia.org/wiki/Antonov_An-26",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-AN124",
+    "kind": "web",
+    "title": "英 WP「Antonov An-124 Ruslan」",
+    "url": "https://en.wikipedia.org/wiki/Antonov_An-124_Ruslan",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-BE200",
+    "kind": "web",
+    "title": "英 WP「Beriev Be-200」",
+    "url": "https://en.wikipedia.org/wiki/Beriev_Be-200",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-ORLAN10",
+    "kind": "web",
+    "title": "英 WP「Orlan-10」",
+    "url": "https://en.wikipedia.org/wiki/Orlan-10",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-ORION",
+    "kind": "web",
+    "title": "英 WP「Kronshtadt Orion」",
+    "url": "https://en.wikipedia.org/wiki/Kronshtadt_Orion",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-WE-S70",
+    "kind": "web",
+    "title": "英 WP「Sukhoi S-70 Okhotnik-B」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_S-70_Okhotnik-B",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "RU-AV-20260319",
+    "kind": "web",
+    "title": "The Aviationist「Russia Sends MiG-31s Armed with Kinzhal Hypersonic Missiles Over Sea of Japan」（2026-03-19）",
+    "url": "https://theaviationist.com/2026/03/19/russia-mig-31s-kinzhal-over-sea-of-japan/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-JANES-20200706",
+    "kind": "web",
+    "title": "Janes「Russia to stand up second MiG-31 squadron on Kamchatka」（2020-07-06）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/russia-to-stand-up-second-mig-31-squadron-on-kamchatka",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-MIL-20260110",
+    "kind": "web",
+    "title": "Militarnyi「In 2025, Russian Aerospace Forces Received 7 Il-76MD-90A Aircraft」（2026-01-10）",
+    "url": "https://militarnyi.com/en/news/in-2025-russian-aerospace-forces-received-7-il-76md-90a-aircraft/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-AGN-20260112",
+    "kind": "web",
+    "title": "Aerospace Global News「Russia ramps up Ilyushin Il-76 production as UAC hands over 7 aircraft in 2025」（2026-01-12）",
+    "url": "https://aerospaceglobalnews.com/news/russian-il-76-production-2025/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-NN-20200807",
+    "kind": "web",
+    "title": "Naval News「Russia to create several Be-200 amphibious aircraft units」（2020-08-07）",
+    "url": "https://www.navalnews.com/?p=15025",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-NT-BE200",
+    "kind": "web",
+    "title": "Naval Technology「Beriev Be-200 Multipurpose Amphibious Aircraft」",
+    "url": "https://www.naval-technology.com/projects/berievbe200multipurp/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-ATO-20130619",
+    "kind": "web",
+    "title": "Air Transport Observer（ATO.ru）「Be-200 goes into military service」（2013-06-19）",
+    "url": "https://www.ato.ru/content/be-200-goes-military-service",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-AFT-ORLAN10",
+    "kind": "web",
+    "title": "Airforce Technology「Orlan-10 Unmanned Aerial Vehicle (UAV)」",
+    "url": "https://www.airforce-technology.com/projects/orlan-10-unmanned-aerial-vehicle-uav/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-UNN-ORLAN",
+    "kind": "web",
+    "title": "UNN「UAV \"Orlan\": characteristics, types, and dangers」",
+    "url": "https://unn.ua/en/news/uav-orlan-characteristics-types-and-dangers",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "ウクライナの通信社"
+  },
+  {
+    "id": "RU-SH-20170103",
+    "kind": "web",
+    "title": "Shephard Media「Russian forces receive Orlan-10 UAS」（2017-01-03）",
+    "url": "https://www.shephardmedia.com/news/uv-online/russian-pacific-fleet-receives-orlan-10-uavs",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-AR-ORION",
+    "kind": "web",
+    "title": "Army Recognition「Orion drones delivered to Russian armed forces - part 1」（2020-06）",
+    "url": "https://armyrecognition.com/focus-analysis-conflicts/air/aviation-defence-industry-technology/orion-drones-delivered-to-russian-armed-forces-part-1",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-TWZ-20211214",
+    "kind": "web",
+    "title": "The War Zone「Russia Unveils Stealthier Version Of Its S-70 'Hunter' Unmanned Combat Air Vehicle」（2021-12-14）",
+    "url": "https://twz.com/43504/russia-unveils-stealthier-version-of-its-flying-wing-unmanned-combat-air-vehicle",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-AR-S70",
+    "kind": "web",
+    "title": "Army Recognition「S-70 Okhotnik-B Hunter UCAV」",
+    "url": "https://armyrecognition.com/military-products/army/unmanned-systems/unmanned-aerial-vehicles/s-70-okhotnik-b-hunter-ucav",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "RU-AC-S70",
+    "kind": "web",
+    "title": "Aviacionline「The second prototype of the Russian drone S-70 Okhotnik has flown」",
+    "url": "https://aviacionline.com/the-second-prototype-of-the-russian-drone-s-70-okhotnik-has-flown",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JS-20210912",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア機による領空侵犯について」（2021-09-12）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210912_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "note": "発表の名義は防衛省"
+  },
+  {
+    "id": "JS-20210625",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア機の日本海における飛行について」（2021-06-25）",
+    "url": "https://www.mod.go.jp/js/pdf/2021/p20210625_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20220125",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「２０２１年度３四半期までの緊急発進実施状況について」（2022-01-25）",
+    "url": "https://www.mod.go.jp/js/pdf/2022/p20220125_03.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
   }
 ]

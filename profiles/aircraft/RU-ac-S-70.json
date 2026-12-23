@@ -1,0 +1,49 @@
+{
+  "aircraft": "RU-ac-S-70",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "公開された 2 号機の写真（2021 年 12 月の完成披露）と、平らな排気口の姿の展示模型の写真を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://twz.com/43504/russia-unveils-stealthier-version-of-its-flying-wing-unmanned-combat-air-vehicle",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "平らな排気口の 2 号機以降の姿。平面形は斜め上から撮られた展示模型の写真の縦横を、報じられた全長と全幅に合わせて読んだ。高さ、腹の兵器倉の線、脚の位置は写真からの推定",
+  "no_data": [
+    "height_m"
+  ],
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "平らな排気口",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "兵器倉の線・アンテナ・機首下の装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

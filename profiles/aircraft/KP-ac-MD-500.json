@@ -1,0 +1,58 @@
+{
+  "aircraft": "KP-ac-MD-500",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Defender 500 の三面図"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "Defender 500 の三面図から読み、胴の長さを 7.0 m に合わせた。図にある機首の照準器と対戦車ミサイルの筒は付けず、機首の丸い、T 字尾翼・5 枚羽根の MD 500D・500MD 系の姿にした。北朝鮮の機体には機首のとがった MD 500E もあるとされ、その機首とは形が違う。立体の全長は回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆い・排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "T 字の尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "ソリ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

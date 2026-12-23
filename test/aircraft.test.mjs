@@ -132,7 +132,10 @@ test('航空機の立体：回転翼の幅・データの無い寸法・same_as 
 });
 
 test('航空機の束の取り込み：足す・置き換える・記号の取り合いを止める', async () => {
-  const { merge } = await import('../scripts/add-aircraft.mjs');
+  const { merge, sameSources, renameSrc } = await import('../scripts/add-aircraft.mjs');
+  const same = sameSources([{ id: 'A', url: 'u' }], [{ id: 'B', url: 'u' }, { id: 'C', url: 'v' }]);
+  assert.deepEqual([...same], [['B', 'A']]);
+  assert.deepEqual(renameSrc({ x: [{ v: 'B', src: ['A', 'B', 'C'] }] }, same), { x: [{ v: 'B', src: ['A', 'C'] }] });
   assert.deepEqual(merge([{ id: 'a', v: 1 }], [{ id: 'b' }, { id: 'a', v: 2 }]), [{ id: 'a', v: 2 }, { id: 'b' }]);
   assert.throws(() => merge([{ id: 'a', title: 'x', url: 'u' }], [{ id: 'a', title: 'y', url: 'u' }], ['title', 'url']), /別の出典/);
 });

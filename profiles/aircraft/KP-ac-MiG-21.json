@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-MiG-21",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MiG-21 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "we",
+      "name": "英語版 Wikipedia の MiG-21 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "機首と背の太い後期型 MiG-21 の三面図から胴・デルタ翼・尾翼を読み、MiG-21bis の寸法（ピトー管を除く全長 14.7 m。ピトー管を含めると約 15.2 m）に合わせた。脚・機関砲・兵装の支えの細かい位置は推定。ミサイルと増槽は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機首の円すい・機関砲・ピトー管",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "we",
+      "conf": "C"
+    }
+  ]
+}

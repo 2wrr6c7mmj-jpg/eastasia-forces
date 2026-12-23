@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-MiG-23",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MiG-23 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "we",
+      "name": "英語版 Wikipedia の MiG-23 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-23",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "MiG-23（Flogger-B）の三面図から胴・主翼・尾翼を読み、主翼を開いた姿の寸法に合わせた。北朝鮮の MiG-23ML に合わせ、垂直尾翼の前の張り出しは図より短くした。腹びれは地上の姿として下半分を折った形にした。脚の形、機関砲、兵装の支えの細かい位置は推定。増槽は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの排気口",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "機関砲・ピトー管・機首下のふくらみ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼（可変翼を開いた姿）",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼と腹びれ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "we",
+      "conf": "C"
+    }
+  ]
+}

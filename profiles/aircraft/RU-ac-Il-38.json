@@ -1,0 +1,69 @@
+{
+  "aircraft": "RU-ac-Il-38",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）Il-20 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph-js",
+      "name": "統合幕僚監部の発表の写真（2025 年 1 月 30 日の Il-38）を真横に近い姿として測った比率",
+      "url": "https://www.mod.go.jp/js/pdf/2025/p20250130_01.pdf"
+    }
+  ],
+  "src": "ph-js",
+  "conf": "C",
+  "note": "同じ Il-18 を元にした Il-20 の三面図の主翼・尾翼・胴を使い、主翼を前へ 3 m 寄せ、腹の下の丸いレーダーと尾部の MAD（磁気探知機）は 2025 年 1 月の統幕の写真に合わせた。改修前の姿で、Il-38N の機首の上の箱形アンテナは付けていない。脚は推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と尾部の MAD",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・覆い",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "レーダーとアンテナの覆い",
+      "src": "ph-js",
+      "conf": "B"
+    },
+    {
+      "node": "mad",
+      "name": "MAD の先端",
+      "src": "ph-js",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    }
+  ]
+}

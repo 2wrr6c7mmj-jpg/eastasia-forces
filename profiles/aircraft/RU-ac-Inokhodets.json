@@ -1,0 +1,52 @@
+{
+  "aircraft": "RU-ac-Inokhodets",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "展示機の写真（Army Recognition 2020 年の記事）を見て形を読んだ。写真そのものは使っていない",
+      "url": "https://armyrecognition.com/focus-analysis-conflicts/air/aviation-defence-industry-technology/orion-drones-delivered-to-russian-armed-forces-part-1",
+      "license": "写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "展示機を斜め前から撮った写真の比とと、データの全長・全幅・全高から推した形。尾翼・脚の細かい位置は推定。兵装は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "V 字の尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "光学装置・アンテナ・兵装の支え",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

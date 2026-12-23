@@ -1,0 +1,52 @@
+{
+  "aircraft": "RU-ac-Be-200",
+  "sources": [
+    {
+      "id": "mk",
+      "name": "Naval Technology の Be-200 の頁に載るメーカーの三面図と写真を見て形を読んだ。絵そのものは使っていない",
+      "url": "https://www.naval-technology.com/projects/berievbe200multipurp/",
+      "license": "図と写真は載せない（形の確かめだけ）"
+    }
+  ],
+  "src": "mk",
+  "conf": "B",
+  "note": "公開されたメーカーの小さな三面図から比を読み、データの全長・全幅・全高に合わせた。図が小さいので細部（窓・扉・取水口・脚柱）はおよその位置",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "艇体",
+      "src": "mk",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・水しぶきよけ",
+      "src": "mk",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "mk",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼と浮き",
+      "src": "mk",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジン",
+      "src": "mk",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "mk",
+      "conf": "C"
+    }
+  ]
+}

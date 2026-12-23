@@ -1,0 +1,64 @@
+{
+  "aircraft": "KP-ac-MiG-29",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）MiG-29 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "we",
+      "name": "英語版 Wikipedia の MiG-29 の寸法と形の記述",
+      "url": "https://en.wikipedia.org/wiki/Mikoyan_MiG-29",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "MiG-29 の三面図から胴・翼の付け根の張り出し・主翼・尾翼・吸気口を読み、データの寸法に合わせた（図は左右に広く描かれていたので 0.91 倍）。脚・兵装の支え・機関砲の細かい位置は推定。ミサイルと増槽は付けていない",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体と吸気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "ピトー管・機関砲",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆いと排気口",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防と赤外線捜索追尾装置",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "we",
+      "conf": "C"
+    }
+  ]
+}

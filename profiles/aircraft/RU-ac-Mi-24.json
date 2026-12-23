@@ -1,0 +1,88 @@
+{
+  "aircraft": "RU-ac-Mi-24",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-24 の三面図"
+    },
+    {
+      "id": "ph",
+      "name": "ロシア海軍航空隊の Mi-24 と、ほかの Mi-24 系の編隊の写真（www1.ru の記事）を見て、風防・機首の下・吸気口の形を確かめた",
+      "url": "https://www1.ru/en/news/2026/04/24/piloty-spasli-vertolioty-mi-8-i-ka-27-ot-raketnogo-udara-uslovnogo-protivnika-v-primore.amp.html",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "旋回機関銃を機首の下に持つ Mi-24V の姿。図は脚を引き込んだ姿なので、脚は推定で足した。尾部回転翼は左。固定の脚と X 字の尾部回転翼を持つ Mi-35M とは形が違う。全長は、この羽根の向きでの前後の回転翼の端から端まで",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "風防",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・アンテナ",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sensors",
+      "name": "照準装置・無線指令のアンテナ",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機関銃",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

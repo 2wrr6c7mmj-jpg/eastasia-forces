@@ -1,0 +1,76 @@
+{
+  "aircraft": "KP-ac-Mi-14",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "Afterburner（ポーランド）の Mi-14PŁ の写真（2016 年、斜め前）",
+      "url": "https://afterburner.com.pl/mil-mi-14plmk",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-8 の三面図（エンジン・回転翼・尾部が共通の機種）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "対潜型 Mi-14PL の姿。エンジン・回転翼・尾の筒は Mi-8 の三面図から読んだ。船底・浮舟・機首の下のレーダー・磁気探知機の形と位置は、三面図が手元に無いので、ポーランド海軍の同じ型の斜めの写真からの推定。脚は出した姿。立体の全長は回転翼を、全高は尾部回転翼を含む",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "舟形の胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "浮舟",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "radar",
+      "name": "機首の下のレーダー",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "窓・扉・磁気探知機",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

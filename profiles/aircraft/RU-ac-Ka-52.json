@@ -1,0 +1,88 @@
+{
+  "aircraft": "RU-ac-Ka-52",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "ロシア空軍の Ka-52 をほぼ真横から撮った写真（The War Zone）から側面を読んだ",
+      "url": "https://www.twz.com/air/russias-mi-28-havoc-attack-helicopter-has-tiny-crew-compartment-to-pick-up-downed-pilots",
+      "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Ka-50（単座の元の型） の三面図"
+    },
+    {
+      "id": "ph2",
+      "name": "斜め前から撮った 2 機の Ka-52 の写真（Army Recognition）で、広い操縦席と脚を確かめた",
+      "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2015/russia-eastern-military-district-receives-two-new-kamov-ka-52-and-three-mil-mi-amtsh-helicopters",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "並列複座の Ka-52。側面は写真、翼とエンジンの左右の位置は単座の Ka-50 の三面図から読んだ。胴と操縦席の幅は推定。機関砲は右の胴の横だけにある。全長は、回転翼の前の端から胴の後ろの端まで",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "canopy",
+      "name": "並列複座の操縦席",
+      "src": "ph2",
+      "conf": "C"
+    },
+    {
+      "node": "sensors",
+      "name": "レーダー・光学照準装置",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと減速機の覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "二重反転の回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "アンテナ・細部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph2",
+      "conf": "C"
+    }
+  ]
+}

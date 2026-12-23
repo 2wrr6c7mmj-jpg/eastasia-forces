@@ -1,0 +1,88 @@
+{
+  "aircraft": "RU-ac-Mi-28",
+  "sources": [
+    {
+      "id": "fm",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）",
+      "name": "米陸軍 FM 44-80（1996 年）Mi-28 の三面図"
+    },
+    {
+      "id": "ph",
+      "name": "正面から撮った Mi-28NM の写真（Army Recognition）と、Mi-28 系の横の写真（The War Zone）で、機首・エンジンの筒・排気の冷却器を確かめた",
+      "url": "https://www.armyrecognition.com/archives/archives-aerospace-defense/aerospace-defense-2017/first-mi-28nm-combat-helicopter-unit-to-be-formed-in-east-siberia",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "fm",
+  "conf": "B",
+  "note": "機首の上に丸い筒の覆いがある Mi-28N の姿。マストの上のレーダーは、装備が Mi-28NM からになったとされるため付けていない。水平尾翼は左、X 字の尾部回転翼は右。図は縦が実機より高く描かれているので、諸元の高さと正面の写真に合わせて縮めた。細部は写真から補った。全長は前後の回転翼の端から端まで",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "canopy",
+      "name": "操縦席",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと排気の冷却器",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "wing",
+      "name": "短い翼と吊り下げ具",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sensors",
+      "name": "機首の覆いと照準装置",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "扉・アンテナ・張り出し",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "gun",
+      "name": "機関砲",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "B"
+    }
+  ]
+}
