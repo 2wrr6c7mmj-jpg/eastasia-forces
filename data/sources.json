@@ -15827,5 +15827,313 @@
     "retrieved": "2026-12-23",
     "lang": "en",
     "license": "自社サイトの利用条件（事実の引用のみ）"
+  },
+  {
+    "id": "WE-J11",
+    "kind": "web",
+    "title": "英 WP「Shenyang J-11」",
+    "url": "https://en.wikipedia.org/wiki/Shenyang_J-11",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-J11",
+    "kind": "web",
+    "title": "中 WP「歼-11」",
+    "url": "https://zh.wikipedia.org/wiki/歼-11",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-J11",
+    "kind": "web",
+    "title": "日 WP「J-11 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/J-11_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-J16",
+    "kind": "web",
+    "title": "英 WP「Shenyang J-16」",
+    "url": "https://en.wikipedia.org/wiki/Shenyang_J-16",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-J16",
+    "kind": "web",
+    "title": "中 WP「歼-16」",
+    "url": "https://zh.wikipedia.org/wiki/歼-16",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-J16",
+    "kind": "web",
+    "title": "日 WP「J-16 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/J-16_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SU30MKK",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-30MKK」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-30MKK",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-SU30",
+    "kind": "web",
+    "title": "中 WP「苏-30战斗机」",
+    "url": "https://zh.wikipedia.org/wiki/苏-30战斗机",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-SU35",
+    "kind": "web",
+    "title": "英 WP「Sukhoi Su-35」",
+    "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-35",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-SU35",
+    "kind": "web",
+    "title": "日 WP「Su-35 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Su-35_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Z8",
+    "kind": "web",
+    "title": "英 WP「Changhe Z-8」",
+    "url": "https://en.wikipedia.org/wiki/Changhe_Z-8",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Z8",
+    "kind": "web",
+    "title": "日 WP「Z-8 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Z-8_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Z8",
+    "kind": "web",
+    "title": "中 WP「直-8」",
+    "url": "https://zh.wikipedia.org/wiki/直-8",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Z18",
+    "kind": "web",
+    "title": "英 WP「Changhe Z-18」",
+    "url": "https://en.wikipedia.org/wiki/Changhe_Z-18",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Z18",
+    "kind": "web",
+    "title": "日 WP「Z-18 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Z-18_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Z18",
+    "kind": "web",
+    "title": "中 WP「直-18」",
+    "url": "https://zh.wikipedia.org/wiki/直-18",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Z9",
+    "kind": "web",
+    "title": "英 WP「Harbin Z-9」",
+    "url": "https://en.wikipedia.org/wiki/Harbin_Z-9",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Z9",
+    "kind": "web",
+    "title": "日 WP「Z-9 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Z-9_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Z9",
+    "kind": "web",
+    "title": "中 WP「直-9」",
+    "url": "https://zh.wikipedia.org/wiki/直-9",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-Z20",
+    "kind": "web",
+    "title": "英 WP「Harbin Z-20」",
+    "url": "https://en.wikipedia.org/wiki/Harbin_Z-20",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-Z20",
+    "kind": "web",
+    "title": "日 WP「Z-20 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Z-20_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-Z20",
+    "kind": "web",
+    "title": "中 WP「直-20」",
+    "url": "https://zh.wikipedia.org/wiki/直-20",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TWZ-MI171",
+    "kind": "web",
+    "title": "TWZ「Mysterious Russian Mi-171Sh Hip Assault Helicopters Are Bound For China」（2020 年 9 月）",
+    "url": "https://www.twz.com/36543/mysterious-russian-mi-171sh-hip-assault-helicopters-are-bound-for-china",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "発注の表は、記事が Andreas Rupprecht の書籍から引く"
+  },
+  {
+    "id": "CMA-HELI1",
+    "kind": "web",
+    "title": "Chinese Military Aviation「Helicopters I」",
+    "url": "https://chinese-military-aviation.blogspot.com/p/helicopters-i.html",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "中国軍機の愛好家のブログ。機番や配備の数は写真などからの推定を含む"
+  },
+  {
+    "id": "WSN-Z9C",
+    "kind": "web",
+    "title": "Weaponsystems.net「Harbin Z-9C」",
+    "url": "https://weaponsystems.net/system/572-Harbin%20Z-9C",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "AGN-Z20F",
+    "kind": "web",
+    "title": "Aerospace Global News「China unveils new Z-20F anti-submarine helicopter at Zhuhai」",
+    "url": "https://aerospaceglobalnews.com/news/china-z-20f-anti-submarine-helicopter-debut/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "DB-MI171",
+    "kind": "web",
+    "title": "Defence Blog「China orders 121 more Russian helicopters」",
+    "url": "https://defence-blog.com/china-orders-121-more-russian-helicopters/",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "AVP-MI171",
+    "kind": "web",
+    "title": "AviationPros「Russian Helicopters Completes Delivery of 52 Mi-171E Helicopters to China」（2014-07-15）",
+    "url": "https://www.aviationpros.com/aircraft/rotorcraft/press-release/11574794/russian-helicopters-russian-helicopters-completes-delivery-of-52-mi-171e-helicopters-to-china",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "報道・解説の記事。事実（値）だけを使い、本文は載せない",
+    "note": "製造元ロシアン・ヘリコプターズの発表文"
+  },
+  {
+    "id": "WE-MI17",
+    "kind": "web",
+    "title": "英 WP「Mil Mi-17」",
+    "url": "https://en.wikipedia.org/wiki/Mil_Mi-17",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WJ-MI17",
+    "kind": "web",
+    "title": "日 WP「Mi-17 (航空機)」",
+    "url": "https://ja.wikipedia.org/wiki/Mi-17_(航空機)",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-MI17",
+    "kind": "web",
+    "title": "中 WP「米-17直升机」",
+    "url": "https://zh.wikipedia.org/wiki/米-17直升机",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "EST-AC-HELI1",
+    "kind": "analysis",
+    "title": "運営の推定（回転翼を含むヘリコプターの長さ）",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "note": "三面図から読んだ回転翼の軸の位置と、回転翼の直径から求めた長さ。求め方は claim の note に書く"
+  },
+  {
+    "id": "JS-20230425",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2023-04-25）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230425_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
+  },
+  {
+    "id": "JS-20230915-5",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2023-09-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230915_05.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）"
   }
 ]

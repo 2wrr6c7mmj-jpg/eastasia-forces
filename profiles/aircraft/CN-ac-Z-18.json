@@ -1,0 +1,70 @@
+{
+  "aircraft": "CN-ac-Z-18",
+  "sources": [
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）SUPER FRELON の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    },
+    {
+      "id": "ph",
+      "name": "The War Zone の記事の写真（直-18F・直-18J・直-18Y）を見て形を読んだ",
+      "url": "https://www.twz.com/air/chinas-military-helicopters-a-guide",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "対潜型の直-18F の姿。寸法の図面は公表されていないので、元の系列の SA 321 の三面図を直-18 の全長・全高・回転翼の直径に合わせ、平らな底・機首・張り出し・レーダーを写真から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンの覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "sponson",
+      "name": "主脚の張り出し",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・窓",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

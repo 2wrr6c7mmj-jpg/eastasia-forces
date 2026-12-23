@@ -1,0 +1,58 @@
+{
+  "aircraft": "CN-ac-Z-20",
+  "sources": [
+    {
+      "id": "ph",
+      "name": "The War Zone の記事の写真（直-20F・直-20J）を見て形を読んだ",
+      "url": "https://www.twz.com/air/chinas-military-helicopters-a-guide",
+      "license": "写真は載せていない（形の確かめだけ）"
+    }
+  ],
+  "src": "ph",
+  "conf": "C",
+  "note": "対潜型の直-20F の姿。寸法の図面は公表されていない。UH-60A の三面図（米陸軍 FM 44-80）で似た配置の並びを見たうえで、全長・全高・回転翼の直径をデータに合わせ、胴体・尾部・レーダーなどを写真から推した",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと覆い",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "rotor",
+      "name": "主回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾部",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "tailrotor",
+      "name": "尾部回転翼",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "レーダー・センサー・窓・兵装架",
+      "src": "ph",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "ph",
+      "conf": "C"
+    }
+  ]
+}

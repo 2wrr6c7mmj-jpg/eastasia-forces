@@ -16973,5 +16973,7152 @@
       }
     ],
     "note": "公式の諸元は見つからず、値は外部の推定。武装は無いとされる"
+  },
+  {
+    "id": "CN-ac-J-11",
+    "country": "CN",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "制空戦闘機。殲-11B は多用途型とされる",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "殲-11",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "J-11",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "応龍",
+          "kind": "nickname"
+        },
+        "note": "中国語の表記は「应龙」（繁体字「應龍」）。英 WP は英訳を Responsive Dragon とする",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-L",
+          "kind": "nato"
+        },
+        "src": [
+          "WE-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-B+",
+          "kind": "nato"
+        },
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-27",
+          "kind": "variant"
+        },
+        "note": "中国がロシアから輸入した元の機体。Su-27SK は単座、Su-27UBK は複座",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-27SK",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-27UBK",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11A",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11B",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BH",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BS",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BSH",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BG",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11D",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "殲",
+          "kana": "ジエン",
+          "pinyin": "Jiān"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "of": "応龍",
+          "kana": "インロン",
+          "pinyin": "Yìnglóng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海軍航空兵",
+        "note": "中 WP は、海軍航空兵の機体は空軍に移ったと書く",
+        "src": [
+          "WE-J11",
+          "WJ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "瀋陽飛機工業集団",
+        "note": "輸入した Su-27SK・Su-27UBK はロシア製",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "Su-27SK",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1998-12-16",
+        "role": "殲-11",
+        "note": "情報欄。同じ頁の本文は、中国で組み立てた 1 号機の初飛行を 1998 年 12 月 29 日と書く",
+        "src": [
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1998-12-29",
+        "role": "殲-11",
+        "note": "本文",
+        "src": [
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2004",
+        "role": "殲-11B",
+        "note": "試作機",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1992",
+        "role": "輸入した Su-27",
+        "note": "引き渡しの始まり",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1998",
+        "role": "殲-11",
+        "note": "情報欄",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1999",
+        "role": "殲-11",
+        "note": "1999 年 9 月に空軍への引き渡しが始まった",
+        "src": [
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2007",
+        "role": "殲-11B",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2010",
+        "role": "殲-11BH",
+        "note": "引き渡しの始まり。日 WP は 2010 年に初めて確認されたと書く",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 100,
+        "role": "殲-11A（2018 年）",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 180,
+        "role": "殲-11B（2018 年）",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 90,
+        "role": "殲-11BS（2018 年）",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 40,
+        "role": "殲-11BH（2018 年、海軍）",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 32,
+        "role": "殲-11BSH（2018 年、海軍）",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": {
+          "min": 440,
+          "max": 450
+        },
+        "role": "全体（2026 年）",
+        "note": "頁の書き方は「およそ」",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 450,
+        "role": "全体（2018 年まで）",
+        "qualifier": "approx",
+        "src": [
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 253,
+        "role": "全体（年の記載なし）",
+        "note": "ほかの 2 頁よりかなり少ない",
+        "src": [
+          "WJ-J11"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "min": 104,
+          "max": 105
+        },
+        "role": "殲-11 と殲-11A の合計",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 36,
+        "role": "輸入した Su-27SK",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 42,
+        "role": "輸入した Su-27UBK",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 1,
+          "role": "単座の型",
+          "src": [
+            "WE-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2,
+          "role": "殲-11BS・Su-27UBK など複座の型",
+          "src": [
+            "WE-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 21.9,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 14.7,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.92,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5.93,
+          "note": "情報欄。同じ頁の諸元の表は 5.92 m",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 62.04,
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 52.84,
+          "note": "英・日 WP の値。中 WP の 62.04 m² と約 9 m² 違う",
+          "src": [
+            "WE-J11",
+            "WJ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 16380,
+          "note": "中 WP の情報欄は 16.4 t と丸めて書く",
+          "src": [
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 23926,
+          "note": "中 WP の情報欄は 23.9 t と丸めて書く",
+          "src": [
+            "WE-J11",
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 33000,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 9400,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "AL-31F ターボファン ×2",
+          "role": "殲-11・殲-11A と殲-11B の最初の生産分",
+          "src": [
+            "WE-J11",
+            "WZ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦扇-10A（WS-10A）ターボファン ×2",
+          "role": "殲-11B の後の生産分",
+          "src": [
+            "WE-J11",
+            "WZ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦扇-10D（WS-10D）ターボファン ×2",
+          "role": "殲-11B の後の生産分",
+          "note": "日 WP はエンジンを WS-10D と書く",
+          "src": [
+            "WJ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 123.85,
+          "role": "1 基・AL-31F・アフターバーナー使用時",
+          "note": "情報欄は 123.85/135.39 kN と並べる。並びの順から前を AL-31F、後ろを渦扇-10 と読んだ",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 135.39,
+          "role": "1 基・渦扇-10・アフターバーナー使用時",
+          "note": "同上",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 132,
+          "role": "1 基・渦扇-10・アフターバーナー使用時",
+          "note": "WS-10A。中 WP の諸元の表も同じ値",
+          "src": [
+            "WE-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 123,
+          "role": "1 基・渦扇-10・アフターバーナー使用時",
+          "note": "WS-10D",
+          "src": [
+            "WJ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2.35,
+          "src": [
+            "WE-J11",
+            "WZ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2.1,
+          "src": [
+            "WJ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2500,
+          "src": [
+            "WE-J11",
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 18500,
+          "note": "外に何も積まないとき",
+          "src": [
+            "WE-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18000,
+          "note": "情報欄",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 19000,
+          "note": "諸元の表",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 9000,
+          "note": "ほかの 2 頁の半分",
+          "src": [
+            "WJ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3530,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4000,
+          "note": "情報欄。同じ頁の諸元の表は 3,530 km",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1500,
+          "src": [
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 330,
+          "note": "情報欄",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 300,
+          "note": "諸元の表",
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 8000,
+          "src": [
+            "WZ-J11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 10,
+          "src": [
+            "WE-J11",
+            "WZ-J11",
+            "WJ-J11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GSh-30-1 30 mm 機関砲（150 発）"
+        },
+        "note": "弾数は英・中 WP",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-15（PL-15）"
+        },
+        "note": "殲-11B の後期の型と殲-11BG など",
+        "src": [
+          "WE-J11",
+          "WJ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-12（PL-12）"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-10（PL-10）"
+        },
+        "note": "殲-11B の後期の型と殲-11BG など",
+        "src": [
+          "WE-J11",
+          "WJ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-9（PL-9）"
+        },
+        "src": [
+          "WE-J11",
+          "WJ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-8（PL-8）"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-77"
+        },
+        "note": "殲-11A から",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-27"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-73"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "無誘導の爆弾とロケット弾"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "N001 系 パルスドップラー レーダー（N001VE）",
+        "role": "殲-11・殲-11A",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1493 型 パルスドップラー レーダー",
+        "role": "殲-11B",
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "アクティブ電子走査アレイ（AESA）レーダー",
+        "role": "殲-11BG",
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "OEPS-27 電子光学装置",
+        "role": "殲-11・殲-11A",
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "Su-27SK・Su-27UBK",
+          "text": "ロシアから輸入した元の機体。SK は単座、UBK は複座。1992 年から引き渡された"
+        },
+        "src": [
+          "WE-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11",
+          "text": "ロシアから届いた Su-27SK の組み立て部品で造った最初の型"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11A",
+          "text": "操縦席の表示装置を新しくし、R-77 空対空ミサイルを使えるようにした型。2010 年代の半ばに、一部へミサイル接近警報装置を付けた"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11B",
+          "text": "レーダー・電子機器・武装を中国製に替えた型。最初の生産分は AL-31F、後の生産分は渦扇-10A を積む"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BS",
+          "text": "殲-11B の複座の練習型"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BH・殲-11BSH",
+          "text": "海軍航空兵向けの殲-11B と殲-11BS"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11",
+          "WJ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11BG",
+          "text": "殲-11B の改良型。レーダーの覆いが明るい灰色。AESA レーダーを積み、PL-10・PL-15 を使える。海軍向けは殲-11BHG"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-11D",
+          "text": "機体・操縦装置・エンジン・レーダーを新しくした試作型。2015〜2016 年に 3 機を造って中止。電子機器の技術は J-15B に使われた"
+        },
+        "src": [
+          "WE-J11",
+          "WZ-J11"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "この行は輸入した Su-27SK・Su-27UBK も含む。1969 年に別の軽戦闘機の案が同じ「殲-11」の名で出され、取りやめになった。立体は単座の J-11"
+  },
+  {
+    "id": "CN-ac-J-16",
+    "country": "CN",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "対地・対艦の攻撃もこなす多用途の戦闘機",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ew",
+        "role": "殲-16D",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "殲-16",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "J-16",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "潜龍",
+          "kind": "nickname"
+        },
+        "note": "中国語で「隠れた龍」",
+        "src": [
+          "WE-J16",
+          "WZ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-N",
+          "kind": "nato"
+        },
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-16D",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "殲",
+          "kana": "ジエン",
+          "pinyin": "Jiān"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "of": "潜龍",
+          "kana": "チエンロン",
+          "pinyin": "Qiánlóng"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "瀋陽飛機工業集団",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "殲-11BS と Su-30MKK",
+        "note": "日 WP は Su-30MK2 と書く",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2011-10-17",
+        "role": "殲-16",
+        "note": "英 WP は 2011 年 10 月",
+        "src": [
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2015-12-18",
+        "role": "殲-16D",
+        "note": "英 WP は 2015 年 12 月とだけ書く",
+        "src": [
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2014-04",
+        "role": "殲-16・空軍への引き渡し",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2015",
+        "role": "殲-16・就役",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2016",
+        "role": "殲-16・就役",
+        "note": "情報欄。同じ頁の本文は 2015 年",
+        "src": [
+          "WZ-J16"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2021-11",
+        "role": "殲-16D・実戦的な訓練への投入",
+        "note": "英 WP は 2021 年とだけ書く",
+        "src": [
+          "WZ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 430,
+        "role": "殲-16（2026 年）",
+        "note": "英 WP が The Military Balance 2026 から引く数",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 20,
+        "role": "殲-16D（2026 年）",
+        "note": "同上",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": {
+          "min": 470,
+          "max": 500
+        },
+        "role": "2026 年まで",
+        "note": "頁の書き方は「およそ」",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 450,
+        "role": "2025 年 9 月まで",
+        "qualifier": "min",
+        "note": "映像に写った機体の番号からの非公式の推計",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 350,
+        "role": "2024 年まで",
+        "qualifier": "min",
+        "note": "日 WP は 350 機と書く",
+        "src": [
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 280,
+        "role": "2023 年末まで",
+        "qualifier": "min",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 245,
+        "role": "2022 年まで",
+        "qualifier": "min",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "WE-J16",
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 21.9,
+          "note": "中 WP は 21.935 m と細かく書く",
+          "src": [
+            "WE-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 14.7,
+          "src": [
+            "WE-J16",
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 6.36,
+          "src": [
+            "WE-J16",
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 62,
+          "note": "日 WP は 62.04 m² と細かく書く",
+          "src": [
+            "WE-J16",
+            "WZ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 17700,
+          "note": "英 WP は 17,700〜18,700 kg で資料が割れると注に書く",
+          "src": [
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18700,
+          "src": [
+            "WE-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 26000,
+          "src": [
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 35000,
+          "src": [
+            "WE-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 36000,
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 10124,
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "渦扇-10B（WS-10B）ターボファン ×2",
+          "note": "英・日 WP の本文は渦扇-10A とも書く",
+          "src": [
+            "WE-J16",
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 135,
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "WE-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 144,
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 147,
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "WJ-J16"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 92,
+          "role": "1 基・アフターバーナーなし",
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 89.17,
+          "role": "1 基・アフターバーナーなし",
+          "src": [
+            "WJ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2,
+          "src": [
+            "WE-J16",
+            "WZ-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2120,
+          "src": [
+            "WE-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 17300,
+          "src": [
+            "WE-J16",
+            "WJ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18500,
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3000,
+          "role": "航続距離",
+          "src": [
+            "WE-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3900,
+          "role": "航続距離",
+          "src": [
+            "WJ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4000,
+          "role": "最大",
+          "note": "英 WP はフェリー航続距離、中 WP は最大航程",
+          "src": [
+            "WE-J16",
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1850,
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1500,
+          "src": [
+            "WJ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 230,
+          "src": [
+            "WE-J16",
+            "WZ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 305,
+          "src": [
+            "WJ-J16"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "src": [
+            "WE-J16",
+            "WZ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 12100,
+          "note": "12.1 t。同じ頁の本文は 12 t",
+          "src": [
+            "WZ-J16"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 12,
+          "src": [
+            "WE-J16",
+            "WZ-J16"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GSh-30-1 30 mm 機関砲（150 発）"
+        },
+        "note": "殲-16D は外している",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-17（PL-17）"
+        },
+        "note": "射程のとても長い型",
+        "src": [
+          "WE-J16",
+          "WZ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-15（PL-15）"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-12（PL-12）"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-10（PL-10）"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-9（PL-9）"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "霹靂-8（PL-8）"
+        },
+        "src": [
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-12（YJ-12）"
+        },
+        "src": [
+          "WE-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23",
+        "equipment": [
+          "CN-eq-YJ-12"
+        ]
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-83K（YJ-83K）"
+        },
+        "note": "空中発射型。中・日 WP は鷹撃-83 と書く",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23",
+        "equipment": [
+          "CN-eq-YJ-83"
+        ]
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-62"
+        },
+        "src": [
+          "WZ-J16"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23",
+        "equipment": [
+          "CN-eq-YJ-62"
+        ]
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "鷹撃-91（YJ-91）"
+        },
+        "src": [
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "雷電-10（LD-10）"
+        },
+        "src": [
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "KD-88"
+        },
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "AKF-98"
+        },
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "レーザー・衛星誘導の爆弾"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "各種の航空ロケット弾"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "その他",
+          "name": "電子戦ポッド"
+        },
+        "note": "殲-16D",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "アクティブ電子走査アレイ（AESA）レーダー",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "赤外線捜索追尾装置",
+        "role": "殲-16",
+        "note": "殲-16D は外している",
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "YINGS-III 目標指示ポッド",
+        "src": [
+          "WE-J16"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "殲-16",
+          "text": "複座の多用途型"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "殲-16D",
+          "text": "電子戦型。翼の先のミサイル用レールを電子戦ポッドに替え、赤外線捜索追尾装置と 30 mm 機関砲を外した。ほかに大型の電子戦ポッドを機外に積める"
+        },
+        "src": [
+          "WE-J16",
+          "WZ-J16",
+          "WJ-J16"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は殲-16（電子戦型でない方）"
+  },
+  {
+    "id": "CN-ac-Su-30",
+    "country": "CN",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "対地・対艦の攻撃もこなす多用途の戦闘機",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "Su-30MKK／MK2",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Su-30",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-30MKK",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-30MK2",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-G",
+          "kind": "nato"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海軍航空兵",
+        "note": "Su-30MK2 を使っていた。2024 年までに空軍へ移った",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "コムソモリスク・ナ・アムーレ航空機工場（KnAAPO、ロシア）",
+        "note": "設計はスホーイ",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "Su-30MK",
+        "note": "垂直尾翼などは Su-35（旧型の Su-27M）から取り入れた",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1999-03",
+        "role": "Su-30MKK の実証機",
+        "note": "Su-30 の試作 1 号機を改造",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1999-05",
+        "role": "Su-30MKK の試作 1 号機",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2000-12",
+        "role": "Su-30MKK",
+        "note": "引き渡しの始まり",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2004-02",
+        "role": "Su-30MK2",
+        "note": "引き渡しの始まり",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 73,
+        "role": "Su-30MKK（2024 年）",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 24,
+        "role": "Su-30MK2（2024 年）",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 76,
+        "role": "Su-30MKK（年の記載なし）",
+        "note": "買った数（38＋38）と同じ",
+        "src": [
+          "WZ-SU30"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 24,
+        "role": "Su-30MK2（年の記載なし）",
+        "src": [
+          "WZ-SU30"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 76,
+        "role": "中国向けの Su-30MKK",
+        "note": "1999 年に 38 機、2001 年に 38 機を注文した合計",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 24,
+        "role": "中国向けの Su-30MK2",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 21.9,
+          "note": "中 WP の Su-30 の頁は 21.935 m と細かく書く",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 14.7,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 6.36,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 62,
+          "src": [
+            "WZ-SU30"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 17700,
+          "src": [
+            "WZ-SU30"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 24900,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 34500,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 9640,
+          "note": "諸元の節",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 10180,
+          "note": "本文。元の値は 22,450 ポンド",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "AL-31F ターボファン ×2",
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 122.6,
+          "role": "1 基・アフターバーナー使用時",
+          "note": "中 WP は 122.58 kN と細かく書く",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 74.5,
+          "role": "1 基・アフターバーナーなし",
+          "src": [
+            "WZ-SU30"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2120,
+          "role": "高空",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1400,
+          "role": "低空",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 17300,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3000,
+          "role": "巡航高度",
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1270,
+          "role": "低空",
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 230,
+          "src": [
+            "WZ-SU30"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 8000,
+          "src": [
+            "WE-SU30MKK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 12,
+          "src": [
+            "WE-SU30MKK",
+            "WZ-SU30"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GSh-30-1 30 mm 機関砲（150 発）"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-73"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-27"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-77"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "Kh-31A"
+        },
+        "note": "Su-30MK2 で使えるようになった",
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "Kh-31P"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "Kh-29T"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "Kh-59ME"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "KAB-500・KAB-1500 誘導爆弾"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "無誘導の爆弾とロケット弾"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "N001VE レーダー",
+        "role": "Su-30MKK",
+        "note": "Su-27SK の N001E に対地の機能を足したもの",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "N001VEP レーダー",
+        "role": "Su-30MK2",
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "Su-30MKK",
+          "text": "中国空軍の求めで作った対地攻撃のできる型。2000 年から引き渡し"
+        },
+        "src": [
+          "WE-SU30MKK",
+          "WZ-SU30"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-30MK2",
+          "text": "対艦ミサイル Kh-31A を使えるようにした型。海軍航空兵が 2004 年から受け取り、のちに空軍へ移った"
+        },
+        "src": [
+          "WE-SU30MKK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-30MK3",
+          "text": "別のレーダーを積む改良案。中国からの注文には至らなかった"
+        },
+        "src": [
+          "WZ-SU30"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "ロシア製の輸入機。ロシア空軍の Su-30SM とは別の系統で、前翼と推力偏向ノズルが無い。中 WP の値は Su-30 全体の頁のもの"
+  },
+  {
+    "id": "CN-ac-Su-35",
+    "country": "CN",
+    "service": "air",
+    "kind": [
+      {
+        "v": "fighter",
+        "note": "多用途の戦闘機",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "Su-35",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Su-35",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Su-35S",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Flanker-M",
+          "kind": "nato"
+        },
+        "note": "英 WP の冒頭は、旧型の Su-27M と合わせて Flanker-E/M と書く",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "スーパー・フランカー",
+          "kind": "nickname"
+        },
+        "note": "英 WP に「時に使われる」とある呼び名（Super Flanker）",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国空軍 第 6 航空旅団（広東省・遂渓）",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "コムソモリスク・ナ・アムーレ航空機工場（KnAAPO、いまの KnAAZ。ロシア）",
+        "note": "設計はスホーイ",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "Su-27",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2008-02-19",
+        "note": "試作 1 号機",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2016-12",
+        "role": "中国への引き渡しの始まり",
+        "note": "最初の 4 機",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2018-04",
+        "role": "中国空軍での就役",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 24,
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 24,
+        "role": "中国向け",
+        "note": "2016 年に 4 機、2017 年に 10 機、2018 年に 10 機",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 1,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 21.9,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "span_m": [
+        {
+          "v": 15.3,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.9,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "wing_area_m2": [
+        {
+          "v": 62,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 19000,
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 17500,
+          "src": [
+            "WJ-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_normal_to_kg": [
+        {
+          "v": 25300,
+          "note": "英 WP は機内燃料 50%、日 WP は空対空ミサイル 4 発の状態と書く",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 34500,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "fuel_internal_kg": [
+        {
+          "v": 11500,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "AL-41F1S（117S）ターボファン ×2",
+          "note": "推力の向きを変えられるノズル付き",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "thrust_kn": [
+        {
+          "v": 86.3,
+          "role": "1 基・アフターバーナーなし",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 137.3,
+          "role": "1 基・アフターバーナー使用時",
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 142,
+          "role": "1 基・アフターバーナー使用時",
+          "note": "英 WP は同じくらいの値を緊急出力とする",
+          "src": [
+            "WJ-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 142.2,
+          "role": "1 基・緊急出力",
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_mach": [
+        {
+          "v": 2.25,
+          "role": "高空",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 2400,
+          "role": "高空",
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1400,
+          "role": "海面高度",
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 18000,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 3600,
+          "role": "高空",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1580,
+          "role": "海面高度",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4500,
+          "role": "増槽 2 本",
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 1600,
+          "qualifier": "approx",
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 280,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "g_limit": [
+        {
+          "v": 9,
+          "src": [
+            "WE-SU35"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 8000,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 12,
+          "src": [
+            "WE-SU35",
+            "WJ-SU35"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "固定武装",
+          "name": "GSh-30-1 30 mm 機関砲（150 発）"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-37"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-77"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-27"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "R-73・R-74"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "Kh-35U"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "Kh-31A"
+        },
+        "note": "日 WP は対艦の欄に Kh-31P を挙げる",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対レーダー",
+          "name": "Kh-31P・Kh-58"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "Kh-29・Kh-59"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "KAB-500・KAB-1500 誘導爆弾"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾・ロケット弾",
+          "name": "航空ロケット弾"
+        },
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "イールビス E（N035 Irbis-E）レーダー（パッシブ式の電子走査アレイ）",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "OLS-35 赤外線捜索追尾装置",
+        "src": [
+          "WE-SU35",
+          "WJ-SU35"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ヒービヌィ M（L175M Khibiny-M）電子戦装置",
+        "src": [
+          "WE-SU35"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "ロシア製の輸入機。諸元と武装は Su-35S 全体の値で、中国が買った武装の種類を示すものではない。1990 年代に前翼付きの別の型（Su-27M）も Su-35 と呼ばれた"
+  },
+  {
+    "id": "CN-ac-Z-8",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "三発の大型輸送ヘリコプター。捜索救難・対潜にも使う",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直-8",
+        "src": [
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Z-8",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8A",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8F",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8J",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8JH",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8S",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8C",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8D",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8K",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8B",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8G",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8L",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "直",
+          "kana": "ジー",
+          "pinyin": "Zhí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国海軍航空兵",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国陸軍航空兵",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海軍陸戦隊",
+        "src": [
+          "WE-Z8",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "武装警察",
+        "src": [
+          "WE-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "昌河飛機工業",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "SA 321 シュペルフルロン（フランスのアエロスパシアル製）",
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1985-12-11",
+        "src": [
+          "WE-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1989-08-05",
+        "note": "情報欄。日 WP は 1989 年 8 月、中 WP は 1989 年に量産の 1 号機を海軍へ引き渡したと書く",
+        "src": [
+          "WE-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 9,
+        "role": "海軍・直-8",
+        "note": "2024 年ごろの数。英 WP が年鑑から引く",
+        "src": [
+          "WE-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 13,
+        "role": "海軍・直-8J",
+        "note": "英 WP の直-18 の頁は 2026 年版の The Military Balance の数として同じ 13 機を挙げる",
+        "src": [
+          "WE-Z8",
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "海軍・直-8JH",
+        "src": [
+          "WE-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 2,
+        "role": "海軍・直-8S",
+        "src": [
+          "WE-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 135,
+        "role": "陸軍・直-8F 系",
+        "note": "2025 年",
+        "src": [
+          "WE-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 30,
+        "role": "陸軍・直-8L",
+        "src": [
+          "WE-Z8",
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 18,
+        "role": "空軍",
+        "note": "2024 年",
+        "src": [
+          "WE-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 200,
+        "qualifier": "min",
+        "note": "派生型を合わせた数。どちらも情報欄",
+        "src": [
+          "WJ-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 23,
+          "note": "回転翼を含む長さとみられる。元の SA 321 は 23.02 m（FM 44-80）",
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 18.9,
+          "note": "元の SA 321 は 18.92 m（FM 44-80）",
+          "src": [
+            "WJ-Z8",
+            "FM-4480"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 6.76,
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 6980,
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7095,
+          "note": "直-8A の値",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 13000,
+          "src": [
+            "WZ-Z8",
+            "CMA-HELI1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 10592,
+          "note": "中 WP とブログの 13 t より約 2.4 t 小さい",
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "渦軸-6（WZ-6）ターボシャフト ×3",
+          "role": "直-8・直-8J など",
+          "src": [
+            "WE-Z8",
+            "WJ-Z8",
+            "WZ-Z8",
+            "CMA-HELI1"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "PT6B-67A ターボシャフト ×3（カナダのプラット・アンド・ホイットニー製）",
+          "role": "直-8F 系",
+          "src": [
+            "WE-Z8",
+            "WZ-Z8"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦軸-6C（WZ-6C）ターボシャフト ×3",
+          "role": "直-8C",
+          "src": [
+            "TWZ-HELI",
+            "CMA-HELI1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1128,
+          "role": "渦軸-6",
+          "src": [
+            "WJ-Z8",
+            "WZ-Z8"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1448,
+          "role": "直-8F の PT6B-67A",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 273,
+          "note": "直-8A の限界速度",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 315,
+          "note": "中 WP の限界速度より速い",
+          "src": [
+            "WJ-Z8"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 3050,
+          "role": "直-8・直-8A",
+          "src": [
+            "WZ-Z8",
+            "CMA-HELI1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4700,
+          "role": "直-8F",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 800,
+          "role": "最大航続距離・直-8A",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1400,
+          "role": "回送",
+          "note": "日 WP は条件を書かずに航続距離とする",
+          "src": [
+            "CMA-HELI1",
+            "WJ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 4.1,
+          "note": "出典は 4 時間 6 分",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 6.6,
+          "note": "直-8A",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 3000,
+          "role": "機内",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5000,
+          "role": "吊り下げ",
+          "src": [
+            "WZ-Z8"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "A244S 短魚雷（イタリアのホワイトヘッド製）"
+        },
+        "note": "対潜の装備を積んだとき",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "WJ-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "ET52 短魚雷"
+        },
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "WJ-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "魚-7 短魚雷"
+        },
+        "note": "日 WP の諸元の表だけにある",
+        "equipment": [
+          "CN-eq-Yu-7"
+        ],
+        "src": [
+          "WJ-Z8"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-83K（YJ-83K）"
+        },
+        "note": "どちらも「積む可能性」と書く",
+        "equipment": [
+          "CN-eq-YJ-83"
+        ],
+        "src": [
+          "WJ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "水上捜索レーダー",
+        "role": "対潜の装備",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "HS-12 吊り下げソナー（フランス製）",
+        "role": "対潜の装備",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "WJ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "赤外線カメラ（FLIR）・探照灯・吊り上げ機",
+        "role": "直-8S",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "機首の下の気象レーダー・赤外線カメラ・操縦士用の暗視装置",
+        "role": "直-8C",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "直-8A",
+          "text": "国産化の割合を高めた輸送型"
+        },
+        "src": [
+          "WE-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8J",
+          "text": "海軍の艦載輸送型。回転翼と尾部を折り畳める。レーダーと吊り下げソナーを載せて対潜にも使える"
+        },
+        "src": [
+          "WZ-Z8",
+          "TWZ-HELI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8JH",
+          "text": "海軍の医療救護・捜索救難型"
+        },
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "WE-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8S",
+          "text": "海軍の捜索救難型。英 WP は偵察型と書く"
+        },
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8C",
+          "text": "海軍陸戦隊が使う輸送型。機首のレーダーと長くしたエンジンの覆いを持つ"
+        },
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8D",
+          "text": "胴体の幅を広げた艦載輸送型。直-8L がもと"
+        },
+        "note": "日 WP は直-8C からの発展、ブログは直-8C と直-8L をもとにしたと書く",
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8F",
+          "text": "カナダ製の PT6B-67A エンジンと複合材の羽根に替えた型"
+        },
+        "src": [
+          "WE-Z8",
+          "WZ-Z8"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8K・直-8KA",
+          "text": "空軍の捜索救難型。直-8KA は戦闘捜索救難型とも、空挺部隊の輸送型とも書かれる"
+        },
+        "src": [
+          "WE-Z8",
+          "WZ-Z8",
+          "TWZ-HELI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8B",
+          "text": "陸軍の輸送型。計器を画面式にし、浮舟を外した"
+        },
+        "src": [
+          "WE-Z8",
+          "WJ-Z8",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8G",
+          "text": "平らな底の陸軍の高地向け輸送型"
+        },
+        "src": [
+          "WZ-Z8",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-8L",
+          "text": "胴体の幅を広げ、両脇に大きな張り出しを持つ陸軍の輸送型。2017 年に初飛行"
+        },
+        "src": [
+          "TWZ-HELI",
+          "WZ-Z8",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は海軍の直-8J・直-8JH の姿"
+  },
+  {
+    "id": "CN-ac-Z-18",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "三発の艦載ヘリコプター。輸送・対潜・早期警戒の型がある",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直-18",
+        "src": [
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Z-18",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Z-8G",
+          "kind": "designation"
+        },
+        "note": "英 WP の書き方。ほかの資料では陸軍の型の名",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18F",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18FA",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z18",
+          "WJ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18J",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18Y",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z18",
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18A",
+          "kind": "variant"
+        },
+        "note": "陸軍の輸送型を指す資料と、海軍の早期警戒型の改良型を指す資料がある",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "White Heron",
+          "kind": "nickname"
+        },
+        "note": "直-18Y",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Bat",
+          "kind": "nickname"
+        },
+        "note": "直-18J",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Sea Eagle",
+          "kind": "nickname"
+        },
+        "note": "直-18F",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "直",
+          "kana": "ジー",
+          "pinyin": "Zhí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国海軍航空兵",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国陸軍航空兵",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "昌河飛機工業",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "直-8 と、その民間型の AC313",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2014",
+        "note": "情報欄。直-18F は 2014 年 2 月に写真が出ており（ブログ）、初飛行の年は確かでない",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2010",
+        "note": "情報欄",
+        "src": [
+          "WJ-Z18"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2014",
+        "src": [
+          "WJ-Z18"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2018",
+        "role": "陸軍の輸送型",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 4,
+        "role": "海軍・輸送型",
+        "note": "英 WP が The Military Balance 2026 から引く数",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 10,
+        "role": "海軍・直-18F",
+        "note": "同上",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 4,
+        "role": "海軍・直-18J",
+        "note": "同上",
+        "src": [
+          "WE-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "WE-Z18",
+            "WJ-Z18"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 23.05,
+          "note": "回転翼を含む。日 WP は 23 m",
+          "src": [
+            "WE-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 19,
+          "src": [
+            "WE-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 7,
+          "src": [
+            "WE-Z18",
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 7000,
+          "src": [
+            "WE-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 9800,
+          "note": "同じ外部の資料を元にするが、英 WP と 2.8 t 違う",
+          "src": [
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 13800,
+          "src": [
+            "WE-Z18",
+            "WJ-Z18"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "PT6B-67A ターボシャフト ×3（カナダのプラット・アンド・ホイットニー製）",
+          "role": "直-18Y・直-18F・直-18J の初めの機体",
+          "note": "英 WP は直-18 全体を渦軸-6C と書く",
+          "src": [
+            "TWZ-HELI",
+            "CMA-HELI3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "渦軸-6C（WZ-6C）ターボシャフト ×3",
+          "role": "直-18FA など",
+          "src": [
+            "WE-Z18",
+            "TWZ-HELI",
+            "CMA-HELI3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 336,
+          "src": [
+            "WE-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 366,
+          "note": "英 WP の 336 km/h と割れる",
+          "src": [
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 9000,
+          "note": "高地での試験飛行で達した高さ",
+          "src": [
+            "WE-Z18",
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1600,
+          "src": [
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1000,
+          "role": "兵員・貨物を載せたとき",
+          "src": [
+            "WZ-Z18",
+            "WE-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 4000,
+          "role": "機内",
+          "src": [
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5000,
+          "role": "吊り下げ",
+          "src": [
+            "WJ-Z18"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 4,
+          "role": "直-18F",
+          "src": [
+            "WJ-Z18",
+            "WZ-Z18",
+            "TWZ-HELI",
+            "CMA-HELI3"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "魚-7 短魚雷"
+        },
+        "note": "直-18F。英 WP は最大 4 本、ブログは 2 本までと書く",
+        "equipment": [
+          "CN-eq-Yu-7"
+        ],
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-9（YJ-9）"
+        },
+        "note": "直-18F",
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "機首の下の大型の水上捜索レーダー",
+        "role": "直-18F",
+        "src": [
+          "WE-Z18",
+          "WJ-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "吊り下げソナー",
+        "role": "直-18F",
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ソノブイ（使い捨ての水中マイク）の投下装置",
+        "role": "直-18F",
+        "note": "英 WP は最大 32 本、日 WP とブログは後ろの扉の口を 30 か所とする",
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "WJ-Z18",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "機体の下へ下ろす早期警戒レーダー",
+        "role": "直-18J",
+        "note": "探知距離は、英 WP が 320 km、ブログが 200 km 超と書く",
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "気象レーダーと赤外線カメラ",
+        "role": "直-18Y",
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "直-18Y",
+          "text": "艦載の輸送型。人と物資を艦と陸の間で運ぶ"
+        },
+        "note": "中 WP は「艦載早期警戒ヘリ」と見出しに書くが、説明は輸送型の装備と同じ",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18F",
+          "text": "対潜・対艦型"
+        },
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18FA",
+          "text": "国産の渦軸-6C エンジンを積む直-18F の改良型"
+        },
+        "src": [
+          "WZ-Z18",
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18J",
+          "text": "早期警戒型"
+        },
+        "src": [
+          "WE-Z18",
+          "WZ-Z18",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18A",
+          "text": "陸軍の高地向け輸送型。直-8G と同じ機体を指す"
+        },
+        "src": [
+          "WE-Z18",
+          "WZ-Z18"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-18A（海軍）",
+          "text": "エンジンを国産に替えた早期警戒型。「山東」や 075 型に載る"
+        },
+        "src": [
+          "CMA-HELI3",
+          "TWZ-HELI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は対潜型の直-18F の姿"
+  },
+  {
+    "id": "CN-ac-Z-9",
+    "country": "CN",
+    "service": "navy",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "双発の多用途ヘリコプター。海軍では対潜・対艦・捜索救難に使う",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直-9",
+        "src": [
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Z-9",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Haitun",
+          "kind": "nato"
+        },
+        "note": "中国語の「海豚」（イルカ）の音",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WSN-Z9C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9B",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9C",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9D",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9F",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z9",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9S",
+          "kind": "variant"
+        },
+        "src": [
+          "WZ-Z9",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9W",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "直",
+          "kana": "ジー",
+          "pinyin": "Zhí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国海軍航空兵",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国陸軍航空兵",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "武装警察",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海警局",
+        "src": [
+          "WJ-Z9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ハルビン飛機工業",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "AS365N ドーファン 2（フランスのアエロスパシアル製）",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1981",
+        "role": "輸入した部品で組んだ機体",
+        "note": "情報欄。中 WP の本文は、最初の機体の組み立ての完成を 1982 年とする",
+        "src": [
+          "WE-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1992-01-16",
+        "role": "国産化した機体",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "1987-12-02",
+        "role": "直-9C",
+        "note": "ウェポンシステムズは 1987 年 12 月と書く",
+        "src": [
+          "WZ-Z9",
+          "WSN-Z9C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1994",
+        "role": "直-9B",
+        "note": "中 WP は情報欄",
+        "src": [
+          "WE-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 200,
+        "qualifier": "min",
+        "note": "情報欄",
+        "src": [
+          "WE-Z9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 240,
+        "qualifier": "min",
+        "note": "情報欄",
+        "src": [
+          "WZ-Z9"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 180,
+        "note": "情報欄",
+        "src": [
+          "WJ-Z9"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": {
+            "min": 1,
+            "max": 2
+          },
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 12.11,
+          "role": "回転翼を含まない",
+          "note": "出典は測り方を書かない。回転翼を含む 13.68 m より短いので、含まない長さと読んだ",
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 13.46,
+          "role": "回転翼を含まない",
+          "note": "英 WP の 12.11 m より 1.35 m 長い",
+          "src": [
+            "WJ-Z9"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 13.68,
+          "role": "回転翼を含む",
+          "src": [
+            "WJ-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 11.94,
+          "src": [
+            "WE-Z9",
+            "FM-4480"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 4.01,
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 3.47,
+          "src": [
+            "WJ-Z9"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 2050,
+          "src": [
+            "WE-Z9",
+            "WJ-Z9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 4100,
+          "src": [
+            "WE-Z9",
+            "WJ-Z9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "渦軸-8A（WZ-8A）ターボシャフト ×2",
+          "role": "直-9B",
+          "src": [
+            "WE-Z9",
+            "WJ-Z9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 632,
+          "role": "渦軸-8A",
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 305,
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 315,
+          "src": [
+            "WJ-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 4500,
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 6000,
+          "src": [
+            "WJ-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 1000,
+          "note": "英 WP は、機内に補助タンクを積んだ回送の距離と書く",
+          "src": [
+            "WE-Z9",
+            "WJ-Z9"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 5,
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 200,
+          "role": "直-9C",
+          "qualifier": "max",
+          "note": "出典は「200 km 足らず」",
+          "src": [
+            "WZ-Z9"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 50,
+          "role": "直-9C・レーダーと魚雷 2 本を積んだとき",
+          "src": [
+            "WZ-Z9"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 100,
+          "role": "直-9D・魚雷 2 本を積んだとき",
+          "qualifier": "min",
+          "src": [
+            "WZ-Z9"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 1900,
+          "role": "機内",
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1600,
+          "role": "吊り下げ",
+          "src": [
+            "WE-Z9"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "魚-7 短魚雷 ×2"
+        },
+        "note": "直-9C・直-9D・直-9F",
+        "equipment": [
+          "CN-eq-Yu-7"
+        ],
+        "src": [
+          "WJ-Z9",
+          "WZ-Z9",
+          "TWZ-HELI",
+          "WSN-Z9C",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "ET52 短魚雷"
+        },
+        "note": "ウェポンシステムズは、主に輸出向けで中国でも使うと伝えられると書く",
+        "src": [
+          "WE-Z9",
+          "WSN-Z9C"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-9（YJ-9）×4"
+        },
+        "note": "直-9D。最大",
+        "src": [
+          "WZ-Z9",
+          "WJ-Z9",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対戦車",
+          "name": "紅箭-8"
+        },
+        "note": "直-9W など武装型",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "天燕-90（TY-90）"
+        },
+        "note": "武装型",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "KLC-1 水上捜索レーダー（X バンド）",
+        "role": "直-9C",
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WSN-Z9C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "吊り下げソナー",
+        "role": "直-9C・直-9F",
+        "src": [
+          "TWZ-HELI",
+          "WSN-Z9C",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "KLC-3B レーダー（X バンド）",
+        "role": "直-9D",
+        "src": [
+          "WJ-Z9",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "光学・赤外線カメラ、探照灯、吊り上げ機",
+        "role": "直-9S",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "直-9・直-9A",
+          "text": "フランスの部品を使って組み立てた型"
+        },
+        "src": [
+          "WE-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9B",
+          "text": "国産の部品を 7 割ほど使う汎用型。尾部の羽根を 13 枚から幅の広い 11 枚に替えた"
+        },
+        "src": [
+          "WE-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9C",
+          "text": "海軍の対潜・捜索救難型"
+        },
+        "src": [
+          "WE-Z9",
+          "WJ-Z9",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9D",
+          "text": "短い翼に対艦ミサイルを積む海軍の型"
+        },
+        "src": [
+          "WZ-Z9",
+          "WJ-Z9",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9F",
+          "text": "ソナーとレーダーを新しくした海軍の対潜型。2017 年に確認"
+        },
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI1",
+          "WZ-Z9"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9S",
+          "text": "海軍の捜索救難型"
+        },
+        "src": [
+          "WZ-Z9",
+          "TWZ-HELI",
+          "CMA-HELI1"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9W・直-9WA",
+          "text": "対戦車ミサイルを積む陸軍などの武装型"
+        },
+        "src": [
+          "WE-Z9",
+          "WZ-Z9",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-9EC",
+          "text": "パキスタン海軍へ輸出した対潜型"
+        },
+        "src": [
+          "WE-Z9",
+          "WZ-Z9",
+          "WSN-Z9C"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は海軍の直-9D の姿（機首の丸いレーダーの覆いと短い翼）。ほかの型とは機首と翼が違う"
+  },
+  {
+    "id": "CN-ac-Z-20",
+    "country": "CN",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "10 t 級の双発の多用途ヘリコプター。海軍に対潜型と輸送型がある",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直-20",
+        "src": [
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Z-20",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "神雕",
+          "kind": "nickname"
+        },
+        "note": "ブログは英語で Dragon in the Clouds の名を挙げる",
+        "src": [
+          "WZ-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20F",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20J",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20T",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20S",
+          "kind": "variant"
+        },
+        "note": "捜索救難型。英 WP は空軍、ブログは陸軍の型とする",
+        "src": [
+          "WE-Z20",
+          "CMA-HELI3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20K",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20KA",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20KS",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_reading": [
+      {
+        "v": {
+          "of": "直",
+          "kana": "ジー",
+          "pinyin": "Zhí"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "of": "神雕",
+          "kana": "シェンディアオ",
+          "pinyin": "Shéndiāo"
+        },
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国陸軍航空兵",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海軍航空兵",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国空軍",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "武装警察",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国海警局",
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "ハルビン飛機工業",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "S-70／UH-60（米国のシコルスキー製）を下敷きにしたとされる",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "TWZ-HELI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "2013-12-23",
+        "role": "直-20",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "2018",
+        "role": "直-20F",
+        "src": [
+          "WZ-Z20",
+          "CMA-HELI3"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "2019",
+        "role": "陸軍",
+        "note": "2019 年 10 月 1 日の閲兵で公開。日 WP は 2018 年頃から生産と書く",
+        "src": [
+          "WE-Z20",
+          "WZ-Z20",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 150,
+        "role": "陸軍・直-20",
+        "note": "英 WP が The Military Balance 2026 から引く数",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 40,
+        "role": "陸軍・直-20T",
+        "note": "同上",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 30,
+        "role": "空軍・直-20S",
+        "qualifier": "min",
+        "note": "同上",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 6,
+        "role": "空軍の空挺部隊・直-20K",
+        "note": "同上",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 2,
+        "role": "海軍・直-20F",
+        "qualifier": "min",
+        "note": "同上",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 2,
+        "role": "海軍・直-20J",
+        "qualifier": "min",
+        "note": "同上",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "built": [
+      {
+        "v": 230,
+        "qualifier": "min",
+        "note": "情報欄。中・日 WP の 80 機以上は 2020 年 12 月の数",
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 2,
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 20,
+          "note": "中 WP は「おおよそ」と断る",
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 16,
+          "src": [
+            "WE-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.3,
+          "note": "中 WP は「おおよそ」と断る",
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 5000,
+          "note": "中 WP は「おおよそ」と断る",
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 10000,
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "渦軸-10（WZ-10）ターボシャフト ×2",
+          "src": [
+            "WE-Z20",
+            "WJ-Z20",
+            "WZ-Z20",
+            "TWZ-HELI"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1600,
+          "role": "定格",
+          "src": [
+            "WE-Z20",
+            "WZ-Z20",
+            "CMA-HELI3"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1790,
+          "role": "定格",
+          "note": "日 WP は条件を書かない",
+          "src": [
+            "WJ-Z20"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 2000,
+          "role": "緊急時",
+          "src": [
+            "WE-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 360,
+          "src": [
+            "WE-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 6000,
+          "qualifier": "approx",
+          "src": [
+            "WE-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 560,
+          "note": "出典の項目名は Combat range",
+          "src": [
+            "WE-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 460,
+          "note": "英 WP の 560 km と割れる",
+          "src": [
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "combat_radius_km": [
+        {
+          "v": 200,
+          "role": "直-20F・対潜",
+          "src": [
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "endurance_h": [
+        {
+          "v": 5,
+          "role": "直-20F",
+          "src": [
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 7.1,
+          "src": [
+            "WE-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 1500,
+          "role": "機内",
+          "src": [
+            "WE-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1000,
+          "role": "兵員 16 人と一緒に積む機内の貨物",
+          "src": [
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4000,
+          "role": "吊り下げ",
+          "src": [
+            "WE-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "hardpoints": [
+        {
+          "v": 4,
+          "role": "短い翼を付けた型",
+          "src": [
+            "WE-Z20",
+            "WZ-Z20"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対潜",
+          "name": "軽量の短魚雷（魚-7A か魚-12）"
+        },
+        "note": "直-20F。最大 2 本",
+        "src": [
+          "CMA-HELI3"
+        ],
+        "conf": "low",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対艦",
+          "name": "鷹撃-9（YJ-9）"
+        },
+        "note": "直-20F・直-20J。最大 4 発",
+        "src": [
+          "WE-Z20",
+          "TWZ-HELI",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "AKD-10 空対地ミサイル"
+        },
+        "note": "直-20T",
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "ロケット弾ポッド"
+        },
+        "note": "直-20T・直-20KA",
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "天燕-90（TY-90）"
+        },
+        "src": [
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "機首の下の水上捜索レーダー",
+        "role": "直-20F",
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "吊り下げソナー",
+        "role": "直-20F",
+        "src": [
+          "WE-Z20",
+          "WZ-Z20",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "ソノブイ 25 本の発射装置（胴体の左）",
+        "role": "直-20F",
+        "src": [
+          "CMA-HELI3",
+          "AGN-Z20F"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "磁気探知機",
+        "role": "直-20F",
+        "src": [
+          "WZ-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "光学・赤外線カメラ",
+        "role": "直-20F",
+        "src": [
+          "WJ-Z20",
+          "WZ-Z20",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "直-20F",
+          "text": "海軍の対潜型。回転翼と尾部を折り畳める"
+        },
+        "src": [
+          "WE-Z20",
+          "WJ-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20J",
+          "text": "海軍の輸送・強襲型。2024 年の珠海の航空ショーで公開"
+        },
+        "src": [
+          "WZ-Z20",
+          "WE-Z20",
+          "CMA-HELI3"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20T",
+          "text": "短い翼に武器を積む陸軍の強襲型"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20",
+          "TWZ-HELI"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20K・直-20KA",
+          "text": "空軍の空挺部隊の型。直-20KA は武器を積める"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-20KS",
+          "text": "空軍の捜索救難型。英 WP は空挺部隊の戦闘捜索救難型と書く"
+        },
+        "src": [
+          "WZ-Z20",
+          "TWZ-HELI",
+          "WE-Z20"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "直-21",
+          "text": "直-20 の回転翼と尾部を使う攻撃ヘリ。別の機種"
+        },
+        "src": [
+          "WE-Z20",
+          "WZ-Z20"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は海軍の対潜型の直-20F の姿。陸軍の型は機首の下のレーダーが無く、尾輪が後ろにある"
+  },
+  {
+    "id": "CN-ac-Mi-17",
+    "country": "CN",
+    "service": "army",
+    "kind": [
+      {
+        "v": "helicopter",
+        "note": "ロシア製の双発の輸送ヘリコプター",
+        "src": [
+          "WE-MI17",
+          "WJ-MI17",
+          "WZ-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "Mi-17",
+        "note": "中国語では「米-17」",
+        "src": [
+          "WE-MI17",
+          "WJ-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "names": [
+      {
+        "v": {
+          "name": "Mi-17",
+          "kind": "designation"
+        },
+        "src": [
+          "WE-MI17",
+          "WJ-MI17",
+          "WZ-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "米-17",
+          "kind": "designation"
+        },
+        "src": [
+          "WZ-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-17V-5",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-17V-7",
+          "kind": "variant"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171E",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171",
+          "AVP-MI171"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171Sh",
+          "kind": "variant"
+        },
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171",
+          "DB-MI171"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Hip",
+          "kind": "nato"
+        },
+        "note": "Mi-17 は細かく Hip-H とも呼ぶ",
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "operators": [
+      {
+        "v": "中国陸軍航空兵",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "中国空軍",
+        "src": [
+          "CMA-HELI2",
+          "WE-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "maker": [
+      {
+        "v": "カザン・ヘリコプター工場、ウラン・ウデ航空機工場（ロシア）",
+        "src": [
+          "WE-MI17",
+          "TWZ-MI171"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "derived_from": [
+      {
+        "v": "Mi-8（ソ連のミル設計局）",
+        "src": [
+          "WE-MI17",
+          "WJ-MI17",
+          "WZ-MI17"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "first_flight": [
+      {
+        "v": "1975-08-17",
+        "note": "もとの Mi-8M の初飛行。英・中 WP は 1975 年とだけ書く",
+        "src": [
+          "WJ-MI17"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "in_service": [
+      {
+        "v": "1991",
+        "role": "中国",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "inventory": [
+      {
+        "v": 340,
+        "role": "系列の合計（2020 年）",
+        "qualifier": "approx",
+        "note": "2020 年 9 月の記事の数。Mi-8 から始まる系列の合計で、初めに受け取った Mi-8 は退役ずみ",
+        "src": [
+          "TWZ-MI171"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": 160,
+        "role": "Mi-171（2014 年）",
+        "qualifier": "approx",
+        "note": "製造元の発表の数",
+        "src": [
+          "AVP-MI171"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      }
+    ],
+    "specs": {
+      "crew": [
+        {
+          "v": 3,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": {
+            "min": 2,
+            "max": 3
+          },
+          "role": "初めの Mi-17",
+          "note": "中 WP は 3 人（操縦士 2 人と機関士）と書く",
+          "src": [
+            "WJ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 18.465,
+          "role": "回転翼を含まない・Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 18.42,
+          "role": "回転翼を含まない・初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 25.2,
+          "role": "回転翼を含む",
+          "qualifier": "approx",
+          "note": "機尾の端から主回転翼の軸まで約 14.7 m と、回転翼の半径 10.625 m を足した",
+          "src": [
+            "EST-AC-HELI1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-23"
+        }
+      ],
+      "rotor_diameter_m": [
+        {
+          "v": 21.25,
+          "note": "日・中 WP は 21.3 m と書く",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "height_m": [
+        {
+          "v": 5.65,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 5.34,
+          "role": "初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_empty_kg": [
+        {
+          "v": 7489,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 7200,
+          "role": "初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "weight_max_to_kg": [
+        {
+          "v": 13000,
+          "src": [
+            "WE-MI17",
+            "WJ-MI17",
+            "WZ-MI17",
+            "CMA-HELI2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "engine": [
+        {
+          "v": "TV3-117MT ターボシャフト ×2（クリモフ製）",
+          "role": "初めの Mi-17",
+          "src": [
+            "WE-MI17",
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "TV3-117VM ターボシャフト ×2（クリモフ製）",
+          "role": "Mi-17V-5",
+          "src": [
+            "TWZ-MI171",
+            "CMA-HELI2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": "VK-2500 系 ターボシャフト ×2（クリモフ製）",
+          "role": "2012 年契約の Mi-171E",
+          "src": [
+            "AVP-MI171",
+            "CMA-HELI2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        }
+      ],
+      "power_kw": [
+        {
+          "v": 1545,
+          "role": "TV3-117VM",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1639,
+          "role": "TV3-117VM",
+          "note": "Mi-8MTV の欄の値",
+          "src": [
+            "WJ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1800,
+          "role": "VK-2500PS-03・離陸時",
+          "note": "Mi-171A2 の値",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "speed_kmh": [
+        {
+          "v": 250,
+          "role": "初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 280,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "range_km": [
+        {
+          "v": 715,
+          "role": "Mi-17V-5",
+          "src": [
+            "CMA-HELI2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 1000,
+          "role": "Mi-171",
+          "src": [
+            "CMA-HELI2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 800,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 500,
+          "role": "初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "ceiling_m": [
+        {
+          "v": 5000,
+          "role": "初めの Mi-17",
+          "src": [
+            "WJ-MI17",
+            "WZ-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 6000,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "climb_ms": [
+        {
+          "v": 8,
+          "role": "Mi-171A2",
+          "src": [
+            "WE-MI17"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ],
+      "payload_kg": [
+        {
+          "v": 4000,
+          "role": "機内",
+          "src": [
+            "WE-MI17",
+            "WJ-MI17",
+            "WZ-MI17",
+            "CMA-HELI2"
+          ],
+          "conf": "high",
+          "asof": "2026-12-23"
+        },
+        {
+          "v": 4500,
+          "role": "吊り下げ・Mi-17V-5",
+          "src": [
+            "CMA-HELI2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-23"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "対地",
+          "name": "ロケット弾ポッド"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "12.7 mm 機関銃"
+        },
+        "note": "横の扉やポッドに付ける",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "対地",
+          "name": "KD-9 対戦車ミサイル"
+        },
+        "note": "一部の機体",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "空対空",
+          "name": "天燕-90（TY-90）"
+        },
+        "src": [
+          "TWZ-MI171"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "section": "爆弾",
+          "name": "無誘導爆弾"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "sensors": [
+      {
+        "v": "気象レーダー",
+        "role": "Mi-171",
+        "src": [
+          "CMA-HELI2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "赤外線カメラ・探照灯",
+        "role": "捜索救難の機体",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": "機体の下へ下ろす地上監視レーダー",
+        "role": "空中指揮所の機体",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "variants": [
+      {
+        "v": {
+          "name": "Mi-17・Mi-17V-1",
+          "text": "1991 年に発注した最初の型"
+        },
+        "note": "TWZ の表は Mi-17V-1 を 24 機、ブログは Mi-17 を 24 機と書く",
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171",
+          "text": "ウラン・ウデ製の型"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-17V-5・Mi-17V-7",
+          "text": "とがった機首と後ろの傾斜板を持つカザン製の型"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171E",
+          "text": "高地向けの型。とがった機首と後ろの傾斜板を持つ"
+        },
+        "src": [
+          "TWZ-MI171",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      },
+      {
+        "v": {
+          "name": "Mi-171Sh",
+          "text": "装甲と自衛装置を備えた輸送・強襲型。空軍の戦闘捜索救難に使う"
+        },
+        "src": [
+          "TWZ-HELI",
+          "CMA-HELI2"
+        ],
+        "conf": "high",
+        "asof": "2026-12-23"
+      }
+    ],
+    "note": "立体は、窓の多い丸い機首の初めの Mi-17・Mi-171 の姿。海軍の艦載機ではない"
   }
 ]
