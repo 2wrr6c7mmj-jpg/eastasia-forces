@@ -1,13 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "articles.schema.json",
-  "title": "艦級と装備の解説（艦級は国ごとのファイル articles/<国>.json、装備は articles/equipment.json）",
+  "title": "艦級・装備・航空機の解説（艦級は国ごとのファイル articles/<国>.json、装備は articles/equipment.json、航空機は articles/aircraft.json）",
   "description": "艦級か装備の ID → 節の並び。節は claim の形（v＝本文、role＝節の名）。1 節目は「概要」。「名前の由来」は 2 節目",
   "type": "object",
   "propertyNames": {
     "anyOf": [
-      { "$ref": "defs.schema.json#/$defs/classId" },
-      { "$ref": "defs.schema.json#/$defs/equipmentId" }
+      {
+        "$ref": "defs.schema.json#/$defs/classId"
+      },
+      {
+        "$ref": "defs.schema.json#/$defs/equipmentId"
+      },
+      {
+        "$ref": "defs.schema.json#/$defs/aircraftId"
+      }
     ]
   },
   "additionalProperties": {

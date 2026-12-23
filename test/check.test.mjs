@@ -2924,7 +2924,7 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
 
 test('10：data/ の中国の写真とロシアの装備の写真は 125 枚で、艦級 44・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚を足した）', () => {
   const all = loadPublished();
-  const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
+  const d = { ...all, media: all.media.filter((m) => (m.country === 'CN' && !m.id.startsWith('CN-img-ac-')) || m.id.startsWith('RU-img-eq-')) };
   assert.equal(d.media.length, 125);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));

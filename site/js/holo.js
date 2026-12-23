@@ -12,7 +12,7 @@
 // - WebGL の描き場が失われたら（webglcontextlost）描くのを止め、戻ったら（webglcontextrestored）描き場と描いた印を捨てて描き直す
 import { buildHolo, disposeHolo, holoTint } from './holo-geom.js';
 import { buildGlbHolo } from './holo-glb.js';
-import { profileHtml, profileSvg, INLINE_RATIO, isLocalGlb } from './profile.js';
+import { profileHtml, profileSvg, INLINE_RATIO, isLocalGlb, isLocalHolo } from './profile.js';
 import { scrollDelta } from './scroll.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
@@ -96,6 +96,7 @@ export async function loadModel(h, viewerP) {
       return await loadGlb(h.glb.path, THREE);
     } catch { /* 今の組み立てに戻る */ }
   }
+  if (!isLocalHolo(h.data)) throw new Error('立体を読めない'); // 航空機は .glb だけで、戻る先の組み立てが無い
   return loadData(h.data);
 }
 /** 出典の欄を、.glb を使ったとき（used）だけ .glb の分に替える（既定は今の欄。.glb の無い艦級には欄の入れ物が無い） */
@@ -112,6 +113,9 @@ function loadData(path) {
   }
   return dataP.get(path);
 }
+
+/** 画面の大きさを決める長さ（m）。小さな艇は 40 m として小さく見せ、航空機は 1 機で画面いっぱいに見せる */
+const viewLen = (b) => (b.aircraft ? b.L * 1.02 : Math.max(b.L, 40));
 
 // ---- 描き場（1 つだけ） ----
 const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
@@ -176,6 +180,7 @@ export class Viewer {
     let b = this.built.get(key);
     if (b) this.built.delete(key);
     else b = data.glb ? buildGlbHolo(this.T, data, this.clip) : buildHolo(this.T, data, this.clip);
+    b.aircraft = /-ac-/.test(cls);
     this.built.set(key, b);
     for (const [k, old] of this.built) {
       if (this.built.size <= KEEP_BUILT) break;
@@ -236,7 +241,7 @@ export class Viewer {
   /** 艦の全長が画面に収まる、斜め上からの位置（az は縦の軸まわりの角度） */
   isoPosition(az, out = new this.T.Vector3(), el = ISO.el) {
     const b = this.cur;
-    const k = Math.max(b.L, 40) / 180;
+    const k = viewLen(b) / 180;
     const cam = this.camera;
     // 横長の画面では、上下に収まる距離（上から見るほど艦が縦に長く映るので離れる）
     const tall = (Math.sin(el) * 195 + 35) / (2 * ISO.r * Math.tan((cam.fov * Math.PI) / 360));
@@ -608,7 +613,7 @@ export async function mountHoloDialog(dlg, cls) {
   const homeT = v.target.clone();
   let home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR, undefined, homeT);
   // 立ち上げ：上から降りてきて、艦尾から描き出す（動きを減らす設定では、すぐ始めの向きから）
-  const from = homeT.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(Math.max(b.L, 40) / 180));
+  const from = homeT.clone().add(new THREE.Vector3(30, 430, 60).multiplyScalar(viewLen(b) / 180));
   v.camera.position.copy(reduce ? home : from);
   const T0 = ctx.win.performance.now();
   const now = () => (ctx.win.performance.now() - T0) / 1000;

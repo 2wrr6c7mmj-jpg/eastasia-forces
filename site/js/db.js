@@ -8,6 +8,7 @@ export const DATA_FILES = {
   classes: 'classes.json',
   ships: 'ships.json',
   equipment: 'equipment.json',
+  aircraft: 'aircraft.json',
   units: 'units.json',
   places: 'places.json',
   sources: 'sources.json',
@@ -30,10 +31,20 @@ export function eachClaim(node, fn) {
   }
 }
 
+const acKey = (n) => String(n ?? '').normalize('NFKC').replace(/\s/g, '').toLowerCase();
+/** 搭載機の名前 → 機種の ID（ぴったり同じ名だけ。無ければ null） */
+export const acIdOf = (db, name) => db.acByName?.get(acKey(name)) ?? null;
+
 export function buildDb(raw) {
   const db = { ...raw };
+  db.aircraft = raw.aircraft ?? [];
   db.byId = new Map();
-  for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) for (const r of raw[k]) db.byId.set(r.id, r);
+  for (const k of ['classes', 'ships', 'equipment', 'units', 'places', 'aircraft']) for (const r of db[k]) db.byId.set(r.id, r);
+  // 航空機の名（漢字の名・型式・派生の名）→ 機種の ID。艦級の搭載機の名前から機種の頁へ飛ぶのに使う
+  db.acByName = new Map();
+  for (const a of db.aircraft) {
+    for (const n of [...a.name_ja.map((c) => c.v), ...a.names.filter((c) => ['designation', 'variant'].includes(c.v.kind)).map((c) => c.v.name)]) db.acByName.set(acKey(n), a.id);
+  }
   db.sourceById = new Map(raw.sources.map((s) => [s.id, s]));
   setSourceTitles(new Map(raw.sources.map((s) => [s.id, s.title])));
   db.typeByCode = new Map(raw.shipTypes.map((t) => [t.code, t]));
@@ -102,8 +113,8 @@ export function buildDb(raw) {
 
   // 出典 → その出典を使う行の ID
   db.srcUses = new Map();
-  for (const k of ['classes', 'ships', 'equipment', 'units', 'places']) {
-    for (const r of raw[k]) {
+  for (const k of ['classes', 'ships', 'equipment', 'units', 'places', 'aircraft']) {
+    for (const r of db[k]) {
       eachClaim(r, (c) => {
         for (const s of c.src) {
           if (!db.srcUses.has(s)) db.srcUses.set(s, new Set());
@@ -174,7 +185,7 @@ export function addArticles(db, country, articles) {
   let added = false;
   for (const [id, secs] of Object.entries(articles)) {
     const row = db.byId.get(id);
-    const here = /-cls-/.test(id) ? row?.country === country : /-eq-/.test(id) && db.eqCountries.get(id)?.has(country);
+    const here = /-(cls|ac)-/.test(id) ? row?.country === country : /-eq-/.test(id) && db.eqCountries.get(id)?.has(country);
     if (!row || !here || !Array.isArray(secs)) continue;
     const ok = secs.filter((c) => c && typeof c.v === 'string' && c.v && typeof c.role === 'string' && Array.isArray(c.src));
     if (!ok.length) continue;
@@ -187,6 +198,16 @@ export function addArticles(db, country, articles) {
     }
   }
   if (added) db._scope?.delete(country);
+  return db;
+}
+
+/** 航空機の解説（data/articles/aircraft.json）を足す。国の長い頁の解説を読んだ印（articlesLoaded）は付けない */
+export function addAircraftArticles(db, articles) {
+  const had = new Set(db.articlesLoaded);
+  for (const country of new Set((db.aircraft ?? []).map((a) => a.country))) {
+    addArticles(db, country, Object.fromEntries(Object.entries(articles ?? {}).filter(([id]) => /-ac-/.test(id) && db.byId.get(id)?.country === country)));
+  }
+  db.articlesLoaded = had;
   return db;
 }
 
@@ -278,5 +299,14 @@ export function nameOf(db, id) {
   if (/-ship-/.test(id)) return shipLabel(db, r);
   if (/-cls-/.test(id)) return classLabel(r);
   if (/-eq-/.test(id)) return eqLabel(r);
+  if (/-ac-/.test(id)) return acLabel(r);
   return firstValue(r.name_ja) ?? id;
+}
+
+/** 機種の名：「J-15 殲-15（ジエン）」（装備と同じ形。型式・漢字の名・読み。同じ名は 1 度だけ） */
+export function acLabel(a) {
+  const ja = firstValue(a.name_ja) ?? '';
+  const des = a.names?.find((c) => c.v.kind === 'designation')?.v.name;
+  const kana = a.name_reading?.find((c) => ja.startsWith(c.v.of))?.v.kana;
+  return `${des && des !== ja ? `${des} ` : ''}${ja}${kana ? `（${kana}）` : ''}`;
 }

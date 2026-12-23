@@ -13948,5 +13948,33 @@
     "lang": "en",
     "license": "CC BY-SA 4.0",
     "note": "艦名と記号の由来を読んだ"
+  },
+  {
+    "id": "WE-J15",
+    "kind": "web",
+    "title": "英 WP「Shenyang J-15」",
+    "url": "https://en.wikipedia.org/wiki/Shenyang_J-15",
+    "retrieved": "2026-12-23",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WZ-J15",
+    "kind": "web",
+    "title": "中 WP「歼-15」",
+    "url": "https://zh.wikipedia.org/wiki/歼-15",
+    "retrieved": "2026-12-23",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JS-20230410",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「中国海軍艦艇の動向について」（2023-04-10）",
+    "url": "https://www.mod.go.jp/js/pdf/2023/p20230410_01.pdf",
+    "retrieved": "2026-12-23",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "note": "写真の説明「クズネツォフ級空母「山東」搭載戦闘機（J-15）」と、艦載戦闘機・艦載ヘリの発着艦の数え方を読んだ"
   }
 ]

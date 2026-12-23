@@ -75,13 +75,16 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     await buildSite(join(out, 'dist'));
     const dist = join(out, 'dist');
     const idx = JSON.parse(readFileSync(join(dist, HOLO_INDEX), 'utf8'));
+    // 航空機（.glb だけの行。試験は test/aircraft.test.mjs）は、置いた物を確かめてから外して、艦級の分を比べる
+    const planes = Object.entries(idx.classes).filter(([id]) => /-ac-/.test(id));
+    for (const [id, h] of planes) { assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path); delete idx.classes[id]; }
     assert.deepEqual(idx, index);
     for (const h of Object.values(idx.classes)) assert.ok(existsSync(join(dist, h.data)), h.data);
     assert.ok(existsSync(join(dist, idx.three)));
     // .glb のある艦級は、データのほかに .glb も置く（gltf の読み込み部品も vendor に足す）
     const glbs = Object.values(idx.classes).filter((h) => h.glb).length;
     for (const h of Object.values(idx.classes)) if (h.glb) assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path);
-    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs, '一覧に無いデータが出力にある');
+    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs + planes.length, '一覧に無いデータが出力にある');
     assert.equal(readdirSync(join(dist, VENDOR_DIR)).length, glbs ? 2 : 1);
   } finally {
     rmSync(out, { recursive: true, force: true });

@@ -4,7 +4,7 @@ import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR
 import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf, bookHref, countryParams } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
-import { buildDb, DATA_FILES, nameOf, eqHome, addArticles } from './db.js';
+import { buildDb, DATA_FILES, nameOf, eqHome, addArticles, addAircraftArticles } from './db.js';
 import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
 import { missingHtml } from './media.js';
@@ -177,6 +177,8 @@ function jump(id) {
 
 // ---- 艦級の解説：長い頁の国の分だけを読む ----
 const articleLoads = new Map();
+/** 航空機の解説を足し終えたか */
+let acArticles = false;
 /** 国の解説のファイルを読む（1 度だけ。読めなければ解説なしで進む） */
 function fetchArticles(country) {
   if (!articleLoads.has(country)) {
@@ -208,6 +210,15 @@ function draw() {
     });
     return;
   }
+  // 機種の頁は、航空機の解説を読んでから描く（読めなければ解説なしで描く）
+  if (route.page === 'aircraft' && route.id && !acArticles) {
+    const at = location.hash;
+    fetchArticles('aircraft').then((a) => {
+      if (!acArticles) { acArticles = true; addAircraftArticles(db, a); }
+      if (location.hash === at) draw();
+    });
+    return;
+  }
   curHash = location.hash;
   landed = -1;
   closeTips(document);
@@ -236,6 +247,7 @@ function draw() {
     observer?.disconnect();
     secs = [];
   }
+  if (route.page === 'aircraft') { resetHolo(); observeHolos(main); }
   setBack(route);
   // 検索の頁は、開いたらすぐ打てるようにする
   if (route.page === 'search' && !route.params.q) main.querySelector('input[type="search"]')?.focus();

@@ -22,6 +22,7 @@ export const KINDS = {
   places: { file: 'places.json', schema: 'places.schema.json' },
   events: { file: 'events.json', schema: 'events.schema.json' },
   equipment: { file: 'equipment.json', schema: 'equipment.schema.json' },
+  aircraft: { file: 'aircraft.json', schema: 'aircraft.schema.json' },
   media: { file: 'media.json', schema: 'media.schema.json' },
 };
 
@@ -33,13 +34,15 @@ export const ARTICLE_FILE_RE = /^([A-Z]{2})\.json$/;
 export const ARTICLE_LEAD = '概要';
 /** 装備の解説のファイルの名（.json を除く）。読んだ data では articles.equipment */
 export const ARTICLE_EQ = 'equipment';
+/** 航空機の解説のファイルの名（.json を除く） */
+export const ARTICLE_AC = 'aircraft';
 /** 名前の由来の節（あれば 2 節目） */
 export const ARTICLE_ORIGIN = '名前の由来';
 export const ARTICLE_LIMITS = { section: 600, total: 2500 };
 /** 文字の数（サロゲートの組は 1 字） */
 export const charCount = (s) => [...String(s)].length;
 
-const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events', 'equipment'];
+const ROW_KINDS = ['classes', 'ships', 'units', 'places', 'events', 'equipment', 'aircraft'];
 
 /**
  * 一覧の項目（1 claim が 1 項目。item で同じ項目をまとめる）。
@@ -60,6 +63,11 @@ export const LIST_FIELDS = new Set([
   'units/mission',
   'equipment/names',
   'equipment/name_reading',
+  'aircraft/names',
+  'aircraft/name_reading',
+  'aircraft/armament',
+  'aircraft/sensors',
+  'aircraft/variants',
 ]);
 
 /** 履歴の項目（from / to で期間ごとの値） */
@@ -146,9 +154,9 @@ export function loadData(dir) {
   if (existsSync(adir)) {
     for (const name of readdirSync(adir).sort()) {
       const file = relative(ROOT, join(adir, name)) || join(adir, name);
-      const m = name === `${ARTICLE_EQ}.json` ? [name, ARTICLE_EQ] : ARTICLE_FILE_RE.exec(name);
+      const m = name === `${ARTICLE_EQ}.json` ? [name, ARTICLE_EQ] : name === `${ARTICLE_AC}.json` ? [name, ARTICLE_AC] : ARTICLE_FILE_RE.exec(name);
       if (!m) {
-        errors.push({ file, path: '', message: `解説のファイル名は <国>.json（例：CN.json）か equipment.json：${name}` });
+        errors.push({ file, path: '', message: `解説のファイル名は <国>.json（例：CN.json）か equipment.json・aircraft.json：${name}` });
         continue;
       }
       try {
@@ -468,6 +476,8 @@ export function checkData(data, files = {}, options = {}) {
   const fileOf = (kind) => files[kind] ?? KINDS[kind].file;
   const err = (kind, path, message) => errors.push({ file: fileOf(kind), path, message });
   const warn = (kind, path, message) => warnings.push({ file: fileOf(kind), path, message });
+
+  data = { aircraft: [], ...data }; // 航空機の無い置き場・試験の組でも動く
 
   // 1. 形（スキーマ）。形が崩れていたら参照の確かめはしない
   const ajv = getAjv();
@@ -1241,6 +1251,20 @@ export function checkData(data, files = {}, options = {}) {
   // 20. 参考写真（media.json）
   checkMedia(data, ids, rowsById, now, options, err, warn);
 
+  // 22. 航空機：武装の equipment の先が装備の表にあり、読みはピンインを規則で写した形で、読む部分が名の頭にある
+  data.aircraft.forEach((a, i) => {
+    (a.armament ?? []).forEach((c, j) => (c.equipment ?? []).forEach((e, k) => {
+      if (ids.get(e) !== 'equipment') err('aircraft', `/${i}/armament/${j}/equipment/${k}`, `装備の表に無い ID：${e}`);
+    }));
+    const names = [...a.name_ja.map((c) => c.v), ...a.names.map((c) => c.v.name)];
+    (a.name_reading ?? []).forEach((c, j) => {
+      const p = `/${i}/name_reading/${j}`;
+      if (!names.some((n) => n.startsWith(c.v.of))) err('aircraft', p, `読む部分「${c.v.of}」が、どの名の頭にも無い`);
+      const rule = pinyinToKana(c.v.pinyin);
+      if (rule !== c.v.kana) err('aircraft', p, `読みが、ピンイン ${JSON.stringify(c.v.pinyin)} を規則で写した「${rule}」と違う：「${c.v.kana}」`);
+    });
+  });
+
   // 21. 艦級の解説（articles/<国>.json）：艦級がその国にあり、出典が出典の表にあり、1 節目が「概要」で、
   //     節の名が重ならず、本文が長すぎず、書いた日が暦としてありえて未来でない
   for (const [country, a] of Object.entries(articles)) {
@@ -1250,6 +1274,8 @@ export function checkData(data, files = {}, options = {}) {
       const row = rowsById.get(id);
       if (country === ARTICLE_EQ) {
         if (ids.get(id) !== 'equipment') aerr(p, `装備の表に無い ID：${id}`);
+      } else if (country === ARTICLE_AC) {
+        if (ids.get(id) !== 'aircraft') aerr(p, `航空機の表に無い ID：${id}`);
       } else if (ids.get(id) !== 'classes') aerr(p, `艦級の表に無い ID：${id}`);
       else if (row.country !== country) aerr(p, `艦級の国（${row.country}）がファイルの国（${country}）と違う：${id}`);
       if (secs[0].role !== ARTICLE_LEAD) aerr(`${p}/0/role`, `1 節目は「${ARTICLE_LEAD}」：${JSON.stringify(secs[0].role)}`);

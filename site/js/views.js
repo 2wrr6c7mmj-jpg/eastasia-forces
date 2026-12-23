@@ -12,6 +12,7 @@ import {
 import { home, find, hullResults, eqResults, homeHits } from './finder.js';
 import { searchAll, searchSections } from './search.js';
 import { book, srcSummaryHtml } from './book.js';
+import { aircraftView } from './aircraft.js';
 
 // 文字の検索（小さく残す）
 function search(db, route) {
@@ -94,6 +95,7 @@ function guide() {
 <li>艦番号から：番号を打つか、桁の札を 1 桁ずつ押す</li>
 <li>基地から：基地 → 母港の個艦（中国は戦区 → 基地）</li>
 <li>部隊から：海軍から下の部隊へたどる</li>
+<li>航空機から：機種の一覧 → 機種の頁（いまは中国の機種から順に足しています）。艦級の搭載機の名前からも飛べます</li>
 </ul>
 <p>選んだ条件は上に並び、押すとその条件を外します。艦級か個艦を押すと、長い頁のその場所へ移ります。最初の画面の一番上か右上の虫眼鏡で、艦名・艦番号・装備の名前を文字で探せます。最初の画面では、打つたびに候補が出ます。</p>`),
     sec('戻る', `<p>「戻る」は、スマホでは画面の下の帯の左、PC では左上にあります。1 つ前の画面の、見ていた所へ戻ります。艦級の見出しの上の道筋（国・艦種）を押すと、その一覧へ移ります。ブラウザの戻るも同じ動きです。</p>`),
@@ -148,6 +150,7 @@ export function notfound() {
 /** 頁の名 → 描く関数 */
 export const VIEWS = {
   home, find, book, search, place, unit, guide,
+  aircraft: (db, route) => aircraftView(db, route) ?? notfound(),
   notfound: () => notfound(),
 };
 /** 絞り込みの結果だけを描く関数 */
