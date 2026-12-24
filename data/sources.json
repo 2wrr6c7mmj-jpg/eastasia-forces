@@ -23302,5 +23302,305 @@
     "retrieved": "2026-12-24",
     "lang": "ja",
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない"
+  },
+  {
+    "id": "WE-680",
+    "kind": "web",
+    "title": "英 WP「Type 680 training ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_680_training_ship",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-679",
+    "kind": "web",
+    "title": "英 WP「Type 679 training ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_679_training_ship",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "いまは「Chinese ship Zheng He」へ転送される。値は転送の前の版（写しの頁）で読んだ"
+  },
+  {
+    "id": "WE-ZHENGHE",
+    "kind": "web",
+    "title": "英 WP「Chinese ship Zheng He」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_ship_Zheng_He",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-0891A",
+    "kind": "web",
+    "title": "英 WP「Chinese training ship Shichang」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_training_ship_Shichang",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-2630",
+    "kind": "web",
+    "title": "英 WP「Type 2630 training ship」",
+    "url": "https://en.wikipedia.org/wiki/Type_2630_training_ship",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-DAGUAN",
+    "kind": "web",
+    "title": "英 WP「Daguan-class troopship」",
+    "url": "https://en.wikipedia.org/wiki/Daguan-class_troopship",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-272",
+    "kind": "web",
+    "title": "英 WP「Type 272 icebreaker」",
+    "url": "https://en.wikipedia.org/wiki/Type_272_icebreaker",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-071ICE",
+    "kind": "web",
+    "title": "英 WP「Type 071 icebreaker」",
+    "url": "https://en.wikipedia.org/wiki/Type_071_icebreaker",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-6401",
+    "kind": "web",
+    "title": "英 WP「Chinese icebreaker Haijing 6401」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_icebreaker_Haijing_6401",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-YOULAN",
+    "kind": "web",
+    "title": "英 WP「Youlan-class cable layer」",
+    "url": "https://en.wikipedia.org/wiki/Youlan-class_cable_layer",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-DARONG",
+    "kind": "web",
+    "title": "英 WP「Darong-class transport」",
+    "url": "https://en.wikipedia.org/wiki/Darong-class_transport",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-QIONGSHA",
+    "kind": "web",
+    "title": "英 WP「Qiongsha-class cargo ship」",
+    "url": "https://en.wikipedia.org/wiki/Qiongsha-class_cargo_ship",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WE-837",
+    "kind": "web",
+    "title": "英 WP「Type 837 tug」",
+    "url": "https://en.wikipedia.org/wiki/Type_837_tug",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
+    "id": "WZ-YINMAHU",
+    "kind": "web",
+    "title": "中 WP「饮马湖号半潜船」",
+    "url": "https://zh.wikipedia.org/wiki/饮马湖号半潜船",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "CNA-20170221",
+    "kind": "web",
+    "title": "中央社「共軍新型訓練艦戚繼光號 入列服役」（2017-02-21）",
+    "url": "https://www.cna.com.tw/news/acn/201702210229.aspx",
+    "retrieved": "2026-12-24",
+    "lang": "zh-Hant",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "中新網の報道を引く"
+  },
+  {
+    "id": "CNA-20180125",
+    "kind": "web",
+    "title": "中央社「保障船就位 中國首艘國產航艦將海試」（2018-01-25）",
+    "url": "https://www.cna.com.tw/news/acn/201801250184.aspx",
+    "retrieved": "2026-12-24",
+    "lang": "zh-Hant",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "星島日報の報道を引く"
+  },
+  {
+    "id": "XH-20260817",
+    "kind": "web",
+    "title": "新華社「海军83舰编队圆满完成远海综合实习访问任务」（2026-08-17）",
+    "url": "https://www.news.cn/politics/20260817/a2ef5b17b73949bf838b8372fe766f6f/c.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア"
+  },
+  {
+    "id": "CNR-20150710",
+    "kind": "web",
+    "title": "央広網「中国海军首艘半潜船加入战斗序列 排水量2万吨」（2015-07-10）",
+    "url": "https://news.cnr.cn/native/gd/20150710/t20150710_519156878.shtml",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア。CCTV の報道を引く"
+  },
+  {
+    "id": "USNI-20150714",
+    "kind": "web",
+    "title": "USNI News「China Commissions First MLP-Like Logistics Ship, Headed For South Sea Fleet」（2015-07-14）",
+    "url": "https://news.usni.org/2015/07/14/chinas-commissions-first-mlp-like-logistics-ship-headed-for-south-sea-fleet",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "長さ 576 ft・幅 106 ft と書く"
+  },
+  {
+    "id": "TKP-20230116",
+    "kind": "web",
+    "title": "大公網「半潜船運野牛 渡海衝鋒奪島」（2023-01-16）",
+    "url": "https://www.takungpao.com/news/232108/2023/0116/809178.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "改名と改番を書く"
+  },
+  {
+    "id": "SH-711",
+    "kind": "web",
+    "title": "捜狐「中国海军868“东海岛”号半潜船」",
+    "url": "https://www.sohu.com/picture/249323519",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "速力と航続だけに使う"
+  },
+  {
+    "id": "PDO-20160928",
+    "kind": "web",
+    "title": "人民網英語版「Chinese navy to receive first sailing training ship 'Polang'」（2016-09-28、GlobalSecurity の転載）",
+    "url": "https://www.globalsecurity.org/wmd/library/news/china/2016/china-160928-pdo01.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア"
+  },
+  {
+    "id": "HQ-20241118",
+    "kind": "web",
+    "title": "環球網「破浪号」の香港寄港の報道（2024-11-18）",
+    "url": "https://m.huanqiu.com/article/4KJ2xwETB1H",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア。大連艦艇学院の訓練艦支隊に属すると書く"
+  },
+  {
+    "id": "GS-680",
+    "kind": "web",
+    "title": "GlobalSecurity「680 type AX Qi Jiguang training ship」",
+    "url": "https://www.globalsecurity.org/military/world/china/ax-qi-jiguang.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "艦名の由来に使う"
+  },
+  {
+    "id": "GS-272",
+    "kind": "web",
+    "title": "GlobalSecurity「Type 272 Sea-ice icebreaker」",
+    "url": "https://www.globalsecurity.org/military/world/china/type-272.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "722 の起工・進水・就役の日を書く"
+  },
+  {
+    "id": "GS-XUXIAKE",
+    "kind": "web",
+    "title": "GlobalSecurity「88 Xu Xiake - Training Ship」",
+    "url": "https://www.globalsecurity.org/military/world/china/xu-xiake-training.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "引き渡しの日を書く"
+  },
+  {
+    "id": "GS-QIONGSHA",
+    "kind": "web",
+    "title": "GlobalSecurity「Qiongsha」",
+    "url": "https://www.globalsecurity.org/military/world/china/qiongsha.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "艦番号と排水量を書く"
+  },
+  {
+    "id": "AR-272",
+    "kind": "web",
+    "title": "Army Recognition「China Commissioned the First Type 272 Icebreaker Haibing With PLAN North Sea Fleet」（2016）",
+    "url": "https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2016/china-commissioned-the-first-type-272-icebreaker-haibing-with-plan-north-sea-fleet",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "ヘリコプター甲板を書く"
+  },
+  {
+    "id": "NP-SHICHANG",
+    "kind": "web",
+    "title": "Navypedia「SHI CHANG aviation training ship」",
+    "url": "https://www.navypedia.org/ships/china/ch_cv_shi_chang.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "諸元に使う"
+  },
+  {
+    "id": "NP-XUXIAKE",
+    "kind": "web",
+    "title": "Navypedia「XU XIAKE troop transports」",
+    "url": "https://navypedia.org/ships/china/ch_ls_xu_xiake.htm",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "諸元に使う"
   }
 ]

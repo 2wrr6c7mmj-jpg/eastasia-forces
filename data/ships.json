@@ -42049,6 +42049,2020 @@
     "note": "艦番号は後の 055・052D 型が再使用（11 章の参考）。旧艦の ID は番号だけ。元データは艦名を番号と組にしていないので、艦名は入れていない"
   },
   {
+    "id": "CN-ship-83",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-680",
+        "src": [
+          "WE-680",
+          "CNA-20170221",
+          "XH-20260817"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "83",
+        "src": [
+          "WE-680",
+          "CNA-20170221",
+          "XH-20260817"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "戚継光",
+        "src": [
+          "WE-680",
+          "CNA-20170221",
+          "XH-20260817"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "チー・ジーグアン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Qī Jìguāng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-680",
+          "CNA-20170221",
+          "XH-20260817"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "from": "2017-02-21"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-dna-training",
+        "src": [
+          "WE-680",
+          "CNA-20170221",
+          "XH-20260817"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-81",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-679",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "81",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "鄭和",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ジョン・ホー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Zhèng Hé",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-679"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "1986-12-30"
+      },
+      {
+        "v": "active",
+        "src": [
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "1987-04-27"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-dna-training",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-82",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-0891A",
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "82",
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "世昌",
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "シーチャン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Shìchāng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "1997-01-27"
+      },
+      {
+        "v": "active",
+        "src": [
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "1996-12-28"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-dna-training",
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-86",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-2630",
+        "src": [
+          "WE-2630",
+          "PDO-20160928"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "86",
+        "src": [
+          "WE-2630",
+          "PDO-20160928"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "破浪",
+        "src": [
+          "WE-2630",
+          "PDO-20160928"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ポーラン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Pòlàng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-2630"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2017"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-dna-training",
+        "src": [
+          "WE-2630",
+          "PDO-20160928"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-88",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-daguan",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "88",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "徐霞客",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "シュー・シアコー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Xú Xiákè",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "GS-XUXIAKE",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2011-06",
+        "note": "GS は引き渡しを 2011-06-01、NP は完成を 2011-06-30 と書く"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-LIST",
+          "GS-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-89",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-daguan",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "89",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "酈道元",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "リー・ダオユエン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Lì Dàoyuán",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2018"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-722-haibing",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-272",
+        "src": [
+          "WE-272",
+          "GS-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "722",
+        "src": [
+          "WE-272",
+          "GS-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "海氷"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2016-01-01"
+      },
+      {
+        "v": "active",
+        "src": [
+          "GS-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015-12-28"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-272",
+          "GS-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "同じ番号の旧艦（071 型砕氷艦）は 2013 年に退いた。艦名は無く「海氷」と番号で呼ぶ"
+  },
+  {
+    "id": "CN-ship-723-haibing",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-272",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "723",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "海氷"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2016-03-17"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "同じ番号の旧艦（210 型砕氷艦）は海警に移った。艦名は無く「海氷」と番号で呼ぶ"
+  },
+  {
+    "id": "CN-ship-885-donglan",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-youlan",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "885",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "東纜"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015-01-30"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-233-nanlan",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-youlan",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "233",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南纜"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2017"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "番号は退役した 991 型から引き継いだ"
+  },
+  {
+    "id": "CN-ship-868-donghaidao",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-711",
+        "src": [
+          "WZ-YINMAHU",
+          "TKP-20230116"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "868",
+        "src": [
+          "CNR-20150710",
+          "USNI-20150714"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "from": "2015-07-10",
+        "to": "2022"
+      },
+      {
+        "v": "834",
+        "src": [
+          "WZ-YINMAHU",
+          "TKP-20230116"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2022"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東海島",
+        "src": [
+          "CNR-20150710",
+          "WZ-YINMAHU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "to": "2022"
+      },
+      {
+        "v": "飲馬湖",
+        "src": [
+          "WZ-YINMAHU",
+          "TKP-20230116"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ドンハイダオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "to": "2022"
+      },
+      {
+        "v": "インマーフー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Dōnghǎidǎo",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "to": "2022"
+      },
+      {
+        "v": "Yǐnmǎhú",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "CNR-20150710",
+          "USNI-20150714"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015-07-10"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn-css3",
+        "src": [
+          "WZ-YINMAHU",
+          "TKP-20230116"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "2022 年に「島」の名の支援艦が「湖」の名に改められたとき、番号も 868 から 834 に変わった。いまの 868 は 920 型病院船「吉祥方舟」"
+  },
+  {
+    "id": "CN-ship-830-nanyun",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-darong",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "830",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南運"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-831-nanyun",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-darong",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "831",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南運"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-DARONG",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-834-nanyun",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-qiongsha",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "834",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南運"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-835-nanyun",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-qiongsha",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "835",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南運"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-QIONGSHA",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-622-beituo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "622",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "北拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-635-beituo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "635",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "北拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-711-beituo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "711",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "北拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-712-beituo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "712",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "北拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-717-beituo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "717",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "北拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-ntn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-836-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "836",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-837-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-842-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "842",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-843-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "843",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-875-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "875",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-877-dongtuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "877",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "東拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-etn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-147-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "147",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-155-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "155",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-156-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "156",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-164-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "164",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-174-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "174",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-175-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "175",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-185-nantuo",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-837",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "185",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "南拖"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-837",
+          "WE-LIST"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
     "id": "JP-ship-1-mogami",
     "country": "JP",
     "service": "navy",

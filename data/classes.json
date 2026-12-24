@@ -19361,6 +19361,1868 @@
     }
   },
   {
+    "id": "CN-cls-680",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AX",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "680型",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dadu",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダードゥー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Dadu」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "680型",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（83 戚継光）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 9000,
+          "src": [
+            "WE-680",
+            "CNA-20170221"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 163,
+          "src": [
+            "WE-680",
+            "CNA-20170221"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 22,
+          "src": [
+            "WE-680",
+            "CNA-20170221"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "SEMT ピルスティク ディーゼル、2 軸",
+          "src": [
+            "WE-680"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "WE-680",
+            "CNA-20170221"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "WE-680"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 450,
+          "src": [
+            "WE-680"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        },
+        {
+          "v": 50,
+          "src": [
+            "WE-680"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "教官"
+        },
+        {
+          "v": 400,
+          "src": [
+            "WE-680"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "実習員"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 砲 H/PJ-17",
+          "count": 2
+        },
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "Z-8",
+          "count": 1
+        },
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-liaonan-shipyard",
+        "src": [
+          "WE-680"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-679",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AX",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "679型",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Daxin",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダーシン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Daxin」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "679型",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（81 鄭和）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5548,
+          "src": [
+            "WE-679"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 5558,
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 132.07,
+          "src": [
+            "WE-679"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 130,
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.8,
+          "src": [
+            "WE-679"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 16,
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.8,
+          "src": [
+            "WE-679",
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "SEMT ピルスティク ディーゼル ×2、2 軸",
+          "src": [
+            "WE-679",
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17,
+          "src": [
+            "WE-679"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 15,
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 17
+          },
+          "src": [
+            "WE-679"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "item": "航続"
+        },
+        {
+          "v": {
+            "nmi": 5000,
+            "at_kn": 15
+          },
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "item": "航続"
+        }
+      ],
+      "crew": [
+        {
+          "v": 170,
+          "src": [
+            "WE-679",
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        },
+        {
+          "v": 30,
+          "src": [
+            "WE-679",
+            "WE-ZHENGHE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "教官"
+        },
+        {
+          "v": 108,
+          "src": [
+            "WE-679"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "role": "実習員"
+        },
+        {
+          "v": 200,
+          "src": [
+            "WE-ZHENGHE"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "role": "実習員"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "57mm 連装砲",
+          "count": 2
+        },
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 連装砲",
+          "count": 2
+        },
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-qiuxin",
+        "src": [
+          "WE-679",
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-0891A",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AX",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方は「国防動員艦」"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "0891A型",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Daishi",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダイシー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Daishi」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "0891A型",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-0891A"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（82 世昌）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 10160,
+          "src": [
+            "WE-0891A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 9500,
+          "src": [
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 120,
+          "src": [
+            "WE-0891A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 125,
+          "src": [
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 18,
+          "src": [
+            "WE-0891A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 19,
+          "src": [
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7,
+          "src": [
+            "WE-0891A"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 10.6,
+          "src": [
+            "NP-SHICHANG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル ×2、2 軸",
+          "src": [
+            "WE-0891A",
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17.5,
+          "src": [
+            "WE-0891A",
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 8000,
+            "at_kn": 17
+          },
+          "src": [
+            "WE-0891A",
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 170,
+          "src": [
+            "WE-0891A",
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        },
+        {
+          "v": 200,
+          "src": [
+            "WE-0891A",
+            "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "実習員"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "Z-9",
+          "count": 2
+        },
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "コンテナ",
+          "count": 300
+        },
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-qiuxin",
+        "src": [
+          "WE-0891A",
+          "NP-SHICHANG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-2630",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AX",
+        "src": [
+          "WE-2630"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "帆走の練習艦"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "2630型",
+        "src": [
+          "WE-2630"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "2630型",
+        "src": [
+          "WE-2630"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-2630"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（86 破浪）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1200,
+          "src": [
+            "WE-2630"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 1200,
+          "src": [
+            "PDO-20160928"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 85,
+          "src": [
+            "WE-2630",
+            "PDO-20160928"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 11,
+          "src": [
+            "WE-2630",
+            "PDO-20160928"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "帆走とディーゼル",
+          "src": [
+            "WE-2630"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-2630"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 25,
+          "src": [
+            "WE-2630"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        },
+        {
+          "v": 50,
+          "src": [
+            "WE-2630",
+            "PDO-20160928"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "実習員"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WE-2630",
+          "PDO-20160928"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-daguan",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "APB",
+        "src": [
+          "WE-DAGUAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "「総合保障艦」。練習艦・兵員輸送にも使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "徐霞客級",
+        "src": [
+          "WE-DAGUAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "型式番号は分かっていない。1 番艦の名で呼ぶ"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Daguan",
+        "src": [
+          "WE-DAGUAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダーグアン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Daguan」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "徐霞客級",
+        "src": [
+          "WE-DAGUAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-DAGUAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 隻（88・89）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 23200,
+            "max": 30000
+          },
+          "src": [
+            "WE-DAGUAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 23000,
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 196,
+          "src": [
+            "WE-DAGUAN",
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 28,
+          "src": [
+            "WE-DAGUAN",
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 8,
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル ×2、2 軸",
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 8000,
+            "at_kn": 14
+          },
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 130,
+          "src": [
+            "NP-XUXIAKE"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "capacity": [
+      {
+        "v": {
+          "kind": "load",
+          "name": "便乗者",
+          "count": 2500
+        },
+        "src": [
+          "WE-DAGUAN",
+          "NP-XUXIAKE",
+          "CNA-20180125"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WE-DAGUAN",
+          "GS-XUXIAKE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-272",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AGB",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "272型",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yanrao",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "イエンラオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Yanrao」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "272型",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 隻（海氷722・723）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 4860,
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 103.1,
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 18.4,
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル",
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 7000
+          },
+          "src": [
+            "WE-272"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "ヘリコプター甲板"
+        },
+        "src": [
+          "WE-272",
+          "AR-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "Z-8 級が発着できる。常に積むかは分からない"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-liaonan-shipyard",
+        "src": [
+          "WE-272"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 番艦の建造所として書かれている"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-youlan",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "ARC",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "東纜885級",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "型式番号は分かっていない。1 番艦の番号で呼ぶ"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Youlan",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ヨウラン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Youlan」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東纜885級",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-YOULAN"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 隻（東纜885・南纜233）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5100,
+          "src": [
+            "WE-YOULAN"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "approx"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 97,
+          "src": [
+            "WE-YOULAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル",
+          "src": [
+            "WE-YOULAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-711",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "ESD",
+        "src": [
+          "WZ-YINMAHU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "中国側は「半潜船」。米海軍の機動揚陸プラットフォーム（MLP）に近い"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "711型",
+        "src": [
+          "WZ-YINMAHU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "711型",
+        "src": [
+          "WZ-YINMAHU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-YINMAHU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（834 飲馬湖、旧 868 東海島）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 20000,
+          "src": [
+            "CNR-20150710",
+            "USNI-20150714"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "note": "「2万余トン」"
+        },
+        {
+          "v": 34500,
+          "src": [
+            "WZ-YINMAHU"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "approx"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 175.5,
+          "src": [
+            "CNR-20150710",
+            "USNI-20150714"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 32.4,
+          "src": [
+            "CNR-20150710",
+            "USNI-20150714"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 14,
+          "src": [
+            "SH-711"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 18000
+          },
+          "src": [
+            "SH-711"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "WZ-YINMAHU",
+          "USNI-20150714"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-darong",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AP",
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "南運830級",
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "型式番号は分かっていない。1 番艦の番号で呼ぶ"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Darong",
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダーロン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Darong」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南運830級",
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 隻（南運830・831）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5100,
+          "src": [
+            "WE-DARONG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "同じ出典は長さを 68 m と書くが、この排水量と釣り合わないので長さは項目に入れていない"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル",
+          "src": [
+            "WE-DARONG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "aviation_facilities": [
+      {
+        "v": {
+          "name": "ヘリコプター甲板"
+        },
+        "src": [
+          "WE-DARONG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-qiongsha",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "AP",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "瓊沙級",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Qiongsha",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "チオンシャー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Qiongsha」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "瓊沙級",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "いまも名前の挙がる 2 隻（南運834・835）を載せる"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 2150,
+          "src": [
+            "WE-QIONGSHA",
+            "GS-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 86,
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 13.4,
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.9,
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "troops": [
+        {
+          "v": 400,
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-gsi",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "6 隻が造られた。830・831 は退役し、番号は南運830級が継いだ。医療用に改めた「南康」は資料で番号が 832 と 833 に割れるので、個艦の行にしていない"
+  },
+  {
+    "id": "CN-cls-837",
+    "country": "CN",
+    "service": "navy",
+    "type": [
+      {
+        "v": "ATF",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "837型",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Hujiu",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "フージウ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "統幕・防衛白書の表記は探していない。NATO 名「Hujiu」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "837型",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2010 年代初めに 18 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1470,
+          "src": [
+            "WE-837",
+            "WE-LIST"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 60.2,
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 11.6,
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.4,
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル ×2",
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 3600,
+            "unit": "hp"
+          },
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "note": "1 基 1800 hp の 2 基分"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15,
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 2200,
+            "at_kn": 13
+          },
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 50,
+          "src": [
+            "WE-837"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuhu-shipyard",
+        "src": [
+          "WE-837"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "番号は 2010 年代初めの資料による。その後の改番・退役は確かめられていない"
+  },
+  {
     "id": "JP-cls-mogami",
     "country": "JP",
     "service": "navy",

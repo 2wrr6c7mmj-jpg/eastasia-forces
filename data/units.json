@@ -2814,6 +2814,56 @@
     "note": "規模（隻数）：知乎（2023）は 022 型 12 隻"
   },
   {
+    "id": "CN-unit-dna-training",
+    "country": "CN",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "支隊",
+        "src": [
+          "CNA-20170221",
+          "HQ-20241118"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連艦艇学院 訓練艦支隊",
+        "src": [
+          "CNA-20170221",
+          "HQ-20241118"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大连舰艇学院训练舰支队",
+        "src": [
+          "CNA-20170221",
+          "HQ-20241118"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-plan",
+        "src": [
+          "CNA-20170221",
+          "HQ-20241118"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "海軍大連艦艇学院の下の部隊。学院は行にしていない"
+      }
+    ]
+  },
+  {
     "id": "JP-unit-jmsdf",
     "country": "JP",
     "service": "navy",
