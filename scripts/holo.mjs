@@ -988,7 +988,7 @@ export function holoGlb(buf, side, s, ctx = {}) {
   if (subHull) {
     // 艇体の幅：船体の部分（kind: hull）の節とその子孫だけの z の幅。潜舵・横舵・司令塔は船体の部分に入れない（入れると艇体の幅が広がって止まる）
     const hr = glbRange(st, side.parts.filter((p) => p.kind === 'hull').map((p) => p.node));
-    if (!hr.min) fail('船体（kind: hull）の部分に面が無い（潜水艦は艇体の幅を船体の部分で見る）');
+    if (!hr.min) fail('船体（kind: hull）の部分に面が無い（潜水艦と横帆の帆船は、全幅を船体の部分で見る）');
     const hb = hr.max[2] - hr.min[2];
     if (Math.abs(hb - s.B) > s.B * GLB_SIZE_TOL) fail(`艇体の幅 ${hb.toFixed(1)} m（船体の部分の z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（潜水艦と横帆の帆船は艇体・船体の幅で見る。潜舵・横舵・帆の桁は船体の部分に入れず、装備の部分にする）`);
     const span = rig ? GLB_YARD_SPAN_MAX : GLB_SUB_SPAN_MAX;

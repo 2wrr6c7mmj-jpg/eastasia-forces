@@ -17,7 +17,7 @@
    "kind": "hull",
    "name": "船体",
    "src": "P1",
-   "conf": "B",
+   "conf": "C",
    "note": "ほぼ真横の左舷の写真を全長 97 m で割って読んだ。艦尾の低い甲板 4.5 m、中ほど 7.2 m、前 10〜11.8 m、艦首の材は水線 89.9 m。全幅 14.4 m・喫水・水面下は推定"
   },
   {
@@ -25,28 +25,32 @@
    "kind": "superstructure",
    "name": "甲板室の下の段（前の面は大きく傾く）",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "前後と高さは写真。左右の幅は推定"
   },
   {
    "node": "ss-house2",
    "kind": "superstructure",
    "name": "甲板室の中の段",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "前後と高さは写真。左右の幅は推定"
   },
   {
    "node": "ss-bridge",
    "kind": "superstructure",
    "name": "操舵室と後ろの甲板室",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "前後と高さは写真。左右の幅は推定"
   },
   {
    "node": "ss-aft-house",
    "kind": "superstructure",
    "name": "甲板室の後ろの低い段",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "前後と高さは写真。左右の幅は推定"
   },
   {
    "node": "ss-aft-house2",
@@ -61,7 +65,8 @@
    "kind": "superstructure",
    "name": "煙突（前の面が斜め）",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "前後と高さは写真。左右の幅は推定"
   },
   {
    "node": "eq-funnel-top",
@@ -175,5 +180,5 @@
    "conf": "B"
   }
  ],
- "note": "東纜885 の姿。左舷のほぼ真横の写真 1 枚から、前後と高さだけを読んだ。左右の幅（全幅 14.4 m を含む）・右舷・水面下は推定"
+ "note": "東纜885 の姿。左舷のほぼ真横の写真 1 枚から、前後と高さだけを読んだ。全幅はデータに無く、14.4 m は運営の推定。左右の幅・右舷・水面下も推定"
 }

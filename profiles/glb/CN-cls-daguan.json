@@ -91,6 +91,14 @@
    "conf": "B"
   },
   {
+   "node": "eq-aft-deck",
+   "kind": "equipment",
+   "name": "艦尾の低い甲板の着艦の円（データのヘリコプター甲板）",
+   "src": "P2",
+   "conf": "C",
+   "note": "円と位置は推定。写真では甲板の面が読めない"
+  },
+  {
    "node": "eq-funnel-top",
    "kind": "equipment",
    "name": "煙突の排気管と柱",

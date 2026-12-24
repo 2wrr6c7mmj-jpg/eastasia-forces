@@ -172,7 +172,8 @@
    "kind": "equipment",
    "name": "艦尾の舷の開口",
    "src": "P1",
-   "conf": "B"
+   "conf": "B",
+   "note": "右舷だけ写る。左舷は写しで推定"
   },
   {
    "node": "eq-boats",
