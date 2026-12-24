@@ -92,8 +92,9 @@ export function shipLabel(db, s) {
  * 編隊・足どりで使う短い名：「DDG 123 淮南」「CV 16 遼寧」「DDG 179 まや」「FFL 343 レズキー」「093B型 長征3号」。
  * 艦種の記号・番号・艦名を空白で区切り、読みは付けない（2026-12-24。長い頁の個艦の名は shipLabel のまま）
  */
-export function shipTag(db, s, brief = false) {
+export function shipTag(db, s, { brief = false, hull = null } = {}) {
   const p = shipParts(db, s);
+  if (hull && p.number !== null) p.number = hull; // 発表に書かれた番号で出すとき（番号を付け替えた艦）
   const num = p.number === null ? null : p.prefix ? hullNumberText(p.country, p.prefix, p.number) : [primaryType(p.cls), p.number].filter(Boolean).join(' ');
   if (brief && num) return num; // 混み合うときの短い札「DDG 123」
   return [num ?? p.lead, p.name ?? (p.order ? `${p.order}番艦` : null)].filter(Boolean).join(' ') || s.id;

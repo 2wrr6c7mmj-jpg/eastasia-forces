@@ -62,7 +62,7 @@ const tris = [];
 b.G.updateMatrixWorld(true);
 const v = new THREE.Vector3();
 b.G.traverse((o) => {
-  if (o.isMesh && !o.userData.car && !o.userData.noSlice) {
+  if (o.isMesh && !o.userData.noSlice) {
     const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count;
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(o.matrixWorld); tris.push(+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)); }
   }
@@ -92,7 +92,7 @@ const roof = [];
 let roofError = null;
 if (which === 'new' && s.fit && s.parts && !b.partErrors.length && placedParts.length) {
   const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
-  const targets = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part && !stackMeshes.has(o));
+  const targets = b.G.children.filter((o) => o.isMesh && !o.isLineSegments2 && !o.userData.noSlice && !o.userData.part && !stackMeshes.has(o));
   const below = (x, z) => { ray.set(new THREE.Vector3(x, b.H + 50, z), down); const hit = ray.intersectObjects(targets, false); return hit.length ? hit[0].point.y : null; };
   const Lf = s.fit.length_m || plan?.length_m || (b.xb - b.xa);
   const boxes = partBoxes(placedParts);

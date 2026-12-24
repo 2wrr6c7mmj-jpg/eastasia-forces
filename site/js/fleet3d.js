@@ -90,6 +90,7 @@ export class FleetStage {
     r.localClippingEnabled = true;
     this.renderer = r;
     r.domElement.className = 'fl-gl';
+    r.domElement.setAttribute('aria-hidden', 'true'); // 名前の札と一覧が同じ中身を伝える
     box.prepend(r.domElement);
     this.scene = new T.Scene();
     this.cam = new T.PerspectiveCamera(34, 1, 1, 12000);
@@ -199,7 +200,8 @@ export class FleetStage {
 
   /**
    * items を並べる。mode：'fleet'（海の上を進む）か 'size'（艦尾をそろえて床に置く）。
-   * 読めなかった物は飛ばして返り値（key の並び）で知らせる。次の show が先に来たら、古い方は何もしない
+   * 読めなかった物は飛ばして返り値（key の並び）で知らせる。次の show が先に来たら、古い方は何もしない。
+   * mode と sel は関数でもよい（読み込みの間に変わった分を、並べるときに反映する）
    */
   async show(items, { mode = this.mode, sel = null, intro = false } = {}) {
     const turn = (this.turn = (this.turn ?? 0) + 1);
@@ -207,7 +209,7 @@ export class FleetStage {
     const got = await Promise.all(list.map((it) => this.model(it.model).catch(() => { failed.push(it.key); return null; })));
     if (this.dead || turn !== this.turn) return null;
     const first = !this.order.length;
-    this.mode = mode;
+    this.mode = typeof mode === 'function' ? mode() : mode;
     const keep = new Set();
     this.order = [];
     list.forEach((it, i) => {
@@ -239,12 +241,14 @@ export class FleetStage {
     this.sea.material.uniforms.uTint.value.set(...tint);
     this.post.uniforms.uTint.value.set(...tint);
     this.size();
-    this.arrange({ sel, sec: first ? 0 : 1.5 });
-    if (first && intro && !this.reduce) this.intro();
+    this.arrange({ sel: typeof sel === 'function' ? sel() : sel, sec: first ? 0 : 1.5 });
+    if (first && intro && !this.reduce && !this.sel) this.intro();
     return failed;
   }
   /** 編隊 ↔ 大きさ比べ */
   setMode(mode) { this.mode = mode; this.arrange({}); }
+  /** 編隊の動き（海・揺れ・視点の漂い）を止める・動かす */
+  setStill(on) { this.still = on; this.dirty = true; }
   select(key) { this.sel = key && this.items.has(key) ? key : null; this.touched = false; this.press(); this.go(this.aim(), 1.3); }
 
   places() { return this.mode === 'fleet' ? layoutFleet(this.order) : layoutSize(this.order); }
@@ -289,7 +293,7 @@ export class FleetStage {
     s.name = this.doc.createTextNode('');
     box.append(s.name, small);
     t.append(box);
-    t.addEventListener('click', () => { if (this.moved < 8) this.onPick?.(s.key); });
+    t.addEventListener('click', (e) => { if (!e.detail || this.moved < 8) this.onPick?.(s.key); }); // detail が 0：鍵盤で押した
     this.tags.append(t);
     Object.assign(s, { tag: t, face: box, small, tw: 0, th: 0 });
   }
@@ -366,7 +370,7 @@ export class FleetStage {
       pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 1) this.moved = 0;
       pinch = 0;
-      onTag = !!e.target.closest?.('.fl-tag');
+      onTag = !!e.target.closest?.('button');
     });
     this.on(win, 'pointermove', (e) => {
       const p = pts.get(e.pointerId);
@@ -458,7 +462,7 @@ export class FleetStage {
     this.dirty = false;
     const dt = Math.min(0.05, Math.max(0, (now - t.last) / 1000));
     t.last = now;
-    if (!this.reduce) t.clock += dt;
+    if (!this.reduce && !this.still) t.clock += dt;
     this.step(dt);
     this.draw();
     this.labels();
@@ -485,11 +489,11 @@ export class FleetStage {
       v.at.lerpVectors(a.at, b.at, k);
       v.az = a.az + w.d * k; v.el = a.el + (b.el - a.el) * k; v.r = a.r + (b.r - a.r) * k;
       if (w.t === 1) this.tween = null;
-    } else if (!this.touched && !this.reduce && fleet) v.az += dt * 0.035 * Math.cos(t.clock * 0.16);
+    } else if (!this.touched && !this.reduce && !this.still && fleet) v.az += dt * 0.035 * Math.cos(t.clock * 0.16);
     const q = this.reduce ? 1 : Math.min(1, dt * 3);
     U.uW.value += ((fleet ? 1 : 0) - U.uW.value) * q;
     // 進む：海の線と航跡を後ろへ流す。止めるときは線を物差しの 0 に合わせる
-    if (fleet) U.uX.value = (U.uX.value + (this.reduce ? 0 : dt * 12)) % 10000;
+    if (fleet) U.uX.value = (U.uX.value + (this.reduce || this.still ? 0 : dt * 12)) % 10000;
     else { const m = Math.round(U.uX.value / U.uStep.value) * U.uStep.value; U.uX.value += (m - U.uX.value) * q; }
     U.uSel.value.z = 0;
     const f = this.reduce ? 0 : U.uW.value;
@@ -536,16 +540,17 @@ export class FleetStage {
   /** 名前の札：編隊では艦の上に柱を立てて、大きさ比べでは艦の手前（艦尾の側）に置く */
   labels() {
     const { W, order } = this, size = this.mode === 'size' && !this.sel, done = [], crowd = order.length > CROWD && W < 640;
+    const aside = size && (crowd || this.H < 420); // 混み合う・背の低い画面では、札を艦の手前でなく艦尾の外に置く
     const roof = this.head ? this.head.offsetHeight - 16 : 0; // 題の文字の下の端。札はここより上に出さない
     for (const s of order) {
       const name = crowd && s.key !== this.sel ? s.brief : s.tagText;
-      const look = `${name}|${size}|${crowd}`; // 見た目が変わったら幅を測り直す
-      if (s.look !== look) { s.look = look; s.name.textContent = name; s.tag.classList.toggle('side', size); s.tag.classList.toggle('tight', crowd && size); s.tw = 0; }
+      const look = `${name}|${size}|${aside}`; // 見た目が変わったら幅を測り直す
+      if (s.look !== look) { s.look = look; s.name.textContent = name; s.tag.classList.toggle('side', size); s.tag.classList.toggle('tight', aside); s.tw = 0; }
     }
     for (const s of order) if (!s.tw) { s.tw = s.face.offsetWidth; s.th = s.face.offsetHeight; }
     const top = (s) => (this.mode === 'size' ? s.H - s.bottom : s.H) * 0.8;
     const rows = order.map((s) => {
-      if (size) { const [x, y, ok] = this.project(s.pos.x - s.L / 2, 0, s.pos.y + s.B / 2); return { s, x: Math.max(6, Math.min(crowd ? x - s.tw - 6 : x, W - s.tw - 6)), y: crowd ? y - s.th / 2 - 3 : y, ok, side: true }; }
+      if (size) { const [x, y, ok] = this.project(s.pos.x - s.L / 2, 0, s.pos.y + (aside ? 0 : s.B / 2)); return { s, x: Math.max(6, Math.min(aside ? x - s.tw - 6 : x, W - s.tw - 6)), y: aside ? y - s.th / 2 - 3 : y, ok, side: true }; }
       const [x, y, ok] = this.project(s.pos.x, top(s), s.pos.y);
       return { s, x, y, ok, side: false };
     }).sort((a, b) => b.y - a.y);

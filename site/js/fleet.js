@@ -21,8 +21,15 @@ export const FLEET_ROWS = 12;
 export const fleetHref = (p) => hashOf('fleet', null, p ? { p: p.id } : {});
 export const sizeHref = (ids) => hashOf('size', null, ids?.length ? { ids: ids.join(',') } : {});
 
-/** 発表の 1 隻の名：決まった艦は「DDG 123 淮南」、決まらない艦は発表の書き方（フーチン級補給艦 881） */
-export const memberName = (db, m) => (m.ship ? shipTag(db, db.byId.get(m.ship)) : `${m.cls} ${m.hull}`.trim());
+/** 発表の 1 隻の名：決まった艦は「DDG 123 淮南」（番号は発表の番号）、決まらない艦は発表の書き方（フーチン級補給艦 881・ドゥブナ級補給艦・キロ級潜水艦 2隻） */
+export const memberName = (db, m) => (m.ship ? shipTag(db, db.byId.get(m.ship), { hull: m.hull }) : `${m.cls} ${m.hull ?? (m.n > 1 ? `${m.n}隻` : '')}`.trim());
+/** 同じ発表の、同じ海峡・同じ向きの別の日の通過：「12/18 に DDG 123 淮南」（に は to）。skip の艦は除く */
+function nearText(db, p, skip, year, to) {
+  return p.near.map((q) => {
+    const names = memberOrder(db, q.members.filter((m) => !m.ship || !skip.has(m.ship))).map((m) => keep(memberName(db, m)));
+    return names.length ? `${shortDay(q.date, year, q.end)} ${to} ${names.join('、')}` : '';
+  }).filter(Boolean).join('、');
+}
 
 /** 名前の途中（「DDG 123」と艦名の間）で行を折らない */
 const keep = (t) => t.replace(/ /g, '\u00a0');
@@ -51,17 +58,22 @@ export function fleetOf(db, p) {
     if (!model) { without.push(memberName(db, m)); continue; }
     const s = db.byId.get(m.ship);
     if (items.some((x) => x.key === s.id)) continue;
-    items.push({ key: s.id, model, country: s.country, tag: shipTag(db, s), brief: shipTag(db, s, true), sub: lengthText(db, model), len: lengthNum(db, model), code: primaryType(db.byId.get(model)) });
+    items.push({ key: s.id, model, country: s.country, tag: shipTag(db, s, { hull: m.hull }), brief: shipTag(db, s, { hull: m.hull, brief: true }), sub: lengthText(db, model), len: lengthNum(db, model), code: primaryType(db.byId.get(model)) });
   }
   // 同じ役目の中は、長い順・番号の順
   items.sort((a, b) => lead(a.code) - lead(b.code) || (b.len ?? 0) - (a.len ?? 0) || collator.compare(a.tag, b.tag));
   return { items, without };
 }
 /** 頁の題：「12/19 宮古海峡を北西へ」 */
-export const fleetTitle = (p, year = new Date().getFullYear()) => `${shortDay(p.date, year)} ${wayText(p)}`;
+export const fleetTitle = (p, year = new Date().getFullYear()) => `${shortDay(p.date, year, p.end)} ${wayText(p)}`;
+/** 同じ発表の別の日の通過があれば、その文（無ければ空） */
+export function fleetNear(db, p, year = new Date().getFullYear()) {
+  const t = nearText(db, p, new Set(p.members.map((m) => m.ship).filter(Boolean)), year, 'の');
+  return t ? `同じ発表に、${t} の通過もあります。` : '';
+}
 /** 題の下の 1 行：「CV 16 遼寧 ほか2隻。太平洋から東シナ海へ」 */
 export function fleetSub(db, p, items) {
-  const n = p.members.length;
+  const n = p.count;
   const head = items[0]?.tag ?? memberName(db, p.members[0]);
   return `${head}${n > 1 ? ` ほか${n - 1}隻` : ''}。${p.from && p.to ? `${p.from}から${p.to}へ` : '統合幕僚監部の発表'}`;
 }
@@ -72,7 +84,7 @@ export function fleetListHtml(db, tracks, cur, year = new Date().getFullYear()) 
   const row = (p) => {
     const { items, without } = fleetOf(db, p);
     const names = [...items.map((x) => x.tag), ...without];
-    return `<a class="fl-row" href="${esc(fleetHref(p))}"${p.id === cur ? ' aria-current="true"' : ''}><span class="fl-d">${esc(shortDay(p.date, year))}</span><span class="fl-w">${esc(wayText(p))}</span><span class="fl-n">${esc(names.map(keep).join('、'))}</span></a>`;
+    return `<a class="fl-row" href="${esc(fleetHref(p))}"${p.id === cur ? ' aria-current="true"' : ''}><span class="fl-d">${esc(shortDay(p.date, year, p.end))}</span><span class="fl-w">${esc(wayText(p))}</span><span class="fl-n">${esc(names.map(keep).join('、'))}</span></a>`;
   };
   const more = list.slice(FLEET_ROWS);
   // 古い編隊を開いているときは、畳んだ中にあっても見えるように開いておく
@@ -89,9 +101,12 @@ export const membersHtml = (items) => `<div class="fl-ms">${items.map((x) => `<b
 function trackRow(db, id, p, here) {
   const others = memberOrder(db, p.members.filter((m) => m.ship !== id));
   const names = others.map((m) => (m.ship ? `<a href="${esc(bookHref(m.ship))}">${esc(keep(memberName(db, m)))}</a>` : esc(keep(memberName(db, m)))));
-  const day = p.url ? extLink(p.url, dayText(p.date)) : esc(dayText(p.date));
+  const day = p.url ? extLink(p.url, dayText(p.date, p.end)) : esc(dayText(p.date, p.end));
+  const near = nearText(db, p, new Set([id]), Number(p.date.slice(0, 4)), 'に');
+  const rest = p.more ? `ほかに${p.more}隻` : '';
+  const same = [names.length ? `一緒に ${names.join('、')}${rest && `、${rest}`}` : rest || (near ? '' : '単独'), near ? esc(`同じ発表で ${near}`) : ''].filter(Boolean);
   const go = canLineUp(db, p) ? (p.id === here ? '<span class="fl-here">表示中</span>' : `<a class="fl-go" href="${esc(fleetHref(p))}">並べる</a>`) : '';
-  return `<li><span class="fl-d">${day}</span><span class="fl-w">${esc(wayText(p))}<small>${names.length ? `一緒に ${names.join('、')}` : '単独'}</small></span>${go}</li>`;
+  return `<li><span class="fl-d">${day}</span><span class="fl-w">${esc(wayText(p))}${same.map((t) => `<small>${t}</small>`).join('')}</span>${go}</li>`;
 }
 /** 個艦の足どり（新しい順）。通過が無ければ空。here はいま並べている通過 */
 export function trackHtml(db, tracks, id, here = null) {
@@ -105,7 +120,7 @@ export function trackHtml(db, tracks, id, here = null) {
 /** 編隊の頁で艦を選んだときの札 */
 export function shipCardHtml(db, tracks, item, here) {
   const s = db.byId.get(item.key), kana = shipParts(db, s).kana;
-  return `<div class="fl-ch"><h2>${esc(item.tag)}${kana ? `<span class="kana">（${esc(kana)}）</span>` : ''}</h2><button type="button" class="fl-x" data-pick="">戻る</button></div>
+  return `<div class="fl-ch"><h2 id="fl-ship-h">${esc(item.tag)}${kana ? `<span class="kana">（${esc(kana)}）</span>` : ''}</h2><button type="button" class="fl-x" data-pick="">戻る</button></div>
 <p class="fl-cls"><a href="${esc(bookHref(s.id))}">${esc(classLabel(db.byId.get(item.model)))}</a>${item.sub ? `　全長 ${esc(item.sub)}` : ''}</p>
 ${trackHtml(db, tracks, s.id, here)}`;
 }
@@ -200,16 +215,16 @@ export const sizeChosenHtml = (db, items) => `<ul class="fl-ch2">${items.map((x)
 
 // ---- 頁の骨組み ----
 
-const stageHtml = (label) => `<div class="fl-stage" tabindex="0" role="group" aria-label="${esc(label)}"><div class="fl-tags"></div><div class="fl-head"><h1></h1><p></p></div><div class="fl-load"><p>読み込み中</p><i></i></div></div>`;
+const stageHtml = (label, more = '') => `<div class="fl-stage" tabindex="0" role="group" aria-label="${esc(label)}"><div class="fl-tags"></div><div class="fl-head"><h1></h1><p></p></div><div class="fl-load" role="status"><p>読み込み中</p><i></i></div>${more}</div>`;
 export function fleetView() {
-  return { title: '編隊', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('編隊の立体。なぞると回り、2 本指で拡大と移動')}
-<div class="fl-panel"><div class="fl-ship" hidden></div><div class="fl-all">
+  return { title: '編隊', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('編隊の立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大', '<button type="button" class="fl-still" data-still hidden>動きを止める</button>')}
+<div class="fl-panel"><p class="fl-note fl-miss" role="status" hidden></p><div class="fl-ship" role="region" aria-labelledby="fl-ship-h" hidden></div><div class="fl-all">
 <div class="fl-seg" role="group" aria-label="見かた"><button type="button" data-mode="fleet" aria-pressed="true">編隊</button><button type="button" data-mode="size" aria-pressed="false">大きさ比べ</button></div>
 <div class="fl-mem"></div><p class="fl-note" data-note></p>
 <h2 class="fl-h">統幕の発表にある編隊</h2><div class="fl-list"></div></div></div></div>` };
 }
 export function sizeView() {
-  return { title: '大きさ比べ', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('大きさ比べの立体。なぞると回り、2 本指で拡大と移動')}
+  return { title: '大きさ比べ', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('大きさ比べの立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大')}
 <div class="fl-panel"><div class="fl-all"><h2 class="fl-h">並べている物</h2><div class="fl-cho"></div>
 <h2 class="fl-h">比べる相手を足す</h2><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="艦級・航空機の名前（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label><div class="fl-hits"></div>
 <p class="fl-note" data-note></p></div></div></div>` };

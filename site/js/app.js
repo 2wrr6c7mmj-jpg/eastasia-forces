@@ -77,12 +77,14 @@ function remember() {
         id: el.id,
         off: Math.round(-el.getBoundingClientRect().top),
         folds: openOf(foldsOf(el)),
-        ships: [...el.querySelectorAll('.bk-ship[open]')].map((x) => [x.id, openOf([...x.querySelectorAll('.bk-sbody details')])]),
+        ships: [...el.querySelectorAll('.bk-ship[open]')].map((x) => [x.id, openOf(shipFolds(x))]),
       };
     }
   }
   try { history.replaceState(st, ''); } catch { /* 短い間に書きすぎると断る端末がある。次に書く */ }
 }
+/** 個艦の行の畳み（足どりの畳みは後から入って番号がずれるので数えない） */
+function shipFolds(ship) { return [...ship.querySelectorAll('.bk-sbody details')].filter((d) => !d.closest('.fl-track')); }
 /** state に書いた所を 1 度だけ取り出す（書いたままにすると、後の描き直しで古い所へ飛ぶ） */
 function takeRemembered() {
   const { eafY, eafAt, ...rest } = history.state ?? {};
@@ -105,7 +107,7 @@ function restoreInBook({ y, at }) {
     s.open = ships.has(s.id);
     if (!s.open) continue;
     fillShip(s);
-    [...s.querySelectorAll('.bk-sbody details')].forEach((f, i) => { f.open = ships.get(s.id).includes(i); });
+    shipFolds(s).forEach((f, i) => { f.open = ships.get(s.id).includes(i); });
   }
   window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top + at.off);
   pin = el;

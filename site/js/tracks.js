@@ -73,43 +73,56 @@ export function matchShip(db, nation, hull, className, date) {
   return near.length === 1 ? near[0] : null;
 }
 
-/** 「クズネツォフ級空母(16) / レンハイ級ミサイル駆逐艦(103)」→ Map(番号 → 艦級の名) */
-function unitNames(units) {
-  const out = new Map();
-  for (const u of String(units ?? '').split(' / ')) {
-    const m = /^(.*?)\((\d+)\)\s*$/.exec(u);
-    if (m) out.set(m[2], m[1]);
-  }
+/**
+ * 発表の艦の並び：「クズネツォフ級空母(16) / キロ級潜水艦×2 / ドゥブナ級補給艦」→ [{ hull, cls, n }]。
+ * 番号の書かれていない艦（補給艦・潜水艦に多い）は hull が null。n は隻数
+ */
+export function unitList(units, hulls) {
+  const all = String(units ?? '').split(' / ').map((u) => u.trim()).filter(Boolean).map((u) => {
+    const h = /^(.*?)\((\d+)\)$/.exec(u), x = /^(.*?)×(\d+)$/.exec(u);
+    return h ? { hull: h[2], cls: h[1], n: 1 } : { hull: null, cls: x ? x[1] : u, n: x ? Number(x[2]) : 1 };
+  });
+  // 1 つの発表が同じ艦を 2 度書いていることがある
+  const out = all.filter((m, i) => !m.hull || all.findIndex((x) => x.hull === m.hull && x.cls === m.cls) === i);
+  for (const hull of String(hulls ?? '').split(/\s+/)) if (/^\d+$/.test(hull) && !out.some((m) => m.hull === hull)) out.push({ hull, cls: '', n: 1 });
   return out;
 }
+/** 発表の題の隻数：「（ジャンカイⅡ級フリゲート 他１隻, ステレグシチー級フリゲート 他１隻）」→ 4。書かれていなければ 0 */
+const titleCount = (t) => [...String(t ?? '').normalize('NFKC').matchAll(/他\s*(\d+)\s*隻/g)].reduce((n, m) => n + 1 + Number(m[1]), 0);
+const DAY = /^\d{4}-\d\d-\d\d$/;
 
 /**
  * 通過のデータを読んで結びつける。
  * 返り値：{ list: 新しい順の通過, byId: 番号 → 通過, byShip: 個艦の ID → 通過の並び（新しい順） }
- * 通過：{ id, date, strait, dir, from, to, url, nation, members: [{ hull, cls（発表の艦級の名）, ship（個艦の ID か null） }] }
- * 使わない行：海峡の名が本文に無く位置から当てた行（inferred）、艦番号の無い行、
+ * 通過：{ id, date, end（期間でしか分からないときの終わりの日。無ければ null）, strait, dir, from, to, url, nation, count（隻数。番号の無い艦も数える）, more（そのうち名の分からない隻数）,
+ *   members: [{ hull（番号が書かれていなければ null）, cls（発表の艦級の名）, n（隻数）, ship（個艦の ID か null） }], near: [同じ発表の、同じ海峡・同じ向きの、別の日の通過] }
+ * 使わない行：海峡の名が本文に無く位置から当てた行（inferred）、番号のある艦が 1 隻も無い行（near には入れる）、
  * 向きの無い行のうち、同じ発表の同じ海峡に向きのある行があるもの（同じ通過の書き直し）
  */
 export function buildTracks(db, json) {
   if (!Array.isArray(json?.fields) || !Array.isArray(json?.rows)) throw new Error('通過のデータの形が違う');
   const at = Object.fromEntries(json.fields.map((f, i) => [f, i]));
-  for (const f of ['sighting_id', 'release_id', 'nation', 'date', 'strait_jp', 'dir', 'inferred', 'units', 'hulls', 'url']) if (!(f in at)) throw new Error(`通過のデータに ${f} が無い`);
-  const rows = json.rows.filter((r) => Array.isArray(r) && !r[at.inferred] && r[at.hulls] && NATIONS[r[at.nation]] && /^\d{4}-\d\d-\d\d$/.test(r[at.date]));
+  for (const f of ['sighting_id', 'release_id', 'nation', 'date', 'date_end', 'strait_jp', 'dir', 'inferred', 'units', 'hulls', 'url']) if (!(f in at)) throw new Error(`通過のデータに ${f} が無い`);
+  const rows = json.rows.filter((r) => Array.isArray(r) && !r[at.inferred] && NATIONS[r[at.nation]] && DAY.test(r[at.date]));
   const spot = (r) => `${r[at.release_id]}|${r[at.strait_jp]}`;
   const directed = new Set(rows.filter((r) => DIR_JA[r[at.dir]]).map(spot));
-  const list = [];
+  const all = [];
   for (const r of rows) {
     const dir = DIR_JA[r[at.dir]] ? r[at.dir] : null;
     if (!dir && directed.has(spot(r))) continue;
-    const names = unitNames(r[at.units]);
-    const members = String(r[at.hulls]).split(/\s+/).filter((h) => /^\d+$/.test(h)).map((hull) => {
-      const cls = names.get(hull) ?? '';
-      return { hull, cls, ship: matchShip(db, r[at.nation], hull, cls, r[at.date])?.id ?? null };
-    });
+    const members = unitList(r[at.units], r[at.hulls]).map((m) => ({ ...m, ship: m.hull ? matchShip(db, r[at.nation], m.hull, m.cls, r[at.date])?.id ?? null : null }));
     if (!members.length) continue;
+    // 名の並びから落ちている艦：隻数の欄と題の隻数が同じで、並びより多いときだけ数える
+    const named = members.reduce((n, m) => n + m.n, 0), told = Number(r[at.n_units]) || 0;
+    const more = told > named && told === titleCount(r[at.title]) ? told - named : 0, count = named + more;
     const url = String(r[at.url] ?? '');
-    list.push({ id: String(r[at.sighting_id]), date: r[at.date], order: Number(r[at.order]) || 0, strait: String(r[at.strait_jp] ?? ''), dir, from: r[at.waters_from] ?? null, to: r[at.waters_to] ?? null, url: url.startsWith(PDF_BASE) ? url : null, nation: r[at.nation], members });
+    const end = DAY.test(r[at.date_end]) && r[at.date_end] > r[at.date] ? r[at.date_end] : null;
+    all.push({ id: String(r[at.sighting_id]), group: `${spot(r)}|${dir}`, date: r[at.date], end, order: Number(r[at.order]) || 0, strait: String(r[at.strait_jp] ?? ''), dir, from: r[at.waters_from] ?? null, to: r[at.waters_to] ?? null, url: url.startsWith(PDF_BASE) ? url : null, nation: r[at.nation], members, count, more, near: [] });
   }
+  const groups = new Map();
+  for (const p of all) groups.set(p.group, [...(groups.get(p.group) ?? []), p]);
+  for (const g of groups.values()) if (g.length > 1) for (const p of g) p.near = g.filter((q) => q !== p);
+  const list = all.filter((p) => p.members.some((m) => m.hull));
   list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   const byId = new Map(list.map((p) => [p.id, p]));
   const byShip = new Map();
@@ -120,10 +133,17 @@ export function buildTracks(db, json) {
   return { list, byId, byShip };
 }
 
-/** 「2026/12/19」 */
-export const dayText = (d) => d.split('-').map(Number).join('/');
+const parts = (d) => d.split('-').map(Number);
+/** 期間の終わりの書き方：同じ月なら「〜19」、同じ年なら「〜1/2」、年をまたげば「〜2026/1/2」 */
+const endText = (d, end) => {
+  if (!end) return '';
+  const a = parts(d), b = parts(end);
+  return `〜${b.slice(a[0] !== b[0] ? 0 : a[1] !== b[1] ? 1 : 2).join('/')}`;
+};
+/** 「2026/12/19」。期間でしか分からない通過は「2026/12/18〜19」 */
+export const dayText = (d, end = null) => parts(d).join('/') + endText(d, end);
 /** 「12/19」（今年でなければ年も付ける） */
-export const shortDay = (d, year) => (d.startsWith(`${year}-`) ? d.slice(5).split('-').map(Number).join('/') : dayText(d));
+export const shortDay = (d, year, end = null) => (d.startsWith(`${year}-`) ? parts(d).slice(1).join('/') + endText(d, end) : dayText(d, end));
 /** 島の間の通り道の言い方（データは「与那国－西表」） */
 const STRAIT_JA = { '与那国－西表': '与那国島と西表島の間', '与那国－台湾': '与那国島と台湾の間', '奄美－横当': '奄美大島と横当島の間' };
 /** 「宮古海峡を北西へ」 */
