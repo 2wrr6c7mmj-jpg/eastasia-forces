@@ -273,13 +273,13 @@ test('艦級の節：立体のある艦級は節の一番上（写真の上）�
   const bare = buildDb(raw);
   const [n1, w1] = estimate(d, d.byId.get('CN-cls-055'));
   const [n0, w0] = estimate(bare, bare.byId.get('CN-cls-055'));
-  // 055（390px）は 画面いっぱいの幅 390 × 3/4（約 293px）＋ 畳んだ「形の出典と作り方」の行と枠線（38px）。
+  // 055（390px）は 画面いっぱいの幅 390 × 3/4（約 293px）＋ 畳んだ「出典」の行と枠線（29px）。
   // 出典と作り方は畳んであるので、見込みは文の長さに依らない（前の test/holo-heights/ の実測との突き合わせは要らなくなった）
-  assert.ok(Math.abs(n1 - n0 - (390 * INLINE_RATIO[0] + 38)) <= 2, `055 の見込み ${n1 - n0}`);
+  assert.ok(Math.abs(n1 - n0 - (390 * INLINE_RATIO[0] + 29)) <= 2, `055 の見込み ${n1 - n0}`);
   assert.ok(w1 - w0 > 300);
   for (const id of d.holo.keys()) {
     assert.equal(holoEstimate(d.holo.get(id), EST.holo.narrow), 390 * INLINE_RATIO[0] + EST.holo.narrow[1], id);
-    assert.ok(bookBody(d, id).includes('<details class="figsrc"><summary>形の出典と作り方</summary>'), `${id} の出典が畳まれていない`);
+    assert.ok(bookBody(d, id).includes('<details class="figsrc figsrc-s"><summary aria-label="形の出典と作り方">出典</summary>'), `${id} の出典が畳まれていない`);
   }
 });
 
@@ -380,7 +380,10 @@ test('見た目と動き：節の立体は縦のなぞりで頁を送り、横�
 
 test('拡大の枠の操作：回す・動かす・寄る・船底まで回れる・元に戻す。視点のボタンは置かず、閉じるときに元へ片づける', () => {
   const html = holoDialogHtml(built().index.classes['CN-cls-055'], '055');
-  for (const w of ['class="holo-rot"', '>元に戻す</button>', 'class="holo-fs" aria-pressed="false" hidden', '閉じる ×', '2 本指で拡大と移動', '右ドラッグで移動']) assert.ok(html.includes(w), w);
+  for (const w of ['class="holo-rot"', '>元に戻す</button>', 'class="holo-fs" aria-pressed="false" hidden', '閉じる ×']) assert.ok(html.includes(w), w);
+  // 操作の説明・「立体」の題・「なぞると回る…」は出さない（所有者、2026-12-24）
+  for (const w of ['holo-hint', '2 本指で', '右ドラッグ', '　立体']) assert.ok(!html.includes(w), w);
+  assert.ok(!holoHtml('CN-cls-055', built().index.classes['CN-cls-055'], '055').includes('なぞると'));
   for (const w of ['真上', '艦首', '艦尾']) assert.ok(!html.includes(`>${w}</button>`), w);
   const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
   assert.match(js, /controls\.enablePan = true/);
@@ -408,9 +411,9 @@ test('節の立体：マウスは縦のなぞりでも回り、上下の角は�
 test('乗用車の文：絵は艦と同じ国の色なので、色（橙）で書かない', () => {
   const h = built().index.classes['CN-cls-055'];
   const dlg = holoDialogHtml(h, '055');
-  assert.ok(!dlg.includes('橙') && dlg.includes('乗用車（全長 4.5 m）'));
+  assert.ok(!dlg.includes('橙'));
   const views = readFileSync(join(ROOT, 'site/js/views.js'), 'utf8');
-  assert.ok(!views.includes('橙'), '使い方の頁に橙の乗用車');
+  assert.ok(!views.includes('橙') && views.includes('乗用車（全長 4.5 m）'), '使い方の頁に橙の乗用車');
   // 後処理は絵の全部を国の色にする（乗用車だけ別の色にはならない）
   const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
   assert.match(js, /vec3 M\(vec3 c\)\{return vec3\(dot\(c,vec3\(\.3,\.59,\.11\)\)\)\*uTint/);
@@ -533,7 +536,7 @@ test('節を描く中で立体を側面図に替えても、送りは中身を�
   // 画面の側：fill は fillKeepingScroll で描き、立体を見張るのは送った後（after）
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   const fill = app.slice(app.indexOf('function fill(el)'), app.indexOf('function fillShip'));
-  assert.match(fill, /fillKeepingScroll\(el, bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{/);
+  assert.match(fill, /fillKeepingScroll\(el, bookKind === 'aircraft' \? aircraftBody\(db, el\.dataset\.fill\) : bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{/);
   assert.match(fill, /after: observeHolos/);
   assert.ok(!/scrollBy|observeHolos\(el\)/.test(fill), 'fill の中で送るか、送る前に立体を見張っている');
 });

@@ -10,6 +10,9 @@ import { encodeGlb, boxTris } from '../scripts/glb.mjs';
 import { acLabel, buildDb, DATA_FILES, addAircraftArticles, addArticles, nameOf, acIdOf } from '../site/js/db.js';
 import { render } from '../site/js/views.js';
 import { bookBody } from '../site/js/book.js';
+import { aircraftBody, aircraftGroups, aircraftSkeleton, locateAircraft } from '../site/js/aircraft.js';
+import { tocHtml, tocListHtml } from '../site/js/bar.js';
+import { COUNTRY_CODES } from '../site/js/labels.js';
 import { hrefOf, parseHash, upOf } from '../site/js/route.js';
 import { searchAll } from '../site/js/search.js';
 import { AC_KIND_JA, AC_SPEC_FIELDS } from '../site/js/labels.js';
@@ -52,12 +55,14 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
   assert.equal(hrefOf(J15), `#/aircraft/${J15}`);
   assert.ok(page(d, '#/aircraft').html.includes(hrefOf(J15)));
   assert.match(page(buildDb({ ...raw(), aircraft: [] }), '#/aircraft?country=JP').html, /まだありません/);
-  const { html, title } = page(d, `#/aircraft/${J15}`);
-  assert.equal(title, nameOf(d, J15));
-  for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この頁の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
+  const view = page(d, `#/aircraft/${J15}`);
+  assert.equal(view.title, nameOf(d, J15));
+  assert.deepEqual([view.jump, view.book, view.kind, view.country], [J15, true, 'aircraft', 'CN']);
+  const html = aircraftBody(d, J15);
+  for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>搭載機器</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この節の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
   assert.ok(!html.includes('undefined'));
   // 載せている艦：同じ項目の割れ（002 型の 24 と 36）は「割れ」と出し、足し算に見せない
-  const ships = html.slice(html.indexOf('<h2>載せている艦</h2>'));
+  const ships = html.slice(html.indexOf('data-k="ships"'));
   assert.match(ships, /CN-cls-002[\s\S]*?割れ[\s\S]*?CN-cls-003/);
   // 主な材料のほかの材料も名前を出す
   assert.ok(html.includes('ほかの材料：中国軍網'));
@@ -176,4 +181,27 @@ test('航空機の立体の線や板は、1 点に潰れていない', () => {
   const dir = join(ROOT, 'profiles/aircraft/input');
   const bad = readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(`profiles/aircraft/input/${f}`).parts.filter(collapsed).map((q) => `${f}:${q.name}`));
   assert.deepEqual(bad, []);
+});
+
+test('航空機の長い頁：艦級の長い頁と同じ作り（骨組みは軽い・節へ飛べる・目次と絞り込み・要点の飛ぶ札）', () => {
+  const d = db();
+  for (const country of COUNTRY_CODES) {
+    const list = aircraftGroups(d, country).flatMap((g) => g.list);
+    const all = readJson('data/aircraft.json').filter((a) => a.country === country);
+    assert.deepEqual(list.map((a) => a.id).toSorted(), all.map((a) => a.id).toSorted(), '種類のどれにも入らない機種がある');
+    const sk = aircraftSkeleton(d, country);
+    for (const x of ['data-fill=', 'data-est=', 'data-estw=', 'class="crumbs"', 'class="bk-h"']) assert.equal(sk.split(x).length - 1, list.length, `${country} ${x}`);
+    assert.ok(!sk.includes('class="cf cf-') && !sk.includes('<figure') && !/data-estw?="(?:NaN|0)"/.test(sk));
+    for (const a of list) assert.deepEqual(locateAircraft(d, a.id, country), { sec: a.id, row: a.id });
+    assert.equal(tocListHtml(d, country, '', null, 'aircraft').split('class="trow').length - 1, list.length);
+  }
+  assert.equal(locateAircraft(d, J15, 'JP'), null);
+  assert.match(tocHtml(d, 'CN', J15, 'aircraft'), /中国の航空機の目次/);
+  assert.equal(tocListHtml(d, 'CN', 'KJ-500', null, 'aircraft').split('class="trow').length - 1, 1);
+  // 飛ぶ札の先は、その節の中に必ずある
+  for (const a of readJson('data/aircraft.json')) {
+    const html = aircraftBody(d, a.id);
+    for (const [, k] of html.matchAll(/data-go="([^"]+)"/g)) assert.ok(html.includes(`data-k="${k}"`), `${a.id} の札 ${k} の先が無い`);
+    assert.ok(!html.includes('undefined'), a.id);
+  }
 });

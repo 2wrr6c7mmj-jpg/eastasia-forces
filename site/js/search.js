@@ -7,7 +7,7 @@ import { countryInfo, COUNTRY_CODES } from './labels.js';
 import { gearIndex, gearText } from './gear.js';
 import { shipParts, hullText } from './names.js';
 import { aircraftRows } from './aircraft.js';
-import { sec, norm, claimTexts, classText, shipText, eqText, matches, sortClasses, sortShips, shipRows, classRows, eqRows } from './parts.js';
+import { sec, acText, norm, claimTexts, classText, shipText, eqText, matches, sortClasses, sortShips, shipRows, classRows, eqRows } from './parts.js';
 
 /** 艦番号・艦名・型式が打った文字とぴったり同じか（先に並べる） */
 const exactShip = (db, s, q) => {
@@ -28,7 +28,7 @@ export function searchAll(db, text) {
     equipment: db.equipment.filter((e) => matches(eqText(e), q)),
     // 性能の節の無い装備（艦級に名前だけが載る物）。元の書き方でも当てる
     gear: [...gearIndex(db).values()].filter((g) => !g.generic && matches(gearText(g), q)),
-    aircraft: (db.aircraft ?? []).filter((a) => matches(norm([a.id, claimTexts(a.name_jso), claimTexts(a.name_ja), claimTexts(a.names), (a.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' ')), q)),
+    aircraft: (db.aircraft ?? []).filter((a) => matches(acText(a), q)),
     units: db.units.filter((u) => matches(norm([u.id, claimTexts(u.name_ja), claimTexts(u.name_local), claimTexts(u.name_en)].join(' ')), q)),
     places: db.places.filter((p) => matches(norm([p.id, claimTexts(p.name_ja), claimTexts(p.name_local)].join(' ')), q)),
   };

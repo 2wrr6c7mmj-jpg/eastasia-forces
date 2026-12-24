@@ -113,6 +113,7 @@ export function shipText(s) {
 export function eqText(e) {
   return norm([e.id, claimTexts(e.name_ja), claimTexts(e.names), (e.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' '));
 }
+export const acText = (a) => norm([a.id, claimTexts(a.name_jso), claimTexts(a.name_ja), claimTexts(a.names), (a.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' '));
 export const matches = (text, q) => !q || norm(q).split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 
 // ---- 並び ----

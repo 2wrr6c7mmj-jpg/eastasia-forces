@@ -101,8 +101,8 @@ export function holoNoteHtml(h) {
 export function holoHtml(cls, h, name) {
   if (!h || !(isLocalHolo(h.data) || (h.data === undefined && isLocalGlb(h.glb?.path))) || !h.credit) return '';
   return `<figure class="holo" data-holo="${esc(cls)}">
-<button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">⛶ 全画面</span><span class="holo-tip" aria-hidden="true">なぞると回る・押すと画面いっぱい</span></button>
-<figcaption><details class="figsrc"><summary>形の出典と作り方</summary>${holoCaptionHtml(h)}</details></figcaption>
+<button type="button" class="holo-open" aria-haspopup="dialog" aria-label="立体を拡大：${esc(name)}（左右の矢印キーで回る）"><canvas class="holo-cv" aria-hidden="true"></canvas><span class="holo-msg">立体を読み込み中</span><span class="prof-zoom" aria-hidden="true">⛶ 全画面</span></button>
+<figcaption><details class="figsrc figsrc-s"><summary aria-label="形の出典と作り方">出典</summary>${holoCaptionHtml(h)}</details></figcaption>
 </figure>`;
 }
 
@@ -113,9 +113,8 @@ export function holoHtml(cls, h, name) {
 export function holoDialogHtml(h, name) {
   return `<div class="holo-full">
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
-<div class="holo-top"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}　立体</h2><button type="button" class="prof-x">閉じる ×</button></div>
-<div class="holo-foot"><p class="holo-hint"><span class="hint-t">1 本指で回す・2 本指で拡大と移動</span><span class="hint-m">ドラッグで回す・ホイールで拡大・右ドラッグで移動</span><span>。横の小さな形は乗用車（全長 4.5 m）</span></p>
-<div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src">${holoCaptionHtml(h)}</div></details></div></div>
+<div class="holo-top"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}</h2><button type="button" class="prof-x">閉じる ×</button></div>
+<div class="holo-foot"><div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src">${holoCaptionHtml(h)}</div></details></div></div>
 </div>`;
 }
 

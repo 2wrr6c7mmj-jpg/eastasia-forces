@@ -616,7 +616,7 @@ export async function mountHoloDialog(dlg, cls) {
     if (st.stop) return;
     const p = ctx.db.profiles?.get(cls);
     stage.innerHTML = `<p class="holo-msg">この端末では立体を表示できません</p>${p ? `<div class="prof-big">${profileSvg(p, `${ctx.nameOf(cls)}の側面図`)}</div>` : ''}`;
-    for (const e of [rotBtn, dlg.querySelector('.holo-reset'), dlg.querySelector('.holo-hint')]) e?.remove();
+    for (const e of [rotBtn, dlg.querySelector('.holo-reset')]) e?.remove();
     return;
   }
   if (st.stop || ctx.dialog !== st) return;
@@ -651,7 +651,7 @@ export async function mountHoloDialog(dlg, cls) {
   const now = () => (ctx.win.performance.now() - T0) / 1000;
   /** カメラの動き（立ち上げ・元に戻す）。触ったらやめる */
   let move = { from, fromT: homeT, t0: 0, dur: 2.8 };
-  controls.addEventListener('start', () => { intro = false; setRot(false); dlg.classList?.add('holo-touched'); });
+  controls.addEventListener('start', () => { intro = false; setRot(false); });
   st.controls = controls;
   const goHome = () => {
     if (reduce) { v.camera.position.copy(home); v.target.copy(homeT); return; }
@@ -746,7 +746,6 @@ export function unmountHoloDialog() {
   if (!st) return;
   st.stop = true;
   st.dlg.onkeydown = null;
-  st.dlg.classList?.remove('holo-touched');
   ctx.win.cancelAnimationFrame?.(st.raf);
   st.ro?.disconnect();
   st.controls?.dispose();
