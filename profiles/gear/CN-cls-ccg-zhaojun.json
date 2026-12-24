@@ -1,0 +1,20 @@
+{
+ "class": "CN-cls-ccg-zhaojun",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "76mm 単装砲 H/PJ-26",
+   "nodes": [
+    "eq-21",
+    "eq-22"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30mm 単装機関砲 H/PJ-17",
+   "nodes": [
+    "eq-23"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "CN-cls-ccg-zhaotou",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "76mm 単装砲 H/PJ-26",
+   "nodes": [
+    "eq-26",
+    "eq-27"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30mm 機関砲",
+   "nodes": [
+    "eq-28"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "機関銃",
+   "nodes": [
+    "eq-29"
+   ]
+  }
+ ]
+}
