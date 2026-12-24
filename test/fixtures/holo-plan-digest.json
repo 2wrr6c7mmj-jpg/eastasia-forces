@@ -1,184 +1,156 @@
 {
  "CN-cls-003": {
   "input": "e830bec095f2294d",
-  "tris": 4308,
+  "tris": 4280,
   "segs": {
    "b": 1770,
    "m": 412,
    "d": 725,
-   "a": 30,
-   "sw": 36025,
-   "sa": 24
+   "sw": 36025
   },
-  "digest": "302dff830f56a67b"
+  "digest": "0919bcb96d96f5f7"
  },
  "CN-cls-051C": {
   "input": "3f8b8b1443c3a607",
-  "tris": 6436,
+  "tris": 6408,
   "segs": {
    "b": 1217,
    "m": 1290,
    "d": 1273,
-   "a": 30,
-   "sw": 15599,
-   "sa": 32
+   "sw": 15599
   },
-  "digest": "fb03b9817063b1df"
+  "digest": "3ea742cdc036a99e"
  },
  "CN-cls-052C": {
   "input": "99d3e4638da4ed84",
-  "tris": 7798,
+  "tris": 7770,
   "segs": {
    "b": 2050,
    "m": 1290,
    "d": 1273,
-   "a": 30,
-   "sw": 18395,
-   "sa": 32
+   "sw": 18395
   },
-  "digest": "eabd2e0e7e625467"
+  "digest": "8c64fef7ddc4c48a"
  },
  "CN-cls-052D": {
   "input": "e6793484e8b4ddf4",
-  "tris": 7450,
+  "tris": 7422,
   "segs": {
    "b": 1930,
    "m": 1290,
    "d": 1273,
-   "a": 30,
-   "sw": 17516,
-   "sa": 32
+   "sw": 17516
   },
-  "digest": "ecb621c2306693c1"
+  "digest": "7ab39b2e0eb9a740"
  },
  "CN-cls-052DL": {
   "input": "5577e359d9d782e1",
-  "tris": 6908,
+  "tris": 6880,
   "segs": {
    "b": 1546,
    "m": 1290,
    "d": 1273,
-   "a": 30,
-   "sw": 16258,
-   "sa": 32
+   "sw": 16258
   },
-  "digest": "94934e98356b45be"
+  "digest": "b76e12f6a67c0c1d"
  },
  "CN-cls-054A": {
   "input": "1446459bdd416607",
-  "tris": 7180,
+  "tris": 7152,
   "segs": {
    "b": 1896,
    "m": 1281,
    "d": 1246,
-   "a": 30,
-   "sw": 15050,
-   "sa": 48
+   "sw": 15050
   },
-  "digest": "fcfa9dd7e84fcea6"
+  "digest": "7b1c3cb448b1077c"
  },
  "CN-cls-054B": {
   "input": "bf5648b4ebc30643",
-  "tris": 6656,
+  "tris": 6628,
   "segs": {
    "b": 1253,
    "m": 1280,
    "d": 1264,
-   "a": 30,
-   "sw": 14530,
-   "sa": 32
+   "sw": 14530
   },
-  "digest": "2b227e02d995189b"
+  "digest": "a2f659f7ca51d276"
  },
  "CN-cls-055": {
   "input": "90658be16b48f3b5",
-  "tris": 7382,
+  "tris": 7354,
   "segs": {
    "b": 1696,
    "m": 1454,
    "d": 1291,
-   "a": 30,
-   "sw": 15139,
-   "sa": 32
+   "sw": 15139
   },
-  "digest": "9450c7c3a7c2411e"
+  "digest": "a14a4a7f368505dd"
  },
  "CN-cls-056": {
   "input": "25d8e94bbf243b4b",
-  "tris": 6128,
+  "tris": 6100,
   "segs": {
    "b": 978,
    "m": 1220,
    "d": 1210,
-   "a": 30,
-   "sw": 18514,
-   "sa": 56
+   "sw": 18514
   },
-  "digest": "0273a7541aa81349"
+  "digest": "9c02e987b2900f17"
  },
  "CN-cls-056A": {
   "input": "935635f3fd7cbb29",
-  "tris": 6128,
+  "tris": 6100,
   "segs": {
    "b": 978,
    "m": 1220,
    "d": 1210,
-   "a": 30,
-   "sw": 18518,
-   "sa": 56
+   "sw": 18518
   },
-  "digest": "84e9f1f2a1d38473"
+  "digest": "2a8c035496cf6528"
  },
  "JP-cls-akizuki": {
   "input": "74ebab46f95cd36a",
-  "tris": 6376,
+  "tris": 6348,
   "segs": {
    "b": 1053,
    "m": 1296,
    "d": 1264,
-   "a": 30,
-   "sw": 16582,
-   "sa": 32
+   "sw": 16582
   },
-  "digest": "97ae499d4d2e403c"
+  "digest": "29ac1adb2fc668f9"
  },
  "JP-cls-hyuga": {
   "input": "8c942d27688ef0f3",
-  "tris": 3842,
+  "tris": 3814,
   "segs": {
    "b": 1417,
    "m": 364,
    "d": 665,
-   "a": 30,
-   "sw": 24049,
-   "sa": 32
+   "sw": 24049
   },
-  "digest": "3cc23cccda9cd171"
+  "digest": "5751701b6eb97cce"
  },
  "JP-cls-kongo": {
   "input": "e9a1efb483d1b2ec",
-  "tris": 6618,
+  "tris": 6590,
   "segs": {
    "b": 1325,
    "m": 1290,
    "d": 1273,
-   "a": 30,
-   "sw": 18400,
-   "sa": 32
+   "sw": 18400
   },
-  "digest": "c277ce664fd22a9e"
+  "digest": "4750ecd813af723d"
  },
  "JP-cls-maya": {
   "input": "82159ce6f768574f",
-  "tris": 6612,
+  "tris": 6584,
   "segs": {
    "b": 1297,
    "m": 1300,
    "d": 1282,
-   "a": 30,
-   "sw": 19219,
-   "sa": 32
+   "sw": 19219
   },
-  "digest": "c64ee281da5c2c3b"
+  "digest": "8d710763bdd3f103"
  }
 }

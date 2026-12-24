@@ -13,6 +13,7 @@ import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
 } from './parts.js';
+import { TRACK_COUNTRIES, hasModel } from './tracks.js';
 import { primaryType, classParts, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, eqLabel } from './names.js';
 
 export { bookHref };
@@ -295,7 +296,7 @@ function namesDigest(claims) {
 /** VLS の項目か（セルの数があり、種類・項目名・名前のどれかで VLS と分かるもの） */
 const isVls = (c) => c.v?.cells !== undefined && (c.v.kind === 'vls' || c.v.section === 'VLS' || /VLS|Mk ?4[18]/.test(c.v.name ?? ''));
 /** 1 つの諸元の要点：役目の無い先頭の値（無ければ役目を添えた先頭の値）。割れは印を付ける */
-function fact(claims, unit) {
+export function fact(claims, unit) {
   if (!claims?.length) return null;
   const plain = claims.filter((x) => x.role === undefined);
   const role = plain.length ? undefined : claims[0].role;
@@ -339,6 +340,8 @@ export function factsOf(db, c) {
   };
   return [pick(FACT_DISPL), pick(['length_m']), pick(['beam_m']), pick(FACT_SPEED), ['乗員', crewFact(s.crew)], ['VLS', vlsFact(c)]].filter((x) => x && x[1]);
 }
+/** 艦級・機種の節から大きさ比べを開く札（立体のある物だけ） */
+export const sizeLink = (db, id) => (hasModel(db, id) ? `<a class="facts-a" href="${esc(hashOf('size', null, { ids: id }))}">大きさ比べ</a>` : '');
 /** 要点の札と、節の中へ飛ぶ札（押すと畳んだ節を開いてそこへ送る。js/app.js） */
 function factsHtml(db, c) {
   const ships = db.shipsByClass.get(c.id) ?? [];
@@ -353,7 +356,7 @@ function factsHtml(db, c) {
     c.aircraft?.length && ['air', '搭載機'],
     ships.length && ['ships', `個艦 ${ships.length}`],
   ].filter(Boolean);
-  return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この艦級の中で飛ぶ">${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
+  return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この艦級の中で飛ぶ">${sizeLink(db, c.id)}${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
 }
 
 function classBody(db, c) {
@@ -401,7 +404,9 @@ function classBody(db, c) {
 export function shipBody(db, id) {
   const s = db.byId.get(id);
   if (!s) return '';
-  return withSourceCountry(s.country, () => shipKv(db, s));
+  // 足どりは通過のデータを読んでから js/app.js が入れる（中国とロシアの艦だけ。通過が無ければ場所ごと消す）
+  const track = TRACK_COUNTRIES.includes(s.country) ? `<section class="fl-track" data-track="${esc(s.id)}"><p class="fl-note">足どりを読み込み中</p></section>` : '';
+  return track + withSourceCountry(s.country, () => shipKv(db, s));
 }
 
 /**

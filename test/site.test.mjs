@@ -23,6 +23,7 @@ import { aircraftBody } from '../site/js/aircraft.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
+import { TRACKS_URL } from '../site/js/tracks.js';
 import { esc } from '../site/js/html.js';
 import { buildSite, parseArgs } from '../scripts/build-site.mjs';
 import { resolve as resolvePath } from 'node:path';
@@ -1217,6 +1218,8 @@ test('CSP：画像は自分だけ。外部のスクリプト・フォントは�
   assert.deepEqual(dir('style-src'), ["'self'"]);
   assert.deepEqual(dir('font-src'), ["'self'"]);
   assert.deepEqual(dir('default-src'), ["'self'"]);
+  // 外から読むのは、足どりのデータの置き場だけ（場所まで絞る）
+  assert.deepEqual(dir('connect-src'), ["'self'", TRACKS_URL.replace(/[^/]+$/, '')]);
   for (const f of filesUnder(join(ROOT, 'site')).filter((f) => /\.(js|css|html)$/.test(f))) {
     const s = readFileSync(f, 'utf8');
     assert.ok(!/@import|url\(\s*['"]?https?:|<script[^>]+src="https?:|<img[^>]+src="https?:|upload\.wikimedia\.org/.test(s), `${relative(ROOT, f)} が外部を読む`);
@@ -2227,7 +2230,7 @@ test('使い方の頁：国・探し方・長い頁・確度・出典・注と�
   assert.equal(upOf(parseHash('#/guide')), '#/');
   const { html, title } = page('#/guide');
   assert.equal(title, '使い方');
-  for (const h of ['国を選ぶ', '探す', '長い頁', '値の印', '写真', '立体と側面図', '利用条件']) assert.ok(html.includes(`<h2>${h}</h2>`), h);
+  for (const h of ['国を選ぶ', '探す', '長い頁', '値の印', '写真', '立体と側面図', '足どりと編隊', '利用条件']) assert.ok(html.includes(`<h2>${h}</h2>`), h);
   for (const w of ['cf cf-high">高', 'cf cf-medium">中', 'cf cf-low">低', 'class="src"', 'note-mark">注', 'note-mark">補足', 'credit', 'CC BY-SA 4.0', '戦闘艦艇', '補助艦艇']) assert.ok(html.includes(w), w);
   for (const c of COUNTRIES) assert.ok(html.includes(c.name), c.name);
   // 裏方・保険の言い回しを書かない
@@ -2334,7 +2337,9 @@ test('出典の折りたたみ：個艦の行には写真を出さない（艦�
   for (const s of d.ships) {
     const html = shipBody(d, s.id);
     assert.ok(!/class="(photo|gallery|ph|ph ph-missing|phsrc)"/.test(html) && !html.includes(MISSING_TEXT), `${s.id} の行に写真が出ている`);
-    assert.ok(html.startsWith('<dl class="kv">'), `${s.id} の行が値の表から始まらない`);
+    // 中国とロシアの艦は、値の表の前に足どりの場所がある
+    const track = ['CN', 'RU'].includes(s.country) ? `<section class="fl-track" data-track="${s.id}"><p class="fl-note">足どりを読み込み中</p></section>` : '';
+    assert.ok(html.startsWith(`${track}<dl class="kv">`), `${s.id} の行が値の表から始まらない`);
   }
   // その写真は艦級の節に出ている
   for (const [id, list] of withPhoto.slice(0, 20)) {

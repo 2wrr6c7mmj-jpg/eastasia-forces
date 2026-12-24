@@ -9,7 +9,7 @@ import { nameOf, acIdOf } from './db.js';
 import { galleryHtml } from './media.js';
 import { holoHtml } from './profile.js';
 import { sec, kv, claimsRow, rowNote, statusesHtml, fText, fNum, fDate, fStatus, fReading, collator, link } from './parts.js';
-import { fold, articleHtml, srcSummaryHtml, sideOf, claimCount, holoEstimate, articleEstimate, EST } from './book.js';
+import { sizeLink, fold, articleHtml, srcSummaryHtml, sideOf, claimCount, holoEstimate, articleEstimate, EST } from './book.js';
 
 /** 国の機種（種類の順 → 名の順） */
 export function aircraftOf(db, country) {
@@ -56,7 +56,7 @@ function factsHtml(db, a) {
     a.variants?.length && ['var', '派生型'],
     carriersOf(db, a.id).length && ['ships', '載せている艦'],
   ].filter(Boolean);
-  return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この機種の中で飛ぶ">${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
+  return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この機種の中で飛ぶ">${sizeLink(db, a.id)}${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
 }
 
 /** 載せている艦級：[艦級, 搭載機の claim の並び]（名前がこの機種か派生の名に当たる物） */

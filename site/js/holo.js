@@ -127,7 +127,7 @@ export function outerPoints(b) {
   for (let e = -2; e <= 2; e++) for (let a = 0; a < 24; a++) { const el = (e * Math.PI) / 6, az = (a * Math.PI) / 12; dirs.push([Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)]); }
   const best = dirs.map(() => [-Infinity, null]);
   for (const o of b.G.children) {
-    if (!o.isMesh || o.userData.car) continue;
+    if (!o.isMesh) continue;
     const p = o.geometry.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);

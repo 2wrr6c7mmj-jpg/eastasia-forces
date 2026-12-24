@@ -13,6 +13,9 @@ import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
 import { openProfile, closeProfileByHistory } from './profile.js';
 import { barHtml, tocHtml, tocListHtml, currentIndex } from './bar.js';
+import { buildTracks, TRACKS_URL } from './tracks.js';
+import { trackHtml, sizeHref } from './fleet.js';
+import { mountStage } from './stage.js';
 import { setupHolo, observeHolos, resetHolo, justDragged, holoHooks } from './holo.js';
 
 const main = document.getElementById('main');
@@ -131,6 +134,45 @@ function fillShip(details) {
   if (!box || box.dataset.filled) return;
   box.innerHTML = shipBody(db, box.dataset.ship);
   box.dataset.filled = '1';
+  const track = box.querySelector('[data-track]');
+  if (track) fillTrack(track);
+}
+
+// ---- 足どり（統幕の発表の通過） ----
+let tracksP = null;
+/** 通過のデータを読んで個艦に結びつける（1 度だけ。読めなければ次に開いたとき読み直す） */
+function loadTracks() {
+  tracksP ??= fetch(TRACKS_URL).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => buildTracks(db, j));
+  tracksP.catch(() => { tracksP = null; });
+  return tracksP;
+}
+/** 個艦の行の足どりを入れる。通過の無い艦では場所ごと消す */
+async function fillTrack(el) {
+  try {
+    const html = trackHtml(db, await loadTracks(), el.dataset.track);
+    if (html) el.innerHTML = html;
+    else el.remove();
+  } catch {
+    el.innerHTML = '<p class="fl-note">足どりのデータを読めません。行を閉じて、開き直してください。</p>';
+    el.closest('.bk-sbody')?.removeAttribute('data-filled');
+  }
+}
+
+// ---- 編隊・大きさ比べ ----
+let stagePage = null;
+/** 編隊・大きさ比べの頁なら動かす。同じ頁の中の行き来なら真（描き直さない）。ほかの頁へ移るなら片づける */
+function onStage(route) {
+  if (stagePage?.page === route.page) { stagePage.update(route); return true; }
+  stagePage?.leave();
+  stagePage = null;
+  return false;
+}
+function openStage(route) {
+  stagePage = mountStage({
+    main, db, route, tracks: loadTracks,
+    setIds: (ids) => { history.replaceState(history.state, '', sizeHref(ids)); curHash = location.hash; },
+    onTitle: (t) => { document.title = `${t}｜${SITE_NAME}`; },
+  });
 }
 
 /** 巻末の出典の部を開く（中身は開いたときに描く） */
@@ -238,6 +280,7 @@ function draw() {
     setBack(route);
     return;
   }
+  if (onStage(route)) { takeRemembered(); setBack(route); return; }
   const r = render(db, route);
   main.innerHTML = r.html;
   main.dataset.view = r.book ? 'book' : route.page;
@@ -253,6 +296,7 @@ function draw() {
     observer?.disconnect();
     secs = [];
   }
+  if (route.page === 'fleet' || route.page === 'size') openStage(route);
   setBack(route);
   // 検索の頁は、開いたらすぐ打てるようにする
   if (route.page === 'search' && !route.params.q) main.querySelector('input[type="search"]')?.focus();
