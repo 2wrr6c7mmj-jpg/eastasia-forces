@@ -187,6 +187,7 @@ export const TOP_UNITS = [
   'CN-unit-cmc',
   'CN-unit-plan',
   'CN-unit-ccg',
+  'CN-unit-militia',
   'JP-unit-jmsdf',
   'TW-unit-rocn',
   'KR-unit-rokn',
@@ -513,23 +514,25 @@ export function checkData(data, files = {}, options = {}) {
     else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
   });
 
-  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）の順
+  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）→ 海上民兵（militia）の順
   const typeCodes = new Set();
-  let auxFrom = null;
-  let cgFrom = null;
+  const CATS = [['combatant', '戦闘艦艇'], ['auxiliary', '補助艦艇'], ['coast_guard', '海警'], ['militia', '海上民兵']];
+  const firstOf = new Map();
   data.shipTypes.forEach((t, i) => {
     if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
     typeCodes.add(t.code);
-    if (t.category === 'auxiliary' && auxFrom === null) auxFrom = t.code;
-    if (t.category === 'combatant' && auxFrom !== null) err('shipTypes', `/${i}/category`, `戦闘艦艇の ${t.code} が補助艦艇（${auxFrom} から）の後にある`);
-    if (t.category === 'coast_guard' && cgFrom === null) cgFrom = t.code;
-    if (t.category === 'auxiliary' && cgFrom !== null) err('shipTypes', `/${i}/category`, `補助艦艇の ${t.code} が海警（${cgFrom} から）の後にある`);
+    const at = CATS.findIndex(([k]) => k === t.category);
+    const later = CATS.slice(at + 1).find(([k]) => firstOf.has(k));
+    if (later) err('shipTypes', `/${i}/category`, `${CATS[at][1]}の ${t.code} が${later[1]}（${firstOf.get(later[0])} から）の後にある`);
+    if (!firstOf.has(t.category)) firstOf.set(t.category, t.code);
   });
-  // 海警の艦種は沿岸警備の軍種の艦級だけが、ほかの艦種は沿岸警備でない艦級だけが使う
-  const cgCodes = new Set(data.shipTypes.filter((t) => t.category === 'coast_guard').map((t) => t.code));
+  // 海警・海上民兵の艦種は同じ名の軍種の艦級だけが、ほかの艦種は海警・海上民兵でない艦級だけが使う
+  const OWN = ['coast_guard', 'militia'];
+  const own = (s) => (OWN.includes(s) ? s : '');
+  const catOf = new Map(data.shipTypes.map((t) => [t.code, t.category]));
   data.classes.forEach((c, i) => {
     (c.type ?? []).forEach((t, j) => {
-      if (typeCodes.has(t.v) && cgCodes.has(t.v) !== (c.service === 'coast_guard')) err('classes', `/${i}/type/${j}/v`, `艦種 ${t.v} の区分と軍種（${c.service}）が合わない：${c.id}`);
+      if (catOf.has(t.v) && own(catOf.get(t.v)) !== own(c.service)) err('classes', `/${i}/type/${j}/v`, `艦種 ${t.v} の区分と軍種（${c.service}）が合わない：${c.id}`);
     });
   });
 

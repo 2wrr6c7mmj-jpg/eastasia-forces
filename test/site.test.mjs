@@ -2087,7 +2087,7 @@ import { SISTER_SITES } from '../site/js/config.js';
 
 test('艦種記号から：戦闘艦艇・補助艦艇の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順', () => {
   const d = db();
-  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇', '海警']);
+  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇', '海警', '海上民兵']);
   const vocab = d.shipTypes.map((t) => t.code);
   for (const country of COUNTRY_CODES) {
     const html = page(findHash(country, { by: 'type' })).html;
@@ -2969,7 +2969,7 @@ test('海警：海軍と分けて数え、艦種の一覧の「海警」の見�
   assert.ok(cg.every((s) => s.hull_numbers.at(-1).prefix === '海警'), 'いまの番号の接頭辞は海警');
   const n = countryCounts(d, 'CN');
   assert.equal(n.coastGuard, cg.length);
-  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - cg.length).toLocaleString('en-US')}・海警 ${cg.length}`), '最初の画面に分けた隻数');
+  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - cg.length - n.militia).toLocaleString('en-US')}・海警 ${cg.length}・海上民兵 ${n.militia}`), '最初の画面に分けた隻数');
   assert.ok(!page('#/?country=JP').html.includes('海警'), 'ほかの国には出さない');
   const html = page('#/find?by=type').html;
   assert.ok(html.indexOf('<h2>海警</h2>') > html.indexOf('<h2>補助艦艇</h2>'));
@@ -2990,6 +2990,26 @@ test('海警：型式の無い船は日本語の呼び方で出し、番号の�
   assert.equal(shipLabel(d, d.byId.get('CN-ship-ccg-2901')), '海警2901 舟山（ジョウシャン）');
   assert.ok(searchAll(d, '101').shipsFirst, '101型より 055 型の 101 が先');
   assert.equal(searchAll(d, '5901').ships[0].id, 'CN-ship-ccg-5901');
+});
+
+// ---- 海上民兵（3 段目、2026-12-25） ----
+
+test('海上民兵：民兵専業の「瓊三沙漁」だけを船ごとに載せ、海軍・海警と分けて数えて出す', () => {
+  const d = db();
+  const mil = d.ships.filter((s) => s.service === 'militia');
+  assert.equal(mil.length, 82);
+  assert.ok(mil.every((s) => s.hull_numbers.length === 1 && s.hull_numbers[0].prefix === '瓊三沙漁'), '一般の漁船の行を作らない');
+  assert.equal(countryCounts(d, 'CN').militia, mil.length);
+  const top = page('#/').html;
+  assert.match(top, /海上民兵から<\/span><span class="ex">FT-16型・FT-17型・FT-18型 …/);
+  assert.ok(!page('#/?country=JP').html.includes('海上民兵'), 'ほかの国には出さない');
+  const html = page('#/find?by=type').html;
+  assert.ok(html.indexOf('<h2>海上民兵</h2>') > html.indexOf('<h2>海警</h2>'));
+  assert.equal(classLabel(d.byId.get('CN-cls-mil-ft17')), 'FT-17型');
+  assert.equal(shipLabel(d, d.byId.get('CN-ship-mil-00212')), '瓊三沙漁00212');
+  assert.equal(searchAll(d, '00212').ships[0].id, 'CN-ship-mil-00212');
+  const units = page('#/find?by=unit').html;
+  for (const id of ['CN-unit-plan', 'CN-unit-ccg', 'CN-unit-militia']) assert.ok(units.includes(id), id);
 });
 
 test('写真の取り込み：海上保安レポートと DVIDS の決まった置き場だけを、元の URL のまま・転送を追わずに取る', async () => {

@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-mil-ft17",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "マストの頂の放水銃",
+   "nodes": [
+    "eq-22"
+   ]
+  }
+ ]
+}

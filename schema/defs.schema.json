@@ -18,6 +18,7 @@
         "marines",
         "joint",
         "coast_guard",
+        "militia",
         "other"
       ]
     },

@@ -25204,6 +25204,415 @@
     "note": "陸軍などの海上輸送の部隊から 2022 年に移った（ONI）。いまは海警学院の船"
   },
   {
+    "id": "CN-cls-mil-ft16",
+    "country": "CN",
+    "service": "militia",
+    "type": [
+      {
+        "v": "MMFV",
+        "src": [
+          "CSIS-MIL-2021"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の記号は WAG。AMTI の呼び方（Maritime Militia Fishing Vessel）を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "琼三沙渔（000、001 开头）",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "FT-16型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の識別ガイドの呼び方（FT-NN）。瓊三沙漁 000・001番台"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "32 隻（00102 を含む）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 750,
+          "src": [
+            "CMSI-CMR1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "approx",
+          "note": "大きい船の推定。三沙市の民兵の船全体についての値で、型は書かれていない"
+        },
+        {
+          "v": 1000,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "note": "「1,000 トン以上」と書き、種類は書かない。三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 60,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 9,
+          "src": [
+            "CMSI-CMR1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "長さ 59 m・幅 9 m の「いちばん大きい船」の値。三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ],
+      "crew": [
+        {
+          "v": 22,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "その他",
+          "name": "マストの頂の放水銃",
+          "count": 1
+        },
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "DOD-CMPR-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "公開の写真では 3 つの型のどれにも見える"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "00113〜00122。ほかの船の造船所は分からない"
+      }
+    ],
+    "note": "米海軍情報局は「琼三沙渔 00000〜00100」の型とする。001 番台も同じ型とみたのは、00111 の写真の形が同じため。煙突が左右に 1 本ずつあり、艦尾に門形の櫓を持つ"
+  },
+  {
+    "id": "CN-cls-mil-ft17",
+    "country": "CN",
+    "service": "militia",
+    "type": [
+      {
+        "v": "MMFV",
+        "src": [
+          "CSIS-MIL-2021"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の記号は WAG。AMTI の呼び方（Maritime Militia Fishing Vessel）を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "灯光罩网渔船",
+        "src": [
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "FT-17型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の識別ガイドの呼び方（FT-NN）。瓊三沙漁 002番台"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "32 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 750,
+          "src": [
+            "CMSI-CMR1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "approx",
+          "note": "大きい船の推定。三沙市の民兵の船全体についての値で、型は書かれていない"
+        },
+        {
+          "v": 1000,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "note": "「1,000 トン以上」と書き、種類は書かない。三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 58.5,
+          "src": [
+            "RFA-MIL-2021",
+            "AE-SANSHA-00212"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 60,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 9.2,
+          "src": [
+            "RFA-MIL-2021"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24",
+          "note": "00209 の環境影響評価の値"
+        }
+      ],
+      "crew": [
+        {
+          "v": 20,
+          "src": [
+            "RFA-MIL-2021"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "note": "00209 の値"
+        },
+        {
+          "v": 22,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "その他",
+          "name": "マストの頂の放水銃",
+          "count": 1
+        },
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "DOD-CMPR-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "公開の写真では 3 つの型のどれにも見える"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "00209・00210"
+      },
+      {
+        "v": "CN-place-xijiang-shipyard",
+        "src": [
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "4 隻（00212 ほか）"
+      }
+    ],
+    "note": "舷に沿って集魚灯を並べ、櫓と長い張り出し棒を持つ漁船の形。00212 の内装の仕様書には「武備庫」と「弾薬庫」がある"
+  },
+  {
+    "id": "CN-cls-mil-ft18",
+    "country": "CN",
+    "service": "militia",
+    "type": [
+      {
+        "v": "MMFV",
+        "src": [
+          "CSIS-MIL-2021"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の記号は WAG。AMTI の呼び方（Maritime Militia Fishing Vessel）を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "琼三沙渔（003 开头）",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "FT-18型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "note": "米海軍情報局の識別ガイドの呼び方（FT-NN）。瓊三沙漁 003番台"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "18 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 750,
+          "src": [
+            "CMSI-CMR1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "approx",
+          "note": "大きい船の推定。三沙市の民兵の船全体についての値で、型は書かれていない"
+        },
+        {
+          "v": 1000,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "note": "「1,000 トン以上」と書き、種類は書かない。三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ],
+      "length_m": [
+        {
+          "v": {
+            "min": 55,
+            "max": 59
+          },
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 22,
+          "src": [
+            "CSIS-MIL-2021"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "三沙市の民兵の船全体についての値で、型は書かれていない"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "その他",
+          "name": "マストの頂の放水銃",
+          "count": 1
+        },
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "DOD-CMPR-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "公開の写真では 3 つの型のどれにも見える"
+      }
+    ],
+    "note": "艦橋と甲板室が後ろに、起重機のある広い甲板が前にある、小型の貨物船に似た形"
+  },
+  {
     "id": "JP-cls-mogami",
     "country": "JP",
     "service": "navy",

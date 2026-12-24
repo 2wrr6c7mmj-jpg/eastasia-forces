@@ -377,14 +377,14 @@ test('部隊：上の部隊が別の国なら弾く', () => {
   expectError(d, '上の部隊が別の国');
 });
 
-test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan、海警は CN-unit-ccg）に着く', () => {
+test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan、海警は CN-unit-ccg、海上民兵は CN-unit-militia）に着く', () => {
   const { data } = loadData(join(ROOT, 'data'));
   const byId = new Map(data.units.map((u) => [u.id, u]));
   const navy = { CN: 'CN-unit-plan', JP: 'JP-unit-jmsdf', TW: 'TW-unit-rocn', KR: 'KR-unit-rokn', KP: 'KP-unit-kpn', RU: 'RU-unit-vmf', US: 'US-unit-usn' };
   for (const u of data.units) {
     let x = u;
     for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
-    assert.equal(x.id, u.service === 'coast_guard' ? 'CN-unit-ccg' : navy[u.country], `${u.id} が最上位の部隊に着かない`);
+    assert.equal(x.id, { coast_guard: 'CN-unit-ccg', militia: 'CN-unit-militia' }[u.service] ?? navy[u.country], `${u.id} が最上位の部隊に着かない`);
   }
 });
 
@@ -1664,7 +1664,7 @@ test('6：data/ の建造所はどれも造船所（kind: shipyard）を指し�
   for (const p of yards.values()) assert.ok(!p.coords, `${p.id} に座標がある`);
   // 中国の艦級の建造所（中国の造船所と、ソ連時代のロシア・ウクライナの造船所）
   const cnYards = new Set(data.classes.filter((c) => c.country === 'CN').flatMap((c) => (c.builders ?? []).map((b) => b.v)));
-  assert.equal(cnYards.size, 25);
+  assert.equal(cnYards.size, 27);
 });
 
 test('6：data/ の派生の艦級は、元データが分けて書いた値だけを持つ', () => {
@@ -3377,7 +3377,7 @@ test('data/：055 の CG の注記に CMSI の報告（出典にできなかっ�
   assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
 });
 
-test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助艦艇 → 海警の順。海警の艦種は海警の艦級だけが使う', () => {
+test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助艦艇 → 海警 → 海上民兵の順。海警・海上民兵の艦種は同じ名の軍種の艦級だけが使う', () => {
   const d = dataNow();
   const cats = d.shipTypes.map((t) => t.category);
   assert.equal(cats.indexOf('auxiliary'), d.shipTypes.findIndex((t) => t.code === 'LHA'), '補助艦艇は LHA から');
@@ -3408,6 +3408,16 @@ test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助
   const cg = dataNow();
   clsOf(cg, 'CN-cls-ccg-zhaotou').type[0].v = 'OPV';
   expectError(cg, '艦種 OPV の区分と軍種（coast_guard）が合わない：CN-cls-ccg-zhaotou');
+  // 海上民兵の艦種は海上民兵だけ。海警と取り違えても誤り。海上民兵の後に海警があれば誤り
+  const mil = dataNow();
+  clsOf(mil, 'CN-cls-mil-ft16').type[0].v = 'WAG';
+  expectError(mil, '艦種 WAG の区分と軍種（militia）が合わない：CN-cls-mil-ft16');
+  const wag = dataNow();
+  clsOf(wag, 'CN-cls-ccg-zhaotou').type[0].v = 'MMFV';
+  expectError(wag, '艦種 MMFV の区分と軍種（coast_guard）が合わない：CN-cls-ccg-zhaotou');
+  const lateCg = dataNow();
+  lateCg.shipTypes.push({ ...lateCg.shipTypes.find((t) => t.code === 'WPS'), code: 'WPX' });
+  expectError(lateCg, '海警の WPX が海上民兵（MMFV から）の後にある');
 });
 
 // ---- 艦級の解説（articles/<国>.json） ----

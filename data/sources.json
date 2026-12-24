@@ -24001,5 +24001,119 @@
     "lang": "zh",
     "license": "事実の値だけを使い、本文は載せない",
     "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "AMTI-MILLIST-2024",
+    "kind": "web",
+    "title": "CSIS AMTI「海南の海上民兵の船の一覧」（152 隻。下の記事に付いた表）",
+    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtJQTafG1rydauC_Fs38Kp5rYglYScUErk-UFGOllPHx12l33UcnnL36jtEwQejegZt6WG5OyjPs-h/pubhtml",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "船名と、民兵とみる確かさ（High Confidence・Likely）を使う。AIS の識別番号は載せない"
+  },
+  {
+    "id": "AMTI-MIL-2024",
+    "kind": "web",
+    "title": "CSIS AMTI「Behind the Curtain: An Update on Hainan’s Maritime Militia」",
+    "url": "https://amti.csis.org/behind-the-curtain-an-update-on-hainans-maritime-militia/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "CSIS-MIL-2021",
+    "kind": "web",
+    "title": "CSIS「Pulling Back the Curtain on China’s Maritime Militia」（2021-11）",
+    "url": "https://csis-website-prod.s3.amazonaws.com/s3fs-public/publication/211118_Poling_Maritime_Militia.pdf",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "前半（本文の初めの約半分）を読んだ"
+  },
+  {
+    "id": "CIMSEC-SANSHA-2016",
+    "kind": "web",
+    "title": "CIMSEC「Riding A New Wave of Professionalization and Militarization: Sansha City’s Maritime Militia」（2016）",
+    "url": "https://cimsec.org/riding-new-wave-professionalization-militarization-sansha-citys-maritime-militia/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "CMSI-CMR1",
+    "kind": "web",
+    "title": "米海軍大学 CMSI「China Maritime Report No. 1」（2017-03。全文を載せた頁）",
+    "url": "https://www.andrewerickson.com/2017/03/cmsi-china-maritime-report-1-chinas-third-sea-force-the-peoples-armed-forces-maritime-militia-tethered-to-the-pla/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "検索の抜粋で読んだ。排水量は長さ・幅・喫水から計算した推定と書いてある"
+  },
+  {
+    "id": "AE-SANSHA-00212",
+    "kind": "web",
+    "title": "内装会社の「58.5米灯光罩網漁船」の納入の案内（2015-12。研究者の頁の写し）",
+    "url": "https://www.andrewerickson.com/2017/03/china-open-source-example-shipyard-details-sansha-maritime-militia-vessel-with-weapons-and-equipment-room-and-ammunition-store/",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "RFA-MIL-2021",
+    "kind": "web",
+    "title": "RFA「Unmasking China’s Maritime Militia」（2021-05）",
+    "url": "https://www.rfa.org/english/special-reports/maritime-militia/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "DOD-CMPR-2024",
+    "kind": "web",
+    "title": "米国防総省「Military and Security Developments Involving the People’s Republic of China 2024」",
+    "url": "https://media.defense.gov/2024/Dec/18/2003615520/-1/-1/0/MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2024.PDF",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "米国政府の著作物",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "IPDF-202603",
+    "kind": "web",
+    "title": "Indo-Pacific Defense FORUM「Beijing’s South China Sea militia fleet largest ever, report says」（2026-03）",
+    "url": "https://ipdefenseforum.com/2026/03/beijings-south-china-sea-militia-fleet-largest-ever-report-says/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "AMTI の 2026-02 の報告を伝える記事"
+  },
+  {
+    "id": "AMTI-20220421",
+    "kind": "web",
+    "title": "CSIS AMTI「Three Rounds of Coercion in Philippine Waters」（2022）",
+    "url": "https://amti.csis.org/three-rounds-of-coercion-in-philippine-waters/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "PNA-1209568",
+    "kind": "web",
+    "title": "フィリピン通信「PCG: Active role of ‘Chinese militia’ in Ayungin confirmed」（2023-09）",
+    "url": "https://www.pna.gov.ph/articles/1209568",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "NT-20261022",
+    "kind": "web",
+    "title": "Newtalk「中國海上民兵大「換班」 24艘「瓊三沙漁」駛向南沙、黃岩島」（2026-10-22）",
+    "url": "https://newtalk.tw/news/view/2026-10-22/1067037",
+    "retrieved": "2026-12-24",
+    "lang": "zh-Hant",
+    "license": "著作物。値と事実だけを使う",
+    "note": "検索の抜粋で読んだ。米国の SeaLight の発表を伝える記事"
   }
 ]
