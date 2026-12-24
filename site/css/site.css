@@ -250,7 +250,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-cv { display: block; width: 100%; height: 100%; object-fit: cover; }
 .holo-open .holo-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 16px; color: #aab4bd; font-size: 12px; text-align: center; }
 .holo-open .holo-msg[hidden] { display: none; }
-.holo-tip { position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: 2px; background: #000a; color: #c4ccd3; font-size: 11px; line-height: 1.6; pointer-events: none; }
 .holo-open:hover .prof-zoom { color: var(--text); border-color: var(--accent-line); }
 .holo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .holo figcaption { padding: 6px 10px 8px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); }
@@ -271,19 +270,18 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-top { top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 24px calc(14px + env(safe-area-inset-left)); background: linear-gradient(#000b, transparent); }
 .holo-top h2 { margin: 10px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .holo-top .prof-x, .holo-bar button, .holo-bar .figsrc { pointer-events: auto; }
-.holo-top .prof-x, .holo-bar button, .holo-bar .figsrc > summary { min-height: 44px; padding: 0 14px; border: 1px solid #ffffff40; border-radius: 2px; background: #000a; color: #ececee; font: 14px var(--jp); letter-spacing: 0; }
+.holo-top .prof-x, .holo-bar button { min-height: 44px; padding: 0 14px; border: 1px solid #ffffff40; border-radius: 2px; background: #000a; color: #ececee; font: 14px var(--jp); letter-spacing: 0; }
 .holo-foot { bottom: 0; padding: 28px calc(10px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); background: linear-gradient(transparent, #000b); }
-.holo-hint { margin: 0 4px 10px; color: #c9ced4; font-size: 13px; line-height: 1.5; transition: opacity .3s; }
-.holo-touched .holo-hint { opacity: 0; }
-.hint-m { display: none; }
-@media (hover: hover) and (pointer: fine) { .hint-t { display: none; } .hint-m { display: inline; } }
 .holo-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
 .holo-rot { min-height: 44px; cursor: pointer; }
 .holo-reset, .holo-fs { cursor: pointer; }
 .holo-fs[hidden] { display: none; }
 .holo-bar button[aria-pressed="true"] { border-color: #ececee; background: #ffffff2e; }
+/* 出典は小さく、右の端に */
+.holo-bar .figsrc { margin-left: auto; }
+.holo-bar .figsrc > summary { min-height: 32px; padding: 0 6px; border: 0; background: none; color: #b9bfc6; font: 11px var(--jp); }
 .holo-bar .figsrc[open] { flex-basis: 100%; order: -1; padding: 0; border: 1px solid #ffffff40; background: #000d; }
-.holo-bar .figsrc[open] > summary { padding: 0 14px; border: 0; background: none; }
+.holo-bar .figsrc[open] > summary { padding: 0 14px; }
 .holo-src { max-height: 40dvh; overflow: auto; padding: 0 14px 12px; font-size: 13px; line-height: 1.6; }
 .credit { color: var(--muted); overflow-wrap: anywhere; }
 .lic { overflow-wrap: anywhere; }
@@ -509,7 +507,6 @@ html:not([data-src="show"]) #main .meta .src, html:not([data-src="show"]) #main 
   font: 600 9px/12px var(--mono); letter-spacing: .22em; color: var(--hud);
 }
 .holo-open .prof-zoom { right: 14px; top: 12px; padding: 6px 10px; background: #000b; border-color: var(--hud-dim); color: #ececee; font: 13px/1.4 var(--jp); }
-.holo-tip { left: 14px; bottom: 12px; font-size: 12px; }
 
 /* 図・写真の出典（畳む・1 行） */
 .holo figcaption, .prof figcaption { padding: 0; border-top: 1px solid var(--line); }
@@ -521,6 +518,9 @@ html:not([data-src="show"]) #main .meta .src, html:not([data-src="show"]) #main 
 .figsrc[open] > summary { padding: 0; }
 .figsrc > .holo-plan, .figsrc > .holo-note, .figsrc > .holo-cap, .figsrc > .prof-credit, .figsrc > div { font-size: 12px; }
 .photo figcaption { padding: 6px 8px; gap: 2px; }
+/* 立体の下の「出典」：小さく右の端に */
+.figsrc-s > summary { justify-content: flex-end; min-height: 26px; padding: 0 8px; font: 10.5px var(--jp); }
+.figsrc-s[open] > summary { padding: 0; }
 /* 写真の出典（畳む・1 行）：「写真の出典」・作者（長ければ省略記号）・利用条件の短い名・写っている物の確度の印。開くと credit・条文・元の頁・題・根拠 */
 .phsrc { font-size: 11px; min-width: 0; }
 .phsrc > summary { display: flex; align-items: center; gap: 6px; min-height: 34px; min-width: 0; cursor: pointer; list-style: none; color: var(--dim); }
@@ -694,3 +694,8 @@ body { min-height: 100vh; }
 .trow .tn > .chip { margin-left: 8px; vertical-align: 1px; }
 .glink { color: inherit; border-bottom: 1px dotted var(--line-2); }
 .glink:hover { color: var(--accent-text); text-decoration: none; border-color: var(--accent); }
+
+/* 航空機の長い頁：艦級の節と同じ見え方。見出しの右上の札だけ替える */
+.ac-book .bk-cls > .bk-h::after { content: "AIRCRAFT"; }
+/* 指で開いた枠では、「閉じる」に青い囲みを出さない（キーボードのときは出す） */
+@media (hover: none) { .prof-x:focus:not(:focus-visible), .toc-x:focus:not(:focus-visible) { outline: none; } .holo-top .prof-x:focus { outline: none; } }

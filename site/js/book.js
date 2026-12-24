@@ -78,7 +78,7 @@ export function locate(db, id, country = idCountry(id) ?? DEFAULT_COUNTRY) {
 // ---- 骨組み（どの節も見出しと空の中身。中身は見えてきた所から描く） ----
 
 /** claim の数（値の数。中身の高さの見込みに使う） */
-function claimCount(node) {
+export function claimCount(node) {
   if (Array.isArray(node)) return node.reduce((n, x) => n + claimCount(x), 0);
   if (node && typeof node === 'object') return 'v' in node && Array.isArray(node.src) ? 1 : Object.values(node).reduce((n, x) => n + claimCount(x), 0);
   return 0;
@@ -98,7 +98,7 @@ export const EST = {
   // 側面図：[図の幅, 畳んだ出典の行]。高さは 図の幅 × 図の縦横比 ＋ 畳んだ「図の出典」の行
   prof: { narrow: [390, 37], wide: [1230, 37] },
   // 立体：[絵の幅, 畳んだ出典の行]。出典と作り方は畳んであるので、文の長さに依らない
-  holo: { narrow: [390, 38], wide: [1230, 38] },
+  holo: { narrow: [390, 29], wide: [1230, 29] },
   // 解説（閉じた所）：[見出しと余白, 1 行の字数, 1 行の高さ, 「続きを読む」の字数]。広い画面は図の右の段に入る
   // 1 行の字数と高さは本文 15px（2026-12-23）のもの
   art: { narrow: [59, 30, 28, 6], wide: [63, 46, 28, 6] },
@@ -268,7 +268,7 @@ export function articleHtml(db, id) {
   return `<section class="sec art" data-k="art"><h2>解説</h2><p class="art-p">${esc(lead.v)}<span class="art-c">${confBadge(lead.conf)}</span>${artMeta(lead)}</p>${more}</section>`;
 }
 /** 解説の高さの見込み（閉じた所）：[見出しと「続きを読む」の行, 1 行の字数, 1 行の高さ]。本文は 1 節目だけを数える */
-function articleEstimate(db, id, [base, perLine, lineH, moreChars]) {
+export function articleEstimate(db, id, [base, perLine, lineH, moreChars]) {
   const secs = db.articles?.get(id);
   if (!secs?.length) return 0;
   const lines = (n) => Math.ceil(n / perLine);

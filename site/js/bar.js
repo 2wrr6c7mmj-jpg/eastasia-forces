@@ -1,13 +1,14 @@
 // 画面の下の帯（戻る・目次・前と次の艦級）と、目次の枠。
 // 帯は最初の画面のほかの全部の画面に出す（スマホで親指の届く所に「戻る」を置く）。長い頁では、いま読んでいる節の名と前後の矢印も出す。
 import { esc, join } from './html.js';
-import { hashOf, bookHref } from './route.js';
+import { hashOf, bookHref, hrefOf, countryParams } from './route.js';
 import { fmtN, firstValue } from './claims.js';
 import { COUNTRIES, EQ_KIND_JA, countryInfo } from './labels.js';
 import { nameOf } from './db.js';
 import { bookOrder, eqOrder } from './book.js';
+import { aircraftGroups } from './aircraft.js';
 import { classParts, primaryType, eqLabel, classLabel, shipLabel } from './names.js';
-import { norm, matches, classText, eqText, shipText, sortShips } from './parts.js';
+import { acText, norm, matches, classText, eqText, shipText, sortShips } from './parts.js';
 
 const ICON = {
   back: '<path d="M10 3 5 8 10 13"/>',
@@ -23,7 +24,7 @@ const icon = (k) => `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" str
 export function barHtml({ book, up }) {
   const back = `<a class="bar-back" href="${esc(up)}">${icon('back')}<span>戻る</span></a>`;
   if (!book) return `${back}<a class="bar-b" href="${hashOf('home')}">${icon('home')}<span>最初の画面</span></a><a class="bar-b" href="${hashOf('search')}">${icon('find')}<span>検索</span></a>`;
-  return `${back}<button type="button" class="bar-toc" aria-haspopup="dialog" aria-label="目次を開く">${icon('list')}<span class="bar-now">目次</span></button><button type="button" class="bar-s" data-step="-1" aria-label="前の艦級・装備">${icon('up')}</button><button type="button" class="bar-s" data-step="1" aria-label="次の艦級・装備">${icon('down')}</button>`;
+  return `${back}<button type="button" class="bar-toc" aria-haspopup="dialog" aria-label="目次を開く">${icon('list')}<span class="bar-now">目次</span></button><button type="button" class="bar-s" data-step="-1" aria-label="前へ">${icon('up')}</button><button type="button" class="bar-s" data-step="1" aria-label="次へ">${icon('down')}</button>`;
 }
 
 const row = (href, id, code, name, side, cur) => `<a class="trow" href="${esc(href)}" data-toc${id === cur ? ' aria-current="true"' : ''}><span class="tc">${esc(code)}</span><span class="tn">${esc(name)}</span><span class="tk">${side}</span></a>`;
@@ -32,8 +33,11 @@ const group = (title, rows) => (rows.length ? `<section class="toc-g"><h3>${esc(
 export const TOC_SHIPS = 30;
 
 /** 目次の中身：艦種ごとの艦級と、種類ごとの装備。q で絞ると、合う個艦も出す。cur はいま読んでいる節の ID */
-export function tocListHtml(db, country, q = '', cur = null) {
+export function tocListHtml(db, country, q = '', cur = null, kind = 'ship') {
   const text = norm(q).trim();
+  if (kind === 'aircraft') {
+    return join(aircraftGroups(db, country).map((g) => group(g.ja, g.list.filter((a) => matches(acText(a), text)).map((a) => row(hrefOf(a.id), a.id, '', nameOf(db, a.id), '', cur))))) || '<p class="none">該当なし</p>';
+  }
   const go = (id) => bookHref(id, country);
   const classes = bookOrder(db, country).map((g) => group(`${db.typeByCode.has(g.code) ? `${g.code} ` : ''}${g.ja}`, g.classes.filter((c) => matches(classText(db, c), text)).map((c) => {
     const { nato, local } = classParts(c);
@@ -59,11 +63,12 @@ export function tocListHtml(db, country, q = '', cur = null) {
 }
 
 /** 目次の枠の中身 */
-export function tocHtml(db, country, cur) {
-  return `<div class="toc-h"><h2 id="toc-title">${esc(countryInfo(country).title)}の目次</h2><button type="button" class="prof-x toc-x">閉じる ×</button></div>
-<nav class="toc-c" aria-label="国">${COUNTRIES.map((c) => `<a href="${esc(bookHref('top', c.code))}" data-toc${c.code === country ? ' aria-current="true"' : ''}>${esc(c.name)}</a>`).join('')}</nav>
-<label class="toc-q"><input type="search" placeholder="艦級・艦名・艦番号・装備で絞る" aria-label="目次を絞る" autocomplete="off" spellcheck="false"></label>
-<div class="toc-l">${tocListHtml(db, country, '', cur)}</div>`;
+export function tocHtml(db, country, cur, kind = 'ship') {
+  const ac = kind === 'aircraft';
+  return `<div class="toc-h"><h2 id="toc-title">${esc(ac ? `${countryInfo(country).name}の航空機` : countryInfo(country).title)}の目次</h2><button type="button" class="prof-x toc-x">閉じる ×</button></div>
+<nav class="toc-c" aria-label="国">${COUNTRIES.map((c) => `<a href="${esc(ac ? hashOf('aircraft', null, countryParams(c.code)) : bookHref('top', c.code))}" data-toc${c.code === country ? ' aria-current="true"' : ''}>${esc(c.name)}</a>`).join('')}</nav>
+<label class="toc-q"><input type="search" placeholder="${ac ? '機種の名前で絞る' : '艦級・艦名・艦番号・装備で絞る'}" aria-label="目次を絞る" autocomplete="off" spellcheck="false"></label>
+<div class="toc-l">${tocListHtml(db, country, '', cur, kind)}</div>`;
 }
 
 /** 画面の上の端（line）に掛かっている節の番号。tops は節の上の端を返す関数（節は上から順）。まだ無ければ -1 */

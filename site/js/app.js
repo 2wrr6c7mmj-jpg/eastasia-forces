@@ -1,12 +1,13 @@
 // 画面の起動：データを読み、# の変化で頁を描く。
 // 長い頁（#/book）は国ごとに骨組みだけを描き、節の中身は見えてきた所から描く。# で飛ぶときは、その節を先に描いてから飛ぶ。
 import { SITE_NAME, DATA_BASE, IMG_INDEX, PROFILE_INDEX, HOLO_INDEX, ARTICLE_DIR, ARTICLE_INDEX } from './config.js';
-import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf, bookHref, countryParams } from './route.js';
+import { parseHash, hashOf, upOf, canonicalHash, routeCountry, onBookOf, bookHref, hrefOf, countryParams } from './route.js';
 import { fillKeepingScroll, estimateFor } from './scroll.js';
 import { createBackNav } from './back.js';
 import { buildDb, DATA_FILES, nameOf, eqHome, addArticles, addAircraftArticles } from './db.js';
 import { render, RESULTS } from './views.js';
 import { bookBody, shipBody, locate } from './book.js';
+import { aircraftBody, locateAircraft } from './aircraft.js';
 import { missingHtml } from './media.js';
 import { onTipClick, closeTips, placeTip } from './tips.js';
 import { setupDisplay } from './display.js';
@@ -22,6 +23,10 @@ let db = null;
 let observer = null;
 /** 描いている長い頁の国 */
 let bookCountry = null;
+/** 描いている長い頁の種類：ship（艦級・装備）か aircraft（機種） */
+let bookKind = 'ship';
+/** その行き先が載る長い頁の種類（長い頁でなければ null） */
+const bookKindOf = (route) => (route.page === 'book' ? 'ship' : route.page === 'aircraft' && db.byId.has(route.id) ? 'aircraft' : null);
 /** 飛んだ直後の飛ぶ先（この要素の位置を保つ。読む人が動かしたら外す） */
 let pin = null;
 const unpin = () => { pin = null; };
@@ -110,7 +115,7 @@ function restoreInBook({ y, at }) {
 function fill(el) {
   if (!el || el.dataset.filled) return;
   // 立体を見張り始めるのは送った後（WebGL の無い端末では、その場で側面図に替えて、替えた分を自分で送る）
-  fillKeepingScroll(el, bookBody(db, el.dataset.fill, bookCountry), window, {
+  fillKeepingScroll(el, bookKind === 'aircraft' ? aircraftBody(db, el.dataset.fill) : bookBody(db, el.dataset.fill, bookCountry), window, {
     ref: pin,
     prepare: () => {
       el.dataset.filled = '1';
@@ -154,7 +159,7 @@ function setupBook() {
 
 /** 本の中の ID へ飛ぶ（節を先に描き、個艦なら行を開く） */
 function jump(id) {
-  const loc = locate(db, id, bookCountry);
+  const loc = bookKind === 'aircraft' ? locateAircraft(db, id, bookCountry) : locate(db, id, bookCountry);
   if (!loc) {
     window.scrollTo(0, 0);
     return;
@@ -223,7 +228,7 @@ function draw() {
   landed = -1;
   closeTips(document);
   // 同じ国の長い頁の中の行き来は描き直さず、飛ぶだけ
-  if (route.page === 'book' && main.dataset.view === 'book' && bookCountry === routeCountry(route)) {
+  if (main.dataset.view === 'book' && bookKind === bookKindOf(route) && bookCountry === routeCountry(route)) {
     document.title = route.id ? `${nameOf(db, route.id)}｜${SITE_NAME}` : SITE_NAME;
     const seen = takeRemembered();
     if (!seen || !restoreInBook(seen)) {
@@ -237,6 +242,7 @@ function draw() {
   main.innerHTML = r.html;
   main.dataset.view = r.book ? 'book' : route.page;
   bookCountry = r.book ? r.country : null;
+  bookKind = r.kind ?? 'ship';
   document.title = r.title ? `${r.title}｜${SITE_NAME}` : SITE_NAME;
   const seen = takeRemembered();
   window.scrollTo(0, r.book ? 0 : seen?.y ?? 0);
@@ -247,7 +253,6 @@ function draw() {
     observer?.disconnect();
     secs = [];
   }
-  if (route.page === 'aircraft') { resetHolo(); observeHolos(main); }
   setBack(route);
   // 検索の頁は、開いたらすぐ打てるようにする
   if (route.page === 'search' && !route.params.q) main.querySelector('input[type="search"]')?.focus();
@@ -266,7 +271,7 @@ function drawBar(route, up) {
   bar.hidden = !up;
   document.body.classList.toggle('has-bar', !!up);
   if (!up) return;
-  const book = route.page === 'book';
+  const book = main.dataset.view === 'book';
   bar.classList.toggle('bar-book', book);
   bar.innerHTML = barHtml({ book, up });
   shown = undefined;
@@ -301,7 +306,7 @@ function stepTo(d) {
   const el = secs[secIndex() + d];
   if (!el) return;
   const { eafY, eafAt, ...rest } = history.state ?? {};
-  history.replaceState(rest, '', bookHref(el.id, bookCountry));
+  history.replaceState(rest, '', hrefOf(el.id, bookCountry));
   curHash = location.hash;
   document.title = `${nameOf(db, el.id)}｜${SITE_NAME}`;
   jump(el.id);
@@ -333,7 +338,7 @@ function openToc() {
       draw();
     });
     dlg.addEventListener('input', (ev) => {
-      dlg.querySelector('.toc-l').innerHTML = tocListHtml(db, bookCountry, ev.target.value, secs[secIndex()]?.id ?? null);
+      dlg.querySelector('.toc-l').innerHTML = tocListHtml(db, bookCountry, ev.target.value, secs[secIndex()]?.id ?? null, bookKind);
       dlg.querySelector('.toc-l').scrollTop = 0;
     });
     dlg.addEventListener('close', () => {
@@ -344,7 +349,7 @@ function openToc() {
   toc = { dlg, byHistory: false };
   const { eafY, eafAt, ...st } = history.state ?? {};
   history.pushState({ ...st, eafToc: 1 }, '');
-  dlg.innerHTML = tocHtml(db, bookCountry, secs[secIndex()]?.id ?? null);
+  dlg.innerHTML = tocHtml(db, bookCountry, secs[secIndex()]?.id ?? null, bookKind);
   dlg.showModal();
   // 枠が開いたら、いま読んでいる節の行を真ん中に見せる（文字の欄には移さない：スマホでキーボードが出て一覧が隠れる）
   dlg.querySelector('.toc-x').focus();

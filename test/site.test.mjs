@@ -19,6 +19,7 @@ import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../si
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT, pageHref, processedText, PROCESSED_SHORT } from '../site/js/media.js';
+import { aircraftBody } from '../site/js/aircraft.js';
 import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
@@ -473,7 +474,7 @@ test('写真：頁に出る写真はどれも credit 付き', () => {
   const d = db();
   for (const [id, list] of d.mediaFor) {
     if (!d.byId.has(id) || /-ship-/.test(id)) continue; // 個艦の行には写真を出さない
-    const html = page(hrefOf(id)).html;
+    const html = /-ac-/.test(id) ? aircraftBody(d, id) : page(hrefOf(id)).html;
     for (const m of list) assert.ok(html.includes(esc(m.credit)), `${id} の頁に ${m.id} の credit が無い`);
     assert.equal(countOf(html, '<figure class="photo">'), countOf(html, 'class="credit"'));
   }
@@ -1579,7 +1580,7 @@ test('長い頁：500 隻を一度に描かない。骨組みには個艦の行�
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /new IntersectionObserver/);
   // 描いて伸びた分は 1 度だけ送る（site/js/scroll.js の fillKeepingScroll が scrollDelta で送る）
-  assert.match(app, /fillKeepingScroll\(el, bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{\n\s+ref: pin,/);
+  assert.match(app, /fillKeepingScroll\(el, bookKind === 'aircraft' \? aircraftBody\(db, el\.dataset\.fill\) : bookBody\(db, el\.dataset\.fill, bookCountry\), window, \{\n\s+ref: pin,/);
   const scroll = readFileSync(join(ROOT, 'site/js/scroll.js'), 'utf8');
   assert.match(scroll, /const d = scrollDelta\(\{ refTopBefore, refTopAfter: r\?\.getBoundingClientRect\(\)\.top, top, heightBefore, heightAfter: el\.offsetHeight \}\);\n\s+if \(d\) win\.scrollBy\(0, d\);\n\s+after\?\.\(el\);/);
   assert.match(readFileSync(join(ROOT, 'site/css/site.css'), 'utf8'), /overflow-anchor: none/); // ブラウザの自動の詰めと二重にしない
@@ -2038,7 +2039,7 @@ test('国：出典の記号は、その国の長い頁の巻末へ飛ぶ。国�
   assert.ok(!jpSrc.includes('id="s-WE-055"'));
   assert.equal(locate(d, 'WE-055', 'JP'), null);
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
-  assert.match(app, /route\.page === 'book' && main\.dataset\.view === 'book' && bookCountry === routeCountry\(route\)/);
+  assert.match(app, /main\.dataset\.view === 'book' && bookKind === bookKindOf\(route\) && bookCountry === routeCountry\(route\)/);
   assert.match(app, /bookBody\(db, el\.dataset\.fill, bookCountry\)/);
   assert.match(app, /locate\(db, id, bookCountry\)/);
 });
@@ -2426,7 +2427,7 @@ test('出典の折りたたみ：どの頁でも、出典・利用条件・作�
       for (const cls of ['credit', 'prof-credit', 'holo-plan', 'holo-note']) {
         for (const m of html.matchAll(new RegExp(`<div class="${cls}"`, 'g'))) {
           const before = html.slice(0, m.index);
-          assert.ok(before.lastIndexOf('<details class="phsrc">') > before.lastIndexOf('</figure>') || before.lastIndexOf('<details class="figsrc">') > before.lastIndexOf('</figure>'), `${country}：.${cls} が畳みの外にある`);
+          assert.ok(before.lastIndexOf('<details class="phsrc">') > before.lastIndexOf('</figure>') || before.lastIndexOf('<details class="figsrc') > before.lastIndexOf('</figure>'), `${country}：.${cls} が畳みの外にある`);
         }
       }
     }
