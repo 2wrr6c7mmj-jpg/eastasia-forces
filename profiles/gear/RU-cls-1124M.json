@@ -10,13 +10,6 @@
    ]
   },
   {
-   "list": "armament",
-   "name": "30 mm",
-   "nodes": [
-    "eq-ak630"
-   ]
-  },
-  {
    "equipment": "RU-eq-MR-123",
    "nodes": [
     "eq-bass-tilt"
@@ -38,6 +31,12 @@
    "equipment": "RU-eq-Osa-M",
    "nodes": [
     "eq-sa-n-4"
+   ]
+  },
+  {
+   "equipment": "RU-eq-AK-630",
+   "nodes": [
+    "eq-ak630"
    ]
   }
  ]

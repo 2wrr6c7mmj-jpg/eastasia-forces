@@ -1,7 +1,7 @@
 // 光る装備：拡大した立体の下に並べる装備の札と、押した装備の名前・性能の札（HTML を組むだけ。光らせるのは js/lit3d.js、繋ぎは js/holo.js）。
 // どの部分がどの装備かは、公開の出力の holo/<艦級>.parts.<hash>.json（scripts/gear.mjs が profiles/gear から作る）。
 import { esc } from './html.js';
-import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, rangeCompatible, roleChip } from './claims.js';
+import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, periodText, rangeCompatible, roleChip } from './claims.js';
 import { PERF_FIELDS } from './labels.js';
 import { fGear, targetText } from './parts.js';
 import { eqLabel } from './names.js';
@@ -82,7 +82,10 @@ function perfText(k, claims) {
 }
 /** 装備の性能の要点（3 つまで）：[{ label: '射程', role: '1 門', text: '3〜4 km（空中目標）', split, conf }]。値が無ければ空 */
 export function perfDigest(e) {
-  const all = DIGEST.filter((k) => e.perf?.[k]?.length).map((k) => perfText(k, e.perf[k])).filter(Boolean);
+  // 前提が、その装備自身の名（YJ-62 の「YJ-62」）か項目の名（「口径」）と同じ値は、前提の無い値と同じに扱う
+  const own = new Set(e.names ? eqLabel(e).split(/[\s（）]+/) : []);
+  const plain = (k) => e.perf[k].map((c) => (c.role && (own.has(c.role) || c.role === FIELD.get(k)?.[1]) ? { ...c, role: undefined } : c));
+  const all = DIGEST.filter((k) => e.perf?.[k]?.length).map((k) => perfText(k, plain(k))).filter(Boolean);
   return all.filter((t, i) => all.findIndex((x) => x.label === t.label) === i).slice(0, 3); // 単位違いの同じ項目（km と m の射程）は 1 つ
 }
 const perfHtml = (t) => `<span class="lit-k">${esc(t.label)}</span> ${t.role ? `${roleChip(t.role)} ` : ''}${esc(t.text)}${t.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(t.conf)}`;
@@ -93,7 +96,7 @@ const perfHtml = (t) => `<span class="lit-k">${esc(t.label)}</span> ${t.role ? `
  */
 export function rowValues(all, name) {
   const out = [], push = (c, o) => {
-    const key = JSON.stringify([c.v, c.qualifier ?? '', c.item ?? '', o.option ?? '']), have = out.find((x) => x.key === key);
+    const key = JSON.stringify([c.v, c.qualifier ?? '', c.item ?? '', c.from ?? '', c.to ?? '', o.option ?? '']), have = out.find((x) => x.key === key);
     if (!have) { out.push({ key, c, item: c.item, role: c.role, confs: [c.conf], ...o }); return; }
     have.confs.push(c.conf);
     if (c.role && have.role && !have.role.split('・').includes(c.role)) have.role += `・${c.role}`;
@@ -130,8 +133,9 @@ export function litCardHtml(db, cls, lit, item) {
     return vals.map((x) => {
       const key = (x.c.equipment ?? []).join(), html = gear({ ...x.c.v, section: undefined }, x.c), again = key && seen.has(key);
       seen.add(key);
-      const tags = `${vals.length > 1 && x.item && x.item !== r.name ? `<span class="item">${esc(x.item)}</span> ` : ''}${x.option ? `<span class="chip chip-opt">${esc(x.option)}</span> ` : ''}${x.role ? `${roleChip(x.role)} ` : ''}`;
-      return `<div class="lit-n">${tags}${again ? html.replace(/ <a class="eqlink"[^>]*>[^<]*<\/a>/g, '') : html}${x.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(x.conf)}</div>`;
+      const tags = `${(vals.length > 1 || x.split) && x.item && x.item !== r.name ? `<span class="item">${esc(x.item)}</span> ` : ''}${x.option ? `<span class="chip chip-opt">いずれか：${esc(x.option)}</span> ` : ''}${x.role ? `${roleChip(x.role)} ` : ''}`;
+      const per = periodText(x.c.from, x.c.to);
+      return `<div class="lit-n">${tags}${again ? html.replace(/ <a class="eqlink"[^>]*>[^<]*<\/a>/g, '') : html}${per ? ` <span class="per">${esc(per)}</span>` : ''}${x.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(x.conf)}</div>`;
     }).join('');
   };
   const rows = item.rows.map((r) => {

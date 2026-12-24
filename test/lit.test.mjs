@@ -125,6 +125,9 @@ test('札の性能：3 つまで。割れは並べて割れと書き、前提（
   const mix = perfDigest({ perf: { range_km: [c({ value: 50 }, { role: ns }), c({ value: 80 }, { role: '最大' }), c({ value: 90 })] } })[0];
   assert.deepEqual([mix.role, mix.text], ['', '90 km ほか']);
   assert.equal(perfDigest({ perf: { range_km: [c({ value: 50 }, { role: ns }), c({ value: 80 }, { role: '最大' })] } })[0].role, '最大');
+  // 前提が装備自身の名の値は、前提の無い値と並べる（YJ-62 の射程 400 km と 300 km は割れ）
+  const yj = perfDigest(raw.equipment.find((e) => e.id === 'CN-eq-YJ-62')).find((x) => x.label === '射程');
+  assert.ok(yj.split && yj.role === '' && /400/.test(yj.text) && /300/.test(yj.text), yj.text);
   const twin = raw.equipment.find((e) => e.perf?.rate_rpm?.length && e.perf.rate_rpm.every((x) => /1 門/.test(x.role ?? '')));
   assert.match(perfDigest(twin).find((x) => x.label === '発射速度').role, /1 門/);
 });
@@ -142,8 +145,11 @@ test('札の名前と数：同じ名の値を全部並べる（前後の VLS・�
   assert.match(card('US-cls-DDG51-III', /^Mk 41/), /Mk 41 VLS（前部）.*32 セル.*Mk 41 VLS（後部）.*64 セル/);
   assert.match(card('CN-cls-054B', /^H\/AKJ-16/), /1・2 番艦.*32 セル.*3 番艦以降.*48 セル/);
   assert.match(card('KR-cls-KDX-III', /^SSM-700K/), /×4 .*割れ.*×2 .*割れ/);
-  assert.match(card('TW-cls-chengkung', /雄風/), /雄風二型 ×4 .*雄風二型 8 雄風二型 ×8/);
+  assert.match(card('TW-cls-chengkung', /雄風/), /雄風二型 ×4 .*いずれか：雄風二型 8 雄風二型 ×8/);
   assert.match(card('US-cls-DDG51-IIA', /^ファランクス/), /DDG-79〜84 .*×2 .*DDG-85 以降 .*×1/);
+  // 割れの相手が別の名のときは、何の割れかが分かるよう、まとまりの名を出す
+  assert.match(card('TW-cls-chengkung', /^Mk 75/), /76 mm Mk 75 76 mm 砲.*割れ/);
+  assert.match(card('CN-cls-054', /^HQ-10/), /2020/, '載せ替えの期間');
   // 全部の艦級で、一覧の行の数字が札にもある
   for (const [id, f] of files) {
     const lit = litItems(db, id, f), cls = rows.get(id);
