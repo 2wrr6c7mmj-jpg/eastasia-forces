@@ -7,7 +7,7 @@ import { join, relative, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { pinyinToKana, natoToKana, splitPinyin, syllableCount, hanziCount } from './kana.mjs';
-import { isPdfUrl } from './fetch-images.mjs';
+import { isPdfUrl, isDirectImageUrl } from './fetch-images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMA_DIR = join(ROOT, 'schema');
@@ -186,6 +186,7 @@ const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 export const TOP_UNITS = [
   'CN-unit-cmc',
   'CN-unit-plan',
+  'CN-unit-ccg',
   'JP-unit-jmsdf',
   'TW-unit-rocn',
   'KR-unit-rokn',
@@ -512,14 +513,24 @@ export function checkData(data, files = {}, options = {}) {
     else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
   });
 
-  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）がすべて先で、補助艦艇（auxiliary）が後
+  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）の順
   const typeCodes = new Set();
   let auxFrom = null;
+  let cgFrom = null;
   data.shipTypes.forEach((t, i) => {
     if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
     typeCodes.add(t.code);
     if (t.category === 'auxiliary' && auxFrom === null) auxFrom = t.code;
     if (t.category === 'combatant' && auxFrom !== null) err('shipTypes', `/${i}/category`, `戦闘艦艇の ${t.code} が補助艦艇（${auxFrom} から）の後にある`);
+    if (t.category === 'coast_guard' && cgFrom === null) cgFrom = t.code;
+    if (t.category === 'auxiliary' && cgFrom !== null) err('shipTypes', `/${i}/category`, `補助艦艇の ${t.code} が海警（${cgFrom} から）の後にある`);
+  });
+  // 海警の艦種は沿岸警備の軍種の艦級だけが、ほかの艦種は沿岸警備でない艦級だけが使う
+  const cgCodes = new Set(data.shipTypes.filter((t) => t.category === 'coast_guard').map((t) => t.code));
+  data.classes.forEach((c, i) => {
+    (c.type ?? []).forEach((t, j) => {
+      if (typeCodes.has(t.v) && cgCodes.has(t.v) !== (c.service === 'coast_guard')) err('classes', `/${i}/type/${j}/v`, `艦種 ${t.v} の区分と軍種（${c.service}）が合わない：${c.id}`);
+    });
   });
 
   // 4. ID が全体で重ならず、接頭辞の国が country と合う
@@ -1523,6 +1534,8 @@ function checkMedia(data, ids, rowsById, now, options, err) {
             err('media', `/${i}/credit`, 'PDL1.0 の credit は「出典：〇〇ウェブサイト（元の URL）、PDL1.0（規約の URL）」の形にする（出典名を書く）');
           } else if (m.author === '防衛省統合幕僚監部' && name !== '防衛省統合幕僚監部ウェブサイト') {
             err('media', `/${i}/credit`, `統幕の写真の出典名は「防衛省統合幕僚監部ウェブサイト」にする：${name}`);
+          } else if (m.author === '海上保安庁' && name !== '海上保安庁ホームページ') {
+            err('media', `/${i}/credit`, `海上保安庁の写真の出典名は「海上保安庁ホームページ」にする：${name}`);
           }
         }
       }
@@ -1572,9 +1585,15 @@ function checkMedia(data, ids, rowsById, now, options, err) {
       }
     } else {
       if (m.image_url === undefined) err('media', `/${i}`, '画像の URL（image_url）も PDF の中の画像（pdf_image）も無い');
-      // 1 つの PDF に写真が何枚もあるので、頁の重なりは Commons などの行でだけ見る
-      if (seenPage.has(m.page_url)) err('media', `/${i}/page_url`, `同じ頁の写真の行が重なる：${m.page_url}（${seenPage.get(m.page_url)}）`);
-      seenPage.set(m.page_url, m.id);
+      // 公開のときに取り込めるのは、Commons と、許した置き場（fetch-images.mjs の DIRECT_IMAGE_RES）の画像だけ
+      const direct = isDirectImageUrl(m.image_url);
+      if (options.publish && m.image_url !== undefined && !direct && !COMMONS_UPLOAD_RE.test(m.image_url)) {
+        err('media', `/${i}/image_url`, `取り込める置き場の画像でない：${m.image_url}`);
+      }
+      // 1 つの PDF・1 つの頁に写真が何枚もある（統幕の PDF・海上保安レポート）ので、頁の重なりは Commons などの行でだけ見る。許した置き場の写真は画像の URL の重なりを見る
+      const page = direct ? m.image_url : m.page_url;
+      if (seenPage.has(page)) err('media', `/${i}/${direct ? 'image_url' : 'page_url'}`, `同じ${direct ? '画像' : '頁の写真'}の行が重なる：${page}（${seenPage.get(page)}）`);
+      seenPage.set(page, m.id);
     }
     if (options.publish) {
       for (const key of ['page_url', 'image_url', 'origin_url']) {

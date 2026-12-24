@@ -48,8 +48,10 @@ export function rowList(items, cls = '') {
 function classRow(db, c, href) {
   const { nato, local } = classParts(c);
   const cn = !c.country || c.country === 'CN';
-  const code = cn ? String(local).replace(/型$/, '') : primaryType(c) ?? '';
-  const name = cn ? (nato ? `${nato}級` : `${local}`) : classLabel(c);
+  // 型式の無い海警の船は、左を艦種の記号にし、名前に呼び方を添える
+  const plain = cn && c.service === 'coast_guard' && !/^[0-9A-Z]+[Ⅰ-Ⅻ]?型$/.test(local);
+  const code = cn && !plain ? String(local).replace(/型$/, '') : primaryType(c) ?? '';
+  const name = cn && !plain ? (nato ? `${nato}級` : `${local}`) : classLabel(c);
   return { href, code: esc(code), name: esc(name), count: (db.shipsByClass.get(c.id) ?? []).length };
 }
 
@@ -70,7 +72,8 @@ function shipChips(db, ships) {
 // ---- 国 ----
 
 /** 国の最上位の部隊（parent の無い部隊） */
-const topUnit = (db, country) => db.units.find((u) => u.country === country && !u.parent)?.id ?? null;
+const topUnits = (db, country) => db.units.filter((u) => u.country === country && !u.parent).map((u) => u.id);
+const topUnit = (db, country) => topUnits(db, country)[0] ?? null;
 /** 国の艦番号のある個艦 */
 const hullShips = (db, country) => countryScope(db, country).ships.filter((s) => hullOf(db, s) !== null);
 
@@ -134,7 +137,7 @@ export function pathExample(db, country, key) {
 /** 国ごとの数（艦級・個艦・装備） */
 export function countryCounts(db, country) {
   const s = countryScope(db, country);
-  return { classes: s.classes.length, ships: s.ships.length, equipment: s.equipment.length };
+  return { classes: s.classes.length, ships: s.ships.length, equipment: s.equipment.length, coastGuard: s.ships.filter((x) => x.service === 'coast_guard').length };
 }
 
 // ---- 最初の画面 ----
@@ -153,18 +156,24 @@ function acPath(db, country) {
   return list.length ? `<a class="path" href="${esc(hashOf('aircraft', null, countryParams(country)))}"><span class="t">航空機から</span><span class="ex">${esc(list.slice(0, 3).map((a) => nameOf(db, a.id)).join('・'))}</span></a>` : '';
 }
 
+/** 海警の艦級の一覧への行（海警の艦級のある国だけ） */
+function cgPath(db, country) {
+  const g = bookOrder(db, country).find((x) => db.typeByCode.get(x.code)?.category === 'coast_guard');
+  return g ? `<a class="path" href="${findHref({ by: 'type', type: g.code }, country)}"><span class="t">海警から</span><span class="ex">${esc(g.classes.slice(0, 3).map((c) => classParts(c).nato ?? classLabel(c)).map((x) => `${x}級`).join('・'))} …</span></a>` : '';
+}
+
 export function home(db, route = { params: {} }) {
   const country = routeCountry(route);
   const n = countryCounts(db, country);
   const ctys = `<nav class="ctys" aria-label="国">${COUNTRIES.map((c) => `<a class="cty" href="${esc(hashOf('home', null, countryParams(c.code)))}"${c.code === country ? ' aria-current="true"' : ''}>${esc(c.name)}<span class="fn">${fmtN(countryCounts(db, c.code).ships)} 隻</span></a>`).join('')}</nav>`;
-  const counts = [`艦級 ${fmtN(n.classes)}`, `個艦 ${fmtN(n.ships)}`, n.equipment ? `装備 ${fmtN(n.equipment)}` : ''].filter(Boolean).join('・');
+  const counts = [`艦級 ${fmtN(n.classes)}`, n.coastGuard ? `個艦 ${fmtN(n.ships)}（海軍 ${fmtN(n.ships - n.coastGuard)}・海警 ${fmtN(n.coastGuard)}）` : `個艦 ${fmtN(n.ships)}`, n.equipment ? `装備 ${fmtN(n.equipment)}` : ''].filter(Boolean).join('・');
   // 題の下：使い方（ほかのサイトへの link は上の帯だけに置く）
   const links = `<nav class="homelinks" aria-label="案内"><a href="${hashOf('guide')}">使い方</a></nav>`;
   const html = `<header class="ph-head"><h1>${esc(SITE_NAME)}</h1>${links}</header>
 <form class="filters gsearch" data-go="search" data-live="home-hits" role="search">${searchBox(route.params.q ?? '', '艦名・艦番号・装備（055、南昌、HHQ-9）')}</form>
 <div id="home-hits">${route.params.q ? homeHits(db, route.params) : ''}</div>
 ${ctys}
-<nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}${acPath(db, country)}</nav>
+<nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}${acPath(db, country)}${cgPath(db, country)}</nav>
 <nav class="paths" aria-label="立体で見る"><a class="path" href="${hashOf('fleet')}"><span class="t">編隊</span><span class="ex">統幕の発表の艦を並べる</span></a><a class="path" href="${hashOf('size')}"><span class="t">大きさ比べ</span><span class="ex">艦と航空機を同じ縮尺で</span></a></nav>
 <p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>`;
   return { title: '', html };
@@ -214,8 +223,20 @@ export const typeShipCount = (db, g) => new Set(g.classes.flatMap((c) => (db.shi
 export function typeList(db, order, href) {
   return Object.entries(CATEGORY_JA).map(([cat, title]) => {
     const rows = order.filter((g) => db.typeByCode.get(g.code)?.category === cat);
-    return step(title, rows.length ? `<div class="tlist">${rows.map((g) => `<a class="trow" href="${href({ type: g.code })}"><span class="tc">${esc(g.code)}</span><span class="tn">${esc(g.ja)}</span><span class="tk">${fmtN(typeShipCount(db, g))} 隻</span></a>`).join('')}</div>` : '');
+    const list = step(title, rows.length ? `<div class="tlist">${rows.map((g) => `<a class="trow" href="${href({ type: g.code })}"><span class="tc">${esc(g.code)}</span><span class="tn">${esc(g.ja)}</span><span class="tk">${fmtN(typeShipCount(db, g))} 隻</span></a>`).join('')}</div>` : '');
+    return cat === 'coast_guard' && rows.length ? list + movedToCoastGuard(db, rows[0].classes[0].country) : list;
   }).join('');
+}
+
+/** 海軍から海警へ移った艦の、艦級ごとの一覧。行は海軍のままなので、海警の隻数には数えない */
+export function movedToCoastGuard(db, country) {
+  const by = new Map();
+  for (const s of countryScope(db, country).ships) {
+    if (!(s.transferred_to ?? []).some((c) => c.v.country === country && c.v.service === 'coast_guard')) continue;
+    const cls = db.byId.get(firstValue(s.class));
+    if (cls) by.set(cls, (by.get(cls) ?? 0) + 1);
+  }
+  return by.size ? step('海軍から海警へ移った艦', rowList(sortClasses(db, [...by.keys()]).map((c) => ({ ...classRow(db, c, esc(bookHref(c.id, country))), count: by.get(c) })))) : '';
 }
 
 /** 艦級を選んだ後：艦級の節へ・個艦の札 */
@@ -370,14 +391,17 @@ function byBase(db, p, country) {
 
 // 部隊から：その国の最上位の部隊から木を辿る
 function byUnit(db, p, country) {
-  const top = topUnit(db, country);
+  const tops = topUnits(db, country);
   const u0 = db.byId.get(p.unit);
-  const cur = u0 && /-unit-/.test(u0.id) && u0.country === country ? u0.id : top;
+  const cur = u0 && /-unit-/.test(u0.id) && u0.country === country ? u0.id : tops[0];
   if (!cur) return { body: '<p class="none">部隊がありません</p>' };
   const href = (unit) => findHref({ by: 'unit', unit }, country);
   const shipsUnder = (id) => [...new Map([...unitDescendants(db, id)].flatMap((u) => db.shipsByUnit.get(u) ?? []).map((s) => [s.id, s])).values()];
+  // 最上位の部隊が 2 つ以上ある国（中国の海軍と海警）は、まずそれを選ぶ
+  if (tops.length > 1 && cur !== u0?.id) return { body: step('部隊', rowList(tops.map((id) => ({ href: href(id), name: esc(nameOf(db, id)), count: shipsUnder(id).length })))) };
   const path = [...unitPath(db, cur), db.byId.get(cur)];
   const conds = path.slice(1).map((u, i) => cond(esc(nameOf(db, u.id)), href(path[i].id)));
+  if (tops.length > 1) conds.unshift(cond(esc(nameOf(db, path[0].id)), findHref({ by: 'unit' }, country)));
   const kids = (db.unitChildren.get(cur) ?? []).map((u) => [u, shipsUnder(u.id).length]);
   const ships = shipsUnder(cur);
   const direct = db.shipsByUnit.get(cur) ?? [];

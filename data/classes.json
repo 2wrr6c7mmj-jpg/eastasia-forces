@@ -21420,6 +21420,3790 @@
     "note": "番号は 2010 年代初めの資料による。その後の改番・退役は確かめられていない"
   },
   {
+    "id": "CN-cls-ccg-zhaotou",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "12000吨级海警船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaotou",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオトウ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaotou」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1万2千トン級",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2 隻（2901 舟山・5901 南沙）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 12000,
+          "src": [
+            "WZ-CCGSHIPS",
+            "WE-ZHAOTOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_light_t": [
+        {
+          "v": 10000,
+          "src": [
+            "WE-ZHAOTOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 165,
+          "src": [
+            "ONI-CCG-2024",
+            "WE-ZHAOTOU"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 164.89,
+          "src": [
+            "WE-NANSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 175,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 20,
+          "src": [
+            "WE-ZHAOTOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WE-ZHAOTOU",
+            "WE-NANSHA",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 15000
+          },
+          "src": [
+            "WE-ZHAOTOU"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "推定の値。同じ頁は「1万海里を超える」とも書く"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "WE-ZHAOTOU",
+          "WE-NANSHA",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲",
+          "count": 2
+        },
+        "src": [
+          "WE-ZHAOTOU",
+          "WE-NANSHA",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "機関銃",
+          "count": 2
+        },
+        "src": [
+          "WE-ZHAOTOU",
+          "WE-NANSHA",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "Z-8",
+          "count": 2
+        },
+        "src": [
+          "WE-ZHAOTOU",
+          "WE-NANSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "WE-ZHAOTOU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-ccg-501",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "501型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "501型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "1 隻（2503 朱家尖）"
+      }
+    ],
+    "note": "中国語版ウィキペディアの一覧だけに載る。寸法と排水量は書かれていない。ONI の 2024 年版の識別ガイドには無い"
+  },
+  {
+    "id": "CN-cls-ccg-zhaokai",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "301型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "KT-ZHAOKAI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaokai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオカイ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaokai」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "301型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "KT-ZHAOKAI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "14 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 134,
+          "src": [
+            "KT-ZHAOKAI"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 140,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "KT-ZHAOKAI は、この 140 m を識別ガイドが出た時点の仮の値とみて、実際は 134 m とする"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "KT-ZHAOKAI"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "KT-ZHAOKAI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲（630 型の改良型）",
+          "count": 2
+        },
+        "src": [
+          "KT-ZHAOKAI"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "H/PJ-13B かとする"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "KT-ZHAOKAI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "KT-ZHAOKAI"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "054A型フリゲートの設計をもとにした巡視船。ONI の 2024 年版は 1306・3306・4306 と「ほかに新しい艦」と書く"
+  },
+  {
+    "id": "CN-cls-ccg-shuoshi2",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "5000吨级海警船",
+        "src": [
+          "WZ-CCGSHIPS",
+          "EW-1501"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuoshi II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シュオシーⅡ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shuoshi II」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "5000トン級",
+        "src": [
+          "WZ-CCGSHIPS",
+          "EW-1501"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "4 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 6470,
+          "src": [
+            "OC-1501"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 6400,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 5500,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 128.6,
+          "src": [
+            "OC-1501",
+            "EW-1501",
+            "SN-201803"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 129,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "OC-1501",
+            "EW-1501",
+            "SN-201803"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "OC-1501",
+            "EW-1501",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "OC-1501",
+            "EW-1501"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "EW-1501",
+          "EW-2501"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "海事局の巡視船「海巡01」をもとに設計された"
+  },
+  {
+    "id": "CN-cls-ccg-zhaoduan",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "818型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaoduan",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオドゥアン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaoduan」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "818型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "6 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3800,
+          "src": [
+            "WZ-CCGSHIPS",
+            "WZ-818"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 4000,
+          "src": [
+            "TKP-20260705"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "「4000 トン近く」と書く"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 134,
+          "src": [
+            "TKP-20260705",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 138,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15,
+          "src": [
+            "TKP-20260705"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "approx"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 27,
+          "src": [
+            "TKP-20260705",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 30,
+          "src": [
+            "WZ-818"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲 H/PJ-13",
+          "count": 2
+        },
+        "src": [
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "aircraft": [
+      {
+        "v": {
+          "name": "Z-9",
+          "count": 1
+        },
+        "src": [
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WZ-818"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "054A型フリゲートをもとにした巡視船。黄埔文沖が 4 隻、武昌が 2 隻を造った"
+  },
+  {
+    "id": "CN-cls-ccg-shucha2",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "4000吨级海警船（总长98米）",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "もとの設計の「海監50」（いまは海警の船ではない）と同じ大きさ"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shucha II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューチャーⅡ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shucha II」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "4000トン級・全長98 m",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "10 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3980,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 98,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG",
+            "WK-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.2,
+          "src": [
+            "WK-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WJ-CCG",
+            "WK-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-ccg-zhaojun",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "718B型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "SN-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaojun",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオジュン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaojun」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "718B型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "SN-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "9 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 2500,
+          "src": [
+            "WZ-CCGSHIPS",
+            "SN-718B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1750,
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 2700,
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 101,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 100,
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16.5,
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 27,
+          "src": [
+            "SN-718B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 25,
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6500
+          },
+          "src": [
+            "WJ-718B"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "WZ-CCGSHIPS",
+          "SN-718B",
+          "WJ-718B"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 単装機関砲 H/PJ-17",
+          "count": 2
+        },
+        "src": [
+          "SN-718B",
+          "WJ-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "ZH-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "ZH-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "後部に飛行甲板があり、格納庫は無い"
+  },
+  {
+    "id": "CN-cls-ccg-zhaoyu",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "3000吨级渔政型海警船",
+        "src": [
+          "PM-2302",
+          "NE-3000"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaoyu",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオユー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaoyu」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "3000トン級・漁政型",
+        "src": [
+          "PM-2302",
+          "NE-3000"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "12 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3000,
+          "src": [
+            "PM-2302",
+            "NE-3000"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 110,
+          "src": [
+            "ONI-CCG-2024",
+            "PM-2302",
+            "NE-3000",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14,
+          "src": [
+            "PM-2302",
+            "NE-3000"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 50,
+          "src": [
+            "NH-1301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "role": "乗員"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲",
+          "count": 1
+        },
+        "src": [
+          "PM-SENKAKU",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "漁業の取り締まりの部門が計画した船。飛行甲板と格納庫を持つ"
+  },
+  {
+    "id": "CN-cls-ccg-zhaochang",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "3000吨级渔政型海警船（电力推进）",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaochang",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオチャン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaochang」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "3000トン級・漁政型・電動推進",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（1304 衢山）"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 110,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲",
+          "count": 1
+        },
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "日本語版ウィキペディアはジャオユー級の改型とし、電動推進と書く"
+  },
+  {
+    "id": "CN-cls-ccg-zhaolai1",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "4000吨级海警船（总长99米）",
+        "src": [
+          "WZ-CCGSHIPS",
+          "SM-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaolai I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオライⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaolai I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "4000トン級・全長99 m",
+        "src": [
+          "WZ-CCGSHIPS",
+          "SM-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "4 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 5196,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 4400,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 99,
+          "src": [
+            "ONI-CCG-2024",
+            "SM-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.2,
+          "src": [
+            "SM-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.6,
+          "src": [
+            "SM-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "SM-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 19,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 12000
+          },
+          "src": [
+            "SM-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "EW-TAG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "救難にも使える船。ONI は救難船「海救111」の派生と書く"
+  },
+  {
+    "id": "CN-cls-ccg-zhaolai2",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "note": "ONI は救難船（WARS）と巡視船（WPS）の両方の記号を書く"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "救助舰",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaolai II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオライⅡ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaolai II」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "救難型・全長100 m",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2504 と、番号の分からない 2 番艦"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 100,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "中国語版ウィキペディアは 5501 も「救助艦」と書く。ONI の「2 番艦」と同じ船かは分からない"
+  },
+  {
+    "id": "CN-cls-ccg-haixun2",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "718型",
+        "src": [
+          "WE-HUYU",
+          "SN-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Haixun II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ハイシュンⅡ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Haixun II」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "718型",
+        "src": [
+          "WE-HUYU",
+          "SN-718B"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（1105 虎嶼）"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1617.5,
+          "src": [
+            "WE-HUYU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 1618,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1600,
+          "src": [
+            "SN-718B"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 92.59,
+          "src": [
+            "WE-HUYU",
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 95,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12,
+          "src": [
+            "WE-HUYU",
+            "SN-718B",
+            "PM-SENKAKU"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "37mm 砲",
+          "count": 1
+        },
+        "src": [
+          "WE-HUYU",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "機関銃",
+          "count": 2
+        },
+        "src": [
+          "WE-HUYU"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "公安部の海警部隊が使っていた船。後部に飛行甲板がある"
+  },
+  {
+    "id": "CN-cls-ccg-zhaogao",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1500吨级缉私舰",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaogao",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオガオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaogao」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1500トン級・密輸取り締まり型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 1660,
+          "src": [
+            "WZ-CCGSHIPS",
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1560,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 91.7,
+          "src": [
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 94,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12.3,
+          "src": [
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 単装機関砲 H/PJ-14",
+          "count": 1
+        },
+        "src": [
+          "PM-201608"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "税関の密輸取り締まりの部門が計画した船。中国語版ウィキペディアの艦級の表は 32601・13603・14608 の 3 隻とする"
+  },
+  {
+    "id": "CN-cls-ccg-101",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "101型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "101型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "5 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 1660,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "中国語版ウィキペディアの一覧だけに載る。寸法は書かれていない。同じ表は 1101 も数えるが、別の所では 1101 を 2023 年に退役とする"
+  },
+  {
+    "id": "CN-cls-ccg-zhaotim",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1500吨级渔政型海警船",
+        "src": [
+          "WZ-CCGSHIPS",
+          "PM-33115"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaotim",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオティム",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ピンインに無い綴りなので、規則でなく綴りのまま写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1500トン級・漁政型",
+        "src": [
+          "WZ-CCGSHIPS",
+          "PM-33115"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "10 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 1764,
+          "src": [
+            "WZ-CCGSHIPS",
+            "PM-33115",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 83.35,
+          "src": [
+            "PM-33115"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 83,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 11.6,
+          "src": [
+            "PM-33115"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "PM-33115"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min"
+        },
+        {
+          "v": 25,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 7000
+          },
+          "src": [
+            "PM-33115"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲",
+          "count": 1
+        },
+        "src": [
+          "PM-SENKAKU",
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "漁業の取り締まりの部門が計画した船。ONI の 2024 年版は 13 隻の番号を挙げる。このうち 3105・3106 は、中国語版ウィキペディアでは 056型から移った船の番号になっている。45005・45013・45036 はいまの番号が分からない。この 5 隻は個艦の行にしていない。2106 は中国語版に従って 101型の行に置いた"
+  },
+  {
+    "id": "CN-cls-ccg-shuwu",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1500吨级海监船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuwu",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューウー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shuwu」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1500トン級・海監型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 1740,
+          "src": [
+            "WE-HONGYING",
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 88,
+          "src": [
+            "ONI-CCG-2024",
+            "WE-HONGYING",
+            "WE-HAIAN",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12,
+          "src": [
+            "WE-HONGYING",
+            "WE-HAIAN"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.581,
+          "src": [
+            "WE-HAIAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "WE-HONGYING",
+            "WE-HAIAN",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6000
+          },
+          "src": [
+            "WE-HONGYING"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "src": [
+            "WE-HAIAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 50,
+          "src": [
+            "WE-HAIAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-HONGYING"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-ccg-shuke1",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级海监船（海监27）",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuke I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューコーⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shuke I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級・海監27",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（6101 千里）"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 76,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 16,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-ccg-shuke3",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级Ⅱ型海监船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuke III",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューコーⅢ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shuke III」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級Ⅱ型・海監型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "4 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": {
+            "min": 1317,
+            "max": 1350
+          },
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 1290,
+          "src": [
+            "WE-1123",
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1125,
+          "src": [
+            "WE-1126"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 77.39,
+          "src": [
+            "WE-1123",
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 77,
+          "src": [
+            "ONI-CCG-2024",
+            "WE-1126"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.4,
+          "src": [
+            "WE-1123",
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4,
+          "src": [
+            "WE-1123",
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WE-1123",
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min"
+        },
+        {
+          "v": 20,
+          "src": [
+            "WE-1126",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "src": [
+            "WE-1123",
+            "WE-HAIOU",
+            "WE-1126"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 43,
+          "src": [
+            "WE-HAIOU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        }
+      ]
+    },
+    "note": "ONI は全長 80 m の別の組もシューコーⅢ級と書く。そちらは省の海監の船が多く、ここには入れていない。日本語版・英語版ウィキペディアの一覧は 77 m の組をシューコーⅡ級とする"
+  },
+  {
+    "id": "CN-cls-ccg-shuyou",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级Ⅰ型海监船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuyou",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューヨウ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Shuyou」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級Ⅰ型・海監型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 1150,
+          "src": [
+            "WZ-CCGSHIPS",
+            "WE-YJS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 1111,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "日本語版ウィキペディアは同じ 1111 を総トン数とする"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 73.9,
+          "src": [
+            "WE-YJS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 74,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.2,
+          "src": [
+            "WE-YJS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.4,
+          "src": [
+            "WE-YJS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 16,
+          "src": [
+            "WE-YJS",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 5000
+          },
+          "src": [
+            "WE-YJS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "qualifier": "min"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "WE-YJS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "3 隻目は資料で割れる。ONI は 1117、中国語版ウィキペディアは 6102 とする"
+  },
+  {
+    "id": "CN-cls-ccg-zhaoming",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级渔政船（全长73米）",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaoming",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオミン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaoming」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級・元の漁政船・全長73 m",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 968,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 1000,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "21603 の値"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 73,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 71,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-ccg-zhaodai",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级渔政船（全长70米）",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaodai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオダイ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Zhaodai」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級・元の漁政船・全長70 m",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "4 隻"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 968,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 70,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 71,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 20,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-ccg-haijian",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WAGOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "1000吨级近海调查船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Haijian",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ハイジエン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Haijian」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "1000トン級の近海調査船",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_standard_t": [
+        {
+          "v": 996.7,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 71,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 71.4,
+          "src": [
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.2,
+          "src": [
+            "PM-SENKAKU"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "海監が近海の調査に使っていた船"
+  },
+  {
+    "id": "CN-cls-ccg-kanjie",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "636型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "日本語版ウィキペディアは 636A型とする"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Kanjie",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "カンジエ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Kanjie」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "636型・元の海洋調査艦",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（3501 中沙）"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 5872,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 130,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 13,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "海軍の海洋調査艦「李四光」（871）だった船。漁政の「漁政206」を経て海警に入った"
+  },
+  {
+    "id": "CN-cls-ccg-tuzhong",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "830型",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Tuzhong",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "トゥージョン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Tuzhong」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "830型・元の航洋曳船",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "3367・2337 の 2 隻。1 隻は退役"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3658,
+          "src": [
+            "WE-CCG6301",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 84.9,
+          "src": [
+            "WE-CCG6301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 85,
+          "src": [
+            "ONI-CCG-2024",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14,
+          "src": [
+            "WE-CCG6301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.5,
+          "src": [
+            "WE-CCG6301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18.5,
+          "src": [
+            "WE-CCG6301",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 60,
+          "src": [
+            "WE-CCG6301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        }
+      ]
+    },
+    "note": "1970 年代に海軍の航洋曳船として造られた船"
+  },
+  {
+    "id": "CN-cls-ccg-dalang1",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "922Ⅱ型",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Dalang I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ダーランⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Dalang I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "922Ⅱ型・元の潜水艦救難艦",
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "3411。退役したとする資料がある"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 4267,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 113,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 115,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 13,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "14.5mm 連装機関銃",
+          "count": 2
+        },
+        "src": [
+          "WJ-CCG"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-ccg-wolei",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "918型",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Wolei",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ウォーレイ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Wolei」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "918型・元の機雷敷設艦",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "6201 海龍。退役したとする資料がある"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3150,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 93,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
+          "v": 94,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "WJ-CCG"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "海軍の機雷敷設艦「遼陽」（814）だった船"
+  },
+  {
+    "id": "CN-cls-ccg-yanbing",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WPS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "210型",
+        "src": [
+          "WE-6401"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yanbing",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "イエンビン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Yanbing」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "210型・元の砕氷艦",
+        "src": [
+          "WE-6401"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "retired",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "1402 長興。退役したとする資料がある"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 4491,
+          "src": [
+            "WE-6401",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_standard_t": [
+        {
+          "v": 4420,
+          "src": [
+            "WZ-CCGSHIPS"
+          ],
+          "conf": "low",
+          "asof": "2026-12-24",
+          "note": "英語版ウィキペディアが満載 4,491 t の換算に書く 4,420 英トンと同じ数で、取り違えの恐れがある"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 102,
+          "src": [
+            "ONI-CCG-2024",
+            "WE-6401",
+            "WJ-CCG"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.1,
+          "src": [
+            "WE-6401"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.9,
+          "src": [
+            "WE-6401"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17,
+          "src": [
+            "WE-6401",
+            "WJ-CCG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "crew": [
+        {
+          "v": 95,
+          "src": [
+            "WE-6401"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24",
+          "role": "乗員"
+        }
+      ]
+    },
+    "note": "海軍の砕氷艦「海氷723」だった船。1982 年に海軍で就役した"
+  },
+  {
+    "id": "CN-cls-ccg-yunsong",
+    "country": "CN",
+    "service": "coast_guard",
+    "type": [
+      {
+        "v": "WAG",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "运输船（全长90米）",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "中国側の呼び方が見つからないので、運営が付けた説明の語"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yunsong",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ユンソン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "NATO 名「Yunsong」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "元の軍の輸送船・全長90 m",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024",
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "1 隻（18602）"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 90,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24"
+        }
+      ]
+    },
+    "note": "陸軍などの海上輸送の部隊から 2022 年に移った（ONI）。いまは海警学院の船"
+  },
+  {
     "id": "JP-cls-mogami",
     "country": "JP",
     "service": "navy",

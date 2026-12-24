@@ -33,7 +33,8 @@ export function searchAll(db, text) {
     places: db.places.filter((p) => matches(norm([p.id, claimTexts(p.name_ja), claimTexts(p.name_local)].join(' ')), q)),
   };
   // 艦名・艦番号がぴったり合う個艦があり、ぴったり合う艦級が無ければ、個艦を先に出す
-  r.shipsFirst = r.ships.some((s) => exactShip(db, s, q)) && !r.classes.some((c) => exactClass(c, q));
+  // 海警の 101型・301型は、海軍の艦番号 101・301 を探す人のじゃまをしない（「101型」と打てば艦級が先）
+  r.shipsFirst = r.ships.some((s) => exactShip(db, s, q)) && !r.classes.some((c) => exactClass(c, q) && (c.service !== 'coast_guard' || q.endsWith('型')));
   r.total = r.classes.length + r.ships.length + r.equipment.length + r.gear.length + r.aircraft.length + r.units.length + r.places.length;
   return r;
 }

@@ -15,12 +15,12 @@ import {
 import { buildDb, DATA_FILES, eqHome, countryScope, eachClaim as eachClaimOf } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId, shipGearClaims, homeClass as homeClassOf } from '../site/js/book.js';
-import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
+import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount, countryCounts } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT, pageHref, processedText, PROCESSED_SHORT } from '../site/js/media.js';
 import { aircraftBody } from '../site/js/aircraft.js';
-import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, isDirectImageUrl, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
 import { TRACKS_URL } from '../site/js/tracks.js';
@@ -495,6 +495,7 @@ test('写真：CC の 3.0 以前の判定と縮小の URL', () => {
   for (const x of db().media) {
     // PDF の中の写真は縮小の URL を持たず、いつも JPEG で置く
     if (x.pdf_image) assert.equal(thumbUrl(x), null, x.id);
+    else if (isDirectImageUrl(x.image_url)) assert.equal(thumbUrl(x), x.image_url, x.id);
     else assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
     assert.match(imgPath(x), new RegExp(`^img/${x.id}\\.[0-9a-f]{8}\\.${/\.png$/i.test(x.image_url ?? '') ? 'png' : 'jpg'}$`), x.id);
   }
@@ -1719,7 +1720,10 @@ test('条件の画面：基地は戦区 → 基地 → 艦、部隊は木を辿�
   // 母港のある艦はどれも、どこかの基地から引ける
   for (const s of d.ships) if ((s.homeport ?? []).some((c) => c.to === undefined && !c.role)) assert.ok(seen.has(s.id), s.id);
   // 部隊：海軍 → 北部戦区海軍 → 駆逐艦第1支隊 → 艦
-  assert.ok(hrefsIn(page('#/find?by=unit').html).includes('#/find?by=unit&unit=CN-unit-ntn'));
+  // 中国は最上位の部隊が 2 つ（海軍と海警）なので、まずそれを選ぶ
+  for (const u of ['CN-unit-plan', 'CN-unit-ccg']) assert.ok(hrefsIn(page('#/find?by=unit').html).includes(`#/find?by=unit&unit=${u}`), u);
+  assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-plan').html).includes('#/find?by=unit&unit=CN-unit-ntn'));
+  assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-ccg').html).includes('#/find?by=unit&unit=CN-unit-ccg-east'));
   assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-ntn').html).includes('#/find?by=unit&unit=CN-unit-ntn-dd1'));
   const leaf = page('#/find?by=unit&unit=CN-unit-ntn-dd1').html;
   for (const s of d.shipsByUnit.get('CN-unit-ntn-dd1')) assert.ok(hrefsIn(leaf).includes(`#/book/${s.id}`), s.id);
@@ -2083,7 +2087,7 @@ import { SISTER_SITES } from '../site/js/config.js';
 
 test('艦種記号から：戦闘艦艇・補助艦艇の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順', () => {
   const d = db();
-  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇']);
+  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇', '海警']);
   const vocab = d.shipTypes.map((t) => t.code);
   for (const country of COUNTRY_CODES) {
     const html = page(findHash(country, { by: 'type' })).html;
@@ -2954,4 +2958,53 @@ test('装備から：型を決めなかった claim の残る名は、性能の�
 
 test('装備の行：公開の文に作業の言葉を残さない', () => {
   for (const e of db().equipment) for (const w of ['この束', '担当', '検品', '艦級の側', '元データは', '共通の ID', 'data の']) assert.ok(!JSON.stringify(e).includes(w), `${e.id}「${w}」`);
+});
+
+// ---- 海警（2 段目、2026-12-24） ----
+
+test('海警：海軍と分けて数え、艦種の一覧の「海警」の見出しと、海軍から移った艦の行に出す', () => {
+  const d = db();
+  const cg = d.ships.filter((s) => s.service === 'coast_guard');
+  assert.ok(cg.length >= 100);
+  assert.ok(cg.every((s) => s.hull_numbers.at(-1).prefix === '海警'), 'いまの番号の接頭辞は海警');
+  const n = countryCounts(d, 'CN');
+  assert.equal(n.coastGuard, cg.length);
+  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - cg.length).toLocaleString('en-US')}・海警 ${cg.length}`), '最初の画面に分けた隻数');
+  assert.ok(!page('#/?country=JP').html.includes('海警'), 'ほかの国には出さない');
+  const html = page('#/find?by=type').html;
+  assert.ok(html.indexOf('<h2>海警</h2>') > html.indexOf('<h2>補助艦艇</h2>'));
+  // 移った 25 隻は海軍の行のまま。海警の隻数に数えず、艦級ごとの行で出す
+  const moved = html.slice(html.indexOf('<h2>海軍から海警へ移った艦</h2>'));
+  assert.match(moved, /#\/book\/CN-cls-056"[^]*?22 隻/);
+  assert.match(moved, /#\/book\/CN-cls-053H2G"[^]*?3 隻/);
+});
+
+test('海警：型式の無い船は日本語の呼び方で出し、番号の検索は海軍の艦を先に出す', () => {
+  const d = db();
+  const label = (id) => classLabel(d.byId.get(id));
+  assert.equal(label('CN-cls-ccg-zhaotou'), 'ジャオトウ級（1万2千トン級）');
+  // 一覧の左の記号は型式か艦種の記号だけ（「1500トン級・漁政」のような呼び方の切れ端を出さない）
+  const codes = [...page('#/find?by=type&type=WPS').html.matchAll(/<span class="tc">([^<]*)</g)].map((m) => m[1]);
+  assert.ok(codes.length > 20 && codes.every((x) => /^([0-9]+[A-Z]?Ⅱ?|WPS)$/.test(x)), codes.join(' '));
+  assert.equal(label('CN-cls-ccg-zhaoduan'), 'ジャオドゥアン級（818型）');
+  assert.equal(shipLabel(d, d.byId.get('CN-ship-ccg-2901')), '海警2901 舟山（ジョウシャン）');
+  assert.ok(searchAll(d, '101').shipsFirst, '101型より 055 型の 101 が先');
+  assert.equal(searchAll(d, '5901').ships[0].id, 'CN-ship-ccg-5901');
+});
+
+test('写真の取り込み：海上保安レポートと DVIDS の決まった置き場だけを、元の URL のまま・転送を追わずに取る', async () => {
+  const ok = ['https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/1000w_q95.jpg'];
+  for (const u of ok) assert.equal(thumbUrl({ image_url: u, width: 4000 }), u);
+  for (const u of ['http://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/../a.jpg',
+    'https://www.kaiho.mlit.go.jp/images/a.jpg', 'https://www.kaiho.mlit.go.jp.example.net/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/a.jpg',
+    'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg?x=1']) assert.equal(thumbUrl({ image_url: u }), null, u);
+  const out = mkdtempSync(join(tmpdir(), 'eaf-direct-'));
+  try {
+    const how = [];
+    const r = await fetchImages([{ id: 'CN-img-a-1', image_url: ok[0] }], out, { sleep: async () => {}, fetchFn: async (url, o) => { how.push([url, o.redirect]); return fakeRes(302); } });
+    assert.deepEqual(how, [[ok[0], 'manual']]);
+    assert.deepEqual(r.failed, [{ id: 'CN-img-a-1', status: 302 }]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });

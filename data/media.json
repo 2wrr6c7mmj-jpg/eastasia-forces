@@ -10159,5 +10159,216 @@
     "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
     "origin_url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
     "retrieved": "2026-12-23"
+  },
+  {
+    "id": "CN-img-cls-ccg-shuoshi2-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-shuoshi2",
+      "CN-ship-ccg-2502"
+    ],
+    "caption": "シュオシーⅡ級「海警2502」",
+    "basis": "海上保安レポート 2022 の「中国海警局に所属する大型の船舶」と、写真の番号「2502」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-2502",
+        "number": "2502"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg",
+    "width": 484,
+    "height": 134,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-24"
+  },
+  {
+    "id": "CN-img-cls-053H2G-3",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-053H2G"
+    ],
+    "caption": "海警に移った053H2G型（海警2203）",
+    "basis": "海上保安レポート 2022 の「機関砲を搭載した中国海警局に所属する船舶」と、写真の番号「2203」",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-03.jpg",
+    "width": 484,
+    "height": 158,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/toku22_02.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-24",
+    "note": "海警に移った後の姿。番号 2203 は旧「淮北」（541）の移管先の番号で、艦番号の履歴には無いので、個艦は depicts に入れない"
+  },
+  {
+    "id": "CN-img-cls-ccg-zhaodai-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaodai",
+      "CN-ship-ccg-1102"
+    ],
+    "caption": "ジャオダイ級「海警2101」（いまの海警1102）",
+    "basis": "海上保安レポート 2014 の「領海に侵入した海警2101」と、写真の番号「2101」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-1102",
+        "number": "2101"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2014/html/topics/topics14_01.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2014/html/topics/images/004-3.jpg",
+    "width": 580,
+    "height": 392,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2014/html/topics/topics14_01.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2014/html/topics/topics14_01.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-24",
+    "note": "番号は付け替えの前のもの。いまの 2101 は別の船（元の海監49）"
+  },
+  {
+    "id": "CN-img-cls-ccg-zhaotou-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaotou"
+    ],
+    "caption": "ジャオトウ級「海警2901」",
+    "basis": "海上保安レポート 2019 の「海警2901」。造船所の岸壁。写真の番号は小さくて読めない",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/images/014-03.jpg",
+    "width": 331,
+    "height": 112,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-24",
+    "note": "個艦は写真の番号が読めないので depicts に入れない"
+  },
+  {
+    "id": "CN-img-cls-ccg-zhaochang-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaochang",
+      "CN-ship-ccg-1304"
+    ],
+    "caption": "ジャオチャン級「海警2301」（いまの海警1304）と、米沿岸警備隊の「アレックス・ヘイリー」（右）",
+    "basis": "米沿岸警備隊の発表（漁船「Run Da」を中国海警局に引き渡した時の写真）と、写真の番号「2301」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-1304",
+        "number": "2301"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.dvidshub.net/image/4504032/uscgc-alex-haley-transfers-detained-fishing-vessel-prc-coast-guard-sea-japan",
+    "image_url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/1000w_q95.jpg",
+    "width": 1000,
+    "height": 667,
+    "author": "U.S. Coast Guard photo by Petty Officer 1st Class William Colclough",
+    "date": "2018-06-21",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Coast Guard（U.S. Coast Guard photo by Petty Officer 1st Class William Colclough）、パブリックドメイン（DVIDS）。米国政府がこのサイトを認めたものではない",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "DVIDS の画像（VIRIN 180621-G-G0217-1005）",
+    "retrieved": "2026-12-24",
+    "note": "番号は付け替えの前のもの。いまの 2301 は別の船（シューチャーⅡ級の「高塘」）"
+  },
+  {
+    "id": "CN-img-cls-ccg-zhaoduan-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaoduan"
+    ],
+    "caption": "ジャオドゥアン級「海警2304」",
+    "basis": "撮影者の説明「中国海警船（舷号2304）」と、中国語版ウィキペディアが 818型の記事で使っていること。目視は未確認",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "CHINA COAST GUARD Vessel (2304).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CHINA_COAST_GUARD_Vessel_(2304).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/CHINA_COAST_GUARD_Vessel_%282304%29.jpg",
+    "width": 2700,
+    "height": 1748,
+    "author": "Tyg728",
+    "date": "2019-10-05",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-24",
+    "note": "目視は未確認。番号 2304 は撮影者の説明による。個艦は depicts に入れない"
+  },
+  {
+    "id": "CN-img-cls-ccg-zhaojun-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaojun"
+    ],
+    "caption": "ジャオジュン級「海警4204」（趙述）",
+    "basis": "撮影者の説明「中国海警趙述艦（舷号4204）」。趙述は 718B型で、いまの番号は 5205。目視は未確認",
+    "conf": "medium",
+    "visually_checked": false,
+    "commons_file": "CHINA COAST GUARD Vessel (4204).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:CHINA_COAST_GUARD_Vessel_(4204).jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/CHINA_COAST_GUARD_Vessel_%284204%29.jpg",
+    "width": 2700,
+    "height": 1800,
+    "author": "Tyg728",
+    "date": "2019-10-05",
+    "license": {
+      "code": "CC-BY-SA-4.0",
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "写真：Tyg728 ／ CC BY-SA 4.0（Wikimedia Commons）",
+    "modification": "可。変更したら書く。変えた画像は CC BY-SA 4.0（または互換の新しい版）で出す",
+    "origin": "Own work",
+    "retrieved": "2026-12-24",
+    "note": "目視は未確認。4204 は 2019 年の番号で、番号の履歴にまだ入れていない。個艦は depicts に入れない"
   }
 ]
