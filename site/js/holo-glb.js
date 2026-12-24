@@ -6,6 +6,8 @@ import { fillMat } from './holo-geom.js';
 
 /** 稜線を引く折れ目の角（度）。js/holo-geom.js の EdgesGeometry と同じ */
 const EDGE_DEG = 14;
+/** 外板の継ぎ目・点検口の部品か（航空機。名が「panel-」で始まる）。輪郭より薄い線だけを引く */
+const isPanel = (name) => name.startsWith('panel-');
 
 /**
  * 線の濃さと太さを、画面での大きさ（ppm：1 m が何 px か）に合わせる。
@@ -37,7 +39,7 @@ export function buildGlbHolo(THREE, data, clip = {}) {
     g.setAttribute('position', o.geometry.attributes.position.clone());
     if (o.geometry.index) g.setIndex(o.geometry.index.clone());
     g.applyMatrix4(o.matrixWorld);
-    geos.push({ g, name: o.name });
+    geos.push({ g, name: o.name ?? '' });
   });
   const box = new THREE.Box3();
   for (const { g } of geos) { g.computeBoundingBox(); box.union(g.boundingBox); }
@@ -47,9 +49,9 @@ export function buildGlbHolo(THREE, data, clip = {}) {
   for (const { g, name } of geos) {
     g.translate(-cx, 0, 0);
     g.computeVertexNormals();
-    const m = new THREE.Mesh(g, fill); m.name = name; G.add(m);
+    const m = new THREE.Mesh(g, fill); m.name = name; m.visible = !isPanel(name); G.add(m); // 継ぎ目の面は出さない（山形の斜面が光って、線が太く見える）
     const eg = new THREE.EdgesGeometry(g, EDGE_DEG), ep = eg.attributes.position;
-    for (let i = 0; i < ep.count; i += 2) seg('b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
+    for (let i = 0; i < ep.count; i += 2) seg(isPanel(name) ? 'm' : 'b', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
     eg.dispose();
   }
   // 大きさの目安：乗用車（右舷の横の海面。js/holo-geom.js と同じ形）
@@ -82,7 +84,7 @@ export function buildGlbHolo(THREE, data, clip = {}) {
       }
     };
     G.children.forEach((o) => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || !o.visible) return;
       const arr = o.userData.car ? sl.a : sl.w;
       const g = o.geometry, p = g.attributes.position, ix = g.index, tri = ix ? ix.count / 3 : p.count / 3;
       for (let t = 0; t < tri; t++) {
@@ -102,7 +104,7 @@ export function buildGlbHolo(THREE, data, clip = {}) {
     if (lod !== null) m.userData.lod = (ppm) => lineLod(ppm, lod);
     const o = new THREE.LineSegments2(g, m); o.renderOrder = 2; m.userData.line = o; G.add(o);
   };
-  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line, null);
+  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.45, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line, null);
   addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line, gap); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill, gap);
   return { G, mats, segs, H, L, B, carPos, xa: -L / 2, xb: L / 2, deck: [], auto: [], parts: [], partErrors: [], glb: true };
 }

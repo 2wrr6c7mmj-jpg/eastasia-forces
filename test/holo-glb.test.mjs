@@ -544,3 +544,20 @@ test('航空機の線と寄せ方：線は艦と同じ見え方にそろえ、�
     }
   }
 });
+
+test('航空機の継ぎ目：名が「panel-」で始まる部品は、面を出さず輪郭より薄い線だけにする', () => {
+  const T = THREEG();
+  const scene = new T.Group();
+  for (const [name, y] of [['wing', 1], ['panel-rib1', 2]]) { const m = new T.Mesh(new T.BoxGeometry(4, 1, 2)); m.position.y = y; m.name = name; scene.add(m); }
+  const b = buildGlbHolo(T, { glb: scene });
+  assert.equal(b.segs.b, 12); assert.equal(b.segs.m, 12);
+  const mesh = (n) => b.G.children.find((o) => o.isMesh && o.name === n);
+  assert.equal(mesh('wing').visible, true); assert.equal(mesh('panel-rib1').visible, false);
+  const op = b.mats.map((m) => m.userData.op);
+  assert.ok(op[1] < op[0], '継ぎ目は輪郭より薄い');
+  // 主力の戦闘機には継ぎ目の部品がある
+  for (const id of ['CN-ac-J-20', 'CN-ac-J-16', 'CN-ac-J-15', 'CN-ac-Su-35', 'JP-ac-F-35', 'JP-ac-F-15J', 'JP-ac-F-2', 'RU-ac-Su-57']) {
+    const parts = JSON.parse(readFileSync(join(ROOT, 'profiles/aircraft/input', `${id}.json`), 'utf8')).parts;
+    assert.ok(parts.filter((x) => x.name.startsWith('panel-')).length > 20, id);
+  }
+});
