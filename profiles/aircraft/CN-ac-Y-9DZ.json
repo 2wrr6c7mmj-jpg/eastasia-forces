@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-Y-9DZ",
+  "sources": [
+    {
+      "id": "js-dz",
+      "name": "統合幕僚監部の発表 2024-10-28・2026-10-14 の写真（30771 号機の真横）",
+      "url": "https://www.mod.go.jp/js/pdf/2024/p20241028_02.pdf",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）An-12 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "js-dz",
+  "conf": "C",
+  "note": "2024-10-28 と 2026-10-14 の発表の写真（同じ 30771 号機の左側）を基にした。右側と上は写っておらず、左右同じとみた。主翼は An-12 の三面図による。胴の横の板の下の縁と、板の厚みは推定。見えない所の継ぎ目・点検口と脚の細部も推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js-dz",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンと 6 枚羽根のプロペラ",
+      "src": "js-dz",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js-dz",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "胴の横の平たい板・腹の細長い覆い・窓・アンテナ・レドーム",
+      "src": "js-dz",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "panels",
+      "name": "外板の継ぎ目・点検口",
+      "src": "js-dz",
+      "conf": "C"
+    }
+  ]
+}

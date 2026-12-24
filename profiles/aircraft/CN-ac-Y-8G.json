@@ -1,0 +1,64 @@
+{
+  "aircraft": "CN-ac-Y-8G",
+  "sources": [
+    {
+      "id": "js-y8g",
+      "name": "統合幕僚監部の発表 2023-12-14 の写真（20776 号機の左側）",
+      "url": "https://www.mod.go.jp/js/pdf/2023/p20231214_02.pdf",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）"
+    },
+    {
+      "id": "fm",
+      "name": "米陸軍 FM 44-80（1996 年）An-12 の三面図",
+      "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
+      "license": "米国政府の著作物（公有）"
+    }
+  ],
+  "src": "js-y8g",
+  "conf": "C",
+  "note": "2023-12-14 の発表の写真（左側）で、機首・左右の大きな覆い・尾部・垂直尾翼を読んだ。左右の覆いの張り出しの量は推定で、右側は左と同じとみた。主翼は An-12 の三面図による。大きさは Y-8 の全長・全幅に合わせた。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
+  "parts": [
+    {
+      "node": "airframe",
+      "name": "胴体",
+      "src": "js-y8g",
+      "conf": "C"
+    },
+    {
+      "node": "details",
+      "name": "左右の大きな覆い・尾部の覆い・窓・アンテナ",
+      "src": "js-y8g",
+      "conf": "C"
+    },
+    {
+      "node": "wing",
+      "name": "主翼",
+      "src": "fm",
+      "conf": "B"
+    },
+    {
+      "node": "engines",
+      "name": "エンジンとプロペラ",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "tail",
+      "name": "尾翼",
+      "src": "js-y8g",
+      "conf": "C"
+    },
+    {
+      "node": "gear",
+      "name": "脚",
+      "src": "fm",
+      "conf": "C"
+    },
+    {
+      "node": "panels",
+      "name": "外板の継ぎ目・点検口",
+      "src": "js-y8g",
+      "conf": "C"
+    }
+  ]
+}
