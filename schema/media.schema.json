@@ -95,7 +95,7 @@
         "$ref": "#/$defs/url"
       },
       "image_url": {
-        "description": "画像そのものの URL。PDF の中の写真（pdf_image）には置かず、ほかの写真には必ず置く（scripts/check.mjs で確かめる）",
+        "description": "画像そのものの URL（Commons・海上保安レポート・DVIDS の縮小の置き場だけ）。PDF の中の写真（pdf_image）には置かず、ほかの写真には必ず置く（scripts/check.mjs で確かめる）",
         "$ref": "#/$defs/url"
       },
       "pdf_image": {

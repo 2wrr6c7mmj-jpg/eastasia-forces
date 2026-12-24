@@ -20,7 +20,7 @@ import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.j
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT, pageHref, processedText, PROCESSED_SHORT } from '../site/js/media.js';
 import { aircraftBody } from '../site/js/aircraft.js';
-import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
+import { fetchImages, thumbUrl, imgPath, USER_AGENT, IMG_WIDTH, IMG_INDEX, CACHE_INDEX, mediaKey, cacheKey, sniffExt, extMatches, warningLine, failReason, sourceKey, isDirectImageUrl, pdfSource, pdfNeeded, osPdfTools, PDF_URL_RE, isPdfUrl } from '../scripts/fetch-images.mjs';
 import { createBackNav } from '../site/js/back.js';
 import { SITE_NAME } from '../site/js/config.js';
 import { TRACKS_URL } from '../site/js/tracks.js';
@@ -495,6 +495,7 @@ test('写真：CC の 3.0 以前の判定と縮小の URL', () => {
   for (const x of db().media) {
     // PDF の中の写真は縮小の URL を持たず、いつも JPEG で置く
     if (x.pdf_image) assert.equal(thumbUrl(x), null, x.id);
+    else if (isDirectImageUrl(x.image_url)) assert.equal(thumbUrl(x), x.image_url, x.id);
     else assert.ok(thumbUrl(x)?.startsWith('https://upload.wikimedia.org/'), x.id);
     assert.match(imgPath(x), new RegExp(`^img/${x.id}\\.[0-9a-f]{8}\\.${/\.png$/i.test(x.image_url ?? '') ? 'png' : 'jpg'}$`), x.id);
   }
@@ -2989,4 +2990,21 @@ test('海警：型式の無い船は日本語の呼び方で出し、番号の�
   assert.equal(shipLabel(d, d.byId.get('CN-ship-ccg-2901')), '海警2901 舟山（ジョウシャン）');
   assert.ok(searchAll(d, '101').shipsFirst, '101型より 055 型の 101 が先');
   assert.equal(searchAll(d, '5901').ships[0].id, 'CN-ship-ccg-5901');
+});
+
+test('写真の取り込み：海上保安レポートと DVIDS の決まった置き場だけを、元の URL のまま・転送を追わずに取る', async () => {
+  const ok = ['https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/1000w_q95.jpg'];
+  for (const u of ok) assert.equal(thumbUrl({ image_url: u, width: 4000 }), u);
+  for (const u of ['http://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/../a.jpg',
+    'https://www.kaiho.mlit.go.jp/images/a.jpg', 'https://www.kaiho.mlit.go.jp.example.net/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/a.jpg',
+    'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg?x=1']) assert.equal(thumbUrl({ image_url: u }), null, u);
+  const out = mkdtempSync(join(tmpdir(), 'eaf-direct-'));
+  try {
+    const how = [];
+    const r = await fetchImages([{ id: 'CN-img-a-1', image_url: ok[0] }], out, { sleep: async () => {}, fetchFn: async (url, o) => { how.push([url, o.redirect]); return fakeRes(302); } });
+    assert.deepEqual(how, [[ok[0], 'manual']]);
+    assert.deepEqual(r.failed, [{ id: 'CN-img-a-1', status: 302 }]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
