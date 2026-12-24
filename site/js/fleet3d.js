@@ -452,13 +452,15 @@ export class FleetStage {
     for (const s of this.items.values()) for (const { m } of s.lines) m.resolution.set(this.W, this.H);
     this.dirty = true;
   }
+  /** 並べ替え・寄り・描き出しが済んで、動く物が残っていないか */
+  settled() { return !this.tween && this.t.sweep === 1 && this.order.every((s) => s.k === 1) && Math.abs(this.sea.material.uniforms.uW.value - (this.mode === 'fleet' ? 1 : 0)) < 0.003; }
   tick(now) {
     if (this.dead) return;
     this.raf = this.win.requestAnimationFrame((n) => this.tick(n));
     const t = this.t;
     if (this.lost || !this.order.length || this.doc.hidden || !this.seen) { t.last = t.n0 = now; t.n = 0; return; }
-    // 動きを減らす設定では、変わったときだけ描く
-    if (this.reduce && !this.dirty) return;
+    // 動きを減らす設定と、止めて落ち着いた後は、変わったときだけ描く
+    if (!this.dirty && (this.reduce || (this.still && this.settled()))) { t.last = t.n0 = now; t.n = 0; return; }
     this.dirty = false;
     const dt = Math.min(0.05, Math.max(0, (now - t.last) / 1000));
     t.last = now;

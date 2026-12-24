@@ -87,14 +87,14 @@ export function unitList(units, hulls) {
   for (const hull of String(hulls ?? '').split(/\s+/)) if (/^\d+$/.test(hull) && !out.some((m) => m.hull === hull)) out.push({ hull, cls: '', n: 1 });
   return out;
 }
-/** 発表の題の隻数：「（ジャンカイⅡ級フリゲート 他１隻, ステレグシチー級フリゲート 他１隻）」→ 4。書かれていなければ 0 */
-const titleCount = (t) => [...String(t ?? '').normalize('NFKC').matchAll(/他\s*(\d+)\s*隻/g)].reduce((n, m) => n + 1 + Number(m[1]), 0);
+/** 発表の題の隻数（「他」「ほか」のどちらの書き方も）：「（ジャンカイⅡ級フリゲート 他１隻, ステレグシチー級フリゲート 他１隻）」→ 4。書かれていなければ 0 */
+const titleCount = (t) => [...String(t ?? '').normalize('NFKC').matchAll(/(?:他|ほか)\s*(\d+)\s*隻/g)].reduce((n, m) => n + 1 + Number(m[1]), 0);
 const DAY = /^\d{4}-\d\d-\d\d$/;
 
 /**
  * 通過のデータを読んで結びつける。
  * 返り値：{ list: 新しい順の通過, byId: 番号 → 通過, byShip: 個艦の ID → 通過の並び（新しい順） }
- * 通過：{ id, date, end（期間でしか分からないときの終わりの日。無ければ null）, strait, dir, from, to, url, nation, count（隻数。番号の無い艦も数える）, more（そのうち名の分からない隻数）,
+ * 通過：{ id, date, end（日をまたぐ・日の決まらない通過の終わりの日。無ければ null）, strait, dir, from, to, url, nation, count（隻数。番号の無い艦も数える）, more（そのうち名の分からない隻数）, lack（発表の題の隻数が、データにある艦より多いか）,
  *   members: [{ hull（番号が書かれていなければ null）, cls（発表の艦級の名）, n（隻数）, ship（個艦の ID か null） }], near: [同じ発表の、同じ海峡・同じ向きの、別の日の通過] }
  * 使わない行：海峡の名が本文に無く位置から当てた行（inferred）、番号のある艦が 1 隻も無い行（near には入れる）、
  * 向きの無い行のうち、同じ発表の同じ海峡に向きのある行があるもの（同じ通過の書き直し）
@@ -106,6 +106,15 @@ export function buildTracks(db, json) {
   const rows = json.rows.filter((r) => Array.isArray(r) && !r[at.inferred] && NATIONS[r[at.nation]] && DAY.test(r[at.date]));
   const spot = (r) => `${r[at.release_id]}|${r[at.strait_jp]}`;
   const directed = new Set(rows.filter((r) => DIR_JA[r[at.dir]]).map(spot));
+  // 発表ごとの、どれかの行に載っている艦（同じ艦は 1 度だけ。番号の無い艦は、艦級ごとに一番多く書いた行の隻数）
+  const told = new Map();
+  for (const r of json.rows) {
+    if (!Array.isArray(r)) continue;
+    const seen = told.get(r[at.release_id]) ?? told.set(r[at.release_id], new Map()).get(r[at.release_id]), row = new Map();
+    for (const m of unitList(r[at.units], r[at.hulls])) row.set(`${m.cls}|${m.hull}`, (m.hull ? 0 : row.get(`${m.cls}|null`) ?? 0) + m.n);
+    for (const [k, n] of row) seen.set(k, Math.max(n, seen.get(k) ?? 0));
+  }
+  const listed = (r) => [...told.get(r[at.release_id]).values()].reduce((n, m) => n + m, 0);
   const all = [];
   for (const r of rows) {
     const dir = DIR_JA[r[at.dir]] ? r[at.dir] : null;
@@ -113,11 +122,11 @@ export function buildTracks(db, json) {
     const members = unitList(r[at.units], r[at.hulls]).map((m) => ({ ...m, ship: m.hull ? matchShip(db, r[at.nation], m.hull, m.cls, r[at.date])?.id ?? null : null }));
     if (!members.length) continue;
     // 名の並びから落ちている艦：隻数の欄と題の隻数が同じで、並びより多いときだけ数える
-    const named = members.reduce((n, m) => n + m.n, 0), told = Number(r[at.n_units]) || 0;
-    const more = told > named && told === titleCount(r[at.title]) ? told - named : 0, count = named + more;
+    const named = members.reduce((n, m) => n + m.n, 0), said = Number(r[at.n_units]) || 0, title = titleCount(r[at.title]);
+    const more = said > named && said === title ? said - named : 0, count = named + more;
     const url = String(r[at.url] ?? '');
     const end = DAY.test(r[at.date_end]) && r[at.date_end] > r[at.date] ? r[at.date_end] : null;
-    all.push({ id: String(r[at.sighting_id]), group: `${spot(r)}|${dir}`, date: r[at.date], end, order: Number(r[at.order]) || 0, strait: String(r[at.strait_jp] ?? ''), dir, from: r[at.waters_from] ?? null, to: r[at.waters_to] ?? null, url: url.startsWith(PDF_BASE) ? url : null, nation: r[at.nation], members, count, more, near: [] });
+    all.push({ id: String(r[at.sighting_id]), group: `${spot(r)}|${dir}`, date: r[at.date], end, order: Number(r[at.order]) || 0, strait: String(r[at.strait_jp] ?? ''), dir, from: r[at.waters_from] ?? null, to: r[at.waters_to] ?? null, url: url.startsWith(PDF_BASE) ? url : null, nation: r[at.nation], members, count, more, lack: title > listed(r), near: [] });
   }
   const groups = new Map();
   for (const p of all) groups.set(p.group, [...(groups.get(p.group) ?? []), p]);
@@ -140,7 +149,7 @@ const endText = (d, end) => {
   const a = parts(d), b = parts(end);
   return `〜${b.slice(a[0] !== b[0] ? 0 : a[1] !== b[1] ? 1 : 2).join('/')}`;
 };
-/** 「2026/12/19」。期間でしか分からない通過は「2026/12/18〜19」 */
+/** 「2026/12/19」。日をまたぐ通過は「2026/12/18〜19」 */
 export const dayText = (d, end = null) => parts(d).join('/') + endText(d, end);
 /** 「12/19」（今年でなければ年も付ける） */
 export const shortDay = (d, year, end = null) => (d.startsWith(`${year}-`) ? parts(d).slice(1).join('/') + endText(d, end) : dayText(d, end));

@@ -66,10 +66,10 @@ export function fleetOf(db, p) {
 }
 /** 頁の題：「12/19 宮古海峡を北西へ」 */
 export const fleetTitle = (p, year = new Date().getFullYear()) => `${shortDay(p.date, year, p.end)} ${wayText(p)}`;
-/** 同じ発表の別の日の通過があれば、その文（無ければ空） */
+/** 艦名の分からない艦・同じ発表の別の日の通過があれば、その文（無ければ空） */
 export function fleetNear(db, p, year = new Date().getFullYear()) {
   const t = nearText(db, p, new Set(p.members.map((m) => m.ship).filter(Boolean)), year, 'の');
-  return t ? `同じ発表に、${t} の通過もあります。` : '';
+  return `${p.more ? `ほかの${p.more}隻は、データに艦名がありません。` : ''}${t ? `同じ発表に、${t} の通過もあります。` : ''}`;
 }
 /** 題の下の 1 行：「CV 16 遼寧 ほか2隻。太平洋から東シナ海へ」 */
 export function fleetSub(db, p, items) {
@@ -104,7 +104,7 @@ function trackRow(db, id, p, here) {
   const day = p.url ? extLink(p.url, dayText(p.date, p.end)) : esc(dayText(p.date, p.end));
   const near = nearText(db, p, new Set([id]), Number(p.date.slice(0, 4)), 'に');
   const rest = p.more ? `ほかに${p.more}隻` : '';
-  const same = [names.length ? `一緒に ${names.join('、')}${rest && `、${rest}`}` : rest || (near ? '' : '単独'), near ? esc(`同じ発表で ${near}`) : ''].filter(Boolean);
+  const same = [names.length ? `一緒に ${names.join('、')}${rest && `、${rest}`}` : rest || (near ? '' : p.lack ? '発表にはほかの艦もあります' : '単独'), near ? esc(`同じ発表で ${near}`) : ''].filter(Boolean);
   const go = canLineUp(db, p) ? (p.id === here ? '<span class="fl-here">表示中</span>' : `<a class="fl-go" href="${esc(fleetHref(p))}">並べる</a>`) : '';
   return `<li><span class="fl-d">${day}</span><span class="fl-w">${esc(wayText(p))}${same.map((t) => `<small>${t}</small>`).join('')}</span>${go}</li>`;
 }

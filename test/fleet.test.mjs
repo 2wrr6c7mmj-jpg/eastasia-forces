@@ -93,6 +93,12 @@ test('足どり：番号の書かれていない艦も、発表の隻数に数�
   const a = k({ title: '中国海軍艦艇の動向について（レンハイ級ミサイル駆逐艦 他１隻）' }), b = k({ title: '中国海軍艦艇の動向について' });
   assert.deepEqual([a.list[0].members.length, a.list[0].count, b.list[0].count], [1, 2, 1]);
   assert.ok(trackHtml(d, a, 'CN-ship-103').includes('ほかに1隻') && trackHtml(d, b, 'CN-ship-103').includes('単独'));
+  assert.equal(fleetNear(d, a.list[0], 2026), 'ほかの1隻は、データに艦名がありません。');
+  // 題の隻数がデータにある艦より多ければ「単独」と書かない。別の海峡の行にいれば足りている
+  const c = k({ n_units: 1, title: '（レンハイ級ミサイル駆逐艦 ほか１隻）' });
+  assert.ok(!trackHtml(d, c, 'CN-ship-103').includes('単独') && trackHtml(d, c, 'CN-ship-103').includes('発表にはほかの艦もあります'));
+  const e = tracks({ ...LN, units: 'レンハイ級ミサイル駆逐艦(103)', hulls: '103', title: '（他１隻）' }, { ...LN, sighting_id: 3, strait_jp: '対馬海峡', units: 'キロ級潜水艦', hulls: null, title: '（他１隻）' });
+  assert.ok(trackHtml(d, e, 'CN-ship-103').includes('単独'));
 });
 
 test('足どり：同じ発表の別の日の通過を添える。期間でしか分からない通過は、始まりと終わりを出す', () => {
@@ -352,7 +358,7 @@ test('編隊・大きさ比べの頁：読み上げと鍵盤の手掛かりが�
   const app = read('site/js/app.js');
   assert.match(app, /filter\(\(d\) => !d\.closest\('\.fl-track'\)\)/);
   assert.equal(app.split(".querySelectorAll('.bk-sbody details')").length, 2, '畳みの数え方が 2 通りある');
-  assert.match(read('site/css/site.css'), /@media \(min-width: 600px\) and \(max-height: 500px\) \{[^@]*\.fl \{ display: grid/);
+  assert.match(read('site/css/site.css'), /@media \(orientation: landscape\) and \(max-height: 500px\) \{[^@]*\.fl \{ display: grid/);
 });
 
 test('通過のデータ：読むのは 1 か所だけで、開いたときに読む（起動のときには読まない）', () => {
