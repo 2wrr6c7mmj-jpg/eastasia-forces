@@ -1,0 +1,19 @@
+{
+ "class": "JP-cls-taigei",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "HU-606 533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "ZQQ-8",
+   "nodes": [
+    "eq-keel-fairing"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-073A",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "753／756型 航海・水上捜索",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  }
+ ]
+}

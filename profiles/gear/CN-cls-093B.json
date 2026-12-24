@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-093B",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "鷹撃-18C 等",
+   "nodes": [
+    "eq-vls-hatches"
+   ]
+  }
+ ]
+}

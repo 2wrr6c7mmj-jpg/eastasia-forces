@@ -1,0 +1,65 @@
+{
+ "class": "CN-cls-052DL",
+ "gear": [
+  {
+   "equipment": "CN-eq-346A",
+   "nodes": [
+    "eq-346a-fwd-s-frame",
+    "eq-346a-fwd-s",
+    "eq-346a-fwd-s-lip",
+    "eq-346a-aft-s-frame",
+    "eq-346a-aft-s",
+    "eq-346a-aft-s-lip",
+    "eq-346a-fwd-p-frame",
+    "eq-346a-fwd-p",
+    "eq-346a-fwd-p-lip",
+    "eq-346a-aft-p-frame",
+    "eq-346a-aft-p",
+    "eq-346a-aft-p-lip"
+   ]
+  },
+  {
+   "equipment": "CN-eq-366",
+   "nodes": [
+    "eq-366"
+   ]
+  },
+  {
+   "equipment": "CN-eq-344",
+   "nodes": [
+    "eq-344"
+   ]
+  },
+  {
+   "equipment": "CN-eq-1130",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "equipment": "CN-eq-H-PJ-45",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun"
+   ]
+  },
+  {
+   "equipment": "CN-eq-HHQ-10",
+   "nodes": [
+    "eq-hhq10"
+   ]
+  },
+  {
+   "equipment": "CN-eq-726",
+   "nodes": [
+    "eq-726"
+   ]
+  },
+  {
+   "equipment": "CN-eq-364",
+   "nodes": [
+    "eq-364"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "class": "RU-cls-1164",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "P-1000 ヴルカン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "S-300F フォルト",
+   "nodes": [
+    "eq-sam-vls"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-130 130 mm",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-800 Voskhod",
+   "nodes": [
+    "eq-air-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-710 Fregat-MA",
+   "nodes": [
+    "eq-fore-radar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "3R41 Volna",
+   "nodes": [
+    "eq-topdome"
+   ]
+  }
+ ]
+}

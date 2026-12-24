@@ -1,0 +1,69 @@
+{
+ "class": "JP-cls-abukuma",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ハープーン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "アスロック発射機",
+   "nodes": [
+    "eq-asroc"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HOS-301 324 mm",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 137 SRBOC",
+   "nodes": [
+    "eq-srboc"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-14",
+   "nodes": [
+    "eq-ops14"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28C",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "FCS-2",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

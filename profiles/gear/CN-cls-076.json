@@ -1,0 +1,35 @@
+{
+ "class": "CN-cls-076",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-11",
+   "nodes": [
+    "eq-1130-port",
+    "eq-1130-stbd",
+    "eq-1130-stern"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-10",
+   "nodes": [
+    "eq-hhq10-stern-stbd",
+    "eq-hhq10-stern-port"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "S 帯 2 面回転 AESA",
+   "nodes": [
+    "eq-radar-fwd-box"
+   ]
+  },
+  {
+   "equipment": "CN-eq-726",
+   "nodes": [
+    "eq-726"
+   ]
+  }
+ ]
+}

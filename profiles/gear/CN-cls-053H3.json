@@ -1,0 +1,57 @@
+{
+ "class": "CN-cls-053H3",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-ssm-aft",
+    "eq-ssm-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-10",
+   "nodes": [
+    "eq-hq10"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "H/PJ-33 100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrels",
+    "eq-gun-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-30mm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "3200型 対潜ロケット",
+   "nodes": [
+    "eq-3200"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "360",
+   "nodes": [
+    "eq-360"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "517H-1",
+   "nodes": [
+    "eq-air-radar"
+   ]
+  }
+ ]
+}

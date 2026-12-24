@@ -1,0 +1,12 @@
+{
+ "class": "JP-cls-hirashima",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "S-10 水中航走式機雷掃討具",
+   "nodes": [
+    "eq-s10"
+   ]
+  }
+ ]
+}

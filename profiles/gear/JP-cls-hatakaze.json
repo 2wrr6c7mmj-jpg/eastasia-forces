@@ -1,0 +1,49 @@
+{
+ "class": "JP-cls-hatakaze",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "RGM-84 ハープーン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "アスロック",
+   "nodes": [
+    "eq-asroc"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 42 5 インチ/54",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-fwd-fit",
+    "eq-gun-aft",
+    "eq-gun-aft-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "20 mm CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "68式魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-13",
+   "nodes": [
+    "eq-mk13"
+   ]
+  }
+ ]
+}

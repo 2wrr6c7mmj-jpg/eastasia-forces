@@ -1,0 +1,19 @@
+{
+ "class": "KR-cls-KSS-III",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管（K761 虎鮫）",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS（玄武-4-4 SLBM）",
+   "nodes": [
+    "eq-vls-lids"
+   ]
+  }
+ ]
+}

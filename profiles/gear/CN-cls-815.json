@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-815",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-gun-fwd"
+   ]
+  }
+ ]
+}

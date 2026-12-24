@@ -274,6 +274,33 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-foot { bottom: 0; padding: 28px calc(10px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); background: linear-gradient(transparent, #000b); }
 .holo-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
 .holo-rot { min-height: 44px; cursor: pointer; }
+/* 光る装備（js/lit-panel.js）：押すと光る札の並びと、選んだ装備の札。光の色は琥珀（js/lit3d.js の LIT_RGB） */
+.lit { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.lit[hidden], .lit-card[hidden], .lit-hint[hidden] { display: none; }
+.lit-hint { margin: 0; color: #b9bfc6; font-size: 12px; }
+.lit-bar { position: relative; display: flex; gap: 6px; margin: 0 -10px; padding: 0 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: auto; touch-action: pan-x; }
+.lit-bar::-webkit-scrollbar { display: none; }
+.lit-g { flex: none; display: flex; align-items: center; gap: 6px; }
+.lit-g + .lit-g { margin-left: 6px; }
+.lit-gn { color: #9aa3ac; font-size: 11px; }
+.lit-chip { flex: none; min-height: 40px; max-width: 78vw; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #ffffff40; border-radius: 2px; background: #000a; color: #ececee; font: 13px var(--jp); cursor: pointer; }
+.lit-chip[aria-pressed="true"] { border-color: #ffcf4a; background: #ffcf4a26; color: #ffe08a; }
+.lit-card { position: relative; box-sizing: border-box; max-width: 460px; max-height: 34dvh; overflow: auto; overscroll-behavior: contain; padding: 10px 48px 10px 12px; border: 1px solid #ffffff40; border-left: 3px solid #ffcf4a; background: #0b0d11ee; font-size: 13px; line-height: 1.6; pointer-events: auto; }
+.lit-x { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #ececee; font: 20px/1 var(--jp); cursor: pointer; }
+.lit-r + .lit-r { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ffffff26; }
+.lit-n { font-size: 14px; }
+.lit-v { color: #d5dde4; }
+.lit-k { color: #9aa3ac; }
+.lit-p { margin: 6px 0 0; color: #9aa3ac; font-size: 12px; }
+.lit-c { margin-left: 10px; }
+/* 横に寝かせたスマホ：札を右に置き、立体を左に見せる */
+@media (max-height: 500px) and (min-width: 560px) {
+  .lit-hint { display: none; }
+  .lit-card { position: absolute; right: calc(10px + env(safe-area-inset-right)); bottom: calc(100% - 20px); width: 300px; max-height: calc(100dvh - 190px); }
+}
+/* 一覧の行の「立体で見る」 */
+.lit-go { min-height: 28px; margin-left: 2px; padding: 0 8px; border: 1px solid var(--hud-dim); border-radius: 2px; background: none; color: var(--accent-text); font: 11px var(--jp); vertical-align: 1px; cursor: pointer; }
+.lit-go:hover { border-color: var(--accent); }
 .holo-reset, .holo-fs { cursor: pointer; }
 .holo-fs[hidden] { display: none; }
 .holo-bar button[aria-pressed="true"] { border-color: #ececee; background: #ffffff2e; }

@@ -14,6 +14,8 @@ import { buildHolo, disposeHolo, holoTint } from './holo-geom.js';
 import { buildGlbHolo } from './holo-glb.js';
 import { profileHtml, profileSvg, INLINE_RATIO, isLocalGlb, isLocalHolo } from './profile.js';
 import { scrollDelta } from './scroll.js';
+import { Lit } from './lit3d.js';
+import { mountLit } from './lit-panel.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
 export const KEEP_BUILT = 4;
@@ -138,7 +140,7 @@ export function outerPoints(b) {
 }
 
 // ---- 描き場（1 つだけ） ----
-const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
+const POST_FS = `uniform sampler2D tS,tH;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR,uHi,uDim;uniform vec2 uRes;varying vec2 vUv;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec4 S(vec2 u){return texture2D(tS,u);}
 vec3 M(vec3 c){return vec3(dot(c,vec3(.3,.59,.11)))*uTint*1.45;}
@@ -152,6 +154,12 @@ void main(){
   vec3 col=mix(bg,M(vec3(a.r,b.g,d.b)),vec3(a.a,b.a,d.a));
   col+=M((a.rgb*a.a+d.rgb*d.a)*.5)*.22;
   vec4 gh=S(uv+vec2(.007,0.));col+=M(gh.rgb)*gh.a*.06;
+  if(uDim>0.){ // 光る装備（js/lit3d.js）：艦を暗くして、選んだ部分の絵とにじみを重ねる
+    col*=1.-.58*uDim;
+    vec4 k=texture2D(tH,uv);vec2 px=uPR/uRes;vec3 gl=vec3(0.);
+    for(int i=0;i<8;i++){float a=float(i)*.785398;vec2 o=vec2(cos(a),sin(a))*px;gl+=texture2D(tH,uv+o*3.5).rgb+texture2D(tH,uv+o*8.).rgb*.6;}
+    col=col*(1.-k.a*uDim)+k.rgb*uHi+gl*.045*uHi*(1.-k.a*.7);
+  }
   col*=.94+.06*sin(gl_FragCoord.y/uPR*3.14159);
   col*=.93+.07*h(vec2(floor(uT*20.),3.1))-uGl*.12*h(vec2(floor(uT*60.),7.));
   col+=(h(gl_FragCoord.xy+fract(uT*7.)*100.)-.5)*(.05+uGl*.05);
@@ -166,7 +174,7 @@ export class Viewer {
     this.renderer = r;
     this.rt = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); // 細い線と小さい部品がつぶれないよう、1 画素を 4 点で描く（WebGL2 のとき）
     this.post = new THREE.ShaderMaterial({
-      uniforms: { tS: { value: this.rt.texture }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uT: { value: 3 }, uGl: { value: 0 }, uGY: { value: 0.5 }, uRes: { value: new THREE.Vector2(1, 1) }, uPR: { value: 1 } },
+      uniforms: { tS: { value: this.rt.texture }, tH: { value: null }, uHi: { value: 0 }, uDim: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uT: { value: 3 }, uGl: { value: 0 }, uGY: { value: 0.5 }, uRes: { value: new THREE.Vector2(1, 1) }, uPR: { value: 1 } },
       vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
       fragmentShader: POST_FS, depthTest: false, depthWrite: false,
     });
@@ -191,6 +199,12 @@ export class Viewer {
     this.grid = null;
     this.size = '';
     this.target = new THREE.Vector3();
+    this.lit = null; // 光る装備（拡大の枠で最初に使うときに作る）
+  }
+  /** 光る装備の描く側 */
+  litOf() {
+    if (!this.lit) { this.lit = new Lit(this); this.post.uniforms.tH.value = this.lit.rt.texture; if (this.css) this.lit.setSize(...this.css); }
+    return this.lit;
   }
 
   /** 艦級の立体を場に置く（組んだものは KEEP_BUILT まで覚える） */
@@ -243,6 +257,7 @@ export class Viewer {
   /** 描く大きさ（CSS の px と画素の比） */
   setSize(w, h, pr) {
     this.cssH = h;
+    this.css = [w, h, pr];
     const key = `${w}x${h}@${pr}`;
     if (this.size !== key) {
       this.size = key;
@@ -251,6 +266,7 @@ export class Viewer {
       this.rt.setSize(Math.max(1, Math.round(w * pr)), Math.max(1, Math.round(h * pr)));
       this.post.uniforms.uRes.value.set(w * pr, h * pr);
       this.post.uniforms.uPR.value = pr;
+      this.lit?.setSize(w, h, pr);
       this.camera.aspect = w / h;
       this.camera.fov = w < h ? 40 : 30;
       this.camera.updateProjectionMatrix();
@@ -330,6 +346,7 @@ export class Viewer {
     if (Math.abs(cam.near - near) > near * 0.05) { cam.near = near; cam.updateProjectionMatrix(); }
     r.setClearColor(0, 0);
     r.setRenderTarget(this.rt); r.clear(); r.render(this.scene, this.camera);
+    this.lit?.render(r, this.camera);
     r.setRenderTarget(null); r.render(this.postScene, this.postCam);
   }
 }
@@ -538,6 +555,7 @@ function fallback(fig) {
   const cls = fig.dataset.holo;
   const p = ctx.db.profiles?.get(cls);
   const html = p ? profileHtml(cls, p, ctx.nameOf(cls)) : '';
+  for (const b of fig.closest?.('.bk-body')?.querySelectorAll('.lit-go') ?? []) b.remove(); // 開く立体が無い
   if (html) replaceKeepingScroll(fig, html, ctx.doc, ctx.win, ctx.pin());
   else setMsg(fig, 'この端末では立体を表示できません');
 }
@@ -583,7 +601,7 @@ export function onContextRestored(v) {
     st.ro?.disconnect();
     st.controls?.dispose();
     ctx.dialog = null;
-    mountHoloDialog(st.dlg, st.cls);
+    mountHoloDialog(st.dlg, st.cls, st.lit?.want());
   }
   for (const fig of ctx.doc.querySelectorAll('figure.holo')) {
     delete fig.dataset.drawn;
@@ -593,12 +611,12 @@ export function onContextRestored(v) {
 
 // ---- 拡大の枠 ----
 
-/** 枠の中に立体を出す（js/profile.js の openProfile が呼ぶ） */
-export async function mountHoloDialog(dlg, cls) {
+/** 枠の中に立体を出す（js/profile.js の openProfile が呼ぶ）。want は、開いてすぐ光らせる装備（js/lit-panel.js） */
+export async function mountHoloDialog(dlg, cls, want = null) {
   if (!ctx) return;
   const stage = dlg.querySelector('.holo-stage');
   const h = ctx.db.holo.get(cls);
-  const st = { dlg, cls, stop: false, raf: 0, ro: null, controls: null };
+  const st = { dlg, cls, stop: false, raf: 0, ro: null, controls: null, lit: null };
   ctx.dialog = st;
   const rotBtn = dlg.querySelector('.holo-rot');
   const reduce = reduced(ctx.win);
@@ -608,10 +626,12 @@ export async function mountHoloDialog(dlg, cls) {
   setRot(autoRot);
   // 枠を組み直す（描き場が戻った）ときに前の受け手を残さないよう、受け手は 1 つだけ（onclick を置き換える）
   if (rotBtn) rotBtn.onclick = () => setRot(!autoRot);
-  let v, data;
+  let v, data, file;
   try {
     const vp = viewer();
-    [v, data] = await Promise.all([vp, loadModel(h, vp)]);
+    // 部分の名前と装備の対応も同時に読む（読めなくても立体は出す）
+    const parts = isLocalHolo(h.glb?.parts) ? loadData(h.glb.parts).catch(() => null) : null;
+    [v, data, file] = await Promise.all([vp, loadModel(h, vp), parts]);
   } catch {
     if (st.stop) return;
     const p = ctx.db.profiles?.get(cls);
@@ -649,7 +669,7 @@ export async function mountHoloDialog(dlg, cls) {
   v.camera.position.copy(reduce ? home : from);
   const T0 = ctx.win.performance.now();
   const now = () => (ctx.win.performance.now() - T0) / 1000;
-  /** カメラの動き（立ち上げ・元に戻す）。触ったらやめる */
+  /** カメラの動き（立ち上げ・元に戻す・光らせた装備へ寄る）。触ったらやめる。行き先（to）が無ければ始めの向き */
   let move = { from, fromT: homeT, t0: 0, dur: 2.8 };
   controls.addEventListener('start', () => { intro = false; setRot(false); });
   st.controls = controls;
@@ -660,6 +680,13 @@ export async function mountHoloDialog(dlg, cls) {
   };
   const reset = dlg.querySelector('.holo-reset');
   if (reset) reset.onclick = () => { setRot(false); goHome(); };
+  /** 光らせた装備へ寄る（立ち上げの途中なら、そのままそこへ降りる） */
+  const goTo = ({ target, position }) => {
+    if (reduce) { v.camera.position.copy(position); v.target.copy(target); return; }
+    const fresh = now() < 0.3;
+    move = { from: fresh ? from : v.camera.position.clone(), fromT: fresh ? homeT : v.target.clone(), to: position, toT: target, t0: fresh ? 0 : now(), dur: fresh ? 2.8 : 0.9 };
+    intro = true;
+  };
   // 大きさが変わったら始めの向きを計算し直す。端末を縦横に持ち替えたときは、はみ出さないようその向きへ動かす
   const onResize = () => {
     size();
@@ -687,7 +714,13 @@ export async function mountHoloDialog(dlg, cls) {
     v.camera.position.setFromSpherical(s).add(v.target);
   };
   if ('ResizeObserver' in ctx.win) { st.ro = new ctx.win.ResizeObserver(onResize); st.ro.observe(stage); }
-  let glAt = 2, glEnd = 0;
+  let glAt = 2, glEnd = 0, last = 0;
+  // 光る装備：.glb の立体だけ（部分の名前がある）。始めから光らせる物があれば、立ち上げの行き先をそこにする
+  st.lit = mountLit({
+    dlg, v, db: ctx.db, cls, file: data.glb ? file : null, canvas, win: ctx.win, reduce, goTo, want,
+    stop: () => setRot(false),
+    base: () => (now() < 0.3 && !reduce ? { position: home, target: homeT } : { position: v.camera.position, target: v.target }),
+  });
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (x) => Math.max(0, Math.min(1, x));
   /** 見る所が艦から離れすぎないよう、艦のまわりの箱に収める（カメラも同じだけ戻す） */
@@ -712,8 +745,13 @@ export async function mountHoloDialog(dlg, cls) {
     }
     if (intro) {
       const u = ease(clamp((t - move.t0) / move.dur));
-      v.camera.position.lerpVectors(move.from, home, u);
-      v.target.lerpVectors(move.fromT, homeT, u);
+      const toT = move.toT ?? homeT, to = move.to ?? home;
+      v.target.lerpVectors(move.fromT, toT, u);
+      if (move.to) { // 見る所のまわりを回って寄る（まっすぐ動くと、艦の中を通る）
+        const a = new THREE.Spherical().setFromVector3(move.from.clone().sub(move.fromT)), z = new THREE.Spherical().setFromVector3(to.clone().sub(toT));
+        const turn = Math.atan2(Math.sin(z.theta - a.theta), Math.cos(z.theta - a.theta));
+        v.camera.position.setFromSphericalCoords(a.radius + (z.radius - a.radius) * u, a.phi + (z.phi - a.phi) * u, a.theta + turn * u).add(v.target);
+      } else v.camera.position.lerpVectors(move.from, to, u);
       if (u >= 1) intro = false;
     } else if (autoRot) {
       const o = v.camera.position.sub(v.target).applyAxisAngle(up, 0.0025);
@@ -724,6 +762,8 @@ export async function mountHoloDialog(dlg, cls) {
     controls.update();
     keepNear();
     v.under.intensity = v.camera.position.y < 0 ? 2.2 : 0;
+    st.lit?.step(Math.min(0.1, t - last), t);
+    last = t;
     v.render(t, gl);
     st.raf = ctx.win.requestAnimationFrame(frame);
   };
@@ -749,6 +789,7 @@ export function unmountHoloDialog() {
   ctx.win.cancelAnimationFrame?.(st.raf);
   st.ro?.disconnect();
   st.controls?.dispose();
+  st.lit?.close();
   const v = ctx.viewer;
   if (v) {
     v.clip.line.constant = 1e5;

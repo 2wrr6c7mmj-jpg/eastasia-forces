@@ -1,0 +1,83 @@
+{
+ "class": "CN-cls-052C",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-87 100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-9 用 回転式 VLS",
+   "nodes": [
+    "eq-vls-aft",
+    "eq-vls-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-62",
+   "nodes": [
+    "eq-yj62-aft",
+    "eq-yj62-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "730型 30 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "346型 AESA",
+   "nodes": [
+    "eq-346-fwd-s",
+    "eq-346-fwd-p",
+    "eq-346-aft-s",
+    "eq-346-aft-p",
+    "eq-346-rails"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "517B",
+   "nodes": [
+    "eq-517-ladder"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "364",
+   "nodes": [
+    "eq-364"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "344",
+   "nodes": [
+    "eq-344"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "366",
+   "nodes": [
+    "eq-366"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4A デコイ",
+   "nodes": [
+    "eq-726-aft"
+   ]
+  }
+ ]
+}

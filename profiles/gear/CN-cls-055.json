@@ -1,0 +1,65 @@
+{
+ "class": "CN-cls-055",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-45 130 mm",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "GJB 5860-2006（H/HT-1）汎用 VLS",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "346B型 C/S 帯 AESA（4 面）",
+   "nodes": [
+    "eq-346b-aft-frame",
+    "eq-346b-fwd",
+    "eq-346b-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "X 帯 AESA（4 面）",
+   "nodes": [
+    "eq-xband"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4型デコイ発射機",
+   "nodes": [
+    "eq-726"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "光学（電子光学）射撃管制",
+   "nodes": [
+    "eq-bridge-roof"
+   ]
+  }
+ ]
+}

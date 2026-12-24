@@ -1,0 +1,73 @@
+{
+ "class": "CN-cls-054B",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "PJE-087B 100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "H/AKJ-16",
+   "nodes": [
+    "eq-vls"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "対艦ミサイル",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "H/PJ-11 30 mm",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "S 帯 2 面回転 AESA",
+   "nodes": [
+    "eq-radar-s",
+    "eq-radar-s-skirt",
+    "eq-radar-s-face"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "H/RJZ-726",
+   "nodes": [
+    "eq-decoy"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4A",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

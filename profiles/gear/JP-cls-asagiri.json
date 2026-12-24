@@ -1,0 +1,77 @@
+{
+ "class": "JP-cls-asagiri",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun-barrel",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-port",
+    "eq-ciws-stbd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ハープーン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "シースパロー発射機",
+   "nodes": [
+    "eq-seasparrow"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "アスロック発射機",
+   "nodes": [
+    "eq-asroc"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-14/24",
+   "nodes": [
+    "eq-ops14"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-chaff"
+   ]
+  },
+  {
+   "equipment": "JP-eq-FCS-2",
+   "nodes": [
+    "eq-fcs-aft",
+    "eq-fcs-fwd"
+   ]
+  }
+ ]
+}

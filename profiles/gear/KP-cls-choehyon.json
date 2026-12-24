@@ -1,0 +1,64 @@
+{
+ "class": "KP-cls-choehyon",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm 砲",
+   "nodes": [
+    "eq-gun-main-barrel",
+    "eq-gun-main",
+    "eq-gun-main-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "130 mm 砲",
+   "nodes": [
+    "eq-gun-main-barrel",
+    "eq-gun-main",
+    "eq-gun-main-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Pantsir-ME CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-aft-arms",
+    "eq-ciws-aft-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm CIWS",
+   "nodes": [
+    "eq-ciws-30",
+    "eq-ciws-30-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "誘導ミサイル用 VLS（大きさの違うセル）",
+   "nodes": [
+    "eq-vls-aft-lids",
+    "eq-vls-mid-lids",
+    "eq-vls-fwd-lids"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "デコイ発射機",
+   "nodes": [
+    "eq-launcher-box"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "射撃管制レーダー",
+   "nodes": [
+    "eq-director-fwd",
+    "eq-bridge-roof-fit"
+   ]
+  }
+ ]
+}

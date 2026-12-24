@@ -1,0 +1,57 @@
+{
+ "class": "US-cls-LHD1",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "RIM-116 RAM 発射機",
+   "nodes": [
+    "eq-ram-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RIM-7 シースパロー発射機",
+   "nodes": [
+    "eq-mk29-fwd",
+    "eq-mk29-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft-s",
+    "eq-ciws-aft-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 38 25 mm 機関砲",
+   "nodes": [
+    "eq-mk38"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49 2 次元対空",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-48 3 次元対空",
+   "nodes": [
+    "eq-sps48"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPN-43 航空管制",
+   "nodes": [
+    "eq-spn43"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-039A",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm（魚-6・魚-10）",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  }
+ ]
+}

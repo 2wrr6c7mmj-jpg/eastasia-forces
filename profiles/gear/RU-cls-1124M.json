@@ -1,0 +1,38 @@
+{
+ "class": "RU-cls-1124M",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "76 mm",
+   "nodes": [
+    "eq-ak176",
+    "eq-ak176-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-ak630"
+   ]
+  },
+  {
+   "equipment": "RU-eq-MR-123",
+   "nodes": [
+    "eq-bass-tilt"
+   ]
+  },
+  {
+   "equipment": "RU-eq-4R33",
+   "nodes": [
+    "eq-pop-group"
+   ]
+  },
+  {
+   "equipment": "RU-eq-RBU-6000",
+   "nodes": [
+    "eq-rbu"
+   ]
+  }
+ ]
+}

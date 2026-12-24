@@ -1,0 +1,35 @@
+{
+ "class": "TW-cls-yushan",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "海劍 対空ミサイル発射機",
+   "nodes": [
+    "eq-tc2n-s",
+    "eq-tc2n-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "OTO Melara 76 mm",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "T-75 20 mm",
+   "nodes": [
+    "eq-t75"
+   ]
+  }
+ ]
+}

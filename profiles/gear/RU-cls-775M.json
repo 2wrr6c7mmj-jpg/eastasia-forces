@@ -1,0 +1,21 @@
+{
+ "class": "RU-cls-775M",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-176 76 mm",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-fwd-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630",
+   "nodes": [
+    "eq-ciws-p",
+    "eq-ciws-s"
+   ]
+  }
+ ]
+}

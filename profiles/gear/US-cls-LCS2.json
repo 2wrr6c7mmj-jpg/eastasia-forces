@@ -1,0 +1,66 @@
+{
+ "class": "US-cls-LCS2",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 110 57 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SeaRAM CIWS",
+   "nodes": [
+    "eq-searam"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "12.7 mm 機関銃",
+   "nodes": [
+    "eq-mg"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RGM-184A NSM",
+   "nodes": [
+    "eq-nsm-port",
+    "eq-nsm-stbd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-77(V)1 Sea Giraffe 3 次元",
+   "nodes": [
+    "eq-radar-cone"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "BridgeMaster E 航海",
+   "nodes": [
+    "eq-navradar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SRBOC",
+   "nodes": [
+    "eq-decoy-s1",
+    "eq-decoy-s2",
+    "eq-decoy-p1",
+    "eq-decoy-p2"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/KAX-2 電子光学",
+   "nodes": [
+    "eq-eo"
+   ]
+  }
+ ]
+}

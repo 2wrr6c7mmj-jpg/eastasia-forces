@@ -1,0 +1,31 @@
+{
+ "class": "KR-cls-PKM",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "40 mm",
+   "nodes": [
+    "eq-40mm-cover",
+    "eq-40mm-cover-top",
+    "eq-40mm-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "シーバルカン 20 mm",
+   "nodes": [
+    "eq-vulcan-aft",
+    "eq-vulcan-aft-base",
+    "eq-vulcan-mid",
+    "eq-vulcan-mid-base"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "レイセオン 1645",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  }
+ ]
+}

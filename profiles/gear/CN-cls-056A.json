@@ -1,0 +1,45 @@
+{
+ "class": "CN-cls-056A",
+ "gear": [
+  {
+   "list": "sonar",
+   "name": "曳航・可変深度ソナー",
+   "nodes": [
+    "eq-vds-door"
+   ]
+  },
+  {
+   "equipment": "CN-eq-HHQ-10",
+   "nodes": [
+    "eq-hhq10-yoke",
+    "eq-hhq10"
+   ]
+  },
+  {
+   "equipment": "CN-eq-YJ-83",
+   "nodes": [
+    "eq-yj83-aft",
+    "eq-yj83-fwd"
+   ]
+  },
+  {
+   "equipment": "CN-eq-360",
+   "nodes": [
+    "eq-radar-360"
+   ]
+  },
+  {
+   "equipment": "CN-eq-H-PJ-26",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "equipment": "CN-eq-H-PJ-17",
+   "nodes": [
+    "eq-30mm"
+   ]
+  }
+ ]
+}

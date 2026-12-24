@@ -1,0 +1,14 @@
+{
+ "class": "KP-cls-sango",
+ "gear": [
+  {
+   "list": "sonar",
+   "name": "Trout Cheek",
+   "nodes": [
+    "eq-bow-sonar-s",
+    "eq-bow-sonar-p",
+    "eq-bow-sonar-frame"
+   ]
+  }
+ ]
+}

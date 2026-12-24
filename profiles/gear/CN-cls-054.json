@@ -1,0 +1,62 @@
+{
+ "class": "CN-cls-054",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-aft",
+    "eq-yj83-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-10",
+   "nodes": [
+    "eq-sam"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "363S",
+   "nodes": [
+    "eq-search-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "347G",
+   "nodes": [
+    "eq-fcr-aft"
+   ]
+  },
+  {
+   "equipment": "CN-eq-87",
+   "nodes": [
+    "eq-87"
+   ]
+  },
+  {
+   "equipment": "CN-eq-726",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

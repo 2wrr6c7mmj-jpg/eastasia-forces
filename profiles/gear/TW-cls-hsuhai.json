@@ -1,0 +1,13 @@
+{
+ "class": "TW-cls-hsuhai",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  }
+ ]
+}

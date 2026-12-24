@@ -1,0 +1,13 @@
+{
+ "class": "CN-cls-901",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-13 30 mm",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  }
+ ]
+}

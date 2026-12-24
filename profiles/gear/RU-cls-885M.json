@@ -1,0 +1,26 @@
+{
+ "class": "RU-cls-885M",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "3S-14 VLS",
+   "nodes": [
+    "eq-vls-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "MGK-600 Irtysh-Amfora 球形艦首ソナー",
+   "nodes": [
+    "eq-bow-seams"
+   ]
+  }
+ ]
+}

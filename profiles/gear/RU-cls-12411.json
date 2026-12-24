@@ -1,0 +1,41 @@
+{
+ "class": "RU-cls-12411",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "P-270 モスキート（SS-N-22）",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-176 76 mm",
+   "nodes": [
+    "eq-ak176-gear",
+    "eq-ak176-turret"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630 30 mm",
+   "nodes": [
+    "eq-ak630"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Band Stand",
+   "nodes": [
+    "eq-radome"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "MR-123 Vympel",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

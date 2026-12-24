@@ -1,0 +1,12 @@
+{
+ "class": "RU-cls-1826",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-630 30 mm",
+   "nodes": [
+    "eq-ak630"
+   ]
+  }
+ ]
+}

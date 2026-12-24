@@ -1,0 +1,13 @@
+{
+ "class": "CN-cls-082II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "61式 25 mm",
+   "nodes": [
+    "eq-gun-mount",
+    "eq-gun-barrels"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "class": "CN-cls-074",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "25 mm",
+   "nodes": [
+    "eq-25mm-aft",
+    "eq-25mm-fwd"
+   ]
+  }
+ ]
+}

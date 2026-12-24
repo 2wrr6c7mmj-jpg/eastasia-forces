@@ -1,0 +1,51 @@
+{
+ "class": "KP-cls-hainan",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "66式 57 mm",
+   "nodes": [
+    "eq-57-aft",
+    "eq-57-fwd",
+    "eq-57-aft-gear",
+    "eq-57-fwd-gear"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "61式 25 mm",
+   "nodes": [
+    "eq-25-aft",
+    "eq-25-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RBU-1200",
+   "nodes": [
+    "eq-rbu"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "爆雷投下軌条",
+   "nodes": [
+    "eq-dc-rails"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "351型 Pot Head",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "Tamir-II 船体装備",
+   "nodes": [
+    "eq-sonar"
+   ]
+  }
+ ]
+}

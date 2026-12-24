@@ -1,0 +1,74 @@
+{
+ "class": "CN-cls-956E",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-130",
+   "nodes": [
+    "eq-gun-aft",
+    "eq-gun-aft-fit",
+    "eq-gun-fwd",
+    "eq-gun-fwd-fit"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-12",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "VLS（HHQ-16）",
+   "nodes": [
+    "eq-vls-aft",
+    "eq-vls-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "VLS",
+   "nodes": [
+    "eq-vls-aft",
+    "eq-vls-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Fregat（中国改装で 382型）",
+   "nodes": [
+    "eq-fregat"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Mineral-ME（366型）",
+   "nodes": [
+    "eq-radome"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4A",
+   "nodes": [
+    "eq-decoy-726"
+   ]
+  }
+ ]
+}

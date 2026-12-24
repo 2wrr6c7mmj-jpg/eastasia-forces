@@ -1,0 +1,13 @@
+{
+ "class": "US-cls-AS39",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 38 25 mm 機関砲",
+   "nodes": [
+    "eq-mk38-stbd",
+    "eq-mk38-port"
+   ]
+  }
+ ]
+}

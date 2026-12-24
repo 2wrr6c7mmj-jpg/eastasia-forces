@@ -1,0 +1,13 @@
+{
+ "class": "TW-cls-jinchiang",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO Melara 76 mm",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun"
+   ]
+  }
+ ]
+}

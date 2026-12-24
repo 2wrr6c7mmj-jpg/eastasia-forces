@@ -1,0 +1,56 @@
+{
+ "class": "KR-cls-ulsan",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 76 mm/62",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ブレダ DARDO 40 mm/70 CIWS",
+   "nodes": [
+    "eq-dardo-fwd",
+    "eq-dardo-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RGM-84C ハープーン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 32 魚雷発射管（Mk 46・K745 青鮫）",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "PHS-32 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-decoy"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "WSA-423",
+   "nodes": [
+    "eq-radome"
+   ]
+  }
+ ]
+}

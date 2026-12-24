@@ -1,0 +1,26 @@
+{
+ "class": "US-cls-SSBN726",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "トライデント II D5",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 48 用 21 in 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "BQQ-6 艦首",
+   "nodes": [
+    "eq-bow-dome"
+   ]
+  }
+ ]
+}

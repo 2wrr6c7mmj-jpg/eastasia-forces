@@ -1,0 +1,33 @@
+{
+ "class": "CN-cls-075",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "HQ-10",
+   "nodes": [
+    "eq-hhq10-island",
+    "eq-hhq10-port-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "382型 3 次元捜索",
+   "nodes": [
+    "eq-382"
+   ]
+  },
+  {
+   "equipment": "CN-eq-1130",
+   "nodes": [
+    "eq-1130-port-fwd",
+    "eq-1130-stbd-aft"
+   ]
+  },
+  {
+   "equipment": "CN-eq-726",
+   "nodes": [
+    "eq-726"
+   ]
+  }
+ ]
+}

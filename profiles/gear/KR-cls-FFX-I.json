@@ -1,0 +1,69 @@
+{
+ "class": "KR-cls-FFX-I",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm/62 Mk 45 Mod 4",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "20 mm ファランクス CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "魚雷発射管（K745 青鮫）",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RAM Block 1",
+   "nodes": [
+    "eq-ram"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SSM-700K 海星 対艦ミサイル",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-550K",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "SQS-240K 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-200(V)K ソナタ",
+   "nodes": [
+    "eq-esm-yard"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "KDAGAIE Mk 2",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

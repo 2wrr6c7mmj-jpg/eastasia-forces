@@ -1,0 +1,50 @@
+{
+ "class": "KR-cls-MLS-II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 76 mm/L62",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun-cheek-s",
+    "eq-gun-cheek-p",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPG-540K",
+   "nodes": [
+    "eq-director"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-550K",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "SQS-240K 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-200K ソナタ",
+   "nodes": [
+    "eq-ecm"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "MASS",
+   "nodes": [
+    "eq-decoys"
+   ]
+  }
+ ]
+}

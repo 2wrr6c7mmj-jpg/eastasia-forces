@@ -1,0 +1,12 @@
+{
+ "class": "KR-cls-AOE-II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "20 mm ファランクス Mk 15 CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  }
+ ]
+}

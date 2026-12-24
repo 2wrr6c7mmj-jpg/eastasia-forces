@@ -1,0 +1,30 @@
+{
+ "class": "US-cls-DDG1000",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 57 VLS",
+   "nodes": [
+    "eq-pvls-fwd",
+    "eq-pvls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "155 mm AGS",
+   "nodes": [
+    "eq-ags-1",
+    "eq-ags-2",
+    "eq-ags-1-lines",
+    "eq-ags-2-lines"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 46 Mod 2 30 mm",
+   "nodes": [
+    "eq-mk46"
+   ]
+  }
+ ]
+}

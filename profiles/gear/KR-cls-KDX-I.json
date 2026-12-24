@@ -1,0 +1,78 @@
+{
+ "class": "KR-cls-KDX-I",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 127 mm/54",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm ゴールキーパー CIWS",
+   "nodes": [
+    "eq-gk-fwd",
+    "eq-gk-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ハープーン",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 48 Mod 2 VLS（RIM-7P シースパロー）",
+   "nodes": [
+    "eq-vls"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "魚雷発射管（Mk 46）",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49(V)",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MW 08",
+   "nodes": [
+    "eq-mw08"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-95K",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "STIR 180",
+   "nodes": [
+    "eq-stir-fwd",
+    "eq-stir-aft"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "DAGAIE Mk 2",
+   "nodes": [
+    "eq-decoy-aft",
+    "eq-decoy-fwd"
+   ]
+  }
+ ]
+}

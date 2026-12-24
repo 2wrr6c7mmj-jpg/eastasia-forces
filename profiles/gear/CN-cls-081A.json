@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-081A",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-14 30 mm",
+   "nodes": [
+    "eq-gun"
+   ]
+  }
+ ]
+}

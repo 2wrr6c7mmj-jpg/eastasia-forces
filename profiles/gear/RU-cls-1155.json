@@ -1,0 +1,99 @@
+{
+ "class": "RU-cls-1155",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-100 100 mm",
+   "nodes": [
+    "eq-gun-a",
+    "eq-gun-a-barrel",
+    "eq-gun-b",
+    "eq-gun-b-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SS-N-14",
+   "nodes": [
+    "eq-ssn14"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SA-N-9 VLS",
+   "nodes": [
+    "eq-vls-aft-drums",
+    "eq-vls-fwd",
+    "eq-vls-aft-lids"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630 CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "キンジャール VLS",
+   "nodes": [
+    "eq-vls-aft-drums",
+    "eq-vls-fwd",
+    "eq-vls-aft-lids"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RBU-6000",
+   "nodes": [
+    "eq-rbu"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-760MA Fregat-MA",
+   "nodes": [
+    "eq-main-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-320M Topaz-V",
+   "nodes": [
+    "eq-fore-radar"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "Horse Jaw 艦首ソナー",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "3P37",
+   "nodes": [
+    "eq-sam-fcr-aft",
+    "eq-sam-fcr-fwd"
+   ]
+  }
+ ]
+}

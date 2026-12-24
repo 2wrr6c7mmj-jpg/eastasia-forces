@@ -1,0 +1,34 @@
+{
+ "class": "CN-cls-037IS",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-37-aft",
+    "eq-37-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "14.5 mm",
+   "nodes": [
+    "eq-145"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "87型 対潜ロケット",
+   "nodes": [
+    "eq-rl87"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "723型レーダー",
+   "nodes": [
+    "eq-radar-nav"
+   ]
+  }
+ ]
+}

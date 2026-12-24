@@ -1,0 +1,40 @@
+{
+ "class": "CN-cls-002",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "1130型 CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-aft-p",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-10",
+   "nodes": [
+    "eq-hhq10-aft",
+    "eq-hhq10-aft-p",
+    "eq-hhq10-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "346A型 AESA（C/S 帯）",
+   "nodes": [
+    "eq-346a-aft-s",
+    "eq-346a-aft-p",
+    "eq-346a-fwd-s",
+    "eq-346a-fwd-p"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "382型",
+   "nodes": [
+    "eq-382"
+   ]
+  }
+ ]
+}

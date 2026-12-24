@@ -1,0 +1,35 @@
+{
+ "class": "TW-cls-kh6",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "雄風二型",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "T-75 20 mm 機関砲",
+   "nodes": [
+    "eq-gun-aft",
+    "eq-gun-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "航海レーダー",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AV-2 デコイ発射機",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

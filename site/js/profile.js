@@ -114,7 +114,7 @@ export function holoDialogHtml(h, name) {
   return `<div class="holo-full">
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
 <div class="holo-top"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}</h2><button type="button" class="prof-x">閉じる ×</button></div>
-<div class="holo-foot"><div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src">${holoCaptionHtml(h)}</div></details></div></div>
+<div class="holo-foot"><div class="lit" hidden></div><div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src">${holoCaptionHtml(h)}</div></details></div></div>
 </div>`;
 }
 
@@ -134,9 +134,11 @@ const state = new WeakMap();
  * 立体（.holo）は、枠を開いたら hooks.mount(枠, 艦級)、閉じたら hooks.unmount(枠) を呼ぶ（描くのは js/holo.js）。
  * 開くときに履歴を 1 つ積む（URL は変えない）。スマホの「戻る」でその履歴が戻ると枠を閉じ、頁は変わらない。
  * 「閉じる」・Esc・枠の外（背景）で閉じたときは、積んだ履歴を戻して消す。
- * 閉じたら押したボタンへ戻る（頁が描き直されてボタンが無ければ、どこにも移さない）。
+ * 閉じたら押したボタン（opener。既定は図のボタン）へ戻る（頁が描き直されてボタンが無ければ、どこにも移さない）。
+ * want は、開いてすぐ光らせる装備（{ list, name }。js/lit-panel.js）。
+ * 枠の中の頁の link は、枠を閉じて積んだ履歴を戻してから移る（hooks.leave(#)。戻ったときに同じ頁が 2 つ続かないように）
  */
-export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
+export function openProfile(doc, fig, db, nameOf, win, hooks = {}, { opener = null, want = null } = {}) {
   const holo = fig.dataset.holo;
   const cls = holo ?? fig.dataset.prof;
   const p = holo ? db.holo?.get(cls) : db.profiles.get(cls);
@@ -149,7 +151,13 @@ export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
     doc.body.appendChild(dlg);
     dlg.addEventListener('click', (e) => {
       // 枠の外（::backdrop）を押すと、押した所は dialog そのものになる
-      if (e.target === dlg || e.target.closest('.prof-x')) dlg.close();
+      if (e.target === dlg || e.target.closest('.prof-x')) { dlg.close(); return; }
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const st = state.get(dlg);
+      if (st) st.leave = a.getAttribute('href');
+      dlg.close();
     });
     dlg.addEventListener('close', () => {
       const st = state.get(dlg) ?? {};
@@ -158,13 +166,17 @@ export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
       dlg.classList?.remove('holo-dlg');
       dlg.innerHTML = '';
       // 自分で閉じたときだけ、積んだ履歴を戻す（戻る・# の変化で閉じたときは、履歴はもう動いている）
+      const go = st.leave && !st.byHistory ? () => (st.hooks?.leave ? st.hooks.leave(st.leave) : (st.win.location.hash = st.leave)) : null;
+      if (go && st.pushed) st.win.addEventListener('popstate', go, { once: true });
       if (st.pushed && !st.byHistory) st.win?.history?.back();
+      else go?.();
+      if (go) return;
       const b = st.opener;
       if (b && b.isConnected !== false && doc.contains?.(b) !== false) b.focus?.();
     });
   }
   if (dlg.open) return dlg;
-  const st = { opener: fig.querySelector(holo ? '.holo-open' : '.prof-open'), win, pushed: false, byHistory: false, holo: !!holo, hooks };
+  const st = { opener: opener ?? fig.querySelector(holo ? '.holo-open' : '.prof-open'), win, pushed: false, byHistory: false, holo: !!holo, hooks };
   if (win?.history?.pushState) {
     const { eafY, eafAt, ...rest } = win.history.state ?? {}; // 見ていた所は、元の項目にだけ持つ
     win.history.pushState({ ...rest, eafProf: cls }, '');
@@ -176,7 +188,7 @@ export function openProfile(doc, fig, db, nameOf, win, hooks = {}) {
   dlg.classList?.toggle('holo-dlg', !!holo);
   dlg.showModal();
   if (holo) {
-    hooks.mount?.(dlg, cls);
+    hooks.mount?.(dlg, cls, want);
   } else {
     // 狭い画面では図を画面より広く出すので、横に送れる箱の真ん中から見せる
     const big = dlg.querySelector('.prof-big');

@@ -1,0 +1,13 @@
+{
+ "class": "JP-cls-kurobe",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  }
+ ]
+}

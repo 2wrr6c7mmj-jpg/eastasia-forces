@@ -1,0 +1,49 @@
+{
+ "class": "CN-cls-037II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "鷹撃-8A",
+   "nodes": [
+    "eq-yj8"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-37-fwd",
+    "eq-37-fwd-gear"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-30-aft1",
+    "eq-30-aft2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "348型",
+   "nodes": [
+    "eq-radar-348"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "765型",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "347G",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

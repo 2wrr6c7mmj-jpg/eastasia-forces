@@ -1,0 +1,12 @@
+{
+ "class": "RU-cls-971",
+ "gear": [
+  {
+   "list": "sonar",
+   "name": "Pelamida 曳航ソナー",
+   "nodes": [
+    "eq-towed-pod"
+   ]
+  }
+ ]
+}

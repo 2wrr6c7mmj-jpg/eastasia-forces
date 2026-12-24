@@ -1,0 +1,20 @@
+{
+ "class": "KP-cls-romeo",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "ソナー",
+   "nodes": [
+    "eq-bow-sonar-lower",
+    "eq-bow-tower"
+   ]
+  }
+ ]
+}

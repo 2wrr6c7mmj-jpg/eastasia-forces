@@ -1,0 +1,49 @@
+{
+ "class": "RU-cls-12341",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Kh-35（SS-N-25）",
+   "nodes": [
+    "eq-kh35-aft",
+    "eq-kh35-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "4K33（SA-N-4）",
+   "nodes": [
+    "eq-sa-n-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-176 76 mm",
+   "nodes": [
+    "eq-ak176-gear",
+    "eq-ak176-turret"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630 30 mm",
+   "nodes": [
+    "eq-ak630"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Bass Tilt",
+   "nodes": [
+    "eq-bass-tilt"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Pop Group",
+   "nodes": [
+    "eq-pop-group"
+   ]
+  }
+ ]
+}

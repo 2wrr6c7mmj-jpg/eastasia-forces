@@ -1,0 +1,27 @@
+{
+ "class": "RU-cls-1171",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "122 mm Grad",
+   "nodes": [
+    "eq-grad"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "57 mm",
+   "nodes": [
+    "eq-gun-base"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "25 mm",
+   "nodes": [
+    "eq-aa-1",
+    "eq-aa-2"
+   ]
+  }
+ ]
+}

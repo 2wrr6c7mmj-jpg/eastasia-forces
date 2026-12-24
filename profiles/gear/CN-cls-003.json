@@ -1,0 +1,25 @@
+{
+ "class": "CN-cls-003",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "1130型 CIWS",
+   "nodes": [
+    "eq-ciws-stern-p",
+    "eq-ciws-stern-s",
+    "eq-ciws-bow-p",
+    "eq-ciws-bow-s"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10-stern-p",
+    "eq-hhq10-stern-s",
+    "eq-hhq10-bow-p",
+    "eq-hhq10-bow-s"
+   ]
+  }
+ ]
+}

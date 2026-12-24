@@ -1,0 +1,58 @@
+{
+ "class": "CN-cls-051B",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrels"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-12",
+   "nodes": [
+    "eq-yj12-1",
+    "eq-yj12-2",
+    "eq-yj12-3",
+    "eq-yj12-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "VLS（HHQ-16）",
+   "nodes": [
+    "eq-vls-1",
+    "eq-vls-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "1130型 CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "equipment": "CN-eq-382",
+   "nodes": [
+    "eq-382"
+   ]
+  },
+  {
+   "equipment": "CN-eq-726",
+   "nodes": [
+    "eq-726-1",
+    "eq-726-2"
+   ]
+  }
+ ]
+}

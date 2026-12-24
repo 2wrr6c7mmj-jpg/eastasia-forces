@@ -1,0 +1,50 @@
+{
+ "class": "CN-cls-037IG",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "C-801／802",
+   "nodes": [
+    "eq-yj8"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-37-aft",
+    "eq-37-fwd",
+    "eq-37-aft-gear",
+    "eq-37-fwd-gear"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "14.5 mm",
+   "nodes": [
+    "eq-145"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "352型",
+   "nodes": [
+    "eq-radar-352"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "723型",
+   "nodes": [
+    "eq-radar-nav"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "347型",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

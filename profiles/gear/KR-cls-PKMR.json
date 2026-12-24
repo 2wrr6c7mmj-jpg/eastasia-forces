@@ -1,0 +1,28 @@
+{
+ "class": "KR-cls-PKMR",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "現代 WIA 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel",
+    "eq-gun-panels"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K6 12.7 mm 機関銃",
+   "nodes": [
+    "eq-mg"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "130 mm 誘導ロケット発射機",
+   "nodes": [
+    "eq-rocket"
+   ]
+  }
+ ]
+}

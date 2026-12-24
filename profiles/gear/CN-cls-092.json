@@ -1,0 +1,19 @@
+{
+ "class": "CN-cls-092",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "巨浪-1A",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  }
+ ]
+}

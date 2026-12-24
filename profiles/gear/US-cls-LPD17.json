@@ -1,0 +1,21 @@
+{
+ "class": "US-cls-LPD17",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Bushmaster II 機関砲",
+   "nodes": [
+    "eq-mk46-fwd-gun",
+    "eq-mk46-aft-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RIM-116 RAM 発射機",
+   "nodes": [
+    "eq-ram-fwd-launcher",
+    "eq-ram-aft-launcher"
+   ]
+  }
+ ]
+}

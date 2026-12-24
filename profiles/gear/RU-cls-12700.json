@@ -1,0 +1,12 @@
+{
+ "class": "RU-cls-12700",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-306 CIWS",
+   "nodes": [
+    "eq-gun"
+   ]
+  }
+ ]
+}

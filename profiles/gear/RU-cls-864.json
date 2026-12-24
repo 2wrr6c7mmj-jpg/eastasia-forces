@@ -1,0 +1,19 @@
+{
+ "class": "RU-cls-864",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-630",
+   "nodes": [
+    "eq-ak630"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-212/201 Palm Frond",
+   "nodes": [
+    "eq-mast-gear"
+   ]
+  }
+ ]
+}

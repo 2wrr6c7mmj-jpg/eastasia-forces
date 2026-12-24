@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-093A",
+ "gear": [
+  {
+   "list": "sonar",
+   "name": "曳航",
+   "nodes": [
+    "eq-towed-array-tube"
+   ]
+  }
+ ]
+}

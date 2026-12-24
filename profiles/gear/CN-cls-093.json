@@ -1,0 +1,26 @@
+{
+ "class": "CN-cls-093",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm（魚-6・魚-9・魚-10 等）",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "艦首",
+   "nodes": [
+    "eq-bow-dome-line"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "舷側",
+   "nodes": [
+    "eq-flank-array"
+   ]
+  }
+ ]
+}

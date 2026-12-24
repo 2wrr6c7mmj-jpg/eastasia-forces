@@ -1,0 +1,57 @@
+{
+ "class": "TW-cls-kangding",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "雄風二型",
+   "nodes": [
+    "eq-hf2-a",
+    "eq-hf2-b"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "シー・チャパラル（MIM-72）",
+   "nodes": [
+    "eq-sea-chaparral"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "OTO Melara 76 mm",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ボフォース 40 mm L70",
+   "nodes": [
+    "eq-bofors-s",
+    "eq-bofors-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "DRBV-26D Jupiter-II",
+   "nodes": [
+    "eq-radar-tower"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Castor-2C I/J",
+   "nodes": [
+    "eq-fc-mast",
+    "eq-fc-bridge"
+   ]
+  }
+ ]
+}

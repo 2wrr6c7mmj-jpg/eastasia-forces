@@ -1,0 +1,57 @@
+{
+ "class": "CN-cls-056",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-26 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-30mm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-aft",
+    "eq-yj83-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10-yoke",
+    "eq-hhq10"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "360型",
+   "nodes": [
+    "eq-radar-360"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "347G",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

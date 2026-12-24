@@ -1,0 +1,88 @@
+{
+ "class": "CN-cls-052D",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-45 130 mm",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "汎用 VLS",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HHQ-10",
+   "nodes": [
+    "eq-hhq10"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "346A型 AESA",
+   "nodes": [
+    "eq-346a-fwd-s-frame",
+    "eq-346a-fwd-s",
+    "eq-346a-fwd-s-lip",
+    "eq-346a-aft-s-frame",
+    "eq-346a-aft-s",
+    "eq-346a-aft-s-lip",
+    "eq-346a-fwd-p-frame",
+    "eq-346a-fwd-p",
+    "eq-346a-fwd-p-lip",
+    "eq-346a-aft-p-frame",
+    "eq-346a-aft-p",
+    "eq-346a-aft-p-lip"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "517B／518型 対空",
+   "nodes": [
+    "eq-517"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "364型",
+   "nodes": [
+    "eq-364"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "366型 超水平線",
+   "nodes": [
+    "eq-366"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "344型 砲射撃",
+   "nodes": [
+    "eq-344"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4型",
+   "nodes": [
+    "eq-726"
+   ]
+  }
+ ]
+}

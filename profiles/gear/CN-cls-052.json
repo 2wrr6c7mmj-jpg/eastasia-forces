@@ -1,0 +1,82 @@
+{
+ "class": "CN-cls-052",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-1",
+    "eq-yj83-2",
+    "eq-yj83-3",
+    "eq-yj83-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-7",
+   "nodes": [
+    "eq-reload",
+    "eq-hq7-body",
+    "eq-hq7"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrels",
+    "eq-gun-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "730型",
+   "nodes": [
+    "eq-730"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "対潜ロケット",
+   "nodes": [
+    "eq-fqf2500"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "517B",
+   "nodes": [
+    "eq-517"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "363S",
+   "nodes": [
+    "eq-363s"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "364",
+   "nodes": [
+    "eq-364"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "344",
+   "nodes": [
+    "eq-344"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "class": "KR-cls-LPH",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-phalanx-aft",
+    "eq-phalanx-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "ELM-2248（MF-STAR）",
+   "nodes": [
+    "eq-mfstar-front",
+    "eq-mfstar-sides"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-550K",
+   "nodes": [
+    "eq-sps550k"
+   ]
+  }
+ ]
+}

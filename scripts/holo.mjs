@@ -17,6 +17,7 @@ import { deckLine, hullTopLine, bulwarkLine, HOLO_PLAN_GEOM, HULL_FORMS, hullFla
 import { partGeometry, placeParts, PART_KINDS } from '../site/js/holo-parts.js';
 import { buildHolo as buildShape, disposeHolo, planYScale } from '../site/js/holo-geom.js';
 import { glbStats, glbRange } from './glb.mjs';
+import { readGears, gearFile, gearNames, gearOwners } from './gear.mjs';
 
 /** 立体の一覧（公開の出力の置き場の直下。差し替えがすぐ出るよう holo/ の外に置く） */
 export const HOLO_INDEX = 'holo.json';
@@ -1004,7 +1005,7 @@ export function holoGlb(buf, side, s, ctx = {}) {
   const est = side.parts.filter((p) => p.conf === 'C').map((p) => p.name);
   const part = side.parts.filter((p) => p.conf === 'B').map((p) => p.name);
   const note = `立体は Blender で作った模型（glTF）で、${rig ? '全長と船体の幅（帆の桁を除く）' : subHull ? '全長と艇体の幅（潜舵・横舵を除く）' : '全長・全幅'}はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
-  return { tris: st.tris, meta: { text, links, conf, est, part, note, parts: side.parts.map((p) => ({ name: p.name, kind: p.kind, conf: p.conf, src: p.src })) } };
+  return { tris: st.tris, meta: { text, links, conf, est, part, note } };
 }
 
 /** 艦級の .glb と横の JSON を読む。{ glb: Buffer, side } の表（艦級の ID → ）。片方だけあれば止める */
@@ -1076,6 +1077,10 @@ export function buildHolo(root, classIds) {
   const files = [];
   const classes = {};
   const glbs = readGlbs(root);
+  const gears = readGears(root);
+  gearOwners(gears, glbs);
+  const clsPath = join(root, 'data/classes.json');
+  const clsRows = new Map(existsSync(clsPath) ? JSON.parse(readFileSync(clsPath, 'utf8')).map((c) => [c.id, c]) : []);
   for (const id of glbs.keys()) if (!ships.some((s) => s?.id === id)) throw new Error(`${id}：.glb がある艦級に、立体のデータ（profiles/holo/ships.json）が無い（読み込めないときに戻る形が要る）`);
   for (const s of ships) {
     const id = s?.id;
@@ -1112,7 +1117,11 @@ export function buildHolo(root, classIds) {
       const r = holoGlb(g.glb, g.side, s, ctx);
       const gp = `${HOLO_DIR}/${id}.${hash8(g.glb)}.glb`;
       files.push({ path: gp, buf: g.glb });
-      classes[id].glb = { path: gp, bytes: g.glb.length, tris: r.tris, ...r.meta };
+      // 部分の名前と装備の対応：拡大の枠を開いたときだけ読む（一覧に入れると最初の読み込みが重い）
+      const gf = gearFile(id, gears.get(id), g.side, clsRows.get(id), ctx.equipmentIds), gb = Buffer.from(JSON.stringify(gf));
+      const pp = `${HOLO_DIR}/${id}.parts.${hash8(gb)}.json`;
+      files.push({ path: pp, buf: gb });
+      classes[id].glb = { path: gp, bytes: g.glb.length, tris: r.tris, ...r.meta, parts: pp, gear: gearNames(gf) };
     }
   }
   if (fitIds.size) throw new Error(`配置（profiles/fit）に、立体の無い艦級がある（${[...fitIds].join('・')}）`);
