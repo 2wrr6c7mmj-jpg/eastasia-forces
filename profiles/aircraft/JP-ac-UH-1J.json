@@ -6,17 +6,23 @@
       "url": "https://archive.org/download/MManuals/VisualAircraftRecognition.pdf",
       "license": "米国政府の著作物（公有）",
       "name": "米陸軍 FM 44-80（1996 年）UH-1 イロコイ の三面図"
+    },
+    {
+      "id": "ph-uh1j",
+      "name": "陸上自衛隊の UH-1J の写真（DVIDS、米軍撮影、2026 年の降下訓練始め）",
+      "url": "https://www.dvidshub.net/image/9475757/us-japan-ground-self-defense-force-commence-new-years-jump",
+      "license": "米軍撮影（公有）"
     }
   ],
   "src": "fm",
   "conf": "B",
-  "note": "全長は回転翼を含む。三面図は元の UH-1 のもので、UH-1J で変わった細部（計器・アンテナなど）は写していない。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
+  "note": "全長は回転翼を含む。三面図は元の UH-1 のもので、UH-1J で変わった細部（計器・アンテナなど）は写していない。機首と風防の辺りの上の線は、写真の向きを解いて合わせた。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
   "parts": [
     {
       "node": "airframe",
-      "name": "胴体",
-      "src": "fm",
-      "conf": "B"
+      "name": "胴体（機首と風防の上の線は写真、ほかは FM の図）",
+      "src": "ph-uh1j",
+      "conf": "C"
     },
     {
       "node": "tail",
