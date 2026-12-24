@@ -444,6 +444,344 @@
    "note": "全長・全幅はデータの値。喫水 4.6 m は推定（排水量約 5,000 t から）。外形は組んだ立体の側面の輪郭"
   },
   {
+   "class": "CN-cls-ccg-dalang1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ダーランⅠ級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 15.5 m・喫水 4.2 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-haijian",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ハイジエン級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 3.4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-haixun2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ハイシュンⅡ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-kanjie",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の カンジエ級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 17 m・喫水 6 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shucha2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シューチャーⅡ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 5.6 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shuke1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シューコーⅠ級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 10.4 m・喫水 4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shuke3",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シューコーⅢ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shuoshi2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シュオシーⅡ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 5.6 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shuwu",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シューウー級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-shuyou",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の シューヨウ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-tuzhong",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の トゥージョン級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-wolei",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ウォーレイ級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 14.4 m・喫水 4.2 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-yanbing",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の イエンビン級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-yunsong",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ユンソン級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 14 m・喫水 4.2 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaochang",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオチャン級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 14 m・喫水 5 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaodai",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオダイ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 9.8 m・喫水 3.4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaoduan",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオドゥアン級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 5 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaogao",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオガオ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaojun",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオジュン級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 4.5 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaokai",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオカイ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 5 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaolai1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオライⅠ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅・喫水もデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaolai2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオライⅡ級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 15.2 m・喫水 5.6 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaoming",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオミン級の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 10.2 m・喫水 3.6 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaotim",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオティム級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 4 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaotou",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオトウ級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 6.8 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-ccg-zhaoyu",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の ジャオユー級の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。喫水 4.8 m は推定（写真か、近い大きさの艦との比べ）。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-daguan",
    "method": "hand",
    "rough": "photo",
