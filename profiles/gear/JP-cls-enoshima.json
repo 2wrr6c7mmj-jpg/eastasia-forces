@@ -10,7 +10,8 @@
    ]
   },
   {
-   "equipment": "JP-eq-S-10",
+   "list": "sonar",
+   "name": "S-10",
    "nodes": [
     "eq-s10"
    ]

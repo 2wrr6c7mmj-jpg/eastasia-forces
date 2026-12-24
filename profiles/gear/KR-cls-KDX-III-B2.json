@@ -53,6 +53,13 @@
     "eq-spg62-aft1",
     "eq-spg62-aft2"
    ]
+  },
+  {
+   "equipment": "US-eq-SPY-1",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
   }
  ]
 }

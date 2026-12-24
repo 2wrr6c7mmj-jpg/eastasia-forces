@@ -56,8 +56,7 @@
    "list": "fire_control",
    "name": "射撃管制レーダー",
    "nodes": [
-    "eq-director-fwd",
-    "eq-bridge-roof-fit"
+    "eq-director-fwd"
    ]
   }
  ]

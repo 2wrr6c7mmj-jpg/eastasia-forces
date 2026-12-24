@@ -89,6 +89,13 @@
    ]
   },
   {
+   "list": "radar",
+   "name": "CAS 組み合わせアンテナ",
+   "nodes": [
+    "eq-mk92-dome"
+   ]
+  },
+  {
    "list": "ew",
    "name": "SLQ-32(V)2",
    "nodes": [

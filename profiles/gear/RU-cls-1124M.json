@@ -33,6 +33,12 @@
    "nodes": [
     "eq-rbu"
    ]
+  },
+  {
+   "equipment": "RU-eq-Osa-M",
+   "nodes": [
+    "eq-sa-n-4"
+   ]
   }
  ]
 }

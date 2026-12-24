@@ -3,6 +3,15 @@
  "gear": [
   {
    "list": "armament",
+   "name": "85 mm",
+   "nodes": [
+    "eq-gun-main",
+    "eq-gun-main-roof",
+    "eq-gun-main-barrel"
+   ]
+  },
+  {
+   "list": "armament",
    "name": "30 mm 砲塔",
    "nodes": [
     "eq-gun-aft",
@@ -15,6 +24,15 @@
    "nodes": [
     "eq-ssm-s",
     "eq-ssm-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "リバース・エンジニアリングの 76 mm 砲塔",
+   "nodes": [
+    "eq-gun-main",
+    "eq-gun-main-roof",
+    "eq-gun-main-barrel"
    ]
   }
  ]

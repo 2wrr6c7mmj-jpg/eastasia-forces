@@ -1,7 +1,7 @@
 // 光る装備：拡大した立体の下に並べる装備の札と、押した装備の名前・性能の札（HTML を組むだけ。光らせるのは js/lit3d.js、繋ぎは js/holo.js）。
 // どの部分がどの装備かは、公開の出力の holo/<艦級>.parts.<hash>.json（scripts/gear.mjs が profiles/gear から作る）。
 import { esc } from './html.js';
-import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, rangeCompatible } from './claims.js';
+import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, rangeCompatible, roleChip } from './claims.js';
 import { PERF_FIELDS } from './labels.js';
 import { fGear, targetText } from './parts.js';
 import { eqLabel } from './names.js';
@@ -59,28 +59,49 @@ export const findItem = (lit, list, name) => lit.items.find((x) => x.rows.some((
 /** 札に出す性能（この順に 3 つまで）。ほかは装備の節で見る */
 const DIGEST = ['range_km', 'range_nmi', 'range_m', 'detection_range_km', 'tracking_range_km', 'altitude_km', 'caliber_mm', 'rate_rpm', 'speed_mach', 'speed_kn', 'tubes', 'cells_per_module', 'cell_size_mm', 'band', 'depth_m', 'warhead_kg'];
 const FIELD = new Map(PERF_FIELDS.map((f) => [f[0], f]));
+const RANK = { high: 0, medium: 1, low: 2 };
+/** 確度のうち一番高い物・一番低い物 */
+const best = (cs) => [...cs].sort((a, b) => (RANK[a] ?? 3) - (RANK[b] ?? 3))[0];
+const worst = (cs) => [...cs].sort((a, b) => (RANK[b] ?? 3) - (RANK[a] ?? 3))[0];
 function perfText(k, claims) {
   const [, label, unit, shape] = FIELD.get(k) ?? [k, k, null, 'text'];
-  // 陸上型・輸出型などの値しか無いときは、そう書く
-  const own = claims.filter((c) => !nonShipborneLabel(c.role)), use = own.length ? own : claims;
-  const groups = claimGroups(use, { compatible: shape === 'range' ? rangeCompatible : undefined }), g = groups[0];
+  // 前提（role）の無い値を先に、次に艦載型の値。陸上型・輸出型の値しか無ければそれを出す。どれも前提は札で添える
+  const groups = claimGroups(claims, { compatible: shape === 'range' ? rangeCompatible : undefined });
+  const g = groups.find((x) => !x.role) ?? groups.find((x) => !nonShipborneLabel(x.role)) ?? groups[0];
   if (!g) return null;
   const one = (c) => {
     if (shape === 'range') return `${numQual(numText(c.v.value, unit), c.qualifier)}${c.v.target ? `（${targetText(c.v.target)}）` : ''}`;
     if (shape === 'band') return `${c.v.band} 帯`;
     return numQual(numText(c.v, unit), c.qualifier);
   };
-  const texts = [...new Set(g.claims.map(one))], tag = own.length ? '' : `${nonShipborneLabel(use[0].role)}の値 `;
-  // 割れは 2 つまで並べて「割れ」と書く。ほかの前提・役割の値があれば「ほか」（全部は装備の節で見る）
-  const more = texts.length > 2 || groups.length > 1 || use.length < claims.length;
-  return { label, text: `${tag}${texts.slice(0, 2).join('・')}${more ? ' ほか' : ''}`, split: !!g.split, conf: g.claims.map((c) => c.conf).sort()[0] };
+  // 同じ値の出典は 1 つにまとめ、2 つまで並べる。確度は、出している値の中で一番低い物
+  const vals = new Map();
+  for (const c of g.claims) { const t = one(c); vals.set(t, [...(vals.get(t) ?? []), c.conf]); }
+  const shown = [...vals].slice(0, 2);
+  return { label, role: g.role ?? '', text: shown.map(([t]) => t).join('・') + (vals.size > 2 || groups.length > 1 ? ' ほか' : ''), split: !!g.split, conf: worst(shown.map(([, cs]) => best(cs))) };
 }
-/** 装備の性能の要点（3 つまで）：[{ label: '射程', text: '3〜4 km（空中目標）', split, conf }]。値が無ければ空 */
+/** 装備の性能の要点（3 つまで）：[{ label: '射程', role: '1 門', text: '3〜4 km（空中目標）', split, conf }]。値が無ければ空 */
 export function perfDigest(e) {
   const all = DIGEST.filter((k) => e.perf?.[k]?.length).map((k) => perfText(k, e.perf[k])).filter(Boolean);
   return all.filter((t, i) => all.findIndex((x) => x.label === t.label) === i).slice(0, 3); // 単位違いの同じ項目（km と m の射程）は 1 つ
 }
-const perfHtml = (t) => `<span class="lit-k">${esc(t.label)}</span> ${esc(t.text)}${t.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(t.conf)}`;
+const perfHtml = (t) => `<span class="lit-k">${esc(t.label)}</span> ${t.role ? `${roleChip(t.role)} ` : ''}${esc(t.text)}${t.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(t.conf)}`;
+
+/**
+ * 艦級の行の、その名の値を全部（一覧の行と同じまとめ方）。前後の VLS・艦ごとの数の違い・出典の割れを、1 つ目だけにしない。
+ * 返り値：[{ c, item, role, option, split, conf }]（同じ値は 1 つ。role が違えばつなぐ）
+ */
+export function rowValues(all, name) {
+  const out = [], push = (c, o) => {
+    const key = JSON.stringify([c.v, c.qualifier ?? '', c.item ?? '', o.option ?? '']), have = out.find((x) => x.key === key);
+    if (!have) { out.push({ key, c, item: c.item, role: c.role, confs: [c.conf], ...o }); return; }
+    have.confs.push(c.conf);
+    if (c.role && have.role && !have.role.split('・').includes(c.role)) have.role += `・${c.role}`;
+  };
+  for (const g of claimGroups(all.filter((c) => c.choice === undefined), { list: true })) for (const c of g.claims) if (c.v?.name === name) push(c, { split: g.split });
+  for (const c of all) if (c.choice !== undefined && c.v?.name === name) push(c, { split: false, option: c.option });
+  return out.map(({ key, confs, ...x }) => ({ ...x, conf: best(confs) }));
+}
 
 // ---- HTML ----
 
@@ -102,13 +123,23 @@ function partsHtml(lit, item) {
 }
 /** 選んだ装備の札：名前（装備の節・載せている艦級への link）・数・性能の要点・光っている所 */
 export function litCardHtml(db, cls, lit, item) {
-  const country = db.byId.get(cls)?.country, gear = fGear(db, country);
+  const c = db.byId.get(cls), country = c?.country, gear = fGear(db, country);
+  /** 1 つの名の値を並べる。2 つ目からは、前と同じ装備への link を繰り返さない */
+  const valuesHtml = (r) => {
+    const vals = rowValues(claimsOf(c, r.list), r.name), seen = new Set();
+    return vals.map((x) => {
+      const key = (x.c.equipment ?? []).join(), html = gear({ ...x.c.v, section: undefined }, x.c), again = key && seen.has(key);
+      seen.add(key);
+      const tags = `${vals.length > 1 && x.item && x.item !== r.name ? `<span class="item">${esc(x.item)}</span> ` : ''}${x.option ? `<span class="chip chip-opt">${esc(x.option)}</span> ` : ''}${x.role ? `${roleChip(x.role)} ` : ''}`;
+      return `<div class="lit-n">${tags}${again ? html.replace(/ <a class="eqlink"[^>]*>[^<]*<\/a>/g, '') : html}${x.split ? ' <span class="split-badge">割れ</span>' : ''} ${confBadge(x.conf)}</div>`;
+    }).join('');
+  };
   const rows = item.rows.map((r) => {
     const es = r.equipment ? [r.equipment] : [...new Set(r.claims.flatMap((c) => c.equipment ?? []))].map((id) => db.byId.get(id)).filter(Boolean);
     const head = r.equipment ? `<a class="eqlink" href="${esc(hrefOf(r.equipment.id, country))}">${esc(eqLabel(r.equipment))}</a>`
-      : `${gear({ ...r.claims[0].v, section: undefined }, r.claims[0])} ${confBadge(r.claims[0].conf)}`;
+      : '';
     const perf = es.map((e) => [e, perfDigest(e)]).filter(([, t]) => t.length);
-    return `<div class="lit-r"><div class="lit-n">${head}</div>${perf.map(([e, t]) => `<div class="lit-v">${perf.length > 1 ? `<span class="lbl">${esc(eqLabel(e).replace(/（[^（）]*）$/, ''))}</span> ` : ''}${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>`).join('')}</div>`;
+    return `<div class="lit-r">${head ? `<div class="lit-n">${head}</div>` : valuesHtml(r)}${perf.map(([e, t]) => `<div class="lit-v">${perf.length > 1 ? `<span class="lbl">${esc(eqLabel(e).replace(/（[^（）]*）$/, ''))}</span> ` : ''}${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>`).join('')}</div>`;
   });
   return `<button type="button" class="lit-x" aria-label="光らせるのをやめる">×</button>${rows.length ? rows.join('') : `<div class="lit-r"><div class="lit-n">${esc(item.label)}</div></div>`}${partsHtml(lit, item)}`;
 }
@@ -117,5 +148,5 @@ export function litCardHtml(db, cls, lit, item) {
 export function litExtra(db, cls, list) {
   const names = new Set(db.holo?.get(cls)?.glb?.gear?.[list] ?? []);
   if (!names.size) return undefined;
-  return (cs) => (names.has(cs[0].v?.name) ? { meta: `<button type="button" class="lit-go" data-lit-list="${esc(list)}" data-lit-name="${esc(cs[0].v.name)}" aria-haspopup="dialog">立体で見る</button>` } : {});
+  return (cs) => (names.has(cs[0].v?.name) ? { meta: `<button type="button" class="lit-go" data-lit-list="${esc(list)}" data-lit-name="${esc(cs[0].v.name)}" aria-haspopup="dialog" aria-label="立体で見る：${esc(cs[0].v.name)}">立体で見る</button>` } : {});
 }

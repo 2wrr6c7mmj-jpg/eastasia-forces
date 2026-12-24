@@ -55,6 +55,13 @@
   },
   {
    "list": "radar",
+   "name": "Mineral-ME",
+   "nodes": [
+    "eq-mineral"
+   ]
+  },
+  {
+   "list": "radar",
    "name": "364",
    "nodes": [
     "eq-364"

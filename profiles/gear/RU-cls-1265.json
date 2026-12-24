@@ -3,14 +3,6 @@
  "gear": [
   {
    "list": "armament",
-   "name": "30 mm",
-   "nodes": [
-    "eq-gun-fwd",
-    "eq-gun-aft"
-   ]
-  },
-  {
-   "list": "armament",
    "name": "掃海具 GKT・PEMT-2・ST-2",
    "nodes": [
     "eq-reel-main",

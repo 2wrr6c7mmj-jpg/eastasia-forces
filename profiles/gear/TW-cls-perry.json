@@ -59,6 +59,13 @@
    ]
   },
   {
+   "list": "radar",
+   "name": "CAS",
+   "nodes": [
+    "eq-mk92-dome"
+   ]
+  },
+  {
    "equipment": "US-eq-SLQ-32",
    "nodes": [
     "eq-slq32"

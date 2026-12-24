@@ -24,6 +24,21 @@
    ]
   },
   {
+   "list": "armament",
+   "name": "AK-630 CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-mid"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RBU-6000",
+   "nodes": [
+    "eq-rbu"
+   ]
+  },
+  {
    "list": "radar",
    "name": "MR-800 Voskhod",
    "nodes": [

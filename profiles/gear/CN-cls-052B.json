@@ -11,6 +11,14 @@
   },
   {
    "list": "armament",
+   "name": "Shtil-1 単装発射機",
+   "nodes": [
+    "eq-shtil-fwd",
+    "eq-shtil-aft"
+   ]
+  },
+  {
+   "list": "armament",
    "name": "鷹撃-83",
    "nodes": [
     "eq-yj83-1",

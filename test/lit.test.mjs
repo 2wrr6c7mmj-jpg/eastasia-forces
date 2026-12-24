@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDb, DATA_FILES } from '../site/js/db.js';
 import { readGears, gearFile, gearNames, gearOwners, GEAR_DIR, GEAR_LISTS } from '../scripts/gear.mjs';
 import { nodeThree } from '../scripts/holo.mjs';
-import { findItem, litBarHtml, litCardHtml, litExtra, litItems, perfDigest, plainItem, shortGear } from '../site/js/lit.js';
+import { findItem, litBarHtml, litCardHtml, litExtra, litItems, perfDigest, plainItem, rowValues, shortGear } from '../site/js/lit.js';
 import { Lit, lens } from '../site/js/lit3d.js';
 import { mountLit } from '../site/js/lit-panel.js';
 import { holoDialogHtml, openProfile } from '../site/js/profile.js';
@@ -41,6 +41,8 @@ test('対応表：主な艦級の対応（VLS・主砲・レーダーの面）',
   assert.match(nodes('CN-cls-055', 'armament', 'H/PJ-45 130 mm'), /主砲/);
   assert.match(nodes('CN-cls-055', 'armament', 'HHQ-10'), /紅旗-10/);
   assert.match(nodes('JP-cls-maya', 'radar', 'AN/SPY-1D(V)'), /SPY-1/);
+  assert.match(nodes('CN-cls-052C', 'radar', '517B'), /^517 型レーダーの空中線/, '塔の梯子でなく空中線');
+  assert.match(nodes('RU-cls-1164', 'armament', 'AK-630 CIWS'), /近接防御（AK-630、後ろ.*中ほど/);
 });
 
 test('対応表：崩れた表を止める', () => {
@@ -106,21 +108,51 @@ test('札の名前：括弧の補足を落とし、口径だけの名には砲�
   assert.equal(shortGear('（名）'), '（名）');
 });
 
-test('札の性能：3 つまで。割れは並べて割れと書き、艦載型でない数字だけなら断り、同じ項目を 2 度出さない', () => {
+test('札の性能：3 つまで。割れは並べて割れと書き、前提（1 門・輸出型など）を添え、同じ項目を 2 度出さない', () => {
   const c = (v, o = {}) => ({ v, src: ['X'], conf: 'medium', ...o });
   assert.deepEqual(perfDigest({ perf: { caliber_mm: [c(30)], range_km: [c({ value: 3 }), c({ value: 4 })] } }), [
-    { label: '射程', text: '3 km・4 km', split: true, conf: 'medium' }, { label: '口径', text: '30 mm', split: false, conf: 'medium' },
+    { label: '射程', role: '', text: '3 km・4 km', split: true, conf: 'medium' }, { label: '口径', role: '', text: '30 mm', split: false, conf: 'medium' },
   ]);
   const two = perfDigest({ perf: { range_km: [c({ value: 24 })], range_m: [c({ value: 23130 })] } });
   assert.equal(two.length, 1);
   assert.deepEqual(perfDigest({ perf: {} }), []);
   assert.deepEqual(perfDigest({}), []);
-  // 輸出型の値しか無い装備・艦載型の値もある装備
-  const role = raw.equipment.flatMap((e) => Object.values(e.perf ?? {}).flat()).map((x) => x.role).find((r) => r && /輸出|陸上/.test(r));
-  assert.ok(role);
-  assert.match(perfDigest({ perf: { range_km: [c({ value: 50 }, { role })] } })[0].text, /の値 50 km/);
-  const mix = perfDigest({ perf: { range_km: [c({ value: 50 }, { role }), c({ value: 90 })] } })[0].text;
-  assert.match(mix, /^90 km ほか$/);
+  // 前提の付いた値しか無ければ前提を添える（連装砲の「1 門」の発射速度を、砲塔の値と読ませない）
+  assert.deepEqual(perfDigest({ perf: { rate_rpm: [c(200, { role: '1 門' })] } })[0], { label: '発射速度', role: '1 門', text: '200 発/分', split: false, conf: 'medium' });
+  // 艦載型の値を先に、無ければ輸出型の値を前提と一緒に
+  const ns = '輸出型';
+  assert.equal(perfDigest({ perf: { range_km: [c({ value: 50 }, { role: ns })] } })[0].role, ns);
+  const mix = perfDigest({ perf: { range_km: [c({ value: 50 }, { role: ns }), c({ value: 80 }, { role: '最大' }), c({ value: 90 })] } })[0];
+  assert.deepEqual([mix.role, mix.text], ['', '90 km ほか']);
+  assert.equal(perfDigest({ perf: { range_km: [c({ value: 50 }, { role: ns }), c({ value: 80 }, { role: '最大' })] } })[0].role, '最大');
+  const twin = raw.equipment.find((e) => e.perf?.rate_rpm?.length && e.perf.rate_rpm.every((x) => /1 門/.test(x.role ?? '')));
+  assert.match(perfDigest(twin).find((x) => x.label === '発射速度').role, /1 門/);
+});
+
+test('札の性能：確度は、出している値の中で一番低い物（隠れた値と文字の順に引きずられない）', () => {
+  const c = (value, conf, o = {}) => ({ v: { value }, src: ['X'], conf, ...o });
+  const conf = (...cs) => perfDigest({ perf: { range_km: cs } })[0].conf;
+  assert.equal(conf(c(10, 'high'), c(12, 'medium'), c(14, 'low')), 'medium', '3 つ目（ほか）の低は数えない');
+  assert.equal(conf(c(10, 'high'), c(12, 'low')), 'low');
+  assert.equal(conf(c(10, 'low'), c(10, 'medium')), 'medium', '同じ値の出典は、一番高い確度で支えられる');
+});
+
+test('札の名前と数：同じ名の値を全部並べる（前後の VLS・艦ごとの数・出典の割れ・選べる積み方）', () => {
+  const card = (id, re) => { const lit = litItems(db, id, files.get(id)), x = lit.items.find((y) => re.test(y.label)); return litCardHtml(db, id, lit, x).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); };
+  assert.match(card('US-cls-DDG51-III', /^Mk 41/), /Mk 41 VLS（前部）.*32 セル.*Mk 41 VLS（後部）.*64 セル/);
+  assert.match(card('CN-cls-054B', /^H\/AKJ-16/), /1・2 番艦.*32 セル.*3 番艦以降.*48 セル/);
+  assert.match(card('KR-cls-KDX-III', /^SSM-700K/), /×4 .*割れ.*×2 .*割れ/);
+  assert.match(card('TW-cls-chengkung', /雄風/), /雄風二型 ×4 .*雄風二型 8 雄風二型 ×8/);
+  assert.match(card('US-cls-DDG51-IIA', /^ファランクス/), /DDG-79〜84 .*×2 .*DDG-85 以降 .*×1/);
+  // 全部の艦級で、一覧の行の数字が札にもある
+  for (const [id, f] of files) {
+    const lit = litItems(db, id, f), cls = rows.get(id);
+    for (const x of lit.items) for (const r of x.rows.filter((y) => y.list)) {
+      const all = r.list === 'armament' ? cls.armament : cls.sensors[r.list], vals = rowValues(all, r.name);
+      const want = new Set(all.filter((c) => c.v.name === r.name).map((c) => JSON.stringify([c.v, c.qualifier ?? ''])));
+      assert.deepEqual(new Set(vals.map((v) => JSON.stringify([v.c.v, v.c.qualifier ?? '']))), want, `${id} ${r.name}`);
+    }
+  }
 });
 
 test('札：装備の表に無い部分は名前だけ。文字は esc に通す', () => {
@@ -147,6 +179,7 @@ test('一覧の「立体で見る」：対応表にある行にだけ出し、�
   for (const [l, n] of names) assert.ok(findItem(lit, l, n), n);
   assert.equal(findItem(lit, 'radar', '無い'), null);
   assert.equal(litExtra(db, 'CN-cls-nope', 'armament'), undefined);
+  assert.match(html, /aria-label="立体で見る：HHQ-10"/, '読み上げで、どの装備のボタンか分かる');
   // 側面図に替わった端末では、開く立体が無いのでボタンも消す
   assert.match(read('site/js/holo.js'), /querySelectorAll\('\.lit-go'\)[^\n]*remove\(\)/);
 });

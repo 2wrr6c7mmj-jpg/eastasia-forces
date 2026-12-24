@@ -52,6 +52,13 @@
    ]
   },
   {
+   "list": "fire_control",
+   "name": "Pop Group",
+   "nodes": [
+    "eq-pop-group"
+   ]
+  },
+  {
    "equipment": "RU-eq-AK-630",
    "nodes": [
     "eq-ak630"
@@ -61,12 +68,6 @@
    "equipment": "RU-eq-MR-123",
    "nodes": [
     "eq-bass-tilt"
-   ]
-  },
-  {
-   "equipment": "RU-eq-4R33",
-   "nodes": [
-    "eq-pop-group"
    ]
   }
  ]

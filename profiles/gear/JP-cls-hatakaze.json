@@ -44,6 +44,13 @@
    "nodes": [
     "eq-mk13"
    ]
+  },
+  {
+   "equipment": "US-eq-SPG-51",
+   "nodes": [
+    "eq-spg51-fwd",
+    "eq-spg51-aft"
+   ]
   }
  ]
 }

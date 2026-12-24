@@ -40,7 +40,7 @@ export class Lit {
     this.lineMats = [];
     for (const o of all) { const m = new T.Mesh(o.geometry, this.depthMat); m.renderOrder = 0; g.add(m); }
     const face = this.face = new T.MeshPhongMaterial({ color: col.clone().multiplyScalar(0.62), emissive: col.clone().multiplyScalar(0.16), shininess: 4, specular: 0x000000, flatShading: true, side: T.DoubleSide, transparent: true });
-    const ghost = this.ghost = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.1, depthTest: false, depthWrite: false, side: T.DoubleSide });
+    const ghost = this.ghost = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.06, depthTest: false, depthWrite: false, side: T.DoubleSide });
     const seg = [];
     this.box.makeEmpty();
     this.boxes = [];
@@ -59,7 +59,7 @@ export class Lit {
       m.resolution.set(this.w || 1, this.h || 1);
       const l = new T.LineSegments2(geo, m); l.renderOrder = order; g.add(l); this.lineMats.push(m);
     };
-    if (seg.length) { line(0.34, 1, false, 3); line(1, 1.5, true, 4); }
+    if (seg.length) { line(0.3, 1, false, 3); line(1, 1.5, true, 4); }
     this.addRings(g);
     this.scene.add(g);
     this.nodes = nodes;

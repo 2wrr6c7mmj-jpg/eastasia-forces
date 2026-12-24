@@ -10,14 +10,6 @@
    ]
   },
   {
-   "list": "armament",
-   "name": "T-75 20 mm 機関砲",
-   "nodes": [
-    "eq-gun-aft",
-    "eq-gun-fwd"
-   ]
-  },
-  {
    "list": "radar",
    "name": "航海レーダー",
    "nodes": [

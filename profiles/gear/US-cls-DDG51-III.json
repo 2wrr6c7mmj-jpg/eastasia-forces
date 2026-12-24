@@ -18,6 +18,13 @@
    ]
   },
   {
+   "list": "radar",
+   "name": "AN/SPQ-9B 対水上",
+   "nodes": [
+    "eq-spq9b"
+   ]
+  },
+  {
    "equipment": "US-eq-SPG-62",
    "nodes": [
     "eq-spg62-fwd",
