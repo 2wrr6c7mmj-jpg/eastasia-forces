@@ -12,11 +12,17 @@
       "name": "英 WP「Northrop Grumman MQ-4C Triton」の寸法",
       "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_MQ-4C_Triton",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "dv-mq4c",
+      "name": "DVIDS の写真（米軍撮影・公有）の MQ-4C（機体番号 168462）",
+      "url": "https://www.dvidshub.net/image/7313482/",
+      "license": "米軍撮影・公有"
     }
   ],
   "src": "dv",
   "conf": "C",
-  "note": "岩国で撮られたほぼ真横の写真から側面を読み、諸元の全長・全幅・全高に合わせた。主翼と V 字尾翼の平面は RQ-4B と同じとした推定。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
+  "note": "岩国で撮られたほぼ真横の写真から側面を読み、諸元の全長・全幅・全高に合わせた。主翼と V 字尾翼の平面は RQ-4B と同じとした推定。扉・点検口・窓・張り出しの位置は、写真（MQ-4C（機体番号 168462））の向きを解いて合わせた。写っていない側は左右同じとみた。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
   "parts": [
     {
       "node": "airframe",
@@ -44,9 +50,9 @@
     },
     {
       "node": "details",
-      "name": "レーダーの覆い・旋回塔・アンテナ",
-      "src": "dv",
-      "conf": "C"
+      "name": "扉・窓・点検口",
+      "src": "dv-mq4c",
+      "conf": "B"
     },
     {
       "node": "gear",
