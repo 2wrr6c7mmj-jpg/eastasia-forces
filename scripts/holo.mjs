@@ -820,7 +820,7 @@ function surfaceTris(THREE, b) {
   b.G.updateMatrixWorld(true);
   const T = [], v = new THREE.Vector3();
   b.G.traverse((o) => {
-    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice || o.userData.part) return;
+    if (!o.isMesh || o.isLineSegments2 || o.userData.noSlice || o.userData.part) return;
     const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count;
     for (let i = 0; i < n; i += 3) {
       const t = [];
@@ -895,7 +895,7 @@ export function holoWallPanelProblems(THREE, geo) {
   const b = buildShape(THREE, geo);
   if (b.partErrors.length) { disposeHolo(b); fail(`置けない部品がある（${b.partErrors[0]}）`); return { n: 0, problems }; }
   b.G.updateMatrixWorld(true);
-  const walls = []; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part) walls.push(o); });
+  const walls = []; b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.noSlice && !o.userData.part) walls.push(o); });
   const Lf = geo.fit.length_m || geo.plan?.length_m || (b.xb - b.xa), X = (x) => b.xa + (x * (b.xb - b.xa)) / Lf;
   const ray = new THREE.Raycaster(), V3 = (a, i) => new THREE.Vector3(a[i], a[i + 1], a[i + 2]);
   let n = 0;

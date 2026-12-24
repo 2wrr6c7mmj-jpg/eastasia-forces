@@ -699,3 +699,94 @@ body { min-height: 100vh; }
 .ac-book .bk-cls > .bk-h::after { content: "AIRCRAFT"; }
 /* 指で開いた枠では、「閉じる」に青い囲みを出さない（キーボードのときは出す） */
 @media (hover: none) { .prof-x:focus:not(:focus-visible), .toc-x:focus:not(:focus-visible) { outline: none; } .holo-top .prof-x:focus { outline: none; } }
+
+/* 編隊・大きさ比べ（js/fleet.js・js/stage.js・js/fleet3d.js）：立体の場と、下（広い画面は右）の札 */
+main:has(> .fl) { max-width: none; padding: 0 0 48px; }
+.fl { --hud-dim: color-mix(in srgb, var(--hud) 38%, transparent); }
+.fl [hidden] { display: none; }
+.fl-stage { position: relative; height: min(57vh, 620px); height: min(57svh, 620px); min-height: 340px; overflow: hidden; background: #06070a; color: #ececee; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.fl-stage:active { cursor: grabbing; }
+.fl-stage:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.fl-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.fl-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fl-head { position: absolute; left: 0; right: 0; top: 0; padding: 10px 14px 18px; background: linear-gradient(#06070ae6 40%, transparent); pointer-events: none; }
+.fl-head h1 { margin: 0; font-size: clamp(21px, 5.6vw, 32px); line-height: 1.25; letter-spacing: 0; text-wrap: balance; }
+.fl-head p { margin: 4px 0 0; color: #b9bfc6; font-size: 14px; }
+.fl-load { position: absolute; left: 14px; right: 14px; bottom: 20px; pointer-events: none; }
+.fl-load p { margin: 0 0 8px; font-size: 14px; }
+.fl-load i { display: block; width: 0; height: 2px; background: #ececee; }
+.fl-tag { position: absolute; left: 0; top: 0; margin: 0; padding: 0 0 var(--stem, 26px); border: 0; background: none; color: #ececee; font: 14px/1.3 var(--jp); text-align: left; white-space: nowrap; pointer-events: auto; cursor: pointer; touch-action: none; }
+.fl-tag::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: var(--stem, 26px); background: #ffffff99; }
+.fl-tag.side::before { display: none; }
+.fl-tag.side small { display: inline; margin-left: 6px; }
+.fl-tag.tight span { padding: 0 4px; border-color: transparent; font-size: 13px; }
+.fl-tag::after { content: ""; position: absolute; inset: -8px -6px; }
+.fl-tag span { display: block; width: max-content; margin-left: var(--dx, 0px); padding: 3px 8px 4px; border: 1px solid #ffffff55; background: #000c; font-weight: 600; }
+.fl-tag small { display: block; font-size: 13px; font-weight: 400; color: #c9ced4; }
+.fl-tag small:empty { display: none; }
+.fl-tag[aria-pressed="true"] span { border-color: var(--accent); color: var(--accent-text); }
+.fl-still { position: absolute; left: 8px; bottom: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #ffffff44; border-radius: 2px; background: #000c; color: #c9ced4; font: 13px var(--jp); cursor: pointer; }
+.fl-load:not([hidden]) ~ .fl-still { display: none; }
+.fl-mark { position: absolute; left: 0; top: 0; font: 13px var(--mono); color: #c9ced4; background: #06070a99; white-space: nowrap; }
+.fl-panel { padding: 12px; }
+.fl-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-2); border-radius: 2px; }
+.fl-seg button { min-height: 44px; border: 0; background: none; color: var(--muted); font: 600 15px var(--jp); cursor: pointer; }
+.fl-seg button + button { border-left: 1px solid var(--line-2); }
+.fl-seg button[aria-pressed="true"] { background: var(--accent-face); color: var(--accent-text); }
+.fl-ms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.fl-ms button { min-height: 44px; font-family: var(--jp); cursor: pointer; }
+.fl-note { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.fl-h { display: flex; align-items: baseline; gap: 8px; margin: 20px 0 6px; font-size: 15px; font-weight: 700; color: var(--text); }
+.fl-panel .fl-all > .fl-h:first-child { margin-top: 0; }
+.fl-c { font: 13px var(--mono); color: var(--muted); }
+.fl-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 2px 8px; padding: 10px 4px; border-top: 1px solid var(--line); color: var(--text); }
+.fl-row:hover { background: var(--panel); text-decoration: none; }
+.fl-row[aria-current] { background: var(--panel); box-shadow: inset 2px 0 0 var(--accent); }
+.fl-row .fl-w { font-weight: 600; }
+.fl-row .fl-n { grid-column: 2; font-size: 13px; color: var(--muted); }
+.fl-d { font: 14px var(--mono); color: var(--muted); }
+.fl-more > summary { min-height: 44px; display: flex; align-items: center; border-top: 1px solid var(--line); color: var(--accent-text); font-size: 14px; cursor: pointer; }
+.fl-ch { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fl-ch h2 { margin: 6px 0 0; font-size: 19px; line-height: 1.35; }
+.fl-ch .kana { font-size: 14px; font-weight: 400; color: var(--muted); }
+.fl-x { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 2px; background: none; color: var(--accent-text); font: 14px var(--jp); cursor: pointer; }
+.fl-cls { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.fl-tr { margin: 0; padding: 0; list-style: none; }
+.fl-tr li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.fl-tr small { display: block; font-size: 13px; color: var(--muted); }
+.fl-tr small, .fl-row .fl-n { word-break: keep-all; overflow-wrap: anywhere; }
+.fl-tr .fl-d a { display: inline-flex; align-items: center; min-height: 36px; }
+.fl-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--accent-line); border-radius: 2px; color: var(--accent-text); font-size: 13px; }
+.fl-here { font-size: 12px; color: var(--muted); }
+.fl-track { margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--line-2); }
+.fl-track .fl-h { margin-top: 6px; }
+.fl-q { display: block; }
+.fl-q input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 2px; background: var(--panel); color: var(--text); font: 16px var(--jp); }
+.fl-ch2 { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.fl-ch2 li { display: flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: 2px; background: var(--panel); font-size: 14px; }
+.fl-ch2 li > a { display: flex; align-items: center; min-height: 44px; padding: 0 4px 0 12px; }
+.fl-rm { min-width: 40px; min-height: 44px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+.fl-ch2 li:only-child .fl-rm { display: none; }
+.fl-ch2 li:only-child > a { padding-right: 12px; }
+.facts-go .facts-a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--accent-line); border-radius: 2px; color: var(--accent-text); font-size: 14px; }
+/* 横向きのスマホ：立体の横に札を置く（重ねると、立体だけで画面が埋まって下へ送れない） */
+@media (orientation: landscape) and (max-height: 500px) {
+  main:has(> .fl) { padding: 0; }
+  .fl-head { padding: 6px 12px 12px; }
+  .fl-head h1 { font-size: 18px; }
+  .fl-head p { margin-top: 0; font-size: 13px; }
+  .fl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 38%); }
+  .fl-stage { position: sticky; top: 48px; height: calc(100vh - 48px); height: calc(100svh - 48px); min-height: 200px; }
+  .fl-panel { border-left: 1px solid var(--line); }
+}
+/* 下の帯が出る幅では、立体も札も帯の上までにする */
+@media (max-width: 719px) { .has-bar main:has(> .fl) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+@media (max-width: 719px) and (orientation: landscape) and (max-height: 500px) {
+  .has-bar .fl-stage { height: calc(100vh - 108px - env(safe-area-inset-bottom)); height: calc(100svh - 108px - env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1000px) {
+  main:has(> .fl) { padding: 0; }
+  .fl { display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+  .fl-stage { position: sticky; top: 48px; height: calc(100dvh - 48px); }
+  .fl-panel { padding: 18px; border-left: 1px solid var(--line); }
+}

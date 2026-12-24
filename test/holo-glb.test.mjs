@@ -375,7 +375,7 @@ const sig = (b) => {
   return { fills: [...new Set(fills)].sort(), lines: [...new Set(lines)].sort() };
 };
 
-test('画面：.glb を今の立体と同じ見た目（面の色・白い稜線・輪切りの線・乗用車・中央寄せ）で組む', async () => {
+test('画面：.glb を今の立体と同じ見た目（面の色・白い稜線・輪切りの線・中央寄せ）で組む。横に自動車を置かない', async () => {
   const T = THREEG();
   const buf = goodGlb();
   const data = await parseScene(T, buf);
@@ -384,12 +384,11 @@ test('画面：.glb を今の立体と同じ見た目（面の色・白い稜線
   assert.ok(Math.abs(b.L - S.L) < 0.01 && Math.abs(b.B - S.B) < 0.01, `${b.L} ${b.B}`);
   assert.equal(b.xa, -b.L / 2);
   let tris = 0; const box = new T.Box3();
-  b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car) { tris += o.geometry.attributes.position.count / 3; o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox); } });
+  b.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2) { tris += o.geometry.attributes.position.count / 3; o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox); } });
   assert.equal(tris, 36);
   assert.ok(Math.abs(box.min.x + b.L / 2) < 0.01 && Math.abs(box.max.x - b.L / 2) < 0.01, 'x を中央に寄せていない');
   assert.ok(box.max.z > 0 && box.min.z < 0 && Math.abs(box.max.z + box.min.z) < 0.01, 'z（右舷が +）の向きが保たれていない');
-  assert.ok(b.carPos.z > b.B / 2, '乗用車が右舷の横に無い');
-  assert.ok(b.segs.b > 0 && b.segs.sw > 0 && b.segs.a > 0, `${JSON.stringify(b.segs)}`);
+  assert.ok(b.segs.b > 0 && b.segs.sw > 0, `${JSON.stringify(b.segs)}`);
   // 組み立てを繰り返しても、読んだ scene は変わらない
   const b2 = buildGlbHolo(T, data, clip);
   assert.equal(b2.L, b.L);
@@ -397,7 +396,7 @@ test('画面：.glb を今の立体と同じ見た目（面の色・白い稜線
   const old = buildShape(T, S, clip);
   const [sg, so] = [sig(b), sig(old)];
   assert.deepEqual(sg.fills, so.fills);
-  assert.ok(sg.lines.length >= 4 && sg.lines.every((l) => so.lines.includes(l)), `線の見た目が今と違う ${sg.lines}`); // 窓などの細い線（m・d）は .glb に無い
+  assert.ok(sg.lines.length >= 2 && sg.lines.every((l) => so.lines.includes(l)), `線の見た目が今と違う ${sg.lines}`); // 窓などの細い線（m・d）は .glb に無い
   assert.deepEqual(Object.keys(b).filter((k) => !['glb'].includes(k)).sort(), Object.keys(old).filter((k) => k !== 'rim').sort());
 });
 
@@ -516,22 +515,22 @@ test('線の濃さと太さ：小さく映るときは細く薄く、輪切り�
   assert.equal(lineLod(20, 0.3).op, 1);
 });
 
-test('線の調整：描くたびに艦との距離で決め直し、.glb でない立体と乗用車の線は元の濃さのまま', () => {
+test('線の調整：描くたびに艦との距離で決め直し、.glb でない立体の線は元の濃さのまま', () => {
   const mat = (lod) => ({ opacity: 1, linewidth: 1.4, userData: { op: 0.5, line: { visible: true }, ...(lod ? { lod } : {}) } });
-  const edge = mat((p) => lineLod(p)), slice = mat((p) => lineLod(p, 0.6)), car = mat(null);
+  const edge = mat((p) => lineLod(p)), slice = mat((p) => lineLod(p, 0.6)), plain = mat(null);
   const at = (d, flick) => {
-    for (const m of [edge, slice, car]) m.userData.flick = flick;
-    Viewer.prototype.tuneLines.call({ camera: { fov: 30, position: { distanceTo: () => d } }, target: {}, cssH: 220, cur: { mats: [edge, slice, car] } });
+    for (const m of [edge, slice, plain]) m.userData.flick = flick;
+    Viewer.prototype.tuneLines.call({ camera: { fov: 30, position: { distanceTo: () => d } }, target: {}, cssH: 220, cur: { mats: [edge, slice, plain] } });
   };
   at(600);
   assert.ok(edge.opacity < 0.15 && edge.linewidth < 0.7);
   assert.equal(slice.userData.line.visible, false);
-  assert.equal(car.opacity, 0.5); assert.equal(car.linewidth, 1.4);
+  assert.equal(plain.opacity, 0.5); assert.equal(plain.linewidth, 1.4);
   at(20);
   assert.equal(edge.opacity, 0.5); assert.equal(edge.linewidth, 1.4);
   assert.equal(slice.userData.line.visible, true);
   at(20, 0.4);
-  assert.equal(edge.opacity, 0.2); assert.equal(car.opacity, 0.2);
+  assert.equal(edge.opacity, 0.2); assert.equal(plain.opacity, 0.2);
 });
 
 test('航空機の線と寄せ方：線は艦と同じ見え方にそろえ、機体は形の端まで画面に収めて大きく映す。艦は変えない', () => {
@@ -539,13 +538,13 @@ test('航空機の線と寄せ方：線は艦と同じ見え方にそろえ、�
   assert.ok(Math.abs(lineScale({ L: 15, aircraft: true }) - 15 / 55) < 1e-9);
   assert.equal(lineScale({ L: 70, aircraft: true }), 1);
   const T = THREEG();
-  const mesh = (l, h, b, car) => { const m = new T.Mesh(new T.BoxGeometry(l, h, b)); m.geometry.translate(0, h / 2, 0); m.userData.car = car; return m; };
+  const mesh = (l, h, b) => { const m = new T.Mesh(new T.BoxGeometry(l, h, b)); m.geometry.translate(0, h / 2, 0); return m; };
   // 幅の広い機体（長さ 20 m・幅 52 m）、細長い機体、背の高い機体
   for (const [L, H, B] of [[20, 5, 52], [22, 4, 6], [10, 9, 10]]) {
-    const G = new T.Group(); G.add(mesh(L, H, B, false), mesh(400, 1, 1, true));
+    const G = new T.Group(); G.add(mesh(L, H, B));
     const b = { L, H, B, G, aircraft: true };
     const pts = outerPoints(b);
-    assert.ok(pts.every(([x]) => Math.abs(x) <= L / 2), '大きさの目安の乗用車は数えない');
+    assert.ok(pts.every(([x]) => Math.abs(x) <= L / 2), '形の外の点が入っている');
     for (const aspect of [390 / 844, 4 / 3, 2]) {
       const cam = new T.PerspectiveCamera(aspect < 1 ? 40 : 30, aspect, 0.5, 5000);
       const v = Object.assign(Object.create(Viewer.prototype), { T, cur: b, camera: cam, target: new T.Vector3(0, H * 0.42, 0) });

@@ -1,28 +1,24 @@
 {
  "CN-cls-003": {
   "input": "e830bec095f2294d",
-  "tris": 4308,
+  "tris": 4280,
   "segs": {
    "b": 1770,
    "m": 412,
    "d": 725,
-   "a": 30,
-   "sw": 36025,
-   "sa": 24
+   "sw": 36025
   },
-  "digest": "302dff830f56a67b"
+  "digest": "0919bcb96d96f5f7"
  },
  "JP-cls-hyuga": {
   "input": "8c942d27688ef0f3",
-  "tris": 3842,
+  "tris": 3814,
   "segs": {
    "b": 1417,
    "m": 364,
    "d": 665,
-   "a": 30,
-   "sw": 24049,
-   "sa": 32
+   "sw": 24049
   },
-  "digest": "3cc23cccda9cd171"
+  "digest": "5751701b6eb97cce"
  }
 }

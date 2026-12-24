@@ -24,6 +24,8 @@ export const PAGES = {
   source: true,
   search: false,
   guide: false,
+  fleet: false, // 編隊（p は通過の番号）
+  size: false, // 大きさ比べ（ids は艦級・機種の ID を , で並べた物）
   about: false, // 前の形：使い方へ
 };
 
