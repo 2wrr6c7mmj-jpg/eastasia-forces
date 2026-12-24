@@ -117,6 +117,26 @@ function loadData(path) {
 /** 画面の大きさを決める長さ（m）。小さな艇は 40 m として小さく見せ、航空機は 1 機で画面いっぱいに見せる（幅の広い機体は翼や回転翼の先が切れないだけ離れる） */
 const viewLen = (b) => (b.aircraft ? Math.max(b.L * 1.02, Math.hypot(b.L, b.B) * 0.88) : Math.max(b.L, 40));
 
+/** 航空機の線を、艦と同じ見え方にそろえる比。線の加減（lineLod）は全長 55 m ほどの艦で決めてあり、10〜20 m の機体では、いつも一番太く濃い線になって形が潰れる */
+export const lineScale = (b) => (b.aircraft ? Math.min(1, b.L / 55) : 1);
+
+/** 形の外側の点（どの向きから見ても輪郭に出る頂点）。機体が画面に収まる距離を、箱の角でなく実際の形で決めるのに使う */
+export function outerPoints(b) {
+  if (b.outer) return b.outer;
+  const dirs = [];
+  for (let e = -2; e <= 2; e++) for (let a = 0; a < 24; a++) { const el = (e * Math.PI) / 6, az = (a * Math.PI) / 12; dirs.push([Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)]); }
+  const best = dirs.map(() => [-Infinity, null]);
+  for (const o of b.G.children) {
+    if (!o.isMesh || o.userData.car) continue;
+    const p = o.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      for (let j = 0; j < dirs.length; j++) { const d = dirs[j], v = d[0] * x + d[1] * y + d[2] * z; if (v > best[j][0]) best[j] = [v, [x, y, z]]; }
+    }
+  }
+  return (b.outer = best.map((q) => q[1]).filter(Boolean));
+}
+
 // ---- 描き場（1 つだけ） ----
 const POST_FS = `uniform sampler2D tS;uniform vec3 uTint;uniform float uT,uGl,uGY,uPR;uniform vec2 uRes;varying vec2 vUv;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -196,7 +216,7 @@ export class Viewer {
       this.makeGrid(b.L);
     }
     this.post.uniforms.uTint.value.set(...holoTint(country));
-    this.target.set(0, Math.max(2, b.H * 0.3), 0);
+    this.target.set(0, b.aircraft ? b.H * 0.42 : Math.max(2, b.H * 0.3), 0);
     return b;
   }
 
@@ -241,6 +261,11 @@ export class Viewer {
   /** 艦の全長が画面に収まる、斜め上からの位置（az は縦の軸まわりの角度） */
   isoPosition(az, out = new this.T.Vector3(), el = ISO.el) {
     const b = this.cur;
+    if (b.aircraft) { // 機体の形がちょうど収まる距離。横へ回しても、始めの向きより近づかない
+      const dir = (t) => { const a = ISO.az - t; return [Math.cos(el) * Math.cos(a), Math.sin(el), Math.cos(el) * Math.sin(a)]; };
+      const at = this.target, r = Math.max(...(az ? [0, az] : [0]).map((t) => this.fitDistance(dir(t), at, 0.88, 0.8)));
+      return out.set(...dir(az)).multiplyScalar(r).add(at);
+    }
     const k = viewLen(b) / 180;
     const cam = this.camera;
     // 横長の画面では、上下に収まる距離（上から見るほど艦が縦に長く映るので離れる）
@@ -252,34 +277,41 @@ export class Viewer {
 
   /** dir の向きから見て、艦の全体が画面に収まる一番近い位置（上下は操作の帯の分を空ける） */
   fitPosition(dir, out = new this.T.Vector3(), at = this.target) {
+    return out.set(...dir).normalize().multiplyScalar(this.fitDistance(dir, at, 0.9, 0.74)).add(at);
+  }
+
+  /** dir の向きから at を見て、全体が画面の横 mx・縦 my の割合に収まる一番近い距離 */
+  fitDistance(dir, at, mx, my) {
     const THREE = this.T, b = this.cur, cam = this.camera;
     const d = new THREE.Vector3(...dir).normalize();
     const c = new THREE.PerspectiveCamera(cam.fov, cam.aspect, cam.near, cam.far);
     const p = new THREE.Vector3();
+    // 艦は箱の角で見る（高い所（マスト）は艦の中ほどにあるので、端の角は甲板の高さ）。航空機は形の外側の点で見る
+    const pts = b.aircraft ? outerPoints(b) : [-b.L / 2, b.L / 2].flatMap((x) => [0, b.H * 0.4].flatMap((y) => [-b.B / 2, b.B / 2].map((z) => [x, y, z])));
     const fits = (r) => {
       c.position.copy(d).multiplyScalar(r).add(at);
       c.lookAt(at);
       c.updateMatrixWorld();
-      for (const x of [-b.L / 2, b.L / 2]) for (const y of [0, b.H]) for (const z of [-b.B / 2, b.B / 2]) {
-        // 高い所（マスト）は艦の中ほどにあるので、端の角は甲板の高さで見る
-        p.set(x, y ? b.H * 0.4 : 0, z).applyMatrix4(c.matrixWorldInverse);
+      for (const q of pts) {
+        p.set(...q).applyMatrix4(c.matrixWorldInverse);
         if (p.z > -1) return false;
         p.applyMatrix4(c.projectionMatrix);
-        if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.74) return false;
+        if (Math.abs(p.x) > mx || Math.abs(p.y) > my) return false;
       }
       return true;
     };
-    let lo = b.L * 0.1, hi = b.L * 8;
+    let lo = b.L * 0.1, hi = Math.max(b.L, b.B) * 8;
     for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
-    return out.copy(d).multiplyScalar(hi).add(at);
+    return hi;
   }
 
   /** 線の濃さと太さを、画面での艦の大きさに合わせる（js/holo-glb.js の lineLod。.glb の立体だけ） */
   tuneLines() {
     const cam = this.camera, h = this.cssH || 1;
     const ppm = h / (2 * Math.tan((cam.fov * Math.PI) / 360) * Math.max(1, cam.position.distanceTo(this.target)));
+    const scale = this.cur ? lineScale(this.cur) : 1;
     for (const m of this.cur?.mats ?? []) {
-      const k = m.userData.lod?.(ppm);
+      const k = m.userData.lod?.(ppm * scale);
       const op = m.userData.op * (k ? k.op : 1) * (m.userData.flick ?? 1);
       m.opacity = op;
       if (k) m.linewidth = k.w;
@@ -608,7 +640,7 @@ export async function mountHoloDialog(dlg, cls) {
   controls.enableDamping = true; controls.dampingFactor = 0.14; controls.rotateSpeed = 0.9;
   controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1;
   controls.minPolarAngle = 0.02; controls.maxPolarAngle = Math.PI - 0.25; // 真上から、海面の下の船底まで
-  controls.minDistance = Math.max(4, b.L * 0.04); controls.maxDistance = b.L * 5;
+  controls.minDistance = Math.max(4, b.L * 0.04); controls.maxDistance = b.aircraft ? Math.max(b.L, b.B) * 5 : b.L * 5;
   controls.target = v.target; // 動かした所を、線の太さの計算（tuneLines）と共有する
   const homeT = v.target.clone();
   let home = v.fitPosition(tall ? TALL_DIR : WIDE_DIR, undefined, homeT);

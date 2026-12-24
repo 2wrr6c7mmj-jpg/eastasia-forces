@@ -13,7 +13,7 @@ import {
 import { buildGlbHolo, lineLod } from '../site/js/holo-glb.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
 import { holoHtml, holoCaptionHtml, isLocalGlb } from '../site/js/profile.js';
-import { Viewer, setupHolo, loadModel, loadGltf, setGlbCaption } from '../site/js/holo.js';
+import { Viewer, setupHolo, loadModel, loadGltf, setGlbCaption, lineScale, outerPoints } from '../site/js/holo.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -518,4 +518,29 @@ test('線の調整：描くたびに艦との距離で決め直し、.glb でな
   assert.equal(slice.userData.line.visible, true);
   at(20, 0.4);
   assert.equal(edge.opacity, 0.2); assert.equal(car.opacity, 0.2);
+});
+
+test('航空機の線と寄せ方：線は艦と同じ見え方にそろえ、機体は形の端まで画面に収めて大きく映す。艦は変えない', () => {
+  assert.equal(lineScale({ L: 15 }), 1, '艦は小さくてもそのまま');
+  assert.ok(Math.abs(lineScale({ L: 15, aircraft: true }) - 15 / 55) < 1e-9);
+  assert.equal(lineScale({ L: 70, aircraft: true }), 1);
+  const T = THREEG();
+  const mesh = (l, h, b, car) => { const m = new T.Mesh(new T.BoxGeometry(l, h, b)); m.geometry.translate(0, h / 2, 0); m.userData.car = car; return m; };
+  // 幅の広い機体（長さ 20 m・幅 52 m）、細長い機体、背の高い機体
+  for (const [L, H, B] of [[20, 5, 52], [22, 4, 6], [10, 9, 10]]) {
+    const G = new T.Group(); G.add(mesh(L, H, B, false), mesh(400, 1, 1, true));
+    const b = { L, H, B, G, aircraft: true };
+    const pts = outerPoints(b);
+    assert.ok(pts.every(([x]) => Math.abs(x) <= L / 2), '大きさの目安の乗用車は数えない');
+    for (const aspect of [390 / 844, 4 / 3, 2]) {
+      const cam = new T.PerspectiveCamera(aspect < 1 ? 40 : 30, aspect, 0.5, 5000);
+      const v = Object.assign(Object.create(Viewer.prototype), { T, cur: b, camera: cam, target: new T.Vector3(0, H * 0.42, 0) });
+      const seen = (at) => { cam.position.copy(at); cam.lookAt(v.target); cam.updateMatrixWorld(); return Math.max(...G.children[0].geometry.attributes.position.array.reduce((r, _, i, a) => { if (i % 3 === 0) { const p = new T.Vector3(a[i], a[i + 1], a[i + 2]).project(cam); r.push(Math.abs(p.x) / 0.9, Math.abs(p.y) / 0.8); } return r; }, [])); };
+      const home = seen(v.isoPosition(0));
+      assert.ok(home <= 1.001 && home > 0.9, `${L}×${B} m、縦横比 ${aspect}：${home}`);
+      for (const az of [1, 2.5, 4]) assert.ok(seen(v.isoPosition(az)) <= 1.001, `回しても切れない（${az}）`);
+      const full = seen(v.fitPosition([150, 120, 58]));
+      assert.ok(full <= 1.001 && full > 0.85, `画面いっぱい：${full}`);
+    }
+  }
 });

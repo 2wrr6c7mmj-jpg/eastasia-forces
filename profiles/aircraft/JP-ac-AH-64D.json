@@ -12,16 +12,22 @@
       "name": "陸自の AH-64D の写真を見て、マストの上のレーダーと D 型の頬の張り出しを読んだ（乗りものニュース）",
       "url": "https://trafficnews.jp/post/119221",
       "license": "写真は載せていない（形の確かめだけ）"
+    },
+    {
+      "id": "dv",
+      "name": "米陸軍の AH-64D・AH-64E の写真 5 枚（DVIDS。米軍撮影）を見て、頬の張り出し・風防・機首・機関砲・脚・回転翼の頭を読んだ",
+      "url": "https://www.dvidshub.net/image/5671391/82nd-combat-aviation-brigade-receives-new-ah-64-echo-apache-helicopters",
+      "license": "写真は載せていない（形の確かめだけ）"
     }
   ],
   "src": "fm",
   "conf": "B",
-  "note": "AH-64A の三面図に、D 型の太い頬の張り出しとマストの上のロングボウ レーダーを足した。全長は回転翼を含む",
+  "note": "AH-64A の三面図に、D 型の太い頬の張り出しとマストの上のロングボウ レーダーを足し、細部を米陸軍の機体の写真に合わせた。翼の下の筒とミサイルは積み方の一例。全長は回転翼を含む",
   "parts": [
     {
       "node": "airframe",
       "name": "胴体と頬の張り出し",
-      "src": "fm",
+      "src": "dv",
       "conf": "B"
     },
     {
@@ -33,14 +39,26 @@
     {
       "node": "canopy",
       "name": "風防",
-      "src": "fm",
+      "src": "dv",
+      "conf": "B"
+    },
+    {
+      "node": "details",
+      "name": "照準装置・アンテナ・細部",
+      "src": "dv",
       "conf": "B"
     },
     {
       "node": "wing",
-      "name": "短い翼と吊り下げ具",
+      "name": "短い翼と支柱",
       "src": "fm",
       "conf": "B"
+    },
+    {
+      "node": "stores",
+      "name": "ロケット弾の筒とミサイル",
+      "src": "dv",
+      "conf": "C"
     },
     {
       "node": "tail",
@@ -67,21 +85,15 @@
       "conf": "C"
     },
     {
-      "node": "details",
-      "name": "照準装置・アンテナ",
-      "src": "fm",
-      "conf": "B"
-    },
-    {
       "node": "gun",
       "name": "機関砲",
-      "src": "fm",
+      "src": "dv",
       "conf": "B"
     },
     {
       "node": "gear",
       "name": "脚",
-      "src": "fm",
+      "src": "dv",
       "conf": "B"
     }
   ]
