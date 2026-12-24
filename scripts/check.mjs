@@ -186,6 +186,7 @@ const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 export const TOP_UNITS = [
   'CN-unit-cmc',
   'CN-unit-plan',
+  'CN-unit-ccg',
   'JP-unit-jmsdf',
   'TW-unit-rocn',
   'KR-unit-rokn',
@@ -512,14 +513,24 @@ export function checkData(data, files = {}, options = {}) {
     else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
   });
 
-  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）がすべて先で、補助艦艇（auxiliary）が後
+  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）の順
   const typeCodes = new Set();
   let auxFrom = null;
+  let cgFrom = null;
   data.shipTypes.forEach((t, i) => {
     if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
     typeCodes.add(t.code);
     if (t.category === 'auxiliary' && auxFrom === null) auxFrom = t.code;
     if (t.category === 'combatant' && auxFrom !== null) err('shipTypes', `/${i}/category`, `戦闘艦艇の ${t.code} が補助艦艇（${auxFrom} から）の後にある`);
+    if (t.category === 'coast_guard' && cgFrom === null) cgFrom = t.code;
+    if (t.category === 'auxiliary' && cgFrom !== null) err('shipTypes', `/${i}/category`, `補助艦艇の ${t.code} が海警（${cgFrom} から）の後にある`);
+  });
+  // 海警の艦種は沿岸警備の軍種の艦級だけが、ほかの艦種は沿岸警備でない艦級だけが使う
+  const cgCodes = new Set(data.shipTypes.filter((t) => t.category === 'coast_guard').map((t) => t.code));
+  data.classes.forEach((c, i) => {
+    (c.type ?? []).forEach((t, j) => {
+      if (typeCodes.has(t.v) && cgCodes.has(t.v) !== (c.service === 'coast_guard')) err('classes', `/${i}/type/${j}/v`, `艦種 ${t.v} の区分と軍種（${c.service}）が合わない：${c.id}`);
+    });
   });
 
   // 4. ID が全体で重ならず、接頭辞の国が country と合う

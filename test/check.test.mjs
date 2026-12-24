@@ -377,14 +377,14 @@ test('部隊：上の部隊が別の国なら弾く', () => {
   expectError(d, '上の部隊が別の国');
 });
 
-test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan）に着く', () => {
+test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan、海警は CN-unit-ccg）に着く', () => {
   const { data } = loadData(join(ROOT, 'data'));
   const byId = new Map(data.units.map((u) => [u.id, u]));
   const navy = { CN: 'CN-unit-plan', JP: 'JP-unit-jmsdf', TW: 'TW-unit-rocn', KR: 'KR-unit-rokn', KP: 'KP-unit-kpn', RU: 'RU-unit-vmf', US: 'US-unit-usn' };
   for (const u of data.units) {
     let x = u;
     for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
-    assert.equal(x.id, navy[u.country], `${u.id} が海軍に着かない`);
+    assert.equal(x.id, u.service === 'coast_guard' ? 'CN-unit-ccg' : navy[u.country], `${u.id} が最上位の部隊に着かない`);
   }
 });
 
@@ -1646,9 +1646,9 @@ test('確度：note に「推定」とある claim が high なら注意', () =>
 const stage6 = () => loadData(join(ROOT, 'data')).data;
 const cls = (data, k) => data.classes.find((c) => c.id === `CN-cls-${k}`);
 
-test('6：data/ の中国の艦級のうち 81 に諸元、57 に建造所がある', () => {
+test('6：data/ の中国海軍の艦級のうち 81 に諸元、57 に建造所がある', () => {
   const data = stage6();
-  const cn = data.classes.filter((c) => c.country === 'CN');
+  const cn = data.classes.filter((c) => c.country === 'CN' && c.service === 'navy');
   assert.equal(cn.filter((c) => c.specs).length, 81);
   assert.equal(cn.filter((c) => c.builders).length, 57);
 });
@@ -1969,9 +1969,9 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の中国の 64 艦級に 429 claim（武装 208・搭載機器 126・搭載機 60・発艦 11・舟艇 2・搭載力 22。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
+test('7・8：data/ の中国海軍の 64 艦級に 429 claim（武装 208・搭載機器 126・搭載機 60・発艦 11・舟艇 2・搭載力 22。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
   const data = stage7();
-  data.classes = data.classes.filter((c) => c.country === 'CN');
+  data.classes = data.classes.filter((c) => c.country === 'CN' && c.service === 'navy');
   assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 64);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
   assert.deepEqual(EQUIP.map(n), [208, 126, 60, 11, 2, 22]);
@@ -3377,7 +3377,7 @@ test('data/：055 の CG の注記に CMSI の報告（出典にできなかっ�
   assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
 });
 
-test('艦種の区分：どの艦種も区分（戦闘艦艇・補助艦艇）を持ち、戦闘艦艇がすべて先', () => {
+test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助艦艇 → 海警の順。海警の艦種は海警の艦級だけが使う', () => {
   const d = dataNow();
   const cats = d.shipTypes.map((t) => t.category);
   assert.equal(cats.indexOf('auxiliary'), d.shipTypes.findIndex((t) => t.code === 'LHA'), '補助艦艇は LHA から');
@@ -3393,9 +3393,21 @@ test('艦種の区分：どの艦種も区分（戦闘艦艇・補助艦艇）�
   const late = dataNow();
   late.shipTypes.push({ ...late.shipTypes.find((t) => t.code === 'DDG'), code: 'DDX' });
   expectError(late, '戦闘艦艇の DDX が補助艦艇（LHA から）の後にある');
+  // 海警の後に補助艦艇があれば誤り。補助艦艇の並びの中なら通る
+  const lateAux = dataNow();
+  const axx = { ...lateAux.shipTypes.find((t) => t.code === 'AX'), code: 'AXX' };
+  lateAux.shipTypes.push(axx);
+  expectError(lateAux, '補助艦艇の AXX が海警（WPS から）の後にある');
   const ok = dataNow();
-  ok.shipTypes.push({ ...ok.shipTypes.find((t) => t.code === 'AX'), code: 'AXX' });
+  ok.shipTypes.splice(ok.shipTypes.findIndex((t) => t.code === 'AX'), 0, axx);
   expectNoError(ok);
+  // 海軍の艦級に海警の艦種、海警の艦級に海軍の艦種を付けたら誤り
+  const navy = dataNow();
+  clsOf(navy, 'CN-cls-055').type[0].v = 'WPS';
+  expectError(navy, '艦種 WPS の区分と軍種（navy）が合わない：CN-cls-055');
+  const cg = dataNow();
+  clsOf(cg, 'CN-cls-ccg-zhaotou').type[0].v = 'OPV';
+  expectError(cg, '艦種 OPV の区分と軍種（coast_guard）が合わない：CN-cls-ccg-zhaotou');
 });
 
 // ---- 艦級の解説（articles/<国>.json） ----

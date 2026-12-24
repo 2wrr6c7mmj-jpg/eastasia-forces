@@ -23682,5 +23682,324 @@
     "lang": "en",
     "license": "事実の値だけを使い、本文は載せない",
     "note": "諸元に使う"
+  },
+  {
+    "id": "ONI-CCG-2024",
+    "kind": "web",
+    "title": "ONI「China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide」（2024-04）",
+    "url": "https://www.andrewerickson.com/2024/04/new-from-office-of-naval-intelligence-oni-2024-recognition-identification-guides-for-1-china-peoples-liberation-army-plan-2-china-coast-guard-government-maritime-forces/",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "米国政府の著作物",
+    "note": "米海軍情報局の識別ガイド。公式の頁（oni.navy.mil）は自動の取得を断るため、同じ画像を載せた研究者の頁で読んだ。艦級の名・全長・番号を使う。番号の付け替えの途中で、載っていない船もあると断っている"
+  },
+  {
+    "id": "WZ-CCGSHIPS",
+    "kind": "web",
+    "title": "中 WP「中國海警艦艇」",
+    "url": "https://zh.wikipedia.org/wiki/中國海警艦艇",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "番号・艦名・所属・排水量の一覧。出典の付いていない行が多い"
+  },
+  {
+    "id": "WZ-818",
+    "kind": "web",
+    "title": "中 WP「818型海警船」",
+    "url": "https://zh.wikipedia.org/wiki/818型海警船",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WK-CCG",
+    "kind": "web",
+    "title": "Wikiwand「中国海警船」（中国語版ウィキペディアの古い版）",
+    "url": "https://www.wikiwand.com/zh-cn/中國海警船",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "WJ-CCG",
+    "kind": "web",
+    "title": "日 WP「中国海警局」",
+    "url": "https://ja.wikipedia.org/wiki/中国海警局",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "2016年ごろの船の一覧。前の番号で書かれている"
+  },
+  {
+    "id": "WJ-718B",
+    "kind": "web",
+    "title": "日 WP「718B型巡視船」",
+    "url": "https://ja.wikipedia.org/wiki/718B型巡視船",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "CC BY-SA 4.0",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "WE-ZHAOTOU",
+    "kind": "web",
+    "title": "英 WP「Zhaotou-class cutter」",
+    "url": "https://en.wikipedia.org/wiki/Zhaotou-class_cutter",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-NANSHA",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Nansha」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Nansha",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HUYU",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Huyu」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Huyu",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-YJS",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Yijiangshan」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Yijiangshan",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-1123",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Haijing 1123」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Haijing_1123",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-1126",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Haijing 1126」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Haijing_1126",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HAIOU",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Hai'ou」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Hai'ou",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HAIAN",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Hai'an」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Hai'an",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-HONGYING",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Hongying」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Hongying",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "WE-CCG6301",
+    "kind": "web",
+    "title": "英 WP「Chinese cutter Haijing 6301」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_cutter_Haijing_6301",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KT-ZHAOKAI",
+    "kind": "web",
+    "title": "KAROTASU「【中国海警局】ZHAOKAI級巡視船について」（2025-07-16）",
+    "url": "https://note.com/type36512/n/n5c677e19c2ba",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "愛好家の調べ。写真と衛星画像から読んだ寸法を書く"
+  },
+  {
+    "id": "PM-SENKAKU",
+    "kind": "web",
+    "title": "pelicanmemo「中国海警局｜尖閣周辺で確認された海警船。（船名の新旧対照まとめ）」（2020-10-04）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2020/10/04/180000",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "愛好家のまとめ。前の番号で書かれている"
+  },
+  {
+    "id": "PM-2302",
+    "kind": "web",
+    "title": "pelicanmemo「漁政型3000トン級「海警2302」 30mm機関砲を装備」（2016-12-08）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2016/12/08/183000",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。造船所の発表を引く"
+  },
+  {
+    "id": "PM-33115",
+    "kind": "web",
+    "title": "pelicanmemo「1500トン「海警33115」、尖閣諸島の接続水域ではじめて確認」（2016-08-05）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2016/08/05/183000",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "PM-201608",
+    "kind": "web",
+    "title": "pelicanmemo「尖閣諸島で確認された中国の公船18隻」（2016-08-07）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2016/08/07/153000",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "PM-2204",
+    "kind": "web",
+    "title": "pelicanmemo「718B型「海警2204」初確認、76ミリ砲を装備」（2022-11-20）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2022/11/20/180000",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。NHK などの報道を引く"
+  },
+  {
+    "id": "ZH-718B",
+    "kind": "web",
+    "title": "知乎「718改进型（海南型）巡逻舰」",
+    "url": "https://zhuanlan.zhihu.com/p/2008370860810081073",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。進水と引き渡しの日を書く"
+  },
+  {
+    "id": "SN-718B",
+    "kind": "web",
+    "title": "新浪軍事「又一艘中国718B海警船入役」（2017-07-20）",
+    "url": "http://slide.mil.news.sina.com.cn/slide_8_203_55068.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "SN-201803",
+    "kind": "web",
+    "title": "新浪軍事「中国\"第二海军\"横空出世」（2018-03-28）",
+    "url": "http://mil.news.sina.com.cn/jssd/2018-03-28/doc-ifysqfnh9186780.shtml",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。5000 トン級の引き渡しの月を書く"
+  },
+  {
+    "id": "OC-1501",
+    "kind": "web",
+    "title": "中国海洋在線「5000吨级海警执法船入列」（2015-10-20）",
+    "url": "http://www.oceanol.com/zfjc/zhuangbeijs/2015-10-20/51747.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。国家海洋局の機関紙"
+  },
+  {
+    "id": "EW-1501",
+    "kind": "web",
+    "title": "国際船舶網「武船交付“中国海警1501”船」（2015-09-19）",
+    "url": "https://www.eworldship.com/html/2015/NewShipUnderConstrunction_0919/106787.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "EW-2501",
+    "kind": "web",
+    "title": "国際船舶網「武船重工首艘5000吨级海警船下水」（2014-09-15）",
+    "url": "https://www.eworldship.com/html/2014/NewShipUnderConstrunction_0915/92403.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "EW-TAG",
+    "kind": "web",
+    "title": "国際船舶網「海警船」の記事の一覧",
+    "url": "https://www.eworldship.com/app/news/tags?q=%E6%B5%B7%E8%AD%A6%E8%88%B9",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。4000 トン級の 2401・3401・1401 を黄埔文沖が造ったと書く"
+  },
+  {
+    "id": "SM-CCG",
+    "kind": "web",
+    "title": "中国海員之家「中国海警船」",
+    "url": "https://www.54seaman.com/group/detail_39370.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ。3401 の寸法を書く"
+  },
+  {
+    "id": "NE-3000",
+    "kind": "web",
+    "title": "網易「南海新兵—地方海监部门新建3千吨级海洋执法船」",
+    "url": "https://www.163.com/dy/article/FA4KE4FA0535B4PR.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "NH-1301",
+    "kind": "web",
+    "title": "中国南海研究院「最新服役海警船已装上舰炮」",
+    "url": "https://www.nanhai.org.cn/info-detail/20/590.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "TKP-20260705",
+    "kind": "web",
+    "title": "大公報「中國海警2305艦 秀山艦參數」（2026-07-05）",
+    "url": "https://dw-media.tkww.hk/epaper/tkp/20260705/A1_Screen.pdf",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "検索の抜粋で読んだ"
   }
 ]

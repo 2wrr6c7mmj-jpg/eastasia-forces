@@ -19,7 +19,9 @@ export const primaryType = (c) => firstValue(c?.type);
  */
 export function classParts(c) {
   if (c.country && c.country !== 'CN') return { nato: firstValue(c.name_nato_ja), local: firstValue(c.name_ja) ?? firstValue(c.name_local) ?? c.id };
-  return { nato: firstValue(c.name_nato_ja), local: firstValue(c.name_local) ?? firstValue(c.name_ja) ?? c.id };
+  // 型式の無い海警の船は、自国の文字の呼び方（1500吨级海监船）でなく日本語の呼び方を出す
+  const local = firstValue(c.name_local);
+  return { nato: firstValue(c.name_nato_ja), local: (c.service === 'coast_guard' && !/型$/.test(local ?? '') ? firstValue(c.name_ja) : null) ?? local ?? firstValue(c.name_ja) ?? c.id };
 }
 /** 艦級の名（文字）：レンハイ級（055型）。NATO 名のカタカナが無ければ型式だけ */
 export function classLabel(c) {

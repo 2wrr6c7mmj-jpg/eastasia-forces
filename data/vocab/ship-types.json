@@ -63,5 +63,8 @@
   {"code": "AX", "category": "auxiliary", "name_ja": "練習艦", "name_en": "Training ship", "local_names": {"CN": {"zh": "训练舰"}, "JP": {"ja": "練習艦"}, "KR": {"ko": "훈련함"}}},
   {"code": "ATS", "category": "auxiliary", "name_ja": "訓練支援艦", "name_en": "Training support ship", "local_names": {"JP": {"ja": "訓練支援艦"}}},
   {"code": "AMS", "category": "auxiliary", "name_ja": "多用途支援艦", "name_en": "Multi-purpose support ship", "local_names": {"JP": {"ja": "多用途支援艦"}}},
-  {"code": "ASY", "category": "auxiliary", "name_ja": "特務艇", "name_en": "Special service vessel", "local_names": {"JP": {"ja": "特務艇"}}}
+  {"code": "ASY", "category": "auxiliary", "name_ja": "特務艇", "name_en": "Special service vessel", "local_names": {"JP": {"ja": "特務艇"}}},
+  {"code": "WPS", "category": "coast_guard", "name_ja": "大型巡視船", "name_en": "Coast guard patrol ship", "local_names": {"CN": {"zh": "海警舰"}}},
+  {"code": "WAGOR", "category": "coast_guard", "name_ja": "海警の調査船", "name_en": "Coast guard oceanographic research ship", "local_names": {"CN": {"zh": "海警船"}}},
+  {"code": "WAG", "category": "coast_guard", "name_ja": "海警の補助船", "name_en": "Coast guard auxiliary", "local_names": {"CN": {"zh": "海警船"}}}
 ]

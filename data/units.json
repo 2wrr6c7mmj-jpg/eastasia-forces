@@ -2864,6 +2864,806 @@
     ]
   },
   {
+    "id": "CN-unit-ccg",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-east",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "海区分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "东海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-south",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "海区分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "南海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-north",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "海区分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "北海分局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-1",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第一局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第一局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-east",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-2",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第二局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第二局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-east",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-3",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第三局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第三局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-4",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第四局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第四局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-5",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第五局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第五局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-6",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "直属局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "直属第六局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "直属第六局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-north",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-zhejiang",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "浙江海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "浙江海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-east",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-fujian",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "福建海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "福建海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-east",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-guangdong",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広東海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "广东海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-guangxi",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広西海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "广西海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-hainan",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海南海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海南海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-south",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-liaoning",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "遼寧海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "辽宁海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-north",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-tianjin",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "省級局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "天津海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "天津海警局",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg-north",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-ccg-academy",
+    "country": "CN",
+    "service": "coast_guard",
+    "echelon": [
+      {
+        "v": "学院",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海警学院",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海警学院",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-ccg",
+        "src": [
+          "WZ-CCGSHIPS"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
     "id": "JP-unit-jmsdf",
     "country": "JP",
     "service": "navy",

@@ -15,7 +15,7 @@ import {
 import { buildDb, DATA_FILES, eqHome, countryScope, eachClaim as eachClaimOf } from '../site/js/db.js';
 import { render, RESULTS } from '../site/js/views.js';
 import { bookSkeleton, bookBody, shipBody, shipRowHtml, locate, itemHtml, bookOrder, elementId, shipGearClaims, homeClass as homeClassOf } from '../site/js/book.js';
-import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount } from '../site/js/finder.js';
+import { FIND_PATHS, baseIndex, ALL_BASES, pathsFor, typeShipCount, countryCounts } from '../site/js/finder.js';
 import { classLabel, shipLabel, eqLabel, typeCodeHtml } from '../site/js/names.js';
 import { onTipClick, closeTips } from '../site/js/tips.js';
 import { photoHtml, galleryHtml, isOldCc, licenseShort, MISSING_TEXT, pageHref, processedText, PROCESSED_SHORT } from '../site/js/media.js';
@@ -1719,7 +1719,10 @@ test('条件の画面：基地は戦区 → 基地 → 艦、部隊は木を辿�
   // 母港のある艦はどれも、どこかの基地から引ける
   for (const s of d.ships) if ((s.homeport ?? []).some((c) => c.to === undefined && !c.role)) assert.ok(seen.has(s.id), s.id);
   // 部隊：海軍 → 北部戦区海軍 → 駆逐艦第1支隊 → 艦
-  assert.ok(hrefsIn(page('#/find?by=unit').html).includes('#/find?by=unit&unit=CN-unit-ntn'));
+  // 中国は最上位の部隊が 2 つ（海軍と海警）なので、まずそれを選ぶ
+  for (const u of ['CN-unit-plan', 'CN-unit-ccg']) assert.ok(hrefsIn(page('#/find?by=unit').html).includes(`#/find?by=unit&unit=${u}`), u);
+  assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-plan').html).includes('#/find?by=unit&unit=CN-unit-ntn'));
+  assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-ccg').html).includes('#/find?by=unit&unit=CN-unit-ccg-east'));
   assert.ok(hrefsIn(page('#/find?by=unit&unit=CN-unit-ntn').html).includes('#/find?by=unit&unit=CN-unit-ntn-dd1'));
   const leaf = page('#/find?by=unit&unit=CN-unit-ntn-dd1').html;
   for (const s of d.shipsByUnit.get('CN-unit-ntn-dd1')) assert.ok(hrefsIn(leaf).includes(`#/book/${s.id}`), s.id);
@@ -2083,7 +2086,7 @@ import { SISTER_SITES } from '../site/js/config.js';
 
 test('艦種記号から：戦闘艦艇・補助艦艇の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順', () => {
   const d = db();
-  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇']);
+  assert.deepEqual(Object.values(CATEGORY_JA), ['戦闘艦艇', '補助艦艇', '海警']);
   const vocab = d.shipTypes.map((t) => t.code);
   for (const country of COUNTRY_CODES) {
     const html = page(findHash(country, { by: 'type' })).html;
@@ -2954,4 +2957,36 @@ test('装備から：型を決めなかった claim の残る名は、性能の�
 
 test('装備の行：公開の文に作業の言葉を残さない', () => {
   for (const e of db().equipment) for (const w of ['この束', '担当', '検品', '艦級の側', '元データは', '共通の ID', 'data の']) assert.ok(!JSON.stringify(e).includes(w), `${e.id}「${w}」`);
+});
+
+// ---- 海警（2 段目、2026-12-24） ----
+
+test('海警：海軍と分けて数え、艦種の一覧の「海警」の見出しと、海軍から移った艦の行に出す', () => {
+  const d = db();
+  const cg = d.ships.filter((s) => s.service === 'coast_guard');
+  assert.ok(cg.length >= 100);
+  assert.ok(cg.every((s) => s.hull_numbers.at(-1).prefix === '海警'), 'いまの番号の接頭辞は海警');
+  const n = countryCounts(d, 'CN');
+  assert.equal(n.coastGuard, cg.length);
+  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - cg.length).toLocaleString('en-US')}・海警 ${cg.length}`), '最初の画面に分けた隻数');
+  assert.ok(!page('#/?country=JP').html.includes('海警'), 'ほかの国には出さない');
+  const html = page('#/find?by=type').html;
+  assert.ok(html.indexOf('<h2>海警</h2>') > html.indexOf('<h2>補助艦艇</h2>'));
+  // 移った 25 隻は海軍の行のまま。海警の隻数に数えず、艦級ごとの行で出す
+  const moved = html.slice(html.indexOf('<h2>海軍から海警へ移った艦</h2>'));
+  assert.match(moved, /#\/book\/CN-cls-056"[^]*?22 隻/);
+  assert.match(moved, /#\/book\/CN-cls-053H2G"[^]*?3 隻/);
+});
+
+test('海警：型式の無い船は日本語の呼び方で出し、番号の検索は海軍の艦を先に出す', () => {
+  const d = db();
+  const label = (id) => classLabel(d.byId.get(id));
+  assert.equal(label('CN-cls-ccg-zhaotou'), 'ジャオトウ級（1万2千トン級）');
+  // 一覧の左の記号は型式か艦種の記号だけ（「1500トン級・漁政」のような呼び方の切れ端を出さない）
+  const codes = [...page('#/find?by=type&type=WPS').html.matchAll(/<span class="tc">([^<]*)</g)].map((m) => m[1]);
+  assert.ok(codes.length > 20 && codes.every((x) => /^([0-9]+[A-Z]?Ⅱ?|WPS)$/.test(x)), codes.join(' '));
+  assert.equal(label('CN-cls-ccg-zhaoduan'), 'ジャオドゥアン級（818型）');
+  assert.equal(shipLabel(d, d.byId.get('CN-ship-ccg-2901')), '海警2901 舟山（ジョウシャン）');
+  assert.ok(searchAll(d, '101').shipsFirst, '101型より 055 型の 101 が先');
+  assert.equal(searchAll(d, '5901').ships[0].id, 'CN-ship-ccg-5901');
 });
