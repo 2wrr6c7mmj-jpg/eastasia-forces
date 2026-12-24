@@ -56,6 +56,12 @@ export const GLB_SUB_SPAN_MAX = 2;
  * データか図面のどちらを正とするかが決まり、艇体の幅が合えば、ここから外す（増やさない。試験が、要らなくなった行を止める）
  */
 export const GLB_SUB_BEAM_LEGACY = new Set(['CN-cls-094', 'RU-cls-971']);
+/**
+ * 横帆の帆船（艦級の ID）。マストの横の桁（ヤード）が船体よりずっと長いので、潜水艦と同じく、全幅の 5% の確かめを船体の部分の幅だけで見る。
+ * 桁を縮めてデータの全幅に合わせない。全体の幅は、データの全幅の GLB_YARD_SPAN_MAX 倍まで（2630 型：型幅 11 m に桁の長さ 24.8 m（推定）で 2.25 倍）
+ */
+export const GLB_SQUARE_RIG = new Set(['CN-cls-2630']);
+export const GLB_YARD_SPAN_MAX = 2.5;
 /** .glb の部分の種類 */
 export const GLB_KINDS = { hull: '船体', superstructure: '上部構造', equipment: '装備' };
 const GLB_KEYS = new Set(['class', 'sources', 'src', 'conf', 'parts', 'note']);
@@ -940,8 +946,9 @@ export function holoGlb(buf, side, s, ctx = {}) {
   if (st.tris > HOLO_MAX_TRIS) fail(`三角形が ${st.tris} 枚で、${HOLO_MAX_TRIS} 枚を超える`);
   const len = st.max[0] - st.min[0], beam = st.max[2] - st.min[2];
   if (Math.abs(len - s.L) > s.L * GLB_SIZE_TOL) fail(`全長 ${len.toFixed(1)} m（x の幅）が、データの全長 ${s.L} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（x は艦尾からの m、艦首が +）`);
-  // 潜水艦は、全幅を艇体（船体の部分）の幅で見る（下で、部分を確かめた後に見る）。水上艦と、艇体の幅で見ない潜水艦は、.glb 全体の幅で見る
-  const subHull = s.sub === true && !GLB_SUB_BEAM_LEGACY.has(id);
+  // 潜水艦と横帆の帆船は、全幅を艇体・船体（船体の部分）の幅で見る（下で、部分を確かめた後に見る）。ほかの水上艦と、艇体の幅で見ない潜水艦は、.glb 全体の幅で見る
+  const rig = GLB_SQUARE_RIG.has(id);
+  const subHull = rig || (s.sub === true && !GLB_SUB_BEAM_LEGACY.has(id));
   if (!subHull && Math.abs(beam - s.B) > s.B * GLB_SIZE_TOL) fail(`全幅 ${beam.toFixed(1)} m（z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（z は右舷が +）`);
   if (Math.abs(st.min[0]) > s.L * 0.01) fail(`艦尾の端が x = ${st.min[0].toFixed(2)} m で、0（艦尾）から全長の 1% を超えて離れる`);
   if (st.min[1] >= 0 || st.max[1] <= 0 || st.min[1] < -(s.T * 1.3 + 0.5)) fail(`高さ y が ${st.min[1].toFixed(1)}〜${st.max[1].toFixed(1)} m で、水線 0・喫水 ${s.T} m の範囲（下は喫水の 1.3 倍＋0.5 m まで）と合わない（船体の下の端は水線より下。y は水線 0 の高さ）`);
@@ -981,10 +988,11 @@ export function holoGlb(buf, side, s, ctx = {}) {
   if (subHull) {
     // 艇体の幅：船体の部分（kind: hull）の節とその子孫だけの z の幅。潜舵・横舵・司令塔は船体の部分に入れない（入れると艇体の幅が広がって止まる）
     const hr = glbRange(st, side.parts.filter((p) => p.kind === 'hull').map((p) => p.node));
-    if (!hr.min) fail('船体（kind: hull）の部分に面が無い（潜水艦は艇体の幅を船体の部分で見る）');
+    if (!hr.min) fail('船体（kind: hull）の部分に面が無い（潜水艦と横帆の帆船は、全幅を船体の部分で見る）');
     const hb = hr.max[2] - hr.min[2];
-    if (Math.abs(hb - s.B) > s.B * GLB_SIZE_TOL) fail(`艇体の幅 ${hb.toFixed(1)} m（船体の部分の z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（潜水艦は艇体の幅で見る。潜舵・横舵は船体の部分に入れず、装備の部分にする）`);
-    if (beam > s.B * GLB_SUB_SPAN_MAX) fail(`全体の幅 ${beam.toFixed(1)} m（潜舵・横舵を含む z の幅）が、データの全幅 ${s.B} m の ${GLB_SUB_SPAN_MAX} 倍を超える`);
+    if (Math.abs(hb - s.B) > s.B * GLB_SIZE_TOL) fail(`艇体の幅 ${hb.toFixed(1)} m（船体の部分の z の幅）が、データの全幅 ${s.B} m から ${GLB_SIZE_TOL * 100}% を超えて離れる（潜水艦と横帆の帆船は艇体・船体の幅で見る。潜舵・横舵・帆の桁は船体の部分に入れず、装備の部分にする）`);
+    const span = rig ? GLB_YARD_SPAN_MAX : GLB_SUB_SPAN_MAX;
+    if (beam > s.B * span) fail(`全体の幅 ${beam.toFixed(1)} m（${rig ? '帆の桁' : '潜舵・横舵'}を含む z の幅）が、データの全幅 ${s.B} m の ${span} 倍を超える`);
   }
   for (const r of src.keys()) if (!used.has(r)) fail(`出典 ${r} が、艦級全体にも部分にも使われていない`);
   // 画面の出典の行：最後に形を決めた材料 1 つと、部分ごとの確度。C は推定、B は一部推定
@@ -995,7 +1003,7 @@ export function holoGlb(buf, side, s, ctx = {}) {
   const links = [...used].map((r) => src.get(r)).filter((r) => r.url).map((r) => [r.name, r.url]);
   const est = side.parts.filter((p) => p.conf === 'C').map((p) => p.name);
   const part = side.parts.filter((p) => p.conf === 'B').map((p) => p.name);
-  const note = `立体は Blender で作った模型（glTF）で、${subHull ? '全長と艇体の幅（潜舵・横舵を除く）' : '全長・全幅'}はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
+  const note = `立体は Blender で作った模型（glTF）で、${rig ? '全長と船体の幅（帆の桁を除く）' : subHull ? '全長と艇体の幅（潜舵・横舵を除く）' : '全長・全幅'}はデータの諸元と 5% 以内で合わせてあります。${est.length ? `推定の部分（確度 C）：${est.join('・')}。` : ''}${part.length ? `一部推定の部分（確度 B）：${part.join('・')}。` : ''}概略です`;
   return { tris: st.tris, meta: { text, links, conf, est, part, note, parts: side.parts.map((p) => ({ name: p.name, kind: p.kind, conf: p.conf, src: p.src })) } };
 }
 

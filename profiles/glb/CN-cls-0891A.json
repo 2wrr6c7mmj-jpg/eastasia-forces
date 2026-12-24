@@ -1,0 +1,208 @@
+{
+ "class": "CN-cls-0891A",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国新聞網「82」の写真（右舷の後ろの斜め上の全景）（2013-11-13）",
+   "url": "https://www.chinanews.com.cn/mil/hd2011/2013/11-13/264450.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P2",
+   "kind": "drawing",
+   "name": "新浪（海洋装備の記事）の「82」の写真（左舷の後ろ、医療区画のコンテナを積んだ姿）（2019-03-13）",
+   "url": "https://k.sina.cn/article_2149981442_80261d02034015ejt.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P3",
+   "kind": "drawing",
+   "name": "中国新聞網「82」の写真（右舷の前、低い所から）（2014-08-18）",
+   "url": "https://www.chinanews.com.cn/mil/2014/08-18/6502680.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "全長 120 m・全幅 18 m から、右舷の後ろの斜め上（P1）と左舷の後ろ（P2）の 2 枚の向きを一緒に解いて読んだ。飛行甲板 5.8 m、艦首の甲板室の下の舷 8.6 m、艦首の材は水線 111.5 m。喫水は写真ごとに 1.5 m ほど違う。水面下は推定"
+  },
+  {
+   "node": "ss-house-low",
+   "kind": "superstructure",
+   "name": "艦首寄りの甲板室の下の段（舷から続く壁）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house-aft",
+   "kind": "superstructure",
+   "name": "甲板室の後ろの面（中央だけ後ろへ張り出す）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house-up",
+   "kind": "superstructure",
+   "name": "甲板室の上の段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house-front",
+   "kind": "superstructure",
+   "name": "艦橋の下の前の壁（全幅）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト（円い塔）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel-low",
+   "kind": "superstructure",
+   "name": "煙突の後ろの低い箱（右舷の端）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（右舷の端。後ろの面が斜め）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel-cap",
+   "kind": "superstructure",
+   "name": "煙突の黒い上（後ろへ跳ね上がる）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の排気管と横の箱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-side-openings",
+   "kind": "equipment",
+   "name": "飛行甲板の下の舷の長い開口の列",
+   "src": "P2",
+   "conf": "B",
+   "note": "右舷・左舷とも写真で見える。穴は開けず暗い板で示した"
+  },
+  {
+   "node": "eq-stern-openings",
+   "kind": "equipment",
+   "name": "艦尾の面の開口（2 段）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-house-openings",
+   "kind": "equipment",
+   "name": "甲板室の舷の大きな窓の列",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-front-windows",
+   "kind": "equipment",
+   "name": "前の壁と操舵室の窓",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-windows",
+   "kind": "equipment",
+   "name": "後ろの面の窓と扉、両脇の開いた通路と階段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-lifeboats",
+   "kind": "equipment",
+   "name": "両舷の救命艇と吊り柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast-gear",
+   "kind": "equipment",
+   "name": "マストの張り出しと航海レーダー",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "艦橋の上の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-helideck",
+   "kind": "equipment",
+   "name": "飛行甲板の 2 つの着艦の枠（八角）と円、中心の線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bow",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・係船の金物・錨・旗竿",
+   "src": "P3",
+   "conf": "C"
+  },
+  {
+   "node": "eq-anchors",
+   "kind": "equipment",
+   "name": "両舷の錨と係船の穴",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「82」",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "飛行甲板と甲板室の手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "82 の 2010 年代の姿。右舷の後ろと左舷の後ろの 2 枚の向きを一緒に解いて読み、艦橋の前の面は小さい写真で足した。甲板に積むコンテナは置かない。前甲板と水面下は推定"
+}

@@ -172,6 +172,19 @@
    "note": "082型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う。全長も082型の値（推定）"
   },
   {
+   "class": "CN-cls-0891A",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "82 鄧世昌の写真 3 枚（2013〜2019 年）",
+    "author": "中国新聞網ほか",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値（英語版ウィキペディアの組）。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-093",
    "method": "hand",
    "rough": "drawing",
@@ -254,6 +267,71 @@
    "note": "側面の図・写真が無いので、艦種の型（潜水艦）を全長・全幅に合わせた推定。形は概略"
   },
   {
+   "class": "CN-cls-2630",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "86 破浪の写真 3 枚（2024〜2025 年）",
+    "author": "中国新聞網・中国軍網",
+    "license": "photo-read"
+   },
+   "note": "全長（艦首の斜めの柱の先まで）・型幅はデータの値。喫水 4.4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-272",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "海氷722 の写真（2021 年 1 月）",
+    "author": "中国国防省",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅はデータの値。喫水 5.6 m は推定（排水量 4,860 t と方形係数 約 0.45 から）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-679",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "81 鄭和の写真 3 枚（2015-10-12、真珠湾）",
+    "author": "Laurie Dexter, U.S. Navy",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-680",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "83 戚継光の写真 5 枚（2019〜2026 年）",
+    "author": "中国軍網・新華社",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅はデータの値。喫水 6.5 m は推定（排水量約 9,000 t と方形係数 0.38〜0.45 から）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-711",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "834 飲馬湖の写真（2022-05-21 掲載）",
+    "author": "中国軍網",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅はデータの値。喫水 7.0 m は推定（航走中。甲板を沈めたときの喫水ではない）。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-726",
    "method": "hand",
    "rough": "estimate",
@@ -298,6 +376,19 @@
    "note": "815A型の側面図を全長の比で使った（この艦級の図が無い）。細部は違う"
   },
   {
+   "class": "CN-cls-837",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "南拖174 の写真",
+    "author": "中国新聞網",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-904A",
    "method": "hand",
    "rough": "photo",
@@ -338,6 +429,58 @@
     "license": "ops-estimate"
    },
    "note": "側面の図・写真が無いので、艦種の型（艦橋が前の支援艦）を全長・全幅に合わせた推定。形は概略"
+  },
+  {
+   "class": "CN-cls-933",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "南運831 の写真 2 枚（2016・2026 年）",
+    "author": "中国軍網・中国新聞網",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅はデータの値。喫水 4.6 m は推定（排水量約 5,000 t から）。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-daguan",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "88 徐霞客の写真 2 枚（2025-11-16）",
+    "author": "中国軍網",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-qiongsha",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "瓊沙級の医療用の艦（832・旧 833）の写真 3 枚",
+    "author": "新浪軍事",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-youlan",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "東纜885 の写真（左舷の真横）",
+    "author": "中国新聞網",
+    "license": "photo-read"
+   },
+   "note": "全長はデータの値。全幅 14.4 m と喫水 4.6 m は推定で、測っていない（全長と幅の比を、近い大きさの支援艦の 6.7 ほどに置いた）。外形は組んだ立体の側面の輪郭"
   },
   {
    "class": "JP-cls-abukuma",

@@ -1,0 +1,212 @@
+{
+ "class": "CN-cls-2630",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国新聞網「破浪」香港出港の写真（2024-11-18、左舷の真横）",
+   "url": "https://www.chinanews.com.cn/tp/hd2011/2024/11-18/1130505.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P2",
+   "kind": "drawing",
+   "name": "中国軍網「破浪」の写真（2024-11、左舷の前の斜め）（2024-11-26）",
+   "url": "http://www.81.cn/jx_208569/16354545.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P3",
+   "kind": "drawing",
+   "name": "中国新聞網の記事の「破浪」の写真（帆を張った右舷の真横）（2025-05-15）",
+   "url": "https://www.chinanews.com.cn/sh/2025/05-15/10415809.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷の真横の写真を、艦首の斜めの柱（バウスプリット）の先までの全長 85 m で割って読んだ。船尾楼 4.9 m、中ほど 4.2 m、船首楼 5.2〜5.6 m。型幅 11 m はデータの値。船体は 68.6 m までで、その前は柱（全長を合わせるための幅 6 cm の筋が柱の中にある）。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-house",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（操舵の区画）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house-fwd",
+   "kind": "superstructure",
+   "name": "前寄りの低い甲板室",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "中ほどの低い甲板室（艇の台）",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-mast-fore",
+   "kind": "equipment",
+   "name": "前のマスト",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真のとおり、上ほど後ろへ傾く"
+  },
+  {
+   "node": "eq-mast-fore-yards",
+   "kind": "equipment",
+   "name": "前のマストの横の桁",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さは真横の写真。長さは斜めの写真（P2）と帆を張った写真（P3）からの推定。艦に真横の向きに置いた"
+  },
+  {
+   "node": "eq-rig-mast-fore",
+   "kind": "equipment",
+   "name": "前のマストを支える綱と縄ばしご",
+   "src": "P2",
+   "conf": "B",
+   "note": "本数は減らして示した"
+  },
+  {
+   "node": "eq-mast-main",
+   "kind": "equipment",
+   "name": "中央のマスト",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真のとおり、上ほど後ろへ傾く"
+  },
+  {
+   "node": "eq-mast-main-yards",
+   "kind": "equipment",
+   "name": "中央のマストの横の桁",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さは真横の写真。長さは斜めの写真（P2）と帆を張った写真（P3）からの推定。艦に真横の向きに置いた"
+  },
+  {
+   "node": "eq-rig-mast-main",
+   "kind": "equipment",
+   "name": "中央のマストを支える綱と縄ばしご",
+   "src": "P2",
+   "conf": "B",
+   "note": "本数は減らして示した"
+  },
+  {
+   "node": "eq-mast-mizzen",
+   "kind": "equipment",
+   "name": "後ろのマスト",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真のとおり、上ほど後ろへ傾く"
+  },
+  {
+   "node": "eq-mast-mizzen-yards",
+   "kind": "equipment",
+   "name": "後ろのマストの横の桁",
+   "src": "P3",
+   "conf": "B",
+   "note": "高さは真横の写真。長さは斜めの写真（P2）と帆を張った写真（P3）からの推定。艦に真横の向きに置いた"
+  },
+  {
+   "node": "eq-rig-mast-mizzen",
+   "kind": "equipment",
+   "name": "後ろのマストを支える綱と縄ばしご",
+   "src": "P2",
+   "conf": "B",
+   "note": "本数は減らして示した"
+  },
+  {
+   "node": "eq-bowsprit",
+   "kind": "equipment",
+   "name": "艦首の斜めの柱（バウスプリット）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-stays",
+   "kind": "equipment",
+   "name": "前の三角の帆を張る綱と、マストの間の綱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-spanker",
+   "kind": "equipment",
+   "name": "後ろのマストの縦帆の桁",
+   "src": "P1",
+   "conf": "B",
+   "note": "帆は張らない姿で示した"
+  },
+  {
+   "node": "eq-radars",
+   "kind": "equipment",
+   "name": "マストの途中のレーダーと覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-house-gear",
+   "kind": "equipment",
+   "name": "甲板室の上の覆い・窓・舵輪の台",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "中ほどの艇と吊り柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は P1 で写る。右舷は P3 で甲板の物と重なって読めず、左舷の写しで推定"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓の列と舷の帯",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨と、艦首の飾りの帯",
+   "src": "P1",
+   "conf": "B",
+   "note": "飾りは帯として簡略に示した"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「86」",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-gear",
+   "kind": "equipment",
+   "name": "甲板の揚錨機・索止め",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "破浪（86）の、帆を畳んだ姿。全長 85 m は艦首の斜めの柱の先まで（公式の報道には 86 m もある）。綱と縄ばしごは本数を減らして示した"
+}

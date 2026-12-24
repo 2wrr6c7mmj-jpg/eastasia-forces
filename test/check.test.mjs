@@ -1646,11 +1646,11 @@ test('確度：note に「推定」とある claim が high なら注意', () =>
 const stage6 = () => loadData(join(ROOT, 'data')).data;
 const cls = (data, k) => data.classes.find((c) => c.id === `CN-cls-${k}`);
 
-test('6：data/ の中国の艦級のうち 70 に諸元、48 に建造所がある', () => {
+test('6：data/ の中国の艦級のうち 81 に諸元、57 に建造所がある', () => {
   const data = stage6();
   const cn = data.classes.filter((c) => c.country === 'CN');
-  assert.equal(cn.filter((c) => c.specs).length, 70);
-  assert.equal(cn.filter((c) => c.builders).length, 48);
+  assert.equal(cn.filter((c) => c.specs).length, 81);
+  assert.equal(cn.filter((c) => c.builders).length, 57);
 });
 
 test('6：data/ の艦級に隻数（count）を入れていない（個艦から数える）', () => {
@@ -1969,12 +1969,12 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の中国の 57 艦級に 412 claim（武装 198・搭載機器 126・搭載機 58・発艦 8・舟艇 2・搭載力 20。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
+test('7・8：data/ の中国の 64 艦級に 429 claim（武装 208・搭載機器 126・搭載機 60・発艦 11・舟艇 2・搭載力 22。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
   const data = stage7();
   data.classes = data.classes.filter((c) => c.country === 'CN');
-  assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 57);
+  assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 64);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
-  assert.deepEqual(EQUIP.map(n), [198, 126, 58, 8, 2, 20]);
+  assert.deepEqual(EQUIP.map(n), [208, 126, 60, 11, 2, 22]);
 });
 
 test('7・8：data/ の 003 のカタパルト数は運営の推定（EST-OPS）・medium・note に推定。high にすると弾く', () => {

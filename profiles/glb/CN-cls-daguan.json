@@ -1,0 +1,231 @@
+{
+ "class": "CN-cls-daguan",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国軍網「88（徐霞客）」の写真（2025-11、左舷の前の斜め上）（2025-11-16）",
+   "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16421960.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P2",
+   "kind": "drawing",
+   "name": "中国軍網「88（徐霞客）」の写真（2025-11、右舷の前の遠景）（2025-11-16）",
+   "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16421960_2.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "全長 196 m・幅 28 m と水平線から、左舷の前（P1）と右舷の前の遠景（P2）の 2 枚の向きを一緒に解いて読んだ（読んだ点の合わない分は 1〜4 画素）。居住区の壁 19.5 m、艦尾の低い段 17〜17.6 m、前甲板 11.7 m、艦首の先 13.2 m、艦首の材は水線 180.5 m。艦尾の面と水面下は推定"
+  },
+  {
+   "node": "ss-front",
+   "kind": "superstructure",
+   "name": "居住区の前の壁（上ほど後ろへ傾き、両角は斜め）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-wing",
+   "kind": "superstructure",
+   "name": "艦橋の甲板（両舷の翼の先まで）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室（全幅。上は斜めの覆い）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト（箱形の塔）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mast-base",
+   "kind": "superstructure",
+   "name": "マストの下の甲板室",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "ss-pool",
+   "kind": "superstructure",
+   "name": "屋上の囲い（前）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "ss-deckhouse",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "艦尾寄りの低い箱",
+   "src": "P2",
+   "conf": "C"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（丸く、上ほど細い。前の面が斜め）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-deck",
+   "kind": "equipment",
+   "name": "艦尾の低い甲板の着艦の円（データのヘリコプター甲板）",
+   "src": "P2",
+   "conf": "C",
+   "note": "円と位置は推定。写真では甲板の面が読めない"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の排気管と柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-louvre",
+   "kind": "equipment",
+   "name": "煙突の後ろの格子",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-front-windows",
+   "kind": "equipment",
+   "name": "前の壁の窓（3 段）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-side-windows",
+   "kind": "equipment",
+   "name": "舷の窓（4 段。上の段の前は大きい窓）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-openings",
+   "kind": "equipment",
+   "name": "舷の長い開口の列（救命艇・いかだの甲板）",
+   "src": "P1",
+   "conf": "B",
+   "note": "穴は開けず暗い板で示した"
+  },
+  {
+   "node": "eq-stern-openings",
+   "kind": "equipment",
+   "name": "艦尾の低い段の舷の開口（3 段）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-stern-face",
+   "kind": "equipment",
+   "name": "艦尾の面の開口",
+   "src": "P2",
+   "conf": "C",
+   "note": "正面からの写真は無く推定"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast-gear",
+   "kind": "equipment",
+   "name": "マストの張り出しと航海レーダー",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-court",
+   "kind": "equipment",
+   "name": "屋上の甲板の囲い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bow-side",
+   "kind": "equipment",
+   "name": "錨と舷の係船の穴",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「88」",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機と係船の金物",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "88（徐霞客、2025 年 11 月）の姿。両舷の前からの 2 枚の向きを一緒に解いて読んだ。真横と艦尾の写真が無く、艦尾の面・屋上の後ろ・水面下は推定"
+}

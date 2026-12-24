@@ -1,0 +1,160 @@
+{
+ "class": "CN-cls-837",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国新聞網「南拖174」の写真（右舷の前の斜め）（2016-03-28）",
+   "url": "https://www.chinanews.com.cn/m/mil/hd/2016/0328/81593.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "C",
+   "note": "全長 60.2 m・幅 11.6 m と水平線から、右舷の前の写真 1 枚の向きを解いて読んだ（1 枚だけなので前後の位置は ±2 m ほど）。後ろの低い甲板の舷 2.9 m、中ほど 4.5 m、前 7.4〜8.5 m。艦尾と水面下は推定"
+  },
+  {
+   "node": "ss-house",
+   "kind": "superstructure",
+   "name": "甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house2",
+   "kind": "superstructure",
+   "name": "艦橋の下の段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-top",
+   "kind": "superstructure",
+   "name": "操舵室の上の囲い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel-base",
+   "kind": "superstructure",
+   "name": "煙突の下の台",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-funnels",
+   "kind": "equipment",
+   "name": "左右 2 本の煙突",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-pole",
+   "kind": "equipment",
+   "name": "煙突の間の高い柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast",
+   "kind": "equipment",
+   "name": "操舵室の上のマスト",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-awning",
+   "kind": "equipment",
+   "name": "操舵室の上の日よけ",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓と甲板室の丸窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-fender",
+   "kind": "equipment",
+   "name": "艦首の黒い防げん物",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-strake",
+   "kind": "equipment",
+   "name": "舷の帯（防げん材）と斜めの桟",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨の窪み",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「174」",
+   "src": "P1",
+   "conf": "B",
+   "note": "「南拖」の字は置かない"
+  },
+  {
+   "node": "eq-tow-gear",
+   "kind": "equipment",
+   "name": "曳航の巻き胴・起重機・曳航の鉤",
+   "src": "P1",
+   "conf": "C",
+   "note": "起重機の腕（後ろへ水平に延びる 2 本）は写真、巻き胴は推定"
+  },
+  {
+   "node": "eq-aft-arches",
+   "kind": "equipment",
+   "name": "後ろの甲板の曳き索よけの門",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機と係船の金物",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-staffs",
+   "kind": "equipment",
+   "name": "艦首・艦尾の旗竿と空中線",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "南拖174 の姿。右舷の前の写真 1 枚の向きを全長・幅・水平線で解いて読んだので、前後の位置は粗い。左舷・後ろの甲板・水面下は推定"
+}

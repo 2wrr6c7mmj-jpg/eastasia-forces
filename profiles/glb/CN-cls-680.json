@@ -1,0 +1,312 @@
+{
+ "class": "CN-cls-680",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国軍網「83（戚継光）」フィジー訪問の写真（2019 年、左舷の後ろ寄り）",
+   "url": "http://eng.chinamil.com.cn/CHINA_209163/TopStories_209189/9673290_2.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P2",
+   "kind": "drawing",
+   "name": "中国国防省・中国軍網「83（戚継光）」大連出港の写真（2019-09-23 掲載、左舷の真横に近い高い所）",
+   "url": "http://eng.chinamil.com.cn/CHINA_209163/TopStories_209189/9632247.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P3",
+   "kind": "drawing",
+   "name": "中国軍網「83（戚継光）」ウェリントン訪問の写真（2019 年、艦橋とマスト）（2019-10-28）",
+   "url": "http://eng.chinamil.com.cn/view/2019-10/28/content_9662812.htm",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P4",
+   "kind": "drawing",
+   "name": "新華社「83（戚継光）」帰港の写真（2026-08、左舷の前半、斜め上）（2026-08-17）",
+   "url": "https://www.news.cn/politics/20260817/a2ef5b17b73949bf838b8372fe766f6f/c.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P5",
+   "kind": "drawing",
+   "name": "新華社の寄港の写真（2026-08、左舷の後ろの遠景。艦尾の開口）（2026-08-17）",
+   "url": "https://www.news.cn/politics/20260817/a2ef5b17b73949bf838b8372fe766f6f/c.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P2",
+   "conf": "B",
+   "note": "全長 163 m・全幅 22 m と水平線から、左舷の前寄り（P2）と左舷の後ろ寄り（P1）の 2 枚の向きを一緒に解いて読んだ。飛行甲板 6.3 m、中ほどの低い舷 8.2 m、船首楼の後ろの段 11.8 m、艦首の先 10.2 m、艦首の材は水線 149.8 m。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "艦橋の下の大きな甲板室（舷から続く壁）",
+   "src": "P2",
+   "conf": "B",
+   "note": "前の面はわずかに後ろへ傾く"
+  },
+  {
+   "node": "ss-upper1",
+   "kind": "superstructure",
+   "name": "その上の段（両舷に通路）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-wing",
+   "kind": "superstructure",
+   "name": "艦橋の甲板（両舷の翼）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は上ほど前へ傾く。上に斜めの覆い）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mid",
+   "kind": "superstructure",
+   "name": "中ほどの低い甲板室（両舷は開いた甲板）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mid2",
+   "kind": "superstructure",
+   "name": "煙突の前の段",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの面に空気取りの格子"
+  },
+  {
+   "node": "ss-funnel-cap",
+   "kind": "superstructure",
+   "name": "煙突の黒い上",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aft",
+   "kind": "superstructure",
+   "name": "飛行甲板の前の甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-flyco",
+   "kind": "superstructure",
+   "name": "飛行甲板の管制所（右舷寄り、窓が外へ傾く）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-louvre",
+   "kind": "superstructure",
+   "name": "煙突の後ろの空気取りの箱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "マスト（丸みのある塔）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-gun-house",
+   "kind": "superstructure",
+   "name": "前甲板の砲塔（面の多い覆い）",
+   "src": "P4",
+   "conf": "B",
+   "note": "艦の武装（データ）の主砲。形は写真の左舷の斜め上から"
+  },
+  {
+   "node": "eq-gun",
+   "kind": "equipment",
+   "name": "砲身と台",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-small-guns",
+   "kind": "equipment",
+   "name": "段の上の両舷の小口径の砲",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の排気管",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-louvres",
+   "kind": "equipment",
+   "name": "煙突の後ろと横の格子",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast-platforms",
+   "kind": "equipment",
+   "name": "マストの前へ張り出す 3 段の台と航海レーダー",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast-pole",
+   "kind": "equipment",
+   "name": "マストの上の柱と空中線",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-windows-bridge",
+   "kind": "equipment",
+   "name": "操舵室の窓",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-windows-side",
+   "kind": "equipment",
+   "name": "甲板室の横の窓（4 段）",
+   "src": "P2",
+   "conf": "B",
+   "note": "右舷は写しで推定"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-side-opening",
+   "kind": "equipment",
+   "name": "舷の四角い開口（中に台）",
+   "src": "P2",
+   "conf": "B",
+   "note": "穴は開けず暗い板で示した。右舷は写しで推定"
+  },
+  {
+   "node": "eq-stern-openings",
+   "kind": "equipment",
+   "name": "飛行甲板の下の舷と艦尾の開口",
+   "src": "P5",
+   "conf": "B",
+   "note": "艦尾は遠くの後ろ姿の写真"
+  },
+  {
+   "node": "eq-lifeboats",
+   "kind": "equipment",
+   "name": "密閉式の救命艇と吊り柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷は写しで推定"
+  },
+  {
+   "node": "eq-boat-bay",
+   "kind": "equipment",
+   "name": "開いた甲板の複合艇と起重機、いかだ、箱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-pillars",
+   "kind": "equipment",
+   "name": "開いた甲板の上の張り出しと柱",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-bow-side",
+   "kind": "equipment",
+   "name": "錨と舷の窪み、係船の穴",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「83」",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・係船の金物・通風筒",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-step-front",
+   "kind": "equipment",
+   "name": "船首楼の段の前の壁の扉とはしご",
+   "src": "P4",
+   "conf": "B"
+  },
+  {
+   "node": "eq-helideck",
+   "kind": "equipment",
+   "name": "飛行甲板の円と線",
+   "src": "P2",
+   "conf": "C"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P2",
+   "conf": "B"
+  }
+ ],
+ "note": "83（戚継光）の 2019〜2026 年の姿。左舷の写真 2 枚の向きを一緒に解いて読み、艦橋・マスト・前甲板は別の写真で足した。右舷は左舷の写し、煙突の前の上の段と水面下は推定"
+}
