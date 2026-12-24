@@ -23284,5 +23284,23 @@
     "retrieved": "2026-12-24",
     "lang": "zh",
     "license": "報道記事。事実（値）だけを使い、本文は載せない"
+  },
+  {
+    "id": "JS-20200715",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2020-07-15）",
+    "url": "https://www.mod.go.jp/js/pdf/2020/p20200715_02.pdf",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない"
+  },
+  {
+    "id": "JS-20261111-2",
+    "kind": "print",
+    "title": "統合幕僚監部の報道発表「ロシア海軍艦艇の動向について」（2026-11-11）",
+    "url": "https://www.mod.go.jp/js/pdf/2026/p20261111_02.pdf",
+    "retrieved": "2026-12-24",
+    "lang": "ja",
+    "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない"
   }
 ]

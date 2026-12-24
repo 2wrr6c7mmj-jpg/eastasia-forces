@@ -55,6 +55,10 @@
           "unevaluatedProperties": false
         }
       },
+      "name_jso": {
+        "description": "統合幕僚監部の発表の呼び名（J-15戦闘機・Y-9哨戒機）。見出しの頭に使う。発表に出ない機種には置かない",
+        "$ref": "defs.schema.json#/$defs/textClaims"
+      },
       "name_ja": {
         "description": "日本語の呼び名（中国の機種は漢字：殲-15）",
         "$ref": "defs.schema.json#/$defs/textClaims"
