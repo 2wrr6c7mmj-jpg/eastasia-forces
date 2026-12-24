@@ -1,0 +1,251 @@
+{
+ "class": "CN-cls-679",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "DVIDS 2227962（81 鄭和、右舷の前の遠景。真珠湾、撮影 Laurie Dexter）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2227962",
+   "date": "2015-10-12"
+  },
+  {
+   "id": "P2",
+   "kind": "photo",
+   "name": "DVIDS 2227964（81 鄭和、正面に近い右舷の前。真珠湾、撮影 Laurie Dexter）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2227964",
+   "date": "2015-10-12"
+  },
+  {
+   "id": "P3",
+   "kind": "photo",
+   "name": "DVIDS 2227960（81 鄭和、岸壁の右舷の前。真珠湾、撮影 Laurie Dexter）",
+   "license": "パブリックドメイン（DVIDS の表示）",
+   "license_url": "https://www.dvidshub.net/about/copyright",
+   "url": "https://www.dvidshub.net/image/2227960",
+   "date": "2015-10-12"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "全長 132.07 m・幅 15.8 m から、右舷の前の遠景（P1）と正面に近い写真（P2）の向きを一緒に解いて読んだ。上甲板 5.1 m（後ろ）→ 6.9 m、船首楼 7.3 → 10.1 m、艦首の材は水線 118.7 m。向きが正面に近いので前後の位置は ±2 m ほど。艦尾の形と水面下は推定"
+  },
+  {
+   "node": "ss-deck1",
+   "kind": "superstructure",
+   "name": "遊歩甲板の内側の甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-deck1-roof",
+   "kind": "superstructure",
+   "name": "遊歩甲板の屋根（張り出し）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-fwd",
+   "kind": "superstructure",
+   "name": "甲板室の前の部分（舷まで広がる）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-deck2",
+   "kind": "superstructure",
+   "name": "その上の甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-deck3",
+   "kind": "superstructure",
+   "name": "煙突のまわりの甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge-low",
+   "kind": "superstructure",
+   "name": "艦橋の下の段",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge-deck",
+   "kind": "superstructure",
+   "name": "艦橋の甲板と両舷の翼",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は横に一列）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（黒い。上へ広がる）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-main-mast",
+   "kind": "equipment",
+   "name": "前のマスト（格子の脚と前の柱、広い桁）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-search-radar",
+   "kind": "equipment",
+   "name": "マストの上の捜索レーダー（横長の皿）と 2 本の柱",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-mast",
+   "kind": "equipment",
+   "name": "煙突の後ろの黒い格子のマスト",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信の覆い（艦橋の上の灰色、後ろの白）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓（前に 11 枚）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-front-gear",
+   "kind": "equipment",
+   "name": "艦橋の下の前の窓と丸窓",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-side-windows",
+   "kind": "equipment",
+   "name": "甲板室の窓の列",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は写しで推定"
+  },
+  {
+   "node": "eq-prom-pillars",
+   "kind": "equipment",
+   "name": "遊歩甲板の柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓の列",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-stern-openings",
+   "kind": "equipment",
+   "name": "艦尾の舷の開口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "両舷の艇（前は大きい灰色の艇、後ろは橙の救命艇）と吊り柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は写しで推定"
+  },
+  {
+   "node": "eq-rafts",
+   "kind": "equipment",
+   "name": "救命いかだ",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-guns-bridge",
+   "kind": "equipment",
+   "name": "艦橋の前の両舷の連装の小口径砲（丸い覆い）",
+   "src": "P3",
+   "conf": "B",
+   "note": "データの武装の小口径砲。型は写真から決めていない"
+  },
+  {
+   "node": "eq-gun-bow",
+   "kind": "equipment",
+   "name": "前甲板の連装の小口径砲",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・係船の金物・通風筒",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨と係船の穴",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「81」",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-crane",
+   "kind": "equipment",
+   "name": "後ろの起重機",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線と艦首の旗竿",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "81（鄭和）の 2015 年 10 月の姿。右舷の前からの 2 枚の向きを一緒に解いて読んだ。真横と後ろの写真が無く、艦尾・後ろの甲板・左舷・水面下は推定"
+}

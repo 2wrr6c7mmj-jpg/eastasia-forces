@@ -1,0 +1,248 @@
+{
+ "class": "CN-cls-272",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国軍網・中国国防省「海氷722」の写真（2021-01-25 掲載、渤海の氷の中、右舷の前の斜め上）",
+   "url": "http://eng.mod.gov.cn/xb/News_213114/Photos/4878416.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "全長 103.1 m・幅 18.4 m と海面から写真の向きを解き、舷の線（飛行甲板 6.3 m、中央 8.7 m、前甲板 5.9 m とその舷の壁、艦首 7.9 m）と艦首の材（水線 97.5 m）を読んだ。艦尾の形と水面下（船底 −5.6 m、断面の丸み）は推定"
+  },
+  {
+   "node": "ss-lower",
+   "kind": "superstructure",
+   "name": "前の低い甲板室（前は丸い）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の面は弓なりで、上へ行くほど僅かに後ろへ傾く"
+  },
+  {
+   "node": "ss-main",
+   "kind": "superstructure",
+   "name": "艦橋の下の甲板室（舷から続く壁）",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの端の列 56.8 m は右舷の壁の後ろの縁"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室の甲板（両舷は 1 段内へ寄る）",
+   "src": "P1",
+   "conf": "B",
+   "note": "前の面は窓の所で前へ張り出す"
+  },
+  {
+   "node": "ss-hangar",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（格納庫と見る）",
+   "src": "P1",
+   "conf": "B",
+   "note": "屋根 12.1 m・後ろの壁 33.4 m。扉は写真に写らない"
+  },
+  {
+   "node": "ss-funnel-base",
+   "kind": "superstructure",
+   "name": "煙突の下の甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷へ寄る。左舷側は写らない"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（右舷寄り）",
+   "src": "P1",
+   "conf": "B",
+   "note": "写真の角の 3 点から、中心線でなく右舷側に 1 本と読んだ"
+  },
+  {
+   "node": "ss-mast",
+   "kind": "superstructure",
+   "name": "前のマスト（箱形の塔）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aftmast",
+   "kind": "superstructure",
+   "name": "後ろの塔（上に丸い見張り台）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-cap",
+   "kind": "equipment",
+   "name": "煙突の上の黒い縁と排気管",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-front-windows",
+   "kind": "equipment",
+   "name": "前の壁の窓と扉",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-side-windows",
+   "kind": "equipment",
+   "name": "舷の壁の窓",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は右舷の写しで推定"
+  },
+  {
+   "node": "eq-lower-doors",
+   "kind": "equipment",
+   "name": "低い甲板室の前の扉とはしご",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-openings",
+   "kind": "equipment",
+   "name": "舷の開口（救命いかだの棚と、その前の窓）",
+   "src": "P1",
+   "conf": "B",
+   "note": "穴は開けず、暗い板を舷のすぐ外に置いて示した。左舷は推定"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bow-side",
+   "kind": "equipment",
+   "name": "錨の窪み（菱形の板）と艦首の係船の穴",
+   "src": "P1",
+   "conf": "B",
+   "note": "窪みは斜めの四角で、右舷だけ写る。左舷は写し"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「722」",
+   "src": "P1",
+   "conf": "B",
+   "note": "「海冰」の字は置かない"
+  },
+  {
+   "node": "eq-dome",
+   "kind": "equipment",
+   "name": "右の写真で一番大きい白いレドーム",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-small-domes",
+   "kind": "equipment",
+   "name": "艦橋の上の小さなレドームと箱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-mast-yard",
+   "kind": "equipment",
+   "name": "マストの張り出しと航海レーダー",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-search-radar",
+   "kind": "equipment",
+   "name": "マストの上の対水上・対空レーダー（網の空中線）",
+   "src": "P1",
+   "conf": "C",
+   "note": "型は読めない"
+  },
+  {
+   "node": "eq-pole",
+   "kind": "equipment",
+   "name": "マストの後ろの柱と空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-platform",
+   "kind": "equipment",
+   "name": "後ろの塔の見張り台と張り出し",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "複合艇と救命いかだ、小さな起重機",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷は写しで推定"
+  },
+  {
+   "node": "eq-walkway",
+   "kind": "equipment",
+   "name": "舷の壁の内の通路（甲板）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-gear",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・係船の金物・通風筒",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-helideck",
+   "kind": "equipment",
+   "name": "飛行甲板の円と線",
+   "src": "P1",
+   "conf": "C",
+   "note": "甲板の白い線は見えるが細かい形は読めない"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-jackstaff",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "海氷722（2021 年 1 月）の姿。写真は右舷の前の斜め上の 1 つの向き（2 枚）だけで、全長・全幅と水線で向きを解いて読んだ。左舷・艦尾・飛行甲板の細かい所は推定。723 との違いは確かめていない"
+}

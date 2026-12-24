@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import vm from 'node:vm';
 import { glbStats, glbRange, parseGlb, encodeGlb, boxTris } from '../scripts/glb.mjs';
 import {
-  buildHolo, holoGlb, threeBundle, gltfBundle, GLB_MAX_BYTES, GLB_SIZE_TOL, GLB_SUB_SPAN_MAX, GLB_SUB_BEAM_LEGACY, HOLO_MAX_TRIS, GLB_DIR, GLB_KINDS, HOLO_DIR, VENDOR_DIR,
+  buildHolo, holoGlb, threeBundle, gltfBundle, GLB_MAX_BYTES, GLB_SIZE_TOL, GLB_SUB_SPAN_MAX, GLB_SUB_BEAM_LEGACY, GLB_SQUARE_RIG, GLB_YARD_SPAN_MAX, HOLO_MAX_TRIS, GLB_DIR, GLB_KINDS, HOLO_DIR, VENDOR_DIR,
 } from '../scripts/holo.mjs';
 import { buildGlbHolo, lineLod } from '../site/js/holo-glb.js';
 import { buildHolo as buildShape } from '../site/js/holo-geom.js';
@@ -208,6 +208,20 @@ test('.glb の確かめ（潜水艦）：艇体の幅で見ない艦級（GLB_SU
     const st = glbStats(readFileSync(join(ROOT, GLB_DIR, `${id}.glb`)));
     const hr = glbRange(st, readJson(`${GLB_DIR}/${id}.json`).parts.filter((p) => p.kind === 'hull').map((p) => p.node));
     assert.ok(Math.abs(hr.max[2] - hr.min[2] - s.B) > s.B * GLB_SIZE_TOL, `${id}：艇体の幅がデータの全幅と合っている。GLB_SUB_BEAM_LEGACY から外す`);
+  }
+});
+
+test('.glb の確かめ（横帆の帆船）：船体の幅で見て、帆の桁は船体より広くてよい（上限あり）。一覧は、要る艦級だけ', () => {
+  for (const id of GLB_SQUARE_RIG) {
+    const s = ships.find((x) => x.id === id);
+    assert.ok(s && s.sub !== true, `${id} が水上艦の立体のデータに無い`);
+    const g = (hz, span) => subGlb(hz, span, { s });
+    assert.match(holoGlb(g(s.B / 2, s.B * (GLB_YARD_SPAN_MAX - 0.01)), subSide(id), s, {}).meta.note, /全長と船体の幅（帆の桁を除く）はデータの諸元と 5% 以内/);
+    fails(g(s.B * 0.8 / 2, s.B), subSide(id), /艇体の幅.*5%/, s);
+    fails(g(s.B / 2, s.B * (GLB_YARD_SPAN_MAX + 0.01)), subSide(id), /全体の幅.*帆の桁.*倍を超える/, s);
+    // 実の .glb の全体の幅がデータの全幅と 5% 以内で合うなら、一覧から外す
+    const st = glbStats(readFileSync(join(ROOT, GLB_DIR, `${id}.glb`)));
+    assert.ok(st.max[2] - st.min[2] > s.B * (1 + GLB_SIZE_TOL), `${id}：全体の幅がデータの全幅と合っている。GLB_SQUARE_RIG から外す`);
   }
 });
 

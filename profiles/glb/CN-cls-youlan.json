@@ -1,0 +1,179 @@
+{
+ "class": "CN-cls-youlan",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国新聞網「東纜885」の写真（左舷のほぼ真横）（2016-03-28）",
+   "url": "https://www.chinanews.com.cn/m/mil/hd/2016/0328/81593.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "C",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "ほぼ真横の左舷の写真を全長 97 m で割って読んだ。艦尾の低い甲板 4.5 m、中ほど 7.2 m、前 10〜11.8 m、艦首の材は水線 89.9 m。全幅 14.4 m・喫水・水面下は推定"
+  },
+  {
+   "node": "ss-house",
+   "kind": "superstructure",
+   "name": "甲板室の下の段（前の面は大きく傾く）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-house2",
+   "kind": "superstructure",
+   "name": "甲板室の中の段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室と後ろの甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "甲板室の後ろの低い段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aft-house2",
+   "kind": "superstructure",
+   "name": "艇の内側の甲板室",
+   "src": "P1",
+   "conf": "C",
+   "note": "写真では白い囲いと艇に隠れる"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突（前の面が斜め）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の排気管",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-lattice-mast",
+   "kind": "equipment",
+   "name": "格子のマスト（3 段の台）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bridge-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-house-windows",
+   "kind": "equipment",
+   "name": "甲板室の窓と扉",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-ports",
+   "kind": "equipment",
+   "name": "舷の丸窓と印",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-opening",
+   "kind": "equipment",
+   "name": "舷の開口（中に物を積む）",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷だけ写る。右舷は写しで推定"
+  },
+  {
+   "node": "eq-aframe",
+   "kind": "equipment",
+   "name": "艦尾の大きな門形の吊り枠（前後 2 本ずつの脚）",
+   "src": "P1",
+   "conf": "B",
+   "note": "脚は艦尾から 3.4 m と 10.8 m の甲板から前へ傾いて立つ"
+  },
+  {
+   "node": "eq-crane",
+   "kind": "equipment",
+   "name": "折りたたんだ青い起重機",
+   "src": "P1",
+   "conf": "B",
+   "note": "左右の位置は推定"
+  },
+  {
+   "node": "eq-boats",
+   "kind": "equipment",
+   "name": "艇と吊り柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷だけ写る"
+  },
+  {
+   "node": "eq-deck-load",
+   "kind": "equipment",
+   "name": "後ろの甲板の箱と作業の装置",
+   "src": "P1",
+   "conf": "C",
+   "note": "形の読めない積み荷を箱で示した"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・起重機・係船の金物",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bow-side",
+   "kind": "equipment",
+   "name": "錨の窪み（四角）と係船の穴",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「885」",
+   "src": "P1",
+   "conf": "B",
+   "note": "「東纜」の字は置かない"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線と艦首の旗竿",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "東纜885 の姿。左舷のほぼ真横の写真 1 枚から、前後と高さだけを読んだ。左右の幅（全幅 14.4 m を含む）・右舷・水面下は推定"
+}

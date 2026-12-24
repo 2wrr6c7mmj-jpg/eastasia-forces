@@ -1,0 +1,259 @@
+{
+ "class": "CN-cls-711",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "中国軍網「834（飲馬湖）」がズーブル級を運ぶ写真（2022-05-21 掲載、左舷の前の斜め上）",
+   "url": "http://eng.chinamil.com.cn/view/2022-05/21/content_10157406.htm",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "全長 175.5 m・全幅 32.4 m から写真の向きを解いて読んだ。後ろの島 9.6〜9.9 m、荷の甲板 1.7 m（航走中の乾舷）、船首楼 10.9〜12.7 m。艦尾の反り上がりは左舷の写真の線。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-aft-front",
+   "kind": "superstructure",
+   "name": "後ろの島の前の面（上ほど前と外へ張る斜めの壁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-aft-house",
+   "kind": "superstructure",
+   "name": "島の前の甲板室",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷寄り。右舷の側には起重機"
+  },
+  {
+   "node": "ss-tower",
+   "kind": "superstructure",
+   "name": "居住区の塔（前の面は平ら）",
+   "src": "P1",
+   "conf": "B",
+   "note": "後ろの端 6.2 m"
+  },
+  {
+   "node": "ss-tower-upper",
+   "kind": "superstructure",
+   "name": "居住区の塔の上",
+   "src": "P1",
+   "conf": "B",
+   "note": "左右の翼の根元は斜めの面で広がる"
+  },
+  {
+   "node": "ss-bridge",
+   "kind": "superstructure",
+   "name": "操舵室と両舷の翼の甲板",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-wheelhouse",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は上ほど前へ傾く）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-funnel-top",
+   "kind": "superstructure",
+   "name": "煙突の上の黒い覆い（後ろへ丸く傾く）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-stairs",
+   "kind": "superstructure",
+   "name": "船首楼の後ろの壁に付く縦長の箱",
+   "src": "P1",
+   "conf": "C",
+   "note": "左右の位置は推定"
+  },
+  {
+   "node": "eq-slots",
+   "kind": "equipment",
+   "name": "前の面の縦の溝（肋の間の暗い所）",
+   "src": "P1",
+   "conf": "B",
+   "note": "溝の数は約 22"
+  },
+  {
+   "node": "eq-side-braces",
+   "kind": "equipment",
+   "name": "前の面の両端の三角の枠",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-tower-windows",
+   "kind": "equipment",
+   "name": "塔の前の窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-tower-side-windows",
+   "kind": "equipment",
+   "name": "塔の横の窓",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-wheelhouse-windows",
+   "kind": "equipment",
+   "name": "操舵室の窓の帯",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-funnel-top",
+   "kind": "equipment",
+   "name": "煙突の黒い上（丸い覆いと排気管）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-main-mast",
+   "kind": "equipment",
+   "name": "操舵室の上のマスト",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-domes",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-lifeboat",
+   "kind": "equipment",
+   "name": "艦尾の自由落下の救命艇と滑り台",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-crane",
+   "kind": "equipment",
+   "name": "後ろの島の右舷の起重機",
+   "src": "P1",
+   "conf": "B",
+   "note": "腕は折りたたんだ姿"
+  },
+  {
+   "node": "eq-fore-crane",
+   "kind": "equipment",
+   "name": "船首楼の起重機",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-fore-mast",
+   "kind": "equipment",
+   "name": "船首楼のマスト",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-posts",
+   "kind": "equipment",
+   "name": "荷の甲板の縁の柱",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷側は荷（エアクッション艇）に隠れて写らない"
+  },
+  {
+   "node": "eq-fences",
+   "kind": "equipment",
+   "name": "荷の甲板の前の両舷の柵と波よけ",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-deck-fittings",
+   "kind": "equipment",
+   "name": "荷の甲板の係船の窪みと低い手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-bulb",
+   "kind": "equipment",
+   "name": "球状艦首",
+   "src": "P1",
+   "conf": "B",
+   "note": "上は水面から出ている。根元の太さと下側は推定"
+  },
+  {
+   "node": "eq-foredeck",
+   "kind": "equipment",
+   "name": "船首楼の揚錨機・係船の金物",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-anchor",
+   "kind": "equipment",
+   "name": "錨と舷の窪み",
+   "src": "P1",
+   "conf": "B",
+   "note": "左舷だけ写る。右舷は写し"
+  },
+  {
+   "node": "eq-bow-chocks",
+   "kind": "equipment",
+   "name": "舷の係船の穴",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-number",
+   "kind": "equipment",
+   "name": "舷の番号「834」",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-aft-deck",
+   "kind": "equipment",
+   "name": "後ろの島の甲板の艇・いかだ・係船の金物",
+   "src": "P1",
+   "conf": "B",
+   "note": "右舷側は見えない"
+  },
+  {
+   "node": "eq-rails",
+   "kind": "equipment",
+   "name": "手すり",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-whips",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "834（飲馬湖、2022 年 5 月）の姿。左舷の前の斜め上の 1 つの向き（2 枚）を、全長・全幅から向きを解いて読んだ（読んだ点の合わない分は 1〜2 画素）。右舷・艦尾と水面下は推定。積んでいるエアクッション艇は置かない"
+}

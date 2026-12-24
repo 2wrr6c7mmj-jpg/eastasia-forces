@@ -23304,6 +23304,76 @@
     "license": "PDL1.0（公共データ利用規約 第1.0版、https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）。艦級の呼び名と通過の日・場所・艦番号だけを使い、本文は載せない"
   },
   {
+    "id": "CNS-20161228",
+    "kind": "web",
+    "title": "中国新聞網「邓世昌舰」の就役 20 年の記事（2016-12-28）",
+    "url": "https://www.chinanews.com.cn/m/gn/2016/12-28/8107158.shtml",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア。就役の日と所属を書く"
+  },
+  {
+    "id": "MOD-20261110",
+    "kind": "web",
+    "title": "中国国防省の「邓世昌舰」の記事（2026-11-10、解放軍報）",
+    "url": "http://www.mod.gov.cn/gfbw/gfjy_index/jsyxgfs/16498962.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "艦名に使う"
+  },
+  {
+    "id": "JFJ-20241126",
+    "kind": "web",
+    "title": "解放軍報「破浪」の遠洋実習の写真記事（2024-11-26）",
+    "url": "http://www.81.cn/jx_208569/16354545.html",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "全長に使う"
+  },
+  {
+    "id": "CNS-20250515",
+    "kind": "web",
+    "title": "中国新聞網の「破浪」の記事（2025-05-15）",
+    "url": "https://www.chinanews.com.cn/sh/2025/05-15/10415809.shtml",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "国営メディア。全長に使う"
+  },
+  {
+    "id": "CM-20251116",
+    "kind": "web",
+    "title": "中国軍網英語版「88（徐霞客）」の訓練の写真（2025-11-16）",
+    "url": "http://eng.chinamil.com.cn/2025xb/M_251449/P_251468/16421960_2.html",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "所属に使う"
+  },
+  {
+    "id": "HN-20250423",
+    "kind": "web",
+    "title": "南海網「三亚舰，三亚见」（2025-04-23）",
+    "url": "https://m.hinews.cn/page?m=1&n=2690289&s=1044",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "831 の型式・就役・寸法を書く"
+  },
+  {
+    "id": "SINA-20180205",
+    "kind": "web",
+    "title": "新浪軍事「中国海军医院发展之路」（2018-02-05）",
+    "url": "http://mil.news.sina.com.cn/jssd/2018-02-05/doc-ifyreyvz9285918.shtml",
+    "retrieved": "2026-12-24",
+    "lang": "zh",
+    "license": "事実の値だけを使い、本文は載せない",
+    "note": "医療用の艦の番号の移り変わりに使う"
+  },
+  {
     "id": "WE-680",
     "kind": "web",
     "title": "英 WP「Type 680 training ship」",

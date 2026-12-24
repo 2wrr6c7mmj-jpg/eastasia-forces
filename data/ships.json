@@ -42231,7 +42231,8 @@
         "v": "CN-cls-0891A",
         "src": [
           "WE-0891A",
-          "NP-SHICHANG"
+          "NP-SHICHANG",
+          "CNS-20161228"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42242,7 +42243,8 @@
         "v": "82",
         "src": [
           "WE-0891A",
-          "NP-SHICHANG"
+          "NP-SHICHANG",
+          "CNS-20161228"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42253,7 +42255,19 @@
         "v": "世昌",
         "src": [
           "WE-0891A",
-          "NP-SHICHANG"
+          "NP-SHICHANG",
+          "CNS-20161228"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "note": "改名の日は分かっていない"
+      },
+      {
+        "v": "鄧世昌",
+        "src": [
+          "CNS-20161228",
+          "MOD-20261110"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42266,12 +42280,32 @@
           "OPS-KANA"
         ],
         "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "note": "改名の日は分かっていない"
+      },
+      {
+        "v": "ドン・シーチャン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
         "asof": "2026-12-24"
       }
     ],
     "name_pinyin": [
       {
         "v": "Shìchāng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "role": "旧名",
+        "note": "改名の日は分かっていない"
+      },
+      {
+        "v": "Dèng Shìchāng",
         "src": [
           "OPS-KANA"
         ],
@@ -42292,23 +42326,23 @@
       {
         "v": "active",
         "src": [
+          "CNS-20161228",
           "NP-SHICHANG"
         ],
         "conf": "medium",
         "asof": "2026-12-24",
-        "from": "1996-12-28",
-        "note": "完成の日かもしれない"
+        "from": "1996-12-28"
       }
     ],
     "unit": [
       {
         "v": "CN-unit-dna-training",
         "src": [
-          "WE-LIST"
+          "CNS-20161228"
         ],
-        "conf": "low",
+        "conf": "medium",
         "asof": "2026-12-24",
-        "note": "出典は「大連艦艇学院」まで。訓練艦支隊への当てはめは推定"
+        "note": "出典は「大連艦艇学院の某訓練艦支隊」と書く"
       }
     ]
   },
@@ -42463,13 +42497,13 @@
     ],
     "unit": [
       {
-        "v": "CN-unit-ntn",
+        "v": "CN-unit-ntn-css1",
         "src": [
-          "WE-LIST",
-          "GS-XUXIAKE"
+          "CM-20251116"
         ],
         "conf": "medium",
-        "asof": "2026-12-24"
+        "asof": "2026-12-24",
+        "note": "出典は「北部戦区海軍の戦闘支援艦支隊」と書く"
       }
     ]
   },
@@ -42880,7 +42914,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24",
-        "note": "出典は「南海艦隊の作戦支援艦支隊」と書く"
+        "note": "出典は「南海艦隊の作戦支援艦支隊」と書く。中国軍網の 2022-05 の写真の説明は、揚陸艦の部隊に属すると書く"
       }
     ],
     "note": "2022 年に「島」の名の支援艦が「湖」の名に改められたとき、番号も 868 から 834 に変わった。いまの 868 は 920 型病院船「吉祥方舟」"
@@ -42891,7 +42925,7 @@
     "service": "navy",
     "class": [
       {
-        "v": "CN-cls-darong",
+        "v": "CN-cls-933",
         "src": [
           "WE-DARONG",
           "WE-LIST"
@@ -42918,10 +42952,10 @@
         "src": [
           "WE-LIST"
         ],
-        "conf": "low",
+        "conf": "medium",
         "asof": "2026-12-24",
         "from": "2015",
-        "note": "WE-DARONG は就役の年を不明とし、造られたのは 2000 年より後と書く"
+        "note": "WE-DARONG は就役の年を不明とする"
       }
     ],
     "unit": [
@@ -42942,10 +42976,11 @@
     "service": "navy",
     "class": [
       {
-        "v": "CN-cls-darong",
+        "v": "CN-cls-933",
         "src": [
           "WE-DARONG",
-          "WE-LIST"
+          "WE-LIST",
+          "HN-20250423"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42956,7 +42991,8 @@
         "v": "831",
         "src": [
           "WE-DARONG",
-          "WE-LIST"
+          "WE-LIST",
+          "HN-20250423"
         ],
         "conf": "medium",
         "asof": "2026-12-24",
@@ -42967,12 +43003,11 @@
       {
         "v": "active",
         "src": [
-          "WE-LIST"
+          "HN-20250423"
         ],
-        "conf": "low",
+        "conf": "medium",
         "asof": "2026-12-24",
-        "from": "2015",
-        "note": "WE-DARONG は就役の年を不明とし、造られたのは 2000 年より後と書く"
+        "from": "2015-12"
       }
     ],
     "unit": [
@@ -42980,7 +43015,8 @@
         "v": "CN-unit-stn",
         "src": [
           "WE-DARONG",
-          "WE-LIST"
+          "WE-LIST",
+          "HN-20250423"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -43075,6 +43111,15 @@
           "min": "1980",
           "max": "1989"
         }
+      },
+      {
+        "v": "retired",
+        "src": [
+          "SINA-20180205"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "from": "2013"
       }
     ],
     "unit": [
@@ -43087,7 +43132,7 @@
         "asof": "2026-12-24"
       }
     ],
-    "note": "医療用に改めた艦。GS-QIONGSHA は「南康」を 832 とし、833 も後に医療用になったと書く。WE-LIST には無い"
+    "note": "新浪軍事（2018 年）は、2002-08-01 に番号を「南医09」に改め、2013 年に退役したと書く。医療用に改めた艦。GS-QIONGSHA は「南康」を 832 とし、833 も後に医療用になったと書く。WE-LIST には無い"
   },
   {
     "id": "CN-ship-834-nanyun",
