@@ -1,0 +1,71 @@
+{
+ "class": "CN-cls-051C",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-87 100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "S-300FM（Rif-M）回転式",
+   "nodes": [
+    "eq-vls-aft",
+    "eq-vls-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-1",
+    "eq-yj83-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "730型",
+   "nodes": [
+    "eq-730"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Fregat-MAE-5",
+   "nodes": [
+    "eq-fregat"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "30N6E1（Tombstone）",
+   "nodes": [
+    "eq-30n6"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Mineral-ME",
+   "nodes": [
+    "eq-mineral"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "364",
+   "nodes": [
+    "eq-364"
+   ]
+  }
+ ]
+}

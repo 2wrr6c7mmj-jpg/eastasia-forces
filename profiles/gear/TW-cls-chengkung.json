@@ -1,0 +1,120 @@
+{
+ "class": "TW-cls-chengkung",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 13 単装発射機（スタンダード SM-1MR）",
+   "nodes": [
+    "eq-mk13"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 32 324 mm 魚雷発射管",
+   "nodes": [
+    "eq-mk32-s",
+    "eq-mk32-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 75 76 mm 砲",
+   "nodes": [
+    "eq-mk75"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ボフォース 40 mm L70",
+   "nodes": [
+    "eq-bofors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "雄風三型",
+   "nodes": [
+    "eq-hf-s",
+    "eq-hf-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "雄風二型",
+   "nodes": [
+    "eq-hf-s",
+    "eq-hf-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "12.7 mm 機関銃",
+   "nodes": [
+    "eq-m2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-49(V)5",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-55",
+   "nodes": [
+    "eq-sps55"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "STIR-240",
+   "nodes": [
+    "eq-stir"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "CAS 組み合わせアンテナ",
+   "nodes": [
+    "eq-mk92-dome"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-32(V)2",
+   "nodes": [
+    "eq-slq32"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-srboc"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Mk 92 射撃管制",
+   "nodes": [
+    "eq-mk92-dome"
+   ]
+  }
+ ]
+}

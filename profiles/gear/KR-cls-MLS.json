@@ -1,0 +1,48 @@
+{
+ "class": "KR-cls-MLS",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 76 mm/L62",
+   "nodes": [
+    "eq-gun-76"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "40L70K 40 mm",
+   "nodes": [
+    "eq-40mm-fwd",
+    "eq-40mm-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "DA-08",
+   "nodes": [
+    "eq-radome"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-10C",
+   "nodes": [
+    "eq-sps10"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "ST-1802",
+   "nodes": [
+    "eq-fcr"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "PHS-32 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  }
+ ]
+}

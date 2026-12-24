@@ -1,0 +1,19 @@
+{
+ "class": "KR-cls-LST-I",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ブレダ 40 mm L/70K",
+   "nodes": [
+    "eq-gun-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "バルカン 20 mm",
+   "nodes": [
+    "eq-guns-20mm"
+   ]
+  }
+ ]
+}

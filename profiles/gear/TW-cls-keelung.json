@@ -1,0 +1,90 @@
+{
+ "class": "TW-cls-keelung",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 26 発射機",
+   "nodes": [
+    "eq-mk26-fwd",
+    "eq-mk26-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ハープーン（Mk 141）",
+   "nodes": [
+    "eq-harpoon-s",
+    "eq-harpoon-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 45 127 mm 54 口径砲",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-fwd-barrel",
+    "eq-gun-aft",
+    "eq-gun-aft-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS（Mk 15）",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-48E",
+   "nodes": [
+    "eq-sps48"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49(V)5",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPG-51D",
+   "nodes": [
+    "eq-spg51-1",
+    "eq-spg51-2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPG-60",
+   "nodes": [
+    "eq-spg60"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPQ-9A",
+   "nodes": [
+    "eq-spq9"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AN/SLQ-32(V)3",
+   "nodes": [
+    "eq-slq32-s",
+    "eq-slq32-p"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-srboc"
+   ]
+  }
+ ]
+}

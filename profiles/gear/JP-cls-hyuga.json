@@ -1,0 +1,48 @@
+{
+ "class": "JP-cls-hyuga",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-1",
+    "eq-vls-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20C",
+   "nodes": [
+    "eq-mast-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "FCS-3",
+   "nodes": [
+    "eq-fcs-fwd-fwd-l",
+    "eq-fcs-fwd-fwd-s",
+    "eq-fcs-fwd-port-l",
+    "eq-fcs-fwd-port-s",
+    "eq-fcs-aft-stbd-l",
+    "eq-fcs-aft-stbd-s",
+    "eq-fcs-aft-aft-l"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3C",
+   "nodes": [
+    "eq-ecm"
+   ]
+  }
+ ]
+}

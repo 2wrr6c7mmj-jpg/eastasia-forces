@@ -1,0 +1,101 @@
+{
+ "class": "KR-cls-KDX-III",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm/62 Mk 45 Mod 4",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm ゴールキーパー CIWS",
+   "nodes": [
+    "eq-gk"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RAM Block 1 CIWS",
+   "nodes": [
+    "eq-ram"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RIM-116 RAM",
+   "nodes": [
+    "eq-ram"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SSM-700K 海星 対艦ミサイル",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41 VLS（SM-2 Block IIIB/IV）",
+   "nodes": [
+    "eq-vls-fwd-1-p",
+    "eq-vls-fwd-1-s",
+    "eq-vls-fwd-2-p",
+    "eq-vls-fwd-2-s",
+    "eq-vls-fwd-3-p",
+    "eq-vls-fwd-3-s",
+    "eq-vls-aft-1-p",
+    "eq-vls-aft-1-s",
+    "eq-vls-aft-2-p",
+    "eq-vls-aft-2-s"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS（紅鮫 K-ASROC・玄武-3・K-SAAM・KM-SAM）",
+   "nodes": [
+    "eq-vls-k-1-p",
+    "eq-vls-k-1-s",
+    "eq-vls-k-2-p",
+    "eq-vls-k-2-s",
+    "eq-vls-k-3-p",
+    "eq-vls-k-3-s"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1D(V)",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1D(V5)",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-95K",
+   "nodes": [
+    "eq-sps95k"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  }
+ ]
+}

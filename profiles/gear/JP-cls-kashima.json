@@ -1,0 +1,20 @@
+{
+ "class": "JP-cls-kashima",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  }
+ ]
+}

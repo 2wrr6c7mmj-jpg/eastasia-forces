@@ -1,0 +1,70 @@
+{
+ "class": "KR-cls-PKG",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "現代 WIA 76 mm",
+   "nodes": [
+    "eq-gun-ring",
+    "eq-gun-house-s",
+    "eq-gun-house-p",
+    "eq-gun-inner",
+    "eq-gun-barrel",
+    "eq-gun-panels",
+    "eq-gun-deck-steps"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "S&T 大宇「ノボン」40L/70K 40 mm",
+   "nodes": [
+    "eq-40mm-house",
+    "eq-40mm-base",
+    "eq-40mm-fence"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SSM-700K 海星",
+   "nodes": [
+    "eq-ssm-fwd",
+    "eq-ssm-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K6 12.7 mm 機関銃",
+   "nodes": [
+    "eq-mg"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-100K",
+   "nodes": [
+    "eq-search-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-540K",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "CEROS 200",
+   "nodes": [
+    "eq-ceros"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-200(V)K ソナタ",
+   "nodes": [
+    "eq-esm"
+   ]
+  }
+ ]
+}

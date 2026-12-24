@@ -1,0 +1,79 @@
+{
+ "class": "JP-cls-takanami",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 127 mm/54",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾（SSM-1B）",
+   "nodes": [
+    "eq-ssm-s",
+    "eq-ssm-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "68式魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-fwd-1",
+    "eq-vls-fwd-2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28D",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20",
+   "nodes": [
+    "eq-ops20"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3",
+   "nodes": [
+    "eq-mast-esm"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "81式射撃指揮装置",
+   "nodes": [
+    "eq-fcs-aft",
+    "eq-fcs-fwd"
+   ]
+  },
+  {
+   "equipment": "JP-eq-OPS-24",
+   "nodes": [
+    "eq-ops24-face"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "class": "KP-cls-yono",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-door"
+   ]
+  }
+ ]
+}

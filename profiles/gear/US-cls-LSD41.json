@@ -1,0 +1,34 @@
+{
+ "class": "US-cls-LSD41",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 38 25 mm 機関砲",
+   "nodes": [
+    "eq-mk38"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS 20 mm",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RAM 発射機",
+   "nodes": [
+    "eq-ram-aft",
+    "eq-ram-fwd"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-36",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

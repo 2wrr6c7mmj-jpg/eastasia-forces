@@ -1,0 +1,81 @@
+{
+ "class": "US-cls-CG47",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 41 VLS",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RGM-84 ハープーン",
+   "nodes": [
+    "eq-harpoon-1",
+    "eq-harpoon-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm／62 口径",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-fwd-barrel",
+    "eq-gun-aft",
+    "eq-gun-aft-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 38 25 mm 機関砲",
+   "nodes": [
+    "eq-mk38-port",
+    "eq-mk38-stbd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS Block 1B",
+   "nodes": [
+    "eq-ciws-stbd",
+    "eq-ciws-port"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1A/B 多機能",
+   "nodes": [
+    "eq-spy-fwd-front",
+    "eq-spy-fwd-stbd",
+    "eq-spy-aft-port",
+    "eq-spy-aft-aft"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AN/SLQ-32",
+   "nodes": [
+    "eq-slq32"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/SPG-62",
+   "nodes": [
+    "eq-spg62-fwd-stbd",
+    "eq-spg62-fwd-port",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/SPQ-9 砲射撃",
+   "nodes": [
+    "eq-spq9b"
+   ]
+  }
+ ]
+}

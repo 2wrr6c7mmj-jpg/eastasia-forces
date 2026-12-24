@@ -1,0 +1,19 @@
+{
+ "class": "US-cls-SSGN726",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "トマホーク",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 48 用 21 in 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  }
+ ]
+}

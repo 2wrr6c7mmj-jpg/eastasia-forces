@@ -1,0 +1,85 @@
+{
+ "class": "JP-cls-atago",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm/62",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾（SSM-1B）",
+   "nodes": [
+    "eq-ssm-stbd",
+    "eq-ssm-port"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HOS-302 324 mm",
+   "nodes": [
+    "eq-torpedo-door"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1D(V)",
+   "nodes": [
+    "eq-spy-fwd-s",
+    "eq-spy-fwd-p",
+    "eq-spy-aft-s",
+    "eq-spy-aft-p"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28E（後に SPQ-9B）",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-2B",
+   "nodes": [
+    "eq-bridge-boxes",
+    "eq-mast-esm"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-mk137-1",
+    "eq-mk137-2"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  }
+ ]
+}

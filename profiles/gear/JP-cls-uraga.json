@@ -1,0 +1,12 @@
+{
+ "class": "JP-cls-uraga",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "OPS-14C",
+   "nodes": [
+    "eq-ops14"
+   ]
+  }
+ ]
+}

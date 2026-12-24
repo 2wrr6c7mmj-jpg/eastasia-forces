@@ -1,0 +1,21 @@
+{
+ "class": "KR-cls-ATH",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 76 mm",
+   "nodes": [
+    "eq-gun-76",
+    "eq-gun-76-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ボフォース 40 mm",
+   "nodes": [
+    "eq-gun-40",
+    "eq-gun-40-barrels"
+   ]
+  }
+ ]
+}

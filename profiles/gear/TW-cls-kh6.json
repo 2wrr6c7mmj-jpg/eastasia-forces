@@ -1,0 +1,27 @@
+{
+ "class": "TW-cls-kh6",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "雄風二型",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "航海レーダー",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AV-2 デコイ発射機",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

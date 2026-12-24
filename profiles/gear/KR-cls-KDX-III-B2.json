@@ -1,0 +1,65 @@
+{
+ "class": "KR-cls-KDX-III-B2",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm/62 Mk 45 Mod 4",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun",
+    "eq-gun-fittings"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "20 mm ファランクス Block 1B CIWS",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SSM-700K 海星 対艦ミサイル",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41 VLS（SM-2 Block IIIB/IV・SM-3 Block IB・SM-6 Block I）",
+   "nodes": [
+    "eq-vls-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS（紅鮫 K-ASROC・玄武-3・K-SAAM・KM-SAM）",
+   "nodes": [
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS II（L-SAM・玄武-4-2）",
+   "nodes": [
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "equipment": "US-eq-SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  },
+  {
+   "equipment": "US-eq-SPY-1",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  }
+ ]
+}

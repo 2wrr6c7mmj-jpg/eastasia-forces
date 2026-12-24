@@ -1,0 +1,57 @@
+{
+ "class": "US-cls-LHA6",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "RAM 発射機",
+   "nodes": [
+    "eq-ram-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ESSM 発射機",
+   "nodes": [
+    "eq-mk29-fwd",
+    "eq-mk29-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft-p",
+    "eq-ciws-aft-s"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 38 機関砲",
+   "nodes": [
+    "eq-mk38"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49 2 次元対空",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-48G 3 次元対空",
+   "nodes": [
+    "eq-sps48"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPQ-9B 対水上",
+   "nodes": [
+    "eq-spq9"
+   ]
+  }
+ ]
+}

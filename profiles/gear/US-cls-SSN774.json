@@ -1,0 +1,43 @@
+{
+ "class": "US-cls-SSN774",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "VLS（トマホーク）",
+   "nodes": [
+    "eq-vls-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "21 in 魚雷発射管（Mk 48・ハープーン）",
+   "nodes": [
+    "eq-torpedo-shutter-upper",
+    "eq-torpedo-shutter-lower"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "艦首の球形アレイ",
+   "nodes": [
+    "eq-sonar-dome-seam"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "大開口アレイ（LAB）",
+   "nodes": [
+    "eq-sonar-dome-seam"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "側面アレイ",
+   "nodes": [
+    "eq-flank-array-1",
+    "eq-flank-array-2",
+    "eq-flank-array-3"
+   ]
+  }
+ ]
+}

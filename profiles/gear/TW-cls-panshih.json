@@ -1,0 +1,20 @@
+{
+ "class": "TW-cls-panshih",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "シー・チャパラル",
+   "nodes": [
+    "eq-fore-launcher"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  }
+ ]
+}

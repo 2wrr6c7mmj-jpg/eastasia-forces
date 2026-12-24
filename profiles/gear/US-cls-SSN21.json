@@ -1,0 +1,19 @@
+{
+ "class": "US-cls-SSN21",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "26.5 in 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-door-s1",
+    "eq-torpedo-door-s2",
+    "eq-torpedo-door-s3",
+    "eq-torpedo-door-s4",
+    "eq-torpedo-door-p1",
+    "eq-torpedo-door-p2",
+    "eq-torpedo-door-p3",
+    "eq-torpedo-door-p4"
+   ]
+  }
+ ]
+}

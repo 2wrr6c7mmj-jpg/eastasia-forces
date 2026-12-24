@@ -1,0 +1,19 @@
+{
+ "class": "TW-cls-wuyi",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "シー・チャパラル",
+   "nodes": [
+    "eq-sea-chaparral"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "40 mm 連装砲",
+   "nodes": [
+    "eq-guns-40"
+   ]
+  }
+ ]
+}

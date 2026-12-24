@@ -1,0 +1,20 @@
+{
+ "class": "KR-cls-MSH",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "20 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-mount"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "機械式・感応式掃海具",
+   "nodes": [
+    "eq-reel-3"
+   ]
+  }
+ ]
+}

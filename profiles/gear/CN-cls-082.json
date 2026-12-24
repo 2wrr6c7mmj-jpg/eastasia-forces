@@ -1,0 +1,20 @@
+{
+ "class": "CN-cls-082",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "25 mm",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "316・317・318型 掃海具",
+   "nodes": [
+    "eq-stern-davit"
+   ]
+  }
+ ]
+}

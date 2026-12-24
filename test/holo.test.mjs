@@ -67,7 +67,7 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
   }
   assert.match(index.three, new RegExp(`^${VENDOR_DIR}/three\\.[0-9a-f]{8}\\.js$`));
   // .glb は別の上限（scripts/glb.mjs の 1 MiB）で見るので、平均には JSON の立体だけを数える
-  const total = files.filter((f) => f.path.startsWith(`${HOLO_DIR}/`) && !f.path.endsWith('.glb')).reduce((a, f) => a + f.buf.length, 0);
+  const total = files.filter((f) => f.path.startsWith(`${HOLO_DIR}/`) && !f.path.endsWith('.glb') && !/\.parts\.[0-9a-f]{8}\.json$/.test(f.path)).reduce((a, f) => a + f.buf.length, 0);
   assert.ok(total / ships.length < 8 * 1024, `1 艦級の平均が大きい（${total / ships.length}）`);
   // 組み立ての出力にも入る
   const out = mkdtempSync(join(tmpdir(), 'eaf-holo-'));
@@ -81,10 +81,10 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     assert.deepEqual(idx, index);
     for (const h of Object.values(idx.classes)) assert.ok(existsSync(join(dist, h.data)), h.data);
     assert.ok(existsSync(join(dist, idx.three)));
-    // .glb のある艦級は、データのほかに .glb も置く（gltf の読み込み部品も vendor に足す）
+    // .glb のある艦級は、データのほかに .glb と部分の表（光る装備。test/lit.test.mjs）も置く（gltf の読み込み部品も vendor に足す）
     const glbs = Object.values(idx.classes).filter((h) => h.glb).length;
     for (const h of Object.values(idx.classes)) if (h.glb) assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path);
-    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs + new Set(planes.map(([, h]) => h.glb.path)).size, '一覧に無いデータが出力にある');
+    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs * 2 + new Set(planes.map(([, h]) => h.glb.path)).size, '一覧に無いデータが出力にある');
     assert.equal(readdirSync(join(dist, VENDOR_DIR)).length, glbs ? 2 : 1);
   } finally {
     rmSync(out, { recursive: true, force: true });
@@ -162,7 +162,7 @@ test('崩れた立体のデータは組み立てで止める（数・座標・�
   const tmp = mkdtempSync(join(tmpdir(), 'eaf-holo-bad-'));
   try {
     cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
-    rmSync(join(tmp, 'profiles/glb'), { recursive: true, force: true }); // ships.json を崩す確かめは、.glb の確かめより先に止まる所を見る
+    for (const d of ['glb', 'gear']) rmSync(join(tmp, 'profiles', d), { recursive: true, force: true }); // ships.json を崩す確かめは、.glb の確かめより先に止まる所を見る
     mkdirSync(join(tmp, 'node_modules'), { recursive: true });
     cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });
     assert.doesNotThrow(() => buildHolo(tmp, classIds));
@@ -223,7 +223,8 @@ test('配信：立体のデータと道具は長くキャッシュし、一覧�
   const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
   assert.match(app, /HOLO_INDEX/, '画面が立体の一覧を読まない');
   assert.match(app, /after: observeHolos/, '描いた節の立体を見張らない');
-  assert.match(app, /openProfile\(document, hfig, db, \(id\) => nameOf\(db, id\), window, holoHooks\)/, '立体を押しても拡大しない');
+  assert.match(app, /openHolo\(hfig\)/, '立体を押しても拡大しない');
+  assert.match(app, /openHolo = \(fig, opts\) => openProfile\(document, fig, db, \(id\) => nameOf\(db, id\), window, \{ \.\.\.holoHooks, leave/);
   assert.match(app, /!justDragged\(hfig\)/, 'なぞった直後に拡大が開く');
 });
 

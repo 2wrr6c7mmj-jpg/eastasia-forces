@@ -1,0 +1,90 @@
+{
+ "class": "US-cls-DDG51",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 1/2 127 mm／54 口径",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS 20 mm",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 141 ハープーン発射機",
+   "nodes": [
+    "eq-harpoon-1",
+    "eq-harpoon-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41 VLS",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 32 魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1D PESA",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-67(V)3/(V)5 対水上",
+   "nodes": [
+    "eq-radar-sps67"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-73(V)12 対水上・航海",
+   "nodes": [
+    "eq-radar-nav"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AN/SLQ-32",
+   "nodes": [
+    "eq-slq32"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 Mod 12 デコイ発射機",
+   "nodes": [
+    "eq-decoy-1",
+    "eq-decoy-2"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  }
+ ]
+}

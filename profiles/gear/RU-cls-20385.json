@@ -1,0 +1,51 @@
+{
+ "class": "RU-cls-20385",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "A-190 Arsenal 100 mm",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "UKSK VLS",
+   "nodes": [
+    "eq-uksk"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Redut VLS",
+   "nodes": [
+    "eq-redut-1",
+    "eq-redut-2",
+    "eq-redut-3",
+    "eq-redut-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-630M",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Zaslon",
+   "nodes": [
+    "eq-zaslon"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "PAL-N 航海レーダー",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  }
+ ]
+}

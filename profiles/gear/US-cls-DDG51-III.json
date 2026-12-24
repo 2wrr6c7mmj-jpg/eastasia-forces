@@ -1,0 +1,67 @@
+{
+ "class": "US-cls-DDG51-III",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 41 VLS",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-6(V)1 AESA",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPQ-9B 対水上",
+   "nodes": [
+    "eq-spq9b"
+   ]
+  },
+  {
+   "equipment": "US-eq-SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-15",
+   "nodes": [
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-32",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-36",
+   "nodes": [
+    "eq-decoy-1",
+    "eq-decoy-2"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-45",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "equipment": "US-eq-SLQ-32",
+   "nodes": [
+    "eq-slq32"
+   ]
+  }
+ ]
+}

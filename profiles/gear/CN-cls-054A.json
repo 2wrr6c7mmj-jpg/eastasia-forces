@@ -1,0 +1,75 @@
+{
+ "class": "CN-cls-054A",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-26 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "H/AKJ-16",
+   "nodes": [
+    "eq-vls"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-aft",
+    "eq-yj83-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "87型 240 mm",
+   "nodes": [
+    "eq-87"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "730型",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "382型",
+   "nodes": [
+    "eq-382"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-90",
+   "nodes": [
+    "eq-mr90-fwd",
+    "eq-mr90-fwd-box-s",
+    "eq-mr90-fwd-box-p",
+    "eq-mr90-aft",
+    "eq-mr90-aft-box-s",
+    "eq-mr90-aft-box-p"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-36A",
+   "nodes": [
+    "eq-radome-front"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4",
+   "nodes": [
+    "eq-726"
+   ]
+  }
+ ]
+}

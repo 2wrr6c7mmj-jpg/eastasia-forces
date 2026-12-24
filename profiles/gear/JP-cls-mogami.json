@@ -1,0 +1,51 @@
+{
+ "class": "JP-cls-mogami",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm（5 インチ）",
+   "nodes": [
+    "eq-gun-shield",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "17式艦対艦誘導弾",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-2"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SeaRAM",
+   "nodes": [
+    "eq-searam"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-cover"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "遠隔操作砲（RWS）",
+   "nodes": [
+    "eq-rws"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPY-2",
+   "nodes": [
+    "eq-opy-side",
+    "eq-opy-fwd",
+    "eq-opy-aft"
+   ]
+  }
+ ]
+}

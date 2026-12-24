@@ -1,0 +1,28 @@
+{
+ "class": "CN-cls-071",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "76 mm",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm",
+   "nodes": [
+    "eq-ciws-a",
+    "eq-ciws-f"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4型 デコイ発射機",
+   "nodes": [
+    "eq-726-fwd",
+    "eq-726-aft"
+   ]
+  }
+ ]
+}

@@ -270,6 +270,7 @@ function root() {
   if (!tmp) {
     tmp = mkdtempSync(join(tmpdir(), 'eaf-glb-'));
     cpSync(join(ROOT, 'profiles'), join(tmp, 'profiles'), { recursive: true });
+    rmSync(join(tmp, 'profiles/gear'), { recursive: true, force: true }); // 装備の対応表は実の .glb の部分を指す（試験は test/lit.test.mjs）
     cpSync(join(ROOT, 'data'), join(tmp, 'data'), { recursive: true });
     mkdirSync(join(tmp, 'node_modules'), { recursive: true });
     cpSync(join(ROOT, 'node_modules/three'), join(tmp, 'node_modules/three'), { recursive: true });

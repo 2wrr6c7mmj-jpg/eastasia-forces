@@ -1,0 +1,19 @@
+{
+ "class": "JP-cls-mashu",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "OPS-28",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20",
+   "nodes": [
+    "eq-ops20"
+   ]
+  }
+ ]
+}

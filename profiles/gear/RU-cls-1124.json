@@ -1,0 +1,74 @@
+{
+ "class": "RU-cls-1124",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "SA-N-4",
+   "nodes": [
+    "eq-sa-n-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "AK-725 57 mm",
+   "nodes": [
+    "eq-ak725",
+    "eq-ak725-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RBU-6000",
+   "nodes": [
+    "eq-rbu"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Don-2 航海レーダー",
+   "nodes": [
+    "eq-aft-mast"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Strut Curve",
+   "nodes": [
+    "eq-strut-curve"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "Bull Nose 船体装備",
+   "nodes": [
+    "eq-sonar-dome"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Pop Group",
+   "nodes": [
+    "eq-pop-group"
+   ]
+  },
+  {
+   "equipment": "RU-eq-AK-630",
+   "nodes": [
+    "eq-ak630"
+   ]
+  },
+  {
+   "equipment": "RU-eq-MR-123",
+   "nodes": [
+    "eq-bass-tilt"
+   ]
+  }
+ ]
+}

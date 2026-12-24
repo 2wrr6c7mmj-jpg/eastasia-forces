@@ -1,0 +1,15 @@
+{
+ "class": "RU-cls-775",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-725 57 mm",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-aft",
+    "eq-gun-fwd-barrel",
+    "eq-gun-aft-barrel"
+   ]
+  }
+ ]
+}

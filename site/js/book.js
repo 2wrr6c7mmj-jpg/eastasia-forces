@@ -14,6 +14,7 @@ import {
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
 } from './parts.js';
 import { TRACK_COUNTRIES, hasModel } from './tracks.js';
+import { litExtra } from './lit.js';
 import { primaryType, classParts, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, eqLabel } from './names.js';
 
 export { bookHref };
@@ -374,7 +375,7 @@ function classBody(db, c) {
     return claimsRow(label, claims, { fmt, list: k === 'range' });
   });
   const sensors = [['radar', 'レーダー'], ['sonar', 'ソナー'], ['ew', '電子戦'], ['fire_control', '射撃管制']]
-    .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true }));
+    .map(([k, label]) => claimsRow(label, c.sensors?.[k], { fmt: gear, list: true, extra: litExtra(db, c.id, k) }));
   return join([
     figureHtml(db, c.id),
     factsHtml(db, c),
@@ -392,7 +393,7 @@ function classBody(db, c) {
     ]) + rowNote(c.note)),
     fold('諸元', kv(specs), specDigest(c), 'specs'),
     fold('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : '', itemsN(c.builders)),
-    fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true }) : '', namesDigest(c.armament), 'arm'),
+    fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true, extra: litExtra(db, c.id, 'armament') }) : '', namesDigest(c.armament), 'arm'),
     fold('搭載機器', kv(sensors), namesDigest(Object.values(c.sensors ?? {}).flat()), 'sens'),
     fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : '', namesDigest(c.aircraft), 'air'),
     fold('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : '', itemsN(c.aviation_facilities)),

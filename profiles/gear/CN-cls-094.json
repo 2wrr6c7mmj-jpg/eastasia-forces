@@ -1,0 +1,26 @@
+{
+ "class": "CN-cls-094",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "巨浪-2（JL-2）",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "巨浪-3（JL-3）",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm（魚-6）",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  }
+ ]
+}

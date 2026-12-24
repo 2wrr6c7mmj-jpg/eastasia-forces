@@ -1,0 +1,27 @@
+{
+ "class": "JP-cls-tenryu",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-14",
+   "nodes": [
+    "eq-antenna-high"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "81式射撃指揮装置2型-22D",
+   "nodes": [
+    "eq-director-low"
+   ]
+  }
+ ]
+}

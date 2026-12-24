@@ -1,0 +1,64 @@
+{
+ "class": "JP-cls-hayabusa",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾（SSM-1B）",
+   "nodes": [
+    "eq-ssm-aft",
+    "eq-ssm-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun-cupola",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "M2 12.7 mm 機関銃",
+   "nodes": [
+    "eq-mg-s",
+    "eq-mg-p"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-18-3",
+   "nodes": [
+    "eq-ops18"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20",
+   "nodes": [
+    "eq-ops20"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36",
+   "nodes": [
+    "eq-chaff"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "FCS-2-31C",
+   "nodes": [
+    "eq-fcs"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "OAX-2",
+   "nodes": [
+    "eq-oax2"
+   ]
+  }
+ ]
+}

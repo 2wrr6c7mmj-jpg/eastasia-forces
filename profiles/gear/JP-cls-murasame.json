@@ -1,0 +1,85 @@
+{
+ "class": "JP-cls-murasame",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "オート・メラーラ 76 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾（SSM-1B）",
+   "nodes": [
+    "eq-ssm-s",
+    "eq-ssm-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "324 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 48（ESSM）",
+   "nodes": [
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41（VL-ASROC）",
+   "nodes": [
+    "eq-vls-1"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-24B",
+   "nodes": [
+    "eq-ops24-face"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3",
+   "nodes": [
+    "eq-mast-esm"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "FCS-2-31",
+   "nodes": [
+    "eq-fcs-aft",
+    "eq-fcs-fwd"
+   ]
+  },
+  {
+   "equipment": "JP-eq-OPS-20",
+   "nodes": [
+    "eq-ops20"
+   ]
+  }
+ ]
+}

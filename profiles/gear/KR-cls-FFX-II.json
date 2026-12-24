@@ -1,0 +1,70 @@
+{
+ "class": "KR-cls-FFX-II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm/62 Mk 45 Mod 4",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun-fittings",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "20 mm ファランクス CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SSM-700K 海星 対艦ミサイル",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS（海弓 K-SAAM・海竜・K745A1 紅鮫）",
+   "nodes": [
+    "eq-vls"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPS-550K",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPG-540K",
+   "nodes": [
+    "eq-director"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "SQS-240K 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "SQS-240 艦首",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-200(V)K ソナタ",
+   "nodes": [
+    "eq-esm"
+   ]
+  }
+ ]
+}

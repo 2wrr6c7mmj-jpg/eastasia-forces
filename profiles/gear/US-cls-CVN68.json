@@ -1,0 +1,58 @@
+{
+ "class": "US-cls-CVN68",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 29 GMLS（ESSM・シースパロー）",
+   "nodes": [
+    "eq-mk29-fwd",
+    "eq-mk29-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 49 GMLS（RAM）",
+   "nodes": [
+    "eq-ram-fwd",
+    "eq-ram-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-48E 3 次元対空",
+   "nodes": [
+    "eq-sps48"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPS-49(V)5 2 次元対空",
+   "nodes": [
+    "eq-sps49"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "AN/SLQ-32A(V)4",
+   "nodes": [
+    "eq-slq32-s",
+    "eq-slq32-p"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Mk 95",
+   "nodes": [
+    "eq-director-s",
+    "eq-director-p"
+   ]
+  }
+ ]
+}

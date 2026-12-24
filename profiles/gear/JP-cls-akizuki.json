@@ -1,0 +1,72 @@
+{
+ "class": "JP-cls-akizuki",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm/54",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス Block 1B 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-1",
+    "eq-vls-2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20C",
+   "nodes": [
+    "eq-radar-nav"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "FCS-3A",
+   "nodes": [
+    "eq-fcs-fwd-l-s",
+    "eq-fcs-fwd-l-p",
+    "eq-fcs-fwd-s-s",
+    "eq-fcs-fwd-s-p",
+    "eq-fcs-aft-l-s",
+    "eq-fcs-aft-l-p",
+    "eq-fcs-aft-s-s",
+    "eq-fcs-aft-s-p"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3D",
+   "nodes": [
+    "eq-ecm-low",
+    "eq-mast-ecm"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-36",
+   "nodes": [
+    "eq-srboc-1",
+    "eq-srboc-2"
+   ]
+  }
+ ]
+}

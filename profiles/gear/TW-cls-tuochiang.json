@@ -1,0 +1,36 @@
+{
+ "class": "TW-cls-tuochiang",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "雄風二型",
+   "nodes": [
+    "eq-ssm-1",
+    "eq-ssm-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "雄風三型",
+   "nodes": [
+    "eq-ssm-2",
+    "eq-ssm-3"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Otobreda 76 mm",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws"
+   ]
+  }
+ ]
+}

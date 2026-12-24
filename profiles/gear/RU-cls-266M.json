@@ -1,0 +1,35 @@
+{
+ "class": "RU-cls-266M",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-230 30 mm",
+   "nodes": [
+    "eq-gun-aft",
+    "eq-gun-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "2M-3M 25 mm",
+   "nodes": [
+    "eq-gun-25-aft",
+    "eq-gun-25-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Don 2",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "MR-104 Rys",
+   "nodes": [
+    "eq-fcs"
+   ]
+  }
+ ]
+}

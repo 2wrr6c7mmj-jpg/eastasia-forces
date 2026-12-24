@@ -1,0 +1,12 @@
+{
+ "class": "KR-cls-MHC",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "20 mm",
+   "nodes": [
+    "eq-gun"
+   ]
+  }
+ ]
+}

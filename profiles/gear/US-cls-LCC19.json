@@ -1,0 +1,20 @@
+{
+ "class": "US-cls-LCC19",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 38 25 mm 機関砲",
+   "nodes": [
+    "eq-mk38"
+   ]
+  }
+ ]
+}

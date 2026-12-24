@@ -1,0 +1,41 @@
+{
+ "class": "JP-cls-asev",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm/62",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-fwd-1",
+    "eq-vls-fwd-2",
+    "eq-vls-fwd-3",
+    "eq-vls-fwd-4",
+    "eq-vls-aft-1",
+    "eq-vls-aft-2",
+    "eq-vls-aft-3",
+    "eq-vls-aft-4"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "SPY-7(V)1",
+   "nodes": [
+    "eq-spy7-fwd",
+    "eq-spy7-aft"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-15",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  }
+ ]
+}

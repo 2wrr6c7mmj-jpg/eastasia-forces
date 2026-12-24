@@ -1,0 +1,75 @@
+{
+ "class": "JP-cls-maya",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm/62",
+   "nodes": [
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "17式艦対艦誘導弾",
+   "nodes": [
+    "eq-ssm-port",
+    "eq-ssm-stbd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-fwd",
+    "eq-vls-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPY-1D(V)",
+   "nodes": [
+    "eq-spy-fwd",
+    "eq-spy-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "AN/SPQ-9B",
+   "nodes": [
+    "eq-spq9b"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-2C",
+   "nodes": [
+    "eq-mast-esm"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 137",
+   "nodes": [
+    "eq-mk137-1",
+    "eq-mk137-2"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "AN/SPG-62",
+   "nodes": [
+    "eq-spg62-fwd",
+    "eq-spg62-aft1",
+    "eq-spg62-aft2"
+   ]
+  }
+ ]
+}

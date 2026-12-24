@@ -1,0 +1,14 @@
+{
+ "class": "CN-cls-081",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ76F 37 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrels",
+    "eq-gun-detail"
+   ]
+  }
+ ]
+}

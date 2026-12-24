@@ -1,0 +1,27 @@
+{
+ "class": "KR-cls-LST-II",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ハンファ「ノボン」40 mm",
+   "nodes": [
+    "eq-gun-40",
+    "eq-gun-40-barrels"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "SLQ-200K ソナタ",
+   "nodes": [
+    "eq-esm"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "MASS",
+   "nodes": [
+    "eq-mass"
+   ]
+  }
+ ]
+}

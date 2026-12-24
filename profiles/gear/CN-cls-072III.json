@@ -1,0 +1,13 @@
+{
+ "class": "CN-cls-072III",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ76F 37 mm",
+   "nodes": [
+    "eq-37mm-fwd",
+    "eq-37mm-01"
+   ]
+  }
+ ]
+}

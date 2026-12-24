@@ -1,0 +1,13 @@
+{
+ "class": "TW-cls-chungho",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "3 インチ 50 口径連装砲",
+   "nodes": [
+    "eq-gun-stbd",
+    "eq-gun-port"
+   ]
+  }
+ ]
+}

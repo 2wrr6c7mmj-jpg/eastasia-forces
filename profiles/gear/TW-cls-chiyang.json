@@ -1,0 +1,18 @@
+{
+ "class": "TW-cls-chiyang",
+ "gear": [
+  {
+   "equipment": "US-eq-Mk-15",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-42",
+   "nodes": [
+    "eq-mk42",
+    "eq-mk42-gun"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "class": "US-cls-MCM1",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "機雷処分システム",
+   "nodes": [
+    "eq-mnv"
+   ]
+  }
+ ]
+}

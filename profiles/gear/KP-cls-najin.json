@@ -1,0 +1,80 @@
+{
+ "class": "KP-cls-najin",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "SS-N-2 Styx",
+   "nodes": [
+    "eq-styx-s-hood",
+    "eq-styx-p-hood",
+    "eq-styx-s",
+    "eq-styx-p"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "100 mm/56",
+   "nodes": [
+    "eq-100-aft",
+    "eq-100-fwd",
+    "eq-100-aft-gear",
+    "eq-100-fwd-gear"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "57 mm",
+   "nodes": [
+    "eq-57-aft",
+    "eq-57-fwd",
+    "eq-57-aft-gear",
+    "eq-57-fwd-gear"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "30 mm/66",
+   "nodes": [
+    "eq-aa-aft",
+    "eq-aa-mid"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "25 mm 機関銃",
+   "nodes": [
+    "eq-25mm-fwd",
+    "eq-25mm-mid",
+    "eq-25mm-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "爆雷投下軌条",
+   "nodes": [
+    "eq-dc-rails"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Pot Head 対水上捜索",
+   "nodes": [
+    "eq-mast-antenna"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "船体装備の探索・攻撃ソナー",
+   "nodes": [
+    "eq-sonar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "Drum Tilt",
+   "nodes": [
+    "eq-dir-radar"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "class": "CN-cls-903",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-gun-aft",
+    "eq-gun-fwd"
+   ]
+  }
+ ]
+}

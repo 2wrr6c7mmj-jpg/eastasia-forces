@@ -1,0 +1,20 @@
+{
+ "class": "JP-cls-awaji",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "JM61R-MS 20 mm",
+   "nodes": [
+    "eq-gun-shield",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-39H",
+   "nodes": [
+    "eq-radar"
+   ]
+  }
+ ]
+}

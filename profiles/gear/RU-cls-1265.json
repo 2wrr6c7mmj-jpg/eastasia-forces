@@ -1,0 +1,20 @@
+{
+ "class": "RU-cls-1265",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "掃海具 GKT・PEMT-2・ST-2",
+   "nodes": [
+    "eq-reel-main",
+    "eq-winch"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Spin Trough",
+   "nodes": [
+    "eq-radar"
+   ]
+  }
+ ]
+}

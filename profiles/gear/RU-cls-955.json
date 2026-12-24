@@ -1,0 +1,26 @@
+{
+ "class": "RU-cls-955",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "RSM-56 ブラヴァ",
+   "nodes": [
+    "eq-missile-hatches"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "533 mm 外装発射筒（REPS-324 Shlagbaum 対魚雷防御）",
+   "nodes": [
+    "eq-external-tubes"
+   ]
+  }
+ ]
+}

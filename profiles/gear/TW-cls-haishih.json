@@ -1,0 +1,21 @@
+{
+ "class": "TW-cls-haishih",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-tube-shutter-1-s",
+    "eq-tube-shutter-1-p",
+    "eq-tube-shutter-2-s",
+    "eq-tube-shutter-2-p",
+    "eq-tube-shutter-3-s",
+    "eq-tube-shutter-3-p",
+    "eq-stern-shutter-1-s",
+    "eq-stern-shutter-1-p",
+    "eq-stern-shutter-2-s",
+    "eq-stern-shutter-2-p"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "class": "KP-cls-osa",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-230",
+   "nodes": [
+    "eq-ak230-fwd",
+    "eq-ak230-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "P-15 Termit（SS-N-2 Styx）",
+   "nodes": [
+    "eq-p15-aft-s",
+    "eq-p15-fwd-s",
+    "eq-p15-aft-p",
+    "eq-p15-fwd-p",
+    "eq-p15-aft-s-fit",
+    "eq-p15-fwd-s-fit",
+    "eq-p15-aft-p-fit",
+    "eq-p15-fwd-p-fit"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-331 Rangout",
+   "nodes": [
+    "eq-radar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "MR-104 Rys",
+   "nodes": [
+    "eq-mr104"
+   ]
+  }
+ ]
+}

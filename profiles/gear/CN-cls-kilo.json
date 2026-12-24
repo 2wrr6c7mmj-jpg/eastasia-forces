@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-kilo",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm",
+   "nodes": [
+    "eq-tubes"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "class": "CN-cls-001",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "1130型 CIWS",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-aft-p",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "HQ-10（HHQ-10）",
+   "nodes": [
+    "eq-hhq10-aft",
+    "eq-hhq10-aft-p",
+    "eq-hhq10-fwd"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "RBU-12000 対潜ロケット",
+   "nodes": [
+    "eq-rbu"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "346型 AESA（S 帯）",
+   "nodes": [
+    "eq-346-stbd",
+    "eq-346-port",
+    "eq-346-sill",
+    "eq-346-aft",
+    "eq-346-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "382型 3 次元捜索",
+   "nodes": [
+    "eq-382"
+   ]
+  }
+ ]
+}

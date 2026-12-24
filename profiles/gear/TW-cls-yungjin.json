@@ -1,0 +1,12 @@
+{
+ "class": "TW-cls-yungjin",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "AN/SPS-64(V)9 対水上捜索",
+   "nodes": [
+    "eq-surface-radar"
+   ]
+  }
+ ]
+}

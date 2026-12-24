@@ -1,0 +1,12 @@
+{
+ "class": "JP-cls-nichinan",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "OPS-20",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  }
+ ]
+}

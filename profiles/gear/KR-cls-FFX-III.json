@@ -1,0 +1,35 @@
+{
+ "class": "KR-cls-FFX-III",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "127 mm/62 Mk 45 Mod 4",
+   "nodes": [
+    "eq-gun-turret",
+    "eq-gun-fittings",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "CIWS-II",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "海竜 戦術対地ミサイル",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "K-VLS（海弓 K-SAAM）",
+   "nodes": [
+    "eq-vls-lids"
+   ]
+  }
+ ]
+}

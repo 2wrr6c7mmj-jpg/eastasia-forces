@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-072A",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "37 mm",
+   "nodes": [
+    "eq-37mm"
+   ]
+  }
+ ]
+}

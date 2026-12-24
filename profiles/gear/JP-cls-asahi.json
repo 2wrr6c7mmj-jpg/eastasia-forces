@@ -1,0 +1,72 @@
+{
+ "class": "JP-cls-asahi",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "Mk 45 Mod 4 127 mm/62",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "90式艦対艦誘導弾",
+   "nodes": [
+    "eq-ssm"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ファランクス Block 1B 20 mm",
+   "nodes": [
+    "eq-ciws-fwd",
+    "eq-ciws-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 41",
+   "nodes": [
+    "eq-vls-fwd-1",
+    "eq-vls-fwd-2"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPY-1",
+   "nodes": [
+    "eq-opy-fwd-l-s",
+    "eq-opy-fwd-l-p",
+    "eq-opy-fwd-s-s",
+    "eq-opy-fwd-s-p",
+    "eq-opy-aft-l-s",
+    "eq-opy-aft-l-p",
+    "eq-opy-aft-s-s",
+    "eq-opy-aft-s-p"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-48",
+   "nodes": [
+    "eq-radar-nav"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3D-2",
+   "nodes": [
+    "eq-ecm-wing",
+    "eq-mast-ecm"
+   ]
+  },
+  {
+   "equipment": "US-eq-Mk-36",
+   "nodes": [
+    "eq-mk137-1",
+    "eq-mk137-2"
+   ]
+  }
+ ]
+}

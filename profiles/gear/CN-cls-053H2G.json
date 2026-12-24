@@ -1,0 +1,31 @@
+{
+ "class": "CN-cls-053H2G",
+ "gear": [
+  {
+   "equipment": "CN-eq-H-PJ-33",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrels",
+    "eq-gun-doors"
+   ]
+  },
+  {
+   "equipment": "CN-eq-3200",
+   "nodes": [
+    "eq-3200"
+   ]
+  },
+  {
+   "equipment": "CN-eq-360",
+   "nodes": [
+    "eq-360"
+   ]
+  },
+  {
+   "equipment": "CN-eq-517",
+   "nodes": [
+    "eq-air-radar"
+   ]
+  }
+ ]
+}

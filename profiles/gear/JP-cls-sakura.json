@@ -1,0 +1,15 @@
+{
+ "class": "JP-cls-sakura",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "30 mm 機関砲",
+   "nodes": [
+    "eq-gun-house",
+    "eq-gun-barrel",
+    "eq-gun-cheek-stbd",
+    "eq-gun-cheek-port"
+   ]
+  }
+ ]
+}

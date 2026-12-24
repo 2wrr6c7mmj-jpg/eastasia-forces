@@ -1,0 +1,20 @@
+{
+ "class": "JP-cls-soryu",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "HU-606 533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "ZQQ-7（艦首・側面・曳航）",
+   "nodes": [
+    "eq-keel-fairing",
+    "eq-aft-tube"
+   ]
+  }
+ ]
+}

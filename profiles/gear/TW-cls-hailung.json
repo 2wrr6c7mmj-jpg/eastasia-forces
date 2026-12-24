@@ -1,0 +1,19 @@
+{
+ "class": "TW-cls-hailung",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "ZW07/5 捜索",
+   "nodes": [
+    "eq-radar"
+   ]
+  }
+ ]
+}

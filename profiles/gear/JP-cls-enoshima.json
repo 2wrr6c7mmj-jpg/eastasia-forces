@@ -1,0 +1,20 @@
+{
+ "class": "JP-cls-enoshima",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "20 mm 機関砲（JM61-M、3 番艇以降は JM61R-MS）",
+   "nodes": [
+    "eq-gun-shield",
+    "eq-gun"
+   ]
+  },
+  {
+   "list": "sonar",
+   "name": "S-10",
+   "nodes": [
+    "eq-s10"
+   ]
+  }
+ ]
+}

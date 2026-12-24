@@ -1,0 +1,12 @@
+{
+ "class": "KR-cls-KSS-I",
+ "gear": [
+  {
+   "list": "sonar",
+   "name": "CSU 83",
+   "nodes": [
+    "eq-bow-dome"
+   ]
+  }
+ ]
+}

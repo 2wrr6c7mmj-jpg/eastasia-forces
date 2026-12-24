@@ -1,0 +1,34 @@
+{
+ "class": "JP-cls-osumi",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ファランクス 20 mm",
+   "nodes": [
+    "eq-ciws-aft",
+    "eq-ciws-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-14C",
+   "nodes": [
+    "eq-ops14"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-28D",
+   "nodes": [
+    "eq-ops28"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-20",
+   "nodes": [
+    "eq-ops20"
+   ]
+  }
+ ]
+}

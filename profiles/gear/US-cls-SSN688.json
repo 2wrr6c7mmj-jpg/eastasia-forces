@@ -1,0 +1,26 @@
+{
+ "class": "US-cls-SSN688",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "533 mm 魚雷発射管",
+   "nodes": [
+    "eq-torpedo-doors"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "VLS",
+   "nodes": [
+    "eq-vls-hatches"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "BPS-15",
+   "nodes": [
+    "eq-nav-radar"
+   ]
+  }
+ ]
+}

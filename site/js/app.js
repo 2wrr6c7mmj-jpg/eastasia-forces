@@ -488,6 +488,14 @@ main.addEventListener('click', (ev) => {
   pin = el;
 });
 
+/** 枠の中の link で移る（枠を閉じて履歴を戻した後）。見ていた所を書いてから。いまの # と同じ行き先なら # の変化が来ないので、そこへ送るだけ */
+function leaveTo(href) {
+  if (href === location.hash) { const { id } = parseHash(href); if (id) jump(id); return; }
+  remember();
+  location.hash = href;
+}
+/** 立体の拡大の枠を開く */
+const openHolo = (fig, opts) => openProfile(document, fig, db, (id) => nameOf(db, id), window, { ...holoHooks, leave: leaveTo }, opts);
 // 艦級の側面図・立体：押すと拡大の枠で開く（立体を横になぞった直後の click は開かない）
 main.addEventListener('click', (ev) => {
   const fig = ev.target.closest?.('.prof-open')?.closest('.prof');
@@ -499,7 +507,13 @@ main.addEventListener('click', (ev) => {
   const hfig = ev.target.closest?.('.holo-open')?.closest('.holo');
   if (hfig && db && !justDragged(hfig)) {
     remember();
-    openProfile(document, hfig, db, (id) => nameOf(db, id), window, holoHooks);
+    openHolo(hfig);
+  }
+  // 武装・搭載機器の行の「立体で見る」：その装備を光らせて開く
+  const go = ev.target.closest?.('.lit-go'), gfig = go?.closest('.bk-body')?.querySelector('figure.holo');
+  if (gfig && db) {
+    remember();
+    openHolo(gfig, { opener: go, want: { list: go.dataset.litList, name: go.dataset.litName } });
   }
 });
 // 枠を開いたまま戻ったら（開くときに積んだ履歴が戻る）枠を閉じ、頁はそのまま

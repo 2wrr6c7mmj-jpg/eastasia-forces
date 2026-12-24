@@ -1,0 +1,43 @@
+{
+ "class": "KR-cls-pohang",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "OTO メラーラ 76 mm/62",
+   "nodes": [
+    "eq-gun-fwd",
+    "eq-gun-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "ブレダ DARDO 40 mm/70",
+   "nodes": [
+    "eq-dardo-fwd",
+    "eq-dardo-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Mk 32 魚雷発射管（Mk 46・K745 青鮫）",
+   "nodes": [
+    "eq-torpedo"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "Mk 36 SRBOC",
+   "nodes": [
+    "eq-decoy"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "WSA-423",
+   "nodes": [
+    "eq-radome",
+    "eq-eo-aft"
+   ]
+  }
+ ]
+}

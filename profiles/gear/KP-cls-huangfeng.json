@@ -1,0 +1,19 @@
+{
+ "class": "KP-cls-huangfeng",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "AK-230",
+   "nodes": [
+    "eq-gun-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "352型 Square Tie",
+   "nodes": [
+    "eq-radar"
+   ]
+  }
+ ]
+}

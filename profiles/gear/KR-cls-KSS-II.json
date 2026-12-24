@@ -1,0 +1,12 @@
+{
+ "class": "KR-cls-KSS-II",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "SPHINX-D",
+   "nodes": [
+    "eq-mast-radar"
+   ]
+  }
+ ]
+}

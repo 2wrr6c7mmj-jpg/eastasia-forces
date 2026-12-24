@@ -1,0 +1,95 @@
+{
+ "class": "CN-cls-052B",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "H/PJ-87 100 mm",
+   "nodes": [
+    "eq-gun",
+    "eq-gun-barrel"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "Shtil-1 単装発射機",
+   "nodes": [
+    "eq-shtil-fwd",
+    "eq-shtil-aft"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "鷹撃-83",
+   "nodes": [
+    "eq-yj83-1",
+    "eq-yj83-2",
+    "eq-yj83-3",
+    "eq-yj83-4"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "730型 30 mm",
+   "nodes": [
+    "eq-ciws"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "3200型",
+   "nodes": [
+    "eq-asw"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-750「Top Plate」",
+   "nodes": [
+    "eq-topplate"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Fregat MAE-3「Top Plate」",
+   "nodes": [
+    "eq-topplate"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "MR-90 射撃管制",
+   "nodes": [
+    "eq-mr90-fwd",
+    "eq-mr90-aft"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "366",
+   "nodes": [
+    "eq-bridge-dome"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "Mineral-ME「Band Stand」",
+   "nodes": [
+    "eq-bridge-dome"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "364",
+   "nodes": [
+    "eq-aft-dome"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "726-4A デコイ",
+   "nodes": [
+    "eq-decoy"
+   ]
+  }
+ ]
+}

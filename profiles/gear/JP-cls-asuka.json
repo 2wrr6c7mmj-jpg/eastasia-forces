@@ -1,0 +1,30 @@
+{
+ "class": "JP-cls-asuka",
+ "gear": [
+  {
+   "list": "radar",
+   "name": "OPS-14",
+   "nodes": [
+    "eq-ops14"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-18",
+   "nodes": [
+    "eq-surf-radar"
+   ]
+  },
+  {
+   "list": "fire_control",
+   "name": "3型射撃指揮装置",
+   "nodes": [
+    "ss-tower",
+    "eq-fcs3-stbd",
+    "eq-fcs3-stbd-fit",
+    "eq-fcs3-port",
+    "eq-fcs3-port-fit"
+   ]
+  }
+ ]
+}

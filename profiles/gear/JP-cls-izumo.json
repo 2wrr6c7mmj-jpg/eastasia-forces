@@ -1,0 +1,38 @@
+{
+ "class": "JP-cls-izumo",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "ファランクス CIWS",
+   "nodes": [
+    "eq-phalanx-aft",
+    "eq-phalanx-bow"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "SeaRAM",
+   "nodes": [
+    "eq-searam-aft",
+    "eq-searam-fwd"
+   ]
+  },
+  {
+   "list": "radar",
+   "name": "OPS-50（AESA）",
+   "nodes": [
+    "eq-ops50-fwd-f",
+    "eq-ops50-fwd-p",
+    "eq-ops50-aft-a",
+    "eq-ops50-aft-s"
+   ]
+  },
+  {
+   "list": "ew",
+   "name": "NOLQ-3D-1",
+   "nodes": [
+    "eq-ecm"
+   ]
+  }
+ ]
+}
