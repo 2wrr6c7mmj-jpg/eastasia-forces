@@ -33,6 +33,7 @@
 - 派生の艦級（052DL・094A・956EM・054AG など）は別の艦級の行にして、`variant_of` で元の艦級を指す。`variant_of` は常に派生でない元の艦級を指す（1 段だけ。派生の派生を作らない）。
 - 艦級の `status` は艦級としての状態（`planned`・`building`・`trials`・`active`・`reserve`・`retired`・`transferred`。1 隻でも就役していれば `active`）。全艦が移った艦級は `transferred` で、移管先は個艦の `transferred_to` に持つ。出典が書いていなければ置かない。
 - 軍種や国をまたぐ移管（056 型の海警への移管など）は、行の `country`・`service` を元のまま、`status: transferred` と `transferred_to` で持つ。移管先で別の行は作らない。
+- 艦級・航空機の名前は統幕の発表の呼び方を主にする（航空機は `name_jso`。README の「名前の出し方」）。
 - 艦名は `name_ja` に漢字だけ（日本は艦名そのもの、ロシア・米国はカタカナ。台湾・韓国・北朝鮮の漢字は新字体）、読みは `name_ja_kana` に分ける（読みの規則はいまは中国の艦名だけ）。旧名は `role: "旧名"` で示し（名前の項目でだけ。名前の項目の role はいまは「旧名」だけ。判定は role で、note の「旧名」は付け忘れの注意の手がかり）、分かれば `to` で終える（改名の日が分からなければ中国での就役日。それも無ければ `to` を付けない）。建造所は文字でなく場所（`kind: shipyard`）を参照する。
 - 艦級の解説は艦級の行に入れず、`data/articles/<国>.json`（艦級の ID → 節の並び。節は `role`・`v`・`src`・`conf`・`asof`、1 節目は「概要」）に持つ。束は `node scripts/add-articles.mjs <束>.json [<束>-sources.json]` で取り込む（README の「艦級の解説」）。装備の解説は `data/articles/equipment.json`（装備の ID → 同じ形の節）。「名前の由来」の節は 2 節目に置く。すでにある解説に節を足すときは `--add-sections`。本文の数字は `data/` の値に合わせ、割れは割れと書く。
 - 自分たちの推定は `kind: analysis` の出典（例：記号 `EST-OPS`「運営の推定」）を作って `src` に付ける。

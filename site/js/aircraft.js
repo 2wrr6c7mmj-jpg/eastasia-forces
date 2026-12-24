@@ -61,6 +61,7 @@ function body(db, a) {
     articleHtml(db, a.id),
     sec('概要', kv([
       claimsRow('種類', a.kind, { fmt: (v) => esc(AC_KIND_JA[v] ?? v) }),
+      claimsRow('統幕の呼び名', a.name_jso, { fmt: fText }),
       claimsRow('名前', a.name_ja, { fmt: fText }),
       claimsRow('別名', a.names?.filter((c) => c.v.kind !== 'variant'), { fmt: (v) => `${esc(v.name)} <span class="lbl">${esc(AC_NAME_KIND_JA[v.kind] ?? v.kind)}</span>`, list: true }),
       claimsRow('読み', a.name_reading, { fmt: fReading, list: true }),

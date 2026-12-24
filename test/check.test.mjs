@@ -1997,10 +1997,10 @@ test('7・8：data/ で運営の推定（EST-OPS）を使う装備の claim は 
 
 test('7・8：data/ の派生の艦級は、元データが型を名指しした値だけを持つ（039 系の括弧は割り振らない）', () => {
   const data = stage7();
-  assert.deepEqual(names(data, '052DL', 'aircraft'), ['直-20F']);
-  assert.deepEqual(names(data, '052D', 'aircraft'), ['直-9C']);
+  assert.deepEqual(names(data, '052DL', 'aircraft'), ['Z-20F']);
+  assert.deepEqual(names(data, '052D', 'aircraft'), ['Z-9C']);
   assert.deepEqual(names(data, '054AG', 'armament'), ['H/PJ-87 100 mm']);
-  assert.deepEqual(names(data, '054AG', 'aircraft'), ['直-20F／直-20J']);
+  assert.deepEqual(names(data, '054AG', 'aircraft'), ['Z-20F／Z-20J']);
   assert.ok(names(data, '054A', 'armament').includes('H/PJ-26 76 mm'));
   assert.deepEqual(names(data, '093B', 'armament'), ['鷹撃-18C 等']);
   assert.ok(!cls(data, '093').armament.some((x) => x.v.section === 'VLS'));
@@ -2058,8 +2058,8 @@ test('7・8：data/ の「A または B」は選択の組（魚雷・機雷、�
   const a74 = choiceOptions(cls(data, '074A').capacity).get('兵・戦車の積み方');
   assert.deepEqual(a74.get('兵＋96式戦車').map((c) => [c.v.name, c.v.count]), [['兵', 70], ['96式戦車', 3]]);
   assert.deepEqual(a74.get('兵').map((c) => c.v.count), [250]);
-  assert.deepEqual(opts('052B', 'aircraft', '艦載ヘリ'), ['直-9', 'Ka-28']);
-  assert.deepEqual(opts('052C', 'aircraft', '艦載ヘリ'), ['Ka-28', '直-9C']);
+  assert.deepEqual(opts('052B', 'aircraft', '艦載ヘリ'), ['Z-9', 'Ka-28']);
+  assert.deepEqual(opts('052C', 'aircraft', '艦載ヘリ'), ['Ka-28', 'Z-9C']);
   assert.deepEqual(opts('094', 'armament', 'SLBM'), ['巨浪-2（JL-2）', '巨浪-3（JL-3）']);
   // 名前に「または」を残さない
   for (const c of stage7().classes) for (const x of equipClaims(c)) assert.ok(!x.v.name.includes('または'), `${c.id} ${x.v.name}`);
@@ -2101,7 +2101,7 @@ test('7・8：data/ の装備の名前は元データの書き方のまま（組
   assert.ok(!all.some((n) => /\bYJ-/.test(n)), 'YJ- に書き換えている');
   assert.ok(all.every((n) => !COUNT_IN_NAME_RE.test(n)));
   // 071 の甲板の 2 機は「機種の記載なし」で、格納庫・甲板は role
-  assert.deepEqual(cls(data, '071').aircraft.map((x) => [x.v.name, x.v.count, x.role]), [['直-8', 4, '格納庫'], ['機種の記載なし', 2, '甲板']]);
+  assert.deepEqual(cls(data, '071').aircraft.map((x) => [x.v.name, x.v.count, x.role]), [['Z-8', 4, '格納庫'], ['機種の記載なし', 2, '甲板']]);
   // 901 の補給所は左舷・右舷を role で分ける
   assert.deepEqual(cls(data, '901').capacity.filter((x) => x.v.name === '補給所').map((x) => [x.role, x.v.count]), [['左舷', 4], ['右舷', 3]]);
 });

@@ -28,7 +28,7 @@ export function searchAll(db, text) {
     equipment: db.equipment.filter((e) => matches(eqText(e), q)),
     // 性能の節の無い装備（艦級に名前だけが載る物）。元の書き方でも当てる
     gear: [...gearIndex(db).values()].filter((g) => !g.generic && matches(gearText(g), q)),
-    aircraft: (db.aircraft ?? []).filter((a) => matches(norm([a.id, claimTexts(a.name_ja), claimTexts(a.names), (a.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' ')), q)),
+    aircraft: (db.aircraft ?? []).filter((a) => matches(norm([a.id, claimTexts(a.name_jso), claimTexts(a.name_ja), claimTexts(a.names), (a.name_reading ?? []).map((c) => c.v.kana).join(' ')].join(' ')), q)),
     units: db.units.filter((u) => matches(norm([u.id, claimTexts(u.name_ja), claimTexts(u.name_local), claimTexts(u.name_en)].join(' ')), q)),
     places: db.places.filter((p) => matches(norm([p.id, claimTexts(p.name_ja), claimTexts(p.name_local)].join(' ')), q)),
   };

@@ -48,7 +48,7 @@ test('航空機：種類と諸元の項目に、画面の名が全部ある', ()
 
 test('航空機：一覧と機種の頁。立体・写真・解説・諸元・載せている艦・出典が出る', () => {
   const d = db();
-  assert.equal(nameOf(d, J15), 'J-15 殲-15（ジエン）');
+  assert.equal(nameOf(d, J15), 'J-15戦闘機（殲-15）');
   assert.equal(hrefOf(J15), `#/aircraft/${J15}`);
   assert.ok(page(d, '#/aircraft').html.includes(hrefOf(J15)));
   assert.match(page(buildDb({ ...raw(), aircraft: [] }), '#/aircraft?country=JP').html, /まだありません/);
@@ -76,7 +76,7 @@ test('航空機：最初の画面から一覧へ行ける（機種のある国�
 test('航空機：艦級の搭載機の名前から機種の頁へ飛ぶ。頁の無い機種（殲-35）には付けない', () => {
   const d = buildDb({ ...raw(), aircraft: raw().aircraft.filter((a) => a.id === J15) });
   const html = bookBody(d, 'CN-cls-001');
-  assert.ok(html.includes(`href="#/aircraft/${J15}">殲-15</a>／殲-35`), '「殲-15／殲-35」は殲-15 だけが link');
+  assert.ok(html.includes(`href="#/aircraft/${J15}">J-15</a>／J-35`), '「J-15／J-35」は J-15 だけが link');
   assert.equal(acIdOf(d, '殲-15T'), J15);
   assert.equal(acIdOf(d, '殲-35'), null);
   assert.equal(acIdOf(d, 'J-15', 'JP'), null, 'ほかの国の艦級からは飛ばない');
@@ -140,9 +140,25 @@ test('航空機の束の取り込み：足す・置き換える・記号の取�
   assert.throws(() => merge([{ id: 'a', title: 'x', url: 'u' }], [{ id: 'a', title: 'y', url: 'u' }], ['title', 'url']), /別の出典/);
 });
 
-test('航空機の見出し：漢字・カナの名には型式を添え、英字の型式の名には添えない', () => {
-  const row = (ja, des) => ({ name_ja: [{ v: ja }], names: [{ v: { name: des, kind: 'designation' } }] });
-  assert.equal(acLabel(row('Tu-95', 'Tu-95MS')), 'Tu-95');
-  assert.equal(acLabel(row('殲-15', 'J-15')), 'J-15 殲-15');
-  assert.equal(acLabel(row('オリオン', 'Orion')), 'Orion オリオン');
+test('航空機の見出し：統幕の呼び名を頭に置き、中国の名は括弧に入れる', () => {
+  const row = (country, ja, des, jso) => ({ country, name_ja: [{ v: ja }], names: [{ v: { name: des, kind: 'designation' } }], ...(jso ? { name_jso: [{ v: jso }] } : {}) });
+  assert.equal(acLabel(row('CN', '殲-15', 'J-15', 'J-15戦闘機')), 'J-15戦闘機（殲-15）');
+  assert.equal(acLabel(row('CN', '空潜-200', 'KQ-200', 'Y-9哨戒機')), 'Y-9哨戒機（空潜-200）');
+  assert.equal(acLabel(row('CN', '殲-20', 'J-20')), 'J-20（殲-20）');
+  assert.equal(acLabel(row('RU', 'Tu-95', 'Tu-95MS', 'Tu-95爆撃機')), 'Tu-95爆撃機');
+  assert.equal(acLabel(row('US', 'B-52', 'B-52H')), 'B-52');
+  assert.equal(acLabel(row('RU', 'オリオン', 'Orion')), 'Orion オリオン');
+});
+
+test('統幕の発表に出る呼び名は、発表の出典を付けて見出しの頭に出す', () => {
+  const list = readJson('data/aircraft.json').filter((a) => a.name_jso);
+  assert.ok(list.length >= 24);
+  for (const a of list) {
+    assert.ok(['CN', 'RU'].includes(a.country), a.id);
+    assert.ok(a.id === 'CN-ac-KJ-200' || a.name_jso[0].src.every((s) => /^JS-/.test(s)), a.id);
+    assert.ok(acLabel(a).startsWith(a.name_jso[0].v), a.id);
+  }
+  // 中国の機種の解説は、名前の由来の節のほかは英字の型式で書く
+  const art = readJson('data/articles/aircraft.json');
+  for (const [id, secs] of Object.entries(art)) if (id.startsWith('CN-')) for (const s of secs) if (s.role !== '名前の由来') assert.doesNotMatch(s.v.replace(/（[^（）]*）/g, ''), /(?:殲|轟|空警|空潜)-\d/, `${id} ${s.role}`);
 });
