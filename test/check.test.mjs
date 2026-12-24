@@ -1969,12 +1969,12 @@ const EQUIP = ['armament', 'sensors', 'aircraft', 'aviation_facilities', 'boats'
 const equipClaims = (c) => EQUIP.flatMap((f) => (f === 'sensors' ? Object.values(c.sensors ?? {}).flat() : c[f] ?? []));
 const names = (data, k, f) => (cls(data, k)[f] ?? []).map((x) => x.v.name);
 
-test('7・8：data/ の中国の 63 艦級に 422 claim（武装 202・搭載機器 126・搭載機 60・発艦 10・舟艇 2・搭載力 22。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
+test('7・8：data/ の中国の 64 艦級に 424 claim（武装 204・搭載機器 126・搭載機 60・発艦 10・舟艇 2・搭載力 22。段階 9 で 051C の 946 型デコイを、出典の割れとして 052B・052C・073A・037II の搭載機器 5 つを足した）', () => {
   const data = stage7();
   data.classes = data.classes.filter((c) => c.country === 'CN');
-  assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 63);
+  assert.equal(data.classes.filter((c) => equipClaims(c).length).length, 64);
   const n = (f) => data.classes.reduce((a, c) => a + (f === 'sensors' ? Object.values(c.sensors ?? {}).flat().length : (c[f] ?? []).length), 0);
-  assert.deepEqual(EQUIP.map(n), [202, 126, 60, 10, 2, 22]);
+  assert.deepEqual(EQUIP.map(n), [204, 126, 60, 10, 2, 22]);
 });
 
 test('7・8：data/ の 003 のカタパルト数は運営の推定（EST-OPS）・medium・note に推定。high にすると弾く', () => {

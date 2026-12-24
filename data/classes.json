@@ -19431,11 +19431,23 @@
         {
           "v": 9000,
           "src": [
-            "WE-680",
-            "CNA-20170221"
+            "WE-680"
           ],
           "conf": "medium",
           "asof": "2026-12-24"
+        }
+      ],
+      "displacement_full_t": [
+        {
+          "v": 9000,
+          "src": [
+            "CNA-20170221",
+            "XH-20260817"
+          ],
+          "conf": "high",
+          "asof": "2026-12-24",
+          "qualifier": "min",
+          "note": "「9000余トン」"
         }
       ],
       "length_m": [
@@ -19834,6 +19846,19 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24"
+      },
+      {
+        "v": {
+          "section": "対潜",
+          "name": "FQF 2500 対潜ロケット",
+          "count": 2
+        },
+        "src": [
+          "WE-ZHENGHE"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "12 連装"
       }
     ],
     "builders": [
@@ -19929,6 +19954,16 @@
           "v": 9500,
           "src": [
             "NP-SHICHANG"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 9700,
+          "src": [
+            "WE-LIST"
           ],
           "conf": "medium",
           "asof": "2026-12-24"
@@ -20248,7 +20283,7 @@
     ],
     "name_local": [
       {
-        "v": "徐霞客級",
+        "v": "徐霞客级",
         "src": [
           "WE-DAGUAN"
         ],
@@ -20367,6 +20402,14 @@
       ],
       "speed_kn": [
         {
+          "v": 18,
+          "src": [
+            "WE-DAGUAN"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        },
+        {
           "v": 20,
           "src": [
             "NP-XUXIAKE"
@@ -20425,7 +20468,8 @@
         "conf": "medium",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "武装は出典で割れる。英 WP は 81 式ロケット発射機 2・57mm 連装砲 2・30mm 連装砲 2、Navypedia は 25mm 連装砲 1（ほかは後から積めると書く）"
   },
   {
     "id": "CN-cls-272",
@@ -20599,7 +20643,7 @@
     ],
     "name_local": [
       {
-        "v": "東纜885級",
+        "v": "东缆885级",
         "src": [
           "WE-YOULAN"
         ],
@@ -20692,6 +20736,7 @@
       {
         "v": "ESD",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU"
         ],
         "conf": "medium",
@@ -20703,6 +20748,7 @@
       {
         "v": "711型",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU"
         ],
         "conf": "medium",
@@ -20713,6 +20759,7 @@
       {
         "v": "711型",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU"
         ],
         "conf": "medium",
@@ -20723,6 +20770,7 @@
       {
         "v": "active",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU"
         ],
         "conf": "medium",
@@ -20750,7 +20798,8 @@
           ],
           "conf": "low",
           "asof": "2026-12-24",
-          "qualifier": "approx"
+          "qualifier": "approx",
+          "note": "検索の抜粋で読んだ値"
         }
       ],
       "length_m": [
@@ -20758,9 +20807,9 @@
           "v": 175.5,
           "src": [
             "CNR-20150710",
-            "USNI-20150714"
+            "WE-YINMAHU"
           ],
-          "conf": "high",
+          "conf": "medium",
           "asof": "2026-12-24"
         }
       ],
@@ -20769,9 +20818,9 @@
           "v": 32.4,
           "src": [
             "CNR-20150710",
-            "USNI-20150714"
+            "WE-YINMAHU"
           ],
-          "conf": "high",
+          "conf": "medium",
           "asof": "2026-12-24"
         }
       ],
@@ -20779,9 +20828,10 @@
         {
           "v": 14,
           "src": [
+            "WE-YINMAHU",
             "SH-711"
           ],
-          "conf": "low",
+          "conf": "medium",
           "asof": "2026-12-24"
         }
       ],
@@ -20826,7 +20876,7 @@
     ],
     "name_local": [
       {
-        "v": "南運830級",
+        "v": "南运830级",
         "src": [
           "WE-DARONG"
         ],
@@ -20929,7 +20979,7 @@
     ],
     "name_local": [
       {
-        "v": "瓊沙級",
+        "v": "琼沙级",
         "src": [
           "WE-QIONGSHA"
         ],
@@ -20941,7 +20991,8 @@
       {
         "v": "Qiongsha",
         "src": [
-          "WE-QIONGSHA"
+          "GS-QIONGSHA",
+          "WE-LIST"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -20976,7 +21027,7 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24",
-        "note": "いまも名前の挙がる 2 隻（南運834・835）を載せる"
+        "note": "出典で割れる。WE-QIONGSHA は現役 4 隻（南運832・834・835、南康833）、WE-LIST は 2 隻（南運834・835）"
       }
     ],
     "specs": {
@@ -21030,8 +21081,45 @@
           "conf": "medium",
           "asof": "2026-12-24"
         }
+      ],
+      "speed_kn": [
+        {
+          "v": 16,
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 2500
+          },
+          "src": [
+            "WE-QIONGSHA"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-24"
+        }
       ]
     },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "14.5mm 機銃",
+          "count": 8
+        },
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "医療型は 4"
+      }
+    ],
     "builders": [
       {
         "v": "CN-place-gsi",
@@ -21042,7 +21130,7 @@
         "asof": "2026-12-24"
       }
     ],
-    "note": "6 隻が造られた。830・831 は退役し、番号は南運830級が継いだ。医療用に改めた「南康」は資料で番号が 832 と 833 に割れるので、個艦の行にしていない"
+    "note": "6 隻が造られ、830・831 は退役した"
   },
   {
     "id": "CN-cls-837",
@@ -21165,15 +21253,15 @@
       "power": [
         {
           "v": {
-            "value": 3600,
+            "value": 1800,
             "unit": "hp"
           },
           "src": [
             "WE-837"
           ],
-          "conf": "medium",
+          "conf": "low",
           "asof": "2026-12-24",
-          "note": "1 基 1800 hp の 2 基分"
+          "note": "出典は「ディーゼル 2 基、1800 hp」と書き、1 基分か合計かが読み取れない"
         }
       ],
       "speed_kn": [

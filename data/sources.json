@@ -23424,6 +23424,16 @@
     "note": "頁の値を読んだ"
   },
   {
+    "id": "WE-YINMAHU",
+    "kind": "web",
+    "title": "英 WP「Chinese semi-submersible ship Yinmahu」",
+    "url": "https://en.wikipedia.org/wiki/Chinese_semi-submersible_ship_Yinmahu",
+    "retrieved": "2026-12-24",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "頁の値を読んだ"
+  },
+  {
     "id": "WE-837",
     "kind": "web",
     "title": "英 WP「Type 837 tug」",
@@ -23481,7 +23491,7 @@
     "retrieved": "2026-12-24",
     "lang": "zh",
     "license": "事実の値だけを使い、本文は載せない",
-    "note": "国営メディア。CCTV の報道を引く"
+    "note": "国営メディア。CCTV の報道を引く。検索の抜粋で読んだ（頁を開くと 404 に移ることがある）"
   },
   {
     "id": "USNI-20150714",
@@ -23501,7 +23511,7 @@
     "retrieved": "2026-12-24",
     "lang": "zh",
     "license": "事実の値だけを使い、本文は載せない",
-    "note": "改名と改番を書く"
+    "note": "改名と改番を書く。検索の抜粋で読んだ"
   },
   {
     "id": "SH-711",

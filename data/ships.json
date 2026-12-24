@@ -42125,9 +42125,7 @@
       {
         "v": "CN-unit-dna-training",
         "src": [
-          "WE-680",
-          "CNA-20170221",
-          "XH-20260817"
+          "CNA-20170221"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42215,11 +42213,12 @@
       {
         "v": "CN-unit-dna-training",
         "src": [
-          "WE-679",
-          "WE-ZHENGHE"
+          "WE-ZHENGHE",
+          "WE-LIST"
         ],
-        "conf": "medium",
-        "asof": "2026-12-24"
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "出典は「大連艦艇学院」まで。訓練艦支隊への当てはめは推定"
       }
     ]
   },
@@ -42297,18 +42296,19 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24",
-        "from": "1996-12-28"
+        "from": "1996-12-28",
+        "note": "完成の日かもしれない"
       }
     ],
     "unit": [
       {
         "v": "CN-unit-dna-training",
         "src": [
-          "WE-0891A",
-          "NP-SHICHANG"
+          "WE-LIST"
         ],
-        "conf": "medium",
-        "asof": "2026-12-24"
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "出典は「大連艦艇学院」まで。訓練艦支隊への当てはめは推定"
       }
     ]
   },
@@ -42384,8 +42384,7 @@
       {
         "v": "CN-unit-dna-training",
         "src": [
-          "WE-2630",
-          "PDO-20160928"
+          "HQ-20241118"
         ],
         "conf": "medium",
         "asof": "2026-12-24"
@@ -42647,7 +42646,8 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24",
-        "from": "2016-03-17"
+        "from": "2016-03-17",
+        "note": "GS-272 は同じ日を造船所での式典の日と書く"
       }
     ],
     "unit": [
@@ -42765,6 +42765,7 @@
       {
         "v": "CN-cls-711",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU",
           "TKP-20230116"
         ],
@@ -42787,6 +42788,7 @@
       {
         "v": "834",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU",
           "TKP-20230116"
         ],
@@ -42810,6 +42812,7 @@
       {
         "v": "飲馬湖",
         "src": [
+          "WE-YINMAHU",
           "WZ-YINMAHU",
           "TKP-20230116"
         ],
@@ -42873,11 +42876,11 @@
       {
         "v": "CN-unit-stn-css3",
         "src": [
-          "WZ-YINMAHU",
           "TKP-20230116"
         ],
         "conf": "medium",
-        "asof": "2026-12-24"
+        "asof": "2026-12-24",
+        "note": "出典は「南海艦隊の作戦支援艦支隊」と書く"
       }
     ],
     "note": "2022 年に「島」の名の支援艦が「湖」の名に改められたとき、番号も 868 から 834 に変わった。いまの 868 は 920 型病院船「吉祥方舟」"
@@ -42915,9 +42918,10 @@
         "src": [
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
-        "from": "2015"
+        "from": "2015",
+        "note": "WE-DARONG は就役の年を不明とし、造られたのは 2000 年より後と書く"
       }
     ],
     "unit": [
@@ -42965,9 +42969,10 @@
         "src": [
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
-        "from": "2015"
+        "from": "2015",
+        "note": "WE-DARONG は就役の年を不明とし、造られたのは 2000 年より後と書く"
       }
     ],
     "unit": [
@@ -42981,6 +42986,108 @@
         "asof": "2026-12-24"
       }
     ]
+  },
+  {
+    "id": "CN-ship-832-nanyun",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-qiongsha",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "832",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南運"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "医療用に改めた後、貨物用に戻したとされる。WE-LIST には無い"
+  },
+  {
+    "id": "CN-ship-833-nankang",
+    "country": "CN",
+    "service": "navy",
+    "class": [
+      {
+        "v": "CN-cls-qiongsha",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "833",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "prefix": "南康"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "from": {
+          "min": "1980",
+          "max": "1989"
+        }
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-stn",
+        "src": [
+          "WE-QIONGSHA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "医療用に改めた艦。GS-QIONGSHA は「南康」を 832 とし、833 も後に医療用になったと書く。WE-LIST には無い"
   },
   {
     "id": "CN-ship-834-nanyun",
@@ -43124,7 +43231,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43142,7 +43249,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-635-beituo",
@@ -43178,7 +43286,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43196,7 +43304,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-711-beituo",
@@ -43232,7 +43341,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43250,7 +43359,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-712-beituo",
@@ -43286,7 +43396,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43304,7 +43414,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-717-beituo",
@@ -43340,7 +43451,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43358,7 +43469,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-836-dongtuo",
@@ -43394,7 +43506,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43412,7 +43524,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-837-dongtuo",
@@ -43448,7 +43561,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43466,7 +43579,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-842-dongtuo",
@@ -43502,7 +43616,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43520,7 +43634,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-843-dongtuo",
@@ -43556,7 +43671,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43574,7 +43689,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-875-dongtuo",
@@ -43610,7 +43726,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43628,7 +43744,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-877-dongtuo",
@@ -43664,7 +43781,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43682,7 +43799,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-147-nantuo",
@@ -43718,7 +43836,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43736,7 +43854,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-155-nantuo",
@@ -43772,7 +43891,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43790,7 +43909,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-156-nantuo",
@@ -43826,7 +43946,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43844,7 +43964,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-164-nantuo",
@@ -43880,7 +44001,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43898,7 +44019,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-174-nantuo",
@@ -43934,7 +44056,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -43952,7 +44074,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-175-nantuo",
@@ -43988,7 +44111,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -44006,7 +44129,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "CN-ship-185-nantuo",
@@ -44042,7 +44166,7 @@
           "WE-837",
           "WE-LIST"
         ],
-        "conf": "medium",
+        "conf": "low",
         "asof": "2026-12-24",
         "from": {
           "min": "1980",
@@ -44060,7 +44184,8 @@
         "conf": "low",
         "asof": "2026-12-24"
       }
-    ]
+    ],
+    "note": "2010 年代初めの資料の番号"
   },
   {
     "id": "JP-ship-1-mogami",
