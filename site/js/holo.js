@@ -47,16 +47,16 @@ export function hasWebGL(doc = document) {
 }
 
 let threeP = null;
-/** 描く道具を読む（1 度だけ。読めなければ失敗のまま） */
+/** 描く道具を読む（1 度だけ。読めなければ次に要るとき読み直す） */
 export function loadThree(src, doc = document, win = window) {
   if (win.THREE?.LineSegments2) return Promise.resolve(win.THREE);
   threeP ??= new Promise((res, rej) => {
-    if (!/^vendor\/three\.[0-9a-f]{8}\.js$/.test(src ?? '')) { rej(new Error('描く道具の道筋が不正')); return; }
+    if (!/^vendor\/three\.[0-9a-f]{8}\.js$/.test(src ?? '')) { threeP = null; rej(new Error('描く道具の道筋が不正')); return; }
     const s = doc.createElement('script');
     s.src = src;
     s.async = true;
-    s.onload = () => (win.THREE?.LineSegments2 ? res(win.THREE) : rej(new Error('描く道具を読めない')));
-    s.onerror = () => rej(new Error('描く道具を読めない'));
+    s.onload = () => (win.THREE?.LineSegments2 ? res(win.THREE) : (threeP = null, rej(new Error('描く道具を読めない'))));
+    s.onerror = () => { threeP = null; rej(new Error('描く道具を読めない')); };
     doc.head.appendChild(s);
   });
   return threeP;
@@ -127,7 +127,7 @@ export function outerPoints(b) {
   for (let e = -2; e <= 2; e++) for (let a = 0; a < 24; a++) { const el = (e * Math.PI) / 6, az = (a * Math.PI) / 12; dirs.push([Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)]); }
   const best = dirs.map(() => [-Infinity, null]);
   for (const o of b.G.children) {
-    if (!o.isMesh || o.userData.car) continue;
+    if (!o.isMesh) continue;
     const p = o.geometry.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);

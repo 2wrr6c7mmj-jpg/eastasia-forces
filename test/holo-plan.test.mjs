@@ -54,7 +54,7 @@ function zAt(b, x, y) {
   let lo = Infinity, hi = -Infinity;
   const v = new T.Vector3(), w = new T.Vector3(), u = new T.Vector3();
   b.G.traverse((o) => {
-    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice) return;
+    if (!o.isMesh || o.isLineSegments2 || o.userData.noSlice) return;
     const p = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : p.count;
     for (let i = 0; i < n; i += 3) {
       const P = [0, 1, 2].map((k) => (k === 0 ? v : k === 1 ? w : u).fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).clone());
@@ -142,7 +142,7 @@ test('派生の艦級の全幅・喫水：データに無ければ元の艦級�
 });
 
 test('平面の無い艦級：形の座標（0.001 m に丸めた digest）と三角形・線の数が今までの組み立て（平面を入れる前）と同じ', () => {
-  // test/fixtures/holo-noplan-digest.json は平面を入れる前の holo-geom.js（PR #33 の main）で組んだ形。
+  // test/fixtures/holo-noplan-digest.json は平面を入れる前の holo-geom.js（PR #33 の main）で組んだ形（2026-12-24 に、横の自動車の面と線だけを除いた値に直した）。
   // 側面図を作り直した艦級は入力の hash が変わるので比べない（100 艦級以上は比べる）
   const fx = readJson('test/fixtures/holo-noplan-digest.json');
   let n = 0, nSub = 0;
@@ -922,8 +922,6 @@ test('精密にした艦級：確かめの点（checks の keypoints）が形の
   assert.ok(Math.abs(g1([110, 21.25, 6], lvb) - 2.95) < 0.01, '段の高さの範囲の外 0.25 m の点に倍率を掛けている');
   assert.ok(Math.abs(g1([110, 21.35, 6], lvb) - (21.35 * 1.1 - 18.3)) < 0.01, '段の高さの範囲の外 0.35 m の点に倍率を掛けていない');
   assert.ok(Math.abs(g1([115.35, 20, 6], lvb) - g1([115.35, 20, 6], { y_scale: { v: 1.1 } })) < 1e-9, '段の x の範囲の外 0.35 m の点に倍率を掛けていない');
-  // 舷の外に置く大きさの物差しの車は、面に数えない（車の中の点は、舷まで離れたまま）
-  assert.ok(Math.abs(b0.carPos.z - probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) - 10.2) < 1.5 && probe([s.plan.length_m / 2, 0.7, b0.carPos.z]) > 6, `車の中の点：${probe([s.plan.length_m / 2, 0.7, b0.carPos.z])}（車の z ${b0.carPos.z}）`);
   // 精密の見分け：型だけ・段だけでも精密
   { const p = structuredClone(s.plan); delete p.hull.form; delete p.hull.knuckle; assert.equal(planDetailed(p), true, '段だけ'); for (const k of p.blocks) delete k.levels; assert.equal(planDetailed(p), false); p.hull.form = 'destroyer'; assert.equal(planDetailed(p), true, '型だけ'); }
   // 点と三角形の距離：面の真上・辺の外・頂点の外・つぶれた三角形（一直線・1 点）
@@ -1153,7 +1151,7 @@ function zCross(b, x, y) {
   const T = THREE(), out = [];
   const v = new T.Vector3();
   b.G.traverse((o) => {
-    if (!o.isMesh || o.isLineSegments2 || o.userData.car || o.userData.noSlice) return;
+    if (!o.isMesh || o.isLineSegments2 || o.userData.noSlice) return;
     const p = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : p.count;
     for (let i = 0; i < n; i += 3) {
       const P = [0, 1, 2].map((k) => v.fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).clone());
@@ -1209,7 +1207,7 @@ test('舷の壁（hull.top の bulwark）：下げた甲板の両舷に、甲板
   const bb = mk([{ x: [146, 154], y: [[146, 6.6], [154, 6.4]], bulwark: { t: 1 } }]);
   for (const m of [150, 153]) { const z = zCross(bb, PX(m), 6.9); assert.ok(z.length >= 2 && z.every((v, i) => !i || v >= z[i - 1]), `${m} m の壁`); }
   // 壁は甲板に落とす物の落ちる先になる（中心線は甲板、舷の縁の内は壁の上の縁）
-  const ray = new T.Raycaster(), meshes = []; bw.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.car && !o.userData.noSlice && !o.userData.part) meshes.push(o); });
+  const ray = new T.Raycaster(), meshes = []; bw.G.traverse((o) => { if (o.isMesh && !o.isLineSegments2 && !o.userData.noSlice && !o.userData.part) meshes.push(o); });
   const drop = (z) => { ray.set(new T.Vector3(x, 50, z), new T.Vector3(0, -1, 0)); return ray.intersectObjects(meshes, false)[0]?.point.y; };
   near(drop(0), 5.8, 0.01, '中心線の甲板');
   near(drop(w[3] - 0.15), top, 0.05, '右舷の壁の上の縁');

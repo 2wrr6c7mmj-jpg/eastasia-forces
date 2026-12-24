@@ -165,6 +165,7 @@ export function home(db, route = { params: {} }) {
 <div id="home-hits">${route.params.q ? homeHits(db, route.params) : ''}</div>
 ${ctys}
 <nav class="paths" aria-label="探し方">${pathsFor(db, country).map(([k, t]) => `<a class="path" href="${findHref({ by: k }, country)}"><span class="t">${esc(t)}</span><span class="ex">${esc(pathExample(db, country, k))}</span></a>`).join('')}${acPath(db, country)}</nav>
+<nav class="paths" aria-label="立体で見る"><a class="path" href="${hashOf('fleet')}"><span class="t">編隊</span><span class="ex">統幕の発表の艦を並べる</span></a><a class="path" href="${hashOf('size')}"><span class="t">大きさ比べ</span><span class="ex">艦と航空機を同じ縮尺で</span></a></nav>
 <p class="readall"><a href="${esc(bookHref('top', country))}">はじめから通して読む</a><span class="sep">｜</span>${esc(countryInfo(country).title)}：${counts}</p>`;
   return { title: '', html };
 }

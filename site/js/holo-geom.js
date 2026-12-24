@@ -10,7 +10,6 @@ export const HOLO_SIDE = { CN: 'red', RU: 'red', KP: 'red', JP: 'blue', US: 'blu
 export const HOLO_TINT = { red: [1, 0.34, 0.3], blue: [0.38, 0.82, 1], green: [0.42, 1, 0.58] };
 export const holoTint = (country) => HOLO_TINT[HOLO_SIDE[country] ?? 'green'];
 
-/** 大きさの目安の乗用車（全長 4.5 m） */
 /**
  * 平面のデータから立体を組む仕組みの版。組み方を変えたら上げる（plan の形の hash に入るので、checks の測り直しが要る）。
  * 2：ブロックを平面の表の x の折れ目で縦に切ってから面を張る（1 は側面の形を丸ごと押し出し、折れ目で大きな三角の面が出た）
@@ -90,11 +89,11 @@ export function planYScale(plan) {
   const v = y && typeof y === 'object' ? y.v : y;
   return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 1;
 }
-export const CAR_LENGTH = 4.5;
 
-export function fillMat(THREE, car, clip) {
+/** 立体の面の材質（暗い灰。国の色は仕上げで付ける） */
+export function fillMat(THREE, clip) {
   const m = new THREE.MeshPhongMaterial({
-    color: car ? 0x6b4a14 : 0x414b54, emissive: car ? 0x1a1000 : 0x0a0d10, specular: 0x111111, shininess: 8, flatShading: true, side: THREE.DoubleSide,
+    color: 0x414b54, emissive: 0x0a0d10, specular: 0x111111, shininess: 8, flatShading: true, side: THREE.DoubleSide,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, clippingPlanes: clip ? [clip] : [],
   });
   m.onBeforeCompile = (sh) => {
@@ -246,7 +245,7 @@ export function bulwarkLine(D0, g, top, X) {
 
 /**
  * 立体を組む。clip は { line, fill }（立ち上げのときに艦尾から描き出す切り口の面。無ければ切らない）。
- * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・carPos・xa・xb
+ * 返り値：G（THREE.Group）・mats（画面の幅を持つ線の材質。解像度を合わせる）・H（一番高い所）・L・B・xa・xb
  */
 export function buildHolo(THREE, s, clip = {}) {
   const plan = s.plan || null;
@@ -258,10 +257,10 @@ export function buildHolo(THREE, s, clip = {}) {
   // 平面のデータがあれば、船体の幅は船体の幅（hull_beam）を使う（空母の全幅は飛行甲板の幅で、船体は細い）
   const B = (plan && plan.hull_beam) || s.B, hb = B / 2;
   const G = new THREE.Group();
-  const buckets = { b: [], m: [], d: [], a: [] };
+  const buckets = { b: [], m: [], d: [] };
   const seg = (k, a, b) => buckets[k].push(a.x, a.y, a.z, b.x, b.y, b.z);
   const poly = (k, pts, closed) => { for (let i = 0; i + 1 < pts.length; i++) seg(k, pts[i], pts[i + 1]); if (closed && pts.length > 2) seg(k, pts[pts.length - 1], pts[0]); };
-  const fill = fillMat(THREE, false, clip.fill);
+  const fill = fillMat(THREE, clip.fill);
   const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
   const xa = Math.min(...xs), xb = Math.max(...xs), H = Math.max(...ys), ylo = Math.min(...ys);
   fill.userData.H = Math.max(6, H * 0.6);
@@ -721,21 +720,8 @@ export function buildHolo(THREE, s, clip = {}) {
     }
   }
 
-  // ---- 大きさの目安：乗用車（右舷の横の海面）----
-  const carPos = new THREE.Vector3(0, 0, hb + Math.max(6, L * 0.06));
-  {
-    const sh = new THREE.Shape([[-2.25, 0.35], [-2.25, 0.8], [-1.35, 0.95], [-0.75, 1.45], [0.85, 1.45], [1.5, 0.97], [2.25, 0.85], [2.25, 0.35]].map(([x, y]) => new THREE.Vector2(x, y)));
-    const g = new THREE.ExtrudeGeometry(sh, { depth: 1.8, bevelEnabled: false }); g.translate(0, 0, -0.9);
-    const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * (1 - (0.22 * Math.max(0, p.getY(i) - 0.9)) / 0.55));
-    g.translate(carPos.x, carPos.y, carPos.z);
-    const m = new THREE.Mesh(g, fillMat(THREE, true, clip.fill)); m.userData.car = true; G.add(m);
-    const eg = new THREE.EdgesGeometry(g, 12), ep = eg.attributes.position;
-    for (let i = 0; i < ep.count; i += 2) seg('a', new THREE.Vector3().fromBufferAttribute(ep, i), new THREE.Vector3().fromBufferAttribute(ep, i + 1));
-    eg.dispose();
-  }
-
   // ---- 面の上の細い線：側面は水平の輪切り、甲板は横の輪切り ----
-  const sl = { w: [], a: [] };
+  const sw = [];
   {
     const A = new THREE.Vector3(), Bv = new THREE.Vector3(), Cv = new THREE.Vector3(), nn = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
     const sy = Math.max(0.3, Math.min(0.6, L * 0.0035)), sx = Math.max(0.7, L * 0.0075);
@@ -749,13 +735,13 @@ export function buildHolo(THREE, s, clip = {}) {
       }
     };
     G.children.forEach((o) => {
-      if (!o.isMesh || o.userData.noSlice || o.userData.part) return; const arr = o.userData.car ? sl.a : sl.w;
+      if (!o.isMesh || o.userData.noSlice || o.userData.part) return;
       const g = o.geometry, p = g.attributes.position, ix = g.index, tri = ix ? ix.count / 3 : p.count / 3;
       for (let t = 0; t < tri; t++) {
         const ia = ix ? ix.getX(3 * t) : 3 * t, ib = ix ? ix.getX(3 * t + 1) : 3 * t + 1, ic = ix ? ix.getX(3 * t + 2) : 3 * t + 2;
         A.fromBufferAttribute(p, ia); Bv.fromBufferAttribute(p, ib); Cv.fromBufferAttribute(p, ic);
         nn.crossVectors(e1.subVectors(Bv, A), e2.subVectors(Cv, A)); if (nn.lengthSq() < 1e-10) continue; nn.normalize();
-        if (Math.abs(nn.y) < 0.7) cut(1, sy, arr); else cut(0, sx, arr);
+        if (Math.abs(nn.y) < 0.7) cut(1, sy, sw); else cut(0, sx, sw);
       }
     });
   }
@@ -770,11 +756,11 @@ export function buildHolo(THREE, s, clip = {}) {
     const m = new THREE.LineMaterial({ color: col, linewidth: w, transparent: true, opacity: op, clippingPlanes: lineClip ? [lineClip] : [] }); m.userData.op = op; mats.push(m);
     const o = new THREE.LineSegments2(g, m); o.renderOrder = 2; G.add(o);
   };
-  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line); addLines('a', buckets.a, 0xffb648, 1.2, 1, clip.line);
-  addLines('sw', sl.w, 0xdfe8ef, 0.8, 0.42, clip.line); addLines('sa', sl.a, 0xffb648, 0.8, 0.42, clip.fill);
+  addLines('b', buckets.b, 0xf2f6f9, 1.4, 1, clip.line); addLines('m', buckets.m, 0xd5dde4, 1, 0.55, clip.line); addLines('d', buckets.d, 0xd5dde4, 0.8, 0.3, clip.line);
+  addLines('sw', sw, 0xdfe8ef, 0.8, 0.42, clip.line);
   // auto：自動で作った上部構造の柱（x・y の範囲）。平面のデータの試験で、張り出す板の高さに柱が無いことを見る
   // rim：舷の壁の上の縁（bulwark を書いた艦級だけ。壁の無い x は null）。道具が写真の「上部」を切り分ける線に使う
-  return { G, mats, segs, H, L, B: hb * 2, carPos, xa, xb, deck: DECK, ...(RIM ? { rim: RIM } : {}), auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox, core }) => ({ id, at, bbox, core })), partErrors };
+  return { G, mats, segs, H, L, B: hb * 2, xa, xb, deck: DECK, ...(RIM ? { rim: RIM } : {}), auto: stacks.map(({ ra, rb, y0, y1 }) => ({ ra, rb, y0, y1 })), parts: placed.map(({ id, at, bbox, core }) => ({ id, at, bbox, core })), partErrors };
 }
 
 /** 組んだ立体を捨てる（形と材質） */

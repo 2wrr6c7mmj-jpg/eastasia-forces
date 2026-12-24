@@ -208,14 +208,14 @@ test('描く道具：版は package.json と同じに固定し、利用条件の
   );
 });
 
-test('配信：立体のデータと道具は長くキャッシュし、一覧は毎回確かめる。CSP は自分だけのまま', () => {
+test('配信：立体のデータと道具は長くキャッシュし、一覧は毎回確かめる。CSP のスクリプトは自分だけのまま', () => {
   const h = readFileSync(join(ROOT, 'site/_headers'), 'utf8');
   assert.equal(SITE_HOLO_INDEX, HOLO_INDEX);
   assert.match(h, /\n\/holo\/\*\n {2}Cache-Control: public, max-age=\d+, immutable/);
   assert.match(h, /\n\/vendor\/\*\n {2}Cache-Control: public, max-age=\d+, immutable/);
   assert.match(h, /\n\/holo\.json\n {2}Cache-Control: public, max-age=0, must-revalidate/);
   const csp = /Content-Security-Policy: (.*)/.exec(h)[1];
-  for (const d of ['script-src', 'connect-src', 'default-src']) assert.deepEqual(new RegExp(`${d} ([^;]+)`).exec(csp)[1].trim().split(/\s+/), ["'self'"], d);
+  for (const d of ['script-src', 'default-src']) assert.deepEqual(new RegExp(`${d} ([^;]+)`).exec(csp)[1].trim().split(/\s+/), ["'self'"], d);
   // 公開の job は描く道具を入れてから組み立てる
   const wf = readFileSync(join(ROOT, '.github/workflows/check.yml'), 'utf8');
   const deploy = wf.slice(wf.indexOf('  deploy:'));
@@ -227,7 +227,7 @@ test('配信：立体のデータと道具は長くキャッシュし、一覧�
   assert.match(app, /!justDragged\(hfig\)/, 'なぞった直後に拡大が開く');
 });
 
-test('立体の形：全艦級の立体が組め、座標に NaN が無く、船体・線・大きさの目安の乗用車がある', () => {
+test('立体の形：全艦級の立体が組め、座標に NaN が無く、船体と線がある。横に自動車を置かない', () => {
   const T = THREE();
   assert.ok(T.LineSegments2 && T.OrbitControls);
   for (const s of ships) {
@@ -240,8 +240,9 @@ test('立体の形：全艦級の立体が組め、座標に NaN が無く、船
       if (p) for (const v of p.array) if (!Number.isFinite(v)) bad++;
     });
     assert.equal(bad, 0, `${s.id} の座標に数でない値`);
-    assert.ok(meshes >= 2, `${s.id} の面が無い`);
-    assert.ok(b.segs.b > 20 && b.segs.a > 0, `${s.id} の線か乗用車が無い`);
+    assert.ok(meshes >= 1, `${s.id} の面が無い`);
+    assert.ok(b.segs.b > 20, `${s.id} の線が無い`);
+    assert.ok(!('a' in b.segs) && !('sa' in b.segs) && !('carPos' in b), `${s.id} の横に自動車がある`);
     assert.ok(Math.abs(b.xb - b.xa - geo.L) < geo.L * 0.15, s.id);
     assert.ok(b.H > 0 && b.H < geo.L, s.id);
   }
@@ -408,13 +409,8 @@ test('節の立体：マウスは縦のなぞりでも回り、上下の角は�
   assert.ok(Number(fig.dataset.el) > 0, '海面の下へ回った');
 });
 
-test('乗用車の文：絵は艦と同じ国の色なので、色（橙）で書かない', () => {
-  const h = built().index.classes['CN-cls-055'];
-  const dlg = holoDialogHtml(h, '055');
-  assert.ok(!dlg.includes('橙'));
-  const views = readFileSync(join(ROOT, 'site/js/views.js'), 'utf8');
-  assert.ok(!views.includes('橙') && views.includes('乗用車（全長 4.5 m）'), '使い方の頁に橙の乗用車');
-  // 後処理は絵の全部を国の色にする（乗用車だけ別の色にはならない）
+test('大きさの目安の自動車は、立体にも文にも残っていない。節の立体は国の色 1 色で仕上げる', () => {
+  for (const f of ['site/js/views.js', 'site/js/holo.js', 'site/js/holo-glb.js', 'site/js/holo-geom.js', 'README.md']) assert.ok(!/乗用車|自動車|carPos|userData\.car/.test(readFileSync(join(ROOT, f), 'utf8')), f);
   const js = readFileSync(join(ROOT, 'site/js/holo.js'), 'utf8');
   assert.match(js, /vec3 M\(vec3 c\)\{return vec3\(dot\(c,vec3\(\.3,\.59,\.11\)\)\)\*uTint/);
 });
