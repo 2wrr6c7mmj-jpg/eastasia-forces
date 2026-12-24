@@ -12,16 +12,22 @@
       "name": "Y-12 を下と斜め前から見た写真（Airforce Technology）",
       "url": "https://www.airforce-technology.com/projects/harbiny12twinenginet/",
       "license": "形の確かめにだけ使った（転載なし）"
+    },
+    {
+      "id": "ai-y12",
+      "name": "Airlines Inform に載った Y-12 の民間型の写真（左の横。形を読むのにだけ使い、写真は載せない）",
+      "url": "https://www.airlines-inform.com/commercial-aircraft/harbin-y-12.html",
+      "license": "写真は載せず、読んだ数だけを使う"
     }
   ],
   "src": "cm-y12",
   "conf": "C",
-  "note": "部隊の機体の真横に近い写真から側面を読み、平面は下からの写真と諸元から推した。プロペラは軍用の型の 4 枚羽根。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
+  "note": "部隊の機体の真横に近い写真から側面を読み、平面は下からの写真と諸元から推した。プロペラは軍用の型の 4 枚羽根。機首と風防の辺りの上の線は、写真の向きを解いて合わせた。外板の継ぎ目・点検口・舵の線・灯・アンテナ・脚の細部は、一般的な作りに倣った推定",
   "parts": [
     {
       "node": "airframe",
       "name": "胴体",
-      "src": "cm-y12",
+      "src": "ai-y12",
       "conf": "C"
     },
     {
