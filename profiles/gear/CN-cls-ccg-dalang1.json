@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-ccg-dalang1",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "14.5mm 連装機関銃",
+   "nodes": [
+    "eq-24"
+   ]
+  }
+ ]
+}

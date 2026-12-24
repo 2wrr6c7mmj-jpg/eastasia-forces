@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-ccg-zhaochang",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "30mm 機関砲",
+   "nodes": [
+    "eq-20"
+   ]
+  }
+ ]
+}

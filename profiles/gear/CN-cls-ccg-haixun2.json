@@ -1,0 +1,19 @@
+{
+ "class": "CN-cls-ccg-haixun2",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "37mm 砲",
+   "nodes": [
+    "eq-20"
+   ]
+  },
+  {
+   "list": "armament",
+   "name": "機関銃",
+   "nodes": [
+    "eq-23"
+   ]
+  }
+ ]
+}

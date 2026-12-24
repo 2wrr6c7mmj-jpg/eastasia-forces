@@ -1,0 +1,12 @@
+{
+ "class": "CN-cls-ccg-zhaogao",
+ "gear": [
+  {
+   "list": "armament",
+   "name": "30mm 単装機関砲 H/PJ-14",
+   "nodes": [
+    "eq-23"
+   ]
+  }
+ ]
+}
