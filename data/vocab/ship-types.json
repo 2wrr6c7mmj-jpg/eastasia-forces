@@ -66,5 +66,6 @@
   {"code": "ASY", "category": "auxiliary", "name_ja": "特務艇", "name_en": "Special service vessel", "local_names": {"JP": {"ja": "特務艇"}}},
   {"code": "WPS", "category": "coast_guard", "name_ja": "大型巡視船", "name_en": "Coast guard patrol ship", "local_names": {"CN": {"zh": "海警舰"}}},
   {"code": "WAGOR", "category": "coast_guard", "name_ja": "海警の調査船", "name_en": "Coast guard oceanographic research ship", "local_names": {"CN": {"zh": "海警船"}}},
-  {"code": "WAG", "category": "coast_guard", "name_ja": "海警の補助船", "name_en": "Coast guard auxiliary", "local_names": {"CN": {"zh": "海警船"}}}
+  {"code": "WAG", "category": "coast_guard", "name_ja": "海警の補助船", "name_en": "Coast guard auxiliary", "local_names": {"CN": {"zh": "海警船"}}},
+  {"code": "MMFV", "category": "militia", "name_ja": "海上民兵の漁船型の船", "name_en": "Maritime militia fishing vessel", "local_names": {"CN": {"zh": "海上民兵船"}}}
 ]

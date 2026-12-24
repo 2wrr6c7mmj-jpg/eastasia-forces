@@ -54620,6 +54620,4087 @@
     ]
   },
   {
+    "id": "CN-ship-mil-00001",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00001",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00002",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00002",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00003",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00003",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00004",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00004",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00005",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00005",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00006",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00006",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00007",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00007",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00008",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00008",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00009",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00009",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00010",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00010",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00101",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00101",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00102",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00102",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "AIS の記録が見つからず、番号の並びからあるとみられている船"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00103",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00103",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00104",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00104",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00105",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00105",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00106",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00106",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00107",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00107",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00108",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00108",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00109",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00109",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00110",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00110",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00111",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "写真の形による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00111",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00112",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00112",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00113",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00113",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2015-12-31 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00114",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00114",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-02-01 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00115",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00115",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2015-12-31 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00116",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00116",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-01-20 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00117",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00117",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-02-01 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00118",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00118",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2015-12-31 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00119",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00119",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-01-20 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00120",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00120",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-01-22 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00121",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00121",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-01-22 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00122",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft16",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-24",
+        "note": "ガイドは 00000〜00100 と書く。00111 と同じ番台なので同じ型とみた"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00122",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2016-02-01 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00201",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00201",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00202",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00202",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00203",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00203",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00204",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00204",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00205",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00205",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00206",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00206",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00207",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00207",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00208",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00208",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00209",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00209",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2015-12-16 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00210",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00210",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-chuandong-shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "2015-12-16 に造船所を出た"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00211",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00211",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00212",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00212",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "from": "2015-12",
+        "note": "造船所が引き渡した月"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-xijiang-shipyard",
+        "src": [
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00213",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00213",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00214",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00214",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00215",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00215",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00216",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00216",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00217",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00217",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00218",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00218",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00219",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00219",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00220",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00220",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00221",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00221",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00222",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00222",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00223",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00223",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00224",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00224",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00225",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00225",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00226",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00226",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00227",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00227",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00228",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00228",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00229",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00229",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00230",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00230",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00231",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00231",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00232",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft17",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00232",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00301",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00301",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00302",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00302",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00303",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00303",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00304",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00304",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00305",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00305",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00306",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00306",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00307",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00307",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00308",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00308",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00309",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00309",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00310",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00310",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00311",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00311",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00312",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00312",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00313",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00313",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00314",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00314",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00315",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00315",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00316",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00316",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00317",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00317",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-mil-00318",
+    "country": "CN",
+    "service": "militia",
+    "class": [
+      {
+        "v": "CN-cls-mil-ft18",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24",
+        "note": "番号の番台による"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "00318",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24",
+        "prefix": "瓊三沙漁"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "AMTI-MILLIST-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-militia-sansha",
+        "src": [
+          "AMTI-MILLIST-2024",
+          "AMTI-MIL-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ]
+  },
+  {
     "id": "JP-ship-1-mogami",
     "country": "JP",
     "service": "navy",

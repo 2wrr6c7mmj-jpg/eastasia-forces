@@ -795,6 +795,45 @@
    "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
   },
   {
+   "class": "CN-cls-mil-ft16",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の FT-16 の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 3 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-mil-ft17",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の FT-17 の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 3 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-mil-ft18",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard 2024 Recognition and Identification Guide の FT-18 の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長は 55〜59 m の長い方。全幅 9 m（船団の大きい船の値から）と喫水 3 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-qiongsha",
    "method": "hand",
    "rough": "photo",
