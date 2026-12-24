@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { loadData, checkData } from '../scripts/check.mjs';
 import { aircraftGlb, buildAircraft } from '../scripts/aircraft.mjs';
 import { encodeGlb, boxTris } from '../scripts/glb.mjs';
@@ -161,4 +161,19 @@ test('統幕の発表に出る呼び名は、発表の出典を付けて見出�
   // 中国の機種の解説は、名前の由来の節のほかは英字の型式で書く
   const art = readJson('data/articles/aircraft.json');
   for (const [id, secs] of Object.entries(art)) if (id.startsWith('CN-')) for (const s of secs) if (s.role !== '名前の由来') assert.doesNotMatch(s.v.replace(/（[^（）]*）/g, ''), /(?:殲|轟|空警|空潜)-\d/, `${id} ${s.role}`);
+});
+
+// 閉じた輪（点検口・窓の枠・扉）を間引くと 1 点に潰れて見えなくなっていた
+const collapsed = (p) => {
+  if (p.shape !== 'poly') return false;
+  const pts = p.rings.flat();
+  return [0, 1, 2].every((k) => { const v = pts.map((q) => q[k]); return Math.max(...v) - Math.min(...v) < 0.075; }) && p.rings.every((r) => r.every((q, i) => q.every((v, k) => v === p.rings[0][i][k])));
+};
+test('航空機の立体の線や板は、1 点に潰れていない', () => {
+  const p = [[1, 2, 3], [1, 1.95, 3], [1, 1.95, 3]];
+  assert.ok(collapsed({ shape: 'poly', rings: [p, p] }), '潰れた線を見分けられる');
+  assert.ok(!collapsed({ shape: 'poly', rings: [p, p.map(([x, y, z]) => [x + 0.5, y, z])] }), '普通の線は潰れと見ない');
+  const dir = join(ROOT, 'profiles/aircraft/input');
+  const bad = readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(`profiles/aircraft/input/${f}`).parts.filter(collapsed).map((q) => `${f}:${q.name}`));
+  assert.deepEqual(bad, []);
 });
