@@ -27,8 +27,8 @@ export class Lit {
     // 艦のほかの部分の奥行きだけを先に描く（陰に入った所を見分ける）
     this.depthMat = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   }
-  /** いまの立体の、名前の付いた面 */
-  meshes() { return (this.v.cur?.G.children ?? []).filter((o) => o.isMesh && !o.isLineSegments2 && o.name && o.visible); }
+  /** いまの立体の、名前の付いた面（甲板に艦載機を出していれば、その面も） */
+  meshes() { return [...(this.v.cur?.G.children ?? []), ...(this.v.deck?.G.visible ? this.v.deck.G.children : [])].filter((o) => o.isMesh && !o.isLineSegments2 && o.name && o.visible); }
   setSize(w, h, pr) { this.rt.setSize(Math.max(1, Math.round(w * pr)), Math.max(1, Math.round(h * pr))); this.w = w; this.h = h; this.pr = pr; for (const m of this.lineMats ?? []) m.resolution.set(w, h); }
   /** 光らせる部分を替える（null でやめる）。返り値は、見つかった部分があったか */
   set(nodes) {
@@ -47,8 +47,8 @@ export class Lit {
     for (const o of on) {
       const a = new T.Mesh(o.geometry, ghost), b = new T.Mesh(o.geometry, face);
       a.renderOrder = 1; b.renderOrder = 2; g.add(a, b);
-      const e = new T.EdgesGeometry(o.geometry, EDGE_DEG);
-      seg.push(...e.attributes.position.array); e.dispose();
+      if (o.userData.edges) for (const x of o.userData.edges) seg.push(x); // 艦載機は組み立てで出した稜線を使う
+      else { const e = new T.EdgesGeometry(o.geometry, EDGE_DEG); for (const x of e.attributes.position.array) seg.push(x); e.dispose(); }
       o.geometry.boundingBox ?? o.geometry.computeBoundingBox();
       this.box.union(o.geometry.boundingBox);
       this.boxes.push(o.geometry.boundingBox);
@@ -59,7 +59,9 @@ export class Lit {
       m.resolution.set(this.w || 1, this.h || 1);
       const l = new T.LineSegments2(geo, m); l.renderOrder = order; g.add(l); this.lineMats.push(m);
     };
-    if (seg.length) { line(0.3, 1, false, 3); line(1, 1.5, true, 4); }
+    // 艦載機は同じ形が何機も並ぶので、線を細く薄くして形を潰さない
+    const many = on.every((o) => o.userData.items?.length > 2);
+    if (seg.length) { line(many ? 0.1 : 0.3, 1, false, 3); line(many ? 0.5 : 1, many ? 1 : 1.5, true, 4); }
     this.addRings(g);
     this.scene.add(g);
     this.nodes = nodes;

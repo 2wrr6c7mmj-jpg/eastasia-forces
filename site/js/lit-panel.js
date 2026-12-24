@@ -11,14 +11,14 @@ const HINT = '装備の名前か、立体の装備を押すと光ります', HIN
 
 /**
  * 札を出し、押せるようにする。file は部分の表（holo/<艦級>.parts.<hash>.json の中身）、
- * goTo({ target, position }) はカメラを動かす、stop() は自動の回転を止める、base() は寄る前の見る所。
+ * air は甲板の艦載機（js/deck3d.js）。goTo({ target, position }) はカメラを動かす、stop() は自動の回転を止める、base() は寄る前の見る所。
  * want（{ list, name } か { key }）があれば、開いてすぐその装備を光らせる。
  * 返り値：{ step(dt, t), want(), close() }。部分の表が無ければ null
  */
-export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, stop, base, want }) {
+export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduce, goTo, stop, base, want }) {
   const box = dlg.querySelector('.lit');
   if (!box) return null;
-  const lit = file ? litItems(db, cls, file) : null;
+  const lit = file ? litItems(db, cls, file, air) : null;
   if (!lit?.part.size) {
     box.hidden = !want;
     if (want) box.innerHTML = '<p class="lit-hint">装備の場所を読み込めませんでした</p>';
@@ -41,6 +41,7 @@ export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, sto
   };
   /** 光らせる物を替える（null でやめる）。fly なら、そこへ寄る */
   const select = (item, { fly = false } = {}) => {
+    if (item?.deck) showDeck(true); // 甲板を空にしていても、艦載機を選べば出す
     if (item && !li.set(item.nodes)) item = null;
     if (!item) li.set(null);
     cur = item;
@@ -54,6 +55,13 @@ export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, sto
     if (chip) bar.scrollLeft = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
     if (fly) { stop(); const { position, target } = base(); goTo(li.aim(position, target, v.camera.fov, v.camera.aspect, clear())); }
   };
+  // まとまりの名「艦載機」のボタン：甲板に並べる・空にする
+  const deckBtn = box.querySelector('.lit-deck');
+  const showDeck = (on) => { if (v.deck) v.deck.G.visible = on; deckBtn?.setAttribute('aria-pressed', String(on)); };
+  if (deckBtn) {
+    showDeck(true);
+    deckBtn.onclick = () => { const on = !v.deck?.G.visible; if (!on && cur?.deck) select(null); showDeck(on); if (cur) li.set(cur.nodes); };
+  }
   box.onclick = (ev) => {
     if (ev.target.closest('.lit-x')) {
       const chip = cur && chipOf(cur);

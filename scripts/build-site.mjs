@@ -8,6 +8,7 @@
 //   色はサイトの色の段に合わせて直す。出典の文字は図に残す
 // - profiles/holo/ の立体のデータを艦級ごとに holo/<艦級>.<hash>.json に、一覧を holo.json に、
 //   描く道具（npm の three）を vendor/three.<hash>.js に置く（scripts/holo.mjs）
+// - 甲板の艦載機（profiles/deck）を holo/<艦級>.deck.<hash>.json に置く（scripts/deck.mjs）
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
 //   統幕の発表の PDF の中の写真（pdf_image のある行）は、PDF を取って画像を取り出し、同じ幅に縮める（OS の pdfimages と ImageMagick。無ければその写真だけ飛ばす）。
 //   取り込めた写真の一覧は img-files.json。取り込めなかった写真は ::warning 注釈に出し、公開は止めない
@@ -18,6 +19,7 @@ import { fetchImages, writeImgIndex, warningLine } from './fetch-images.mjs';
 import { buildProfiles, PROFILE_INDEX } from './profiles.mjs';
 import { buildHolo, HOLO_INDEX } from './holo.mjs';
 import { buildAircraft } from './aircraft.mjs';
+import { buildDecks } from './deck.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -85,6 +87,8 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   const planes = buildAircraft(root);
   for (const f of planes.files) put(f.path, f.buf);
   Object.assign(holo.index.classes, planes.classes);
+  // 甲板の艦載機：艦級の行の glb に道筋を足す
+  for (const f of buildDecks(root, holo.index.classes)) put(f.path, f.buf);
   put(HOLO_INDEX, JSON.stringify(holo.index));
   let imgFiles = {};
   let failedImages = [];

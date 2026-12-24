@@ -2,15 +2,17 @@
 // どの部分がどの装備かは、公開の出力の holo/<艦級>.parts.<hash>.json（scripts/gear.mjs が profiles/gear から作る）。
 import { esc } from './html.js';
 import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, periodText, rangeCompatible, roleChip } from './claims.js';
-import { PERF_FIELDS } from './labels.js';
+import { AC_SPEC_FIELDS, PERF_FIELDS } from './labels.js';
 import { fGear, targetText } from './parts.js';
 import { eqLabel } from './names.js';
+import { acLabel, airClaims } from './db.js';
+import { deckNode } from './deck3d.js';
 import { hrefOf } from './route.js';
 
-const claimsOf = (c, list) => (list === 'armament' ? c?.armament : c?.sensors?.[list]) ?? [];
+const claimsOf = (c, list) => (list === 'armament' || list === 'aircraft' ? c?.[list] : c?.sensors?.[list]) ?? [];
 
 /** 札のまとまり（この順に並べ、始めに小さく名を添える。「364」「艦首」のような名でも何の装備か分かるように） */
-const GROUPS = [['armament', '武装'], ['radar', 'レーダー'], ['fire_control', '射撃管制'], ['ew', '電子戦'], ['sonar', 'ソナー']];
+const GROUPS = [['aircraft', '艦載機'], ['armament', '武装'], ['radar', 'レーダー'], ['fire_control', '射撃管制'], ['ew', '電子戦'], ['sonar', 'ソナー']];
 /** 装備の表の種類 → まとまり（ほかは武装） */
 const KIND_GROUP = { radar_search: 'radar', radar_nav: 'radar', radar_fc: 'fire_control', fcs: 'fire_control', eo: 'fire_control', ew: 'ew', decoy: 'ew', sonar: 'sonar' };
 /** 魚雷発射管の口径（mm）。口径だけの名の、ほかは砲 */
@@ -24,9 +26,10 @@ const trimGear = (name) => String(name).replace(/(\w)（[^（）]*）(?=\S)/g, '
 
 /**
  * 部分の表（file）から、光らせる物の並びを作る。同じ部分を指す行は 1 つにまとめる（出典で名が割れている装備・載せ替えた発射機）。
- * 返り値：{ items: [{ key, group, label, nodes, rows: [{ list, name, claims } | { equipment }] }], part: 節の名 → { name, conf }, of: 節の名 → item }
+ * air は甲板の艦載機（holo/<艦級>.deck.<hash>.json の中身。js/deck3d.js）で、1 機種を 1 つの物にする。
+ * 返り値：{ items: [{ key, group, label, nodes, rows: [{ list, name, claims } | { equipment }], deck?: 艦載機の並べ方と機種の行 }], part: 節の名 → { name, conf }, of: 節の名 → item }
  */
-export function litItems(db, cls, file) {
+export function litItems(db, cls, file, air = null) {
   const c = db.byId.get(cls), parts = Array.isArray(file?.parts) ? file.parts : [];
   const part = new Map(parts.filter((p) => Array.isArray(p)).map(([node, name, , conf]) => [node, { name, conf }]));
   const items = [];
@@ -38,6 +41,13 @@ export function litItems(db, cls, file) {
     const row = e ? { equipment: e } : { list: g.list, name: g.name, claims }, label = e ? eqLabel(e).replace(/（[^（）]*）$/, '') : shortGear(g.name);
     const key = nodes.join('|'), have = items.find((x) => x.key === key);
     if (have) { have.rows.push(row); if (!have.labels.includes(label)) have.labels.push(label); } else items.push({ key, group: g.list ?? KIND_GROUP[e.kind?.[0]?.v] ?? 'armament', labels: [label], nodes, rows: [row] });
+  }
+  for (const d of air?.air ?? []) {
+    const plane = db.byId.get(d.ac), node = deckNode(d.ac), claims = airClaims(db, c, d.ac);
+    if (!plane || !claims.length) continue;
+    const rows = [...new Set(claims.map((x) => x.v.name))].map((name) => ({ list: 'aircraft', name, claims: claims.filter((x) => x.v.name === name) }));
+    items.push({ key: node, group: 'aircraft', labels: [acLabel(plane).replace(/（[^（）]*）$/, '')], nodes: [node], rows, deck: { ...d, plane } });
+    part.set(node, { name: acLabel(plane) });
   }
   for (const x of items) x.label = x.labels.join('／');
   const at = (x) => GROUPS.findIndex(([k]) => k === x.group);
@@ -111,18 +121,38 @@ export function rowValues(all, name) {
 /** 押せる札の並び（横に送れる 1 行） */
 export const litBarHtml = (lit) => GROUPS.map(([k, name]) => {
   const chips = lit.items.map((x, i) => (x.group === k ? `<button type="button" class="lit-chip" data-lit-i="${i}" aria-pressed="false">${esc(x.label)}</button>` : '')).join('');
-  return chips && `<div class="lit-g" role="group" aria-label="${name}"><span class="lit-gn" aria-hidden="true">${name}</span>${chips}</div>`;
+  const head = k === 'aircraft' ? `<button type="button" class="lit-deck" aria-pressed="true" aria-label="甲板に艦載機を並べる">${name}</button>` : `<span class="lit-gn" aria-hidden="true">${name}</span>`;
+  return chips && `<div class="lit-g" role="group" aria-label="${name}">${head}${chips}</div>`;
 }).join('');
 
 const MAX_PARTS = 3;
 /** 立体の形の確度（図の出典の欄と同じ言い方）。データの値の確度の印（高・中・低）とは別の物なので、言葉で書く */
 const shapeText = (conf) => ({ A: '形は確かめた（確度 A）', B: '形は一部推定（確度 B）', C: '形は推定（確度 C）' })[conf] ?? '';
+/** 艦載機の札に出す諸元（この順に 4 つまで）。全幅は、翼を畳んだ幅も添える */
+const AC_DIGEST = ['length_m', 'span_m', 'rotor_diameter_m', 'speed_mach', 'speed_kmh', 'combat_radius_km', 'range_km'];
+export function acDigest(a) {
+  return AC_DIGEST.filter((k) => a.specs?.[k]?.length && !(k === 'speed_kmh' && a.specs.speed_mach)).slice(0, 4).map((k) => {
+    const [, label, unit] = AC_SPEC_FIELDS.find((f) => f[0] === k), all = a.specs[k], x = all[0], own = all.filter((c) => c.role === x.role), text = (c) => numQual(numText(c.v, unit), c.qualifier);
+    const folded = k === 'span_m' ? all.find((c) => c.role === '折り畳み') : null;
+    if (k === 'speed_mach') return { label: '最大速度', role: x.role ?? '', text: `マッハ ${text(x)}`, split: claimGroups(own).some((g) => g.split), conf: x.conf };
+    return { label, role: folded ? '' : x.role ?? '', text: text(x) + (folded ? `（畳むと ${text(folded)}）` : ''), split: claimGroups(own).some((g) => g.split), conf: x.conf };
+  });
+}
+/** 艦載機の札の下の断り：甲板に並べた数・畳んだ形の確度・並びは演出であること */
+function deckHtml(d) {
+  return `<p class="lit-p">甲板の ${d.put.length} 機は一例（並び方と数は演出）。${d.note ? `${esc(d.note)}。` : ''}${d.fold ? `畳んだ${esc(shapeText(d.fold))}。` : ''}</p>`;
+}
 /** 光っている部分の名：多ければ 3 つと残りの数。確度は形の確度 */
 function partsHtml(lit, item) {
   const ps = item.nodes.map((n) => lit.part.get(n)).filter(Boolean), names = [...new Set(ps.map((p) => p.name))];
   if (!names.length || (!item.rows.length && names[0] === item.label)) return ps[0] ? `<p class="lit-p">${esc(shapeText(ps[0].conf))}</p>` : '';
   const worst = ps.map((p) => p.conf).sort().pop();
   return `<p class="lit-p">光っている所：${esc(names.slice(0, MAX_PARTS).join('、'))}${names.length > MAX_PARTS ? ` ほか${names.length - MAX_PARTS}` : ''}<span class="lit-c">${esc(shapeText(worst))}</span></p>`;
+}
+/** 艦載機の札の上：機種の名（機種の節への link）と諸元の要点 */
+function planeHtml(a) {
+  const t = acDigest(a);
+  return `<div class="lit-r"><div class="lit-n"><a class="eqlink" href="${esc(hrefOf(a.id, a.country))}">${esc(acLabel(a))}</a></div>${t.length ? `<div class="lit-v">${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>` : ''}</div>`;
 }
 /** 選んだ装備の札：名前（装備の節・載せている艦級への link）・数・性能の要点・光っている所 */
 export function litCardHtml(db, cls, lit, item) {
@@ -145,7 +175,9 @@ export function litCardHtml(db, cls, lit, item) {
     const perf = es.map((e) => [e, perfDigest(e)]).filter(([, t]) => t.length);
     return `<div class="lit-r">${head ? `<div class="lit-n">${head}</div>` : valuesHtml(r)}${perf.map(([e, t]) => `<div class="lit-v">${perf.length > 1 ? `<span class="lbl">${esc(eqLabel(e).replace(/（[^（）]*）$/, ''))}</span> ` : ''}${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>`).join('')}</div>`;
   });
-  return `<button type="button" class="lit-x" aria-label="光らせるのをやめる">×</button>${rows.length ? rows.join('') : `<div class="lit-r"><div class="lit-n">${esc(item.label)}</div></div>`}${partsHtml(lit, item)}`;
+  const x = '<button type="button" class="lit-x" aria-label="光らせるのをやめる">×</button>';
+  if (item.deck) return `${x}${planeHtml(item.deck.plane)}<div class="lit-r"><div class="lit-k">この艦級の搭載</div>${item.rows.map(valuesHtml).join('')}</div>${deckHtml(item.deck)}`;
+  return `${x}${rows.length ? rows.join('') : `<div class="lit-r"><div class="lit-n">${esc(item.label)}</div></div>`}${partsHtml(lit, item)}`;
 }
 
 /** 艦級の節の武装・搭載機器の行に添える「立体で見る」（対応表にある装備だけ）。renderClaims の extra に渡す */

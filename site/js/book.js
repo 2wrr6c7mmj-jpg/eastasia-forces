@@ -395,7 +395,7 @@ function classBody(db, c) {
     fold('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : '', itemsN(c.builders)),
     fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true, extra: litExtra(db, c.id, 'armament') }) : '', namesDigest(c.armament), 'arm'),
     fold('搭載機器', kv(sensors), namesDigest(Object.values(c.sensors ?? {}).flat()), 'sens'),
-    fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true }) : '', namesDigest(c.aircraft), 'air'),
+    fold('搭載機', c.aircraft ? renderClaims(c.aircraft, { fmt: gear, list: true, extra: litExtra(db, c.id, 'aircraft') }) : '', namesDigest(c.aircraft), 'air'),
     fold('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : '', itemsN(c.aviation_facilities)),
     fold('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : '', itemsN(c.boats)),
     fold('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : '', itemsN(c.capacity)),

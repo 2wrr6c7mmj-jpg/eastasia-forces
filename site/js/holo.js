@@ -16,6 +16,7 @@ import { profileHtml, profileSvg, INLINE_RATIO, isLocalGlb, isLocalHolo } from '
 import { scrollDelta } from './scroll.js';
 import { Lit } from './lit3d.js';
 import { mountLit } from './lit-panel.js';
+import { buildDeck, disposeDeck } from './deck3d.js';
 
 /** 組んだ立体を覚えておく数（なぞるたびに組み直さない。多すぎるとメモリを使う） */
 export const KEEP_BUILT = 4;
@@ -200,12 +201,25 @@ export class Viewer {
     this.size = '';
     this.target = new THREE.Vector3();
     this.lit = null; // 光る装備（拡大の枠で最初に使うときに作る）
+    this.deck = null; // 甲板の艦載機（拡大の枠の間だけ。節の図には載せない）
   }
   /** 光る装備の描く側 */
   litOf() {
     if (!this.lit) { this.lit = new Lit(this); this.post.uniforms.tH.value = this.lit.rt.texture; if (this.css) this.lit.setSize(...this.css); }
     return this.lit;
   }
+
+  /** 甲板の艦載機を置く（js/deck3d.js）。file が無ければ片づける */
+  setDeck(file) {
+    if (this.deck) { this.scene.remove(this.deck.G); disposeDeck(this.deck); this.deck = null; }
+    if (!file || !this.cur?.glb) return null;
+    this.deck = buildDeck(this.T, file, this.cur.G.userData.cx, this.clip);
+    for (const m of this.deck.mats) m.resolution.set(this.css?.[0] ?? 1, this.css?.[1] ?? 1);
+    this.scene.add(this.deck.G);
+    return this.deck;
+  }
+  /** いま場にある線の材質（艦と、甲板の艦載機） */
+  lineMats() { return [...(this.cur?.mats ?? []), ...(this.deck?.mats ?? [])]; }
 
   /** 艦級の立体を場に置く（組んだものは KEEP_BUILT まで覚える） */
   use(cls, data, country) {
@@ -224,6 +238,7 @@ export class Viewer {
       this.built.delete(k);
     }
     if (this.cur !== b) {
+      this.setDeck(null);
       if (this.cur) this.scene.remove(this.cur.G);
       this.scene.add(b.G);
       this.cur = b;
@@ -271,7 +286,7 @@ export class Viewer {
       this.camera.fov = w < h ? 40 : 30;
       this.camera.updateProjectionMatrix();
     }
-    for (const m of this.cur?.mats ?? []) m.resolution.set(w, h);
+    for (const m of this.lineMats()) m.resolution.set(w, h);
   }
 
   /** 艦の全長が画面に収まる、斜め上からの位置（az は縦の軸まわりの角度） */
@@ -326,7 +341,7 @@ export class Viewer {
     const cam = this.camera, h = this.cssH || 1;
     const ppm = h / (2 * Math.tan((cam.fov * Math.PI) / 360) * Math.max(1, cam.position.distanceTo(this.target)));
     const scale = this.cur ? lineScale(this.cur) : 1;
-    for (const m of this.cur?.mats ?? []) {
+    for (const m of this.lineMats()) {
       const k = m.userData.lod?.(ppm * scale);
       const op = m.userData.op * (k ? k.op : 1) * (m.userData.flick ?? 1);
       m.opacity = op;
@@ -626,12 +641,13 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   setRot(autoRot);
   // 枠を組み直す（描き場が戻った）ときに前の受け手を残さないよう、受け手は 1 つだけ（onclick を置き換える）
   if (rotBtn) rotBtn.onclick = () => setRot(!autoRot);
-  let v, data, file;
+  let v, data, file, air;
   try {
     const vp = viewer();
     // 部分の名前と装備の対応も同時に読む（読めなくても立体は出す）
     const parts = isLocalHolo(h.glb?.parts) ? loadData(h.glb.parts).catch(() => null) : null;
-    [v, data, file] = await Promise.all([vp, loadModel(h, vp), parts]);
+    const deck = isLocalHolo(h.glb?.deck) ? loadData(h.glb.deck).catch(() => null) : null;
+    [v, data, file, air] = await Promise.all([vp, loadModel(h, vp), parts, deck]);
   } catch {
     if (st.stop) return;
     const p = ctx.db.profiles?.get(cls);
@@ -643,6 +659,8 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   const THREE = v.T;
   const b = v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
   setGlbCaption(dlg, !!data.glb);
+  if (!data.glb) air = null; // .glb を読めず、戻った形の甲板には置けない
+  v.setDeck(air);
   stage.textContent = '';
   const canvas = v.renderer.domElement;
   canvas.className = 'holo-gl';
@@ -717,7 +735,7 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   let glAt = 2, glEnd = 0, last = 0;
   // 光る装備：.glb の立体だけ（部分の名前がある）。始めから光らせる物があれば、立ち上げの行き先をそこにする
   st.lit = mountLit({
-    dlg, v, db: ctx.db, cls, file: data.glb ? file : null, canvas, win: ctx.win, reduce, goTo, want,
+    dlg, v, db: ctx.db, cls, file: data.glb ? file : null, air, canvas, win: ctx.win, reduce, goTo, want,
     stop: () => setRot(false),
     base: () => (now() < 0.3 && !reduce ? { position: home, target: homeT } : { position: v.camera.position, target: v.target }),
   });
@@ -741,7 +759,7 @@ export async function mountHoloDialog(dlg, cls, want = null) {
       // ちらつき：ときどき短く。形を見る邪魔にならない間隔と強さにする
       if (t > glAt) { glEnd = t + 0.08 + Math.random() * 0.16; glAt = t + 3 + Math.random() * 5; v.post.uniforms.uGY.value = 0.2 + Math.random() * 0.6; }
       gl = t < glEnd ? 0.8 : 0;
-      for (const m of b.mats) m.userData.flick = gl ? 0.55 + Math.random() * 0.45 : 0.9 + Math.random() * 0.1;
+      for (const m of v.lineMats()) m.userData.flick = gl ? 0.55 + Math.random() * 0.45 : 0.9 + Math.random() * 0.1;
     }
     if (intro) {
       const u = ease(clamp((t - move.t0) / move.dur));
@@ -794,6 +812,7 @@ export function unmountHoloDialog() {
   if (v) {
     v.clip.line.constant = 1e5;
     v.clip.fill.constant = 1e5;
+    v.setDeck(null);
     for (const m of v.cur?.mats ?? []) m.userData.flick = 1;
     v.under.intensity = 0;
     v.renderer.domElement.remove();

@@ -22,7 +22,7 @@ export function lineLod(ppm, gap = 0) {
 
 /**
  * 読み込んだ glTF の scene（data.glb）から立体を組む。返り値は js/holo-geom.js の buildHolo と同じ形
- * （G・mats・segs・H・L・B・xa・xb。deck・auto・parts・partErrors は空）
+ * （G・mats・segs・H・L・B・xa・xb。deck・auto・parts・partErrors は空）。.glb の x の真ん中は G.userData.cx
  */
 export function buildGlbHolo(THREE, data, clip = {}) {
   const scene = data.glb;
@@ -44,6 +44,7 @@ export function buildGlbHolo(THREE, data, clip = {}) {
   const box = new THREE.Box3();
   for (const { g } of geos) { g.computeBoundingBox(); box.union(g.boundingBox); }
   const cx = (box.min.x + box.max.x) / 2;
+  G.userData.cx = cx;
   const L = box.max.x - box.min.x, H = Math.max(box.max.y, 1), B = box.max.z - box.min.z;
   fill.userData.H = Math.max(6, H * 0.6);
   for (const { g, name } of geos) {
