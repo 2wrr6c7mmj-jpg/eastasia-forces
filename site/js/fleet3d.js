@@ -2,7 +2,7 @@
 // - 何を並べるかは show(items) で渡す：{ key, model（艦級か機種の ID）, country, tag, sub, at:[x, z] }。並べ方（at）は下の layoutFleet・layoutSize。
 //   ここは「どの艦をどこに置くか」を知らないので、自分で組む編隊も同じ口で出せる
 // - 形・線の太さは艦級の頁の立体と同じ部品（js/holo-glb.js・js/holo-geom.js）。同じ艦級は形を使い回し、材質だけを 1 隻ごとに持つ（国の色と、距離に合わせた線の太さのため）
-// - 色は 1 隻ごとに国の側の色（露・中・朝は赤、日・米・韓は青、ほかは緑）。海は、1 色だけならその色、混ざれば灰
+// - 色は 1 隻ごとに国の色（js/holo-geom.js の NATION_COLOR）。海は、1 色だけならその色、混ざれば灰
 // - 頁を離れたら dispose で描き場ごと捨てる
 import { buildHolo, disposeHolo, holoTint, fillMat } from './holo-geom.js';
 import { buildGlbHolo, lineLod } from './holo-glb.js';

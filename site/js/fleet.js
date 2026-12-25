@@ -7,7 +7,7 @@ import { COUNTRIES, COUNTRY_CODES, countryInfo } from './labels.js';
 import { nameOf } from './db.js';
 import { classLabel, primaryType, shipTag, shipParts } from './names.js';
 import { collator, matches, norm } from './parts.js';
-import { fact, sideOf, bookOrder } from './book.js';
+import { fact, bookOrder } from './book.js';
 import { aircraftOf } from './aircraft.js';
 import { shareButton } from './share.js';
 import { rowList } from './finder.js';
@@ -244,14 +244,14 @@ export const sizeChosenHtml = (db, items) => `<ul class="fl-ch2">${items.map((x)
 
 const stageHtml = (label, more = '') => `<div class="fl-stage" tabindex="0" role="group" aria-label="${esc(label)}"><div class="fl-tags"></div><div class="fl-head"><h1></h1><p></p></div><div class="fl-load" role="status"><p>読み込み中</p><i></i></div>${more}</div>`;
 export function fleetView() {
-  return { title: '編隊', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('編隊の立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大', '<button type="button" class="fl-still" data-still hidden>動きを止める</button>')}
+  return { title: '編隊', html: `<div class="fl">${stageHtml('編隊の立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大', '<button type="button" class="fl-still" data-still hidden>動きを止める</button>')}
 <div class="fl-panel"><p class="fl-note fl-miss" role="status" hidden></p><div class="fl-ship" role="region" aria-labelledby="fl-ship-h" hidden></div><div class="fl-all">
 <div class="fl-top">${shareButton()}</div><div class="fl-seg" role="group" aria-label="見かた"><button type="button" data-mode="fleet" aria-pressed="true">編隊</button><button type="button" data-mode="size" aria-pressed="false">大きさ比べ</button></div>
 <div class="fl-mem"></div><p class="fl-note" data-note></p>
 <h2 class="fl-h">統幕の発表にある編隊</h2><div class="fl-list"></div></div></div></div>` };
 }
 export function sizeView() {
-  return { title: '大きさ比べ', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('大きさ比べの立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大')}
+  return { title: '大きさ比べ', html: `<div class="fl">${stageHtml('大きさ比べの立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大')}
 <div class="fl-panel"><div class="fl-all"><div class="fl-top">${shareButton('大きさ比べ')}</div><h2 class="fl-h">並べている物</h2><div class="fl-cho"></div>
 <div class="fl-pick"><div class="fl-pick-h"><h2 class="fl-h">比べる相手を選ぶ</h2><button type="button" class="fchip" data-up>立体を見る ↑</button></div><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="名前で探す（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label><div class="fl-hits"></div></div>
 <p class="fl-note" data-note></p></div></div></div>` };

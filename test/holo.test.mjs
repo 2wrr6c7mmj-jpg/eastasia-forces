@@ -13,7 +13,7 @@ import { buildProfiles, PROFILE_LICENSES, ROUGH_KINDS, profileMeta } from '../sc
 import { buildSite } from '../scripts/build-site.mjs';
 import { HOLO_INDEX as SITE_HOLO_INDEX } from '../site/js/config.js';
 import { holoHtml, holoDialogHtml, isLocalHolo, openProfile, closeProfileByHistory, INLINE_RATIO } from '../site/js/profile.js';
-import { buildHolo as buildShape, holoTint, HOLO_SIDE } from '../site/js/holo-geom.js';
+import { buildHolo as buildShape, holoTint, NATION_COLOR } from '../site/js/holo-geom.js';
 import { justDragged, loadThree, hasWebGL, replaceKeepingScroll, setupHolo, onContextLost, onContextRestored, mountHoloDialog, _state } from '../site/js/holo.js';
 import { fillKeepingScroll } from '../site/js/scroll.js';
 import { buildDb, DATA_FILES, nameOf } from '../site/js/db.js';
@@ -251,12 +251,9 @@ test('立体の形：全艦級の立体が組め、座標に NaN が無く、船
     assert.ok(Math.abs(b.xb - b.xa - geo.L) < geo.L * 0.15, s.id);
     assert.ok(b.H > 0 && b.H < geo.L, s.id);
   }
-  // 国の色：露・中・朝は赤、日・米・韓は青、台湾ほかは緑
-  assert.deepEqual(holoTint('CN'), holoTint('RU'));
-  assert.deepEqual(holoTint('JP'), holoTint('US'));
-  assert.notDeepEqual(holoTint('CN'), holoTint('JP'));
-  assert.deepEqual(holoTint('TW'), [0.42, 1, 0.58]);
-  assert.equal(Object.keys(HOLO_SIDE).length, 6);
+  // 国の色：国ごとに 1 色
+  const tints = Object.keys(NATION_COLOR).map((c) => holoTint(c).join());
+  assert.equal(new Set(tints).size, 7);
 });
 
 test('艦級の節：立体のある艦級は節の一番上（写真の上）に立体を出し、側面図は出さない', () => {
