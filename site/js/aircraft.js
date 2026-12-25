@@ -5,7 +5,7 @@ import { hashOf, hrefOf, countryParams, routeCountry } from './route.js';
 import { renderClaims, numText, numQual, confBadge, claimGroups, firstValue, withSourceCountry } from './claims.js';
 import { rowList } from './finder.js';
 import { AC_KIND_JA, AC_NAME_KIND_JA, AC_SPEC_FIELDS, countryInfo } from './labels.js';
-import { nameOf, acIdOf } from './db.js';
+import { nameOf, airClaims } from './db.js';
 import { galleryHtml } from './media.js';
 import { holoHtml } from './profile.js';
 import { sec, kv, claimsRow, rowNote, statusesHtml, fText, fNum, fDate, fStatus, fReading, collator, link } from './parts.js';
@@ -61,7 +61,7 @@ function factsHtml(db, a) {
 
 /** 載せている艦級：[艦級, 搭載機の claim の並び]（名前がこの機種か派生の名に当たる物） */
 export function carriersOf(db, id) {
-  return db.classes.map((c) => [c, (c.aircraft ?? []).filter((x) => String(x.v?.name).split('／').some((n) => acIdOf(db, n, c.country) === id))]).filter(([, l]) => l.length);
+  return db.classes.map((c) => [c, airClaims(db, c, id)]).filter(([, l]) => l.length);
 }
 
 /** 畳んだ節の見出しの横の要約 */

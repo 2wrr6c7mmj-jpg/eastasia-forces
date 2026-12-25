@@ -32,22 +32,28 @@ export function eachClaim(node, fn) {
 }
 
 const acKey = (n) => String(n ?? '').normalize('NFKC').replace(/\s/g, '').toLowerCase();
-/** 搭載機の名前と艦級の国 → その国の機種の ID（ぴったり同じ名だけ。無ければ null） */
-export const acIdOf = (db, name, country = DEFAULT_COUNTRY) => db.acByName?.get(`${country}|${acKey(name)}`) ?? null;
+/** 搭載機の名前と艦級の国 → その国の機種の ID（同じ名か、末尾に「系」の付いた名だけ。無ければ null） */
+export const acIdOf = (db, name, country = DEFAULT_COUNTRY) => db.acByName?.get(`${country}|${acKey(name)}`) ?? db.acByName?.get(`${country}|${acKey(name).replace(/系$/, '')}`) ?? null;
+/** 航空機の名（漢字の名・型式・派生の名）→ 機種の ID（`国|名`）。同じ名が 2 機種にあれば先の行 */
+export function acNames(aircraft) {
+  const m = new Map();
+  for (const a of aircraft) {
+    for (const n of [...a.name_ja.map((c) => c.v), ...a.names.filter((c) => ['designation', 'variant'].includes(c.v.kind)).map((c) => c.v.name)]) {
+      const k = `${a.country}|${acKey(n)}`;
+      if (!m.has(k)) m.set(k, a.id);
+    }
+  }
+  return m;
+}
+/** 艦級の搭載機の値のうち、名前（「／」で並ぶ名のどれか）がその機種に当たる物 */
+export const airClaims = (db, cls, id) => (cls?.aircraft ?? []).filter((x) => String(x.v?.name).split('／').some((n) => acIdOf(db, n, cls.country) === id));
 
 export function buildDb(raw) {
   const db = { ...raw };
   db.aircraft = raw.aircraft ?? [];
   db.byId = new Map();
   for (const k of ['classes', 'ships', 'equipment', 'units', 'places', 'aircraft']) for (const r of db[k]) db.byId.set(r.id, r);
-  // 航空機の名（漢字の名・型式・派生の名）→ 機種の ID。艦級の搭載機の名前から機種の頁へ飛ぶのに使う
-  db.acByName = new Map();
-  for (const a of db.aircraft) {
-    for (const n of [...a.name_ja.map((c) => c.v), ...a.names.filter((c) => ['designation', 'variant'].includes(c.v.kind)).map((c) => c.v.name)]) {
-      const k = `${a.country}|${acKey(n)}`;
-      if (!db.acByName.has(k)) db.acByName.set(k, a.id); // 同じ名が 2 機種にあれば先の行
-    }
-  }
+  db.acByName = acNames(db.aircraft); // 艦級の搭載機の名前から機種の頁へ飛ぶのに使う
   db.sourceById = new Map(raw.sources.map((s) => [s.id, s]));
   setSourceTitles(new Map(raw.sources.map((s) => [s.id, s.title])));
   db.typeByCode = new Map(raw.shipTypes.map((t) => [t.code, t]));

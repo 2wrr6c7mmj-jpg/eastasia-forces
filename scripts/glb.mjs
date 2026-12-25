@@ -167,6 +167,28 @@ export function glbRange(st, names) {
 }
 
 /**
+ * 一番上の節ごとの三角形を、変換を掛けた後の座標で返す：節の名 → [x, y, z, …]（1 枚に 9 つの数）。子の節の面は、一番上の節に入れる。
+ * 確かめ（glbStats）を通った .glb に使う
+ */
+export function glbTris(buf) {
+  const { json, bin } = parseGlb(buf), out = new Map();
+  const walk = (ni, parentMat, root) => {
+    const n = json.nodes[ni], m = mul(parentMat, localMatrix(n)), name = root ?? n.name;
+    for (const p of json.meshes?.[n.mesh]?.primitives ?? []) {
+      const P = readAccessor(json, bin, p.attributes.POSITION).map((v) => apply(m, v));
+      const I = p.indices !== undefined ? readAccessor(json, bin, p.indices).map(([i]) => i) : P.map((_, i) => i);
+      if (!out.has(name)) out.set(name, []);
+      const to = out.get(name);
+      for (const i of I) to.push(P[i][0], P[i][1], P[i][2]);
+    }
+    for (const c of n.children ?? []) walk(c, m, name);
+  };
+  const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  for (const r of json.scenes[json.scene ?? 0].nodes) walk(r, I, null);
+  return out;
+}
+
+/**
  * 小さな .glb を作る（試験用。Blender なし）。meshes は { name, parent?: 親の名前, tris: [[[x,y,z],[x,y,z],[x,y,z]], …], translation? } の並び。
  * 頂点を共有する形は { name, verts: [[x,y,z], …], idx: [i, …] }（tris の代わり）で書ける。
  * 親を持つ節は、親の子として並べる。親の名前の節（メッシュなし）は、無ければ自動で作る

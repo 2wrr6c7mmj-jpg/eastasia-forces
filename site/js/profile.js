@@ -113,8 +113,8 @@ export function holoHtml(cls, h, name) {
 export function holoDialogHtml(h, name) {
   return `<div class="holo-full">
 <div class="holo-stage"><p class="holo-msg">立体を読み込み中</p></div>
-<div class="holo-top"><h2 id="${PROFILE_TITLE_ID}">${esc(name)}</h2><button type="button" class="prof-x">閉じる ×</button></div>
-<div class="holo-foot"><div class="lit" hidden></div><div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src">${holoCaptionHtml(h)}</div></details></div></div>
+<div class="holo-top"><div><h2 id="${PROFILE_TITLE_ID}">${esc(name)}</h2><p class="deck-note" hidden>艦載機の並びと数は演出</p></div><button type="button" class="prof-x">閉じる ×</button></div>
+<div class="holo-foot"><div class="lit" hidden></div><div class="holo-bar"><button type="button" class="holo-rot" aria-pressed="false">自動で回す</button><button type="button" class="holo-reset">元に戻す</button><button type="button" class="holo-fs" aria-pressed="false" hidden>全画面</button><details class="figsrc"><summary aria-label="形の出典と作り方">出典</summary><div class="holo-src"><div class="holo-note deck-src" hidden></div>${holoCaptionHtml(h)}</div></details></div></div>
 </div>`;
 }
 

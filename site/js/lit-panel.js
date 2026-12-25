@@ -1,5 +1,5 @@
 // 光る装備の、拡大の枠の中の繋ぎ：札の並び・選んだ装備の札・立体を押したときの選び方（HTML は js/lit.js、描くのは js/lit3d.js）。
-import { findItem, litBarHtml, litCardHtml, litItems, plainItem } from './lit.js';
+import { deckSourceHtml, findItem, litBarHtml, litCardHtml, litItems, plainItem } from './lit.js';
 
 /** 押したと見なす動きの大きさ（px）と長さ（ms）。これを超えたら回す操作 */
 const TAP_SLOP = 8, TAP_MS = 600;
@@ -9,19 +9,22 @@ const REACH = { mouse: 5 }, REACH_TOUCH = 20;
 const HOLD = 2.2;
 const HINT = '装備の名前か、立体の装備を押すと光ります', HINT_PART = '立体を押すと、その部分の名前が出ます';
 
+/** 頼まれた物を光らせられないときの断り */
+const failText = (want) => (want.list === 'aircraft' ? '艦載機を読み込めませんでした' : '装備の場所を読み込めませんでした');
+
 /**
  * 札を出し、押せるようにする。file は部分の表（holo/<艦級>.parts.<hash>.json の中身）、
- * goTo({ target, position }) はカメラを動かす、stop() は自動の回転を止める、base() は寄る前の見る所。
+ * air は甲板の艦載機（js/deck3d.js）。goTo({ target, position }) はカメラを動かす、stop() は自動の回転を止める、base() は寄る前の見る所。
  * want（{ list, name } か { key }）があれば、開いてすぐその装備を光らせる。
  * 返り値：{ step(dt, t), want(), close() }。部分の表が無ければ null
  */
-export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, stop, base, want }) {
+export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduce, goTo, stop, base, want }) {
   const box = dlg.querySelector('.lit');
   if (!box) return null;
-  const lit = file ? litItems(db, cls, file) : null;
+  const lit = file ? litItems(db, cls, file, air) : null;
   if (!lit?.part.size) {
     box.hidden = !want;
-    if (want) box.innerHTML = '<p class="lit-hint">装備の場所を読み込めませんでした</p>';
+    if (want) box.innerHTML = `<p class="lit-hint lit-warn">${failText(want)}</p>`;
     return null;
   }
   const li = v.litOf();
@@ -41,6 +44,7 @@ export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, sto
   };
   /** 光らせる物を替える（null でやめる）。fly なら、そこへ寄る */
   const select = (item, { fly = false } = {}) => {
+    if (item?.deck) showDeck(true); // 甲板を空にしていても、艦載機を選べば出す
     if (item && !li.set(item.nodes)) item = null;
     if (!item) li.set(null);
     cur = item;
@@ -54,6 +58,15 @@ export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, sto
     if (chip) bar.scrollLeft = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
     if (fly) { stop(); const { position, target } = base(); goTo(li.aim(position, target, v.camera.fov, v.camera.aspect, clear())); }
   };
+  // まとまりの名「艦載機」のボタン：甲板に並べる・空にする
+  const deckBtn = box.querySelector('.lit-deck');
+  const note = dlg.querySelector('.deck-note'), src = dlg.querySelector('.deck-src');
+  const showDeck = (on) => { if (v.deck) v.deck.G.visible = on; deckBtn?.setAttribute('aria-pressed', String(on)); if (note) note.hidden = !on || !deckBtn; };
+  if (src) { src.innerHTML = deckSourceHtml(db, lit.items); src.hidden = !src.innerHTML; }
+  if (deckBtn) {
+    showDeck(!want?.bare);
+    deckBtn.onclick = () => { const on = !v.deck?.G.visible; if (!on && cur?.deck) select(null); showDeck(on); if (cur) li.set(cur.nodes); };
+  }
   box.onclick = (ev) => {
     if (ev.target.closest('.lit-x')) {
       const chip = cur && chipOf(cur);
@@ -79,12 +92,13 @@ export function mountLit({ dlg, v, db, cls, file, canvas, win, reduce, goTo, sto
     const item = node ? lit.of.get(node) ?? plainItem(lit, node) : null;
     select(item && item.key === cur?.key ? null : item);
   };
-  const first = want ? (want.key ? lit.items.find((x) => x.key === want.key) ?? plainItem(lit, want.key) : findItem(lit, want.list, want.name)) : null;
+  const first = want?.key || want?.list ? (want.key ? lit.items.find((x) => x.key === want.key) ?? plainItem(lit, want.key) : findItem(lit, want.list, want.name)) : null;
   if (first) select(first, { fly: true });
+  else if (want?.list) { hint.textContent = failText(want); hint.classList?.add('lit-warn'); }
   return {
     step(dt, t) { li.step(t < HOLD && !reduce ? 0 : dt, t, reduce); },
-    /** いま光らせている物（描き場が戻ったとき、もう 1 度光らせる） */
-    want: () => (cur ? { key: cur.key } : null),
+    /** いま光らせている物と、甲板を空にしているか（描き場が戻ったとき、同じ所へ戻す） */
+    want: () => { const bare = v.deck?.G.visible === false; return cur || bare ? { ...(cur ? { key: cur.key } : {}), ...(bare ? { bare } : {}) } : null; },
     close() { li.reset(); box.onclick = canvas.onpointerdown = canvas.onpointerup = canvas.onpointercancel = null; },
   };
 }

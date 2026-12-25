@@ -78,13 +78,17 @@ test('立体：ships.json の全艦級が出力に入り、一覧が指す。デ
     // 航空機（.glb だけの行。試験は test/aircraft.test.mjs）は、置いた物を確かめてから外して、艦級の分を比べる
     const planes = Object.entries(idx.classes).filter(([id]) => /-ac-/.test(id));
     for (const [id, h] of planes) { assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path); delete idx.classes[id]; }
+    // 甲板の艦載機（test/deck.test.mjs）も、置いた物を確かめてから外す
+    const decks = Object.values(idx.classes).filter((h) => h.glb?.deck);
+    assert.ok(decks.length >= 3);
+    for (const h of decks) { assert.ok(existsSync(join(dist, h.glb.deck)), h.glb.deck); delete h.glb.deck; delete h.glb.gear.aircraft; }
     assert.deepEqual(idx, index);
     for (const h of Object.values(idx.classes)) assert.ok(existsSync(join(dist, h.data)), h.data);
     assert.ok(existsSync(join(dist, idx.three)));
     // .glb のある艦級は、データのほかに .glb と部分の表（光る装備。test/lit.test.mjs）も置く（gltf の読み込み部品も vendor に足す）
     const glbs = Object.values(idx.classes).filter((h) => h.glb).length;
     for (const h of Object.values(idx.classes)) if (h.glb) assert.ok(existsSync(join(dist, h.glb.path)), h.glb.path);
-    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs * 2 + new Set(planes.map(([, h]) => h.glb.path)).size, '一覧に無いデータが出力にある');
+    assert.equal(readdirSync(join(dist, HOLO_DIR)).length, ships.length + glbs * 2 + decks.length + new Set(planes.map(([, h]) => h.glb.path)).size, '一覧に無いデータが出力にある');
     assert.equal(readdirSync(join(dist, VENDOR_DIR)).length, glbs ? 2 : 1);
   } finally {
     rmSync(out, { recursive: true, force: true });
