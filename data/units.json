@@ -11344,6 +11344,615 @@
     "note": "英 WP「Russian destroyer Admiral Tributs」だけが書く。いつの所属かは出典に無い"
   },
   {
+    "id": "RU-unit-pacific-asw44",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第44対潜艦旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "44-я бригада противолодочных кораблей",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-ls100",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第100揚陸艦旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "100-я бригада десантных кораблей",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-fokino",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-sb165",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第165水上艦旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "165-я бригада надводных кораблей",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "マールイ・ウリス湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-sb165-mb2",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第2親衛ミサイル艇大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "2-й гвардейский дивизион ракетных катеров",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-sb165",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "マールイ・ウリス湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-sb165-ovr11",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第11水域警備艦大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "11-й дивизион кораблей охраны водного района",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-sb165",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "マールイ・ウリス湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-sub19",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第19潜水艦旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "19-я бригада подводных лодок",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-vladivostok",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "マールイ・ウリス湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-sub2-div25",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "師団",
+        "src": [
+          "RU-WR-PF",
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第25潜水艦師団",
+        "src": [
+          "RU-WR-PF",
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "25-я дивизия подводных лодок",
+        "src": [
+          "RU-WR-PF",
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-sub2",
+        "src": [
+          "RU-WR-PF",
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-rybachiy",
+        "src": [
+          "RU-WR-PF",
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "クラシェニンニコフ湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-ovr114",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第114水域警備艦旅団",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "114-я бригада кораблей охраны водного района",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-petropavlovsk-kamchatsky",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "ザヴォイコのイリイチョフ湾"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-ovr114-117",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第117水域警備艦大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "117-й дивизион кораблей охраны водного района",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-ovr114",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-petropavlovsk-kamchatsky",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "ザヴォイコの水上部隊"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-ovr114-66",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第66小型ミサイル艦大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "66-й дивизион малых ракетных кораблей",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific-ovr114",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "garrison": [
+      {
+        "v": "RU-place-petropavlovsk-kamchatsky",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "ザヴォイコの水上部隊"
+      }
+    ]
+  },
+  {
+    "id": "RU-unit-pacific-recon515",
+    "country": "RU",
+    "service": "navy",
+    "echelon": [
+      {
+        "v": "大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第515独立偵察艦大隊",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "515-й отдельный дивизион разведывательных кораблей",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "RU-unit-pacific",
+        "src": [
+          "RU-WR-PF"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "基地は出典に書かれていない"
+  },
+  {
     "id": "US-unit-usn",
     "country": "US",
     "service": "navy",

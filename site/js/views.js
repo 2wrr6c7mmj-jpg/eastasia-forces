@@ -2,7 +2,7 @@
 // 最初の画面と絞る画面は finder.js、長い頁は book.js。ここは検索・部隊・場所・使い方の頁。
 import { esc, extLink, join } from './html.js';
 import { hashOf, hrefOf } from './route.js';
-import { firstValue, withSourceCountry } from './claims.js';
+import { firstValue, currentValues, withSourceCountry } from './claims.js';
 import { PLACE_KIND_JA, COUNTRIES } from './labels.js';
 import { nameOf, unitDescendants, placeDescendants, unitPath, rowCountry } from './db.js';
 import {
@@ -13,6 +13,7 @@ import { home, find, hullResults, eqResults, homeHits } from './finder.js';
 import { searchAll, searchSections } from './search.js';
 import { book, srcSummaryHtml } from './book.js';
 import { aircraftView } from './aircraft.js';
+import { shareButton } from './share.js';
 import { fleetView, sizeView, SIZE_MAX } from './fleet.js';
 
 // 文字の検索（小さく残す）
@@ -34,12 +35,14 @@ function place(db, route) {
 }
 function placeHtml(db, pl) {
   const ids = placeDescendants(db, pl.id);
-  const ships = [...new Map([...ids].flatMap((id) => db.shipsByPort.get(id) ?? []).map((s) => [s.id, s])).values()];
+  // 前の母港（役目つき・期間の終わった値）しか無い艦は出さない
+  const ships = [...new Map([...ids].flatMap((id) => db.shipsByPort.get(id) ?? []).map((s) => [s.id, s])).values()].filter((s) => currentValues(s.homeport).some((v) => ids.has(v)));
   const units = [...new Map([...ids].flatMap((id) => db.unitsByPlace.get(id) ?? []).map((u) => [u.id, u])).values()];
   const built = db.classesByBuilder.get(pl.id) ?? [];
   const kids = db.placeChildren.get(pl.id) ?? [];
   const html = join([
     head(esc(nameOf(db, pl.id)), esc(PLACE_KIND_JA[firstValue(pl.kind)] ?? ''), '場所'),
+    `<p class="share-row">${shareButton(nameOf(db, pl.id), pl.id)}</p>`,
     sec('概要', kv([
       claimsRow('種類', pl.kind, { fmt: (v) => esc(PLACE_KIND_JA[v] ?? v) }),
       claimsRow('名前', pl.name_ja, { fmt: fText }),
@@ -68,6 +71,7 @@ function unitHtml(db, u) {
   const path = unitPath(db, u.id).map((x) => link(db, x.id)).join(' <span class="sep">›</span> ');
   const html = join([
     head(esc(nameOf(db, u.id)), path, esc(firstValue(u.echelon) ?? '部隊')),
+    `<p class="share-row">${shareButton(nameOf(db, u.id), u.id)}</p>`,
     sec('概要', kv([
       claimsRow('名前', u.name_ja, { fmt: fText, qualOn: 'from' }),
       claimsRow('現地名', u.name_local, { fmt: fText, qualOn: 'from' }),
@@ -90,13 +94,13 @@ function guide() {
     head('使い方'),
     sec('国を選ぶ', `<p>最初の画面の上に ${COUNTRIES.length} か国（${esc(COUNTRIES.map((c) => c.name).join('・'))}）が並び、横の数はその国の隻数です。押した国の分が、探し方と長い頁に出ます。</p>`),
     sec('探す', `<ul class="plain">
-<li>艦種記号から：記号 → 艦級。記号は戦闘艦艇と補助艦艇に分けて並びます</li>
-<li>艦級から：艦種ごとの艦級。押すとその艦級の節へ移ります</li>
-<li>装備から：種類 → 装備 → 載せている艦級。ほかの国で載せている艦級も並びます。書き方の違う同じ装備は 1 つにまとめ、艦級ごとに出典の書き方を添えます。装備の行を押すと、別名・性能・載せている艦級の節へ移ります。「性能あり」は、射程・重さ・帯域などの値がある装備です。値の無い装備は、名前と役目だけです</li>
-<li>艦番号から：番号を打つか、桁の札を 1 桁ずつ押す</li>
-<li>基地から：基地 → 母港の個艦（中国は戦区 → 基地）</li>
-<li>部隊から：海軍から下の部隊へたどる（中国は、先に海軍・海警・海上民兵・公船のどれかを選ぶ）</li>
-<li>航空機から：種類ごとの機種。押すとその機種の節へ移ります。国ごとに 1 本の頁で、作りと操作は艦級の頁と同じです。艦級の搭載機の名前からも飛べます</li>
+<li>艦種記号：記号 → 艦級。記号は戦闘艦艇と補助艦艇に分けて並びます</li>
+<li>艦級：艦種ごとの艦級。押すとその艦級の節へ移ります</li>
+<li>装備：種類 → 装備 → 載せている艦級。ほかの国で載せている艦級も並びます。書き方の違う同じ装備は 1 つにまとめ、艦級ごとに出典の書き方を添えます。装備の行を押すと、別名・性能・載せている艦級の節へ移ります。「性能あり」は、射程・重さ・帯域などの値がある装備です。値の無い装備は、名前と役目だけです</li>
+<li>艦番号：番号を打つか、桁の札を 1 桁ずつ押す</li>
+<li>基地：基地 → 母港の個艦（中国は戦区 → 基地）</li>
+<li>部隊：海軍から下の部隊へたどる（中国は、先に海軍・海警・海上民兵・公船のどれかを選ぶ）</li>
+<li>航空機：種類ごとの機種。押すとその機種の節へ移ります。国ごとに 1 本の頁で、作りと操作は艦級の頁と同じです。艦級の搭載機の名前からも飛べます</li>
 </ul>
 <p>選んだ条件は上に並び、押すとその条件を外します。艦級か個艦を押すと、長い頁のその場所へ移ります。最初の画面の一番上か右上の虫眼鏡で、艦名・艦番号・装備の名前を文字で探せます。最初の画面では、打つたびに候補が出ます。</p>`),
     sec('戻る', `<p>「戻る」は、スマホでは画面の下の帯の左、PC では左上にあります。1 つ前の画面の、見ていた所へ戻ります。艦級の見出しの上の道筋（国・艦種）を押すと、その一覧へ移ります。ブラウザの戻るも同じ動きです。</p>`),
@@ -104,9 +108,11 @@ function guide() {
 <ul class="plain">
 <li>画面の下の帯に、いま読んでいる艦級の名前が出ます。押すと目次が開き、艦級・装備・艦名・艦番号で絞って飛べます。横の矢印は前と次の艦級です</li>
 <li>艦級の節の頭に、排水量・全長・速力などの要点と、解説・諸元・武装・個艦へ飛ぶ札があります。要点は代表の値で、出典で割れる値には「割れ」が付きます。全部の値は諸元と武装にあります</li>
+<li>概要・諸元・武装・個艦などの節は、初めは畳んであります。見出しの行を押すと開きます。装備と航空機も同じ形です</li>
 <li>個艦の行を押すと開き、艦級・艦番号・艦名と読み・所属・母港・兵装と装備・状態が出ます。兵装と装備は艦級の節と同じ値です</li>
 <li><button type="button" class="tcode" aria-expanded="false">DDG<span class="tip" role="tooltip">ミサイル駆逐艦</span></button> 艦種の記号は押すと日本語の訳が出ます</li>
-<li><span class="anchor">#</span> その節・行への link です</li>
+<li>見出しと個艦の行の右の印は「共有」です。X・LINE・Facebook などへその項のリンクを送るか、リンクをコピーできます。艦級・個艦・航空機のリンクには立体の絵のカードが出ます。部隊・基地・編隊・大きさ比べの頁にもあります</li>
+<li><span class="anchor">#</span> その部・行への link です</li>
 </ul>`),
     sec('解説', `<ul class="plain">
 <li>艦級と装備の写真の下に「解説」を出しています（無い項目には出ません）。初めは概要だけで、「続きを読む」を押すと、名前の由来・開発の経緯・設計・武装・配備・運用などの節が開きます</li>
@@ -144,7 +150,7 @@ function guide() {
 <li>中国とロシアの個艦の行を開くと、「足どり」に、統合幕僚監部の発表にある海峡などの通過が新しい順に出ます。通過の無い艦には出ません。日付を押すと発表の PDF が開きます。「12/18〜19」は、その期間に通過したことを示します（日をまたいだ通過も含みます）</li>
 <li>通過は、発表の艦番号・艦級の名・日付の 3 つがデータベースの艦と合い、1 隻に決まるときだけ、その艦に結びつけています。一緒に通過した艦のうち決まらない艦と、番号の書かれていない艦は、発表の艦級の名で出します。海峡の名が発表の本文に無い通過は載せません。発表の無い間の動きは分かりません</li>
 <li>「並べる」か最初の画面の「編隊」で、同じ発表で一緒に通過した艦を立体で並べて見られます。艦を押すと近づき、その艦の足どりが出ます。並びと間隔は演出です（発表に隊形は書かれていません）</li>
-<li>「大きさ比べ」は、艦級と航空機を同じ縮尺で ${SIZE_MAX} つまで並べます。艦級と機種の節の「大きさ比べ」の札か、最初の画面から開きます</li>
+<li>「大きさ比べ」は、艦級と航空機を同じ縮尺で ${SIZE_MAX} つまで並べます。並べる物は、国 → 種類 → 名前の順に押して足します。もう一度押すと外れます。艦級と機種の節の「大きさ比べ」の札か、最初の画面から開きます</li>
 <li>通過のデータは ${extLink('https://observatory-watch.pages.dev/', '東アジア情勢観測')} と同じものです。足どりか編隊を開いたときに読むので、新しい発表はそのつど加わります</li>
 </ul>`),
     sec('利用条件', `<p>データの多くは Wikipedia の記事を元に変更して作成しました（値を抜き出し、日本語に訳し、表の形に組み替え、複数の記事の値を並べています）。Wikipedia を元にしたデータは ${extLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')} で公開します。元の記事は各値の出典の記号からたどれ、著作者は各記事の履歴で示されます。</p>

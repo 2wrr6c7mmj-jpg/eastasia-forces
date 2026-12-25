@@ -16,12 +16,12 @@ import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryTy
 
 /** 探し方：[鍵, 名, 例]。例は中国のもの（ほかの国はデータから作る：pathExample） */
 export const FIND_PATHS = [
-  ['type', '艦種記号から', 'CV・DDG・FFG・SSN …'],
-  ['class', '艦級から', 'レンハイ級・ルーヤンⅢ級 …'],
-  ['eq', '装備から', 'YJ-18A・HHQ-9・346A型 …'],
-  ['hull', '艦番号から', '101・535・北救121 …'],
-  ['base', '基地から', '戦区 → 基地 → 艦'],
-  ['unit', '部隊から', '海軍 → 戦区 → 支隊 → 艦'],
+  ['type', '艦種記号', 'CV・DDG・FFG・SSN …'],
+  ['class', '艦級', 'レンハイ級・ルーヤンⅢ級 …'],
+  ['eq', '装備', 'YJ-18A・HHQ-9・346A型 …'],
+  ['hull', '艦番号', '101・535・北救121 …'],
+  ['base', '基地', '戦区 → 基地 → 艦'],
+  ['unit', '部隊', '海軍 → 戦区 → 支隊 → 艦'],
 ];
 const PATH_JA = Object.fromEntries(FIND_PATHS.map(([k, t]) => [k, t]));
 
@@ -155,7 +155,7 @@ export function homeHits(db, params) {
 /** 航空機の一覧への行（機種のある国だけ） */
 function acPath(db, country) {
   const list = aircraftOf(db, country);
-  return list.length ? `<a class="path" href="${esc(hashOf('aircraft', null, countryParams(country)))}"><span class="t">航空機から</span><span class="ex">${esc(list.slice(0, 3).map((a) => nameOf(db, a.id)).join('・'))}</span></a>` : '';
+  return list.length ? `<a class="path" href="${esc(hashOf('aircraft', null, countryParams(country)))}"><span class="t">航空機</span><span class="ex">${esc(list.slice(0, 3).map((a) => nameOf(db, a.id)).join('・'))}</span></a>` : '';
 }
 
 /** 海警・海上民兵・公船の艦級の一覧への行（その艦級のある国だけ） */
@@ -163,8 +163,8 @@ const cgPath = (db, country) => ['coast_guard', 'militia', 'government'].map((k)
 function catPath(db, country, cat) {
   const g = bookOrder(db, country).find((x) => db.typeByCode.get(x.code)?.category === cat);
   // 公船は艦種が 6 つに分かれるので、機関ごとに並ぶ部隊の画面へ送る
-  if (g && cat === 'government') return `<a class="path" href="${findHref({ by: 'unit', unit: 'CN-unit-gov' }, country)}"><span class="t">公船から</span><span class="ex">海巡・調査船・砕氷船・救助船 …</span></a>`;
-  return g ? `<a class="path" href="${findHref({ by: 'type', type: g.code }, country)}"><span class="t">${CATEGORY_JA[cat]}から</span><span class="ex">${esc(g.classes.slice(0, 3).map((c) => (classParts(c).nato ? `${classParts(c).nato}級` : classLabel(c))).join('・'))} …</span></a>` : '';
+  if (g && cat === 'government') return `<a class="path" href="${findHref({ by: 'unit', unit: 'CN-unit-gov' }, country)}"><span class="t">公船</span><span class="ex">海巡・調査船・砕氷船・救助船 …</span></a>`;
+  return g ? `<a class="path" href="${findHref({ by: 'type', type: g.code }, country)}"><span class="t">${CATEGORY_JA[cat]}</span><span class="ex">${esc(g.classes.slice(0, 3).map((c) => (classParts(c).nato ? `${classParts(c).nato}級` : classLabel(c))).join('・'))} …</span></a>` : '';
 }
 
 export function home(db, route = { params: {} }) {
@@ -354,6 +354,12 @@ export function baseIndex(db, country = DEFAULT_COUNTRY) {
   db._baseIndex.set(country, out);
   return out;
 }
+/** 母港の分かっている艦の数（母港の無い艦は基地の一覧に出ないので断る） */
+function portNote(db, country) {
+  const on = countryScope(db, country).ships.filter((s) => currentValues(s.status).includes('active'));
+  const n = on.filter((s) => currentValues(s.homeport).length).length;
+  return n < on.length ? `<p class="none">就役中の ${fmtN(on.length)} 隻のうち、母港の分かる ${fmtN(n)} 隻を並べています</p>` : '';
+}
 function byBase(db, p, country) {
   const idx = baseIndex(db, country);
   const href = (params) => findHref({ by: 'base', ...params }, country);
@@ -366,7 +372,7 @@ function byBase(db, p, country) {
     const theaters = [...idx.keys()].sort((a, b) => (a === 'none') - (b === 'none') || collator.compare(a, b));
     const count = (m) => new Set([...m.values()].flatMap((x) => [...x])).size;
     if (!idx.has(p.th)) {
-      return { body: step('戦区', rowList(theaters.map((t) => ({ href: href({ th: t }), name: esc(tName(t)), count: count(idx.get(t)) })))) };
+      return { body: portNote(db, country) + step('戦区', rowList(theaters.map((t) => ({ href: href({ th: t }), name: esc(tName(t)), count: count(idx.get(t)) })))) };
     }
     th = p.th;
     conds.push(cond(esc(tName(th)), href({})));
@@ -375,7 +381,7 @@ function byBase(db, p, country) {
   const thp = tiered ? { th } : {};
   if (!bases.has(p.base)) {
     const list = [...bases].sort((a, b) => b[1].size - a[1].size || collator.compare(nameOf(db, a[0]), nameOf(db, b[0])));
-    return { conds, body: step('基地・港', rowList(list.map(([pl, set]) => ({ href: href({ ...thp, base: pl }), name: esc(nameOf(db, pl)), count: set.size })))) };
+    return { conds, body: portNote(db, country) + step('基地・港', rowList(list.map(([pl, set]) => ({ href: href({ ...thp, base: pl }), name: esc(nameOf(db, pl)), count: set.size })))) };
   }
   conds.push(cond(esc(nameOf(db, p.base)), href(thp)));
   const ships = [...bases.get(p.base)];

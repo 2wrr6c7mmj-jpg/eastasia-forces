@@ -61,6 +61,7 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
   const html = aircraftBody(d, J15);
   for (const x of [`data-holo="${J15}"`, '<h2>解説</h2>', '21.185 m', '<h2>諸元</h2>', '<h2>搭載機器</h2>', '<h2>武装</h2>', '<h2>派生型</h2>', 'この節の出典', '#/book/CN-cls-003', '写真の出典']) assert.ok(html.includes(x), x);
   assert.ok(!html.includes('undefined'));
+  assert.ok(!/<section class="sec[^"]*"[^>]*><h2>(概要|載せて)/.test(html), '概要と載せている艦も畳む');
   // 載せている艦：同じ項目の割れ（002 型の 24 と 36）は「割れ」と出し、足し算に見せない
   const ships = html.slice(html.indexOf('data-k="ships"'));
   assert.match(ships, /CN-cls-002[\s\S]*?割れ[\s\S]*?CN-cls-003/);
@@ -73,8 +74,8 @@ test('航空機：一覧と機種の頁。立体・写真・解説・諸元・�
 
 test('航空機：最初の画面から一覧へ行ける（機種のある国だけ）。検索で当たる', () => {
   const d = db();
-  assert.ok(page(d, '#/').html.includes('航空機から'));
-  assert.ok(!page(buildDb({ ...raw(), aircraft: [] }), '#/').html.includes('航空機から'));
+  assert.ok(page(d, '#/').html.includes('>航空機<'));
+  assert.ok(!page(buildDb({ ...raw(), aircraft: [] }), '#/').html.includes('>航空機<'));
   for (const q of ['J-15', '殲-15', '飛鯊', 'ジエン']) assert.ok(searchAll(d, q).aircraft.some((a) => a.id === J15), q);
 });
 

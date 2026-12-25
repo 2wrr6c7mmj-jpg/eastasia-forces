@@ -15,11 +15,13 @@ import { openProfile, closeProfileByHistory } from './profile.js';
 import { barHtml, tocHtml, tocListHtml, currentIndex } from './bar.js';
 import { buildTracks, TRACKS_URL } from './tracks.js';
 import { trackHtml, sizeHref } from './fleet.js';
+import { setupShare } from './share.js';
 import { mountStage } from './stage.js';
 import { setupHolo, observeHolos, resetHolo, justDragged, holoHooks } from './holo.js';
 
 const main = document.getElementById('main');
 setupDisplay();
+setupShare();
 const back = document.querySelector('.tback');
 const bar = document.querySelector('.bar');
 let db = null;
@@ -213,6 +215,8 @@ function jump(id) {
   if (loc.sec) fill(main.querySelector(`.bk-body[data-fill="${CSS.escape(loc.sec)}"]`));
   const el = document.getElementById(loc.row);
   if (!el) return;
+  // 畳んだ節（個艦など）の中の行へ飛ぶときは、先に節を開く
+  for (let d = el.parentElement?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
   if (el.tagName === 'DETAILS') {
     el.open = true;
     fillShip(el);

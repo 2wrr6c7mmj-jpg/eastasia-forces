@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { buildDb, DATA_FILES } from '../site/js/db.js';
 import { buildTracks, matchShip, classKey, canLineUp, wayText, modelOf, unitList, dayText, shortDay, TRACKS_URL } from '../site/js/tracks.js';
 import {
-  fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, fleetView, sizeView, trackHtml, shipCardHtml, sizeIds, sizeStart, sizeItems, sizeSuggest, sizeSearch, sizeHitsHtml, ratioText, lengthText, SIZE_MAX, TRACK_ROWS,
+  fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, fleetView, sizeView, trackHtml, shipCardHtml, sizeIds, sizeStart, sizeItems, sizeSearch, sizeGroups, sizePickHtml, ratioText, lengthText, SIZE_MAX, TRACK_ROWS,
 } from '../site/js/fleet.js';
+import { COUNTRY_CODES } from '../site/js/labels.js';
 import { layoutFleet, layoutSize, sizeGap, rulerStep, MAX_ITEMS, FleetStage } from '../site/js/fleet3d.js';
 import { mountStage } from '../site/js/stage.js';
 import { shipTag, shipLabel } from '../site/js/names.js';
@@ -208,21 +209,29 @@ test('大きさ比べ：URL の ids は立体のある艦級・機種だけを�
   assert.equal(ratioText([{ tag: 'A', model: 'a', len: 180 }, { tag: 'B', model: 'b', len: null }]), '');
 });
 
-test('大きさ比べ：候補はほかの国の同じ艦種（機種なら同じ種類）。名前で探せ、上限なら足せない', () => {
+test('大きさ比べ：国 → 種類 → 名前の順に押して選べる。並べている物は印つきで外せ、上限なら足せない', () => {
   const d = db();
-  const s = sizeSuggest(d, ['CN-cls-055']);
-  assert.ok(s.length >= 3 && s.every((id) => !id.startsWith('CN-')) && new Set(s.map((id) => id.slice(0, 2))).size === s.length, s.join());
-  assert.ok(sizeSuggest(d, ['CN-ac-J-15']).every((id) => /-ac-/.test(id)));
-  assert.ok(!sizeSuggest(d, ['KP-ac-Su-25']).some((id) => d.byId.get(id).kind.some((c) => [c.v].flat().includes('helicopter'))), '攻撃機の相手にヘリコプターが出る');
-  const same = sizeHitsHtml(d, [], 'AH-1S');
+  const at = (country, kind = null) => ({ country, kind });
+  // 立体のある艦級・機種は、どれも 1 つの種類に 1 度だけ出る（行き止まりを作らない）
+  const all = COUNTRY_CODES.flatMap((c) => sizeGroups(d, c).flatMap((g) => g.ids));
+  assert.equal(new Set(all).size, all.length);
+  assert.deepEqual(all.toSorted(), [...d.classes, ...d.aircraft].filter((x) => d.holo.has(x.id)).map((x) => x.id).toSorted());
+  const top = sizePickHtml(d, ['CN-cls-055'], at('JP'));
+  assert.equal(top.match(/data-cty=/g).length, COUNTRY_CODES.length);
+  assert.match(top, /data-cty="JP" aria-current="true"/);
+  assert.ok(top.includes('data-kind="dd"') && !top.includes('data-add'));
+  const dd = sizePickHtml(d, ['CN-cls-055', 'JP-cls-maya'], at('JP', 'dd'));
+  assert.ok(dd.includes('data-rm="JP-cls-maya" aria-pressed="true"') && dd.includes('data-add="JP-cls-atago" aria-pressed="false"'));
+  assert.match(sizePickHtml(d, ['JP-cls-maya'], at('JP', 'dd')), /data-rm="JP-cls-maya" aria-pressed="true" disabled/, '最後の 1 つは外せない');
+  // 名前で探す
+  const same = sizePickHtml(d, [], at('CN'), 'AH-1S');
   assert.ok(same.includes('AH-1S（日本）') && same.includes('AH-1S（韓国）'), same);
   assert.ok(sizeSearch(d, 'まや', []).includes('JP-cls-maya'));
-  assert.ok(!sizeSearch(d, 'まや', ['JP-cls-maya']).includes('JP-cls-maya'));
   assert.ok(sizeSearch(d, 'ニミッツ', []).length > 0 && sizeSearch(d, 'J-15', []).includes('CN-ac-J-15'));
   assert.deepEqual(sizeSearch(d, '  ', []), []);
   const full = d.classes.filter((c) => d.holo.has(c.id)).slice(0, SIZE_MAX).map((c) => c.id);
-  assert.ok(!sizeHitsHtml(d, full, '').includes('data-add'));
-  assert.ok(!sizeHitsHtml(d, ['CN-cls-055'], '<img>').includes('<img>'));
+  assert.ok(!/data-add="[^"]+" aria-pressed="false">/.test(sizePickHtml(d, full, at('US', 'cv'))), '上限なのに押せる');
+  assert.ok(!sizePickHtml(d, ['CN-cls-055'], at('CN'), '<img>').includes('<img>'));
 });
 
 test('頁：編隊と大きさ比べは URL で開け、最初の画面と艦級・機種の節から行ける。戻ると最初の画面', () => {
@@ -346,7 +355,7 @@ test('大きさ比べの頁：一部の立体を読めないときは名を出�
   assert.ok(!p.el('.fl-head p').textContent.includes('003型') && p.el('.fl-head p').textContent.includes('055型'));
   p.click({ add: 'CN-ac-J-20' });
   assert.deepEqual(p.urls.at(-1), ['CN-cls-055', 'CN-cls-003', 'JP-cls-maya', 'CN-ac-J-20']);
-  assert.equal(p.doc.activeElement.k, '[data-rm="CN-ac-J-20"]');
+  assert.equal(p.doc.activeElement.k, '.fl-hits [data-rm="CN-ac-J-20"]');
   p.click({ rm: 'CN-cls-003' });
   assert.deepEqual(p.urls.at(-1), ['CN-cls-055', 'JP-cls-maya', 'CN-ac-J-20']);
   assert.equal(p.doc.activeElement.k, '.fl-rm');

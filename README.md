@@ -65,6 +65,8 @@
 | `scripts/kana.mjs` | ピンインの音節の切り方とカタカナへの写し方（「名前の読み」の規則） |
 | `site/` | 画面（素の HTML・CSS・JavaScript の ES モジュール） |
 | `scripts/build-site.mjs` | 公開の出力（`site/` と `data/`）を組むスクリプト |
+| `scripts/share-pages.mjs` | 共有の頁 `s/<ID>.html`（SNS のカードの題と絵。開くとその項へ移る）を組むスクリプト |
+| `profiles/share/`・`profiles/tools/share_cards.py` | カードの絵（艦級と機種、1200×630）と、それを立体から描く道具。艦級・機種を足したら `node scripts/build-site.mjs /tmp/dist && python3 profiles/tools/share_cards.py /tmp/dist` で描き足す（無くても公開は止まらず、共通の絵になる）。立体を作り直したら ID を渡して描き直す |
 | `scripts/fetch-images.mjs` | 公開のときに写真の縮小を Wikimedia から取り込み、統幕の発表の PDF の中の写真を取り出して縮めるスクリプト |
 | `test/` | 試験（`node:test`） |
 
@@ -386,6 +388,7 @@ claim は「1 つの値のまとまり」に分けて読みます（`scripts/che
 - 出典どうしで所属が割れていれば、出典ごとに claim を並べます（例：054AG 型 543 臨汾）
 - 所属の項目では、部隊のツリーの上下にある値どうし（北部戦区海軍と、その下の護衛艦第11支隊）は細かさが違うだけで、割れとして読みません（`claimGroups` に `unitCompatible` を渡す。期間の重なりの注意も出しません）。580 鄂爾多斯の「北部戦区海軍」と「護衛艦第11支隊」は合い、543 臨汾は「東部の護衛艦第16支隊」とだけ割れます
 - 戦区までしか書かない出典（英語版 WP の艦隊、国営報道の「某支隊」など）は、支隊・母港の claim に混ぜず、戦区海軍の claim として分けます
+- 中国以外で艦ごとの母港を書く出典が無い艦は、所属する部隊の駐屯地を low の母港として持ち、`note` にそう書きます。所属と駐屯地を同じ記事が書いていればその記事を、別々なら運営の推定（`TW-EST-OPS`・`KR-EST-OPS`）を出典にします。古い一覧に残る前の母港は `role: "前の母港"` で残します（いまの母港にも割れにも数えません）
 - 元データが推定で当てた支隊・母港は、出典を運営の推定（`EST-OPS`）にして low の claim として残します。他の支隊の艦を除いた残り（609・619）、支隊の隻数に合わせた数合わせ（648・649）、補給艦が集まる先（885・888・961・962 の作戦支援艦第3支隊）、番号を書かない報道からの当てはめ（907・989・987・998 など）、支隊を名指しする出典の無い行がこれに当たります。元の出典は戦区の claim に付けます
 - 確度の違う出典は 1 つの claim にまとめません（英語版 WP の戦区 medium と、艦級の頁の戦区 low は別の claim）
 - 所属の確度は、出典を共にする母港の確度を超えないようにします。支隊を書くのは多くが愛好家のまとめなので、支隊を書く出典が 1 つだけなら low です
@@ -583,6 +586,7 @@ node scripts/add-articles.mjs <束>.json [<束>-sources.json] [--add-sections] [
 | `site/js/lit-panel.js` | 拡大の枠の中で、札・立体・光る絵をつなぐ |
 | `site/js/deck3d.js` | 甲板の艦載機を、機種ごとに 1 つの形にまとめて艦の上に置く |
 | `site/js/fleet.js` | 編隊・大きさ比べの頁と、個艦の行の足どりの HTML |
+| `site/js/share.js` | 共有の印と、送り先（X・LINE・Facebook など）を選ぶ枠。送り先の link を開くだけで、ほかのサイトの部品は読まない |
 | `site/js/stage.js` | 編隊・大きさ比べの頁を動かす（データを読み、並べさせ、札と一覧を描き直す） |
 | `site/js/fleet3d.js` | 何隻かの立体を同じ縮尺で 1 つの場に並べて描く |
 | `site/js/tips.js` | 艦種の記号の訳を開け閉めする |
@@ -595,7 +599,7 @@ node scripts/add-articles.mjs <束>.json [<束>-sources.json] [--add-sections] [
 | 頁 | URL |
 | --- | --- |
 | 最初の画面（国の選択と 6 つの探し方）・文字の検索 | `#/`（中国）・`#/?country=JP`・`#/search?q=…` |
-| 条件で絞る画面 | `#/find?by=type&type=DDG&cls=CN-cls-055`（艦種記号から）・`#/find?by=class&cls=…`（艦級から）・`#/find?by=hull&n=10`（艦番号から）・`#/find?by=base&th=CN-unit-ntn&base=CN-place-qingdao`（基地から）・`#/find?by=unit&unit=…`（部隊から）・`#/find?by=eq&g=gun&eq=…`（装備から。`g` は種類、`eq` はまとめ名）。ほかの国は `country` を付ける（`#/find?by=type&country=JP&type=DDG`・`#/find?by=base&country=US&base=…`） |
+| 条件で絞る画面 | `#/find?by=type&type=DDG&cls=CN-cls-055`（艦種記号）・`#/find?by=class&cls=…`（艦級）・`#/find?by=hull&n=10`（艦番号）・`#/find?by=base&th=CN-unit-ntn&base=CN-place-qingdao`（基地）・`#/find?by=unit&unit=…`（部隊から）・`#/find?by=eq&g=gun&eq=…`（装備から。`g` は種類、`eq` はまとめ名）。ほかの国は `country` を付ける（`#/find?by=type&country=JP&type=DDG`・`#/find?by=base&country=US&base=…`） |
 | 長い頁 | `#/book`（中国）・`#/book?country=JP`（飛ぶ先は `#/book/CN-cls-055`・`#/book/CN-ship-101`・`#/book/JP-ship-179-maya`・`#/book/CN-eq-HHQ-9`・`#/book/WE-055`・`#/book/JP-WE-izumo?country=JP`・`#/book/type-DDG?country=JP`・`#/book/part-eq`・`#/book/part-src`） |
 | 部隊・場所の頁 | `#/unit/CN-unit-ntn`・`#/place/CN-place-qingdao` |
 | 編隊 | `#/fleet`（一番新しい編隊）・`#/fleet?p=<通過の番号>` |
@@ -611,7 +615,8 @@ node scripts/add-articles.mjs <束>.json [<束>-sources.json] [--add-sections] [
 - 国を選ぶまでは中国です。中国の URL には `country` を付けません（前の URL がそのまま中国の頁になります）。全部の国を 1 本にすると長い頁の骨組みが大きくなるので、既定は 1 つの国にしています
 - `country` の無い URL は、行の ID（飛ぶ先・`cls`・`unit`・`base`・`th`）の国の頁です（`#/book/JP-ship-179-maya` は日本の長い頁）。行の ID の国と `country` が違えば ID の国です。表に無い国の記号は中国として読みます
 - 長い頁と絞る画面は、見出しの上の小さな字に国の範囲の名（中国海軍・海警・海上民兵・公船・海上自衛隊・中華民国海軍・大韓民国海軍・朝鮮人民軍海軍・ロシア太平洋艦隊・米太平洋艦隊）を出します
-- 探し方は、その国にあるものだけを出します（母港の記載の無い韓国は「基地から」を出しません）。中国以外の探し方の例は、その国の隻数の多い艦種・艦級から作ります
+- 艦級・装備・航空機の節は同じ形です：道筋・見出し・（立体）・要点と飛ぶ札・写真・解説の下に、概要から個艦・載せている艦級までを全部畳んで並べ、見出しの横に要約を出します（2026-12-25）
+- 探し方は、その国にあるものだけを出します（母港の記載のある艦が無い国では「基地」を出しません）。基地の一覧の上には、就役中の艦のうち母港の分かる艦の数を出します。中国以外の探し方の例は、その国の隻数の多い艦種・艦級から作ります
 - 文字の検索はすべての国から探します
 
 長い頁：

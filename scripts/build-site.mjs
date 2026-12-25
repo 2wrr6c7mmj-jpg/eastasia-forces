@@ -8,6 +8,7 @@
 //   色はサイトの色の段に合わせて直す。出典の文字は図に残す
 // - profiles/holo/ の立体のデータを艦級ごとに holo/<艦級>.<hash>.json に、一覧を holo.json に、
 //   描く道具（npm の three）を vendor/three.<hash>.js に置く（scripts/holo.mjs）
+// - 共有の頁を s/<ID>.html に、カードの絵を share/ に置く（scripts/share-pages.mjs）
 // - 甲板の艦載機（profiles/deck）を holo/<艦級>.deck.<hash>.json に置く（scripts/deck.mjs）
 // - --images のときだけ、data/media.json の写真の縮小画像を Wikimedia から取り込み img/ に置く（scripts/fetch-images.mjs）。
 //   統幕の発表の PDF の中の写真（pdf_image のある行）は、PDF を取って画像を取り出し、同じ幅に縮める（OS の pdfimages と ImageMagick。無ければその写真だけ飛ばす）。
@@ -20,6 +21,7 @@ import { buildProfiles, PROFILE_INDEX } from './profiles.mjs';
 import { buildHolo, HOLO_INDEX } from './holo.mjs';
 import { buildAircraft } from './aircraft.mjs';
 import { buildDecks } from './deck.mjs';
+import { buildShare } from './share-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -42,7 +44,7 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   const out = resolve(outDir);
   if (out === resolve(root) || !relative(resolve(root), out) || out === '/') throw new Error(`出力の置き場が不正：${out}`);
   rmSync(out, { recursive: true, force: true });
-  const { SITE_NAME } = await import(pathToFileURL(join(root, 'site/js/config.js')).href);
+  const { SITE_NAME, SITE_URL } = await import(pathToFileURL(join(root, 'site/js/config.js')).href);
   const written = [];
   const put = (rel, buf) => {
     const p = join(out, rel);
@@ -52,7 +54,7 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   };
   for (const f of files(join(root, 'site'))) {
     const rel = relative(join(root, 'site'), f);
-    if (rel === 'index.html') put(rel, readFileSync(f, 'utf8').replaceAll('{{SITE_NAME}}', SITE_NAME));
+    if (rel === 'index.html') put(rel, readFileSync(f, 'utf8').replaceAll('{{SITE_NAME}}', SITE_NAME).replaceAll('{{SITE_URL}}', SITE_URL));
     else put(rel, readFileSync(f));
   }
   for (const f of files(join(root, 'data'))) {
@@ -90,6 +92,8 @@ export async function buildSite(outDir = join(ROOT, 'dist'), { root = ROOT, imag
   // 甲板の艦載機：艦級の行の glb に道筋を足す
   for (const f of buildDecks(root, holo.index.classes)) put(f.path, f.buf);
   put(HOLO_INDEX, JSON.stringify(holo.index));
+  // 共有の頁（s/<ID>.html）とカードの絵（share/）
+  for (const f of buildShare(root, rowsDb)) put(f.path, f.buf);
   let imgFiles = {};
   let failedImages = [];
   if (images) {
