@@ -1,0 +1,11 @@
+{
+  "class": "US-cls-LCS2",
+  "air": [
+    { "ac": "US-ac-MH-60R", "put": [
+      [29, 0, 0, "open"]
+    ] },
+    { "ac": "US-ac-MQ-8", "put": [
+      [9, -6, 0, "open"], [9, 6, 0, "open"]
+    ] }
+  ]
+}

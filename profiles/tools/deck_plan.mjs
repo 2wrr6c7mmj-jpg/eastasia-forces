@@ -1,5 +1,6 @@
 // 甲板の艦載機の並べ方（profiles/deck/<艦級>.json）を、真上から見た図（SVG）にする。並べ方を決めるときに見る。
 //   node profiles/tools/deck_plan.mjs CN-cls-001 out.svg
+// 並べ方がまだ無い艦級は、甲板だけの図になる（どこに置くかを決めるのに使う）。
 // 並べ方に誤りがあれば、何機目がどこに当たるかを言って止まる。--loose を付けると、誤りがあっても図を出す（誤りは標準エラーに出す）
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,8 +12,8 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const [id, out, loose] = process.argv.slice(2);
 if (!id || !out) { console.error('使い方：node profiles/tools/deck_plan.mjs <艦級> <出力.svg> [--loose]'); process.exit(1); }
 const json = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
-const { folds, decks } = readDecks(ROOT), deck = decks.get(id), ship = readFileSync(join(ROOT, 'profiles/glb', `${id}.glb`));
-try {
+const { folds, decks } = readDecks(ROOT), deck = decks.get(id) ?? { class: id, air: [] }, ship = readFileSync(join(ROOT, 'profiles/glb', `${id}.glb`));
+if (deck.air.length) try {
   const f = deckFile(ROOT, id, deck, folds, ship, json('data/classes.json').find((c) => c.id === id), json('data/aircraft.json'));
   console.log(f.air.map((a) => `${a.ac} ${a.put.length} 機`).join('・'), `${Math.round(JSON.stringify(f).length / 1024)} KB`);
 } catch (e) { if (loose !== '--loose') throw e; console.error(e.message.replaceAll('／', '\n  ')); }
@@ -29,7 +30,7 @@ for (let j = 0; j < m.nz; j++) for (let i = 0; i < m.nx;) {
   if (k) s.push(`<rect x="${(m.x0 + i * CELL).toFixed(2)}" y="${(m.z0 + j * CELL).toFixed(2)}" width="${((e - i) * CELL).toFixed(2)}" height="${CELL}" fill="${COL[k]}"/>`);
   i = e;
 }
-for (const [node, t] of glbTris(ship)) if (/marking|catap|arrest|jbd|elevator/.test(node)) for (let i = 0; i < t.length; i += 9) if (Math.max(t[i + 1], t[i + 4], t[i + 7]) > deckY - 0.6) s.push(`<path d="M${t[i].toFixed(1)} ${t[i + 2].toFixed(1)}L${t[i + 3].toFixed(1)} ${t[i + 5].toFixed(1)}L${t[i + 6].toFixed(1)} ${t[i + 8].toFixed(1)}z" fill="${/elevator/.test(node) ? 'none' : '#fff'}" stroke="${/elevator/.test(node) ? '#4aa3ff' : 'none'}" stroke-width=".25"/>`);
+for (const [node, t] of glbTris(ship)) if (/mark|spots|lines|catap|arrest|jbd|elevator/.test(node)) for (let i = 0; i < t.length; i += 9) if (Math.max(t[i + 1], t[i + 4], t[i + 7]) > deckY - 0.6) s.push(`<path d="M${t[i].toFixed(1)} ${t[i + 2].toFixed(1)}L${t[i + 3].toFixed(1)} ${t[i + 5].toFixed(1)}L${t[i + 6].toFixed(1)} ${t[i + 8].toFixed(1)}z" fill="${/elevator/.test(node) ? 'none' : '#fff'}" stroke="${/elevator/.test(node) ? '#4aa3ff' : 'none'}" stroke-width=".25"/>`);
 for (const a of deck.air) a.put.forEach(([x, z, deg, how], n) => {
   const g = lightAircraft(ROOT, a.ac, folds[a.ac], how === 'fold'), L = Math.max(...g.v.filter((_, i) => i % 3 === 0)), d = [];
   const area = ([a, b, c]) => (g.v[3 * b] - g.v[3 * a]) * (g.v[3 * c + 2] - g.v[3 * a + 2]) - (g.v[3 * c] - g.v[3 * a]) * (g.v[3 * b + 2] - g.v[3 * a + 2]);

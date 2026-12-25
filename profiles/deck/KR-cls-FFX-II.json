@@ -1,0 +1,6 @@
+{
+  "class": "KR-cls-FFX-II",
+  "air": [
+    { "ac": "KR-ac-AW159", "put": [[11, 0, 0, "open"]] }
+  ]
+}

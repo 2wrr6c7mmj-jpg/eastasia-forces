@@ -46,7 +46,14 @@ export function acNames(aircraft) {
   return m;
 }
 /** 艦級の搭載機の値のうち、名前（「／」で並ぶ名のどれか）がその機種に当たる物 */
-export const airClaims = (db, cls, id) => (cls?.aircraft ?? []).filter((x) => String(x.v?.name).split('／').some((n) => acIdOf(db, n, cls.country) === id));
+export const airClaims = (db, cls, id) => (cls?.aircraft ?? []).filter((x) => airIds(db, x.v?.name, cls.country).includes(id));
+/** 搭載機の行の名 → 機種の ID の並び（名前の全体（「Ka-27／28 系」）で引き、無ければ「／」ごと） */
+export function airIds(db, name, country) {
+  const all = acIdOf(db, name, country);
+  return all ? [all] : String(name ?? '').split('／').map((n) => acIdOf(db, n, country)).filter(Boolean);
+}
+/** 甲板に並べた機種（{ ac, of }。js/deck3d.js）が指す搭載機の値：of（行の名）があればその行、無ければ名前が機種に当たる行 */
+export const airRows = (db, cls, d) => (d.of ? (cls?.aircraft ?? []).filter((x) => x.v?.name === d.of) : airClaims(db, cls, d.ac));
 
 export function buildDb(raw) {
   const db = { ...raw };

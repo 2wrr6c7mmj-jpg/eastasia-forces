@@ -5,7 +5,7 @@ import { claimGroups, confBadge, nonShipborneLabel, numQual, numText, periodText
 import { AC_SPEC_FIELDS, PERF_FIELDS } from './labels.js';
 import { fGear, targetText } from './parts.js';
 import { eqLabel } from './names.js';
-import { acLabel, airClaims } from './db.js';
+import { acLabel, airRows } from './db.js';
 import { deckNode } from './deck3d.js';
 import { hrefOf } from './route.js';
 
@@ -43,14 +43,16 @@ export function litItems(db, cls, file, air = null) {
     if (have) { have.rows.push(row); if (!have.labels.includes(label)) have.labels.push(label); } else items.push({ key, group: g.list ?? KIND_GROUP[e.kind?.[0]?.v] ?? 'armament', labels: [label], nodes, rows: [row] });
   }
   for (const d of air?.air ?? []) {
-    const plane = db.byId.get(d.ac), node = deckNode(d.ac), claims = airClaims(db, c, d.ac);
+    const plane = db.byId.get(d.ac), node = deckNode(d.ac), claims = airRows(db, c, d);
     if (!plane || !claims.length) continue;
     const rows = [...new Set(claims.map((x) => x.v.name))].map((name) => ({ list: 'aircraft', name, claims: claims.filter((x) => x.v.name === name) }));
     items.push({ key: node, group: 'aircraft', labels: [acLabel(plane).replace(/（[^（）]*）$/, '')], nodes: [node], rows, deck: { ...d, plane, names: rows.map((r) => r.name) } });
     part.set(node, { name: acLabel(plane) });
   }
   for (const x of items) x.label = x.labels.join('／');
-  const at = (x) => GROUPS.findIndex(([k]) => k === x.group);
+  // 艦載機は、何機も並ぶ艦（空母・揚陸艦）では先頭、1・2 機の艦では武装などの後
+  const many = items.reduce((n, x) => n + (x.deck?.put.length ?? 0), 0) > 2;
+  const at = (x) => (x.deck && !many ? GROUPS.length : GROUPS.findIndex(([k]) => k === x.group));
   items.sort((a, b) => at(a) - at(b));
   const of = new Map();
   for (const x of items) for (const n of x.nodes) if (!of.has(n)) of.set(n, x);
@@ -122,7 +124,7 @@ export function rowValues(all, name) {
 // ---- HTML ----
 
 /** 押せる札の並び（横に送れる 1 行） */
-export const litBarHtml = (lit) => GROUPS.map(([k, name]) => {
+export const litBarHtml = (lit) => [...new Set(lit.items.map((x) => x.group))].map((g) => GROUPS.find(([k]) => k === g)).map(([k, name]) => {
   const chips = lit.items.map((x, i) => (x.group === k ? `<button type="button" class="lit-chip" data-lit-i="${i}" aria-pressed="false">${esc(x.label)}</button>` : '')).join('');
   const head = k === 'aircraft' ? `<button type="button" class="lit-deck" aria-pressed="true" aria-label="甲板に艦載機を並べる">${name}</button>` : `<span class="lit-gn" aria-hidden="true">${name}</span>`;
   return chips && `<div class="lit-g" role="group" aria-label="${name}">${head}${chips}</div>`;
@@ -141,10 +143,15 @@ export function acDigest(a) {
     return t && folded.length ? { ...t, role: t.role === '展張' ? '' : t.role, text: `${t.text}（畳むと ${text(folded[0])}）` } : t;
   }).filter(Boolean);
 }
+/** 名前に並ぶ型：「／」の並びと、「SH-60J/K/L」のように末尾の字だけを並べた書き方を分ける。「陸軍のZ-10」は「Z-10」 */
+export function variantsOf(name) {
+  return String(name).replace(/^.+の/, '').split('／').flatMap((n) => { const m = /^(.*?)([A-Z])((?:\/[A-Z])+)$/.exec(n); return [n, ...(m ? [m[2], ...m[3].slice(1).split('/')].map((x) => m[1] + x) : [])]; });
+}
 /** 立体の元の型の断り（「形は J-15（J-15D の立体は無い）。」）。搭載の名がどれも立体の型そのものなら空 */
 export function shapeNote(d) {
-  const others = d.names.filter((n) => !n.split('／').includes(d.shape));
-  const none = others.filter((n) => !/系$/.test(n)); // 「Z-20 系」は、立体の型も含む呼び方
+  if (d.of) return ''; // 機種の書かれていない行に結んだ物は、note で断る
+  const same = new Set([d.shape, ...(d.same ?? [])]), others = d.names.filter((n) => !variantsOf(n).some((v) => same.has(v)));
+  const wide = (name) => { const [n] = name.split(' '); return /系$/.test(name) || (d.shape.startsWith(n) && /[A-Z]/.test(d.shape[n.length] ?? '')); }, none = others.filter((n) => !wide(n)); // 「Z-20 系」「Z-20」「MQ-8 ファイアスカウト」は、立体の型（Z-20F・MQ-8C）も含む呼び方
   return others.length ? `形は ${d.shape}${none.length ? `（${none.join('・')} の立体は無い）` : ''}。` : '';
 }
 /** 艦載機の札の断り：並びは演出であること・立体の元の型・機体と畳んだ形の確度 */

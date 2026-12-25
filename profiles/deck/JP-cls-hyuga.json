@@ -1,0 +1,11 @@
+{
+  "class": "JP-cls-hyuga",
+  "air": [
+    { "ac": "JP-ac-SH-60K", "put": [
+      [22, -8, 0, "open"], [60, -8.5, 0, "open"], [95, -8.5, 0, "open"]
+    ] },
+    { "ac": "JP-ac-MCH-101", "put": [
+      [137, -6, 0, "open"]
+    ] }
+  ]
+}

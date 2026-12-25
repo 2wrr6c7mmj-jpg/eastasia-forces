@@ -1,0 +1,6 @@
+{
+  "class": "TW-cls-keelung",
+  "air": [
+    { "ac": "TW-ac-S-70C", "put": [[44, 0, 0, "open"]] }
+  ]
+}
