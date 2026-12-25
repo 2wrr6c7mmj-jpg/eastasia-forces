@@ -9919,7 +9919,7 @@
     "title": "運営の推定（台湾海軍）",
     "retrieved": "2026-12-12",
     "lang": "ja",
-    "note": "艦名の読み（かな）、ローマ字の艦名から当てた漢字、出典が関係を書かない部隊の上下の当てはめ、検索結果の記事名だけで確かめた漢字の表記"
+    "note": "艦名の読み（かな）、ローマ字の艦名から当てた漢字、出典が関係を書かない部隊の上下の当てはめ、検索結果の記事名だけで確かめた漢字の表記。艦ごとの母港を書く出典の無い艦を、所属する一番下の部隊の駐屯地に置いた当てはめ"
   },
   {
     "id": "TW-WZ-kangding",
@@ -24602,5 +24602,373 @@
     "lang": "ja",
     "license": "運営の計測。元の写真は載せない",
     "note": "艦首から艦橋の前の甲板の段までが 052D 型と重なるので、052D 型の全長を物差しにした。写真は少し斜め後ろから写しているので 3 % ほどの誤差がある"
+  },
+  {
+    "id": "KR-WK-1FLT",
+    "kind": "web",
+    "title": "韓 WP「제1함대 (대한민국)」",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C1%ED%95%A8%EB%8C%80_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-06-13 の版。本部の基地と、所属の艦の一覧"
+  },
+  {
+    "id": "KR-WK-2FLT",
+    "kind": "web",
+    "title": "韓 WP「제2함대 (대한민국)」",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C2%ED%95%A8%EB%8C%80_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-07-17 の版。本部の基地と、所属の艦の一覧"
+  },
+  {
+    "id": "KR-WK-3FLT",
+    "kind": "web",
+    "title": "韓 WP「제3함대 (대한민국)」",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C3%ED%95%A8%EB%8C%80_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-11-05 の版。本部の基地と、所属の艦の一覧"
+  },
+  {
+    "id": "KR-WK-FLOT5",
+    "kind": "web",
+    "title": "韓 WP「제5기뢰/상륙전단」",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C5%EA%B8%B0%EB%A2%B0/%EC%83%81%EB%A5%99%EC%A0%84%EB%8B%A8",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-07-03 の版。本部の基地と、所属の艦の一覧"
+  },
+  {
+    "id": "KR-NW-1FLT",
+    "kind": "web",
+    "title": "ナムウィキ「제1함대(대한민국 해군)」",
+    "url": "https://namu.wiki/w/%EC%A0%9C1%ED%95%A8%EB%8C%80(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%ED%95%B4%EA%B5%B0)",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-NC-SA 2.0 KR（事実だけを使い、文章は写していない）",
+    "note": "2026-12-17 の写しの「편성」。だれでも書き換えられる百科なので確度は低い"
+  },
+  {
+    "id": "KR-NW-2FLT",
+    "kind": "web",
+    "title": "ナムウィキ「제2함대」",
+    "url": "https://namu.wiki/w/%EC%A0%9C2%ED%95%A8%EB%8C%80",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-NC-SA 2.0 KR（事実だけを使い、文章は写していない）",
+    "note": "「편성」の艦の一覧。だれでも書き換えられる百科なので確度は低い"
+  },
+  {
+    "id": "KR-NW-FLOT5",
+    "kind": "web",
+    "title": "ナムウィキ「제5기뢰/상륙전단」",
+    "url": "https://namu.wiki/w/%EC%A0%9C5%EA%B8%B0%EB%A2%B0/%EC%83%81%EB%A5%99%EC%A0%84%EB%8B%A8",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-NC-SA 2.0 KR（事実だけを使い、文章は写していない）",
+    "note": "「편성」。第52機雷戦隊に江景級と襄陽級が 6 隻ずつと書く版と、襄陽（571）だけを挙げる版を読んだ。だれでも書き換えられる百科なので確度は低い"
+  },
+  {
+    "id": "KR-EST-OPS",
+    "kind": "analysis",
+    "title": "運営の推定（韓国海軍の母港）",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "note": "艦ごとの母港を書く出典の無い艦を、所属する部隊の駐屯地に置いた当てはめ"
+  },
+  {
+    "id": "TW-WZ-124",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍一二四艦隊」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D%E4%B8%80%E4%BA%8C%E5%9B%9B%E8%89%A6%E9%9A%8A",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-19 の版。駐地と、所属の艦"
+  },
+  {
+    "id": "TW-WZ-131",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍一三一艦隊」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D%E4%B8%80%E4%B8%89%E4%B8%80%E8%89%A6%E9%9A%8A",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-08-14 の版。駐地と、所属の艦"
+  },
+  {
+    "id": "TW-WZ-151",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍一五一艦隊」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D%E4%B8%80%E4%BA%94%E4%B8%80%E8%89%A6%E9%9A%8A",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-08 の版。駐地と、所属の艦"
+  },
+  {
+    "id": "TW-WZ-192",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍一九二艦隊」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D%E4%B8%80%E4%B9%9D%E4%BA%8C%E8%89%A6%E9%9A%8A",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-12-08 の版。駐地と、所属の艦"
+  },
+  {
+    "id": "TW-G-NAVY-30037",
+    "kind": "web",
+    "title": "台湾海軍の公式サイト「中海級戰車登陸艦」（軍艦介紹）",
+    "url": "https://navy.mnd.gov.tw/AboutUs/Other_Info.aspx?ID=1&AID=30037",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "台湾海軍の公式サイト（事実だけを使う）",
+    "note": "駐地と所属の艦隊。検索結果に出た本文の抜き書きで読んだ"
+  },
+  {
+    "id": "TW-G-NAVY-30043",
+    "kind": "web",
+    "title": "台湾海軍の公式サイト「旭海級船塢登陸艦」（軍艦介紹）",
+    "url": "https://navy.mnd.gov.tw/AboutUs/Other_Info.aspx?ID=1&AID=30043",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "台湾海軍の公式サイト（事実だけを使う）",
+    "note": "駐地と所属の艦隊。検索結果に出た本文の抜き書きで読んだ"
+  },
+  {
+    "id": "TW-WZ-146",
+    "kind": "web",
+    "title": "中 WP「中華民國海軍一四六艦隊」",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D%E4%B8%80%E5%9B%9B%E5%85%AD%E8%89%A6%E9%9A%8A",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-08-14 の版。駐地と、所属の艦"
+  },
+  {
+    "id": "KR-WK-SSU",
+    "kind": "web",
+    "title": "韓 WP「해군 해난구조전대」",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%B4%EA%B5%B0_%ED%95%B4%EB%82%9C%EA%B5%AC%EC%A1%B0%EC%A0%84%EB%8C%80",
+    "retrieved": "2026-12-25",
+    "lang": "ko",
+    "license": "CC BY-SA 4.0",
+    "note": "2025-04-11 の版。清海鎮・統営・光陽が海難救助戦隊に属し、戦隊の主な隊が鎮海にあると書く"
+  },
+  {
+    "id": "RU-WR-PF",
+    "kind": "web",
+    "title": "露 WP「Тихоокеанский флот ВМФ России」",
+    "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%85%D0%BE%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D0%BB%D0%BE%D1%82_%D0%92%D0%9C%D0%A4_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
+    "retrieved": "2026-12-25",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "部隊ごとの艦の表と基地（「Текущая организационно-корабельная структура」の節）。査読前の版。数の集計は 2023-12 のもの"
+  },
+  {
+    "id": "RU-WR-VILYUCHINSK",
+    "kind": "web",
+    "title": "露 WP「Вилючинск」",
+    "url": "https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BB%D1%8E%D1%87%D0%B8%D0%BD%D1%81%D0%BA",
+    "retrieved": "2026-12-25",
+    "lang": "ru",
+    "license": "CC BY-SA 4.0",
+    "note": "2026-11-20 の版（156293510）。ルイバチーはヴィリュチンスクの一地区で、第10・第25潜水艦師団の原潜が拠点にすると書く"
+  },
+  {
+    "id": "US-WE-SHIP-65-CHOSIN",
+    "kind": "web",
+    "title": "英 WP「USS Chosin (CG-65)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Chosin_(CG-65)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-71-CAPESTGEORGE",
+    "kind": "web",
+    "title": "英 WP「USS Cape St. George (CG-71)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Cape_St._George_(CG-71)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-60-PAULHAMILTON",
+    "kind": "web",
+    "title": "英 WP「USS Paul Hamilton (DDG-60)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Paul_Hamilton_(DDG-60)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-63-STETHEM",
+    "kind": "web",
+    "title": "英 WP「USS Stethem (DDG-63)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Stethem_(DDG-63)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-76-HIGGINS",
+    "kind": "web",
+    "title": "英 WP「USS Higgins (DDG-76)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Higgins_(DDG-76)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-77-OKANE",
+    "kind": "web",
+    "title": "英 WP「USS O'Kane (DDG-77)」",
+    "url": "https://en.wikipedia.org/wiki/USS_O'Kane_(DDG-77)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-83-HOWARD",
+    "kind": "web",
+    "title": "英 WP「USS Howard (DDG-83)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Howard_(DDG-83)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-85-MCCAMPBELL",
+    "kind": "web",
+    "title": "英 WP「USS McCampbell (DDG-85)」",
+    "url": "https://en.wikipedia.org/wiki/USS_McCampbell_(DDG-85)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-86-SHOUP",
+    "kind": "web",
+    "title": "英 WP「USS Shoup (DDG-86)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Shoup_(DDG-86)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-88-PREBLE",
+    "kind": "web",
+    "title": "英 WP「USS Preble (DDG-88)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Preble_(DDG-88)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-90-CHAFEE",
+    "kind": "web",
+    "title": "英 WP「USS Chafee (DDG-90)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Chafee_(DDG-90)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-97-HALSEY",
+    "kind": "web",
+    "title": "英 WP「USS Halsey (DDG-97)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Halsey_(DDG-97)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-105-DEWEY",
+    "kind": "web",
+    "title": "英 WP「USS Dewey (DDG-105)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Dewey_(DDG-105)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-108-WAYNEEMEYER",
+    "kind": "web",
+    "title": "英 WP「USS Wayne E. Meyer (DDG-108)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Wayne_E._Meyer_(DDG-108)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-110-WILLIAMPLAWRENCE",
+    "kind": "web",
+    "title": "英 WP「USS William P. Lawrence (DDG-110)」",
+    "url": "https://en.wikipedia.org/wiki/USS_William_P._Lawrence_(DDG-110)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-113-JOHNFINN",
+    "kind": "web",
+    "title": "英 WP「USS John Finn (DDG-113)」",
+    "url": "https://en.wikipedia.org/wiki/USS_John_Finn_(DDG-113)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-114-RALPHJOHNSON",
+    "kind": "web",
+    "title": "英 WP「USS Ralph Johnson (DDG-114)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Ralph_Johnson_(DDG-114)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-115-RAFAELPERALTA",
+    "kind": "web",
+    "title": "英 WP「USS Rafael Peralta (DDG-115)」",
+    "url": "https://en.wikipedia.org/wiki/USS_Rafael_Peralta_(DDG-115)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
+  },
+  {
+    "id": "US-WE-SHIP-22-SANDIEGO",
+    "kind": "web",
+    "title": "英 WP「USS San Diego (LPD-22)」",
+    "url": "https://en.wikipedia.org/wiki/USS_San_Diego_(LPD-22)",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "情報欄と本文の母港"
   }
 ]

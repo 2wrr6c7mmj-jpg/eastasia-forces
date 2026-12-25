@@ -3,11 +3,13 @@
 import { esc, extLink } from './html.js';
 import { hashOf, bookHref, hrefOf } from './route.js';
 import { firstValue, numText } from './claims.js';
-import { COUNTRY_CODES, countryInfo } from './labels.js';
+import { COUNTRIES, COUNTRY_CODES, countryInfo } from './labels.js';
 import { nameOf } from './db.js';
 import { classLabel, primaryType, shipTag, shipParts } from './names.js';
 import { collator, matches, norm } from './parts.js';
-import { fact, sideOf } from './book.js';
+import { fact, sideOf, bookOrder } from './book.js';
+import { aircraftOf } from './aircraft.js';
+import { shareButton } from './share.js';
 import { rowList } from './finder.js';
 import { shortDay, dayText, wayText, modelOf, hasModel, canLineUp } from './tracks.js';
 
@@ -171,44 +173,69 @@ export function ratioText(items) {
   if (r < 1.05) return '長さはほぼ同じ';
   return `${a.tag}の長さは${b.tag}の約${numText(Number(r.toFixed(r < 10 ? 1 : 0)))}倍`;
 }
-/** 艦種の大まかな組（CV と CVN、DDG と DDH と CG などは同じ組） */
-const family = (code) => {
-  const c = String(code ?? '');
-  return /^CV/.test(c) ? 'CV' : /^(CG|DD)/.test(c) ? 'DD' : /^SS/.test(c) ? 'SS' : /^(FF|K)/.test(c) ? 'FF' : /^L/.test(c) ? 'L' : c.slice(0, 2);
-};
-/** 航空機の大まかな組：無人機とヘリコプターは先に分ける（攻撃機の相手に攻撃ヘリを出さない） */
-const acFamily = (a) => {
-  const ks = (a.kind ?? []).flatMap((c) => c.v);
-  return ks.includes('uav') ? 'uav' : ks.includes('helicopter') ? 'helicopter' : ks[0] ?? null;
-};
-/** 比べる相手の候補：同じ艦種（機種なら同じ種類）の、ほかの国の、長さの近い物を国ごとに 1 つ */
-export function sizeSuggest(db, ids) {
-  const base = ids[ids.length - 1];
-  if (!base) return [];
-  const ac = isAc(base), r = rowOf(db, base), len = lengthNum(db, base) ?? 0;
-  const kind = (x) => (ac ? acFamily(x) : family(primaryType(x)));
-  const all = (ac ? db.aircraft : db.classes).filter((x) => !ids.includes(x.id) && hasModel(db, x.id) && kind(x) && kind(x) === kind(r));
-  const other = COUNTRY_CODES.filter((c) => c !== r.country);
-  return other.map((c) => all.filter((x) => x.country === c).sort((a, b) => Math.abs((lengthNum(db, a.id) ?? 1e4) - len) - Math.abs((lengthNum(db, b.id) ?? 1e4) - len))[0]?.id).filter(Boolean).slice(0, 6);
-}
 /** 名前で探す：艦級・機種のうち立体のある物 */
 export function sizeSearch(db, q, ids, max = 12) {
   if (!norm(q).trim()) return [];
   db.sizeText ??= [...db.classes, ...db.aircraft].filter((x) => hasModel(db, x.id)).map((x) => [x.id, norm([nameOf(db, x.id), shortName(db, x.id), primaryType(x), ...['name_ja', 'name_nato', 'name_nato_ja', 'name_local'].flatMap((k) => (x[k] ?? []).map((c) => c.v)), ...(x.names ?? []).map((c) => c.v?.name)].filter(Boolean).join(' '))]);
   return db.sizeText.filter(([id, t]) => !ids.includes(id) && matches(t, q)).slice(0, max).map(([id]) => id);
 }
-/** 足すボタン。同じ名が並ぶときは国を添える（「AH-1S（日本）」） */
-const addChips = (db, ids) => {
-  const names = ids.map((id) => shortName(db, id));
-  return ids.map((id, i) => `<button type="button" class="fchip" data-add="${esc(id)}">＋ ${esc(names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : `${names[i]}（${countryInfo(rowOf(db, id).country).name}）`)}</button>`).join('');
-};
-/** 候補の欄：打った文字があればその結果、無ければ似た大きさの物 */
-export function sizeHitsHtml(db, ids, q) {
-  if (ids.length >= SIZE_MAX) return `<p class="fl-note">一度に並べられるのは ${SIZE_MAX} つまでです。</p>`;
-  const typed = norm(q).trim() !== '';
-  const hits = typed ? sizeSearch(db, q, ids) : sizeSuggest(db, ids);
-  if (!hits.length) return typed ? '<p class="fl-note">立体のある艦級・機種に、合う名前がありません。</p>' : '';
-  return `<div class="fl-ms">${addChips(db, hits)}</div>`;
+// 選び方：国 → 種類 → 名前。どれもボタンで、並べている物は ✓、もう一度押すと外れる
+/** 種類のまとまり：[鍵, 名, 艦種の記号か機種の種類の並び]。ここに無い艦種は「補給・支援艦ほか」 */
+const PICK_KINDS = [
+  ['cv', '空母・強襲揚陸艦', ['CVN', 'CV', 'CVM', 'LHA', 'LHD', 'LPH']],
+  ['dd', '巡洋艦・駆逐艦', ['CG', 'DDH', 'DDG', 'DD']],
+  ['ff', 'フリゲート', ['FFG', 'FF', 'DE', 'LCS', 'FFL']],
+  ['pt', '哨戒艇・ミサイル艇', ['OPV', 'PG', 'PTG', 'PT', 'PC', 'PB']],
+  ['ss', '潜水艦', ['SSBN', 'SSGN', 'SSN', 'SSK', 'SSB', 'SSM']],
+  ['la', '揚陸艦艇', ['LPD', 'LSD', 'LCC', 'ESB', 'LST', 'LSM', 'LCU', 'LCAC', 'LCM', 'LCP']],
+  ['mw', '機雷戦艦艇', ['ML', 'MMC', 'MST', 'MCM', 'MHC', 'MSO', 'MSC']],
+  ['ax', '補給・支援艦ほか', null],
+  ['cg', '海警', 'coast_guard'], ['mm', '海上民兵', 'militia'], ['gv', '公船', 'government'],
+];
+const PICK_AIR = [
+  ['fa', '戦闘機・爆撃機', ['fighter', 'attack', 'bomber']],
+  ['pa', '哨戒・警戒・電子戦機', ['asw', 'aew', 'recon', 'ew', 'sar']],
+  ['ta', '輸送機・練習機ほか', ['tanker', 'transport', 'trainer', 'other']],
+  ['he', 'ヘリコプター', ['helicopter']],
+  ['ua', '無人機', ['uav']],
+];
+const KNOWN_TYPES = new Set(PICK_KINDS.flatMap(([, , t]) => (Array.isArray(t) ? t : [])));
+/** 国の選べる物を種類に分けた並び：{ key, label, ids }（立体のある物だけ） */
+export function sizeGroups(db, country) {
+  const order = bookOrder(db, country);
+  const ships = PICK_KINDS.map(([key, label, t]) => ({ key, label, ids: order.filter((g) => {
+    const cat = db.typeByCode.get(g.code)?.category;
+    if (typeof t === 'string') return cat === t;
+    if (t) return t.includes(g.code);
+    return !KNOWN_TYPES.has(g.code) && !['coast_guard', 'militia', 'government'].includes(cat);
+  }).flatMap((g) => g.classes.map((c) => c.id)) }));
+  const planes = aircraftOf(db, country);
+  const air = PICK_AIR.map(([key, label, t]) => ({ key, label, ids: planes.filter((a) => t.includes(firstValue(a.kind))).map((a) => a.id) }));
+  return [...ships, ...air].map((g) => ({ ...g, ids: g.ids.filter((id) => hasModel(db, id)) })).filter((g) => g.ids.length);
+}
+/** 足す・外すの行（最初の画面から開く一覧と同じ 1 行 1 項目） */
+function pickRows(db, list, ids) {
+  const full = ids.length >= SIZE_MAX;
+  const names = list.map((id) => shortName(db, id));
+  return `<div class="tlist">${list.map((id, i) => {
+    const on = ids.includes(id), r = rowOf(db, id);
+    const dup = names.indexOf(names[i]) !== names.lastIndexOf(names[i]);
+    const nato = !isAc(id) && r.country === 'CN' ? classLabel(r) : '';
+    return `<button type="button" class="trow" ${on ? 'data-rm' : 'data-add'}="${esc(id)}" aria-pressed="${on}"${(on ? ids.length < 2 : full) ? ' disabled' : ''}><span class="tc">${esc(isAc(id) ? '' : primaryType(r) ?? '')}</span><span class="tn">${esc(nato || names[i])}${dup ? `（${esc(countryInfo(r.country).name)}）` : ''}</span><span class="tk">${esc(lengthText(db, id).replace('（割れ）', ''))}</span></button>`;
+  }).join('')}</div>`;
+}
+/** 選ぶ所の HTML。pick は { country, kind }、q は打った文字（あれば結果だけを出す） */
+export function sizePickHtml(db, ids, pick, q = '') {
+  const full = ids.length >= SIZE_MAX ? `<p class="fl-note">${SIZE_MAX} つ並べています。ほかの物を足すには、どれかを外してください。</p>` : '';
+  if (norm(q).trim()) {
+    const hits = sizeSearch(db, q, [], 20);
+    return full + (hits.length ? pickRows(db, hits, ids) : '<p class="fl-note">立体のある艦級・機種に、合う名前がありません。</p>');
+  }
+  const groups = sizeGroups(db, pick.country);
+  const g = groups.find((x) => x.key === pick.kind);
+  const ctys = `<div class="ctys" role="group" aria-label="国">${COUNTRIES.map((c) => `<button type="button" class="cty" data-cty="${c.code}"${c.code === pick.country ? ' aria-current="true"' : ''}>${esc(c.name)}</button>`).join('')}</div>`;
+  if (g) return `${full}${ctys}<div class="conds"><button type="button" class="cond" data-kind="" title="種類を選び直す">${esc(g.label)}<span class="x" aria-hidden="true">×</span></button></div>${pickRows(db, g.ids, ids)}`;
+  return `${full}${ctys}<div class="paths" role="group" aria-label="種類">${groups.map((x) => `<button type="button" class="path" data-kind="${x.key}"><span class="t">${esc(x.label)}</span><span class="ex">${esc(x.ids.slice(0, 3).map((id) => shortName(db, id)).join('・'))}</span></button>`).join('')}</div>`;
 }
 /** 並べている物（× で外す。名前は艦級・機種の節へ） */
 export const sizeChosenHtml = (db, items) => `<ul class="fl-ch2">${items.map((x) => `<li><a href="${esc(hrefOf(x.model))}" title="${esc(nameOf(db, x.model))}">${esc(x.tag)}</a><button type="button" class="fl-rm" data-rm="${esc(x.model)}" aria-label="${esc(x.tag)}を外す">×</button></li>`).join('')}</ul>`;
@@ -219,13 +246,13 @@ const stageHtml = (label, more = '') => `<div class="fl-stage" tabindex="0" role
 export function fleetView() {
   return { title: '編隊', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('編隊の立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大', '<button type="button" class="fl-still" data-still hidden>動きを止める</button>')}
 <div class="fl-panel"><p class="fl-note fl-miss" role="status" hidden></p><div class="fl-ship" role="region" aria-labelledby="fl-ship-h" hidden></div><div class="fl-all">
-<div class="fl-seg" role="group" aria-label="見かた"><button type="button" data-mode="fleet" aria-pressed="true">編隊</button><button type="button" data-mode="size" aria-pressed="false">大きさ比べ</button></div>
+<div class="fl-top">${shareButton()}</div><div class="fl-seg" role="group" aria-label="見かた"><button type="button" data-mode="fleet" aria-pressed="true">編隊</button><button type="button" data-mode="size" aria-pressed="false">大きさ比べ</button></div>
 <div class="fl-mem"></div><p class="fl-note" data-note></p>
 <h2 class="fl-h">統幕の発表にある編隊</h2><div class="fl-list"></div></div></div></div>` };
 }
 export function sizeView() {
   return { title: '大きさ比べ', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('大きさ比べの立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大')}
-<div class="fl-panel"><div class="fl-all"><h2 class="fl-h">並べている物</h2><div class="fl-cho"></div>
-<h2 class="fl-h">比べる相手を足す</h2><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="艦級・航空機の名前（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label><div class="fl-hits"></div>
+<div class="fl-panel"><div class="fl-all"><div class="fl-top">${shareButton('大きさ比べ')}</div><h2 class="fl-h">並べている物</h2><div class="fl-cho"></div>
+<div class="fl-pick"><div class="fl-pick-h"><h2 class="fl-h">比べる相手を選ぶ</h2><button type="button" class="fchip" data-up>立体を見る ↑</button></div><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="名前で探す（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label><div class="fl-hits"></div></div>
 <p class="fl-note" data-note></p></div></div></div>` };
 }

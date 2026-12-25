@@ -6201,7 +6201,17 @@
         "asof": "2026-12-12"
       }
     ],
-    "note": "元データの書き方は「Rybachy submarine base」。ヴィリュチンスクとの含む関係は読んだ出典に無いので part_of を付けない"
+    "part_of": [
+      {
+        "v": "RU-place-vilyuchinsk",
+        "src": [
+          "RU-WR-VILYUCHINSK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "元データの書き方は「Rybachy submarine base」"
   },
   {
     "id": "RU-place-amur",

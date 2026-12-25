@@ -1,5 +1,7 @@
 // サイトの設定。サイト名はここだけで変える。
 export const SITE_NAME = '東アジア戦力データベース';
+// 公開の場所（共有のカードの絵と URL に使う。共有の頁は scripts/share-pages.mjs が作る）
+export const SITE_URL = 'https://eastasia-forces.pages.dev';
 // データの置き場（公開の出力では site/ と同じ階層の data/）
 export const DATA_BASE = 'data/';
 // 取り込めた写真の一覧（公開の出力の img-files.json。写真の差し替えがすぐ出るよう img/ の外に置く）

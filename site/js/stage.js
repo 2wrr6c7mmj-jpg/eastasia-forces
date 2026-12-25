@@ -3,8 +3,8 @@ import { FleetStage } from './fleet3d.js';
 import { hasWebGL, loadThree, loadModel } from './holo.js';
 import { canLineUp } from './tracks.js';
 import {
-  fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, membersHtml, shipCardHtml,
-  sizeIds, sizeStart, sizeItems, sizeHitsHtml, sizeChosenHtml, ratioText, SIZE_MAX,
+  fleetHref, sizeHref, fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, membersHtml, shipCardHtml,
+  sizeIds, sizeStart, sizeItems, sizePickHtml, sizeChosenHtml, ratioText, SIZE_MAX,
 } from './fleet.js';
 
 /**
@@ -60,6 +60,9 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
   }
   const shown = () => items.filter((x) => !bad.includes(x.key));
 
+  /** 共有する URL を、いま出している物に合わせる（番号の無い #/fleet は、後で別の編隊になる） */
+  const shareAs = (h) => { const b = $('.share-b'); if (b) b.dataset.hash = h; };
+
   // ---- 編隊 ----
   const head = (t, s) => { ttl.textContent = t; sub.textContent = s; onTitle?.(t); };
   let without = [];
@@ -80,6 +83,7 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     miss.textContent = miss.hidden ? '' : `${want ? `${fleetTitle(want)}（${fleetSub(db, want, []).split('。')[0]}）は、立体のある艦が 2 隻に届かず並べられません。` : 'この番号の通過は見つかりません。'}一番新しい編隊を出しています。`;
     const first = !cur;
     cur = next;
+    shareAs(fleetHref(cur));
     const f = fleetOf(db, cur);
     without = f.without;
     if (first || mode === 'size') mode = 'fleet';
@@ -124,6 +128,7 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     const first = !ids.length;
     ids = next;
     const list = sizeItems(db, ids);
+    shareAs(sizeHref(ids));
     html('.fl-cho', sizeChosenHtml(db, list));
     hits();
     items = list;
@@ -132,8 +137,12 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     $('[data-note]').textContent = 'どれも同じ縮尺です。艦尾（航空機は後ろの端）と床をそろえているので、艦は水面下まで見えます。';
     put(list, { mode: 'size', intro: first });
   }
+  let pick2 = null; // 選んでいる国と種類
   const sizeText = () => head('大きさ比べ', ratioText(shown()));
-  const hits = () => html('.fl-hits', sizeHitsHtml(db, ids, $('.fl-q input')?.value ?? ''));
+  const hits = () => {
+    pick2 ??= { country: db.byId.get(ids[ids.length - 1])?.country ?? 'CN', kind: null };
+    html('.fl-hits', sizePickHtml(db, ids, pick2, $('.fl-q input')?.value ?? ''));
+  };
 
   on(main, 'click', (e) => {
     const b = e.target.closest?.('button');
@@ -141,10 +150,14 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     if (b.dataset.pick !== undefined) pick(b.dataset.pick || null);
     else if (b.dataset.still !== undefined) { halt = !halt; still(); }
     else if (b.dataset.mode && cur) { mode = b.dataset.mode; closeCard(); fleetText(); if (st?.order.length) st.setMode(mode); still(); toStage(); }
-    else if (b.dataset.add && ids.length < SIZE_MAX) { const q = $('.fl-q input'); if (q) q.value = ''; const id = b.dataset.add; change([...ids, id]); focus(`[data-rm="${id}"]`); toStage(); }
-    else if (b.dataset.rm && ids.length > 1) { change(ids.filter((x) => x !== b.dataset.rm)); focus('.fl-rm', '.fl-ch2 a'); }
+    else if (b.dataset.add && ids.length < SIZE_MAX) { const id = b.dataset.add; change([...ids, id]); focus(`.fl-hits [data-rm="${id}"]`); }
+    else if (b.dataset.rm && ids.length > 1) { const id = b.dataset.rm, row = b.classList?.contains('trow'); change(ids.filter((x) => x !== id)); focus(...(row ? [`.fl-hits [data-add="${id}"]`] : ['.fl-rm', '.fl-ch2 a'])); }
+    else if (b.dataset.cty) { pick2 = { country: b.dataset.cty, kind: null }; clearQ(); hits(); focus(`[data-cty="${b.dataset.cty}"]`); }
+    else if (b.dataset.kind !== undefined) { pick2 = { ...pick2, kind: b.dataset.kind || null }; hits(); focus('.fl-hits .cond', '.fl-hits [aria-current]'); }
+    else if (b.dataset.up !== undefined) win.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
   on(main, 'input', (e) => { if (e.target.closest?.('.fl-q')) hits(); });
+  const clearQ = () => { const q = $('.fl-q input'); if (q) q.value = ''; };
   const change = (next) => { setIds(next); showSize(next); };
 
   async function update(r) {

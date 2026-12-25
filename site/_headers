@@ -11,6 +11,12 @@
 /img/*
   Cache-Control: public, max-age=2592000, immutable
 
+/s/*
+  Cache-Control: public, max-age=600
+
+/share/*
+  Cache-Control: public, max-age=86400
+
 /img-files.json
   Cache-Control: public, max-age=0, must-revalidate
 

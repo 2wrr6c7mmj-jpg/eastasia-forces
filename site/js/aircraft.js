@@ -8,8 +8,9 @@ import { AC_KIND_JA, AC_NAME_KIND_JA, AC_SPEC_FIELDS, countryInfo } from './labe
 import { nameOf, airClaims } from './db.js';
 import { galleryHtml } from './media.js';
 import { holoHtml } from './profile.js';
-import { sec, kv, claimsRow, rowNote, statusesHtml, fText, fNum, fDate, fStatus, fReading, collator, link } from './parts.js';
-import { sizeLink, fold, articleHtml, srcSummaryHtml, sideOf, claimCount, holoEstimate, articleEstimate, EST } from './book.js';
+import { kv, claimsRow, rowNote, statusesHtml, fText, fNum, fDate, fStatus, fReading, collator, link } from './parts.js';
+import { shareMark } from './share.js';
+import { sizeLink, fold, articleHtml, srcSummaryHtml, sideOf, holoEstimate, articleEstimate, EST } from './book.js';
 
 /** 国の機種（種類の順 → 名の順） */
 export function aircraftOf(db, country) {
@@ -81,7 +82,7 @@ function body(db, a) {
     factsHtml(db, a),
     galleryHtml(db.mediaFor.get(a.id), db.imgFiles),
     articleHtml(db, a.id),
-    sec('概要', kv([
+    fold('概要', kv([
       claimsRow('種類', a.kind, { fmt: (v) => esc(AC_KIND_JA[v] ?? v) }),
       claimsRow('統幕の呼び名', a.name_jso, { fmt: fText }),
       claimsRow('名前', a.name_ja, { fmt: fText }),
@@ -95,12 +96,12 @@ function body(db, a) {
       claimsRow('配備', a.in_service, { fmt: fDate }),
       claimsRow('保有', a.inventory, { fmt: fNum('機') }),
       claimsRow('生産', a.built, { fmt: fNum('機') }),
-    ]) + rowNote(a.note)),
+    ]) + rowNote(a.note), digest([AC_KIND_JA[firstValue(a.kind)], ...(a.operators ?? []).map((c) => c.v)]), 'over'),
     fold('諸元', kv(specs), specDigest(a), 'specs'),
     fold('武装', a.armament ? renderClaims(a.armament, { fmt: arm, list: true }) : '', digest((a.armament ?? []).map((c) => c.v.name)), 'arm'),
     fold('搭載機器', a.sensors ? renderClaims(a.sensors, { fmt: fText, list: true }) : '', digest((a.sensors ?? []).map((c) => c.v)), 'sens'),
     fold('派生型', a.variants ? kv(a.variants.map((c) => [c.v.name, `${esc(c.v.text)} <span class="meta">${confBadge(c.conf)}</span>`])) : '', digest((a.variants ?? []).map((c) => c.v.name)), 'var'),
-    ships.length ? sec(`載せている艦 ${ships.length}`, kv(ships.map(([c, l]) => [firstValue(c.name_local) ?? '艦級', `${link(db, c.id)} ${renderClaims(l, { fmt: (v, x) => `${esc(v.name)}${v.count !== undefined ? ` <span class="n">×${esc(numQual(numText(v.count), x.qualifier))}</span>` : ''}`, list: true })}`])), 'sec-wide').replace('<section ', '<section data-k="ships" ') : '',
+    fold(`載せている艦 ${ships.length}`, ships.length ? kv(ships.map(([c, l]) => [firstValue(c.name_local) ?? '艦級', `${link(db, c.id)} ${renderClaims(l, { fmt: (v, x) => `${esc(v.name)}${v.count !== undefined ? ` <span class="n">×${esc(numQual(numText(v.count), x.qualifier))}</span>` : ''}`, list: true })}`])) : '', digest(ships.map(([c]) => nameOf(db, c.id))), 'ships', 'sec-wide'),
     srcSummaryHtml(db, [a, db.articles?.get(a.id) ?? []], a.country),
   ]);
 }
@@ -117,14 +118,12 @@ export function locateAircraft(db, id, country) {
   return a && /-ac-/.test(a.id) && a.country === country ? { sec: id, row: id } : null;
 }
 
-/** 中身の高さの見込み（px）：[狭い画面, 広い画面]。係数の並びは EST.cls と同じ（本体・使わない・値 1 つ・写真があれば） */
-const AC_EST = { narrow: [660, 0, 39, 210], wide: [470, 0, 37, 75] };
+/** 中身の高さの見込み（px）：[狭い画面, 広い画面]。[本体, 写真があれば]。節は全部畳んであるので、値の数に依らない */
+const AC_EST = { narrow: [545, 210], wide: [329, 190] };
 function estimate(db, a) {
-  const n = claimCount([a.kind, a.name_jso ?? [], a.name_ja ?? [], a.names ?? [], a.operators ?? [], a.inventory ?? [], a.status ?? [], a.maker ?? [], a.first_flight ?? [], a.in_service ?? [], a.built ?? []]);
   const photo = (db.mediaFor.get(a.id) ?? []).length ? 1 : 0;
   const h = db.holo?.get(a.id);
-  const ships = carriersOf(db, a.id).length;
-  return ['narrow', 'wide'].map((w, i) => Math.round(AC_EST[w][0] + AC_EST[w][2] * n + AC_EST[w][3] * photo + 60 * ships + (h ? holoEstimate(h, EST.holo[w], i) : 0) + articleEstimate(db, a.id, EST.art[w])));
+  return ['narrow', 'wide'].map((w, i) => Math.round(AC_EST[w][0] + AC_EST[w][1] * photo + (h ? holoEstimate(h, EST.holo[w], i) : 0) + articleEstimate(db, a.id, EST.art[w])));
 }
 
 const listHref = (country) => esc(hashOf('aircraft', null, countryParams(country)));
@@ -137,7 +136,7 @@ ${aircraftGroups(db, country).map((g) => `<section class="bk-type"><h2 class="bk
 ${g.list.map((a) => {
     const [n, w] = estimate(db, a);
     return `<section class="bk-cls" id="${esc(a.id)}"><nav class="crumbs" aria-label="道筋"><a href="${esc(hashOf('home', null, countryParams(country)))}">${esc(info.name)}</a><span class="sep">›</span><a href="${listHref(country)}">航空機</a><span class="sep">›</span><span>${esc(g.ja)}</span></nav>
-<h3 class="bk-h"><a class="anchor" href="${esc(hrefOf(a.id))}" aria-label="この場所へのリンク">#</a><span class="bk-name">${esc(nameOf(db, a.id))}</span><span class="bk-meta">${statusesHtml(a.status)}</span></h3><div class="bk-body" data-fill="${esc(a.id)}" data-est="${n}" data-estw="${w}"></div></section>`;
+<h3 class="bk-h"><span class="bk-name">${esc(nameOf(db, a.id))}</span><span class="bk-meta">${statusesHtml(a.status)}</span>${shareMark(hrefOf(a.id), nameOf(db, a.id), a.id)}</h3><div class="bk-body" data-fill="${esc(a.id)}" data-est="${n}" data-estw="${w}"></div></section>`;
   }).join('\n')}
 </section>`).join('\n')}
 </div>`;
@@ -147,7 +146,7 @@ ${g.list.map((a) => {
 function aircraftList(db, country) {
   const groups = aircraftGroups(db, country);
   const html = `<header class="ph-head"><div class="kicker">${esc(countryInfo(country).name)}</div><h1>探す</h1></header>
-<div class="conds"><a class="cond" href="${esc(hashOf('home', null, countryParams(country)))}" title="この条件を外す">航空機から<span class="x" aria-hidden="true">×</span></a></div>
+<div class="conds"><a class="cond" href="${esc(hashOf('home', null, countryParams(country)))}" title="この条件を外す">航空機<span class="x" aria-hidden="true">×</span></a></div>
 ${groups.map((g) => `<section class="fstep"><h2>${esc(g.ja)}</h2>${rowList(g.list.map((a) => ({ href: esc(hrefOf(a.id)), name: esc(nameOf(db, a.id)), side: statusesHtml(a.status), off: firstValue(a.status) === 'retired' })))}</section>`).join('') || '<p class="none">この国の機種はまだありません</p>'}`;
   return { title: '航空機', html };
 }

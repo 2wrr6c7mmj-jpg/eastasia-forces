@@ -5,7 +5,7 @@
 import { esc, extLink, join } from './html.js';
 import { bookHref, idCountry, routeCountry, hashOf, countryParams } from './route.js';
 import { confBadge, srcLinks, renderClaims, rangeCompatible, currentValues, firstValue, nonShipborneLabel, withSourceCountry, metaHtml, fmtN, claimGroups, numQual, numText } from './claims.js';
-import { EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, COUNTRIES, DEFAULT_COUNTRY, countryInfo } from './labels.js';
+import { STATUS_JA, EQ_KIND_JA, SOURCE_KIND_JA, SPEC_FIELDS, PERF_FIELDS, COUNTRIES, DEFAULT_COUNTRY, countryInfo } from './labels.js';
 import { unitCompatible, nameOf, countryScope, eachClaim } from './db.js';
 import { galleryHtml } from './media.js';
 import { profileHtml, holoHtml, INLINE_RATIO } from './profile.js';
@@ -13,6 +13,8 @@ import {
   link, sec, kv, claimsRow, rowNote, statusesHtml, collator, fText, fNum, fDate, fRef, fStatus, fPower, fRange,
   fGear, fCapacity, fHull, fTransfer, fRangeT, fBand, fReading, fName, sortShips,
 } from './parts.js';
+import { shareMark } from './share.js';
+import { groupOfKind } from './gear.js';
 import { TRACK_COUNTRIES, hasModel } from './tracks.js';
 import { litExtra } from './lit.js';
 import { primaryType, classParts, classLabelHtml, shipLabelHtml, typeCodeHtml, eqLabelHtml, eqLabel } from './names.js';
@@ -102,11 +104,11 @@ export function claimCount(node) {
  * 係数は、全節を描いて測った高さに合わせた（本体・1 隻・値 1 つ・写真があれば）
  */
 export const EST = {
-  // 係数は 2026-12-23 の画面（要点の札と道筋・立体は幅いっぱい・写真・図の出典は畳んだ 1 行・値ごとの出典の記号は隠す・諸元・武装などは畳む・狭い画面の写真は横の帯・
+  // 本体と値の係数は、概要と個艦も畳んだ 2026-12-25 の画面で測り直した（個艦は畳んだので 1 隻あたりは 0）。下は 2026-12-23 の画面（要点の札と道筋・立体は幅いっぱい・写真・図の出典は畳んだ 1 行・値ごとの出典の記号は隠す・諸元・武装などは畳む・狭い画面の写真は横の帯・
   // 広い画面は写真が左で値が右・巻末の出典は畳む）で、7 か国の全節を幅 375px と 1280px で描いて測った高さに合わせた（最小二乗）。
   // 写真の分だけは 2026-12-22 の測り（実物と同じ縦横比の絵を置いた）を元にした見積もり。写真は狭い画面では横の帯 1 段なので、枚数でなく「あるか」で数える
-  cls: { narrow: [610, 45, 5.8, 252], wide: [500, 45, 4.1, 100] },
-  eq: { narrow: [315, 0, 56, 314], wide: [273, 0, 49, 377] },
+  cls: { narrow: [350, 0, 10.7, 252], wide: [230, 0, 3.4, 190] },
+  eq: { narrow: [296, 0, 12.8, 314], wide: [287, 0, 1.4, 377] },
   // 巻末の出典の 1 件（部は畳んであり、開いたときの場所取りに使う）
   src: { narrow: 120, wide: 112 },
   // 側面図：[図の幅, 畳んだ出典の行]。高さは 図の幅 × 図の縦横比 ＋ 畳んだ「図の出典」の行
@@ -145,9 +147,15 @@ function crumbs(db, c) {
   return `<nav class="crumbs" aria-label="道筋"><a href="${esc(hashOf('home', null, cp))}">${esc(countryInfo(c.country).title)}</a>${
     type ? `<span class="sep">›</span><a href="${esc(hashOf('find', null, { by: 'type', ...cp, type: code }))}">${esc(code)} ${esc(type.name_ja)}</a>` : ''}</nav>`;
 }
+/** 装備の見出しの上の道筋：国 → 装備の一覧 → 種類 */
+function eqCrumbs(e, country) {
+  const cp = countryParams(country);
+  const kind = firstValue(e.kind);
+  return `<nav class="crumbs" aria-label="道筋"><a href="${esc(hashOf('home', null, cp))}">${esc(countryInfo(country).title)}</a><span class="sep">›</span><a href="${esc(hashOf('find', null, { by: 'eq', ...cp }))}">装備</a><span class="sep">›</span><a href="${esc(hashOf('find', null, { by: 'eq', ...cp, g: groupOfKind(kind) }))}">${esc(EQ_KIND_JA[kind] ?? '')}</a></nav>`;
+}
 function classHead(db, c) {
   const n = (db.shipsByClass.get(c.id) ?? []).length;
-  return `${crumbs(db, c)}<h3 class="bk-h">${anchor(c.id, c.country)}<span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span></h3>`;
+  return `${crumbs(db, c)}<h3 class="bk-h"><span class="bk-name">${classLabelHtml(c)}</span><span class="bk-meta">${typeCodeHtml(db, primaryType(c))}${statusesHtml(c.status)}${n ? `<span class="bk-n">${n} 隻</span>` : ''}</span>${shareMark(bookHref(c.id, c.country), nameOf(db, c.id), c.id)}</h3>`;
 }
 
 /** 国の本の骨組みの HTML */
@@ -162,7 +170,7 @@ export function bookSkeleton(db, country = DEFAULT_COUNTRY) {
 <h2 class="bk-th">${an(`type-${g.code}`)}${g.code === OTHER ? '' : typeCodeHtml(db, g.code)}<span class="bk-tja">${esc(g.ja)}</span><span class="bk-n">${g.classes.length} 艦級</span></h2>
 ${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db, c)}<div class="bk-body" data-fill="${esc(c.id)}" ${estAttr(estimate(db, c))}></div></section>`).join('\n')}
 </section>`);
-  const eqs = eqList.map((e) => `<section class="bk-eq" id="${esc(e.id)}"><h3 class="bk-h">${an(e.id)}<span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span></h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
+  const eqs = eqList.map((e) => `<section class="bk-eq" id="${esc(e.id)}">${eqCrumbs(e, country)}<h3 class="bk-h"><span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span>${shareMark(bookHref(e.id, country), eqLabel(e), e.id)}</h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
   const n = scope.sources.length;
   return `<div class="book" id="top" data-side="${sideOf(country)}">
 <header class="ph-head"><div class="kicker">${esc(countryInfo(country).title)}</div><h1>${eqList.length ? '艦艇と装備' : '艦艇'}</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に${eqList.length ? '装備編と' : ''}出典（押すと開く）。値ごとの出典の記号は表示の設定で出せる</div></header>
@@ -203,7 +211,7 @@ export function shipLinkHtml(db, s) {
 /** 個艦の行（押すと開く。中身は開いたときに shipBody で描く） */
 export function shipRowHtml(db, s) {
   const st = currentValues(s.status);
-  return `<details class="bk-ship" id="${esc(s.id)}"${st.length && !st.includes('active') ? ' data-inactive' : ''}><summary><span class="bk-sname">${shipLabelHtml(db, s)}</span><span class="bk-meta">${statusesHtml(s.status)}</span>${anchor(s.id, s.country)}</summary><div class="bk-sbody" data-ship="${esc(s.id)}"></div></details>`;
+  return `<details class="bk-ship" id="${esc(s.id)}"${st.length && !st.includes('active') ? ' data-inactive' : ''}><summary><span class="bk-sname">${shipLabelHtml(db, s)}</span><span class="bk-meta">${statusesHtml(s.status)}</span>${shareMark(bookHref(s.id, s.country), nameOf(db, s.id), s.id)}</summary><div class="bk-sbody" data-ship="${esc(s.id)}"></div></details>`;
 }
 
 /** 艦級の節の一番上の図：立体があれば立体、無ければ側面図 */
@@ -242,7 +250,7 @@ export function srcSummaryHtml(db, records, country, label = 'この節の出典
 /**
  * 畳んだ節（艦級の諸元・武装など。初めは閉じ、見出しの横に短い要約）。開くと中身
  */
-export const fold = (title, body, digest = '', k = '') => (body ? `<details class="sec sec-fold"${k ? ` data-k="${k}"` : ''}><summary><h2>${esc(title)}</h2>${digest ? `<span class="fold-d">${digest}</span>` : ''}</summary>${body}</details>` : '');
+export const fold = (title, body, digest = '', k = '', cls = '') => (body ? `<details class="sec sec-fold${cls ? ` ${cls}` : ''}"${k ? ` data-k="${k}"` : ''}><summary><h2>${esc(title)}</h2>${digest ? `<span class="fold-d">${digest}</span>` : ''}</summary>${body}</details>` : '');
 /** 一覧の項目の数（item ごとに 1 つ） */
 const itemsN = (claims) => {
   if (!claims?.length) return '';
@@ -372,6 +380,13 @@ function factsHtml(db, c) {
   return `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この艦級の中で飛ぶ">${sizeLink(db, c.id)}${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>`;
 }
 
+/** 個艦の節の要約：状態ごとの隻数（多い順。「就役中 28・試験中 3」） */
+function shipsDigest(ships) {
+  const n = new Map();
+  for (const s of ships) for (const v of currentValues(s.status)) n.set(v, (n.get(v) ?? 0) + 1);
+  return esc([...n].sort((a, b) => b[1] - a[1]).map(([v, k]) => `${STATUS_JA[v] ?? v} ${k}`).join('・'));
+}
+
 function classBody(db, c) {
   const typeF = (v) => esc(`${v} ${db.typeByCode.get(v)?.name_ja ?? ''}`);
   const variants = db.classVariants.get(c.id) ?? [];
@@ -390,7 +405,7 @@ function classBody(db, c) {
     factsHtml(db, c),
     galleryHtml(db.mediaFor.get(c.id), db.imgFiles),
     articleHtml(db, c.id),
-    sec('概要', kv([
+    fold('概要', kv([
       claimsRow('名前', c.name_ja, { fmt: fText }),
       claimsRow('艦種', c.type, { fmt: typeF }),
       claimsRow('型式', c.name_local, { fmt: fText }),
@@ -399,7 +414,7 @@ function classBody(db, c) {
       claimsRow('状態', c.status, { fmt: fStatus, qualOn: 'from' }),
       claimsRow('派生の元', c.variant_of, { fmt: fRef(db) }),
       ['派生', variants.map((v) => link(db, v.id)).join('・')],
-    ]) + rowNote(c.note)),
+    ]) + rowNote(c.note), esc([typeF(primaryType(c) ?? ''), ...currentValues(c.status).map((v) => STATUS_JA[v] ?? v)].map((x) => x.trim()).filter(Boolean).join('・')), 'over'),
     fold('諸元', kv(specs), specDigest(c), 'specs'),
     fold('建造所', c.builders ? renderClaims(c.builders, { fmt: fRef(db), list: true }) : '', itemsN(c.builders)),
     fold('武装', c.armament ? renderClaims(c.armament, { fmt: gear, list: true, extra: litExtra(db, c.id, 'armament') }) : '', namesDigest(c.armament), 'arm'),
@@ -408,7 +423,7 @@ function classBody(db, c) {
     fold('発艦の設備', c.aviation_facilities ? renderClaims(c.aviation_facilities, { fmt: gear, list: true }) : '', itemsN(c.aviation_facilities)),
     fold('舟艇', c.boats ? renderClaims(c.boats, { fmt: gear, list: true }) : '', itemsN(c.boats)),
     fold('搭載力・補給能力', c.capacity ? renderClaims(c.capacity, { fmt: fCapacity, list: true }) : '', itemsN(c.capacity)),
-    sec(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', 'sec-wide').replace('<section ', '<section data-k="ships" '),
+    fold(`個艦 ${ships.length}`, ships.length ? `<div class="bk-ships">${sortShips(db, ships).map((s) => (homeClass(s) === c.id ? shipRowHtml(db, s) : shipLinkHtml(db, s))).join('')}</div>` : '', shipsDigest(ships), 'ships', 'sec-wide'),
     srcSummaryHtml(db, [c, db.articles?.get(c.id) ?? []], c.country),
   ]);
 }
@@ -513,6 +528,26 @@ function shipKv(db, s) {
   ]);
 }
 
+/** 装備の要点の札に出す項目（数で書ける性能。並びは性能の表の順） */
+const EQ_FACTS_MAX = 6;
+function eqFacts(db, e, nUsers) {
+  const tiles = PERF_FIELDS.filter(([k, , , shape]) => ['range', 'num', 'band'].includes(shape) && e.perf?.[k]?.length)
+    .filter(([, l], i, list) => list.findIndex((x) => x[1] === l) === i).slice(0, EQ_FACTS_MAX).map(([k, l, u, shape]) => {
+    const own = e.perf[k].filter((x) => x.role === e.perf[k][0].role);
+    const x = own[0];
+    const v = shape === 'band' ? fBand(x.v) : esc(numQual(numText(shape === 'range' ? x.v.value : x.v, u), x.qualifier));
+    return `<div class="fact"><dt>${esc(l)}</dt><dd>${v}<span class="fact-m">${confBadge(x.conf)}${claimGroups(own, { compatible: shape === 'range' ? rangeCompatible : undefined }).some((g) => g.split) ? '<span class="split-badge">割れ</span>' : ''}${x.role ? `<span class="lbl">${esc(x.role)}</span>` : ''}</span></dd></div>`;
+  });
+  if (nUsers) tiles.push(`<div class="fact"><dt>載せている艦級</dt><dd>${nUsers}</dd></div>`);
+  const go = [db.articles?.get(e.id)?.length && ['art', '解説'], Object.keys(e.perf ?? {}).length && ['specs', '性能'], nUsers && ['ships', `載せている艦級 ${nUsers}`]].filter(Boolean);
+  return go.length || tiles.length ? `<div class="facts">${go.length ? `<div class="facts-go" role="group" aria-label="この装備の中で飛ぶ">${go.map(([k, l]) => `<button type="button" data-go="${k}">${esc(l)}</button>`).join('')}</div>` : ''}${tiles.length ? `<dl class="facts-l">${tiles.join('')}</dl>` : ''}</div>` : '';
+}
+/** 性能の節の要約：数で書ける先頭の 2 つ */
+const perfDigest = (e) => esc(PERF_FIELDS.filter(([k, , , shape]) => ['range', 'num'].includes(shape) && e.perf?.[k]?.length).slice(0, 2).map(([k, l, u, shape]) => {
+  const x = e.perf[k][0];
+  return `${l} ${numQual(numText(shape === 'range' ? x.v.value : x.v, u), x.qualifier)}`;
+}).join('・'));
+
 function eqBody(db, e, country) {
   const fk = (v) => esc(EQ_KIND_JA[v] ?? v);
   const perfClaims = Object.values(e.perf ?? {}).flat();
@@ -552,10 +587,11 @@ function eqBody(db, e, country) {
   const fcUsers = db.eqFcUsers.get(e.id) ?? [];
   const variants = db.eqVariants.get(e.id) ?? [];
   return join([
+    eqFacts(db, e, byCls.size),
     galleryHtml(db.mediaFor.get(e.id), db.imgFiles),
     labels.length ? `<p class="ns-note">${labels.map((l) => `<span class="chip chip-ns">${esc(l)}</span>`).join('')}<span>の札の値は艦載型の数字ではない</span></p>` : '',
     articleHtml(db, e.id),
-    sec('概要', kv([
+    fold('概要', kv([
       claimsRow('種類', e.kind, { fmt: fk }),
       claimsRow('名前', e.name_ja, { fmt: fText }),
       claimsRow('別名', e.names, { fmt: fName, list: true }),
@@ -564,9 +600,9 @@ function eqBody(db, e, country) {
       ['派生', variants.map((v) => link(db, v.id, country)).join('・')],
       claimsRow('射撃管制レーダー', e.fire_control_radar, { fmt: fRef(db, country) }),
       ['組む砲', fcUsers.map((v) => link(db, v.id, country)).join('・')],
-    ]) + rowNote(e.note)),
-    sec('性能', kv(perfRows)),
-    sec(`載せている艦級 ${byCls.size}`, usersHtml, 'sec-wide'),
+    ]) + rowNote(e.note), esc([EQ_KIND_JA[firstValue(e.kind)], ...(e.names ?? []).map((c) => c.v.name)].filter(Boolean).slice(0, 4).join('・')), 'over'),
+    fold('性能', kv(perfRows), perfDigest(e), 'specs'),
+    fold(`載せている艦級 ${byCls.size}`, usersHtml, esc([...byCls.keys()].map((id) => nameOf(db, id)).join('・')), 'ships', 'sec-wide'),
     srcSummaryHtml(db, [e, db.articles?.get(e.id) ?? []], country),
   ]);
 }
