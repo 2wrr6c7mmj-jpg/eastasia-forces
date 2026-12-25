@@ -1,0 +1,326 @@
+{
+ "class": "CN-cls-gov-xyh10",
+ "sources": [
+  {
+   "id": "O",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China Coast Guard and Government Maritime Forces: 2024 Recognition and Identification Guide』のシルエット（向陽紅10級、右舷の側面）",
+   "url": "https://www.andrewerickson.com/2024/04/new-from-office-of-naval-intelligence-oni-2024-recognition-identification-guides-for-1-china-peoples-liberation-army-plan-2-china-coast-guard-government-maritime-forces/",
+   "license": "パブリックドメイン（米国政府の著作物）"
+  }
+ ],
+ "src": "O",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "O",
+   "conf": "B",
+   "note": "側面の高さは ONI の図。全長・全幅はデータの値。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-1",
+   "kind": "superstructure",
+   "name": "甲板室（1 段目、舷から続く壁）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "ss-2",
+   "kind": "superstructure",
+   "name": "2 段目",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "ss-3",
+   "kind": "superstructure",
+   "name": "煙突（マストの後ろ）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "ss-4",
+   "kind": "superstructure",
+   "name": "煙突の黒い上（後ろへ張り出す）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "ss-8",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は上ほど前へ傾く）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "ss-9",
+   "kind": "superstructure",
+   "name": "操舵室の屋根（ひさし）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-5",
+   "kind": "equipment",
+   "name": "煙突の排気管（後ろへ曲がる）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-6",
+   "kind": "equipment",
+   "name": "煙突の横の格子と国章の円い印",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-7",
+   "kind": "equipment",
+   "name": "煙突の後ろの垂直のはしご",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-10",
+   "kind": "equipment",
+   "name": "操舵室の窓と窓の下の縁",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-11",
+   "kind": "equipment",
+   "name": "操舵室の横の扉",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-12",
+   "kind": "equipment",
+   "name": "マスト（格子の塔）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-13",
+   "kind": "equipment",
+   "name": "マストの台・桁・柱",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-14",
+   "kind": "equipment",
+   "name": "マストの前へ張り出す台と航海レーダー",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-15",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-16",
+   "kind": "equipment",
+   "name": "操舵室の上の細い柱",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-17",
+   "kind": "equipment",
+   "name": "探照灯・見張りの器材",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-18",
+   "kind": "equipment",
+   "name": "艦尾の門形の揚収装置",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-19",
+   "kind": "equipment",
+   "name": "門形の装置の油圧の筒・滑車・踏み板",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-20",
+   "kind": "equipment",
+   "name": "門形の装置の先の、後ろへ張り出す枠",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-21",
+   "kind": "equipment",
+   "name": "後ろの甲板の大きな起重機",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-22",
+   "kind": "equipment",
+   "name": "巻き揚げ機の部屋と箱",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-23",
+   "kind": "equipment",
+   "name": "後ろの甲板の巻き揚げ機",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-24",
+   "kind": "equipment",
+   "name": "舷側の小さい起重機",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-25",
+   "kind": "equipment",
+   "name": "密閉式の救命艇と吊り柱",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-26",
+   "kind": "equipment",
+   "name": "後ろの甲板の艇",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-27",
+   "kind": "equipment",
+   "name": "前甲板の小さい起重機",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-28",
+   "kind": "equipment",
+   "name": "艦首の柱",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-29",
+   "kind": "equipment",
+   "name": "舷の船名「向阳红10」",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-30",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-31",
+   "kind": "equipment",
+   "name": "錨と舷の窪みの縁",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-32",
+   "kind": "equipment",
+   "name": "艦首の舷の壁の内の支え",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-33",
+   "kind": "equipment",
+   "name": "艦尾の係船の金物と旗竿",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-34",
+   "kind": "equipment",
+   "name": "膨張式の救命いかだ",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-35",
+   "kind": "equipment",
+   "name": "通風筒・箱形の通気口",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-36",
+   "kind": "equipment",
+   "name": "甲板室の外の階段",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-37",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-38",
+   "kind": "equipment",
+   "name": "舷の細い出っ張り（擦れ止め）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-39",
+   "kind": "equipment",
+   "name": "艦橋の前の国章の円い印",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-40",
+   "kind": "equipment",
+   "name": "手すり（船体の縁）",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-41",
+   "kind": "equipment",
+   "name": "手すり（3 段）",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-42",
+   "kind": "equipment",
+   "name": "甲板室の扉",
+   "src": "O",
+   "conf": "C"
+  },
+  {
+   "node": "eq-43",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "O",
+   "conf": "B"
+  }
+ ],
+ "note": "「向陽紅10」の姿。側面は ONI の図（門形の装置の先は艦尾より後ろへ出るが、全長に合わせて艦尾までで止めた）。幅の割り振り・左右の置き方・水面下は推定。窓・扉・手すりの数は段の形に合わせた推定"
+}

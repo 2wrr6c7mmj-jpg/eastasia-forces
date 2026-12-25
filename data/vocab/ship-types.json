@@ -67,5 +67,11 @@
   {"code": "WPS", "category": "coast_guard", "name_ja": "大型巡視船", "name_en": "Coast guard patrol ship", "local_names": {"CN": {"zh": "海警舰"}}},
   {"code": "WAGOR", "category": "coast_guard", "name_ja": "海警の調査船", "name_en": "Coast guard oceanographic research ship", "local_names": {"CN": {"zh": "海警船"}}},
   {"code": "WAG", "category": "coast_guard", "name_ja": "海警の補助船", "name_en": "Coast guard auxiliary", "local_names": {"CN": {"zh": "海警船"}}},
-  {"code": "MMFV", "category": "militia", "name_ja": "海上民兵の漁船型の船", "name_en": "Maritime militia fishing vessel", "local_names": {"CN": {"zh": "海上民兵船"}}}
+  {"code": "MMFV", "category": "militia", "name_ja": "海上民兵の漁船型の船", "name_en": "Maritime militia fishing vessel", "local_names": {"CN": {"zh": "海上民兵船"}}},
+  {"code": "GPV", "category": "government", "name_ja": "海事局の巡視船", "name_en": "Maritime safety patrol ship", "local_names": {"CN": {"zh": "海巡船"}}},
+  {"code": "GLE", "category": "government", "name_ja": "市の法執行の船", "name_en": "Municipal law enforcement ship", "local_names": {"CN": {"zh": "执法船"}}},
+  {"code": "GRS", "category": "government", "name_ja": "救助船", "name_en": "Rescue ship", "local_names": {"CN": {"zh": "救助船"}}},
+  {"code": "GIB", "category": "government", "name_ja": "砕氷観測船", "name_en": "Polar research icebreaker", "local_names": {"CN": {"zh": "极地科考船"}}},
+  {"code": "GOR", "category": "government", "name_ja": "国の調査船", "name_en": "Government research ship", "local_names": {"CN": {"zh": "科考船"}}},
+  {"code": "GTV", "category": "government", "name_ja": "大学の練習船", "name_en": "Training ship", "local_names": {"CN": {"zh": "教学实习船"}}}
 ]

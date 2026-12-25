@@ -25613,6 +25613,3254 @@
     "note": "艦橋と甲板室が後ろに、起重機のある広い甲板が前にある、小型の貨物船に似た形"
   },
   {
+    "id": "CN-cls-gov-shuhan",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡09",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuhan",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューハン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shuhan」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡09",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 13000,
+          "src": [
+            "ZK-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 10700,
+          "src": [
+            "HQ-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "設計排水量"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 165,
+          "src": [
+            "ONI-CCG-2024",
+            "ZK-HX09"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 20.6,
+          "src": [
+            "ZK-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 25,
+          "src": [
+            "ZK-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "qualifier": "min"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000,
+            "at_kn": 16
+          },
+          "src": [
+            "ZK-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 90,
+          "src": [
+            "ZK-HX09"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-shuoshi",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡01、03、06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuoshi",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シュオシー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shuoshi」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡01・03・06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 6600,
+          "src": [
+            "HQ-HX06"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡06"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 5418,
+          "src": [
+            "WE-HX01"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡01"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 128.6,
+          "src": [
+            "WE-HX01",
+            "XH-HX06"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "HQ-HX06"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡06"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 23,
+          "src": [
+            "HQ-HX06"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡06"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "HQ-HX06"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡06"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "HQ-HX06",
+            "RFA-HX03"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "HQ-HX06"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "海巡06"
+      }
+    ],
+    "note": "米海軍情報局は、艦尾の丸い海巡01 を Shuoshi I、艦尾が角ばって艇を下ろせる海巡03・06 を Shuoshi III と分ける。Shuoshi II は海警の船"
+  },
+  {
+    "id": "CN-cls-gov-shubian",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡11、31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shubian",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シュービエン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shubian」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡11・31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "2 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 3000,
+          "src": [
+            "NP-HX31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡31"
+        },
+        {
+          "v": 3240,
+          "src": [
+            "NP-HX11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡11"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 112.8,
+          "src": [
+            "NP-HX31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡31"
+        },
+        {
+          "v": 114.4,
+          "src": [
+            "NP-HX11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡11"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 13.8,
+          "src": [
+            "NP-HX31",
+            "NP-HX11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5,
+          "src": [
+            "NP-HX31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡31"
+        },
+        {
+          "v": 4.6,
+          "src": [
+            "NP-HX11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "海巡11"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "NP-HX31",
+            "NP-HX11"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6000,
+            "at_kn": 16
+          },
+          "src": [
+            "NP-HX11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡11"
+        }
+      ],
+      "crew": [
+        {
+          "v": 56,
+          "src": [
+            "NP-HX11"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "海巡11"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "NP-HX31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "海巡31"
+      },
+      {
+        "v": "CN-place-weihai-shipyard",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "海巡11"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-gov-haixun1",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡21",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Haixun I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ハイシュンⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Haixun I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡21",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 94,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-shuling",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡22",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuling",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューリン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shuling」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡22",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 88,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-weijiao",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGC。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡041",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Weijiao",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ウェイジャオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Weijiao」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡041",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 79,
+          "src": [
+            "ONI-CCG-2024",
+            "TP-HX041"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15,
+          "src": [
+            "TP-HX041"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15.03,
+          "src": [
+            "TP-HX041"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 3000
+          },
+          "src": [
+            "TP-HX041"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 20,
+          "src": [
+            "TP-HX041"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "TP-HX041"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-gov-t630b",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPG。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "60米级海巡船（630-Ⅱ）",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Type 630-II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "630-Ⅱ型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "17 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 64,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "後部に広い飛行甲板を持つ。「Type 630-II」は米海軍情報局の呼び方。全幅の資料は見つかっていない（立体は 10 m と推定）"
+  },
+  {
+    "id": "CN-cls-gov-t630a",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPG。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "60米级海巡船（630-Ⅰ）",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Type 630-I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "630-Ⅰ型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "4 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 64,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "630-Ⅱ型と同じ船体で、後部が低い作業甲板になっている。「Type 630-I」は米海軍情報局の呼び方"
+  },
+  {
+    "id": "CN-cls-gov-shuzao1",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPG。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡153 等",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuzao I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューザオⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shuzao I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡153ほか",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "6 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 61,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-shugong",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GPV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海巡103",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shugong",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューゴン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shugong」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海巡103",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 56,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-zhaohan",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GLE",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三沙执法301",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaohan",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオハン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Zhaohan」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三沙執法301",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 133.4,
+          "src": [
+            "VF-SS301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 130,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "qualifier": "approx",
+          "note": "推定と書いてある"
+        },
+        {
+          "v": 135,
+          "src": [
+            "JN-SS301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15.4,
+          "src": [
+            "VF-SS301"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 4.4,
+          "src": [
+            "VF-SS301"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "船の位置の信号に書かれた喫水"
+        }
+      ]
+    },
+    "note": "総トン数は 4,242。Janes は 3,000 トン級と書く"
+  },
+  {
+    "id": "CN-cls-gov-zhaojunm",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GLE",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三沙执法101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaojun Mod",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三沙執法101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 2600,
+          "src": [
+            "SC-SANSHA1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "「三沙市綜合執法1号」の値"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 97.5,
+          "src": [
+            "SC-SANSHA1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "「三沙市綜合執法1号」の値。立体はこの長さ"
+        },
+        {
+          "v": 102,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14,
+          "src": [
+            "SC-SANSHA1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "「三沙市綜合執法1号」の値"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 22,
+          "src": [
+            "SC-SANSHA1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "「三沙市綜合執法1号」の値"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 6000
+          },
+          "src": [
+            "SC-SANSHA1"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "「三沙市綜合執法1号」の値"
+        }
+      ]
+    },
+    "note": "2015 年に就役した「三沙市綜合執法1号」と同じ船とみられるが、名の変更を書いた資料は見つかっていない。海警のジャオジュン級（718B型）に近い形"
+  },
+  {
+    "id": "CN-cls-gov-zhaotim2",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GLE",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WPS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三沙执法201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Zhaotim II",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "ジャオティムⅡ",
+        "src": [
+          "EST-OPS"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "ピンインに無い綴りなので、規則でなく綴りのまま写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三沙執法201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 85,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "ガイドは番号を「201（可能性）」と書く。海警のジャオティム級に近い形"
+  },
+  {
+    "id": "CN-cls-gov-jiu101",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GRS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WARS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海救101型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Hai Jiu 101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海救101型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 109,
+          "src": [
+            "VF-NHJ101"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救101"
+        },
+        {
+          "v": {
+            "min": 117,
+            "max": 120
+          },
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "VF-NHJ101"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救101"
+        }
+      ],
+      "power": [
+        {
+          "v": {
+            "value": 14000,
+            "unit": "kW"
+          },
+          "src": [
+            "ML-NHJ101"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救101"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "VF-NHJ101"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "南海救101"
+      }
+    ],
+    "note": "南海救101 は艦首の側に、北海救101 と東海救101 は艦尾の側に飛行甲板を持つ。立体は南海救101 の姿"
+  },
+  {
+    "id": "CN-cls-gov-jiu111",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GRS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WARS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海救111型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Hai Jiu 111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海救111型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "21 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 98,
+          "src": [
+            "SS-NHJ111"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救111"
+        },
+        {
+          "v": {
+            "min": 97,
+            "max": 99
+          },
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 15,
+          "src": [
+            "SS-NHJ111"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救111"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 6,
+          "src": [
+            "SS-NHJ111"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "南海救111"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "SS-NHJ111"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "南海救111"
+      }
+    ],
+    "note": "111・112・117〜119 は前期、113・115・116 は飛行甲板を持つ後期の船。立体は前期の姿"
+  },
+  {
+    "id": "CN-cls-gov-jiu201",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GRS",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WARS。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海救201型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Hai Jiu 201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海救201型",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "11 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 50,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "2 つの胴を持つ高速の救助船（双胴船）。全幅は 13 m とする船舶の一覧があるが、裏付けが弱いので諸元に入れていない"
+  },
+  {
+    "id": "CN-cls-gov-xuelong",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GIB",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAG。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "雪龙",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Ivan Papanin",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "雪龍",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 21025,
+          "src": [
+            "GC-XL",
+            "WZ-XL"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 167,
+          "src": [
+            "ONI-CCG-2024",
+            "GC-XL"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 22.6,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 9,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 8,
+          "src": [
+            "WZ-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 17.9,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 20000
+          },
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "crew": [
+        {
+          "v": 120,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "観測隊員を含む定員"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "UA-place-kherson",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "米海軍情報局は、元のソ連の設計の名で Ivan Papanin 級と呼ぶ"
+  },
+  {
+    "id": "CN-cls-gov-xuelong2",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GIB",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGB。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "雪龙2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Xue Long 2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "雪龍2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 13996,
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 122.5,
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 120,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 22.32,
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 7.85,
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": {
+            "min": 12,
+            "max": 15
+          },
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "巡航"
+        },
+        {
+          "v": 18,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "最大"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 20000
+          },
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "BJ-XL2"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "crew": [
+        {
+          "v": 101,
+          "src": [
+            "GC-XL"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "観測隊員を含む定員"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "BJ-XL2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-gov-jidi",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GIB",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGB。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "极地",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Ji Di",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "極地",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 89.95,
+          "src": [
+            "XH-JD"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 90,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.8,
+          "src": [
+            "XH-JD"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 15,
+          "src": [
+            "XH-JD"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "総トン数は約 4,600"
+  },
+  {
+    "id": "CN-cls-gov-kexue",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "科学、向阳红01、03",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Kexue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "科学・向陽紅01・03",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "3 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 4980,
+          "src": [
+            "CF-XYH01"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅01"
+        }
+      ],
+      "displacement_t": [
+        {
+          "v": 4711,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "科学"
+        },
+        {
+          "v": 4800,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "向陽紅01"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 99.8,
+          "src": [
+            "RH-RV",
+            "CF-XYH01"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 99.6,
+          "src": [
+            "FG-XYH03"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "向陽紅03"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.8,
+          "src": [
+            "RH-RV",
+            "CF-XYH01",
+            "FG-XYH03"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.6,
+          "src": [
+            "RH-RV",
+            "CF-XYH01",
+            "FG-XYH03"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 15000
+          },
+          "src": [
+            "CF-XYH01",
+            "FG-XYH03"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": {
+            "nmi": 18000
+          },
+          "src": [
+            "GM-XYH01"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "2026 年の改修の後の向陽紅01"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "FG-XYH03"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅03"
+        },
+        {
+          "v": 70,
+          "src": [
+            "GM-XYH01"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "role": "2026 年の改修の後の向陽紅01"
+        }
+      ],
+      "crew": [
+        {
+          "v": 80,
+          "src": [
+            "CF-XYH01",
+            "FG-XYH03"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25",
+          "note": "研究者を含む定員"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "CF-XYH01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "向陽紅01"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-gov-yanse",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "向阳红22、31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Yanse",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "イエンソー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Yanse」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "向陽紅22・31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "2 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 3950,
+          "src": [
+            "TP-XYH31"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅31。出典は「3,950 トン」とだけ書く"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 89,
+          "src": [
+            "ONI-CCG-2024",
+            "SH-XYH22",
+            "TP-XYH31"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 18,
+          "src": [
+            "MIIT-XYH22",
+            "TP-XYH31"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 16,
+          "src": [
+            "MIIT-XYH22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅22"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "MIIT-XYH22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅22"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "MIIT-XYH22"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "向陽紅22"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "MIIT-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "向陽紅22"
+      }
+    ]
+  },
+  {
+    "id": "CN-cls-gov-shucha1",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海测3301、向阳红19",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shucha I",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューチャーⅠ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shucha I」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海測3301・向陽紅19",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "2 隻"
+      }
+    ],
+    "specs": {
+      "length_m": [
+        {
+          "v": 98,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "海警のシューチャーⅡ級と同じ家族の船"
+  },
+  {
+    "id": "CN-cls-gov-tansuo",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "探索一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Tan Suo Yi Hao",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "探索一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 6250,
+          "src": [
+            "CAS-TS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 94.45,
+          "src": [
+            "CAS-TS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 95,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.9,
+          "src": [
+            "CAS-TS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "CAS-TS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "endurance_days": [
+        {
+          "v": 60,
+          "src": [
+            "CAS-TS1"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-xyh6",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "向阳红06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Xiang Yang Hong 6",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "向陽紅06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 4900,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 91,
+          "src": [
+            "ONI-CCG-2024",
+            "RH-RV"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 14.7,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-xyh10",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "向阳红10",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Xiang Yang Hong 10",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "向陽紅10",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 4502,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 93,
+          "src": [
+            "ONI-CCG-2024",
+            "RH-RV"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17.4,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-cls-gov-dayang",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大洋一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Pulkovskiy Meridian",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大洋一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 5600,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 104.5,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 105,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "qualifier": "approx"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 16,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.6,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "米海軍情報局は、元のソ連の設計の名で Pulkovskiy Meridian 級と呼び、農業の研究機関の「南鋒」と「北斗」も似た形と書く。この 2 隻は入れていない"
+  },
+  {
+    "id": "CN-cls-gov-shuyou2",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GOR",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAGOR。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "科学三号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Shuyou",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato_ja": [
+      {
+        "v": "シューヨウ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の呼び名「Shuyou」を運営が規則で写した"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "科学三号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 1106,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 73.3,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 72,
+          "src": [
+            "ONI-CCG-2024"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 10.2,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 3.4,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "note": "海警にも同じ呼び名（Shuyou）の船がある"
+  },
+  {
+    "id": "CN-cls-gov-yukun",
+    "country": "CN",
+    "service": "government",
+    "type": [
+      {
+        "v": "GTV",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "米海軍情報局の記号は WAXT。ここでは公船の区分の記号を使う"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "育鲲",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_nato": [
+      {
+        "v": "Kanbo",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "育鯤",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "1 隻"
+      }
+    ],
+    "specs": {
+      "displacement_t": [
+        {
+          "v": 6000,
+          "src": [
+            "RH-RV"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "別の出典は 6,000 を総トン数と書く"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 116,
+          "src": [
+            "ONI-CCG-2024",
+            "RH-RV",
+            "CS-YK"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 18,
+          "src": [
+            "RH-RV",
+            "CS-YK"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "draft_m": [
+        {
+          "v": 5.4,
+          "src": [
+            "RH-RV",
+            "CS-YK"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 18,
+          "src": [
+            "CS-YK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ],
+      "range": [
+        {
+          "v": {
+            "nmi": 10000
+          },
+          "src": [
+            "CS-YK"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "CS-YK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
     "id": "JP-cls-mogami",
     "country": "JP",
     "service": "navy",

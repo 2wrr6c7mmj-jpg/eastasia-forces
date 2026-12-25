@@ -58701,6 +58701,4675 @@
     ]
   },
   {
+    "id": "CN-ship-gov-haixun-09",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuhan",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "09",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ZK-HX09"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2021-10-23",
+        "note": "船隊に加わった日"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-guangdong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-01",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuoshi",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "01",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WE-HX01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2013-04",
+        "note": "引き渡しの月（4 月末）"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2012-07-28",
+        "src": [
+          "WE-HX01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shanghai",
+        "src": [
+          "WE-HX01",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-03",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuoshi",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "03",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-06",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuoshi",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "HQ-HX06"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2022-07-11",
+        "note": "福建省の平潭で船隊に加わった日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "HQ-HX06"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-fujian",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-11",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shubian",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "11",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2009-09-28"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-weihai-shipyard",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2009-02-28",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shandong",
+        "src": [
+          "WE-MSA",
+          "DZ-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-31",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shubian",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "NP-HX31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2005-02-22"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "NP-HX31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2004",
+        "src": [
+          "NP-HX31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-guangdong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-21",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-haixun1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "21",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-22",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuling",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "22",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-zhejiang",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-041",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-weijiao",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "041",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "TP-HX041"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2024-08-09",
+        "note": "秦皇島で引き渡された日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "TP-HX041"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hebei",
+        "src": [
+          "TP-HX041",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-012",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "012",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shanghai",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-156",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "156",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-168",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "168",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0302",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0302",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-liaoning",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は大連と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0491",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0491",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hebei",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は曹妃甸と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0492",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0492",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hebei",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0522",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0522",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shandong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は煙台と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0581",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0581",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shandong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は日照と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0591",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0591",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shandong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は威海と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0735",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0735",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-zhejiang",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は舟山と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0806",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0806",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-fujian",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は泉州と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1001",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1001",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-guangxi",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は欽州と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1103",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1103",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は三亜と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1108",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1108",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は八所と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1109",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1109",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1110",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1110",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-1111",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630b",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "1111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は洋浦と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-063",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630a",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "063",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "英語版 Wikipedia の写しは 053 と書く"
+  },
+  {
+    "id": "CN-ship-gov-haixun-154",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630a",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "154",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0571",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630a",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0571",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-shandong",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は青島と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0751",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-t630a",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0751",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-zhejiang",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は台州と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-089",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "089",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-jiangsu",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-113",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "113",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-132",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "132",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-153",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "153",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-183",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "183",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-hainan",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は海口と書く"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-haixun-0691",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuzao1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "0691",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa-jiangsu",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "出典は南通と書く"
+      }
+    ],
+    "note": "米海軍情報局は旧番号を 101 と書く"
+  },
+  {
+    "id": "CN-ship-gov-haixun-103",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shugong",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "103",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海巡"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-sansha-301",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-zhaohan",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "301",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "三沙執法"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-sansha",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "2026-07-08 の衛星画像で、西沙諸島の永楽環礁の羚羊礁にいた（Janes）"
+  },
+  {
+    "id": "CN-ship-gov-sansha-101",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-zhaojunm",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "101",
+        "src": [
+          "ONI-CCG-2024",
+          "SCMP-SS101"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "三沙執法"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-sansha",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-sansha-201",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-zhaotim2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "prefix": "三沙執法",
+        "note": "ガイドは「201（可能性）」と書く"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-sansha",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-101",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "艦尾の側に飛行甲板を持つ"
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-101",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "艦尾の側に飛行甲板を持つ"
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-101",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "101",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "VF-NHJ101"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2007",
+        "note": "建造の年"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "VF-NHJ101"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "艦首の側に飛行甲板を持つ"
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-111",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-112",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "112",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-117",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "117",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-118",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "118",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-119",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "119",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-113",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "113",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-115",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "115",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-116",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "116",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-111",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-112",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "112",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-117",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "117",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-118",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "118",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-113",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "113",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-115",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "115",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-116",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "116",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-111",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "SS-NHJ111"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2006",
+        "note": "建造の年"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-huangpu-shipyard",
+        "src": [
+          "SS-NHJ111"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-112",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "112",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-117",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "117",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-113",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "113",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-115",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "115",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-116",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu111",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "116",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "飛行甲板を持つ後期の船"
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-201",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-202",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "202",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-beihaijiu-203",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "203",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "北海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-beihai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-201",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-202",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "202",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-203",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "203",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-donghaijiu-204",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "204",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "東海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-donghai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-201",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-202",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "202",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-203",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "203",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-nanhaijiu-204",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jiu201",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "204",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "南海救"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-rescue-nanhai",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xuelong",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-xuelong",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "雪龍",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "雪龙",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "シュエロン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Xuělóng",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "1993-03-25",
+        "note": "観測船への改造が終わった日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "UA-place-kherson",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-pric",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xuelong2",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-xuelong2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "雪龍2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "雪龙2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "シュエロン2",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Xuělóng 2",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "BJ-XL2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2019-07-11",
+        "note": "引き渡しの日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "BJ-XL2"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-pric",
+        "src": [
+          "GC-XL"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-jidi",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-jidi",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "極地",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "极地",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ジーディー",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Jídì",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "XH-JD"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2024-06-24",
+        "note": "引き渡しの日"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "XH-JD"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-kexue",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-kexue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "科学",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "科学",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "コーシュエ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Kēxué",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2012",
+        "note": "表の年の欄"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-cas-io",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-01",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-kexue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "01",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "CF-XYH01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2016-06-18",
+        "note": "引き渡しの日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "CF-XYH01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "laid_down": [
+      {
+        "v": "2013-06-28",
+        "src": [
+          "CF-XYH01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2015-09-22",
+        "src": [
+          "CF-XYH01"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-fio",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-03",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-kexue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "03",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2016-03-26",
+        "note": "厦門での引き渡しの日"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-tio",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-22",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-yanse",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "22",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2019-12-03",
+        "note": "引き渡しの日"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "MIIT-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-east",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-31",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-yanse",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "31",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2022-03-10",
+        "note": "船隊に加わった日"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-south",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-19",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shucha1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "19",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "持ち主の機関は分からない"
+      }
+    ],
+    "note": "米海軍情報局は旧番号を 2350 と書く"
+  },
+  {
+    "id": "CN-ship-gov-haice-3301",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shucha1",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "3301",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "海測"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "持ち主の機関は分からない"
+      }
+    ],
+    "note": "米海軍情報局は旧番号を 3383 と書く"
+  },
+  {
+    "id": "CN-ship-gov-tansuo1",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-tansuo",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "探索一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "探索一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "タンスオ・イーハオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Tànsuǒ Yīhào",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2016-05-05",
+        "note": "調査船への改造が終わった日"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-cas-idsse",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "改造の前は「海洋石油299」"
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-06",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-xyh6",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "06",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-north",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "「中国海監19」の名も持つ"
+  },
+  {
+    "id": "CN-ship-gov-xiangyanghong-10",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-xyh10",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "hull_numbers": [
+      {
+        "v": "10",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25",
+        "prefix": "向陽紅"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2014",
+        "note": "表の年の欄"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-sio",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-dayang1",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-dayang",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大洋一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大洋一号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ダーヤン・イーハオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Dàyáng Yīhào",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-mnr-comra",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-kexue3",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-shuyou2",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "科学三号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "科学三号",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "コーシュエ・サンハオ",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Kēxué Sānhào",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2005",
+        "note": "表の年の欄"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-cas-io",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-ship-gov-yukun",
+    "country": "CN",
+    "service": "government",
+    "class": [
+      {
+        "v": "CN-cls-gov-yukun",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "育鯤",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "育鲲",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja_kana": [
+      {
+        "v": "ユークン",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_pinyin": [
+      {
+        "v": "Yùkūn",
+        "src": [
+          "OPS-KANA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "status": [
+      {
+        "v": "active",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "from": "2008",
+        "note": "引き渡しの年"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-wuchang-shipyard",
+        "src": [
+          "CS-YK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2006-11",
+        "src": [
+          "CS-YK"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "unit": [
+      {
+        "v": "CN-unit-gov-dmu",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
     "id": "JP-ship-1-mogami",
     "country": "JP",
     "service": "navy",

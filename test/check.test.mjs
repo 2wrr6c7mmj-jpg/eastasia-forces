@@ -377,14 +377,14 @@ test('部隊：上の部隊が別の国なら弾く', () => {
   expectError(d, '上の部隊が別の国');
 });
 
-test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan、海警は CN-unit-ccg、海上民兵は CN-unit-militia）に着く', () => {
+test('5：data/ の部隊はどれも上をたどると自国の海軍（中国は CN-unit-plan、海警は CN-unit-ccg、海上民兵は CN-unit-militia、公船は CN-unit-gov）に着く', () => {
   const { data } = loadData(join(ROOT, 'data'));
   const byId = new Map(data.units.map((u) => [u.id, u]));
   const navy = { CN: 'CN-unit-plan', JP: 'JP-unit-jmsdf', TW: 'TW-unit-rocn', KR: 'KR-unit-rokn', KP: 'KP-unit-kpn', RU: 'RU-unit-vmf', US: 'US-unit-usn' };
   for (const u of data.units) {
     let x = u;
     for (let n = 0; n < 20 && x.parent; n++) x = byId.get(x.parent[0].v);
-    assert.equal(x.id, { coast_guard: 'CN-unit-ccg', militia: 'CN-unit-militia' }[u.service] ?? navy[u.country], `${u.id} が最上位の部隊に着かない`);
+    assert.equal(x.id, { coast_guard: 'CN-unit-ccg', militia: 'CN-unit-militia', government: 'CN-unit-gov' }[u.service] ?? navy[u.country], `${u.id} が最上位の部隊に着かない`);
   }
 });
 
@@ -1664,7 +1664,7 @@ test('6：data/ の建造所はどれも造船所（kind: shipyard）を指し�
   for (const p of yards.values()) assert.ok(!p.coords, `${p.id} に座標がある`);
   // 中国の艦級の建造所（中国の造船所と、ソ連時代のロシア・ウクライナの造船所）
   const cnYards = new Set(data.classes.filter((c) => c.country === 'CN').flatMap((c) => (c.builders ?? []).map((b) => b.v)));
-  assert.equal(cnYards.size, 27);
+  assert.equal(cnYards.size, 28);
 });
 
 test('6：data/ の派生の艦級は、元データが分けて書いた値だけを持つ', () => {
@@ -2922,14 +2922,14 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の中国の写真とロシアの装備の写真は 132 枚で、艦級 50・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚、2026-12-24 に海警の写真 7 枚を足した）', () => {
+test('10：data/ の中国の写真とロシアの装備の写真は 133 枚で、艦級 51・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚、2026-12-24 に海警の写真 7 枚、2026-12-25 に海巡31 の写真 1 枚を足した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => (m.country === 'CN' && !m.id.startsWith('CN-img-ac-')) || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.length, 132);
+  assert.equal(d.media.length, 133);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
-  assert.equal(cls.size, 50);
+  assert.equal(cls.size, 51);
   assert.equal(eq.size, 39);
 });
 
@@ -3019,10 +3019,10 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
   assert.ok(m.modification.includes('透かし'));
 });
 
-test('10：data/ の個艦は、写真で読んだ艦番号のある 54 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
+test('10：data/ の個艦は、写真で読んだ艦番号のある 55 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 54);
+  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 55);
   for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
     'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
     const m = media(d, id);
@@ -3377,7 +3377,7 @@ test('data/：055 の CG の注記に CMSI の報告（出典にできなかっ�
   assert.match(d.sources.find((x) => x.id === 'MOD-WP2018').note, /web\.archive\.org/);
 });
 
-test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助艦艇 → 海警 → 海上民兵の順。海警・海上民兵の艦種は同じ名の軍種の艦級だけが使う', () => {
+test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助艦艇 → 海警 → 海上民兵 → 公船の順。海警・海上民兵・公船の艦種は同じ名の軍種の艦級だけが使う', () => {
   const d = dataNow();
   const cats = d.shipTypes.map((t) => t.category);
   assert.equal(cats.indexOf('auxiliary'), d.shipTypes.findIndex((t) => t.code === 'LHA'), '補助艦艇は LHA から');
@@ -3418,6 +3418,16 @@ test('艦種の区分：どの艦種も区分を持ち、戦闘艦艇 → 補助
   const lateCg = dataNow();
   lateCg.shipTypes.push({ ...lateCg.shipTypes.find((t) => t.code === 'WPS'), code: 'WPX' });
   expectError(lateCg, '海警の WPX が海上民兵（MMFV から）の後にある');
+  // 公船の艦種は公船だけ。海警の記号と取り違えても誤り
+  const gov = dataNow();
+  clsOf(gov, 'CN-cls-gov-shuoshi').type[0].v = 'WPS';
+  expectError(gov, '艦種 WPS の区分と軍種（government）が合わない：CN-cls-gov-shuoshi');
+  const gor = dataNow();
+  clsOf(gor, 'CN-cls-ccg-zhaotou').type[0].v = 'GPV';
+  expectError(gor, '艦種 GPV の区分と軍種（coast_guard）が合わない：CN-cls-ccg-zhaotou');
+  const lateMil = dataNow();
+  lateMil.shipTypes.push({ ...lateMil.shipTypes.find((t) => t.code === 'MMFV'), code: 'MMX' });
+  expectError(lateMil, '海上民兵の MMX が公船（GPV から）の後にある');
 });
 
 // ---- 艦級の解説（articles/<国>.json） ----

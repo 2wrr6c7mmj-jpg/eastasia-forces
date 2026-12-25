@@ -3748,6 +3748,1371 @@
     "note": "三沙警備区の下にある。船は、2015 年 2 月にできた市の国有企業「三沙市漁業発展有限公司」が持つ"
   },
   {
+    "id": "CN-unit-gov",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "公船の総称",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国の公船",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国公务船",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "海軍・海警・海上民兵のほかの、国の機関と市が持つ船をまとめた。1 つの部隊ではない"
+  },
+  {
+    "id": "CN-unit-gov-msa",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "国の機関",
+        "src": [
+          "ONI-CCG-2024",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国海事局",
+        "src": [
+          "ONI-CCG-2024",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国海事局",
+        "src": [
+          "ONI-CCG-2024",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "ONI-CCG-2024",
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "船の安全・航路・汚染の取り締まりをする。船の名は「海巡」。海警とは別の機関"
+  },
+  {
+    "id": "CN-unit-gov-msa-shanghai",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "上海海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "上海海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-hainan",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "海南海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "海南海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-fujian",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "福建海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "福建海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-guangdong",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広東海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "广东海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-shandong",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "山東海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "山东海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-zhejiang",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "浙江海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "浙江海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-hebei",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "河北海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "河北海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-msa-liaoning",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "遼寧海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "辽宁海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "出典は管内の港の名で書く"
+  },
+  {
+    "id": "CN-unit-gov-msa-guangxi",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "広西海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "广西海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "出典は管内の港の名で書く"
+  },
+  {
+    "id": "CN-unit-gov-msa-jiangsu",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "地方の海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "江蘇海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "江苏海事局",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-msa",
+        "src": [
+          "WE-MSA"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-rescue",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "国の機関",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "北海・東海・南海の 3 つの救助局がある。船の名は「北海救」「東海救」「南海救」"
+  },
+  {
+    "id": "CN-unit-gov-rescue-beihai",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "北海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "北海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-rescue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-rescue-donghai",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "東海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "东海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-rescue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-rescue-nanhai",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "南海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "南海救助局",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-rescue",
+        "src": [
+          "ONI-CCG-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "国の機関",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "自然資源部",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "海洋の調査と管理を受け持つ。2018 年までの国家海洋局の船を引き継いだ"
+  },
+  {
+    "id": "CN-unit-gov-mnr-north",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "局",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "自然資源部 北海局",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部北海局",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-east",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "局",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "自然資源部 東海局",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部东海局",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "SH-XYH22"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-south",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "局",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "自然資源部 南海局",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部南海局",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "MNR-XYH31"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-fio",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第一海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部第一海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-sio",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第二海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部第二海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-tio",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究所",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "第三海洋研究所",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "自然资源部第三海洋研究所",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "FG-XYH03"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-mnr-pric",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究機関",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国極地研究中心",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国极地研究中心",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "WZ-XL"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "南極・北極の観測隊の船を運航する"
+  },
+  {
+    "id": "CN-unit-gov-mnr-comra",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "協会",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国大洋協会",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国大洋矿产资源研究开发协会",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-mnr",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "深海の鉱物資源を調べる"
+  },
+  {
+    "id": "CN-unit-gov-cas",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "国の機関",
+        "src": [
+          "CAS-TS1",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国科学院",
+        "src": [
+          "CAS-TS1",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国科学院",
+        "src": [
+          "CAS-TS1",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "CAS-TS1",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-cas-io",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国科学院 海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国科学院海洋研究所",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-cas",
+        "src": [
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-cas-idsse",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "研究所",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国科学院 深海科学・工程研究所",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国科学院深海科学与工程研究所",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov-cas",
+        "src": [
+          "CAS-TS1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-dmu",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "大学",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "大連海事大学",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "大连海事大学",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "CS-YK",
+          "RH-RV"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "CN-unit-gov-sansha",
+    "country": "CN",
+    "service": "government",
+    "echelon": [
+      {
+        "v": "市",
+        "src": [
+          "ONI-CCG-2024",
+          "SC-SANSHA1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三沙市",
+        "src": [
+          "ONI-CCG-2024",
+          "SC-SANSHA1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三沙市",
+        "src": [
+          "ONI-CCG-2024",
+          "SC-SANSHA1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-gov",
+        "src": [
+          "ONI-CCG-2024",
+          "SC-SANSHA1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "海南省の市。南シナ海の島を管轄すると中国が主張し、法執行の船「三沙執法」を持つ"
+  },
+  {
     "id": "JP-unit-jmsdf",
     "country": "JP",
     "service": "navy",

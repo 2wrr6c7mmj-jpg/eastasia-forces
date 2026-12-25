@@ -188,6 +188,7 @@ export const TOP_UNITS = [
   'CN-unit-plan',
   'CN-unit-ccg',
   'CN-unit-militia',
+  'CN-unit-gov',
   'JP-unit-jmsdf',
   'TW-unit-rocn',
   'KR-unit-rokn',
@@ -514,9 +515,9 @@ export function checkData(data, files = {}, options = {}) {
     else if (s.retrieved > now) err('sources', `/${i}/retrieved`, `未来の日付：${s.retrieved}`);
   });
 
-  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）→ 海上民兵（militia）の順
+  // 3. 艦種の記号が重ならない。区分は戦闘艦艇（combatant）→ 補助艦艇（auxiliary）→ 海警（coast_guard）→ 海上民兵（militia）→ 公船（government）の順
   const typeCodes = new Set();
-  const CATS = [['combatant', '戦闘艦艇'], ['auxiliary', '補助艦艇'], ['coast_guard', '海警'], ['militia', '海上民兵']];
+  const CATS = [['combatant', '戦闘艦艇'], ['auxiliary', '補助艦艇'], ['coast_guard', '海警'], ['militia', '海上民兵'], ['government', '公船']];
   const firstOf = new Map();
   data.shipTypes.forEach((t, i) => {
     if (typeCodes.has(t.code)) err('shipTypes', `/${i}/code`, `艦種の記号が重なる：${t.code}`);
@@ -526,8 +527,8 @@ export function checkData(data, files = {}, options = {}) {
     if (later) err('shipTypes', `/${i}/category`, `${CATS[at][1]}の ${t.code} が${later[1]}（${firstOf.get(later[0])} から）の後にある`);
     if (!firstOf.has(t.category)) firstOf.set(t.category, t.code);
   });
-  // 海警・海上民兵の艦種は同じ名の軍種の艦級だけが、ほかの艦種は海警・海上民兵でない艦級だけが使う
-  const OWN = ['coast_guard', 'militia'];
+  // 海警・海上民兵・公船の艦種は同じ名の軍種の艦級だけが、ほかの艦種はそのどれでもない艦級だけが使う
+  const OWN = ['coast_guard', 'militia', 'government'];
   const own = (s) => (OWN.includes(s) ? s : '');
   const catOf = new Map(data.shipTypes.map((t) => [t.code, t.category]));
   data.classes.forEach((c, i) => {

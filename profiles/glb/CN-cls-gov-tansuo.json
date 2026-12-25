@@ -1,0 +1,333 @@
+{
+ "class": "CN-cls-gov-tansuo",
+ "sources": [
+  {
+   "id": "O",
+   "kind": "drawing",
+   "name": "米海軍情報局（ONI）『China Coast Guard and Government Maritime Forces: 2024 Recognition and Identification Guide』のシルエット（探索一号級、右舷の側面）",
+   "url": "https://www.andrewerickson.com/2024/04/new-from-office-of-naval-intelligence-oni-2024-recognition-identification-guides-for-1-china-peoples-liberation-army-plan-2-china-coast-guard-government-maritime-forces/",
+   "license": "パブリックドメイン（米国政府の著作物）"
+  },
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "「探索一号」の左舷の真横の写真（中国科学院深海科学与工程研究所の頁の上の絵）",
+   "url": "https://idsse.cas.cn/yjjz2015/2016/201605/t20160517_4603411.html",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "A",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "O",
+   "conf": "B",
+   "note": "側面の高さは ONI の図、形は写真（P1・見比べの写真）。全長・全幅はデータの値。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-1",
+   "kind": "superstructure",
+   "name": "後ろの甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-2",
+   "kind": "superstructure",
+   "name": "中ほどの低い甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-3",
+   "kind": "superstructure",
+   "name": "艦首まで流れ落ちる前の甲板室（波を切る形）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-5",
+   "kind": "superstructure",
+   "name": "操舵室（前後に窓、角を切った平面）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-6",
+   "kind": "superstructure",
+   "name": "操舵室の屋根のひさし",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-8",
+   "kind": "superstructure",
+   "name": "後ろへ傾く煙突（左右 2 本）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-9",
+   "kind": "superstructure",
+   "name": "煙突の黒いひさし",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-11",
+   "kind": "superstructure",
+   "name": "後ろへ傾く煙突（左右 2 本）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-12",
+   "kind": "superstructure",
+   "name": "煙突の黒いひさし",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-14",
+   "kind": "superstructure",
+   "name": "マストの下の段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-20",
+   "kind": "superstructure",
+   "name": "後ろの管制所",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-4",
+   "kind": "equipment",
+   "name": "前の甲板室の窓の列",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-7",
+   "kind": "equipment",
+   "name": "操舵室の窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-10",
+   "kind": "equipment",
+   "name": "煙突の章と排気管",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-13",
+   "kind": "equipment",
+   "name": "煙突の章と排気管",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-15",
+   "kind": "equipment",
+   "name": "マスト（格子の塔）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-16",
+   "kind": "equipment",
+   "name": "マストの台・柱・4 段の桁",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-17",
+   "kind": "equipment",
+   "name": "マストの前へ張り出す台と航海レーダー",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-18",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-19",
+   "kind": "equipment",
+   "name": "探照灯・見張りの器材",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-21",
+   "kind": "equipment",
+   "name": "後ろの管制所の窓と衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-22",
+   "kind": "equipment",
+   "name": "潜水艇を揚げる大きな門形の装置",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-23",
+   "kind": "equipment",
+   "name": "艦尾の白い作業の枠",
+   "src": "O",
+   "conf": "B"
+  },
+  {
+   "node": "eq-24",
+   "kind": "equipment",
+   "name": "後ろの甲板の起重機",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-25",
+   "kind": "equipment",
+   "name": "腕を受ける柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-26",
+   "kind": "equipment",
+   "name": "後ろの甲板の箱（取り外せる実験室）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-27",
+   "kind": "equipment",
+   "name": "後ろの甲板の巻き揚げ機",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-28",
+   "kind": "equipment",
+   "name": "潜水艇を載せる台車と軌条",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-29",
+   "kind": "equipment",
+   "name": "密閉式の救命艇と吊り柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-30",
+   "kind": "equipment",
+   "name": "屋根の橙色の作業艇",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-31",
+   "kind": "equipment",
+   "name": "舷の船名「探索一号」",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-32",
+   "kind": "equipment",
+   "name": "舷の斜めの防ぎの棒",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-33",
+   "kind": "equipment",
+   "name": "錨",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-34",
+   "kind": "equipment",
+   "name": "膨張式の救命いかだ",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-35",
+   "kind": "equipment",
+   "name": "通風筒・箱形の通気口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-36",
+   "kind": "equipment",
+   "name": "甲板室の外の階段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-37",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-38",
+   "kind": "equipment",
+   "name": "艦尾の係船の金物と旗竿",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-39",
+   "kind": "equipment",
+   "name": "手すり（船体の縁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-40",
+   "kind": "equipment",
+   "name": "甲板室の横の窓とひさし",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-41",
+   "kind": "equipment",
+   "name": "手すり（3 段）",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-42",
+   "kind": "equipment",
+   "name": "甲板室の扉",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-43",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "「探索一号」の姿（2016 年の改造後）。側面は ONI の図、2 本の煙突・流れ落ちる艦首・操舵室・門形の装置は写真 2 枚。後ろの甲板の細部と水面下は推定。窓・扉・手すりの数は段の形に合わせた推定。見比べだけに使った写真：同じ頁の、岸壁の写真（右舷の斜め前）（https://idsse.cas.cn/yjjz2015/2016/201605/t20160517_4603411.html）"
+}

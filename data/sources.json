@@ -24115,5 +24115,300 @@
     "lang": "zh-Hant",
     "license": "著作物。値と事実だけを使う",
     "note": "検索の抜粋で読んだ。米国の SeaLight の発表を伝える記事"
+  },
+  {
+    "id": "WE-MSA",
+    "kind": "web",
+    "title": "英 WP「China Maritime Safety Administration」（ほかの頁に載った写し）",
+    "url": "https://www.doc.surf/wiki/china-maritime-safety-administration",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "note": "海巡の船の所属の一覧。元の頁は en.wikipedia.org の同じ題の記事"
+  },
+  {
+    "id": "WE-HX01",
+    "kind": "web",
+    "title": "英 WP「Haixun 01」",
+    "url": "https://en.wikipedia.org/wiki/Haixun_01",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "HQ-HX06",
+    "kind": "web",
+    "title": "環球網「海巡06」の列編の記事（2022-07）",
+    "url": "https://m.huanqiu.com/article/48mQ9t0a9Kk",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "XH-HX06",
+    "kind": "web",
+    "title": "新華網の「海巡06」の記事（2026-10）",
+    "url": "https://www.news.cn/politics/20261016/18c5fb96689c49c1b415c9974d94136b/c.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う",
+    "note": "全長の値だけを使う"
+  },
+  {
+    "id": "RFA-HX03",
+    "kind": "web",
+    "title": "RFA の「海巡03」の記事（2021-09）",
+    "url": "https://www.rfa.org/english/news/china/maritime-ship-09142021161512.html",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "ZK-HX09",
+    "kind": "web",
+    "title": "ZAKER「海巡09」の列編の記事（2021-10-23）",
+    "url": "https://app.myzaker.com/article/617387541bc8e09a1b000021",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "HQ-HX09",
+    "kind": "web",
+    "title": "環球網「海巡09」の出渠の記事（2020-09-29）",
+    "url": "https://mil.huanqiu.com/article/405TBxOyeZp",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "NP-HX31",
+    "kind": "web",
+    "title": "Navypedia「Haixun 31」",
+    "url": "https://navypedia.org/ships/china/ch_cg_haixun31.htm",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "NP-HX11",
+    "kind": "web",
+    "title": "Navypedia「Haixun 11」",
+    "url": "https://navypedia.org/ships/china/ch_cg_haixun11.htm",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "DZ-HX11",
+    "kind": "web",
+    "title": "大衆新聞の「海巡11」の記事（2026-03）",
+    "url": "https://m.dzplus.dzng.com/share/general/0/NEWS3207468FYQHGSNFRMTGU",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "TP-HX041",
+    "kind": "web",
+    "title": "澎湃新聞「海巡041」の引き渡しの記事（2024-08）",
+    "url": "https://www.thepaper.cn/newsDetail_forward_28371524",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "GC-XL",
+    "kind": "web",
+    "title": "観察者網の「雪龍」「雪龍2」の記事（2026-07-01）",
+    "url": "https://www.guancha.cn/ChengShi/2026_07_01_822276.shtml",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "WZ-XL",
+    "kind": "web",
+    "title": "中 WP「雪龙号」",
+    "url": "https://zh.wikipedia.org/wiki/雪龙号",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "BJ-XL2",
+    "kind": "web",
+    "title": "新京報「雪龍2」の引き渡しの記事（2019-07）",
+    "url": "https://www.bjnews.com.cn/detail/156281369914552.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "XH-JD",
+    "kind": "web",
+    "title": "新華網の「極地」の記事（2024-11-14）",
+    "url": "https://www.news.cn/tech/20241114/24f0acb76b6e4e8993d7f66001af30a1/c.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "RH-RV",
+    "kind": "web",
+    "title": "中国の海洋調査船の諸元の表（学術誌の論文）",
+    "url": "https://html.rhhz.net/jckxjsgw/html/69504.htm",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "CF-XYH01",
+    "kind": "web",
+    "title": "中国網財経「向陽紅01」の引き渡しの記事（2016-06-19）",
+    "url": "http://finance.china.com.cn/roll/20160619/3772513.shtml",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "GM-XYH01",
+    "kind": "web",
+    "title": "光明網の「向陽紅01」の記事（2026-07-03）",
+    "url": "https://m.gmw.cn/2026-07/03/content_38865697.htm",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "FG-XYH03",
+    "kind": "web",
+    "title": "「向陽紅03」の引き渡しの記事（2016-03-28）",
+    "url": "http://www.feigexinxihui.com/hyzx/2016-3-28.shtml",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "SH-XYH22",
+    "kind": "web",
+    "title": "捜狐の「向陽紅22」の記事（2019-12）",
+    "url": "https://www.sohu.com/a/358177710_726570",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "MIIT-XYH22",
+    "kind": "web",
+    "title": "中国工業情報化部「向陽紅22」の頁（2020）",
+    "url": "https://wap.miit.gov.cn/jgsj/zbes/zdjszb/art/2020/art_913a38f73525472eb837875475d74bc3.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "TP-XYH31",
+    "kind": "web",
+    "title": "澎湃新聞「向陽紅31」の記事（2022-03）",
+    "url": "https://m.thepaper.cn/baijiahao_17108800",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "MNR-XYH31",
+    "kind": "web",
+    "title": "中国自然資源部「向陽紅31」の入列の記事（2022-03-18）",
+    "url": "https://www.mnr.gov.cn/dt/hy/202203/t20220318_2730979.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う",
+    "note": "検索の抜粋で読んだ"
+  },
+  {
+    "id": "CAS-TS1",
+    "kind": "web",
+    "title": "中国科学院深海科学与工程研究所「探索一号」の頁（2016-05-17）",
+    "url": "https://idsse.cas.cn/yjjz2015/2016/201605/t20160517_4603411.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "CS-YK",
+    "kind": "web",
+    "title": "「育鯤」の紹介の記事（ourchinastory）",
+    "url": "https://www.ourchinastory.com/cn/7384/",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "ML-NHJ101",
+    "kind": "web",
+    "title": "MarineLink「南海救101」の記事",
+    "url": "https://www.marinelink.com/news/316086",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "VF-NHJ101",
+    "kind": "web",
+    "title": "VesselFinder「NAN HAI JIU 101」",
+    "url": "https://www.vesselfinder.com/vessels/details/9433212",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "全長・全幅・建造年だけを使う"
+  },
+  {
+    "id": "SS-NHJ111",
+    "kind": "web",
+    "title": "ShipSpotting「NAN HAI JIU 111」",
+    "url": "https://www.shipspotting.com/photos/3747699",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "諸元の欄だけを使う"
+  },
+  {
+    "id": "VF-SS301",
+    "kind": "web",
+    "title": "VesselFinder「三沙執法301」",
+    "url": "https://www.vesselfinder.com/vessels/details/9984742",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う",
+    "note": "全長・全幅・喫水・建造年だけを使う"
+  },
+  {
+    "id": "JN-SS301",
+    "kind": "web",
+    "title": "Janes「China deploys law enforcement vessel to newly built island in South China Sea」（2026-07）",
+    "url": "https://www.janes.com/defence-intelligence-insights/defence-news/sea/china-deploys-law-enforcement-vessel-to-newly-built-island-in-south-china-sea",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "SC-SANSHA1",
+    "kind": "web",
+    "title": "Sinocism のニュースレター（2015-05-21）の「三沙市綜合執法1号」の項",
+    "url": "https://wp.sinocism.com/the-sinocism-china-newsletter-05-21-15",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "SCMP-SS101",
+    "kind": "web",
+    "title": "SCMP「South China Sea law enforcement ship unveiled」（2022）",
+    "url": "https://www.scmp.com/news/china/diplomacy/article/3186909/south-china-sea-law-enforcement-ship-unveiled-beijing-seeks",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "著作物。値と事実だけを使う"
   }
 ]
