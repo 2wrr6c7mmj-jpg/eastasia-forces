@@ -21649,44 +21649,216 @@
       {
         "v": "WPS",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "YN-20260203"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "name_local": [
       {
         "v": "501型",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "PM-2503"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "name_ja": [
       {
         "v": "501型",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "PM-2503"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "status": [
       {
         "v": "active",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "YN-20260203",
+          "CGA-169519"
         ],
-        "conf": "low",
-        "asof": "2026-12-24",
-        "note": "1 隻（2503 朱家尖）"
+        "conf": "high",
+        "asof": "2026-12-25",
+        "note": "1 隻（2503 朱家尖）。網易の記事は 2 隻目が建造中かとするが、その番号に挙げる 2504 は救助用の別の船"
       }
     ],
-    "note": "中国語版ウィキペディアの一覧だけに載る。寸法と排水量は書かれていない。ONI の 2024 年版の識別ガイドには無い"
+    "specs": {
+      "displacement_full_t": [
+        {
+          "v": 6500,
+          "qualifier": "max",
+          "src": [
+            "SLD-2503",
+            "ST-2503"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "台湾の研究者の推定の上限"
+        },
+        {
+          "v": 6000,
+          "qualifier": "approx",
+          "src": [
+            "CDB-501",
+            "QQ-501-202412"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 7500,
+          "qualifier": "approx",
+          "src": [
+            "PM-2503"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "052D 型の値からの見立て"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 153,
+          "qualifier": "approx",
+          "src": [
+            "KT-SAT",
+            "QQ-501-202412",
+            "EST-CCG501"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "衛星画像と写真からの値。KAROTASU の後の投稿は 150〜155 m と幅で書く"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 17,
+          "qualifier": "approx",
+          "src": [
+            "KT-SAT",
+            "QQ-501-202412"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 16,
+          "src": [
+            "KT-2503",
+            "PM-2503"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ガスタービンとディーゼルの組み合わせ（CODOG とみられる）",
+          "src": [
+            "SLD-2503",
+            "KT-2503",
+            "PM-2503"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "煙突と吸気口の位置が 052D 型と同じことからの見方。ガスタービンは GT-25000 とされる（CDB-501・QQ-501-202412）"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "qualifier": "min",
+          "src": [
+            "SLD-2503"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "052D 型の主機を残したことからの見方"
+        }
+      ]
+    },
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "KT-2503",
+          "NN-CCG-202505"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      },
+      {
+        "v": {
+          "section": "砲",
+          "name": "30mm 機関砲（630 型の改良型）",
+          "count": 2
+        },
+        "src": [
+          "KT-2503",
+          "PM-2503"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "格納庫の上の両舷"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "382型"
+          },
+          "equipment": [
+            "CN-eq-382"
+          ],
+          "src": [
+            "NN-CCG-202505",
+            "KT-2503"
+          ],
+          "conf": "high",
+          "asof": "2026-12-25"
+        }
+      ]
+    },
+    "aircraft": [
+      {
+        "v": {
+          "name": "Z-20"
+        },
+        "src": [
+          "QQ-501-202412",
+          "QQ-2503-202609"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "格納庫の大きさからの見方。飛行甲板の長さは、写真を比べた記事が約 40 m、運営の計測では約 27 m"
+      }
+    ],
+    "builders": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "NN-CN2024-1",
+          "KT-2503"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "海軍の 052D 型駆逐艦の船体をもとにしたとみられる巡視船。中国海警局は型式や諸元を公表していない。値は写真と衛星画像からの推定"
   },
   {
     "id": "CN-cls-ccg-zhaokai",
@@ -23334,20 +23506,22 @@
       {
         "v": "101型",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "WY-101-202509"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "name_ja": [
       {
         "v": "101型",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "WY-101-202509"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "status": [
@@ -23356,9 +23530,9 @@
         "src": [
           "WZ-CCGSHIPS"
         ],
-        "conf": "low",
-        "asof": "2026-12-24",
-        "note": "5 隻"
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "5 隻（一覧に載る番号の数）。写真と報道で確かめられたのは 1 番船の宝珠嶼だけ"
       }
     ],
     "specs": {
@@ -23369,11 +23543,171 @@
             "WZ-CCGSHIPS"
           ],
           "conf": "low",
-          "asof": "2026-12-24"
+          "asof": "2026-12-25"
+        },
+        {
+          "v": {
+            "min": 1500,
+            "max": 2000
+          },
+          "src": [
+            "NN-CCG-202505"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "写真からの推定"
+        },
+        {
+          "v": 2000,
+          "qualifier": "approx",
+          "src": [
+            "QQ-101-202509"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": {
+            "min": 2000,
+            "max": 2500
+          },
+          "src": [
+            "WY-101-202509"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
+        }
+      ],
+      "length_m": [
+        {
+          "v": 112,
+          "qualifier": "approx",
+          "src": [
+            "EST-CCG101"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "衛星写真に当てた目盛から"
+        },
+        {
+          "v": 108,
+          "qualifier": "approx",
+          "src": [
+            "NN-CCG-202505"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "同じころ滬東で造られていた船を分析者が衛星画像から測った値。同じ型とみられる"
+        },
+        {
+          "v": 100,
+          "qualifier": "approx",
+          "src": [
+            "NN-CCG-202505"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "進水した時の写真からの見立て"
+        }
+      ],
+      "beam_m": [
+        {
+          "v": 12,
+          "qualifier": "approx",
+          "src": [
+            "QQ-101-202509"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25",
+          "note": "衛星写真から"
+        }
+      ],
+      "propulsion": [
+        {
+          "v": "ディーゼル ×4、ウォータージェット ×4",
+          "src": [
+            "QQ-101-202509",
+            "WY-101-202509"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "煙突に 4 本の排気管が並ぶ"
+        }
+      ],
+      "speed_kn": [
+        {
+          "v": 30,
+          "qualifier": "min",
+          "src": [
+            "SH-101-202505"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
+        },
+        {
+          "v": 32,
+          "qualifier": "min",
+          "src": [
+            "WY-101-202509"
+          ],
+          "conf": "low",
+          "asof": "2026-12-25"
         }
       ]
     },
-    "note": "中国語版ウィキペディアの一覧だけに載る。寸法は書かれていない。同じ表は 1101 も数えるが、別の所では 1101 を 2023 年に退役とする"
+    "armament": [
+      {
+        "v": {
+          "section": "砲",
+          "name": "76mm 単装砲 H/PJ-26",
+          "count": 1
+        },
+        "src": [
+          "NN-CCG-202505",
+          "QQ-101-202509"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "sensors": {
+      "radar": [
+        {
+          "v": {
+            "name": "回転式の単面アクティブ・フェーズドアレイ"
+          },
+          "src": [
+            "NN-CCG-202505",
+            "QQ-101-202509",
+            "SH-101-202505"
+          ],
+          "conf": "medium",
+          "asof": "2026-12-25",
+          "note": "輸出向けの SR2410C 型（NN は SR-2402C 型の改良型）に似るとされる"
+        }
+      ]
+    },
+    "builders": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "NN-CCG-202505"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      },
+      {
+        "v": "CN-place-hudong-zhonghua",
+        "src": [
+          "SH-101-202505",
+          "NN-CCG-202505"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "同じころ滬東でも建造とされる。NN は同じ型かどうかを決めていない"
+      }
+    ],
+    "note": "4 基のウォータージェットで走る高速の巡視船。中国海警局は型式や諸元を公表していない。値は写真と衛星画像からの推定。WZ の表は 1101 も 101 型に数えるが、別の所では 1101 を 2023 年に退役とする"
   },
   {
     "id": "CN-cls-ccg-zhaotim",

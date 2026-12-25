@@ -2968,15 +2968,36 @@ test('海警：海軍と分けて数え、艦種の一覧の「海警」の見�
   assert.ok(cg.length >= 100);
   assert.ok(cg.every((s) => s.hull_numbers.at(-1).prefix === '海警'), 'いまの番号の接頭辞は海警');
   const n = countryCounts(d, 'CN');
-  assert.equal(n.coastGuard, cg.length);
-  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - cg.length - n.militia - n.government).toLocaleString('en-US')}・海警 ${cg.length}・海上民兵 ${n.militia}・公船 ${n.government}`), '最初の画面に分けた隻数');
+  assert.equal(n.coastGuard, cg.length + 25, '海軍から移った 25 隻も数える');
+  assert.ok(page('#/').html.includes(`海軍 ${(n.ships - n.coastGuard - n.militia - n.government).toLocaleString('en-US')}・海警 ${n.coastGuard}・海上民兵 ${n.militia}・公船 ${n.government}`), '最初の画面に分けた隻数');
   assert.ok(!page('#/?country=JP').html.includes('海警'), 'ほかの国には出さない');
   const html = page('#/find?by=type').html;
   assert.ok(html.indexOf('<h2>海警</h2>') > html.indexOf('<h2>補助艦艇</h2>'));
-  // 移った 25 隻は海軍の行のまま。海警の隻数に数えず、艦級ごとの行で出す
-  const moved = html.slice(html.indexOf('<h2>海軍から海警へ移った艦</h2>'));
-  assert.match(moved, /#\/book\/CN-cls-056"[^]*?22 隻/);
-  assert.match(moved, /#\/book\/CN-cls-053H2G"[^]*?3 隻/);
+  // 海軍から移った 25 隻は、分けずに大型巡視船の中に並べて数える
+  assert.ok(!html.includes('海軍から海警へ移った艦'));
+  const wps = bookOrder(d).find((g) => g.code === 'WPS');
+  assert.equal(typeShipCount(d, wps), wps.classes.flatMap((c) => d.shipsByClass.get(c.id) ?? []).filter((s) => s.service === 'coast_guard').length + 25);
+  const list = page('#/find?by=type&type=WPS').html;
+  assert.match(list, /#\/book\/CN-cls-056"[^]*?22 隻/);
+  assert.match(list, /#\/book\/CN-cls-053H2G"[^]*?3 隻/);
+  for (const g of bookOrder(d)) if (g.code !== 'WPS') assert.ok(!g.classes.some((c) => ['CN-cls-056', 'CN-cls-053H2G'].includes(c.id)), g.code);
+});
+
+test('海警と公船の艦級は、艦種ごとに全長の長い順に並ぶ（全長の無い艦級は最後）', () => {
+  const d = db();
+  const len = (c) => { const v = c.specs?.length_m?.[0]?.v; return typeof v === 'number' ? v : v?.max ?? 0; };
+  const groups = bookOrder(d).filter((g) => ['coast_guard', 'government'].includes(d.typeByCode.get(g.code)?.category));
+  assert.ok(groups.length >= 8);
+  for (const g of groups) {
+    const lens = g.classes.map(len);
+    assert.deepEqual(lens, [...lens].sort((a, b) => b - a), `${g.code}：${g.classes.map((c) => c.id).join(' ')}`);
+  }
+  const ids = (code) => groups.find((g) => g.code === code).classes.map((c) => c.id);
+  assert.deepEqual(ids('WPS').slice(0, 2), ['CN-cls-ccg-zhaotou', 'CN-cls-ccg-501']);
+  assert.equal(ids('GPV')[0], 'CN-cls-gov-shuhan');
+  // 海軍は今までどおり型式の順
+  const ddg = bookOrder(d).find((g) => g.code === 'DDG').classes.map((c) => c.id);
+  assert.ok(ddg.indexOf('CN-cls-052C') < ddg.indexOf('CN-cls-055'));
 });
 
 test('海警：型式の無い船は日本語の呼び方で出し、番号の検索は海軍の艦を先に出す', () => {
@@ -2985,7 +3006,7 @@ test('海警：型式の無い船は日本語の呼び方で出し、番号の�
   assert.equal(label('CN-cls-ccg-zhaotou'), 'ジャオトウ級（1万2千トン級）');
   // 一覧の左の記号は型式か艦種の記号だけ（「1500トン級・漁政」のような呼び方の切れ端を出さない）
   const codes = [...page('#/find?by=type&type=WPS').html.matchAll(/<span class="tc">([^<]*)</g)].map((m) => m[1]);
-  assert.ok(codes.length > 20 && codes.every((x) => /^([0-9]+[A-Z]?Ⅱ?|WPS)$/.test(x)), codes.join(' '));
+  assert.ok(codes.length > 20 && codes.every((x) => /^([0-9]+[A-Z]?Ⅱ?|053H2G|WPS)$/.test(x)), codes.join(' '));
   assert.equal(label('CN-cls-ccg-zhaoduan'), 'ジャオドゥアン級（818型）');
   assert.equal(shipLabel(d, d.byId.get('CN-ship-ccg-2901')), '海警2901 舟山（ジョウシャン）');
   assert.ok(searchAll(d, '101').shipsFirst, '101型より 055 型の 101 が先');

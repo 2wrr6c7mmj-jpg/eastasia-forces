@@ -44462,31 +44462,35 @@
       {
         "v": "CN-cls-ccg-501",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "PM-2503"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "high",
+        "asof": "2026-12-25"
       }
     ],
     "hull_numbers": [
       {
         "v": "2503",
+        "prefix": "海警",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "YN-20260203"
         ],
-        "conf": "low",
-        "asof": "2026-12-24",
-        "prefix": "海警"
+        "conf": "high",
+        "asof": "2026-12-25"
       }
     ],
     "name_ja": [
       {
         "v": "朱家尖",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "PM-2503",
+          "CGA-169104"
         ],
-        "conf": "medium",
-        "asof": "2026-12-24"
+        "conf": "high",
+        "asof": "2026-12-25"
       }
     ],
     "name_ja_kana": [
@@ -44509,14 +44513,50 @@
         "asof": "2026-12-24"
       }
     ],
+    "builder": [
+      {
+        "v": "CN-place-jiangnan-shipyard",
+        "src": [
+          "NN-CN2024-1",
+          "KT-2503"
+        ],
+        "conf": "high",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2024-10",
+        "qualifier": "max",
+        "src": [
+          "NN-CN2024-1"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "「10 月までに進水」。公試は 12 月に始まった"
+      }
+    ],
+    "commissioned": [
+      {
+        "v": "2025-12",
+        "src": [
+          "WY-CCG76"
+        ],
+        "conf": "low",
+        "asof": "2026-12-25",
+        "note": "2025 年 12 月 29〜30 日ごろの台湾周辺の演習の報道の映像に、番号の入った姿で出る（PM-2503）"
+      }
+    ],
     "status": [
       {
         "v": "active",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "YN-20260203",
+          "CGA-169519"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "high",
+        "asof": "2026-12-25"
       }
     ],
     "unit": [
@@ -50520,31 +50560,34 @@
       {
         "v": "CN-cls-ccg-101",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "QQ-101-202509"
         ],
-        "conf": "low",
-        "asof": "2026-12-24"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "hull_numbers": [
       {
         "v": "2104",
+        "prefix": "海警",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "QQ-101-202509"
         ],
-        "conf": "low",
-        "asof": "2026-12-24",
-        "prefix": "海警"
+        "conf": "medium",
+        "asof": "2026-12-25"
       }
     ],
     "name_ja": [
       {
         "v": "宝珠嶼",
         "src": [
-          "WZ-CCGSHIPS"
+          "WZ-CCGSHIPS",
+          "QQ-101-202509"
         ],
         "conf": "medium",
-        "asof": "2026-12-24"
+        "asof": "2026-12-25"
       }
     ],
     "name_ja_kana": [
@@ -50565,6 +50608,30 @@
         ],
         "conf": "medium",
         "asof": "2026-12-24"
+      }
+    ],
+    "builder": [
+      {
+        "v": "CN-place-huangpu-wenchong",
+        "src": [
+          "NN-CCG-202505",
+          "QQ-101-202509"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "launched": [
+      {
+        "v": "2025-05",
+        "qualifier": "approx",
+        "src": [
+          "NN-CCG-202505",
+          "SH-101-202505"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25",
+        "note": "「5 月 1 日の前後に進水」。公試は 2025 年 9 月"
       }
     ],
     "status": [

@@ -29,23 +29,32 @@ export function elementId(db, id) {
 const OTHER = '_other';
 /** 国の色の側（立体と同じ分け：露・中・朝は赤、日・米・韓は青、ほかは緑）。HUD の枠の色に使う */
 export const sideOf = (country) => (['CN', 'RU', 'KP'].includes(country) ? 'red' : ['JP', 'US', 'KR'].includes(country) ? 'blue' : 'green');
+/** 個艦が自国の海警へ移っているか（行は海軍のまま、transferred_to で持つ） */
+export const inCoastGuard = (s) => s.service === 'coast_guard' || (s.transferred_to ?? []).some((c) => c.v.country === s.country && c.v.service === 'coast_guard');
+/** 海軍に 1 隻も残らず、海警へ移った艦のある艦級（056型・053H2G型）。一覧では海警の大型巡視船に並べる */
+export function movedToCoastGuard(db, c) {
+  if (c.service !== 'navy' || !currentValues(c.status).includes('transferred')) return false;
+  return (db.shipsByClass.get(c.id) ?? []).some(inCoastGuard);
+}
+/** 一覧に並べる艦種の記号 */
+const listType = (db, c) => (movedToCoastGuard(db, c) ? 'WPS' : primaryType(c));
 /** 国の艦級の並び：艦種（語彙の順。role の無い先頭の記号）→ 型式（数の順） */
 export function bookOrder(db, country = DEFAULT_COUNTRY) {
   const groups = new Map(db.shipTypes.map((t) => [t.code, []]));
   groups.set(OTHER, []);
   for (const c of countryScope(db, country).classes) {
-    const code = primaryType(c);
+    const code = listType(db, c);
     (groups.has(code) ? groups.get(code) : groups.get(OTHER)).push(c);
   }
   // 052型 → 052B型 → 052D型 の順。中国以外と海上民兵・公船は見出しの名の順
   const local = (c) => String((c.country === 'CN' && !['militia', 'government'].includes(c.service) ? firstValue(c.name_local) : classParts(c).local) ?? c.id).replace(/型$/, '');
-  // 海警は型式の無い船が多いので、全長の長い順（全長の無い艦級は最後）
+  // 海警と公船は型式の無い船が多いので、艦種ごとに全長の長い順（全長の無い艦級は最後）
   const len = (c) => { const v = firstValue(c.specs?.length_m); return typeof v === 'number' ? v : v?.max ?? 0; };
   const byName = (a, b) => collator.compare(local(a), local(b));
   return [...groups].filter(([, l]) => l.length).map(([code, list]) => ({
     code,
     ja: code === OTHER ? '艦種の記載なし' : db.typeByCode.get(code)?.name_ja ?? code,
-    classes: [...list].sort((a, b) => (db.typeByCode.get(code)?.category === 'coast_guard' ? len(b) - len(a) || byName(a, b) : byName(a, b))),
+    classes: [...list].sort((a, b) => (['coast_guard', 'government'].includes(db.typeByCode.get(code)?.category) ? len(b) - len(a) || byName(a, b) : byName(a, b))),
   }));
 }
 
@@ -131,7 +140,7 @@ const estAttr = ([n, w]) => `data-est="${n}" data-estw="${w}"`;
 /** 見出しの上の道筋：国 → 艦種の一覧（押すとそこへ移る） */
 function crumbs(db, c) {
   const cp = countryParams(c.country);
-  const code = primaryType(c);
+  const code = listType(db, c);
   const type = db.typeByCode.get(code);
   return `<nav class="crumbs" aria-label="道筋"><a href="${esc(hashOf('home', null, cp))}">${esc(countryInfo(c.country).title)}</a>${
     type ? `<span class="sep">›</span><a href="${esc(hashOf('find', null, { by: 'type', ...cp, type: code }))}">${esc(code)} ${esc(type.name_ja)}</a>` : ''}</nav>`;
