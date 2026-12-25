@@ -46,7 +46,7 @@ export function litItems(db, cls, file, air = null) {
     const plane = db.byId.get(d.ac), node = deckNode(d.ac), claims = airClaims(db, c, d.ac);
     if (!plane || !claims.length) continue;
     const rows = [...new Set(claims.map((x) => x.v.name))].map((name) => ({ list: 'aircraft', name, claims: claims.filter((x) => x.v.name === name) }));
-    items.push({ key: node, group: 'aircraft', labels: [acLabel(plane).replace(/（[^（）]*）$/, '')], nodes: [node], rows, deck: { ...d, plane } });
+    items.push({ key: node, group: 'aircraft', labels: [acLabel(plane).replace(/（[^（）]*）$/, '')], nodes: [node], rows, deck: { ...d, plane, names: rows.map((r) => r.name) } });
     part.set(node, { name: acLabel(plane) });
   }
   for (const x of items) x.label = x.labels.join('／');
@@ -75,15 +75,18 @@ const best = (cs) => [...cs].sort((a, b) => (RANK[a] ?? 3) - (RANK[b] ?? 3))[0];
 const worst = (cs) => [...cs].sort((a, b) => (RANK[b] ?? 3) - (RANK[a] ?? 3))[0];
 function perfText(k, claims) {
   const [, label, unit, shape] = FIELD.get(k) ?? [k, k, null, 'text'];
-  // 前提（role）の無い値を先に、次に艦載型の値。陸上型・輸出型の値しか無ければそれを出す。どれも前提は札で添える
-  const groups = claimGroups(claims, { compatible: shape === 'range' ? rangeCompatible : undefined });
-  const g = groups.find((x) => !x.role) ?? groups.find((x) => !nonShipborneLabel(x.role)) ?? groups[0];
-  if (!g) return null;
-  const one = (c) => {
+  return valueText(label, claims, (c) => {
     if (shape === 'range') return `${numQual(numText(c.v.value, unit), c.qualifier)}${c.v.target ? `（${targetText(c.v.target)}）` : ''}`;
     if (shape === 'band') return `${c.v.band} 帯`;
     return numQual(numText(c.v, unit), c.qualifier);
-  };
+  }, shape === 'range' ? rangeCompatible : undefined);
+}
+/** 1 項目の値の文：1 つの前提の値を 2 つまで並べ、割れは割れ、ほかの値があれば「ほか」と書く。one は値 1 つの文 */
+function valueText(label, claims, one, compatible) {
+  // 前提（role）の無い値を先に、次に艦載型の値。陸上型・輸出型の値しか無ければそれを出す。どれも前提は札で添える
+  const groups = claimGroups(claims, { compatible });
+  const g = groups.find((x) => !x.role) ?? groups.find((x) => !nonShipborneLabel(x.role)) ?? groups[0];
+  if (!g) return null;
   // 同じ値の出典は 1 つにまとめ、2 つまで並べる。確度は、出している値の中で一番低い物
   const vals = new Map();
   for (const c of g.claims) { const t = one(c); vals.set(t, [...(vals.get(t) ?? []), c.conf]); }
@@ -132,15 +135,27 @@ const shapeText = (conf) => ({ A: '形は確かめた（確度 A）', B: '形は
 const AC_DIGEST = ['length_m', 'span_m', 'rotor_diameter_m', 'speed_mach', 'speed_kmh', 'combat_radius_km', 'range_km'];
 export function acDigest(a) {
   return AC_DIGEST.filter((k) => a.specs?.[k]?.length && !(k === 'speed_kmh' && a.specs.speed_mach)).slice(0, 4).map((k) => {
-    const [, label, unit] = AC_SPEC_FIELDS.find((f) => f[0] === k), all = a.specs[k], x = all[0], own = all.filter((c) => c.role === x.role), text = (c) => numQual(numText(c.v, unit), c.qualifier);
-    const folded = k === 'span_m' ? all.find((c) => c.role === '折り畳み') : null;
-    if (k === 'speed_mach') return { label: '最大速度', role: x.role ?? '', text: `マッハ ${text(x)}`, split: claimGroups(own).some((g) => g.split), conf: x.conf };
-    return { label, role: folded ? '' : x.role ?? '', text: text(x) + (folded ? `（畳むと ${text(folded)}）` : ''), split: claimGroups(own).some((g) => g.split), conf: x.conf };
-  });
+    const [, label, unit] = AC_SPEC_FIELDS.find((f) => f[0] === k), mach = k === 'speed_mach', all = a.specs[k], text = (c) => (mach ? 'マッハ ' : '') + numQual(numText(c.v, unit), c.qualifier);
+    const folded = k === 'span_m' ? all.filter((c) => c.role === '折り畳み') : [];
+    const t = valueText(mach ? '最大速度' : label, all.filter((c) => !folded.includes(c)), text);
+    return t && folded.length ? { ...t, role: t.role === '展張' ? '' : t.role, text: `${t.text}（畳むと ${text(folded[0])}）` } : t;
+  }).filter(Boolean);
 }
-/** 艦載機の札の下の断り：甲板に並べた数・畳んだ形の確度・並びは演出であること */
-function deckHtml(d) {
-  return `<p class="lit-p">甲板の ${d.put.length} 機は一例（並び方と数は演出）。${d.note ? `${esc(d.note)}。` : ''}${d.fold ? `畳んだ${esc(shapeText(d.fold))}。` : ''}</p>`;
+/** 立体の元の型の断り（「形は J-15（J-15D の立体は無い）。」）。搭載の名がどれも立体の型そのものなら空 */
+export function shapeNote(d) {
+  const others = d.names.filter((n) => !n.split('／').includes(d.shape));
+  const none = others.filter((n) => !/系$/.test(n)); // 「Z-20 系」は、立体の型も含む呼び方
+  return others.length ? `形は ${d.shape}${none.length ? `（${none.join('・')} の立体は無い）` : ''}。` : '';
+}
+/** 艦載機の札の下の断り：並びは演出であること・立体の元の型・機体と畳んだ形の確度 */
+function deckHtml(db, d) {
+  const own = db.holo?.get(d.ac)?.glb?.conf, conf = shapeText(own), same = own && own === d.fold;
+  return `<p class="lit-p">甲板の ${d.put.length} 機は一例（並び方と数は演出）。${esc(shapeNote(d))}${d.note ? `${esc(d.note)}。` : ''}${same ? `機体の形と畳んだ${esc(conf)}。` : `${conf ? `機体の${esc(conf)}。` : ''}${d.fold ? `畳んだ${esc(shapeText(d.fold))}。` : ''}`}</p>`;
+}
+/** 出典の欄に足す行：艦載機の形の出典は各機種の節にある */
+export function deckSourceHtml(db, items) {
+  const ds = items.filter((x) => x.deck).map((x) => x.deck);
+  return ds.length ? `甲板の艦載機の形の出典と確度は、各機種の節の立体の下にあります：${ds.map((d) => `<a href="${esc(hrefOf(d.ac, d.plane.country))}">${esc(acLabel(d.plane))}</a>`).join('・')}。並び方と数は演出、翼と回転翼を畳んだ形は推定です` : '';
 }
 /** 光っている部分の名：多ければ 3 つと残りの数。確度は形の確度 */
 function partsHtml(lit, item) {
@@ -176,7 +191,7 @@ export function litCardHtml(db, cls, lit, item) {
     return `<div class="lit-r">${head ? `<div class="lit-n">${head}</div>` : valuesHtml(r)}${perf.map(([e, t]) => `<div class="lit-v">${perf.length > 1 ? `<span class="lbl">${esc(eqLabel(e).replace(/（[^（）]*）$/, ''))}</span> ` : ''}${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>`).join('')}</div>`;
   });
   const x = '<button type="button" class="lit-x" aria-label="光らせるのをやめる">×</button>';
-  if (item.deck) return `${x}${planeHtml(item.deck.plane)}<div class="lit-r"><div class="lit-k">この艦級の搭載</div>${item.rows.map(valuesHtml).join('')}</div>${deckHtml(item.deck)}`;
+  if (item.deck) return `${x}${planeHtml(item.deck.plane)}<div class="lit-r"><div class="lit-k">この艦級の搭載</div>${item.rows.map(valuesHtml).join('')}</div>${deckHtml(db, item.deck)}`;
   return `${x}${rows.length ? rows.join('') : `<div class="lit-r"><div class="lit-n">${esc(item.label)}</div></div>`}${partsHtml(lit, item)}`;
 }
 

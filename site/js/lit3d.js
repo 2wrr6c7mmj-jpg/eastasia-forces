@@ -59,9 +59,9 @@ export class Lit {
       m.resolution.set(this.w || 1, this.h || 1);
       const l = new T.LineSegments2(geo, m); l.renderOrder = order; g.add(l); this.lineMats.push(m);
     };
-    // 艦載機は同じ形が何機も並ぶので、線を細く薄くして形を潰さない
+    // 艦載機は同じ形が何機も並ぶので、線を細く薄くして形を潰さず、陰の線は引かない（重くもなる）
     const many = on.every((o) => o.userData.items?.length > 2);
-    if (seg.length) { line(many ? 0.1 : 0.3, 1, false, 3); line(many ? 0.5 : 1, many ? 1 : 1.5, true, 4); }
+    if (seg.length) { if (!many) line(0.3, 1, false, 3); line(many ? 0.5 : 1, many ? 1 : 1.5, true, 4); }
     this.addRings(g);
     this.scene.add(g);
     this.nodes = nodes;

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { acIdOf, buildDb, DATA_FILES } from '../site/js/db.js';
+import { acIdOf, acLabel, airClaims, buildDb, DATA_FILES } from '../site/js/db.js';
 import { buildDecks, checkFolds, deckFile, lightAircraft, LIGHT, readDecks } from '../scripts/deck.mjs';
 import { creases, cutAtZ, foldBack, foldRotor, foldUp, simplify, weld } from '../scripts/light.mjs';
 import { gearFile, readGears } from '../scripts/gear.mjs';
@@ -13,7 +13,7 @@ import { glbStats, glbTris } from '../scripts/glb.mjs';
 import { nodeThree } from '../scripts/holo.mjs';
 import { buildDeck, deckNode, disposeDeck } from '../site/js/deck3d.js';
 import { Lit } from '../site/js/lit3d.js';
-import { acDigest, findItem, litBarHtml, litCardHtml, litItems } from '../site/js/lit.js';
+import { acDigest, deckSourceHtml, findItem, litBarHtml, litCardHtml, litItems, shapeNote } from '../site/js/lit.js';
 import { mountLit } from '../site/js/lit-panel.js';
 import { bookBody } from '../site/js/book.js';
 
@@ -102,6 +102,7 @@ test('畳んだ機体：データの折り畳みの幅に合い、広げた姿�
   const bad = (f, re) => { const t = structuredClone(folds); f(t); assert.throws(() => checkFolds(ROOT, t, raw.aircraft), re); };
   bad((t) => { t['CN-ac-nope'] = t['CN-ac-J-15']; }, /CN-ac-nope.*無い/);
   bad((t) => { t['CN-ac-J-15'].conf = 'D'; }, /conf/);
+  bad((t) => { delete t['CN-ac-J-15'].shape; }, /shape/);
   bad((t) => { t['CN-ac-J-15'].fold[0].op = 'x'; }, /op は/);
   bad((t) => { delete t['CN-ac-J-15'].fold[0].deg; }, /要る数だけ/);
   bad((t) => { t['CN-ac-J-15'].fold[0].nodes = ['無い']; }, /部分 無い/);
@@ -115,7 +116,7 @@ test('並べ方：001・002・003 型にあり、搭載機の名前から開け�
   for (const [id, c] of Object.entries(classes)) {
     const f = air(id);
     assert.match(c.glb.deck, new RegExp(`^holo/${id}\\.deck\\.[0-9a-f]{8}\\.json$`));
-    assert.ok(f.air.reduce((s, a) => s + a.put.length, 0) >= 14, id);
+    assert.equal(f.air.length, decks.get(id).air.length, `${id}：いまのデータで、書いた機種が全部並ぶ`);
     for (const n of c.glb.gear.aircraft) assert.ok(rows.get(id).aircraft.some((x) => x.v.name === n), n);
     for (const a of f.air) {
       assert.ok(a.shapes.length <= 2 && a.put.every(([k]) => a.shapes[k]), a.ac);
@@ -128,20 +129,33 @@ test('並べ方：001・002・003 型にあり、搭載機の名前から開け�
 
 test('並べ方：甲板の外・傾いた発艦甲板・アイランド・隣の機体・搭載数・書き方の誤りを、どこかまで言って止める', () => {
   const id = 'CN-cls-001', buf = ship(id);
-  const run = (put, ac = 'CN-ac-J-15', more = {}) => deckFile(ROOT, id, { class: id, air: [{ ac, put, ...more }] }, folds, buf, rows.get(id), raw.aircraft);
+  const run = (put, ac = 'CN-ac-J-15', more = {}, cls = rows.get(id), warn = assert.fail) => deckFile(ROOT, id, { class: id, air: [{ ac, put, ...more }] }, folds, buf, cls, raw.aircraft, warn);
   assert.equal(run([[56, 20.5, -64, 'fold']]).air[0].put.length, 1);
   assert.throws(() => run([[120, -60, 0, 'fold']]), /1 機目（x 120・z -60）の車輪が、平らな甲板の上に無い/);
   assert.throws(() => run([[285, 0, 0, 'fold']]), /平らな甲板の上に無い/, '反り上がった甲板');
   assert.throws(() => run([[120, 13, 0, 'fold']]), /艦の構造（高さ \d+ m）に当たる/);
   assert.throws(() => run([[56, 20.5, -64, 'fold'], [60, 20.5, -64, 'fold']]), /2 機目.*CN-ac-J-15 の 1 機目に重なる/);
   assert.throws(() => run([[120, -60, 0, 'fold'], [120, 13, 0, 'fold']]), /1 機目.*2 機目/s, '誤りはまとめて言う');
-  assert.throws(() => run(Array.from({ length: 3 }, (_, i) => [60 + 16 * i, -30, 0, 'fold']), 'CN-ac-Z-9'), /3 機で、データの搭載数 2 を超える/);
-  assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-J-20'), /搭載機（aircraft）のどの名前にも当たらない/);
+  assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-J-20'), /CN-ac-J-20 の畳み方が .* に無い/);
   assert.throws(() => run([[56, 20, 0, '畳む']]), /"fold" か "open"/);
   assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-J-15', { memo: 'x' }), /ac・put/);
   assert.throws(() => deckFile(ROOT, id, { class: 'x', air: [] }, folds, buf, rows.get(id), raw.aircraft), /class（x）/);
   assert.throws(() => buildDecks(ROOT, {}), /艦級の \.glb が無い/);
   assert.deepEqual(readDecks(join(ROOT, 'examples')), { folds: {}, decks: new Map() }, '置き場の無い見本');
+});
+
+test('並べ方：データの直しで搭載数が減る・搭載機の行が無くなるときは、公開を止めずに並べる機体を減らして知らせる', () => {
+  const id = 'CN-cls-001', buf = ship(id), said = [], put = [[60, -30, 0, 'fold'], [76, -30, 0, 'fold'], [92, -30, 0, 'fold']];
+  const run = (aircraft) => deckFile(ROOT, id, { class: id, air: [{ ac: 'CN-ac-Z-9', put }] }, folds, buf, { ...rows.get(id), aircraft }, raw.aircraft, (m) => said.push(m)).air;
+  const c = (name, count, o = {}) => ({ v: { name, ...(count === undefined ? {} : { count }) }, src: ['X'], conf: 'medium', ...o });
+  assert.equal(run([c('Z-9S', 3)])[0].put.length, 3);
+  assert.equal(run([c('Z-9S')])[0].put.length, 3, '数が無ければ上限なし');
+  assert.equal(run([c('Z-9S', 1), c('Z-9S', 2)])[0].put.length, 2, '割れていれば多い方');
+  assert.equal(run([c('Z-9S', { min: 0, max: 1 }), c('Z-9C', 1)])[0].put.length, 2, '名ごとに足す');
+  assert.equal(run([c('Z-9S', 1, { qualifier: 'min' })])[0].put.length, 3, '以上');
+  assert.deepEqual(run([c('J-15', 3)]), []);
+  assert.equal(said.length, 3);
+  assert.match(said.at(-1), /CN-ac-Z-9 が、データの搭載機/);
 });
 
 test('搭載機の名前：「系」の付いた名も、その機種に結ぶ', () => {
@@ -181,14 +195,14 @@ test('押した所：機体に当たればその機種の名。機体の間は�
   const v = { T, camera, cur: { G: new T.Group(), L: 306, H: 60 }, deck: d, post: { uniforms: { uHi: { value: 0 }, uDim: { value: 0 }, tH: { value: null } } } }, l = new Lit(v);
   l.setSize(800, 500, 1);
   const at = (x, z) => { camera.position.set(x, 120, z + 0.01); camera.lookAt(x, 0, z); camera.updateMatrixWorld(); return l.pick(400, 250, 800, 500, () => true, 1); };
-  const [, x, , z] = air('CN-cls-001').air[0].put[12];
+  const [, x, , z] = air('CN-cls-001').air[0].put.at(-1);
   assert.equal(at(x - 153.2, z), 'air:CN-ac-J-15');
   assert.equal(at(60, -10), null);
   const g = d.G.children[0].geometry;
   assert.deepEqual([g.drawRange.start, g.drawRange.count], [0, Infinity], '描く範囲を元に戻す');
   // 光らせると、組み立てで出した稜線で縁取る
   assert.equal(l.set(['air:CN-ac-J-15']), true);
-  assert.equal(l.lineMats.length, 2);
+  assert.equal(l.lineMats.length, 1, '同じ形が並ぶ機種には、陰の線を引かない');
   d.G.visible = false;
   assert.equal(at(x - 153.2, z), null);
   assert.equal(l.set(['air:CN-ac-J-15']), false);
@@ -201,14 +215,30 @@ test('札：「艦載機」のまとまりを先頭に置き、機種の link・
   const lit = litItems(db, 'CN-cls-001', partsOf('CN-cls-001'), air('CN-cls-001')), bar = litBarHtml(lit);
   assert.match(bar, /^<div class="lit-g" role="group" aria-label="艦載機"><button type="button" class="lit-deck" aria-pressed="true" aria-label="甲板に艦載機を並べる">艦載機<\/button><button[^>]*>J-15戦闘機</);
   assert.ok(bar.includes('武装'));
-  const j = card('CN-cls-001', 'CN-ac-J-15'), text = j.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(j, /href="#\/[^"]*CN-ac-J-15"/);
-  assert.match(text, /全長 21\.185 m.*全幅 14\.7 m（畳むと 7\.4 m）.*最大速度 マッハ 2\.17/);
-  assert.match(text, /この艦級の搭載 .*約 20 .*J-15D ×4/);
-  assert.match(text, /甲板の 13 機は一例（並び方と数は演出）。畳んだ形は一部推定（確度 B）。/);
-  assert.match(card('CN-cls-002', 'CN-ac-J-15'), /割れ/, '搭載数の割れ（24 と 36）');
-  assert.match(card('CN-cls-003', 'CN-ac-J-15'), /J-15T・J-15DT の立体が無いため/);
-  for (const id of decks.keys()) for (const a of air(id).air) assert.ok(!/undefined|NaN|\[object/.test(card(id, a.ac)), `${id} ${a.ac}`);
+  assert.match(card('CN-cls-001', 'CN-ac-J-15'), /href="#\/[^"]*CN-ac-J-15"/);
+  // どの札にも、データの搭載の値の全部・並べた数・演出の断り・機体の形の確度がある。立体と違う型の名があれば、立体の型を断る
+  const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const id of decks.keys()) for (const a of air(id).air) {
+    const html = card(id, a.ac), text = plain(html), names = [...new Set(airClaims(db, rows.get(id), a.ac).map((c) => c.v.name))];
+    assert.ok(!/undefined|NaN|\[object/.test(html), `${id} ${a.ac}`);
+    for (const c of airClaims(db, rows.get(id), a.ac)) assert.ok(typeof c.v.count !== 'number' || text.includes(`${c.v.count}`), `${id} ${c.v.name}`);
+    assert.ok(text.includes(`甲板の ${a.put.length} 機は一例（並び方と数は演出）。`), text);
+    assert.ok(text.includes(`形は ${folds[a.ac].shape}`) || names.every((n) => n.split('／').includes(folds[a.ac].shape)), `${id} ${a.ac}：${names}`);
+    assert.match(text, /畳んだ形は(一部)?推定/);
+  }
+  assert.equal(shapeNote({ shape: 'J-15', names: ['J-15／J-35', 'J-15D'] }), '形は J-15（J-15D の立体は無い）。');
+  assert.equal(shapeNote({ shape: 'J-15', names: ['J-15T／DT'] }), '形は J-15（J-15T／DT の立体は無い）。');
+  assert.equal(shapeNote({ shape: 'Z-20F', names: ['Z-20 系'] }), '形は Z-20F。');
+  assert.equal(shapeNote({ shape: 'J-35', names: ['J-35'] }), '');
+  // 諸元の要点：割れは 2 つ並べ、ほかの前提の値があれば「ほか」。全幅は畳んだ幅を添える
+  const c = (v, role) => ({ v, src: ['X'], conf: 'medium', ...(role ? { role } : {}) });
+  assert.deepEqual(acDigest({ specs: { length_m: [c(21), c(22)], span_m: [c(14, '展張'), c(7, '折り畳み')], speed_mach: [c(2)], speed_kmh: [c(2000)], range_km: [c(1000, '通常'), c(2800, '回送')] } }).map((t) => [t.label, t.role, t.text, t.split]), [
+    ['全長', '', '21 m・22 m', true], ['全幅', '', '14 m（畳むと 7 m）', false], ['最大速度', '', 'マッハ 2', false], ['航続距離', '通常', '1,000 km ほか', false],
+  ]);
+  // 出典の欄：機体の形の出典は、各機種の節へ
+  const src = deckSourceHtml(db, lit.items);
+  for (const a of air('CN-cls-001').air) assert.ok(src.includes(a.ac) && src.includes(acLabel(db.byId.get(a.ac))), a.ac);
+  assert.equal(deckSourceHtml(db, []), '');
   assert.deepEqual(acDigest({ specs: {} }), []);
   // 読めなければ、今までの札だけ
   assert.ok(!litBarHtml(litItems(db, 'CN-cls-001', partsOf('CN-cls-001'), null)).includes('艦載機'));
@@ -217,7 +247,8 @@ test('札：「艦載機」のまとまりを先頭に置き、機種の link・
 
 test('一覧の「立体で見る」：甲板にある搭載機の行にだけ出し、押すとその機種が見つかる', () => {
   const html = bookBody(db, 'CN-cls-001'), names = [...html.matchAll(/data-lit-list="aircraft" data-lit-name="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(names, ['J-15／J-35', 'J-15D', 'Z-18J', 'Z-18F', 'Z-9S']);
+  assert.deepEqual(new Set(names), new Set(classes['CN-cls-001'].glb.gear.aircraft));
+  assert.ok(names.length > 2);
   const lit = litItems(db, 'CN-cls-001', partsOf('CN-cls-001'), air('CN-cls-001'));
   for (const n of names) assert.ok(findItem(lit, 'aircraft', n)?.deck, n);
   assert.ok(!bookBody(db, 'CN-cls-075').includes('data-lit-list="aircraft"'));
@@ -228,19 +259,35 @@ test('枠：「艦載機」で甲板を空にし、もう 1 度押すか機種�
   const v = { T, camera, cur: { G: new T.Group(), L: 306, H: 60 }, deck: d, target: new T.Vector3(), post: { uniforms: { uHi: { value: 0 }, uDim: { value: 0 }, tH: { value: null } } } };
   camera.position.set(100, 100, 100);
   const l = new Lit(v); v.litOf = () => l;
+  const note = { hidden: true }, src = { hidden: true, innerHTML: '' };
   const btn = { attrs: {}, setAttribute(k, x) { this.attrs[k] = x; }, onclick: null }, card = { hidden: true, innerHTML: '' }, hint = {}, bar = { clientWidth: 300, querySelectorAll: () => [], querySelector: () => null };
   const box = { querySelector: (s) => ({ '.lit-card': card, '.lit-hint': hint, '.lit-bar': bar, '.lit-deck': btn })[s] };
-  const p = mountLit({ dlg: { querySelector: (s) => (s === '.lit' ? box : null) }, v, db, cls: 'CN-cls-001', file: partsOf('CN-cls-001'), air: air('CN-cls-001'), canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 500 }) }, win: { performance: { now: () => 0 } }, reduce: true, goTo() {}, stop() {}, base: () => ({ position: camera.position, target: v.target }), want: { list: 'aircraft', name: 'Z-18F' } });
+  const at = { '.lit': box, '.deck-note': note, '.deck-src': src };
+  const open = (more) => mountLit({ dlg: { querySelector: (s) => at[s] ?? null }, v, db, cls: 'CN-cls-001', file: partsOf('CN-cls-001'), air: air('CN-cls-001'), canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 500 }) }, win: { performance: { now: () => 0 } }, reduce: true, goTo() {}, stop() {}, base: () => ({ position: camera.position, target: v.target }), ...more });
+  let p = open({ want: { list: 'aircraft', name: 'Z-18F' } });
   assert.ok(d.G.visible && btn.attrs['aria-pressed'] === 'true');
   assert.deepEqual(l.nodes, ['air:CN-ac-Z-18'], '一覧から開くと、始めから光る');
+  assert.ok(!note.hidden, '機種を選ぶ前から、並びは演出と断る');
+  assert.ok(!src.hidden && src.innerHTML.includes('CN-ac-J-15'));
   btn.onclick();
-  assert.ok(!d.G.visible && btn.attrs['aria-pressed'] === 'false' && card.hidden && l.nodes === null);
+  assert.ok(!d.G.visible && btn.attrs['aria-pressed'] === 'false' && card.hidden && l.nodes === null && note.hidden);
+  assert.deepEqual(p.want(), { bare: true });
   btn.onclick();
   assert.ok(d.G.visible);
   btn.onclick();
   const chip = { dataset: { litI: '0' } };
   box.onclick({ target: { closest: (s) => (s === '.lit-chip' ? chip : null) } });
   assert.ok(d.G.visible && btn.attrs['aria-pressed'] === 'true' && l.nodes[0] === 'air:CN-ac-J-15');
+  p.close();
+  p = open({ want: { bare: true } });
+  assert.ok(!d.G.visible && l.nodes === null, '描き場が戻っても、空のまま');
+  p.close();
+  // 甲板のデータだけ読めないとき：断りも「艦載機」も出さず、頼まれていれば読めなかったと言う
+  v.deck = null; at['.lit'] = { querySelector: (s) => (s === '.lit-deck' ? null : box.querySelector(s)) };
+  note.hidden = true;
+  p = open({ air: null, want: { list: 'aircraft', name: 'Z-18F' } });
+  assert.equal(hint.textContent, '艦載機を読み込めませんでした');
+  assert.ok(note.hidden && src.hidden && p.want() === null);
   p.close();
 });
 
@@ -251,4 +298,6 @@ test('枠：艦載機は枠の間だけ場に置き、閉じる・艦級を替�
   assert.match(s, /if \(this\.cur !== b\) \{\n\s+this\.setDeck\(null\);/);
   assert.match(s, /export function unmountHoloDialog[\s\S]*v\.setDeck\(null\);/);
   assert.match(read('site/css/site.css'), /\.lit-deck \{[^}]*min-height: 40px/);
+  assert.match(read('site/css/site.css'), /\.lit-hint:not\(\.lit-warn\) \{ display: none; \}/, '横向きのスマホでも、読めなかった断りは出す');
+  assert.match(s, /keepPace\(t, t - last\)/, '重い端末では細かさを下げる');
 });

@@ -94,34 +94,35 @@ const placer = (L, x, z, deg) => { const c = Math.cos((deg * Math.PI) / 180), s 
 
 /**
  * 1 艦級の並べ方を確かめ、公開の出力の中身を返す。ship は艦級の .glb、cls は data/classes.json の行、aircraft は data/aircraft.json の並び。
- * 返り値：{ air: [{ ac, shapes: [{ p: [cm], t, e }], put: [[形の番号, x, y, z, 向き（度）]], fold?: 畳んだ形の確度, note?: 札に出す断り }] }。x は艦尾からの m（.glb と同じ向き）
+ * データの直しで合わなくなった分（搭載機の行が無くなった・搭載数が並べた数より減った）は、公開を止めずに並べる機体を減らし、warn で知らせる。
+ * 返り値：{ air: [{ ac, shape: 立体の元の型, shapes: [{ p: [cm], t, e }], put: [[形の番号, x, y, z, 向き（度）]], fold?: 畳んだ形の確度, note?: 札に出す断り }] }。x は艦尾からの m（.glb と同じ向き）
  */
-export function deckFile(root, id, deck, folds, ship, cls, aircraft) {
+export function deckFile(root, id, deck, folds, ship, cls, aircraft, warn = (m) => console.warn(m)) {
   const fail = (m) => { throw new Error(`${id}：甲板の艦載機（${DECK_DIR}/${id}.json）：${m}`); };
   if (deck.class !== id) fail(`class（${deck.class}）が艦級と違う`);
   if (Object.keys(deck).some((k) => !['class', 'air'].includes(k)) || !Array.isArray(deck.air) || !deck.air.length) fail('class と air（1 つ以上の並び）だけを書く');
   if (!cls) fail('data/classes.json に無い艦級');
   const db = { acByName: acNames(aircraft) }, map = heightMap(ship), taken = new Map(), seen = new Set(), bad = []; // 置き方の誤りは、まとめて 1 度に言う
-  const air = deck.air.map(({ ac, put, note, ...rest }) => {
+  const air = deck.air.flatMap(({ ac, put, note, ...rest }) => {
     if (Object.keys(rest).length || (note !== undefined && (typeof note !== 'string' || !note))) fail(`${ac} は ac・put と、要れば note（文字）だけを書く`);
     if (seen.has(ac)) fail(`${ac} が 2 度ある`);
     seen.add(ac);
-    const rows = airClaims(db, cls, ac);
-    if (!rows.length) fail(`${ac} が、data/classes.json の搭載機（aircraft）のどの名前にも当たらない`);
     if (!existsSync(join(root, 'profiles/aircraft', `${ac}.glb`))) fail(`${ac} の立体（profiles/aircraft/${ac}.glb）が無い`);
     const spec = folds[ac];
     if (!Array.isArray(put) || !put.length) fail(`${ac} の put が 1 つ以上の並びでない`);
+    if (!spec) fail(`${ac} の畳み方が ${DECK_DIR}/${FOLD_FILE} に無い`);
+    const rows = airClaims(db, cls, ac);
+    if (!rows.length) { warn(`${id}：${ac} が、データの搭載機（aircraft）のどの名前にも当たらないので、甲板に並べない（${DECK_DIR}/${id}.json）`); return []; }
     // データの搭載数：同じ名で割れていれば多い方。数の無い名があれば上限を決めない
     const most = new Map();
     for (const c of rows) { const n = c.v.count; most.set(c.v.name, Math.max(most.get(c.v.name) ?? 0, n === undefined || c.qualifier === 'min' ? Infinity : typeof n === 'number' ? n : n.max)); }
     const max = [...most.values()].reduce((a, b) => a + b, 0);
-    if (put.length > max) fail(`${ac} が ${put.length} 機で、データの搭載数 ${max} を超える`);
+    if (put.length > max) { warn(`${id}：${ac} は ${put.length} 機の並びのうち、データの搭載数の ${max} 機だけを並べる（${DECK_DIR}/${id}.json）`); put = put.slice(0, max); }
     const kinds = [], shapes = [];
     const out = put.map((p, i) => {
       const w = `${ac} の ${i + 1} 機目`;
       const [x, z, deg, how] = Array.isArray(p) ? p : [];
       if (p.length !== 4 || ![x, z, deg].every(Number.isFinite) || !['fold', 'open'].includes(how)) fail(`${w} は [艦尾からの m, 右舷への m, 向き（度）, "fold" か "open"] と書く`);
-      if (how === 'fold' && !spec) fail(`${w}：畳み方が ${DECK_DIR}/${FOLD_FILE} に無い`);
       const m = lightAircraft(root, ac, spec, how === 'fold');
       if (!kinds.includes(how)) { kinds.push(how); shapes.push({ p: m.v.map(cm), t: m.t, e: m.e }); }
       let L = 0;
@@ -143,7 +144,7 @@ export function deckFile(root, id, deck, folds, ship, cls, aircraft) {
       for (const k of low.keys()) for (const d of [0, 1, -1, map.nx, -map.nx]) if (!taken.has(k + d)) taken.set(k + d, w);
       return [kinds.indexOf(how), x, Math.round(y * 100) / 100, z, deg];
     });
-    return { ac, shapes, put: out, ...(kinds.includes('fold') ? { fold: spec.conf } : {}), ...(note ? { note } : {}) };
+    return { ac, shape: spec.shape, shapes, put: out, ...(kinds.includes('fold') ? { fold: spec.conf } : {}), ...(note ? { note } : {}) };
   });
   if (bad.length) fail(bad.join('／'));
   return { air };
@@ -155,7 +156,7 @@ export function checkFolds(root, folds, aircraft) {
   for (const [ac, spec] of Object.entries(folds)) {
     const fail = (m) => { throw new Error(`${ac}：機体の畳み方（${DECK_DIR}/${FOLD_FILE}）：${m}`); };
     if (!rows.has(ac) || !existsSync(join(root, 'profiles/aircraft', `${ac}.glb`))) fail('data/aircraft.json の行か、立体（profiles/aircraft）が無い');
-    if (Object.keys(spec).sort().join() !== 'conf,fold,note' || !['A', 'B', 'C'].includes(spec.conf) || !spec.note) fail('fold・conf（A・B・C）・note を書く');
+    if (Object.keys(spec).sort().join() !== 'conf,fold,note,shape' || !['A', 'B', 'C'].includes(spec.conf) || !spec.note || !spec.shape) fail('shape（立体の元の型）・fold・conf（A・B・C）・note を書く');
     if (!Array.isArray(spec.fold) || !spec.fold.length) fail('fold が 1 つ以上の並びでない');
     const have = new Set(glbTris(readFileSync(join(root, 'profiles/aircraft', `${ac}.glb`))).keys());
     for (const f of spec.fold) {
@@ -171,7 +172,7 @@ export function checkFolds(root, folds, aircraft) {
 }
 
 /** 並べ方のある艦級の出力を作り、一覧（holo.json の classes）の glb に、道筋（deck）と、名前から開ける搭載機（gear.aircraft）を足す */
-export function buildDecks(root, classes) {
+export function buildDecks(root, classes, warn = (m) => console.log(`::warning::${m}`)) {
   const { folds, decks } = readDecks(root);
   if (!decks.size) return [];
   const read = (f) => JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
@@ -180,11 +181,10 @@ export function buildDecks(root, classes) {
   return [...decks].map(([id, deck]) => {
     const g = classes[id]?.glb;
     if (!g) throw new Error(`${id}：甲板の艦載機（${DECK_DIR}/${id}.json）があるのに、艦級の .glb が無い`);
-    const buf = Buffer.from(JSON.stringify(deckFile(root, id, deck, folds, readFileSync(join(root, 'profiles/glb', `${id}.glb`)), rows.get(id), aircraft)));
+    const buf = Buffer.from(JSON.stringify(deckFile(root, id, deck, folds, readFileSync(join(root, 'profiles/glb', `${id}.glb`)), rows.get(id), aircraft, warn)));
     if (buf.length > DECK_MAX_BYTES) throw new Error(`${id}：甲板の艦載機のデータが大きすぎる（${buf.length} バイト。上限 ${DECK_MAX_BYTES}）`);
     g.deck = `holo/${id}.deck.${createHash('sha256').update(buf).digest('hex').slice(0, 8)}.json`;
-    const names = [...new Set(deck.air.flatMap((a) => airClaims(db, rows.get(id), a.ac)).map((c) => c.v.name))];
-    g.gear = { ...g.gear, aircraft: names };
+    g.gear = { ...g.gear, aircraft: [...new Set(deck.air.flatMap((a) => airClaims(db, rows.get(id), a.ac)).map((c) => c.v.name))] };
     return { path: g.deck, buf };
   });
 }

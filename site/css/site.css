@@ -269,6 +269,8 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .holo-top, .holo-foot { position: absolute; left: 0; right: 0; pointer-events: none; }
 .holo-top { top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 24px calc(14px + env(safe-area-inset-left)); background: linear-gradient(#000b, transparent); }
 .holo-top h2 { margin: 10px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.deck-note { margin: 2px 0 0; color: #b9bfc6; font-size: 12px; }
+.deck-note[hidden], .deck-src[hidden] { display: none; }
 .holo-top .prof-x, .holo-bar button, .holo-bar .figsrc { pointer-events: auto; }
 .holo-top .prof-x, .holo-bar button { min-height: 44px; padding: 0 14px; border: 1px solid #ffffff40; border-radius: 2px; background: #000a; color: #ececee; font: 14px var(--jp); letter-spacing: 0; }
 .holo-foot { bottom: 0; padding: 28px calc(10px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); background: linear-gradient(transparent, #000b); }
@@ -300,7 +302,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .lit-card .split-badge, .lit-card .cf { white-space: nowrap; }
 /* 横に寝かせたスマホ：札を右に置き、立体を左に見せる */
 @media (max-height: 500px) and (min-width: 560px) {
-  .lit-hint { display: none; }
+  .lit-hint:not(.lit-warn) { display: none; }
   .lit-card { position: absolute; right: calc(10px + env(safe-area-inset-right)); bottom: calc(100% - 20px); width: 300px; max-height: calc(100dvh - 190px); }
 }
 /* 一覧の行の「立体で見る」 */

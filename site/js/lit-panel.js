@@ -1,5 +1,5 @@
 // 光る装備の、拡大の枠の中の繋ぎ：札の並び・選んだ装備の札・立体を押したときの選び方（HTML は js/lit.js、描くのは js/lit3d.js）。
-import { findItem, litBarHtml, litCardHtml, litItems, plainItem } from './lit.js';
+import { deckSourceHtml, findItem, litBarHtml, litCardHtml, litItems, plainItem } from './lit.js';
 
 /** 押したと見なす動きの大きさ（px）と長さ（ms）。これを超えたら回す操作 */
 const TAP_SLOP = 8, TAP_MS = 600;
@@ -15,13 +15,16 @@ const HINT = '装備の名前か、立体の装備を押すと光ります', HIN
  * want（{ list, name } か { key }）があれば、開いてすぐその装備を光らせる。
  * 返り値：{ step(dt, t), want(), close() }。部分の表が無ければ null
  */
+/** 頼まれた物を光らせられないときの断り */
+const failText = (want) => (want.list === 'aircraft' ? '艦載機を読み込めませんでした' : '装備の場所を読み込めませんでした');
+
 export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduce, goTo, stop, base, want }) {
   const box = dlg.querySelector('.lit');
   if (!box) return null;
   const lit = file ? litItems(db, cls, file, air) : null;
   if (!lit?.part.size) {
     box.hidden = !want;
-    if (want) box.innerHTML = '<p class="lit-hint">装備の場所を読み込めませんでした</p>';
+    if (want) box.innerHTML = `<p class="lit-hint lit-warn">${failText(want)}</p>`;
     return null;
   }
   const li = v.litOf();
@@ -57,9 +60,11 @@ export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduc
   };
   // まとまりの名「艦載機」のボタン：甲板に並べる・空にする
   const deckBtn = box.querySelector('.lit-deck');
-  const showDeck = (on) => { if (v.deck) v.deck.G.visible = on; deckBtn?.setAttribute('aria-pressed', String(on)); };
+  const note = dlg.querySelector('.deck-note'), src = dlg.querySelector('.deck-src');
+  const showDeck = (on) => { if (v.deck) v.deck.G.visible = on; deckBtn?.setAttribute('aria-pressed', String(on)); if (note) note.hidden = !on || !deckBtn; };
+  if (src) { src.innerHTML = deckSourceHtml(db, lit.items); src.hidden = !src.innerHTML; }
   if (deckBtn) {
-    showDeck(true);
+    showDeck(!want?.bare);
     deckBtn.onclick = () => { const on = !v.deck?.G.visible; if (!on && cur?.deck) select(null); showDeck(on); if (cur) li.set(cur.nodes); };
   }
   box.onclick = (ev) => {
@@ -87,12 +92,13 @@ export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduc
     const item = node ? lit.of.get(node) ?? plainItem(lit, node) : null;
     select(item && item.key === cur?.key ? null : item);
   };
-  const first = want ? (want.key ? lit.items.find((x) => x.key === want.key) ?? plainItem(lit, want.key) : findItem(lit, want.list, want.name)) : null;
+  const first = want?.key || want?.list ? (want.key ? lit.items.find((x) => x.key === want.key) ?? plainItem(lit, want.key) : findItem(lit, want.list, want.name)) : null;
   if (first) select(first, { fly: true });
+  else if (want?.list) { hint.textContent = failText(want); hint.classList?.add('lit-warn'); }
   return {
     step(dt, t) { li.step(t < HOLD && !reduce ? 0 : dt, t, reduce); },
-    /** いま光らせている物（描き場が戻ったとき、もう 1 度光らせる） */
-    want: () => (cur ? { key: cur.key } : null),
+    /** いま光らせている物と、甲板を空にしているか（描き場が戻ったとき、同じ所へ戻す） */
+    want: () => { const bare = v.deck?.G.visible === false; return cur || bare ? { ...(cur ? { key: cur.key } : {}), ...(bare ? { bare } : {}) } : null; },
     close() { li.reset(); box.onclick = canvas.onpointerdown = canvas.onpointerup = canvas.onpointercancel = null; },
   };
 }

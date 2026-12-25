@@ -665,9 +665,20 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   const canvas = v.renderer.domElement;
   canvas.className = 'holo-gl';
   stage.appendChild(canvas);
+  let pr = Math.min(ctx.win.devicePixelRatio || 1, 2);
   const size = () => {
     const w = Math.max(1, stage.clientWidth), hh = Math.max(1, stage.clientHeight);
-    v.setSize(w, hh, Math.min(ctx.win.devicePixelRatio || 1, 2));
+    v.setSize(w, hh, pr);
+  };
+  /** 重い端末では、描く細かさを段々に下げる（立ち上げの後、毎秒 28 コマを 3 秒続けて切ったら 0.5 ずつ、1 まで） */
+  const pace = { t0: 0, n: 0, slow: 0 };
+  const keepPace = (t, dt) => {
+    if (reduce || pr <= 1 || t < 3.5 || dt > 0.5) { pace.t0 = t; pace.n = 0; return; } // 裏に回っていた間は数えない
+    pace.n++;
+    if (t - pace.t0 < 1) return;
+    pace.slow = pace.n / (t - pace.t0) < 28 ? pace.slow + 1 : 0;
+    pace.t0 = t; pace.n = 0;
+    if (pace.slow >= 3) { pace.slow = 0; pr = Math.max(1, pr - 0.5); size(); }
   };
   size();
   const isTall = () => stage.clientWidth < stage.clientHeight * 0.8;
@@ -781,6 +792,7 @@ export async function mountHoloDialog(dlg, cls, want = null) {
     keepNear();
     v.under.intensity = v.camera.position.y < 0 ? 2.2 : 0;
     st.lit?.step(Math.min(0.1, t - last), t);
+    keepPace(t, t - last);
     last = t;
     v.render(t, gl);
     st.raf = ctx.win.requestAnimationFrame(frame);
