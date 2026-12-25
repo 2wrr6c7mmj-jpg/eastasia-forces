@@ -9,7 +9,7 @@ import { COUNTRIES, DEFAULT_COUNTRY, CATEGORY_JA, countryInfo } from './labels.j
 import { gearIndex, gearList, gearEquipment, gearText, groupOfKind } from './gear.js';
 import { nameOf, eqHome, unitPath, unitDescendants, placeDescendants, countryScope } from './db.js';
 import { head, searchBox, sortShips, sortClasses, collator, statusesHtml, countText, matches, norm, eqText } from './parts.js';
-import { bookOrder, bookHref, eqOrder } from './book.js';
+import { bookOrder, bookHref, eqOrder, inCoastGuard, movedToCoastGuard } from './book.js';
 import { searchAll, searchSections } from './search.js';
 import { aircraftOf } from './aircraft.js';
 import { classLabel, shipLabel, shipParts, hullNumberText, classParts, primaryType, hullText, eqLabel } from './names.js';
@@ -52,8 +52,10 @@ function classRow(db, c, href) {
   const plain = cn && ['coast_guard', 'militia', 'government'].includes(c.service) && !/^[0-9A-Z]+[Ⅰ-Ⅻ]?型$/.test(local);
   const code = cn && !plain ? String(local).replace(/型$/, '') : primaryType(c) ?? '';
   const name = cn && !plain ? (nato ? `${nato}級` : `${local}`) : classLabel(c);
-  return { href, code: esc(code), name: esc(name), count: (db.shipsByClass.get(c.id) ?? []).length };
+  return { href, code: esc(code), name: esc(name), count: listedShips(db, c).length };
 }
+/** 艦級の一覧で数える個艦。海警へ移った艦級は、海警にいる艦だけ（053H2G 型のほかの国へ移った 1 隻は数えない） */
+const listedShips = (db, c) => { const all = db.shipsByClass.get(c.id) ?? []; return movedToCoastGuard(db, c) ? all.filter(inCoastGuard) : all; };
 
 /** 個艦の行（長い頁の行へ飛ぶ）：左に番号、右に状態 */
 function shipChips(db, ships) {
@@ -137,7 +139,7 @@ export function pathExample(db, country, key) {
 /** 国ごとの数（艦級・個艦・装備） */
 export function countryCounts(db, country) {
   const s = countryScope(db, country);
-  return { classes: s.classes.length, ships: s.ships.length, equipment: s.equipment.length, coastGuard: s.ships.filter((x) => x.service === 'coast_guard').length, militia: s.ships.filter((x) => x.service === 'militia').length, government: s.ships.filter((x) => x.service === 'government').length };
+  return { classes: s.classes.length, ships: s.ships.length, equipment: s.equipment.length, coastGuard: s.ships.filter(inCoastGuard).length, militia: s.ships.filter((x) => x.service === 'militia').length, government: s.ships.filter((x) => x.service === 'government').length };
 }
 
 // ---- 最初の画面 ----
@@ -220,26 +222,14 @@ function byType(db, p, country) {
 }
 
 /** 艦種のまとまりの隻数（艦級が割れる個艦は 1 隻に数える） */
-export const typeShipCount = (db, g) => new Set(g.classes.flatMap((c) => (db.shipsByClass.get(c.id) ?? []).map((s) => s.id))).size;
+export const typeShipCount = (db, g) => new Set(g.classes.flatMap((c) => listedShips(db, c).map((s) => s.id))).size;
 
 /** 艦種記号の一覧：区分（戦闘艦艇・補助艦艇）の見出しの下に 1 行 1 艦種（記号・名前・隻数）。並びは語彙の順 */
 export function typeList(db, order, href) {
   return Object.entries(CATEGORY_JA).map(([cat, title]) => {
     const rows = order.filter((g) => db.typeByCode.get(g.code)?.category === cat);
-    const list = step(title, rows.length ? `<div class="tlist">${rows.map((g) => `<a class="trow" href="${href({ type: g.code })}"><span class="tc">${esc(g.code)}</span><span class="tn">${esc(g.ja)}</span><span class="tk">${fmtN(typeShipCount(db, g))} 隻</span></a>`).join('')}</div>` : '');
-    return cat === 'coast_guard' && rows.length ? list + movedToCoastGuard(db, rows[0].classes[0].country) : list;
+    return step(title, rows.length ? `<div class="tlist">${rows.map((g) => `<a class="trow" href="${href({ type: g.code })}"><span class="tc">${esc(g.code)}</span><span class="tn">${esc(g.ja)}</span><span class="tk">${fmtN(typeShipCount(db, g))} 隻</span></a>`).join('')}</div>` : '');
   }).join('');
-}
-
-/** 海軍から海警へ移った艦の、艦級ごとの一覧。行は海軍のままなので、海警の隻数には数えない */
-export function movedToCoastGuard(db, country) {
-  const by = new Map();
-  for (const s of countryScope(db, country).ships) {
-    if (!(s.transferred_to ?? []).some((c) => c.v.country === country && c.v.service === 'coast_guard')) continue;
-    const cls = db.byId.get(firstValue(s.class));
-    if (cls) by.set(cls, (by.get(cls) ?? 0) + 1);
-  }
-  return by.size ? step('海軍から海警へ移った艦', rowList(sortClasses(db, [...by.keys()]).map((c) => ({ ...classRow(db, c, esc(bookHref(c.id, country))), count: by.get(c) })))) : '';
 }
 
 /** 艦級を選んだ後：艦級の節へ・個艦の札 */
