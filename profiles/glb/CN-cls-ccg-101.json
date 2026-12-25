@@ -1,0 +1,454 @@
+{
+ "class": "CN-cls-ccg-101",
+ "sources": [
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "101 型の公試の写真（左舷の真横に近い、造船所の沖。艦尾は手前の船に隠れる）（2025-09-25）",
+   "url": "https://news.qq.com/rain/a/20250925A082O400",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P2",
+   "kind": "drawing",
+   "name": "進水の後の 101 型の写真（右舷の斜め前。艦橋・マスト・放水銃・艇。中国の交流サイトの写真を Naval News が載せた物）",
+   "url": "https://www.navalnews.com/naval-news/2025/05/new-opv-for-chinese-coast-guard-launched-at-huangpu/",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P3",
+   "kind": "drawing",
+   "name": "101 型の公試の写真（左舷の斜め後ろ。煙突の 4 本の排気管・後ろの甲板室・艦尾）と、航走中の左舷の全景・艦尾の写真（2025-09-25）",
+   "url": "https://news.qq.com/rain/a/20250925A082O400",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P4",
+   "kind": "drawing",
+   "name": "岸壁の 101 型の衛星写真（同じ記事が目盛を当てた物。367.76 ft＝約 112 m）（2025-09-25）",
+   "url": "https://news.qq.com/rain/a/20250925A082O400",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  }
+ ],
+ "src": "P1",
+ "conf": "B",
+ "parts": [
+  {
+   "node": "hull",
+   "kind": "hull",
+   "name": "船体",
+   "src": "P1",
+   "conf": "B",
+   "note": "前後の位置は左舷の真横に近い写真（P1）、縮尺は公開の衛星写真に当てた目盛（P4、約 112 m）。幅は同じ記事が衛星写真から測った約 12 m。喫水と水面下は推定"
+  },
+  {
+   "node": "ss-1",
+   "kind": "superstructure",
+   "name": "後ろの甲板室（舷から続く壁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-2",
+   "kind": "superstructure",
+   "name": "艇の並ぶ所の中ほどの甲板室",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-3",
+   "kind": "superstructure",
+   "name": "艇の所の甲板",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-4",
+   "kind": "superstructure",
+   "name": "艦橋の下の甲板室（舷から続く壁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-5",
+   "kind": "superstructure",
+   "name": "艦橋の前へ傾いた面",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-7",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は上ほど前へ傾く）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-8",
+   "kind": "superstructure",
+   "name": "操舵室の屋根（ひさし）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-12",
+   "kind": "superstructure",
+   "name": "マストの下の塔",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-22",
+   "kind": "superstructure",
+   "name": "煙突",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-23",
+   "kind": "superstructure",
+   "name": "煙突の黒い上",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-34",
+   "kind": "superstructure",
+   "name": "主砲（76mm 砲）の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-6",
+   "kind": "equipment",
+   "name": "甲板室の端の、舷から立ち上がる曲がった壁",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-9",
+   "kind": "equipment",
+   "name": "操舵室の窓と窓の下の縁",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-10",
+   "kind": "equipment",
+   "name": "操舵室の横の扉",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-11",
+   "kind": "equipment",
+   "name": "操舵室の横の張り出し",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-13",
+   "kind": "equipment",
+   "name": "塔の横の表示板",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-14",
+   "kind": "equipment",
+   "name": "マスト（格子の塔）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-15",
+   "kind": "equipment",
+   "name": "マストの台と、格子で組んだ横の桁",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-16",
+   "kind": "equipment",
+   "name": "横の桁の上の敵味方識別の空中線（656 型とされる）・航海レーダー",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-17",
+   "kind": "equipment",
+   "name": "回転する平面のレーダー（単面の能動式の三次元レーダー。SR2410C 型の類とされる）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-18",
+   "kind": "equipment",
+   "name": "マストの後ろの柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-19",
+   "kind": "equipment",
+   "name": "射撃指揮装置（マストの前の腕の上）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-20",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-21",
+   "kind": "equipment",
+   "name": "光学の指揮装置（操舵室の上）",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-24",
+   "kind": "equipment",
+   "name": "煙突の排気管（4 基のディーゼルに 1 本ずつ、前後に並ぶ）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-25",
+   "kind": "equipment",
+   "name": "煙突の横の格子・点検口・紋章の円い印・はしご",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-26",
+   "kind": "equipment",
+   "name": "大型の放水銃（煙突の前の両側）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-27",
+   "kind": "equipment",
+   "name": "煙突の後ろの衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-28",
+   "kind": "equipment",
+   "name": "後ろの甲板室の上の救命いかだ",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-29",
+   "kind": "equipment",
+   "name": "通風筒・箱形の通気口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-30",
+   "kind": "equipment",
+   "name": "複合艇と起重機",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-31",
+   "kind": "equipment",
+   "name": "艇の台と係りの器材",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-32",
+   "kind": "equipment",
+   "name": "舷の角の丸い開口（片舷に 3 つ）",
+   "src": "P1",
+   "conf": "B",
+   "note": "穴は開けず暗い板で示した"
+  },
+  {
+   "node": "eq-33",
+   "kind": "equipment",
+   "name": "後ろの甲板室の後ろの面（両端の通路・窓・巻き上げの扉・はしご）",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-35",
+   "kind": "equipment",
+   "name": "主砲の台・砲身・覆いの扉",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-36",
+   "kind": "equipment",
+   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-38",
+   "kind": "equipment",
+   "name": "艦首の舷の壁の内の支え",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-39",
+   "kind": "equipment",
+   "name": "艦首の旗竿",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-40",
+   "kind": "equipment",
+   "name": "艦首の先の錨の座",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-41",
+   "kind": "equipment",
+   "name": "艦橋の前の甲板の昇降口・係船の金物・灯",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-42",
+   "kind": "equipment",
+   "name": "艦橋の前の面の小さな台と器材",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-43",
+   "kind": "equipment",
+   "name": "飛行甲板の円・線・つなぎ止めの金具",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-44",
+   "kind": "equipment",
+   "name": "飛行甲板の縁の、倒れる網の柵",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-45",
+   "kind": "equipment",
+   "name": "艦尾の係船の金物と旗竿",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-46",
+   "kind": "equipment",
+   "name": "艦尾の面の丸い開口と舷の開口",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-47",
+   "kind": "equipment",
+   "name": "艦尾寄りの舷の小さな開口",
+   "src": "P3",
+   "conf": "B"
+  },
+  {
+   "node": "eq-48",
+   "kind": "equipment",
+   "name": "ウォータージェットの噴き口（4 基）と覆い",
+   "src": "P4",
+   "conf": "C",
+   "note": "4 基あることは建造中の写真と衛星写真で報じられている。形と大きさは推定"
+  },
+  {
+   "node": "eq-49",
+   "kind": "equipment",
+   "name": "舷の斜めの帯",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-50",
+   "kind": "equipment",
+   "name": "帯のいちばん前の細い 1 本",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-51",
+   "kind": "equipment",
+   "name": "舷の文字（中国海警・CHINA COAST GUARD）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-52",
+   "kind": "equipment",
+   "name": "艦橋の前の国章の円い印",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-53",
+   "kind": "equipment",
+   "name": "艦橋の前の「中国海警」の文字",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-54",
+   "kind": "equipment",
+   "name": "屋根のひさしの「中国海警」の板",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-55",
+   "kind": "equipment",
+   "name": "操舵室の横の探照灯と見張りの器材",
+   "src": "P2",
+   "conf": "B"
+  },
+  {
+   "node": "eq-56",
+   "kind": "equipment",
+   "name": "甲板室の扉",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-57",
+   "kind": "equipment",
+   "name": "甲板室の外の階段",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-58",
+   "kind": "equipment",
+   "name": "手すり（3 段）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-59",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  }
+ ],
+ "note": "公試のころの姿（舷の番号はまだ書かれていないので置かない）。左右の写っていない所は写し。喫水と水面下、ウォータージェットの形は推定"
+}

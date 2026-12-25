@@ -24410,5 +24410,197 @@
     "retrieved": "2026-12-25",
     "lang": "en",
     "license": "著作物。値と事実だけを使う"
+  },
+  {
+    "id": "NN-CCG-202505",
+    "kind": "web",
+    "title": "Naval News「New Offshore Patrol Vessel launched for China Coast Guard」（2025-05-03）",
+    "url": "https://www.navalnews.com/naval-news/2025/05/new-opv-for-chinese-coast-guard-launched-at-huangpu/",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "101 型（黄埔）と 501 型（江南造船）に使う。滬東で同じころ造られていた船の全長 約 108 m は、記事が引く分析者の衛星画像からの値"
+  },
+  {
+    "id": "NN-CN2024-1",
+    "kind": "web",
+    "title": "Naval News「Chinese Naval Developments 2024 In Review – Part 1: Major Programs」（2025-01）",
+    "url": "https://www.navalnews.com/naval-news/2025/01/chinese-naval-developments-2024-in-review-part-1-major-programs/",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "052D 型をもとにした海警の船の進水（2024 年 10 月まで）と公試の始まり（12 月）に使う"
+  },
+  {
+    "id": "KT-2503",
+    "kind": "web",
+    "title": "KAROTASU の投稿「中国海警局 新型 5,000 トン級巡視船 海警2503 暫定主要項目」（2025-06）",
+    "url": "https://x.com/type36512/status/1934196725369188577",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "愛好家の調べ。事実（値）だけを使い、本文と写真は載せない",
+    "note": "検索結果に出た本文で読んだ"
+  },
+  {
+    "id": "KT-SAT",
+    "kind": "web",
+    "title": "KAROTASU「中国軍事 Google Earth など画像まとめ」",
+    "url": "https://posfie.com/@type36512/p/LS2vn7H?page=3",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "愛好家の調べ。事実（値）だけを使い、本文と写真は載せない",
+    "note": "衛星画像から読んだ全長 約 153 m・全幅 約 17 m に使う。検索結果に出た本文で読んだ"
+  },
+  {
+    "id": "PM-2503",
+    "kind": "web",
+    "title": "pelicanmemo「新型の5000トン級「海警2503」、初確認」（2026-02-08）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2026/02/08/180000",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "愛好家の調べ。事実（値）だけを使い、本文と写真は載せない",
+    "note": "写真を 052D 型・301 型・1 万 2 千トン級と並べて比べた記事"
+  },
+  {
+    "id": "SLD-2503",
+    "kind": "web",
+    "title": "Second Line of Defense「China’s Coast Guard Takes On Destroyer DNA East of Taiwan」（2026-10-18）",
+    "url": "https://sldinfo.com/2026/10/chinas-coast-guard-takes-on-destroyer-dna-east-of-taiwan/",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "風傳媒に載った台湾の研究者の分析の紹介"
+  },
+  {
+    "id": "ST-2503",
+    "kind": "web",
+    "title": "風傳媒 日本語版「中国海警はどこまで遠洋化するのか 台湾東方に現れた大型船「2503」、052D型との共通点」（2026-10）",
+    "url": "https://japan.storm.mg/articles/1172372",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "CDB-501",
+    "kind": "web",
+    "title": "China Defense Blog「Introducing Type 501 China Coast Guard Cutter, AKA civilian Type 052D DDG」（2025-04-05）",
+    "url": "https://china-defense.blogspot.com/2025/04/introducing-type-501-china-coast-guard.html",
+    "retrieved": "2026-12-25",
+    "lang": "en",
+    "license": "愛好家の調べ。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "QQ-501-202412",
+    "kind": "web",
+    "title": "騰訊の記事「海警版052D已临近海试」（2024-12-22）",
+    "url": "https://news.qq.com/rain/a/20241222A079UL00",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "QQ-2503-202609",
+    "kind": "web",
+    "title": "騰訊の記事「央视官宣“朱家尖”舰，节日值守台岛以东海域」（2026-09-27）",
+    "url": "https://news.qq.com/rain/a/20260927A0568W00",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "CCTV の 2026-09-26 の番組が 2503 を「朱家尖」と呼んだことと、装備の説明に使う"
+  },
+  {
+    "id": "WY-CCG76",
+    "kind": "web",
+    "title": "網易の記事「中国海警急需100毫米主炮」（2026-01。76 mm 砲を積む海警の船の一覧）",
+    "url": "https://c.m.163.com/news/a/KKJHP81G0556C7IK.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "YN-20260203",
+    "kind": "web",
+    "title": "八重山日報「尖閣 5千㌧級艦船を同時投入」（2026-02-03）",
+    "url": "https://www.yaeyama-nippo.co.jp/article/28759",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "第 11 管区海上保安本部の発表による"
+  },
+  {
+    "id": "YN-20260211",
+    "kind": "web",
+    "title": "八重山日報「中国船4隻が一時領海侵入 尖閣周辺、今年2日目」（2026-02-11）",
+    "url": "https://news.yahoo.co.jp/articles/7059491c9e6ab095d8aad24abe3b6a4cd55c4ec1",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "報道記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "第 11 管区海上保安本部の発表による"
+  },
+  {
+    "id": "CGA-169104",
+    "kind": "web",
+    "title": "海洋委員會海巡署の発表（2026-09-29、朱家尖艦の編隊への対応）",
+    "url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=169104&mp=999",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "政府資料開放授權條款－第1版"
+  },
+  {
+    "id": "CGA-169519",
+    "kind": "web",
+    "title": "海洋委員會海巡署の発表（2026-11-14、中国海警2503 への対応）",
+    "url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=169519&mp=999",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "政府資料開放授權條款－第1版"
+  },
+  {
+    "id": "QQ-101-202509",
+    "kind": "web",
+    "title": "騰訊の記事「“最速海警舰”来啦！」（2025-09-25）",
+    "url": "https://news.qq.com/rain/a/20250925A082O400",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない",
+    "note": "101 型の 1 番船の公試の写真と、岸壁の衛星写真に当てた目盛"
+  },
+  {
+    "id": "SH-101-202505",
+    "kind": "web",
+    "title": "捜狐の記事「中国海警千吨级新舰下水」（2025-05-05）",
+    "url": "https://www.sohu.com/a/892148576_121470950",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "WY-101-202509",
+    "kind": "web",
+    "title": "網易の記事「高速海警船32节喷水突击」（2025-09-28）",
+    "url": "https://c.m.163.com/news/a/KAIT3KDP05568K62.html",
+    "retrieved": "2026-12-25",
+    "lang": "zh",
+    "license": "自媒体の記事。事実（値）だけを使い、本文と写真は載せない"
+  },
+  {
+    "id": "EST-CCG101",
+    "kind": "analysis",
+    "title": "運営の計測：101 型の全長（公開の衛星写真に当てた目盛と、横からの写真）",
+    "url": "https://news.qq.com/rain/a/20250925A082O400",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "運営の計測。元の写真は載せない",
+    "note": "騰訊の記事の衛星写真には 367.76 ft（約 112 m）の目盛が当ててある。船の端から端までを画素で測ると目盛とほぼ同じ長さになる。写真の撮影日と縮尺の誤差は確かめられない"
+  },
+  {
+    "id": "EST-CCG501",
+    "kind": "analysis",
+    "title": "運営の計測：501 型の全長と飛行甲板（052D 型と並べた横からの写真）",
+    "url": "https://pelicanmemo.hatenablog.com/entry/2026/02/08/180000",
+    "retrieved": "2026-12-25",
+    "lang": "ja",
+    "license": "運営の計測。元の写真は載せない",
+    "note": "艦首から艦橋の前の甲板の段までが 052D 型と重なるので、052D 型の全長を物差しにした。写真は少し斜め後ろから写しているので 3 % ほどの誤差がある"
   }
 ]

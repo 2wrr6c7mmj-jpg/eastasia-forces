@@ -2979,6 +2979,23 @@ test('海警：海軍と分けて数え、艦種の一覧の「海警」の見�
   assert.match(moved, /#\/book\/CN-cls-053H2G"[^]*?3 隻/);
 });
 
+test('海警と公船の艦級は、艦種ごとに全長の長い順に並ぶ（全長の無い艦級は最後）', () => {
+  const d = db();
+  const len = (c) => { const v = c.specs?.length_m?.[0]?.v; return typeof v === 'number' ? v : v?.max ?? 0; };
+  const groups = bookOrder(d).filter((g) => ['coast_guard', 'government'].includes(d.typeByCode.get(g.code)?.category));
+  assert.ok(groups.length >= 8);
+  for (const g of groups) {
+    const lens = g.classes.map(len);
+    assert.deepEqual(lens, [...lens].sort((a, b) => b - a), `${g.code}：${g.classes.map((c) => c.id).join(' ')}`);
+  }
+  const ids = (code) => groups.find((g) => g.code === code).classes.map((c) => c.id);
+  assert.deepEqual(ids('WPS').slice(0, 2), ['CN-cls-ccg-zhaotou', 'CN-cls-ccg-501']);
+  assert.equal(ids('GPV')[0], 'CN-cls-gov-shuhan');
+  // 海軍は今までどおり型式の順
+  const ddg = bookOrder(d).find((g) => g.code === 'DDG').classes.map((c) => c.id);
+  assert.ok(ddg.indexOf('CN-cls-052C') < ddg.indexOf('CN-cls-055'));
+});
+
 test('海警：型式の無い船は日本語の呼び方で出し、番号の検索は海軍の艦を先に出す', () => {
   const d = db();
   const label = (id) => classLabel(d.byId.get(id));

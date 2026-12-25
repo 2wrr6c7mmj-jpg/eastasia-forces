@@ -2305,11 +2305,11 @@ const eqData = () => loadData(join(ROOT, 'data')).data;
 const perfCount = (rows) => rows.reduce((a, r) => a + Object.values(r.perf ?? {}).reduce((b, cs) => b + cs.length, 0), 0);
 const refClaims = (data) => data.classes.flatMap((c) => [...(c.armament ?? []), ...Object.values(c.sensors ?? {}).flat()]).filter((x) => x.equipment);
 
-test('9：data/ の装備の表は 527 行、性能の claim は 2965。参照を付けた艦級の claim は 1244（武装 665・搭載機器 579）', () => {
+test('9：data/ の装備の表は 527 行、性能の claim は 2965。参照を付けた艦級の claim は 1245（武装 665・搭載機器 580）', () => {
   const data = eqData();
   assert.equal(data.equipment.length, 527);
   assert.equal(perfCount(data.equipment), 2965);
-  assert.equal(refClaims(data).length, 1244);
+  assert.equal(refClaims(data).length, 1245);
   assert.equal(data.classes.flatMap((c) => c.armament ?? []).filter((x) => x.equipment).length, 665);
 });
 
