@@ -10,7 +10,7 @@ import { galleryHtml } from './media.js';
 import { holoHtml } from './profile.js';
 import { kv, claimsRow, rowNote, statusesHtml, fText, fNum, fDate, fStatus, fReading, collator, link } from './parts.js';
 import { shareMark } from './share.js';
-import { sizeLink, fold, articleHtml, srcSummaryHtml, sideOf, holoEstimate, articleEstimate, EST } from './book.js';
+import { sizeLink, fold, articleHtml, srcSummaryHtml, holoEstimate, articleEstimate, EST } from './book.js';
 
 /** 国の機種（種類の順 → 名の順） */
 export function aircraftOf(db, country) {
@@ -130,7 +130,7 @@ const listHref = (country) => esc(hashOf('aircraft', null, countryParams(country
 /** 国の航空機の長い頁の骨組み */
 export function aircraftSkeleton(db, country) {
   const info = countryInfo(country);
-  return `<div class="book ac-book" id="top" data-side="${sideOf(country)}">
+  return `<div class="book ac-book" id="top" data-nation="${esc(country)}">
 <header class="ph-head"><div class="kicker">${esc(info.name)}</div><h1>航空機</h1></header>
 ${aircraftGroups(db, country).map((g) => `<section class="bk-type"><h2 class="bk-th"><span class="bk-tja">${esc(g.ja)}</span><span class="bk-n">${g.list.length} 機種</span></h2>
 ${g.list.map((a) => {

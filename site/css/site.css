@@ -471,11 +471,16 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 }
 
 /* ---- HUD（ブリーフィングの画面の空気。2026-12-16） ----
-   --hud は国の側の色（立体と同じ：露・中・朝は赤、日・米・韓は青、ほかは緑）。枠・見出しの線・節の名にだけ使い、
+   --hud は国ごとの色（js/holo-geom.js の NATION_COLOR と同じ値）。国の決まらない頁は強調の色。枠・見出しの線・節の名にだけ使い、
    値の文字は今の色の段のまま。値ごとの出典の記号と時点は既定で隠し、節の末尾の「この節の出典」と巻末にまとめる */
-:root { --hud: #ff3d6e; --grid: color-mix(in srgb, var(--t-text) 4%, transparent); }
-.book[data-side="blue"] { --hud: #3fb6ff; }
-.book[data-side="green"] { --hud: #48f0a0; }
+:root { --hud: var(--t-accent-text); --grid: color-mix(in srgb, var(--t-text) 4%, transparent); }
+.book[data-nation="CN"] { --hud: #ff4b45; }
+.book[data-nation="RU"] { --hud: #ba58c1; }
+.book[data-nation="KP"] { --hud: #a0ec2a; }
+.book[data-nation="TW"] { --hud: #44a386; }
+.book[data-nation="JP"] { --hud: #3f8cff; }
+.book[data-nation="US"] { --hud: #feedc9; }
+.book[data-nation="KR"] { --hud: #f5a7f9; }
 .book { --hud-dim: color-mix(in srgb, var(--hud) 38%, transparent); --hud-face: color-mix(in srgb, var(--hud) 12%, transparent); }
 body {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);

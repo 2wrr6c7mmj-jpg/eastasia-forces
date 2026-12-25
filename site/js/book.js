@@ -29,8 +29,6 @@ export function elementId(db, id) {
 }
 
 const OTHER = '_other';
-/** 国の色の側（立体と同じ分け：露・中・朝は赤、日・米・韓は青、ほかは緑）。HUD の枠の色に使う */
-export const sideOf = (country) => (['CN', 'RU', 'KP'].includes(country) ? 'red' : ['JP', 'US', 'KR'].includes(country) ? 'blue' : 'green');
 /** 個艦が自国の海警へ移っているか（行は海軍のまま、transferred_to で持つ） */
 export const inCoastGuard = (s) => s.service === 'coast_guard' || (s.transferred_to ?? []).some((c) => c.v.country === s.country && c.v.service === 'coast_guard');
 /** 海軍に 1 隻も残らず、海警へ移った艦のある艦級（056型・053H2G型）。一覧では海警の大型巡視船に並べる */
@@ -172,7 +170,7 @@ ${g.classes.map((c) => `<section class="bk-cls" id="${esc(c.id)}">${classHead(db
 </section>`);
   const eqs = eqList.map((e) => `<section class="bk-eq" id="${esc(e.id)}">${eqCrumbs(e, country)}<h3 class="bk-h"><span class="bk-name">${eqLabelHtml(e)}</span><span class="bk-meta"><span class="lbl">${esc(EQ_KIND_JA[firstValue(e.kind)] ?? '')}</span></span>${shareMark(bookHref(e.id, country), eqLabel(e), e.id)}</h3><div class="bk-body" data-fill="${esc(e.id)}" ${estAttr(estimate(db, e))}></div></section>`);
   const n = scope.sources.length;
-  return `<div class="book" id="top" data-side="${sideOf(country)}">
+  return `<div class="book" id="top" data-nation="${esc(country)}">
 <header class="ph-head"><div class="kicker">${esc(countryInfo(country).title)}</div><h1>${eqList.length ? '艦艇と装備' : '艦艇'}</h1><div class="sub">艦種の順に艦級、その中に個艦。巻末に${eqList.length ? '装備編と' : ''}出典（押すと開く）。値ごとの出典の記号は表示の設定で出せる</div></header>
 ${toc}
 ${parts.join('\n')}

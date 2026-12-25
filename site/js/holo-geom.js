@@ -5,10 +5,14 @@
 // 部品（s.parts：装備の形）と配置（s.fit）があれば、船体・平面のブロックの上に部品を置く（形は holo-parts.js）。
 import { placeParts } from './holo-parts.js';
 
-/** 国で色を分ける：露・中・朝は赤、日・米・韓は青、それ以外は緑 */
-export const HOLO_SIDE = { CN: 'red', RU: 'red', KP: 'red', JP: 'blue', US: 'blue', KR: 'blue' };
-export const HOLO_TINT = { red: [1, 0.34, 0.3], blue: [0.38, 0.82, 1], green: [0.42, 1, 0.58] };
-export const holoTint = (country) => HOLO_TINT[HOLO_SIDE[country] ?? 'green'];
+/**
+ * 国ごとの色（中国は赤、日本は青。2026-12-25）。陣営ではまとめない。赤緑の色覚特性の見え方でも離れる組にしてある。
+ * 頁の枠の色（css/site.css の --hud）も同じ値で、test/nation-colors.test.mjs が突き合わせる
+ */
+export const NATION_COLOR = { CN: '#ff4b45', RU: '#ba58c1', KP: '#a0ec2a', TW: '#44a386', JP: '#3f8cff', US: '#feedc9', KR: '#f5a7f9' };
+/** 表に無い国の色（灰） */
+export const NATION_NONE = '#c3c8ce';
+export const holoTint = (country) => { const h = NATION_COLOR[country] ?? NATION_NONE; return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
 
 /**
  * 平面のデータから立体を組む仕組みの版。組み方を変えたら上げる（plan の形の hash に入るので、checks の測り直しが要る）。
