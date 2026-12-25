@@ -9,8 +9,8 @@
     "properties": {
       "code": { "$ref": "defs.schema.json#/$defs/shipTypeCode" },
       "category": {
-        "description": "区分：combatant＝戦闘艦艇、auxiliary＝補助艦艇（揚陸艦艇を含む）、coast_guard＝海警（沿岸警備の船）。並びはこの順",
-        "enum": ["combatant", "auxiliary", "coast_guard"]
+        "description": "区分：combatant＝戦闘艦艇、auxiliary＝補助艦艇（揚陸艦艇を含む）、coast_guard＝海警（沿岸警備の船）、militia＝海上民兵。並びはこの順",
+        "enum": ["combatant", "auxiliary", "coast_guard", "militia"]
       },
       "name_ja": { "type": "string", "minLength": 1 },
       "name_en": { "type": "string", "minLength": 1 },

@@ -1941,6 +1941,81 @@
     "note": "元データは略称「CSI」だけを書く（904B 型）"
   },
   {
+    "id": "CN-place-chuandong-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "川東造船所",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "重庆川东船舶重工",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "重慶市。中国船舶重工集団（当時）の子会社"
+  },
+  {
+    "id": "CN-place-xijiang-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "西江造船所",
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中船西江造船",
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "AE-SANSHA-00212"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "広西チワン族自治区の柳州市。中国船舶工業集団（当時）の子会社"
+  },
+  {
     "id": "RU-place-severnaya-verf",
     "country": "RU",
     "service": "other",

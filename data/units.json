@@ -3664,6 +3664,90 @@
     ]
   },
   {
+    "id": "CN-unit-militia",
+    "country": "CN",
+    "service": "militia",
+    "echelon": [
+      {
+        "v": "民兵",
+        "src": [
+          "DOD-CMPR-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "中国海上民兵",
+        "src": [
+          "DOD-CMPR-2024",
+          "CSIS-MIL-2021"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "中国海上民兵",
+        "src": [
+          "CSIS-MIL-2021"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "本業を持つ漁民などからなる地方ごとの民兵の総称。1 つの部隊ではない。ここには民兵を専業とする三沙市の船だけを入れた"
+  },
+  {
+    "id": "CN-unit-militia-sansha",
+    "country": "CN",
+    "service": "militia",
+    "echelon": [
+      {
+        "v": "市の民兵",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "三沙市の海上民兵",
+        "src": [
+          "CIMSEC-SANSHA-2016",
+          "DOD-CMPR-2024"
+        ],
+        "conf": "high",
+        "asof": "2026-12-24"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "三沙海上民兵",
+        "src": [
+          "CIMSEC-SANSHA-2016"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "parent": [
+      {
+        "v": "CN-unit-militia",
+        "src": [
+          "DOD-CMPR-2024"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-24"
+      }
+    ],
+    "note": "三沙警備区の下にある。船は、2015 年 2 月にできた市の国有企業「三沙市漁業発展有限公司」が持つ"
+  },
+  {
     "id": "JP-unit-jmsdf",
     "country": "JP",
     "service": "navy",

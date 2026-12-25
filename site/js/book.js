@@ -37,8 +37,8 @@ export function bookOrder(db, country = DEFAULT_COUNTRY) {
     const code = primaryType(c);
     (groups.has(code) ? groups.get(code) : groups.get(OTHER)).push(c);
   }
-  // 052型 → 052B型 → 052D型 の順。中国以外は見出しの名の順
-  const local = (c) => String((c.country === 'CN' ? firstValue(c.name_local) : classParts(c).local) ?? c.id).replace(/型$/, '');
+  // 052型 → 052B型 → 052D型 の順。中国以外と海上民兵は見出しの名の順
+  const local = (c) => String((c.country === 'CN' && c.service !== 'militia' ? firstValue(c.name_local) : classParts(c).local) ?? c.id).replace(/型$/, '');
   // 海警は型式の無い船が多いので、全長の長い順（全長の無い艦級は最後）
   const len = (c) => { const v = firstValue(c.specs?.length_m); return typeof v === 'number' ? v : v?.max ?? 0; };
   const byName = (a, b) => collator.compare(local(a), local(b));
