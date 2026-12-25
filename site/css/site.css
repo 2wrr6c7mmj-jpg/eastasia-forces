@@ -299,6 +299,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .lit-k { color: #9aa3ac; }
 .lit-p { margin: 6px 0 0; color: #9aa3ac; font-size: 12px; }
 .lit-c { margin-left: 10px; }
+.lit-r > .lit-p { margin: 0 0 6px; }
 .lit-card .split-badge, .lit-card .cf { white-space: nowrap; }
 /* 横に寝かせたスマホ：札を右に置き、立体を左に見せる */
 @media (max-height: 500px) and (min-width: 560px) {

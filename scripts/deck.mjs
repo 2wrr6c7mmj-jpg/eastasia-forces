@@ -112,11 +112,11 @@ export function deckFile(root, id, deck, folds, ship, cls, aircraft, warn = (m) 
     if (!Array.isArray(put) || !put.length) fail(`${ac} の put が 1 つ以上の並びでない`);
     if (!spec) fail(`${ac} の畳み方が ${DECK_DIR}/${FOLD_FILE} に無い`);
     const rows = airClaims(db, cls, ac);
-    if (!rows.length) { warn(`${id}：${ac} が、データの搭載機（aircraft）のどの名前にも当たらないので、甲板に並べない（${DECK_DIR}/${id}.json）`); return []; }
     // データの搭載数：同じ名で割れていれば多い方。数の無い名があれば上限を決めない
     const most = new Map();
     for (const c of rows) { const n = c.v.count; most.set(c.v.name, Math.max(most.get(c.v.name) ?? 0, n === undefined || c.qualifier === 'min' ? Infinity : typeof n === 'number' ? n : n.max)); }
     const max = [...most.values()].reduce((a, b) => a + b, 0);
+    if (!rows.length || max === 0) { warn(`${id}：${ac} が、データの搭載機（aircraft）のどの名前にも当たらないか、搭載数が 0 なので、甲板に並べない（${DECK_DIR}/${id}.json）`); return []; }
     if (put.length > max) { warn(`${id}：${ac} は ${put.length} 機の並びのうち、データの搭載数の ${max} 機だけを並べる（${DECK_DIR}/${id}.json）`); put = put.slice(0, max); }
     const kinds = [], shapes = [];
     const out = put.map((p, i) => {

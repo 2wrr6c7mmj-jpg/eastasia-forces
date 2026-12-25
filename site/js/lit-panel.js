@@ -9,15 +9,15 @@ const REACH = { mouse: 5 }, REACH_TOUCH = 20;
 const HOLD = 2.2;
 const HINT = '装備の名前か、立体の装備を押すと光ります', HINT_PART = '立体を押すと、その部分の名前が出ます';
 
+/** 頼まれた物を光らせられないときの断り */
+const failText = (want) => (want.list === 'aircraft' ? '艦載機を読み込めませんでした' : '装備の場所を読み込めませんでした');
+
 /**
  * 札を出し、押せるようにする。file は部分の表（holo/<艦級>.parts.<hash>.json の中身）、
  * air は甲板の艦載機（js/deck3d.js）。goTo({ target, position }) はカメラを動かす、stop() は自動の回転を止める、base() は寄る前の見る所。
  * want（{ list, name } か { key }）があれば、開いてすぐその装備を光らせる。
  * 返り値：{ step(dt, t), want(), close() }。部分の表が無ければ null
  */
-/** 頼まれた物を光らせられないときの断り */
-const failText = (want) => (want.list === 'aircraft' ? '艦載機を読み込めませんでした' : '装備の場所を読み込めませんでした');
-
 export function mountLit({ dlg, v, db, cls, file, air = null, canvas, win, reduce, goTo, stop, base, want }) {
   const box = dlg.querySelector('.lit');
   if (!box) return null;

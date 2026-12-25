@@ -673,7 +673,7 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   /** 重い端末では、描く細かさを段々に下げる（立ち上げの後、毎秒 28 コマを 3 秒続けて切ったら 0.5 ずつ、1 まで） */
   const pace = { t0: 0, n: 0, slow: 0 };
   const keepPace = (t, dt) => {
-    if (reduce || pr <= 1 || t < 3.5 || dt > 0.5) { pace.t0 = t; pace.n = 0; return; } // 裏に回っていた間は数えない
+    if (reduce || pr <= 1 || t < 3.5 || dt > 5) { pace.t0 = t; pace.n = 0; return; } // 裏に回っていた間は数えない
     pace.n++;
     if (t - pace.t0 < 1) return;
     pace.slow = pace.n / (t - pace.t0) < 28 ? pace.slow + 1 : 0;

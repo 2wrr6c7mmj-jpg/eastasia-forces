@@ -147,7 +147,7 @@ export function shapeNote(d) {
   const none = others.filter((n) => !/系$/.test(n)); // 「Z-20 系」は、立体の型も含む呼び方
   return others.length ? `形は ${d.shape}${none.length ? `（${none.join('・')} の立体は無い）` : ''}。` : '';
 }
-/** 艦載機の札の下の断り：並びは演出であること・立体の元の型・機体と畳んだ形の確度 */
+/** 艦載機の札の断り：並びは演出であること・立体の元の型・機体と畳んだ形の確度 */
 function deckHtml(db, d) {
   const own = db.holo?.get(d.ac)?.glb?.conf, conf = shapeText(own), same = own && own === d.fold;
   return `<p class="lit-p">甲板の ${d.put.length} 機は一例（並び方と数は演出）。${esc(shapeNote(d))}${d.note ? `${esc(d.note)}。` : ''}${same ? `機体の形と畳んだ${esc(conf)}。` : `${conf ? `機体の${esc(conf)}。` : ''}${d.fold ? `畳んだ${esc(shapeText(d.fold))}。` : ''}`}</p>`;
@@ -164,10 +164,11 @@ function partsHtml(lit, item) {
   const worst = ps.map((p) => p.conf).sort().pop();
   return `<p class="lit-p">光っている所：${esc(names.slice(0, MAX_PARTS).join('、'))}${names.length > MAX_PARTS ? ` ほか${names.length - MAX_PARTS}` : ''}<span class="lit-c">${esc(shapeText(worst))}</span></p>`;
 }
-/** 艦載機の札の上：機種の名（機種の節への link）と諸元の要点 */
-function planeHtml(a) {
+/** 艦載機の札の上：機種の名（機種の節への link）・並びと形の断り・諸元の要点。断りは、低い画面でも送らずに見える所に置く */
+function planeHtml(db, d) {
+  const a = d.plane;
   const t = acDigest(a);
-  return `<div class="lit-r"><div class="lit-n"><a class="eqlink" href="${esc(hrefOf(a.id, a.country))}">${esc(acLabel(a))}</a></div>${t.length ? `<div class="lit-v">${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>` : ''}</div>`;
+  return `<div class="lit-r"><div class="lit-n"><a class="eqlink" href="${esc(hrefOf(a.id, a.country))}">${esc(acLabel(a))}</a></div>${deckHtml(db, d)}${t.length ? `<div class="lit-v">${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>` : ''}</div>`;
 }
 /** 選んだ装備の札：名前（装備の節・載せている艦級への link）・数・性能の要点・光っている所 */
 export function litCardHtml(db, cls, lit, item) {
@@ -191,7 +192,7 @@ export function litCardHtml(db, cls, lit, item) {
     return `<div class="lit-r">${head ? `<div class="lit-n">${head}</div>` : valuesHtml(r)}${perf.map(([e, t]) => `<div class="lit-v">${perf.length > 1 ? `<span class="lbl">${esc(eqLabel(e).replace(/（[^（）]*）$/, ''))}</span> ` : ''}${t.map(perfHtml).join('<span class="sep">｜</span>')}</div>`).join('')}</div>`;
   });
   const x = '<button type="button" class="lit-x" aria-label="光らせるのをやめる">×</button>';
-  if (item.deck) return `${x}${planeHtml(item.deck.plane)}<div class="lit-r"><div class="lit-k">この艦級の搭載</div>${item.rows.map(valuesHtml).join('')}</div>${deckHtml(db, item.deck)}`;
+  if (item.deck) return `${x}${planeHtml(db, item.deck)}<div class="lit-r"><div class="lit-k">この艦級の搭載</div>${item.rows.map(valuesHtml).join('')}</div>`;
   return `${x}${rows.length ? rows.join('') : `<div class="lit-r"><div class="lit-n">${esc(item.label)}</div></div>`}${partsHtml(lit, item)}`;
 }
 

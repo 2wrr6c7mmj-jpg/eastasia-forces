@@ -116,7 +116,7 @@ test('並べ方：001・002・003 型にあり、搭載機の名前から開け�
   for (const [id, c] of Object.entries(classes)) {
     const f = air(id);
     assert.match(c.glb.deck, new RegExp(`^holo/${id}\\.deck\\.[0-9a-f]{8}\\.json$`));
-    assert.equal(f.air.length, decks.get(id).air.length, `${id}：いまのデータで、書いた機種が全部並ぶ`);
+    assert.deepEqual(f.air.map((a) => a.ac), decks.get(id).air.map((a) => a.ac).filter((ac) => airClaims(db, rows.get(id), ac).length), `${id}：データの搭載機に当たる機種だけが並ぶ`);
     for (const n of c.glb.gear.aircraft) assert.ok(rows.get(id).aircraft.some((x) => x.v.name === n), n);
     for (const a of f.air) {
       assert.ok(a.shapes.length <= 2 && a.put.every(([k]) => a.shapes[k]), a.ac);
@@ -154,7 +154,8 @@ test('並べ方：データの直しで搭載数が減る・搭載機の行が�
   assert.equal(run([c('Z-9S', { min: 0, max: 1 }), c('Z-9C', 1)])[0].put.length, 2, '名ごとに足す');
   assert.equal(run([c('Z-9S', 1, { qualifier: 'min' })])[0].put.length, 3, '以上');
   assert.deepEqual(run([c('J-15', 3)]), []);
-  assert.equal(said.length, 3);
+  assert.deepEqual(run([c('Z-9S', 0)]), [], '搭載数 0');
+  assert.equal(said.length, 4);
   assert.match(said.at(-1), /CN-ac-Z-9 が、データの搭載機/);
 });
 
@@ -262,11 +263,12 @@ test('枠：「艦載機」で甲板を空にし、もう 1 度押すか機種�
   const note = { hidden: true }, src = { hidden: true, innerHTML: '' };
   const btn = { attrs: {}, setAttribute(k, x) { this.attrs[k] = x; }, onclick: null }, card = { hidden: true, innerHTML: '' }, hint = {}, bar = { clientWidth: 300, querySelectorAll: () => [], querySelector: () => null };
   const box = { querySelector: (s) => ({ '.lit-card': card, '.lit-hint': hint, '.lit-bar': bar, '.lit-deck': btn })[s] };
+  const last = air('CN-cls-001').air.at(-1).ac, name = airClaims(db, rows.get('CN-cls-001'), last)[0].v.name;
   const at = { '.lit': box, '.deck-note': note, '.deck-src': src };
   const open = (more) => mountLit({ dlg: { querySelector: (s) => at[s] ?? null }, v, db, cls: 'CN-cls-001', file: partsOf('CN-cls-001'), air: air('CN-cls-001'), canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 500 }) }, win: { performance: { now: () => 0 } }, reduce: true, goTo() {}, stop() {}, base: () => ({ position: camera.position, target: v.target }), ...more });
-  let p = open({ want: { list: 'aircraft', name: 'Z-18F' } });
+  let p = open({ want: { list: 'aircraft', name } });
   assert.ok(d.G.visible && btn.attrs['aria-pressed'] === 'true');
-  assert.deepEqual(l.nodes, ['air:CN-ac-Z-18'], '一覧から開くと、始めから光る');
+  assert.deepEqual(l.nodes, [deckNode(last)], '一覧から開くと、始めから光る');
   assert.ok(!note.hidden, '機種を選ぶ前から、並びは演出と断る');
   assert.ok(!src.hidden && src.innerHTML.includes('CN-ac-J-15'));
   btn.onclick();
