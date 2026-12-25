@@ -68,7 +68,7 @@ export function setupShare(doc = document, win = window) {
     if (!b || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     ev.preventDefault();
     ev.stopPropagation();
-    open(shareOf(b.dataset.share || doc.title.split('｜')[0], b.getAttribute('href') ?? win.location.hash, win.location.href, b.dataset.id));
+    open(shareOf(b.dataset.share || doc.title.split('｜')[0], b.getAttribute('href') ?? b.dataset.hash ?? win.location.hash, win.location.href, b.dataset.id));
   }, true);
   for (const k of ['popstate', 'hashchange']) win.addEventListener(k, () => { if (dlg?.open) dlg.close(); });
 }

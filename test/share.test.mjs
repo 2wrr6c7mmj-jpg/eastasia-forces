@@ -60,3 +60,10 @@ test('共有の絵：共通の絵があり、どの絵も今ある艦級・機�
     assert.ok(readFileSync(`${ROOT}profiles/share/${f}`).length < 200_000, f);
   }
 });
+
+test('共有：編隊と大きさ比べのボタンは、いま出している物の URL を渡す', () => {
+  const stage = readFileSync(`${ROOT}site/js/stage.js`, 'utf8');
+  assert.match(stage, /shareAs\(fleetHref\(cur\)\)/);
+  assert.match(stage, /shareAs\(sizeHref\(ids\)\)/);
+  assert.match(readFileSync(`${ROOT}site/js/share.js`, 'utf8'), /b\.getAttribute\('href'\) \?\? b\.dataset\.hash \?\? win\.location\.hash/);
+});

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { loadData, claimGroups as checkClaimGroups, LIST_FIELDS, NON_SHIPBORNE_LABELS as CHECK_LABELS } from '../scripts/check.mjs';
+import { currentValues } from '../site/js/claims.js';
 import { parseHash, hashOf, hrefOf, upOf, backAction, routeCountry, countryParams, bookHref, idCountry, onBookOf } from '../site/js/route.js';
 import { COUNTRIES, COUNTRY_CODES } from '../site/js/labels.js';
 import {
@@ -3080,4 +3081,29 @@ test('写真の取り込み：海上保安庁（レポート・話題の頁）�
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
+});
+
+test('母港：部隊から当てた母港は、駐屯地の分かる一番下の部隊の駐屯地。役目は「古い一覧の値」だけで、場所の頁の個艦に数えない', () => {
+  const d = db();
+  const up = (id) => currentValues(d.byId.get(id)?.parent)[0];
+  const depth = (id) => { let n = 0; for (let x = id; x; x = up(x)) n++; return n; };
+  let n = 0;
+  for (const s of d.ships) {
+    for (const c of s.homeport ?? []) if (c.role !== undefined) assert.equal(c.role, '古い一覧の値', s.id);
+    const c = (s.homeport ?? []).find((x) => /EST-OPS$/.test(x.src[0]) && /駐屯地に置いた当てはめ/.test(x.note ?? ''));
+    if (!c) continue;
+    const low = currentValues(s.unit).filter((u) => currentValues(d.byId.get(u).garrison).length === 1).sort((a, b) => depth(b) - depth(a))[0];
+    assert.deepEqual(currentValues(d.byId.get(low).garrison), [c.v], s.id);
+    n++;
+  }
+  assert.ok(n > 50);
+  const old = d.ships.find((s) => s.homeport?.some((c) => c.role));
+  const was = old.homeport.find((c) => c.role).v;
+  assert.ok(!page(`#/place/${was}`).html.includes(hrefOf(old.id)), old.id);
+});
+
+test('長い頁：畳んだ節の中の個艦へ飛ぶときは、先に節を開く', () => {
+  const app = readFileSync(join(ROOT, 'site/js/app.js'), 'utf8');
+  const fn = app.slice(app.indexOf('function jump('), app.indexOf('function draw('));
+  assert.ok(fn.indexOf("closest('details')") > 0 && fn.indexOf("closest('details')") < fn.indexOf('scrollIntoView'));
 });

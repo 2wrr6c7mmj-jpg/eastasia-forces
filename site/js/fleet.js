@@ -253,6 +253,6 @@ export function fleetView() {
 export function sizeView() {
   return { title: '大きさ比べ', html: `<div class="fl" data-side="${sideOf('CN')}">${stageHtml('大きさ比べの立体。なぞるか矢印キーで回り、2 本指か ＋ と − で拡大')}
 <div class="fl-panel"><div class="fl-all"><div class="fl-top">${shareButton('大きさ比べ')}</div><h2 class="fl-h">並べている物</h2><div class="fl-cho"></div>
-<div class="fl-pick"><div class="fl-pick-h"><h2 class="fl-h">比べる相手を選ぶ</h2><button type="button" class="fchip" data-up>立体を見る ↑</button></div><div class="fl-hits"></div></div><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="名前で探す（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label>
+<div class="fl-pick"><div class="fl-pick-h"><h2 class="fl-h">比べる相手を選ぶ</h2><button type="button" class="fchip" data-up>立体を見る ↑</button></div><label class="fl-q"><input type="search" aria-label="艦級か航空機の名前" placeholder="名前で探す（まや、ニミッツ、J-15）" autocomplete="off" spellcheck="false"></label><div class="fl-hits"></div></div>
 <p class="fl-note" data-note></p></div></div></div>` };
 }

@@ -3,7 +3,7 @@ import { FleetStage } from './fleet3d.js';
 import { hasWebGL, loadThree, loadModel } from './holo.js';
 import { canLineUp } from './tracks.js';
 import {
-  fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, membersHtml, shipCardHtml,
+  fleetHref, sizeHref, fleetOf, fleetTitle, fleetSub, fleetNear, fleetListHtml, membersHtml, shipCardHtml,
   sizeIds, sizeStart, sizeItems, sizePickHtml, sizeChosenHtml, ratioText, SIZE_MAX,
 } from './fleet.js';
 
@@ -60,6 +60,9 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
   }
   const shown = () => items.filter((x) => !bad.includes(x.key));
 
+  /** 共有する URL を、いま出している物に合わせる（番号の無い #/fleet は、後で別の編隊になる） */
+  const shareAs = (h) => { const b = $('.share-b'); if (b) b.dataset.hash = h; };
+
   // ---- 編隊 ----
   const head = (t, s) => { ttl.textContent = t; sub.textContent = s; onTitle?.(t); };
   let without = [];
@@ -80,6 +83,7 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     miss.textContent = miss.hidden ? '' : `${want ? `${fleetTitle(want)}（${fleetSub(db, want, []).split('。')[0]}）は、立体のある艦が 2 隻に届かず並べられません。` : 'この番号の通過は見つかりません。'}一番新しい編隊を出しています。`;
     const first = !cur;
     cur = next;
+    shareAs(fleetHref(cur));
     const f = fleetOf(db, cur);
     without = f.without;
     if (first || mode === 'size') mode = 'fleet';
@@ -124,6 +128,7 @@ export function mountStage({ main, db, route, tracks, setIds, onTitle, doc = doc
     const first = !ids.length;
     ids = next;
     const list = sizeItems(db, ids);
+    shareAs(sizeHref(ids));
     html('.fl-cho', sizeChosenHtml(db, list));
     hits();
     items = list;
