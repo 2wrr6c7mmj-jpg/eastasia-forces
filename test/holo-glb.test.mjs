@@ -480,7 +480,7 @@ test('配信：.glb と glTF の道具は holo/・vendor/ の下（長くキャ�
 test('画面：組んだ立体の覚えは艦級と元の種類（.glb か JSON）の組で持ち、種類が替われば組み直す', async () => {
   const T = THREEG();
   const clip = { line: new T.Plane(new T.Vector3(-1, 0, 0), 1e5), fill: new T.Plane(new T.Vector3(-1, 0, 0), 1e5) };
-  const fake = { T, clip, built: new Map(), cur: null, scene: new T.Scene(), makeGrid() {}, post: { uniforms: { uTint: { value: new T.Vector3() } } }, target: new T.Vector3() };
+  const fake = { T, clip, built: new Map(), cur: null, scene: new T.Scene(), makeGrid() {}, setDeck() {}, post: { uniforms: { uTint: { value: new T.Vector3() } } }, target: new T.Vector3() };
   const glb = await parseScene(T, goodGlb());
   const b1 = Viewer.prototype.use.call(fake, CLS, S, 'CN');
   assert.ok(!b1.glb, '.glb が読めない間は JSON の形');
@@ -521,7 +521,7 @@ test('線の調整：描くたびに艦との距離で決め直し、.glb でな
   const edge = mat((p) => lineLod(p)), slice = mat((p) => lineLod(p, 0.6)), plain = mat(null);
   const at = (d, flick) => {
     for (const m of [edge, slice, plain]) m.userData.flick = flick;
-    Viewer.prototype.tuneLines.call({ camera: { fov: 30, position: { distanceTo: () => d } }, target: {}, cssH: 220, cur: { mats: [edge, slice, plain] } });
+    Viewer.prototype.tuneLines.call({ lineMats: Viewer.prototype.lineMats, camera: { fov: 30, position: { distanceTo: () => d } }, target: {}, cssH: 220, cur: { mats: [edge, slice, plain] } });
   };
   at(600);
   assert.ok(edge.opacity < 0.15 && edge.linewidth < 0.7);
