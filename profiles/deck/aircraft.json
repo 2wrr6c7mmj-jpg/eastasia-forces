@@ -10,32 +10,236 @@
   },
   "CN-ac-J-35": {
     "shape": "J-35",
-    "fold": [{ "op": "up", "nodes": ["wing"], "z": 3.72, "y": 2.35, "deg": 90 }],
+    "fold": [
+      { "op": "up", "nodes": ["wing"], "z": 3.72, "y": 2.35, "deg": 90 }
+    ],
     "conf": "C",
     "note": "折り畳んだ幅はデータに無い。立体の主翼の継ぎ目で上へ折った推定"
   },
   "CN-ac-KJ-600": {
     "shape": "KJ-600",
-    "fold": [{ "op": "back", "nodes": ["wing"], "z": 4.5, "x": 10, "y": 3.4 }],
+    "fold": [
+      { "op": "back", "nodes": ["wing"], "z": 4.5, "x": 10, "y": 3.4 }
+    ],
     "conf": "C",
     "note": "主翼は後ろへ畳む（データの注記）。折り目の位置は、似た配置の E-2 に倣った推定"
   },
   "CN-ac-Z-18": {
     "shape": "Z-18F",
-    "fold": [{ "op": "rotor", "nodes": ["rotor"], "blades": 6, "root": 1, "width": 2.4 }],
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 6, "root": 1, "width": 2.4 }
+    ],
     "conf": "C",
     "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
   },
   "CN-ac-Z-9": {
     "shape": "Z-9D",
-    "fold": [{ "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.6 }],
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.6 }
+    ],
     "conf": "C",
     "note": "回転翼を後ろへ畳んだ推定"
   },
   "CN-ac-Z-20": {
     "shape": "Z-20F",
-    "fold": [{ "op": "rotor", "nodes": ["rotor"], "blades": 5, "root": 1, "width": 2 }],
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 5, "root": 1, "width": 2 }
+    ],
     "conf": "C",
     "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "CN-ac-Z-8": {
+    "shape": "Z-8",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 6, "root": 1, "width": 2.4 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "CN-ac-Z-10": {
+    "shape": "Z-10",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "CN-ac-Ka-28": {
+    "shape": "Ka-28",
+    "same": ["Ka-27／28 系"],
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "CN-ac-GJ-11": {
+    "shape": "GJ-11",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "RU-ac-Ka-25": {
+    "shape": "Ka-25",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "RU-ac-Ka-27": {
+    "shape": "Ka-27",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "JP-ac-SH-60K": {
+    "shape": "SH-60K",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "JP-ac-SH-60L": {
+    "shape": "SH-60L",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "JP-ac-MCH-101": {
+    "shape": "MCH-101",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 5, "root": 1.2, "width": 2.6 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "JP-ac-CH-47J": {
+    "shape": "CH-47J",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "JP-ac-F-35": {
+    "shape": "F-35A",
+    "note": "主翼は畳めない機体（F-35B も同じ）"
+  },
+  "TW-ac-S-70C": {
+    "shape": "S-70C(M)",
+    "same": ["S-70C(M)-1", "S-70C(M)-1/2", "シーホーク", "SH-60 シーホーク"],
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "KR-ac-Lynx": {
+    "shape": "スーパーリンクス",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.6 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "KR-ac-AW159": {
+    "shape": "AW159",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.6 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "KR-ac-UH-60P": {
+    "shape": "UH-60P",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-MH-60R": {
+    "shape": "MH-60R",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-MH-60S": {
+    "shape": "MH-60S",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 1, "width": 2 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-MQ-8": {
+    "shape": "MQ-8C",
+    "note": "畳んだ姿は作っていない（広げて置く）"
+  },
+  "US-ac-F-35": {
+    "shape": "F-35A",
+    "note": "F-35A と F-35B の主翼は畳めない。F-35C の畳める主翼は形が違うので作っていない"
+  },
+  "US-ac-AV-8B": {
+    "shape": "AV-8B",
+    "note": "主翼は畳めない機体"
+  },
+  "US-ac-MV-22": {
+    "shape": "MV-22B",
+    "same": ["MV-22"],
+    "note": "回転翼を上に向けて広げた姿。畳んだ姿は作っていない"
+  },
+  "US-ac-CH-53E": {
+    "shape": "CH-53E",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 7, "root": 1.4, "width": 3.6 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-CH-53K": {
+    "shape": "CH-53K",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 7, "root": 1.4, "width": 3.6 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-UH-1Y": {
+    "shape": "UH-1Y",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.8 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-AH-1Z": {
+    "shape": "AH-1Z",
+    "fold": [
+      { "op": "rotor", "nodes": ["rotor"], "blades": 4, "root": 0.8, "width": 1.8 }
+    ],
+    "conf": "C",
+    "note": "回転翼を後ろへ畳んだ推定。尾部は畳んでいない"
+  },
+  "US-ac-FA-18": {
+    "shape": "F/A-18E",
+    "with": ["details"],
+    "fold": [
+      { "op": "up", "nodes": ["wing"], "z": 4.6, "y": 2.25, "deg": 95 }
+    ],
+    "conf": "C",
+    "note": "折り畳んだ幅はデータに無い。主翼の外側を上へ折った推定"
+  },
+  "US-ac-EA-18G": {
+    "shape": "EA-18G",
+    "with": ["details"],
+    "fold": [
+      { "op": "up", "nodes": ["wing", "pods"], "z": 4.6, "y": 2.25, "deg": 95 }
+    ],
+    "conf": "C",
+    "note": "折り畳んだ幅はデータに無い。主翼の外側を上へ折った推定"
+  },
+  "US-ac-E-2": {
+    "shape": "E-2D",
+    "fold": [
+      { "op": "back", "nodes": ["wing"], "z": 4.5, "x": 9.4, "y": 2.9 }
+    ],
+    "conf": "C",
+    "note": "主翼は後ろへ畳む機体。折り目の位置は推定"
+  },
+  "US-ac-C-2A": {
+    "shape": "C-2A",
+    "same": ["C-2"],
+    "fold": [
+      { "op": "back", "nodes": ["wing"], "z": 4.5, "x": 9.4, "y": 2.9 }
+    ],
+    "conf": "C",
+    "note": "主翼は後ろへ畳む機体。折り目の位置は推定"
   }
 }

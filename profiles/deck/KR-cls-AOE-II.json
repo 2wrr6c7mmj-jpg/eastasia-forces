@@ -1,0 +1,6 @@
+{
+  "class": "KR-cls-AOE-II",
+  "air": [
+    { "ac": "KR-ac-UH-60P", "put": [[16.5, 0, 0, "open"]] }
+  ]
+}

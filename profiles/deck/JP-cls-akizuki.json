@@ -1,0 +1,6 @@
+{
+  "class": "JP-cls-akizuki",
+  "air": [
+    { "ac": "JP-ac-SH-60K", "put": [[16, 0, 0, "open"]] }
+  ]
+}
