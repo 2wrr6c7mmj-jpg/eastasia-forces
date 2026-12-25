@@ -73818,6 +73818,99 @@
         "conf": "medium",
         "asof": "2026-12-12",
         "note": "固定翼と回転翼"
+      },
+      {
+        "v": {
+          "name": "F/A-18E/F",
+          "count": {
+            "min": 36,
+            "max": 48
+          }
+        },
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "3〜4 個飛行隊。F/A-18E と F/A-18F の合計"
+      },
+      {
+        "v": {
+          "name": "F-35C",
+          "count": 12
+        },
+        "qualifier": "max",
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12"
+      },
+      {
+        "v": {
+          "name": "EA-18G",
+          "count": {
+            "min": 4,
+            "max": 8
+          }
+        },
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "電子戦機"
+      },
+      {
+        "v": {
+          "name": "E-2D",
+          "count": {
+            "min": 4,
+            "max": 6
+          }
+        },
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "早期警戒機"
+      },
+      {
+        "v": {
+          "name": "C-2",
+          "count": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "輸送機。CMV-22 に替わる途中"
+      },
+      {
+        "v": {
+          "name": "MH-60R／MH-60S",
+          "count": {
+            "min": 6,
+            "max": 8
+          }
+        },
+        "role": "標準の航空団",
+        "src": [
+          "US-WE-CVN68"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-12",
+        "note": "ヘリコプター"
       }
     ],
     "builders": [

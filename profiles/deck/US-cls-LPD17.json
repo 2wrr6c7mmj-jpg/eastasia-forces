@@ -1,0 +1,8 @@
+{
+  "class": "US-cls-LPD17",
+  "air": [
+    { "ac": "US-ac-MV-22", "put": [
+      [15, 0, 0, "open"], [44, 0, 0, "open"]
+    ] }
+  ]
+}

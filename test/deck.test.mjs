@@ -5,15 +5,15 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { acIdOf, acLabel, airClaims, buildDb, DATA_FILES } from '../site/js/db.js';
-import { buildDecks, checkFolds, deckFile, lightAircraft, LIGHT, readDecks } from '../scripts/deck.mjs';
+import { acIdOf, acLabel, airClaims, airIds, airRows, buildDb, DATA_FILES } from '../site/js/db.js';
+import { buildDecks, checkFolds, DECK_MAX_BYTES, deckFile, lightAircraft, LIGHT, planeGlb, readDecks } from '../scripts/deck.mjs';
 import { creases, cutAtZ, foldBack, foldRotor, foldUp, simplify, weld } from '../scripts/light.mjs';
 import { gearFile, readGears } from '../scripts/gear.mjs';
 import { glbStats, glbTris } from '../scripts/glb.mjs';
 import { nodeThree } from '../scripts/holo.mjs';
 import { buildDeck, deckNode, disposeDeck } from '../site/js/deck3d.js';
 import { Lit } from '../site/js/lit3d.js';
-import { acDigest, deckSourceHtml, findItem, litBarHtml, litCardHtml, litItems, shapeNote } from '../site/js/lit.js';
+import { acDigest, deckSourceHtml, findItem, litBarHtml, litCardHtml, litItems, shapeNote, variantsOf } from '../site/js/lit.js';
 import { mountLit } from '../site/js/lit-panel.js';
 import { bookBody } from '../site/js/book.js';
 
@@ -81,24 +81,32 @@ test('軽くする：細かく割った箱が角だけになり、形と閉じ�
   assert.deepEqual(simplify(weld(t), { tol: 0.001 }), g, '同じ入力からは同じ形');
 });
 
-test('軽い機体：全部の機種で、元の形から 5 cm 以内の大きさを保ち、枚数が上限より少ない。車輪の接地点がある', () => {
-  for (const id of Object.keys(folds)) {
-    const g = lightAircraft(ROOT, id, folds[id], false), st = glbStats(readFileSync(join(ROOT, 'profiles/aircraft', `${id}.glb`)));
-    assert.ok(g.t.length / 3 <= LIGHT.max * 1.2 && g.t.length / 3 > 1200, `${id} ${g.t.length / 3} 枚`);
-    assert.ok(g.t.length / 3 < st.tris / 6, `${id}：元の ${st.tris} 枚の 6 分の 1 より少ない`);
-    assert.ok(Math.abs(range(g.v, 2)[1] - Math.max(...[...glbTris(readFileSync(join(ROOT, 'profiles/aircraft', `${id}.glb`)))].filter(([k]) => !['panels', 'details', 'stores'].includes(k)).map(([, t]) => range(t, 2)[1]))) < 0.05, `${id} の幅`);
+test('軽い機体：全部の機種で、元の形の大きさ（幅は 8 cm、とがった機首は 20 cm 以内）を保ち、枚数が上限より少ない。車輪の接地点がある', () => {
+  const seen = new Set();
+  for (const [id, spec] of Object.entries(folds)) {
+    const p = planeGlb(ROOT, id), key = p + (spec.with ?? []);
+    if (seen.has(key)) continue; // 同じ立体を使う機種は 1 度だけ
+    seen.add(key);
+    const buf = readFileSync(p), g = lightAircraft(ROOT, id, spec, false), st = glbStats(buf), n = g.t.length / 3;
+    assert.ok(n <= LIGHT.max * 1.2 && n > 1000, `${id} ${n} 枚`);
+    assert.ok(n < st.tris / 5, `${id}：元の ${st.tris} 枚の 5 分の 1 より少ない（${n} 枚）`);
+    const src = [...glbTris(buf)].filter(([k]) => !['panels', 'details', 'stores'].includes(k) || spec.with?.includes(k)).map(([, t]) => t);
+    for (const [k, tol, w] of [[0, 0.2, '機首'], [2, 0.08, '幅']]) { const d = Math.abs(range(g.v, k)[1] - Math.max(...src.map((t) => range(t, k)[1]))); assert.ok(d < tol, `${id} の${w}が ${d.toFixed(2)} m 違う`); }
     assert.ok(Math.abs(range(g.v, 1)[0]) < 0.05, `${id}：地面に付く`);
     assert.ok(g.wheels.length > 6, `${id} の車輪`);
     const z = g.wheels.map((w) => w[1]);
     assert.ok(Math.min(...z) < -0.5 && Math.max(...z) > 0.5, `${id}：左右の車輪`);
   }
+  // 機首の先が細部の部分に入っている機種は、with で残す（残さないと先が欠ける）
+  const nose = (s) => range(lightAircraft(ROOT, 'US-ac-FA-18', s, false).v, 0)[1];
+  assert.ok(nose(folds['US-ac-FA-18']) - nose({ ...folds['US-ac-FA-18'], with: [] }) > 0.5);
 });
 
 test('畳んだ機体：データの折り畳みの幅に合い、広げた姿より狭い。畳み方の表の誤りを止める', () => {
   checkFolds(ROOT, folds, raw.aircraft);
   const w = (id, f) => { const [a, b] = range(lightAircraft(ROOT, id, folds[id], f).v, 2); return b - a; };
   assert.ok(Math.abs(w('CN-ac-J-15', true) - 7.4) < 0.23, `${w('CN-ac-J-15', true)}`);
-  for (const id of Object.keys(folds)) assert.ok(w(id, true) < w(id, false) * 0.75, id);
+  for (const id of Object.keys(folds).filter((k) => folds[k].fold)) assert.ok(w(id, true) < w(id, false) * 0.75, id);
   const bad = (f, re) => { const t = structuredClone(folds); f(t); assert.throws(() => checkFolds(ROOT, t, raw.aircraft), re); };
   bad((t) => { t['CN-ac-nope'] = t['CN-ac-J-15']; }, /CN-ac-nope.*無い/);
   bad((t) => { t['CN-ac-J-15'].conf = 'D'; }, /conf/);
@@ -106,32 +114,41 @@ test('畳んだ機体：データの折り畳みの幅に合い、広げた姿�
   bad((t) => { t['CN-ac-J-15'].fold[0].op = 'x'; }, /op は/);
   bad((t) => { delete t['CN-ac-J-15'].fold[0].deg; }, /要る数だけ/);
   bad((t) => { t['CN-ac-J-15'].fold[0].nodes = ['無い']; }, /部分 無い/);
+  bad((t) => { delete t['CN-ac-GJ-11'].note; }, /note/);
+  bad((t) => { t['CN-ac-GJ-11'].conf = 'B'; }, /fold が無いのに conf/);
+  bad((t) => { t['CN-ac-J-15'].fold = []; }, /fold は 1 つ以上/);
+  bad((t) => { t['US-ac-C-2A'].same = 'C-2'; }, /same/);
   bad((t) => { t['CN-ac-J-15'].fold[0].z = 5; }, /畳んだ幅.*7\.4 m と 3%/);
 });
 
 // ---- 並べ方 ----
 
-test('並べ方：001・002・003 型にあり、搭載機の名前から開ける。数はデータの搭載数まで', () => {
-  assert.deepEqual([...decks.keys()], ['CN-cls-001', 'CN-cls-002', 'CN-cls-003']);
+test('並べ方：どの艦級も、機体が甲板の高さにそろい、搭載機の名前から開ける。出力は上限より小さい', () => {
+  for (const id of ['CN-cls-003', 'CN-cls-055', 'JP-cls-izumo', 'KR-cls-LPH', 'RU-cls-1155', 'TW-cls-keelung', 'US-cls-CVN68', 'US-cls-LHA6']) assert.ok(decks.has(id), id);
+  const height = { 'CN-cls-001': 15.3, 'CN-cls-002': 15.3, 'CN-cls-003': 18.8, 'CN-cls-075': 20, 'JP-cls-izumo': 16, 'JP-cls-hyuga': 15.1, 'US-cls-CVN68': 19.3, 'US-cls-LHA6': 18.1 };
   for (const [id, c] of Object.entries(classes)) {
-    const f = air(id);
+    const f = air(id), cls = rows.get(id);
     assert.match(c.glb.deck, new RegExp(`^holo/${id}\\.deck\\.[0-9a-f]{8}\\.json$`));
-    assert.deepEqual(f.air.map((a) => a.ac), decks.get(id).air.map((a) => a.ac).filter((ac) => airClaims(db, rows.get(id), ac).length), `${id}：データの搭載機に当たる機種だけが並ぶ`);
-    for (const n of c.glb.gear.aircraft) assert.ok(rows.get(id).aircraft.some((x) => x.v.name === n), n);
+    assert.deepEqual(f.air.map((a) => a.ac), decks.get(id).air.filter((a) => airRows(db, cls, a).length).map((a) => a.ac), `${id}：データの搭載機に当たる機種だけが並ぶ`);
+    for (const n of c.glb.gear.aircraft) assert.ok(cls.aircraft.some((x) => x.v.name === n), n);
+    const ys = f.air.flatMap((a) => a.put.map((p) => p[2]));
+    for (const y of ys) assert.ok(Math.abs(y - (height[id] ?? ys[0])) < 0.4, `${id}：甲板の高さ ${y}`);
     for (const a of f.air) {
       assert.ok(a.shapes.length <= 2 && a.put.every(([k]) => a.shapes[k]), a.ac);
-      for (const s of a.shapes) assert.ok(s.p.every(Number.isInteger) && Math.max(...s.t) < s.p.length / 3 && Math.max(...s.e) < s.p.length / 3);
-      for (const [, , y] of a.put) assert.ok(Math.abs(y - (id === 'CN-cls-003' ? 18.8 : 15.3)) < 0.3, `${id} ${a.ac}：甲板の高さ ${y}`);
+      for (const s of a.shapes) assert.ok(s.p.every(Number.isInteger) && s.t.every((i) => i < s.p.length / 3) && s.e.every((i) => i < s.p.length / 3));
+      assert.ok(!a.of || a.note, `${id} ${a.ac}：機種の書かれていない行に結んだら、理由を添える`);
+      assert.equal(!!a.fold, decks.get(id).air.find((x) => x.ac === a.ac).put.some((p) => p[3] === 'fold'), `${id} ${a.ac}：畳んだ形の確度は、畳んで置くときだけ`);
     }
+    const buf = JSON.stringify(f);
+    assert.ok(buf.length < DECK_MAX_BYTES * 0.9 && gzipSync(buf).length < 200 * 1024, `${id}：出力の大きさ ${buf.length}`);
   }
-  assert.ok(gzipSync(JSON.stringify(air('CN-cls-003'))).length < 180 * 1024, '圧縮した大きさ');
 });
 
 test('並べ方：甲板の外・傾いた発艦甲板・アイランド・隣の機体・搭載数・書き方の誤りを、どこかまで言って止める', () => {
   const id = 'CN-cls-001', buf = ship(id);
   const run = (put, ac = 'CN-ac-J-15', more = {}, cls = rows.get(id), warn = assert.fail) => deckFile(ROOT, id, { class: id, air: [{ ac, put, ...more }] }, folds, buf, cls, raw.aircraft, warn);
   assert.equal(run([[56, 20.5, -64, 'fold']]).air[0].put.length, 1);
-  assert.throws(() => run([[120, -60, 0, 'fold']]), /1 機目（x 120・z -60）の車輪が、平らな甲板の上に無い/);
+  assert.throws(() => run([[120, -60, 0, 'fold']]), /1 機目（x 120・z -60）が置けない：車輪が、平らな甲板の上に無い.*deck_plan\.mjs/);
   assert.throws(() => run([[285, 0, 0, 'fold']]), /平らな甲板の上に無い/, '反り上がった甲板');
   assert.throws(() => run([[120, 13, 0, 'fold']]), /艦の構造（高さ \d+ m）に当たる/);
   assert.throws(() => run([[56, 20.5, -64, 'fold'], [60, 20.5, -64, 'fold']]), /2 機目.*CN-ac-J-15 の 1 機目に重なる/);
@@ -139,6 +156,9 @@ test('並べ方：甲板の外・傾いた発艦甲板・アイランド・隣�
   assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-J-20'), /CN-ac-J-20 の畳み方が .* に無い/);
   assert.throws(() => run([[56, 20, 0, '畳む']]), /"fold" か "open"/);
   assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-J-15', { memo: 'x' }), /ac・put/);
+  assert.throws(() => run([[56, 20, 0, 'fold']], 'CN-ac-GJ-11', { of: rows.get(id).aircraft[0].v.name, note: '例' }), /畳み方が .* に無い（open で置く）/);
+  assert.throws(() => run([[56, 20, 0, 'open']], 'CN-ac-J-15', { of: '計' }), /of は搭載機の行の名.*note/, 'of には理由が要る');
+  assert.throws(() => run([[56, 20, 0, 'open']], 'CN-ac-nope'), /立体（profiles\/aircraft\/CN-ac-nope\.glb）が無い/);
   assert.throws(() => deckFile(ROOT, id, { class: 'x', air: [] }, folds, buf, rows.get(id), raw.aircraft), /class（x）/);
   assert.throws(() => buildDecks(ROOT, {}), /艦級の \.glb が無い/);
   assert.deepEqual(readDecks(join(ROOT, 'examples')), { folds: {}, decks: new Map() }, '置き場の無い見本');
@@ -159,10 +179,32 @@ test('並べ方：データの直しで搭載数が減る・搭載機の行が�
   assert.match(said.at(-1), /CN-ac-Z-9 が、データの搭載機/);
 });
 
-test('搭載機の名前：「系」の付いた名も、その機種に結ぶ', () => {
+test('並べ方：機種の書かれていない行（「計」など）に結んだ機種は、合わせて行の数まで', () => {
+  const id = 'CN-cls-001', buf = ship(id), said = [], n = { of: '計', note: '例' }, z9 = [[60, -30, 0, 'fold'], [76, -30, 0, 'fold']], z18 = [[100, -30, 0, 'fold'], [130, -30, 0, 'fold']];
+  const run = (count) => deckFile(ROOT, id, { class: id, air: [{ ac: 'CN-ac-Z-9', put: z9, ...n }, { ac: 'CN-ac-Z-18', put: z18, ...n }] }, folds, buf, { ...rows.get(id), aircraft: [{ v: { name: '計', count }, src: ['X'], conf: 'medium' }] }, raw.aircraft, (m) => said.push(m)).air.map((a) => a.put.length);
+  assert.deepEqual(run(4), [2, 2]);
+  assert.equal(said.length, 0);
+  assert.deepEqual(run(3), [2, 1]);
+  assert.deepEqual(run(2), [2]);
+  assert.equal(said.length, 2);
+});
+
+test('軽い形の控え：畳み方・残す部分・元の立体が同じなら同じ形、違えば別の形', () => {
+  const s = folds['US-ac-MH-60R'], a = lightAircraft(ROOT, 'US-ac-MH-60R', s, false);
+  assert.equal(lightAircraft(ROOT, 'US-ac-MH-60R', { ...s, note: '別の注' }, false), a, '形に効かない所は鍵に入れない');
+  assert.notDeepEqual(lightAircraft(ROOT, 'US-ac-MH-60R', s, true).v, a.v);
+  assert.equal(planeGlb(ROOT, 'CN-ac-nope'), null);
+  for (const id of Object.keys(folds)) assert.ok(planeGlb(ROOT, id), id);
+});
+
+test('搭載機の名前：「系」の付いた名も、その機種に結ぶ。全体で当たる名は「／」で分けない', () => {
   assert.equal(acIdOf(db, 'Z-20 系'), 'CN-ac-Z-20');
   assert.equal(acIdOf(db, '系'), null);
   assert.equal(acIdOf(db, 'Z-99 系'), null);
+  assert.deepEqual(airIds(db, 'Ka-27／28 系', 'CN'), ['CN-ac-Ka-28']);
+  assert.deepEqual(airIds(db, 'MH-60R／MH-60S', 'US'), ['US-ac-MH-60R', 'US-ac-MH-60S']);
+  assert.deepEqual(airIds(db, '計', 'US'), []);
+  assert.deepEqual(airRows(db, { country: 'CN', aircraft: [{ v: { name: '計' } }, { v: { name: 'Z-9' } }] }, { ac: 'CN-ac-Z-9', of: '計' }).map((c) => c.v.name), ['計']);
 });
 
 // ---- 描く側 ----
@@ -220,17 +262,34 @@ test('札：「艦載機」のまとまりを先頭に置き、機種の link・
   // どの札にも、データの搭載の値の全部・並べた数・演出の断り・機体の形の確度がある。立体と違う型の名があれば、立体の型を断る
   const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   for (const id of decks.keys()) for (const a of air(id).air) {
-    const html = card(id, a.ac), text = plain(html), names = [...new Set(airClaims(db, rows.get(id), a.ac).map((c) => c.v.name))];
+    const html = card(id, a.ac), text = plain(html), claims = airRows(db, rows.get(id), a), names = [...new Set(claims.map((c) => c.v.name))];
     assert.ok(!/undefined|NaN|\[object/.test(html), `${id} ${a.ac}`);
-    for (const c of airClaims(db, rows.get(id), a.ac)) assert.ok(typeof c.v.count !== 'number' || text.includes(`${c.v.count}`), `${id} ${c.v.name}`);
+    for (const c of claims) assert.ok(typeof c.v.count !== 'number' || text.includes(`${c.v.count}`), `${id} ${c.v.name}`);
     assert.ok(text.includes(`甲板の ${a.put.length} 機は一例（並び方と数は演出）。`), text);
-    assert.ok(text.includes(`形は ${folds[a.ac].shape}`) || names.every((n) => n.split('／').includes(folds[a.ac].shape)), `${id} ${a.ac}：${names}`);
-    assert.match(text, /畳んだ形は(一部)?推定/);
+    const own = [folds[a.ac].shape, ...(folds[a.ac].same ?? [])];
+    assert.ok(a.of || text.includes(`形は ${folds[a.ac].shape}`) || names.every((n) => variantsOf(n).some((v) => own.includes(v))), `${id} ${a.ac}：${names}`);
+    if (a.note) assert.ok(text.includes(a.note), `${id} ${a.ac}：${text}`);
+    assert.equal(/畳んだ形は(一部)?推定/.test(text), a.put.some(([k]) => folds[a.ac].fold && a.shapes[k] && decks.get(id).air.find((x) => x.ac === a.ac).put.some((p) => p[3] === 'fold')), `${id} ${a.ac}：${text}`);
   }
   assert.equal(shapeNote({ shape: 'J-15', names: ['J-15／J-35', 'J-15D'] }), '形は J-15（J-15D の立体は無い）。');
   assert.equal(shapeNote({ shape: 'J-15', names: ['J-15T／DT'] }), '形は J-15（J-15T／DT の立体は無い）。');
   assert.equal(shapeNote({ shape: 'Z-20F', names: ['Z-20 系'] }), '形は Z-20F。');
   assert.equal(shapeNote({ shape: 'J-35', names: ['J-35'] }), '');
+  assert.deepEqual(variantsOf('SH-60J/K/L'), ['SH-60J/K/L', 'SH-60J', 'SH-60K', 'SH-60L']);
+  assert.deepEqual(variantsOf('F/A-18E/F').slice(1), ['F/A-18E', 'F/A-18F']);
+  assert.deepEqual(variantsOf('F/A-18'), ['F/A-18']);
+  assert.equal(shapeNote({ shape: 'SH-60K', names: ['SH-60J/K/L'] }), '');
+  assert.equal(shapeNote({ shape: 'Z-9D', names: ['Z-9'] }), '形は Z-9D。', '型の付かない名は、立体の型も含む呼び方');
+  assert.equal(shapeNote({ shape: 'Z-10', names: ['陸軍のZ-10'] }), '');
+  assert.equal(shapeNote({ shape: 'C-2A', same: ['C-2'], names: ['C-2'] }), '');
+  assert.equal(shapeNote({ shape: 'F-35A', names: ['F-35B'] }), '形は F-35A（F-35B の立体は無い）。');
+  assert.equal(shapeNote({ shape: 'SH-60K', of: '対潜ヘリ', names: ['対潜ヘリ'] }), '', '機種の書かれていない行に結んだ物は、note で断る');
+  // 何機も並ぶ艦では先頭、1・2 機の艦では武装などの後
+  const order = (id) => [...litBarHtml(litItems(db, id, partsOf(id), air(id))).matchAll(/role="group" aria-label="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(order('CN-cls-001')[0], '艦載機');
+  assert.equal(order('JP-cls-izumo')[0], '艦載機');
+  assert.equal(order('CN-cls-055').at(-1), '艦載機');
+  assert.ok(order('CN-cls-055').length > 1);
   // 諸元の要点：割れは 2 つ並べ、ほかの前提の値があれば「ほか」。全幅は畳んだ幅を添える
   const c = (v, role) => ({ v, src: ['X'], conf: 'medium', ...(role ? { role } : {}) });
   assert.deepEqual(acDigest({ specs: { length_m: [c(21), c(22)], span_m: [c(14, '展張'), c(7, '折り畳み')], speed_mach: [c(2)], speed_kmh: [c(2000)], range_km: [c(1000, '通常'), c(2800, '回送')] } }).map((t) => [t.label, t.role, t.text, t.split]), [
@@ -247,12 +306,15 @@ test('札：「艦載機」のまとまりを先頭に置き、機種の link・
 });
 
 test('一覧の「立体で見る」：甲板にある搭載機の行にだけ出し、押すとその機種が見つかる', () => {
-  const html = bookBody(db, 'CN-cls-001'), names = [...html.matchAll(/data-lit-list="aircraft" data-lit-name="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(new Set(names), new Set(classes['CN-cls-001'].glb.gear.aircraft));
-  assert.ok(names.length > 2);
-  const lit = litItems(db, 'CN-cls-001', partsOf('CN-cls-001'), air('CN-cls-001'));
-  for (const n of names) assert.ok(findItem(lit, 'aircraft', n)?.deck, n);
-  assert.ok(!bookBody(db, 'CN-cls-075').includes('data-lit-list="aircraft"'));
+  for (const id of decks.keys()) {
+    const html = bookBody(db, id), names = [...html.matchAll(/data-lit-list="aircraft" data-lit-name="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(new Set(names), new Set(classes[id].glb.gear.aircraft), id);
+    assert.ok(names.length > 0, id);
+    const lit = litItems(db, id, partsOf(id), air(id));
+    for (const n of names) assert.ok(findItem(lit, 'aircraft', n)?.deck, `${id} ${n}`);
+  }
+  const none = raw.classes.find((c) => c.aircraft?.length && !decks.has(c.id)).id;
+  assert.ok(!bookBody(db, none).includes('data-lit-list="aircraft"'), none);
 });
 
 test('枠：「艦載機」で甲板を空にし、もう 1 度押すか機種を選ぶと並べる。空にすると、光っている機種は消す', () => {

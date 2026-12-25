@@ -1,0 +1,6 @@
+{
+  "class": "US-cls-DDG51-IIA",
+  "air": [
+    { "ac": "US-ac-MH-60R", "put": [[11.5, 0, 0, "open"]] }
+  ]
+}

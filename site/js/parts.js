@@ -56,7 +56,7 @@ export const fGear = (db, country) => (v, c) => {
   // 性能の節の無い装備は、名前から「この装備を載せている艦級」へ（総称には付けない）
   const g = c.equipment?.length ? null : gearIndex(db).get(gearKey(v.name));
   // 航空機の頁のある機種は、名前からその頁へ（「殲-15／殲-35」は ／ ごと）
-  const planes = String(v.name).split('／').map((n) => [n, acIdOf(db, n, country)]);
+  const whole = acIdOf(db, v.name, country), planes = whole ? [[v.name, whole]] : String(v.name).split('／').map((n) => [n, acIdOf(db, n, country)]);
   const label = planes.some(([, id]) => id) ? planes.map(([n, id]) => (id ? `<a class="glink" href="${esc(hrefOf(id))}">${esc(n)}</a>` : esc(n))).join('／') : g && !g.generic ? `<a class="glink" href="${esc(hashOf('find', null, { by: 'eq', ...countryParams(country), eq: g.key }))}">${esc(v.name)}</a>` : esc(v.name);
   parts.push(`<span class="nm">${label}${v.designation ? `<span class="des">（${esc(v.designation)}）</span>` : ''}</span>`);
   const nums = [];

@@ -1,0 +1,6 @@
+{
+  "class": "JP-cls-mogami",
+  "air": [
+    { "ac": "JP-ac-SH-60L", "put": [[17, 0, 0, "open"]] }
+  ]
+}

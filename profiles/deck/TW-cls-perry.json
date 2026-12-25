@@ -1,0 +1,6 @@
+{
+  "class": "TW-cls-perry",
+  "air": [
+    { "ac": "TW-ac-S-70C", "of": "SH-60B LAMPS Mk III", "note": "SH-60B の立体が無いので、同じ系列の S-70C(M) の形で代える", "put": [[13, 0, 0, "open"]] }
+  ]
+}
