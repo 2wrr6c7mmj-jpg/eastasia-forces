@@ -7,9 +7,23 @@
    "name": "米海軍情報局（ONI）『China Coast Guard and Government Maritime Forces: 2024 Recognition and Identification Guide』のシルエット（海救111級、右舷の側面）",
    "url": "https://www.andrewerickson.com/2024/04/new-from-office-of-naval-intelligence-oni-2024-recognition-identification-guides-for-1-china-peoples-liberation-army-plan-2-china-coast-guard-government-maritime-forces/",
    "license": "パブリックドメイン（米国政府の著作物）"
+  },
+  {
+   "id": "P1",
+   "kind": "drawing",
+   "name": "「南海救111」の写真（2025 年 3 月、左舷の真横）",
+   "url": "https://www.ecns.cn/hd/2025-03-20/detail-ihepukce6681798.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+  },
+  {
+   "id": "P3",
+   "kind": "drawing",
+   "name": "同じ頁の、艦尾の斜めの写真（起重機と救助艇）",
+   "url": "https://www.ecns.cn/hd/2025-03-20/detail-ihepukce6681798.shtml",
+   "license": "著作物。写真は持たず、読んだ数値だけを使う"
   }
  ],
- "src": "O",
+ "src": "P1",
  "conf": "B",
  "parts": [
   {
@@ -18,337 +32,323 @@
    "name": "船体",
    "src": "O",
    "conf": "B",
-   "note": "側面の高さは ONI の図。全長・全幅・喫水はデータの値。水面下は推定"
+   "note": "後ろの低い甲板と全体の高さは ONI の図、甲板室から前の形は写真（P1〜P3、左舷）。全長・全幅・喫水はデータの値。水面下は推定"
   },
   {
    "node": "ss-1",
    "kind": "superstructure",
-   "name": "後ろの甲板室",
-   "src": "O",
+   "name": "甲板室（1 段目。両舷に通路）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "ss-2",
    "kind": "superstructure",
-   "name": "艦橋の下の甲板室（1 段目、舷から続く壁）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "ss-3",
-   "kind": "superstructure",
-   "name": "2 段目",
-   "src": "O",
+   "name": "甲板室（2 段目）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "ss-4",
    "kind": "superstructure",
-   "name": "操舵室（前の窓は上ほど前へ傾く）",
-   "src": "O",
+   "name": "操舵室（前後とも窓の並ぶ、横へ張り出した箱）",
+   "src": "P1",
    "conf": "B"
   },
   {
-   "node": "ss-5",
+   "node": "ss-7",
    "kind": "superstructure",
-   "name": "操舵室の屋根（ひさし）",
-   "src": "O",
+   "name": "マストの下の部屋",
+   "src": "P1",
    "conf": "B"
   },
   {
-   "node": "ss-8",
-   "kind": "superstructure",
-   "name": "艦橋の上の段",
-   "src": "O",
+   "node": "eq-3",
+   "kind": "equipment",
+   "name": "甲板室の横の角の窓と金物",
+   "src": "P1",
    "conf": "B"
   },
   {
-   "node": "ss-9",
-   "kind": "superstructure",
-   "name": "煙突（右舷）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "ss-10",
-   "kind": "superstructure",
-   "name": "煙突の黒い上（右舷）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "ss-12",
-   "kind": "superstructure",
-   "name": "煙突（左舷）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "ss-13",
-   "kind": "superstructure",
-   "name": "煙突の黒い上（左舷）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "ss-15",
-   "kind": "superstructure",
-   "name": "マストの下の塔",
-   "src": "O",
+   "node": "eq-5",
+   "kind": "equipment",
+   "name": "操舵室の窓（前・後ろ・四隅・横の前と後ろ）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-6",
    "kind": "equipment",
-   "name": "操舵室の窓と窓の下の縁",
-   "src": "O",
+   "name": "操舵室の屋根のふちの灯の列",
+   "src": "P1",
    "conf": "B"
   },
   {
-   "node": "eq-7",
+   "node": "eq-8",
    "kind": "equipment",
-   "name": "操舵室の横の扉",
-   "src": "O",
+   "name": "マストの下の部屋の扉とよろい戸",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-9",
+   "kind": "equipment",
+   "name": "排気管（後ろへ曲がる太い筒）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-10",
+   "kind": "equipment",
+   "name": "マスト（格子の塔）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-11",
    "kind": "equipment",
-   "name": "煙突の排気管・格子・はしご（右舷）",
-   "src": "O",
+   "name": "マストの台・桁・上の細い柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-12",
+   "kind": "equipment",
+   "name": "マストの前へ張り出す台と航海レーダー",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-13",
+   "kind": "equipment",
+   "name": "衛星通信の覆い",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-14",
    "kind": "equipment",
-   "name": "煙突の排気管・格子・はしご（左舷）",
-   "src": "O",
+   "name": "放水銃",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-15",
+   "kind": "equipment",
+   "name": "艦橋の上の探照灯と見張りの器材",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-16",
    "kind": "equipment",
-   "name": "マスト（格子の塔）",
-   "src": "O",
+   "name": "船名の板（艦橋の前の屋根の上）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-17",
    "kind": "equipment",
-   "name": "マストの台・桁",
-   "src": "O",
+   "name": "艇の甲板の端の柱と囲い",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-18",
    "kind": "equipment",
-   "name": "マストの前へ張り出す台と航海レーダー",
-   "src": "O",
+   "name": "艇の甲板の器材の箱",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-19",
    "kind": "equipment",
-   "name": "放水銃",
-   "src": "O",
+   "name": "後ろの甲板の、両舷の太い起重機（曲がった腕を前へ寝かせる）",
+   "src": "P3",
    "conf": "B"
   },
   {
    "node": "eq-20",
    "kind": "equipment",
-   "name": "衛星通信の覆い",
-   "src": "O",
+   "name": "密閉式の救命艇と吊り柱",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-21",
    "kind": "equipment",
-   "name": "探照灯・見張りの器材",
-   "src": "O",
+   "name": "高速の救助艇（操舵の箱のある赤い艇）と受け台",
+   "src": "P3",
    "conf": "B"
   },
   {
    "node": "eq-22",
-   "kind": "equipment",
-   "name": "後ろの甲板室の起重機（右舷）",
-   "src": "O",
-   "conf": "B"
-  },
-  {
-   "node": "eq-23",
-   "kind": "equipment",
-   "name": "後ろの甲板室の起重機（左舷）",
-   "src": "O",
-   "conf": "C"
-  },
-  {
-   "node": "eq-24",
-   "kind": "equipment",
-   "name": "密閉式の救命艇と吊り柱",
-   "src": "O",
-   "conf": "C"
-  },
-  {
-   "node": "eq-25",
    "kind": "equipment",
    "name": "曳き綱の巻き揚げ機と導き",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-26",
+   "node": "eq-23",
    "kind": "equipment",
    "name": "作業甲板の低い舷の枠と丸い器材",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-27",
+   "node": "eq-24",
    "kind": "equipment",
    "name": "曳き綱を案内する弓形の枠",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-28",
+   "node": "eq-25",
    "kind": "equipment",
    "name": "救助の吊り上げの円（ヘリコプターの吊り上げ区域）",
    "src": "O",
    "conf": "C"
   },
   {
+   "node": "eq-26",
+   "kind": "equipment",
+   "name": "前甲板の起重機（後ろへ寝かせた腕）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-27",
+   "kind": "equipment",
+   "name": "艦首の高い格子のマストと支え",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-28",
+   "kind": "equipment",
+   "name": "舷の斜めの擦れ止め（黒と白）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
    "node": "eq-29",
    "kind": "equipment",
-   "name": "前甲板の長い起重機",
-   "src": "O",
+   "name": "舷の細い出っ張り（擦れ止め）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-30",
    "kind": "equipment",
-   "name": "艦首の三脚の柱",
-   "src": "O",
+   "name": "舷の円い防舷物（古タイヤ）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-31",
    "kind": "equipment",
    "name": "舷の船名「南海救111」",
-   "src": "O",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-32",
    "kind": "equipment",
    "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
-   "src": "O",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-33",
    "kind": "equipment",
    "name": "錨と舷の窪みの縁",
-   "src": "O",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-34",
    "kind": "equipment",
    "name": "艦首の舷の壁の内の支え",
-   "src": "O",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-35",
    "kind": "equipment",
-   "name": "舷の文字「RESCUE」",
-   "src": "O",
-   "conf": "C"
+   "name": "甲板室の横の文字「中国救捞CRS」",
+   "src": "P1",
+   "conf": "B"
   },
   {
    "node": "eq-36",
    "kind": "equipment",
-   "name": "膨張式の救命いかだ",
-   "src": "O",
+   "name": "舷の細長い開口",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-37",
    "kind": "equipment",
-   "name": "通風筒・箱形の通気口",
-   "src": "O",
+   "name": "膨張式の救命いかだ",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-38",
    "kind": "equipment",
-   "name": "甲板室の外の階段",
-   "src": "O",
+   "name": "通風筒・箱形の通気口",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-39",
    "kind": "equipment",
-   "name": "むち形の空中線",
-   "src": "O",
+   "name": "甲板室の外の階段",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-40",
    "kind": "equipment",
-   "name": "舷の細い出っ張り（擦れ止め）",
-   "src": "O",
+   "name": "むち形の空中線",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-41",
    "kind": "equipment",
-   "name": "舷に吊った古タイヤの防舷物",
-   "src": "O",
-   "conf": "C"
+   "name": "手すり（3 段）",
+   "src": "P1",
+   "conf": "B"
   },
   {
    "node": "eq-42",
    "kind": "equipment",
-   "name": "艦橋の前の国章の円い印",
-   "src": "O",
+   "name": "手すり（船体の縁）",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-43",
    "kind": "equipment",
-   "name": "手すり（船体の縁）",
-   "src": "O",
-   "conf": "B"
+   "name": "手すり（3 段）",
+   "src": "P1",
+   "conf": "C"
   },
   {
    "node": "eq-44",
    "kind": "equipment",
-   "name": "甲板室の横の窓とひさし",
-   "src": "O",
+   "name": "甲板室の扉",
+   "src": "P1",
    "conf": "C"
   },
   {
    "node": "eq-45",
    "kind": "equipment",
-   "name": "手すり（3 段）",
-   "src": "O",
-   "conf": "C"
-  },
-  {
-   "node": "eq-46",
-   "kind": "equipment",
-   "name": "甲板室の扉",
-   "src": "O",
-   "conf": "C"
-  },
-  {
-   "node": "eq-47",
-   "kind": "equipment",
    "name": "舷の丸窓",
-   "src": "O",
+   "src": "P1",
    "conf": "B"
   }
  ],
- "note": "8,000 kW の海洋救助船のうち、ヘリコプターの吊り上げ区域だけを持つ前期の船の姿（図のロバの絵は、実際の装備ではないので入れていない）。側面は ONI の図。幅の割り振り・左右の置き方・水面下は推定。飛行甲板を持つ後期の船（113・115・116）は形が違う。窓・扉・手すりの数は段の形に合わせた推定"
+ "note": "8,000 kW の海洋救助船のうち、ヘリコプターの吊り上げ区域だけを持つ前期の船の姿。甲板室・艦橋・起重機・艇・舷の擦れ止めは「南海救111」の写真 3 枚（左舷と、艦尾の斜め）、後ろの低い作業甲板は ONI の図。右舷は左舷の写し。水面下は推定。飛行甲板を持つ後期の船（113・115・116）は形が違う。窓・扉・手すりの数は段の形に合わせた推定。見比べだけに使った写真：同じ頁の、左舷の斜め前の写真（https://www.ecns.cn/hd/2025-03-20/detail-ihepukce6681798.shtml）"
 }

@@ -10,13 +10,14 @@
   },
   {
    "id": "P1",
-   "kind": "drawing",
-   "name": "「向阳红22」の写真（2019 年、左舷の斜め前）",
-   "url": "https://www.sohu.com/a/358177710_726570",
-   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+   "kind": "photo",
+   "name": "海上保安庁の話題「中国海洋調査船「向陽紅22」」の写真（2025-10、左舷の真横）",
+   "url": "https://www.kaiho.mlit.go.jp/info/topics/post-1250.html",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+   "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
   },
   {
-   "id": "P2",
+   "id": "P3",
    "kind": "drawing",
    "name": "同じ頁の、空からの写真（艦尾の斜め上）",
    "url": "https://www.sohu.com/a/358177710_726570",
@@ -24,7 +25,7 @@
   }
  ],
  "src": "P1",
- "conf": "A",
+ "conf": "B",
  "parts": [
   {
    "node": "hull",
@@ -32,10 +33,10 @@
    "name": "船体",
    "src": "O",
    "conf": "B",
-   "note": "側面の高さは ONI の図、形は写真（P1〜見比べの写真）。全長・全幅はデータの値。喫水と水面下は推定"
+   "note": "前後の位置と高さは写真（P1、左舷の真横）を目盛にした値、左右の置き方は写真 見比べの写真〜P4。全長・全幅はデータの値。喫水と水面下は推定"
   },
   {
-   "node": "ss-1",
+   "node": "ss-2",
    "kind": "superstructure",
    "name": "甲板室（1 段目、舷から続く壁）",
    "src": "P1",
@@ -44,82 +45,110 @@
   {
    "node": "ss-3",
    "kind": "superstructure",
-   "name": "甲板室（2 段目、舷から続く壁）",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "ss-4",
-   "kind": "superstructure",
-   "name": "操舵室（前の窓は上ほど前へ傾く）",
+   "name": "前の甲板室（横が開いた通路）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "ss-5",
    "kind": "superstructure",
-   "name": "操舵室の屋根（ひさし）",
+   "name": "甲板室（2 段目、舷から続く壁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-7",
+   "kind": "superstructure",
+   "name": "操舵室（前の窓は上ほど前へ傾く）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "ss-8",
    "kind": "superstructure",
-   "name": "マストの下の部屋",
+   "name": "操舵室の屋根（ひさし）",
    "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "ss-9",
-   "kind": "superstructure",
-   "name": "煙突（右舷）",
-   "src": "P2",
-   "conf": "B"
-  },
-  {
-   "node": "ss-10",
-   "kind": "superstructure",
-   "name": "煙突の黒い上（右舷）",
-   "src": "P2",
    "conf": "B"
   },
   {
    "node": "ss-12",
    "kind": "superstructure",
-   "name": "煙突（左舷）",
-   "src": "P2",
+   "name": "マストの下の塔",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "ss-13",
    "kind": "superstructure",
-   "name": "煙突の黒い上（左舷）",
-   "src": "P2",
+   "name": "煙突（右舷）",
+   "src": "P1",
    "conf": "B"
   },
   {
-   "node": "ss-28",
+   "node": "ss-14",
+   "kind": "superstructure",
+   "name": "煙突の黒い上（右舷）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-16",
+   "kind": "superstructure",
+   "name": "煙突（左舷）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-17",
+   "kind": "superstructure",
+   "name": "煙突の黒い上（左舷）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-32",
+   "kind": "superstructure",
+   "name": "覆いを掛けた器材",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "ss-38",
    "kind": "superstructure",
    "name": "艦首の前へ傾く太い柱",
    "src": "P1",
    "conf": "B"
   },
   {
-   "node": "eq-2",
+   "node": "eq-1",
    "kind": "equipment",
-   "name": "甲板室の後ろの張り出した甲板",
+   "name": "後ろの艇の甲板の機器",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-4",
+   "kind": "equipment",
+   "name": "前の甲板室の屋根と前の柱",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-6",
    "kind": "equipment",
+   "name": "甲板室の横の角の円い窓",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-9",
+   "kind": "equipment",
    "name": "操舵室の窓と窓の下の縁",
    "src": "P1",
    "conf": "B"
   },
   {
-   "node": "eq-7",
+   "node": "eq-10",
    "kind": "equipment",
    "name": "操舵室の横の扉",
    "src": "P1",
@@ -128,248 +157,269 @@
   {
    "node": "eq-11",
    "kind": "equipment",
-   "name": "煙突の排気管・格子・はしご（右舷）",
-   "src": "P2",
-   "conf": "B"
-  },
-  {
-   "node": "eq-14",
-   "kind": "equipment",
-   "name": "煙突の排気管・格子・はしご（左舷）",
-   "src": "P2",
+   "name": "艦橋の横の大きな窓と両舷の張り出し",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-15",
    "kind": "equipment",
-   "name": "マスト（格子の塔）",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "eq-16",
-   "kind": "equipment",
-   "name": "マストの上の細い格子の柱",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "eq-17",
-   "kind": "equipment",
-   "name": "マストの台と横の桁",
+   "name": "煙突の排気管・格子・はしご（右舷）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-18",
    "kind": "equipment",
-   "name": "マストの前へ張り出す台と航海レーダー",
+   "name": "煙突の排気管・格子・はしご（左舷）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-19",
    "kind": "equipment",
-   "name": "衛星通信の覆い",
+   "name": "塔の横の円い印と通気口",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-20",
    "kind": "equipment",
-   "name": "探照灯・見張りの器材",
+   "name": "マスト（格子の塔）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-21",
    "kind": "equipment",
-   "name": "艦尾の大きな門形の揚収装置",
+   "name": "マストの上の細い格子の柱",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-22",
    "kind": "equipment",
-   "name": "後ろの甲板の折り畳みの起重機",
+   "name": "マストの台と横の桁",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-23",
    "kind": "equipment",
-   "name": "起重機の折れた腕",
+   "name": "マストの前へ張り出す台と航海レーダー",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-24",
    "kind": "equipment",
-   "name": "後ろの甲板の台と箱",
+   "name": "衛星通信の覆い",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-25",
    "kind": "equipment",
-   "name": "浮標を受ける丸い台と「工」字の揺れ止め",
-   "src": "P2",
+   "name": "探照灯・見張りの器材",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-26",
    "kind": "equipment",
-   "name": "後ろの甲板の巻き揚げ機",
+   "name": "艦橋の上の船名の板",
    "src": "P1",
-   "conf": "C"
+   "conf": "B"
   },
   {
    "node": "eq-27",
    "kind": "equipment",
-   "name": "作業甲板の横の柵と通気口の列",
-   "src": "P2",
+   "name": "艦尾の足場（柱で支えた高い通路と手すり）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-28",
+   "kind": "equipment",
+   "name": "艦尾の大きな門形の揚収装置",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-29",
    "kind": "equipment",
-   "name": "艦首の柱の台・手すり・格子の柱",
+   "name": "揚収装置の頂の作業の台とつり索",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-30",
    "kind": "equipment",
-   "name": "艇（橙色の作業艇）と起重機",
-   "src": "P2",
+   "name": "後ろの甲板の、柱と折り畳みの起重機",
+   "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-31",
    "kind": "equipment",
-   "name": "放水銃",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "eq-32",
-   "kind": "equipment",
-   "name": "艦橋の前の昇降口と箱",
+   "name": "作業甲板の箱（集装箱）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-33",
    "kind": "equipment",
-   "name": "舷の船名「向阳红22」",
+   "name": "後ろの甲板の巻き揚げ機",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-34",
    "kind": "equipment",
-   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
-   "src": "P1",
+   "name": "浮標を受ける丸い台と「工」字の揺れ止め",
+   "src": "P3",
    "conf": "B"
   },
   {
    "node": "eq-35",
    "kind": "equipment",
-   "name": "錨と舷の窪みの縁",
+   "name": "艇（赤い作業艇）と起重機",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-36",
    "kind": "equipment",
-   "name": "艦首の旗竿と灯",
+   "name": "後ろの甲板室の上の旗竿",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-37",
    "kind": "equipment",
-   "name": "舷の丸窓の列（上の段）",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "eq-38",
-   "kind": "equipment",
-   "name": "舷の細い出っ張り（擦れ止め）",
+   "name": "膨張式の救命いかだ",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-39",
    "kind": "equipment",
-   "name": "艦尾の係船の金物と旗竿",
+   "name": "艦首の柱の台・手すり・格子の柱",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-40",
    "kind": "equipment",
-   "name": "膨張式の救命いかだ",
+   "name": "前甲板の折り畳みの起重機",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-41",
    "kind": "equipment",
-   "name": "通風筒・箱形の通気口",
+   "name": "放水銃",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-42",
    "kind": "equipment",
-   "name": "甲板室の外の階段",
+   "name": "舷の船名「向阳红22」",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-43",
    "kind": "equipment",
-   "name": "むち形の空中線",
+   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-44",
    "kind": "equipment",
-   "name": "手すり（船体の縁）",
+   "name": "錨と舷の窪みの縁",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-45",
    "kind": "equipment",
-   "name": "甲板室の横の窓とひさし",
+   "name": "舷の細い出っ張り（擦れ止め）",
    "src": "P1",
-   "conf": "C"
+   "conf": "B"
   },
   {
    "node": "eq-46",
+   "kind": "equipment",
+   "name": "舷の細い出っ張り（擦れ止め）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-47",
+   "kind": "equipment",
+   "name": "艦尾の係船の金物と旗竿",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-48",
+   "kind": "equipment",
+   "name": "舷の横の、押す位置の印",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-49",
+   "kind": "equipment",
+   "name": "通風筒・箱形の通気口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-50",
+   "kind": "equipment",
+   "name": "甲板室の外の階段",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-51",
+   "kind": "equipment",
+   "name": "むち形の空中線",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-52",
+   "kind": "equipment",
+   "name": "手すり（船体の縁）",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-53",
    "kind": "equipment",
    "name": "手すり（3 段）",
    "src": "P1",
    "conf": "C"
   },
   {
-   "node": "eq-47",
+   "node": "eq-54",
    "kind": "equipment",
    "name": "甲板室の扉",
    "src": "P1",
    "conf": "C"
   },
   {
-   "node": "eq-48",
+   "node": "eq-55",
    "kind": "equipment",
    "name": "舷の丸窓",
    "src": "P1",
    "conf": "B"
   }
  ],
- "note": "「向陽紅22」の姿。側面は ONI の図、甲板室・2 本の煙突・大きな門形の揚収装置・作業甲板・艦首の柱は写真 3 枚。水面下は推定。窓・扉・手すりの数は段の形に合わせた推定。見比べだけに使った写真：同じ頁の、門形の揚収装置と浮標の写真（https://www.sohu.com/a/358177710_726570）"
+ "note": "「向陽紅22」の姿。前後の位置と高さは写真（P1、左舷の真横）、2 本の煙突・作業甲板・浮標の台の左右の置き方は写真 見比べの写真・P3。右舷は左舷の写し。水面下は推定。窓・扉・手すりの数は段の形に合わせた推定。見比べだけに使った写真：「向阳红22」の写真（2019 年、左舷の斜め前）（https://www.sohu.com/a/358177710_726570）"
 }

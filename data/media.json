@@ -10316,6 +10316,40 @@
     "note": "番号は付け替えの前のもの。いまの 2301 は別の船（シューチャーⅡ級の「高塘」）"
   },
   {
+    "id": "CN-img-cls-ccg-zhaoduan-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaoduan",
+      "CN-ship-ccg-2305"
+    ],
+    "caption": "ジャオドゥアン級「海警2305」（2024年9月、ベーリング海）",
+    "basis": "米沿岸警備隊の発表の説明（中国海警の船 2 隻）と、写真の番号「2305」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-2305",
+        "number": "2305"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.dvidshub.net/image/8671777/us-coast-guard-encounters-joint-chinese-coast-guard-russian-border-guard-patrol-bering-sea",
+    "image_url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2410/8671777/1000w_q95.jpg",
+    "width": 1000,
+    "height": 877,
+    "author": "U.S. Coast Guard courtesy photo",
+    "date": "2024-09-28",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Coast Guard（U.S. Coast Guard courtesy photo）、パブリックドメイン（DVIDS）。米国政府がこのサイトを認めたものではない",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "DVIDS の画像（VIRIN 240928-G-AS553-1002）",
+    "retrieved": "2026-12-25",
+    "note": "哨戒機の監視カメラの画面。左上の日時と中央の線は画面の表示"
+  },
+  {
     "id": "CN-img-cls-ccg-zhaoduan-1",
     "country": "CN",
     "depicts": [
@@ -10372,6 +10406,166 @@
     "note": "目視は未確認。4204 は 2019 年の番号で、番号の履歴にまだ入れていない。個艦は depicts に入れない"
   },
   {
+    "id": "CN-img-cls-ccg-zhaoming-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-zhaoming",
+      "CN-ship-ccg-3101"
+    ],
+    "caption": "ジャオミン級「海警3101」（2025年9月、東沙島の北東）",
+    "basis": "海巡署の発表の本文（中国海警「3101」）と、写真の番号「3101」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-3101",
+        "number": "3101"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166319&ctNode=13378&mp=999",
+    "image_url": "https://www.cga.gov.tw/GipOpen/wSite/public/Data/09134.jpg",
+    "width": 817,
+    "height": 530,
+    "author": "海洋委員會海巡署",
+    "date": "2025-09",
+    "license": {
+      "code": "OGDL-TW-1.0",
+      "name": "政府資料開放授權條款－第1版（台湾）",
+      "url": "https://data.gov.tw/license"
+    },
+    "credit": "出典：海洋委員會海巡署（2025）「海警船侵擾東沙海域 海巡艦全程監控驅離」（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166319&ctNode=13378&mp=999）、政府資料開放授權條款－第1版（https://data.gov.tw/license）",
+    "modification": "可（重製・改作とも。出典を書く）。機関が認めたように見せない",
+    "origin_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166319&ctNode=13378&mp=999",
+    "origin": "台湾の海巡署の発表の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-ccg-shuyou-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-shuyou",
+      "CN-ship-ccg-3102"
+    ],
+    "caption": "シューヨウ級「海警3102」（2025年8月、東沙島の沖）",
+    "basis": "海巡署の発表の本文（中国海警「3102」）と、写真の番号「3102」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-3102",
+        "number": "3102"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166308&ctNode=13377&mp=999",
+    "image_url": "https://www.cga.gov.tw/GipOpen/wSite/public/Data/08282.jpg",
+    "width": 1872,
+    "height": 875,
+    "author": "海洋委員會海巡署",
+    "date": "2025-08",
+    "license": {
+      "code": "OGDL-TW-1.0",
+      "name": "政府資料開放授權條款－第1版（台湾）",
+      "url": "https://data.gov.tw/license"
+    },
+    "credit": "出典：海洋委員會海巡署（2025）「中國海警船侵擾東沙海域 海巡調派臺南艦監控驅離」（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166308&ctNode=13377&mp=999）、政府資料開放授權條款－第1版（https://data.gov.tw/license）",
+    "modification": "可（重製・改作とも。出典を書く）。機関が認めたように見せない",
+    "origin_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166308&ctNode=13377&mp=999",
+    "origin": "台湾の海巡署の発表の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-ccg-kanjie-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-kanjie",
+      "CN-ship-ccg-3501"
+    ],
+    "caption": "カンジエ級「海警3501」（2026年6月、東沙島の沖）",
+    "basis": "海巡署の発表の本文と写真の題（海巡彰化艦監控中國海警3501）、写真の番号「3501」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-ccg-3501",
+        "number": "3501"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168059&ctNode=650&mp=999",
+    "image_url": "https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1780827634023.jpg",
+    "width": 1920,
+    "height": 1080,
+    "author": "海洋委員會海巡署",
+    "date": "2026-06",
+    "license": {
+      "code": "OGDL-TW-1.0",
+      "name": "政府資料開放授權條款－第1版（台湾）",
+      "url": "https://data.gov.tw/license"
+    },
+    "credit": "出典：海洋委員會海巡署（2026）「中國海警船及調查船接連闖入東沙水域 海巡增派高雄艦等艦艇併航監控驅離對峙中」（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168059&ctNode=650&mp=999）、政府資料開放授權條款－第1版（https://data.gov.tw/license）",
+    "modification": "可（重製・改作とも。出典を書く）。機関が認めたように見せない",
+    "origin_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168059&ctNode=650&mp=999",
+    "origin": "台湾の海巡署の発表の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-ccg-shucha2-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-shucha2"
+    ],
+    "caption": "シューチャーⅡ級「海警3302」（2025年6月、東沙島の沖）",
+    "basis": "海巡署の発表の本文（中国海警船3302）。写真の番号は荒くて読めないので、個艦は入れない",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166282&ctNode=13375&mp=999",
+    "image_url": "https://www.cga.gov.tw/GipOpen/wSite/public/Data/0622.jpg",
+    "width": 1474,
+    "height": 1110,
+    "author": "海洋委員會海巡署",
+    "date": "2025-06",
+    "license": {
+      "code": "OGDL-TW-1.0",
+      "name": "政府資料開放授權條款－第1版（台湾）",
+      "url": "https://data.gov.tw/license"
+    },
+    "credit": "出典：海洋委員會海巡署（2025）「中國海警船侵擾我東沙水域 海巡艦船全程監控驅離 強烈譴責中國灰色地帶侵擾」（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166282&ctNode=13375&mp=999）、政府資料開放授權條款－第1版（https://data.gov.tw/license）",
+    "modification": "可（重製・改作とも。出典を書く）。機関が認めたように見せない",
+    "origin_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166282&ctNode=13375&mp=999",
+    "origin": "台湾の海巡署の発表の写真",
+    "retrieved": "2026-12-25",
+    "note": "監視カメラの画面を写した写真で、荒い。緑の線は画面の照準の表示"
+  },
+  {
+    "id": "CN-img-cls-ccg-tuzhong-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-ccg-tuzhong"
+    ],
+    "caption": "トゥーヂョン級艦隊航洋曳船（830）",
+    "basis": "統幕の発表の写真の説明「トゥーヂョン級艦隊航洋曳船（830）」",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2011/p20110608_01.pdf",
+    "pdf_image": {
+      "page": 5,
+      "index": 2,
+      "released": "2011-06-08"
+    },
+    "width": 720,
+    "height": 304,
+    "author": "防衛省統合幕僚監部",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2011/p20110608_01.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2011/p20110608_01.pdf",
+    "retrieved": "2026-12-25",
+    "note": "海警へ移った船と同じ型の、海軍の曳船「東拖830」。海警の船の写真ではない"
+  },
+  {
     "id": "CN-img-cls-gov-shubian-1",
     "country": "CN",
     "depicts": [
@@ -10402,6 +10596,254 @@
     "credit": "写真：U.S. Coast Guard（U.S. Coast Guard photo by Petty Officer 3rd Class Anthony L. Soto）、パブリックドメイン（DVIDS）。米国政府がこのサイトを認めたものではない",
     "modification": "可（条件なし）。加工したら書くとよい",
     "origin": "DVIDS の画像（VIRIN 120904-G-DX440-001）",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-gov-zhaohan-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-zhaohan",
+      "CN-ship-gov-sansha-301"
+    ],
+    "caption": "ジャオハン級「三沙執法301」（2026年6月、太平島の沖）",
+    "basis": "海巡署の発表の本文（三沙執法301）と、写真の番号「301」・舷の文字「三沙执法」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-gov-sansha-301",
+        "number": "301"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168096&ctNode=650&mp=999",
+    "image_url": "https://www.cga.gov.tw/GipOpen/wSite/public/Data/f1781164359345.jpg",
+    "width": 1896,
+    "height": 863,
+    "author": "海洋委員會海巡署",
+    "date": "2026-06-11",
+    "license": {
+      "code": "OGDL-TW-1.0",
+      "name": "政府資料開放授權條款－第1版（台湾）",
+      "url": "https://data.gov.tw/license"
+    },
+    "credit": "出典：海洋委員會海巡署（2026）「中國公務船首度硬闖太平島禁止水域 海巡署強力驅離並予以嚴正譴責」（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168096&ctNode=650&mp=999）、政府資料開放授權條款－第1版（https://data.gov.tw/license）",
+    "modification": "可（重製・改作とも。出典を書く）。機関が認めたように見せない",
+    "origin_url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=168096&ctNode=650&mp=999",
+    "origin": "台湾の海巡署の発表の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-gov-kexue-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-kexue"
+    ],
+    "caption": "科学級「科学」（2026年4月、日本の周りの海）",
+    "basis": "海上保安庁の頁の題と一覧（中国海洋調査船「科学」）と、写真の舷の船名",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1303.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/topics/files/260420_chousasen.jpg",
+    "width": 720,
+    "height": 480,
+    "author": "海上保安庁",
+    "date": "2026-04",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/topics/post-1303.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1303.html",
+    "origin": "海上保安庁の話題の頁の写真",
+    "retrieved": "2026-12-25",
+    "note": "船名の船で番号が無いので、写真で番号を読む決まりにより個艦は入れない"
+  },
+  {
+    "id": "CN-img-cls-gov-kexue-2",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-kexue",
+      "CN-ship-gov-xiangyanghong-03"
+    ],
+    "caption": "科学級「向陽紅03」（2026年8月、日本の周りの海。空から）",
+    "basis": "海上保安庁の頁の題と一覧（中国海洋調査船「向陽紅03」）と、写真の舷の「向阳红03」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-gov-xiangyanghong-03",
+        "number": "03"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1343.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/topics/files/260825_chousasen.jpg",
+    "width": 1024,
+    "height": 684,
+    "author": "海上保安庁",
+    "date": "2026-08",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/topics/post-1343.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1343.html",
+    "origin": "海上保安庁の話題の頁の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-gov-yanse-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-yanse",
+      "CN-ship-gov-xiangyanghong-22"
+    ],
+    "caption": "イエンソー級「向陽紅22」（2025年10月、日本の周りの海）",
+    "basis": "海上保安庁の頁の題と一覧（中国海洋調査船「向陽紅22」）と、写真の舷の「向阳红22」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-gov-xiangyanghong-22",
+        "number": "22"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1250.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/topics/files/251013_chousasen1.jpg",
+    "width": 1117,
+    "height": 551,
+    "author": "海上保安庁",
+    "date": "2025-10",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/topics/post-1250.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/topics/post-1250.html",
+    "origin": "海上保安庁の話題の頁の写真",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "id": "CN-img-cls-gov-shuyou2-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-shuyou2"
+    ],
+    "caption": "シューヨウ級「科学三号」",
+    "basis": "海上保安レポート 2016 の写真の説明",
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2016/html/tokushu/toku16_01-3.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2016/html/tokushu/images/020-3.jpg",
+    "width": 280,
+    "height": 184,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2016/html/tokushu/toku16_01-3.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2016/html/tokushu/toku16_01-3.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-25",
+    "note": "船名の船で番号が無いので、写真で番号を読む決まりにより個艦は入れない"
+  },
+  {
+    "id": "CN-img-cls-gov-shucha1-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-shucha1"
+    ],
+    "caption": "シューチャーⅠ級「向陽紅19」が中国海監50だった時の姿",
+    "basis": "海上保安レポート 2013 の写真の、艦尾の船名「中国海监50」。海監50 は後に海警2350、いまは向陽紅19",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2013/html/topics/topics13_01.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2013/html/topics/images/005-1.jpg",
+    "width": 580,
+    "height": 330,
+    "author": "海上保安庁",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2013/html/topics/topics13_01.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2013/html/topics/topics13_01.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-25",
+    "note": "いまの番号 19 は写っていないので、個艦は入れない。塗り分けと舷の文字は国家海洋局の時のもの"
+  },
+  {
+    "id": "CN-img-cls-gov-xyh10-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-xyh10"
+    ],
+    "caption": "向陽紅10（2018年、空から）",
+    "basis": "海上保安レポート 2019 の写真の説明",
+    "conf": "medium",
+    "visually_checked": true,
+    "page_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html",
+    "image_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/images/016-05.jpg",
+    "width": 212,
+    "height": 106,
+    "author": "海上保安庁",
+    "date": "2018-10-07",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：海上保安庁ホームページ（https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.kaiho.mlit.go.jp/info/books/report2019/html/tokushu/toku19_01.html",
+    "origin": "海上保安レポートの写真",
+    "retrieved": "2026-12-25",
+    "note": "小さい画像で、番号は読めないので個艦は入れない"
+  },
+  {
+    "id": "CN-img-cls-679-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-679",
+      "CN-ship-81"
+    ],
+    "caption": "ダシン級練習艦「鄭和」（81）",
+    "basis": "統幕の発表の写真の説明「ダシン級練習艦（81）」と、写真の番号「81」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-81",
+        "number": "81"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.mod.go.jp/js/pdf/2014/p20140502.pdf",
+    "pdf_image": {
+      "page": 2,
+      "index": 2,
+      "released": "2014-05-02"
+    },
+    "width": 1103,
+    "height": 394,
+    "author": "防衛省統合幕僚監部",
+    "license": {
+      "code": "PDL-1.0",
+      "name": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+    },
+    "credit": "出典：防衛省統合幕僚監部ウェブサイト（https://www.mod.go.jp/js/pdf/2014/p20140502.pdf）、PDL1.0（https://www.digital.go.jp/resources/open_data/public_data_license_v1.0）",
+    "modification": "可。加工したら出典と別に「加工して作成」と書く（PDL1.0 第1.1.2）。加工したものを国が作ったように見せない",
+    "origin_url": "https://www.mod.go.jp/js/pdf/2014/p20140502.pdf",
     "retrieved": "2026-12-25"
   }
 ]

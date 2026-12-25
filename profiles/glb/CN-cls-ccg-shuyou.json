@@ -10,14 +10,15 @@
   },
   {
    "id": "P1",
-   "kind": "drawing",
-   "name": "「海警2146」の写真（左舷の真横。元の頁では左右が反転）",
-   "url": "https://pelicanmemo.hatenablog.com/entry/2019/08/18/224500",
-   "license": "著作物。写真は持たず、読んだ数値だけを使う"
+   "kind": "photo",
+   "name": "海洋委員會海巡署の「海警3102」の写真（2025-08、東沙の海域。左舷の真横）",
+   "url": "https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166308&ctNode=13377&mp=999",
+   "license": "政府資料開放授權條款－第1版",
+   "license_url": "https://data.gov.tw/license"
   }
  ],
  "src": "P1",
- "conf": "B",
+ "conf": "A",
  "parts": [
   {
    "node": "hull",
@@ -25,310 +26,331 @@
    "name": "船体",
    "src": "O",
    "conf": "B",
-   "note": "側面の高さは ONI の図、形は写真（P1）。全長・全幅・喫水はデータの値。水面下は推定"
+   "note": "前後の位置と高さは写真（P1、左舷の真横）を目盛にした値。全長・全幅・喫水はデータの値。水面下は推定"
   },
   {
    "node": "ss-1",
    "kind": "superstructure",
    "name": "甲板室（舷から続く壁）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "ss-2",
    "kind": "superstructure",
-   "name": "後ろの低い段",
+   "name": "艦橋の段",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "ss-3",
    "kind": "superstructure",
-   "name": "艦橋の段",
+   "name": "操舵室（前の窓は上ほど前へ傾く）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "ss-4",
    "kind": "superstructure",
-   "name": "操舵室（前の窓は上ほど前へ傾く）",
-   "src": "P1",
-   "conf": "B"
-  },
-  {
-   "node": "ss-5",
-   "kind": "superstructure",
    "name": "操舵室の屋根（ひさし）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "ss-8",
    "kind": "superstructure",
    "name": "煙突",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "ss-9",
    "kind": "superstructure",
    "name": "煙突の黒い上（後ろへ張り出す）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
-   "node": "ss-22",
-   "kind": "superstructure",
-   "name": "前甲板の箱",
-   "src": "O",
-   "conf": "B"
+   "node": "eq-5",
+   "kind": "equipment",
+   "name": "操舵室の窓と窓の下の縁",
+   "src": "P1",
+   "conf": "A"
   },
   {
    "node": "eq-6",
    "kind": "equipment",
-   "name": "操舵室の窓と窓の下の縁",
+   "name": "操舵室の横の扉",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-7",
    "kind": "equipment",
-   "name": "操舵室の横の扉",
+   "name": "艦橋の上の黒い表示の板",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-10",
    "kind": "equipment",
    "name": "煙突の排気管（後ろへ曲がる）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-11",
    "kind": "equipment",
    "name": "煙突の横の格子と国章の円い印",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-12",
    "kind": "equipment",
    "name": "煙突の後ろの垂直のはしご",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-13",
    "kind": "equipment",
-   "name": "マスト（格子の塔）",
+   "name": "煙突の排気管（黒い、後ろへ流れる）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-14",
    "kind": "equipment",
-   "name": "マストの上の台と、後ろの細い格子の柱",
+   "name": "マスト（前後へ開く足の格子）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-15",
    "kind": "equipment",
-   "name": "マストの前へ張り出す台と航海レーダー",
+   "name": "マストの台・張り出し・後ろの細い格子の柱",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-16",
    "kind": "equipment",
-   "name": "衛星通信の覆い",
+   "name": "マストの航海レーダー",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-17",
    "kind": "equipment",
-   "name": "艦尾の門形の揚収装置",
+   "name": "衛星通信の大きな覆い 2 つと小さい覆い",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-18",
    "kind": "equipment",
-   "name": "門形の装置の油圧の筒・滑車・踏み板",
+   "name": "探照灯・見張りの器材",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-19",
    "kind": "equipment",
-   "name": "艦尾の起重機",
-   "src": "O",
-   "conf": "B"
+   "name": "艦尾の門形の揚収装置（上で後ろへ曲がる）",
+   "src": "P1",
+   "conf": "A"
   },
   {
    "node": "eq-20",
    "kind": "equipment",
-   "name": "艦尾の甲板の艇と巻き揚げ機",
-   "src": "O",
-   "conf": "C"
+   "name": "艦尾の起重機（操作の箱と、後ろへ低く伸ばした腕）",
+   "src": "P1",
+   "conf": "A"
   },
   {
    "node": "eq-21",
    "kind": "equipment",
-   "name": "放水銃",
+   "name": "艦尾の甲板の巻き揚げ機",
+   "src": "P1",
+   "conf": "C"
+  },
+  {
+   "node": "eq-22",
+   "kind": "equipment",
+   "name": "煙突の横の作業艇と起重機（両舷）",
    "src": "P1",
    "conf": "B"
   },
   {
    "node": "eq-23",
    "kind": "equipment",
-   "name": "甲板室の横の窓",
+   "name": "後ろの柱（支えと灯）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-24",
    "kind": "equipment",
-   "name": "甲板室の横の窓",
+   "name": "放水銃",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-25",
    "kind": "equipment",
-   "name": "艦尾寄りの舷の開口",
+   "name": "甲板室の横の窓",
    "src": "P1",
-   "conf": "B",
-   "note": "穴は開けず暗い板で示した"
+   "conf": "A"
   },
   {
    "node": "eq-26",
    "kind": "equipment",
-   "name": "舷の斜めの帯",
+   "name": "甲板室の横の窓",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-27",
    "kind": "equipment",
-   "name": "舷の番号「2146」",
+   "name": "艦尾寄りの舷の開口",
    "src": "P1",
-   "conf": "B"
+   "conf": "A",
+   "note": "穴は開けず暗い板で示した"
   },
   {
    "node": "eq-28",
    "kind": "equipment",
-   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
+   "name": "舷の斜めの帯",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-29",
    "kind": "equipment",
-   "name": "錨と舷の窪みの縁",
+   "name": "舷の番号「3102」",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-30",
    "kind": "equipment",
-   "name": "艦首の舷の壁の内の支え",
+   "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-31",
    "kind": "equipment",
-   "name": "艦首の旗竿と灯",
+   "name": "錨と舷の窪みの縁",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-32",
    "kind": "equipment",
-   "name": "艦首の細いマスト",
+   "name": "艦首の舷の壁の内の支え",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-33",
    "kind": "equipment",
-   "name": "手すり（3 段）",
+   "name": "錨のくぼみ",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-34",
    "kind": "equipment",
-   "name": "むち形の空中線",
+   "name": "艦首の三脚のマストと灯",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-35",
    "kind": "equipment",
-   "name": "舷の文字（中国海警・CHINA COAST GUARD）",
+   "name": "手すり（3 段）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-36",
    "kind": "equipment",
-   "name": "甲板室の扉",
+   "name": "むち形の空中線",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-37",
    "kind": "equipment",
-   "name": "膨張式の救命いかだ",
+   "name": "舷の文字（中国海警・CHINA COAST GUARD）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-38",
    "kind": "equipment",
-   "name": "甲板室の外の階段",
+   "name": "甲板室の扉",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-39",
    "kind": "equipment",
-   "name": "通風筒・箱形の通気口",
+   "name": "膨張式の救命いかだ",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-40",
    "kind": "equipment",
-   "name": "艦尾の係船の金物と旗竿",
+   "name": "甲板室の外の階段",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-41",
    "kind": "equipment",
-   "name": "艦橋の前の国章の円い印",
+   "name": "通風筒・箱形の通気口",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-42",
    "kind": "equipment",
-   "name": "艦橋の前の「中国海警」の文字",
+   "name": "艦尾の係船の金物と旗竿",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
   },
   {
    "node": "eq-43",
    "kind": "equipment",
+   "name": "艦橋の前の「中国海警」の文字",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-44",
+   "kind": "equipment",
    "name": "舷の細い出っ張り（擦れ止め）",
    "src": "P1",
-   "conf": "B"
+   "conf": "A"
+  },
+  {
+   "node": "eq-45",
+   "kind": "equipment",
+   "name": "舷の横の、押す位置の印",
+   "src": "P1",
+   "conf": "A"
+  },
+  {
+   "node": "eq-46",
+   "kind": "equipment",
+   "name": "舷の丸窓",
+   "src": "P1",
+   "conf": "A"
   }
  ],
- "note": "旧番号 2146（いまの 2102「一江山」）の姿。側面は ONI の図、形は写真（左右が反転して載っている物を戻して読んだ）。右舷は左舷の写し、水面下は推定"
+ "note": "「3102」の姿。前後の位置と高さは写真 3 枚（どれも左舷）。右舷は左舷の写し、左右の置き方の一部と水面下は推定。見比べだけに使った写真：海洋委員會海巡署の「海警3102」の写真（2025-10-10、東沙の海域。左舷）（https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=166327&ctNode=13379&mp=999）"
 }

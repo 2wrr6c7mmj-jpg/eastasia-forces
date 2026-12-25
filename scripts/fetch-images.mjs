@@ -1,5 +1,5 @@
 // 写真の縮小画像を Wikimedia から取り込み、公開の出力（img/）に置く。公開のときだけ使う（リポジトリに画像を入れない）。
-// 海上保安庁の海上保安レポートと DVIDS（米軍の広報）の写真は、許した置き場の画像の URL（DIRECT_IMAGE_RES）だけを、そのまま取り込む。転送は追わない。
+// 海上保安庁の海上保安レポートと話題の頁・台湾の海巡署・DVIDS（米軍の広報）の写真は、許した置き場の画像の URL（DIRECT_IMAGE_RES）だけを、そのまま取り込む。転送は追わない。
 // 統合幕僚監部の発表の PDF の中の写真（media.json の pdf_image のある行）は、PDF を取り、頁の中の画像を取り出して同じ幅に縮める。
 // - PDF は 1 つを 1 回だけ取る（同じ PDF の写真が何枚あっても）。取りに行く先は www.mod.go.jp/js/ の PDF だけ
 // - 取り出しと縮小は OS の道具（poppler の pdfimages・ImageMagick の convert）。npm の依存は足さない。
@@ -34,10 +34,14 @@ const RETRY_STATUS = new Set([429, 503]);
 /**
  * Commons と統幕の PDF のほかに、画像の URL（image_url）をそのまま取りに行ける置き場。もともと小さい画像だけなので縮めない。
  * - 海上保安レポート（海上保安庁。公共データ利用規約）
+ * - 海上保安庁の話題の頁（調査船の確認の写真など。公共データ利用規約）
+ * - 台湾の海巡署の発表（政府資料開放授權條款－第1版）
  * - DVIDS の幅 1000 px の縮小（米国政府の職員が職務で撮った写真）
  */
 export const DIRECT_IMAGE_RES = [
   /^https:\/\/www\.kaiho\.mlit\.go\.jp\/info\/books\/report\d{4}\/html\/[a-z]+\/images\/[0-9a-z-]+\.jpg$/,
+  /^https:\/\/www\.kaiho\.mlit\.go\.jp\/info\/topics\/files\/[0-9a-z_]+\.jpg$/,
+  /^https:\/\/www\.cga\.gov\.tw\/GipOpen\/wSite\/public\/(?:Data|Attachment)\/[0-9a-z]+\.jpg$/,
   /^https:\/\/d1ldvf68ux039x\.cloudfront\.net\/thumbs\/photos\/\d{4}\/\d+\/1000w_q95\.jpg$/,
 ];
 export const isDirectImageUrl = (url) => typeof url === 'string' && DIRECT_IMAGE_RES.some((re) => re.test(url));

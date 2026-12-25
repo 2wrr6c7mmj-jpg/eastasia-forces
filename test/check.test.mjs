@@ -2761,6 +2761,29 @@ test('写真：PDL1.0 は元の URL を持ち、credit を「出典：…（元�
   expectError(e, 'PDL1.0 の credit は');
 });
 
+test('写真：台湾の政府資料開放授權條款は、元の URL と「出典：機関（年）「題」（元の URL）、条款の名（条款の URL）」の credit を求める', () => {
+  const page = 'https://www.example.org/ct?xItem=1';
+  const make = () => {
+    const d = examples();
+    const m = media(d, 'CN-img-cls-054A-1');
+    Object.assign(m, { author: '架空の署', origin_url: page, license: { code: 'OGDL-TW-1.0', name: '政府資料開放授權條款－第1版（台湾）', url: 'https://data.gov.tw/license' },
+      credit: `出典：架空の署（2026）「架空の題」（${page}）、政府資料開放授權條款－第1版（https://data.gov.tw/license）` });
+    return [d, m];
+  };
+  expectNoError(make()[0]);
+  const [a, am] = make();
+  delete am.origin_url;
+  expectError(a, '政府資料開放授權條款の写真に元の出典の URL（origin_url）が無い');
+  for (const credit of [`出典：架空の署「架空の題」（${page}）、政府資料開放授權條款－第1版（https://data.gov.tw/license）`, '写真：架空の署 ／ 政府資料開放授權條款－第1版', `出典：別の署（2026）「架空の題」（${page}）、政府資料開放授權條款－第1版（https://data.gov.tw/license）`]) {
+    const [b, bm] = make();
+    bm.credit = credit;
+    expectError(b, '政府資料開放授權條款の credit は');
+  }
+  const [c, cm] = make();
+  cm.license.url = 'https://data.gov.tw/';
+  expectError(c, '利用条件の URL が OGDL-TW-1.0 の条文と合わない');
+});
+
 test('写真：PDF の中の写真（pdf_image）の見本は通り、image_url も pdf_image も無い行は弾く', () => {
   const d = examples();
   const m = media(d, 'CN-img-cls-092-1');
@@ -2922,14 +2945,14 @@ test('写真：公開データに見本の ID・URL があれば弾く', () => {
   expectError(d, '公開データに見本の URL がある', { publish: true });
 });
 
-test('10：data/ の中国の写真とロシアの装備の写真は 133 枚で、艦級 51・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚、2026-12-24 に海警の写真 7 枚、2026-12-25 に海巡31 の写真 1 枚を足した）', () => {
+test('10：data/ の中国の写真とロシアの装備の写真は 147 枚で、艦級 63・装備 39 に付く（2026-12-22 に統幕の PDF の写真 3 枚と、探して見つかった 15 枚、2026-12-24 に海警の写真 7 枚、2026-12-25 に海巡31 の写真 1 枚と、海警・公船・補助艦の写真 14 枚を足した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => (m.country === 'CN' && !m.id.startsWith('CN-img-ac-')) || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.length, 133);
+  assert.equal(d.media.length, 147);
   const kindOf = (id) => id.split('-')[1];
   const cls = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'cls')));
   const eq = new Set(d.media.flatMap((m) => m.depicts.filter((x) => kindOf(x) === 'eq')));
-  assert.equal(cls.size, 51);
+  assert.equal(cls.size, 63);
   assert.equal(eq.size, 39);
 });
 
@@ -3019,10 +3042,10 @@ test('10：data/ の透かしのある写真（3M-54E の Kuzmin）は改変の�
   assert.ok(m.modification.includes('透かし'));
 });
 
-test('10：data/ の個艦は、写真で読んだ艦番号のある 55 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
+test('10：data/ の個艦は、写真で読んだ艦番号のある 63 枚だけ（審査で外した 8 枚を含め、根拠の書けない個艦を外した）', () => {
   const all = loadPublished();
   const d = { ...all, media: all.media.filter((m) => m.country === 'CN' || m.id.startsWith('RU-img-eq-')) };
-  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 55);
+  assert.equal(d.media.filter((m) => m.depicts.some((x) => x.includes('-ship-'))).length, 63);
   for (const id of ['CN-img-cls-925-1', 'CN-img-cls-901-2', 'CN-img-cls-956E-1', 'CN-img-cls-002-2',
     'CN-img-eq-H-PJ-33-1', 'CN-img-eq-1130-1', 'CN-img-eq-1130-2', 'CN-img-eq-HHQ-7-2']) {
     const m = media(d, id);

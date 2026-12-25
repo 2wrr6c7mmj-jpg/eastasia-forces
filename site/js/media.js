@@ -30,6 +30,7 @@ export function licenseShort(license) {
   if (code === 'PDL-1.0') return 'PDL1.0';
   if (code === 'GSTOU-2.0') return '政府標準利用規約 2.0';
   if (code === 'OGL-UK-3.0') return 'OGL v3.0';
+  if (code === 'OGDL-TW-1.0') return '台湾 OGDL 1.0';
   return String(license?.name ?? '').split('（')[0];
 }
 

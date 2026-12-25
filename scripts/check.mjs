@@ -276,6 +276,7 @@ export const MEDIA_LICENSES = {
   'PDL-1.0': { url: /^https:\/\/www\.digital\.go\.jp\/resources\/open_data\/public_data_license_v1\.0$/, label: 'PDL1.0' },
   'GSTOU-2.0': { url: /^https:\/\/www\.kantei\.go\.jp\/jp\/singi\/it2\/densi\/kettei\/gl2_betten_1\.pdf$/, label: '政府標準利用規約（第2.0版）' },
   'OGL-UK-3.0': { url: /^https:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/, label: 'Open Government Licence v3.0' },
+  'OGDL-TW-1.0': { url: /^https:\/\/data\.gov\.tw\/license$/, label: '政府資料開放授權條款－第1版' },
 };
 for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) {
   const re = v.replace('.', '\\.');
@@ -1541,6 +1542,16 @@ function checkMedia(data, ids, rowsById, now, options, err) {
           } else if (m.author === '海上保安庁' && name !== '海上保安庁ホームページ') {
             err('media', `/${i}/credit`, `海上保安庁の写真の出典名は「海上保安庁ホームページ」にする：${name}`);
           }
+        }
+      }
+      // 台湾の政府資料開放授權條款：提供した機関・年・題・元の頁と、条款の名と URL を credit に書く（条款の第 1 版が求める表示）
+      if (m.license.code === 'OGDL-TW-1.0') {
+        if (!m.origin_url) err('media', `/${i}`, '政府資料開放授權條款の写真に元の出典の URL（origin_url）が無い');
+        else {
+          const head = `出典：${m.author}（`;
+          const tail = `」（${m.origin_url}）、政府資料開放授權條款－第1版（${m.license.url}）`;
+          const mid = m.credit.startsWith(head) && m.credit.endsWith(tail) ? m.credit.slice(head.length, -tail.length) : null;
+          if (!mid || !/^\d{4}）「\S/.test(mid)) err('media', `/${i}/credit`, '政府資料開放授權條款の credit は「出典：機関（年）「題」（元の URL）、政府資料開放授權條款－第1版（条款の URL）」の形にする');
         }
       }
     }
