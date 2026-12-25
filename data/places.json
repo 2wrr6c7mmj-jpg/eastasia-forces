@@ -2016,6 +2016,42 @@
     "note": "広西チワン族自治区の柳州市。中国船舶工業集団（当時）の子会社"
   },
   {
+    "id": "CN-place-weihai-shipyard",
+    "country": "CN",
+    "service": "other",
+    "kind": [
+      {
+        "v": "shipyard",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_ja": [
+      {
+        "v": "威海（造船所）",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "name_local": [
+      {
+        "v": "威海船厂",
+        "src": [
+          "NP-HX11"
+        ],
+        "conf": "medium",
+        "asof": "2026-12-25"
+      }
+    ],
+    "note": "山東省威海市"
+  },
+  {
     "id": "RU-place-severnaya-verf",
     "country": "RU",
     "service": "other",

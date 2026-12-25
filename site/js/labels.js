@@ -3,7 +3,7 @@
 export const CONF_JA = { high: '高', medium: '中', low: '低' };
 
 /** 艦種の区分（語彙の category）。並びもこの順 */
-export const CATEGORY_JA = { combatant: '戦闘艦艇', auxiliary: '補助艦艇', coast_guard: '海警', militia: '海上民兵' };
+export const CATEGORY_JA = { combatant: '戦闘艦艇', auxiliary: '補助艦艇', coast_guard: '海警', militia: '海上民兵', government: '公船' };
 
 export const STATUS_JA = {
   planned: '計画',
@@ -20,7 +20,7 @@ export const STATUS_ORDER = ['active', 'trials', 'fitting_out', 'building', 'pla
 
 export const SERVICE_JA = {
   navy: '海軍', army: '陸軍', air: '空軍', rocket: 'ロケット軍', marines: '海兵隊',
-  joint: '統合', coast_guard: '沿岸警備隊', militia: '海上民兵', other: 'その他',
+  joint: '統合', coast_guard: '沿岸警備隊', militia: '海上民兵', government: '公船', other: 'その他',
 };
 
 export const PLACE_KIND_JA = {
@@ -179,7 +179,7 @@ export const PERF_FIELDS = [
  * 国を選ぶまでは中国（DEFAULT_COUNTRY）。中国の URL には country を付けない
  */
 export const COUNTRIES = [
-  { code: 'CN', name: '中国', title: '中国海軍・海警・海上民兵' },
+  { code: 'CN', name: '中国', title: '中国海軍・海警・海上民兵・公船' },
   { code: 'JP', name: '日本', title: '海上自衛隊' },
   { code: 'TW', name: '台湾', title: '中華民国海軍' },
   { code: 'KR', name: '韓国', title: '大韓民国海軍' },

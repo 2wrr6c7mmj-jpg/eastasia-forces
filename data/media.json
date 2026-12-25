@@ -10370,5 +10370,38 @@
     "origin": "Own work",
     "retrieved": "2026-12-24",
     "note": "目視は未確認。4204 は 2019 年の番号で、番号の履歴にまだ入れていない。個艦は depicts に入れない"
+  },
+  {
+    "id": "CN-img-cls-gov-shubian-1",
+    "country": "CN",
+    "depicts": [
+      "CN-cls-gov-shubian",
+      "CN-ship-gov-haixun-31"
+    ],
+    "caption": "シュービエン級「海巡31」（2012年9月、米国のホノルルに入港）",
+    "basis": "米沿岸警備隊の発表（題「Haixun 31 arrival」）と、写真の船首の番号「31」",
+    "hull_numbers_read": [
+      {
+        "ship": "CN-ship-gov-haixun-31",
+        "number": "31"
+      }
+    ],
+    "conf": "high",
+    "visually_checked": true,
+    "page_url": "https://www.dvidshub.net/image/1122153/haixun-31-arrival",
+    "image_url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1312/1122153/1000w_q95.jpg",
+    "width": 1000,
+    "height": 664,
+    "author": "U.S. Coast Guard photo by Petty Officer 3rd Class Anthony L. Soto",
+    "date": "2012-09-04",
+    "license": {
+      "code": "PD-USGov",
+      "name": "パブリックドメイン（米国政府の職員が職務で作った著作物。17 U.S.C. §105）",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    },
+    "credit": "写真：U.S. Coast Guard（U.S. Coast Guard photo by Petty Officer 3rd Class Anthony L. Soto）、パブリックドメイン（DVIDS）。米国政府がこのサイトを認めたものではない",
+    "modification": "可（条件なし）。加工したら書くとよい",
+    "origin": "DVIDS の画像（VIRIN 120904-G-DX440-001）",
+    "retrieved": "2026-12-25"
   }
 ]

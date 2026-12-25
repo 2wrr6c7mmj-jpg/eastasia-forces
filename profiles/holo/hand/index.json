@@ -795,6 +795,370 @@
    "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
   },
   {
+   "class": "CN-cls-gov-dayang",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Pulkovskiy Meridian の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-haixun1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Haixun I の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 12.2 m・喫水 3.8 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-jidi",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Ji Di の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 5.8 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-jiu101",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Hai Jiu 101 の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "喫水 5.9 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-jiu111",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Hai Jiu 111 の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-jiu201",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Hai Jiu 201 の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 13 m・喫水 2.4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-kexue",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Kexue の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shubian",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shubian の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shucha1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shucha I の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 15.2 m・喫水 5.6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shugong",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shugong の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 9.6 m・喫水 3 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shuhan",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shuhan の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "喫水 6.6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shuling",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shuling の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 14 m・喫水 4.5 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shuoshi",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shuoshi の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 5.6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shuyou2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shuyou の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-shuzao1",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Shuzao I の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 8.6 m・喫水 2.6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-t630a",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Type 630-I の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 10 m・喫水 3.2 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-t630b",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Type 630-II の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 10 m・喫水 3.2 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-tansuo",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Tan Suo Yi Hao の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-weijiao",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Weijiao の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 4.4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-xuelong",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Ivan Papanin の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-xuelong2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Xue Long 2 の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-xyh10",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Xiang Yang Hong 10 の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "喫水 5.6 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-xyh6",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Xiang Yang Hong 6 の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "喫水 5 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-yanse",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Yanse の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 5.4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-yukun",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Kanbo の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-zhaohan",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Zhaohan の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "全長・全幅・喫水はデータの値。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-zhaojunm",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Zhaojun Mod の側面のシルエットと、出典に挙げた写真",
+    "author": "米海軍情報局（ONI）・公開の写真",
+    "license": "photo-read"
+   },
+   "note": "喫水 4.4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
+   "class": "CN-cls-gov-zhaotim2",
+   "method": "hand",
+   "rough": "photo",
+   "side": "starboard",
+   "source": {
+    "kind": "photo",
+    "name": "China Coast Guard and Government Maritime Forces 2024 Recognition and Identification Guide の Zhaotim II の側面のシルエット",
+    "author": "米海軍情報局（ONI）",
+    "license": "photo-read"
+   },
+   "note": "全幅 11.8 m・喫水 4 m は推定。外形は組んだ立体の側面の輪郭"
+  },
+  {
    "class": "CN-cls-mil-ft16",
    "method": "hand",
    "rough": "photo",
