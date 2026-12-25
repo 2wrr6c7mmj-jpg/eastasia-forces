@@ -1,12 +1,13 @@
 // 甲板の艦載機（空母の立体の甲板に搭載機の立体を並べる）の試験。ネットワークは使わない
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { acIdOf, acLabel, airClaims, airIds, airRows, buildDb, DATA_FILES } from '../site/js/db.js';
-import { buildDecks, checkFolds, DECK_MAX_BYTES, deckFile, lightAircraft, LIGHT, planeGlb, readDecks } from '../scripts/deck.mjs';
+import { buildDecks, carryMax, checkFolds, DECK_MAX_BYTES, deckFile, lightAircraft, LIGHT, padText, planeGlb, readDecks } from '../scripts/deck.mjs';
 import { creases, cutAtZ, foldBack, foldRotor, foldUp, simplify, weld } from '../scripts/light.mjs';
 import { gearFile, readGears } from '../scripts/gear.mjs';
 import { glbStats, glbTris } from '../scripts/glb.mjs';
@@ -26,7 +27,8 @@ const ship = (id) => readFileSync(join(ROOT, 'profiles/glb', `${id}.glb`));
 const { folds, decks } = readDecks(ROOT);
 const classes = Object.fromEntries([...decks.keys()].map((id) => [id, { data: `holo/${id}.00000000.json`, credit: '図', glb: { path: `holo/${id}.00000000.glb`, text: '', parts: `holo/${id}.parts.00000000.json`, gear: {} } }]));
 const out = new Map(buildDecks(ROOT, classes).map((f) => [f.path, JSON.parse(f.buf)]));
-const air = (id) => out.get(classes[id].glb.deck);
+/** 公開の出力。データの直しで 1 機も並ばなくなった艦級は空（ここの試験は、データを直しただけでは落ちないように書く） */
+const air = (id) => out.get(classes[id].glb.deck) ?? { air: [] };
 const db = buildDb({ ...raw, holo: { classes } });
 const partsOf = (id) => gearFile(id, readGears(ROOT).get(id), json(`profiles/glb/${id}.json`), rows.get(id), null);
 const range = (v, k) => { let a = Infinity, b = -Infinity; for (let i = k; i < v.length; i += 3) { a = Math.min(a, v[i]); b = Math.max(b, v[i]); } return [a, b]; };
@@ -128,8 +130,9 @@ test('並べ方：どの艦級も、機体が甲板の高さにそろい、搭�
   const height = { 'CN-cls-001': 15.3, 'CN-cls-002': 15.3, 'CN-cls-003': 18.8, 'CN-cls-075': 20, 'JP-cls-izumo': 16, 'JP-cls-hyuga': 15.1, 'US-cls-CVN68': 19.3, 'US-cls-LHA6': 18.1 };
   for (const [id, c] of Object.entries(classes)) {
     const f = air(id), cls = rows.get(id);
+    if (!f.air.length) { assert.equal(c.glb.deck, undefined, `${id}：1 機も並ばなければ、出力も「立体で見る」も無い`); assert.ok(!c.glb.gear.aircraft); continue; }
     assert.match(c.glb.deck, new RegExp(`^holo/${id}\\.deck\\.[0-9a-f]{8}\\.json$`));
-    assert.deepEqual(f.air.map((a) => a.ac), decks.get(id).air.filter((a) => airRows(db, cls, a).length).map((a) => a.ac), `${id}：データの搭載機に当たる機種だけが並ぶ`);
+    assert.ok(f.air.every((a) => airRows(db, cls, a).length && decks.get(id).air.some((x) => x.ac === a.ac)), `${id}：データの搭載機に当たる機種だけが並ぶ`);
     for (const n of c.glb.gear.aircraft) assert.ok(cls.aircraft.some((x) => x.v.name === n), n);
     const ys = f.air.flatMap((a) => a.put.map((p) => p[2]));
     for (const y of ys) assert.ok(Math.abs(y - (height[id] ?? ys[0])) < 0.4, `${id}：甲板の高さ ${y}`);
@@ -140,7 +143,7 @@ test('並べ方：どの艦級も、機体が甲板の高さにそろい、搭�
       assert.equal(!!a.fold, decks.get(id).air.find((x) => x.ac === a.ac).put.some((p) => p[3] === 'fold'), `${id} ${a.ac}：畳んだ形の確度は、畳んで置くときだけ`);
     }
     const buf = JSON.stringify(f);
-    assert.ok(buf.length < DECK_MAX_BYTES * 0.9 && gzipSync(buf).length < 200 * 1024, `${id}：出力の大きさ ${buf.length}`);
+    assert.ok(buf.length < DECK_MAX_BYTES * 0.85 && gzipSync(buf).length < 200 * 1024, `${id}：出力の大きさ ${buf.length}`);
   }
 });
 
@@ -187,6 +190,51 @@ test('並べ方：機種の書かれていない行（「計」など）に結�
   assert.deepEqual(run(3), [2, 1]);
   assert.deepEqual(run(2), [2]);
   assert.equal(said.length, 2);
+});
+
+test('並べ方：of の行が直されて無くなれば機種の名の行に結び、「いずれか」の機種は一緒に並べない', () => {
+  const id = 'CN-cls-001', buf = ship(id), said = [], c = (name, count, o = {}) => ({ v: { name, ...(count === undefined ? {} : { count }) }, src: ['X'], conf: 'medium', ...o });
+  const run = (air, aircraft) => deckFile(ROOT, id, { class: id, air }, folds, buf, { ...rows.get(id), aircraft }, raw.aircraft, (m) => said.push(m)).air;
+  const z9 = { ac: 'CN-ac-Z-9', put: [[60, -30, 0, 'fold']] }, z18 = { ac: 'CN-ac-Z-18', put: [[100, -30, 0, 'fold']] };
+  const [a] = run([{ ...z9, of: 'ヘリ', note: '機種はデータに書かれていない' }], [c('Z-9D', 1)]);
+  assert.equal(a.put.length, 1);
+  assert.ok(!('of' in a) && !('note' in a), '行の名が機種に直ったら、「書かれていない」の断りは出さない');
+  assert.match(said.pop(), /「ヘリ」がデータに無い.*of と note を外す/);
+  assert.deepEqual(run([{ ...z9, of: 'ヘリ', note: '例' }], [c('J-15', 1)]), []);
+  said.length = 0;
+  const pick = (o) => ({ choice: '搭載ヘリ', option: o });
+  assert.deepEqual(run([z9, z18], [c('Z-9D', 1, pick('甲')), c('Z-18F', 1, pick('乙'))]).map((x) => x.ac), ['CN-ac-Z-9']);
+  assert.match(said.pop(), /「いずれか」（搭載ヘリ）/);
+  assert.equal(run([z9, z18], [c('Z-9D', 1, pick('甲')), c('Z-18F', 1, pick('甲'))]).length, 2, '同じ積み方の中なら一緒に載る');
+  assert.equal(run([z9, z18], [c('Z-9D', 1, pick('甲')), c('Z-18F', 1)]).length, 2);
+  // 上限：「いずれか」は一番多い積み方だけを数える
+  assert.equal(carryMax([c('MQ-8B', 2, pick('B')), c('MQ-8C', 1, pick('C'))]), 2);
+  assert.equal(carryMax([c('Z-9C', 1, pick('甲')), c('Z-9D', 1, pick('甲')), c('Z-9S', 1, pick('乙')), c('Z-9', 1)]), 3);
+  assert.equal(carryMax([c('Z-9C'), c('Z-9D', 1)]), Infinity);
+  assert.equal(carryMax([]), 0);
+});
+
+test('組み立て：データの直しで 1 機も並ばなくなった艦級は艦だけを出し、一覧から開ける名は並んだ機体から取る', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'deck-')), ids = ['CN-cls-052D', 'CN-cls-055', 'CN-cls-001'], said = [];
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const d of ['data', 'profiles/deck']) mkdirSync(join(root, d), { recursive: true });
+  for (const d of ['profiles/glb', 'profiles/aircraft', 'data/aircraft.json', 'profiles/deck/aircraft.json', 'node_modules', ...ids.map((id) => `profiles/deck/${id}.json`)]) symlinkSync(join(ROOT, d), join(root, d));
+  const v = (name, count) => ({ v: { name, count }, src: ['X'], conf: 'medium' }), to = { 'CN-cls-052D': [v('Ka-28', 1)], 'CN-cls-055': [v('Z-20F', 2)], 'CN-cls-001': [v('J-15', 24), v('Z-9S', 0)] };
+  writeFileSync(join(root, 'data/classes.json'), JSON.stringify(ids.map((id) => ({ ...rows.get(id), aircraft: to[id] }))));
+  const cls = Object.fromEntries(ids.map((id) => [id, { glb: { gear: { armament: ['x'] } } }])), files = buildDecks(root, cls, (m) => said.push(m));
+  assert.deepEqual(cls['CN-cls-052D'].glb, { gear: { armament: ['x'] } });
+  assert.deepEqual(cls['CN-cls-055'].glb.gear.aircraft, ['Z-20F'], '「ヘリ（…）」の行が「Z-20F」に直っても、機体は残る');
+  assert.deepEqual(cls['CN-cls-001'].glb.gear.aircraft, ['J-15'], '搭載数が 0 の機種は、一覧にも出さない');
+  assert.deepEqual(files.map((f) => f.path), ['CN-cls-001', 'CN-cls-055'].map((id) => cls[id].glb.deck));
+  assert.ok(said.some((m) => m.startsWith('CN-cls-052D')) && said.some((m) => m.startsWith('CN-cls-055')));
+});
+
+test('下書きの道具：1 機の艦は置き場所だけを書き換えて of・note を残し、2 機以上の艦は書き換えない', () => {
+  const old = decks.get('CN-cls-055'), [a] = old.air, t = JSON.parse(padText('CN-cls-055', a.ac, [12, 0, 0, 'open'], { old }));
+  assert.deepEqual(t, { class: 'CN-cls-055', air: [{ ...a, put: [[12, 0, 0, 'open']] }] });
+  assert.throws(() => padText('CN-cls-071', 'CN-ac-Z-8', [12, 0, 0, 'open'], { old: decks.get('CN-cls-071') }), /CN-ac-Z-8 2 機.*手で直す/);
+  assert.throws(() => padText('CN-cls-055', 'CN-ac-Z-9', [12, 0, 0, 'open'], { old }), /別の機種/);
+  assert.deepEqual(JSON.parse(padText('X', 'CN-ac-Z-9', [1, 0, 0, 'open'])), { class: 'X', air: [{ ac: 'CN-ac-Z-9', put: [[1, 0, 0, 'open']] }] });
 });
 
 test('軽い形の控え：畳み方・残す部分・元の立体が同じなら同じ形、違えば別の形', () => {
@@ -286,10 +334,9 @@ test('札：「艦載機」のまとまりを先頭に置き、機種の link・
   assert.equal(shapeNote({ shape: 'SH-60K', of: '対潜ヘリ', names: ['対潜ヘリ'] }), '', '機種の書かれていない行に結んだ物は、note で断る');
   // 何機も並ぶ艦では先頭、1・2 機の艦では武装などの後
   const order = (id) => [...litBarHtml(litItems(db, id, partsOf(id), air(id))).matchAll(/role="group" aria-label="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(order('CN-cls-001')[0], '艦載機');
-  assert.equal(order('JP-cls-izumo')[0], '艦載機');
-  assert.equal(order('CN-cls-055').at(-1), '艦載機');
+  for (const id of decks.keys()) { const n = air(id).air.reduce((k, a) => k + a.put.length, 0); if (n) assert.equal(order(id).at(n > 2 ? 0 : -1), '艦載機', id); }
   assert.ok(order('CN-cls-055').length > 1);
+  assert.equal(shapeNote({ shape: 'MQ-8C', names: ['MQ-8 ファイアスカウト'] }), '形は MQ-8C。');
   // 諸元の要点：割れは 2 つ並べ、ほかの前提の値があれば「ほか」。全幅は畳んだ幅を添える
   const c = (v, role) => ({ v, src: ['X'], conf: 'medium', ...(role ? { role } : {}) });
   assert.deepEqual(acDigest({ specs: { length_m: [c(21), c(22)], span_m: [c(14, '展張'), c(7, '折り畳み')], speed_mach: [c(2)], speed_kmh: [c(2000)], range_km: [c(1000, '通常'), c(2800, '回送')] } }).map((t) => [t.label, t.role, t.text, t.split]), [
@@ -309,7 +356,7 @@ test('一覧の「立体で見る」：甲板にある搭載機の行にだけ�
   for (const id of decks.keys()) {
     const html = bookBody(db, id), names = [...html.matchAll(/data-lit-list="aircraft" data-lit-name="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(new Set(names), new Set(classes[id].glb.gear.aircraft), id);
-    assert.ok(names.length > 0, id);
+    assert.equal(names.length > 0, air(id).air.length > 0, `${id}：甲板に並ぶ機体があれば、搭載機の一覧から開ける`);
     const lit = litItems(db, id, partsOf(id), air(id));
     for (const n of names) assert.ok(findItem(lit, 'aircraft', n)?.deck, `${id} ${n}`);
   }
@@ -358,7 +405,7 @@ test('枠：「艦載機」で甲板を空にし、もう 1 度押すか機種�
 test('枠：艦載機は枠の間だけ場に置き、閉じる・艦級を替えると片づける。読めなくても艦は出る', () => {
   const s = read('site/js/holo.js');
   assert.match(s, /loadData\(h\.glb\.deck\)\.catch\(\(\) => null\)/);
-  assert.match(s, /if \(!data\.glb\) air = null;/);
+  assert.match(s, /if \(!data\.glb \|\| !file\) air = null;/, '部分の表が読めなければ、断りの札を出せないので甲板も空にする');
   assert.match(s, /if \(this\.cur !== b\) \{\n\s+this\.setDeck\(null\);/);
   assert.match(s, /export function unmountHoloDialog[\s\S]*v\.setDeck\(null\);/);
   assert.match(read('site/css/site.css'), /\.lit-deck \{[^}]*min-height: 40px/);

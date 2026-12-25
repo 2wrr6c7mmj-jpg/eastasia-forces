@@ -151,7 +151,7 @@ export function variantsOf(name) {
 export function shapeNote(d) {
   if (d.of) return ''; // 機種の書かれていない行に結んだ物は、note で断る
   const same = new Set([d.shape, ...(d.same ?? [])]), others = d.names.filter((n) => !variantsOf(n).some((v) => same.has(v)));
-  const wide = (n) => /系$/.test(n) || (d.shape.startsWith(n) && /[A-Z]/.test(d.shape[n.length] ?? '')), none = others.filter((n) => !wide(n)); // 「Z-20 系」「Z-20」は、立体の型（Z-20F）も含む呼び方
+  const wide = (name) => { const [n] = name.split(' '); return /系$/.test(name) || (d.shape.startsWith(n) && /[A-Z]/.test(d.shape[n.length] ?? '')); }, none = others.filter((n) => !wide(n)); // 「Z-20 系」「Z-20」「MQ-8 ファイアスカウト」は、立体の型（Z-20F・MQ-8C）も含む呼び方
   return others.length ? `形は ${d.shape}${none.length ? `（${none.join('・')} の立体は無い）` : ''}。` : '';
 }
 /** 艦載機の札の断り：並びは演出であること・立体の元の型・機体と畳んだ形の確度 */

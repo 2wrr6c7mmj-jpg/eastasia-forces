@@ -659,7 +659,7 @@ export async function mountHoloDialog(dlg, cls, want = null) {
   const THREE = v.T;
   const b = v.use(cls, data, ctx.db.byId?.get(cls)?.country ?? cls.slice(0, 2));
   setGlbCaption(dlg, !!data.glb);
-  if (!data.glb) air = null; // .glb を読めず、戻った形の甲板には置けない
+  if (!data.glb || !file) air = null; // .glb を読めず、戻った形の甲板には置けない。部分の表を読めなければ札（並びは演出の断り）を出せないので、甲板も空にする
   v.setDeck(air);
   stage.textContent = '';
   const canvas = v.renderer.domElement;
