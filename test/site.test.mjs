@@ -3034,12 +3034,14 @@ test('公船：海軍・海警・海上民兵と分けて数え、番号の船�
   assert.ok(page('#/find?by=unit').html.includes('CN-unit-gov'));
 });
 
-test('写真の取り込み：海上保安レポートと DVIDS の決まった置き場だけを、元の URL のまま・転送を追わずに取る', async () => {
-  const ok = ['https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/1000w_q95.jpg'];
+test('写真の取り込み：海上保安庁（レポート・話題の頁）・台湾の海巡署・DVIDS の決まった置き場だけを、元の URL のまま・転送を追わずに取る', async () => {
+  const ok = ['https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/1000w_q95.jpg',
+    'https://www.kaiho.mlit.go.jp/info/topics/files/251013_chousasen1.jpg', 'https://www.cga.gov.tw/GipOpen/wSite/public/Data/08282.jpg', 'https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f1780827634023.jpg'];
   for (const u of ok) assert.equal(thumbUrl({ image_url: u, width: 4000 }), u);
   for (const u of ['http://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/../a.jpg',
     'https://www.kaiho.mlit.go.jp/images/a.jpg', 'https://www.kaiho.mlit.go.jp.example.net/info/books/report2022/html/tokushu/images/016-02.jpg', 'https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1806/4504032/a.jpg',
-    'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg?x=1']) assert.equal(thumbUrl({ image_url: u }), null, u);
+    'https://www.kaiho.mlit.go.jp/info/books/report2022/html/tokushu/images/016-02.jpg?x=1',
+    'https://www.kaiho.mlit.go.jp/info/topics/files/../a.jpg', 'https://www.cga.gov.tw/GipOpen/wSite/public/Data/../a.jpg', 'https://www.cga.gov.tw/GipOpen/wSite/public/LayoutDesign/1.jpg', 'https://www.cga.gov.tw.example.net/GipOpen/wSite/public/Data/1.jpg', 'http://www.cga.gov.tw/GipOpen/wSite/public/Data/1.jpg']) assert.equal(thumbUrl({ image_url: u }), null, u);
   const out = mkdtempSync(join(tmpdir(), 'eaf-direct-'));
   try {
     const how = [];

@@ -7,6 +7,14 @@
    "name": "米海軍情報局（ONI）『China Coast Guard and Government Maritime Forces: 2024 Recognition and Identification Guide』のシルエット（ジャオドゥアン級、右舷の側面）",
    "url": "https://www.andrewerickson.com/2024/04/new-from-office-of-naval-intelligence-oni-2024-recognition-identification-guides-for-1-china-peoples-liberation-army-plan-2-china-coast-guard-government-maritime-forces/",
    "license": "パブリックドメイン（米国政府の著作物）"
+  },
+  {
+   "id": "P1",
+   "kind": "photo",
+   "name": "米沿岸警備隊『US Coast Guard encounters joint Chinese Coast Guard, Russian Border Guard patrol in Bering Sea』（VIRIN 240928-G-AS553-1002、撮影 U.S. Coast Guard、2024-09-28。「海警2305」の右舷の斜め後ろ）",
+   "url": "https://www.dvidshub.net/image/8671777/us-coast-guard-encounters-joint-chinese-coast-guard-russian-border-guard-patrol-bering-sea",
+   "license": "パブリックドメイン（米国政府の著作物）",
+   "license_url": "https://www.dvidshub.net/about/copyright"
   }
  ],
  "src": "O",
@@ -219,151 +227,186 @@
   {
    "node": "eq-29",
    "kind": "equipment",
-   "name": "舷の開口（複合艇の置き場）",
-   "src": "O",
-   "conf": "C",
-   "note": "穴は開けず暗い板で示した"
-  },
-  {
-   "node": "eq-30",
-   "kind": "equipment",
    "name": "格納庫の扉",
    "src": "O",
    "conf": "C"
   },
   {
+   "node": "eq-30",
+   "kind": "equipment",
+   "name": "格納庫の屋根の衛星通信の覆い",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
    "node": "eq-31",
+   "kind": "equipment",
+   "name": "格納庫の屋根の器材の箱と台",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-32",
+   "kind": "equipment",
+   "name": "密閉式の救命艇と吊り柱",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-33",
+   "kind": "equipment",
+   "name": "複合艇と起重機",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-34",
+   "kind": "equipment",
+   "name": "艦尾の面と舷の後ろの端の角ばった開口",
+   "src": "P1",
+   "conf": "B"
+  },
+  {
+   "node": "eq-35",
+   "kind": "equipment",
+   "name": "艦尾寄りの舷の開口",
+   "src": "P1",
+   "conf": "B",
+   "note": "穴は開けず暗い板で示した"
+  },
+  {
+   "node": "eq-36",
    "kind": "equipment",
    "name": "甲板室の横の窓",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-32",
+   "node": "eq-37",
    "kind": "equipment",
    "name": "舷の斜めの帯",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-33",
+   "node": "eq-38",
    "kind": "equipment",
-   "name": "舷の番号「2304」",
+   "name": "舷の番号「2305」",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-34",
+   "node": "eq-39",
    "kind": "equipment",
    "name": "前甲板の揚錨機・鎖・係船の金物・通風筒・昇降口",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-35",
+   "node": "eq-40",
    "kind": "equipment",
    "name": "錨と舷の窪みの縁",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-36",
+   "node": "eq-41",
    "kind": "equipment",
    "name": "艦首の舷の壁の内の支え",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-37",
+   "node": "eq-42",
    "kind": "equipment",
    "name": "艦首の旗竿と灯",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-38",
+   "node": "eq-43",
    "kind": "equipment",
    "name": "手すり（3 段）",
    "src": "O",
    "conf": "B"
   },
   {
-   "node": "eq-39",
+   "node": "eq-44",
    "kind": "equipment",
    "name": "むち形の空中線",
    "src": "O",
    "conf": "B"
   },
   {
-   "node": "eq-40",
+   "node": "eq-45",
    "kind": "equipment",
    "name": "舷の文字（中国海警・CHINA COAST GUARD）",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-41",
+   "node": "eq-46",
    "kind": "equipment",
    "name": "膨張式の救命いかだ",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-42",
+   "node": "eq-47",
    "kind": "equipment",
    "name": "通風筒・箱形の通気口",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-43",
+   "node": "eq-48",
    "kind": "equipment",
    "name": "甲板室の扉",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-44",
+   "node": "eq-49",
    "kind": "equipment",
    "name": "飛行甲板の円・線・つなぎ止めの金具",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-45",
+   "node": "eq-50",
    "kind": "equipment",
    "name": "飛行甲板の縁の、倒れる網の柵",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-46",
+   "node": "eq-51",
    "kind": "equipment",
    "name": "艦尾の係船の金物と旗竿",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-47",
+   "node": "eq-52",
    "kind": "equipment",
    "name": "甲板室の外の階段",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-48",
+   "node": "eq-53",
    "kind": "equipment",
    "name": "艦橋の前の国章の円い印",
    "src": "O",
    "conf": "C"
   },
   {
-   "node": "eq-49",
+   "node": "eq-54",
    "kind": "equipment",
    "name": "艦橋の前の「中国海警」の文字",
    "src": "O",
    "conf": "C"
   }
  ],
- "note": "818型の外形。側面は ONI の図だけで、幅の割り振り・開口・舷の番号の位置は推定（同じ系統のジャオカイ級の写真にならった）。写真では確かめていない"
+ "note": "818型の外形。側面は ONI の図だけで、幅の割り振り・開口・舷の番号の位置は推定（同じ系統のジャオカイ級の写真にならった）。屋根の覆い・救命艇と複合艇・艦尾の開口は「2305」の空からの写真（P1、右舷の斜め後ろ）"
 }
