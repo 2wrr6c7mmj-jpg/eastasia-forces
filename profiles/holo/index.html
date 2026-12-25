@@ -112,11 +112,9 @@ const SMALL=innerWidth<=700;
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 
-// 国で色を分ける：露・中・朝は赤、日・米・韓は青、それ以外は緑
+// 色は国ごとに 1 色（陣営ではまとめない）
 const CN_NAME={CN:'中国海軍',RU:'ロシア海軍',KP:'北朝鮮海軍',JP:'海上自衛隊',US:'米海軍',KR:'韓国海軍',TW:'台湾海軍'};
-const SIDE={CN:'red',RU:'red',KP:'red',JP:'blue',US:'blue',KR:'blue'};
-const TINT={red:[1,.34,.3],blue:[.38,.82,1],green:[.42,1,.58]};
-const CSS={red:'#ff5a4e',blue:'#5fd0ff',green:'#6dff9e'};
+const NATION={CN:'#ff4b45',RU:'#ba58c1',KP:'#a0ec2a',TW:'#44a386',JP:'#3f8cff',US:'#feedc9',KR:'#f5a7f9'};  // site/js/holo-geom.js の NATION_COLOR と同じ値
 
 // ---- 描画と、古い SF の画面のような後処理 ----
 const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:true});
@@ -384,8 +382,8 @@ const hashOf=id=>id.replace(/\./g,'_');
 function show(s){
   if(cur){scene.remove(cur.G);cur.G.traverse(o=>{o.geometry&&o.geometry.dispose()})}
   cur=build(s);cur.s=s;scene.add(cur.G);fatMats=cur.mats;setRes();makeGrid(s.L);
-  const side=SIDE[s.country]||'green',tint=TINT[side];
-  post.uniforms.uTint.value.set(...tint);document.documentElement.style.setProperty('--side',CSS[side]);
+  const css=NATION[s.country]||'#c3c8ce',tint=[1,3,5].map(i=>parseInt(css.slice(i,i+2),16)/255);
+  post.uniforms.uTint.value.set(...tint);document.documentElement.style.setProperty('--side',css);
   $('side').textContent=CN_NAME[s.country]||s.country;
   $('name').textContent=s.name+(s.type?'　'+s.type:'');
   $('sub').textContent=[s.nato,s.id].filter(Boolean).join('　／　');

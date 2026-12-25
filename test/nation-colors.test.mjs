@@ -20,3 +20,8 @@ test('国ごとの色：頁の枠の色は立体と同じ値。陣営の分け�
   assert.deepEqual(got, NATION_COLOR);
   for (const f of ['site/js/book.js', 'site/js/aircraft.js', 'site/js/fleet.js', 'site/css/site.css']) assert.doesNotMatch(read(f), /data-side|sideOf/, f);
 });
+
+test('国ごとの色：手元で見る立体の頁（profiles/holo/index.html）も同じ値', () => {
+  const m = /const NATION=\{([^}]*)\}/.exec(read('profiles/holo/index.html'));
+  assert.deepEqual(Object.fromEntries([...m[1].matchAll(/(\w+):'(#[0-9a-f]{6})'/g)].map((x) => [x[1], x[2]])), NATION_COLOR);
+});
