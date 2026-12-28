@@ -1,0 +1,24 @@
+{
+ "name": "灰の水平線",
+ "short_name": "灰の水平線",
+ "description": "スマホとパソコンのブラウザで遊べる、艦艇アクションゲーム。伝説の艦長は、開戦の朝に死んだ。舵を継いだのは、いちばん若い当直士官。全 30 作戦、自分の艦を造れる設計室つき。無料、登録なし。",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#07090a",
+ "theme_color": "#07090a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

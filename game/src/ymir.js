@@ -1,0 +1,37 @@
+// ユミル：1942〜43 年に英国で検討された「ハバクック計画」（氷に木くずを混ぜた材料で造る、全長 610 m・幅 91 m・220 万 t の空母）を元に、1.5 倍へ引き伸ばした架空の艦
+const Ymir = (() => {
+  const { D, G, HULLS } = Parts, { bits, house, cage, rail } = Hydra.H, S = 1.5, q = 2.4 / S, FB = 15, at = (b, x, y, z, ry, f) => b.at(x, y, z, { s: q, ry }, f), N = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); };
+  const TW = [[-196, -33], [-84, 33], [104, -33], [222, 33]], DR = [-236, -104, 54], GN = [[-272, -36], [-272, 36], [-24, -38], [160, 38], [284, -26], [284, 26]];
+  // 平面形：艦首は割れた氷の形のまま、艦尾は四角い
+  const hw = x => { const u = x / 305; return 45.5 * (u > .74 ? Math.pow(Math.max(0, 1 - Math.pow((u - .74) / .275, 2.1)), .62) : u < -.95 ? 1 - (-.95 - u) * 3 : 1); };
+  const wall = (x, y, s) => { const i = Math.round(x / 7), j = Math.round(y / 3), c = N(i, j * 3 + s * 7), g = N(Math.floor(x / 23), 5 + s) - .5; return hw(x) * (y > FB - 1 ? .975 : y < 0 ? .95 : 1) + (c - .5) * 1.7 * (y > FB - 1 ? .3 : 1) + g * 1.9; };
+  HULLS['f:ymir'] = { n: '氷山空母（引き伸ばし）', d2: '', l: 610, b: 91, k: 30, fb: FB, d: 22e5, kn: 7, tier: 9, bk: 0, g: b => {
+    const X = []; for (let x = -305; x <= 304; x += 7) X.push(x); const Y = [-22, -6, 0, 2.5, 5, 7.5, 10, 12.5, FB];
+b.skin(X.map(x => [...Y.map(y => [x, y, -Math.max(.4, wall(x, y, -1))]), ...Y.slice().reverse().map(y => [x, y, Math.max(.4, wall(x, y, 1))])]), 25);
+    // 甲板：木の滑走路、雪、白線
+    b.box(-300, 262, FB, FB + .28, -23, 23, 24); for (let i = 0; i < 24; i++) b.box(-280 + i * 22.4, -268 + i * 22.4, FB + .28, FB + .34, -.45, .45, 15); for (const x of [-292, 240]) for (let i = 0; i < 8; i++) b.box(x, x + 14, FB + .28, FB + .34, -19 + i * 5.2, -16.4 + i * 5.2, 15); for (const z of [-21.6, 21.6]) b.box(-298, 260, FB + .28, FB + .34, z - .2, z + .2, 15); for (let i = 0; i < 46; i++) for (const z of [-23.4, 23.4]) b.box(-298 + i * 12.2, -297.4 + i * 12.2, FB, FB + .9, z - .25, z + .25, i % 2 ? 9 : 2);
+    // 昇降機の穴と格納庫の口、駐機
+    for (const x of [-140, 40, 176]) { b.box(x - 11, x + 11, FB + .3, FB + .36, -9, 9, 16); for (const z of [-9.3, 9.3]) b.box(x - 11.5, x + 11.5, FB + .28, FB + .7, z - .25, z + .25, 11); } for (let i = 0; i < 11; i++) { const x = -262 + i * 15 + (i > 6 ? 190 : 0), z = i % 2 ? 29.5 : -29.5; b.at(x, FB + 1, z, { ry: .7 * (i % 2 ? 1 : -1) }, b => { b.tube(-4.2, 3.4, .5, 0, .55, .5, 5, 8); b.prism([[-1.4, .4], [1, .4], [.6, .62], [-1.2, .62]], 5.4, 5, 1.2); b.box(-4.2, -3.2, .5, 1.9, -.12, .12, 5); b.box(-4.2, -3.3, .5, .62, -1.7, 1.7, 5); }); }
+    // 縁の吹きだまりと、垂れた氷
+    for (let i = 0; i < 90; i++) { const x = -296 + i * 6.5, s = i % 2 ? 1 : -1, w = wall(x, FB, s) - 2.4; if (w < 8) continue; b.ball(x, FB, s * w, 2.6 + N(i, 2) * 2.4, 25, 1.7, .42, .8, 8, 4); } for (let i = 0; i < 260; i++) { const x = -300 + N(i, 9) * 560, s = N(i, 4) > .5 ? 1 : -1, w = wall(x, 13, s) + .1, l = 1.2 + N(i, 6) * 4.6; b.drum(x, s * w, FB - 1 - l, FB - .8, .05, .28 + l * .07, 25, 5); }
+    // 島型の艦橋：氷の台の上に鋼の家
+    b.fr(-2, 68, 24.6, 45, FB, 2, 63, 26, 42.5, FB + 4, 25); at(b, 32, FB + 4, 34, 0, b => { house(b, -17, 17, 0, 6, 5.2); house(b, -12, 14, 6, 11, 4.4); house(b, -4, 11, 11, 14.4, 4.8, 1, { t: .1 }); b.box(10.8, 11.4, 12, 13.3, -4.4, 4.4, 3); cage(b, -8, 11, 15, 2.3, 1.2, 2); for (const x of [-14, 16]) b.drum(x, 0, 6, 12, .9, .8, 1, 10); bits(b, 211, 40, -16, 16, 6, -5, 5); bits(b, 212, 26, -3, 10, 14.4, -4, 4); });
+    // 氷に埋めた配管と、凍った継ぎ目
+    for (const s of [-1, 1]) { for (let i = 0; i < 26; i++) { const x = -286 + i * 21; b.at(x, 9.6, s * (wall(x, 10, s) + .1), {}, b => { b.box(-1.5, 1.5, -1.1, 1.1, -.5, .5, 2); b.ball(0, 0, s * .4, .8, 7, 1, 1, .5, 8, 5); }); } for (let i = 0; i < 13; i++) { const x = -270 + i * 41; b.at(x, -1.4, s * (wall(x, 0, s) + 1), {}, b => { b.tube(-7, 6, 0, 0, 2.6, 2.2, 2, 12); b.tube(6, 9, 0, 0, 2.2, .4, 2, 12); b.box(-3, 3, .4, 4.2, -.5, .5, 2); }); } } bits(b, 221, 160, -290, 280, FB + .1, 25, 30); bits(b, 222, 160, -290, 280, FB + .1, -30, -25);
+  } };
+  // 冷却塔：くびれた塔。上から湯気
+  G.ctw = b => { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; b.bar([Math.cos(a) * 9.4, 0, Math.sin(a) * 9.4], [Math.cos(a + .26) * 8.6, 3, Math.sin(a + .26) * 8.6], .3, 2); b.bar([Math.cos(a + .52) * 9.4, 0, Math.sin(a + .52) * 9.4], [Math.cos(a + .26) * 8.6, 3, Math.sin(a + .26) * 8.6], .3, 2); } b.lat([[8.7, 3], [7.5, 9], [6.4, 15], [5.9, 20], [6, 24], [6.7, 28]], 24, 0, 0, 36, false); b.lat([[6, 27.9], [4.9, 24], [4.8, 20]], 16, 0, 0, 36, false); b.torus('y', [0, 28, 0], 6.7, .25, 2, 36, 6); b.torus('y', [0, 3, 0], 8.8, .35, 2, 36, 6); for (const y of [10, 19]) b.torus('y', [0, y, 0], y > 15 ? 6.05 : 7.4, .16, 11, 36, 5); for (let i = 0; i < 30; i++) b.box(8.4 - i * .09, 8.7 - i * .09, 3 + i * .82, 3.08 + i * .82, -.5, .5, 2); bits(b, 231, 26, -11, 11, 0, 9.6, 12.4); };
+  // 温排水口：両舷の水線。格子の奥が熱い
+  G.drain = b => { for (const s of [-1, 1]) { b.at(0, 0, s * 45.6, {}, b => { b.box(-9, 9, -.4, .6, -1.6, 1.6, 2); b.box(-9, 9, 7, 8, -1.6, 1.6, 2); for (const x of [-9.4, 9.4]) b.box(x - .7, x + .7, -.4, 8, -1.7, 1.7, 2); b.box(-9, 9, .6, 7, -s * .9 - .15, -s * .9 + .15, 19); for (let i = 0; i < 13; i++) b.box(-8.7 + i * 1.44, -8.3 + i * 1.44, .6, 7, s * .5 - .2, s * .5 + .2, 7); for (const x of [-12, 12]) b.tube(x - 1.6, x + 1.6, 3.8, 0, 1.3, 1.3, 2, 12); }); } };
+  D['x:ctw'] = { t: 'x:ctw', n: '冷却塔', cat: '構造', k: 'box', tier: 9, m: 900, bk: 0 }; D['x:drain'] = { t: 'x:drain', n: '温排水口', cat: '構造', k: 'box', tier: 9, m: 900, bk: 0 };
+  function design() {
+    const d = Ship.blank('f:ymir'), P = Ship.part; Object.assign(d.h, { sl: S, sw: S, sh: S }); d.c = { pat: 0, col: '#77817f' }; d.n = 'ユミル';
+    d.p = [...TW.map(([x, z], i) => ({ ...P('x:ctw', x * S, FB * S, z * S, { s: S }), tg: `第 ${i + 1} 冷却塔` })), ...DR.map((x, i) => ({ ...P('x:drain', x * S, 0, 0, { s: S }), tg: `${['後', '中', '前'][i]}部排水口` })), ...GN.map(([x, z]) => ({ ...P('x:twin', x * S, FB * S, z * S, { s: 4, yaw: x < 0 ? 180 : 0 }), tg: '備砲' }))]; return d;
+  }
+  const drawing = Hydra.lineArt(() => [[W.shape({ t: 'f:ymir', q: {} }).g, 0, 0, 0, 0, 1], ...design().p.slice(0, 7).map(p => [W.shape(p).g, p.x / S, p.y / S, p.z / S, 0, 1])], 700, { y0: 14 });
+
+  // ───────── 氷山：割れた面のある台形の塊
+  const shapes = []; function shape(k) { return shapes[k] ||= W.weld(Parts.build(b => { const n = 26, R = i => 100 * (.72 + .28 * N(k, i % n) + .12 * Math.sin(i / n * TAU * 2 + k)), H = i => 34 + 30 * N(k + 9, Math.floor((i % n) / 5)) + 9 * N(k, i % n + 40), rows = [[-30, .94], [-4, .99], [0, 1], [.34, .97], [.68, .93], [1, .87]].map(([y, r], j) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, h = H(i), rr = R(i) * r * (1 + (N(i, j + k * 3) - .5) * .07); return [Math.cos(a) * rr, j < 3 ? y : y * h, Math.sin(a) * rr]; })); b.skin(rows, 25, false); const top = rows[5], c = [0, 62 + 14 * N(k, 3), 0], mid = top.map(p => [p[0] * .5, p[1] * .5 + c[1] * .52, p[2] * .5]); b.skin([top, mid, mid.map(p => [p[0] * .02 + c[0], c[1], p[2] * .02 + c[2]])], 25, false); })); }
+  function berg(x, z, r, k = 0, h = 0) { const m = new THREE.Mesh(shape(k % 5), W.shipMat({ pat: 0, col: '#c9d6db' }, k)); const s = r / 100 * .01; m.scale.set(s, s * (.72 + (k % 3) * .22), s); m.position.set(x, 0, z); m.rotation.y = h || k * 1.7; m.castShadow = m.receiveShadow = true; m.userData = { x, z, r: r * 1.12, e: 1 }; W.scene.add(m); W.isl.push(m); return m; }
+  return { design, drawing, S, FB, TW, DR, L: 610 * S, B: 91 * S, berg };
+})();

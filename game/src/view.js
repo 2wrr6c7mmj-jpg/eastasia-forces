@@ -1,0 +1,13 @@
+// 画面の向き。端末が縦に固定されていても、中身を 90 度回して横画面にできる
+const View = (() => {
+  const el = () => document.getElementById('app'), st = document.documentElement.style, V = { w: innerWidth, h: innerHeight, rot: 0, land: 0 };
+  function apply() {
+    const a = el(), up = innerWidth < innerHeight; V.rot = V.land && up ? 1 : 0; V.w = V.rot ? innerHeight : innerWidth; V.h = V.rot ? innerWidth : innerHeight;
+    if (a) { a.style.width = V.w + 'px'; a.style.height = V.h + 'px'; a.style.transform = V.rot ? `translateX(${innerWidth}px) rotate(90deg)` : ''; a.classList.toggle('land', V.w > V.h); a.classList.toggle('low', V.h < 480); a.classList.toggle('short', V.h < 700); a.classList.toggle('tight', V.w > V.h && V.w < 660); }
+    st.setProperty('--vw', V.w / 100 + 'px'); st.setProperty('--vh', V.h / 100 + 'px'); const e = k => `env(safe-area-inset-${k},0px)`, m = V.rot ? ['top', 'bottom', 'right', 'left'] : ['left', 'right', 'top', 'bottom']; ['--sl', '--sr', '--st', '--sb'].forEach((k, i) => st.setProperty(k, e(m[i])));
+  }
+  // 指の位置を、回した後の座標へ直す
+  V.pt = e => V.rot ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
+  V.box = n => { const r = n.getBoundingClientRect(); return V.rot ? { left: r.top, top: innerWidth - r.right, width: r.height, height: r.width } : r; };
+  V.apply = apply; V.set = v => { V.land = v; apply(); }; return V;
+})(), VW = () => View.w, VH = () => View.h;
