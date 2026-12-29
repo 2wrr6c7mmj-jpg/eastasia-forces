@@ -4,15 +4,15 @@ const Coop = (() => {
   const top = () => MAX + (K.P?.gx?.cmax || 0), TX = t => Battle.TX(t), TY = t => Battle.TY(t), TZ = t => Battle.TZ(t), gone = t => t.k === 'p' ? t.hp <= 0 : t.dead || t.gone, dist = (a, t) => Math.hypot(TX(t) - a.x, TZ(t) - a.z);
   // いま一緒に撃てる艦：シリウス、名のある護衛艦、周りの隊
   const ships = () => { const A = K.A; return [...(A && !A.out && !A.tow && !A.hold && A.s.root.visible ? [A] : []), ...K.F.filter(f => f.nm && !f.dead && !f.lv && f.s), ...Mob.live().filter(a => a.s)].slice(0, 6); };
-  const surf = () => K.E.filter(e => !e.dead && !e.gone && !e.hid && !e.dying && e !== K.Y && 'sml'.includes(e.k)), subs = () => K.E.filter(e => e.k === 'u' && !e.dead && e.det >= 1);
+  const surf = () => K.E.filter(e => !e.dead && !e.gone && !e.hid && !e.tru && !e.dying && e !== K.Y && 'sml'.includes(e.k)), subs = () => K.E.filter(e => e.k === 'u' && !e.dead && e.det >= 1);
   // 目標：ねらっている水上の敵か規格外艦の弱点。無ければ、いちばん近い水上の敵
-  function mark() { const l = K.B.lock; if (l && !gone(l) && (l.k === 'p' || 'sml'.includes(l.k))) return l; const g = Battle.strikeAt(); if (g && !gone(g)) return g; const p = K.B.tg.find(t => t.k === 'p'); if (p && !surf().length) return p; return surf().sort((a, b) => dist(K.P, a) - dist(K.P, b))[0] || p || null; }
+  function mark() { const l = K.B.lock; if (l && !gone(l) && (l.k === 'p' || 'sml'.includes(l.k))) return l; const g = Battle.strikeAt(); if (g && !gone(g) && !g.tru) return g; const p = K.B.tg.find(t => t.k === 'p'); if (p && !surf().length) return p; return surf().sort((a, b) => dist(K.P, a) - dist(K.P, b))[0] || p || null; }
   const inb = () => K.ms.filter(m => !m.own && !m.dead && Math.hypot(m.x - K.P.x, m.z - K.P.z) < 3600), air = () => K.E.filter(e => e.k === 'a' && !e.dead && !e.hid && Math.hypot(e.x - K.P.x, e.z - K.P.z) < 2600);
   const KIND = {
     gun: { n: '統制射撃', d: '味方の艦の砲で撃つ', un: 1, c: 1, why: () => !ships().length ? '味方の艦がいない' : !mark() ? '目標がない' : dist(K.P, mark()) > 3400 ? '遠すぎる' : '' },
     sim: { n: '同時弾着', d: '対艦誘導弾を同時に当てる', un: 1, c: 1, why: () => K.B.ST ? '攻撃中' : !mark() ? '目標がない' : K.P.ml < 1 && !ships().length && !K.B.stk ? '弾がない' : '' },
     aa: { n: '共同防空', d: '来ている弾を全艦で落とす', un: 2, c: 1, why: () => inb().length + air().length < 1 ? '撃ち落とす目標がない' : '' },
-    tor: { n: '挟撃雷撃', d: 'ヘリが両側から魚雷を落とす', un: 3, c: 1, why: () => !subs().length && !(mark() && TY(mark()) < 30) ? '目標がない' : '' },
+    tor: { n: '挟撃雷撃', d: 'ヘリが両側から雷撃', un: 3, c: 1, why: () => !subs().length && !(mark() && TY(mark()) < 30) ? '目標がない' : '' },
     bom: { n: '航空爆撃', d: '4 機が上から爆弾を落とす', un: 4, c: 1, why: () => !K.B.stk ? '攻撃機がいない' : !mark() ? '目標がない' : TY(mark()) > 80 ? '空の目標には使えない' : '' },
     all: { n: '一斉攻撃', d: '見えている敵を全部攻撃する', un: 8, c: 2, why: () => K.B.id > 19 && K.B.id < 24 ? 'いまは全部隊に呼びかけられない' : surf().length < 1 && !mark() ? '目標がない' : '' }
   };
@@ -57,12 +57,12 @@ const Coop = (() => {
   function close() { if (open) $('hud').classList.remove('pick'); open = 0; if (box) box.hidden = true; }
   function tap() { if (!ready()) return; if (!open) return show(); const k = best(); if (k) run(k); else close(); }
   function draw() {
-    box ||= $('cop'); if (!box) return; const B = K.B, b = best(), L = kinds().map(k => { const w = KIND[k].why(); return [k, w || (B.co < KIND[k].c ? `あと ${KIND[k].c - B.co} 回分たまると使える` : ''), k === b]; }), q = JSON.stringify([L, B.co]); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on], i) => { const e = document.createElement('button'); e.className = (w ? 'no' : '') + (on ? ' hot' : ''); e.disabled = !!w; const n = document.createElement('b'), d = document.createElement('small'); n.textContent = KIND[k].n + (KIND[k].c > 1 ? '　2 回分' : ''); d.textContent = w || KIND[k].d; e.append(n, d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; }));
+    box ||= $('cop'); if (!box) return; const B = K.B, b = best(), L = kinds().map(k => { const w = KIND[k].why(); return [k, w || (B.co < KIND[k].c ? `あと ${KIND[k].c - B.co} 回分たまると使える` : ''), k === b]; }), q = JSON.stringify([L, B.co]); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on], i) => { const e = document.createElement('button'); e.className = (w ? 'no' : '') + (on ? ' hot' : ''); e.disabled = !!w; const n = document.createElement('b'), d = document.createElement('small'); n.textContent = KIND[k].n + (KIND[k].c > 1 ? ' 2 回分' : ''); d.textContent = w || KIND[k].d; e.append(n, d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; }));
   }
   // ───────── 毎フレーム
   function step(dt) {
     const B = K.B; if (!B) { jets = []; return close(); } if (B.co == null) { B.co = B.id === 1 && B.ph < 2 ? 1 : 2; B.coT = 0; } if (!B.over && !B.cine && B.co < top()) { B.coT += dt / RE * (1 + .3 * (K.P.gx?.com || 0)) + ((B.kills || 0) - (B.coK || 0)) * .22; if (B.coT >= 1) { B.co++; B.coT = 0; } } B.coK = B.kills || 0; if (B.co >= top()) B.coT = 0; if (B.stk && !B.coS) { B.coS = 1; B.co = Math.min(top(), B.co + 1); } if (!B.coN0 && B.t > 16 && !B.cine && !B.over && !B.M.quiet) { B.coN0 = 1; const n = Object.values(KIND).filter(k => k.un === B.id && B.id > 1).map(k => `「${k.n}」`).join('と'); if (n && !S.ok.includes(B.id)) UI.tip(`協同攻撃に${n}が増えた`); }
-    if (open) { if (!ready()) close(); else { B.coO += dt; if (B.coO < .9) B.sl = Math.max(B.sl, .1); if (B.coO > 7) close(); else draw(); } } if (K.I.co) { K.I.co = 0; tap(); }
+    if (open) { if (!ready()) close(); else { B.coO += dt; if (B.coO < .9) B.sl = Math.max(B.sl, .1); if (B.coO > 5) close(); else draw(); } } if (K.I.co) { K.I.co = 0; tap(); }
     for (let n = jets.length - 1; n >= 0; n--) {
       const j = jets[n]; j.t += dt; if (!gone(j.g)) { j.lx = TX(j.g); j.lz = TZ(j.g); } const c = Math.cos(j.be), s = Math.sin(j.be), l = j.t - j.at; if (l < .4) { j.x = j.lx + c * j.v * l; j.z = j.lz + s * j.v * l; j.h = j.be; j.yy = j.y + (l < -2 ? Math.min(60, (-2 - l) * 26) : 0); } else { j.bk += ((j.i % 2 ? 1.2 : -1.2) - j.bk) * dt * 2; j.h += Math.sin(j.bk) * .5 * dt; j.yy += dt * 34; j.x += Math.cos(j.h) * j.v * dt; j.z += Math.sin(j.h) * j.v * dt; }
       while (j.n < 3 && l > -1.32 + j.n * .15) { const n = j.n++; if (gone(j.g) || B.over) continue; const vx = j.g.vx || K.Y?.vx || 0, vz = j.g.vz || K.Y?.vz || 0, o = (n - 1) * 24; K.shell({ sx: j.x, sy: j.yy - 4, sz: j.z, ex: j.lx + vx * 1.3 + c * o + rnd(-7, 7), ey: 3, ez: j.lz + vz * 1.3 + s * o + rnd(-7, 7), v: 240, T: 1.3, H: 0, dmg: 105, spl: 26, own: 1, ally: 1, cal: 500, w: 2.6 }); if (!n && !j.i) { say('ガネット 1', 'ガネット 1、投下。離脱する。'); hot(j.g, 1.3); } }
