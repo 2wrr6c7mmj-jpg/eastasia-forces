@@ -69,7 +69,7 @@ const UI = (() => {
 
   // ───────── 艦を選ぶ：上に実物、下に艦影の列と性能
   const dk = { a: .7, e: 0, g: 0, i: 0, from: 'title' }, NAT = { JP: '日本', US: '米国', KR: '韓国', CN: '中国', RU: 'ロシア', TW: '台湾' };
-  async function dock(from, id = S.id) { dk.from = from || dk.from; if (mode !== 'dock') await held(async () => { Battle.stop(); endDemo(); show('none'); toast('岸壁へ移動中', 1); await W.setSky('scope'); cvs(); dk.i = Math.max(0, SHIPS.findIndex(s => s[0] === id)); show('dock'); }); cvs(); if (Deck.won() && !S.cvn) { S.cvn = 1; save(); } if (!SHIPS[dk.i]) dk.i = 0; list(); await moor(dk.i, 1); }
+  async function dock(from, id = S.id) { dk.from = from || dk.from; if (mode !== 'dock') await held(async () => { Battle.stop(); endDemo(); show('none'); toast('岸壁へ移動中', 1); await W.setSky('scope'); cvs(); dk.i = Math.max(0, SHIPS.findIndex(s => s[0] === id)); show('dock'); }); cvs(); if (Deck.won() && !S.cvn) { S.cvn = 1; save(); if (id === S.id) dk.i = SHIPS.findIndex(s => Deck.CV[s[0]]); } if (!SHIPS[dk.i]) dk.i = 0; list(); await moor(dk.i, 1); }
   const back = () => dk.from === 'chart' ? chart(mid) : title(), sil = i => { const c = Deck.ORD.indexOf(SHIPS[i][0]), e = el('i', { className: c < 0 ? 'sil' : 'sil cv' }); e.style.setProperty('--p', `${c < 0 ? i / 19 * 100 : c * 25}%`); return e; };
   // 全 30 作戦を終えると、20 隻の後ろに空母 5 隻が並ぶ
   const cvs = () => { const n = SHIPS.findIndex(s => Deck.CV[s[0]]), on = Deck.won(); if (on && n < 0) SHIPS.splice(20, 0, ...Deck.ORD.map(id => [id, Deck.CV[id].des])); else if (!on && n >= 0) SHIPS.splice(n, Deck.ORD.length); };
