@@ -42,11 +42,13 @@ const Deck = (() => {
   // o.role は上がった後の役目。o は機体にそのまま写す
   function launch(kind, o = {}) { q.push({ kind, o, t: 0 }); }
   function ready(kind, n = 0) { const c = C.cats[n], a = F().player(kind); a.cat = n; slot[n] = a; a.st = 'deck'; a.gear = 1; a.t0 = 0; a.pw = .2; const h = Math.atan2(c[3] - c[1], c[2] - c[0]); sync(); sit(a, c[0] - C.cx, c[1], h); return a; }
-  function feed(dt) { for (const e of q) e.t += dt; if (!q.length) return; const e = q[0], T1 = F().TY[e.kind]; if (T1.heli) { q.shift(); const a = F().make(e.kind, e.o); a.st = 'lift'; a.u = 0; a.gear = 1; const [x, z] = C.helo; sit(a, x - C.cx, z + (slot.h ? 0 : 0), 0); F().add(a); return; } const n = C.ramp ? slot.findIndex((s, i) => !s) : slot.findIndex(s => !s); if (n < 0 || C.cats.length > 1 && n === 0 && F().me && ['app', 'trap', 'svc'].includes(F().me.st)) return; if (C.ramp && slot.some(s => s && s.st === 'stroke')) return; q.shift(); const a = F().make(e.kind, e.o), c = C.cats[n]; a.cat = n; a.st = 'taxi'; a.gear = 1; a.u = 0; slot[n] = a; const h = Math.atan2(c[3] - c[1], c[2] - c[0]); a.ch = h; const L = C.lift[1] > 0 ? 1 : -1; a.from = [c[0] - 34 - C.cx, c[1] + (n === 0 && C.cats.length > 1 ? 10 : 7) * L]; sit(a, ...a.from, h - .4 * L); F().add(a); }
+  function feed(dt) { for (const e of q) e.t += dt; if (!q.length) return; const e = q[0], T1 = F().TY[e.kind]; if (T1.heli) { q.shift(); const a = F().make(e.kind, e.o); a.st = 'lift'; a.u = 0; a.gear = 1; const [x, z] = C.helo; sit(a, x - C.cx, z + (slot.h ? 0 : 0), 0); F().add(a); return; } const n = C.ramp ? slot.findIndex((s, i) => !s) : slot.findIndex(s => !s); if (n < 0 || n === 0 && F().me && ['app', 'trap', 'svc'].includes(F().me.st)) return; if (C.ramp && slot.some(s => s && s.st === 'stroke')) return; q.shift(); const a = F().make(e.kind, e.o), c = C.cats[n]; a.qe = e; a.cat = n; a.st = 'taxi'; a.gear = 1; a.u = 0; slot[n] = a; const h = Math.atan2(c[3] - c[1], c[2] - c[0]); a.ch = h; const L = C.lift[1] > 0 ? 1 : -1; a.from = [c[0] - 34 - C.cx, c[1] + (n === 0 && C.cats.length > 1 ? 10 : 7) * L]; sit(a, ...a.from, h - .4 * L); F().add(a); }
+  // 1 番の線を自分の機体に空ける。並んでいた機体は、列の先頭へ戻す
+  function yield0(me) { const o = slot[0]; if (o && o !== me) { if (o.st === 'stroke') o.u = 9; else if (o.qe && !o.dead) { o.gone = 1; o.qe.t = 0; q.unshift(o.qe); } } slot[0] = null; }
   const len = c => hyp(c[2] - c[0], c[3] - c[1]);
   // カタパルトの 1 行程。終わったら 1 を返す
   function stroke(a, dt) { const c = C.cats[a.cat], L = len(c), Tm = C.ramp ? 3.5 : C.vert ? 3.1 : 2.15; a.u += dt; const u = clamp(a.u / Tm, 0, 1), s = u * u, x = mix(c[0], c[2], s) - C.cx, z = mix(c[1], c[3], s), h = Math.atan2(c[3] - c[1], c[2] - c[0]); a.v = 2 * L / Tm * u; sit(a, x, z, h, 0, slope(x) + (C.vert ? .06 * u : 0)); a.pw = 1; a.ab = 1; if (C.steam && Math.random() < dt * 40) { const p = pt(mix(c[0], c[2], s * Math.random()) - C.cx, C.y + .4, z + rnd(-.6, .6)); fx.puff(...p, W.C.white, 1.4, rnd(1, 2.2), rnd(1, 3)); } return u >= 1; }
-  function off(a) { a.st = 'air'; slot[a.cat] = null; const me = a === F().me; F().basis(a); a.v = Math.max(a.v, a.T.mn * 1.16); if (me) { a.p = a.r = 0; a.auto = 1.5; } else { a.q = null; a.g = Math.max(.12, a.g); a.rl = 0; a.t = 0; } a.gu = 1; K.B.lau = (K.B.lau || 0) + 1; Snd.at('jet', a.x, a.z, me ? 1.1 : .8); if (!me) wave++; }
+  function off(a) { a.st = 'air'; if (slot[a.cat] === a) slot[a.cat] = null; const me = a === F().me; F().basis(a); a.v = Math.max(a.v, a.T.mn * 1.16); if (me) { a.p = a.r = 0; a.auto = 1.5; } else { a.q = null; a.g = Math.max(.12, a.g); a.rl = 0; a.t = 0; } a.gu = 1; K.B.lau = (K.B.lau || 0) + 1; Snd.at('jet', a.x, a.z, me ? 1.1 : .8); if (!me) wave++; }
 
   // 自分の機体（甲板にいる間）
   function mine(a, dt) {
@@ -56,10 +58,10 @@ const Deck = (() => {
     else if (a.st === 'stroke') { if (stroke(a, dt)) { off(a); CSG.airborne(); return; } }
     else if (a.st === 'app') { if (glide(a, dt)) { a.st = 'trap'; a.u = 0; Snd.play('hit', 1); W.shake = Math.max(W.shake, .9); K.B.rec = (K.B.rec || 0) + 1; CSG.trapped(); } }
     else if (a.st === 'trap') { if (roll(a, dt)) { a.st = 'svc'; a.u = 0; } }
-    else if (a.st === 'svc') { a.u += dt; a.gear = 1; sit(a, a.lx, a.lz, a.lh); if (a.u > 1.3 && !a.fd) { a.fd = 1; UI.fade(1); } if (a.u > 1.75) again(a); }
+    else if (a.st === 'svc') { a.u += dt; a.gear = 1; sit(a, a.lx, a.lz, a.lh); if (a.u > 1.3 && !a.fd) { a.fd = 1; if (CSG.ctl === 'jet') UI.fade(1); } if (a.u > 1.75) again(a); }
     F().draw(a);
   }
-  function again(a) { const T0 = a.T; UI.fade(0); Object.assign(a, { st: 'deck', t0: 0, u: 0, fd: 0, hp: a.max, sm: 0, aam: T0.aam, asm: T0.asm, gun: T0.gun, fl: T0.fl, cat: 0, tg: null, lk: 0, stall: 0, gear: 1, rail: [0, 0] }); slot[0] = a; CSG.rearmed(); }
+  function again(a) { const T0 = a.T; UI.fade(0); Object.assign(a, { st: 'deck', t0: 0, u: 0, fd: 0, hp: a.max, sm: 0, aam: T0.aam, asm: T0.asm, gun: T0.gun, fl: T0.fl, cat: 0, tg: null, lk: 0, stall: 0, gear: 1, rail: [0, 0] }); yield0(a); slot[0] = a; CSG.rearmed(); }
   function go() { const a = F().me; if (!a || a.st !== 'deck') return; a.st = 'run'; a.u = 0; }
   function skip() { const a = F().me; if (!a) return; if (a.st === 'run' || a.st === 'stroke') { a.st = 'stroke'; a.u = 9; } else if (['app', 'trap', 'svc'].includes(a.st)) { if (a.st === 'app') { K.B.rec = (K.B.rec || 0) + 1; CSG.trapped(1); } F().cam.set = 0; again(a); } }
 
@@ -75,7 +77,7 @@ const Deck = (() => {
   function roll(a, dt) { a.u += dt; if (C.vert) { sit(a, C.vert[0] - C.cx, C.vert[1], 0); a.v = 0; return a.u > .9; } const [x, z, r] = axis(), T1 = 2.3, u = clamp(a.u / T1, 0, 1), L = 74 * T1 / 2 * .92, s = L * (1 - (1 - u) * (1 - u)); a.v = 74 * (1 - u); sit(a, x + Math.cos(r) * s, z + Math.sin(r) * s, r, 0, .1 * (1 - clamp(u * 3, 0, 1)) - .02 * Math.sin(u * 9) * (1 - u)); // 張った索
     if (a.u < T1 + .3) { const w = 12.5, hk = F().at(a, -8, -1.6, 0); for (const e of [-1, 1]) { const p = pt(x - Math.sin(r) * w * e, C.y + .15, z + Math.cos(r) * w * e); W.line(...p, ...hk, .07, .06, .06, .06, 1); } } return a.u > T1 + .25; }
   // 自動で着艦する。空母の近くで押す
-  function land() { const a = F().me; if (!a || a.st !== 'air') return; UI.fade(1); a.st = 'pre'; setTimeout(() => { if (F().me !== a || a.dead) return; a.st = 'app'; a.u = 0; a.T1 = 7.6; a.gear = .3; a.tg = null; a.thr = 0; a.ab = 0; slot[0] = slot[0] === null ? a : slot[0]; UI.fade(0); }, 260); }
+  function land() { const a = F().me; if (!a || a.st !== 'air') return; UI.fade(1); a.st = 'pre'; setTimeout(() => { if (F().me !== a || a.dead) return UI.fade(0); a.st = 'app'; a.u = 0; a.T1 = 7.6; a.gear = .3; a.tg = null; a.thr = 0; a.ab = 0; slot[0] = slot[0] === null ? a : slot[0]; UI.fade(0); }, 260); }
 
   // ───────── AI の機体：甲板の上
   function other(a, dt) {
@@ -112,5 +114,5 @@ const Deck = (() => {
     if (st === 'app') { const T1 = C.vert ? 9.6 : a.T1 || 8, u = a.u / T1; if (u < (C.vert ? .5 : .66)) { const D = pr ? 46 : 38, p = P(-D, pr ? 9 : 8, C.vert ? -9 : -6); c.position.set(...p); c.lookAt(...P(140, pr ? 2 : -8, 0)); } else { const [x, z] = C.lso, p = pt(x - C.cx + (C.vert ? -34 : -8), C.y + (C.vert ? 7 : 5), z + (C.vert ? -9 : pr ? 2 : -4)); c.position.set(...p); c.lookAt(a.x, a.y + 1, a.z); } W.zoom(C.vert && u >= .5 ? 1.15 : u >= .66 ? clamp(hyp(a.x - c.position.x, a.z - c.position.z) / 130, 1, 1.9) : 1); return 1; }
     if (st === 'trap' || st === 'svc') { const [x, z] = C.lso, p = pt(x - C.cx + (C.vert ? -34 : -8), C.y + (C.vert ? 7 : 5), z + (C.vert ? -9 : pr ? 2 : -4)); c.position.set(...p); c.lookAt(a.x, a.y + 1, a.z); W.zoom(1.05); return 1; } return 0;
   }
-  return { CV, ORD, reg, load, start, step, launch, ready, mine, other, inbound, go, skip, land, view, sync, pt, sit, get q() { return q; }, get C() { return C; }, get cv() { return cv; }, set cv(v) { cv = v; }, get slot() { return slot; }, clear() { cv = null; q = []; slot = []; } };
+  return { CV, ORD, reg, load, start, step, launch, yield0, ready, mine, other, inbound, go, skip, land, view, sync, pt, sit, get q() { return q; }, get C() { return C; }, get cv() { return cv; }, set cv(v) { cv = v; }, get slot() { return slot; }, clear() { cv = null; q = []; slot = []; } };
 })();
