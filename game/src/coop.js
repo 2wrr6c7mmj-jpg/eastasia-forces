@@ -57,7 +57,7 @@ const Coop = (() => {
   function close() { if (open) $('hud').classList.remove('pick'); open = 0; if (box) box.hidden = true; }
   function tap() { if (!ready()) return; if (!open) return show(); const k = best(); if (k) run(k); else close(); }
   function draw() {
-    box ||= $('cop'); if (!box) return; const B = K.B, b = best(), L = kinds().map(k => { const w = KIND[k].why(); return [k, w || (B.co < KIND[k].c ? `あと ${KIND[k].c - B.co} 回分たまると使える` : ''), k === b]; }), q = JSON.stringify([L, B.co]); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on], i) => { const e = document.createElement('button'); e.className = (w ? 'no' : '') + (on ? ' hot' : ''); e.disabled = !!w; const n = document.createElement('b'), d = document.createElement('small'); n.textContent = KIND[k].n + (KIND[k].c > 1 ? ' 2 回分' : ''); d.textContent = w || KIND[k].d; e.append(n, d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; }));
+    box ||= $('cop'); if (!box) return; const B = K.B, b = best(), L = kinds().map(k => { const w = KIND[k].why(); return [k, w || (B.co < KIND[k].c ? `あと ${KIND[k].c - B.co} 回分たまると使える` : ''), k === b]; }), q = JSON.stringify([L, B.co]); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on], i) => { const e = document.createElement('button'); e.className = (w ? 'no' : '') + (on ? ' hot' : ''); e.disabled = !!w; const n = document.createElement('b'), d = document.createElement('small'); n.textContent = KIND[k].n + (KIND[k].c > 1 ? ' 2 回分' : ''); Wrap.put(d, w || KIND[k].d); e.append(n, d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; }));
   }
   // ───────── 毎フレーム
   function step(dt) {
@@ -70,6 +70,6 @@ const Coop = (() => {
     }
   }
   function reset() { for (const j of jets) { W.scene.remove(j.o); j.mt.dispose(); } jets = []; close(); }
-  const s0 = Battle.step, x0 = Battle.stop; Battle.step = dt => { s0(dt); step(dt); }; Battle.stop = () => { reset(); x0(); };
+  const s0 = Battle.step, x0 = Battle.stop, a0 = Battle.start; Battle.start = (...a) => { reset(); return a0(...a); }; Battle.step = dt => { s0(dt); step(dt); }; Battle.stop = () => { reset(); x0(); };
   return { tap, run, best, close, show, KIND, has, ready, get open() { return open; }, get jets() { return jets; }, get MAX() { return top(); } };
 })();

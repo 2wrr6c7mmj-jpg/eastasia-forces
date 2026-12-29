@@ -44,10 +44,10 @@ test('外のサイトから部品を読まない', () => {
 
 test('利用条件の表示がある', () => {
   const lic = read('lic.txt');
-  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'BIZ UDGothic', 'B612', 'Rajdhani', 'League Gothic', 'three.js'])
+  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'BIZ UDGothic', 'B612', 'Rajdhani', 'League Gothic', 'three.js', 'Apache License', 'BudouX'])
     assert.ok(lic.includes(w), w);
   const ui = read('ui.js');
-  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt']) assert.ok(ui.includes(w), w);
+  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt', 'BudouX']) assert.ok(ui.includes(w), w);
 });
 
 test('使っている部品と用語の出典がそろっている', () => {

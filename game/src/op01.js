@@ -61,7 +61,7 @@ Battle.add(1, K => {
     open() { W.islands(this.isl.map(([x, z, r, h]) => ({ x, z, r, h, e: 1.1 }))); Object.assign(K.P, { x: 380, z: -40, h: 0 }); const D = [merc('f:tanker', '#6b3f35', .56), merc('f:boxer', '#2f4a63', .55), merc('f:tanker', '#3f5a4a', .47)]; D.forEach((d, i) => friend(d, [330, -40, -400][i], [330, 420, 350][i], { n: NM[i], v: 12.5, vm: 12.5, hp: 420, max: 420, path: [[END + 3000, 330 + i * 20]] })); },
     PH, CINE: { pass(u) { const f = K.B.hero, w = u; if (u < .55) { const q = VW() < VH() ? 1.45 : 1; cq.set(f.x + (250 - w * 70) * q, 9 + w * 6, f.z - (170 - w * 40) * q); cl.set(f.x - 60, 26, f.z - 30); } else { const q = (u - .55) / .45; cq.set(f.x - 480, 24 + q * 12, f.z - 360 + q * 30); cl.set(f.x + 60, 22, f.z - 110); } } },
     marks: () => [...afloat().map(f => ({ x: f.x, z: f.z, y: 34, n: f.n, c: '#7fd0ff', v: f.hp / f.max }))], bar: () => K.B.ph === 1 ? [1 - far() / 2.7, `　合流点まで ${(far() / 1.852).toFixed(1)} マイル`, 1] : null,
-    rows: () => [['到着した船', `${afloat().length} / 3`], ['撃墜した誘導弾', `${K.B.shotd} 発`]],
+    rows: () => [['到着した船', `${afloat().length} / 3 隻`]],
     hitF(f) { const B = K.B; B.gauge = K.F.reduce((s, f) => s + Math.max(0, f.hp) / f.max, 0) / 3 * 100; UI.portHit(); chat('fh', 9, f.n, ['被弾、右舷中央。主機は使えます。隊列に残ります。', '甲板火災。消火中。', '2 番船倉に浸水。ポンプで排水しています。', '舵は利きます。12 ノット、まだ出せます。']); }, lostF(f) { this.hitF(f); say(L, `${f.n}、沈没。乗員の退船を確認。シリウスへ、いかだの位置を送ります。`); },
     miss(e, d, s) { const B = K.B; if (e.k === 's' && !B.em) { B.em = 1; say(EN, '護衛艦が発砲！　各艇、散開！'); return; } const r = Math.hypot(s.x - K.P.x, s.z - K.P.z) - Math.hypot(e.x - K.P.x, e.z - K.P.z); chat('miss', 17, '砲術', r > 0 ? ['弾着、遠。下げ 100。', '遠弾。下げて、撃ち続けろ。'] : ['弾着、近。上げ 100。', '近弾。上げて、撃ち続けろ。']); },
     impact() { }, broke() { }, site() { }
