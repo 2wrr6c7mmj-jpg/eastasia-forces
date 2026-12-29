@@ -6,7 +6,7 @@ const Wrap = (() => {
   // 全角を 1 とした長さ。1 つの箱は LIM までにする（狭い札の中でもはみ出さない）
   const LIM = 9.5, em = (c, i, j) => { let n = 0; for (; i < j; i++) n += /[ -~\u00a0]/.test(c[i]) ? .56 : /[ぁ-んァ-ヶー、。]/.test(c[i]) ? .92 : 1; return n; };
   // 間で切らない並び：語の途中、かぎかっこの内側、助詞の前
-  const KEEP = /はやぶさ|か所|りゅうこつ|空中空母|制空圏|はみ出|あそこ|なお|よく|カ月|ずつ|まで|から|だけ|ほど/g, JP = /[ぁ-んァ-ヶ一-龠々]/;
+  const KEEP = /はやぶさ|はたかぜ|もがみ|か所|りゅうこつ|空中空母|制空圏|はみ出|あそこ|なお|よく|カ月|少しずつ|ずつ|まで|から|だけ|ほど|誘導弾|指揮|洋上|空気砲|速力|空軍|間違い|安全第一|超空洞|観測船|一体型|早期警戒|割り当て|持ち帰|受け入れ|すばやく|落とし|落とせ|逃がし|塞がせ|はず(?=[でなだが])|もやい|どおり|はい(?=[、。])|いい|ていない|ていません|といて|いただ[いけき]|ません|でした|へこむ|まるごと|とどま/g, JP = /[ぁ-んァ-ヶ一-龠々]/;
   // 長い語をやむを得ず分ける時は、句読点や「級」の後、漢字とカタカナの境い目を選ぶ
   const kc = (a, b) => /[　！？。、]/.test(a) ? 5000 : a === ' ' && /[A-Za-z]/.test(b) ? 1800 : /[級型]/.test(a) && /[一-龠 ]/.test(b) || /[一-龠々]/.test(a) && !/[万億千百]/.test(a) && /[ァ-ヶ]/.test(b) || /[ァ-ヶー]/.test(a) && /[一-龠]/.test(b) && !/[級型]/.test(b) ? 1500 : 0;
   function cuts(c) {
@@ -22,7 +22,7 @@ const Wrap = (() => {
   // 文節に分ける。数字の前後の空きは、文節の切れ目の所だけで折れる。空きは前の文節の終わりに付ける
   function parts(t) {
     let o = mem.get(t); if (o) return o; if (t.length < 5 || !JP.test(t)) return [t]; const c = Array.from(t), k = cuts(c); o = ['']; const add = () => { if (o[o.length - 1]) o.push(''); };
-    for (let i = 0; i < c.length; i++) { const e = c[i], b = c[i - 1]; if (i && e !== ' ' && e !== '　' && (k.has(i) || b === '　' || b === ' ' && (k.has(i - 1) || /[A-Za-z]/.test(c[i - 2]) && /[A-Za-z]/.test(e)))) add(); o[o.length - 1] += e; }
+    for (let i = 0; i < c.length; i++) { const e = c[i], b = c[i - 1]; if (i && e !== ' ' && e !== '　' && (k.has(i) || b === '　' || b === ' ' && (k.has(i - 1) || /[A-Za-z]/.test(c[i - 2]) && /[A-Za-z]/.test(e) || /^[\d.,]+ [一-龠々ァ-ヶA-Za-z]/.test(c.slice(i, i + 9).join('')) && /[ぁ-んァ-ヶー一-龠]/.test(c[i - 2]) && !/[年月時度]/.test(c[i - 2]) && (j => em(j, 0, j.length) > 4.4)(Array.from(o[o.length - 1]))))) add(); o[o.length - 1] += e; }
     // 最後の行に短い一言だけ残らないように、短い終わりは前の文節に付ける
     { const n = o.length, L = q => em(Array.from(q), 0, Array.from(q).length); if (n > 2 && L(o[n - 1]) < 3.6 && !/[。！？　]\s*$/.test(o[n - 2]) && L(o[n - 2]) + L(o[n - 1]) < 11) { o[n - 2] += o[n - 1]; o.pop(); } }
     if (mem.size > 4000) mem.clear(); mem.set(t, o); return o;

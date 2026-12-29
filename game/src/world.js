@@ -52,7 +52,7 @@ ash: { sun: [.7, .17, .66], sunC: [1.55, 1.38, 1.16], zen: [.13, .165, .2], hor:
     polar: { sun: [.1, .25, .9], sunC: [2.7, 2.2, 1.65], zen: [.04, .125, .32], hor: [.27, .42, .57], haz: [.64, .62, .58], deep: [.004, .02, .034], scat: [.014, .08, .092], fog: .00008, amp: .7, foam: .75, cov: .34, dark: .0, exp: .9, sat: .98, tint: [1, 1, 1.02] },
     dawn: { sun: [.93, .085, .2], sunC: [2.7, 1.4, .72], zen: [.045, .09, .21], hor: [.27, .26, .33], haz: [.62, .38, .29], deep: [.006, .016, .028], scat: [.03, .055, .062], fog: .000085, amp: .6, foam: .5, cov: .36, dark: .05, exp: .9, sat: 1.0, tint: [1.02, .99, .99] }
   };
-  let R, scene, cam, sunL, sea, dome, rain, FXO, BM, lost = 0, flash = 0, sn = SKY.noon, HF = T.HalfFloatType, msaa = 4, dpr = Math.min(devicePixelRatio || 1, 1.75), PQ, pano, bakeS, vtex, skyKey = '';
+  let R, scene, cam, sunL, sea, dome, rain, FXO, BM, flash = 0, sn = SKY.noon, HF = T.HalfFloatType, msaa = 4, dpr = Math.min(devicePixelRatio || 1, 1.75), PQ, pano, bakeS, vtex, skyKey = '';
   const fsq = (fs, u) => new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 v;' + fs });
   // 海面の網：近くは細かく、遠くは粗い。i 本の輪を、1 周 n 点で
   function seaGeo(RI, SG) {
@@ -63,7 +63,7 @@ ash: { sun: [.7, .17, .66], sunC: [1.55, 1.38, 1.16], zen: [.13, .165, .2], hor:
   function init(canvas, o = {}) {
     R = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'default' }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.autoClear = false; if (!R.extensions.has('EXT_color_buffer_float') && !R.extensions.has('EXT_color_buffer_half_float')) HF = T.UnsignedByteType; R.setClearColor(0, 1);
     // 端末が描画を取り上げて返した時（別のアプリから戻った時など）：作っておいた絵は消えているので、作り直す
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = 1; W.onLost?.(1); }); canvas.addEventListener('webglcontextrestored', () => setTimeout(async () => { R.setClearColor(0, 1); R.shadowMap.needsUpdate = true; resize(); for (const s of ships) if (s.hm) heightMap(s); if (skyKey) await bake(skyKey); lost = 0; W.onLost?.(0); }, 0));
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); W.onLost?.(1); }); canvas.addEventListener('webglcontextrestored', () => setTimeout(async () => { R.setClearColor(0, 1); R.shadowMap.needsUpdate = true; resize(); for (const s of ships) if (s.hm) heightMap(s); if (skyKey) await bake(skyKey); W.onLost?.(0); }, 0));
     scene = new T.Scene(); cam = new T.PerspectiveCamera(50, 1, 3, 32000); U.uNz.value = noiseTex(); U.uFm.value = foamTex(); U.uPuff.value = puffTex(); vtex = vol();
     pano = new T.WebGLRenderTarget(o.pano || (VW() * dpr > 1500 ? 4096 : 3072), o.pano ? o.pano / 5 | 0 : 640, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, wrapS: T.RepeatWrapping, depthBuffer: false }); pano.texture.anisotropy = 4; U.uPano.value = pano.texture;
     sunL = new T.DirectionalLight('#fff', 1); sunL.castShadow = true; sunL.shadow.mapSize.set(1536, 1536); Object.assign(sunL.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 10, far: 900 }); sunL.shadow.bias = -.0006; sunL.shadow.normalBias = .35; scene.add(sunL, sunL.target);
