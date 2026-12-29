@@ -54,6 +54,6 @@ const Sys = K => {
     for (const e of K.E) { if (e.dead || (e.k !== 'm' && e.k !== 'l') || e === K.Y) continue; e.cht = (e.cht ?? rnd(0, 3)) - dt; if (e.cht > 0) continue; const L = K.ms.filter(m => m.own && !m.st && !m.nd && m.tg === e && !m.lost && Math.hypot(m.x - e.x, m.z - e.z) < 820); if (L.length < 2) continue; e.cht = rnd(15, 21); cloud(e, 4); let n = 0; for (const m of L) if (Math.random() < (e.ace ? .6 : .4)) { m.lost = 1; m.tg = { k: 'p', x: e.x + rnd(-150, 150), z: e.z + rnd(-150, 150), y: 30, hp: 1, vx: 0, vz: 0, r: 1, lure: 1 }; n++; } if (n) chat('fch', 16, 'CIC', [`敵艦、チャフ展張。${n} 発、逸れた。`, `敵、囮を使用。${n} 発、外れます。`]); }
   }
   // 避けた向きの癖を数える（最後の敵が使う）
-  function habit(dt) { const B = K.B, I = K.I; if (!B.adv || Math.abs(I.rud) < .45) return; const h = S.hb ||= [0, 0]; h[I.rud > 0 ? 1 : 0] += dt; }
+  function habit(dt) { const B = K.B, I = K.I; if (window.CSG && CSG.nm && CSG.ctl === 'jet') return; if (!B.adv || Math.abs(I.rud) < .45) return; const h = S.hb ||= [0, 0]; h[I.rud > 0 ? 1 : 0] += dt; }
   return { fresh, casualty, mend, speed, list, decoy, ready, step, habit, reset, cloud, lure, get air() { return air; } };
 };

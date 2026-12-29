@@ -62,7 +62,7 @@ const Deck = (() => {
     else if (a.st === 'app') { if (glide(a, dt)) { a.st = 'trap'; a.u = 0; Snd.play('hit', 1); W.shake = Math.max(W.shake, .9); K.B.rec = (K.B.rec || 0) + 1; CSG.trapped(); } }
     else if (a.st === 'trap') { if (roll(a, dt)) { a.st = 'svc'; a.u = 0; } }
     else if (a.st === 'svc') { a.u += dt; a.gear = 1; sit(a, a.lx, a.lz, a.lh); if (a.u > 1.3 && !a.fd) { a.fd = 1; if (CSG.ctl === 'jet') UI.fade(1); } if (a.u > 1.75) again(a); }
-    F().draw(a);
+    if (cv.s.root.visible) F().draw(a);
   }
   function again(a) { const T0 = a.T; UI.fade(0); Object.assign(a, { st: 'deck', t0: 0, u: 0, fd: 0, hp: a.max, sm: 0, aam: T0.aam, asm: T0.asm, gun: T0.gun, fl: T0.fl, cat: 0, tg: null, lk: 0, stall: 0, gear: 1, rail: [0, 0] }); yield0(a); slot[0] = a; CSG.rearmed(); }
   function go() { const a = F().me; if (!a || a.st !== 'deck') return; a.st = 'run'; a.u = 0; }
@@ -93,7 +93,7 @@ const Deck = (() => {
     else if (a.st === 'clr') { a.u += dt; const t = clamp(a.u / 4.6, 0, 1), e = t * t * (3 - 2 * t), [x0, z0, h0] = a.c0, tx = C.isl[0] - C.cx - 30, tz = C.isl[1] - 13; sit(a, mix(x0, tx, e), mix(z0, tz, e), h0 + Math.sin(e * 3.14) * 1.1); if (t >= 1) { a.gone = 1; back(a); } }
     else if (a.st === 'lift') { a.u += dt; const [x, z] = C.helo, t = clamp((a.u - 1.6) / 3, 0, 1); sit(a, x - C.cx, z - t * t * 30, 0, t * t * 26); a.rl = 0; if (t >= 1) { a.st = 'air'; a.q = null; a.g = 0; a.v = 10; a.t = 0; a.gear = 0; K.B.lau = (K.B.lau || 0) + 1; } }
     else if (a.st === 'set') { a.u += dt; const [x, z] = C.helo, t = clamp(a.u / 4, 0, 1); sit(a, x - C.cx - (1 - t) * 40, z - (1 - t) * 34, 0, (1 - t) * 24); if (a.u > 5) { a.gone = 1; back(a); K.B.rec = (K.B.rec || 0) + 1; } }
-    F().draw(a);
+    if (cv.s.root.visible) F().draw(a);
   }
   const back = a => { if (pool && a.pk) pool[a.pk] = (pool[a.pk] || 0) + 1; CSG.stowed?.(a); };
   // 帰ってくる機体：後ろで順番を待ち、空いたら進入する
@@ -105,7 +105,8 @@ const Deck = (() => {
 
   // ───────── 毎コマ：並んでいる機体と甲板員
   function step(dt) {
-    if (!cv || cv.dead) return; sync(); feed(dt); const d = hyp(W.cam.position.x - cv.x, W.cam.position.z - cv.z); if (d > 3200) return; const left = { ...pool }, mt = F().META; for (const s of sp) { const [x, z, h, k] = s.k, t = C.ty[k]; const kind = k === 'f' ? CSG.jt() : t; if (!kind || !(left[k] > 0)) continue; left[k]--; const p = F().TY[kind].p; if (Math.abs(x - C.cats[0][0]) < 15 && Math.abs(z - C.cats[0][1]) < 9) continue; const [X, Yy, Zz] = pt(x - C.cx, yAt(x - C.cx) + mt[p].gy, z); const a = cv.h + h / 57.2958 * -1; W.prop(F().TY[kind].heli ? p : p + 'd', X, Yy, Zz, Math.cos(a), 0, Math.sin(a), 1, 0); }
+    if (!cv || cv.dead) return; sync(); feed(dt); const d = hyp(W.cam.position.x - cv.x, W.cam.position.z - cv.z); if (d > 3200 || !cv.s.root.visible) return; // 艦橋の場面では、艦と一緒に甲板の物も隠す
+    const left = { ...pool }, mt = F().META; for (const s of sp) { const [x, z, h, k] = s.k, t = C.ty[k]; const kind = k === 'f' ? CSG.jt() : t; if (!kind || !(left[k] > 0)) continue; left[k]--; const p = F().TY[kind].p; if (Math.abs(x - C.cats[0][0]) < 15 && Math.abs(z - C.cats[0][1]) < 9) continue; const [X, Yy, Zz] = pt(x - C.cx, yAt(x - C.cx) + mt[p].gy, z); const a = cv.h + h / 57.2958 * -1; W.prop(F().TY[kind].heli ? p : p + 'd', X, Yy, Zz, Math.cos(a), 0, Math.sin(a), 1, 0); }
     if (d < 700) for (const [x, z, h, c] of crew) { if (F().me && F().me.st === 'stroke' && c === 'cy' && x > 0) { } const [X, Yy, Zz] = pt(x, C.y, z), a = cv.h + h + Math.sin(K.B.t * .8 + x) * .12; W.prop(c, X, Yy, Zz, Math.cos(a), 0, Math.sin(a), 1); } if (d < 900) { const [X, Yy, Zz] = pt(C.isl[0] - C.cx - 24, C.y, C.isl[1] - 11); W.prop('tug', X, Yy, Zz, Math.cos(cv.h), 0, Math.sin(cv.h), 1); }
   }
 
