@@ -123,8 +123,6 @@ THE SOFTWARE.
 Fonts (subset to the characters used) — SIL Open Font License 1.1
 
 BIZ UDGothic / BIZ UDPGothic — Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)
-Klee One — Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
-Shippori Antique — Copyright 2020 The Shippori Antique Project Authors (https://github.com/fontdasu/ShipporiAntique)
 B612 Mono — Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
 Rajdhani — Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 League Gothic (title lettering) — Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
