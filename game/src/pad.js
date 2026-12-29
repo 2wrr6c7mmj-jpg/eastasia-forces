@@ -1,4 +1,4 @@
-// 戦闘中の釦と計器の部品。右手の操作は、丸い釦 2 つと、4〜6 に分けた輪にまとめる
+// 戦闘中のボタンと計器の部品。右手の操作は、丸いボタン 2 つと、4〜6 に分けた輪にまとめる
 const Pad = (() => {
   const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', RAD = Math.PI / 180, B = {}, f1 = n => +n.toFixed(2);
   const sv = (t, a = {}, ...c) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); e.append(...c); return e; };
@@ -28,7 +28,7 @@ const Pad = (() => {
   const at = (r, d) => [f1(r * Math.cos(d * RAD)), f1(r * Math.sin(d * RAD))], seg = (r0, r1, a, b) => { const [p, q] = at(r1, a), [s, t] = at(r1, b), [u, v] = at(r0, b), [w, z] = at(r0, a), L = b - a > 180 ? 1 : 0; return `M${p} ${q}A${r1} ${r1} 0 ${L} 1 ${s} ${t}L${u} ${v}A${r0} ${r0} 0 ${L} 0 ${w} ${z}Z`; }, arc = (r, a, b) => { const [p, q] = at(r, a), [s, t] = at(r, b); return `M${p} ${q}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${s} ${t}`; };
   const icon = (k, s = 1) => sv('svg', { class: 'ico', viewBox: '-16 -16 32 32', width: 32 * s, height: 32 * s, 'aria-hidden': 'true' }, sv('path', { d: IC[k] }));
 
-  // ───────── 釦 1 つ。中身は変わった時だけ書き換える
+  // ───────── ボタン 1 つ。中身は変わった時だけ書き換える
   function make(id) {
     if (B[id]) return B[id]; const b = $(id); if (!b) return null; const bg = sv('path', { class: 'bg' }), tk = sv('path', { class: 'tk' }), ar = sv('path', { class: 'ar', pathLength: 100 }), ic = sv('path', { class: 'ic' }), tx = sv('text', { class: 'tx' }), ct = sv('text', { class: 'ct' }), sg = sv('svg', { class: 'pb', 'aria-hidden': 'true' }, bg, tk, ar, ic, tx, ct); b.classList.add('fb'); b.replaceChildren(sg);
     b.addEventListener('pointerdown', () => b.classList.add('dn')); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) b.addEventListener(t, () => b.classList.remove('dn'));
@@ -72,7 +72,9 @@ const Pad = (() => {
   // ───────── 計器の文字。明るい爆発の上でも読めるように、暗い縁を付ける
   const GR = '#a9f0cf', MO = 'Num,"DejaVu Sans Mono",monospace', JP = 'UI,"Hiragino Sans","Noto Sans CJK JP",sans-serif';
   function txt(g, s, x, y, c, font, al = 'center', w = 3.2) { g.font = font; g.textAlign = al; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = 'rgba(0,10,8,.62)'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
-  const num = (g, x, y, v, u, c = '#fff', s = 26) => { txt(g, v, x, y + s * .34, c, `${s}px ${MO}`, 'center', 4); txt(g, u, x, y + s * .34 + 17, GR, '12px ' + JP); };
+  // 名札。同じコマの中で先に置いた字と重なる時は、上へ 1 段ずつずらす。up 段でも入らなければ書かない（0 は必ず書く、-1 は空いている時だけ）
+  let LB = []; const wipe = () => { LB = []; }; function tag(g, s, x, y, c, font, up = 3) { g.font = font; const q = g.measureText(s).width / 2 + 3; for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 15; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 12 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 12, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0; }
+  const num = (g, x, y, v, u, c = '#fff', s = 26) => { LB.push([x - 34, x + 34, y - 14, y + 28]); txt(g, v, x, y + s * .34, c, `${s}px ${MO}`, 'center', 4); txt(g, u, x, y + s * .34 + 17, GR, '12px ' + JP); };
   // 方位の目盛り。端へ行くほど薄くする
   function tape(g, x, y, hw, hd, pp) {
     g.lineWidth = 1.4; for (let a = Math.floor(hd / 5) * 5 - 60; a <= hd + 60; a += 5) { const u = (a - hd) * pp; if (Math.abs(u) > hw) continue; const q = 1 - Math.pow(Math.abs(u) / hw, 3); g.globalAlpha = q * .95; g.strokeStyle = 'rgba(0,10,8,.5)'; g.lineWidth = 3.4; const l = a % 30 === 0 ? 9 : a % 10 ? 3.5 : 6; g.beginPath(); g.moveTo(x + u, y); g.lineTo(x + u, y + l); g.stroke(); g.strokeStyle = GR; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + u, y); g.lineTo(x + u, y + l); g.stroke(); if (a % 30 === 0 && Math.abs(u) > 34 && Math.abs(u) < hw - 8) txt(g, String(((a % 360) + 360) % 360).padStart(3, '0'), x + u, y - 5, GR, '12px ' + MO); } g.globalAlpha = 1;
@@ -81,7 +83,7 @@ const Pad = (() => {
   // 残りの帯。名前と数と棒
   const bars = {}; function bar(id, name, v, bad, n = Math.max(0, Math.round(v * 100)), u = '%') { const e = $(id), k = [name, n, u, bad, Math.round(v * 200)].join(); if (bars[id] === k) return; bars[id] = k; e.className = bad ? 'bad' : ''; e.querySelector('b').textContent = n; e.querySelector('small').textContent = u; e.querySelector('span').textContent = name; e.querySelector('i').style.width = Math.max(0, Math.min(1, v)) * 100 + '%'; }
   // 目標と、残り・時刻・得点の行
-  let g0 = ''; function goal(t, tail, T, sc) { const k = t + '|' + tail, o = $('obj'), m = o.querySelector('b'), s = o.querySelector('em'); if (k !== g0) { g0 = k; const [a, ...r] = (t || '').split('　'); m.textContent = a; s.textContent = [...r, ...(tail || '').split('　')].filter(Boolean).join('　'); } const L = `${T / 60 | 0}:${String(Math.floor(T % 60)).padStart(2, '0')}`, h = $('hL'); if (h.dataset.v !== L + sc) { h.dataset.v = L + sc; h.firstChild.textContent = L; h.lastChild.textContent = sc.toLocaleString(); } }
+  let g0 = ''; function goal(t, tail, T, sc) { const k = t + '|' + tail, o = $('obj'), m = o.querySelector('b'), s = o.querySelector('em'); if (k !== g0) { g0 = k; const [a, ...r] = (t || '').split('　'); Wrap.put(m, a); Wrap.put(s, [...r, ...(tail || '').split('　')].filter(Boolean).join('　')); } const L = `${T / 60 | 0}:${String(Math.floor(T % 60)).padStart(2, '0')}`, h = $('hL'); if (h.dataset.v !== L + sc) { h.dataset.v = L + sc; h.firstChild.textContent = L; h.lastChild.textContent = sc.toLocaleString(); } }
   function tools(heals, off) { const q = $('bHeal'); if (!q.firstChild) { q.append(icon('fix', .84), document.createElement('em')); $('bPause').replaceChildren(icon('pau', .9)); $('bPause').setAttribute('aria-label', '中断'); } if (q.dataset.v !== heals + '|' + off) { q.dataset.v = heals + '|' + off; q.lastChild.textContent = heals; q.disabled = off; q.setAttribute('aria-label', `修理　残り ${heals} 回`); } }
-  return { set, layout, icon, txt, num, tape, bar, goal, tools, IC, get geo() { return geo; }, reset() { lay = ''; } };
+  return { set, layout, icon, txt, tag, wipe, num, tape, bar, goal, tools, IC, get geo() { return geo; }, reset() { lay = ''; } };
 })();

@@ -180,7 +180,7 @@ Op(18, (K, Q) => {
     ob: [['任務', '補給船 3 隻に島の全員を乗せて、西へ逃がす'], ['失敗', '補給船が 2 隻沈む、または自艦の沈没'], ['味方', '護衛艦シリウス、攻撃機 2 機、補給船キャラバン 3 隻']],
     gl: { 1: ['乗船が終わるまで、補給船を守る', '補給船は岸のそばに停泊していて、動けない'], 2: ['補給船と一緒に西へ走る', '追ってくる敵の艇を、補給船に近づけない'] }, open(ph) { W.islands(this.isl.map(([x, z, r, h]) => ({ x, z, r, h, e: 1.1 }))); Object.assign(K.P, { x: 300, z: 150, h: 0, v: 18 }); K.I.thr = K.I.thrS = .5; W.U.uAmp.value = .5; const x0 = ph > 1 ? -200 : 700; K.B.sp = [0, 1, 2].map(i => ship(i, x0 + i * 260, ph > 1 ? -60 + i * 90 : -360 + (i % 2) * 60, Math.PI)); }, close() { W.dim(1); },
     marks: () => K.F.filter(f => !f.dead && f.no != null).map(f => ({ x: f.x, z: f.z, y: 40, n: f.n, c: '#7fd0ff', v: f.hp / f.max })).concat(K.B.hat && !K.B.hat.dead && K.B.hat.x < K.P.x + 2600 ? [{ x: K.B.hat.x, z: K.B.hat.z, y: 34, n: 'シリウス', c: '#7fd0ff' }] : []),
-    bar: () => K.B.ph === 1 && !K.B.cine ? [clamp(K.B.pt / T1, 0, 1), `　乗船 ${Math.min(640, Math.round(clamp(K.B.pt / T1, 0, 1) * 64) * 10)} / 640 名`, 1] : null, rows: () => [['逃がした補給船', `${K.F.filter(f => f.no != null && !f.dead).length} / 3`]],
+    bar: () => K.B.ph === 1 && !K.B.cine ? [clamp(K.B.pt / T1, 0, 1), `　乗船 ${Math.min(640, Math.round(clamp(K.B.pt / T1, 0, 1) * 64) * 10)} / 640 名`, 1] : null, rows: () => [['逃がした補給船', `${K.F.filter(f => f.no != null && !f.dead).length} / 3 隻`]],
     hitF(f) { if (f.no == null) return; K.chat('oh', 10, f.n, ['被弾した！　機関は動くよ。乗ってる人たちが、消火を手伝ってくれてる！', '船尾に当たった！　まだ沈みはしないけど、早く敵を止めてくれ！']); UI.portHit(); }, lostF(f) { if (f.no == null) return; const n = K.F.filter(f => f.no != null && f.dead).length; say(L, `${f.n}、沈没しました。海に出た人の位置を、近くの船に知らせます。`); if (n > 1) K.fail('補給船が 2 隻沈んだ'); },
     PH: {
       1: {

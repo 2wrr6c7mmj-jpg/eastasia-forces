@@ -62,13 +62,13 @@ Op(8, (K, Q) => {
           Snd.music('dark'); K.cine('in', 6.4); Q.seq([[1.4, [[L, 'ポラリス 6、アルゴス 21。霧で、上空からは見えません。レーダーに目標 2 つ。再確認します。3 つです。'], ['電子戦', '電波妨害です。強さが周期的に変わっています。弱まった時は、レーダーが使えます。'], [H, 'シリウス、右を取る。霧で見失うから、あまり離れるなよ。']]],
           [7, () => { hounds([[1500, -700, 0], [1800, 200, 1], [1300, 900, 2]]); Snd.music('duel', 2); }], [10, [['見張り', '正面、艦影！　駆逐艦、3 隻！'], ['砲雷長', '敵味方識別、応答なし。シリウスは右、射線よし。主砲、攻撃始め。'], [V, 'ハウンド 1 より各艦。相手はポラリス 6 だ。左へ避けることが多い。左側に射撃を集めろ。']]], [34, () => { K.B.stk = 1; say(L, '攻撃機ガネット 2 機が、霧の上で待機しています。目標の位置を指示すれば撃てます。'); }], [58, () => K.vampire(6, 2.7, 3000, { sp: .5, gap: .5, to: 'ハウンド隊が霧の中から撃ってきました。' })]]);
         },
-        step() { const B = K.B, h = K.E.find(e => e.hn === 0); if (h && !h.tru && h.hp <= h.keep + 1 && !B.done) { h.tru = 1; h.g = []; h.act = null; h.path = [[h.x + 2600, h.z - 1500]]; say('ハウンド 1', 'ハウンド 1、被弾した。いったん霧の奥へ下がる。2 番と 3 番は左側を押さえろ。'); } if (B.pt > 12 && !B.nl && Math.abs(K.I.rud) > .5 && K.I.rud > 0 && B.pt > 40) { B.nl = 1; say(V, 'ハウンド 1 より各艦。敵は右へ避けた。照準を修正しろ。'); } },
+        step() { const B = K.B, h = K.E.find(e => e.hn === 0); if (h && !h.tru && h.hp <= h.keep + 1 && !B.done) { h.tru = 1; h.stay = 1; h.g = []; h.act = null; h.path = [[h.x + 2600, h.z - 1500]]; say('ハウンド 1', 'ハウンド 1、被弾した。いったん霧の奥へ下がる。2 番と 3 番は左側を押さえろ。'); } if (B.pt > 12 && !B.nl && Math.abs(K.I.rud) > .5 && K.I.rud > 0 && B.pt > 40) { B.nl = 1; say(V, 'ハウンド 1 より各艦。敵は右へ避けた。照準を修正しろ。'); } },
         kill(e) { const B = K.B; if (B.done) return; B.done = 1; B.sx = [e.x, e.z]; B.dn = e.n; say(e.n, '機械室、浸水！　総員、離艦する！'); after(5, () => K.go(2)); }
       },
       2: {
         goal: () => K.B.tr ? `撃たずに待つ　あと ${Math.max(0, Math.ceil(38 - K.B.pt))} 秒` : '',
         enter(re) {
-          const B = K.B; if (re) { hounds([[900, -400, 0], [1200, 500, 2]]); B.sx = [K.P.x + 800, K.P.z + 100]; B.dn = HN[1]; } B.tr = 1; K.sh = []; K.ms = K.ms.filter(m => m.own); K.tp = []; K.rings = []; Snd.music(null, 2); for (const e of K.E) { e.tru = 1; e.goal = null; e.act = null; const a = Math.random() * 6; e.path = [[B.sx[0] + Math.cos(a) * 260, B.sx[1] + Math.sin(a) * 260, 60]]; e.vm = 14; e.g = []; e.mc = 99; }
+          const B = K.B; if (re) { hounds([[900, -400, 0], [1200, 500, 2]]); B.sx = [K.P.x + 800, K.P.z + 100]; B.dn = HN[1]; } B.tr = 1; K.sh = []; K.ms = K.ms.filter(m => m.own); K.tp = []; K.rings = []; Snd.music(null, 2); for (const e of K.E) { e.tru = e.stay = 1; e.goal = null; e.act = null; const a = Math.random() * 6; e.path = [[B.sx[0] + Math.cos(a) * 260, B.sx[1] + Math.sin(a) * 260, 60]]; e.vm = 14; e.g = []; e.mc = 99; }
           Q.rafts([[B.sx[0] + 60, B.sx[1] + 40, 8], [B.sx[0] - 90, B.sx[1] - 60, 6], [B.sx[0] + 20, B.sx[1] - 130, 7]]); UI.goal('撃たずに待つ', 'いかだのそばで止まると、こちらでも拾える'); Q.seq([[1, [['ハウンド 1', '連合の護衛艦へ。こちらハウンド 1。緊急周波数で呼んでいます。'], ['ハウンド 1', `${B.dn} の乗員が海に出ています。救助のため、20 分だけ射撃を止めてもらえませんか。`], [H, '罠かもしれないが、こっちからも海に人が見える。'], [O, '撃ち方、待て。ハウンド 1、救助が終わるまで撃ちません。'], ['ハウンド 1', 'ポラリス 6 も承知していますか。'], ['ポラリス', 'カチ、カチ。'], ['ハウンド 1', '確認しました。感謝します。']]], [24, () => lines([['ハウンド 1', '10 年前は、私がその艦に引き上げてもらいました。ポラリス 6 が、自分で手を貸してくれました。'], ['ハウンド 1', '右手を伸ばしてくれたのを、いまでも覚えています。']])], [38, () => K.go(3)]]);
         },
         step() { const B = K.B; for (const e of K.E) if (e.tru && e.pi) { e.vm = 3; } if (K.I.fire && B.lock && !B.sc) { B.sc = 1; say(O, '撃ち方、待て。まだ救助の途中です。'); } }
@@ -76,10 +76,10 @@ Op(8, (K, Q) => {
       3: {
         goal: () => 'ハウンド 1 を退ける',
         enter(re) {
-          const B = K.B; if (re && !K.E.length) hounds([[1300, -500, 0], [1500, 600, 2]]); B.tr = 0; for (const e of K.E) { e.tru = 0; e.path = null; e.act = Q.atk; e.vm = 32; e.g = e.s.items.filter(i => i.w.k === 'gun').slice(0, 3); for (const i of e.g) { i.erl = 3.2; i.edmg = 7; i.cd = rnd(3, 6); } e.mc = 99; e.ac = 7; if (e.hn === 0) { e.hp = Math.max(e.hp, e.max * .8); e.keep = 60; B.h1 = e; } } Snd.music('duel', 1.5);
+          const B = K.B; if (re && !K.E.length) hounds([[1300, -500, 0], [1500, 600, 2]]); if (!K.E.some(e => e.hn === 0 && !e.dead)) hounds([[1300, -500, 0]]); B.tr = 0; for (const e of K.E) { e.tru = e.stay = 0; e.path = null; e.act = Q.atk; e.vm = 32; e.g = e.s.items.filter(i => i.w.k === 'gun').slice(0, 3); for (const i of e.g) { i.erl = 3.2; i.edmg = 7; i.cd = rnd(3, 6); } e.mc = 99; e.ac = 7; if (e.hn === 0) { e.hp = Math.max(e.hp, e.max * .8); e.keep = 60; B.h1 = e; } } Snd.music('duel', 1.5);
           lines([['ハウンド 1', '収容が終わりました。待っていただき、感謝します。これより戦闘を再開します。'], [H, '来るぞ。左右に分かれた。'], ['ハウンド 1', 'ポラリス 6、1 つ聞かせてください。10 年前は左へ避けていました。今日はなぜ右なんですか。'], [O, '当直士官、いまのには答えなくていいです。戦闘を続けてください。']]); Q.seq([[30, () => { B.stk = 1; K.vampire(6, -2.4, 3000, { sp: .7, gap: .45, to: '後方に回り込まれました。' }); }], [52, [['ハウンド 1', 'ハウンド 1 より僚艦へ。ポラリスが避けた方向を記録しておけ。あとで司令部に送る。']]]]);
         },
-        step() { const B = K.B, e = B.h1; if (e && !e.dead && e.hp < e.max * .4 && !B.done) { B.done = 1; e.hp = Math.max(e.hp, 50); for (const q of K.E) { q.tru = 1; q.act = null; q.g = []; q.path = [[q.x + 3000, q.z - 1800]]; q.vm = 40; } K.SY.cloud(e, 4); Snd.music(null, 3); after(1, () => lines([['ハウンド 1', 'ハウンド隊、離脱する。煙幕を張れ。'], [H, '追わなくていいのか？'], [O, '追うと、また霧の中に入ります。待ち伏せされる恐れがあるので、ここまでにします。']])); after(9, () => K.go(4)); } }, kill(e) { if (e === K.B.h1 && !K.B.done) { K.B.done = 1; after(5, () => K.go(4)); } }
+        step() { const B = K.B, e = B.h1; if (e && !e.dead && e.hp < e.max * .4 && !B.done) { B.done = 1; e.hp = Math.max(e.hp, 50); for (const q of K.E) { q.tru = 1; q.stay = 0; q.act = null; q.g = []; q.path = [[q.x + 3000, q.z - 1800]]; q.vm = 40; } K.SY.cloud(e, 4); Snd.music(null, 3); after(1, () => lines([['ハウンド 1', 'ハウンド隊、離脱する。煙幕を張れ。'], [H, '追わなくていいのか？'], [O, '追うと、また霧の中に入ります。待ち伏せされる恐れがあるので、ここまでにします。']])); after(9, () => K.go(4)); } }, kill(e) { if (e === K.B.h1 && !K.B.done) { K.B.done = 1; after(5, () => K.go(4)); } }
       },
       4: { goal: () => '', enter() { Q.calm([[L, 'ポラリス 6、アルゴス 21。ハウンド隊は霧の奥へ離れていきました。近くに敵影はありません。'], ['ハウンド 1', 'ハウンド 1 より司令部へ、交戦記録を送ります。ポラリスは 12 回避けて、そのうち 9 回が右でした。'], ['ノア', '記録装置の故障ではないか。10 年前、ポラリス 6 はほとんど左へ避けていた。'], ['ハウンド 1', '装置は点検させます。ただ、僚艦の記録も同じです。']], 25, { c: ['06 時 30 分', '東シナ海'] }); } }
     }
@@ -100,7 +100,7 @@ Op(10, (K, Q) => {
     gl: { 1: ['補給船に追い付いて、止める', '半分まで壊すと停船する。真後ろは機雷に注意'] },
     open() { Object.assign(K.P, { x: 0, z: 0, h: 0, v: 40 }); K.I.thr = K.I.thrS = 1; }, chn: 8, kn: 1.12,
     bar: () => { const l = K.E.filter(e => e.k === 'l' && e.tp && !e.stop && !e.dead), x = l.reduce((m, e) => Math.max(m, e.x), 0); return K.B.ph === 1 && l.length ? [1 - clamp(x / END, 0, 1), `　敵の制空圏まで ${(Math.max(0, END - x) / 1852).toFixed(1)} マイル`] : null; },
-    marks: () => K.E.filter(e => e.tp && !e.dead && e !== K.B.lock).map(e => ({ x: e.x, z: e.z, y: 36, n: e.stop ? '停船' : e.n, c: e.stop ? '#a9f0cf' : '#ffc14d', br: e.stop ? 0 : 1 })), rows: () => [['止めた補給船', `${K.B.stopd || 0} / 3`]],
+    marks: () => K.E.filter(e => e.tp && !e.dead && e !== K.B.lock).map(e => ({ x: e.x, z: e.z, y: 36, n: e.stop ? '停船' : e.n, c: e.stop ? '#a9f0cf' : '#ffc14d', br: e.stop ? 0 : 1 })), rows: () => [['止めた補給船', `${K.B.stopd || 0} / 3 隻`]],
     ap() { const e = K.E.find(e => e.tp && !e.stop && !e.dead); if (!e) return null; return [e.x + 90, e.z + 260]; },
     PH: {
       1: {
