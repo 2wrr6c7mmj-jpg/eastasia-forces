@@ -1,11 +1,11 @@
-# 灰の水平線
+# FLEET IN BEING
 
-戦力データベースの艦の立体を使った、ブラウザの艦艇アクションゲーム。https://hai-no-suiheisen.pages.dev/
+戦力データベースの艦の立体を使った、ブラウザの艦艇アクションゲーム。https://fleet-in-being.pages.dev/
 
 - `src/`：公開するファイル。`index.html` に並んだ順に js を読む。描画は three.js r147（同梱）。サーバーも外の部品も使わず、進み具合は端末の中（localStorage）にだけ残る。
 - `build.mjs`：js を 1 つにつないで中身で決まる名前にし、出す形を組み立てる。`node game/build.mjs <出す先>`。
 - `test/`：文法、足りないファイル、利用条件の表示、身元の混入を確かめる。PR と公開の前に `game.yml` で回る。戦力データベースの試験（`npm test`）には入れない。
-- 公開：main に入ると `.github/workflows/game.yml` が Cloudflare Pages の `hai-no-suiheisen` へ直接アップロードする。戦力データベースのサイトの公開とは別。
+- 公開：main に入ると `.github/workflows/game.yml` が Cloudflare Pages の `fleet-in-being` へ直接アップロードする。戦力データベースのサイトの公開とは別。
 
 ## 決まり
 - 非営利。形の一部が CC BY-NC 4.0 の図を元にしているので、広告・課金・投げ銭を付けない。

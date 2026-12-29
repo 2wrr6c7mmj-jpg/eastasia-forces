@@ -44,7 +44,7 @@ test('外のサイトから部品を読まない', () => {
 
 test('利用条件の表示がある', () => {
   const lic = read('lic.txt');
-  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'BIZ UDGothic', 'Klee', 'Shippori Antique', 'B612', 'Rajdhani', 'three.js'])
+  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'BIZ UDGothic', 'Klee', 'Shippori Antique', 'B612', 'Rajdhani', 'League Gothic', 'three.js'])
     assert.ok(lic.includes(w), w);
   const ui = read('ui.js');
   for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt']) assert.ok(ui.includes(w), w);
