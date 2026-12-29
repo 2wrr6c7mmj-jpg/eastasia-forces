@@ -1,0 +1,26 @@
+// ヴァルデン連邦の艦：造船都市レーンの独自の系列。実在の国の艦は使わない
+const Foe = (() => {
+  const P = Ship.part, done = {}, G = '#5f655c', V = '#4f554c';
+  // [種類, 前後 -.5〜.5, 左右 -.5〜.5, 寸法や性能, 置き方]。上から順に、その場所のいちばん高い所へ載せる
+  const C = {
+    haze: { k: 's', n: 'カルム級ミサイル艇', L: 54, B: 10, F: 3.4, f: { bow: 3, stern: 0, fl: -.3, st: 0 }, col: G, p: [['x:house', -.05, 0, { l: 23, w: 7.6, h: 2.8, rk: 26 }], ['x:house', .0, 0, { l: 11, w: 6, h: 2.4, rk: 22, win: 1 }], ['x:mast', -.03, 0, { h: 10, sty: 2 }], ['x:free', .29, 0, { cal: 57, brl: 1, len: 1.3 }], ['x:ssm', -.36, 0, {}, { s: .85 }], ['x:cw', -.2, 0, {}, { s: .7, yaw: 180 }]] },
+    ida: { k: 's', n: 'ヴェルム級魚雷艇', L: 44, B: 9, F: 3, f: { bow: 1, stern: 0, fl: .7, st: 1 }, col: V, p: [['x:pagoda', .06, 0, { fl: 3, w: 6, sty: 1 }], ['x:stack', -.12, 0, { h: 5, r: 1.2, n: 2 }], ['x:free', .28, 0, { cal: 76, brl: 1, len: 1 }], ['x:tube5', -.33, 0, {}, { s: .75 }], ['x:mast', -.02, 0, { h: 12, sty: 0 }]] },
+    okoze: { k: 'm', n: 'ドラスト級フリゲート', L: 122, B: 15.5, F: 5.4, f: { bow: 2, stern: 0, fl: -.55, st: 0 }, col: G, p: [['x:house', -.02, 0, { l: 58, w: 13, h: 5.4, rk: 12 }], ['x:pagoda', .13, 0, { fl: 4, w: 11, sty: 0 }], ['x:mast', .06, 0, { h: 20, sty: 2 }], ['x:stack', -.1, 0, { h: 7, r: 2.2, n: 1 }], ['x:hangar', -.23, 0, { l: 16, w: 12, h: 5 }], ['x:free', .36, 0, { cal: 127, brl: 1, len: 1.2 }], ['x:vls', .27, 0, { cells: 32 }], ['x:cw', -.22, 0, {}, { yaw: 180 }], ['x:cw', .19, 0, {}]] },
+    kajika: { k: 'm', n: 'オルグ級砲艦', L: 108, B: 20, F: 5, f: { bow: 4, stern: 1, fl: .2, st: 3 }, col: V, p: [['x:house', .02, 0, { l: 40, w: 14, h: 4, rk: 4, win: 1 }], ['x:pagoda', .1, 0, { fl: 7, w: 10, sty: 1 }], ['x:stack', -.1, 0, { h: 10, r: 1.9, n: 2 }], ['x:free', .31, 0, { cal: 203, brl: 2, len: 1 }], ['x:free', -.32, 0, { cal: 203, brl: 2, len: 1 }, { yaw: 180 }], ['x:tube5', -.02, .36, {}, { mir: 1, s: .8, yaw: 50 }], ['x:cw', .02, .34, {}, { mir: 1 }]] },
+    hata: { k: 'l', n: 'ゼルク級巡洋艦', L: 196, B: 24, F: 7, f: { bow: 0, stern: 0, fl: .3, st: 2 }, col: G, p: [['x:house', .0, 0, { l: 78, w: 19, h: 6.4, rk: 9 }], ['x:pagoda', .13, 0, { fl: 6, w: 15, sty: 0 }], ['x:pagoda', -.13, 0, { fl: 4, w: 13, sty: 0 }], ['x:mast', .06, 0, { h: 34, sty: 1 }], ['x:stack', -.03, 0, { h: 11, r: 2.6, n: 2 }], ['x:mast', -.14, 0, { h: 22, sty: 2 }], ['x:free', .38, 0, { cal: 203, brl: 3, len: 1.1 }], ['x:free', .28, 0, { cal: 203, brl: 3, len: 1.1 }], ['x:free', -.36, 0, { cal: 203, brl: 3, len: 1.1 }, { yaw: 180 }], ['x:vls', -.25, 0, { cells: 48 }], ['x:ssm', .02, .38, {}, { mir: 1, yaw: 60 }], ['x:cw', .2, .3, {}, { mir: 1, s: 1.2 }]] },
+    kue: { k: 'l', n: 'ガルド級重巡洋艦', L: 236, B: 31, F: 8, f: { bow: 4, stern: 1, fl: .4, st: 1 }, col: V, p: [['x:house', -.02, 0, { l: 84, w: 23, h: 7, rk: 5, win: 1 }], ['x:pagoda', .1, 0, { fl: 14, w: 16, sty: 1 }], ['x:stack', -.05, 0, { h: 16, r: 3.4, n: 2 }], ['x:mast', -.14, 0, { h: 30, sty: 0 }], ['x:free', .37, 0, { cal: 305, brl: 3, len: 1 }], ['x:free', .26, 0, { cal: 305, brl: 3, len: 1 }], ['x:free', -.35, 0, { cal: 305, brl: 4, len: 1 }, { yaw: 180 }], ['x:free', .02, .4, { cal: 127, brl: 2, len: 1 }, { mir: 1, an: 3, ad: 13 }], ['x:cw', -.2, .28, {}, { mir: 1, s: 1.3 }]] },
+    ankou: { k: 'l', n: 'フェーン級無人機母艦', L: 214, B: 42, F: 9, f: { bow: 1, stern: 0, fl: .9, st: 0 }, col: G, p: [['x:pad', -.06, 0, { l: 176, w: 38 }], ['x:pagoda', .1, .38, { fl: 5, w: 9, sty: 0 }], ['x:mast', .06, .38, { h: 24, sty: 1 }], ['x:stack', -.04, .4, { h: 9, r: 2, n: 1 }], ['x:nest', -.3, 0, {}, { s: 1.2 }], ['x:nest', -.18, 0, {}, { s: 1.2 }], ['x:free', .4, 0, { cal: 127, brl: 2, len: 1 }], ['x:cw', .3, .3, {}, { mir: 1, s: 1.2 }], ['x:cw', -.42, .3, {}, { mir: 1, s: 1.2, yaw: 180 }]] },
+    donau: { k: 'm', n: '敷設艦', L: 138, B: 21, F: 7.4, f: { bow: 1, stern: 0, fl: .5, st: 0 }, col: '#87919a', p: [['x:house', .24, 0, { l: 34, w: 18, h: 8, rk: 4, win: 1 }], ['x:pagoda', .27, 0, { fl: 4, w: 15, sty: 0 }], ['x:mast', .22, 0, { h: 16, sty: 2 }], ['x:stack', .1, .22, { h: 9, r: 1.6, n: 1 }, { mir: 1 }], ['x:cbl', -.2, 0, {}], ['x:cblb', -.47, 0, {}], ['x:free', .43, 0, { cal: 40, brl: 1, len: 1 }]] }
+  };
+  const SET = { s: ['haze', 'haze', 'ida'], m: ['okoze', 'kajika'], l: ['hata', 'kue', 'ankou'] };
+  // 進むと、同じ級でも試製の兵器を載せてくる
+  const REFIT = { hata: d => { const g = d.p.filter(p => p.t === 'x:free'); g[1].t = 'x:rail'; g[1].q = {}; g[1].s = 1.05; }, kue: d => { const m = d.p.find(p => p.t === 'x:mast'); Object.assign(m, { t: 'x:coil', q: {}, s: .9, yaw: 180 }); }, okoze: d => { d.p.find(p => p.t === 'x:cw').t = 'x:laser'; } };
+  function make(id, refit) {
+    const key = id + (refit ? '+' : ''); if (done[key]) return JSON.parse(done[key]); const c = C[id], d = Ship.blank('f:own'); Object.assign(d.h, { sl: c.L / 150, sw: c.B / 18, sh: c.F / 5.6, f: c.f }); d.n = c.n; d.c = { pat: 0, col: c.col }; const H = Ship.hullDim(d);
+    for (const [t, u, v, q, o] of c.p) { const p = P(t, +(u * H.L).toFixed(1), 0, +(v * H.B).toFixed(1), { q, ...(o || {}) }), s = Ship.make(d, { hm: false }), y = Ship.drop(s, p.x, p.z); s.dispose(); p.y = +(y ?? H.F).toFixed(1); d.p.push(p); }
+    if (refit && REFIT[id]) { REFIT[id](d); d.n = c.n.replace('級', '級改'); } done[key] = JSON.stringify(d); return d;
+  }
+  const pickClass = (k, i) => { const L = SET[k]; return L[i % L.length]; };
+
+  return { C, SET, make, pickClass };
+})();

@@ -5,7 +5,7 @@
   "description": "東アジアの軍の戦力を出典と確度つきで公開する静的サイトのデータ",
   "type": "module",
   "scripts": {
-    "test": "node scripts/check.mjs && node --test"
+    "test": "node scripts/check.mjs && node --test \"test/**/*.test.mjs\""
   },
   "engines": {
     "node": ">=22"
