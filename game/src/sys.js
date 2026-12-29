@@ -1,8 +1,8 @@
 // 難しさ・自艦の被害・電子戦（囮、電波妨害）。battle.js から呼ぶ
 const DFS = [
-  { n: 'やさしい', dm: .55, hp: .85, rt: 1.22, ft: .55, heal: 3, sc: .7, dc: .95, t: '敵の弾が弱く、円もゆっくり' },
-  { n: 'ふつう', dm: 1, hp: 1, rt: 1, ft: 1, heal: 2, sc: 1, dc: .84, t: '' },
-  { n: 'きびしい', dm: 1.4, hp: 1.15, rt: .88, ft: 1.4, heal: 1, sc: 1.4, dc: .72, t: '修理は 1 回。得点は 1.4 倍' }];
+  { n: 'やさしい', dm: .55, hp: .85, rt: 1.22, ft: .55, heal: 3, sc: .7, dc: .95, t: '敵の弾の威力が低く、着弾予測の円が出てから落ちるまでの時間も長い' },
+  { n: 'ふつう', dm: 1, hp: 1.18, rt: 1, ft: 1, heal: 2, sc: 1, dc: .84, t: '' },
+  { n: 'きびしい', dm: 1.4, hp: 1.38, rt: .88, ft: 1.4, heal: 1, sc: 1.4, dc: .72, t: '敵の弾の威力が高く、修理は 1 回だけ使える。得点は 1.4 倍になる' }];
 const DF = () => DFS[S.df ?? 1] || DFS[1];
 const Sys = K => {
   const { W, fx, clamp, rnd, wrap, mix, loc, say, chat, after, inbound, tb, brg } = K, ND = ['前部', '中部', '後部'];
@@ -39,8 +39,8 @@ const Sys = K => {
   function lure(m, x, z) { m.lost = 1; m.at = { x, z, y: 26, vx: 0, vz: 0 }; m.eng = 9; m.pop = 0; }
   function decoy() {
     const P = K.P, B = K.B; if (B.over || B.cine || P.dcd > 0 || !(P.chn > 0)) return; const fishy = K.tp.filter(t => t.foe && !t.dec && Math.hypot(t.x - P.x, t.z - P.z) < 1700), inb = inbound().filter(m => !m.lost && !(m.at && m.at !== P) && Math.hypot(m.x - P.x, m.z - P.z) < 2300); P.chn--; P.dcd = P.dcm = 10; Snd.play('click');
-    if (fishy.length && !inb.length) { const h = P.h + Math.PI + rnd(-.5, .5), x = P.x + Math.cos(h) * 210, z = P.z + Math.sin(h) * 210; fx.splash(x, z, 1.6); let n = 0; fishy.forEach(t => { const d = Math.hypot(t.x - P.x, t.z - P.z); if (d > 170 && Math.random() < DF().dc) { t.dec = 1; t.tg = { k: 'p', x, z, vx: 0, vz: 0, y: 0 }; n++; } }); say('ソーナー', n ? `自走式デコイ、発射。……魚雷 ${n}、デコイに向かった！` : 'デコイ発射。……間に合わない、近すぎる！'); if (n) UI.mark('魚雷を欺瞞', 1); return; }
-    cloud(P, 4); if (Math.random() < .5 || !inb.length) chat('chaff', 8, 'CIC', ['チャフ、発射。ソフトキル、始め。', 'チャフ展張。右舷、左舷、両方だ。']); after(.75, () => { let n = 0; if (K.B !== B || !K.P) return; for (const m of inb) { if (m.dead) continue; const d = Math.hypot(m.x - P.x, m.z - P.z), p = d < 420 ? .12 : d < 1900 ? DF().dc : .35; if (Math.random() < p) { const c = air.length ? air[Math.random() * air.length | 0] : { x: P.x + 150, z: P.z + 150 }; lure(m, c.x, c.z); n++; } } if (n) { B.dcy = (B.dcy || 0) + n; B.score += 30 * n; UI.mark(`欺瞞 ${n}`, 1); chat('lure', 5, 'CIC', [`欺瞞成功。${n} 発、チャフに向かう。迎撃は、残りに集中。`, `目標 ${n}、針路が逸れた。チャフを追っている。`]); } });
+    if (fishy.length && !inb.length) { const h = P.h + Math.PI + rnd(-.5, .5), x = P.x + Math.cos(h) * 210, z = P.z + Math.sin(h) * 210; fx.splash(x, z, 1.6); let n = 0; fishy.forEach(t => { const d = Math.hypot(t.x - P.x, t.z - P.z); if (d > 170 && Math.random() < DF().dc) { t.dec = 1; t.tg = { k: 'p', x, z, vx: 0, vz: 0, y: 0 }; n++; } }); say('ソーナー', n ? `自走式デコイ、発射。魚雷 ${n}、デコイに向かった！` : 'デコイ発射。魚雷が近すぎます、間に合いません！'); if (n) UI.mark('魚雷を欺瞞', 1); return; }
+    cloud(P, 4); if (Math.random() < .5 || !inb.length) chat('chaff', 8, 'CIC', ['チャフ、発射。ソフトキル、始め。', 'チャフ、展張。左右両舷。']); after(.75, () => { let n = 0; if (K.B !== B || !K.P) return; for (const m of inb) { if (m.dead) continue; const d = Math.hypot(m.x - P.x, m.z - P.z), p = d < 420 ? .12 : d < 1900 ? DF().dc : .35; if (Math.random() < p) { const c = air.length ? air[Math.random() * air.length | 0] : { x: P.x + 150, z: P.z + 150 }; lure(m, c.x, c.z); n++; } } if (n) { B.dcy = (B.dcy || 0) + n; B.score += 30 * n; UI.mark(`欺瞞 ${n}`, 1); chat('lure', 5, 'CIC', [`欺瞞成功。${n} 発、チャフに向かう。迎撃は、残りに集中。`, `目標 ${n}、針路が逸れた。チャフを追っている。`]); } });
   }
   const ready = () => { const P = K.P; if (!P || P.dcd > 0 || !(P.chn > 0)) return 0; for (const m of K.ms) if (!m.own && !m.lost && !(m.at && m.at !== P)) { const d = Math.hypot(m.x - P.x, m.z - P.z); if (d > 430 && d < 1800) return 1; } for (const t of K.tp) if (t.foe && !t.dec) { const d = Math.hypot(t.x - P.x, t.z - P.z); if (d > 180 && d < 1100) return 1; } return 0; };
   function step(dt) {
@@ -50,7 +50,7 @@ const Sys = K => {
     // 逆探と電波妨害
     for (const m of K.ms) { if (m.own || !m.sk || m.lost || (m.at && m.at !== P)) continue; const d = Math.hypot(m.x - P.x, m.z - P.z); if (!m.es && d < 3100) { m.es = 1; chat('esm', 34, '電子戦', [`ESM 探知、${brg(m.x, m.z)}。ミサイルのシーカー波！`, `ESM、方位 ${tb(m.x, m.z)}、シーカー波。電波妨害、始め。`]); } if (!m.ec && d < 1450) { m.ec = 1; if (!(P.dm && P.dm.rdr > 0) && Math.random() < .13) { const a = Math.atan2(m.dz, m.dx) + (Math.random() < .5 ? .3 : -.3); lure(m, m.x + Math.cos(a) * 2100, m.z + Math.sin(a) * 2100); chat('ecm', 12, '電子戦', ['電波妨害、有効。1 発、目標を失った。']); } } }
     // 敵艦も囮を上げる
-    for (const e of K.E) { if (e.dead || (e.k !== 'm' && e.k !== 'l') || e === K.Y) continue; e.cht = (e.cht ?? rnd(0, 3)) - dt; if (e.cht > 0) continue; const L = K.ms.filter(m => m.own && !m.st && m.tg === e && !m.lost && Math.hypot(m.x - e.x, m.z - e.z) < 820); if (L.length < 2) continue; e.cht = rnd(15, 21); cloud(e, 4); let n = 0; for (const m of L) if (Math.random() < (e.ace ? .6 : .4)) { m.lost = 1; m.tg = { k: 'p', x: e.x + rnd(-150, 150), z: e.z + rnd(-150, 150), y: 30, hp: 1, vx: 0, vz: 0, r: 1, lure: 1 }; n++; } if (n) chat('fch', 16, 'CIC', [`敵艦、チャフ展張。${n} 発、逸れた。`, `敵、囮を上げた。${n} 発、外れます。`]); }
+    for (const e of K.E) { if (e.dead || (e.k !== 'm' && e.k !== 'l') || e === K.Y) continue; e.cht = (e.cht ?? rnd(0, 3)) - dt; if (e.cht > 0) continue; const L = K.ms.filter(m => m.own && !m.st && !m.nd && m.tg === e && !m.lost && Math.hypot(m.x - e.x, m.z - e.z) < 820); if (L.length < 2) continue; e.cht = rnd(15, 21); cloud(e, 4); let n = 0; for (const m of L) if (Math.random() < (e.ace ? .6 : .4)) { m.lost = 1; m.tg = { k: 'p', x: e.x + rnd(-150, 150), z: e.z + rnd(-150, 150), y: 30, hp: 1, vx: 0, vz: 0, r: 1, lure: 1 }; n++; } if (n) chat('fch', 16, 'CIC', [`敵艦、チャフ展張。${n} 発、逸れた。`, `敵、囮を使用。${n} 発、外れます。`]); }
   }
   // 避けた向きの癖を数える（最後の敵が使う）
   function habit(dt) { const B = K.B, I = K.I; if (!B.adv || Math.abs(I.rud) < .45) return; const h = S.hb ||= [0, 0]; h[I.rud > 0 ? 1 : 0] += dt; }
