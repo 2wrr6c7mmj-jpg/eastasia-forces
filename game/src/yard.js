@@ -320,7 +320,7 @@ const Yard = (() => {
   cv.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = at(e); zoomTo(Z.z * Math.exp(-e.deltaY * .0016), x, y); zoomBtn(); }, { passive: false });
   $('bYard')?.addEventListener('click', () => { Snd.init(); Snd.play('click'); open(); });
 
-  // ───────── 棚の絵を 1 枚に焼く（作業場で使う。yard.webp の作り直し）
+  // ───────── 棚の絵を 1 枚に焼く（yard.webp の作り直し）
   async function bake() { const L = order(), w = 232, h = 108, n = Math.ceil(L.length / AT), c = document.createElement('canvas'); c.width = w * AT; c.height = h * n; const q = c.getContext('2d'); for (let i = 0; i < L.length; i++) { const k = L[i], it = ITEM[k], m = it ? it.t.split(':') : null; if (it ? 'gs'.includes(m[0]) : k[2] !== ':') await Yard.need0([it ? m[1] : k.slice(1)]); const flat = it && it.t === 'x:vls', vw = flat ? 1 : 0, a = sprite(k, vw, 4, 0, 1), s = Math.min((w - 14) / (a.c.width / 4), (h - 12) / (a.c.height / 4), k[0] === '#' ? 9 : 18), b = sprite(k, vw, s, 0, 1); q.drawImage(b.c, Math.round(i % AT * w + (w - b.c.width) / 2), Math.round((i / AT | 0) * h + (h - b.c.height) / 2)); Yard.SP.clear(); } return c.toDataURL('image/png'); }
 
   // ───────── 艦を選ぶ画面に、造った艦と入口を足す

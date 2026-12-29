@@ -50,9 +50,16 @@ test('利用条件の表示がある', () => {
   for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt']) assert.ok(ui.includes(w), w);
 });
 
+test('使っている部品と用語の出典がそろっている', () => {
+  const page = read('models.html');
+  for (const id of Object.keys(JSON.parse(read('m/parts.json')))) assert.match(page, new RegExp(`<h3 id="p-${id}">[^<]+</h3><ul><li>`), id);
+  const ui = read('ui.js');
+  for (const w of ['ATP 1-02.1', 'NDS Y 0012B', 'JP 3-32', 'MAMOR', 'ASW Lexicon', 'Rotor Review']) assert.ok(ui.includes(w), w);
+});
+
 test('運営の身元につながる文字列や、作業場のパスが無い', () => {
   for (const f of texts) {
     const t = readFileSync(f, 'utf8');
-    assert.ok(!/\/home\/|github\.io|github\.com\/2w|noreply@/.test(t), relative(SRC, f));
+    assert.ok(!/\/home\/|同じ作者|作業場|手元の一覧|github\.io|github\.com\/2w|noreply@/.test(t), relative(SRC, f));
   }
 });

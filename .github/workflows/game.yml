@@ -6,20 +6,35 @@ on:
   push:
     branches: [main]
     paths: ['game/**', '.github/workflows/game.yml']
+  pull_request:
+    paths: ['game/**', '.github/workflows/game.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: game-publish
-  cancel-in-progress: false
-
 jobs:
+  # 戦力データベースの試験（npm test）には game/ を入れない。ゲームの試験が落ちても、あちらの公開は止まらない
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          sparse-checkout: game
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: node --test game/test/*.test.mjs
+
   publish:
-    if: github.ref == 'refs/heads/main'
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: game-publish
+      cancel-in-progress: false
     env:
       PAGES_PROJECT: hai-no-suiheisen
       WRANGLER: wrangler@4.173.1
@@ -30,7 +45,6 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
-      - run: node --test game/test/*.test.mjs
       - name: 組み立て
         run: node game/build.mjs "$RUNNER_TEMP/dist"
       - name: 鍵の有無
@@ -61,6 +75,8 @@ jobs:
           echo "::notice::プロジェクトの確かめ：HTTP $code ${errs} ${host}"
           if [ "$code" = "200" ]; then
             echo "プロジェクト $PAGES_PROJECT はある"
+            # ページの中の自分のアドレスと、本当のアドレスが違えば、出さずに止める
+            if [ "$host" != "$PAGES_PROJECT.pages.dev" ]; then echo "::error::アドレスが違う：$host"; exit 1; fi
           elif [ "$code" = "404" ]; then
             set +e
             npx --yes "$WRANGLER" pages project create "$PAGES_PROJECT" --production-branch main > create.log 2>&1
@@ -72,6 +88,7 @@ jobs:
               exit $st
             fi
             echo "::notice::作った：$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' create.log | tail -n 1)"
+            grep -q "https://$PAGES_PROJECT\.pages\.dev" create.log || { echo "::error::名前が取れず、別のアドレスになった"; exit 1; }
           else
             echo "::error::プロジェクトの有無を確かめられない（HTTP $code ${errs}）"
             exit 1

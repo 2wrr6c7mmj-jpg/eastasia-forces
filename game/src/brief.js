@@ -1,5 +1,4 @@
 // 作戦説明：斜めに見下ろす地図の上で、話に合わせてカメラが飛び、印・航跡・着弾・線だけの立体が出る。
-// 地図の投影とカメラの動かし方は、同じ作者のサイト「東アジア情勢観測」の「過去24時間のまとめ」の作りを使っている
 const Brief = (() => {
   const RAD = Math.PI / 180, TAU = Math.PI * 2, C = { bg: '#020507', tx: '#eef3f4', mu: '#9aa7ac', ac: '#58d7e8', en: '#ff4b45', am: '#ffb648', fr: '#5aa2ff', li: '#26363c' };
   const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => 1 - (1 - cl(u)) ** 3, smooth = u => { u = cl(u); return u * u * u * (u * (6 * u - 15) + 10); }, snap = u => { u = cl(u); return u < .5 ? 16 * u ** 5 : 1 - (2 - 2 * u) ** 5 / 2; };
