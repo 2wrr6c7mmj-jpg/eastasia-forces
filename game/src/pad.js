@@ -14,7 +14,7 @@ const Pad = (() => {
     tgt: 'M-11 -5V-10H-6M6 -10H11V-5M11 5V10H6M-6 10H-11V5M-4 0H4M1 -3L4 0L1 3',
     png: 'M-10 0H-7M-5 -3.500A5 5 0 0 1 -5 3.500M-1 -6.500A9 9 0 0 1 -1 6.500M3 -9.500A13 13 0 0 1 3 9.500',
     hel: 'M-14 -8H10M-2 -8V-5M-9 -5H3Q9 -5 9 0Q9 4 4 4H-5L-9 -1ZM9 0H15M15 -4V3M-6 7H7M-3 4V7M4 4V7',
-    ill: 'M-8 -3A8 8 0 0 1 8 -3ZM-8 -3L0 5M8 -3L0 5M0 5V8M-4 10L-6 12M4 10L6 12M0 10V13',
+    ill: 'M-8 -6A8 8 0 0 1 8 -6ZM-8 -6L0 2M8 -6L0 2M0 2V4M-4 6L-6 8M4 6L6 8M0 6V9',
     gat: 'M-13 -3H4M-13 0H4M-13 3H4M4 -5H13V5H4ZM-9 -4.500V4.500M8 5V9',
     aam: 'M-14 0L-10 -2H12L15 0L12 2H-10ZM-10 -2L-13 -7H-10L-6 -2M-10 2L-13 7H-10L-6 2M6 -2L4 -5M6 2L4 5',
     flr: 'M-9 -9L-4 -4M0 -11V-5M9 -9L4 -4M-11 -1H-6M11 -1H6M-3 0A3 3 0 1 1 3 0A3 3 0 1 1 -3 0M-2 6L-4 11M2 6L4 11',
@@ -46,7 +46,7 @@ const Pad = (() => {
   function place(q) {
     q.fit = 0; const g = q.G, T = (e, x, y, s) => { e.setAttribute('x', f1(x)); e.setAttribute('y', f1(y)); e.setAttribute('font-size', s); }, n = q.v.n || '', jp = /[^\d.,%]/.test(n), L = (q.v.l || '').length;
     if (g.t === 'c') { const big = g.r > 42; q.ic.setAttribute('transform', `translate(0 ${n ? -g.r * .33 : -g.r * .2}) scale(${big ? 1.4 : 1.1})`); T(q.tx, 0, n ? g.r * .3 : g.r * .45, big ? 17 : L > 4 ? 11.5 : 13); T(q.ct, 0, g.r * (n && big ? .66 : .74), jp ? 11.5 : 14); q.ct.setAttribute('text-anchor', 'middle'); }
-    else if (g.t === 's') { const [x, y] = at(g.rm, g.m), side = Math.cos(g.m * RAD); q.ic.setAttribute('transform', `translate(${f1(x)} ${f1(y - 6.5)}) scale(.82)`); T(q.tx, x, y + 13.5, L > 3 ? 11 : 12.5); T(q.ct, x + (side > .2 ? -14 : 14), y - 9, jp ? 10.5 : 13.5); q.ct.setAttribute('text-anchor', side > .2 ? 'end' : 'start'); }
+    else if (g.t === 's') { const side = Math.cos(g.m * RAD), nar = g.w < 80 && Math.abs(side) > .8 && !!n && !jp && L < 3, [x, y] = at(g.rm + (nar && L > 1 ? 5.5 : 0), g.m); q.ic.setAttribute('transform', `translate(${f1(x + (L > 2 && n && g.w < 80 && side > .8 ? 5 : 0))} ${f1(y - 6.5)}) scale(.82)`); T(q.tx, x, y + 13.5, L > 3 ? 11 : 12.5); if (nar) { const [u, v] = at(g.r0 + (n.length > 1 ? 11.5 : 9.5), g.m); T(q.ct, u, v + 4.4, n.length > 1 ? 11.5 : 13); q.ct.setAttribute('text-anchor', 'middle'); } else if (g.w < 80 && Math.abs(side) > .2 && Math.abs(side) < .8 && !jp) { T(q.ct, x + (side > 0 ? 13 : -13), y - 2, 13); q.ct.setAttribute('text-anchor', side > 0 ? 'start' : 'end'); } else { T(q.ct, x + (side > .2 ? -14 : 14) + (L > 2 && g.w < 80 && side > .8 ? 3 : 0), y - (L > 2 ? 7 : 9), jp ? 10.5 : L > 2 ? 12.5 : 13.5); q.ct.setAttribute('text-anchor', side > .2 ? 'end' : 'start'); } }
     else { const [x, y] = at(g.rm, g.m); T(q.tx, x, y + 4.5, 12.5); }
   }
   // 形を決める。c 丸、s 輪の 1 区切り、t 舵の横の弧
