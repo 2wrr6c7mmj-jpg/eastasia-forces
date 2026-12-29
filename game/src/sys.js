@@ -8,6 +8,7 @@ const Sys = K => {
   const { W, fx, clamp, rnd, wrap, mix, loc, say, chat, after, inbound, tb, brg } = K, ND = ['前部', '中部', '後部'];
   // ───────── 被害：場所ごとに火災・浸水・故障が出て、応急班が直していく
   const fresh = () => ({ acc: 0, t0: -9, f: [], fl: 0, sd: 1, ls: 0, gun: 0, vls: 0, rud: 0, rdr: 0, eng: 0, n: 0 });
+  const gw = t => K.P && K.P.air ? t.replace('主砲', '機関砲') : t; // 空母には主砲が無い
   const NG = {
     gun: ['主砲、旋回不能。応急員、油圧を予備に切り替える。', '主砲、給弾停止。復旧にかかる。'], vls: ['VLS、電源喪失。復旧まで撃てない。', 'VLS、発射管制盤に異常。再起動する。'],
     rud: ['舵故障、舵故障。人力操舵に切り替える。', '操舵機室に被弾。舵、利きません！'], rdr: ['対空レーダー、空中線破損。予備に切り替える。', 'マストに被弾。レーダー、像が出ません。'], eng: ['2 番主機、停止。速力、落ちます。', '機械室に煙。1 番軸、停止する。']
@@ -19,18 +20,18 @@ const Sys = K => {
     const P = K.P, B = K.B, D = P.dm; if (!D || P.hp <= 0) return; D.acc += dmg; const c = Math.cos(P.h), s = Math.sin(P.h), dx = x - P.x, dz = z - P.z, l = clamp((dx * c + dz * s) / P.L, -.44, .44), w = -dx * s + dz * c;
     if (kd === 'to' && dmg > 30) { flood(l, w, .5); D.acc = 0; D.t0 = B.t; return; } if (D.acc < P.max * .055 || B.t - D.t0 < 5) return; D.acc = 0; D.t0 = B.t; D.n++; const hd = l > .16 ? 0 : l < -.16 ? 2 : 1, r = Math.random();
     const k = hd === 0 ? (r < .36 ? 'gun' : r < .56 ? 'vls' : 0) : hd === 1 ? (r < .3 ? 'rdr' : r < .5 ? 'eng' : 0) : (r < .36 ? 'rud' : r < .56 ? 'eng' : 0);
-    if (dmg > 90 && Math.random() < .5) flood(l, w, .28); if (!k || D[k] > 0) return fire(l, hd); D[k] = TM[k] * DF().ft; D['T' + k] = D[k]; say(WH[k], NG[k][Math.random() * NG[k].length | 0]); if (k === 'rdr') Snd.play('radiox');
+    if (dmg > 90 && Math.random() < .5) flood(l, w, .28); if (!k || D[k] > 0) return fire(l, hd); D[k] = TM[k] * DF().ft; D['T' + k] = D[k]; say(WH[k], gw(NG[k][Math.random() * NG[k].length | 0])); if (k === 'rdr') Snd.play('radiox');
   }
   function mend() { const D = K.P.dm; for (const f of D.f) f.l && W.lampOff(f.l); D.f = []; D.fl *= .15; for (const k in TM) D[k] = Math.min(D[k], .1); }
   function hull(dt) {
     const P = K.P, B = K.B, D = P.dm; if (!D) return; const q = 1 - P.hp / P.max; P.s.mat.userData.u.uChar.value += (clamp((q - .15) * .5, 0, .38) - P.s.mat.userData.u.uChar.value) * dt; if (B.cine) return;
-    for (const k in TM) if (D[k] > 0) { D[k] -= dt; if (D[k] <= 0) { D[k] = 0; if (!B.over) chat('ok' + k, 0, WH[k], [OK[k]]); } }
+    for (const k in TM) if (D[k] > 0) { D[k] -= dt; if (D[k] <= 0) { D[k] = 0; if (!B.over) chat('ok' + k, 0, WH[k], [gw(OK[k])]); } }
     for (let n = D.f.length - 1; n >= 0; n--) { const f = D.f[n]; f.t -= dt; const [x, y, z] = loc(P, f.x, f.y, f.z), k = clamp(f.t / 6, .25, 1); if (Math.random() < dt * 17) { fx.burn(x + rnd(-3, 3), y, z + rnd(-3, 3), .34 * k); } if (Math.random() < dt * 9) fx.puff(x, y + 5, z, W.C.dark, rnd(5, 9) * k, rnd(3.5, 6), rnd(7, 12)); if (!f.l) f.l = W.lamp(x, y + 7, z, 95, [1.5, .62, .16]); Object.assign(f.l, { x, y: y + 7, z, k: k * (.75 + .25 * Math.sin(B.t * 13 + n) * Math.sin(B.t * 7.7)) * (B.night ? 1 : .5) }); if (!B.over && P.hp > P.max * .07) P.hp -= .75 * dt * DF().dm; if (f.t <= 0) { W.lampOff(f.l); D.f.splice(n, 1); if (!D.f.length && !B.over) chat('out', 0, '応急指揮所', ['鎮火。残火処理に移る。', '火災、鎮火。けが人は士官室へ。']); } }
     if (D.fl > 0) { const a = D.fl; D.fl = Math.max(0, D.fl - dt * .013); if (a > .1 && D.fl <= .1 && !B.over) chat('dry', 0, '応急指揮所', ['排水終わり。傾斜、復元。']); } D.ls += (D.sd * D.fl * .13 - D.ls) * Math.min(1, dt * .45);
   }
   const speed = () => { const D = K.P.dm; return D ? (1 - .32 * D.fl) * (D.eng > 0 ? .62 : 1) : 1; };
   // 計器の下に出す短い一覧
-  function list() { const D = K.P && K.P.dm, o = []; if (!D) return o; for (const [k, n] of [['gun', '主砲'], ['vls', 'VLS'], ['rud', '舵'], ['rdr', 'レーダー'], ['eng', '機関']]) if (D[k] > 0) o.push(`${n} 復旧まで ${Math.ceil(D[k])}`); if (D.f.length) o.push(`火災 ${D.f.length}`); if (D.fl > .1) o.push(`浸水　${D.sd > 0 ? '右' : '左'}へ ${Math.max(1, Math.round(Math.abs(D.ls) * 57.3))} 度`); return o; }
+  function list() { const D = K.P && K.P.dm, o = []; if (!D) return o; for (const [k, n] of [['gun', gw('主砲')], ['vls', 'VLS'], ['rud', '舵'], ['rdr', 'レーダー'], ['eng', '機関']]) if (D[k] > 0) o.push(`${n} 復旧まで ${Math.ceil(D[k])}`); if (D.f.length) o.push(`火災 ${D.f.length}`); if (D.fl > .1) o.push(`浸水　${D.sd > 0 ? '右' : '左'}へ ${Math.max(1, Math.round(Math.abs(D.ls) * 57.3))} 度`); return o; }
 
   // ───────── 囮：ロケットで上げた銀紙の雲へ、誘導弾を引き付ける
   let cl = [], air = []; const reset = () => { cl = []; air = []; };
@@ -53,6 +54,6 @@ const Sys = K => {
     for (const e of K.E) { if (e.dead || (e.k !== 'm' && e.k !== 'l') || e === K.Y) continue; e.cht = (e.cht ?? rnd(0, 3)) - dt; if (e.cht > 0) continue; const L = K.ms.filter(m => m.own && !m.st && !m.nd && m.tg === e && !m.lost && Math.hypot(m.x - e.x, m.z - e.z) < 820); if (L.length < 2) continue; e.cht = rnd(15, 21); cloud(e, 4); let n = 0; for (const m of L) if (Math.random() < (e.ace ? .6 : .4)) { m.lost = 1; m.tg = { k: 'p', x: e.x + rnd(-150, 150), z: e.z + rnd(-150, 150), y: 30, hp: 1, vx: 0, vz: 0, r: 1, lure: 1 }; n++; } if (n) chat('fch', 16, 'CIC', [`敵艦、チャフ展張。${n} 発、逸れた。`, `敵、囮を使用。${n} 発、外れます。`]); }
   }
   // 避けた向きの癖を数える（最後の敵が使う）
-  function habit(dt) { const B = K.B, I = K.I; if (!B.adv || Math.abs(I.rud) < .45) return; const h = S.hb ||= [0, 0]; h[I.rud > 0 ? 1 : 0] += dt; }
+  function habit(dt) { const B = K.B, I = K.I; if (window.CSG && CSG.nm && CSG.ctl === 'jet') return; if (!B.adv || Math.abs(I.rud) < .45) return; const h = S.hb ||= [0, 0]; h[I.rud > 0 ? 1 : 0] += dt; }
   return { fresh, casualty, mend, speed, list, decoy, ready, step, habit, reset, cloud, lure, get air() { return air; } };
 };

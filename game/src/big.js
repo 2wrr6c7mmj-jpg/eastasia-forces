@@ -2,7 +2,8 @@
 const Big = K => {
   const { W, fx, clamp, rnd, wrap, inside, wound, shell, muzzle, loc, lose, after } = K, B = () => K.B;
   // 974 mm 弾の着水：水柱は灯台より高い
-  function impact(s) { const D = s.dm || 1; fx.column(s.x, s.z, s.ck || 1); Snd.at('column', s.x, s.z, s.ck || 1); W.lamp(s.x, 26, s.z, 130, [2.6, 1.5, .7], .3); const d = Math.hypot(K.P.x - s.x, K.P.z - s.z); if (inside(K.P, s.x, K.P.alt + 3, s.z, 3)) { fx.boom(s.x, 9, s.z, 3.4); Snd.at('boom', s.x, s.z, 2.4); wound(150 * D, s.x, 6, s.z, `${K.Y ? K.Y.n : '敵'}の主砲弾を受けて沈没した`); } else if (d < 60 + K.P.L * .24) { const k = 1 - Math.max(0, d - K.P.L * .24) / 60; wound(17 * k * D, s.x, 0, s.z, `${K.Y ? K.Y.n : '敵'}の主砲弾を受けて沈没した`); const u = d || 1; K.P.kx += (K.P.x - s.x) / u * 16 * k; K.P.kz += (K.P.z - s.z) / u * 16 * k; K.P.rv += rnd(-.2, .2) * k; } }
+  function impact(s) { const D = s.dm || 1; fx.column(s.x, s.z, s.ck || 1); Snd.at('column', s.x, s.z, s.ck || 1); W.lamp(s.x, 26, s.z, 130, [2.6, 1.5, .7], .3); const d = Math.hypot(K.P.x - s.x, K.P.z - s.z); if (inside(K.P, s.x, K.P.alt + 3, s.z, 3)) { fx.boom(s.x, 9, s.z, 3.4); Snd.at('boom', s.x, s.z, 2.4); wound(150 * D * (K.P.air ? .5 : 1), s.x, 6, s.z, `${K.Y ? K.Y.n : '敵'}の主砲弾を受けて沈没した`); } else if (d < 60 + K.P.L * (K.P.air ? .12 : .24)) { const k = 1 - Math.max(0, d - K.P.L * (K.P.air ? .12 : .24)) / 60; // 空母は船体が大きく、同じ円でも何発も当たるので、1 発を軽くする
+      wound(17 * k * D, s.x, 0, s.z, `${K.Y ? K.Y.n : '敵'}の主砲弾を受けて沈没した`); const u = d || 1; K.P.kx += (K.P.x - s.x) / u * 16 * k; K.P.kz += (K.P.z - s.z) / u * 16 * k; K.P.rv += rnd(-.2, .2) * k; } }
   // 六連装の斉射：着弾の予想円を先に出す
   const LD = .34;
   function salvo(q, tx, tz, o = {}) {

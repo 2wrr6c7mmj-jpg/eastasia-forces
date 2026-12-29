@@ -19,7 +19,7 @@ const Pad = (() => {
     aam: 'M-14 0L-10 -2H12L15 0L12 2H-10ZM-10 -2L-13 -7H-10L-6 -2M-10 2L-13 7H-10L-6 2M6 -2L4 -5M6 2L4 5',
     flr: 'M-9 -9L-4 -4M0 -11V-5M9 -9L4 -4M-11 -1H-6M11 -1H6M-3 0A3 3 0 1 1 3 0A3 3 0 1 1 -3 0M-2 6L-4 11M2 6L4 11',
     wng: 'M-6 -10L-4 -3L2 0V2L-4 1L-5 5L-3 7H-9L-7 5L-8 1L-14 2V0L-8 -3ZM8 -4L9.500 1L14 3.500V5L9.500 4.200L9 7L10.500 9H5.500L7 7L6.500 4.200L2 5V3.500L6.500 1Z',
-    jet: 'M0 -13L2 -5L12 3V6L2.500 3L2 8L5 11V12.500L0 11.500L-5 12.500V11L-2 8L-2.500 3L-12 6V3L-2 -5Z',
+    jet: 'M0 -12L1.600 -5.500L10 1V3.500L2 1.200L1.600 5L4 7.300V8.600L0 7.800L-4 8.600V7.300L-1.600 5L-2 1.200L-10 3.500V1L-1.600 -5.500Z',
     cap: 'M0 -7L1.500 -2L8 3V5L1.700 3.200L1.300 6L3 8H-3L-1.300 6L-1.700 3.200L-8 5V3L-1.500 -2ZM-13 6A14 14 0 0 1 13 6',
     rtb: 'M-14 8H14L11 12H-11ZM11 -9Q2 -10 -2 2M-6 -2L-2 3L3 0',
     cam: 'M-13 0Q0 -12 13 0Q0 12 -13 0ZM-4 0A4 4 0 1 1 4 0A4 4 0 1 1 -4 0',
@@ -73,7 +73,7 @@ const Pad = (() => {
   const GR = '#a9f0cf', MO = 'Num,"DejaVu Sans Mono",monospace', JP = 'UI,"Hiragino Sans","Noto Sans CJK JP",sans-serif';
   function txt(g, s, x, y, c, font, al = 'center', w = 3.2) { g.font = font; g.textAlign = al; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = 'rgba(0,10,8,.62)'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
   // 名札。同じコマの中で先に置いた字と重なる時は、上へ 1 段ずつずらす。up 段でも入らなければ書かない（0 は必ず書く、-1 は空いている時だけ）
-  let LB = []; const wipe = () => { LB = []; }; function tag(g, s, x, y, c, font, up = 3) { g.font = font; const q = g.measureText(s).width / 2 + 3; for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 15; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 12 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 12, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0; }
+  let LB = []; const wipe = (K = []) => { LB = [...K]; }; function tag(g, s, x, y, c, font, up = 3) { g.font = font; const q = g.measureText(s).width / 2 + 3; for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 15; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 12 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 12, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0; }
   const num = (g, x, y, v, u, c = '#fff', s = 26) => { LB.push([x - 34, x + 34, y - 14, y + 28]); txt(g, v, x, y + s * .34, c, `${s}px ${MO}`, 'center', 4); txt(g, u, x, y + s * .34 + 17, GR, '12px ' + JP); };
   // 方位の目盛り。端へ行くほど薄くする
   function tape(g, x, y, hw, hd, pp) {
