@@ -67,7 +67,7 @@ const Ship = (() => {
       if (s.wake) { const on = s.alt < 6 && !(s.down < -14); s.wake.m.visible = s.skirt.visible = on; W.wakeStep(s.wake, x - c * s.L * .47, z - n * s.L * .47, h, on ? v : 0, dt); s.skirt.userData.s.value = clamp(v / 24, 0, 1.15); if (on && v > 9 && dt > 0 && hyp(x - W.cam.position.x, z - W.cam.position.z) < 1500) { const q = clamp(s.B / 20, .4, 2.6), up = Math.max(0, hb - hs) + W.U.uAmp.value * .5; for (const e of [-1, 1]) if (Math.random() < dt * v * 1.1) { const bx = s.L * rnd(.42, .475), bz = e * s.B * rnd(.02, .12); W.fx.spray(x + c * bx - n * bz, 1 + rnd(0, 2), z + n * bx + c * bz, -n * e * rnd(5, 12) * q + c * v * .5, rnd(3, 9) * q * (.7 + up * .35), c * e * rnd(5, 12) * q + n * v * .5, q); } } }
       for (const i of items) if (i.spin && !i.off) i.spin.o.rotation[i.spin.ax] += i.spin.v * dt * (s.spinK || 1); const u = mat.userData.u.uHit; u.value = Math.max(0, u.value - dt * 5);
     };
-    s.dispose = () => { W.scene.remove(root); W.ships.delete(s); s.hm && s.hm.dispose(); if (s.wake) { W.scene.remove(s.wake.m); s.wake.m.geometry.dispose(); s.skirt.geometry.dispose(); } mat.dispose(); };
+    s.dispose = () => { W.scene.remove(root); W.ships.delete(s); s.hm && s.hm.dispose(); if (s.wake) { W.scene.remove(s.wake.m); s.wake.m.geometry.dispose(); s.skirt.geometry.dispose(); } const no = mat.userData.u.uNo; if (no && no.value && no.value.isCanvasTexture) no.value.dispose(); mat.dispose(); };
     return s;
   }
 
