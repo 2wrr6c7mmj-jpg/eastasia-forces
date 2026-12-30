@@ -1,19 +1,19 @@
 // 海で試す：設計室の艦を海に出して、速力・旋回・斉射・被弾を確かめる。動きと被害は、戦闘の計算をそのまま使う
 window.Trial = (() => {
   const { clamp } = W, K = Battle.K, { wrap, I } = K, { el } = Yard, $ = i => document.getElementById(i), DEG = 57.2958, hyp = Math.hypot;
-  let on = 0, box = null, back = null, pic = null, rd = 0, th = 0, act = '', T = {}, side = -1, where = 'mag', om = 0, h0 = 0, tm = 0, vA = .74, vE = .12, vZ = 1.12, oY = 0, A0 = 0, out = {};
+  let on = 0, no = 0, box = null, back = null, pic = null, rd = 0, th = 0, act = '', T = {}, side = -1, where = 'mag', om = 0, h0 = 0, tm = 0, vA = .74, vE = .12, vZ = 1.12, oY = 0, A0 = 0, out = {};
   const click = f => () => { Snd.init(); Snd.play('click'); f(); }, IN = () => K.P.s.d.yd.q.in, kn = () => K.P.v / K.KN, top = () => K.P.c.kn, sec = s => s >= 60 ? `${s / 60 | 0} 分 ${Math.round(s % 60)} 秒` : `${s < 10 ? s.toFixed(1) : Math.round(s)} 秒`;
   // battle.js に渡す形。敵も僚艦も出さない
   const none = () => { }, ghost = () => ({ x: 9e5, z: 9e5, h: 0, v: 0, vx: 0, vz: 0, L: 1, B: 1, out: 1, hold: 1, s: { root: { visible: false }, items: [], place: none, dispose: none } });
   const M = () => ({ id: 'sea', n: '海上公試', code: '', no: '', sky: 'noon', quiet: 1, cpMax: 1, ally: 1, isl: [], bf: 0, CINE: {}, broke: none, site: none, impact: none, lostF: none, hitF: none, sunk(P) { P.hp = P.max * .05; return true; }, marks: () => [], bar: () => null, close: none, open() { K.A.s.dispose(); K.A = ghost(); W.islands([{ x: 4200, z: 3600, r: 900, h: 300, e: 1.2 }, { x: 7600, z: -4600, r: 1200, h: 420, e: 1.1 }, { x: -5200, z: -3000, r: 700, h: 220 }]); Object.assign(K.P, { x: 0, z: 0, h: Math.atan2(W.SKY.noon.sun[2], W.SKY.noon.sun[0]) + .62 - .74, v: 0 }); }, PH: { 1: { enter: none, goal: () => '', kill: none } } });
 
   async function open(slot, done) {
-    const Y = UI.yd; back = done; let ok = 0; await UI.held(async () => {
+    const Y = UI.yd, n = ++no; back = done; let ok = 0; await UI.held(async () => {
       Y.fade(1); Y.toast('海へ出る', 1); await new Promise(r => setTimeout(r, 40)); Y.show('none'); Battle.MS.sea = M(); try { if (!await Battle.start('sea', Ship.blank(Yard.id(slot)), 1)) return; } catch (x) { console.error(x); return; } ok = 1;
       const B = K.B; B.cine = null; B.co = null; B.sea = 1; UI.cut(); $('rad').replaceChildren(); $('tip').textContent = ''; Y.show('hud'); $('app').classList.add('tri'); UI.card(null); on = 1; rd = th = om = tm = 0; act = ''; T = {}; side = -1; h0 = K.P.h; A0 = K.P.h; vA = .74; vE = .12; vZ = 1.12; I.thr = I.thrS = 0; draw(); Y.toast(''); Y.fade(0); Snd.music('low');
-    }, () => close()); if (!ok && !on) { close(); Y.toast('海に出せなかった。もう一度試してください'); }
+    }, () => close()); if (!ok && !on && n === no) { close(); Y.toast('海に出せなかった。もう一度試してください'); }
   }
-  function close() { on = 0; $('app').classList.remove('tri'); Battle.stop(); delete Battle.MS.sea; W.cam.clearViewOffset(); UI.yd.show('none'); UI.yd.fade(0); if (box) box.hidden = true; I.fire = 0; const f = back; back = null; f?.(); }
+  function close() { on = 0; no++; $('app').classList.remove('tri'); Battle.stop(); delete Battle.MS.sea; W.cam.clearViewOffset(); UI.yd.show('none'); UI.yd.fade(0); if (box) box.hidden = true; I.fire = 0; const f = back; back = null; f?.(); }
 
   // ───────── 操作
   const guns = () => K.P.s.items.filter(i => !i.off && i.w && i.w.k === 'gun');

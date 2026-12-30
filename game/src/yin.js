@@ -25,7 +25,7 @@ const YIn = (() => {
     // 砲と発射筒ごとの、弾薬庫までの遠さ → 装填の間隔の倍率
     const mg = R.p.map(p => { const it = ITEM[p[0]]; if (!it || !(it.c === 'gun' && !it.r || it.cell)) return 1; if (!own) return 1; const x = p[1] / L * PM, d = Math.min(900, ...mags.map(q => Math.max(q[1] - x, x - q[2], 0))); return +(d <= 0 ? .94 : 1 + clamp((d - 15) * .0021, 0, .75)).toFixed(3); });
     const cut = [X0, ...I.h, X1].sort((a, b) => a - b), gs = cut.slice(1).map((x, i) => x - cut[i]), gap = gs.reduce((s, v) => s + v * v, 0) / Math.max(1, gs.reduce((s, v) => s + v, 0)), n = I.r.filter(q => q[0] === 'eng').length;
-    return { I, own, r0: k => sum(I, k), er, gr, mr, fr, cr, mg, gap, bh: clamp(gap / 130, .55, 1.9), nb: I.h.length, n, cic: I.r.some(q => q[0] === 'cic'), dc: Math.min(2, I.r.filter(q => q[0] === 'dc').length), fuel: Math.round(clamp(600 * fr / Math.max(.5, Math.sqrt(power) * Math.max(.4, er)), 20, 2400)), wt: own ? (I.h.length - 8) * .0035 : 0 };
+    return { I, own, r0: k => sum(I, k), er, gr, mr, fr, cr, mg, gap, bh: clamp(gap / 130, .55, 1.9), nb: I.h.length, n, cic: I.r.some(q => q[0] === 'cic'), dc: Math.min(2, I.r.filter(q => q[0] === 'dc').length), own: own ? 1 : 0, fuel: Math.round(clamp(600 * fr / Math.max(.5, Math.sqrt(power) * Math.max(.4, er)), 20, 2400)), wt: own ? (I.h.length - 8) * .0035 : 0 };
   }
   const gapAt = (I, l) => { const x = clamp(l * PM, X0, X1), c = [X0, ...I.h, X1].sort((a, b) => a - b); for (let i = 1; i < c.length; i++) if (x <= c[i] && c[i] > c[i - 1]) return c[i] - c[i - 1]; return 130; };
   // 応急指揮所と居住区で、直る速さが変わる

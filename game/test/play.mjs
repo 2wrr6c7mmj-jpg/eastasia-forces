@@ -92,7 +92,12 @@ async function open(w, h, save, touch = 0) {
   await until('typeof UI!=="undefined"&&UI.ready', '表題');
   await ev('(()=>{window.__r=0;const f=W.render;W.render=(...a)=>{window.__r++;return f(...a)}})()'); // 絵を描いた回数
   if (touch) { await cmd('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: w / 2, y: 120}]}); await cmd('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); } // 画面に触れて、音も始める
-  return {ev, until, tap, bad, close};
+  // 名前に part を含むファイルを、返す関数を呼ぶまで届けない（通信が止まった時の場面）
+  const hold = async part => {
+    const q = [], f = m => { if (m.sessionId === sessionId && m.method === 'Fetch.requestPaused') q.push(m.params.requestId); }; hear.add(f); await cmd('Fetch.enable', {patterns: [{urlPattern: `*${part}*`}]});
+    return async () => { for (const requestId of q) await cmd('Fetch.continueRequest', {requestId}); hear.delete(f); await cmd('Fetch.disable'); return q.length; };
+  };
+  return {ev, until, tap, hold, bad, close};
 }
 
 // 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
@@ -159,11 +164,17 @@ const PLAY = {
   '設計室で、6 つの画面を使う': async () => {
     // 図の上を、指と同じ出来事で引く。座標は図の中の位置（px）
     const DRAG = `window.__drag=async(a,b,n=6)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:r.left+x,clientY:r.top+y}));e('pointerdown',a);for(let i=1;i<=n;i++){e('pointermove',[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);await new Promise(r=>requestAnimationFrame(r))}e('pointerup',b);await new Promise(r=>setTimeout(r,260))},0`;
+    // 1 本目の指で a から b へ引いている途中で、2 本目の指が触れる。引いた物は元に戻り、保存も元のままになる
+    const PINCH = `window.__pinch=async(a,b)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,i,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:i,pointerType:'touch',isPrimary:i===7,clientX:r.left+x,clientY:r.top+y})),f=()=>new Promise(r=>requestAnimationFrame(r));e('pointerdown',7,a);for(let i=1;i<=6;i++){e('pointermove',7,[a[0]+(b[0]-a[0])*i/6,a[1]+(b[1]-a[1])*i/6]);await f()}const o=[a[0]-120,a[1]+50];e('pointerdown',8,o);await f();e('pointermove',8,[o[0]-20,o[1]+10]);await f();e('pointerup',7,b);e('pointerup',8,o);await new Promise(r=>setTimeout(r,260));UI.yd.save()},0`;
+    const KEEP = `JSON.stringify([Yard.R,Yard.slots()[0],JSON.parse(localStorage.getItem('ashen.g')).yd[0]].map(r=>JSON.stringify([r.h,r.p,r.i,r.ar])))`;
     // 棚の字が枠からはみ出したり、下の 3 つのボタンが隠れたりしていないか
     const FIT = `(()=>{const out=[],W0=innerWidth;for(const b of document.querySelectorAll('#yard .yb button,#yard .yf button,#yard .yl button,#yard .yl p,#yard .yl h3')){const r=b.getBoundingClientRect();if(!r.width||b.closest('.ykr,.ysb'))continue;if(r.right>W0+1||r.left<-1)out.push('画面の外「'+b.textContent.slice(0,14)+'」');const g=document.createRange();g.selectNodeContents(b);const t=g.getBoundingClientRect();if(t.width&&t.right>r.right+2)out.push('はみ出す「'+b.textContent.slice(0,14)+'」')}for(const b of document.querySelectorAll('#yard .yf button')){const r=b.getBoundingClientRect();if(r.bottom>innerHeight+1||r.height<34)out.push('下のボタンが見えない')}return out})()`;
     let last; for (const [w, h] of [[390, 675], [360, 640], [667, 375]]) {
       if (last) await last.close(); const p = last = await open(w, h, {tut: 1, all: 1}), fail = m => { throw new Error(`${w}×${h}：${m}`); }, tab = async n => { await p.tap('#yard .yb', n); await wait(350); const f = await p.ev(FIT); if (f.length) fail(`${n}の画面　${f.slice(0, 2).join('、')}`); if (p.bad.length) fail(`${n}の画面　${p.bad[0]}`); };
-      await p.tap('#bYard'); await p.tap('#dlg', '始める'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); await p.ev(DRAG);
+      await p.tap('#bYard'); await p.tap('#dlg', '始める'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); await p.ev(DRAG); await p.ev(PINCH);
+      // 2 本の指：船体のつまみ、艦内の部屋、装甲。その後に足した部品が、次に引いた時に消えない
+      const pinch = async (n, at) => { await tab(n); await p.ev('UI.yd.save(),0'); const a = await p.ev(KEEP); await p.ev(at); const b = await p.ev(KEEP); if (a !== b) fail(`${n}で引いている途中に 2 本目の指が触れると、設計が元に戻らない`); };
+      if (w === 390) { await pinch('船体', "(()=>{const q=Yard._.grips().find(q=>q.id==='L');return __pinch([q.x,q.y],[q.x-50,q.y])})()"); await pinch('装甲', '(()=>{const L=Yard.lay2();return __pinch([L.cx+40,L.ys-3],[L.cx-40,L.ys-3])})()'); await pinch('艦内', "(()=>{const i=Yard.O.in.I.r.findIndex(r=>r[0]==='eng'&&r[1]>-120),q=Yard._.inAt(i);return __pinch(q,[q[0]-60,q[1]])})()"); await tab('上部'); const c0 = await p.ev('Yard.R.p.length'); await p.tap('#yard .yl', 'マスト'); await wait(300); await tab('船体'); await p.ev("(()=>{const q=Yard._.grips().find(q=>q.id==='B')||Yard._.grips()[0];return __drag([q.x,q.y],[q.x+2,q.y+2])})()"); if (await p.ev('Yard.R.p.length') !== c0 + 1) fail('2 本の指の後に足した部品が、船体を引いた時に消える'); }
       // 船体：全長のつまみを内側へ引くと、短くなる
       await tab('船体'); const L0 = await p.ev('Yard.O.d.L'); await p.ev("(()=>{const q=Yard._.grips().find(q=>q.id==='L');return __drag([q.x,q.y],[q.x-40,q.y])})()"); const L1 = await p.ev('Yard.O.d.L'); if (!(L1 < L0 - 5)) fail(`全長のつまみを引いても変わらない（${L0} → ${L1}）`);
       // 艦内：部屋を引くと動き、発射筒と砲の装填が変わる
@@ -174,6 +185,7 @@ const PLAY = {
       await tab('装甲'); await p.ev("(()=>{const L=Yard.lay2();return __drag([L.cx-30,L.ys-3],[L.cx+40,L.ys-3])})()"); const s = await p.ev('Yard.R.ar&&Yard.R.ar.s'); if (!s || !/[1-6]/.test(s) || !/0/.test(s)) fail(`装甲を塗れない（${s}）`);
       // 塗装：実物の絵が出る（真っ黒や 1 色でない）
       await tab('塗装'); await wait(1500); await p.ev('Yard._.paint()'); const ink = await p.ev("(()=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(document.querySelector('#yard canvas'),0,0,24,24);const d=x.getImageData(0,0,24,24).data;let a=255,b=0;for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;a=Math.min(a,v);b=Math.max(b,v)}return Math.round(b-a)})()"); if (ink < 40) fail(`塗装の画面に艦の絵が出ない（明るさの幅 ${ink}）`);
+      const PIC = "(()=>{Yard._.paint();const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(document.querySelector('#yard canvas'),0,0,24,24);return [...x.getImageData(0,0,24,24).data]})()", c1 = await p.ev(PIC); await p.ev("document.querySelectorAll('#yard .ycl button')[10].click(),0"); await wait(1200); const c2 = await p.ev(PIC), df = c1.reduce((q, v, i) => q + Math.abs(v - c2[i]), 0) / c1.length; if (df < .4) fail(`色を替えても、艦の絵が変わらない（差 ${df.toFixed(2)}）`);
       // 設計コード：渡して、同じ物が造れる。壊れた文字は受け付けない
       if (!await p.ev("(async()=>{const c=await Yard.pack(Yard.R),N=await Yard.unpack('これ '+c),k=r=>JSON.stringify([r.n,r.h,r.p,r.i,r.ar]);return k(N)===k(Yard.R)&&!await Yard.unpack(c.slice(0,40))&&!await Yard.unpack('違う')})()")) fail('設計コードで同じ艦が造れない');
     }
@@ -181,9 +193,14 @@ const PLAY = {
   },
   '設計した艦を、海で試してから使う': async () => {
     const p = await open(390, 675, {tut: 1, all: 1}); await p.tap('#bYard'); await p.tap('#dlg', '始める'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); await p.tap('#yard .yf', '海で試す'); await p.until('window.Trial&&Trial.on', '海で試す画面'); const go = s => p.ev(`(()=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<${s * 20};i++)UI.tick(.05)}finally{W.render=f}UI.tick(.01);return document.querySelector('#tri h3').textContent+'／'+document.querySelector('#tri .tp p').textContent})()`), out = [];
-    for (const [t, s, re] of [['全速', 25, /ノットまで/], ['面舵', 12, /一周 \d/], ['斉射', 8, /斉射.*基が向く/], ['被弾', 1, /被弾.*−\d/]]) { await p.tap('#tri .ta', t); const r = await go(s); out.push(r.replace('／', '　')); if (!re.test(r)) throw new Error(`${t}：結果が出ない（${r}）`); if (p.bad.length) throw new Error(`${t}：${p.bad[0]}`); }
-    const hp = await p.ev('Battle.P.hp/Battle.P.max'); if (!(hp < .99)) throw new Error('被弾しても船体が減らない'); await p.tap('#tri .ta', '全部直す'); if (await p.ev('Battle.P.hp<Battle.P.max')) throw new Error('全部直らない');
+    for (const [t, s, re] of [['全速', 25, /ノットまで/], ['面舵', 12, /一周 \d/], ['斉射', 8, /斉射.*基が向く/], ['被弾', 1, /被弾.*−\d/]]) { if (t === '被弾') await p.ev("window.__d=Battle.SY.demo,Battle.SY.demo=()=>'',0"); await p.tap('#tri .ta', t); const r = await go(s); out.push(r.replace('／', '　')); if (!re.test(r)) throw new Error(`${t}：結果が出ない（${r}）`); if (p.bad.length) throw new Error(`${t}：${p.bad[0]}`); }
+    const hp = await p.ev('Battle.P.hp/Battle.P.max'); if (!(hp < .99)) throw new Error('被弾しても船体が減らない'); await p.ev('Battle.SY.demo=__d,0'); await p.tap('#tri .ta', '全部直す'); if (await p.ev('Battle.P.hp<Battle.P.max')) throw new Error('全部直らない');
     await p.tap('#tri .th', '設計に戻る'); await p.until('Yard.on&&!Trial.on&&Yard.R&&Yard.Q', '設計室に戻る'); await p.tap('#yard .yf', 'この艦を使う'); await p.until("UI.mode==='chart'&&S.id.startsWith('Y-')", '作戦を選ぶ画面'); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '設計した艦'); console.log('　' + out.join('　／　')); return p;
+  },
+  '「海で試す」の読み込みをやめても、設計室に残る': async () => {
+    const p = await open(390, 675, {tut: 1, all: 1, yt: 2}); await p.tap('#bYard'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); const free = await p.hold('/m/'); await p.tap('#yard .yf', '海で試す'); await p.until("!document.getElementById('quit').hidden", '「やめる」', 40); await p.tap('#quit'); await p.until('Yard.on&&Yard.R&&Yard.Q', '設計室に戻る');
+    if (!await free()) throw new Error('読み込みを止められていない'); await wait(1800); if (await p.ev("Trial.on||!Yard.on||document.getElementById('yard').hidden||document.getElementById('yard').inert")) throw new Error('やめた後に届いた読み込みで、設計室が消えた');
+    await p.tap('#yard .yf', '海で試す'); await p.until('window.Trial&&Trial.on', 'もう一度、海で試す'); return p;
   },
   '横画面で始めて、縦画面に戻す': async () => {
     const p = await open(390, 675, {land: 1, tut: 1}, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '横画面', {real: 1});
