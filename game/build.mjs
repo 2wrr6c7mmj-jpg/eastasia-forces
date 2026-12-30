@@ -17,7 +17,7 @@ export function scripts(html) {
 }
 
 // 端末に残すファイル（遊ぶのに要る物）。住所に中身の印を付けて、中身が変わった物だけが読み直されるようにする
-const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^three\.min\.js$/;
+const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^three\.min\.js$/;
 const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
 
 export function build(out) {

@@ -62,7 +62,7 @@ const Brief = (() => {
     camTo(poseOf(i), i < 0 ? 2.6 : 1.5, 1); const re = e => { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); };
     if (!s) { const no = m.code || `第 ${m.id} 作戦`; ttl.append(el('small', { textContent: no }), Wrap.big(el('strong'), m.n), el('span', { className: 'num', textContent: [m.no, m.date].filter(Boolean).join('　') })); if (i >= N && Sea.war) ttl.append(el('em', { textContent: Sea.war(m) })); re(ttl); h2.textContent = ''; kk.textContent = ''; Snd.play(i < 0 ? 'low' : 'done', .5); if (i >= N) { const r = [...(m.ob || []), ...(m.ord || [])].find(x => x[0] === '任務'); say(r ? r[1] : m.goal || ''); } return; }
     kk.replaceChildren(el('b', { textContent: `${String(i + 1).padStart(2, '0')}/${String(N).padStart(2, '0')}` }), el('span', { textContent: `${m.n}　${s.k || ''}` })); Wrap.put(h2, s.h || ''); re(h2); for (const [k, v, un, hot] of s.r || []) { const dd = el('dd', { textContent: un ? '' : v, className: un ? 'n' + (hot ? ' hot' : '') : hot ? 'hot' : '' }); if (un) { dd.append(el('span', { textContent: v }), el('small', { textContent: un })); dd.v = v; } dl.append(el('div', {}, el('dt', { textContent: k }), dd)); }
-    if (s.img) { B.img.replaceChildren(el('img', { src: s.img, alt: '' }), el('figcaption', { textContent: s.cap || '' })); B.img.hidden = false; re(B.img); } Snd.play('radio', .8);
+    if (s.img) { B.img.replaceChildren(el('img', { src: asset(s.img), alt: '' }), el('figcaption', { textContent: s.cap || '' })); B.img.hidden = false; re(B.img); } Snd.play('radio', .8);
   }
   function tick(dt) {
     if (B.w !== VW() || B.h !== VH()) size(); B.t += dt; B.u += dt; const s = B.st[B.i], u = B.u;
