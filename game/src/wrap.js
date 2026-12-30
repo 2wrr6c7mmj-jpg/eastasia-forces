@@ -32,7 +32,7 @@ const Wrap = (() => {
     if (typeof t !== 'string') return t; const p = Array.isArray(P) ? P : parts(t); if (p.length < 2) return t; const r = document.createElement('w-r');
     for (const q of p) { const m = q.match(/^(.*?)([ 　]*)$/s); if (r.firstChild) r.append(document.createElement('wbr')); const w = document.createElement('w-p'); w.textContent = m[1]; r.append(w); if (m[2].includes('　')) { const s = document.createElement('w-s'); s.textContent = ' '; r.append(s); } else if (m[2]) r.append(m[2]); } return r;
   }
-  const put = (e, t) => { const q = t instanceof Node ? t : f(t == null ? '' : String(t)); typeof q === 'string' ? e.textContent = q : e.replaceChildren(q); return e; };
+  const put = (e, t, P) => { const q = t instanceof Node ? t : f(t == null ? '' : String(t), P); typeof q === 'string' ? e.textContent = q : e.replaceChildren(q); return e; };
   // 大きな題字：長い語は、漢字とカタカナの境いでも分け、いちばん長い分が 1 行に入る大きさにする（--n）
   const len = q => Array.from(q.trim()).reduce((n, c) => n + (/[ -~]/.test(c) ? .5 : 1), 0), big = (e, t) => { const p = parts(t).flatMap(q => len(q) < 6 ? [q] : q.split(/(?<=[一-龠々])(?=[ァ-ヶ][ァ-ヶー])|(?<=[ァ-ヶー])(?=[一-龠]{2})/)), q = f(t, p); typeof q === 'string' ? e.textContent = q : e.replaceChildren(q); e.style.setProperty('--n', Math.max(...p.map(len))); return e; };
   const wm = new Map(); let g = null;

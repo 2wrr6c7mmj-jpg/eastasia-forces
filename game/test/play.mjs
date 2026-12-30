@@ -206,6 +206,18 @@ const PLAY = {
     out.push(await use(p, 'hat', 1, `for(let i=0;i<900&&!Battle.E.some(e=>e.k==='u'&&!e.dead);i++)Battle.step(.05);const u=Battle.E.find(e=>e.k==='u'&&!e.dead);if(!u)return {no:'潜水艦が来ない'};Object.assign(u,{det:1.25,hold:60,ex:u.x,ez:u.z});Battle.step(.05);${run('hat')}`));
     console.log('　' + out.join('　／　')); return p;
   },
+  '特殊攻撃の説明と結果が、ほかの表示に重ならない': async () => {
+    // 説明の 1 行（spx）・結果の帯（spr）・故障の一覧（dmg）・ヒント（tip）が重なる所と、帯からはみ出す字を集める
+    const MEET = `(()=>{const $=id=>document.getElementById(id),see=e=>{if(!e||e.hidden||!e.textContent.trim())return null;const s=getComputedStyle(e),b=e.getBoundingClientRect();return s.display==='none'||s.visibility==='hidden'||+s.opacity<.05||!b.width?null:b};
+      window.__meet=(sec,o)=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<sec*10&&Battle.B&&!Battle.B.over;i++){Battle.P.hp=Battle.P.max;UI.tick(.1);const q=['spx','spr','dmg','tip'].map(k=>[k,see($(k))]).filter(a=>a[1]);for(const[k]of q)o.seen[k]=1;q.forEach(([k,a],n)=>q.slice(n+1).forEach(([l,b])=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)o.bad[k+' と '+l]=1}));const r=see($('spr'));if(r)for(const e of $('spr').querySelectorAll('w-p,b,small,p'))if(e.getBoundingClientRect().right>r.right+1)o.bad['帯からはみ出す「'+e.textContent+'」']=1}}finally{W.render=f}return o}})(),0`;
+    let last; const seen = {}; for (const [w, h] of [[390, 844], [360, 640], [667, 375]]) {
+      if (last) await last.close(); const p = last = await open(w, h), o = async (n, js) => { const r = await p.ev(js); Object.assign(seen, r.seen); const b = Object.keys(r.bad); if (b.length) throw new Error(`${w}×${h} の${n}：${b.slice(0, 3).join('、')}`); };
+      await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev(MEET); await o('作戦 1 の初め', '__meet(45,{seen:{},bad:{}})');
+      await p.ev('Battle.stop(),S.all=1,UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); await o('TOT', "(()=>{const o={seen:{},bad:{}};for(let i=0;i<80&&Coop.best()!=='tot';i++)__meet(1,o);Battle.B.co=3;if(!Coop.run('tot'))o.bad['TOT が始まらない']=1;return __meet(16,o)})()");
+      for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
+    }
+    for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
+  },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
     for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`); } catch (e) { ng.push(e.message); } await p.close(); }
