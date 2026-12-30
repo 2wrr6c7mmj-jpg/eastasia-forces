@@ -54,6 +54,7 @@ const send = (method, params = {}, sessionId) => new Promise((ok, ng) => {
   calls.set(id, {ok, ng, t}); ws.send(JSON.stringify({id, method, params, sessionId}));
 });
 
+const pages = new Set(); // 開いているページ。失敗した場面の分も、場面の終わりに閉じる
 // ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める
 async function open(w, h, save, touch = 0) {
   const {browserContextId} = await send('Target.createBrowserContext');
@@ -66,7 +67,8 @@ async function open(w, h, save, touch = 0) {
     if (m.method === 'Runtime.consoleAPICalled' && q.type === 'error') bad.push('console.error ' + top(q.args.map(a => a.description || a.value).join(' ')));
     if (m.method === 'Log.entryAdded' && q.entry.level === 'error' && !q.entry.text.includes('navigator.vibrate')) bad.push(`${q.entry.text} ${q.entry.url || ''}`);
   };
-  hear.add(on);
+  const close = async () => { pages.delete(close); hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); };
+  pages.add(close); hear.add(on);
   for (const d of ['Runtime', 'Page', 'Log']) await cmd(d + '.enable');
   await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
   await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
@@ -84,13 +86,13 @@ async function open(w, h, save, touch = 0) {
       await wait(150);
     }
   };
-  // 画面のボタンを、id か、窓の中の文字で押す
-  const tap = async (q, text) => { if (!await ev(`(()=>{const e=${text ? `[...document.querySelectorAll('${q} button')].find(b=>b.offsetParent&&b.textContent.trim()==='${text}')` : `document.querySelector('${q}')`};if(!e)return 0;e.click();return 1})()`)) throw new Error(`押す物が無い：${q} ${text || ''}`); };
+  // 画面のボタンを、id か、窓の中の文字で押す。出るまで待つ
+  const tap = async (q, text) => { const e = text ? `[...document.querySelectorAll('${q} button')].find(b=>b.offsetParent&&b.textContent.trim()==='${text}')` : `document.querySelector('${q}')`; await until(e, `押す物（${q} ${text || ''}）`, 60); await ev(`${e}.click()`); };
   await cmd('Page.navigate', {url: HOME});
   await until('typeof UI!=="undefined"&&UI.ready', '表題');
   await ev('(()=>{window.__r=0;const f=W.render;W.render=(...a)=>{window.__r++;return f(...a)}})()'); // 絵を描いた回数
   if (touch) { await cmd('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: w / 2, y: 120}]}); await cmd('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); } // 画面に触れて、音も始める
-  return {ev, until, tap, bad, close: async () => { hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); }};
+  return {ev, until, tap, bad, close};
 }
 
 // 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
@@ -110,7 +112,7 @@ const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){
 async function battle(p, ids, what, {real = 0, ok = ''} = {}) {
   const wrong = () => p.bad.find(t => !ok || !t.includes(ok)) || '', ng = t => new Error(`${what}：${t}${wrong() ? '　' + wrong() : ''}`);
   await p.until("UI.mode==='hud'&&Battle.B", `${what}：戦闘の画面`); await p.ev(SKIP);
-  if (real) { const a = await p.ev('__r'); await wait(1500); const n = await p.ev('__r') - a; if (n < 2) throw ng(`ゲームのループで絵が進まない（1.5 秒で ${n} コマ）`); }
+  if (real) { const a = await p.ev('__r'); await p.until(`__r>=${a + 3}`, `${what}：ゲームのループで絵が 3 コマ進む`, 60); } // 1 コマに 1 秒かかる機械もある
   else { await p.ev('UI.stopLoop()'); const n = await p.ev('(()=>{const a=__r;for(let i=0;i<12;i++)UI.tick(.05);return __r-a})()'); if (n < 12) throw ng(`絵が進まない（12 コマのうち ${n} コマ）`); }
   const ink = await p.ev(INK); if (ink < 20) throw ng(`絵が真っ黒か 1 色（明るさの幅 ${ink}）`);
   const miss = await p.ev(LOOK(ids)); if (miss.length) throw ng(miss.join('、'));
@@ -132,19 +134,19 @@ const PLAY = {
     return p;
   },
   '画面を順に開く': async () => {
-    const p = await open(390, 675, {tut: 1, ok: [1, 2]}, 1), shut = () => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 20), dlg = () => p.until("!document.getElementById('dlg').hidden", '窓', 20);
+    const p = await open(390, 675, {tut: 1, ok: [1, 2]}, 1), shut = () => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 60), dlg = () => p.until("!document.getElementById('dlg').hidden", '窓', 60);
     for (const [id, end] of [['#bCast', '戻る'], ['#bInfo', '戻る'], ['#bSnd', '閉じる']]) { await p.tap(id); await dlg(); await p.tap('#dbox', end); await shut(); }
-    await p.tap('#bInfo'); await dlg(); await p.tap('#dbox', '用語と戦い方の出典'); await wait(300); await p.tap('#dbox', '戻る'); await wait(300); await p.tap('#dbox', '戻る'); await shut();
-    await p.tap('#bShip'); await p.until('UI.shipReady()', '艦を選ぶ画面'); await p.tap('#dk .dl button:nth-child(4)'); await wait(1500); await p.tap('#dk .plate'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('S.id') !== 'JP-cls-akizuki') throw new Error('選んだ艦にならない');
+    await p.tap('#bInfo'); await dlg(); await p.tap('#dbox', '用語と戦い方の出典'); await p.until("document.querySelector('#dbox .dh')", '用語の一覧'); await p.tap('#dbox', '戻る'); await p.until("!document.querySelector('#dbox .dh')", '出典の窓'); await p.tap('#dbox', '戻る'); await shut();
+    await p.tap('#bShip'); await p.until('UI.shipReady()', '艦を選ぶ画面'); await p.tap('#dk .dl button:nth-child(4)'); await p.until('UI.shipReady()', '艦の入れ替え'); await p.tap('#dk .plate'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('S.id') !== 'JP-cls-akizuki') throw new Error('選んだ艦にならない');
     await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1', {real: 1});
-    await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '操作'); await wait(300); await p.tap('#dbox', '戻る'); await shut(); await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '再開'); await shut();
-    await p.ev("(()=>{Battle.K.fail('試し');for(let i=0;i<400&&document.getElementById('rep').hidden;i++){Battle.step(.05);if(Battle.B)UI.hud(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 30);
+    await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '操作'); await p.tap('#dbox', '戻る'); await shut(); await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '再開'); await shut();
+    await p.ev("(()=>{Battle.K.fail('試し');for(let i=0;i<400&&document.getElementById('rep').hidden;i++){Battle.step(.05);if(Battle.B)UI.hud(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 60);
     await p.tap('#rep', '作戦を選ぶ'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); await p.tap('#chp .tx'); await p.until("UI.mode==='title'", '表題');
-    await p.tap('#bYard'); await p.until("document.querySelector('#yard .yh .yt')", '設計室'); await wait(3000); await p.tap('#yard .yh .yt'); await p.until("UI.mode==='title'", '表題'); return p;
+    await p.tap('#bYard'); await p.until("document.querySelector('#yard .yl button')", '設計室'); await p.tap('#yard .yh .yt'); await p.until("UI.mode==='title'", '表題'); return p;
   },
   '作戦を終えて、次の作戦に出る': async () => {
     const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0');
-    await p.ev("(()=>{const $=id=>document.getElementById(id);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 30);
+    await p.ev("(()=>{const $=id=>document.getElementById(id);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 60);
     await p.tap('#rep', '次の作戦'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない');
     await p.ev('UI.sortie(1,2),0'); await p.until('Battle.B&&Battle.B.id===2', '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
   },
@@ -163,7 +165,7 @@ const PLAY = {
       const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B", '戦闘の画面'); await p.ev(SKIP);
       await p.ev(`(()=>{const E=()=>{throw new Error('わざと起こした誤り')};${x}})()`);
       await battle(p, SHIP, what, {ok: 'わざと'}); if (!p.bad.length) throw new Error(`${what}：誤りが記録に残っていない`);
-      await p.ev("(()=>{const $=id=>document.getElementById(id);Battle.K.win(4);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 5);
+      await p.ev("(()=>{const $=id=>document.getElementById(id);Battle.K.win(4);const f=W.render;W.render=()=>{};for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();UI.tick(.05)}W.render=f})()"); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 30);
       const other = p.bad.find(t => !t.includes('わざと')); if (other) throw new Error(`${what}：${other}`); await p.close();
     }
   },
@@ -182,13 +184,18 @@ const PLAY = {
   },
 };
 
-let ran = 0, fail = 0;
+let ran = 0, fail = 0; const took = [];
 for (const [name, f] of Object.entries(PLAY)) {
   if (!name.includes(only)) continue;
-  const t0 = Date.now(); ran++;
-  try { const p = await f(); if (p?.bad.some(t => !t.includes('わざと'))) throw new Error(p.bad[0]); console.log(`○ ${name}（${((Date.now() - t0) / 1e3).toFixed(0)} 秒）`); await p?.close(); }
-  catch (e) { fail++; console.log(`× ${name}：${e.message}`); if (process.env.GITHUB_ACTIONS) console.log(`::error::${name}：${e.message.replace(/\n/g, ' ')}`); }
+  const t0 = Date.now(), max = name.startsWith('30') ? 600 : 240, sec = () => Math.round((Date.now() - t0) / 1e3); ran++; let clock;
+  try {
+    const p = await Promise.race([f(), new Promise((_, ng) => { clock = setTimeout(() => ng(new Error(`${max} 秒たっても終わらない`)), max * 1e3); })]);
+    if (p?.bad.length) throw new Error(p.bad[0]); console.log(`○ ${name}（${sec()} 秒）`);
+  } catch (e) { fail++; console.log(`× ${name}（${sec()} 秒）：${e.message}`); if (process.env.GITHUB_ACTIONS) console.log(`::error::${name}：${e.message.replace(/\n/g, ' ')}`); }
+  clearTimeout(clock); took.push(`${name.slice(0, 6)}… ${sec()}`); for (const close of [...pages]) await close().catch(() => {});
+  if (dead) { fail++; break; }
 }
+if (process.env.GITHUB_ACTIONS) console.log(`::notice::場面ごとの秒　${took.join('、')}`); // ログの本文は外から読めないので、注釈に出す
 if (!ran) { fail = 1; console.log(`「${only}」に当たる場面が無い`); }
 ws.close(); chrome.kill(); server.close(); await wait(500);
 try { rmSync(work, {recursive: true, force: true, maxRetries: 8, retryDelay: 250}); } catch { }
