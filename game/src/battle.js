@@ -250,7 +250,7 @@ const Battle = (() => {
   const outro = () => !!(B && B.tEnd && !B.sh && (B.win || !B.over)); function finish() { if (!outro()) return; timers = []; sh = []; ms = []; W.dim?.(1); P.s.root.visible = true; if (!B.over) win(0); B.ot = 99; }
   // 作戦や敵の処理で誤りが出ても、カメラと勝ち負けの決着は進める。進めないと、止まった画面から出られない
   function step(dt0) {
-    if (!B) return; if (B.sh) timers.length = 0; let dt = dt0; if (B.sl > 0) { B.sl -= dt0; dt *= .35; } B.t += dt; B.pt += dt; const b = B; try { act(dt, b); } finally { if (B === b) settle(dt, dt0); }
+    if (!B) return; if (B.sh) timers.length = 0; let dt = dt0; if (B.sl > 0) { B.sl -= dt0; dt *= .35; } B.t += dt; B.pt += dt; const b = B; let bad = null; try { act(dt, b); } catch (e) { bad = e; } if (B === b) try { settle(dt, dt0); } catch (e) { bad ||= e; } if (bad) throw bad; // 先に起きた方を知らせる
   }
   function act(dt, b) {
     B.fl = Math.max(0, B.fl - dt * 2.1); W.U.uFl.value[0].w = B.fl * B.fl * (B.night ? 1.1 : .22); for (let n = 0; n < timers.length; n++) { const t = timers[n]; t.t -= dt; if (t.t <= 0) { timers.splice(n--, 1); t.f(); if (B !== b) return; } }
@@ -259,8 +259,7 @@ const Battle = (() => {
     for (let n = ev.length - 1; n >= 0; n--) { const e = ev[n]; e.t += dt; e.vy -= (e.big ? 26 : 42) * dt; const p = e.o.position; p.x += e.vx * dt; p.y += e.vy * dt; p.z += e.vz * dt; e.o.rotation.x += e.rx * dt; e.o.rotation.z += e.rz * dt; if (Math.random() < .5) { fx.puff(p.x, p.y, p.z, W.C.smoke, e.big ? 13 : 3, e.big ? 3 : 1); if (e.big) fx.dot(p.x + rnd(-12, 12), p.y, p.z + rnd(-12, 12), W.C.fire, 14, .3); } if (p.y < (e.big ? -20 : 0)) { e.big ? (fx.column(p.x, p.z, 1), Snd.at('column', p.x, p.z, 1)) : fx.splash(p.x, p.z, 2); W.scene.remove(e.o); ev.splice(n, 1); } }
   }
   function settle(dt, dt0) {
-    for (const e of E) if (e.gone && e !== Y) e.s.dispose(); for (const f of F) if (f.gone) f.s.root.visible = false; E = E.filter(e => !e.gone || e === Y); if ((B.tt += dt) > .6) { B.tt = 0; if (!B.over && !(B.cine && B.cine.hold)) B.trk.push([P.x, P.z, ...E.filter(e => !e.dead && !(e === Y && Y.hid)).flatMap(e => [e.x, e.z])]); } 
-    try { Snd.engine(P.v / 45); camera(dt); } finally { if (B.over) { B.ot += dt0; try { if (B.win) M.after?.(dt); } finally { if (B && B.ot > (B.win ? 9 : 4.5) && !B.sh) { B.sh = 1; UI.result(B, P); } } } }
+    try { for (const e of E) if (e.gone && e !== Y) e.s.dispose(); for (const f of F) if (f.gone) f.s.root.visible = false; E = E.filter(e => !e.gone || e === Y); if ((B.tt += dt) > .6) { B.tt = 0; if (!B.over && !(B.cine && B.cine.hold)) B.trk.push([P.x, P.z, ...E.filter(e => !e.dead && !(e === Y && Y.hid)).flatMap(e => [e.x, e.z])]); }  Snd.engine(P.v / 45); } finally { try { camera(dt); } finally { if (B.over) { B.ot += dt0; try { if (B.win) M.after?.(dt); } finally { if (B && B.ot > (B.win ? 9 : 4.5) && !B.sh) { B.sh = 1; UI.result(B, P); } } } } }
   }
   // 大きめの弾を高く撃つ。着弾の予想円が出る
   function lob(e, i, tx, tz, o = {}) { { const g = (o.T || clamp(Math.hypot(tx - e.x, tz - e.z) / 430, 3.2, 7)) * .32; tx += P.vx * g; tz += P.vz * g; const b = K.bias(); tx += b[0]; tz += b[1]; } const [mx, my, mz] = muzzle(i), D = Math.hypot(tx - mx, tz - mz), T0 = (o.T || clamp(D / 430, 3.2, 7)) * 1.4 * DF().rt, n = o.n || 3; for (let k = 0; k < n; k++) { const b = k * 2.4 + rnd(6), r = Math.sqrt((k + .5) / n) * (o.r || 40) * .75; shell({ sx: mx, sy: my, sz: mz, ex: tx + Math.cos(b) * r, ey: 0, ez: tz + Math.sin(b) * r, T: T0 * rnd(.97, 1.03), H: D * .12, v: D / T0, dmg: 1, big: 1, dm: o.dm || .3, ck: o.ck || .4, cal: 203, w: 3 }); } fx.muzzle(mx, my, mz, (tx - mx) / D, (tz - mz) / D, 2.6); Snd.at('gun', mx, mz, 1.8); rings.push({ x: tx, z: tz, r: (o.r || 40) * .75 + 10, t: 0, T: T0 }); return T0; }

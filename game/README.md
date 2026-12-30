@@ -5,7 +5,7 @@
 - `src/`：公開するファイル。`index.html` に並んだ順に js を読む。描画は three.js r147（同梱）。サーバーも外の部品も使わず、進み具合は端末の中（localStorage）にだけ残る。
 - `build.mjs`：js を 1 つにつないで中身で決まる名前にし、出す形を組み立てる。`node game/build.mjs <出す先>`。
 - `test/game.test.mjs`：文法、足りないファイル、利用条件の表示、身元の混入を確かめる。`node --test game/test/*.test.mjs`。
-- `test/play.mjs`：本物の Chrome で遊び始めて、右手のボタンが画面の中に出て働くこと、絵が進んで真っ黒でないこと、誤りが出ないことを見る（初めて来た人、画面を順に開く、結果から次の作戦へ、設計室の艦、向きの切り替え、一部が壊れた時、空母、空母打撃群、30 作戦の始まり。約 5 分）。`CHROME_BIN=<Chrome の場所> node game/test/play.mjs [場面の名前の一部]`。公開中のページは `--url https://fleet-in-being.pages.dev/` で見る。
+- `test/play.mjs`：本物の Chrome で遊び始めて、右手のボタンが画面の中に出て働くこと、絵が進んで真っ黒でないこと、誤りが出ないことを見る（初めて来た人、画面を順に開く、結果から次の作戦へ、設計室の艦、向きの切り替え、一部が壊れた時、空母、空母打撃群、30 作戦の始まり。4〜6 分）。`CHROME_BIN=<Chrome の場所> node game/test/play.mjs [場面の名前の一部]`。公開中のページは `--url https://fleet-in-being.pages.dev/` で見る。
 - どちらの試験も、PR と公開の前に `game.yml` で回る。Chrome や環境の都合だけで落ちる時は、`game.yml` を手で起動して `skip_play` を入れると、ブラウザの試験を飛ばして出せる。戦力データベースの試験（`npm test`）には入れない。
 - 公開：main に入ると `.github/workflows/game.yml` が Cloudflare Pages の `fleet-in-being` へ直接アップロードする。戦力データベースのサイトの公開とは別。
 

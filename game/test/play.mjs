@@ -113,7 +113,8 @@ async function battle(p, ids, what, {real = 0, ok = ''} = {}) {
   const wrong = () => p.bad.find(t => !ok || !t.includes(ok)) || '', ng = t => new Error(`${what}：${t}${wrong() ? '　' + wrong() : ''}`);
   await p.until("UI.mode==='hud'&&Battle.B", `${what}：戦闘の画面`); await p.ev(SKIP);
   if (real) { const a = await p.ev('__r'); await p.until(`__r>=${a + 3}`, `${what}：ゲームのループで絵が 3 コマ進む`, 60); } // 1 コマに 1 秒かかる機械もある
-  else { await p.ev('UI.stopLoop()'); const n = await p.ev('(()=>{const a=__r;for(let i=0;i<12;i++)UI.tick(.05);return __r-a})()'); if (n < 12) throw ng(`絵が進まない（12 コマのうち ${n} コマ）`); }
+  else { await p.ev('UI.stopLoop()'); // 12 コマは描く手前まで進めて数え、本当に描くのは下の INK の 1 回だけ（描画の遅い機械では 1 コマに 1 秒かかる）
+    const n = await p.ev('(()=>{const f=W.render;let n=0;W.render=()=>{n++};try{for(let i=0;i<12;i++)UI.tick(.05)}finally{W.render=f}return n})()'); if (n < 12) throw ng(`絵が進まない（12 コマのうち ${n} コマ）`); }
   const ink = await p.ev(INK); if (ink < 20) throw ng(`絵が真っ黒か 1 色（明るさの幅 ${ink}）`);
   const miss = await p.ev(LOOK(ids)); if (miss.length) throw ng(miss.join('、'));
   if (wrong()) throw ng('誤りが出た');
