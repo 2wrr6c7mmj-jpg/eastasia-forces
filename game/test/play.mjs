@@ -58,7 +58,7 @@ const send = (method, params = {}, sessionId) => new Promise((ok, ng) => {
 
 const pages = new Set(); // 開いているページ。失敗した場面の分も、場面の終わりに閉じる
 // ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める
-async function open(w, h, save, touch = 0) {
+async function open(w, h, save, touch = 0, keep = 0) {
   const {browserContextId} = await send('Target.createBrowserContext');
   const {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId});
   const {sessionId} = await send('Target.attachToTarget', {targetId, flatten: true});
@@ -71,7 +71,9 @@ async function open(w, h, save, touch = 0) {
   };
   const close = async () => { pages.delete(close); hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); };
   pages.add(close); hear.add(on);
-  for (const d of ['Runtime', 'Page', 'Log']) await cmd(d + '.enable');
+  for (const d of ['Runtime', 'Page', 'Log', 'Network']) await cmd(d + '.enable');
+  // 端末に残す仕組み（sw.js）は、それを見る場面（keep）だけで動かす。動いていると、hold で通信を止められない
+  if (!keep) await cmd('Network.setBypassServiceWorker', {bypass: true});
   await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
   await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
   const mem = save && JSON.stringify(JSON.stringify({v: 3, ok: [], bs: {}, sb: {}, ...save}));
@@ -270,7 +272,7 @@ const PLAY = {
   '電波が無くても遊べて、進み具合を移せる': async () => {
     if (live) return; // 公開中のページは、電波を切った形を作れない
     // 同じ置き場（端末）で、ページを開き直す
-    const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), first = await open(390, 675, {ok: [1, 2], bs: {1: 5000}, tut: 1, all: 1}); let p = first;
+    const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), first = await open(390, 675, {ok: [1, 2], bs: {1: 5000}, tut: 1, all: 1}, 0, 1); let p = first;
     const again = async what => { await p.go(HOME); await busy(p, 'typeof UI!=="undefined"&&UI.ready', what); };
     await busy(p, 'navigator.serviceWorker.controller', '残す仕組みが動き始める'); await again('2 回目に開く');
     await p.tap('#bSnd'); await p.tap(box, 'アプリのように使う'); await p.tap(box, '全部入れる'); await busy(p, "document.querySelector('#dbox').textContent.includes('入っている。電波の無い所でも')", '全部入れる');
