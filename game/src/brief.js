@@ -5,7 +5,7 @@ const Brief = (() => {
   const my = a => Math.log(Math.tan(Math.PI / 4 + a * RAD / 2)) / RAD, unmy = y => Math.atan(Math.sinh(y * RAD)) / RAD, R0 = s => { let n = s * 7919 + 17; return () => (n = n * 16807 % 2147483647) / 2147483647; };
   const deg = (v, ax) => { const m = Math.round(Math.abs(v) * 60); return `${String(m / 60 | 0).padStart(ax ? 3 : 2, '0')}°${String(m % 60).padStart(2, '0')}′${ax ? 'E' : 'N'}`; };
   // ───────── 地図
-  let EA = null, load; const need = () => load ||= fetch('m/ea.json').then(r => { if (!r.ok) throw Error('ea'); return r.json(); }).then(j => {
+  let EA = null, load; const need = () => load ||= fetch(asset('m/ea.json')).then(r => { if (!r.ok) throw Error('ea'); return r.json(); }).then(j => {
     const q = 1 / j.q, ring = a => { const p = new Float32Array(a.length); let x = 0, y = 0, b = [1e9, -1e9, 1e9, -1e9]; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; p[i] = x * q; p[i + 1] = my(y * q); b = [Math.min(b[0], p[i]), Math.max(b[1], p[i]), Math.min(b[2], p[i + 1]), Math.max(b[3], p[i + 1])]; } p.b = b; return p; }, pt = a => { const p = new Float32Array(a.length); for (let i = 0; i < a.length; i += 2) { p[i] = a[i] * q; p[i + 1] = a[i + 1] * q; } return p; };
     EA = { c: j.c.map(ring), h: pt(j.h), f: pt(j.f), n: pt(j.n), d: j.d.map(a => { const p = ring(a.slice(1)); p.k = a[0]; return p; }) }; EA.my = a => my(a);
   }).catch(e => { console.warn(e); load = null; EA ||= { c: [], h: [], f: [], n: [], d: [], my: a => my(a) }; setTimeout(() => { if (B) need(); }, 4000); }); // 読めない間も、地図の無いまま話を進め、少し待ってまた読む

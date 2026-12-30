@@ -56,7 +56,7 @@ const Flight = (() => {
     if (red === 10) { b.skin([[2.2, .9], [-1, 1]].map(([x, w]) => [[x, .77, -w * .4], [x, .8, 0], [x, .77, w * .4], [x, .72, 0]]), 10); }
   }
   let META = null, wt = null, cloud = null;
-  const load = () => wt ||= fetch('m/csgair.json').then(r => { if (!r.ok) throw Error('csgair'); return r.json(); }).then(async q => {
+  const load = () => wt ||= fetch(asset('m/csgair.json')).then(r => { if (!r.ok) throw Error('csgair'); return r.json(); }).then(async q => {
     META = q.m; const d = {}, G1 = '#78838a', COL = { fa18: G1, ea18: G1, f35: '#5d666c', j15: '#73818b', j35: '#596268', e2: '#838d92', kj6: '#838d92', mh60: '#7a858a', sh60: '#848e93', z20: '#7c868b' }, c = {}; for (const k in q.g) { d[k] = W.geo(q.g[k]); const b = k.replace(/[lgd]$/, ''); c[k] = { pat: 0, col: COL[k] || COL[b] || G1 }; await 0; }
     d.rotor = W.blt(b => { for (let i = 0; i < 4; i++) b.at(0, 0, 0, { ry: i / 4 * TAU }, b => b.box(.3, 8.1, -.04, .04, -.24, .24, 7)); }); for (const k in SH) d[k] = W.blt(SH[k]); Object.assign(c, { ya: { pat: 0, col: '#575e52' }, yo: { pat: 0, col: '#33383b' }, ab: { pat: 0, col: '#585a4b' }, ku: { pat: 0, col: '#4c5450' }, yu: { pat: 0, col: '#4a4d46' }, hi: { pat: 0, col: '#676e68' } });
     for (const k in d) d[k].userData.csg = k; W.props(d, c); W.scene.traverse(o => { if (o.isInstancedMesh && o.geometry.userData.csg) { o.castShadow = true; o.receiveShadow = o.geometry.userData.csg.length > 2; o.renderOrder = 0; } });

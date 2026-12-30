@@ -23,12 +23,12 @@ const Cast = (() => {
   // 艦長が死んだあとは、「ポラリス 6」の名札の横に、空いた椅子が出る
   const who = (n, at) => { const c = WHO[n] || {}, B = typeof Battle !== 'undefined' && Battle.B, id = at ?? (B ? B.id : 0); if (n === 'ポラリス 6' && (id > 1 || B && B.gone6)) return { ...c, r: '艦長', a: 'chair' }; if (n === 'シリウス 6' && id > 19 && id < 25) return { ...c, r: '同乗中', n: '艦橋' }; if (n === 'ハウンド 1' && (id > 23 || id === 23 && B && B.ph === 3)) return { ...c, r: '元 連邦の駆逐隊長', n: '艦橋', x: 0 }; if (n === 'アルゴス 21' && id > 12) return { ...c, r: '管制員', n: '艦橋', a: 'sable', t: 'ポラリス 6 の娘。早期警戒機を撃墜された後、転属を願い出てポラリスに乗った。いまは艦橋で、敵の数と位置を報告している。' }; return c; };
   function face(n) {
-    const a = who(n).a; if (!a) return null; if (a !== 'wave') { const i = new Image(); i.src = `who/${a}.webp`; i.alt = ''; i.className = 'fc'; return i; }
+    const a = who(n).a; if (!a) return null; if (a !== 'wave') { const i = new Image(); i.src = asset(`who/${a}.webp`); i.alt = ''; i.className = 'fc'; return i; }
     const d = document.createElement('div'); d.className = 'fc wv'; for (let i = 0; i < 17; i++) { const b = document.createElement('i'); b.style.cssText = `height:${12 + 66 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * .7 + .4))}%;animation-delay:${-(i * .17 % 1)}s`; d.append(b); } return d;
   }
   // 艦橋の場面：窓だけ透けた写真を手前に置き、外は 3D の海をそのまま見せる
-  let el = null, name = '', t = 0; const load = n => { for (const k of n) new Image().src = `who/${k}-${VW() > VH() ? 'l' : 'p'}.webp`; };
-  function stage(host, n) { name = n || ''; host.replaceChildren(); el = null; if (!n) return; el = document.createElement('div'); el.className = 'shot'; el.style.backgroundImage = `url(who/${n}-${VW() > VH() ? 'l' : 'p'}.webp)`; host.append(el); step(0, 0); }
+  let el = null, name = '', t = 0; const load = n => { for (const k of n) new Image().src = asset(`who/${k}-${VW() > VH() ? 'l' : 'p'}.webp`); };
+  function stage(host, n) { name = n || ''; host.replaceChildren(); el = null; if (!n) return; el = document.createElement('div'); el.className = 'shot'; el.style.backgroundImage = `url(${asset(`who/${n}-${VW() > VH() ? 'l' : 'p'}.webp`)})`; host.append(el); step(0, 0); }
   function step(dt, roll) { if (!el) return; t += dt; el.style.transform = `translate(${(Math.sin(t * .5) * 2.4 - roll * 90).toFixed(2)}px,${(Math.sin(t * .83 + 1) * 1.9).toFixed(2)}px) rotate(${(roll * 9 + Math.sin(t * .37) * .12).toFixed(3)}deg) scale(1.05)`; }
   return { WHO, who, face, stage, step, load, get on() { return name; } };
 })();

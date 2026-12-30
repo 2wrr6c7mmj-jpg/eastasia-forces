@@ -19,7 +19,9 @@ if (!given && !live) (await import('../build.mjs')).build(dist);
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8'};
 const heads = () => Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n\n')[0].split('\n').slice(1).filter(Boolean).map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
 const head = live ? {} : heads();
+let cut = 0; // 1 にすると、電波が切れたのと同じになる
 const server = createServer((q, s) => {
+  if (cut) return q.socket.destroy();
   const f = join(dist, normalize(decodeURIComponent(q.url.split('?')[0])));
   const p = existsSync(f) && statSync(f).isDirectory() ? join(f, 'index.html') : f;
   if (!existsSync(p)) return s.writeHead(404).end();
@@ -97,7 +99,8 @@ async function open(w, h, save, touch = 0) {
     const q = [], f = m => { if (m.sessionId === sessionId && m.method === 'Fetch.requestPaused') q.push(m.params.requestId); }; hear.add(f); await cmd('Fetch.enable', {patterns: [{urlPattern: `*${part}*`}]});
     return async () => { for (const requestId of q) await cmd('Fetch.continueRequest', {requestId}); hear.delete(f); await cmd('Fetch.disable'); return q.length; };
   };
-  return {ev, until, tap, hold, bad, close};
+  const go = url => cmd('Page.navigate', {url});
+  return {ev, until, tap, hold, go, bad, close};
 }
 
 // 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
@@ -263,6 +266,28 @@ const PLAY = {
       for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
     }
     for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
+  },
+  '電波が無くても遊べて、進み具合を移せる': async () => {
+    if (live) return; // 公開中のページは、電波を切った形を作れない
+    // 同じ置き場（端末）で、ページを開き直す
+    const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), first = await open(390, 675, {ok: [1, 2], bs: {1: 5000}, tut: 1, all: 1}); let p = first;
+    const again = async what => { await p.go(HOME); await busy(p, 'typeof UI!=="undefined"&&UI.ready', what); };
+    await busy(p, 'navigator.serviceWorker.controller', '残す仕組みが動き始める'); await again('2 回目に開く');
+    await p.tap('#bSnd'); await p.tap(box, 'アプリのように使う'); await p.tap(box, '全部入れる'); await busy(p, "document.querySelector('#dbox').textContent.includes('入っている。電波の無い所でも')", '全部入れる');
+    if (await p.ev('App.left().then(l=>l.length)')) throw new Error('入れ終わったのに、残りがある');
+    await p.tap(box, '書き出す'); await busy(p, "/^FIBS[01]-/.test(document.querySelector('#dbox textarea').value)", '進み具合のコード'); const code = await p.ev("document.querySelector('#dbox textarea').value");
+    cut = 1;
+    try {
+      await again('電波が切れた後に開く'); if (await p.ev('S.ok.length') !== 2) throw new Error('進み具合が残っていない');
+      await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '電波が切れた後の作戦 2', {ok: 'icon-192.png'});
+      const miss = await p.ev(`Promise.all(Object.keys(asset.v).map(k=>fetch(asset(k)).then(r=>r.ok?0:k,()=>k))).then(l=>l.filter(Boolean).slice(0,3))`); if (miss.length) throw new Error('残っていないファイル：' + miss.join('、'));
+    } finally { cut = 0; }
+    p.bad.length = 0; // 電波が切れている間に、新しいページを読みに行って失敗した分
+    // 別の端末：途中で切れたコードは受け取らず、正しいコードは、前後に字が付いていても読む
+    const q = await open(390, 675); await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む'); const put = t => q.ev(`document.querySelector('#dbox textarea').value=${JSON.stringify(t)}`);
+    await put(code.slice(0, 120)); await q.tap(box, '読み込む'); await busy(q, "document.querySelector('#dbox').textContent.includes('読めない')", '途中で切れたコードを断る'); if (await q.ev('S.ok.length')) throw new Error('途中で切れたコードを読んだ');
+    if (await q.ev(`App.clean({v:S.v,ok:[1],__proto__x:1,id:'<b>',yd:[{h:'x'}],deep:{a:{b:{c:{d:{e:{f:{g:{h:1}}}}}}}}})!==null`)) throw new Error('形の違うコードを読んだ');
+    await put(`送ります　${code} です`); await q.tap(box, '読み込む'); await busy(q, 'typeof UI!=="undefined"&&UI.ready&&S.ok.length===2&&S.bs[1]===5000', '読み込んだ進み具合で始まる'); return q;
   },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
