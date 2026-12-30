@@ -17,7 +17,7 @@ jobs:
   # 戦力データベースの試験（npm test）には game/ を入れない。ゲームの試験が落ちても、あちらの公開は止まらない
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: 22
       - run: node --test game/test/*.test.mjs
+      - name: 本物のブラウザで遊び始める
+        run: node game/test/play.mjs
 
   publish:
     needs: test
