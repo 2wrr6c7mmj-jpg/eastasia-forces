@@ -293,5 +293,5 @@ const Parts = (() => {
     return S;
   }
   let calFn = () => 4;
-  return { build, turret, turretDim, HULLS, G, GF, SPIN, AMMO, D, cats, CAP, BOW, STERN, STEP, Q, def, eff, mass, weapon, sliders, calOf, brlOf, form, roll, car, boxC, calT: () => calFn(), setCal(f) { calFn = f; } };
+  return { build, turret, turretDim, HULLS, G, GF, SPIN, AMMO, D, cats, CAP, BOW, STERN, STEP, Q, def, eff, mass, weapon, sliders, calOf, brlOf, form, clutter, roll, car, boxC, calT: () => calFn(), setCal(f) { calFn = f; } };
 })();

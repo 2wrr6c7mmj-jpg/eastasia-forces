@@ -72,7 +72,8 @@ const Arms = (() => {
     const g = P.gs || of(P).gun, k = g.k; fx.gun(x, y, z, ux, uz, k, g.sm); Snd.play(g.s[gi++ % g.s.length], 1.1 + k * .35); if (g.cs) K.after(g.cs, () => Snd.play('case', k * .5)); W.shake = Math.max(W.shake, .2 * k * k + .05); cam.rc = Math.min(1.9, (cam.rc || 0) + .8 * k * k); i.rc = 1; if (!g.cs) return;
     const c = Math.cos(P.h), s = Math.sin(P.h), sd = Math.random() < .5 ? 1 : -1, [ex, ey, ez] = K.loc(P, i.x - 1, i.y + 1.6, i.z); drop('case', ex, ey, ez, P.vx - ux * rnd(3, 7) - s * sd * rnd(5, 9), rnd(5, 8), P.vz - uz * rnd(3, 7) + c * sd * rnd(5, 9), k > 1 ? 1.25 : .85); try { navigator.vibrate?.(k > 1 ? 28 : 12); } catch { }
   }
-  const after0 = e => K.after(1.1, () => K.chat('ssmh', 11, 'CIC', e.dead ? ['弾着、今。目標、沈みます。', '弾着、今。目標、レーダーから消えた。'] : ['弾着、今。目標、火災。なお航行中。', '命中。目標、速力落ちる。再攻撃の要、あり。']));
+  // mute を付けた相手（弾が効かない規格外艦）には、「目標、火災」の報告を出さない
+  const after0 = e => e.mute || K.after(1.1, () => K.chat('ssmh', 11, 'CIC', e.dead ? ['弾着、今。目標、沈みます。', '弾着、今。目標、レーダーから消えた。'] : ['弾着、今。目標、火災。なお航行中。', '命中。目標、速力落ちる。再攻撃の要、あり。']));
   // ───────── 対艦誘導弾：q 発目（全 n 発）を撃つ
   const TY = t => t.k === 'p' ? t.y : t.ty; const count = (P, sal) => Math.max(1, Math.round(sal * of(P).ssm.m / 5));
   function launch(P, t, q, n, sal) {
