@@ -9,6 +9,11 @@ on:
   pull_request:
     paths: ['game/**', '.github/workflows/game.yml']
   workflow_dispatch:
+    inputs:
+      skip_play:
+        description: ブラウザの試験を飛ばす（Chrome や環境の都合だけで落ちる時に、急ぎの直しを出すため）
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +32,7 @@ jobs:
           node-version: 22
       - run: node --test game/test/*.test.mjs
       - name: 本物のブラウザで遊び始める
+        if: ${{ !inputs.skip_play }}
         run: node game/test/play.mjs
 
   publish:

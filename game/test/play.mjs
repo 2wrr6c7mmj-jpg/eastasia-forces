@@ -1,100 +1,195 @@
 // 本物のブラウザ（Chrome）で遊び始めて、戦闘の画面が最後まで動くかを見る。
-// node game/test/play.mjs [--dist 組み立て済みの置き場 | --url 公開中のアドレス] [場面の名前の一部]
-// 場面ごとに、保存の無いまっさらなページを開く。前の場面で作られた部品が残っていると、「無い部品を読みに行って止まる」誤りを見逃す（2026-12-30、#465）。
+//   node game/test/play.mjs [--dist 組み立て済みの置き場 | --url 公開中のアドレス] [場面の名前の一部]
+// 場面ごとに、保存の無いまっさらなページを開く。前の場面で作られた部品が残っていると、
+// 「無い部品を読みに行って止まる」誤りを見逃す（2026-12-30、#465）。
 import {spawn} from 'node:child_process';
 import {existsSync, mkdtempSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import {extname, join, normalize} from 'node:path';
 
-const arg = process.argv.slice(2), opt = k => { const i = arg.indexOf(k); return i < 0 ? '' : arg.splice(i, 2)[1]; }, given = opt('--dist'), live = opt('--url'), only = arg[0] || '';
-const work = mkdtempSync(join(tmpdir(), 'play-')), dist = given || join(work, 'dist'), wait = ms => new Promise(r => setTimeout(r, ms));
+const arg = process.argv.slice(2);
+const opt = k => { const i = arg.indexOf(k); return i < 0 ? '' : arg.splice(i, 2)[1]; };
+const given = opt('--dist'), live = opt('--url'), only = arg[0] || '';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const work = mkdtempSync(join(tmpdir(), 'play-')), dist = given || join(work, 'dist');
 if (!given && !live) (await import('../build.mjs')).build(dist);
 
 // ───── 公開と同じ見出し（CSP など）を付けて配る
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8'};
-const head = live ? {} : Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n\n')[0].split('\n').slice(1).filter(Boolean).map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+const heads = () => Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n\n')[0].split('\n').slice(1).filter(Boolean).map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+const head = live ? {} : heads();
 const server = createServer((q, s) => {
-  const f = join(dist, normalize(decodeURIComponent(q.url.split('?')[0]))), p = existsSync(f) && statSync(f).isDirectory() ? join(f, 'index.html') : f;
+  const f = join(dist, normalize(decodeURIComponent(q.url.split('?')[0])));
+  const p = existsSync(f) && statSync(f).isDirectory() ? join(f, 'index.html') : f;
   if (!existsSync(p)) return s.writeHead(404).end();
   s.writeHead(200, {...head, 'Content-Type': MIME[extname(p)] || 'application/octet-stream'}).end(readFileSync(p));
 }).listen(0, '127.0.0.1');
 await new Promise(r => server.once('listening', r));
-const URL0 = live || `http://127.0.0.1:${server.address().port}/`;
+const HOME = live || `http://127.0.0.1:${server.address().port}/`;
 
 // ───── Chrome を起こして、開発者用の口（CDP）で動かす
 const bin = [process.env.CHROME_BIN, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => p && existsSync(p));
 if (!bin) throw new Error('Chrome が見つからない（CHROME_BIN に場所を渡す）');
 const chrome = spawn(bin, ['--headless=new', '--no-sandbox', '--no-first-run', '--mute-audio', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--remote-debugging-port=0', `--user-data-dir=${join(work, 'prof')}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
-const wsUrl = await new Promise((ok, ng) => { let t = ''; chrome.stderr.on('data', d => { t += d; const m = t.match(/DevTools listening on (ws:\S+)/); if (m) ok(m[1]); }); chrome.once('exit', c => ng(new Error(`Chrome が起動しない（${c}）${t.slice(-400)}`))); setTimeout(() => ng(new Error('Chrome が 60 秒で起動しない')), 6e4).unref(); });
-const ws = new WebSocket(wsUrl), calls = new Map(), hear = new Set(); let seq = 0;
+const wsUrl = await new Promise((ok, ng) => {
+  let t = '';
+  chrome.stderr.on('data', d => { t += d; const m = t.match(/DevTools listening on (ws:\S+)/); if (m) ok(m[1]); });
+  chrome.once('exit', c => ng(new Error(`Chrome が起動しない（${c}）${t.slice(-400)}`)));
+  setTimeout(() => ng(new Error('Chrome が 60 秒で起動しない')), 6e4).unref();
+});
+const ws = new WebSocket(wsUrl), calls = new Map(), hear = new Set();
+let seq = 0, dead = '';
 await new Promise((ok, ng) => { ws.onopen = ok; ws.onerror = () => ng(new Error('Chrome につながらない')); });
-ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const c = calls.get(m.id); calls.delete(m.id); m.error ? c[1](new Error(m.error.message)) : c[0](m.result); } else for (const f of hear) f(m); };
-const send = (method, params = {}, sessionId) => new Promise((ok, ng) => { calls.set(++seq, [ok, ng]); ws.send(JSON.stringify({id: seq, method, params, sessionId})); });
+ws.onclose = () => { dead = 'Chrome が落ちた'; for (const c of calls.values()) c.ng(new Error(dead)); calls.clear(); };
+ws.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (!m.id) { for (const f of hear) f(m); return; }
+  const c = calls.get(m.id); if (!c) return;
+  calls.delete(m.id); clearTimeout(c.t); if (m.error) c.ng(new Error(m.error.message)); else c.ok(m.result);
+};
+const send = (method, params = {}, sessionId) => new Promise((ok, ng) => {
+  if (dead) return ng(new Error(dead)); const id = ++seq;
+  const t = setTimeout(() => { calls.delete(id); ng(new Error(`90 秒たっても返事が無い（${method}）。ページが落ちたか、処理が終わらない`)); }, 9e4);
+  calls.set(id, {ok, ng, t}); ws.send(JSON.stringify({id, method, params, sessionId}));
+});
 
-// ───── ページ 1 枚。誤り（例外と console.error）を集める
-async function open(w, h, save) {
-  const {browserContextId} = await send('Target.createBrowserContext'), {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId}), {sessionId} = await send('Target.attachToTarget', {targetId, flatten: true});
-  const cmd = (m, p) => send(m, p, sessionId), bad = [];
-  const on = m => { if (m.sessionId !== sessionId) return; if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; bad.push((d.exception?.description || d.text).split('\n').slice(0, 3).join(' ')); } if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') bad.push('console.error ' + m.params.args.map(a => a.description || a.value).join(' ').split('\n').slice(0, 3).join(' ')); };
-  hear.add(on); await cmd('Runtime.enable'); await cmd('Page.enable');
-  await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true}); await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__pano=512;${save ? `if(!localStorage.getItem('ashen.g'))localStorage.setItem('ashen.g',${JSON.stringify(JSON.stringify({v: 3, ok: [], bs: {}, sb: {}, ...save}))});` : ''}`});
-  const ev = async x => { const r = await cmd('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true}); if (r.exceptionDetails) throw new Error(`${x.slice(0, 80)} → ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`); return r.result.value; };
-  const until = async (x, what, sec = 120) => { for (const t0 = Date.now(); ;) { if (await ev(`!!(${x})`)) return; if (Date.now() - t0 > sec * 1e3) throw new Error(`${what}：${sec} 秒待っても来ない${bad.length ? '　' + bad[0] : ''}`); await wait(150); } };
-  await cmd('Page.navigate', {url: URL0}); await until('typeof UI!=="undefined"&&UI.ready', '表題');
-  return {ev, until, bad, cmd, close: async () => { hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); }};
+// ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める
+async function open(w, h, save, touch = 0) {
+  const {browserContextId} = await send('Target.createBrowserContext');
+  const {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId});
+  const {sessionId} = await send('Target.attachToTarget', {targetId, flatten: true});
+  const cmd = (m, p) => send(m, p, sessionId), bad = [], top = t => String(t).split('\n').slice(0, 3).join(' ');
+  const on = m => {
+    if (m.sessionId !== sessionId) return; const q = m.params;
+    if (m.method === 'Runtime.exceptionThrown') bad.push(top(q.exceptionDetails.exception?.description || q.exceptionDetails.text));
+    if (m.method === 'Runtime.consoleAPICalled' && q.type === 'error') bad.push('console.error ' + top(q.args.map(a => a.description || a.value).join(' ')));
+    if (m.method === 'Log.entryAdded' && q.entry.level === 'error' && !q.entry.text.includes('navigator.vibrate')) bad.push(`${q.entry.text} ${q.entry.url || ''}`);
+  };
+  hear.add(on);
+  for (const d of ['Runtime', 'Page', 'Log']) await cmd(d + '.enable');
+  await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
+  await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
+  const mem = save && JSON.stringify(JSON.stringify({v: 3, ok: [], bs: {}, sb: {}, ...save}));
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__pano=512;${mem ? `if(!localStorage.getItem('ashen.g'))localStorage.setItem('ashen.g',${mem});` : ''}`});
+  const ev = async x => {
+    const r = await cmd('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true});
+    if (r.exceptionDetails) throw new Error(`${x.slice(0, 80)} → ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
+    return r.result.value;
+  };
+  const until = async (x, what, sec = 120) => {
+    for (const t0 = Date.now(); ;) {
+      if (await ev(`!!(${x})`)) return;
+      if (Date.now() - t0 > sec * 1e3) throw new Error(`${what}：${sec} 秒待っても来ない${bad.length ? '　' + bad[0] : ''}`);
+      await wait(150);
+    }
+  };
+  // 画面のボタンを、id か、窓の中の文字で押す
+  const tap = async (q, text) => { if (!await ev(`(()=>{const e=${text ? `[...document.querySelectorAll('${q} button')].find(b=>b.offsetParent&&b.textContent.trim()==='${text}')` : `document.querySelector('${q}')`};if(!e)return 0;e.click();return 1})()`)) throw new Error(`押す物が無い：${q} ${text || ''}`); };
+  await cmd('Page.navigate', {url: HOME});
+  await until('typeof UI!=="undefined"&&UI.ready', '表題');
+  await ev('(()=>{window.__r=0;const f=W.render;W.render=(...a)=>{window.__r++;return f(...a)}})()'); // 絵を描いた回数
+  if (touch) { await cmd('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: w / 2, y: 120}]}); await cmd('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); } // 画面に触れて、音も始める
+  return {ev, until, tap, bad, close: async () => { hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); }};
 }
 
-// 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める。その後は、画面の 1 コマ（tick）をそのまま回す
-const FIGHT = n => `(async()=>{const B=()=>Battle.B;UI.stopLoop();let r0=0;if(!W._n){W._n=1;const f=W.render;W.render=(...a)=>{W._n++;return f(...a)}}for(let i=0;i<4000&&B()&&B().cine;i++){if(B().cine.talk)document.getElementById('sk2').click();else Battle.skip();Battle.step(.05);UI.hud(.05)}for(let i=0;i<400&&document.getElementById('hud').classList.contains('gnd');i++){const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx();Battle.step(.05);UI.hud(.05)}r0=W._n;for(let i=0;i<${n};i++)UI.tick(.05);return W._n-r0})()`;
-// 右手のボタンが画面の中にあって、押した所に別の物がかぶっていないか。絵の大きさが画面に合っているか
-const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){const b=document.getElementById(id);if(!b){out.push(id+' が無い');continue}const r=b.getBoundingClientRect();if(r.width<34||r.height<34||r.left<-3||r.top<0||r.right>innerWidth+3||r.bottom>innerHeight+3){out.push(id+' が画面に出ていない '+[r.left,r.top,r.width,r.height].map(Math.round));continue}const t=b.querySelector('.tx').getBoundingClientRect(),e=document.elementFromPoint((t.left+t.right)/2,(t.top+t.bottom)/2);if(!e||e.closest('.fb')!==b)out.push(id+' の上に '+(e?e.id||e.className||e.tagName:'何も無い'))}const c=document.getElementById('gl'),k=c.width/c.height/(View.w/View.h);if(Math.abs(k-1)>.02)out.push('絵の縦横が画面と合わない '+k.toFixed(2));return out})()`;
-async function battle(p, ids, what, ok = '') {
-  const wrong = () => p.bad.filter(t => !ok || !t.includes(ok))[0];
-  await p.until("UI.mode==='hud'&&Battle.B", `${what}：戦闘の画面`); const n = await p.ev(FIGHT(12)); if (n < 12) throw new Error(`${what}：絵が進まない（12 コマのうち ${n} コマ）${wrong() ? '　' + wrong() : ''}`);
-  const ng = await p.ev(LOOK(ids)); if (ng.length) throw new Error(`${what}：${ng.join('、')}`); if (wrong()) throw new Error(`${what}：${wrong()}`);
+// 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
+const SKIP = `(()=>{const $=id=>document.getElementById(id);
+  for(let i=0;i<4000&&Battle.B&&Battle.B.cine;i++){if(Battle.B.cine.talk)$('sk2').click();else Battle.skip();Battle.step(.05);UI.hud(.05)}
+  for(let i=0;i<400&&$('hud').classList.contains('gnd');i++){const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx();Battle.step(.05);UI.hud(.05)}})()`;
+// 描いた直後の絵を小さく写して、明るさの幅を見る（真っ黒や 1 色は 2 以下、30 作戦はどれも 70 以上）
+const INK = `(()=>{UI.tick(.03);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(document.getElementById('gl'),0,0,32,32);
+  const d=x.getImageData(0,0,32,32).data;let a=255,b=0;for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;a=Math.min(a,v);b=Math.max(b,v)}return Math.round(b-a)})()`;
+// 右手のボタンが画面の中にあって、押す所に別の物がかぶっていないか。絵の縦横が画面と合っているか
+const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){const b=document.getElementById(id);if(!b){out.push(id+' が無い');continue}
+  const r=b.getBoundingClientRect();if(r.width<34||r.height<34||r.left<-3||r.top<0||r.right>innerWidth+3||r.bottom>innerHeight+3){out.push(id+' が画面に出ていない '+[r.left,r.top,r.width,r.height].map(Math.round));continue}
+  const t=b.querySelector('.tx').getBoundingClientRect(),e=document.elementFromPoint((t.left+t.right)/2,(t.top+t.bottom)/2);if(!e||e.closest('.fb')!==b)out.push(id+' の上に '+(e?e.id||e.className||e.tagName:'何も無い'))}
+  const c=document.getElementById('gl'),k=c.width/c.height/(View.w/View.h);if(Math.abs(k-1)>.02)out.push('絵の縦横が画面と合わない '+k.toFixed(2));return out})()`;
+
+// 戦闘の画面を見る。real：ゲーム自身のループを回したまま見る。ok：わざと起こした誤りの文
+async function battle(p, ids, what, {real = 0, ok = ''} = {}) {
+  const wrong = () => p.bad.find(t => !ok || !t.includes(ok)) || '', ng = t => new Error(`${what}：${t}${wrong() ? '　' + wrong() : ''}`);
+  await p.until("UI.mode==='hud'&&Battle.B", `${what}：戦闘の画面`); await p.ev(SKIP);
+  if (real) { const a = await p.ev('__r'); await wait(1500); const n = await p.ev('__r') - a; if (n < 2) throw ng(`ゲームのループで絵が進まない（1.5 秒で ${n} コマ）`); }
+  else { await p.ev('UI.stopLoop()'); const n = await p.ev('(()=>{const a=__r;for(let i=0;i<12;i++)UI.tick(.05);return __r-a})()'); if (n < 12) throw ng(`絵が進まない（12 コマのうち ${n} コマ）`); }
+  const ink = await p.ev(INK); if (ink < 20) throw ng(`絵が真っ黒か 1 色（明るさの幅 ${ink}）`);
+  const miss = await p.ev(LOOK(ids)); if (miss.length) throw ng(miss.join('、'));
+  if (wrong()) throw ng('誤りが出た');
 }
+// ボタンを押したまま n コマ進める
+const press = (p, id, n) => p.ev(`(()=>{const b=document.getElementById('${id}'),f=t=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7}));f('pointerdown');for(let i=0;i<${n};i++)Battle.step(.05);f('pointerup')})()`);
 const SHIP = ['fG', 'fM', 'fN', 'fD'], CV = ['fG', 'fM', 'fN', 'fD', 'fJ'], GROUP = ['zA', 'zC', 'zV', 'zD'], JET = ['yG', 'yM', 'yA', 'yF'];
 
 const PLAY = {
   '初めて来た人が作戦 1 を始める': async () => {
-    const p = await open(390, 675); await p.ev("document.getElementById('bCamp').click()"); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1');
-    const shot = await p.ev(`(()=>{const b=document.getElementById('fG'),a=Battle.B.shot;b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7}));for(let i=0;i<60;i++)Battle.step(.05);b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:7}));return Battle.B.shot-a})()`); if (!shot) throw new Error('主砲のボタンを押しても弾が出ない'); return p;
+    const p = await open(390, 675, null, 1); await p.tap('#bCamp'); await p.until("UI.mode==='chart'&&document.querySelector('#ord .ob .plate')", '作戦を選ぶ画面');
+    await p.tap('#ord .ob .plate'); await p.until("document.querySelector('#bf .sk')", '作戦説明'); await p.tap('#bf .sk'); await p.until("document.querySelector('#bf .go .red')", '作戦説明の終わり'); await p.tap('#bf .go .red');
+    await battle(p, SHIP, '作戦 1', {real: 1});
+    // 敵が出て、誘導弾が届く所まで進めてから、右手のボタンを順に押す
+    if (!await p.ev('(()=>{for(let i=0;i<1600&&!(Battle.B.lock&&Battle.B.mok);i++)Battle.step(.05);return Battle.B.lock&&Battle.B.mok?1:0})()')) throw new Error('敵が射程に入らない');
+    for (const [id, name, x, n] of [['fG', '主砲', 'Battle.B.shot', 60], ['fM', '誘導弾', 'Battle.P.ml', 40], ['fD', '囮', 'Battle.P.chn', 6]]) { const a = await p.ev(x); await press(p, id, n); if (await p.ev(x) === a) throw new Error(`${name}のボタンを押しても働かない`); }
+    const was = await p.ev("(()=>{window.__l=Battle.B.lock;return Battle.B.tg.length})()"); await p.tap('#fN'); if (was > 1 && await p.ev('Battle.B.lock===__l')) throw new Error('目標のボタンを押しても切り替わらない');
+    return p;
+  },
+  '画面を順に開く': async () => {
+    const p = await open(390, 675, {tut: 1, ok: [1, 2]}, 1), shut = () => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 20), dlg = () => p.until("!document.getElementById('dlg').hidden", '窓', 20);
+    for (const [id, end] of [['#bCast', '戻る'], ['#bInfo', '戻る'], ['#bSnd', '閉じる']]) { await p.tap(id); await dlg(); await p.tap('#dbox', end); await shut(); }
+    await p.tap('#bInfo'); await dlg(); await p.tap('#dbox', '用語と戦い方の出典'); await wait(300); await p.tap('#dbox', '戻る'); await wait(300); await p.tap('#dbox', '戻る'); await shut();
+    await p.tap('#bShip'); await p.until('UI.shipReady()', '艦を選ぶ画面'); await p.tap('#dk .dl button:nth-child(4)'); await wait(1500); await p.tap('#dk .plate'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('S.id') !== 'JP-cls-akizuki') throw new Error('選んだ艦にならない');
+    await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1', {real: 1});
+    await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '操作'); await wait(300); await p.tap('#dbox', '戻る'); await shut(); await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '再開'); await shut();
+    await p.ev("(()=>{Battle.K.fail('試し');for(let i=0;i<400&&document.getElementById('rep').hidden;i++){Battle.step(.05);if(Battle.B)UI.hud(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 30);
+    await p.tap('#rep', '作戦を選ぶ'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); await p.tap('#chp .tx'); await p.until("UI.mode==='title'", '表題');
+    await p.tap('#bYard'); await p.until("document.querySelector('#yard .yh .yt')", '設計室'); await wait(3000); await p.tap('#yard .yh .yt'); await p.until("UI.mode==='title'", '表題'); return p;
   },
   '作戦を終えて、次の作戦に出る': async () => {
     const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0');
-    await p.ev("(()=>{const q=id=>document.getElementById(id);for(let i=0;i<900&&q('rep').hidden;i++){if(!q('sk2').hidden)q('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 30);
-    await p.ev("[...document.querySelectorAll('#rep button')].find(b=>b.textContent.trim()==='次の作戦').click()"); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない'); await p.ev('UI.sortie(1,2),0'); await p.until("Battle.B&&Battle.B.id===2", '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
+    await p.ev("(()=>{const $=id=>document.getElementById(id);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 30);
+    await p.tap('#rep', '次の作戦'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない');
+    await p.ev('UI.sortie(1,2),0'); await p.until('Battle.B&&Battle.B.id===2', '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
   },
   '設計室で造った艦で出る': async () => {
-    const p = await open(390, 675, {tut: 1}); const ok = await p.ev("(async()=>{let r=Yard.blankRec(0);r.h='JP-cls-mogami';r=await Yard.auto(r);await Yard.need0(Yard.needOf(r));Yard.seal(r);Yard.slots()[0]=r;Yard.reg();save();return r.q.ok})()"); if (!ok) throw new Error('設計が出撃できる形にならない'); await p.ev('S.id=Yard.id(0),UI.sortie(1,2),0'); await battle(p, SHIP, '設計室の艦'); return p;
+    const p = await open(390, 675, {tut: 1});
+    if (!await p.ev("(async()=>{let r=Yard.blankRec(0);r.h='JP-cls-mogami';r=await Yard.auto(r);await Yard.need0(Yard.needOf(r));Yard.seal(r);Yard.slots()[0]=r;Yard.reg();save();return r.q.ok})()")) throw new Error('設計が出撃できる形にならない');
+    await p.ev('S.id=Yard.id(0),UI.sortie(1,2),0'); await battle(p, SHIP, '設計室の艦'); return p;
   },
   '横画面で始めて、縦画面に戻す': async () => {
-    const p = await open(390, 675, {land: 1, tut: 1}); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '横画面'); await p.ev("document.getElementById('bPause').click()"); await p.ev("[...document.querySelectorAll('#dbox button')].find(b=>b.textContent==='縦画面にする').click()"); await battle(p, SHIP, '縦画面'); return p;
+    const p = await open(390, 675, {land: 1, tut: 1}, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '横画面', {real: 1});
+    await p.tap('#bPause'); await p.tap('#dbox', '縦画面にする'); await battle(p, SHIP, '縦画面', {real: 1}); return p;
   },
-  '計器の 1 つが壊れても、絵とボタンは動く': async () => {
-    const p = await open(390, 675, {tut: 1}); await p.ev("Pad.goal=()=>{throw new Error('わざと起こした誤り')},UI.sortie(1,1),0"); await battle(p, SHIP, '作戦 1', 'わざと');
-    if (!await p.ev('UI.bad.size') || !p.bad.length) throw new Error('誤りが記録に残っていない'); p.bad.length = 0; return p;
+  '画面の一部が壊れても、残りは動く': async () => {
+    // 左上の表示、計器の途中、戦闘の処理。どれが壊れても、絵とボタンは続き、勝てば結果まで進める
+    for (const [what, x] of [['左上の表示', 'Pad.goal=E'], ['計器の途中', 'Battle.M.marks=E'], ['戦闘の処理', 'Battle.M.tick=E']]) {
+      const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B", '戦闘の画面'); await p.ev(SKIP);
+      await p.ev(`(()=>{const E=()=>{throw new Error('わざと起こした誤り')};${x}})()`);
+      await battle(p, SHIP, what, {ok: 'わざと'}); if (!p.bad.length) throw new Error(`${what}：誤りが記録に残っていない`);
+      await p.ev("(()=>{const $=id=>document.getElementById(id);Battle.K.win(4);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 5);
+      const other = p.bad.find(t => !t.includes('わざと')); if (other) throw new Error(`${what}：${other}`); await p.close();
+    }
   },
   '空母で出た後に、普通の艦で出る': async () => {
-    const p = await open(390, 675, {tut: 1, all: 1, cvt: 1}); await p.ev("S.id='US-cls-CVN68',UI.sortie(1,2),0"); await battle(p, CV, '空母'); await p.ev("S.id='JP-cls-maya',UI.sortie(1,2),0"); await p.until("UI.mode==='hud'&&Battle.B&&!CSG.nm", '艦の入れ替え'); await battle(p, SHIP, '普通の艦'); return p;
+    const p = await open(390, 675, {tut: 1, all: 1, cvt: 1}); await p.ev("S.id='US-cls-CVN68',UI.sortie(1,2),0"); await battle(p, CV, '空母');
+    await p.ev("S.id='JP-cls-maya',UI.sortie(1,2),0"); await p.until("UI.mode==='hud'&&Battle.B&&!CSG.nm", '艦の入れ替え'); await battle(p, SHIP, '普通の艦'); return p;
+  },
+  '空母打撃群で出る': async () => {
+    const p = await open(390, 675, {tut: 1}); await p.ev('S.csg.tut=1,CSG.open(),0'); await p.until("!document.getElementById('csg').hidden", '編成の画面');
+    await p.ev('CSG.start(),0'); await p.until("UI.mode==='hud'&&Battle.B&&CSG.on", '打撃群'); await battle(p, await p.ev("CSG.ctl==='jet'") ? JET : GROUP, '打撃群'); return p;
   },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
     for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`); } catch (e) { ng.push(e.message); } await p.close(); }
-    if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`); return null;
-  },
-  '空母打撃群で出る': async () => {
-    const p = await open(390, 675, {tut: 1}); await p.ev('S.csg.tut=1,CSG.open(),0'); await p.until("UI.mode==='csg'||!document.getElementById('csg').hidden", '編成の画面'); await p.ev('CSG.start(),0'); await p.until("UI.mode==='hud'&&Battle.B&&CSG.on", '打撃群'); await battle(p, await p.ev("CSG.ctl==='jet'") ? JET : GROUP, '打撃群'); return p;
+    if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`);
   },
 };
 
-let fail = 0;
+let ran = 0, fail = 0;
 for (const [name, f] of Object.entries(PLAY)) {
-  if (!name.includes(only)) continue; const t0 = Date.now(); let p;
-  try { p = await f(); if (p?.bad.length) throw new Error(p.bad[0]); console.log(`○ ${name}（${((Date.now() - t0) / 1e3).toFixed(0)} 秒）`); await p?.close(); }
+  if (!name.includes(only)) continue;
+  const t0 = Date.now(); ran++;
+  try { const p = await f(); if (p?.bad.some(t => !t.includes('わざと'))) throw new Error(p.bad[0]); console.log(`○ ${name}（${((Date.now() - t0) / 1e3).toFixed(0)} 秒）`); await p?.close(); }
   catch (e) { fail++; console.log(`× ${name}：${e.message}`); if (process.env.GITHUB_ACTIONS) console.log(`::error::${name}：${e.message.replace(/\n/g, ' ')}`); }
 }
-ws.close(); chrome.kill(); server.close(); await wait(500); try { rmSync(work, {recursive: true, force: true}); } catch { }
+if (!ran) { fail = 1; console.log(`「${only}」に当たる場面が無い`); }
+ws.close(); chrome.kill(); server.close(); await wait(500);
+try { rmSync(work, {recursive: true, force: true, maxRetries: 8, retryDelay: 250}); } catch { }
 process.exit(fail ? 1 : 0);
