@@ -30,22 +30,23 @@ const Pad = (() => {
 
   // ───────── ボタン 1 つ。中身は変わった時だけ書き換える
   function make(id) {
-    if (B[id]) return B[id]; const b = $(id); if (!b) return null; const bg = sv('path', { class: 'bg' }), tk = sv('path', { class: 'tk' }), ar = sv('path', { class: 'ar', pathLength: 100 }), ic = sv('path', { class: 'ic' }), tx = sv('text', { class: 'tx' }), ct = sv('text', { class: 'ct' }), sg = sv('svg', { class: 'pb', 'aria-hidden': 'true' }, bg, tk, ar, ic, tx, ct); b.classList.add('fb'); b.replaceChildren(sg);
+    if (B[id]) return B[id]; const b = $(id); if (!b) return null; const bg = sv('path', { class: 'bg' }), tk = sv('path', { class: 'tk' }), ar = sv('path', { class: 'ar', pathLength: 100 }), ic = sv('path', { class: 'ic' }), tx = sv('text', { class: 'tx' }), ct = sv('text', { class: 'ct' }), bx = sv('rect', { class: 'bx', width: 0, height: 0 }), sg = sv('svg', { class: 'pb', 'aria-hidden': 'true' }, bg, tk, ar, ic, tx, bx, ct); b.classList.add('fb'); b.replaceChildren(sg);
     b.addEventListener('pointerdown', () => b.classList.add('dn')); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) b.addEventListener(t, () => b.classList.remove('dn'));
-    return B[id] = { b, sg, bg, tk, ar, ic, tx, ct, v: {}, g: '' };
+    return B[id] = { b, sg, bg, tk, ar, ic, tx, ct, bx, v: {}, g: '' };
   }
   const CL = { on: 'on', no: 'no', hot: 'hot', am: 'am' };
   // l 名前、n 数か状態、i 絵、k 次に撃てるまで（0〜1）
   function set(id, o) {
-    const q = make(id); if (!q) return; const v = q.v; if (o.l != null && o.l !== v.l) { v.l = o.l; q.tx.textContent = o.l; q.fit = 1; } const n = o.n == null ? '' : String(o.n); if (n !== v.n) { v.n = n; q.ct.textContent = n; q.ct.classList.toggle('jp', /[^\d.,%]/.test(n)); q.fit = 1; } if (o.i && o.i !== v.i) { v.i = o.i; q.ic.setAttribute('d', IC[o.i]); }
-    const lb = (o.al || v.l || '') + (n ? '　' + n : ''); if (lb !== v.lb) { v.lb = lb; q.b.setAttribute('aria-label', lb); }
+    const q = make(id); if (!q) return; const v = q.v; if (o.l != null && o.l !== v.l) { v.l = o.l; q.tx.replaceChildren(...(o.l.includes('\n') ? o.l.split('\n').map(t => { const s = sv('tspan'); s.textContent = t; return s; }) : [o.l])); q.fit = 1; } if (!!o.bx !== !!v.bx) { v.bx = !!o.bx; q.b.classList.toggle('sp', v.bx); q.fit = 1; } const n = o.n == null ? '' : String(o.n); if (n !== v.n) { v.n = n; q.ct.textContent = n; q.ct.classList.toggle('jp', /[^\d.,%]/.test(n)); q.fit = 1; } if (o.i != null && o.i !== v.i) { v.i = o.i; q.ic.setAttribute('d', IC[o.i] || ''); }
+    const lb = (o.al || v.l || '') + (n ? '　' + n + (o.bx ? ' 回' : '') : ''); if (lb !== v.lb) { v.lb = lb; q.b.setAttribute('aria-label', lb); }
     if (o.k != null) { const k = Math.round(Math.max(0, Math.min(1, o.k)) * 100); if (k !== v.k) { v.k = k; q.ar.setAttribute('stroke-dasharray', k >= 100 ? 'none' : `${k} 200`); q.b.classList.toggle('ld', k < 100); } }
     for (const c in CL) if (c in o && !!o[c] !== !!v[c]) { v[c] = !!o[c]; q.b.classList.toggle(CL[c], v[c]); } if (q.fit && q.g) place(q);
   }
   // 文字と絵の置き場所
   function place(q) {
-    q.fit = 0; const g = q.G, T = (e, x, y, s) => { e.setAttribute('x', f1(x)); e.setAttribute('y', f1(y)); e.setAttribute('font-size', s); }, n = q.v.n || '', jp = /[^\d.,%]/.test(n), L = (q.v.l || '').length;
+    q.fit = 0; if (!q.v.bx) q.bx.setAttribute('width', 0); const g = q.G, T = (e, x, y, s) => { e.setAttribute('x', f1(x)); e.setAttribute('y', f1(y)); e.setAttribute('font-size', s); }, n = q.v.n || '', jp = /[^\d.,%]/.test(n), L = (q.v.l || '').length;
     if (g.t === 'c') { const big = g.r > 42; q.ic.setAttribute('transform', `translate(0 ${n ? -g.r * .33 : -g.r * .2}) scale(${big ? 1.4 : 1.1})`); T(q.tx, 0, n ? g.r * .3 : g.r * .45, big ? 17 : L > 4 ? 11.5 : 13); T(q.ct, 0, g.r * (n && big ? .66 : .74), jp ? 11.5 : 14); q.ct.setAttribute('text-anchor', 'middle'); }
+    else if (g.t === 's' && q.v.bx) { const [x, y] = at(g.rm + .5, g.m), L2 = q.tx.children, z = L2.length ? 12.5 : L > 3 ? 14 : 15.5, w = 14.5; T(q.tx, x, y + (L2.length ? 4 : 11), z); for (let i = 0; i < L2.length; i++) { L2[i].setAttribute('x', f1(x)); L2[i].setAttribute('y', f1(y + 4.5 + i * 12.5)); } q.bx.setAttribute('width', w); q.bx.setAttribute('height', w); q.bx.setAttribute('x', f1(x - w / 2)); q.bx.setAttribute('y', f1(y - (L2.length ? 23.5 : 18))); T(q.ct, x, y - (L2.length ? 12 : 6.4), 14); q.ct.setAttribute('text-anchor', 'middle'); }
     else if (g.t === 's') { const side = Math.cos(g.m * RAD), nar = g.w < 80 && Math.abs(side) > .8 && !!n && !jp && L < 3, [x, y] = at(g.rm + (nar && L > 1 ? 5.5 : 0), g.m); q.ic.setAttribute('transform', `translate(${f1(x + (L > 2 && n && g.w < 80 && side > .8 ? 5 : 0))} ${f1(y - 6.5)}) scale(.82)`); T(q.tx, x, y + 13.5, L > 3 ? 11 : 12.5); if (nar) { const [u, v] = at(g.r0 + (n.length > 1 ? 11.5 : 9.5), g.m); T(q.ct, u, v + 4.4, n.length > 1 ? 11.5 : 13); q.ct.setAttribute('text-anchor', 'middle'); } else if (g.w < 80 && Math.abs(side) > .2 && Math.abs(side) < .8 && !jp) { T(q.ct, x + (side > 0 ? 13 : -13), y - 2, 13); q.ct.setAttribute('text-anchor', side > 0 ? 'start' : 'end'); } else { T(q.ct, x + (side > .2 ? -14 : 14) + (L > 2 && g.w < 80 && side > .8 ? 3 : 0), y - (L > 2 ? 7 : 9), jp ? 10.5 : L > 2 ? 12.5 : 13.5); q.ct.setAttribute('text-anchor', side > .2 ? 'end' : 'start'); } }
     else { const [x, y] = at(g.rm, g.m); T(q.tx, x, y + 4.5, 12.5); }
   }
@@ -66,7 +67,7 @@ const Pad = (() => {
     // 輪の下地：真ん中の丸と、使わない区切り
     let p = $('pad0'); if (!p) { p = sv('svg', { id: 'pad0', class: 'pb', 'aria-hidden': 'true' }); $('hud').insertBefore(p, $('fN')); } const Q = R + 8; p.setAttribute('viewBox', `${-Q} ${-Q} ${2 * Q} ${2 * Q}`); p.style.cssText = `width:${2 * Q * k}px;height:${2 * Q * k}px;right:calc(var(--sr) + ${f1((x0 - Q) * k)}px);bottom:calc(var(--Bt) + ${f1((y0 - Q) * k)}px)`; p.replaceChildren(sv('circle', { r: 14, class: 'hub' }), ...o.ring.map((id, i) => id ? null : sv('path', { d: seg(17, R, -90 + i * W1 - W1 / 2 + 2.2, -90 + i * W1 + W1 / 2 - 2.2), class: 'emp' })).filter(Boolean));
     if (o.thr) { const c = st.offsetWidth / 2, L = parseFloat(getComputedStyle(st).getPropertyValue('--sx')) || 16; o.thr.forEach((id, i) => shape(id, { t: 't', R: 100, r0: 69, rm: 84.5, m: i ? -17 : -63, w: 43 }, 1, { left: L + c - 108, bottom: c - 108 })); }
-    geo = { mw: (164 + 41) * k, k, top: (y0 + R + 8) * k, side: (x0 + R + 8) * k }; const s = $('hud').style; s.setProperty('--mw', geo.mw + 'px'); s.setProperty('--pw', geo.side + 'px'); s.setProperty('--pt', geo.top + 'px'); return geo;
+    geo = { mw: (164 + 41) * k, k, top: (y0 + R + 8) * k, side: (x0 + R + 8) * k }; const s = $('hud').style; s.setProperty('--mw', geo.mw + 'px'); s.setProperty('--pw', geo.side + 'px'); s.setProperty('--pt', geo.top + 'px'); s.setProperty('--py', f1(y0 * k) + 'px'); return geo;
   }
 
   // ───────── 計器の文字。明るい爆発の上でも読めるように、暗い縁を付ける

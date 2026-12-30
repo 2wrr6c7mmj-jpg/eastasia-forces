@@ -178,6 +178,46 @@ const PLAY = {
     const p = await open(390, 675, {tut: 1}); await p.ev('S.csg.tut=1,CSG.open(),0'); await p.until("!document.getElementById('csg').hidden", '編成の画面');
     await p.ev('CSG.start(),0'); await p.until("UI.mode==='hud'&&Battle.B&&CSG.on", '打撃群'); await battle(p, await p.ev("CSG.ctl==='jet'") ? JET : GROUP, '打撃群'); return p;
   },
+  '僚艦の弾が、艦から出る': async () => {
+    const p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2');
+    // 敵の誘導弾を何度か来させ、シリウスが撃った迎撃弾が現れた所を、シリウスの真ん中から測る
+    const r = await p.ev(`(()=>{const K=Battle.K,A=K.A,got=new Map();for(let i=0;i<1200&&got.size<6&&Battle.B&&!Battle.B.over;i++){if(i%160===0){K.P.hp=K.P.max;K.raid(6,.4,2300,{just:1,at:K.P})}Battle.step(.05);for(const s of K.sam)if(s.a===A&&!got.has(s))got.set(s,Math.hypot(s.x-A.x,s.z-A.z))}
+      return {n:got.size,far:Math.round(Math.max(0,...got.values())),half:Math.round(A.L/2)}})()`);
+    if (r.n < 3) throw new Error(`シリウスが迎撃弾を撃たない（${r.n} 発）`); if (r.far > r.half + 12) throw new Error(`シリウスの弾が、艦の真ん中から ${r.far} m の所に出る（艦首まで ${r.half} m）`); return p;
+  },
+  '特殊攻撃（TOT・AW AUTO・HATS）を使う': async () => {
+    // 押してから終わるまで進めて、映像（ins）、結果の帯（res）、終わった後のボタンを見る。描くのは最後の 1 回だけ
+    const use = async (p, k, film, go) => {
+      const r = await p.ev(`(()=>{const $=id=>document.getElementById(id),f=W.render,o={ins:0,res:'',i:0};W.render=()=>{};try{S.spm=${film};Battle.B.co=2;const P=Battle.P;P.hp=P.max;${go}
+        for(;o.i<700&&Battle.B&&!Battle.B.over;o.i++){const B=Battle.B;P.hp=P.max;if(o.i&&!B.SP&&!B.ins&&$('spr').hidden)break;UI.tick(.05);if(B.ins)o.ins++;if(!$('spr').hidden)o.res=$('spr').innerText.replace(/\\s+/g,' ')}
+        o.k=!!Battle.B?.SP;o.co=Battle.B?.co}finally{W.render=f}return o})()`);
+      if (r.no) throw new Error(`${k}：始まらない（${r.no}）`); if (r.k) throw new Error(`${k}：終わらない`); if (!!r.ins !== !!film) throw new Error(`${k}：${film ? '映像が出ない' : '切ったのに映像が出る'}`); if (!r.res) throw new Error(`${k}：結果の帯が出ない`);
+      await battle(p, [...SHIP, 'fS'], k); return r.res;
+    }, run = k => `if(!Coop.run('${k}'))return {no:Coop.KIND.${k}.why()||'理由なし'};`;
+    const near = "(()=>{for(let i=0;i<1600&&Coop.best()!=='tot';i++){Battle.P.hp=Battle.P.max;Battle.step(.05)}return Coop.best()})()", out = [];
+    let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); if (await p.ev(near) !== 'tot') throw new Error('TOT を使う相手が来ない');
+    // ボタンを 1 回押すと始まり、映像は画面に触れると終わる
+    await p.ev('UI.tick(.05);Battle.B.co=2,0'); await press(p, 'fS', 1); if (await p.ev("Battle.B.SP&&Battle.B.SP.k") !== 'tot') throw new Error('TOT のボタンを押しても始まらない');
+    if (!await p.ev("(()=>{for(let i=0;i<60&&!Battle.B.ins;i++)Battle.step(.05);for(let i=0;i<8;i++)Battle.step(.05);const a=!!Battle.B.ins;document.getElementById('gl').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return a&&!Battle.B.ins})()")) throw new Error('映像が、画面に触れても終わらない');
+    out.push(await use(p, 'tot', 1, "for(let i=0;i<500&&(Battle.B.SP||Battle.B.ins||Coop.best()!=='tot');i++){P.hp=P.max;Battle.step(.05)}Battle.B.co=2;" + run('tot')));
+    for (const film of [1, 0]) out.push(await use(p, 'aaw', film, `Battle.K.vampire(8,.35,2600,{sp:1.1,gap:.22});for(let i=0;i<60;i++)Battle.step(.05);Battle.B.co=2;${run('aaw')}`));
+    if (p.bad.length) throw new Error(p.bad[0]); await p.close();
+    p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,3),0'); await battle(p, SHIP, '作戦 3');
+    out.push(await use(p, 'hat', 1, `for(let i=0;i<900&&!Battle.E.some(e=>e.k==='u'&&!e.dead);i++)Battle.step(.05);const u=Battle.E.find(e=>e.k==='u'&&!e.dead);if(!u)return {no:'潜水艦が来ない'};Object.assign(u,{det:1.25,hold:60,ex:u.x,ez:u.z});Battle.step(.05);${run('hat')}`));
+    console.log('　' + out.join('　／　')); return p;
+  },
+  '特殊攻撃の説明と結果が、ほかの表示に重ならない': async () => {
+    // 説明の 1 行（spx）・結果の帯（spr）・故障の一覧（dmg）・ヒント（tip）が重なる所と、帯からはみ出す字を集める
+    const MEET = `(()=>{const $=id=>document.getElementById(id),see=e=>{if(!e||e.hidden||!e.textContent.trim())return null;const s=getComputedStyle(e),b=e.getBoundingClientRect();return s.display==='none'||s.visibility==='hidden'||+s.opacity<.05||!b.width?null:b};
+      window.__meet=(sec,o)=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<sec*10&&Battle.B&&!Battle.B.over;i++){Battle.P.hp=Battle.P.max;UI.tick(.1);const q=['spx','spr','dmg','tip'].map(k=>[k,see($(k))]).filter(a=>a[1]);for(const[k]of q)o.seen[k]=1;q.forEach(([k,a],n)=>q.slice(n+1).forEach(([l,b])=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)o.bad[k+' と '+l]=1}));const r=see($('spr'));if(r)for(const e of $('spr').querySelectorAll('w-p,b,small,p')){const g=document.createRange();g.selectNodeContents(e);if(g.getBoundingClientRect().right>r.right-1)o.bad['帯からはみ出す「'+e.textContent+'」']=1}}}finally{W.render=f}return o}})(),0`;
+    let last; const seen = {}; for (const [w, h] of [[390, 844], [360, 640], [667, 375]]) {
+      if (last) await last.close(); const p = last = await open(w, h), o = async (n, js) => { const r = await p.ev(js); Object.assign(seen, r.seen); const b = Object.keys(r.bad); if (b.length) throw new Error(`${w}×${h} の${n}：${b.slice(0, 3).join('、')}`); };
+      await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev(MEET); await o('作戦 1 の初め', '__meet(45,{seen:{},bad:{}})');
+      await p.ev('Battle.stop(),S.all=1,UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); await o('TOT', "(()=>{const o={seen:{},bad:{}};for(let i=0;i<80&&Coop.best()!=='tot';i++)__meet(1,o);Battle.B.co=3;if(!Coop.run('tot'))o.bad['TOT が始まらない']=1;return __meet(16,o)})()");
+      for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
+    }
+    for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
+  },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
     for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`); } catch (e) { ng.push(e.message); } await p.close(); }

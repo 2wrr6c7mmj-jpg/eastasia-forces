@@ -176,7 +176,7 @@ const Flight = (() => {
   let sT = 0; const say2 = p => { if (K.B.t > sT && UI.quiet()) { sT = K.B.t + 5; say('スワロー 1', pick(p)); } };
   // 対艦誘導弾を放つ。tot があれば、その時刻に着くように飛ぶ
   function asm(a, g, own, tot) { basis(a); a.wn = -(a.wn || 1); const [x, y, z] = at(a, -1, -1.6, a.wn * 3.2); K.missile({ x, y, z, dx: a.F.x, dy: Math.min(a.F.y, 0) - .08, dz: a.F.z, up: .4, v: 285, dmg: a.dm2 || (own ? 330 : 230), ap: CSG.nm ? .5 : 0, sz: 1.6, tg: g, own: 1, ally: own ? 0 : 1, sk: g && g.k === 'p' || CSG.nm && Battle.TY(g) > 34 ? 0 : 1, pop: a.wn > 0 ? 1 : 0, // 規格外艦の部品は高い所にあるので、上から落とす
-      tot, st: a.dm2 && tot ? 1 : 0, bt: .9, cb: e => { if (own && !CSG.nm) { K.B.hit++; UI.mark(e.dead ? '撃沈' : '命中', 1); } } }); Snd.at('asm', x, z, .8); if (own) K.B.ss = (K.B.ss || 0) + 1; }
+      tot, vmx: tot && K.B.ST ? 480 : 0, st: a.dm2 && tot ? 1 : 0, bt: .9, cb: e => { if (own && !CSG.nm) { K.B.hit++; UI.mark(e.dead ? '撃沈' : '命中', 1); } } }); Snd.at('asm', x, z, .8); if (own) K.B.ss = (K.B.ss || 0) + 1; }
 
   // ───────── AI：敵も味方も同じ関数で飛ぶ
   const alive = a => a && !a.dead && !a.gone && (a.st === undefined || a.st === 'air');
