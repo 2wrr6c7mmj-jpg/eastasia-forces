@@ -150,24 +150,25 @@ vec4 worldPosition2=wp;
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
-` + GL_SKY + `uniform sampler2D uNz,uHm;uniform vec3 uHmS,uAmb,uDeep,uScat,uCol;uniform vec2 uCt;uniform float uHit,uPat,uSeed,uChar,uGhost,uSel,uGam;varying float vK;varying vec3 vOP,vL,vWN,vW,vON;
+` + GL_SKY + `uniform sampler2D uNz,uHm,uNo;uniform vec3 uHmS,uAmb,uDeep,uScat,uCol,uCo2;uniform vec4 uNoR;uniform vec2 uCt;uniform float uHit,uPat,uSeed,uChar,uGhost,uSel,uGam;varying float vK;varying vec3 vOP,vL,vWN,vW,vON;
 const vec3 PC[32]=vec3[32](${PC.map(c => `vec3(${c.map(f)})`).join(',')});
 float hs(float n){return fract(sin(n*91.7+uSeed*17.3)*4375.5);}
 vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
 void main(){if(uCt.y!=0.&&(vL.x-uCt.x+(texture2D(uNz,vL.yz*.017).b-.5)*46.+(texture2D(uNz,vL.yz*.09).a-.5)*12.)*uCt.y>0.)discard;int k=int(vK+.5);vec3 N=vWN/max(length(vWN),1e-5),V=normalize(cameraPosition-vW);if(dot(N,V)<0.&&!gl_FrontFacing)N=-N;float dist=length(cameraPosition-vW);
 vec3 on=vON/max(length(vON),.001);float deck=smoothstep(.72,.86,abs(on.y));vec2 uv=abs(on.z)>abs(on.x)?vOP.xy:vOP.zy;uv=mix(uv,vOP.xz,step(.7,abs(on.y)));
 if(uPat>8.5){vec3 wn=abs(N);uv=wn.y>.7?vW.xz:wn.z>wn.x?vW.xy:vW.zy;}
-vec3 base=pow(uCol,vec3(2.2));vec3 c=base;float ro=.58,em=0.;
+vec3 base=pow(uCol,vec3(2.2));vec3 c=base,b2=uCo2.x<0.?base*.42:pow(uCo2,vec3(2.2)),b3=uCo2.x<0.?base*.78:mix(b2,base,.5);float ro=.58,em=0.;
 vec4 n1=texture2D(uNz,uv*.021+uSeed*.13),n2=texture2D(uNz,uv*.11),n3=texture2D(uNz,vec2(uv.x*.095,uv.y*.011+uSeed*.3));float fine=smoothstep(900.,120.,dist);
 if(k<3){if(uPat>.5&&uPat<8.5){vec3 p=vOP;
 if(uPat<1.5){float q=p.x+p.y*1.1+p.z*.8;float b=floor(q/19.+hs(1.)*7.);float an=hs(b)*2.4-1.2;float w=mix(4.2,9.5,hs(b+3.));float s=step(.5,fract((p.x*cos(an)+(p.y+abs(p.z)*.6)*sin(an)*1.5)/w));vec3 d=mix(vec3(.62,.62,.6),vec3(.022,.025,.03),s);if(hs(b+9.)>.62)d=mix(vec3(.11,.17,.21),vec3(.022,.025,.03),s);c=d;}
-else if(uPat<2.5){float a=floor((p.x+p.y*1.7)/15.)+floor((p.x*.6-p.y*1.1+p.z)/21.)*3.;float h=hs(a);c=h<.38?base*.42:h<.7?base*.78:base*1.12;}
-else if(uPat<3.5){vec2 g=floor(vec2(p.x,p.y+p.z*.7)/1.5);float h=texture2D(uNz,g*.026).b*.7+texture2D(uNz,g*.09).a*.3;c=h<.44?base*vec3(.32,.38,.48):h<.54?base*vec3(.62,.72,.84):base*1.08;}
-else if(uPat<4.5){float h=texture2D(uNz,vec2(p.x,p.y*1.5+p.z)*.009+uSeed).b;c=h<.47?base*.33:h<.56?base*.68:base;}
+else if(uPat<2.5){float a=floor((p.x+p.y*1.7)/15.)+floor((p.x*.6-p.y*1.1+p.z)/21.)*3.;float h=hs(a);c=h<.38?b2:h<.7?b3:base*1.12;}
+else if(uPat<3.5){vec2 g=floor(vec2(p.x,p.y+p.z*.7)/1.5);float h=texture2D(uNz,g*.026).b*.7+texture2D(uNz,g*.09).a*.3;c=h<.44?(uCo2.x<0.?base*vec3(.32,.38,.48):b2):h<.54?(uCo2.x<0.?base*vec3(.62,.72,.84):b3):base*1.08;}
+else if(uPat<4.5){float h=texture2D(uNz,vec2(p.x,p.y*1.5+p.z)*.009+uSeed).b;c=h<.47?(uCo2.x<0.?base*.33:b2):h<.56?(uCo2.x<0.?base*.68:b3):base;}
 else if(uPat<5.5)c=fract((p.x+p.y*1.1+p.z*.6)/11.)<.5?vec3(.82,.47,.015):vec3(.02);
 else if(uPat<6.5){float h=texture2D(uNz,vec2(p.x,p.y+p.z)*.006+uSeed).b;c=h<.6?vec3(.21,.052,.028):h<.68?vec3(.3,.3,.29):base;ro=.8;}
 else c=fract(p.x/8.4)<.5?vec3(.76,.75,.72):vec3(.5,.02,.016);}
 c*=k==2?.86:1.;vec3 dk=mix(c*.42,vec3(.052,.058,.062),.62);if(k<2)c=mix(c,dk,deck*step(1.,vOP.y));ro=mix(ro,.92,deck);
+if(k==0&&uNoR.z>0.&&abs(on.z)>.35){vec2 q=vec2((vOP.x-uNoR.x)*(on.z>0.?1.:-1.),vOP.y-uNoR.y)/uNoR.zw+.5;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 t=texture2D(uNo,q);c=mix(c,pow(t.rgb,vec3(2.2)),t.a);}}
 if(k==0){float wl=vOP.y+(n1.b-.5)*.25;if(wl<1.15)c=vec3(.017);if(wl<.05)c=vec3(.15,.02,.013);}
 // 溶接の継ぎ目・雨だれ・塩・錆
 vec2 pl=vec2(uv.x/6.1,uv.y/2.45);vec2 fp=abs(fract(pl)-.5);float seam=(smoothstep(.487,.5,fp.x)+smoothstep(.47,.5,fp.y))*fine;float pv=fract(sin(dot(floor(pl),vec2(12.9,78.2))+uSeed)*4375.);c*=1.-seam*.1;c*=.97+.055*pv*fine;c*=.84+n1.b*.34;
@@ -186,7 +187,9 @@ vec3 rf=reflect(-V,M);vec3 er=rf.y>0.?skyC(normalize(rf+vec3(0.,ro*.2,0.)),3.+ro
 if(em>0.)col+=PC[k]*(k==9?3.:k==30?2.6:4.)*(1.-uChar);col+=vec3(2.4,.8,.25)*uHit*(.12+.5*pow(1.-nv,2.))+vec3(.05,.22,.3)*uGhost;col+=vec3(.12,.5,.42)*uSel*(.35+pow(1.-nv,2.)*1.6);
 vec3 oc2=haze(col,V,dist);if(uGam>.5){oc2=col*.4;oc2=pow(clamp((oc2*(2.51*oc2+.03))/(oc2*(2.43*oc2+.59)+.14),0.,1.),vec3(1./2.2));}gl_FragColor=vec4(clamp(oc2,vec3(0.),vec3(80.)),1.);}`;
   const noHm = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); noHm.needsUpdate = true;
-  function shipMat({ pat = 0, col = '#8d979c' } = {}, seed = 0) { const u = { uHit: val(0), uPat: val(pat), uCol: val(new T.Color(col)), uSeed: val(seed), uChar: val(0), uGhost: val(0), uSel: val(0), uGam: val(0), uCt: val(new T.Vector2(0, 0)), uHm: val(noHm), uHmS: val(new T.Vector3(1, 1, 0)), uInv: val(new T.Matrix4()) }; const m = new T.ShaderMaterial({ lights: true, side: T.DoubleSide, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), ...U, ...u }, vertexShader: MAT_V, fragmentShader: MAT_F }); m.shadowSide = T.DoubleSide; m.userData.u = u; return m; }
+  // 艦番号の絵：白い字に、右下の影
+  function numTex(t) { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d'); g.font = '700 92px "Helvetica Neue",Arial,"Liberation Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(t).width, k = Math.min(1, 236 / w); g.setTransform(k, 0, 0, 1, 128, 52); g.fillStyle = 'rgba(18,20,22,1)'; g.fillText(t, 5 / k, 4); g.fillStyle = 'rgba(214,220,222,1)'; g.fillText(t, 0, 0); const x = new T.CanvasTexture(c); x.generateMipmaps = true; x.minFilter = T.LinearMipmapLinearFilter; x.anisotropy = 4; return x; }
+  function shipMat({ pat = 0, col = '#8d979c', c2 = null, no = '', nr = null } = {}, seed = 0) { const u = { uCo2: val(c2 ? new T.Vector3(...new T.Color(c2).toArray()) : new T.Vector3(-1, 0, 0)), uNo: val(no && nr ? numTex(String(no)) : noHm), uNoR: val(new T.Vector4(...(no && nr ? nr : [0, 0, 0, 0]))), uHit: val(0), uPat: val(pat), uCol: val(new T.Color(col)), uSeed: val(seed), uChar: val(0), uGhost: val(0), uSel: val(0), uGam: val(0), uCt: val(new T.Vector2(0, 0)), uHm: val(noHm), uHmS: val(new T.Vector3(1, 1, 0)), uInv: val(new T.Matrix4()) }; const m = new T.ShaderMaterial({ lights: true, side: T.DoubleSide, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), ...U, ...u }, vertexShader: MAT_V, fragmentShader: MAT_F }); m.shadowSide = T.DoubleSide; m.userData.u = u; return m; }
   // 艦の「上から見た高さの図」。部品の足元の影に使う
   const hmMat = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { uI: val(new T.Matrix4()) }, vertexShader: 'uniform mat4 uI;varying float y;void main(){vec4 w=modelMatrix*vec4(position,1.);y=(uI*w).y;gl_Position=projectionMatrix*viewMatrix*w;}', fragmentShader: 'varying float y;void main(){gl_FragColor=vec4(y,0.,0.,1.);}' });
   function heightMap(s) { if (HF !== T.HalfFloatType) return; const L = s.L * 1.16 + 10, B = s.B * 1.3 + 14; s.hm && s.hm.dispose(); const w = clamp(Math.round(L * 2.6), 64, 1024), h = clamp(Math.round(B * 2.6), 32, 512); s.hm = new T.WebGLRenderTarget(w, h, { type: HF, format: T.RGBAFormat }); const c = new T.OrthographicCamera(-L / 2, L / 2, B / 2, -B / 2, 1, 1200); s.tilt.add(c); c.position.set(0, 600, 0); c.up.set(0, 0, -1); c.rotation.set(-Math.PI / 2, 0, 0); s.root.updateMatrixWorld(true); hmMat.uniforms.uI.value.copy(s.tilt.matrixWorld).invert(); const old = []; s.tilt.traverse(o => { if (o.isMesh) { old.push([o, o.material]); o.material = hmMat; } }); const cc = R.getClearColor(new T.Color()), ca = R.getClearAlpha(); R.setClearColor(0, 0); R.setRenderTarget(s.hm); R.clear(); const sm = R.shadowMap.enabled; R.shadowMap.enabled = false; R.render(s.tilt, c); R.shadowMap.enabled = sm; R.setRenderTarget(null); R.setClearColor(cc, ca); for (const [o, m] of old) o.material = m; s.tilt.remove(c); const u = s.mat.userData.u; u.uHm.value = s.hm.texture; u.uHmS.value.set(L, -B, 1); }
