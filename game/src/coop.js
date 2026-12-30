@@ -98,7 +98,7 @@ const Coop = (() => {
     tot(Q) {
       const B = K.B, R = B.ST; if (!R) return end(Q); const g = R.tg, q = R.tot - B.t, x = Q.x, name = g.n || '敵艦', cnt = () => Math.max(R.hit, R.n + (R.air ? CSG.J?.n || 0 : 0)); Q.f = 1 - clamp(q / R.T, 0, 1); if (q < 4.2 && !x.a) { x.a = 1; UI.first([['CIC', '弾着、スタンバイ。']]); } for (const n of [3, 2, 1]) if (q < n && !x[n]) { x[n] = 1; if (!B.ins) Snd.play('tick'); }
       if (q < 1.05 && !x.b) { x.b = 1; const f = Q.film && !g.hid && hitCut(g, 3.9); if (f) play(f); else if (!gone(g)) { R.sl = 1; B.sl = 1.1; if (B.lock?.k !== 'u') B.lock = g; K.cam.hot = 2.6; K.cam.off = null; } } if (q < .3 && !x.s) { x.s = 1; if (B.ins) B.sl = Math.max(B.sl, .75); }
-      if (q < -.3) { const d = R.gs.filter(e => e.k !== 'p' && e.dead).length, hp = Math.max(1, Math.ceil(g.hp / g.max * 100)); strip(Q, R.hit, cnt() || null, name, d > 1 ? `${d} 隻　撃沈` : gone(g) && !R.hit ? '先に沈んだ' : gone(g) ? g.k === 'p' || g.k === 'f' ? '破壊' : '撃沈' : R.hit ? `残り ${hp} %` : '命中なし', R.sy ? '合わせ撃ち　威力 1.5 倍' : gone(g) || R.hit ? '' : R.lost ? '近接防御に落とされた' : '目標を外れた', q > -.6 ? 2.6 : 0); }
+      if (q < -.3) { const d = R.gs.filter(e => e.k !== 'p' && e.dead).length, hp = Math.max(1, Math.ceil(g.hp / g.max * 100)); strip(Q, R.hit, cnt() || null, name, d > 1 ? `${d} 隻　撃沈` : gone(g) && !R.hit ? '先に沈んだ' : gone(g) ? g.k === 'p' || g.k === 'f' ? '破壊' : '撃沈' : R.hit ? `残り ${hp}%` : '命中なし', R.sy ? '合わせ撃ち　威力 1.5 倍' : gone(g) || R.hit ? '' : R.lost ? '近接防御に落とされた' : '目標を外れた', q > -.6 ? 2.6 : 0); }
       if (q < -1.5 && !x.r) { x.r = 1; const w = gone(g); UI.first([['CIC', w && !R.hit ? '目標は先に沈みました。残りの弾は海に落ちました。' : w ? `スプラッシュ。命中 ${R.hit}。${g.k === 'p' || g.k === 'f' ? '目標、沈黙。' : '目標、沈みます。'}` : R.hit ? `スプラッシュ。命中 ${R.hit}。目標、まだ${g.k === 'p' || g.k === 'f' ? '動いています' : '走っています'}。` : '命中なし。全弾、近接防御に落とされました。']]); } if (q < -2.1) end(Q);
     },
     aaw(Q, dt) {
@@ -112,7 +112,7 @@ const Coop = (() => {
       // 魚雷を走らせる方位を、海面に破線で引く
       if (!B.ins) for (const [a, b, h] of Q.ln) { const c = Math.cos(h), s = Math.sin(h); for (let d = 10; d < 280; d += 26) { const x0 = a + c * d, z0 = b + s * d, x1 = x0 + c * 13, z1 = z0 + s * 13; W.line(x0, W.height(x0, z0) + 1.2, z0, x1, W.height(x1, z1) + 1.2, z1, .8, .16, .34, .27, 0); } }
       Q.f = Q.at ? 1 - clamp((Q.at - B.t) / 4, 0, 1) : 0; const near = Math.min(9e9, ...L.map(m => hyp(m.x - u.x, m.z - u.z))); if (near < 62 && !x.b) { x.b = 1; if (Q.film) { const P = K.P, a0 = Math.atan2(P.z - u.z, P.x - u.x), b0 = way(u.x, u.z, 150, [a0 + .3, a0 - .3, a0 + 1.2, a0 - 1.2]); if (b0 != null) play(cut(2.9, 1, (q, l, k) => { const a = b0 + k * .12, D = 150 * (narrow() ? 1 : .9); q.set(u.x + Math.cos(a) * D, 13 + k * 5, u.z + Math.sin(a) * D); l.set(u.x, mix(7, narrow() ? 30 : 20, sm(.1, .4, k)), u.z); }, { o: { x: u.x, z: u.z } })); } }
-      if (Q.hit && !x.s) { x.s = 1; if (B.ins) B.sl = Math.max(B.sl, .5); } const all = Q.hit + Q.miss >= Q.n; if (Q.hit) strip(Q, Q.hit, Q.n, u.n || '潜水艦', u.dead ? '撃沈' : `残り ${Math.max(1, Math.ceil(u.hp / u.max * 100))} %`, '', all ? 1.6 : 2.6);
+      if (Q.hit && !x.s) { x.s = 1; if (B.ins) B.sl = Math.max(B.sl, .5); } const all = Q.hit + Q.miss >= Q.n; if (Q.hit) strip(Q, Q.hit, Q.n, u.n || '潜水艦', u.dead ? '撃沈' : `残り ${Math.max(1, Math.ceil(u.hp / u.max * 100))}%`, '', all ? 1.6 : 2.6);
       if ((all || Q.t > 13) && (Q.z = (Q.z || 0) + dt) > .7) { if (!Q.hit) strip(Q, 0, Q.n, u.n || '潜水艦', '命中なし', ''); UI.first([['ソーナー', Q.hit ? `命中音、${Q.hit} つ。${u.dead ? '' : '推進器音、まだあります。'}` : '命中音なし。魚雷は目標を見失いました。']]); end(Q); }
     }
   };
