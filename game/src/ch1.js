@@ -22,7 +22,7 @@ Op(3, (K, Q) => {
         },
         step() {
           const B = K.B, n = Q.subs(); if (!B.go) return;
-          if (!B.w3 && B.pt > 30 && (n < 2 || B.pt > 150)) { B.w3 = 1; K.rest(.15, 8); K.AS.spawn(K.P.x - 2100, K.P.z - 900, { prey: 'P', t: 20, n: 'シェード級潜水艦', noisy: 3 }); const a = Math.atan2(-900, -2100); K.raid(4, a, 2500, { sp: .25, gap: .6 }); lines([['電子戦', 'シーカー波！　方位、真後ろ。海中から発射されています！'], ['砲雷長', '対空戦闘。スタンダード、攻撃始め。CIWS、AAW オート。'].map((t, i) => i ? t.replace('スタンダード', K.SAM()) : t), ['ソーナー', '3 隻目の潜水艦です。いままで止まっていたので、音が聞こえませんでした。']]); }
+          if (!B.w3 && B.pt > 30 && (n < 2 || B.pt > 150)) { B.w3 = 1; K.rest(.15, 8); K.AS.spawn(K.P.x - 2100, K.P.z - 900, { prey: 'P', t: 20, n: 'シェード級潜水艦', noisy: 3 }); const a = Math.atan2(-900, -2100); K.raid(4, a, 2500, { sp: .25, gap: .6 }); lines([['電子戦', 'シーカー波！　方位、真後ろ。海中から発射されています！'], ['砲雷長', '対空戦闘。スタンダード、攻撃始め。CIWS、オート。'].map((t, i) => i ? t.replace('スタンダード', K.SAM()) : t), ['ソーナー', '3 隻目の潜水艦です。いままで止まっていたので、音が聞こえませんでした。']]); }
           if (B.w3 && !n && !B.done && !K.inbound().length) { B.done = 1; Snd.music(null, 3); after(6.5, () => K.go(2)); }
         },
         kill(e) { if (!K.B.k1) { K.B.k1 = 1; after(5, () => say(H, 'シリウス、圧壊音を聴知。海面に油と木片。1 隻、撃沈確実。')); } }
