@@ -16,6 +16,10 @@ export function scripts(html) {
   return [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 }
 
+// 端末に残すファイル（遊ぶのに要る物）。住所に中身の印を付けて、中身が変わった物だけが読み直されるようにする
+const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^three\.min\.js$/;
+const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
+
 export function build(out) {
   rmSync(out, {recursive: true, force: true});
   mkdirSync(out, {recursive: true});
@@ -23,15 +27,24 @@ export function build(out) {
   const list = scripts(html);
   if (list[0] !== 'three.min.js') throw new Error('index.html の最初の js が three.min.js ではない');
   const own = list.slice(1);
-  const loose = readdirSync(SRC).filter(n => n.endsWith('.js') && !list.includes(n));
+  const loose = readdirSync(SRC).filter(n => n.endsWith('.js') && n !== 'sw.js' && !list.includes(n));
   if (loose.length) throw new Error('index.html が読んでいない js がある：' + loose.join('、'));
-  const code = own.map(n => `// ${n}\n${readFileSync(join(SRC, n), 'utf8')}\n;\n`).join('');
+  const table = {};
+  for (const f of files(SRC)) {
+    const p = relative(SRC, f).replaceAll('\\', '/');
+    if (KEEP.test(p)) table[p] = [mark(readFileSync(f)), Math.ceil(statSync(f).size / 1024)];
+  }
+  const slot = 'asset.v = {/*V*/};';
+  const code = own.map(n => `// ${n}\n${readFileSync(join(SRC, n), 'utf8')}\n;\n`).join('').replace(slot, `asset.v = ${JSON.stringify(table)};`);
+  if (code.includes(slot) || !code.includes(`asset.v = {"`)) throw new Error('ファイルの印を書き込めない（files.js）');
   const name = `game.${createHash('sha256').update(code).digest('hex').slice(0, 12)}.js`;
   cpSync(SRC, out, {recursive: true, filter: p => !own.includes(relative(SRC, p))});
   writeFileSync(join(out, name), code);
   const first = `<script src="${own[0]}"></script>`;
   let page = html.replace(first, `<script src="${name}"></script>`);
   for (const n of own.slice(1)) page = page.replace(`<script src="${n}"></script>`, '');
+  // ページの中の住所（書体・絵・three）にも、同じ印を付ける
+  for (const [p, [h]] of Object.entries(table)) page = page.replaceAll(`url(${p})`, `url(${p}?${h})`).replaceAll(`src="${p}"`, `src="${p}?${h}"`);
   writeFileSync(join(out, 'index.html'), page);
   const all = files(out);
   for (const f of all) if (statSync(f).size > LIMIT) throw new Error('大きすぎるファイル：' + relative(out, f));
