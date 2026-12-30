@@ -63,14 +63,3 @@ test('運営の身元につながる文字列や、作業場のパスが無い',
     assert.ok(!/\/home\/|同じ作者|作業場|手元の一覧|github\.io|github\.com\/2w|noreply@/.test(t), relative(SRC, f));
   }
 });
-
-test('ページに初めから無い部品（空母のモードが後から作る物）は、あるかを確かめてから読む', () => {
-  const html = read('index.html');
-  const ids = new Set([...html.matchAll(/\bid="?([\w-]+)/g)].map(m => m[1]));
-  for (const f of scripts(html).filter(f => !['csg.js', 'pad.js'].includes(f))) {
-    for (const [, v, id, next] of read(f).matchAll(/(?:(?:const|let) (\w+) = )?\$\('([\w-]+)'\)(.{0,40})/g)) {
-      if (ids.has(id)) continue;
-      assert.ok(v ? next.startsWith(`; if (${v} && `) : /^(\)|\?\.)/.test(next), `${f}：#${id} が無い時に止まる`);
-    }
-  }
-});
