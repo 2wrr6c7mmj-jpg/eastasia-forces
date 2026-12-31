@@ -17,7 +17,7 @@ const BsJiz = (K, Q) => {
   }
   // from: 'lift' なら、エンジンを全部壊した後から始める。auto: 0 なら、部位は open(i, 秒) で開けた時だけ開く。shut: 1 なら、エンジンも開くまで装甲で守る
   // only：ねらえるエンジンの番号の列（なければ全部）、gun1：高い所を回る間の砲の間隔（0 なら撃たない）、rows：爆弾の列の数、fan：砲の 1 回の円の数（3 まで）、lead: 1 なら開いた噴き出し口だけをねらえる
-  function spawn({ x = 3600, z = -1500, h = 2.7, alt, n = 'ジズ', eng = 720, lift = 1250, from = 'eng', hid = 0, on: f, ...q } = {}) {
+  function spawn({ x = 3600, z = -1500, h = 2.7, alt, n = 'メインセイル', eng = 720, lift = 1250, from = 'eng', hid = 0, on: f, ...q } = {}) {
     clear();
     on = f || {};
     o = { auto: 1, shut: 0, only: null, lead: 0, open: 6.5, turn: 8, low: 92, ring: 1050, val: 9000, ...q };
@@ -51,7 +51,7 @@ const BsJiz = (K, Q) => {
       par: e, n, hp: hp * DF().hp, max: hp * DF().hp, k: 'p', L: 46, B: 30, r: 26, val: 1000, vx: 0, vz: 0, i: { x, y, z, top: 6, yaw: 0 }, ...q,
     });
     e.eng = [-34, -13, 13, 34].map((z, i) => part(`${i + 1} 番エンジン`, -36, 15, z, eng, { eng: 1 }));
-    e.lft = [[4, -62, '左翼'], [30, 0, '中央'], [4, 62, '右翼']].map(([x, z, n]) => part(n + 'の噴き出し口', x, -5, z, lift, { lft: 1, r: 40, L: 90 }));
+    e.lft = [[4, -62, '左翼'], [30, 0, '中央'], [4, 62, '右翼']].map(([x, z, n]) => part(n + 'の揚力ノズル', x, -5, z, lift, { lft: 1, r: 40, L: 90 }));
     e.pt = [...e.eng, ...e.lft];
     if (low) for (const q of e.eng) q.hp = 0;
     // lead: 1 なら、噴き出し口が開いている間は、そこだけをねらえる
@@ -389,7 +389,7 @@ const BsJiz = (K, Q) => {
     },
   };
   const marks = () => (live() && !e.dying && !e.hid && !K.B.lock ? [{ x: e.x, z: e.z, y: e.alt, n: e.n, br: 1 }] : []);
-  const tag = (t) => t.par === e && t.open > 0 && (t.lft ? '噴き出し口が開いた' : 'エンジンの覆いが外れた');
+  const tag = (t) => t.par === e && t.open > 0 && (t.lft ? '揚力ノズル 開放' : 'エンジンの覆い 脱落');
   return {
     spawn, step, broke, marks, tag, CINE, clear, open, shut, strike, drones, place,
     // 作戦の表に ...J.tab で広げる

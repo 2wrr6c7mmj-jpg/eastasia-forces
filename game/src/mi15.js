@@ -89,7 +89,7 @@ Story.add(15, (K, Q, t) => {
   // 敵の艇がいかだに取り付くと、5 秒で捕まる
   function grab(dt) {
     const m = my(), n = boats().filter(e => far(e) < 210).length; m.cap = clamp(m.cap + (n ? dt / 5 : -dt / 5), 0, 1);
-    if (m.cap >= 1) { K.fail('敵の艇に、乗員が捕まった'); return; }
+    if (m.cap >= 1) { K.fail('搭乗員が敵に捕らえられた'); return; }
     if (!m.race && eta() < 26) { m.race = 1; now('race'); }
   }
   // 引き上げ。艦が風上にいると、波が低くて早い
@@ -105,7 +105,7 @@ Story.add(15, (K, Q, t) => {
     if (Math.random() < dt * 14) { const u = Math.random(); fx.wash(P.x + (r.x - P.x) * u, P.z + (r.z - P.z) * u); }
     const n = [.2, .6, 1].filter(q => m.up >= q).length; if (n <= m.n) return;
     if (n < 2) aside();
-    m.n = n; now('up.' + (n - 1)); UI.mark(`${[1, 3, 5][n - 1]} 人　引き上げ`, 1); Snd.play('ok'); K.B.score += 400;
+    m.n = n; now('up.' + (n - 1)); UI.mark(`${[1, 3, 5][n - 1]} 名　収容`, 1); Snd.play('ok'); K.B.score += 400;
   }
 
   // 1 人目が上がる時、いかだの風下から、艦の横腹を見上げる
@@ -119,7 +119,7 @@ Story.add(15, (K, Q, t) => {
 
   return {
     sky: 'gale', night: 1, cpMax: 2, lone: 1,
-    gl: { 1: ['いかだを探す', '照明弾を上げると、乗員が方角を教えてくれる'], 2: ['いかだのそばで止まる', '緑の線の側が風上。波が低く、早く引き上げられる'] },
+    gl: { 1: ['救命いかだを捜索', '照明弾を上げると、搭乗員が方角を知らせてくる'], 2: ['救命いかだの近くで停止', '緑の線の側が風上。波が低く、収容が早く終わる'] },
     open(ph) {
       const P = K.P, a = rnd(-.5, .5), b = a + (a > 0 ? -.34 : .34), x = Math.cos(a) * FAR, z = Math.sin(a) * FAR;
       K.B.my = { r: raft(x, z), w: plane(Math.cos(b) * 1500, Math.sin(b) * 1500), sig: { a, t: 99 }, bt: .5, sh: 0, vo: 0, best: 9e9, cold: -99, up: 0, n: 0, cap: 0, more: 0, go: 0 };
@@ -152,17 +152,17 @@ Story.add(15, (K, Q, t) => {
       const m = my(), P = K.P, s = m.sig, r = m.r, o = []; if (!m.go) return o;
       if (K.B.ph > 1) return K.B.ph > 2 ? o : [{ x: r.x, z: r.z, y: 15, n: 'いかだ', t: 'いかだ', c: m.cap > 0 ? '#ff8d7a' : '#ffd27d', v: m.up, br: far(P) > 260 ? 1 : 0 }];
       const at = (a, y, n, c, k) => o.push({ x: P.x + Math.cos(a) * 1500, z: P.z + Math.sin(a) * 1500, y, n, t: n, c, a: k, br: 1 });
-      if (s.t < 3) at(s.a, 60, '電波', '#8fe8ff', 1 - s.t / 3 * .75);
-      if (m.sh > 0) at(way(P, r), 34, '乗員の方角', '#ffd27d', Math.min(1, m.sh));
+      if (s.t < 3) at(s.a, 60, '救命無線', '#8fe8ff', 1 - s.t / 3 * .75);
+      if (m.sh > 0) at(way(P, r), 34, '搭乗員の方角', '#ffd27d', Math.min(1, m.sh));
       return o;
     },
     bar() {
       const m = my(); if (!m.go) return null; if (m.cap > 0) return [m.cap, '', 0]; if (K.B.ph > 1) return [m.up, m.on ? m.lee ? '　風上' : '　風下' : '', m.on && m.lee];
-      const k = clamp(1 - far(K.P) / 3250, .03, 1); return [k, `　電波の強さ ${Math.round(k * 100)}`, k > .6];
+      const k = clamp(1 - far(K.P) / 3250, .03, 1); return [k, `　信号強度 ${Math.round(k * 100)}`, k > .6];
     },
     PH: {
       1: {
-        goal: () => !my().go ? '' : eta() < 999 ? `いかだを探す　敵が着くまで ${Math.ceil(eta())} 秒` : 'いかだを探す',
+        goal: () => !my().go ? '' : eta() < 999 ? `救命いかだを捜索　敵の到着まで ${Math.ceil(eta())} 秒` : '救命いかだを捜索',
         enter() { Q.solo(); Snd.music('dark'); if (UI.brisk) { fallen(); K.cine('in', 5); } else K.cine('fall', 7.8); },
         step(dt) {
           const B = K.B, m = my(); if (B.done || !m.go || B.cine) return; beacon(dt); voice(dt); answer(dt); grab(dt); if (B.over) return;
@@ -179,8 +179,8 @@ Story.add(15, (K, Q, t) => {
       },
       2: {
         goal() {
-          const m = my(); if (m.cap > 0) return `敵の艇を追い払う　捕まるまで ${Math.max(1, Math.ceil((1 - m.cap) * 5))} 秒`;
-          return `${m.on ? '止まったまま引き上げる' : 'いかだのそばで止まる'}　${[0, 1, 3, 5][m.n]}／5 人`;
+          const m = my(); if (m.cap > 0) return `敵哨戒艇を排除　搭乗員が捕らえられるまで ${Math.max(1, Math.ceil((1 - m.cap) * 5))} 秒`;
+          return `${m.on ? '停止したまま収容' : '救命いかだの近くで停止'}　${[0, 1, 3, 5][m.n]}／5 名`;
         },
         enter(re) {
           const B = K.B, m = my(), P = K.P; m.go = 1; B.co = Math.max(B.co || 0, 2); if (re) { Q.solo(); K.cine('in', 4); }
@@ -188,7 +188,7 @@ Story.add(15, (K, Q, t) => {
           // 敵は 1 組ずつ、別の向きから来る。自艦へ来る組と、いかだへ行く組がある
           const a = way(m.r, P), s = re ? 3 : 0, come = (...q) => () => hunters(...q);
           Q.seq([
-            [5 + s, () => UI.tip('緑の線の側へ回り、速力を 9 ノットより下げる')],
+            [5 + s, () => UI.tip('緑の線の側へ回り、9 ノット以下に減速')],
             [8 + s, () => { hunters(['haze', 'haze', 'haze'], a + 2.2, 2400, 40, 1); t.run('out'); }],
             [22 + s, come(['ida', 'haze'], a - 1.7, 2400, 36)], [31 + s, () => K.vampire(7, a + 2.9, 3100, { just: 1, sp: .5, gap: .5 })],
             [38 + s, come(['ida', 'ida'], a + 1.4, 2300, 30, 1)], [46 + s, () => W.bolt()], [48 + s, come(['haze', 'haze', 'ida'], a + 3, 2400, 34)],
@@ -211,7 +211,7 @@ Story.add(15, (K, Q, t) => {
             my().r.g.visible = false; my().got = 1; K.put(K.P, { v: 9 });
             // 救助された管制員が話し始めたら、絵を替える
             const l = t.say('end'); l[1].push(() => UI.stage('her'));
-            Q.scene('crew', l, () => K.win(0), { a: K.P.h, solo: 1, t: 2.8 }); UI.card('21 時 20 分', '種子島の東');
+            Q.scene('crew', l, () => K.win(0), { a: K.P.h, solo: 1, t: 2.8 }); UI.card('2120', '種子島東方');
           });
         },
         step() { }
@@ -222,6 +222,6 @@ Story.add(15, (K, Q, t) => {
   function search() {
     const m = my(), P = K.P, a = m.sig.a + rnd(-.3, .3); m.go = 1; m.best = far(P);
     t.run('go', { tb: K.tb(P.x + Math.cos(a) * 1e3, P.z + Math.sin(a) * 1e3) }); hunters(['haze', 'ida', 'haze'], Math.PI / 2 + rnd(-.25, .25), 3350, 112 * DF().rt);
-    Q.seq([[13, () => now('voice.0')], [22, () => t.run('foe', { n: boats().length })], [29, () => UI.tip('「照明弾」を上げると、乗員が方角を教えてくれる')]]);
+    Q.seq([[13, () => now('voice.0')], [22, () => t.run('foe', { n: boats().length })], [29, () => UI.tip('「照明弾」を上げると、搭乗員が方角を知らせてくる')]]);
   }
 });

@@ -3,7 +3,7 @@
 // 載せる専用の艦。2 番目の砲塔の場所に電磁砲を置き、前の砲塔は線の邪魔になるので載せない
 Foe.C.dorn = {
   ...Foe.C.hata,
-  n: 'ドルン級電磁砲艦',
+  n: 'クレリン級電磁砲搭載艦',
   p: Foe.C.hata.p.filter((p) => p[1] !== 0.38).map((p) => (p[1] === 0.28 ? ['x:rail', 0.28, 0, {}, { s: 1.5 }] : p)),
 };
 const BsRail = (K, Q) => {
@@ -63,7 +63,7 @@ const BsRail = (K, Q) => {
       if (r.c > 0 || d > r.rng || (Land.on && Land.block(x, z, g.x, g.z))) return;
       r.s = 1;
       r.t = r.warn * T;
-      if (g === K.P) UI.alert('電磁砲　赤い線の外へ');
+      if (g === K.P) UI.alert('電磁砲　照準線から退避');
       Snd.play('alarm');
       tell(e, 'charge', e);
     }

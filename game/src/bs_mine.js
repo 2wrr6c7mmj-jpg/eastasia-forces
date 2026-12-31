@@ -117,7 +117,7 @@ const BsMine = (K, Q) => {
     fx.column(m.x, m.z, .7);
     Snd.at('column', m.x, m.z, .8);
     const o = { own: m.own ? 1 : 0, ally: m.own ? 0 : 1 };
-    if (a === K.P) K.wound(m.dmg, m.x, 0, m.z, '機雷に触れて沈没した', 'to');
+    if (a === K.P) K.wound(m.dmg, m.x, 0, m.z, '触雷して沈没した', 'to');
     else if (a === K.A) smoke(a);
     else if (a.mob || K.F.includes(a)) K.hitF(a, m.fd * DF().dm, m.x, 2, m.z);
     else if (a.mine) a.mine(m);

@@ -1,4 +1,4 @@
-// 作戦 10「日向灘の潜水艦」：南へ下る補給船 5 隻に付き、速力を落として潜水艦を探す → 海の中から大砲を出して撃つケートスを沈める
+// 作戦 10「日向灘の潜水艦」：南へ下る補給船 5 隻に付き、速力を落として潜水艦を探す → 海の中から大砲を出して撃つモンスーンを沈める
 // 船団は西（陸の側）、自艦は東（沖の側）。1 番船は無線で話すので、ねらわれず、沈まない
 // その時にしか言えない台詞（t.say で取り出した配列）。ほかの無線に押し出されたら、次に同じ事が起きた時に、もう一度言う。1 度始まったら、もう言わない。後の作戦でも使う
 Battle.KT.cue = (k, l) => { const d = Battle.B.cu ||= {}; if (!d[k]) UI.first(l.map(([w, s], i) => [w, s, i ? null : () => { d[k] = 1; }])); };
@@ -11,7 +11,7 @@ Story.add(10, (K, Q, t) => {
   const ship = ([x, dz], i) => K.friend(i % 2 ? merc('f:tanker', COL[i], .5) : merc('f:cargo', COL[i]), x, dz, {
     n: `補給船 ${i + 1} 番船`, no: i, h: S0, v: V, vm: V, hp: 230, max: 230, path: [[x, 1e5]]
   });
-  // ケートスがねらう船。3 回に 1 回は自艦
+  // モンスーンがねらう船。3 回に 1 回は自艦
   const prey = () => { const l = live().filter(f => f.no); return l.length && Math.random() < .68 ? K.pick(l) : K.P; };
   // 哨戒ヘリを、もうソーナーを下ろしている所から始める
   function dip(x, z) {
@@ -32,7 +32,7 @@ Story.add(10, (K, Q, t) => {
   const on = {
     // 浮く前の知らせは、ほかの無線を待たせて、すぐに流す
     rise(e) { const v = { tb: K.tb(e.x, e.z) }; if (my().k1) UI.first(t.say('rise', v)); else t.run('cetus', v, 1); },
-    up() { if (my().k1) return; my().k1 = 1; K.cine('gun', 5.8); UI.card('砲撃潜水艦・全長 270 m', 'ケートス'); Snd.music('fight', 1); },
+    up() { if (my().k1) return; my().k1 = 1; K.cine('gun', 5.8); UI.card('潜水砲艦・全長 270 m', 'モンスーン'); Snd.music('fight', 1); },
     dive() { Q.cue('dive', t.say('dive')); },
     half() { UI.cut(); t.run('surf', null, 1); Q.at(2.4, () => { C.surface(); K.cine('cetus', 6); Snd.music('last', 1.5); }); },
     // 沈んだ後に、残った弾や魚雷で船がやられないようにする
@@ -43,7 +43,7 @@ Story.add(10, (K, Q, t) => {
     sky: 'noon', asw: 1, cpMax: 2, nosup: 1, tag: C.tag, marks: () => [
       ...C.marks(), ...live().map(f => ({ x: f.x, z: f.z, y: 30, n: `${f.no + 1} 番船`, c: f.hp < f.max * .6 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), a: .85 }))
     ],
-    gl: { 1: ['潜水艦 3 隻を沈める', '速力を 12 ノットまで落とすと、よく聞こえる'], 2: ['ケートスを沈める', '砲身が海から出ている間は、主砲も当たる'] },
+    gl: { 1: ['敵潜水艦 3 隻を撃沈', '12 ノット以下に減速すると、探知距離が延びる'], 2: ['モンスーンを撃沈', '砲身が海面に出ている間は、主砲も命中する'] },
     open() {
       const P = K.P; W.U.uAmp.value = .42; K.B.my = { f: POS.map(ship), n: 5 }; C.prep();
       Object.assign(P, { x: 0, z: 0, h: S0, v: V, ml: Math.round(P.ml0 * .48) }); K.I.thr = K.I.thrS = TH;
@@ -62,17 +62,17 @@ Story.add(10, (K, Q, t) => {
     cineEnd(k) { if (k === 'dip') K.cine('in', 4.6); },
     tick() {
       my().n = live().length; my().hear?.();
-      // ケートスは、初めて浮くまで、どこにいるか分からない
+      // モンスーンは、初めて浮くまで、どこにいるか分からない
       const e = C.e; if (e && !my().k1) e.det = e.hold = 0;
     },
     // 1 番船は、煙を出しても進み続ける
     hitF(f) { const m = my(); if (f.no === 0) f.hp = Math.max(f.hp, f.max * .45); if (f.no != null && f.hp > 0 && !m.hs) { m.hs = 1; t.run('hit'); } },
-    loss: () => ['沈んだ補給船', lost(), 3],
-    lostF() { if (K.B.over) return; if (lost() >= 3) K.fail('補給船を 3 隻沈められた'); else Q.must(t.say('lost')); },
+    loss: () => ['沈没した補給船', lost(), 3],
+    lostF() { if (K.B.over) return; if (lost() >= 3) K.fail('補給船 3 隻が沈没'); else Q.must(t.say('lost')); },
     ap() { const f = all()[0]; return K.E.some(e => !e.dead && 'ul'.includes(e.k)) ? null : [f.x + 330, f.z + 500, { thr: .55 }]; },
     PH: {
       1: {
-        goal: () => `潜水艦を沈める　残り ${3 - (my().k || 0)}　補給船 ${live().length}／5`,
+        goal: () => `敵潜水艦を撃沈　残り ${3 - (my().k || 0)}　補給船 ${live().length}／5`,
         enter() {
           K.M.quiet = 1; Snd.music('strait'); dip(-300, 980); K.cine(UI.brisk ? 'in' : 'dip', UI.brisk ? 5 : 7.4); t.run('go', null, 1);
           Q.seq([[15, lesson], [42, () => sub(2.35, 1650, { t: 9, nz: 1.5 })], [54, () => sub(.35, 1600, { t: 6, nz: 1.5 })], [60, () => { my().all = 1; }]]);
@@ -85,12 +85,12 @@ Story.add(10, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `ケートスを沈める${C.e ? `　残り ${Math.max(0, Math.ceil(C.e.hp / C.e.max * 100))} %` : ''}　補給船 ${live().length}／5`,
+        goal: () => `モンスーンを撃沈${C.e ? `　残り ${Math.max(0, Math.ceil(C.e.hp / C.e.max * 100))} %` : ''}　補給船 ${live().length}／5`,
         enter(re) {
           const B = K.B, P = K.P; K.M.quiet = 0; B.co = Math.max(B.co || 0, 2); Snd.music('low', 2); if (re) { dip(-300, 980); K.cine('in', 5); }
           Q.at(re ? 5 : 2, () => C.spawn({ x: P.x + 900, z: P.z + 1300, first: 1.5, dive: [12, 15], prey, on }));
         },
-        // 長引くほど、ケートスのねらいが正確になる。何もしなければ、補給船が沈む
+        // 長引くほど、モンスーンのねらいが正確になる。何もしなければ、補給船が沈む
         step() { const e = C.e, u = K.B.pt - 100; if (e && u > 0) { e.c.er = Math.max(12, 45 - u * .4); e.c.fd = 110 + u * .8; } }
       },
       3: {
@@ -98,7 +98,7 @@ Story.add(10, (K, Q, t) => {
         // 1 番船の横に並んで、そのまま南へ
         enter() {
           const f = all()[0], P = K.P; K.put(P, { x: f.x + 150, z: f.z - 60, h: S0, v: V }); K.put(K.A, { x: f.x + 420, z: f.z - 420, h: S0, v: V });
-          UI.cut(); Q.calm(t.say('end'), null, { c: ['10 時 40 分', '日向灘'], o: { get x() { return (f.x + P.x) / 2; }, get z() { return (f.z + P.z) / 2; } }, a: 1.2, d: 350, y: 17, thr: TH });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['1040', '日向灘'], o: { get x() { return (f.x + P.x) / 2; }, get z() { return (f.z + P.z) / 2; } }, a: 1.2, d: 350, y: 17, thr: TH });
         },
         step() { }
       }

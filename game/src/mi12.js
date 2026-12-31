@@ -1,10 +1,10 @@
-// 作戦 12「志布志湾」：浜へ向かう揚陸艦を湾の中で沈める → ヒュドラが浜の陣地を撃つ。砲を自艦に引き付けて、日没まで持ちこたえる → 30 機の爆撃機と一緒に、ヒュドラの砲塔を減らして折る
+// 作戦 12「志布志湾」：浜へ向かう揚陸艦を湾の中で沈める → カテドラルが浜の陣地を撃つ。砲を自艦に引き付けて、日没まで持ちこたえる → 30 機の爆撃機と一緒に、カテドラルの砲塔を減らして折る
 Story.add(12, (K, Q, t) => {
   const { W, fx, clamp, rnd, wrap } = K,
     hyp = Math.hypot,
     Y = BsHydra(K, Q),
     my = () => K.B.my;
-  // 浜の陣地（西から順。揚陸艦は、その前の岸に着く）、上陸を許せる数、段階 2 の始まりから日没までの秒、ヒュドラが自艦を忘れて浜を撃ち直すまでの秒
+  // 浜の陣地（西から順。揚陸艦は、その前の岸に着く）、上陸を許せる数、段階 2 の始まりから日没までの秒、カテドラルが自艦を忘れて浜を撃ち直すまでの秒
   const POS = [
       [-2112, -1002],
       [-1718, -1208],
@@ -92,13 +92,13 @@ Story.add(12, (K, Q, t) => {
       e.ok = e.tru = 1;
       m.land++;
       Snd.play('alarm');
-      UI.alert('揚陸艦が浜に着いた');
-      if (m.land >= LIM) return K.fail('揚陸艦 5 隻が浜に着いた');
+      UI.alert('揚陸艦が達着');
+      if (m.land >= LIM) return K.fail('揚陸艦 5 隻が達着');
       Q.must(t.say('land.' + (m.land - 1)));
     }
   }
 
-  // ───────── 浜の守備隊。近づいた揚陸艦を撃つ。ヒュドラの弾が落ちるたびに、陣地が 1 つなくなる
+  // ───────── 志布志守備隊。近づいた揚陸艦を撃つ。カテドラルの弾が落ちるたびに、陣地が 1 つなくなる
   const posts = () => my().pos.filter(p => !p.out);
   function shore(dt) {
     const m = my(),
@@ -197,7 +197,7 @@ Story.add(12, (K, Q, t) => {
       })
     );
   }
-  // ヒュドラへの爆撃。砲塔が減るほど低く来て、よく当たる
+  // カテドラルへの爆撃。砲塔が減るほど低く来て、よく当たる
   function bomb() {
     const e = Y.e,
       m = my();
@@ -220,7 +220,7 @@ Story.add(12, (K, Q, t) => {
         if (!p) return;
         on = 1;
         if (n < 4) {
-          UI.mark('爆撃が当たった', 1);
+          UI.mark('爆弾命中', 1);
           if (!m.bt) {
             m.bt = 1;
             Q.must(t.say('bomber'));
@@ -230,7 +230,7 @@ Story.add(12, (K, Q, t) => {
       }
     });
   }
-  // 爆撃機を撃つ、ヒュドラの対空砲火
+  // 爆撃機を撃つ、カテドラルの対空砲火
   function flak() {
     const e = Y.e,
       r = my().runs[0];
@@ -245,7 +245,7 @@ Story.add(12, (K, Q, t) => {
     if (Math.random() < 0.25) fx.burst(x, y, z, 0.5);
   }
 
-  // ───────── ヒュドラ
+  // ───────── カテドラル
   function hydra(o) {
     Y.spawn({
       ...SEA,
@@ -289,7 +289,7 @@ Story.add(12, (K, Q, t) => {
     for (const e of K.E)
       if (e !== K.Y && !e.dead && !e.ok && e.k !== 'a') Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 34, path: [[3600, 5200]] });
   }
-  // 自艦が離れて、しばらく当てないと、ヒュドラはまた浜を撃つ
+  // 自艦が離れて、しばらく当てないと、カテドラルはまた浜を撃つ
   function recall() {
     const e = Y.e,
       m = my();
@@ -300,7 +300,7 @@ Story.add(12, (K, Q, t) => {
     if (!e.hyd.aim && K.B.t - m.last > FORGET && far(e) > 2400) {
       Y.aim(HARBOR);
       m.last = K.B.t;
-      UI.alert('ヒュドラの砲が浜へ戻った');
+      UI.alert('カテドラルの砲が海岸へ指向');
     }
   }
   // 日が傾いていく
@@ -318,9 +318,9 @@ Story.add(12, (K, Q, t) => {
     need: [],
     mob: { s: 'm', f: 3, e: 4, n: 9, t: AIR },
     gl: {
-      1: ['揚陸艦を湾の中で沈める', '5 隻が浜に着くと失敗'],
-      2: ['日没まで持ちこたえる', '日が沈むと、爆撃機 30 機が来る'],
-      3: ['ヒュドラの砲塔を壊す', '砲塔が減るほど、爆撃機が低く降りて当てる']
+      1: ['揚陸艦を達着前に撃沈', '5 隻の達着で失敗'],
+      2: ['日没まで敵を湾内で阻止', '日没後、爆撃機 30 機が到着する'],
+      3: ['カテドラルの砲塔を破壊', '砲塔が減るほど、爆撃機が低高度で投弾できる']
     },
     open(ph) {
       K.M.nosup = 0;
@@ -449,15 +449,15 @@ Story.add(12, (K, Q, t) => {
       }
     },
     tag(e) {
-      return e.lst ? (e.ok ? '浜に着いた' : `浜まで ${Math.round(e.eta)} 秒`) : Y.tab.tag?.(e);
+      return e.lst ? (e.ok ? '達着' : `海岸まで ${Math.round(e.eta)} 秒`) : Y.tab.tag?.(e);
     },
     marks() {
       const B = K.B,
         l = Y.tab.marks ? [...Y.marks()] : [];
       if (B.over || B.ph > 3) return l;
       for (const e of coming().slice(0, 3))
-        if (e.eta < 45 && e !== B.lock) l.push({ x: e.x, z: e.z, y: 44, n: `浜まで ${Math.round(e.eta)} 秒`, c: '#ff8b7d', br: 1, t: '揚陸艦' });
-      if (B.ph === 2 && Y.e && !Y.e.hid && Y.e.hyd.aim) l.push({ x: Y.e.x, z: Y.e.z, y: 130, n: '浜を撃っている', c: '#ffc14d', br: 1, t: 'ヒュドラ' });
+        if (e.eta < 45 && e !== B.lock) l.push({ x: e.x, z: e.z, y: 44, n: `海岸まで ${Math.round(e.eta)} 秒`, c: '#ff8b7d', br: 1, t: '揚陸艦' });
+      if (B.ph === 2 && Y.e && !Y.e.hid && Y.e.hyd.aim) l.push({ x: Y.e.x, z: Y.e.z, y: 130, n: '海岸を砲撃中', c: '#ffc14d', br: 1, t: 'カテドラル' });
       return l;
     },
     // レーダーに、残っている陣地を描き足す
@@ -509,7 +509,7 @@ Story.add(12, (K, Q, t) => {
       1: {
         goal: () => {
           const l = coming();
-          return l.length ? `揚陸艦を沈める　残り ${l.length}　浜まで ${Math.round(l[0].eta)} 秒` : '次の船団を待つ';
+          return l.length ? `揚陸艦を撃沈　残り ${l.length}　達着まで ${Math.round(l[0].eta)} 秒` : '次の船団に備える';
         },
         enter() {
           Snd.music('strait');
@@ -539,7 +539,7 @@ Story.add(12, (K, Q, t) => {
         goal: () => {
           const s = Math.max(0, Math.ceil(SUN - K.B.pt)),
             a = Y.e && !Y.e.hid && Y.e.hyd.aim;
-          return a ? `ヒュドラを撃って、砲を引き付ける　日没まで ${s} 秒` : coming().length ? `揚陸艦を沈める　残り ${coming().length}　日没まで ${s} 秒` : `日没まで持ちこたえる　あと ${s} 秒`;
+          return a ? `カテドラルを射撃し、砲を本艦に引き付ける　日没まで ${s} 秒` : coming().length ? `揚陸艦を撃沈　残り ${coming().length}　日没まで ${s} 秒` : `日没まで敵を湾内で阻止　残り ${s} 秒`;
         },
         enter() {
           Snd.music('fight', 1.5);
@@ -583,7 +583,7 @@ Story.add(12, (K, Q, t) => {
           const e = Y.e;
           if (!e || e.dying) return '';
           const m = my();
-          return `ヒュドラの砲塔を壊す　残り ${e.tur.filter(q => q.hp > 0).length}　次の爆撃まで ${Math.max(0, Math.ceil(m.nb - K.B.pt))} 秒`;
+          return `カテドラルの砲塔を破壊　残り ${e.tur.filter(q => q.hp > 0).length}　次の爆撃まで ${Math.max(0, Math.ceil(m.nb - K.B.pt))} 秒`;
         },
         enter(re) {
           const m = my(),
@@ -624,7 +624,7 @@ Story.add(12, (K, Q, t) => {
         enter() {
           Y.clear();
           my().runs = [];
-          Q.calm(t.say('end'), null, { c: ['17 時 50 分', '志布志湾'], a: K.P.h + 2.4, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['1750', '志布志湾'], a: K.P.h + 2.4, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
         },
         step() {}
       }

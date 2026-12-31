@@ -1,4 +1,4 @@
-// 規格外艦ヒュドラ（最大戦艦、全長 713 m、六連装砲塔 4 基）。作戦の表に ...Y.tab を広げ、open で Y.spawn({…}) を呼べば出る。
+// 規格外艦カテドラル（最大戦艦、全長 713 m、六連装砲塔 4 基）。作戦の表に ...Y.tab を広げ、open で Y.spawn({…}) を呼べば出る。
 // aim を渡すと、その点（浜など）を撃つ。自艦が近づくか当てると、砲を自艦に向ける。砲塔 4 基を壊すと、真ん中から折れて沈む
 const BsHydra = (K) => {
   const { W, fx, clamp, rnd, wrap, sm, mix, loc, LP, cq, cl } = K,
@@ -37,7 +37,7 @@ const BsHydra = (K) => {
     let x = o.x ?? K.P.x + 2600, z = o.z ?? K.P.z;
     if (Land.on) [x, z] = Land.sea(x, z, 420);
     Object.assign(a, {
-      hyd: s, n: 'ヒュドラ', x, z, h, v: s.aim ? s.v0 : s.v, boss: 1, hp: 9e9, max: 9e9, top: 112, val: s.val, vc: 5, hid: s.hid, lamps: [],
+      hyd: s, n: 'カテドラル', x, z, h, v: s.aim ? s.v0 : s.v, boss: 1, hp: 9e9, max: 9e9, top: 112, val: s.val, vc: 5, hid: s.hid, lamps: [],
     });
     s.x0 = x;
     s.z0 = z;
@@ -286,7 +286,7 @@ const BsHydra = (K) => {
     K.cine('hydIn', o.t || 9.6);
     if (s.aim) G.later(e, (o.t || 9.6) * 0.68, () => { if (s.show && s.aim) bombard(e, s); });
     if (o.star ?? K.B.night) G.stars(e, [230, -20, -250].map((x) => [x, 250 * e.cs]));
-    if (o.card !== 0) G.later(e, 4.3, () => { if (s.show) UI.card('全長 713 m・六連装砲塔 4 基', 'ヒュドラ'); });
+    if (o.card !== 0) G.later(e, 4.3, () => { if (s.show) UI.card('全長 713 m・六連装砲塔 4 基', 'カテドラル'); });
   }
   function wake() {
     const e = me();
@@ -332,11 +332,11 @@ const BsHydra = (K) => {
     },
   };
   const isOpen = (q) => q.hp > 0 && q.open > 0,
-    tag = (t) => t.par && t.par.hyd && isOpen(t) && '扉が開いた',
+    tag = (t) => t.par && t.par.hyd && isOpen(t) && '装甲扉 開放',
     marks = () => {
       const e = me();
       if (!e || e.dying || e.hid || K.B.cine) return [];
-      return e.tur.filter((q) => isOpen(q) && q !== K.B.lock).map((q) => ({ x: q.x, z: q.z, y: q.y + 34, n: '扉が開いた' }));
+      return e.tur.filter((q) => isOpen(q) && q !== K.B.lock).map((q) => ({ x: q.x, z: q.z, y: q.y + 34, n: '装甲扉 開放' }));
     };
   // 点への着弾：土煙と火。作戦の側は on.beach で数える
   function site(x, y, z, dmg) {

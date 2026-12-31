@@ -7,7 +7,7 @@ const Coop = (() => {
 
   // ───────── 加わる味方と、ねらう相手
   const ships = () => { const A = K.A; return [...(A && !A.out && !A.tow && !A.hold && A.s.root.visible ? [A] : []), ...K.F.filter(f => f.nm && !f.dead && !f.lv && f.s && f.s.d), ...Mob.live().filter(a => a.s)].slice(0, K.M.team || 6).map(a => (a.fit || K.fitOut(a), a)); };
-  const nm = a => a === K.A ? K.M.an || 'シリウス' : a === K.P && !(window.CSG && CSG.on) ? 'ポラリス' : a.tag || (a === K.P ? 'ポラリス' : a.n.split(' ')[0]), cn = t => window.CSG && CSG.on ? t.replace('ガネット', 'イーグレット').replace('ケストレル 7', 'シーガル ') : t, cs = a => a === K.A ? (K.M.an || 'シリウス') + ' 6' : a.tag || a.n, cls = a => a.s.d.h.id.replace('L-', '');
+  const nm = a => a === K.A ? K.M.an || 'あきさめ' : a === K.P && !(window.CSG && CSG.on) ? 'いしづち' : a.tag || (a === K.P ? 'いしづち' : a.n.split(' ')[0]), cn = t => window.CSG && CSG.on ? t.replace('パイク', 'マレット').replace('ウィロー', 'アスペン') : t, cs = a => a === K.A ? (K.M.an || 'あきさめ') + ' 艦長' : a.tag || a.n, cls = a => a.s.d.h.id.replace('L-', '');
   const surf = () => K.E.filter(e => !e.dead && !e.gone && !e.hid && !e.tru && !e.dying && e !== K.Y && 'sml'.includes(e.k)), subs = () => K.E.filter(e => e.k === 'u' && !e.dead && e.det >= 1);
   // 水上の目標：ねらっている敵か規格外艦の弱点。無ければ、いちばん近い敵
   function mark() { const l = K.B.lock; if (l && !gone(l) && (l.k === 'p' || 'smlf'.includes(l.k))) return l; const g = Battle.strikeAt(); if (g && !gone(g) && !g.tru) return g; const p = K.B.tg.find(t => t.k === 'p'); if (p && !surf().length) return p; return surf().sort((a, b) => dist(K.P, a) - dist(K.P, b))[0] || p || null; }
@@ -22,7 +22,7 @@ const Coop = (() => {
   // いまの相手に合う 1 つ：弾が迫っていれば AW AUTO、潜水艦をねらっていれば HATS、ほかは TOT
   function best() { const l = K.B.lock, a = inb(), d = Math.min(9e9, ...a.map(m => hyp(m.x - K.P.x, m.z - K.P.z))), m = mark(), ok = k => k && has(k) && !KIND[k].why(); return [a.length > 3 || a.length > 1 && d < 1100 ? 'aaw' : 0, l && l.k === 'u' ? 'hat' : 0, l && l.k === 'a' && !a.length ? 'aaw' : 0, m ? 'tot' : 0, 'hat', 'aaw'].find(ok) || null; }
   // 押す前の 1 行：誰が何をするか
-  function who(k) { if (k === 'hat') return 'ヘリ 2 機が、両側から魚雷を落とす'; const L = ships().map(nm), n = L.length, j = K.P.air ? K.P.air.idle() ? '攻撃隊' : '' : K.B.stk ? cn('ガネット') : ''; if (k === 'aaw') return n ? '全部の艦で、飛んでくる弾を撃ち落とす' : '飛んでくる弾を、自動で撃ち落とす'; const w = n > 2 || n > 1 && j ? `${L[0]}など ${n} 隻` : L.join('、'); return w && j ? `${w}、${j}と同時に当てる` : w || j ? `${w || j}と同時に当てる` : '誘導弾を全部同時に当てる'; }
+  function who(k) { if (k === 'hat') return 'ヘリ 2 機が、両側から魚雷を落とす'; const L = ships().map(nm), n = L.length, j = K.P.air ? K.P.air.idle() ? '攻撃隊' : '' : K.B.stk ? cn('パイク') : ''; if (k === 'aaw') return n ? '全部の艦で、飛んでくる弾を撃ち落とす' : '飛んでくる弾を、自動で撃ち落とす'; const w = n > 2 || n > 1 && j ? `${L[0]}など ${n} 隻` : L.join('、'); return w && j ? `${w}、${j}と同時に当てる` : w || j ? `${w || j}と同時に当てる` : '誘導弾を全部同時に当てる'; }
 
   // ───────── 映像。設定で切れる。どこを押しても自分の艦に戻る
   const film = () => S.spm !== 0, narrow = () => VW() < VH(), cut = (T, m, f, o) => ({ t: 0, T, m, f, ...o }), chain = L => { L = L.filter(Boolean); L.forEach((x, i) => { x.nx = L[i + 1] || null; }); return L[0] || null; };
@@ -56,11 +56,11 @@ const Coop = (() => {
       const two = !B.film1 && sh.length > 1, F = sh.slice(0, two ? 2 : 1), t1 = F.length ? two ? [1.25, 1.1] : [1.5] : nP ? [1.5] : [], show = F.length ? F : nP ? [P] : [], num = a => a === K.A ? 4 : a.mob ? 2 : 3; let t = .5, back = .5 + t1.reduce((a, b) => a + b, 0);
       if (!Q.film) back = 1; const X = show.map((a, i) => shipCut(a, g, t1[i], { jet: jet && !i })); show.forEach((a, i) => { const t0 = a === P ? .75 : Math.max(t + .2, T - dist(a, g) / 172); fire(a, t0, a === P ? nP : num(a), a === K.A || a === P ? 230 : 130); t += t1[i]; });
       for (const a of sh) if (!F.includes(a)) fire(a, Math.max(.6 + rnd(0, .5), T - dist(a, g) / 172), num(a), 130); if (F.length && nP) fire(P, back + .1, nP, 230); if (jet) { K.jets(g, R); R.n += 4; } if (P.air) R.air = P.air.joint(g, tot);
-      Q.L = [...sh.map(a => ({ a, id: cls(a), n: nm(a), t: '誘導弾', v: num(a) })), ...(jet ? [{ ic: 'wng', n: cn('ガネット'), t: '攻撃機', v: 2 }] : []), ...(R.air ? [{ ic: 'wng', n: '攻撃隊', t: '誘導弾', v: R.air }] : []), ...(nP && !F.length ? [{ a: P, id: cls(P), n: nm(P), t: '誘導弾', v: nP }] : [])];
+      Q.L = [...sh.map(a => ({ a, id: cls(a), n: nm(a), t: '誘導弾', v: num(a) })), ...(jet ? [{ ic: 'wng', n: cn('パイク'), t: '攻撃機', v: 2 }] : []), ...(R.air ? [{ ic: 'wng', n: '攻撃隊', t: '誘導弾', v: R.air }] : []), ...(nP && !F.length ? [{ a: P, id: cls(P), n: nm(P), t: '誘導弾', v: nP }] : [])];
       const f = chain(X); if (Q.film && f) after(.5, () => { if (B.SP === Q) { B.film1 = 1; play(f); } });
-      // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（ハウンド 1、砲台など）→ そのまま
+      // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵隊長艦、砲台など）→ そのまま
       const gn = g.n || '敵艦', what = g.k === 'p' ? g.n || '弱点' : /級/.test(gn) ? '敵' + gn.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(gn) ? '敵' + gn.replace(/^(連邦|敵)の/, '') : gn;
-      return F.length ? [['砲術士', `各艦、ポラリス。目標、${what}。TOT、${Math.round(T)} 秒後。`], [cs(F[0]), `${nm(F[0])}、了解。ブルドッグ、${num(F[0])}。`]] : [['砲術士', `目標、${what}。TOT、${Math.round(T)} 秒後。攻撃始め。`], ['CIC', 'SSM、発射。全弾、正常飛行。']];
+      return F.length ? [['砲術士', `各艦、「いしづち」。目標、${what}。TOT、${Math.round(T)} 秒後。`], [cs(F[0]), `${nm(F[0])}、了解。ブルドッグ、${num(F[0])}。`]] : [['砲術士', `目標、${what}。TOT、${Math.round(T)} 秒後。攻撃始め。`], ['CIC', 'SSM、発射。全弾、正常飛行。']];
     },
     // AW AUTO：決めた時間、全部の艦が来る弾と敵機を自動で撃ち続ける
     aaw(Q) {
@@ -71,13 +71,13 @@ const Coop = (() => {
     // HATS：ヘリが空中で止まって魚雷を落とし、決めた方位へ走らせる
     hat(Q) {
       const B = K.B, P = K.P, u = Q.u = sub(), be = Math.atan2(u.ez - P.z, u.ex - P.x); Q.n = 4; Q.fall = []; Q.ln = []; Q.T = 7; HS = [1, -1].map((s, i) => { const a = way(u.ex, u.ez, 290, [be + Math.PI + s * 1.15, be + Math.PI + s * .5, be + s * 1.1]) ?? be + Math.PI + s * 1.15, c = Math.cos(a), n = Math.sin(a); return { x: u.ex + c * 450, z: u.ez + n * 450, sx: u.ex + c * 450, sz: u.ez + n * 450, gx: u.ex + c * 290, gz: u.ez + n * 290, h: a + Math.PI, y: 46, r: rnd(6), g: 0, t: 0, i, B }; });
-      [1.5, 1.62, 1.98, 2.1].forEach((t, i) => after(t, () => { const h = HS[i % 2]; if (B.SP !== Q || !h) return; Q.fall.push({ x: h.x + Math.cos(h.h) * 2, z: h.z + Math.sin(h.h) * 2, y: h.y - 3, v: 6, h, t: 0 }); Snd.at('clunk', h.x, h.z, .7); })); Q.L = [1, 2].map(i => ({ ic: 'hel', n: cn(`ケストレル 7${i}`), t: '魚雷', v: 2 }));
+      [1.5, 1.62, 1.98, 2.1].forEach((t, i) => after(t, () => { const h = HS[i % 2]; if (B.SP !== Q || !h) return; Q.fall.push({ x: h.x + Math.cos(h.h) * 2, z: h.z + Math.sin(h.h) * 2, y: h.y - 3, v: 6, h, t: 0 }); Snd.at('clunk', h.x, h.z, .7); })); Q.L = [1, 2].map(i => ({ ic: 'hel', n: cn(`ウィロー 7${i}`), t: '魚雷', v: 2 }));
       const H = HS[0]; if (Q.film) after(.6, () => { if (B.SP === Q) play(cut(2.3, 1.15, (q, l, k) => { const a = H.h + 2.3 - k * .22, D = 44 - k * 4; q.set(H.x + Math.cos(a) * D, 5.5, H.z + Math.sin(a) * D); l.set(H.x + Math.cos(H.h) * 5, mix(H.y + 2.5, 9, sm(.42, .85, k)), H.z + Math.sin(H.h) * 5); }, { o: H, cd: 1 })); });
-      return [['砲術士', `ケストレル、ポラリス。潜水艦、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ケストレル 71', 'ケストレル 71、ホバリングよし。魚雷、投下。']];
+      return [['砲術士', `ウィロー、「いしづち」。潜水艦、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ウィロー 71', 'ウィロー 71、ホバリングよし。魚雷、投下。']];
     }
   };
   // 攻撃機が撃った時
-  const away = () => { if (K.B.SP) UI.first([['ガネット 1', 'ガネット 1、ブルーザー、4。離脱する。']]); };
+  const away = () => { if (K.B.SP) UI.first([['パイク 11', 'パイク 11、ブルーザー、4。離脱する。']]); };
   // TOT の弾が当たった所の絵。最初の 1 発で輪と破片、沈めた時に火柱と、折れる船体
   function land(m, e) {
     const B = K.B, R = B.ST, big = e === K.Y || 'pf'.includes(e.k); if (R) R.hit++; fx.boom(m.x, m.y + 3, m.z, big ? 2.1 : 1.7); Snd.at('blast', m.x, m.z, .5); if (big) fx.column(m.x, m.z, .3); if (!R || !e.L) return;

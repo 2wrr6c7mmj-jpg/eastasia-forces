@@ -78,7 +78,7 @@ Story.add(20, (K, Q, t) => {
   }
   function fleet() {
     const m = my(); m.f = []; for (let i = 0; i < 12; i++) {
-      const c = i % 2 ? 1 : -1, f = Q.lite(i % 5 === 3 ? 'xcb' : 'xlst', 0, 0, { n: '上陸部隊の船', trk: 1, sz: .62, L: 104, B: 16, top: 17 }), go = f.stp, d = 215 + (i >> 1) * GAP;
+      const c = i % 2 ? 1 : -1, f = Q.lite(i % 5 === 3 ? 'xcb' : 'xlst', 0, 0, { n: '上陸部隊の輸送船', trk: 1, sz: .62, L: 104, B: 16, top: 17 }), go = f.stp, d = 215 + (i >> 1) * GAP;
       f.q = { c, d, w: c * OFF, s: m.S - d, at: m.s - d }; f.v = K.P.v; f.stp = (f, dt) => { if (!f.dead && !f.free) follow(f, dt); go(f, dt); }; follow(f, 0); m.f.push(f);
     }
   }
@@ -157,8 +157,8 @@ Story.add(20, (K, Q, t) => {
     if (!m.sx && m.s > LEN - 15) m.sx = m.S;
     const a = m.s - S0; if (m.nt < 4 && a > NOTE[m.nt][0]) { Q.must(t.say('note.' + m.nt)); Snd.play('click'); m.tg = Math.min(LEN, S0 + NOTE[m.nt][1]); if (++m.nt > 3) m.tl = slack(); }
     if (!m.hf && a > 1800) { m.hf = 1; if (!lost()) Q.must(t.say('half')); }
-    if (m.tl > 0) { m.tl = Math.max(0, m.tl - dt); m.ebb = clamp(m.tl / 25, 0, 1); if (!m.tl) { UI.alert('潮が止まった'); Snd.play('alarm'); if (!m.sx || ships().some(f => !f.free)) Q.must(t.say('slack')); } } else if (m.tl === 0) rise(dt);
-    if (Math.abs(m.w) > 84 && !m.sx && m.s > S0 + 200 && B.t - (m.wt || -9) > 6) { m.wt = B.t; UI.alert('道から外れる'); Snd.play('alarm'); }
+    if (m.tl > 0) { m.tl = Math.max(0, m.tl - dt); m.ebb = clamp(m.tl / 25, 0, 1); if (!m.tl) { UI.alert('憩流'); Snd.play('alarm'); if (!m.sx || ships().some(f => !f.free)) Q.must(t.say('slack')); } } else if (m.tl === 0) rise(dt);
+    if (Math.abs(m.w) > 84 && !m.sx && m.s > S0 + 200 && B.t - (m.wt || -9) > 6) { m.wt = B.t; UI.alert('航路を外れている'); Snd.play('alarm'); }
     // 目標を見失わないように、カメラは道の先へ向く
     const f = m.sx && ships().filter(f => !f.free).pop(); B.last = f ? { x: f.x, z: f.z } : at(Math.min(LEN + 200, m.s + 420));
   }
@@ -173,7 +173,7 @@ Story.add(20, (K, Q, t) => {
 
   return {
     sky: 'night', night: 1, land: ['tokara'], cpMax: 2, lone: 1, rr: 1500, mr: 2400,
-    gl: { 1: ['機雷の間の道を通る', '線の間を進む。照明弾で、先の機雷が見える'], 2: ['12 隻を連れて海峡を抜ける', '潮が止まる前に、後ろの船も全部出す'] },
+    gl: { 1: ['機雷原の航路を通過', '線の間を進む。照明弾で先の機雷が見える'], 2: ['12 隻を率いて海峡を通過', '憩流になる前に、後続船も全て通過させる'] },
     open(ph) {
       const P = K.P, s = S0 + (ph > 1 ? 1900 : 0), q = at(s); W.U.uAmp.value = .35; Object.assign(P, { x: q.x, z: q.z, h: q.h, v: 14 }); K.M.kn = KNOT / P.c.kn; K.I.thr = K.I.thrS = .7;
       // s・w 道の中の位置、S 進んだ m、sx 出口に着いた時の S、to・tg 見えている道の端、nt 読んだ書き込みの数、tl 潮が止まるまでの秒、ebb 潮の強さ
@@ -206,17 +206,17 @@ Story.add(20, (K, Q, t) => {
     },
     marks() {
       const m = my(), o = []; if (K.B.ph > 2) return o; const f = m.sx && ships().filter(f => !f.free).pop();
-      if (f) o.push({ x: f.x, z: f.z, y: 26, n: `最後の船　あと ${Math.max(0, Math.round((LEN - f.q.at) / 10) * 10)} m`, t: '最後の船', c: '#7fd0ff', ar: 1 });
+      if (f) o.push({ x: f.x, z: f.z, y: 26, n: `最後尾の船　残り ${Math.max(0, Math.round((LEN - f.q.at) / 10) * 10)} m`, t: '最後尾の船', c: '#7fd0ff', ar: 1 });
       else if (!m.sx) {
         const s = Math.min(m.to, S0 + Math.ceil((m.s - S0 + 90) / 400) * 400), q = at(s);
-        o.push({ x: q.x, z: q.z, y: 8, n: `次の所　${Math.round((s - m.s) / 10) * 10} m`, t: '次の所', c: '#7fe0b0', ar: 1 });
+        o.push({ x: q.x, z: q.z, y: 8, n: `次の通過点　${Math.round((s - m.s) / 10) * 10} m`, t: '次の通過点', c: '#7fe0b0', ar: 1 });
       }
       return o;
     },
-    bar() { const m = my(); return m.tl == null || K.B.ph > 2 ? null : [m.tl / slack(), m.tl > 0 ? `　潮が止まるまで ${Math.ceil(m.tl)} 秒` : '　潮が止まった', 0]; },
-    loss: () => ['沈んだ船', lost(), 3],
+    bar() { const m = my(); return m.tl == null || K.B.ph > 2 ? null : [m.tl / slack(), m.tl > 0 ? `　憩流まで ${Math.ceil(m.tl)} 秒` : '　憩流', 0]; },
+    loss: () => ['沈没した船', lost(), 3],
     lostF(f) {
-      if (!f.trk || K.B.over) return; const n = lost(); UI.mark('後ろの船　沈没', 1); if (n > 2) K.fail('後ろの船が 3 隻沈んだ');
+      if (!f.trk || K.B.over) return; const n = lost(); UI.mark('後続船　沈没', 1); if (n > 2) K.fail('後続船 3 隻が沈没');
     },
     ap() {
       const m = my(), P = K.P; if (m.sx) { const d = hyp(P.x + 2130, P.z - 1500); return d > 170 ? [-2130, 1500, { thr: .9 }] : [P.x, P.z, { thr: .3, h: P.h + .4 }]; }
@@ -226,12 +226,12 @@ Story.add(20, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => `線の間を進む　船 ${my().n} 隻　${tide()}`,
+        goal: () => `線の間を航行　後続船 ${my().n} 隻　${tide()}`,
         enter() { Q.solo(); Snd.music('dark'); K.cine(UI.brisk ? 'in' : 'line', UI.brisk ? 5 : 7.4); t.run('go', null, 1); },
         step() { const B = K.B; if (!B.done && my().s > S0 + 1960) { B.done = 1; K.go(2); } }
       },
       2: {
-        goal: () => my().sx ? `後ろの船を守る　抜けた船 ${out()}／${my().n}` : `海峡を抜ける　船 ${my().n} 隻${my().tl == null ? '　' + tide() : ''}`,
+        goal: () => my().sx ? `後続船を護衛　通過 ${out()}／${my().n}` : `海峡を通過　後続船 ${my().n} 隻${my().tl == null ? '　' + tide() : ''}`,
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); if (re) { Q.solo(); K.cine('in', 5); } Snd.music('strait', 2);
           Q.at(re ? 6 : 3, () => { boats([['haze', 0, 0], ['ida', -140, 160], ['haze', 60, -190], ['haze', -200, -60]], 1); Snd.music('fight', 2); });
@@ -255,12 +255,12 @@ Story.add(20, (K, Q, t) => {
           ships().forEach((f, i) => {
             const d = 210 + (i >> 1) * GAP, w = i % 2 ? OFF : -OFF; Object.assign(f, { free: 1, h, v: 9, vm: 9, path: null, x: P.x - c * d - s * w, z: P.z - s * d + c * w });
           });
-          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['20 時 55 分', 'トカラ海峡の南'], a: 1.76, d: innerWidth < innerHeight ? 270 : 210, y: 38, thr: .45 });
+          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['2055', 'トカラ海峡の南'], a: 1.76, d: innerWidth < innerHeight ? 270 : 210, y: 38, thr: .45 });
         },
         step() { }
       }
     }
   };
   function dark(m) { if (m && m.lt) { W.lampOff(m.lt); m.lt = null; } }
-  function tide() { const v = my().side, n = Math.round(Math.abs(v) / 1.2); return n ? `潮 ${v > 0 ? '右' : '左'}へ ${n} ノット` : '潮 なし'; }
+  function tide() { const v = my().side, n = Math.round(Math.abs(v) / 1.2); return n ? `潮流 ${v > 0 ? '右' : '左'}へ ${n} ノット` : '潮流 なし'; }
 });

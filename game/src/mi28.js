@@ -1,12 +1,12 @@
-// 作戦 28「ハウンド 1」：弾の少ない相手が、煙幕の中から突っ込んできて、近くで魚雷を撃つ。撃った後の急な舵で速力が落ちた所をねらう
+// 作戦 28「敵隊長艦」：弾の少ない相手が、煙幕の中から突っ込んできて、近くで魚雷を撃つ。撃った後の急な舵で速力が落ちた所をねらう
 // 止めた後は、日が沈むまでに、いかだの乗員と、最後まで艦に残った隊長を助ける
 Story.add(28, (K, Q, t) => {
   const { W, fx, clamp, rnd, loc, wrap } = K, D = BsDuel(K, Q), NEAR = 620, SLOW = 4.6, SUN = 120, LAMP = 120;
   const my = () => K.B.my, e = () => D.e, dist = (a) => Math.hypot(a.x - K.P.x, a.z - K.P.z);
   // 突っ込んでくるまでは、これより下には減らない：1 回目の前、2 回目の前、砲が 1 つになってから HOLD 秒の間
-  const FLOOR = [0.66, 0.36, 0.13], HOLD = 15, LEFT = ['けが人', 'いかだ', 'いかだ', 'いかだ'];
+  const FLOOR = [0.66, 0.36, 0.13], HOLD = 15, LEFT = ['負傷者', '救命いかだ', '救命いかだ', '救命いかだ'];
 
-  // ───────── ハウンド 1。残りが少なくなると、砲が 1 つになり、煙幕も使わずにゆっくり近づいてくる
+  // ───────── 敵隊長艦。残りが少なくなると、砲が 1 つになり、煙幕も使わずにゆっくり近づいてくる
   function hound(x, z, k = 1) {
     const q = D.spawn({
       x, z, h: Math.PI, k, hp: 8600, veil: 1, hide: 0, sink: null, dmg: 19, lob: { n: 3, r: 52, dm: 0.46, ck: 0.6 }, form: [
@@ -34,7 +34,7 @@ Story.add(28, (K, Q, t) => {
     D.smoke(14);
     Object.assign(q, { vm: 47, stay: 1, path: [[q.x, q.z]] });
     if (m.n < 1) t.run('smoke', null, 1);
-    UI.alert('近づいてくる');
+    UI.alert('接近中');
   }
   // 煙幕から出て魚雷を撃ち、急な舵で離れる。舵を切っている間は速力が落ちる
   function strike(q) {
@@ -45,7 +45,7 @@ Story.add(28, (K, Q, t) => {
     m.n++;
     q.keep = q.max * FLOOR[Math.min(2, m.n)];
     Object.assign(m, { c: 'out', t: 0 });
-    K.after(1.1, () => { if (e() === q && !q.dead && !q.tru) { q.open = SLOW; UI.mark('敵の速力が落ちた　いま撃つ', 1); if (m.n === 1) t.run('slow'); } });
+    K.after(1.1, () => { if (e() === q && !q.dead && !q.tru) { q.open = SLOW; UI.mark('敵の速力低下　射撃の好機', 1); if (m.n === 1) t.run('slow'); } });
     if (m.n === 1) Q.at(5.5, () => t.run('close', null, 1));
   }
   function fight(q, dt) {
@@ -98,7 +98,7 @@ Story.add(28, (K, Q, t) => {
   const glow = (x, z) => W.lamp(x, 7, z, 60, [2.6, 0.7, 0.25]);
   const boss = () => (K.B.rf || []).find((r) => r.cap);
   // 次に行くいかだ：けが人のいる方が先、後は近い順。ここだけ、画面の外でも向きを出す
-  const left = () => (K.B.rf || []).filter((r) => !r.ok), next = () => left().find((r) => r.nm === 'けが人') || left().sort((a, b) => dist(a) - dist(b))[0];
+  const left = () => (K.B.rf || []).filter((r) => !r.ok), next = () => left().find((r) => r.nm === '負傷者') || left().sort((a, b) => dist(a) - dist(b))[0];
   // 隊長のいかだを浮かべる所：艦のまわりで、自艦が大きく曲がらずに行ける所。間に艦をはさむ所は選ばない
   function spot(q) {
     const P = K.P, l = [];
@@ -124,11 +124,11 @@ Story.add(28, (K, Q, t) => {
   // ───────── 遠くを行く船：先へ進む味方 3 隻と、逃げていく 9 隻
   function passers(late) {
     const dx = late ? 2600 : 0;
-    my().al = [0, 1, 2].map((i) => Q.lite('xdd', -900 + dx - i * 420, -1750 - (i % 2) * 260, { n: '先へ進む味方', neu: 1, hp: 9e9, v: 24, vm: 24, path: [[12000, -1300]] }));
+    my().al = [0, 1, 2].map((i) => Q.lite('xdd', -900 + dx - i * 420, -1750 - (i % 2) * 260, { n: '先行する友軍', neu: 1, hp: 9e9, v: 24, vm: 24, path: [[12000, -1300]] }));
     // 逃げていく船は、3 隻ずつ 3 列
     my().fl = Array.from({ length: 9 }, (_, i) => {
       const x = 5000 + dx * 0.4 + (i % 3) * 330, z = 260 + ((i / 3) | 0) * 330 + (i % 3) * 60;
-      return Q.lite(['xca', 'xcb', 'xlst', 'xcc'][i % 4], x, z, { n: '逃げている船', neu: 1, hp: 9e9, v: 10, vm: 10, path: [[15000, 900]] });
+      return Q.lite(['xca', 'xcb', 'xlst', 'xcc'][i % 4], x, z, { n: '離脱中の船舶', neu: 1, hp: 9e9, v: 10, vm: 10, path: [[15000, 900]] });
     });
   }
   // 1 言ずつ、間を空けて話す
@@ -144,7 +144,7 @@ Story.add(28, (K, Q, t) => {
   return {
     sky: 'dusk', cpMax: 2, lone: 1, need: ['L-US-cls-DDG51-III'],
     ...D.tab,
-    gl: { 1: ['ハウンド 1 を止める', '煙幕から出てきて、魚雷を撃った後が弱い'], 2: ['海に落ちた乗員を助ける', '9 ノット以下で、いかだのそばに寄せる'] },
+    gl: { 1: ['敵隊長艦を阻止', '煙幕から出て魚雷を発射した直後、敵の速力が落ちる'], 2: ['漂流する乗員を救助', '9 ノット以下で救命いかだに接近'] },
     open(ph) {
       const P = K.P;
       // lamp：いかだの灯りが消える時刻（段階 2 の始まりからの秒）。過ぎると、いかだを見失う
@@ -164,7 +164,7 @@ Story.add(28, (K, Q, t) => {
     },
     CINE: {
       ...D.CINE,
-      // 話している相手を写す：ハウンド 1 → 逃げていく 9 隻 → 自艦
+      // 話している相手を写す：敵隊長艦 → 逃げていく 9 隻 → 自艦
       face(u, C) {
         const q = e() || K.P, P = K.P, v = VW() < VH(), m = my(), f = m.fl[4];
         if (C.n !== m.cut) Object.assign(C, { n: m.cut, t0: C.t });
@@ -197,34 +197,34 @@ Story.add(28, (K, Q, t) => {
       const m = my(), q = e(), B = K.B, l = [];
       if (B.ph > 2 || !m.fl) return l;
       if (B.ph === 1) {
-        l.push({ x: m.fl[4].x, z: m.fl[4].z, y: 30, n: '逃げている 9 隻', c: '#c9d3d8', a: 0.55 }, { x: m.al[1].x, z: m.al[1].z, y: 34, n: '先へ進む味方', c: '#7fd0ff', a: 0.6 });
+        l.push({ x: m.fl[4].x, z: m.fl[4].z, y: 30, n: '離脱中の 9 隻', c: '#c9d3d8', a: 0.55 }, { x: m.al[1].x, z: m.al[1].z, y: 34, n: '先行する友軍', c: '#7fd0ff', a: 0.6 });
         if (q && q.hid) l.push({ x: q.x, z: q.z, y: 40, n: '煙幕', c: '#ff9d8a', br: 1 });
         return l;
       }
       const f = next();
-      return left().map((r) => ({ x: r.x, z: r.z, y: 9, n: r.cap ? '隊長' : `${r.nm}　${r.n} 名`, v: r.p, c: r.nm === 'けが人' || r.cap ? '#ff9d7a' : '#ffd9a0', br: r === f && !(r.p > 0) ? 1 : 0 }));
+      return left().map((r) => ({ x: r.x, z: r.z, y: 9, n: r.cap ? '隊長' : `${r.nm}　${r.n} 名`, v: r.p, c: r.nm === '負傷者' || r.cap ? '#ff9d7a' : '#ffd9a0', br: r === f && !(r.p > 0) ? 1 : 0 }));
     },
-    tag: (q) => q === e() && q.open > 0 && '速力が落ちた',
+    tag: (q) => q === e() && q.open > 0 && '速力低下',
     bar() {
       const B = K.B;
       if (B.ph === 1 && e() && !e().tru) return [D.k, `　船体 ${Math.ceil(D.k * 100)} %`];
       if (B.ph !== 2) return null;
       const s = SUN - B.pt, r = Math.max(0, my().lamp - B.pt);
-      return s > 0 ? [s / SUN, `　日没まで ${Math.ceil(s)} 秒`, 1] : [Math.min(1, r / LAMP), `　見失うまで ${Math.ceil(r)} 秒`, 1];
+      return s > 0 ? [s / SUN, `　日没まで ${Math.ceil(s)} 秒`, 1] : [Math.min(1, r / LAMP), `　失探まで ${Math.ceil(r)} 秒`, 1];
     },
     saved(r) {
       const B = K.B;
       if (r.cap) return;
-      if (r.nm === 'けが人' && B.rf.filter((r) => r.ok).length === 1) { B.score += 1500; UI.pop(1500); }
+      if (r.nm === '負傷者' && B.rf.filter((r) => r.ok).length === 1) { B.score += 1500; UI.pop(1500); }
       if (!Q.raftsLeft() && !boss()) Q.at(0.8, captain);
     },
     PH: {
       1: {
         goal: () => {
           const m = my(), q = e();
-          if (m.c === 'in') return '煙幕の中から近づいてくる　魚雷に備える';
-          if (q && q.open > 0) return `敵の速力が落ちた　いま撃つ　あと ${Math.ceil(q.open)} 秒`;
-          return 'ハウンド 1 を止める';
+          if (m.c === 'in') return '煙幕の中から接近中　魚雷に備える';
+          if (q && q.open > 0) return `敵の速力低下　射撃の好機　残り ${Math.ceil(q.open)} 秒`;
+          return '敵隊長艦を阻止';
         },
         enter() {
           Q.solo();
@@ -240,7 +240,7 @@ Story.add(28, (K, Q, t) => {
         step() {},
       },
       2: {
-        goal: () => (boss() ? '最後に艦を降りた隊長を助ける' : `乗員を助ける　いかだのそばで止まる　残り ${Q.raftsLeft()}`),
+        goal: () => (boss() ? '最後に退艦した隊長を救助' : `乗員を救助　救命いかだの近くで停止　残り ${Q.raftsLeft()}`),
         enter(re) {
           const B = K.B, q = e();
           Q.solo();
@@ -262,7 +262,7 @@ Story.add(28, (K, Q, t) => {
             my().dk = 1;
             t.run('dark', null, 1);
           }
-          if (!B.done && !(r && r.ok) && B.pt > my().lamp) return K.fail('暗くなり、いかだを見失った');
+          if (!B.done && !(r && r.ok) && B.pt > my().lamp) return K.fail('日没で救命いかだを失探');
           if (B.done || !r || !r.ok) return;
           B.done = 1;
           B.tEnd ||= B.t;
@@ -286,7 +286,7 @@ Story.add(28, (K, Q, t) => {
             UI.stage('him');
             K.cine('deck', 1e9, { hold: 1, talk: 1, roll: (s) => Math.sin(s * 0.62) * 0.014 });
             UI.fade(0);
-            UI.card('17 時 40 分', '大東島の西');
+            UI.card('1740', '大東島西方');
             Snd.music('low', 3);
             K.after(3.4, () => {
               if (K.B !== B) return;

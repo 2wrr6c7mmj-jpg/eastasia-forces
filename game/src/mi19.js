@@ -93,14 +93,14 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
 
   return {
     sky: 'dawn', land: ['tanega'], cpMax: 2, mob: { s: 'm', f: 4, e: 5, n: 8, t: 34 },
-    gl: { 1: ['呼ばれた砲台を壊す', '撃つ場所は、上陸部隊が無線で知らせる'], 2: ['舟艇を浜まで送る', '残りの砲台は、撃った時に光る'] },
+    gl: { 1: ['指示された砲台を制圧', '目標の位置は、上陸部隊が無線で指示する'], 2: ['舟艇を海岸まで掩護', '残りの砲台は、発砲炎で位置が分かる'] },
     open(ph) {
       const P = K.P, m = K.B.my = { c: -1, ct: 0, late: 0, lh: 0, bc: 0, n: 20 };
       W.U.uAmp.value = .42; m.tr = trees(); m.f = build(ph); m.b = boats(ph > 1 ? .36 : 0); soil(FORT[0][0], FORT[0][1], 120); tower();
       if (ph > 1) for (const b of [m.b[1], m.b[6]]) b.sunk = b.dead = b.gone = 1;
       // 沖に残る揚陸艦と、護衛の艦。どちらもねらわれない
       for (const [x, z] of [[2450, -350], [2600, 250], [2350, 900]]) Q.lite('xlst', x, z, { neu: 1, h: Math.PI + .1, n: '揚陸艦' });
-      for (const [x, z] of [[1150, 1250], [1500, -1050]]) Q.lite('xdd', x, z, { neu: 1, h: -1.4, v: 5, vm: 5, n: '護衛の艦', act: shore });
+      for (const [x, z] of [[1150, 1250], [1500, -1050]]) Q.lite('xdd', x, z, { neu: 1, h: -1.4, v: 5, vm: 5, n: '護衛の艦艇', act: shore });
       Object.assign(P, { x: 820, z: 520, h: -2.5, v: 14 });
     },
     // 浜へ向かう 20 隻を、後ろの少し高い所から見る。丘で砲が光り、水柱が立つ
@@ -121,25 +121,25 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
       if (B.over || B.cine || B.t < m.lh) return;
       // 灯台に当てると、点が減る
       const s = K.sh.find(s => s.own && !s.ally && s.y < 60 && hyp(s.x - TOWER[0], s.z - TOWER[1]) < 12); if (!s) return;
-      m.lh = B.t + 2; UI.mark('灯台に当たった', 1); B.score = Math.max(0, B.score - 200); fx.boom(s.x, s.y, s.z, .7);
+      m.lh = B.t + 2; UI.mark('灯台に命中', 1); B.score = Math.max(0, B.score - 200); fx.boom(s.x, s.y, s.z, .7);
     },
     ap: () => [430, 180 + Math.sin(K.B.t * .045) * 620],
     tag: e => e.k === 'f' && e.no < 3 ? `砲台　${FORT[e.no][2]}` : null,
     marks() {
       const m = my(), o = [], ph = K.B.ph; if (ph > 2) return o;
       const at = (e, n, c, q) => o.push({ x: e.x, z: e.z, y: e.k === 'f' ? e.gy + 26 : 14, n, t: n, c, ...q });
-      for (const e of m.f) if (!e.dead && e.hot && !e.hid) at(e, ph > 1 ? FORT[e.no][2] : `ここを撃つ　${FORT[e.no][2]}`, '#ffc14d', { t: FORT[e.no][2], br: 1 });
+      for (const e of m.f) if (!e.dead && e.hot && !e.hid) at(e, ph > 1 ? FORT[e.no][2] : `射撃目標　${FORT[e.no][2]}`, '#ffc14d', { t: FORT[e.no][2], br: 1 });
       const l = up()[0]; if (l) at(l, '先頭の舟艇', '#7fd0ff', { a: .85 });
-      for (const [b] of Q.aimed(b => b.pr === 'xlcu' && !b.ok, 900)) at(b, 'ねらわれている', '#ff8d7a', { v: clamp(b.hp / b.max, 0, 1) }); return o;
+      for (const [b] of Q.aimed(b => b.pr === 'xlcu' && !b.ok, 900)) at(b, '敵の攻撃目標', '#ff8d7a', { v: clamp(b.hp / b.max, 0, 1) }); return o;
     },
-    loss: () => ['沈んだ舟艇', lost(), LIM],
+    loss: () => ['沈没した舟艇', lost(), LIM],
     lostF(b) {
       if (b.pr !== 'xlcu') return; b.sunk = 1; if (K.B.over) return; const n = lost();
-      if (n >= LIM) K.fail('舟艇を 9 隻沈められた'); else if (n === 1) now('boat.0'); else if (n === 5) now('boat.1');
+      if (n >= LIM) K.fail('舟艇 9 隻が沈没'); else if (n === 1) now('boat.0'); else if (n === 5) now('boat.1');
     },
     PH: {
       1: {
-        goal: () => `呼ばれた砲台を壊す　残り ${forts()}　沈んだ舟艇 ${lost()}／${LIM}`,
+        goal: () => `指示された砲台を制圧　残り ${forts()}　舟艇の沈没 ${lost()}／${LIM}`,
         enter() {
           Snd.music('strait'); K.cine(UI.brisk ? 'in' : 'boats', UI.brisk ? 5 : 7.4);
           Q.seq([[4, () => t.run('go', null, 1)], [10, () => { for (const i of [0, 1, 2]) { my().f[i].on = 1; my().f[i].cd = 1 + i * 2.4; } }], [15, call]]);
@@ -152,7 +152,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
         }
       },
       2: {
-        goal: () => `舟艇を浜まで送る　着いた ${there()}／20　沈んだ舟艇 ${lost()}／${LIM}`,
+        goal: () => `舟艇を海岸まで掩護　達着 ${there()}／20　舟艇の沈没 ${lost()}／${LIM}`,
         enter(re) {
           const B = K.B, m = my(); B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
           Q.seq([
@@ -177,7 +177,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
             if (K.B !== B) return; UI.fade(0); for (const e of K.E) if (e.k !== 'f') e.gone = 1; K.put(K.P, { x: 900, z: 900, h: -2.2, v: 5 });
             const l = t.say('end', { n: there() }); l[2].push(() => B.cine && Object.assign(B.cine, { o: { x: TOWER[0], z: TOWER[1] }, a0: .2, d: 170, y: 30, t: 0 }));
             l[3].push(() => K.after(1.6, () => Snd.play('horn')));
-            Q.calm(l, null, { c: ['08 時 30 分', '種子島の東の浜'], o: { x: -780, z: -200 }, a: -.3, d: 430, y: 20 });
+            Q.calm(l, null, { c: ['0830', '種子島東側の海岸'], o: { x: -780, z: -200 }, a: -.3, d: 430, y: 20 });
           });
         },
         step() { }

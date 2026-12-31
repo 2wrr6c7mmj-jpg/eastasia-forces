@@ -165,11 +165,11 @@ Story.add(8, (K, Q, t) => {
       q = here();
     if (!q) {
       P.dcd = P.dcm = 0.5;
-      return UI.tip('光る輪の中へ入ってから、「機雷」を押す');
+      return UI.tip('光る円の中に入ってから「機雷」を押す');
     }
     if (P.v > SLOW) {
       P.dcd = P.dcm = 1;
-      UI.alert('速すぎる');
+      UI.alert('速力超過');
       if (B.t > g.ft) {
         g.ft = B.t + 18;
         t.run('fast');
@@ -251,7 +251,7 @@ Story.add(8, (K, Q, t) => {
     if (!g.t2) {
       g.t2 = 1;
       Q.at(7, () => t.run('flare'));
-      Q.at(12, () => UI.tip('黄色い輪の中は照明弾で明るい。離れた艇からも見える'));
+      Q.at(12, () => UI.tip('黄色い円は照明弾の照射範囲。離れた哨戒艇にも探知される'));
     }
   }
   // 照明弾で明るい所か
@@ -335,7 +335,7 @@ Story.add(8, (K, Q, t) => {
     }
     return l.reverse();
   }
-  // 見回りの艇がそばにいない時を待って、シリウスと機関長の話を流す
+  // 見回りの艇がそばにいない時を待って、あきさめと機関長の話を流す
   const calmly = (n = 0) =>
     Q.at(n ? 2.5 : 1, () => {
       if (my().tk) return;
@@ -346,7 +346,7 @@ Story.add(8, (K, Q, t) => {
   // 艇が離れた知らせ。台詞は 1 度だけ
   const lost = () => {
     const g = my();
-    if (g.ls || K.B.ph < 2) return UI.alert('艇が離れた');
+    if (g.ls || K.B.ph < 2) return UI.alert('哨戒艇　離脱');
     g.ls = 1;
     t.run('lose', null, 1);
   };
@@ -406,7 +406,7 @@ Story.add(8, (K, Q, t) => {
     decI: 'min',
     decOk: ready,
     dec: lay,
-    gl: { 1: ['印の輪の中で機雷を落とす', '12 ノット以下にして「機雷」を押す'], 2: ['艇を機雷から引き離す', '12 ノットより速く走ると、音で寄ってくる'] },
+    gl: { 1: ['円の中で機雷を投下', '12 ノット以下で「機雷」を押す'], 2: ['哨戒艇を機雷から引き離す', '12 ノットを超えると、航走音で誘引できる'] },
     rad(g) {
       g.lineWidth = 250;
       g.strokeStyle = 'rgba(60,190,170,.2)';
@@ -536,7 +536,7 @@ Story.add(8, (K, Q, t) => {
         if (lp) W.lampOff(lp);
         lp = null;
         K.cine('bay', 4.4);
-      } else if (k === 'bay') UI.tip('光る輪へ向かい、12 ノット以下で「機雷」を押す');
+      } else if (k === 'bay') UI.tip('光る円へ向かい、12 ノット以下で「機雷」を押す');
     },
     tick(dt) {
       const B = K.B,
@@ -551,7 +551,7 @@ Story.add(8, (K, Q, t) => {
         P.z += w * dt;
         if (d < 170 && !g.t1 && B.pt > 20 && B.ph < 2) {
           g.t1 = 1;
-          UI.tip('光る潮の道は、東へ速く流れる。敵もここを通ってくる');
+          UI.tip('光る帯は東向きの潮流。敵もここを通過する');
         }
         g.T = Math.max(0, g.T - dt * (K.P.air ? 0.8 : 1)); // 空母は、曲がるのも止まるのも遅い
       }
@@ -564,7 +564,7 @@ Story.add(8, (K, Q, t) => {
       // 最後の場面では、印の輪を描かない
       if (B.ph > 2 && B.cine) return;
       spots();
-      // シリウスは海峡の入口で待ち、見つかった時だけ撃つ
+      // あきさめは海峡の入口で待ち、見つかった時だけ撃つ
       Object.assign(K.A, { x: -2650, z: -820, h: 0.55, v: 0, hold: WT.busy() ? 0 : 1 });
       if (q) B.last = { x: q.x, z: q.z };
       // 夜明けが近づくと、東の空から明るくなる
@@ -577,7 +577,7 @@ Story.add(8, (K, Q, t) => {
         g.lt = 1;
         t.run('late', null, 1);
       }
-      if (g.T <= 0 && !B.done) K.fail('夜が明けた');
+      if (g.T <= 0 && !B.done) K.fail('日出');
     },
     ap() {
       const P = K.P,
@@ -608,19 +608,19 @@ Story.add(8, (K, Q, t) => {
           x: q.x,
           z: q.z,
           y: 14,
-          n: q === h ? (K.P.v > SLOW ? '速さを 12 ノットに' : 'ここで「機雷」') : `${q.tide ? '潮の道' : '敷く所'}　${Math.round(dist(q) / 10) * 10} m`,
+          n: q === h ? (K.P.v > SLOW ? '12 ノットへ減速' : '「機雷」で投下') : `${q.tide ? '潮流' : '敷設位置'}　${Math.round(dist(q) / 10) * 10} m`,
           c: q.tide ? '#7fe3d0' : '#b9cad6',
           a: i ? 0.6 : 1,
           ar: !i && !g.mf
         })),
-        ...(g.mf ? [{ x: g.mf.x, z: g.mf.z, y: 14, n: '敷いた機雷', c: g.mf.wv > 0.2 ? '#ff8d7a' : '#ffb45c', v: 1 - g.mf.wv, br: 1 }] : []),
+        ...(g.mf ? [{ x: g.mf.x, z: g.mf.z, y: 14, n: '敷設した機雷', c: g.mf.wv > 0.2 ? '#ff8d7a' : '#ffb45c', v: 1 - g.mf.wv, br: 1 }] : []),
         ...WT.marks()
       ];
     },
     bar: WT.bar,
     PH: {
       1: {
-        goal: () => `機雷を落とす　残り ${8 - my().n} 個、夜明けまで ${Math.ceil(my().T)} 秒`,
+        goal: () => `機雷を敷設　残り ${8 - my().n} 個、日出まで ${Math.ceil(my().T)} 秒`,
         enter() {
           K.A.hold = 1;
           Snd.music('strait');
@@ -646,7 +646,7 @@ Story.add(8, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => (my().mf ? `音を出して、艇を機雷から引き離す` : `機雷を落とす　残り ${8 - my().n} 個、夜明けまで ${Math.ceil(my().T)} 秒`),
+        goal: () => (my().mf ? `航走音で哨戒艇を機雷から引き離す` : `機雷を敷設　残り ${8 - my().n} 個、日出まで ${Math.ceil(my().T)} 秒`),
         enter(re) {
           const g = my(),
             P = K.P,
@@ -674,7 +674,7 @@ Story.add(8, (K, Q, t) => {
           WT.look(g.ex, m.x, m.z, 99, g.mf);
           Snd.music('dark', 1);
           K.cine('scan', 4.6);
-          Q.at(4.8, () => UI.tip('12 ノットより速く走ると、音で艇を引き付けられる'));
+          Q.at(4.8, () => UI.tip('12 ノットを超えると、航走音で哨戒艇を誘引できる'));
         },
         step(dt) {
           const B = K.B,
@@ -687,7 +687,7 @@ Story.add(8, (K, Q, t) => {
               Snd.music(WT.busy() ? 'fight' : 'strait', 2);
             } else if (e.w.f !== g.mf && (g.mt += dt) > 5) {
               g.mf = null;
-              UI.mark('機雷から離れた', 1);
+              UI.mark('機雷から離脱', 1);
               Snd.play('ok');
               Snd.music('strait', 2);
               lost();
@@ -729,7 +729,7 @@ Story.add(8, (K, Q, t) => {
                     B.cine = null;
                     W.U.uFog.value = 0.00008;
                     UI.fade(0);
-                    UI.card('05 時 40 分', '大隅海峡の入口');
+                    UI.card('0540', '大隅海峡の入口');
                     Q.scene('crew', l.slice(2), () => K.win(0), { a: 0.4, t: 2.4 });
                   });
                 })

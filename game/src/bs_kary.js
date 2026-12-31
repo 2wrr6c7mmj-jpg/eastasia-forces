@@ -1,4 +1,4 @@
-// 規格外艦カリュブディス（円い装甲艦、直径 191 m）。作戦の表に ...Y.tab を広げ、open で Y.spawn({…}) を呼べば出る。
+// 規格外艦カルデラ（円い装甲艦、直径 191 m）。作戦の表に ...Y.tab を広げ、open で Y.spawn({…}) を呼べば出る。
 // 進み方：arm 装甲が割れる前（弾が効かない）→ gun 周りの砲塔 6 基 → core 中央砲 → 沈む。arm のままなら、倒せない追っ手になる
 const BsKary = (K) => {
   const { W, T, fx, clamp, rnd, wrap, sm, loc, LP, cq, cl } = K,
@@ -44,7 +44,7 @@ const BsKary = (K) => {
     let x = o.x ?? K.P.x + 2000, z = o.z ?? K.P.z;
     if (Land.on) [x, z] = Land.sea(x, z, RM);
     Object.assign(a, {
-      kary: s, n: 'カリュブディス', x, z, h, dr: h, sp: 0.24, goalSp: s.sp, v: s.hid ? 0 : s.v * 0.7, boss: 1, round: 1,
+      kary: s, n: 'カルデラ', x, z, h, dr: h, sp: 0.24, goalSp: s.sp, v: s.hid ? 0 : s.v * 0.7, boss: 1, round: 1,
       hp: 9e9, max: 9e9, top: 100, hid: s.hid, val: s.val, vc: 4, L: R * 2, B: R * 2, trail: [], lamps: [],
     });
     a.prof = (l, w) => {
@@ -246,7 +246,7 @@ const BsKary = (K) => {
     if (D < lim) {
       P.x = e.x - ux * lim;
       P.z = e.z - uz * lim;
-      K.wound(s.dps * dt, P.x, 5, P.z, 'カリュブディスの船体に巻き込まれて沈没した');
+      K.wound(s.dps * dt, P.x, 5, P.z, 'カルデラの船体に巻き込まれて沈没した');
       if (Math.random() < 0.3) fx.spark(P.x + ux * 30, 9, P.z + uz * 30);
     }
   }
@@ -347,7 +347,7 @@ const BsKary = (K) => {
     e.goalSp = 0.62;
     e.ctr.keep = Math.min(s.core.keep, e.ctr.max * 0.5);
     if (s.from === 'core') return;
-    UI.alert('中央砲が動く');
+    UI.alert('中央砲 作動');
     s.on.core?.();
   }
 
@@ -510,7 +510,7 @@ const BsKary = (K) => {
     K.cine('karyIn', T0);
     if (o.star ?? K.B.night) G.stars(e, [[0, -190], [40, 210]]);
     if (o.bolt) for (const t of [0.9, 3.1, 5.6]) G.later(e, t, () => W.bolt());
-    if (o.card !== 0) G.later(e, o.card || 3.4, () => { if (e.kary.show) UI.card('円形装甲艦・直径 191 m', 'カリュブディス'); });
+    if (o.card !== 0) G.later(e, o.card || 3.4, () => { if (e.kary.show) UI.card('円形装甲艦・直径 191 m', 'カルデラ'); });
   }
   function wake() {
     const e = me();
@@ -545,11 +545,11 @@ const BsKary = (K) => {
   };
   const tag = (t) => {
       const e = t.par;
-      return e && e.kary && (e.kary.stage === 'arm' ? e.kary.bn > 0 && '弾が効かない' : t.open > 0 && '根元が開いた');
+      return e && e.kary && (e.kary.stage === 'arm' ? e.kary.bn > 0 && '砲弾 貫徹せず' : t.open > 0 && '砲塔基部 露出');
     },
     marks = () => {
       const e = me(), q = e && !e.dying && !e.hid && e.kary.stage === 'core' && e.ctr;
-      return q && q.open > 0 && q !== K.B.lock ? [{ x: q.x, z: q.z, y: 74, n: '根元が開いた' }] : [];
+      return q && q.open > 0 && q !== K.B.lock ? [{ x: q.x, z: q.z, y: 74, n: '砲塔基部 露出' }] : [];
     };
   return {
     spawn, step, broke, marks, tag, CINE, crack, touch, reveal, wake,
