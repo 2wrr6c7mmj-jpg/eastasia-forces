@@ -16,8 +16,10 @@ test('js がどれも文法どおりで、つないだ 1 つのファイルも�
     const r = build(out);
     new vm.Script(readFileSync(join(out, r.name), 'utf8'), {filename: r.name});
     const page = readFileSync(join(out, 'index.html'), 'utf8');
-    assert.match(scripts(page)[0], /^three\.min\.js\?[0-9a-f]{8}$/);
-    assert.deepEqual(scripts(page).slice(1), [r.name]);
+    // 本体が読めない時に待つ wait.js は、ほかの js より先に、別のファイルで読む
+    assert.match(scripts(page)[0], /^wait\.js\?[0-9a-f]{8}$/);
+    assert.match(scripts(page)[1], /^three\.min\.js\?[0-9a-f]{8}$/);
+    assert.deepEqual(scripts(page).slice(2), [r.name]);
     // 書体・絵・three の住所に、中身の印が付いている（端末に残した物と新しい物が混ざらないように）
     assert.ok(!/url\((font|who|m)\/[^)?]+\)|src="[^"?]+\.webp"/.test(page));
     new vm.Script(readFileSync(join(out, 'sw.js'), 'utf8'), {filename: 'sw.js'});

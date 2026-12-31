@@ -11,13 +11,13 @@ const LIMIT = 25 * 1024 * 1024; // Cloudflare Pages の 1 ファイルの上限
 export const files = dir =>
   readdirSync(dir, {withFileTypes: true}).flatMap(e => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
 
-// index.html に並んだ js の名前（three は別のファイルのまま読む）
+// index.html に並んだ js の名前
 export function scripts(html) {
   return [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 }
 
 // 端末に残すファイル（遊ぶのに要る物）。住所に中身の印を付けて、中身が変わった物だけが読み直されるようにする
-const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^three\.min\.js$/;
+const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^(three\.min|wait)\.js$/;
 const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
 
 export function build(out) {
@@ -25,8 +25,9 @@ export function build(out) {
   mkdirSync(out, {recursive: true});
   const html = readFileSync(join(SRC, 'index.html'), 'utf8');
   const list = scripts(html);
-  if (list[0] !== 'three.min.js') throw new Error('index.html の最初の js が three.min.js ではない');
-  const own = list.slice(1);
+  // wait.js（js が読めなかった時の待ち方）と three は、本体につながず、別のファイルのまま先に読む
+  if (list[0] !== 'wait.js' || list[1] !== 'three.min.js') throw new Error('index.html の js が wait.js、three.min.js の順で始まっていない');
+  const own = list.slice(2);
   const loose = readdirSync(SRC).filter(n => n.endsWith('.js') && n !== 'sw.js' && !list.includes(n));
   if (loose.length) throw new Error('index.html が読んでいない js がある：' + loose.join('、'));
   const table = {};
