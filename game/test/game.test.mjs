@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import {join, relative} from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
+import {brotliDecompressSync} from 'node:zlib';
 import {SRC, build, files, scripts, styled} from '../build.mjs';
 
 const read = f => readFileSync(join(SRC, f), 'utf8');
@@ -75,4 +76,40 @@ test('運営の身元につながる文字列や、作業場のパスが無い',
     const t = readFileSync(f, 'utf8');
     assert.ok(!/\/home\/|同じ作者|作業場|手元の一覧|github\.io|github\.com\/2w|noreply@/.test(t), relative(SRC, f));
   }
+});
+
+// 切り出した書体（woff2）に入っている字
+function glyphs(buf) {
+  let p = 48; const tables = [], n = buf.readUInt16BE(12), size = buf.readUInt32BE(20), out = new Set();
+  const num = () => { let v = 0; for (;;) { const b = buf[p++]; v = v * 128 + (b & 127); if (!(b & 128)) return v; } };
+  for (let i = 0; i < n; i++) { const f = buf[p++], tag = f & 63, ver = f >> 6; if (tag === 63) p += 4; let len = num(); if (tag === 10 || tag === 11 ? ver !== 3 : ver) len = num(); tables.push([tag, len]); }
+  const raw = brotliDecompressSync(buf.subarray(p, p + size)); let at = 0; for (const [tag, len] of tables) { if (tag === 0) break; at += len; } // 0 は cmap（字と字形の対応表）
+  const c = raw.subarray(at);
+  for (let i = 0; i < c.readUInt16BE(2); i++) {
+    const o = c.readUInt32BE(8 + i * 8), form = c.readUInt16BE(o);
+    if (form === 12) for (let g = 0; g < c.readUInt32BE(o + 12); g++) { const q = o + 16 + g * 12; for (let u = c.readUInt32BE(q); u <= c.readUInt32BE(q + 4); u++) out.add(u); }
+    if (form === 4) { const m = c.readUInt16BE(o + 6) / 2; for (let g = 0; g < m; g++) { const e = c.readUInt16BE(o + 14 + g * 2), s = c.readUInt16BE(o + 16 + m * 2 + g * 2); for (let u = s; u <= e && u < 0xffff; u++) out.add(u); } }
+  }
+  return out;
+}
+test('画面に出す字は、どれも切り出した書体に入っている（無ければ game/tools/fonts.py で切り出し直す）', () => {
+  const use = new Map(), code = t => t.replace(/^\s*\/\/.*$/gm, '').replace(/ \/\/ .*$/gm, ''); // 説明の行の字は数えない
+  for (const f of texts.filter(f => /src[\\/][^\\/]+\.(js|html|webmanifest)$/.test(f) && !f.endsWith('models.html'))) for (const ch of code(readFileSync(f, 'utf8'))) if (ch > '\u2fff' && !use.has(ch)) use.set(ch, relative(SRC, f));
+  assert.ok(use.size > 1000);
+  for (const w of ['j4', 'j5']) { const have = glyphs(readFileSync(join(SRC, `font/${w}.woff2`))); assert.deepEqual([...use].filter(([c]) => !have.has(c.codePointAt(0))).map(([c, f]) => `${c}（${f}）`), [], w); }
+});
+
+test('凍結中の空母打撃群と戦闘機が、表題と説明に出ない', () => {
+  if (!/const OPEN = 0;/.test(read('deck.js'))) return;
+  const html = read('index.html');
+  assert.match(html, /<button id="bCsg" hidden>/);
+  for (const m of html.matchAll(/<meta [^>]*content="([^"]*)"/g)) assert.ok(!/空母|戦闘機/.test(m[1]), m[1]);
+  assert.ok(!/空母|戦闘機/.test(read('manifest.webmanifest')));
+});
+
+// 所有者の決まり（2026-12-31「変えないで。」）
+test('特殊攻撃は 3 つで、名前は TOT・AW AUTO・HATS のまま', () => {
+  const ui = read('ui.js'), coop = read('coop.js');
+  for (const w of ['TOT', 'AW AUTO', 'HATS']) { assert.ok(ui.includes(w), w); assert.ok(coop.includes(`'${w}'`), w); }
+  for (const f of texts) assert.ok(!/DTOT|HOVERTAC|VECTAC/.test(readFileSync(f, 'utf8')), relative(SRC, f));
 });

@@ -39,3 +39,23 @@ test('文章の決まり：作戦説明に言い切りの見出しが無く、�
   const old = /ポラリス|シリウス|アルタイル|リゲル|カペラ|アルゴス|ポセイドン|ハウンド|ガネット|ファルコン|ケストレル|ペリカン 7|カリュブディス|ケートス|ヒュドラ|ユミル|スレイプニル|ベヘモット|バベル|ザラタン|エコー/;
   for (const f of readdirSync(R).filter(f => /\.js$|^index\.html$/.test(f) && f !== 'three.min.js')) { const m = read(f).match(old); assert.ok(!m, `${f} に前の名前「${m}」がある`); }
 });
+
+test('作戦に出る連邦の艦は、先に読む形の表（foe.js の USE）にある', () => {
+  const foe = read('foe.js'), pick = k => vm.runInNewContext(`(${foe.match(new RegExp(`const ${k} = (\\{.*?\\}|\\{[\\s\\S]*?\\n  \\});`))[1]})`), USE = pick('USE'), ids = Object.keys(pick('FIT')); assert.ok(ids.length > 8);
+  for (const n of all) { const t = read(mi(n)).replace(/^\s*\/\/.*$/gm, ''), u = (USE[n] || '').split(' '); assert.deepEqual(ids.filter(id => new RegExp(`['"\`]${id}['"\`]`).test(t) && !u.includes(id)), [], `作戦 ${n}`); }
+});
+
+// 無線の片仮名の語は、用語の表（brev.js）か、下の一覧のどちらかにある。新しい語を使ったら、略語なら表に、物の名前なら一覧に足す
+test('無線に出る片仮名の略語は、用語の表にある', () => {
+  const Brev = vm.runInNewContext(read('brev.js') + ';Brev'), W = Brev.list(1).flatMap(g => g[1]), used = new Set();
+  const KNOWN = /レーダー|フェリー|ヘリコプター|ヘリ|マイル|ノット|ソーナー|フリゲート|エンジン|ミサイル|ドック|デコイ|ノズル|フレア|チャフ|タワー|スクリュー|カタパルト|ガス|タンク|ドーム|システム|ワイヤー|ジャンプ|ガスタービン|コンクリート|シーカー|アクティブ|クロス・ベアリング|ターゲット・キル|スタンバイ|エアボーン|コンタクト|ブロー|カバー|ディッピング|オート|ウェポン|ストライク|フライト|ボタン|スティック|ボムズ/g;
+  const NAME = /アスロック|スタンダード|トマホーク|ハープーン|シースパロー|モスキート|オート・メラーラ|シチーリ|ヴルカーン|カルデラ|カテドラル|スレッジ|カスケード|ケルマ|モンスーン|マレット|スティープル|クレバス|クレイドル|クレリン|シェード|ファルク|ヴィンター|トカラ|カツオ|マーモット|ラグーン|クロンダ|メインセイル/g;
+  const cast = new Set(read('cast.js').match(/[ァ-ヶー]{2,}/g)), miss = {};
+  for (const n of all) for (const [k, v] of Object.entries(T[n].say)) for (const l of Array.isArray(v[0]?.[0]) ? v : [v]) for (const [, t0] of l) {
+    let t = t0; for (const [k] of Brev.find(t)) used.add(k); for (const q of W) t = t.replace(new RegExp(q[4] || q[1], 'g'), '＿'); for (const x of t.replace(KNOWN, '＿').replace(NAME, '＿').match(/[ァ-ヶー]{2,}/g) || []) if (!cast.has(x)) (miss[x] ??= []).push(`作戦 ${n} の ${k}`);
+  }
+  assert.deepEqual(miss, {});
+  // 使わなくなった語が、表に残っていない
+  for (const f of readdirSync(R).filter(f => /\.js$/.test(f) && !/^(brev|three\.min|ui)\./.test(f))) for (const [k] of Brev.find(read(f))) used.add(k);
+  assert.equal(W.filter(q => !used.has(q[0])).map(q => q[1]).join('、'), '');
+});
