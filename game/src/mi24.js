@@ -196,7 +196,7 @@ Story.add(24, (K, Q, t) => {
             // 近くの輸送船は、もう離れたことにする
             for (const f of all()) if (hyp(f.x - A.x, f.z - A.z) < 1300) f.hide = f.dead = f.gone = 1;
             if (v) K.put(v, { x: A.x + 40, z: A.z - 150, h: A.h, v: 0 }); K.put(K.P, { x: A.x - 420, z: A.z - 520, h: .4, v: 5 });
-            l[3].push(() => B.cine && Object.assign(B.cine, { o: K.P, a0: 2.4, d: 330, y: 16, t: 0 }));
+            l[4].push(() => B.cine && Object.assign(B.cine, { o: K.P, a0: 2.4, d: 330, y: 16, t: 0 }));
             Q.calm(l, null, { c: ['1840', '伊江島沖'], o: { x: A.x, z: A.z - 60 }, a: 1.9, d: 340, y: 15 });
           });
         },

@@ -302,7 +302,7 @@ Story.add(5, (K, Q, t) => {
       sail(u) {
         const P = K.P,
           a = P.h + 0.62 - u * 0.3,
-          D = P.L * (innerWidth < innerHeight ? 1.25 : 0.95) * (1.1 - u * 0.15);
+          D = P.L * (VW() < VH() ? 1.25 : 0.95) * (1.1 - u * 0.15);
         Q.eye(P.x + Math.cos(a) * D, 6 + u * 5, P.z + Math.sin(a) * D, P.x, 17, P.z);
       }
     },
@@ -492,7 +492,7 @@ Story.add(5, (K, Q, t) => {
           Snd.music(null, 2);
           W.calm();
           W.skyMix('gale', 'night', 0.75);
-          Q.calm(t.say('end'), null, { c: ['2200', 'トカラ列島の北'], a: K.P.h + 2.2, y: 11, d: K.P.L * (innerWidth < innerHeight ? 1.35 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['2200', 'トカラ列島の北'], a: K.P.h + 2.2, y: 11, d: K.P.L * (VW() < VH() ? 1.35 : 1.1) });
         },
         step() {}
       }

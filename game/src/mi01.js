@@ -48,7 +48,7 @@ Story.add(1, (K, Q, t) => {
         goal: () => !my().go ? '' : my().st === 1 ? '右 20 度に転舵、最大戦速' : `ミサイル艇を撃沈　残り ${my().bt.filter(up).length}`,
         enter() {
           Object.assign(K.A, { hold: 1 }); K.put(K.A, { x: -760, z: 420, h: -Math.PI / 2, v: 7 }); if (S.seen1 && UI.brisk) return fight();
-          const sun = W.U.uSun.value, l = t.say('open'), i = l.findIndex(q => /戦闘配置に就け/.test(q[1])); if (l[i]) l[i][2] = () => { Snd.play('alarm'); Snd.music('strait'); }; Snd.music(null, .4);
+          const sun = W.U.uSun.value, l = t.say('open'), i = l.findIndex(q => q[0] === '艦内放送'); if (l[i]) l[i][2] = () => Snd.music('strait'); Snd.music(null, .4);
           Q.scene(l, () => { S.seen1 = 1; save(); Q.struck(t.say('dark'), fight); }, { a: Math.atan2(sun.z, sun.x) - .12, solo: 1, t: 1.2 });
         },
         step() {

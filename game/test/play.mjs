@@ -71,7 +71,7 @@ function inPage() {
   // 待っている間は描かない（__lazy が 1 の時）。描画が遅い機械では、開いた時の 1 コマ目だけで 4 秒かかる。描く回数（__r）は数え、絵を見る所（pic）では本当に描く
   window.__r = 0; addEventListener('DOMContentLoaded', () => { if (typeof W === 'undefined') return; const f = W.render, v = W.view; W.render = (...a) => { window.__r++; return window.__lazy ? v(null) : f(...a); }; W.view = (...a) => v(...(window.__lazy ? [null] : a)); });
   const css = e => getComputedStyle(e), box = e => e.getBoundingClientRect(), mid = r => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], turn = () => typeof View !== 'undefined' && View.rot;
-  const name = e => String(e.textContent.trim() || e.getAttribute('aria-label') || e.id || (e.className.baseVal ?? e.className) || e.tagName).slice(0, 18);
+  const name = e => String(e.textContent.trim().replace(/\s+/g, ' ') || e.getAttribute('aria-label') || e.id || (e.className.baseVal ?? e.className) || e.tagName).slice(0, 18);
   const seen = e => { if (!e || !e.getClientRects().length || css(e).visibility === 'hidden') return false; for (let a = e; a; a = a.parentElement) if (+css(a).opacity < .05) return false; return true; };
   // 押す所の上にある別の物の名。何もかぶっていなければ ''
   const over = e => { const t = document.elementFromPoint(...mid(box(e))); return t && (t === e || e.contains(t)) ? '' : t ? t.id || name(t) : '画面の外'; };
@@ -121,8 +121,8 @@ function inPage() {
     for (const [n, q] of [['応急修理', '#bHeal'], ['中断', '#bPause'], ['レーダー', '#map'], ['舵', '#stk'], ['ボタン', '.fb']]) for (const e of all(q)) put(n + (e.matches('.fb') ? name(e) : ''), box(e), 1);
     for (const q of inked.ov) if (!q.tag) put('計器「' + q.t + '」', q); return o;
   };
-  // 字の札どうし、字の札とボタンや計器が重なっている組
-  const TX = /^(無線|特殊攻撃|故障|ヒント|任務の札|警報|知らせ|作戦名|結果)/, hits = (a, b, ca, cb) => { if (ca && cb) return false; if (ca) [a, b, ca, cb] = [b, a, cb, ca]; const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w <= 1 || h <= 1) return false; if (!cb) return true; const [x, y] = mid(b), r = Math.min(b.right - b.left, b.bottom - b.top) / 2 - 4; return Math.hypot(Math.max(a.left - x, 0, x - a.right), Math.max(a.top - y, 0, y - a.bottom)) < r - 1; };
+  // 字の札どうし、字の札とボタンや計器が重なっている組。計器の中では、秒読みと、接近する誘導弾の警告も札に数える
+  const TX = /^(無線|特殊攻撃|故障|ヒント|任務の札|警報|知らせ|作戦名|結果|計器「(TOT|AW AUTO|HATS|[^」]*対艦誘導弾 \d))/, hits = (a, b, ca, cb) => { if (ca && cb) return false; if (ca) [a, b, ca, cb] = [b, a, cb, ca]; const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w <= 1 || h <= 1) return false; if (!cb) return true; const [x, y] = mid(b), r = Math.min(b.right - b.left, b.bottom - b.top) / 2 - 4; return Math.hypot(Math.max(a.left - x, 0, x - a.right), Math.max(a.top - y, 0, y - a.bottom)) < r - 1; };
   const meet = () => { const L = items(), o = []; L.forEach(([n, a, ca], i) => { for (const [m, b, cb] of L.slice(i + 1)) if ((TX.test(n) || TX.test(m)) && n !== m && hits(a, b, ca, cb)) o.push(`${n} と ${m}`); }); return o; };
   window.T$ = {css, box, name, seen, press, at, fit, pic, ink, pass, spy, items, meet};
 }
@@ -181,10 +181,12 @@ async function open(w, h, save, touch = 0, keep = 0) {
   return {ev, run, until, tap, finger, swipe, hold, go, bad, close};
 }
 
-// 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
+// 演出を「スキップ」のボタンで飛ばし、甲板にいる機は発艦させて、操作できる所まで進める。早送りは UI.tick の中（Battle.rush）で進むので、Battle.step だけを回しても終わらない
 const SKIP = `(()=>{const $=id=>document.getElementById(id);
-  for(let i=0;i<4000&&Battle.B&&Battle.B.cine;i++){if(Battle.B.cine.talk)$('sk2').click();else Battle.skip();Battle.step(.05);UI.hud(.05)}
-  for(let i=0;i<400&&$('hud').classList.contains('gnd');i++){const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx();Battle.step(.05);UI.hud(.05)}})()`;
+  if(!T$.pass(60,()=>{const B=Battle.B;if(!B||!B.cine&&!B.adv0)return true;if(!B.adv0&&!$('sk2').hidden)$('sk2').click()}))throw new Error('「スキップ」を押しても、操作できる所まで進まない');
+  T$.pass(20,()=>{if(!$('hud').classList.contains('gnd'))return true;const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx()})})()`;
+// 終わりの場面を「スキップ」で飛ばし、結果の画面（詳報）まで進める
+const FINISH = "T$.pass(60,()=>{const $=id=>document.getElementById(id);if(!$('sk2').hidden)$('sk2').click();return !$('rep').hidden}),0";
 // 右手のボタンが画面の中にあって、押す所に別の物がかぶっていないか。絵の縦横が画面と合っているか
 const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){const b=document.getElementById(id);if(!b){out.push(id+' が無い');continue}
   const r=b.getBoundingClientRect();if(r.width<34||r.height<34||r.left<-3||r.top<0||r.right>innerWidth+3||r.bottom>innerHeight+3){out.push(id+' が画面に出ていない '+[r.left,r.top,r.width,r.height].map(Math.round));continue}
@@ -248,7 +250,7 @@ const PLAY = {
     await p.tap('#ord .act .plate.pri'); await p.until("document.querySelector('#bf .sk')", '作戦説明'); await p.tap('#bf .sk'); await p.until("document.querySelector('#bf .go .red')", '作戦説明の終わり'); await p.tap('#bf .go .red');
     await battle(p, SHIP, '作戦 1', {real: 1});
     // 艦橋の会話と被弾の場面を抜け、敵が出て誘導弾が届く所まで進めてから、右手のボタンを順に押す
-    if (!await p.ev('(()=>{for(let i=0;i<1600&&!(Battle.B.lock&&Battle.B.mok);i++){Battle.step(.05);UI.hud(.05)}return Battle.B.lock&&Battle.B.mok?1:0})()')) throw new Error('敵が射程に入らない');
+    if (!await p.ev('T$.pass(80,()=>Battle.B.lock&&Battle.B.mok)')) throw new Error('敵が射程に入らない');
     for (const [id, name, x, n] of [['fG', '主砲', 'Battle.B.shot', 60], ['fM', '誘導弾', 'Battle.P.ml', 40], ['fD', '囮', 'Battle.P.chn', 6]]) { const a = await p.ev(x); await press(p, id, n); if (await p.ev(x) === a) throw new Error(`${name}のボタンを押しても働かない`); }
     const was = await p.ev("(()=>{window.__l=Battle.B.lock;return Battle.B.tg.length})()"); await p.tap('#fN'); if (was > 1 && await p.ev('Battle.B.lock===__l')) throw new Error('目標のボタンを押しても切り替わらない');
     return p;
@@ -267,16 +269,62 @@ const PLAY = {
     await p.tap('#bCamp'); await chart(); await clean(p, '作戦を選ぶ画面', '#chart'); await p.tap('#ord .st2 .lk'); await ship(1, 'JP-cls-murasame'); await chart();
     await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1', {real: 1});
     await p.tap('#bPause'); await dlg(p, '中断'); await clean(p, '中断'); await p.tap('#dbox', '操作'); await dlg(p, '操作'); await p.tap('#dbox', '戻る'); await shut(p); await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox', '再開'); await shut(p);
-    await p.ev("(()=>{Battle.K.fail('試し');for(let i=0;i<400&&document.getElementById('rep').hidden;i++){Battle.step(.05);if(Battle.B)UI.hud(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 60); await clean(p, '負けた結果', '#rep');
+    await p.ev("Battle.K.fail('試し'),T$.pass(20,()=>!document.getElementById('rep').hidden),0"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 60); await clean(p, '負けた結果', '#rep');
     await p.tap('#rep', '作戦一覧'); await chart(); await p.tap('#chp .bk'); await title();
     await p.tap('#bYard'); await p.until("Yard.R&&document.querySelector('#yard .yls .yi')", '設計室'); await p.tap('#yard .hd .bk'); await title(); return p;
   },
   '作戦を終えて、次の作戦に出る': async () => {
     // 遊ぶ人と同じに、端末に残す仕組みを動かしたまま回す
-    const p = await open(390, 675, {tut: 1}, 0, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0');
-    await p.ev("(()=>{const $=id=>document.getElementById(id);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 60);
+    const p = await open(390, 675, {tut: 1}, 0, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0'); await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden", '結果の画面', 60);
     await p.tap('#rep', '次の作戦'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない');
     await p.ev('UI.sortie(1,2),0'); await p.until('Battle.B&&Battle.B.id===2', '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
+  },
+  '会話と映像は、触れば次へ進み、ボタンで飛ばせる': async () => {
+    // 所有者の指摘（2027-01-01「スキップできないし、触っても進まない。ミッションの始まる直前と終わった瞬間のムービーも同様」）の再発を防ぐ。
+    // 横画面の設定（中身を 90 度回す）で、本物の指で触る。ゲームの時間は試験が進め、触ってから 0.5 秒の間に、台詞が替わるか場面が進むことを見る。触らなければ、その間には何も変わらない
+    const p = await open(390, 675, {tut: 1, all: 1, land: 1}), out = [], bad = new Set(); await p.ev("UI.stopLoop(),window.__n=0,addEventListener('click',()=>{__n++},true),0");
+    const touch = async ([x, y], what) => { const n = await p.ev('__n'); await p.finger('touchStart', [x, y]); await p.finger('touchEnd'); await p.until(`__n>${n}`, `${what}：指で触った事がページに届く`, 5); };
+    // s 秒進める。a を渡すと、その時の様子（出した台詞の数、字幕の有無、場面、詳報）から変わった所で止まる。[変わったか, いまの様子, 話し手, 文] を返す
+    const pass = (s, a) => p.run((s, a) => { const see = () => { const C = Battle.B && Battle.B.cine; if (C) C.no ||= window.__c = (window.__c || 0) + 1; return [UI.said, document.querySelector('#rad p') ? 1 : 0, C ? C.no : 0, document.getElementById('rep').hidden ? 0 : 1].join(); }, q = T$.pass(s, () => a != null && see() !== a), e = i => (document.querySelector('#rad ' + i) || {textContent: ''}).textContent; return [q, see(), e('b'), e('p')]; }, s, a);
+    // last があれば、1 秒だけ戦ってボタンを並べてから、作戦の最後の局面（終わりの場面）へ飛ぶ
+    const begin = async (m, last) => { await p.ev(`window.__b=Battle.B,UI.sortie(1,${m}),0`); await p.until(`UI.mode==='hud'&&Battle.B&&Battle.B!==__b&&Battle.B.id===${m}`, `作戦 ${m}`); if (last) { await p.ev(SKIP); await p.ev('T$.pass(1),Battle.go(Math.max(...Object.keys(Battle.M.PH)),1),0'); } };
+    // 触る所。親指が乗っている、舵と主砲の所も入れる（見えない間も、触ると次へ進むこと）
+    const SPOT = [['真ん中', .5, .5], ['舵の所', '#stk', .16], ['主砲の所', '#fG', .84], ['字幕の所', .5, .92], ['左上寄り', .3, .35]];
+    for (const [m, last, name] of [[1, 0, '作戦 1 の始まりの会話'], [2, 0, '作戦 2 の始まりの映像'], [4, 1, '作戦 4 の終わり'], [6, 1, '作戦 6 の終わり']]) {
+      const end = last ? "!document.getElementById('rep').hidden" : '!Battle.B.cine&&!Battle.B.adv0', ok = async what => { if (last) return; const l = await p.ev(LOOK(SHIP)); if (l.length) throw new Error(`${name}を${what}後、操作できない：${l[0]}`); };
+      await begin(m, last); let n = 0, still = 0; const said = [], dead = new Set();
+      for (; n < 120; n++) {
+        const [, a, , t] = await pass(.3); if (await p.ev(end)) break;
+        // 見えない舵やボタンが触る所を取っていないか。触らなければ進まないか。どちらも、長めの台詞が出ている時に 1 回だけ見る
+        if (!still && t.length > 14) { still = 1; const l = await p.run(() => [...document.querySelectorAll('#hud button,#stk')].filter(e => { if (!e.getClientRects().length || T$.seen(e)) return false; const o = document.elementFromPoint(...T$.at(e, .5)); return o && (o === e || e.contains(o)); }).map(e => e.getAttribute('aria-label') || e.id)); if (l.length) bad.add(`${name}：見えないのに触れる物がある（${l.join('・')}）`); if ((await pass(.5, a))[0]) throw new Error(`${name}：触らなくても 0.5 秒で進む（この試験の見方が合っていない）`); }
+        const [w, x, y] = SPOT[n % 5]; await touch(await p.run((x, y) => typeof x !== 'string' ? T$.at('#hud', x, y) : T$.box(document.querySelector(x)).width ? T$.at(x, .5) : T$.at('#hud', y, .72), x, y), name); const b = await pass(.5, a); if (!b[0] && !await p.ev(end)) dead.add(w); if (b[3]) said.push(b[2] + '：' + b[3]);
+      }
+      if (dead.size) bad.add(`${name}：触っても進まない所がある（${[...dead].join('・')}）`); if (n >= 120) throw new Error(`${name}：120 回触っても終わらない`); if (!n) throw new Error(`${name}：触る間も無く終わる（この試験が何も見ていない）`); await ok('触って進めた');
+      // 作戦 4 の終わりでは、艦長が戦死し、当直士官が指揮を継ぐ
+      if (m === 4) { const miss = (await p.ev("Story.T[4].say.hitcap.map(q=>q[1].slice(0,9))")).filter(t => !said.some(s => s.includes(t))); if (miss.length) throw new Error(`${name}：艦長が戦死する場面の台詞が出ない（「${miss[0]}…」）`); }
+      // 右上の「スキップ」を 1 回だけ触る
+      await begin(m, last); await pass(.6); const no = await p.run(() => { const e = document.getElementById('sk2'), [x, y] = T$.at(e, .5); return T$.seen(e) && document.elementFromPoint(x, y) === e ? '' : '「スキップ」が見えていないか、上に別の物がある'; }); if (no) throw new Error(`${name}：${no}`);
+      await touch(await p.run('T$.at', '#sk2', .5), `${name}の「スキップ」`); if (!await p.run(end => T$.pass(10, () => eval(end)), end)) throw new Error(`${name}：「スキップ」を 1 回押しても、${last ? '詳報' : '操作できる所'}まで進まない`); await ok('飛ばした'); out.push(`${name} ${n} 回`);
+    }
+    console.log('　触った数：' + out.join('、')); if (p.bad.length) bad.add(p.bad[0]); if (bad.size) throw new Error([...bad].join(' ／ ')); return p;
+  },
+  '作戦 1 で、操作を 1 つずつ覚えて、詳報まで進む': async () => {
+    // 段（my.st）が 1 から 5 へ進み、段ごとに、使う物へ枠（.tch）と説明が付く。枠の付いた物を使って進める。艦と「あきさめ」は、沈まないようにしておく
+    const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); const keep = 'Battle.P.hp=Battle.P.max,Battle.B.gauge=100', out = [];
+    const go = (s, x) => p.ev(`T$.pass(${s},()=>{${keep};return ${x}})`), use = async (st, id, name, act, x) => {
+      if (!await go(90, `Battle.B.my.st===${st}&&document.getElementById('${id}').classList.contains('tch')`)) throw new Error(`「${name}」の段に進まないか、枠が出ない（いまは段 ${await p.ev('Battle.B.my.st')}）`); out.push(name);
+      await go(1, 0); const [on, tip] = await p.run(() => [[...document.querySelectorAll('#hud .tch')].filter(e => T$.seen(e)).map(e => e.id).join('・'), document.getElementById('tip').textContent]); if (on !== id) throw new Error(`「${name}」の段で、枠の付いた物が違う（${on || 'なし'}）`); if (tip.length < 9) throw new Error(`「${name}」の段で、説明が出ない`);
+      const a = await p.ev(x); await act(); if (await p.ev(x) === a) throw new Error(`「${name}」の段で、枠の付いた物を使っても働かない`);
+    }, push = (id, n) => press(p, id, n);
+    await use(1, 'stk', '舵と速力', async () => { const h = await p.ev('[Battle.P.h,Battle.P.v]'), c = await p.run('T$.at', '#stk', .5); await p.finger('touchStart', c); await p.finger('touchMove', [c[0] + 40, c[1] - 45]); await go(5, 0); await p.finger('touchEnd'); const [a, b] = await p.ev('[Battle.P.h,Battle.P.v]'); if (!(a > h[0] + .05 && b > h[1] + 1)) throw new Error(`左スティックを右上へ倒しても、面舵と増速にならない（針路 ${(a - h[0]).toFixed(2)} rad、速力 ${(b - h[1]).toFixed(1)}）`); }, 'Battle.P.h');
+    await use(2, 'fG', '主砲', () => push('fG', 80), 'Battle.B.shot'); await use(3, 'fM', '対艦誘導弾', () => push('fM', 40), 'Battle.P.ml');
+    await use(4, 'fM', '対空誘導弾', async () => { if (!await go(20, "Battle.B.inb.length&&/対空/.test(document.getElementById('fM').textContent)")) throw new Error('敵の誘導弾が来ても、ボタンが「対空誘導弾」に替わらない'); await push('fM', 20); }, 'Battle.P.ml');
+    await use(5, 'fS', 'TOT', () => push('fS', 1), "Battle.B.SP?Battle.B.SP.k:''");
+    // 残りは 1 発で沈む所まで弱めておき、終わりの場面を飛ばして、詳報まで行く
+    if (!await p.ev(`T$.pass(150,i=>{${keep};for(const e of Battle.E)if(!e.dead)e.hp=Math.min(e.hp,30);if(i%60===0)document.getElementById('fM').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:7}));if(i%60===8)document.getElementById('fM').dispatchEvent(new PointerEvent('pointerup',{bubbles:true,cancelable:true,pointerId:7}));return Battle.B.ph===4||Battle.outro})`)) throw new Error('残りの敵を沈めても、終わりの場面にならない');
+    await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden&&S.ok.includes(1)", '詳報', 20); if (p.bad.length) throw new Error(p.bad[0]);
+    // 1 度覚えた人には、枠を出さない
+    await p.ev('window.__b=Battle.B,UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B&&Battle.B!==__b", '2 度目の作戦 1'); await p.ev(SKIP); await go(3, 0); if (await p.ev("Battle.B.my.st!==1||!!document.querySelector('#hud .tch')")) throw new Error('2 度目の作戦 1 でも、枠が出る'); return p;
   },
   '前の版の進み具合を引き継ぎ、前の版に消されない': async () => {
     // 前の版で 12 作戦を終え、電磁砲と 28 cm 砲塔の艦を造った人。図面の番号が入れ替わっても、使えたままにする。設計は、前の版（2026-12-31 に公開していた物）が保存した形のまま
@@ -377,7 +425,7 @@ const PLAY = {
       const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B", '戦闘の画面'); await p.ev(SKIP);
       await p.ev(`(()=>{const E=()=>{throw new Error('わざと起こした誤り')};${x}})()`);
       await battle(p, SHIP, what, {ok: 'わざと'}); if (!p.bad.length) throw new Error(`${what}：誤りが記録に残っていない`);
-      await p.ev("(()=>{const $=id=>document.getElementById(id);Battle.K.win(4);const f=W.render;W.render=()=>{};for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();UI.tick(.05)}W.render=f})()"); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 30);
+      await p.ev('Battle.K.win(4),0'); await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 30);
       const other = p.bad.find(t => !t.includes('わざと')); if (other) throw new Error(`${what}：${other}`); await p.close();
     }
   },
@@ -454,7 +502,7 @@ const PLAY = {
         T$.pass(70, i => {
           P.hp = P.max; if (B.over) return true; if (i % 100 === 0) Object.assign(P.dm, {gun: 9, rdr: 13, eng: 15}); if (i % 80 === 40) UI.radio('CIC', 'ヴァンパイア、2 発。ディップ、ホット。'); const u = Battle.E.find(e => e.k === 'u' && !e.dead); if (u && !B.SP) Object.assign(u, {det: 1.25, hold: 60, ex: u.x, ez: u.z});
           if ((next -= .1) < 0 && !B.SP && !B.ST && !B.cine) { next = 7; B.co = 2; const k = Coop.best(); if (k) Coop.run(k); } if (B.cine || B.ins) { run.clear(); return; }
-          for (const [n] of T$.items()) seen.add(n); const now = new Set(T$.meet().filter(t => !/計器「[\d.]+」/.test(t))); for (const t of [...run.keys()]) if (!now.has(t)) run.delete(t); for (const t of now) { run.set(t, (run.get(t) || 0) + 1); if (run.get(t) === 3) bad.add(t.replace(/\d+/g, 'N')); }
+          for (const [n] of T$.items()) seen.add(n); const now = new Set(T$.meet().filter(t => !/計器「[\d.]+」/.test(t))); for (const t of [...run.keys()]) if (!now.has(t)) run.delete(t); for (const t of now) { run.set(t, (run.get(t) || 0) + 1); if (run.get(t) === 3) bad.add(t.replace(/(ボタン.*?)[\d.]+( 秒)?(?= と|$)/g, '$1').replace(/\d+/g, 'N')); }
         }, .1); return {bad: [...bad], seen: [...seen], x: document.documentElement.scrollWidth > innerWidth + 1};
       });
       for (const t of r.bad) bad.add(`${at}：${t}`); for (const t of r.seen) seen.add(t); if (r.x) bad.add(`${at}：画面の横にはみ出す`); if (p.bad.length) bad.add(`${at}：${p.bad[0]}`); await p.close();

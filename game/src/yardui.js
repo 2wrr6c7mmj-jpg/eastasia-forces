@@ -181,7 +181,7 @@
     G = { key, i, move, kids, N, QN, K: Yard.fieldOf(N, -1, QN), x: at[1], z: at[2], r: at[3], m: at[4], zm: 1, y0: move ? Q.out[i].y : 0, from: move ? [at[1], at[2]] : null }; pl.hidden = false; box.classList.add('pl'); size(); seat(); head(); tools(); mark();
   }
   function closePlace() { G = null; pl.hidden = true; box.classList.remove('pl'); if (R) refresh(); }
-  function size() { if (!G) return; const b = View.box(wr); cw = b.width; ch = b.height; dpr = Math.min(2.4, devicePixelRatio || 1); cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px'; mark(); }
+  function size() { if (!G) return; const b = View.box(wr); cw = b.width; ch = b.height; dpr = Math.min(2.4, devicePixelRatio || 1) * View.k; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px'; mark(); }
   addEventListener('resize', () => setTimeout(size, 60)); if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (G) { const b = View.box(wr); if (Math.abs(b.height - ch) > 1 || Math.abs(b.width - cw) > 1) size(); } }).observe(wr);
   const check = (x, z) => { const { K, key, r, m, N } = G, wz = Yard.wzOf(N.h, key, x), a = Yard.test(K, key, x, z, r, wz), b = m && z ? Yard.test(K, key, x, -z, (4 - r) % 4, wz) : null; return { y: a.y, y2: b ? b.y : a.y, wz, err: a.err || b && b.err || null }; };
   function seat() { Object.assign(G, check(G.x, G.z)); const it = ITEM[G.key]; G.arc = G.arc2 = null; if (it.c === 'gun' || it.r) { const q = Yard.geoOf(it); G.arc = Yard.arcs(G.K, 999, G.x, G.y, G.z, it, q); if (G.m && G.z) G.arc2 = Yard.arcs(G.K, 999, G.x, G.y2, -G.z, it, q); } }

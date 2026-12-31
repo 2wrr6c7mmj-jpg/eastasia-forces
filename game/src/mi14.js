@@ -272,7 +272,7 @@ Story.add(14, (K, Q, t) => {
       // 氷山のわきから、近づいてくる自艦を見る。その後、自艦の後ろから、行く手の氷山を見る
       ice(u) {
         const P = K.P,
-          w = innerWidth < innerHeight ? 1 : 0.8;
+          w = VW() < VH() ? 1 : 0.8;
         if (u < 0.5) {
           const k = u / 0.5;
           Q.eye(560 + k * 14, 8 + k * 5, 150 - k * 26, P.x + 60, 24, P.z + 30);

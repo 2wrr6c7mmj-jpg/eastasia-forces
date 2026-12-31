@@ -7,7 +7,7 @@ Story.add(2, (K, Q, t) => {
   function ferry(i) {
     return K.friend(merc('f:ferry', COL[i]), Port.QX + 36, BZ[i], { n: `フェリー ${i + 1} 番船`, no: i, h: i < 2 ? Math.PI / 2 : -Math.PI / 2, v: 0, vm: 0, hp: 640, max: 640, tr: .17 });
   }
-  function leave(i) { const f = all()[i]; f.go = 1; f.vm = 30; f.path = [[Port.QX + 230, BZ[i] * .5 + 20], [-520, 30], [500, 20], [GX + 700, -60]]; t.run('off.' + i); Snd.play('horn'); }
+  function leave(i) { const f = all()[i]; f.go = 1; f.vm = 30; f.path = [[Port.QX + 230, BZ[i] * .5 + 20], [-520, 30], [500, 20], [GX + 700, -60]]; t.run('off.' + i, null, 1); Snd.play('horn'); }
   // 集合点に着いた船は、敵にねらわれず、ゆっくり回る
   function arrive(f) { f.ok = 1; f.neu = 1; f.vm = 9; f.hp = Math.max(f.hp, 400); f.path = null; Snd.play('ok'); UI.mark(`${f.n}　集合点に到着`, 1); if (there() === 2 && !my().hf) { my().hf = 1; Q.at(3, () => t.run('half')); } }
   // 動けなくなった船は、沈まずに止まる。1 隻目はうすづきが引き、2 隻目で失敗

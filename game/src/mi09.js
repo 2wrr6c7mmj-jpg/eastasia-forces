@@ -372,7 +372,7 @@ Story.add(9, (K, Q, t) => {
         const a = my().a[0],
           P = K.P,
           e = my().foe[0] || a,
-          w = innerWidth < innerHeight ? 1 : 0.8;
+          w = VW() < VH() ? 1 : 0.8;
         if (u < 0.56) {
           const b = Math.atan2(e.z - a.z, e.x - a.x);
           Q.eye(
@@ -395,7 +395,7 @@ Story.add(9, (K, Q, t) => {
         const q = my().q,
           e = Y.e || q,
           k = K.sm(0.3, 0.9, u),
-          w = innerWidth < innerHeight ? 1 : 0.8,
+          w = VW() < VH() ? 1 : 0.8,
           D = (440 - k * 60) * w,
           a = my().eye;
         Q.eye(
@@ -635,7 +635,7 @@ Story.add(9, (K, Q, t) => {
         goal: () => '',
         enter() {
           Y.clear();
-          Q.calm(t.say('end'), null, { c: ['0220', '大隅海峡'], a: K.P.h + 2.3, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['0220', '大隅海峡'], a: K.P.h + 2.3, y: 12, d: K.P.L * (VW() < VH() ? 1.4 : 1.1) });
         },
         step() {}
       }

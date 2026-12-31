@@ -198,7 +198,7 @@ const Watch = (K, Q) => {
     m.visible = false;
     w().rf.push({ x, z, t: 0, m, l: null });
     fx.splash(P.x + Math.cos(a) * 26, P.z + Math.sin(a) * 26, 1);
-    UI.mark('いかだ投下', 1);
+    UI.mark('浮標投下', 1);
   }
   // いかだを流すとよい時（ボタンが点滅する）：追われているか、近くに艇がいて、灯りの付いたいかだが無い
   const ready = () => {
@@ -509,7 +509,7 @@ const Watch = (K, Q) => {
   const marks = () => [
     ...w()
       .rf.filter(f => f.l)
-      .map(f => ({ x: f.x, z: f.z, y: 12, n: 'いかだ', c: '#9fd4e6', a: 0.8 })),
+      .map(f => ({ x: f.x, z: f.z, y: 12, n: '浮標', c: '#9fd4e6', a: 0.8 })),
     ...boats()
       .filter(e => dist(e) < 1500)
       .sort((a, b) => dist(a) - dist(b))
@@ -521,7 +521,7 @@ const Watch = (K, Q) => {
           x: e.x,
           z: e.z,
           y: 26,
-          n: ['哨戒艇', 'いかだへ移動中', '捜索中', '追尾中'][k],
+          n: ['哨戒艇', '浮標へ移動中', '捜索中', '追尾中'][k],
           c: ['#ffd27a', '#9fd4e6', '#ff9d5c', '#ff6a5a'][k],
           a: k === 1 ? 0.7 : 1,
           ar: !i && dist(e) < 950 && k !== 1
@@ -683,7 +683,7 @@ Story.add(3, (K, Q, t) => {
     quiet: 1,
     cpMax: 2,
     rr: 1500,
-    decN: 'いかだ',
+    decN: '浮標',
     decOk: WT.ready,
     dec: WT.raft,
     rad(g) {
@@ -699,7 +699,7 @@ Story.add(3, (K, Q, t) => {
       g.setLineDash([]);
       WT.rad(g);
     },
-    gl: { 1: ['灯火管制で水路を北へ通過', '12 ノット以下なら航走音は探知されない'], 2: ['3 番船から哨戒艇を引き離す', 'いかだか、本艦の航走音で誘引'] },
+    gl: { 1: ['灯火管制で水路を北へ通過', '12 ノット以下なら航走音は探知されない'], 2: ['3 番船から哨戒艇を引き離す', '浮標か、本艦の航走音で誘引'] },
     open(ph) {
       const P = K.P,
         B = K.B,
@@ -827,7 +827,7 @@ Story.add(3, (K, Q, t) => {
               25,
               () => {
                 t.run('raft');
-                UI.tip('「いかだ」を押すと、灯火で哨戒艇を遠くへ誘引する');
+                UI.tip('「浮標」を押すと、灯火で哨戒艇を遠くへ誘引する');
               }
             ],
             [44, () => calmly()]

@@ -63,7 +63,7 @@ Story.add(30, (K, Q, t) => {
     CINE: {
       ...Y.CINE,
       // 朝の海を行く 2 隻。日の出を後ろに置いて、前から見る
-      sail(u, C) { const P = K.P, a = -2.86 - C.t * .012, D = innerWidth < innerHeight ? 330 : 250; K.A.v = P.v; Q.eye(P.x + Math.cos(a) * D, 13 + C.t * .3, P.z + Math.sin(a) * D, P.x + 60, innerWidth < innerHeight ? 22 : -4, P.z + 55); },
+      sail(u, C) { const P = K.P, a = -2.86 - C.t * .012, D = VW() < VH() ? 330 : 250; K.A.v = P.v; Q.eye(P.x + Math.cos(a) * D, 13 + C.t * .3, P.z + Math.sin(a) * D, P.x + 60, VW() < VH() ? 22 : -4, P.z + 55); },
     },
     // 空は、戦っている間に少しずつ明るくなる
     tick(dt) {

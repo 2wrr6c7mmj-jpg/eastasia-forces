@@ -148,7 +148,7 @@ Story.add(29, (K, Q, t) => {
           Snd.music('low', 1);
           K.cine('shore', 6.2);
           Q.at(1, () => t.run('go', { n: kmT() }, 1));
-          Q.at(20.5, () => Q.must(t.say('noah')));
+          Q.at(29, () => Q.must(t.say('noah')));
         },
         step() {},
       },

@@ -38,7 +38,7 @@ Story.add(16, (K, Q, t) => {
       ...S.CINE,
       // 朝日を受けた屋久島の山を後ろに、待っている自艦
       isle(u) {
-        const P = K.P, tall = innerWidth < innerHeight, a = 1.25 - u * .22, D = P.L * (tall ? 1.9 : 1.25);
+        const P = K.P, tall = VW() < VH(), a = 1.25 - u * .22, D = P.L * (tall ? 1.9 : 1.25);
         Q.eye(P.x + Math.cos(a) * D, 9 + u * 5, P.z + Math.sin(a) * D, P.x - 30, tall ? 46 : 30, P.z - 60);
       },
       // 自艦の横から、水平線の白いしぶきを見る
@@ -89,7 +89,7 @@ Story.add(16, (K, Q, t) => {
         goal: () => '',
         // 海に降りた機体のまわりを回る。あきさめが横へ着けに行く
         enter() {
-          const e = S.e, P = K.P, c = Math.cos(e.h), s = Math.sin(e.h), p = innerWidth < innerHeight;
+          const e = S.e, P = K.P, c = Math.cos(e.h), s = Math.sin(e.h), p = VW() < VH();
           for (const f of K.E) if (f !== e && !f.dead) {
             if (f.k === 'a') Object.assign(f, { away: 99, ah: 1 }); else Object.assign(f, { tru: 1, act: null, g: [], goal: null, path: [[f.x + 3000, f.z + 4000]] });
           }

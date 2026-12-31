@@ -255,7 +255,7 @@ Story.add(20, (K, Q, t) => {
           ships().forEach((f, i) => {
             const d = 210 + (i >> 1) * GAP, w = i % 2 ? OFF : -OFF; Object.assign(f, { free: 1, h, v: 9, vm: 9, path: null, x: P.x - c * d - s * w, z: P.z - s * d + c * w });
           });
-          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['2055', 'トカラ海峡の南'], a: 1.76, d: innerWidth < innerHeight ? 270 : 210, y: 38, thr: .45 });
+          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['2055', 'トカラ海峡の南'], a: 1.76, d: VW() < VH() ? 270 : 210, y: 38, thr: .45 });
         },
         step() { }
       }

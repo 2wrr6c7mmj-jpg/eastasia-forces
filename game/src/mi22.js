@@ -50,7 +50,7 @@ Story.add(22, (K, Q, t) => {
       ...B1.CINE,
       // 沖から、燃える山と砲の跡を見る
       last(u, C) {
-        const P = K.P, tall = innerWidth < innerHeight, a = Math.atan2(P.z - GZ, P.x - GX) + .16 - C.t * .004, D = tall ? 300 : 230;
+        const P = K.P, tall = VW() < VH(), a = Math.atan2(P.z - GZ, P.x - GX) + .16 - C.t * .004, D = tall ? 300 : 230;
         Q.eye(P.x + Math.cos(a) * D, 26 + C.t * .5, P.z + Math.sin(a) * D, GX, tall ? 150 : 90, GZ);
       }
     },

@@ -220,6 +220,6 @@ Story.add(15, (K, Q, t) => {
   function search() {
     const m = my(), P = K.P, a = m.sig.a + rnd(-.3, .3); m.go = 1; m.best = far(P);
     t.run('go', { tb: K.tb(P.x + Math.cos(a) * 1e3, P.z + Math.sin(a) * 1e3) }); hunters(['haze', 'ida', 'haze'], Math.PI / 2 + rnd(-.25, .25), 3350, 112 * DF().rt);
-    Q.seq([[13, () => now('voice.0')], [22, () => t.run('foe', { n: boats().length })], [29, () => UI.tip('「照明弾」を上げると、搭乗員が方角を知らせてくる')]]);
+    Q.seq([[13, () => now('voice.0')], [24, () => t.run('foe', { n: boats().length }, 1)], [29, () => UI.tip('「照明弾」を上げると、搭乗員が方角を知らせてくる')]]);
   }
 });

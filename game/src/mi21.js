@@ -118,7 +118,7 @@ Story.add(21, (K, Q, t) => {
         // 山の上の集落の下に、艦を寄せる
         enter() {
           const P = K.P; for (const f of K.E) if (!f.dead) Object.assign(f, { tru: 1, act: null, g: [] }); K.put(P, { x: 40, z: 560, h: 2.5, v: 4 }); K.A.out = 0;
-          UI.cut(); Q.calm(t.say('end'), null, { c: ['0830', '大島海峡'], a: -1.12, d: innerWidth < innerHeight ? 300 : 240, y: 24, thr: .1 });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['0830', '大島海峡'], a: -1.12, d: VW() < VH() ? 300 : 240, y: 24, thr: .1 });
         },
         step() { }
       }
