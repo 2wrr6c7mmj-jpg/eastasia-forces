@@ -48,7 +48,7 @@ vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl
     if (!on) return false; const D = Math.hypot(x1 - x0, z1 - z0), n = Math.min(40, Math.ceil(D / 60)); for (let i = 1; i < n; i++) { const u = i / n, X = x0 + (x1 - x0) * u, Z = z0 + (z1 - z0) * u; if (sd(X, Z) > 0 && at(on.H, X, Z) > h0 + (h1 - h0) * u + D * k * u * (1 - u)) return true; } return false;
   }
   // 敵から自艦が見えるか。0.35 秒ごとに計り直す
-  const hid = (e, x, z, t, k = 'bk') => { if (!on) return 0; if (!(t < e[k + 't'])) { e[k + 't'] = t + .35; e[k] = block(e.x, e.z, x, z) ? 1 : 0; } return e[k]; };
+  const hid = (e, x, z, t, k = 'bk') => { if (!on) return 0; if (!(t < e[k + 't'])) { e[k + 't'] = t + .35; e[k] = block(e.x, e.z, x, z, e.k === 'a' ? Math.max(16, e.alt || 0) : 16) ? 1 : 0; } return e[k]; }; // 飛行機は、飛んでいる高さから見通す
   // 陸の中や岸のすぐ近くなら、近い海へずらす
   function sea(x, z, m = 90) { if (!on) return [x, z]; for (let i = 0; i < 60 && sd(x, z) > -m; i++) { const [a, b] = grad(x, z), q = Math.max(24, sd(x, z) + m); x -= a * q; z -= b * q; } return [x, z]; }
   // 地図に重ねる陸の形

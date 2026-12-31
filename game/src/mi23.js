@@ -31,7 +31,9 @@ Story.add(23, (K, Q, t) => {
   // 主力の大きな砲。着弾の円が先に出る
   function salvo() {
     const m = my(), P = K.P, [x, z] = spot(rnd(-500, 0), rnd(-700, 700)), T0 = clamp(m.D / 400, 3.8, 6) * 1.35 * DF().rt;
-    const tx = P.x + P.vx * T0 * .5 + rnd(-60, 60), tz = P.z + P.vz * T0 * .5 + rnd(-60, 60), D = hyp(tx - x, tz - z);
+    // 円は、敵から離れる向きへ戻る側を空けて落とす。よける指示に従っているうちに、敵の方を向いてしまわないように
+    const w = (wrap(P.h - Math.atan2(P.z - m.f.z, P.x - m.f.x)) > 0 ? 1 : -1) * rnd(12, 62), c = Math.cos(P.h), s = Math.sin(P.h);
+    const tx = P.x + P.vx * T0 * .5 - s * w, tz = P.z + P.vz * T0 * .5 + c * w, D = hyp(tx - x, tz - z);
     for (let i = 0; i < 3; i++) {
       const a = i * 2.1 + rnd(1), r = 16 + i * 8, ex = tx + Math.cos(a) * r, ez = tz + Math.sin(a) * r;
       K.shell({ sx: x, sy: 16, sz: z, ex, ey: 0, ez, T: T0 * rnd(.97, 1.03), H: D * .12, v: D / T0, dmg: 1, big: 1, dm: .4, ck: .5, cal: 203, w: 3 });
@@ -111,7 +113,9 @@ Story.add(23, (K, Q, t) => {
     marks() {
       const { c, f } = my(), o = []; if (K.B.ph > 2) return o;
       o.push({ x: c.x, z: c.z, y: 40, n: '囮の輸送船', c: c.hp < c.max * .5 ? '#ff8d7a' : '#7fd0ff', v: clamp(c.hp / c.max, 0, 1), a: .85 });
-      o.push({ x: f.x, z: f.z, y: 60, n: '敵の主力', t: '敵の主力', c: off() ? '#ff8d7a' : '#ffc14d', ar: 1 });
+      // ねらっている敵と同じ向きにある時は、札が重なるので出さない
+      const P = K.P, l = K.B.lock, dir = q => Math.atan2(q.z - P.z, q.x - P.x);
+      if (!l || Math.abs(wrap(dir(f) - dir(l))) > .15) o.push({ x: f.x, z: f.z, y: 60, n: '敵の主力', t: '敵の主力', c: off() ? '#ff8d7a' : '#ffc14d', ar: 1 });
       // 棒は、数え終わるまでの残り
       spies().slice(0, 4).forEach((e, i) => {
         const air = e.k === 'a', n = air ? '偵察機' : '敵の艇'; o.push({ x: e.x, z: e.z, y: air ? e.alt + 8 : 20, n, t: n, c: '#ff8d7a', v: 1 - clamp((e.ct || 0) / 3.4, 0, 1), ar: air && !i ? 1 : 0 });

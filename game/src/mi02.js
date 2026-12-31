@@ -39,7 +39,6 @@ Story.add(2, (K, Q, t) => {
             [32, () => { K.raid(4, 1.1, 3000, { at: near(), sp: .4 }); Q.wave([['haze', 1300, -2300], ['ida', 900, -2500]], { g: near }); }], [44, () => leave(1)], [53, () => { const n = Q.wn(4); air(4, -200, -3100); K.say(K.L, `無人機 ${n}、南からも来ます。狙いはフェリーです。`); }], [65, () => K.vampire(6, .5, 3200, { sp: .6 })]
           ]);
         },
-        cineEnd(k) { if (k === 'quay') K.cine('in', 5); },
         step() { const B = K.B; if (B.pt > 82 && !B.cine && !B.ST) K.go(2); }
       },
       2: {

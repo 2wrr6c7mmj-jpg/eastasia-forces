@@ -8,16 +8,21 @@ Story.add(22, (K, Q, t) => {
   const SH = IS.map(([x, z, r]) => { const d = Math.hypot(x - GX, z - GZ), c = (x - GX) / d, s = (z - GZ) / d, q = r + 290; return { x: x + c * q, z: z + s * q, c, s, d, r }; });
   const my = () => K.B.my, near = (p, q) => Math.hypot(p.x - q.x, p.z - q.z);
   // 自動操縦の道。3 番目の値が 1 の所は陰で、次に撃つのを待つ
-  const WAY = [[SH[0].x, SH[0].z, 1], [-4740, 130], [SH[1].x, SH[1].z, 1], [-3790, 320], [SH[2].x, SH[2].z, 1], [-3080, 700], [SH[3].x, SH[3].z, 1], [-2240, 1290], [-1700, 1210], [-1560, 1480], [-1560, 1020]];
+  const WAY = [[SH[0].x, SH[0].z, 1], [-4740, 130], [SH[1].x, SH[1].z, 1], [-3790, 320], [SH[2].x, SH[2].z, 1], [-3080, 700],
+    [SH[3].x, SH[3].z, 1], [-2240, 1290], [-1700, 1210], [-1560, 1480], [-1560, 1020]];
   const on = {
     state(s) {
       const m = my(); if (K.B.over) return;
-      if (s === 'hide' && !m.s1 && !K.B.cine) { m.s1 = 1; UI.first(t.say('shade')); Q.at(4.6, () => t.run('out', null, 1)); }
+      if (s === 'hide' && !m.s1 && !K.B.cine) { m.s1 = 1; Q.must([...t.say('shade'), ...t.say('out')]); }
       if (s === 'under' && !m.s2) { m.s2 = 1; if (K.B.ph === 1) K.go(2); }
+      if (s !== 'under' && m.s2 && !m.fin && K.B.t - (m.gn ?? -99) > 40) { m.gn = K.B.t; UI.first(t.say('gone')); }
     },
     shot(g, T) { const m = my(); if (g !== K.P || K.B.t - (m.st ?? -99) < 26) return; m.st = K.B.t; UI.first(t.say('shot', { n: Math.round(T) })); },
-    open() { if (!my().o1) { my().o1 = 1; UI.first(t.say('open')); UI.tip('尾栓が開いている間に、主砲と誘導弾を撃つ'); } else UI.alert('尾栓が開いた'); },
-    dead() { const B = K.B; B.tEnd ||= B.t; my().fin = 1; UI.cut(); for (const f of K.E) if (f !== B1.e && !f.dead) Object.assign(f, { tru: 1, act: null, g: [] }); Snd.music(null, 2); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(1, () => { K.cine('babel', 1e9, { hold: 1 }); }); },
+    open() { Q.cue('open', t.say('open')); if (!my().o1) { my().o1 = 1; UI.tip('尾栓が開いている間に、主砲と誘導弾を撃つ'); } else UI.alert('尾栓が開いた'); },
+    dead() {
+      const B = K.B; B.tEnd ||= B.t; my().fin = 1; UI.cut(); for (const f of K.E) if (f !== B1.e && !f.dead) Object.assign(f, { tru: 1, act: null, g: [] });
+      Snd.music(null, 2); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(1, () => K.cine('babel', 1e9, { hold: 1 }));
+    },
     fell() { Q.at(1.6, () => K.go(3)); }
   };
   // 陰にいる間は、最後に見えた所のあたりへ撃ち続ける。真下にいる間は、沖のシリウスの方へ撃つ
@@ -29,7 +34,12 @@ Story.add(22, (K, Q, t) => {
   function edges() {
     const P = K.P; for (const q of SH) {
       if (near(q, P) > 1500) continue; const a = Math.atan2(q.s, q.c), w = Math.asin(q.r * .74 / q.d);
-      for (const k of [-1, 1]) { const c = Math.cos(a + w * k), s = Math.sin(a + w * k); for (let d = q.d + 40; d < q.d + 900; d += 80) { const x = GX + c * d, z = GZ + s * d, x1 = x + c * 44, z1 = z + s * 44; W.line(x, W.height(x, z) + 1.6, z, x1, W.height(x1, z1) + 1.6, z1, 2, .16, .42, .46, 0); } }
+      for (const k of [-1, 1]) {
+        const c = Math.cos(a + w * k), s = Math.sin(a + w * k);
+        for (let d = q.d + 40; d < q.d + 900; d += 80) {
+          const x = GX + c * d, z = GZ + s * d, x1 = x + c * 44, z1 = z + s * 44; W.line(x, W.height(x, z) + 1.6, z, x1, W.height(x1, z1) + 1.6, z1, 2, .16, .42, .46, 0);
+        }
+      }
     }
   }
   // 次に向かう陰。通り過ぎた小島は数えない
@@ -39,7 +49,10 @@ Story.add(22, (K, Q, t) => {
     sky: 'cold', land: ['tokuno'], cpMax: 2, lone: 1, mr: 2600, tag: B1.tag, bar: () => K.B.ph < 3 ? B1.bar() : null, CINE: {
       ...B1.CINE,
       // 沖から、燃える山と砲の跡を見る
-      last(u, C) { const P = K.P, a = Math.atan2(P.z - GZ, P.x - GX) + .16 - C.t * .004, D = innerWidth < innerHeight ? 300 : 230; Q.eye(P.x + Math.cos(a) * D, 26 + C.t * .5, P.z + Math.sin(a) * D, GX, innerWidth < innerHeight ? 150 : 90, GZ); }
+      last(u, C) {
+        const P = K.P, tall = innerWidth < innerHeight, a = Math.atan2(P.z - GZ, P.x - GX) + .16 - C.t * .004, D = tall ? 300 : 230;
+        Q.eye(P.x + Math.cos(a) * D, 26 + C.t * .5, P.z + Math.sin(a) * D, GX, tall ? 150 : 90, GZ);
+      }
     },
     gl: { 1: ['小島の陰を伝って近づく', '撃った直後に、次の陰へ渡る'], 2: ['バベルを壊す', '尾栓が開いている 6 秒の間に撃つ'] },
     open(ph) {
@@ -79,16 +92,17 @@ Story.add(22, (K, Q, t) => {
       2: {
         goal: () => `尾栓が開いたら撃つ　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else t.run('close', null, 1);
+          const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else Q.must(t.say('close'));
           const more = l => () => my().fin || Q.wave(l);
-          Q.seq([[re ? 26 : 12, () => my().fin || boats(3, -1500, 2650)], [re ? 52 : 38, more([['haze', -2500, -500], ['ida', -2400, -700], ['haze', -2650, -600]])], [80, more([['haze', -1600, 2800], ['ida', -1700, 2900]])]]);
+          Q.seq([[re ? 26 : 12, () => my().fin || boats(3, -1500, 2650)], [re ? 52 : 38, more([['haze', -2500, -500], ['ida', -2400, -700], ['haze', -2650, -600]])],
+            [80, more([['haze', -1600, 2800], ['ida', -1700, 2900]])]]);
         },
-        step() { if (my().s2 && !my().c2) { my().c2 = 1; if (K.B.re) t.run('close', null, 1); } }
+        step() { if (my().s2 && !my().c2) { my().c2 = 1; if (K.B.re) Q.must(t.say('close')); } }
       },
       3: {
         goal: () => '',
         enter() {
-          const B = K.B, P = K.P; for (const f of K.E) if (f !== B1.e && !f.dead) f.gone = 1; K.ms = []; K.tp = [];
+          const B = K.B, P = K.P; UI.cut(); for (const f of K.E) if (f !== B1.e && !f.dead) f.gone = 1; K.ms = []; K.tp = [];
           K.put(P, { x: -2150, z: 1450, h: 1.9, v: 6 }); K.I.thr = K.I.thrS = .15; Snd.music('done', 1.5); K.cine('last', 1e9, { hold: 1 });
           K.after(1.6, () => { if (K.B === B) K.talk(t.say('end'), () => K.after(1.6, () => { if (K.B === B) K.win(0); })); });
         },

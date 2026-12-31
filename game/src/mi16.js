@@ -7,9 +7,12 @@ Story.add(16, (K, Q, t) => {
   const on = {
     // 通る線が決まった。左右と、すれ違うまでの秒
     come(sd) { UI.first(t.say('pass', { sd })); if (!my().tip) { my().tip = 1; UI.tip('橙の線の間に入ると、風圧で傷む。線のすぐ外で撃つ'); } },
-    pass(n) { if (n === 1) t.run('turn', null, 1); },
+    pass(n) { if (n === 1) Q.must(t.say('turn')); },
     wind() { if (K.B.t - (my().wd ?? -99) < 45) return; my().wd = K.B.t; UI.first(t.say('wind')); },
-    broke(q, n) { if (n) t.run('eng', { n }, 1); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => K.go(2)); },
+    // 続けて止まった時は、最後の数だけを言う
+    broke(q, n) {
+      my().en = n; if (n) Q.at(1.2, () => my().en === n && Q.must(t.say('eng', { n }))); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => K.go(2));
+    },
     dead() { K.B.tEnd ||= K.B.t; Snd.music(null, 2.5); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(2.4, () => K.go(3)); }
   };
   const OPT = { near: 1150, fix: 2300, far: 1700, off: [500, 590], hp: 1000, gun: 1300, on };
@@ -34,16 +37,22 @@ Story.add(16, (K, Q, t) => {
     CINE: {
       ...S.CINE,
       // 朝日を受けた屋久島の山を後ろに、待っている自艦
-      isle(u) { const P = K.P, a = 1.25 - u * .22, D = P.L * (innerWidth < innerHeight ? 1.9 : 1.25); Q.eye(P.x + Math.cos(a) * D, 9 + u * 5, P.z + Math.sin(a) * D, P.x - 30, innerWidth < innerHeight ? 46 : 30, P.z - 60); },
+      isle(u) {
+        const P = K.P, tall = innerWidth < innerHeight, a = 1.25 - u * .22, D = P.L * (tall ? 1.9 : 1.25);
+        Q.eye(P.x + Math.cos(a) * D, 9 + u * 5, P.z + Math.sin(a) * D, P.x - 30, tall ? 46 : 30, P.z - 60);
+      },
       // 自艦の横から、水平線の白いしぶきを見る
-      far(u) { const P = K.P, e = S.e, a = Math.atan2(e.z - P.z, e.x - P.x); Q.eye(P.x - Math.cos(a - .5) * 74, 21 - u * 2, P.z - Math.sin(a - .5) * 74, P.x + Math.cos(a) * 900, 30, P.z + Math.sin(a) * 900); }
+      far(u) {
+        const P = K.P, e = S.e, a = Math.atan2(e.z - P.z, e.x - P.x);
+        Q.eye(P.x - Math.cos(a - .5) * 74, 21 - u * 2, P.z - Math.sin(a - .5) * 74, P.x + Math.cos(a) * 900, 30, P.z + Math.sin(a) * 900);
+      }
     },
     cineEnd(k) { if (k === 'isle') K.cine('in', 4.4); if (k === 'far') { K.cine('slei', 6.2); UI.card('地面効果機・翼幅 304 m', 'スレイプニル'); my().run = 1; } },
     tick(dt) {
       S.step(dt); const B = K.B, m = my(), e = S.e, q = S.pass();
       if (q && !B.cine) track(e, q);
       if (B.over || B.cine || !m.run || !e || e.dying) return;
-      const o = m.left; m.left -= dt; for (const s of [120, 60]) if (o >= s && m.left < s) t.run('time', { n: s / 60 }, 1);
+      const o = m.left; m.left -= dt; for (const s of [120, 60]) if (o >= s && m.left < s) Q.must(t.say('time', { n: s / 60 }));
       if (m.left <= 0) { S.leave(...TS); K.fail('輸送機が種子島に着いた'); }
     },
     // 通る線から 470〜600 m を保つ。来ていない間は、島の南で待つ
@@ -71,6 +80,7 @@ Story.add(16, (K, Q, t) => {
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); B.stk = 1; Snd.music('last', 1.5);
           if (re) { K.cine('in', 5); Q.at(5.2, () => { come(3600); my().run = 1; }); }
+          Q.at(re ? 9 : 5, () => t.run('join'));
           Q.seq([[re ? 20 : 9, () => boats(['haze', 'ida', 'haze'], .5, 2000)], [62, () => boats(['ida', 'haze'], 2.4, 1900)]]);
         },
         step() { }
@@ -80,9 +90,11 @@ Story.add(16, (K, Q, t) => {
         // 海に降りた機体のまわりを回る。シリウスが横へ着けに行く
         enter() {
           const e = S.e, P = K.P, c = Math.cos(e.h), s = Math.sin(e.h), p = innerWidth < innerHeight;
-          for (const f of K.E) if (f !== e && !f.dead) f.k === 'a' ? Object.assign(f, { away: 99, ah: 1 }) : Object.assign(f, { tru: 1, act: null, g: [], goal: null, path: [[f.x + 3000, f.z + 4000]] });
+          for (const f of K.E) if (f !== e && !f.dead) {
+            if (f.k === 'a') Object.assign(f, { away: 99, ah: 1 }); else Object.assign(f, { tru: 1, act: null, g: [], goal: null, path: [[f.x + 3000, f.z + 4000]] });
+          }
           K.A.hold = 1; K.put(K.A, { x: e.x + c * 60 - s * 330, z: e.z + s * 60 + c * 330, h: e.h, v: 9 }); K.put(P, { x: e.x - c * 260 + s * 560, z: e.z - s * 260 - c * 560, h: e.h, v: 10 });
-          Q.calm(t.say('end'), null, { c: ['07 時 40 分', '屋久島の南'], o: e, a: e.h + .75, d: p ? 520 : 400, y: 26 });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['07 時 40 分', '屋久島の南'], o: e, a: e.h + .75, d: p ? 520 : 400, y: 26 });
         },
         step() { }
       }

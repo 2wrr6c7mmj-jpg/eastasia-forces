@@ -14,6 +14,7 @@ const BsMine = (K, Q) => {
   // ───────── 置く・片付ける
   // own 自分で置いた物、dmg 自艦への威力、fd 味方の船への威力、yd 部位のある規格外艦の、いちばん近い部位への威力
   // see 印が出る距離、rad 船体からこの間（m）まで近づくと爆発する、tru 1 なら砲で撃てない、drop 1 なら置いた時に水しぶき、on この 1 個だけの知らせ
+  // kin 1 なら、敵の艦は触れない（敷いた側は、場所を知っている）
   function put(x, z, o = {}) {
     const b = box(), m = { dmg: 170, fd: 150, yd: 900, see: 250, rad: 5, own: 0, tru: 0, ...o, x, z, seen: 0, e: null };
     // 自分で置いた物は、自艦が離れるまで自艦には反応しない
@@ -84,18 +85,19 @@ const BsMine = (K, Q) => {
     if (!B.over) {
       shy(b.ships, dt);
       for (const m of b.near.slice()) {
-        const a = b.ships.find(a => !(a === P && m.safe) && !(B.cine && !'smlu'.includes(a.k)) && !a.dead && !a.gone && K.inside(a, m.x, 1, m.z, m.rad));
+        const a = b.ships.find(a => !(a === P && m.safe) && !(m.kin && a.k !== 'F' && a !== P && K.E.includes(a)) && !(B.cine && !'smlu'.includes(a.k))
+          && !a.dead && !a.gone && K.inside(a, m.x, 1, m.z, m.rad));
         if (a) blow(m, a);
       }
     }
     for (const e of b.halt) list(e, dt);
     b.halt = b.halt.filter(e => !e.dead && !e.gone);
   }
-  // 味方の艦は、場所の分かっている機雷を横へよける
+  // 味方の艦は、場所の分かっている機雷を横へよける。決まった跡をなぞる船（trk 1）は、よけない
   function shy(l, dt) {
     const b = box();
     for (const a of l) {
-      if (a === K.P || !(a === K.A || a.mob || K.F.includes(a)) || !(a.v > 1)) continue;
+      if (a === K.P || a.trk || !(a === K.A || a.mob || K.F.includes(a)) || !(a.v > 1)) continue;
       const c = Math.cos(a.h), s = Math.sin(a.h), L = a.L * (a.sc || 1) * .5, w0 = a.B * (a.sc || 1) * .5 + 24;
       for (const m of b.l) {
         if (!m.seen) continue;
@@ -170,7 +172,7 @@ const BsMine = (K, Q) => {
     return o.sort((a, b) => a.d - b.d).slice(0, 12);
   };
   return {
-    put, spawn, clear, step, marks, broke() { }, tag() { }, CINE: {},
+    put, spawn, clear, cut, step, marks, broke() { }, tag() { }, CINE: {},
     // 残りの数。own を渡すと、自分の物か敵の物だけを数える
     left: own => all().filter(m => own == null || !!m.own === !!own).length,
     // 残っている自分の機雷の場所。次の作戦へ渡す時に使う

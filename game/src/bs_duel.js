@@ -20,10 +20,12 @@ const BsDuel = (K, Q) => {
     e = null;
   }
   // flee：この割合まで減ると、煙幕を張って逃げる。0 なら最後まで戦う。exit：逃げて行く先 {x, z}。k：途中からやり直す時の、残りの割合
+  // lee：隠れてよい所を選ぶ関数 (x, z) => 真偽、far：隠れる所までの長さ（200 m のます目の数）、veil：1 なら煙幕の間はねらえない
   function spawn({ x = 1700, z = -350, h, cls = 'hound', n = 'ハウンド 1', hp = 4600, k = 1, on: f, ...q } = {}) {
     clear();
     on = f || {};
-    o = { form: FORM, flee: 0, exit: null, gun: 2, dmg: 8, rl: 3, lob: { n: 3, r: 46, dm: 0.34, ck: 0.5 }, hide: 1, stay: [5, 9], show: [14, 20], tr: 0.27, val: 5000, sink: 2.4, ...q };
+    o = { form: FORM, flee: 0, exit: null, gun: 2, dmg: 8, rl: 3, lob: { n: 3, r: 46, dm: 0.34, ck: 0.5 }, tr: 0.27, val: 5000, sink: 2.4, ...q };
+    o = { hide: 1, lee: null, far: 9, veil: 0, stay: [5, 9], show: [14, 20], ...o };
     e = K.foe(cls, x, z, { n, id: cls, nom: 1, ace: 1, boss2: 1, tr: o.tr, val: o.val, mc: 1e9, keep: 1, ...(h == null ? {} : { h }) });
     e.max = hp * DF().hp;
     e.hp = e.max * k;
@@ -67,6 +69,7 @@ const BsDuel = (K, Q) => {
   }
   function smoke(t = 5) {
     e.du.sm = t;
+    if (o.veil) e.hid = 1;
     K.SY.cloud(e, 5);
     tell('smoke', e);
   }
@@ -94,7 +97,7 @@ const BsDuel = (K, Q) => {
   }
   const near = (x, z) => Math.hypot(x - K.P.x, z - K.P.z), dark = (x, z) => Land.block(x, z, K.P.x, K.P.z);
   // 隠れる所と、出て行く所。自艦が動くと陰も動くので、数秒ごとに選び直す
-  const cover = () => route((x, z) => near(x, z) > 650 && near(x, z) < 2600 && dark(x, z), 9);
+  const cover = () => route((x, z) => near(x, z) > 650 && near(x, z) < 2600 && dark(x, z) && (!o.lee || o.lee(x, z)), o.far);
   const open = () => route((x, z) => near(x, z) < 1500 && !dark(x, z)) || route((x, z) => near(x, z) < 2300 && !dark(x, z)) || [];
   function leave() {
     const d = e.du;
@@ -151,7 +154,7 @@ const BsDuel = (K, Q) => {
       e.side = Math.random() < 0.5 ? -1 : 1;
     }
     if (o.hide && Land.on) hide(dt);
-    const blind = Land.on && Land.hid(e, P.x, P.z, K.B.t);
+    const blind = e.hid || (Land.on && Land.hid(e, P.x, P.z, K.B.t));
     d.ac -= dt;
     d.tc -= dt;
     if (d.ac < 0 && D < 2400 && !blind) {
@@ -229,6 +232,7 @@ const BsDuel = (K, Q) => {
     }
     if (d.sm > 0) {
       d.sm -= dt;
+      if (d.sm <= 0 && o.veil) e.hid = 0;
       for (let i = 0; i < 3; i++)
         if (Math.random() < dt * 26) {
           const p = loc(e, rnd(-0.5, -0.1) * e.L, 5, rnd(-7, 7));

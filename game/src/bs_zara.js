@@ -782,24 +782,30 @@ const BsZara = (K, Q) => {
           if (Math.hypot(x - K.P.x, z - K.P.z) < 1500) r.push({ x, z, y: 72, n: '住む区画', c: '#ffd9a0' });
         }
     if (!e.inn && o.gate !== 0 && up().length) {
-      const [x, z] = at(-HL, 0);
+      const [x, z] = at(rear(), 0);
       r.push({ x, z, y: 12, n: '水路の入口', c: '#7fd0ff', br: 1 });
     }
     return r;
   }
+  // いちばん後ろの区画の端。つなぎ目が外れた区画は、遅れて後ろへ離れていく
+  const rear = () => Math.min(...e.sec.map((s) => s.x + s.dx)) - PT / 2;
   // 自動の操艦：後ろの口の前へ回り、水路に入ったら、開くつなぎ目の手前で速さを合わせる
+  // 水路の中では h（向き）も渡す。弾の円をよけて壁へ舵を切らないように
   function ap() {
     if (!live() || e.dying) return null;
-    const P = K.P, [l, w] = local(P.x, P.z), to = (a, b, q) => [...at(a, b), q];
-    if (l > -HL - 120 && Math.abs(w) < HW) {
+    const P = K.P, R = rear(), [l, w] = local(P.x, P.z), to = (a, b, thr, inn) => {
+      const p = at(a, b);
+      return [...p, inn ? { thr, in: 1, h: Math.atan2(p[1] - P.z, p[0] - P.x) } : { thr }];
+    };
+    if (l > R - 120 && Math.abs(w) < HW) {
       const q = up().filter((q) => q.i.x > l - 40).sort((a, b) => a.i.x - b.i.x)[0], d = q ? q.i.x - l : 0;
       const v = e.v + clamp((d - 330) * 0.06, -9, 16);
-      return to(l + 300, 0, { thr: clamp(v / (P.c.kn * K.KN), 0, 1), in: 1 });
+      return to(l + 300, 0, clamp(v / (P.c.kn * K.KN), 0, 1), 1);
     }
-    if (l < -HL - 60 && Math.abs(w) < 60 + (-HL - l) * 0.12) return to(l + 340, 0, { thr: 1, in: 1 });
+    if (l < R - 60 && Math.abs(w) < 60 + (R - l) * 0.12) return to(l + 340, 0, 1, 1);
     // 基地の横や前にいる時は、外側を回って後ろへ出る
-    if (l > -HL - 160 && Math.abs(w) < RC + HW + 160) return to(l - 400, (w < 0 ? -1 : 1) * (RC + HW + 260), { thr: 1 });
-    return to(-HL - 420, clamp(w, -40, 40), { thr: 1 });
+    if (l > R - 160 && Math.abs(w) < RC + HW + 160) return to(l - 400, (w < 0 ? -1 : 1) * (RC + HW + 260), 1);
+    return to(R - 420, clamp(w, -40, 40), 1);
   }
 
   const CINE = {

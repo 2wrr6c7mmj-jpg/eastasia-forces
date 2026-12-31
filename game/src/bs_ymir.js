@@ -24,6 +24,8 @@ const BsYmir = (K) => {
     find: 28,
     // 1 なら排水口が順に開く。0 なら open(番号, 秒) だけで開く。tot は、TOT の弾着に合わせて開く
     auto: 1, tot: 1,
+    // 飛行甲板の縁の機関砲：激しさ（0 なら撃たない）、届く距離
+    side: 0, srg: 2300,
     // 割れる場面の秒
     film: 16.8,
   };
@@ -171,7 +173,22 @@ const BsYmir = (K) => {
     K.vampire(n, Math.atan2(e.z - P.z, e.x - P.x), hyp(e.x - P.x, e.z - P.z) + 60, { sp: 0.16, gap: 0.5, to: e.ymir.msl.to });
     for (let i = 0; i < n; i++) G.later(e, i * 0.5, () => fx.vls(...loc(e, -20 + i * 26, 26, 0)));
   }
+  // 近いほうの舷の縁から、細かい弾幕
+  function edge(e, s, dt) {
+    const P = K.P, dx = P.x - e.x, dz = P.z - e.z, D = hyp(dx, dz);
+    if (!s.side || (s.cs = (s.cs || 0) - dt) > 0 || D > s.srg) return;
+    s.cs = rnd(0.5, 0.9) / s.side;
+    const d = Math.sign(-dx * Math.sin(e.h) + dz * Math.cos(e.h)) || 1, [x, y, z] = loc(e, (((Math.random() * 7) | 0) - 3) * 104, 27, d * (HB - 5)), v = 420, q = D / v, r = 22 + D * 0.02;
+    for (let n = 0; n < 2; n++)
+      K.shell({
+        sx: x, sy: y, sz: z, ex: P.x + P.vx * q + rnd(-r, r) + rnd(-r, r), ey: 5, ez: P.z + P.vz * q + rnd(-r, r) + rnd(-r, r),
+        v: v * rnd(0.95, 1.05), dmg: 6, spl: 5, cal: 130, w: 1.3,
+      });
+    fx.muzzle(x, y, z, dx / D, dz / D, 1.2);
+    Snd.at('gun', x, z, 1);
+  }
   function attack(e, s, dt) {
+    edge(e, s, dt);
     const j = s.stage === 'tower' ? 0 : 1, { t: g, ...o } = s.gun, w = s.wing, m = s.msl;
     if (g[j] && (s.vt -= dt) < 0) {
       G.volley({ n: 2, gap: 6, ck: 0.7, fk: 0.5, open: 0, ...o });

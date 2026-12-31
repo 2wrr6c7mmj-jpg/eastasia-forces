@@ -45,8 +45,12 @@ async function keep(c, q) {
   if (!me) return;
   for (const u of js) await add(c, u);
   const V = JSON.parse((await (await c.match(me)).text()).match(/asset\.v = (\{.*?\});/)[1]);
-  const have = new Set((await c.keys()).map(r => new URL(r.url).pathname));
-  for (const p in V) if (have.has(new URL(p, self.location.href).pathname)) await add(c, `${p}?${V[p][0]}`);
+  // 「全部入れる」を済ませた端末（印 all）では、新しい版で増えた物も入れる
+  const have = new Set((await c.keys()).map(r => new URL(r.url).pathname)), all = await c.match('all');
+  const L = Object.keys(V).filter(p => all || have.has(new URL(p, self.location.href).pathname)).map(p => `${p}?${V[p][0]}`), M = [...js, ...L];
+  await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) await add(c, L.pop()); }));
+  // そろえている間に、開いている前の版の画面が、古い物の片付けで消した物が無いか
+  for (const u of M) if (!await c.match(u)) throw new Error(u);
   await c.put('./', q);
 }
 async function add(c, u) {

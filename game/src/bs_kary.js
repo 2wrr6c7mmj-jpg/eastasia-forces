@@ -28,8 +28,8 @@ const BsKary = (K) => {
   };
   const PART = {
     hp: { tur: 560, ctr: 2700 },
-    // 砲塔の 2 発：間隔の倍率、威力、円の半径
-    gun: { rl: 1, dm: 0.7, r: 34 },
+    // 砲塔の 2 発：間隔の倍率、威力、円の半径、わざと横へ外す割合（逃げる作戦で、水柱に囲まれても前へ進めるように）
+    gun: { rl: 1, dm: 0.7, r: 34, wild: 0 },
     // 弧に並ぶ 9 つの円：残りが n 基から、t 秒ごと。t が 0 なら無し
     sweep: { n: 4, t: 17, dm: 0.55, r: 30 },
     // 中央砲：間隔、威力、円の半径、撃った後に開く秒、初めの hold 秒は keep より減らない
@@ -284,8 +284,9 @@ const BsKary = (K) => {
     if (s.vt < 0) {
       const o = l.filter((q) => q.on);
       if (o.length) {
-        const q = K.pick(o), t = clamp(hyp(P.x - q.x, P.z - q.z) / 420, 3.8, 6.5), k = rnd(0.5, 1);
-        G.salvo(q, P.x + P.vx * t * k + rnd(-30, 30), P.z + P.vz * t * k + rnd(-30, 30), {
+        const q = K.pick(o), t = clamp(hyp(P.x - q.x, P.z - q.z) / 420, 3.8, 6.5), k = rnd(0.5, 1),
+          w = Math.random() < s.gun.wild ? rnd(140, 240) * (Math.random() < 0.5 ? -1 : 1) : 0;
+        G.salvo(q, P.x + P.vx * t * k + rnd(-30, 30) - Math.sin(P.h) * w, P.z + P.vz * t * k + rnd(-30, 30) + Math.cos(P.h) * w, {
           n: 2, gap: 7, r: s.gun.r, dm: s.gun.dm, ck: 0.7, fk: 0.62, T: t, open: 0,
         });
         e.sp += 0.16;
@@ -323,9 +324,9 @@ const BsKary = (K) => {
     if (!arm && q.keep && (c.hold -= dt) < 0) q.keep = 0;
     s.ct -= dt;
     if (s.ct < 0 && q.on && !e.bk) {
-      const t = clamp(D / 420, 3.4, 6), k = rnd(0.6, 1);
+      const t = clamp(D / 420, 3.4, 6), k = rnd(0.6, 1), w = arm && Math.random() < s.gun.wild ? rnd(170, 260) * (Math.random() < 0.5 ? -1 : 1) : 0;
       s.ct = arm ? s.big : c.t;
-      G.salvo(q, P.x + P.vx * t * k, P.z + P.vz * t * k, { n: 2, gap: 13, r: c.r, dm: c.dm, ck: 1.05, fk: 1.05, T: t });
+      G.salvo(q, P.x + P.vx * t * k - Math.sin(P.h) * w, P.z + P.vz * t * k + Math.cos(P.h) * w, { n: 2, gap: 13, r: c.r, dm: c.dm, ck: 1.05, fk: 1.05, T: t });
       e.sp += 0.55;
       W.shake = Math.max(W.shake, 0.8);
       if (arm) q.open = 0;

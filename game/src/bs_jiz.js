@@ -16,10 +16,12 @@ const BsJiz = (K, Q) => {
     S = [];
   }
   // from: 'lift' なら、エンジンを全部壊した後から始める。auto: 0 なら、部位は open(i, 秒) で開けた時だけ開く。shut: 1 なら、エンジンも開くまで装甲で守る
+  // only：ねらえるエンジンの番号の列（なければ全部）、gun1：高い所を回る間の砲の間隔（0 なら撃たない）、rows：爆弾の列の数、fan：砲の 1 回の円の数（3 まで）、lead: 1 なら開いた噴き出し口だけをねらえる
   function spawn({ x = 3600, z = -1500, h = 2.7, alt, n = 'ジズ', eng = 720, lift = 1250, from = 'eng', hid = 0, on: f, ...q } = {}) {
     clear();
     on = f || {};
-    o = { auto: 1, shut: 0, first: 14, away: 17, bombs: 7, drones: 4, gap: [15, 19], cap: [6, 4], open: 6.5, turn: 8, gun: 6.4, low: 92, ring: 1050, val: 9000, ...q };
+    o = { auto: 1, shut: 0, only: null, lead: 0, open: 6.5, turn: 8, low: 92, ring: 1050, val: 9000, ...q };
+    o = { first: 14, away: 17, bombs: 7, rows: 1, drones: 4, gap: [15, 19], cap: [6, 4], gun: 6.4, gun1: 0, fan: 1, ...o };
     const g = new T.Group(), b = Giant.mesh('jiz', '#75818a', 1), hot = Giant.mesh('jizhot', '#75818a', 1);
     g.add(b, hot);
     hot.visible = false;
@@ -27,7 +29,7 @@ const BsJiz = (K, Q) => {
     const low = from !== 'eng';
     e = {
       k: 'l', n, x, z, h, v: 74, vx: 0, vz: 0, alt: alt ?? (low ? 150 : 250), hp: 9e9, max: 9e9, L: 171, B: 341, top: 34, sc: 1, val: o.val,
-      round: 1, hid, fires: [], roll: 0, dt: 0, st: low ? 'lift' : 'eng', t: 0, md: 'away', lp: o.first, uc: 6, oc: 4, gc: 3, hot,
+      round: 1, hid, fires: [], roll: 0, dt: 0, st: low ? 'lift' : 'eng', t: 0, yr: 0, md: 'away', lp: o.first, uc: 6, oc: 4, gc: 3, hot,
     };
     const me = e;
     e.s = {
@@ -52,7 +54,11 @@ const BsJiz = (K, Q) => {
     e.lft = [[4, -62, '左翼'], [30, 0, '中央'], [4, 62, '右翼']].map(([x, z, n]) => part(n + 'の噴き出し口', x, -5, z, lift, { lft: 1, r: 40, L: 90 }));
     e.pt = [...e.eng, ...e.lft];
     if (low) for (const q of e.eng) q.hp = 0;
-    e.tl = () => (e.st === 'lift' ? e.lft : e.st === 'eng' ? e.eng : []);
+    // lead: 1 なら、噴き出し口が開いている間は、そこだけをねらえる
+    e.tl = () => {
+      const l = cur().filter((q, i) => !o.only || !q.eng || o.only.includes(i)), up = o.lead ? l.filter((q) => q.lft && q.hp > 0 && q.open > 0) : [];
+      return up.length ? up : l;
+    };
     // 演出の間に描く分も、出した所に置いておく
     e.s.root.position.set(x, e.alt, z);
     e.s.root.rotation.set(0, -h, 0);
@@ -61,7 +67,7 @@ const BsJiz = (K, Q) => {
     K.E.push(e);
     return e;
   }
-  const cur = () => (e ? e.tl() : []), left = () => cur().filter((q) => q.hp > 0);
+  const cur = () => (!e ? [] : e.st === 'lift' ? e.lft : e.st === 'eng' ? e.eng : []), left = () => cur().filter((q) => q.hp > 0);
   // 部位を開ける。i は、いまねらえる部位の番号か、部位そのもの
   function open(i, sec = o.open) {
     const q = typeof i === 'object' ? i : cur()[i];
@@ -161,18 +167,32 @@ const BsJiz = (K, Q) => {
   }
 
   // ───────── 攻撃
+  // 自艦の t 秒後の場所。いまの曲がり方が続くとして測るので、円が出てから舵を変えればよけられる
+  function ahead(t) {
+    const P = K.P, v = Math.hypot(P.vx, P.vz), w = e.yr || 0, a = Math.atan2(P.vz, P.vx);
+    if (Math.abs(w) < 0.004) return [P.x + P.vx * t, P.z + P.vz * t];
+    return [P.x + (v / w) * (Math.sin(a + w * t) - Math.sin(a)), P.z - (v / w) * (Math.cos(a + w * t) - Math.cos(a))];
+  }
+  function yaw(dt) {
+    const h = K.P.h;
+    if (e.ph != null && dt > 0) e.yr += (wrap(h - e.ph) / dt - e.yr) * Math.min(1, dt * 2);
+    e.ph = h;
+  }
   // 真上を通る時に、爆弾を 1 列に落とす。逃げ道は列の横
   function bombs() {
-    const P = K.P, q = e, n = o.bombs, c = Math.cos(e.h), s = Math.sin(e.h), x0 = P.x + P.vx * 5, z0 = P.z + P.vz * 5;
+    const q = e, n = o.bombs, c = Math.cos(e.h), s = Math.sin(e.h), [x0, z0] = ahead(5);
     UI.alert('爆撃');
     Snd.play('alarm');
     tell('bomb', n);
     for (let i = 0; i < n; i++)
       after(i * 0.42, () => {
         if (e !== q || !live() || e.dying) return;
-        const l = (i - (n - 1) / 2) * 105, x = x0 + c * l + rnd(-14, 14), z = z0 + s * l + rnd(-14, 14), t = 5.2 * DF().rt, m = loc(e, 20, -8, 0);
-        K.shell({ sx: m[0], sy: e.alt - 8, sz: m[2], ex: x, ey: 0, ez: z, T: t, H: 6, v: 130, dmg: 1, big: 1, dm: 0.55, ck: 0.8, cal: 500, w: 4 });
-        K.rings.push({ x, z, r: 50, t: 0, T: t });
+        const l = (i - (n - 1) / 2) * 105, t = 5.2 * DF().rt, m = loc(e, 20, -8, 0);
+        for (let k = 0; k < o.rows; k++) {
+          const w = (k - (o.rows - 1) / 2) * 118, x = x0 + c * l - s * w + rnd(-14, 14), z = z0 + s * l + c * w + rnd(-14, 14);
+          K.shell({ sx: m[0] - s * w * 0.3, sy: e.alt - 8, sz: m[2] + c * w * 0.3, ex: x, ey: 0, ez: z, T: t, H: 6, v: 130, dmg: 1, big: 1, dm: 0.55, ck: 0.8, cal: 500, w: 4 });
+          K.rings.push({ x, z, r: 50, t: 0, T: t });
+        }
       });
   }
   function drones(n = o.drones) {
@@ -186,13 +206,17 @@ const BsJiz = (K, Q) => {
         Snd.at('msl', p[0], p[2], 0.6);
       });
   }
+  // 砲。円は fan 個：このまま曲がった先、まっすぐ進んだ先、いまの場所の少し前
   function guns(d) {
-    const P = K.P, t = 5.4 * DF().rt, x = P.x + P.vx * t * 0.5 + rnd(-20, 20), z = P.z + P.vz * t * 0.5 + rnd(-20, 20);
-    for (let i = 0; i < 3; i++) {
-      const m = loc(e, 40, -4, (i - 1) * 30), q = { sx: m[0], sy: e.alt - 4, sz: m[2], ex: x + rnd(-30, 30), ey: 0, ez: z + rnd(-30, 30) };
-      K.shell({ ...q, T: t, H: 20, v: d / t, dmg: 1, big: 1, dm: 0.5, ck: 0.7, cal: 400, w: 4 });
-    }
-    K.rings.push({ x, z, r: 66, t: 0, T: t });
+    const P = K.P, t = 5.4 * DF().rt, L = [ahead(t * rnd(0.7, 1.05)), [P.x + P.vx * t * 0.9, P.z + P.vz * t * 0.9], [P.x + P.vx * 1.6, P.z + P.vz * 1.6]];
+    L.slice(0, o.fan).forEach(([x0, z0], j) => {
+      const x = x0 + rnd(-20, 20), z = z0 + rnd(-20, 20), T1 = t + j * 0.5, r = o.fan > 1 ? 56 : 66;
+      for (let i = 0; i < (o.fan > 1 ? 2 : 3); i++) {
+        const m = loc(e, 40, -4, (i - 1) * 30 + j * 14), q = { sx: m[0], sy: e.alt - 4, sz: m[2], ex: x + rnd(-28, 28), ey: 0, ez: z + rnd(-28, 28) };
+        K.shell({ ...q, T: T1, H: 20, v: d / T1, dmg: 1, big: 1, dm: 0.5, ck: 0.7, cal: 400, w: 4 });
+      }
+      K.rings.push({ x, z, r, t: 0, T: T1 });
+    });
     Snd.at('gun', e.x, e.z, 1.6);
   }
 
@@ -235,6 +259,7 @@ const BsJiz = (K, Q) => {
     if (!e || e.of !== K.B || e.gone) return;
     e.t += dt;
     if (e.dying) return fall(dt);
+    yaw(dt);
     const P = K.P, B = K.B, g = e.s.root, d = Math.hypot(P.x - e.x, P.z - e.z), be = Math.atan2(P.z - e.z, P.x - e.x);
     if (e.st === 'lift') low(dt);
     else high(dt, d, be);
@@ -257,7 +282,13 @@ const BsJiz = (K, Q) => {
       e.uc = o.gap[i];
       drones();
     }
-    if (e.st !== 'lift') return;
+    if (e.st !== 'lift') {
+      if (o.gun1 && (e.gc -= dt) < 0 && d < 2300) {
+        e.gc = o.gun1;
+        guns(d);
+      }
+      return;
+    }
     e.oc -= dt;
     if (o.auto && e.oc < 0 && left().length) {
       const l = left();

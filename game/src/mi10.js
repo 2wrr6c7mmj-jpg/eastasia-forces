@@ -1,5 +1,7 @@
 // 作戦 10「日向灘の潜水艦」：南へ下る補給船 5 隻に付き、速力を落として潜水艦を探す → 海の中から大砲を出して撃つケートスを沈める
 // 船団は西（陸の側）、自艦は東（沖の側）。1 番船は無線で話すので、ねらわれず、沈まない
+// その時にしか言えない台詞（t.say で取り出した配列）。ほかの無線に押し出されたら、次に同じ事が起きた時に、もう一度言う。1 度始まったら、もう言わない。後の作戦でも使う
+Battle.KT.cue = (k, l) => { const d = Battle.B.cu ||= {}; if (!d[k]) UI.first(l.map(([w, s], i) => [w, s, i ? null : () => { d[k] = 1; }])); };
 Story.add(10, (K, Q, t) => {
   const { W, clamp, rnd } = K, C = BsCetus(K, Q), S0 = Math.PI / 2, V = 17.4, TH = .43;   // 南の向き、12 ノット、12 ノットになる出力
   const my = () => K.B.my, all = () => my().f, live = () => all().filter(f => !f.dead), lost = () => 5 - live().length;
@@ -31,7 +33,7 @@ Story.add(10, (K, Q, t) => {
     // 浮く前の知らせは、ほかの無線を待たせて、すぐに流す
     rise(e) { const v = { tb: K.tb(e.x, e.z) }; if (my().k1) UI.first(t.say('rise', v)); else t.run('cetus', v, 1); },
     up() { if (my().k1) return; my().k1 = 1; K.cine('gun', 5.8); UI.card('砲撃潜水艦・全長 270 m', 'ケートス'); Snd.music('fight', 1); },
-    dive() { if (my().k2) return; my().k2 = 1; t.run('dive', null, 1); },
+    dive() { Q.cue('dive', t.say('dive')); },
     half() { UI.cut(); t.run('surf', null, 1); Q.at(2.4, () => { C.surface(); K.cine('cetus', 6); Snd.music('last', 1.5); }); },
     // 沈んだ後に、残った弾や魚雷で船がやられないようにする
     dead() { K.B.tEnd ||= K.B.t; Snd.music(null, 3); Q.at(0, () => { K.tp = K.tp.filter(m => !m.foe); K.sh = K.sh.filter(q => q.own); K.rings = []; }); Q.at(6, () => K.go(3)); }
@@ -52,7 +54,10 @@ Story.add(10, (K, Q, t) => {
       // ソーナーを海へ下ろすヘリを、南の低い所から見る。後ろから船団が来る
       dip(u) { const H = K.AS.H, a = 1.95 - u * .3, D = 92 - u * 20; Q.eye(H.x + Math.cos(a) * D, 6 + u * 4, H.z + Math.sin(a) * D, H.x, 17, H.z); },
       // 海から出た砲身を、すぐ横から見る
-      gun(u) { const e = C.e; if (!e) return; const a = e.h + .85 - u * .35, D = 150 - u * 26; Q.eye(e.x + Math.cos(a) * D, 9 + u * 5, e.z + Math.sin(a) * D, e.x + Math.cos(e.h) * 34, 12, e.z + Math.sin(e.h) * 34); }
+      gun(u) {
+        const e = C.e; if (!e) return; const a = e.h + .85 - u * .35, D = 150 - u * 26;
+        Q.eye(e.x + Math.cos(a) * D, 9 + u * 5, e.z + Math.sin(a) * D, e.x + Math.cos(e.h) * 34, 12, e.z + Math.sin(e.h) * 34);
+      }
     },
     cineEnd(k) { if (k === 'dip') K.cine('in', 4.6); },
     tick() {
@@ -61,8 +66,8 @@ Story.add(10, (K, Q, t) => {
       const e = C.e; if (e && !my().k1) e.det = e.hold = 0;
     },
     // 1 番船は、煙を出しても進み続ける
-    hitF(f) { if (f.no === 0) f.hp = Math.max(f.hp, f.max * .45); },
-    lostF() { if (K.B.over) return; if (lost() >= 3) K.fail('補給船を 3 隻沈められた'); else t.run('lost'); },
+    hitF(f) { const m = my(); if (f.no === 0) f.hp = Math.max(f.hp, f.max * .45); if (f.no != null && f.hp > 0 && !m.hs) { m.hs = 1; t.run('hit'); } },
+    lostF() { if (K.B.over) return; if (lost() >= 3) K.fail('補給船を 3 隻沈められた'); else Q.must(t.say('lost')); },
     ap() { const f = all()[0]; return K.E.some(e => !e.dead && 'ul'.includes(e.k)) ? null : [f.x + 330, f.z + 500, { thr: .55 }]; },
     PH: {
       1: {
@@ -91,7 +96,7 @@ Story.add(10, (K, Q, t) => {
         // 1 番船の横に並んで、そのまま南へ
         enter() {
           const f = all()[0], P = K.P; K.put(P, { x: f.x + 150, z: f.z - 60, h: S0, v: V }); K.put(K.A, { x: f.x + 420, z: f.z - 420, h: S0, v: V });
-          Q.calm(t.say('end'), null, { c: ['10 時 40 分', '日向灘'], o: { get x() { return (f.x + P.x) / 2; }, get z() { return (f.z + P.z) / 2; } }, a: 1.2, d: 350, y: 17, thr: TH });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['10 時 40 分', '日向灘'], o: { get x() { return (f.x + P.x) / 2; }, get z() { return (f.z + P.z) / 2; } }, a: 1.2, d: 350, y: 17, thr: TH });
         },
         step() { }
       }

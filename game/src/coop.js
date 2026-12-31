@@ -6,7 +6,7 @@ const Coop = (() => {
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
   // ───────── 加わる味方と、ねらう相手
-  const ships = () => { const A = K.A; return [...(A && !A.out && !A.tow && !A.hold && A.s.root.visible ? [A] : []), ...K.F.filter(f => f.nm && !f.dead && !f.lv && f.s && f.s.d), ...Mob.live().filter(a => a.s)].slice(0, 6).map(a => (a.fit || K.fitOut(a), a)); };
+  const ships = () => { const A = K.A; return [...(A && !A.out && !A.tow && !A.hold && A.s.root.visible ? [A] : []), ...K.F.filter(f => f.nm && !f.dead && !f.lv && f.s && f.s.d), ...Mob.live().filter(a => a.s)].slice(0, K.M.team || 6).map(a => (a.fit || K.fitOut(a), a)); };
   const nm = a => a === K.A ? K.M.an || 'シリウス' : a === K.P && !(window.CSG && CSG.on) ? 'ポラリス' : a.tag || (a === K.P ? 'ポラリス' : a.n.split(' ')[0]), cn = t => window.CSG && CSG.on ? t.replace('ガネット', 'イーグレット').replace('ケストレル 7', 'シーガル ') : t, cs = a => a === K.A ? (K.M.an || 'シリウス') + ' 6' : a.tag || a.n, cls = a => a.s.d.h.id.replace('L-', '');
   const surf = () => K.E.filter(e => !e.dead && !e.gone && !e.hid && !e.tru && !e.dying && e !== K.Y && 'sml'.includes(e.k)), subs = () => K.E.filter(e => e.k === 'u' && !e.dead && e.det >= 1);
   // 水上の目標：ねらっている敵か規格外艦の弱点。無ければ、いちばん近い敵
@@ -58,7 +58,7 @@ const Coop = (() => {
       for (const a of sh) if (!F.includes(a)) fire(a, Math.max(.6 + rnd(0, .5), T - dist(a, g) / 172), num(a), 130); if (F.length && nP) fire(P, back + .1, nP, 230); if (jet) { K.jets(g, R); R.n += 4; } if (P.air) R.air = P.air.joint(g, tot);
       Q.L = [...sh.map(a => ({ a, id: cls(a), n: nm(a), t: '誘導弾', v: num(a) })), ...(jet ? [{ ic: 'wng', n: cn('ガネット'), t: '攻撃機', v: 2 }] : []), ...(R.air ? [{ ic: 'wng', n: '攻撃隊', t: '誘導弾', v: R.air }] : []), ...(nP && !F.length ? [{ a: P, id: cls(P), n: nm(P), t: '誘導弾', v: nP }] : [])];
       const f = chain(X); if (Q.film && f) after(.5, () => { if (B.SP === Q) { B.film1 = 1; play(f); } });
-      const what = g.k === 'p' ? g.n || '弱点' : `敵${(g.n || '艦').split('級').pop().replace(/^改/, '')}`;
+      const what = g.k === 'p' ? g.n || '弱点' : `敵${(g.n || '艦').split('級').pop().replace(/^(改|連邦の)/, '')}`;
       return F.length ? [['砲術士', `各艦、ポラリス。目標、${what}。TOT、${Math.round(T)} 秒後。`], [cs(F[0]), `${nm(F[0])}、了解。ブルドッグ、${num(F[0])}。`]] : [['砲術士', `目標、${what}。TOT、${Math.round(T)} 秒後。攻撃始め。`], ['CIC', 'SSM、発射。全弾、正常飛行。']];
     },
     // AW AUTO：決めた時間、全部の艦が来る弾と敵機を自動で撃ち続ける
@@ -131,7 +131,7 @@ const Coop = (() => {
   function draw() { box ||= $('cop'); const B = K.B, b = best(), L = kinds().map(k => [k, KIND[k].why() || (B.SP || B.ST ? '攻撃中' : B.co < 1 ? 'まだたまっていない' : ''), k === b]), q = JSON.stringify(L); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on]) => { const e = el('button', (w ? 'no' : '') + (on ? ' hot' : '')), d = el('small'); e.disabled = !!w; Wrap.put(d, w || KIND[k].d); e.append(el('b', '', KIND[k].n), d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; })); }
   // ボタンに出す中身と、その横の 1 行
   function tag() { const B = K.B, Q = B.SP, b = ready() ? best() : null; if (b) last = b; else if (!Q && K.M.asw && has('hat') && !surf().length) last = 'hat'; const k = Q ? Q.k : last, n = B.co || 0, ok = !Q && !B.ST && n > 0 && b; return { l: KIND[k].l, n, i: '', bx: 1, al: `特殊攻撃 ${KIND[k].n}`, k: Q ? Q.f : n >= top() ? 1 : B.coT || 0, on: !!(ok || Q || open), no: !ok && !Q, hot: !!(ok && ht > 0 && (B.t * 3 | 0) % 2 === 0) }; }
-  function hint() { const B = K.B, e = $('spx'), dt = Math.max(0, B.t - (hint.t ?? B.t)); hint.t = B.t; const b = ready() && !B.SP && !B.ST && B.co > 0 && !open && B.t > 5 ? best() : null, k = b ? b + who(b) : '', wait = rib > 0 || !!$('tip').firstChild; if (b !== hk) { hk = b; if (b) ht = 5; } if (!wait) ht = Math.max(0, ht - dt); const on = !!b && ht > 0 && !wait; if (on && e.dataset.k !== k) { e.dataset.k = k; Wrap.put(e, `${KIND[b].n} を押すと、${who(b)}`); hint.h = 0; } if (e.hidden === on) { e.hidden = !on; $('hud').classList.toggle('hnt', on); hint.h = 0; } if (on && !hint.h) { hint.h = e.offsetHeight; $('hud').style.setProperty('--xh', hint.h + 'px'); } }
+  function hint() { const B = K.B, e = $('spx'), dt = Math.max(0, B.t - (hint.t ?? B.t)); hint.t = B.t; const b = ready() && !B.SP && !B.ST && B.co > 0 && !open && B.t > 5 ? best() : null, k = b ? b + who(b) : '', wait = rib > 0 || !!$('tip').firstChild || !!$('mk').querySelector('small'); if (b !== hk) { hk = b; if (b) ht = 5; } if (!wait) ht = Math.max(0, ht - dt); const on = !!b && ht > 0 && !wait; if (on && e.dataset.k !== k) { e.dataset.k = k; Wrap.put(e, `${KIND[b].n} を押すと、${who(b)}`); hint.h = 0; } if (e.hidden === on) { e.hidden = !on; $('hud').classList.toggle('hnt', on); hint.h = 0; } if (on && !hint.h) { hint.h = e.offsetHeight; $('hud').style.setProperty('--xh', hint.h + 'px'); } }
   // 弾着の前後に自分で撃つと、威力が上がる。g 主砲、m 誘導弾：いま撃つと弾着に合うか
   function now(k) { const B = K.B, R = B && B.ST, P = K.P; if (!R || P.air || gone(R.tg)) return false; const q = R.tot - B.t, D = dist(P, R.tg); if (q < -.5) return false; return k === 'g' ? D < 3000 && Math.abs(q - D / (B.refV || 800)) < .85 : P.ml > 0 && P.mcd <= 0 && Math.abs(q - D / Arms.of(P).ssm.v - 1.5) < .7; }
   // 計器の絵：縮む輪、秒読み、撃つ合図

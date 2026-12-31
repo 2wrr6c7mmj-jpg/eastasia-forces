@@ -9,10 +9,13 @@ Story.add(13, (K, Q, t) => {
   // いちばん先を行く船が、港に着くまでの秒
   const eta = () => Math.min(...run().map((e) => (e.x - PORT) / V), 999);
 
+  const goal = () => `輸送船の機関を止める　止めた ${stopped()}　逃げた ${away()}／4${sunk() ? `　沈めた ${sunk()}／3` : ''}`;
+
   // ───────── 輸送船。撃ってこない。残りが STOP を切ると、機関が止まる
   function ship(i, x, z) {
     const e = K.agent(merc(i % 3 ? 'f:cargo' : 'f:lst', ['#59615c', '#5f5a50', '#50585c'][i % 3]), 'm'), hp = HP * DF().hp;
-    Object.assign(e, { n: `輸送船 ${i + 1}`, no: i, id: 'cargo', x, z, h: Math.PI, v: V, vm: V, hp, max: hp, tr: 0.05, val: 0, R: 900, side: 1, mc: 1e9, g: [], nof: 1, go: 1, st: 'run', keep: hp * STOP * 0.98 });
+    Object.assign(e, { n: `輸送船 ${i + 1}`, no: i, id: 'cargo', x, z, h: Math.PI, v: V, vm: V, tr: 0.05, val: 0, R: 900, side: 1, mc: 1e9, g: [], nof: 1 });
+    Object.assign(e, { hp, max: hp, go: 1, st: 'run', keep: hp * STOP * 0.98 });
     e.path = [[PORT - 3000, z * 0.7 - 300]];
     K.E.push(e);
     return e;
@@ -44,7 +47,7 @@ Story.add(13, (K, Q, t) => {
         if (away() > 3) return K.fail('輸送船 4 隻に逃げられた');
         t.run('away.' + (away() - 1), null, 1);
       } else if (e.hp <= e.max * STOP) {
-        // 機関が止まる。惰性で走る間も弾は当たるので、撃ち続けると沈む。同時に当たった弾の残りでは沈まない
+        // 機関が止まる。知らせが出てから 2 秒近くは、飛んでいた弾が当たっても沈まない。その後も撃ち続けると沈む
         Object.assign(e, { st: 'slow', keep: e.max * 0.24, sl: 2.8, vm: 9 });
         fx.boom(...loc(e, -e.L * 0.3, 12, 0), 2.4);
         Snd.at('blast', e.x, e.z, 0.7);
@@ -52,7 +55,7 @@ Story.add(13, (K, Q, t) => {
       }
     } else if (e.st === 'slow') {
       e.sl -= dt;
-      if (e.sl < 1.9) e.keep = 0;
+      if (e.sl < 1) e.keep = 0;
       if (e.sl < 0) halt(e);
     }
     if (e.st === 'run' || Math.random() > dt * 12) return;
@@ -66,6 +69,7 @@ Story.add(13, (K, Q, t) => {
     K.B.score = Math.max(0, K.B.score - 1500);
     UI.mark('輸送船が沈没　油が流れた', 1);
     if (sunk() > 2) K.fail('輸送船を 3 隻沈め、油が流れた');
+    else if (sunk() < 2) t.run('spill');
   }
   function oil(dt) {
     for (const o of my().oil) {
@@ -105,7 +109,7 @@ Story.add(13, (K, Q, t) => {
 
   return {
     sky: 'dawn', cpMax: 2,
-    gl: { 1: ['輸送船の機関を撃って止める', '4 隻が西の港に着くと失敗'], 2: ['残りの輸送船を止める', '赤い線が見えたら、舵を切る'] },
+    gl: { 1: ['輸送船の機関を撃って止める', '4 隻逃がすか、3 隻沈めると失敗'], 2: ['残りの輸送船を止める', '赤い線が見えたら、舵を切る'] },
     open(ph) {
       const P = K.P, B = K.B, late = ph > 1;
       K.M.quiet = 0;
@@ -158,7 +162,7 @@ Story.add(13, (K, Q, t) => {
     bar: () => (K.B.ph < 3 && run().length ? [clamp(eta() / 200, 0, 1), `　港まで ${Math.max(0, Math.round(eta()))} 秒`] : null),
     PH: {
       1: {
-        goal: () => `輸送船の機関を止める　止めた ${stopped()}　逃げた ${away()}／4`,
+        goal,
         enter() {
           Snd.music('strait');
           K.cine('chase', 6.6);
@@ -179,7 +183,7 @@ Story.add(13, (K, Q, t) => {
         },
       },
       2: {
-        goal: () => `輸送船の機関を止める　止めた ${stopped()}　逃げた ${away()}／4`,
+        goal,
         enter(re) {
           const P = K.P, B = K.B;
           B.co = Math.max(B.co || 0, 2);

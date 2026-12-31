@@ -28,7 +28,8 @@ const App = (() => {
   async function fill() {
     const c = await caches.open(C), L = await left(), all = sum(L); let n = 0, bad = null;
     job = [0, all]; draw?.(); navigator.storage?.persist?.().catch(() => { });
-    await Promise.all([0, 1, 2, 3].map(async () => {
+    // ページは最後に残す（先に残すと、途中で切れた時に、足りないまま新しい版に替わる）
+    const page = L.filter(q => q[0] === './'), rest = L.filter(q => q[0] !== './'), run = async L => {
       while (!bad && L.length) {
         const [u, kb] = L.pop();
         try {
@@ -38,14 +39,17 @@ const App = (() => {
           await c.put(u, r); n += kb; if (!bad) { job = [n, all]; draw?.(); }
         } catch (e) { bad ||= e.message === 'old' ? 'old' : e.name === 'QuotaExceededError' ? 'full' : 'net'; }
       }
-    }));
+    };
+    await Promise.all([0, 1, 2, 3].map(() => run(rest))); await run(page);
+    // 全部入れた印。これがある端末では、新しい版で増えたファイルも sw.js が入れる
+    if (!bad) await c.put('all', new Response('1')).catch(() => { });
     job = null; return bad;
   }
   // 前の版のファイルを消す。残したページが、いま動いている版と同じ時だけにする
   // （電波が切れて前の版で開いた時に、新しい版の物を消さないため）
   async function tidy() {
     const c = await caches.open(C), p = await c.match('./'), me = own(); if (!p || !me || !(await p.text()).includes(me)) return;
-    const keep = new Set(list().map(q => abs(q[0]))); for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
+    const keep = new Set([...list().map(q => abs(q[0])), abs('all')]); for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
   }
   if (can) {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn(e));
@@ -60,12 +64,15 @@ const App = (() => {
   // 成績：{番号か短い名前: 数か、数と評価の組}
   const marks = o => Object.fromEntries(Object.entries(obj(o)).filter(([k]) => /^\w{1,12}$/.test(k) && k !== '__proto__').slice(0, 99).map(([k, v]) => [k, Array.isArray(v) ? v.slice(0, 2).map(x => typeof x === 'string' ? x.slice(0, 4) : num(x, 0, 1e9, 0)) : num(v, 0, 1e9, 0)]));
   function clean(o) {
-    if (!o || typeof o !== 'object' || o.v !== S.v || !Array.isArray(o.ok)) return null;
+    if (!o || typeof o !== 'object' || !Array.isArray(o.ok)) return null;
+    // 前の話の版（3）の物は、作戦を最初からにして受け取る（ui.js の頭と同じ直し方）
+    if (o.v === 3) o = { ...o, v: 4, old: o.ok.length ? { ok: o.ok, bs: o.bs } : null, ok: [], bs: {}, sb: {}, hb: [0, 0], seen1: 0 };
+    if (o.v !== S.v) return null;
     const r = { v: S.v, vfix: S.vfix, vv: 0, id: ship(o.id) || 'JP-cls-maya', ok: idOk(o.ok), bs: marks(o.bs), sb: marks(o.sb), hb: [0, 1].map(i => num(arr(o.hb)[i], 0, 1e6, 0)), df: num(o.df, 0, 2, 1) | 0, gq: num(o.gq, 0, 2, 1) | 0, vm: num(o.vm, 0, 1, .8), vs: num(o.vs, 0, 1, .9), yd: [] };
-    for (const k in o) if (/^(all|land|spm|mc|li|ls|cvn|cvt|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
+    for (const k in o) if (/^(all|land|spm|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
     if (o.old) r.old = { ok: idOk(o.old.ok), bs: marks(o.old.bs) };
     if (o.mine) r.mine = arr(o.mine).slice(0, 15).map(p => [0, 1].map(i => num(arr(p)[i], -2e4, 2e4, 0)));
-    const g = obj(o.csg); if (typeof g.cv === 'string' && has(Deck.CV, g.cv)) r.csg = { cv: g.cv, esc: arr(g.esc).slice(0, 4).map(ship).filter(Boolean), m: num(g.m, 0, 99, 7), jet: String(g.jet ?? '').slice(0, 12), as: num(g.as, 0, 9, 1), inv: num(g.inv, 0, 1, 0), tut: num(g.tut, 0, 1, 0), auto: num(g.auto, 0, 1, 1), best: marks(g.best) };
+    const g = obj(o.csg); if (typeof g.cv === 'string' && has(Deck.CV, g.cv)) r.csg = { cv: g.cv, esc: arr(g.esc).slice(0, 4).map(ship).filter(Boolean), m: num(g.m, 0, 99, 7), jet: String(g.jet ?? '').slice(0, 12), as: num(g.as, 0, 9, 1), inv: num(g.inv, 0, 1, 0), tut: num(g.tut, 0, 1, 0), auto: num(g.auto, 0, 1, 1), best: marks(g.best), wing: Object.fromEntries(Object.entries(obj(g.wing)).filter(([k]) => has(Deck.CV, k)).map(([k, w]) => { const d = Deck.CV[k], q = {}; let n = 0; for (const i in d.wing) n += q[i] = num(obj(w)[i], 0, 99, d.wing[i]) | 0; return [k, n > d.cap ? { ...d.wing } : q]; })) };
     // 艦の設計は、設計コードと同じ確かめを通す。性能は受け取らず、後で計算し直す
     r.yd = arr(o.yd).slice(0, Yard.MAXS).map(q => q && Yard.safe(q) || null);
     return r;
@@ -73,12 +80,16 @@ const App = (() => {
   const write = () => Yard.code(S, TAG);
   async function read(t) {
     const n = clean(await Yard.uncode(t, TAG, 9e5)); if (!n) return null;
-    for (const [i, q] of n.yd.entries()) if (q) try { await Yard.need0(Yard.needOf(q)); Yard.seal(q); } catch { n.yd[i] = null; }
+    // 形が 1 つでも読めなければ、ここで止まる（艦を減らしたまま入れ替えない）
+    await Yard.need0([...new Set(n.yd.filter(Boolean).flatMap(Yard.needOf))]);
+    // 建造費と、使える部品は、読み込む物の進み具合で決まる
+    const now = { ...S }; swap(n);
+    try { n.yd.forEach((q, i) => { if (q) try { Yard.seal(q); } catch { n.yd[i] = null; } }); } finally { swap(now); }
     return n;
   }
-  const put = n => { for (const k in S) delete S[k]; Object.assign(S, n); save(); location.reload(); };
-  // いまの進み具合を 1 つだけ控えてから入れ替える
-  function take(n) { try { localStorage.setItem(BAK, JSON.stringify(S)); } catch { } put(n); }
+  const swap = n => { for (const k in S) delete S[k]; Object.assign(S, n); };
+  // いまの進み具合を 1 つだけ控えてから入れ替える。「読み込む前に戻す」もこれを使うので、もう一度押せば元へ返る
+  function take(n) { try { localStorage.setItem(BAK, JSON.stringify(S)); } catch { } swap(n); save(); location.reload(); }
   const kept = () => { try { return JSON.parse(localStorage.getItem(BAK)); } catch { return null; } };
 
   function give() {
@@ -89,8 +100,8 @@ const App = (() => {
   function get() {
     const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': '進み具合のコード' }), m = P('書き出した文字を、ここに貼る。いまの進み具合は、読み込んだ物に入れ替わる。');
     const go = B('読み込む', async () => {
-      go.disabled = true; Wrap.put(m, '読み込んでいる'); const n = await read(a.value); if (n) return take(n);
-      go.disabled = false; Wrap.put(m, '読めない。文字が途中で切れていないか確かめて、もう一度貼る。'); Snd.play('ng');
+      go.disabled = true; Wrap.put(m, '読み込んでいる'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (n) return take(n);
+      go.disabled = false; Wrap.put(m, net ? '艦の形を読めなかった。電波の良い所で、もう一度押す。' : '読めない。文字が途中で切れていないか確かめて、もう一度貼る。'); Snd.play('ng');
     }, 'pri');
     dlg(H('進み具合を読み込む'), m, a, acts(B('戻る', win), go)); a.focus();
   }
@@ -110,13 +121,13 @@ const App = (() => {
       if (job) { go.hidden = false; go.disabled = true; again.hidden = true; return Wrap.put(st, `入れている　${mb(job[0])}／${mb(job[1])} MB`); }
       let L; try { L = await left(); } catch { go.hidden = true; return Wrap.put(st, 'この端末では、データを残せない。'); }
       if (job || draw !== me) return; const a = sum(list()), n = sum(L); go.disabled = false; go.hidden = !n || bad === 'old'; again.hidden = bad !== 'old';
-      Wrap.put(st, bad ? BAD[bad] : n ? `全部で ${mb(a)} MB。いま ${mb(a - n)} MB が端末に入っている。全部入れると、電波の無い所でも遊べる。` : `全部（${mb(a)} MB）入っている。電波の無い所でも遊べる。`);
+      Wrap.put(st, bad ? BAD[bad] : n ? `全部で ${mb(a)} MB。いま ${mb(a - n)} MB が端末に入っている。全部入れると、電波の無い所でも遊べる。` : `全部（${mb(a)} MB）入っている。電波の無い所でも遊べる。新しい版が出たら、変わった分だけを自動で入れる。`);
     };
     const bak = kept();
     dlg(H('アプリのように使う'),
       ...(can ? [h3('ホーム画面に置く'), P(HOW()), ask && !home() ? row(B('ホーム画面に置く', async () => { const e = ask; ask = null; e.prompt(); await e.userChoice.catch(() => { }); win(); })) : null, h3('電波の無い所で遊ぶ'), st, row(go, again)] : []),
       h3('進み具合を移す'), P('進み具合は、この端末の、このブラウザの中だけにある。'), row(B('書き出す', give), B('読み込む', get)),
-      bak ? P('最後に読み込む前の進み具合を、1 つだけ控えてある。') : null, bak ? row(B('読み込む前に戻す', () => { localStorage.removeItem(BAK); put(bak); })) : null,
+      bak ? P('最後に読み込む前の進み具合を、1 つだけ控えてある。') : null, bak ? row(B('読み込む前に戻す', () => take(bak))) : null,
       acts(B('戻る', () => UI.yd.sound())));
     if (can) me();
   }

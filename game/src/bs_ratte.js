@@ -124,6 +124,8 @@ const BsRatte = (K, Q) => {
   // dir 初めの向き（1 か -1）、hp 耐久、v 速さ、dash 陰にいる間と陰へ戻る間の速さの倍率、cd 撃つ間隔（ふだん・残り半分から）、see 見えてから撃つまで、rng 撃つ距離
   // rest 陰に入ってから次に出るまでの秒の幅、vol 1 度出た時に撃つ回数、cap 1 度出た間に減る耐久の上限（割合。特殊攻撃 1 回で終わらせないため。1 で無し）
   // n 弾の数、r 円、dm 威力、open 撃った後に蓋が開いている秒
+  // chase 1 なら、道の上で自艦に近い方の陰と切れ目を選ぶ（離れていかないようにする）
+  // run 1 なら、出た所からまず陰へ走る（登場の場面用。初めて隠れるまで、耐久は cap より多くは減らない）
   function spawn(o = {}) {
     clear();
     const c = {
@@ -148,6 +150,7 @@ const BsRatte = (K, Q) => {
     e.hid = see(e) ? 0 : 1;
     if (e.hid) e.md = 'hide';
     floor(e);
+    if (c.run) Object.assign(e, { md: 'hide', sn: c.vol, ft: 1e9 });
     pose(e);
     K.E.push(e);
     (K.B.bs ||= {}).ratte = e;
@@ -244,15 +247,24 @@ const BsRatte = (K, Q) => {
     }
     return 0;
   }
+  // 道の上で、自艦に近い方の向き（1 前、-1 後ろ、0 もう近い）
+  function side(e) {
+    if (!e.c.chase) return 0;
+    let b = 0, bd = 1e9;
+    e.spy.forEach((q, i) => { const d = Math.hypot(q.x - K.P.x, q.z - K.P.z); if (d < bd) { bd = d; b = i; } });
+    const k = b * STEP - e.u;
+    return Math.abs(k) < 260 ? 0 : Math.sign(k) * e.dir;
+  }
   // 近い陰。前へ抜けられるなら、少し遠くても前を選ぶ
   function cover(e) {
-    const ok = q => q.v < 0, f = reach(e, e.dir, ok), b = reach(e, -e.dir, ok), go = f && (!b || f < b + 160) ? f : -b;
+    const ok = q => q.v < 0, f = reach(e, e.dir, ok), b = reach(e, -e.dir, ok), go = f && (!b || f < b + 160 + side(e) * 500) ? f : -b;
     return e.u + e.dir * go;
   }
   // 陰から出る所。近ければ、前と違う側へ出る事が多い。全部見える所が遠い時は、撃ち合える所で済ませる
   function exit(e) {
-    const find = ok => {
+    const w = side(e), find = ok => {
       const f = reach(e, e.dir, ok), b = reach(e, -e.dir, ok);
+      if (w && f && b && Math.max(f, b) < 900) return w > 0 ? f : -b;
       return f && b && Math.max(f, b) < 600 ? Math.random() < .7 ? f : -b : f && (!b || f < b) ? f : -b;
     };
     const go = find(q => q.v > 1);
@@ -265,7 +277,7 @@ const BsRatte = (K, Q) => {
     if (e.to != null && Math.abs(e.to - e.u) > 3) e.dir = Math.sign(e.to - e.u);
     else if (e.to == null) e.face = e.dir;
     const [x, z] = at(r, e.u), p = at(r, e.u - 34 * e.face), q = at(r, e.u + 34 * e.face), w = wrap(Math.atan2(q[1] - p[1], q[0] - p[0]) - e.h);
-    const top = c.v * (B.cine ? .6 : e.hid || e.md === 'hide' ? c.dash : 1), far = e.to == null || B.cine ? top : Math.min(top, Math.abs(e.to - e.u) * .9);
+    const top = c.v * (B.cine ? c.run ? 1 : .6 : e.hid || e.md === 'hide' ? c.dash : 1), far = e.to == null || B.cine ? top : Math.min(top, Math.abs(e.to - e.u) * .9);
     const go = e.open > 0 ? 0 : far * clamp(1.5 - Math.abs(w) * 1.6, 0, 1) * e.dir;
     e.h += clamp(w, -.42 * dt, .42 * dt);
     e.v += (go - e.v) * (1 - Math.exp(-dt * 1.6));
@@ -295,7 +307,7 @@ const BsRatte = (K, Q) => {
     const P = K.P, c = e.c;
     e.cd = e.cd0 = c.cd[e.hp < e.max * .5 ? 1 : 0];
     e.sn++;
-    if (e.sn > 1) floor(e);
+    if (e.sn > 1 && e.ft < 1e6) floor(e);
     K.lob(e, e.i, P.x + rnd(-20, 20), P.z + rnd(-20, 20), { n: c.n, r: c.r, dm: c.dm, ck: .95 });
     tell(e, 'shot', e);
     after(.9, () => {

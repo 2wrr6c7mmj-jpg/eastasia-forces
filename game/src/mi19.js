@@ -2,7 +2,7 @@
 Story.add(19, (K, Q, t) => {
   const { W, T, fx, clamp, rnd } = K, G = Big(K), hyp = Math.hypot, LIM = 9, TOWER = [168, -1012];
   // 砲台：[x, z, 上陸部隊が伝える場所, 耐久]。初めの 3 つは無線で呼ばれ、あとの 3 つは撃つまで場所が分からない
-  const FORT = [[-430, -1080, '右の丘', 1150], [-1120, 470, '左の林', 1150], [95, -905, '灯台の下', 1150], [-1180, -300, '砲台', 1150], [-1400, 60, '丘の上の砲台', 1700], [110, -1480, '砲台', 1150]];
+  const FORT = [[-430, -1080, '右の丘', 1150], [-1120, 470, '左の林', 1150], [95, -905, '灯台の下', 1150], [-1180, -300, '砲台', 1150], [-1400, 60, '丘の上の砲台', 1400], [110, -1480, '砲台', 1150]];
   const my = () => K.B.my, all = () => my().b, up = () => all().filter(b => !b.sunk && !b.ok).sort((a, b) => a.x - b.x), there = () => all().filter(b => b.ok).length;
   const lost = () => all().filter(b => b.sunk).length, forts = () => my().f.filter(e => !e.dead).length, now = (k, v) => UI.first(t.say(k, v));
   // 敵がねらう舟艇：前の 9 隻から
@@ -13,7 +13,7 @@ Story.add(19, (K, Q, t) => {
     return Array.from({ length: 20 }, (_, i) => {
       const c = i % 4, r = i / 4 | 0, z1 = -470 + c * 185 + r * 35, x0 = 1500 + r * 140 + c % 2 * 45, z0 = -150 + c * 165; let x1 = 300; while (Land.sd(x1, z1) < -14) x1 -= 6;
       const h = Math.atan2(z1 - z0, x1 - x0), x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k;
-      return Q.lite('xlcu', x, z, { n: '舟艇', h, v: 12, vm: 12, hp: 100, sz: 1.5, L: 51, B: 13, path: [[x1 - 500, z1 + Math.tan(h) * -500]], act: land });
+      return Q.lite('xlcu', x, z, { n: '舟艇', h, v: 12, vm: 12, hp: 122, sz: 1.5, L: 51, B: 13, path: [[x1 - 500, z1 + Math.tan(h) * -500]], act: land });
     });
   }
   // 浜に着いた舟艇は止まり、兵が内陸へ撃ちながら進む
@@ -155,7 +155,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
         enter(re) {
           const B = K.B, m = my(); B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
           Q.seq([
-            [3, () => { wake(3); for (const i of [0, 1, 2]) wake(i); }], [10, () => north([['haze', 900], ['haze', 1150, -90], ['ida', 700, -160], ['haze', 1400]])],
+            [3, () => { wake(3, 6); for (const i of [0, 1, 2]) wake(i); }], [10, () => north([['haze', 900], ['haze', 1150, -90], ['ida', 700, -160], ['haze', 1400]])],
             [30, () => K.vampire(6, -1.1, 3100, { at: prey(), sp: .6 })], [40, () => north([['ida', 850], ['haze', 1100, -100], ['ida', 1300], ['haze', 1500, -140], ['haze', 1700]])],
             [62, () => Q.wing(3, 2000, -1900, prey())], [72, () => north([['haze', 900], ['ida', 1150], ['haze', 1400], ['ida', 1650]])], [92, () => K.vampire(7, -.6, 3100, { at: prey(), sp: .6 })]
           ]);
@@ -163,7 +163,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
         step() {
           const B = K.B, m = my(), l = up()[0]; for (const e of m.f) if (!e.on) e.cd = Math.max(e.cd, 1);
           // 舟艇が近づくと、残りの砲台が撃ち始める。最後は丘の上の、いちばん強い砲台
-          if (l && l.x < 560) wake(5); if (l && l.x < 60) wake(4, 4);
+          if (l && l.x < 560) wake(5, 6); if (l && l.x < 60) wake(4, 4.8);
           if (B.done || B.cine || l) return; B.done = 1; K.ms = K.ms.filter(m => m.own); Snd.music(null, 3); Q.at(4, () => K.go(3)); for (const e of m.f) e.cd = 99;
           for (const e of K.E) if (!e.dead && 'sml'.includes(e.k)) Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 34, path: [[e.x + 3000, e.z - 3000]] });
         }
