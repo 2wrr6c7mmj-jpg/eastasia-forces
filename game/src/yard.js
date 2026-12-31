@@ -127,7 +127,7 @@ const Yard = (() => {
   const got = () => [...Object.values(HULL).filter(h => open(h[0])).map(h => h[2] + 'の船体'), ...Object.values(ITEM).filter(has).map(i => i.n), ...Object.values(ENG).filter(c => able(c[2], c[8])).map(c => c[0]), ...ARM.filter(c => c[2] && able(c[2], c[7])).map(c => c[0]), ...Object.values(Gear.OPT).filter(q => open(q[2])).map(q => q[0])];
   const locked = it => `作戦 ${Math.max(it.un || 0, it.b || 0)} の後に使用可`;
   // 艦番号を書く所：艦首寄りの舷側。[中心 x, 中心 y, 幅, 高さ]
-  const noPos = R => { const d = dimOf(R.h), h = clamp(d.F * .42, .9, 3.2); return [d.L * .345, d.F * .56, h * 2.67, h]; };
+  const noPos = R => { const d = dimOf(R.h); return Ship.numAt(d.L, d.F); };
   // 設計の途中の艦を、3D で描けるように仮の名前（Y-p）で登録して、設計図を返す
   const temp = R => { W.IDX['Y-p'] = { ...(W.IDX[R.h] || (YForm.free(R.h) ? YForm.idx(R.h, dimOf, HULL0) : Parts.HULLS[R.h])), id: 'Y-p', c: 'Y' }; W.MOD['Y-p'] = hullView(R.h); return design(R, 'Y-p'); };
   // 装甲を計算するための、所々の幅の半分（船体ごとに 1 回だけ測る）と、砲の大きさ

@@ -32,13 +32,15 @@ const Foe = (() => {
     hata: d => { const g = d.p.filter(p => p.t === 'x:free'); g[1].t = 'x:rail'; g[1].q = {}; g[1].s = 1.05; delete g[1].gk; }, kue: d => { const m = d.h.skin ? d.p[2] : d.p.find(p => p.t === 'x:mast'); Object.assign(m, { t: 'x:coil', q: {}, s: .9, yaw: 180 }); delete m.gk; },
     okoze: d => { const c = d.p.find(p => p.t === 'x:cw'); if (c) c.t = 'x:laser'; else d.p.push(P('x:laser', -30, 0, 0, { yaw: 180, dr: 1 })); }
   };
+  // 敵の艦番号：艦級ごとの頭の数に、1 隻ごとの端数を足す
+  const NO = { haze: 910, ida: 860, okoze: 720, kajika: 540, hata: 120, kue: 100, ankou: 60, donau: 950, hound: 410, levi: 10 }, mark = (j, id) => { const d = JSON.parse(j); if (NO[id]) d.c.no = String(NO[id] + 1 + Math.floor(Math.random() * 28)); return d; };
   function make(id, refit) {
-    const fx = FIT[id], M = fx && W.MOD[skin(id)], key = id + (refit ? '+' : '') + (M ? '*' : ''); if (done[key]) return JSON.parse(done[key]); const c = C[id], d = Ship.blank('f:own'); Object.assign(d.h, { sl: c.L / 150, sw: c.B / 18, sh: c.F / 5.6, f: c.f }); d.n = c.n; d.c = { pat: 0, col: c.col }; const H = Ship.hullDim(d);
+    const fx = FIT[id], M = fx && W.MOD[skin(id)], key = id + (refit ? '+' : '') + (M ? '*' : ''); if (done[key]) return mark(done[key], id); const c = C[id], d = Ship.blank('f:own'); Object.assign(d.h, { sl: c.L / 150, sw: c.B / 18, sh: c.F / 5.6, f: c.f }); d.n = c.n; d.c = { pat: 0, col: c.col }; const H = Ship.hullDim(d);
     // 甲板や、すでに載せた物の上へ落とす
     const seat = p => { const s = Ship.make(d, { hm: false }), y = Ship.drop(s, p.x, p.z); s.dispose(); p.y = +(y ?? H.F).toFixed(1); };
     if (M) { d.h.skin = skin(id); for (const [k, cal, brl, len, o] of fx.gn) { const g = M.guns[k]; d.p.push(P('x:free', g.x, g.y, g.z || 0, { yaw: g.yaw, gk: k, q: { cal, brl, len }, ...(o || {}) })); } for (const [t, x, z, q, o] of fx.x || []) { const p = P(t, x, 0, z, { q, ...(o || {}) }); seat(p); d.p.push(p); } }
     else for (const [t, u, v, q, o] of c.p) { const p = P(t, +(u * H.L).toFixed(1), 0, +(v * H.B).toFixed(1), { q, ...(o || {}) }); seat(p); d.p.push(p); }
-    if (refit && REFIT[id]) { REFIT[id](d); for (const p of d.p) if (p.dr) { delete p.dr; const i = d.p.indexOf(p); d.p.splice(i, 1); seat(p); d.p.splice(i, 0, p); } d.n = c.n.replace('級', '級改'); } done[key] = JSON.stringify(d); return d;
+    if (refit && REFIT[id]) { REFIT[id](d); for (const p of d.p) if (p.dr) { delete p.dr; const i = d.p.indexOf(p); d.p.splice(i, 1); seat(p); d.p.splice(i, 0, p); } d.n = c.n.replace('級', '級改'); } d.c.nr = Ship.numAt(H.L, H.F); done[key] = JSON.stringify(d); return mark(done[key], id);
   }
   const pickClass = (k, i) => { const L = SET[k]; return L[i % L.length]; };
 

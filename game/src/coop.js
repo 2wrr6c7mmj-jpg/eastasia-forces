@@ -85,7 +85,7 @@ const Coop = (() => {
     aaw(Q) {
       const B = K.B, L = Q.arm = [K.P, ...ships()].filter(a => a.fit && a.fit.v && a.fit.v.length); Q.T = 9; Q.q = .3; Q.i = 0; Q.idle = 0; Q.all = new Set(); B.aw = Q.T; const a = L[0], b = L[1], c = q => ({ a: who1(q), b: Arms.of(q).sam.n }), D = inb().concat(air()).slice(0, 14);
       if (Q.film && a) play(chain([brief(Film.aaw(Q, D, L, who1)), vlsCut(a, 1.7, { cap: c(a), k: .9, vl: 1 }), b && vlsCut(b, 1.15, { cap: c(b), k: .9, sd: -1, vl: 1 }), killCut(2.6, { k: .75, cap: { a: '迎撃', r: () => `撃墜 ${Q.dn || 0}` } })]));
-      return b ? [['砲術士', `全艦、${nm(K.P)}。AW AUTO。経空目標、自動交戦。`], [cs(b), `${nm(b)}、AW AUTO。バーズ・アウェイ。`]] : [['砲術士', 'AW AUTO。経空目標、自動交戦。'], ['CIC', 'AW AUTO、作動。']];
+      return b ? [['砲術士', `全艦、${nm(K.P)}。ウェポンズ・フリー。AW AUTO、経空目標、自動交戦。`], [cs(b), `${nm(b)}、AW AUTO。バーズ・アウェイ。`]] : [['砲術士', 'AW AUTO。経空目標、自動交戦。'], ['CIC', 'AW AUTO、作動。']];
     },
     // HATS：ヘリが空中で止まって魚雷を落とし、決めた方位へ走らせる
     hat(Q) {
@@ -95,7 +95,7 @@ const Coop = (() => {
         cut(1.6, 1.2, (q, l, u) => { const a = H.h + mix(.95, .5, u), D = mix(33, 25, u); q.set(H.x + Math.cos(a) * D, H.y + mix(-5, -2.5, u), H.z + Math.sin(a) * D); l.set(H.x, H.y + .6, H.z); }, { o: H, cap: w }),
         cut(1.7, 1.1, (q, l, u) => { const a = H.h + 2.3 - u * .2, D = mix(23, 27, u); q.set(H.x + Math.cos(a) * D, 5, H.z + Math.sin(a) * D); l.set(H.x + Math.cos(H.h) * 3, mix(H.y - .5, 6, sm(.3, .85, u)), H.z + Math.sin(H.h) * 3); }, { o: H, cap: { a: w.a, b: '投下' } }),
         cut(5, 1, keep, { deep: 1, sc: X => { const dt = X.t - (X.t1 ?? X.t); X.t1 = X.t; return Film.want.ok ? Film.deep(X, Q.near ?? 290, dt) : null; }, on: X => { if (!Film.want.ok) X.cut = 1; else { Snd.mute(9, 640); Snd.play('torp'); } }, off: () => Snd.unmute(), cap: { a: '短魚雷', b: '捕捉', r: () => Q.near < 280 ? `命中まで ${(Math.max(0, Q.near - 12) / 80).toFixed(1)} 秒` : '' } })]));
-      return [['砲術士', `ウィロー、「いしづち」。潜水艦、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ウィロー 71', 'ウィロー 71、ホバリングよし。魚雷、投下。']];
+      return [['砲術士', `ウィロー、「いしづち」。潜水艦、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ウィロー 71', 'ウィロー 71、ディップ、ホット。ウェポン・アウェイ、短魚雷。']];
     }
   };
   // 攻撃機が撃った時

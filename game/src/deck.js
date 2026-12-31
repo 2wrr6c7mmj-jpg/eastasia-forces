@@ -23,8 +23,10 @@ const Deck = (() => {
   // 艦級の表に足す（作戦の艦選びには出ない）
   const reg = () => { for (const id of ORD) { if (W.IDX[id]) continue; const [l, b, k, h, d] = DIM[id], c = CV[id]; W.IDX[id] = { id, n: c.n, c: id.slice(0, 2), t: 'CV', l, b, k, h, fb: c.y, d, kn: c.kn, v: 0, s: 0, w: 3, q: 0, g: 0, mm: 0, light: 1, cv: 1 }; W.BD[id] = 'cv-' + id.split('-cls-')[1].toLowerCase(); } };
   const load0 = W.loadIndex; W.loadIndex = async () => { await load0(); reg(); };
+  // 空母打撃群・戦闘機の操縦・乗艦の空母は凍結中（所有者、2027-01-01）。1 に戻すと、題名の画面の入口、艦選び、説明、用語集に出る
+  const OPEN = 0;
   // 全 30 作戦を終えると、作戦の艦選びに空母が並ぶ
-  const won = () => !!S.all || [S, S.old].some(o => o && Array.from({ length: 30 }, (_, i) => i + 1).every(i => o.ok.includes(i)));
+  const won = () => !!OPEN && (!!S.all || [S, S.old].some(o => o && Array.from({ length: 30 }, (_, i) => i + 1).every(i => o.ok.includes(i))));
   const PROPS = {
     // 甲板員：上着と帽体の色で係が分かる。黄 誘導、緑 射出、赤 兵装。姿勢は、合図・片膝・立ち
     ...Object.fromEntries([['cy', 32], ['cg', 33], ['cr', 34]].map(([k, c]) => [k, b => {
@@ -138,5 +140,5 @@ const Deck = (() => {
     if (st === 'app') { const T1 = C.vert ? 9.6 : a.T1 || 8, u = a.u / T1; if (u < (C.vert ? .5 : .66)) { const D = pr ? 46 : 38, p = P(-D, pr ? 9 : 8, C.vert ? -9 : -6); c.position.set(...p); c.lookAt(...P(140, pr ? 2 : -8, 0)); } else { const [x, z] = C.lso, p = pt(x - C.cx + (C.vert ? -34 : -8), C.y + (C.vert ? 7 : 5), z + (C.vert ? -9 : pr ? 2 : -4)); c.position.set(...p); c.lookAt(a.x, a.y + 1, a.z); } W.zoom(C.vert && u >= .5 ? 1.15 : u >= .66 ? clamp(hyp(a.x - c.position.x, a.z - c.position.z) / 130, 1, 1.9) : 1); return 1; }
     if (st === 'trap' || st === 'svc') { const [x, z] = C.lso, p = pt(x - C.cx + (C.vert ? -34 : -8), C.y + (C.vert ? 7 : 5), z + (C.vert ? -9 : pr ? 2 : -4)); c.position.set(...p); c.lookAt(a.x, a.y + 1, a.z); W.zoom(1.05); return 1; } return 0;
   }
-  return { CV, ORD, reg, won, load, start, step, launch, yield0, ready, mine, other, inbound, go, skip, land, view, sync, pt, sit, get q() { return q; }, get C() { return C; }, get cv() { return cv; }, set cv(v) { cv = v; }, get slot() { return slot; }, clear() { cv = null; q = []; slot = []; } };
+  return { CV, ORD, OPEN, reg, won, load, start, step, launch, yield0, ready, mine, other, inbound, go, skip, land, view, sync, pt, sit, get q() { return q; }, get C() { return C; }, get cv() { return cv; }, set cv(v) { cv = v; }, get slot() { return slot; }, clear() { cv = null; q = []; slot = []; } };
 })();
