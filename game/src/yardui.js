@@ -94,8 +94,8 @@
   const pickOf = (n, L, get, set, top = 99) => { const e = el('div', { className: 'yop' }, el('span', { textContent: n })), draw = () => { e.lastChild !== e.firstChild && e.lastChild.remove(); e.append(seg(n, L.map((t, i) => [i, t]), get(), v => { set(v); draw(); }, k => k > top)); }; draw(); return e; };
   // 寸法を変えている間は、計算と立体を少し間引く
   let tm = 0; const later = () => { if (tm) return; tm = setTimeout(() => { tm = 0; if (!on || !C) return; plan(); panel(); foot(); aim(); room(); }, 90); };
-  const knob = (kind, p, q) => { const [top, next] = R.free ? [Infinity] : F.topOf(kind, p[0], Yard.open); return Array.isArray(p[2]) ? pickOf(p[1], p[2], () => q[p[0]], v => { q[p[0]] = v; later(); }, top) : bar({ n: p[1], u: p[5], min: p[2], max: Math.min(p[3], top), step: p[4], get: () => q[p[0]], set: v => { q[p[0]] = v; later(); }, next }); };
-  function hullBars() { const q = C.q, f = !q.base; return [el('h3', { textContent: f ? '自由船型の寸法' : `${HULL[q.base][2]}船型の寸法` }), ...F.HP.filter(p => ['L', 'B', 'F'].includes(p[0]) || f && (p[0] !== 'gap' || q.n)).map(p => knob('hull', p, q))]; }
+  const knob = (kind, p, q) => { const [top, next] = R.free ? [Infinity] : F.topOf(kind, p[0], Yard.open); return Array.isArray(p[2]) ? pickOf(p[1], p[2], () => q[p[0]], v => { q[p[0]] = v; if (p[0] === 'n' && gapB) gapB.hidden = !v; later(); }, top) : bar({ n: p[1], u: p[5], min: p[2], max: Math.min(p[3], top), step: p[4], get: () => q[p[0]], set: v => { q[p[0]] = v; later(); }, next }); };
+  let gapB = null; function hullBars() { const q = C.q, f = !q.base; return [el('h3', { textContent: f ? '自由船型の寸法' : `${HULL[q.base][2]}船型の寸法` }), ...F.HP.filter(p => ['L', 'B', 'F'].includes(p[0]) || f).map(p => { const e = knob('hull', p, q); if (p[0] === 'gap') { gapB = e; e.hidden = !q.n; } return e; })]; }
   function gunBars() { const q = C.q; return [el('h3', { textContent: '砲塔の寸法' }), ...F.KIND.gun.P.map(p => knob('gun', p, q))]; }
   // 塗装：押した時に、すぐ塗り替える
   const PAT = ['単色', '幾何学', '折線', '細分', '雲形'], COL = [['灰', '#98a2a6'], ['濃灰', '#7d8a90'], ['暗灰', '#5d6a72'], ['淡灰', '#b9c0c0'], ['白', '#cfd3cf'], ['青灰', '#6f8496'], ['紺', '#3b4d5e'], ['海緑', '#5f7a76'], ['黒', '#33393d'], ['砂', '#a39a80']];
@@ -123,7 +123,7 @@
     pn.className = 'ypn'; put(pn, el('div', { className: 'yh' }, el('b', { textContent: title }), g ? txt(spec ? '性能' : '諸元', () => { spec = spec ? 0 : 1; panel(); }, 'sp') : null), opt.length || sub || note ? el('div', { className: 'yo' }, opt, note ? el('small', { textContent: note }) : null, sub && opt.length < 3 ? el('small', { className: 'nt', textContent: sub }) : null) : null, warn(X.bad ? [X.bad, ...extra] : extra), el('div', { className: 'ysc' }, spec && g ? specs(key) : L.length ? Perf.table(P0, X.P, L) : el('p', { className: 'yno', textContent: '性能の変化なし' }), more(c, it, L)));
   }
   // 表の数字に出ない効き目を、文で補う
-  const more = (c, it, L) => { const t = c.k === 'o' ? Gear.OPT[c.id][1] : it && !it.blk && it.d ? it.d : '', r = c.k === 'p' && c.how === 'add' && it.cat === 'rad' && !L.some(k => ['sam', 'sn', 'ar', 'sp', 'ssm', 'sr'].includes(k)) ? '探知と射撃指揮の性能は、最も高性能なレーダー 1 基の値で決まる。' : ''; return t && !/^前の版/.test(t) || r ? el('p', { className: 'ynt', textContent: [r, t].filter(Boolean).join(' ') }) : null; };
+  const more = (c, it, L) => { const say = L.some(k => !['D', 'pw', 'ct'].includes(k)), t0 = c.k === 'o' ? Gear.OPT[c.id][1] : it && !it.blk && it.d ? it.d : '', t = say && t0.length < 19 ? '' : t0, r = c.k === 'p' && c.how !== 'swap' && it.cat === 'rad' && !L.some(k => ['sam', 'sn', 'ar', 'sp', 'ssm', 'sr'].includes(k)) ? '探知と射撃指揮の性能は、最も高性能なレーダー 1 基の値で決まる。' : ''; return t && !/^前の版/.test(t) || r ? el('p', { className: 'ynt', textContent: [r, t].filter(Boolean).join(' ') }) : null; };
   const warn = E => E.length ? el('p', { className: 'yer', textContent: E.slice(0, 2).join('　') + (E.length > 2 ? `　ほか ${E.length - 2} 件` : '') }) : null;
   // 下の段：重量・重心・電力と、いま押せるボタン
   function foot() {
