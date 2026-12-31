@@ -19,7 +19,7 @@ vec2 bn=(b.xy-.5)*1.7+(c.xy-.5)*2.6*(1.-fr);vec3 n=normalize(N+vec3(a.x-.5,0.,a.
 float top=smoothstep(uLdC.x*.72,uLdC.x,vP.y+(b.b-.5)*90.+(a.b-.5)*120.);
 vec3 fo=mix(vec3(.014,.031,.011),vec3(.058,.088,.029),clamp(.5+(b.b-.5)*1.9+(c.b-.5)*(1.-fr)*1.7+(a.b-.5)*.7,0.,1.))*uLdC.yzw;vec3 ro=mix(vec3(.085,.078,.07),vec3(.25,.232,.205),clamp(e.b*.8+(q.b-.5)*.7,0.,1.));vec3 sa=mix(vec3(.4,.36,.28),vec3(.55,.5,.4),c.b);
 float k=smoothstep(.5,.74,s+(b.b-.5)*.34)*(1.-top);vec3 col=mix(ro,fo,k);float w=vP.y+(b.b-.5)*5.+(c.b-.5)*3.;vec3 lo=mix(sa,ro*.8,smoothstep(.12,.42,vC+(a.b-.5)*.6));col=mix(lo,col,smoothstep(2.4+vC*8.,4.6+vC*15.,w));
-col*=mix(.55,1.,smoothstep(-.4,1.6,vP.y));float ao=clamp(.62+vP.y*.0022,.62,1.)*mix(1.,.6+.4*smoothstep(.2,.75,b.b),k*.8);
+col*=mix(.55,1.,smoothstep(-.4,1.6,vP.y));if(uIR>.5){gl_FragColor=vec4(vec3(irFar(.47+.13*uIRs*max(dot(n,uSun),0.)*(1.2-k*.7)+.12*(b.b-.5)+.05*(1.-k),r)),1.);return;}float ao=clamp(.62+vP.y*.0022,.62,1.)*mix(1.,.6+.4*smoothstep(.2,.75,b.b),k*.8);
 vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl_FragColor=vec4(haze(o,v,r),1.);}` });
   function open(n, x = 0, z = 0) {
     const o = C[n].v; close(); on = { ...o, x, z }; const { n: N, px, H, S, D, half } = o, id = new Int32Array(N * N).fill(-1), P = [], K = [], I = [], X = i => (i + .5) * px - half, Q = 5, TL = Array.from({ length: Q * Q }, () => []), put = (i, j, ...t) => { I.push(...t); TL[(j * Q / N | 0) * Q + (i * Q / N | 0)].push(...t); };
