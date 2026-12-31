@@ -40,7 +40,8 @@ Story.add(1, (K, Q, t) => {
     sky: 'first', deck: 'old', cpMax: 2, need: ['L-JP-cls-akizuki', 'L-JP-cls-asagiri', 'L-JP-cls-murasame'], lone: 1,
     gl: { 1: ['北へ逃げる', '後ろの敵を撃ちながら、シリウスのいる所まで走る'], 2: ['前をふさぐ敵を沈める', 'フリゲート 1、艇 2'] },
     open(ph) {
-      const P = K.P, B = K.B; B.my = { go: ph > 1 }; K.M.kn = 1; K.M.quiet = ph > 1 ? 0 : 1; W.U.uAmp.value = .62; W.skyMix('first', 'dawn', ph > 1 ? .5 : 0);
+      // やさしいでは、僚艦だけで敵を沈めきれないようにする（何もしなくても勝てたため）
+      const P = K.P, B = K.B; B.my = { go: ph > 1 }; K.M.adm = S.df ? 1 : .45; K.M.kn = 1; K.M.quiet = ph > 1 ? 0 : 1; W.U.uAmp.value = .62; W.skyMix('first', 'dawn', ph > 1 ? .5 : 0);
       Object.assign(P, { x: 0, z: ph > 1 ? -GOAL : 0, h: -Math.PI / 2, v: 17 });
       my().w = Q.wreck('L-JP-cls-akizuki', -330, -1080, { n: '護衛艦アンタレス', h: .7 }); Q.wreck('L-JP-cls-asagiri', 1300, -2300, { n: '護衛艦スピカ', h: 2.3, roll: -.34, down: -4.5 }); Q.wreck('L-JP-cls-murasame', -2100, -3500, { n: '護衛艦カノープス', h: -.4, roll: .12, down: -1.5 });
     },
@@ -73,7 +74,7 @@ Story.add(1, (K, Q, t) => {
           Q.seq([[40, () => K.vampire(5, -1.2, 3200, { sp: .5, gap: .6 })], [70, () => K.vampire(5, -2, 3200, { sp: .7, gap: .5 })]]);
         },
         step() {
-          const B = K.B; if (B.done || B.pt < 9 || B.ST || K.M.quiet || (front() && B.pt < 130)) return;
+          const B = K.B; if (B.done || B.pt < 9 || B.ST || K.M.quiet || (front() && (B.pt < 130 || front() > 2))) return;
           B.done = 1; retreat(); Snd.music(null, 3); Q.at(5, () => K.go(3));
         }
       },

@@ -22,7 +22,7 @@ const Coop = (() => {
   // いまの相手に合う 1 つ：弾が迫っていれば AW AUTO、潜水艦をねらっていれば HATS、ほかは TOT
   function best() { const l = K.B.lock, a = inb(), d = Math.min(9e9, ...a.map(m => hyp(m.x - K.P.x, m.z - K.P.z))), m = mark(), ok = k => k && has(k) && !KIND[k].why(); return [a.length > 3 || a.length > 1 && d < 1100 ? 'aaw' : 0, l && l.k === 'u' ? 'hat' : 0, l && l.k === 'a' && !a.length ? 'aaw' : 0, m ? 'tot' : 0, 'hat', 'aaw'].find(ok) || null; }
   // 押す前の 1 行：誰が何をするか
-  function who(k) { if (k === 'hat') return 'ヘリ 2 機が、両側から魚雷を落とす'; const L = ships().map(nm), n = L.length, j = K.P.air ? K.P.air.idle() ? '攻撃隊' : '' : K.B.stk ? cn('ガネット') : ''; if (k === 'aaw') return n ? '全部の艦で、飛んでくる弾を撃ち落とす' : '飛んでくる弾を、自動で撃ち落とす'; const w = n > 2 || n > 1 && j ? `${L[0]}など ${n} 隻` : L.join('、'); return w && j ? `${w}、${j}と同時に当てる` : w || j ? `${w || j}と同時に当てる` : '誘導弾を、全部同時に当てる'; }
+  function who(k) { if (k === 'hat') return 'ヘリ 2 機が、両側から魚雷を落とす'; const L = ships().map(nm), n = L.length, j = K.P.air ? K.P.air.idle() ? '攻撃隊' : '' : K.B.stk ? cn('ガネット') : ''; if (k === 'aaw') return n ? '全部の艦で、飛んでくる弾を撃ち落とす' : '飛んでくる弾を、自動で撃ち落とす'; const w = n > 2 || n > 1 && j ? `${L[0]}など ${n} 隻` : L.join('、'); return w && j ? `${w}、${j}と同時に当てる` : w || j ? `${w || j}と同時に当てる` : '誘導弾を全部同時に当てる'; }
 
   // ───────── 映像。設定で切れる。どこを押しても自分の艦に戻る
   const film = () => S.spm !== 0, narrow = () => VW() < VH(), cut = (T, m, f, o) => ({ t: 0, T, m, f, ...o }), chain = L => { L = L.filter(Boolean); L.forEach((x, i) => { x.nx = L[i + 1] || null; }); return L[0] || null; };
@@ -58,7 +58,8 @@ const Coop = (() => {
       for (const a of sh) if (!F.includes(a)) fire(a, Math.max(.6 + rnd(0, .5), T - dist(a, g) / 172), num(a), 130); if (F.length && nP) fire(P, back + .1, nP, 230); if (jet) { K.jets(g, R); R.n += 4; } if (P.air) R.air = P.air.joint(g, tot);
       Q.L = [...sh.map(a => ({ a, id: cls(a), n: nm(a), t: '誘導弾', v: num(a) })), ...(jet ? [{ ic: 'wng', n: cn('ガネット'), t: '攻撃機', v: 2 }] : []), ...(R.air ? [{ ic: 'wng', n: '攻撃隊', t: '誘導弾', v: R.air }] : []), ...(nP && !F.length ? [{ a: P, id: cls(P), n: nm(P), t: '誘導弾', v: nP }] : [])];
       const f = chain(X); if (Q.film && f) after(.5, () => { if (B.SP === Q) { B.film1 = 1; play(f); } });
-      const what = g.k === 'p' ? g.n || '弱点' : `敵${(g.n || '艦').split('級').pop().replace(/^(改|連邦の)/, '')}`;
+      // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（ハウンド 1、砲台など）→ そのまま
+      const gn = g.n || '敵艦', what = g.k === 'p' ? g.n || '弱点' : /級/.test(gn) ? '敵' + gn.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(gn) ? '敵' + gn.replace(/^(連邦|敵)の/, '') : gn;
       return F.length ? [['砲術士', `各艦、ポラリス。目標、${what}。TOT、${Math.round(T)} 秒後。`], [cs(F[0]), `${nm(F[0])}、了解。ブルドッグ、${num(F[0])}。`]] : [['砲術士', `目標、${what}。TOT、${Math.round(T)} 秒後。攻撃始め。`], ['CIC', 'SSM、発射。全弾、正常飛行。']];
     },
     // AW AUTO：決めた時間、全部の艦が来る弾と敵機を自動で撃ち続ける
@@ -105,7 +106,7 @@ const Coop = (() => {
       const B = K.B, P = K.P; B.aw = Math.max(0, Q.T - Q.t); Q.f = Q.t / Q.T; const M = inb().filter(m => m.t > .12), A = air(); for (const m of M) Q.all.add(m); for (const a of A) Q.all.add(a); const lim = B.ins ? 3 : 2, to = a => hyp(a.x - P.x, a.z - P.z);
       if ((Q.q -= dt) < 0 && Q.t < Q.T) { Q.q = .15; const m = M.concat(A).filter(m => (m.eng || 0) < lim).sort((a, b) => (a.eng || 0) - (b.eng || 0) || (a.k === 'a') - (b.k === 'a') || to(a) - to(b))[0], N = Q.arm.filter(a => !a.dead && !a.wd), c = B.ins && B.ins.a, a = c && Q.i % 3 ? c : N[Q.i % Math.max(1, N.length)]; Q.i++; if (m && a && (a !== K.P || !K.M.aml || (K.P.ml > 0 && K.P.ml--))) K.vls(a, m); }
       Q.idle = M.length || A.some(a => !a.mob) ? 0 : Q.idle + dt; const S0 = [...Q.all], sh = S0.filter(m => m.k !== 'a'), dn = sh.filter(m => m.dn).length, hit = sh.filter(m => m.dead && !m.dn).length, ac = S0.filter(m => m.k === 'a' && m.dead).length; Q.dn = dn + ac;
-      if (Q.t > Q.T || Q.t > 2.8 && Q.idle > .9) { const left = M.length, n = dn + hit; if (n) strip(Q, dn, n, 'AW AUTO', hit ? `${hit} 発に抜けられた` : left ? `残り ${left} 発` : '全弾を撃墜', [ac && `敵機 ${ac} 機も撃墜`, hit && left && `残り ${left} 発`].filter(Boolean).join('　'), 3); else strip(Q, ac, null, 'AW AUTO', ac ? '敵機を撃墜' : '目標なし', '', 3); UI.first([['CIC', `スプラッシュ、${Q.dn}。${left ? `残り ${left} 発、迎撃を続けます。` : '新しい目標なし。AW AUTO、解除。'}`]]); end(Q); }
+      if (Q.t > Q.T || Q.t > 2.8 && Q.idle > .9) { const left = M.length, n = dn + hit; if (n) strip(Q, dn, n, 'AW AUTO', hit ? `${hit} 発に抜けられた` : left ? `残り ${left} 発` : '全弾を撃墜', [ac && `敵機 ${ac} 機も撃墜`, hit && left && `残り ${left} 発`].filter(Boolean).join('　'), 3); else strip(Q, ac, null, 'AW AUTO', ac ? '敵機を撃墜' : '目標なし', '', 3); UI.first([['CIC', `${Q.dn ? `スプラッシュ、${Q.dn}。` : ''}${left ? `残り ${left} 発、迎撃を続けます。` : '新しい目標なし。AW AUTO、解除。'}`]]); end(Q); }
     },
     hat(Q, dt) {
       const B = K.B, u = Q.u, x = Q.x, L = K.AS.lt.filter(m => m.hs === Q); for (let n = Q.fall.length - 1; n >= 0; n--) { const f = Q.fall[n]; f.t += dt; f.v += (16 - f.v) * dt; f.y -= f.v * dt; W.prop('msl', f.x, f.y, f.z, Math.cos(f.h.h) * .3, -1, Math.sin(f.h.h) * .3, .62); if (f.t > .5) W.prop('chute', f.x, f.y + 1.5, f.z, 1, 0, 0, .8 * Math.min(1, (f.t - .5) * 5), 0); if (f.y < .5) { Q.fall.splice(n, 1); const q = hyp(u.ex - f.x, u.ez - f.z) / 80, h = Math.atan2(u.ez + (u.vz || 0) * q - f.z, u.ex + (u.vx || 0) * q - f.x); fx.splash(f.x, f.z, 2.2); Snd.at('splash', f.x, f.z, 1); if (!x.w) { x.w = 1; Snd.at('torp', f.x, f.z); } K.AS.light(f.x, f.z, u, K.P, { hs: Q, h }); Q.ln.push([f.x, f.z, h]); Q.at ??= B.t + q; } }

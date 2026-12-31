@@ -71,7 +71,7 @@ Story.add(30, (K, Q, t) => {
       my().sun = Math.max(my().sun || 0, B.ph === 1 ? clamp(B.t / 150, 0, 1) * .3 : .3 + clamp(B.pt / 110, 0, 1) * .5); W.skyMix('first', 'dawn', my().sun);
     },
     marks: () => Y.marks(), tag: e => Y.tag(e),
-    bar: () => K.B.ph < 3 ? [Y.leaks / MAX, `　那覇に届いた弾 ${Y.leaks}／${MAX}`] : null,
+    bar: () => K.B.ph < 3 ? [Y.leaks / MAX, `　届いた弾 ${Y.leaks}／${MAX}`] : null,
     PH: {
       1: {
         goal: () => Y.fly ? `那覇へ行く弾を落とす　残り ${Y.fly}` : 'エコーを沈める　左へよけた後をねらう',

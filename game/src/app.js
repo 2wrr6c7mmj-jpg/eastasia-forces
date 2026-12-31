@@ -72,7 +72,7 @@ const App = (() => {
     for (const k in o) if (/^(all|land|spm|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
     if (o.old) r.old = { ok: idOk(o.old.ok), bs: marks(o.old.bs) };
     if (o.mine) r.mine = arr(o.mine).slice(0, 15).map(p => [0, 1].map(i => num(arr(p)[i], -2e4, 2e4, 0)));
-    const g = obj(o.csg); if (typeof g.cv === 'string' && has(Deck.CV, g.cv)) r.csg = { cv: g.cv, esc: arr(g.esc).slice(0, 4).map(ship).filter(Boolean), m: num(g.m, 0, 99, 7), jet: String(g.jet ?? '').slice(0, 12), as: num(g.as, 0, 9, 1), inv: num(g.inv, 0, 1, 0), tut: num(g.tut, 0, 1, 0), auto: num(g.auto, 0, 1, 1), best: marks(g.best), wing: Object.fromEntries(Object.entries(obj(g.wing)).filter(([k]) => has(Deck.CV, k)).map(([k, w]) => { const d = Deck.CV[k], q = {}; let n = 0; for (const i in d.wing) n += q[i] = num(obj(w)[i], 0, 99, d.wing[i]) | 0; return [k, n > d.cap ? { ...d.wing } : q]; })) };
+    const g = obj(o.csg); if (typeof g.cv === 'string' && has(Deck.CV, g.cv)) r.csg = { cv: g.cv, esc: arr(g.esc).slice(0, 4).map(ship).filter(Boolean), m: num(g.m, 0, 99, 7), jet: String(g.jet ?? '').slice(0, 12), as: num(g.as, 0, 9, 1), inv: num(g.inv, 0, 1, 0), tut: num(g.tut, 0, 1, 0), auto: num(g.auto, 0, 1, 1), best: marks(g.best), wing: Object.fromEntries(Object.entries(obj(g.wing)).filter(([k]) => has(Deck.CV, k)).map(([k, w]) => { const d = Deck.CV[k], q = {}; let n = 0; for (const i in d.wing) n += q[i] = num(obj(w)[i], i === 'f' ? 2 : 0, 99, d.wing[i]) | 0; return [k, n > d.cap ? { ...d.wing } : q]; })) };
     // 艦の設計は、設計コードと同じ確かめを通す。性能は受け取らず、後で計算し直す
     r.yd = arr(o.yd).slice(0, Yard.MAXS).map(q => q && Yard.safe(q) || null);
     return r;
@@ -100,7 +100,7 @@ const App = (() => {
   function get() {
     const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': '進み具合のコード' }), m = P('書き出した文字を、ここに貼る。いまの進み具合は、読み込んだ物に入れ替わる。');
     const go = B('読み込む', async () => {
-      go.disabled = true; Wrap.put(m, '読み込んでいる'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (n) return take(n);
+      go.disabled = true; Wrap.put(m, '読み込んでいる'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (!a.isConnected) return; /* 途中で「戻る」を押した */ if (n) return take(n);
       go.disabled = false; Wrap.put(m, net ? '艦の形を読めなかった。電波の良い所で、もう一度押す。' : '読めない。文字が途中で切れていないか確かめて、もう一度貼る。'); Snd.play('ng');
     }, 'pri');
     dlg(H('進み具合を読み込む'), m, a, acts(B('戻る', win), go)); a.focus();
@@ -127,7 +127,7 @@ const App = (() => {
     dlg(H('アプリのように使う'),
       ...(can ? [h3('ホーム画面に置く'), P(HOW()), ask && !home() ? row(B('ホーム画面に置く', async () => { const e = ask; ask = null; e.prompt(); await e.userChoice.catch(() => { }); win(); })) : null, h3('電波の無い所で遊ぶ'), st, row(go, again)] : []),
       h3('進み具合を移す'), P('進み具合は、この端末の、このブラウザの中だけにある。'), row(B('書き出す', give), B('読み込む', get)),
-      bak ? P('最後に読み込む前の進み具合を、1 つだけ控えてある。') : null, bak ? row(B('読み込む前に戻す', () => take(bak))) : null,
+      bak ? P('最後に読み込む前の進み具合を控えてある。押すと、いまの進み具合と入れ替わる。もう一度押すと元に戻る。') : null, bak ? row(B('読み込む前に戻す', () => take(bak))) : null,
       acts(B('戻る', () => UI.yd.sound())));
     if (can) me();
   }
