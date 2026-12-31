@@ -98,13 +98,14 @@ const UI = (() => {
     G.push(el('button', { className: 'add', on: { click: tap(() => Yard.openScreen()) } }, el('b', { textContent: '艦艇設計' }), el('small', { textContent: '新しく設計する' })));
     $('dk').replaceChildren(HD(back, '艦艇'), el('div', { className: 'dl' }, G), el('div', { className: 'di' }));
   }
+  // 性能の表。使用中の艦と違う艦では、使用中の艦との増減を出す
+  const perfOf = id => { const a = Perf.ship(S.id), b = Perf.ship(id), K = ['gun', 'rl', 'ssm', 'sam', 'cw', 'ml', 'kn', 'turn', 'hp']; if (!b) return null; return el('div', {}, el('p', { className: 'cmp1', textContent: id === S.id || !a ? '性能（まや型の値を 100 とする）' : `性能（${sname(S.id).replace(/（.*| フライト .*| Batch.*/, '')}との比較）` }), Perf.table(id === S.id || !a ? b : a, id === S.id || !a ? null : b, K)); };
   async function moor(i, now) {
     dk.i = i; const [id, t] = SHIPS[i], s = W.IDX[id], AM = Arms.SPEC[id], cq = Deck.CV[id], L = $('dk').querySelector('.dl'), bt = [...L.querySelectorAll('[data-i]')];
     bt.forEach(b => b.classList.toggle('on', +b.dataset.i === i)); L.querySelector('.on')?.scrollIntoView({ block: 'center', inline: 'center', behavior: now ? 'auto' : 'smooth' });
-    $('dk').querySelector('.di').replaceChildren(el('h2', { className: 'in', textContent: sname(id) }), el('p', { className: 'ds', textContent: t }),
-      el('div', { className: 'sc' }, rows('', row('全長', `${s.l.toFixed(1)} m`), row('満載排水量', `${Math.round(s.d).toLocaleString()} t`), row('最大速力', `${s.kn} kt`), cq ? row('搭載機', `${cq.cap} 機`) : row('誘導弾', `${Arms.mag(id)} 発`)),
-        rows('', ...(cq ? [row('対艦', AM.air.n), row('防空', AM.jet.n), row('対潜', AM.hel.n)] : [row('主砲', AM.gun.n), row('対艦', AM.ssm.n), row('対空', AM.sam.n), row('水雷', s.q || s.tq ? '324 mm 短魚雷' : 'なし')]))),
-      el('div', { className: 'act' }, id === S.id ? dk.from === 'chart' ? B('作戦へ戻る', back, 'pri') : null : B('この艦を使用', () => { S.id = id; save(); if (dk.from === 'chart') return chart(mid || undefined); list(); moor(i, 1); }, 'pri')));
+    $('dk').querySelector('.di').replaceChildren(el('div', { className: 'hd2' }, el('h2', { className: 'in', textContent: sname(id) }), el('div', { className: 'act' }, id === S.id ? dk.from === 'chart' ? B('作戦へ戻る', back, 'pri') : '' : B('この艦を使用', () => { S.id = id; save(); if (dk.from === 'chart') return chart(mid || undefined); list(); moor(i, 1); }, 'pri'))), el('p', { className: 'ds', textContent: t }),
+      el('div', { className: 'sc' + (cq ? ' cq' : '') }, rows('', row('全長', `${s.l.toFixed(1)} m`), row('排水量', `満載 ${Math.round(s.d).toLocaleString()} t`), ...(cq ? [row('最大速力', `${s.kn} kt`), row('搭載機', `${cq.cap} 機`)] : [row('主砲', AM.gun.n), row('対艦', AM.ssm.n), row('対空', AM.sam.n), row('水雷', s.q || s.tq ? '324 mm 短魚雷' : 'なし')])),
+        cq ? rows('', row('対艦', AM.air.n), row('防空', AM.jet.n), row('対潜', AM.hel.n)) : perfOf(id)));
     toast(W.MOD[id] ? '' : '読み込み中', 1); try { await W.need([id]); } catch (e) { console.warn(e); if (mode === 'dock' && dk.i === i) toast('読み込めませんでした。もう一度押してください'); return; } if (mode !== 'dock' || dk.i !== i) return; toast(''); if (demo) demo.dispose(); demo = Ship.make(Ship.blank(id), { wake: false, shadow: true }); demo.t = 0; demo.x = 0;
   }
   // 実物に、全長の寸法線と装備の引き出し線を重ねる
