@@ -19,7 +19,7 @@ export function scripts(html) {
 // 端末に残すファイル（遊ぶのに要る物）。住所に中身の印を付けて、中身が変わった物だけが読み直されるようにする
 const KEEP = /^(m|snd|font)\/|^[\w-]+\.webp$|^(three\.min|wait)\.js$/;
 // 空母打撃群と戦闘機だけが使う形と絵。凍結中（src/deck.js の OPEN が 0）は、公開に入れない
-const ICE = /^m\/(cv-|csgair\.|c-(ab|e2|ea18|fa18|hi|j15|j35|kj6|ku|mh60|ya|yo|z20)[-.])|^silcv\.webp$/;
+const ICE = /^m\/(cv-|csgair\.|f-(ankou|levi)[-.]|c-(ab|e2|ea18|fa18|hi|j15|j35|kj6|ku|mh60|ya|yo|z20)[-.])|^silcv\.webp$/;
 const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
 
 // css は別のファイルで書き、公開する時にページの中へ入れる（最初の表示を待たせないため）

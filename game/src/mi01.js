@@ -5,7 +5,7 @@ Story.add(1, (K, Q, t) => {
   // 自艦の前方 d、右へ w の所
   const fwd = (d, w) => { const P = K.P, c = Math.cos(P.h), s = Math.sin(P.h); return [P.x + c * d - s * w, P.z + s * d + c * w]; };
   // 使うボタンを光らせ、その操作が済むまで説明を出し続ける
-  const teach = (k, s) => { const m = my(); m.tip = S.tut1 ? '' : s; m.tt = 0; UI.teach(S.tut1 ? '' : k); };
+  const teach = (k, s) => { const m = my(); m.tip = S.tut2 ? '' : s; m.tt = 0; UI.teach(S.tut2 ? '' : k); };
   const away = e => { K.SY.cloud(e, 5); Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 33, stay: 0, path: [fwd(9000, 2600)] }); };
   // 敵の艦。段が進むまで誘導弾を撃たない
   const boat = (d, w, to) => { const [x, z] = fwd(d, w), hp = 100 * DF().hp; return K.foe('haze', x, z, { id: 'haze', nom: 1, h: K.P.h - Math.PI / 2, v: 30, vm: 33, hp, max: hp, R: 950, stay: 1, path: [[...fwd(d - 250, to), 220]], act(e, dt) { if (e.path && e.pi) e.path = null; if (my().st > 3) Q.atk(e, dt); } }); };
@@ -73,9 +73,9 @@ Story.add(1, (K, Q, t) => {
           Object.assign(K.A, { hold: 0 }); { const [x, z] = fwd(-220, -620); K.put(K.A, { x, z, h: K.P.h, v: 26 }); } B.lock = m.fr; K.cam.off = 0;
           // 艦長が許可を言い始める時に、TOT を使えるようにする。先に押すと、撃った後に「目標は艦橋から指示しろ」と言う事になる
           const on = () => { if (!K.M.quiet) return; K.M.quiet = 0; Snd.play('ok'); teach('fS', '「TOT」を押すと、「あきさめ」と弾着を一致させて攻撃する'); Q.at(29, () => teach('', '')); };
-          if (re) { t.run('sirius', null, 1); Q.at(1, on); } else { UI.first(t.say('sirius').map((l, i, a) => [...l, i === a.length - 1 ? on : null])); Q.at(14, on); }
+          UI.first(t.say('sirius').map((l, i, a) => [...l, i === a.length - 1 ? on : null])); Q.at(14, on);
         },
-        step() { const B = K.B, m = my(); if (B.done || B.pt < 6 || B.ST || left()) return; B.done = B.fin = 1; m.tip = ''; UI.teach(''); K.ms = K.ms.filter(q => q.own); S.tut1 = 1; save(); Snd.music(null, 3); Q.at(6, () => K.go(4)); }
+        step() { const B = K.B, m = my(); if (B.done || B.pt < 6 || B.ST || left()) return; B.done = B.fin = 1; m.tip = ''; UI.teach(''); K.ms = K.ms.filter(q => q.own); S.tut2 = 1; save(); Snd.music(null, 3); Q.at(6, () => K.go(4)); }
       },
       4: {
         goal: () => '',
@@ -83,7 +83,7 @@ Story.add(1, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; UI.fade(1);
           K.after(1.1, () => {
             if (K.B !== B) return; W.skyMix('first', 'dawn', 1); UI.fade(0); Snd.music('morning', 2); K.put(K.P, { v: 9 }); K.sh = []; K.ms = []; K.rings = [];
-            const sun = W.U.uSun.value; Q.scene(t.say('end'), () => K.win(0), { a: Math.atan2(sun.z, sun.x) - .1, solo: 1, t: 1.8 }); UI.card('0555', '沖縄東方');
+            const sun = W.U.uSun.value; Q.scene(t.say('end'), () => K.win(0), { a: Math.atan2(sun.z, sun.x) - .1, solo: 1, t: 1.8 }); UI.card('0640', '沖縄東方');
           });
         },
         step() { }
