@@ -112,7 +112,7 @@ const UI = (() => {
   }
   // 実物に、全長の寸法線と装備の引き出し線を重ねる
   let tags = null; function gauge() {
-    const w = VW(), h = VH(), r = Math.min(devicePixelRatio || 1, 2), L = demo.L, cam = W.cam; if (ov.width !== Math.round(w * r)) ov.width = Math.round(w * r); if (ov.height !== Math.round(h * r)) ov.height = Math.round(h * r); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); cam.updateMatrixWorld(); const v = new THREE.Vector3(), P = (x, y, z) => { v.set(x, y, 250 + z).project(cam); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
+    const w = VW(), h = VH(), r = Math.min(devicePixelRatio || 1, 2) * View.k, L = demo.L, cam = W.cam; if (ov.width !== Math.round(w * r)) ov.width = Math.round(w * r); if (ov.height !== Math.round(h * r)) ov.height = Math.round(h * r); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); cam.updateMatrixWorld(); const v = new THREE.Vector3(), P = (x, y, z) => { v.set(x, y, 250 + z).project(cam); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
     if (!tags || tags.d !== demo) {
       tags = { d: demo, l: [] }; const id = SHIPS[dk.i][0], cq = Deck.CV[id], AM = Arms.SPEC[id];
       if (cq) { const [a, z, b] = cq.cats[0]; tags.l.push([cq.vert || cq.ramp ? '発艦位置' : 'カタパルト', (a + b) / 2 - cq.cx, cq.y, z], ['艦橋', cq.isl[0] - cq.cx, cq.y + 26, cq.isl[1]], ['近接防御', cq.cw[0][0], cq.y + 2, cq.cw[0][1]]); }
