@@ -44,7 +44,7 @@ Story.add(30, (K, Q, t) => {
       Y.clear(); K.sh = []; K.ms = []; K.rings = []; W.skyMix('first', 'dawn', 1); UI.fade(0); Snd.music('dawn', 3);
       // 2 隻で西へ。あきさめは左の後ろを、同じ速さで付いてくる
       K.put(K.P, { h: Math.PI, v: 17 }); K.I.thr = K.I.thrS = .4; K.A.out = 0; K.A.hold = 1; K.put(K.A, { x: K.P.x + 430, z: K.P.z + 250, h: Math.PI, v: K.P.v });
-      const s = W.U.uSun.value; Q.scene('crew', t.say('end'), fin, { a: Math.atan2(s.z, s.x) - .1, solo: 1, t: 3 });
+      const s = W.U.uSun.value; Q.scene(t.say('end'), fin, { a: Math.atan2(s.z, s.x) - .1, solo: 1, t: 3 });
       UI.card('0720', '沖縄東方');
     });
   }
@@ -55,7 +55,7 @@ Story.add(30, (K, Q, t) => {
   }
 
   return {
-    sky: 'first', deck: 'old', cpMax: 2, lone: 1, an: 'よぎり', ally: 'L-JP-cls-asagiri',
+    sky: 'first', cpMax: 2, lone: 1, an: 'よぎり', ally: 'L-JP-cls-asagiri',
     gl: { 1: ['那覇へ向かう誘導弾を迎撃し、カスケードを撃沈', '至近弾を受けると回頭する。回頭を終えた所を狙う'], 2: ['カスケードを撃沈', '「よぎり」が合流。TOT を使用できる'] },
     open(ph) {
       K.B.my = { go: ph > 1 }; W.islands([]); W.U.uAmp.value = .6; Object.assign(K.P, { x: 0, z: 0, h: 0, v: 24 }); W.skyMix('first', 'dawn', ph > 1 ? .3 : 0);
@@ -79,7 +79,7 @@ Story.add(30, (K, Q, t) => {
           Q.solo(); const go = () => { echo(1); Q.at(2.2, () => Y.volley(8)); K.cine('ecoIn', 6.2); UI.card('無人ミサイル艦・全長 252 m', 'カスケード'); Snd.music('echo2', 1); calls(); };
           if (S.seen30 && UI.brisk) return go();
           const s = W.U.uSun.value; Snd.music('low', 1);
-          Q.scene('old', t.say('open'), () => { S.seen30 = 1; save(); go(); }, { a: Math.atan2(s.z, s.x) - .12, solo: 1, t: 3 });
+          Q.scene(t.say('open'), () => { S.seen30 = 1; save(); go(); }, { a: Math.atan2(s.z, s.x) - .12, solo: 1, t: 3 });
         },
         step() { if (!K.B.done && Y.e && Y.k < .6) { K.B.done = 1; K.go(2); } },
       },

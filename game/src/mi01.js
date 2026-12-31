@@ -25,7 +25,7 @@ Story.add(1, (K, Q, t) => {
   function salvo(n) { const m = my(); m.n++; m.ts = m.t; Q.salvo(m.dd, n, K.P); if (m.n < 2) t.run('asm', { n, tb: K.tb(m.dd.x, m.dd.z), sam: K.SAM() }); else t.run('dd'); }
 
   return {
-    sky: 'first', deck: 'old', cpMax: 3, need: ['L-JP-cls-akizuki'], lone: 1, gauge: '「あきさめ」',
+    sky: 'first', cpMax: 3, need: ['L-JP-cls-akizuki'], lone: 1, gauge: '「あきさめ」',
     gl: { 2: ['フリゲートを攻撃', '「あきさめ」を射撃している敵'], 3: ['「あきさめ」と協同して撃破', 'フリゲートと駆逐艦'] },
     open(ph) {
       const P = K.P, B = K.B; B.my = { go: ph > 1, st: 0, t: 0, bt: [], fr: null, dd: null, tip: '', tt: 0 }; K.M.quiet = 1; W.U.uAmp.value = .55; W.skyMix('first', 'dawn', ph > 1 ? .5 : .12);
@@ -49,7 +49,7 @@ Story.add(1, (K, Q, t) => {
         enter() {
           Object.assign(K.A, { hold: 1 }); K.put(K.A, { x: -760, z: 420, h: -Math.PI / 2, v: 7 }); if (S.seen1 && UI.brisk) return fight();
           const sun = W.U.uSun.value, l = t.say('open'), i = l.findIndex(q => /戦闘配置に就け/.test(q[1])); if (l[i]) l[i][2] = () => { Snd.play('alarm'); Snd.music('strait'); }; Snd.music(null, .4);
-          Q.scene('old', l, () => { S.seen1 = 1; save(); Q.struck(t.say('dark'), fight); }, { a: Math.atan2(sun.z, sun.x) - .12, solo: 1, t: 1.2 });
+          Q.scene(l, () => { S.seen1 = 1; save(); Q.struck(t.say('dark'), fight); }, { a: Math.atan2(sun.z, sun.x) - .12, solo: 1, t: 1.2 });
         },
         step() {
           const m = my(), P = K.P; if (!m.go || K.B.cine) return;
@@ -81,7 +81,7 @@ Story.add(1, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; UI.fade(1);
           K.after(1.1, () => {
             if (K.B !== B) return; W.skyMix('first', 'dawn', 1); UI.fade(0); Snd.music('morning', 2); K.put(K.P, { v: 9 }); K.sh = []; K.ms = []; K.rings = [];
-            const sun = W.U.uSun.value; Q.scene('emp', t.say('end'), () => K.win(0), { a: Math.atan2(sun.z, sun.x) - .1, solo: 1, t: 1.8 }); UI.card('0555', '沖縄東方');
+            const sun = W.U.uSun.value; Q.scene(t.say('end'), () => K.win(0), { a: Math.atan2(sun.z, sun.x) - .1, solo: 1, t: 1.8 }); UI.card('0555', '沖縄東方');
           });
         },
         step() { }

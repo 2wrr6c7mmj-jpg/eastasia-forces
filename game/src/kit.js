@@ -79,11 +79,11 @@ const Kit = K => {
   // ───────── 話の場面
   // 僚艦のいない作戦
   function solo() { const A = K.A; A.out = 1; A.s.root.visible = false; A.x = 9e5; }
-  // 艦橋の絵を手前に置いて話す。終わったら f
-  function scene(st, l, f, o = {}) { const P = K.P, B = K.B; B.da = o.a ?? P.h; P.s.root.visible = false; if (K.A) K.A.s.root.visible = !o.solo && !K.A.out; UI.stage(st); K.cine('deck', 1e9, { hold: 1, talk: 1, roll: t => Math.sin(t * .62) * .02 + Math.sin(t * .37) * .011 }); after(o.t ?? 1.6, () => { if (K.B !== B) return; UI.card(null); K.talk(l, () => { if (K.B !== B) return; UI.stage(0); P.s.root.visible = true; if (K.A) K.A.s.root.visible = !K.A.out; if (B.cine && B.cine.k === 'deck') B.cine = null; f && f(); }); }); }
+  // 会話の場面：自艦を、台詞の区切りで構図を替えながら写す（battle.js の CINE.cut）。終わったら f。o.s は構図の並び、o.solo は僚艦を写さない、o.t は話し始めるまでの秒
+  function scene(l, f, o = {}) { const P = K.P, B = K.B; P.s.root.visible = true; if (K.A) K.A.s.root.visible = !o.solo && !K.A.out; K.cine('cut', 1e9, { hold: 1, talk: 1, s: o.s }); after(o.t ?? 1.6, () => { if (K.B !== B) return; UI.card(null); K.talk(l, () => { if (K.B !== B) return; if (K.A) K.A.s.root.visible = !K.A.out; if (B.cine && B.cine.k === 'cut') B.cine = null; f && f(); }); }); }
   // 被弾の場面：閃光と 1 秒の暗転の後、燃える自艦を外から写して、艦内の報告を聞く。at は燃えている所（船体の長さと幅に対する割合、高さ）、a は写す向き
   function struck(l, f, o = {}) {
-    const B = K.B, P = K.P; UI.cut(); UI.stage(0); UI.white(); UI.fade(1); W.shake = 2.4; for (let i = 0; i < (o.n || 1); i++) after(i * .45, () => { Snd.play('blast', 1.6); Snd.play('hit', 1.6); }); after(.5, () => Snd.play('boom', 1.2)); P.s.root.visible = true; K.cine('burn', 1e9, { hold: 1, talk: 1, at: o.at || [[-.28, .3, 9]], a: o.a ?? 2.45 });
+    const B = K.B, P = K.P; UI.cut(); UI.white(); UI.fade(1); W.shake = 2.4; for (let i = 0; i < (o.n || 1); i++) after(i * .45, () => { Snd.play('blast', 1.6); Snd.play('hit', 1.6); }); after(.5, () => Snd.play('boom', 1.2)); P.s.root.visible = true; K.cine('burn', 1e9, { hold: 1, talk: 1, at: o.at || [[-.28, .3, 9]], a: o.a ?? 2.45 });
     after(1, () => { if (K.B === B) UI.fade(0); }); after(1.6, () => Snd.play('alarm')); after(2, () => { if (K.B === B) K.talk(l, f); });
   }
   // 戦いのあと：海を回りながら無線を聞いて終わる

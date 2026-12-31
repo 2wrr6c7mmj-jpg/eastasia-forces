@@ -205,7 +205,17 @@ const Battle = (() => {
   }
   function next() { const L = B?.tg; if (!L || !L.length) return; const s = L.slice().sort((a, b) => wrap(Math.atan2(TZ(a) - P.z, TX(a) - P.x) - cam.yaw) - wrap(Math.atan2(TZ(b) - P.z, TX(b) - P.x) - cam.yaw)), i = s.indexOf(B.lock); B.lock = s[(i + 1) % s.length]; cam.off = 0; Snd.play('click'); }
   const cq = new T.Vector3(), cl = new T.Vector3(), LP = (a, x, y, z, o) => { const p = loc(a, x, y, z); return o.set(p[0], y, p[2]); };
+  // 会話の間に自艦を写す構図。[目の前後, 左右, 高さ, 見る所の前後, 左右, 高さ, 望遠]（前後と左右は艦の長さに対する割合、高さは m、t はその構図になってからの秒）。far は、太陽を背にした遠景
+  const SHOT = {
+    bow: t => [.86 - t * .004, .27, 6, .18, 0, 15, 1.15], side: t => [.24 + t * .004, .5, 17, .1 + t * .004, 0, 19, 1.5], aft: t => [-.74, -.2 - t * .003, 15, .1, 0, 17, 1.1], mast: t => [.42, .16 + t * .003, 12, .02, 0, 31, 1.2], top: t => [.96, -.5 + t * .006, 44 - t * .3, .04, 0, 8, 1.15], quarter: t => [-.34 - t * .003, .4, 10, .16, 0, 17, 1.2]
+  }, CUTS = ['side', 'far', 'bow', 'aft', 'mast', 'quarter', 'top'];
   const CINE = {
+    // 台詞の頭で構図を替える。1 つの構図は 4 秒以上、長くても 12 秒
+    cut(u, C) {
+      const L = C.s || CUTS, n = UI.said; C.i ??= 0; C.ca ??= 0; C.sd ??= n; if (n !== C.sd && C.t - C.ca > 4 || C.t - C.ca > 12) { C.i++; C.ca = C.t; } C.sd = n; const k = L[C.i % L.length], t = C.t - C.ca, c = Math.cos(P.h), s = Math.sin(P.h), pr = VW() < VH();
+      if (k === 'far') { const q = W.U.uSun.value, a = Math.atan2(q.z, q.x) + .16 + t * .006, D = P.L * 3; cq.set(P.x - Math.cos(a) * D, 7, P.z - Math.sin(a) * D); cl.set(P.x, 20, P.z); C.zm = pr ? 1.1 : 1.7; return; }
+      const [l, w, y, l1, w1, y1, z] = SHOT[k](t), g = pr ? 1.45 : 1; cq.set(P.x + (c * l - s * w) * P.L * g, y, P.z + (s * l + c * w) * P.L * g); cl.set(P.x + (c * l1 - s * w1) * P.L, y1, P.z + (s * l1 + c * w1) * P.L); C.zm = pr ? 1 : z;
+    },
     deck(u, C) { const a = B.da || 0; cq.set(P.x, 19, P.z); cl.set(P.x + Math.cos(a) * 1000, -8, P.z + Math.sin(a) * 1000); },
     orb(u, C) { const o = C.o || P, a = C.a0 + C.t * .028, D = (C.d || P.L * (VW() < VH() ? 1.9 : 1.35)); cq.set(o.x + Math.cos(a) * D, (C.y || 13) + C.t * .28, o.z + Math.sin(a) * D); cl.set(o.x, (C.y || 13) + 6, o.z); },
     look(u, C) { const o = C.o, a = Math.atan2(o.z - P.z, o.x - P.x) + (C.da || .5) * (1 - u * .5), D = (C.d || 420) * (1.15 - u * .3) * (VW() < VH() ? 1.4 : 1); cq.set(o.x - Math.cos(a) * D, C.y || 22, o.z - Math.sin(a) * D); cl.set(o.x, C.ly || 24, o.z); },
@@ -250,7 +260,7 @@ const Battle = (() => {
     if (C) { roll = C.roll ? C.roll(tt) : Math.sin(tt * .6) * .008; C.r = roll; (CINE[C.k] || M.CINE[C.k])(clamp(C.t / C.T, 0, 1), C); }
     // 特殊攻撃のカット：自艦の視点の計算は続けたまま、写す所だけを替える
     const X = C || B.over ? null : B.ins; W.soft = X ? .42 : 1; if (X) { X.f(cq, cl, clamp(X.t / X.T, 0, 1), X); roll = X.r || 0; cl.sub(cq).setLength(400).add(cq); }
-    const j = Math.min(W.shake * (C ? 1.6 : X ? .8 : 1.3), 2.4), hh = 400 * .0032 * (C || X ? .5 : .55 + P.v * .012); if (Y && Y.eye && !C && !X) Y.eye(cq, cl, dt); if (Land.on || W.isl.length) { let t = 0; if (!C && !X) for (const u of [0, .25, .5]) t = Math.max(t, gndY(mix(cq.x, P.x, u), mix(cq.z, P.z, u)) + 11 - mix(cq.y, 16, u)); cam.ly = (cam.ly || 0) + (Math.max(0, t) - (cam.ly || 0)) * (1 - Math.exp(-dt * 4)); if (!C && !X) cq.y += cam.ly; } v.position.set(cq.x + qk(tt, 1) * j, Math.max(cq.y + qk(tt, 2) * j, W.height(cq.x, cq.z) + 4, Land.on ? Land.y(cq.x, cq.z) + 8 : 0), cq.z + qk(tt, 3) * j); cl.x += qk(tt, 4) * j * 1.2 - s * hn(tt, 1) * hh; cl.z += c * hn(tt, 1) * hh; cl.y += qk(tt, 5) * j * 1.2 + hn(tt, 7) * hh * .8; v.lookAt(cl); v.rotateZ(roll + qk(tt, 6) * j * .003); W.zoom(X ? X.m || 1 : (1 + (cam.mg - 1) * (C ? 0 : z)) * (1 - cam.rc * .012) * (C || !cam.sz ? 1 : 1 + (cam.sg[2] - 1) * sm(0, 1, cam.sz)));
+    const j = Math.min(W.shake * (C ? 1.6 : X ? .8 : 1.3), 2.4), hh = 400 * .0032 * (C || X ? .5 : .55 + P.v * .012); if (Y && Y.eye && !C && !X) Y.eye(cq, cl, dt); if (Land.on || W.isl.length) { let t = 0; if (!C && !X) for (const u of [0, .25, .5]) t = Math.max(t, gndY(mix(cq.x, P.x, u), mix(cq.z, P.z, u)) + 11 - mix(cq.y, 16, u)); cam.ly = (cam.ly || 0) + (Math.max(0, t) - (cam.ly || 0)) * (1 - Math.exp(-dt * 4)); if (!C && !X) cq.y += cam.ly; } v.position.set(cq.x + qk(tt, 1) * j, Math.max(cq.y + qk(tt, 2) * j, W.height(cq.x, cq.z) + 4, Land.on ? Land.y(cq.x, cq.z) + 8 : 0), cq.z + qk(tt, 3) * j); cl.x += qk(tt, 4) * j * 1.2 - s * hn(tt, 1) * hh; cl.z += c * hn(tt, 1) * hh; cl.y += qk(tt, 5) * j * 1.2 + hn(tt, 7) * hh * .8; v.lookAt(cl); v.rotateZ(roll + qk(tt, 6) * j * .003); W.zoom(X ? X.m || 1 : C && C.zm ? C.zm : (1 + (cam.mg - 1) * (C ? 0 : z)) * (1 - cam.rc * .012) * (C || !cam.sz ? 1 : 1 + (cam.sg[2] - 1) * sm(0, 1, cam.sz)));
   }
 
   // ───────── 開始・毎フレーム

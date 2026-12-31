@@ -209,9 +209,7 @@ Story.add(15, (K, Q, t) => {
           K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); Snd.music('done', 2); K.sh = []; K.ms = []; K.tp = []; K.rings = []; for (const e of K.E) e.gone = 1;
             my().r.g.visible = false; my().got = 1; K.put(K.P, { v: 9 });
-            // 救助された管制員が話し始めたら、絵を替える
-            const l = t.say('end'); l[1].push(() => UI.stage('her'));
-            Q.scene('crew', l, () => K.win(0), { a: K.P.h, solo: 1, t: 2.8 }); UI.card('2120', '種子島東方');
+            Q.scene(t.say('end'), () => K.win(0), { a: K.P.h, solo: 1, t: 2.8 }); UI.card('2120', '種子島東方');
           });
         },
         step() { }

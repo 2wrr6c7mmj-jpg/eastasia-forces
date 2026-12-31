@@ -845,7 +845,7 @@ Story.add(7, (K, Q, t) => {
                   if (K.B !== B) return;
                   B.cine = null;
                   UI.fade(0);
-                  Q.scene('emp', l.slice(1), () => K.win(0), { a: -0.66, t: 2.2 });
+                  Q.scene(l.slice(1), () => K.win(0), { a: -0.66, t: 2.2 });
                   UI.card('1605', '鹿児島造船所');
                 });
               })

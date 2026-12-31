@@ -253,7 +253,7 @@ Story.add(6, (K, Q, t) => {
           K.put(K.P, { x: -1700, z: -300, h: -1.9, v: 12 });
           UI.fade(0);
           Snd.music('morning', 2);
-          Q.scene('emp', t.say('end'), () => K.win(0), { solo: 1, a: -1.75, t: 2.4 });
+          Q.scene(t.say('end'), () => K.win(0), { solo: 1, a: -1.75, t: 2.4 });
           UI.card('0725', '佐多岬沖');
         });
       }

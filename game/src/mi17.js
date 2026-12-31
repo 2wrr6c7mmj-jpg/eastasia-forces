@@ -108,7 +108,7 @@ Story.add(17, (K, Q, t) => {
     const k = (x) => clamp((x + 1500) / 600, 0, 1), P = K.P, q = e();
     P.z -= TIDE * dt * k(P.x);
     if (q && !q.dead) q.z -= TIDE * dt * k(q.x);
-    if (K.B.cine && K.B.cine.k === 'deck') return;
+    if (K.B.cine && K.B.cine.k === 'cut') return;
     for (let i = 0; i < 22; i++) {
       const x = Math.floor(P.x / 130 + (i % 11) - 5) * 130 + ((i * 53) % 90), u = (K.B.t * 0.055 + i * 0.137) % 1, z = P.z + 520 - u * 1040 + ((i * 211) % 300) - 150;
       if (Land.sd(x, z) > -60 || k(x) < 0.3) continue;
@@ -246,15 +246,13 @@ Story.add(17, (K, Q, t) => {
             K.put(P, { v: 8 });
             K.I.thr = K.I.thrS = 0.18;
             B.da = P.h;
-            P.s.root.visible = false;
-            UI.stage('emp');
-            K.cine('deck', 1e9, { hold: 1, talk: 1, roll: (s) => Math.sin(s * 0.62) * 0.014 });
+            K.cine('cut', 1e9, { hold: 1, talk: 1, s: ['far', 'quarter', 'mast', 'bow'] });
             UI.fade(0);
             UI.card('2350', '甑海峡');
             K.after(3.4, () => {
               if (K.B !== B) return;
               UI.card(null);
-              slow(t.say('end'), [2.4, 2.8, 2.2, 1.4, 1.2], () => { P.s.root.visible = true; UI.stage(0); K.win(0); });
+              slow(t.say('end'), [2.4, 2.8, 2.2, 1.4, 1.2], () => K.win(0));
             });
             K.after(6, () => K.B === B && Snd.music('dawn', 5));
           });

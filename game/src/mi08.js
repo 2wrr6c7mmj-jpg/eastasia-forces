@@ -730,7 +730,7 @@ Story.add(8, (K, Q, t) => {
                     W.U.uFog.value = 0.00008;
                     UI.fade(0);
                     UI.card('0540', '大隅海峡の入口');
-                    Q.scene('crew', l.slice(2), () => K.win(0), { a: 0.4, t: 2.4 });
+                    Q.scene(l.slice(2), () => K.win(0), { a: 0.4, t: 2.4 });
                   });
                 })
               )

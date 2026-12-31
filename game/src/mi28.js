@@ -282,9 +282,7 @@ Story.add(28, (K, Q, t) => {
             K.I.thr = K.I.thrS = 0.12;
             W.skyMix('dusk', 'glow', 1);
             B.da = 2.7;
-            K.P.s.root.visible = false;
-            UI.stage('him');
-            K.cine('deck', 1e9, { hold: 1, talk: 1, roll: (s) => Math.sin(s * 0.62) * 0.014 });
+            K.cine('cut', 1e9, { hold: 1, talk: 1, s: ['far', 'side', 'aft', 'mast'] });
             UI.fade(0);
             UI.card('1740', '大東島西方');
             Snd.music('low', 3);
@@ -293,7 +291,7 @@ Story.add(28, (K, Q, t) => {
               UI.card(null);
               const l = t.say('end');
               l[2][2] = () => Snd.music('dark', 2);
-              slow(l, [1.6, 1.8, 0.8, 0.8, 1.6], () => { K.P.s.root.visible = true; UI.stage(0); K.win(0); });
+              slow(l, [1.6, 1.8, 0.8, 0.8, 1.6], () => K.win(0));
             });
           });
         },
