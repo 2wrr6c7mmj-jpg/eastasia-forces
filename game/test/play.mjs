@@ -21,10 +21,11 @@ const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.j
 const heads = () => Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n\n')[0].split('\n').slice(1).filter(Boolean).map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
 const head = live ? {} : heads();
 let cut = 0; // 1 にすると、電波が切れたのと同じになる
-const over = new Map(); // 住所 → 代わりに返す中身。null なら、そこだけ電波が切れる
+const over = new Map(); // 住所 → 代わりに返す中身。null なら、そこだけ電波が切れる。404 なら、まだ無い
 const server = createServer((q, s) => {
   const name = q.url.split('?')[0].replace(/^\/$/, '/index.html');
   if (cut || over.get(name) === null) return q.socket.destroy();
+  if (over.get(name) === 404) return s.writeHead(404, {'Cache-Control': 'no-store'}).end();
   if (over.has(name)) return s.writeHead(200, {...head, 'Content-Type': MIME[extname(name)] || 'application/octet-stream'}).end(over.get(name));
   const f = join(dist, normalize(decodeURIComponent(q.url.split('?')[0])));
   const p = existsSync(f) && statSync(f).isDirectory() ? join(f, 'index.html') : f;
@@ -298,6 +299,22 @@ const PLAY = {
       for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Battle.B.co=0,__meet(.6,{seen:{},bad:{}}),Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
     }
     for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
+  },
+  '公開の切り替えで js がまだ無い時は、届いてから自分で始まる': async () => {
+    if (live) return; // 公開中のページでは、js を消せない
+    const p = await open(390, 675), up = '(()=>{try{return UI.ready}catch{return 0}})()'; // three が無いと、UI は名前だけできて、触ると例外になる
+    for (const f of ['/' + readFileSync(join(dist, 'index.html'), 'utf8').match(/game\.[0-9a-f]+\.js/)[0], '/three.min.js']) {
+      over.set(f, 404);
+      try {
+        await p.go(HOME); await p.until("document.querySelector('#lt')?.textContent.includes('まだ読み込めていません')", `${f} が無いと知らせる`, 20);
+        await wait(4000); if (await p.ev(up)) throw new Error(`${f} が無いのに始まった`);
+      } finally { over.delete(f); }
+      await p.until(up, `${f} が届いた後に始まる`, 40);
+    }
+    // よその js（SNS のアプリの中のブラウザなどが差し込む物）が読めないだけで、遊んでいる途中に開き直さないこと
+    await p.ev("(()=>{window.__same=1;const s=document.createElement('script');s.src='https://example.com/x.js';document.head.append(s)})()"); await wait(8000); if (!await p.ev('window.__same')) throw new Error('よその js が読めないだけで、開き直した');
+    p.bad.length = 0; // 届かない間に、読みに行って失敗した分
+    await p.tap('#bCamp'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); return p;
   },
   '電波が無くても遊べて、進み具合を移せる': async () => {
     if (live) return; // 公開中のページは、電波を切った形を作れない
