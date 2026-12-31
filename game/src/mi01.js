@@ -70,8 +70,10 @@ Story.add(1, (K, Q, t) => {
         goal: () => `前方の敵を撃破　残り ${left()}`,
         enter(re) {
           const m = my(), B = K.B; B.co = Math.max(B.co || 0, 1); m.st = 5; m.t = 0; if (re) Snd.music('fight', 1); if (!up(m.fr)) m.fr = frig(2100, -350, .6); m.fr.keep = 0; m.dd ||= ddg(2700, 450); Object.assign(m.dd, { tru: 0, vm: 26, g: m.guns, ac: 9 });
-          Object.assign(K.A, { hold: 0 }); { const [x, z] = fwd(-220, -620); K.put(K.A, { x, z, h: K.P.h, v: 26 }); } B.lock = m.fr; K.cam.off = 0; t.run('sirius', null, 1);
-          Q.at(re ? 1 : 5, () => { K.M.quiet = 0; Snd.play('ok'); teach('fS', '「TOT」を押すと、「あきさめ」と弾着を一致させて攻撃する'); }); Q.at(34, () => teach('', ''));
+          Object.assign(K.A, { hold: 0 }); { const [x, z] = fwd(-220, -620); K.put(K.A, { x, z, h: K.P.h, v: 26 }); } B.lock = m.fr; K.cam.off = 0;
+          // 艦長が許可を言い始める時に、TOT を使えるようにする。先に押すと、撃った後に「目標は艦橋から指示しろ」と言う事になる
+          const on = () => { if (!K.M.quiet) return; K.M.quiet = 0; Snd.play('ok'); teach('fS', '「TOT」を押すと、「あきさめ」と弾着を一致させて攻撃する'); Q.at(29, () => teach('', '')); };
+          if (re) { t.run('sirius', null, 1); Q.at(1, on); } else { UI.first(t.say('sirius').map((l, i, a) => [...l, i === a.length - 1 ? on : null])); Q.at(14, on); }
         },
         step() { const B = K.B, m = my(); if (B.done || B.pt < 6 || B.ST || left()) return; B.done = B.fin = 1; m.tip = ''; UI.teach(''); K.ms = K.ms.filter(q => q.own); S.tut1 = 1; save(); Snd.music(null, 3); Q.at(6, () => K.go(4)); }
       },
