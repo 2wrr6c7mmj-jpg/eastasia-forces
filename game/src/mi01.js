@@ -21,7 +21,7 @@ Story.add(1, (K, Q, t) => {
   function helm() { my().st = 1; my().t = 0; teach('stk', '左スティックを右に倒すと面舵、上に倒すと増速。艦首を敵へ向ける'); }
   function gun() { const m = my(); m.st = 2; m.t = 0; m.bt = [boat(1900, 700, -1000), boat(2150, 1050, -500)]; K.B.lock = m.bt[0]; K.cam.off = 0; t.run('gun'); teach('fG', '照準が敵に合ったら「主砲」を押し続ける'); }
   function ssm() { const m = my(); m.st = 3; m.t = 0; m.fr = frig(2300, 300); if (!m.bt.some(up)) { K.B.lock = m.fr; K.cam.off = 0; } t.run('ssm', { tb: K.tb(m.fr.x, m.fr.z) }); teach('fM', '「対艦誘導弾」を押すと、選択中の目標へ発射する'); }
-  function sam() { const m = my(); m.st = 4; m.t = 0; m.n = 0; m.dd ||= ddg(3300, 500); salvo(3); teach('fM', '敵の誘導弾が接近すると、「対艦誘導弾」が「対空誘導弾」に替わる。押すと迎撃する'); }
+  function sam() { const m = my(); m.st = 4; m.t = 0; m.n = 0; m.dd ||= ddg(3300, 500); K.P.mcd = 0; salvo(3); teach('fM', '敵の誘導弾が接近すると、「対艦誘導弾」が「対空誘導弾」に替わる。押すと迎撃する'); }
   function salvo(n) { const m = my(); m.n++; m.ts = m.t; Q.salvo(m.dd, n, K.P); if (m.n < 2) t.run('asm', { n, tb: K.tb(m.dd.x, m.dd.z), sam: K.SAM() }); else t.run('dd'); }
 
   return {
@@ -61,7 +61,7 @@ Story.add(1, (K, Q, t) => {
         goal: () => my().st < 4 ? 'フリゲートを対艦誘導弾で攻撃' : `対艦誘導弾を迎撃${K.inbound().length ? `　残り ${K.inbound().length}` : ''}`,
         enter(re) { if (re) { Object.assign(K.A, { hold: 1 }); K.put(K.A, { x: -760, z: 700, h: -Math.PI / 2, v: 7 }); K.B.gauge = 70; Snd.music('fight', 1); } else Snd.music('fight', 2); Q.at(re ? .5 : 2.2, ssm); },
         step() {
-          const m = my(), B = K.B; if (B.cine) return;
+          const m = my(), B = K.B; if (B.cine) return; if (m.st === 4 && m.t < 12) K.P.dm.vls = 0; // 教える段で、撃てなくならないように
           if (m.st === 3 && m.fr && (m.fr.hp < m.fr.max * .92 || !up(m.fr)) && m.t > 5 || m.st === 3 && m.t > 28) sam();
           else if (m.st === 4) { if (m.n === 1 && m.t > 15) { salvo(4); Q.at(7, () => t.run('stop')); } else if (m.n > 1 && m.t - m.ts > 6 && !K.inbound().length || m.t > 60) K.go(3); }
         }

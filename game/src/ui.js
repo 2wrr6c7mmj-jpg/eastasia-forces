@@ -300,7 +300,7 @@ const UI = (() => {
     ln(() => { for (const s of [-1, 1]) { g.moveTo(cx + s * 9, cy); g.lineTo(cx + s * 19, cy); g.moveTo(cx, cy + s * 9); g.lineTo(cx, cy + s * 18); } }, b.pr ? RED : '#fff', b.pr ? 1.5 : 1); g.fillStyle = b.pr ? RED : '#fff'; g.beginPath(); g.arc(cx, cy, 1.1, 0, 7); g.fill();
     // 方位、速力、距離
     const mt = $('map').offsetTop, X9 = lk ? TX(lk) : 0, Z9 = lk ? TZ(lk) : 0; tape(g, cx, land ? mt + 17 : tyV, land ? Math.min(118, w * .17, cx - $('bHeal').offsetLeft - 52) : Math.min(118, cx - 24), deg(yaw), land ? 3.1 : 2.8);
-    const ox = land ? clamp(w * .145, 88, 150) : Math.min(140, w * .37); let lx1 = -99, ly1 = 0; if (lk) { const q = prj(X9, TY(lk), Z9); if (q[2]) [lx1, ly1] = q; } const dy = x => Math.abs(lx1 - x) < 62 && Math.abs(ly1 - cy) < 44 ? ly1 - cy + 50 : 0, bx = cx - ox, rx = cx + ox;
+    const ox = land ? clamp(w * .145, 88, 150) : Math.min(140, w * .37); let lx1 = -99, ly1 = 0; if (lk) { const q = prj(X9, TY(lk), Z9); if (q[2]) [lx1, ly1] = q; } const bx = cx - ox, rx = cx + ox, dm9 = () => !land && $('dmg').firstChild ? $('dmg').offsetTop - cy - (b.M.asw ? 41 : 26) : 1e9 /* 縦画面では、下に故障の一覧がある */, dy = x => Math.abs(lx1 - x) < 62 && Math.abs(ly1 - cy) < 44 ? Math.min(ly1 - cy + 50, x === bx ? dm9() : 1e9) : 0;
     num(g, bx, cy + dy(bx), Math.abs(p.v / 1.45).toFixed(1), 'kt', '#fff', order1(p)); if (lk) num(g, rx, cy + dy(rx), (Math.hypot(X9 - p.x, Z9 - p.z) / 1852).toFixed(2), 'NM', '#fff', '方位 ' + d3(deg(Math.atan2(Z9 - p.z, X9 - p.x))));
     if (b.M.asw) { const q = Battle.AS.quiet(); txt(g, '聴音 ' + (q > .6 ? '良' : q > .3 ? '並' : '不良'), bx, cy + dy(bx) + 34, q > .6 ? GR : q > .3 ? AM : RD2, F(10.5)); }
     // 敵。名前と残りは、選択中の 1 つだけに出す
