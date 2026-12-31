@@ -168,11 +168,11 @@ Story.add(15, (K, Q, t) => {
           const B = K.B, m = my(); if (B.done || !m.go || B.cine) return; beacon(dt); voice(dt); answer(dt); grab(dt); if (B.over) return;
           // 燃えている機体の陰に、2 隻が隠れている
           if (!m.amb && (hyp(K.P.x - m.w.x, K.P.z - m.w.z) < 900 || B.pt > 46)) {
-            m.amb = 1; const a = way(K.P, m.w); hunters(['haze', 'haze'], a, 620, 0, 1, m.w); W.bolt(); t.run('foe', { n: boats().length });
+            m.amb = 1; const a = way(K.P, m.w); hunters(['haze', 'haze'], a, 620, 0, 1, m.w); W.bolt(); now('foe', { n: boats().length });
           }
           // 沈めても、しばらくすると次の艇が来る
           if (boats().length < 2 && m.more < 3 && (m.mt = (m.mt || 0) + dt) > 8) {
-            m.mt = 0; m.more++; hunters(['haze', 'haze'], way(m.r, K.P) + 1.7 * (m.more % 2 ? 1 : -1), 2900, 62); t.run('foe', { n: boats().length });
+            m.mt = 0; m.more++; hunters(['haze', 'haze'], way(m.r, K.P) + 1.7 * (m.more % 2 ? 1 : -1), 2900, 62); now('foe', { n: boats().length });
           }
           const d = far(K.P); if (d < 430 || (d < 1150 && K.lit(m.r.x, m.r.z) > .2)) { B.done = 1; W.bolt(); K.go(2); }
         }
@@ -220,6 +220,6 @@ Story.add(15, (K, Q, t) => {
   function search() {
     const m = my(), P = K.P, a = m.sig.a + rnd(-.3, .3); m.go = 1; m.best = far(P);
     t.run('go', { tb: K.tb(P.x + Math.cos(a) * 1e3, P.z + Math.sin(a) * 1e3) }); hunters(['haze', 'ida', 'haze'], Math.PI / 2 + rnd(-.25, .25), 3350, 112 * DF().rt);
-    Q.seq([[13, () => now('voice.0')], [24, () => t.run('foe', { n: boats().length }, 1)], [29, () => UI.tip('「照明弾」を上げると、搭乗員が方角を知らせてくる')]]);
+    Q.seq([[13, () => now('voice.0')], [24, () => now('foe', { n: boats().length })], [29, () => UI.tip('「照明弾」を上げると、搭乗員が方角を知らせてくる')]]);
   }
 });

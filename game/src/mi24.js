@@ -27,7 +27,7 @@ Story.add(24, (K, Q, t) => {
   // 荷降ろしが終わった船は、伊江島との間を通って西へ離れる
   function leave(n) {
     const f = no(n); if (f.sunk || f.ok) return; f.ok = f.neu = 1; f.vm = 15; f.path = [[f.x - 260, 330], [820, 420], [380, 1700], [-300, 3600]]; f.fires = [];
-    Snd.at('horn', f.x, f.z, .9); UI.mark(`${f.n}　揚陸完了`, 1); if (n === 3) t.run('ship.0'); if (n === 5) now('ship.1');
+    Snd.at('horn', f.x, f.z, .9); UI.mark(`${f.n}　揚陸完了`, 1); if (n === 3) t.run('ship.0', null, 1); if (n === 5) now('ship.1');
   }
   function unload() { const n = ORDER[my().n++]; if (n) leave(n); }
   // 浜と輸送船の間を往復する舟艇。絵だけで、ねらわれない

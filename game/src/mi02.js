@@ -77,5 +77,5 @@ Story.add(2, (K, Q, t) => {
     }
   };
   // 2 方向から一度に来て、1 発ずつでは間に合わない。AW AUTO を使わせる
-  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); t.run('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n }); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }
+  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); UI.first(t.say('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n })); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }
 });
