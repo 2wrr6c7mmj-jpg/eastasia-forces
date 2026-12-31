@@ -100,13 +100,15 @@ const Yard = (() => {
   const FD = {}; function deck(h) { if (FD[h]) return FD[h]; trim(FD, 6, YForm.free); const d = dimOf(h), nx = Math.ceil(d.L / C) + 60, nz = Math.ceil(d.B / C) + 40, F = new Float32Array(nx * nz).fill(-9), R = project(hullGeo(h), 1, 1 / C, { N: 0 }), cx = nx >> 1, cz = nz >> 1; for (let j = 0; j < R.h; j++) for (let i = 0; i < R.w; i++) { const z = R.Z[j * R.w + i], a = i + R.ox + cx, b = j + R.oy + cz; if (z > -1e8 && a >= 0 && b >= 0 && a < nx && b < nz) F[a * nz + b] = z; } return FD[h] = { nx, nz, cx, cz, F, d }; }
   const beam = (h, x, w) => { const { nz, cz, cx, F, nx } = deck(h); let m = 1e9; for (let a = Math.round((x - w * .3) / C); a <= (x + w * .3) / C; a += 2) { const i = clamp(a + cx, 0, nx - 1); let b = 0; while (cz + b + 1 < nz && F[i * nz + cz + b + 1] > -8) b++; m = Math.min(m, b); } return m * 2 * C; };
 
+  // 足もとの升の数。大きい物を足す時、小さい装備の足もとに少しでもかかれば、干渉とみなす
+  const feet = p => stamp(p[0], p[3], 1).base.length || 1;
   // 置いてみる：高さと、だめな理由
   function test(K, key, x, z, r, wz) {
     const it = ITEM[key], S = stamp(key, r, wz), { nx, nz, cx, cz } = K.H, bx = Math.round(x / C) + cx, bz = Math.round(z / C) + cz, hs = []; let out = 0; const own = new Map(); for (const [dx, dz] of S.base) { const i = bx + dx, j = bz + dz, h = i < 0 || j < 0 || i >= nx || j >= nz ? -9 : K.F[i * nz + j]; if (h < -8) { out++; continue; } hs.push(h); const o = K.O[i * nz + j]; if (o >= 0) own.set(o, (own.get(o) || 0) + 1); }
     const n = S.base.length || 1; if (!hs.length) return { y: K.H.d.F, err: '船体の外' }; hs.sort((a, b) => a - b); const at = q => hs[Math.min(hs.length - 1, Math.floor(hs.length * q))]; let y, err = null; if (it.blk) { y = at(.12); } else y = at(.94);
     // 制限なし：下に物があれば、その上に積む。中心が船体に載っていればよい
     if (K.free) { if (it.blk && [...own.values()].reduce((s, v) => s + v, 0) / n > .03) y = at(.9); return { y, err: out / n > .55 ? '船体からはみ出す' : null }; }
-    if (out / n > (it.blk ? .12 : .1)) err = '船体からはみ出す'; for (const [o, c] of own) if (!err && c / n > .03 && (it.blk || !K.sup(o))) err = `${ITEM[K.p[o][0]].n} と干渉`; if (!err && it.blk && at(.97) - y > 3.4) err = '甲板の段差にかかる'; if (!err && !it.blk) { let low = 0; for (const h of hs) if (h < y - .9) low++; if (low / n > (it.fr ? it.hou ? .56 : .3 : .22)) err = it.hou ? '支持面積が不足' : '据付面が平らでない'; } if (!err && !it.blk) { let hit = 0; for (const [dx, dz, b] of S.L) if (b >= 1.1) { const i = bx + dx, j = bz + dz; if (i >= 0 && j >= 0 && i < nx && j < nz && K.F[i * nz + j] > y + b + .4) hit++; } if (hit > S.L.length * .06) err = '上部の構造物と干渉'; }
+    if (out / n > (it.blk ? .12 : .1)) err = '船体からはみ出す'; for (const [o, c] of own) if (!err && (it.blk || !K.sup(o)) && (c / n > .03 || (it.blk || it.hou) && !K.sup(o) && c > feet(K.p[o]) * .1)) err = `${ITEM[K.p[o][0]].n} と干渉`; if (!err && it.blk && at(.97) - y > 3.4) err = '甲板の段差にかかる'; if (!err && !it.blk) { let low = 0; for (const h of hs) if (h < y - .9) low++; if (low / n > (it.fr ? it.hou ? .56 : .3 : .22)) err = it.hou ? '支持面積が不足' : '据付面が平らでない'; } if (!err && !it.blk) { let hit = 0; for (const [dx, dz, b] of S.L) if (b >= 1.1) { const i = bx + dx, j = bz + dz; if (i >= 0 && j >= 0 && i < nx && j < nz && K.F[i * nz + j] > y + b + .4) hit++; } if (hit > S.L.length * .06) err = '上部の構造物と干渉'; }
     return { y, err };
   }
   function lay(K, o, key, x, z, r, wz, y) { const S = stamp(key, r, wz), { nx, nz, cx, cz } = K.H, bx = Math.round(x / C) + cx, bz = Math.round(z / C) + cz; for (const [dx, dz, , t] of S.L) { const i = bx + dx, j = bz + dz; if (i < 0 || j < 0 || i >= nx || j >= nz) continue; const q = i * nz + j; if (K.F[q] < y + t) { K.F[q] = y + t; K.O[q] = o; } } }
@@ -221,8 +223,16 @@ const Yard = (() => {
   }
   // 載せてある i 番を key に替えた時の場所。同じ所に載らなければ、前後 6 m までの所。それも無ければ null
   function swapAt(R, i, key, Q = solve(R)) { const [, x, z, r, m] = R.p[i], K = fieldOf(R, i, Q), wz = wzOf(R.h, key, x), bad = test(K, key, x, z, r, wz).err || m && test(K, key, x, -z, (4 - r) % 4, wz).err; return bad ? spot(K, R.h, key, x, m || Math.abs(z) > 1 ? [z, ...side(R.h, x).map(v => v * Math.sign(z))] : 0, r, m, 25) : [key, x, z, r, m]; }
-  // 船体だけを替えた設計。装備の位置は、長さと幅の比で移す
-  function reshape(R, h) { const a = dimOf(R.h), b = dimOf(h), k = b.L / a.L, w = b.B / a.B; return { ...R, h, p: R.p.map(p => { const n = p.slice(); n[1] = Math.round(p[1] * k * 2) / 2; if (Math.abs(p[2]) > 1) n[2] = Math.round(p[2] * w * 2) / 2; return n; }) }; }
+  // 船体だけを替えた設計と、外した装備の鍵。位置は長さと幅の比で移し、下になる物から順に確かめる。置けない物は近くの置ける所へ寄せ、どこにも無ければ外す
+  function reshape(R, h) {
+    const a = dimOf(R.h), b = dimOf(h), k = b.L / a.L, w = b.B / a.B, P = R.p.map(p => { const n = p.slice(); n[1] = Math.round(p[1] * k * 2) / 2; if (Math.abs(p[2]) > 1) n[2] = Math.round(p[2] * w * 2) / 2; return n; }); if (R.free) return [{ ...R, h, p: P }, []];
+    const { K, ord } = field({ ...R, h, p: P }), off = new Set(), at = (key, x, z, r) => test(K, key, x, z, r, wzOf(h, key, x));
+    for (const i of ord) {
+      const [key, x, z, r, m] = P[i], r2 = (4 - r) % 4; if (at(key, x, z, r).err || m && at(key, x, -z, r2).err) { const s = spot(K, h, key, x, m || Math.abs(z) > 1 ? [z, ...side(h, x).map(v => v * Math.sign(z))] : 0, r, m, 60); if (!s) { off.add(i); continue; } P[i] = s; }
+      const [, X, Z] = P[i], q = wzOf(h, key, X), y = at(key, X, Z, r).y, y2 = m ? at(key, X, -Z, r2).y : 0; lay(K, i, key, X, Z, r, q, y); if (m) lay(K, i, key, X, -Z, r2, q, y2);
+    }
+    return [{ ...R, h, p: P.filter((_, i) => !off.has(i)) }, R.p.filter((_, i) => off.has(i)).map(p => p[0])];
+  }
   // i 番の上に載っている装備の番号
   function riders(R, i, Q = solve(R)) {
     const [key, a, b, c, e] = R.p[i], it = ITEM[key], o = Q.out[i]; if (!it.blk && !it.hou) return []; const { K } = field({ ...R, p: [R.p[i]] }, 0), { nx, nz, cx, cz } = K.H; lay(K, 0, key, a, b, c, o.wz, o.y); if (e) lay(K, 0, key, a, -b, (4 - c) % 4, o.wz, o.y2);

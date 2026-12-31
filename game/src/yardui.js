@@ -30,11 +30,11 @@
   // ───────── 選んだ物を適用した設計。確定はしない
   const keyOf = c => c.q ? F.key('gun', c.q) : c.n > 1 ? `${c.key}*${c.n}` : c.key;
   function plan() {
-    X = null; if (!C) return; const c = C, N = { ...R, p: R.p.map(p => p.slice()) }; let ix = -1, bad = null;
+    X = null; if (!C) return; const c = C, N = { ...R, p: R.p.map(p => p.slice()) }; let ix = -1, bad = null, off = [];
     if (c.k === 'p') { const key = keyOf(c); if (c.how === 'swap') { const s = Yard.swapAt(R, c.i, key, Q); ix = c.i; if (s) N.p[ix] = s; else { N.p[ix] = [key, ...R.p[ix].slice(1)]; bad = '元の位置に収まらない'; } } else { const s = Yard.seek(R, key, Q); ix = N.p.length; N.p.push(s || [key, 0, 0, 0, 0]); if (!s) bad = '搭載できる場所がない'; } }
-    else if (c.k === 'i') { N.p.splice(c.i, 1); } else if (c.k === 'h' || c.k === 'd' && JSON.stringify(c.q) !== c.s) Object.assign(N, Yard.reshape(R, c.k === 'h' ? c.h : F.hkey(c.q)));
+    else if (c.k === 'i') { N.p.splice(c.i, 1); } else if (c.k === 'h' || c.k === 'd' && JSON.stringify(c.q) !== c.s) { const [S, L] = Yard.reshape(R, c.k === 'h' ? c.h : F.hkey(c.q)); Object.assign(N, S); off = L; }
     else if (c.k === 'e') N.en = [c.id, c.n]; else if (c.k === 'a') N.a = c.v; else if (c.k === 'r') { if (ARS[c.v][2]) N.ar = { ...ARS[c.v][2] }; else delete N.ar; } else if (c.k === 'o') N.o = optOn(c.id) ? R.o.filter(k => k !== c.id) : [...(R.o || []).filter(k => !sameO(k, c.id)), c.id];
-    X = { ...work(N), ix, bad };
+    X = { ...work(N), ix, bad, off };
   }
   // 選ぶ。形の読み込みが要る物は、読んでから
   async function pick(c) { if (G) return; const n = visit; if (c && c.k === 'p' && !await part(keyOf(c)) || c && c.k === 'h' && !await ready(null, { ...R, h: c.h, p: [] }) || n !== visit) return; C = c; spec = 0; plan(); refresh(); }
@@ -116,7 +116,7 @@
     const sub = [g && A.NAT[g.c], g && g.y ? `${g.y} 年` : '', c.k === 'i' ? posOf(R.p[c.i]) : ''].filter(Boolean).join('　'), L = order(Perf.dif(P0, X.P)), extra = X.O.errs.filter(e => !now.includes(e)), opt = [];
     if (c.k === 'p' && !c.q && A.muls(c.key).length > 1) opt.push(seg('セル数', A.muls(c.key).map(n => [n, String(ITEM[c.key].mod * n)]), c.n, n => { C = { ...c, n }; plan(); refresh(); }), c.i >= 0 ? null : el('small', { textContent: 'セル' })); if (c.k === 'e' && A.ENG[c.id].max > 1) opt.push(seg('基数', [...Array(A.ENG[c.id].max)].map((_, i) => [i + 1, String(i + 1)]), c.n, n => { C = { ...c, n }; plan(); refresh(); }), el('small', { textContent: '基' }));
     if (c.k === 'p' && c.i >= 0) opt.push(seg('搭載方法', [['swap', '換装'], ['add', '追加']], c.how, how => { C = { ...c, how }; plan(); refresh(); }, k => k === 'add' && it.kd === 'b'));
-    const note = c.k === 'p' && c.how === 'swap' ? `${itemName(R.p[c.i][0])} と交換` : c.k === 'i' ? '撤去した場合' : '';
+    const note = c.k === 'p' && c.how === 'swap' ? `${itemName(R.p[c.i][0])} と交換` : c.k === 'i' ? '撤去した場合' : X.off.length ? `収まらないため撤去　${X.off.slice(0, 2).map(itemName).join('、')}${X.off.length > 2 ? `　ほか ${X.off.length - 2} 点` : ''}` : '';
     pn.className = 'ypn'; put(pn, el('div', { className: 'yh' }, el('b', { textContent: title }), g ? txt(spec ? '性能' : '諸元', () => { spec = spec ? 0 : 1; panel(); }, 'sp') : null), opt.length || sub || note ? el('div', { className: 'yo' }, opt, note ? el('small', { textContent: note }) : null, sub && opt.length < 3 ? el('small', { className: 'nt', textContent: sub }) : null) : null, warn(X.bad ? [X.bad, ...extra] : extra), el('div', { className: 'ysc' }, spec && g ? specs(key) : L.length ? Perf.table(P0, X.P, L) : el('p', { className: 'yno', textContent: '性能の変化なし' })));
   }
   const warn = E => E.length ? el('p', { className: 'yer', textContent: E.slice(0, 2).join('　') + (E.length > 2 ? `　ほか ${E.length - 2} 件` : '') }) : null;
@@ -124,10 +124,12 @@
   function foot() {
     const n = X && C && C.k !== 'i' ? X.O : O, g = (t, a, b) => { const v = b ?? a; return el('p', { className: v > 1 ? 'er' : v > .92 ? 'wa' : '' }, el('b', { textContent: t }), el('u', { textContent: num(v * 100) }), el('i', { style: `--a:${clamp(a, 0, 1) * 100}%;--v:${clamp(v, 0, 1) * 100}%` })); }, w = o => o.gen ? o.use / o.gen : 0, lock = C && C.k === 'p' ? lockIt(C.q ? keyOf(C) : C.key) : C && C.k === 'h' ? lockOf(HULL[C.h][0]) || HULL[C.h][5] && lockOf(25) : C && C.k === 'e' ? lockOf(A.ENG[C.id].un) : C && C.k === 'o' ? lockOf(Gear.OPT[C.id][2]) : C && C.k === 'a' ? lockOf(Yard.ARM[C.v][2]) : C && C.k === 'r' ? lockOf(ARS[C.v][3] || 0) : null;
     const go = (t, f) => { const b = plate(t, f, 'pri'); if (C.k === 'd' && JSON.stringify(C.q) === C.s) b.disabled = true; if (lock) { b.disabled = true; b.firstChild.textContent = lock; } return b; }, c = C, act = !c ? [plate('この艦を使用', use, 'pri'), plate('試航', trial)] : c.k === 'p' ? c.how === 'swap' && !X.bad ? [go('換装', () => { change(X.R); Snd.play('clunk'); }), lock ? null : plate('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.i))] : [go('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.how === 'swap' ? c.i : -1))]
-      : c.k === 'i' ? [plate('移設', () => place(R.p[c.i][0], R.p[c.i], c.i, 1), 'pri'), plate('複製', dup), plate('撤去', () => { change(X.R); Snd.play('tick'); }, 'red')] : c.k === 'o' ? [go(optOn(c.id) ? '撤去' : (R.o || []).some(k => sameO(k, c.id)) ? '換装' : '搭載', done)] : [go(c.k === 'e' ? '換装' : '変更', done)];
+      : c.k === 'i' ? [plate('移設', () => place(R.p[c.i][0], R.p[c.i], c.i, 1), 'pri'), plate('複製', dup), plate('撤去', () => { change(X.R); Snd.play('tick'); }, 'red')] : c.k === 'o' ? [go(optOn(c.id) ? '撤去' : (R.o || []).some(k => sameO(k, c.id)) ? '換装' : '搭載', done)] : c.k === 'h' ? [go('船体のみ', done), lock ? null : plate('標準装備', std)] : [go(c.k === 'e' ? '換装' : '変更', done)];
     put(ft, el('div', { className: 'ygz' }, g('重量', O.load, n.load), g('重心', O.kg, n.kg), g('電力', w(O), w(n))), el('div', { className: 'act' + (act.length > 2 ? ' t3' : '') }, act));
   }
   const done = () => { change(X.R); Snd.play('clunk'); };
+  // 選んだ船体に替えて、装備も、その船体の実艦の兵装で組み直す
+  async function std() { const B0 = { ...Yard.blankRec(slot), h: C.h, n: R.n }; let N; for (const k of ['c', 'free']) if (R[k]) B0[k] = R[k]; B0.en = Yard.fitEng(B0) || undefined; if (!await ready(async () => { N = await Yard.auto(B0); await Yard.need0(Yard.needOf(N)); }, B0)) return; change(N); Snd.play('clunk'); }
   function dup() { const p = R.p[C.i], s = Yard.seek(R, p[0], Q); place(p[0], s || [p[0], p[1] - 4, p[2], p[3], p[4]]); }
   function refresh(full) { if (!R) return; head(); cats(); list(full); panel(); foot(); aim(); }
   function back() { if (G) return closePlace(1); if (C) { C = X = null; return refresh(); } leave(); UI.title(); }
