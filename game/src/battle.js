@@ -45,7 +45,7 @@ const Battle = (() => {
   const TK = () => 1 + .125 * Math.min(2, B.coN || 0), NC = () => M.id !== 'csg';
   function wound(dmg, x, y, z, what, kd = 'sh') { if (B.over || B.cine || B.ins || B.tEnd || B.fin) return; if (NC()) dmg *= TK(); dmg *= (1 - (P.c.arm[kd] || 0)); if (P.s.d.yd?.ar) dmg *= YArm.hit(P.s.d.yd, clamp(((x - P.x) * Math.cos(P.h) + (z - P.z) * Math.sin(P.h)) / P.L, -.5, .5), kd); dmg *= DF().dm * (M.soft || 1) * (P.air ? .75 : 1); /* 空母は大きくて弾をよけられない */ P.hp -= dmg; B.took += dmg; const by = (what || kd) + (dmg > 60 ? '直撃' : ''); B.by[by] = (B.by[by] || 0) + dmg | 0; P.s.mat.userData.u.uHit.value = .35; UI.hurt(Math.min(1, dmg / 90)); W.shake = Math.max(W.shake, clamp(dmg / 50, .2, 1.8)); Snd.hurt(dmg); SY.casualty(dmg, x, z, kd); if (P.hp <= 0 && M.sunk?.(P)) return; if (P.hp <= 0) { P.hp = 0; fx.boom(P.x, 8, P.z, 3); Snd.at('boom', P.x, P.z, 3); lines([['応急指揮所', '艦橋、応急指揮所。浸水、止められない。これ以上は持ちません。'], [O, '総員、離艦。総員、離艦！']]); fail(what || '自艦は沈没した', 1); } }
   const FF = () => Mob.S.length ? F.concat(Mob.S) : F;
-  function hitF(f, dmg, x, y, z) { if (f.dead || B.over || B.cine) return; if (P.air) dmg *= .55; /* 空母は味方のそばで盾になれないので、味方の受ける傷を軽くする */ if (f.mob) return Mob.hit(f, dmg, x, y, z); f.hp -= dmg; f.s.mat.userData.u.uHit.value = .3; M.hitF?.(f, dmg); if (f.fires.length < 3 && Math.random() < .3) f.fires.push([rnd(-.35, .35) * f.L, 9, 0, .9]); if (f.hp <= 0 && f.nm) { f.hp = 1; f.dead = f.lv = 1; f.dt = 0; fx.boom(f.x, 9, f.z, 2); Snd.at('boom', f.x, f.z, 2); M.lostF?.(f); return; } if (f.hp <= 0) { f.hp = 0; f.dead = 1; f.dt = 0; f.pz = rnd(-1, 1); fx.boom(f.x, 9, f.z, 3); Snd.at('boom', f.x, f.z, 3); M.lostF?.(f); } }
+  function hitF(f, dmg, x, y, z) { if (f.dead || B.over || B.cine) return; if (P.air) dmg *= .45; /* 空母は味方のそばで盾になれないので、味方の受ける傷を軽くする */ if (f.mob) return Mob.hit(f, dmg, x, y, z); f.hp -= dmg; f.s.mat.userData.u.uHit.value = .3; M.hitF?.(f, dmg); if (f.fires.length < 3 && Math.random() < .3) f.fires.push([rnd(-.35, .35) * f.L, 9, 0, .9]); if (f.hp <= 0 && f.nm) { f.hp = 1; f.dead = f.lv = 1; f.dt = 0; fx.boom(f.x, 9, f.z, 2); Snd.at('boom', f.x, f.z, 2); M.lostF?.(f); return; } if (f.hp <= 0) { f.hp = 0; f.dead = 1; f.dt = 0; f.pz = rnd(-1, 1); fx.boom(f.x, 9, f.z, 3); Snd.at('boom', f.x, f.z, 3); M.lostF?.(f); } }
   function fail(why, own) { if (B.over || B.tEnd || B.fin) return; B.over = 1; B.ot = 0; B.win = 0; B.wy = why; B.own = own; Snd.music(null); }
   function blast(x, z, r, dmg, own) { if (own) { for (const e of E) { if (e.dead || e === Y) continue; const d = Math.hypot(e.x - x, e.z - z) - e.L * .22 * e.sc; if (d < r) hurt(e, dmg * .6 * (1 - Math.max(0, d) / r), x, 4, z); } } }
 
@@ -258,11 +258,13 @@ const Battle = (() => {
   // 目標からも敵からも味方からも遠い所へ走り続けている時は、戻る方位を知らせる（勝ち負けは変えない）
   function stray(dt) {
     if ((B.sy = (B.sy ?? 4) - dt) > 0) return; B.sy = 2; if (B.fin || B.tEnd || B.cine || M.quiet === 1 && B.t < 20) return;
-    const mk = M.marks ? M.marks() : [], g = mk.find(m => m.br || m.ar), l = [...E.filter(e => !e.dead && !e.gone && !e.tru), ...F.filter(f => !f.dead && !f.gone && !f.hide), ...mk].map(e => [e.x, e.z]).filter(a => a.every(Number.isFinite)); if (!l.length) return; // 作戦の ap() は使わない（試験の自動操縦用で、ねらいや引き金を書き換える物がある）
-    const n = l.reduce((a, b) => Math.hypot(b[0] - P.x, b[1] - P.z) < Math.hypot(a[0] - P.x, a[1] - P.z) ? b : a), d = Math.hypot(n[0] - P.x, n[1] - P.z); let far = d > 5600;
-    // 味方が付いてくる作戦では、行き先の印から離れていくかどうかでも見る
-    if (g) { const q = Math.hypot(g.x - P.x, g.z - P.z), k = (g.n || '').replace(/\d+/g, ''); if (B.sg !== k) { B.sg = k; B.sm = q; } B.sm = Math.min(B.sm, q); if (q > 5600 && q > B.sm + 2600) far = true; } if (!far) { B.sn = 0; return; }
-    if ((B.sn = (B.sn || 0) + 1) < 5 || B.t < (B.st2 || 0)) return; B.st2 = B.t + 45; UI.tip('目標から離れすぎている。レーダーの印の方へ戻る'); say('操舵員', `目標から離れています。方位 ${tb(...(g ? [g.x, g.z] : n))} で戻れます。`);
+    // 画面の印で見る。作戦の ap() は、試験の自動操縦用で、ねらいや引き金を書き換える物があるので呼ばない。付いてくる敵機は、近くにいる物に数えない
+    const ok = e => !e.dead && !e.gone && Number.isFinite(e.x + e.z), D = e => Math.hypot(e.x - P.x, e.z - P.z), mk = (M.marks ? M.marks() : []).filter(ok), g = mk.find(m => (m.br || m.ar) && !m.nf), foe = E.filter(e => ok(e) && !e.tru && e.k !== 'a'), l = [...foe, ...F.filter(f => ok(f) && !f.hide), ...mk]; if (!l.length) return;
+    const n = l.reduce((a, b) => D(b) < D(a) ? b : a); let far = D(n) > 5600;
+    // 味方が付いてくる作戦では、行き先の印から離れていくかどうかでも見る。印が別の所へ移った時は測り直し、敵の艦が近くにいる間は見ない
+    if (g) { const q = D(g), k = (g.n || '').replace(/\d+/g, ''); if (!B.sg || B.sg.k !== k || Math.hypot(g.x - B.sg.x, g.z - B.sg.z) > 500) B.sg = { k, m: q }; Object.assign(B.sg, { x: g.x, z: g.z, m: Math.min(B.sg.m, q) }); if (q > 5600 && q > B.sg.m + 2600 && !foe.some(e => D(e) < 3600)) far = true; }
+    if (!far) { B.sn = 0; return; }
+    if ((B.sn = (B.sn || 0) + 1) < 5 || B.t < (B.st2 || 0)) return; B.st2 = B.t + 45; const to = g || n; UI.tip('目標から離れすぎている。レーダーの印の方へ戻る'); say('操舵員', `目標から離れています。方位 ${tb(to.x, to.z)} で戻れます。`);
   }
   function heal() { if (!B || B.over || B.cine || P.heals < 1 || (P.hp >= P.max && !SY.list().length)) return; P.heals--; P.hp = Math.min(P.max, P.hp + P.max * .38); SY.mend(); Snd.play('ok'); UI.mark('応急修理'); chat('heal', 20, '応急指揮所', ['破孔、閉塞よし。排水終わり。', '火災、鎮火。全力発揮できます。']); }
   function skip() { const C = B && B.cine; if (C && C.talk) return UI.next(); if (!C || C.t < .8 || C.hold) return; C.t = C.T; }

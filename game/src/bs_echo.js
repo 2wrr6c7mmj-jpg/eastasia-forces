@@ -271,7 +271,7 @@ const BsEcho = (K, Q) => {
       if (e) view(2.2 + C.t * 0.02, VW() < VH() ? 400 : 330, 22, 12);
     },
   };
-  const marks = () => (o.port && live() && !e.dead ? [{ x: o.port.x, z: o.port.z, y: 60, n: o.port.n || '港', c: '#7fd0ff', ar: V.length ? 1 : 0 }] : []);
+  const marks = () => (o.port && live() && !e.dead ? [{ x: o.port.x, z: o.port.z, y: 60, n: o.port.n || '港', c: '#7fd0ff', ar: V.length ? 1 : 0, nf: 1 }] : []); // nf：行き先ではない印
   const tag = (t) => t === e && t.open > 0 && '横腹の扉が開いた', broke = () => {};
   return {
     spawn, step, broke, marks, tag, CINE, clear, FORM: STEP,

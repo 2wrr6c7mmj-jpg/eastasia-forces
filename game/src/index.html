@@ -129,7 +129,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #hud.hnt #dmg{bottom:calc(var(--Bt) + var(--py) - 8px + var(--xh,32px))}.land #hud.hnt #dmg{bottom:calc(var(--sb) + 168px)}.land #hud.csg.hnt #dmg{bottom:calc(var(--sb) + 160px)}
 @media (max-width:374px){#app:not(.land) #hud:not(.ins) #spr{grid-template-columns:minmax(0,1fr);bottom:calc(var(--sb) + 160px)}#app:not(.land) #hud:not(.ins) #spr .a{display:flex;align-items:baseline;gap:9px}#app:not(.land) #hud:not(.ins) #spr .a .num{font-size:24px}#app:not(.land) #hud:not(.ins) #spr .b{border-left:0;padding-left:0}#app:not(.land) #hud:not(.ins) #spr .b b{font-size:16px}}
 /* ヒントが出ている間、故障の一覧はその上に出す（行が増えると上へ伸びるので、下に置くとヒントに重なる） */
-#app:not(.land) #hud:not(.csg):not(.pick) #tip:not(:empty)~#dmg{bottom:calc(50% - 142px)}#app.short:not(.land) #hud:not(.csg):not(.pick) #tip:not(:empty)~#dmg{bottom:calc(50% - 112px)}
+#app:not(.land) #hud:has(#mk.lg:not(:empty)) #dmg{visibility:hidden}@media (max-width:340px){#app:not(.land) #hud:has(#mk:not(:empty)) #dmg{visibility:hidden}}#app:not(.land) #hud:not(.csg):not(.pick) #tip:not(:empty)~#dmg{bottom:calc(50% - 142px)}#app.short:not(.land) #hud:not(.csg):not(.pick) #tip:not(:empty)~#dmg{bottom:calc(50% - 112px)}
 /* 戦闘機を操っている間、結果の帯は、加速・減速のボタンに重ならない上の方へ */
 #app:not(.land) #hud.m-jet:not(.ins) #spr{bottom:auto;top:calc(var(--ty) + 100px)}
 /* 設計室 */
