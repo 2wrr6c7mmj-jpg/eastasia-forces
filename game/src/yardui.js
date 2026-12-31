@@ -1,5 +1,6 @@
 // ═════════ 設計室の画面。左で区分と装備を選び、右で艦の立体と性能の増減を見る。載せる場所は「位置決め」で決める
 // 決まり：装備は、選んだだけでは載らない。「搭載」「換装」「撤去」を押した時だけ設計が変わる。ほかの装備を勝手に動かさない
+// 一覧は、種類の札・並べ替え・絞り込みで選び出す（札と項目の表は arsenal.js の TABS と Pick）
 (() => {
   const { el, ITEM, HULL, sprite, stamp } = Yard, A = Arsenal, F = YForm, { clamp } = W, $ = i => document.getElementById(i), U = () => UI.yd, DEG = 57.2958, T3 = THREE;
   const box = el('div', { id: 'yard', className: 'scr', hidden: true }); $('app').insertBefore(box, $('fd'));
@@ -12,7 +13,7 @@
 
   // ───────── 設計を変える
   const work = N => { const [Q, O] = Yard.seal(N); return { R: N, Q, O, P: Perf.yard(N, O) }; };
-  function fix() { ({ Q, O, P: P0 } = work(R)); Yard.slots()[slot] = R; Yard.reg(); U().save(); }
+  function fix() { ({ Q, O, P: P0 } = work(R)); const k = JSON.stringify([R.h, R.p, R.o, R.en, R.e, R.ep, R.a, R.ar, R.free]); if (k !== trK) { trK = k; TR.clear(); } Yard.slots()[slot] = R; Yard.reg(); U().save(); }
   function change(N, keep) { hist.push(JSON.stringify({ ...R, q: 0 })); if (hist.length > 60) hist.shift(); R = N; if (!keep) C = null; fix(); refresh(1); }
   async function undo() { const s = hist.pop(); if (!s) return U().toast('これ以上は戻せません'); const N = JSON.parse(s); if (!await ready(null, N)) return void hist.push(s); R = N; C = null; if (G) closePlace(); fix(); refresh(1); }
 
@@ -20,6 +21,8 @@
   const TOPN = new Map(A.TOP.flatMap(([, L]) => L.map(([k, n]) => [k, n]))), itemName = k => TOPN.get(k) || ITEM[k]?.n || '', fullName = k => A.full(k) || itemName(k), cells = k => { const i = ITEM[k]; return i && i.N ? `${i.mod * i.N} セル` : ''; };
   const sideName = p => p[4] ? '両舷' : Math.abs(p[2]) < .4 ? '中心線' : p[2] > 0 ? '右舷' : '左舷', fromBow = x => `艦首から ${num(Yard.dimOf(R.h).L / 2 - x, 1)} m`, posOf = p => `${fromBow(p[1])}　${sideName(p)}`;
   const inCat = k => { const i = ITEM[k]; return i ? i.cat || (i.fr === 'gun' ? 'gun' : i.fr === 'vls' || i.c === 'msl' ? 'sam' : 'top') : 'top'; }, lockOf = u => R.free || Yard.open(u) ? null : `作戦 ${u} の後に使用可`, lockIt = k => { const i = ITEM[k]; return R.free || Yard.hasIt(i) ? null : Yard.locked(i); };
+  // 装備の小見出し（どの札に入るかは、これで決まる）
+  const HEAD = new Map(A.TOP.flatMap(([h, L]) => L.map(([k]) => [k, h]))), FORM = { house: '甲板室（汎用）', brg: '艦橋（汎用）', mast: 'マスト', stack: '煙突（汎用）', hangar: '格納庫・甲板（汎用）', pad: '格納庫・甲板（汎用）', gun: '設計' }, KD = { b: '艦橋', f: '煙突', h: '格納庫', p: '甲板室' }, headOf = key => { const k = A.baseOf(key), i = ITEM[k]; return !i ? '' : i.blk ? `${KD[i.kd]}（${Yard.BLK[k][0].startsWith('JP') ? '日本' : '外国'}の艦）` : HEAD.get(k) || (i.fr ? FORM[i.fr] : i.sub) || ''; };
   const optOn = id => (R.o || []).includes(id), sameO = (a, b) => { const x = Gear.OPT[a], y = Gear.OPT[b]; return a === b || !!(x && y && x[7] && x[7] === y[7]); };
 
   // 装甲：厚さは 0・25・50・100・150・200・300 mm の番号
@@ -29,59 +32,122 @@
 
   // ───────── 選んだ物を適用した設計。確定はしない
   const keyOf = c => c.q ? F.key('gun', c.q) : c.n > 1 ? `${c.key}*${c.n}` : c.key;
-  function plan() {
-    X = null; if (!C) return; const c = C, N = { ...R, p: R.p.map(p => p.slice()) }; let ix = -1, bad = null, off = [];
+  function planOf(c) {
+    const N = { ...R, p: R.p.map(p => p.slice()) }; let ix = -1, bad = null, off = [];
     if (c.k === 'p') { const key = keyOf(c); if (c.how === 'swap') { const s = Yard.swapAt(R, c.i, key, Q); ix = c.i; if (s) N.p[ix] = s; else { N.p[ix] = [key, ...R.p[ix].slice(1)]; bad = '元の位置に収まらない'; } } else { const s = Yard.seek(R, key, Q); ix = N.p.length; N.p.push(s || [key, 0, 0, 0, 0]); if (!s) bad = '搭載できる場所がない'; } }
     else if (c.k === 'i') { N.p.splice(c.i, 1); } else if (c.k === 'h' || c.k === 'd' && JSON.stringify(c.q) !== c.s) { const [S, L] = Yard.reshape(R, c.k === 'h' ? c.h : F.hkey(c.q)); Object.assign(N, S); off = L; }
     else if (c.k === 'e') N.en = [c.id, c.n]; else if (c.k === 'a') N.a = c.v; else if (c.k === 'r') { if (ARS[c.v][2]) N.ar = { ...ARS[c.v][2] }; else delete N.ar; } else if (c.k === 'o') N.o = optOn(c.id) ? R.o.filter(k => k !== c.id) : [...(R.o || []).filter(k => !sameO(k, c.id)), c.id];
-    X = { ...work(N), ix, bad, off };
+    return { ...work(N), ix, bad, off };
   }
+  const plan = () => { X = C ? planOf(C) : null; };
   // 選ぶ。形の読み込みが要る物は、読んでから
-  async function pick(c) { if (G) return; const n = visit; if (c && c.k === 'p' && !await part(keyOf(c)) || c && c.k === 'h' && !await ready(null, { ...R, h: c.h, p: [] }) || n !== visit) return; C = c; spec = 0; plan(); refresh(); }
-  async function part(key) { const s = (ITEM[key]?.t || '').split(':'); if (!'gs'.includes(s[0]) || !s[0] || W.MOD[s[1]]) return true; return ready(() => Yard.need0([s[1]])); }
-  const pickPart = i => { const c = inCat(R.p[i][0]); if (c !== cat) { cat = c; C = null; refresh(1); } pick({ k: 'i', i }); };
+  async function pick(c) { if (G) return; const n = visit; if (c && c.k === 'p' && !await part(keyOf(c)) || c && c.k === 'h' && !await ready(null, { ...R, h: c.h, p: [] }) || n !== visit) return; C = c; spec = 0; menu = ''; plan(); refresh(); }
+  // 形の元になる艦のうち、まだ読んでいない物
+  const lack = key => { const s = (ITEM[key]?.t || '').split(':'); return s[0].length === 1 && 'gs'.includes(s[0]) && !W.MOD[s[1]] ? s[1] : null; };
+  async function part(key) { const s = lack(key); return !s || ready(() => Yard.need0([s])); }
+  // 搭載中の 1 つを選ぶ（立体を押した時も）。一覧でその装備が見えるように、札を合わせる
+  const pickPart = i => { const c = inCat(R.p[i][0]), new1 = c !== cat, h = headOf(R.p[i][0]); if (new1) { cat = c; C = null; if (S3) S3.tag = null; } const v = vs(), t = Pick.tabOf(cat, h), was = v.tab; if (v.tab && v.tab !== t) v.tab = t; if (new1 || v.tab !== was) refresh(1); pick({ k: 'i', i }); };
   // 一覧の装備を押した時：同じ区分に搭載済みの物が 1 種類なら換装、無ければ追加
-  function choose(key) {
+  function fitOf(key) {
     const it = ITEM[key], mine = R.p.map((p, i) => i).filter(i => { const j = ITEM[R.p[i][0]]; return j && (it.kd === 'b' ? j.kd === 'b' : j.cat === it.cat && j.c === it.c && !!j.side === !!it.side && (j.ax || '') === (it.ax || '')); }), i = mine[0] ?? -1, same = R.p.findIndex(p => A.baseOf(p[0]) === key), mul = same >= 0 ? ITEM[R.p[same][0]].N || 1 : it.mod === 8 ? 2 : 1;
-    pick({ k: 'p', key, n: A.muls(key).includes(mul) ? mul : 1, i, how: i >= 0 && same < 0 && (it.kd === 'b' || mine.length === 1) ? 'swap' : 'add' });
+    return { k: 'p', key, n: A.muls(key).includes(mul) ? mul : 1, i, how: i >= 0 && same < 0 && (it.kd === 'b' || mine.length === 1) ? 'swap' : 'add' };
   }
+  const choose = key => pick(fitOf(key));
 
-  // ───────── 一覧
-  const row = (o, c) => { const lk = o.lock, b = el('button', { className: 'yi' + (lk ? ' lk' : '') + (o.on ? ' eq' : '') + (o.err ? ' er' : ''), 'data-id': o.id, on: { click: tap(() => sel(o.id, c)) } }, el('b', { textContent: o.n }), el('small', { textContent: o.err || lk || o.s || '' }), o.on ? el('i', { textContent: o.on }) : null); return b; };
+  // ───────── 一覧の中身。行は { id, n 名, s 2 行目（関数なら、重ねて出さない諸元を渡して作る）, on 札, lock まだ使えない理由, err, c 選んだ時の中身（関数なら、押した時に決める）, t 裏の計算で載せてみる中身, now 使用中の物, h 小見出し, key 台帳の鍵, w 国, ct 費用, m 重さ … 並べ替えに使う値 }
   const idOf = c => !c ? '' : c.k === 'p' ? c.q ? 'free' : 'p:' + c.key : c.k === 'i' ? 'i:' + c.i : c.k === 'h' ? 'h:' + c.h : c.k === 'e' ? 'e:' + c.id : c.k === 'o' ? 'o:' + c.id : c.k + ':' + (c.v ?? '');
   const sel = (id, c) => idOf(C) === id ? pick(null) : typeof c === 'function' ? c() : pick(c);
   const mounted = c => R.p.map((p, i) => [p, i]).filter(([p]) => inCat(p[0]) === c), count = key => R.p.reduce((n, p) => n + (A.baseOf(p[0]) === key ? p[4] ? 2 : 1 : 0), 0);
-  const partRow = key => { const n = count(key), it = ITEM[key]; return row({ id: 'p:' + key, n: itemName(key), s: A.line(key, it.cat) || it.d || '', lock: lockIt(key), on: n ? n > 1 ? `搭載中 ${n}` : '搭載中' : '' }, () => choose(key)); };
-  const optRow = id => { const q = Gear.OPT[id], it = q[8] || {}; return row({ id: 'o:' + id, n: q[0], s: (it.kit ? A.line(it.kit, 'in') : '') || q[1], lock: lockOf(q[2]), on: optOn(id) ? '搭載中' : '' }, { k: 'o', id }); };
+  const factOf = key => { const k = A.baseOf(key), it = ITEM[k], g = A.db(k); return { h: headOf(k), key: k, w: it.blk ? Yard.BLK[k][0].slice(0, 2) : g?.c, ct: it.ct, m: g?.m || it.m || null, cal: g ? Pick.spec(k, ['口径'])?.[0] : it.cal || it.q?.cal, ex: it.ex && O.ex[1] ? Math.round(it.ex / O.ex[1] * 100) : null }; };
+  const partRow = key => { const n = count(key), it = ITEM[key]; return { ...factOf(key), id: 'p:' + key, n: itemName(key), s: skip => A.line(key, it.cat, skip) || it.d || '', lock: lockIt(key), on: n ? n > 1 ? `搭載中 ${n}` : '搭載中' : '', c: () => choose(key), t: () => fitOf(key) }; };
+  const optRow = (h, id) => { const q = Gear.OPT[id], it = q[8] || {}, g = it.kit && A.db(it.kit), on = optOn(id), c = { k: 'o', id }; return { id: 'o:' + id, h, key: it.kit, w: g?.c, ct: it.abs ? q[3] : Math.round(q[3] * Math.pow(O.d.D / 5000, .55)), m: g?.m || (it.abs ? q[4] : Math.round(q[4] * O.d.D)), n: q[0], s: skip => (it.kit ? A.line(it.kit, 'in', skip) : '') || q[1], lock: lockOf(q[2]), on: on ? '搭載中' : '', now: on, c, ...(on ? {} : { t: () => c }) }; };
   const Uq = { base: '', gap: 14, stern: 0, st: 0, fl: 4, fat: 0, n: 0, bow: 1 }, hq = () => { if (F.free(R.h)) return F.hread(R.h); const d = Yard.dimOf(R.h); return { base: R.h, L: Math.round(d.L), B: d.B, F: d.F, n: 0 }; }, dims = d => `${num(d.L, d.L % 1 ? 1 : 0)} × ${num(d.B, 1)} m　${num(d.D)} t　${num(d.kn, 0)} kt`;
+  // 小見出しの入れ物。並びは札の表の順
+  const bins = c => { const S = new Map(A.TABS[c].flatMap(t => t[1]).map(h => [h, []])); return { S, add: (h, ...r) => S.has(h) ? S.get(h).push(...r) : S.set(h, r) }; };
   function groups() {
-    const L = [], put = (h, a) => a.length && L.push([h, a]), M = mounted(cat); if (M.length) put('搭載中', M.map(([p, i]) => row({ id: 'i:' + i, n: itemName(p[0]) + (cells(p[0]) ? ` ${cells(p[0])}` : ''), s: posOf(p), err: Q.out[i].err }, () => pickPart(i))));
-    { const B = R.p.map((p, i) => [ITEM[p[0]], i]).filter(([t]) => t.blk && (cat === 'rad' ? t.rad > 1 : cat === 'ssm' ? t.tube : 0)); if (B.length) put('上部構造と一体', B.map(([t, i]) => row({ id: 'b:' + i, n: t.n, s: t.d }, () => pickPart(i)))); }
+    const L = [], put = (h, a) => { a = a.filter(Boolean); if (a.length) L.push([h, a.map(r => ({ h, cat, ...r }))]); }, M = mounted(cat); put('搭載中', M.map(([p, i]) => ({ ...factOf(p[0]), id: 'i:' + i, n: itemName(p[0]) + (cells(p[0]) ? ` ${cells(p[0])}` : ''), s: posOf(p), err: Q.out[i].err, now: 1, c: () => pickPart(i) })));
+    put('上部構造と一体', R.p.map((p, i) => [ITEM[p[0]], i, p[0]]).filter(([t]) => t.blk && (cat === 'rad' ? t.rad > 1 : cat === 'ssm' ? t.tube : 0)).map(([t, i, k]) => ({ id: 'b:' + i, h: cat === 'ssm' ? '超音速' : /固定平面/.test(t.d) ? '固定平面（4 面）' : '対空捜索（回転式）', w: Yard.BLK[k][0].slice(0, 2), n: t.n, s: t.d, now: 1, c: () => pickPart(i) })));
     if (cat === 'hull') {
-      const d = Yard.dimOf(R.h), base = F.free(R.h) ? F.hread(R.h).base : R.h, fr = F.hkey({ ...Uq, ...hq(), base: '' }), own = base || 'free'; put('寸法', [row({ id: 'd:', n: '船体の寸法', s: dims(d) }, () => { const q = hq(); pick({ k: 'd', q, s: JSON.stringify(q) }); })]);
-      put('船型', [row({ id: 'h:' + fr, n: '自由船型', s: '艦首・艦尾・甲板・船体数を指定', on: own === 'free' ? '使用中' : '' }, { k: 'h', h: fr }), ...Object.keys(HULL).map(h => row({ id: 'h:' + h, n: HULL[h][2], s: dims(Yard.dimOf(h)), lock: lockOf(HULL[h][0]) || HULL[h][5] && lockOf(25), on: own === h ? '使用中' : '' }, { k: 'h', h }))]);
-      put('船体構造', Yard.ARM.map((a, v) => v < 3 || R.a === v ? row({ id: 'a:' + v, n: HARD[v][0], s: HARD[v][1], lock: lockOf(a[2]), on: (R.a || 0) === v ? '使用中' : '' }, { k: 'a', v }) : null).filter(Boolean)); put('装甲', ARS.map((a, v) => row({ id: 'r:' + v, n: a[0], s: a[1], lock: lockOf(a[3] || 0), on: arIx(R) === v ? '使用中' : '' }, { k: 'r', v })));
-    } else if (cat === 'top') { for (const [h, a] of A.TOP) put(h, a.map(([k]) => partRow(k))); for (const [kd, h] of [['b', '艦橋（実在艦）'], ['f', '煙突（実在艦）'], ['h', '後部構造・格納庫（実在艦）'], ['p', '甲板室（実在艦）']]) put(h, Object.keys(Yard.BLK).filter(k => Yard.BLK[k][6] === kd).map(partRow)); }
-    else if (cat === 'eng') { const p = O.pl; if (p.old) put('主機関', [row({ id: 'old', n: p.n, s: `${num(p.kr * 50 * Math.pow(O.d.D / 6500, 2 / 3) * Math.pow(O.d.kn / 30, 3))} MW 相当`, on: '使用中' }, null)]); const S = []; for (const k in A.ENG) { const e = A.ENG[k]; let g = S.find(q => q[0] === e.sub); if (!g) S.push(g = [e.sub, []]); g[1].push(row({ id: 'e:' + k, n: e.n, s: A.line(k, 'eng'), lock: lockOf(e.un), on: R.en && R.en[0] === k ? `使用中 ${R.en[1]}` : '' }, { k: 'e', id: k, n: R.en && R.en[0] === k ? R.en[1] : bestN(k) })); } for (const [h, a] of S) put(h, a); for (const [h, a] of A.list('eng')) put(h, a.map(partRow)); }
-    else if (cat === 'in') for (const [h, a] of Gear.OLIST) put(h, a.map(optRow));
-    else { if (cat === 'gun') put('設計', [row({ id: 'free', n: '砲塔の寸法を指定', s: '口径 40〜460 mm、1〜12 門' }, { k: 'p', q: { ...F.read('@gun/203/3/50/100').q, cal: Math.min(203, F.topOf('gun', 'cal', Yard.open)[0]) }, n: 1, i: -1, how: 'add' })]); for (const [h, a] of A.list(cat)) put(h, a.map(partRow)); if (cat === 'asw') { const S = []; for (const k in A.OPT) { const o = A.OPT[k][8]; let g = S.find(q => q[0] === o.sub); if (!g) S.push(g = [o.sub, []]); g[1].push(optRow(k)); } for (const [h, a] of S) put(h, a); } }
+      const d = Yard.dimOf(R.h), base = F.free(R.h) ? F.hread(R.h).base : R.h, fr = F.hkey({ ...Uq, ...hq(), base: '' }), own = base || 'free', f = Math.pow(d.D / 5000, .55), bud = h => !!R.free || O.ct > O.bud || O.ct - HULL[R.h][1] + HULL[h][1] <= O.bud;
+      put('寸法', [{ id: 'd:', n: '船体の寸法', s: dims(d), c: () => { const q = hq(); pick({ k: 'd', q, s: JSON.stringify(q) }); } }, { id: 'h:' + fr, n: '自由船型', s: '艦首・艦尾・甲板・船体数を指定', on: own === 'free' ? '使用中' : '', now: own === 'free', c: { k: 'h', h: fr } }]);
+      const ship = h => { const q = Yard.dimOf(h), x = HULL[h]; return { id: 'h:' + h, w: h[1] === ':' ? 'US' : h.slice(0, 2), key: h, L: q.L, D: q.D, kn: q.kn, ct: x[1], n: x[2], s: dims(q), lock: lockOf(x[0]) || x[5] && lockOf(25), on: own === h ? '使用中' : '', now: own === h, may: bud(h), c: { k: 'h', h } }; }, all = Object.keys(HULL).map(ship); put('船型（日本）', all.filter(r => r.w === 'JP')); put('船型（外国）', all.filter(r => r.w !== 'JP'));
+      put('船体構造', Yard.ARM.map((a, v) => { const c = { k: 'a', v }, on = (R.a || 0) === v; return v < 3 || on ? { id: 'a:' + v, n: HARD[v][0], s: HARD[v][1], ct: Math.round(a[3] * f), lock: lockOf(a[2]), on: on ? '使用中' : '', now: on, c, t: () => c } : null; })); put('装甲', ARS.map((a, v) => { const c = { k: 'r', v }, on = arIx(R) === v; return { id: 'r:' + v, n: a[0], s: a[1], lock: lockOf(a[3] || 0), on: on ? '使用中' : '', now: on, c, t: () => c }; }));
+    } else if (cat === 'top') { const { S, add } = bins('top'); for (const k of [...A.TOP.flatMap(q => q[1].map(a => a[0])), ...Object.keys(Yard.BLK)]) { const r = partRow(k); add(r.h, r); } for (const [h, a] of S) put(h, a); }
+    else if (cat === 'eng') {
+      const p = O.pl; if (p.old) put('主機関', [{ id: 'old', n: p.n, s: `${num(p.kr * 50 * Math.pow(O.d.D / 6500, 2 / 3) * Math.pow(O.d.kn / 30, 3))} MW 相当`, on: '使用中', now: 1, c: null }]);
+      const { S, add } = bins('eng'); for (const k in A.ENG) { const e = A.ENG[k], g = A.db(k), on = R.en && R.en[0] === k, c = { k: 'e', id: k, n: on ? R.en[1] : bestN(k) }; add(e.sub, { id: 'e:' + k, key: k, w: g?.c, ct: e.ct, m: g?.m || e.m, n: e.n, s: skip => A.line(k, 'eng', skip), lock: lockOf(e.un), on: on ? `使用中 ${R.en[1]}` : '', now: on, c, t: () => c }); } for (const [h, a] of A.list('eng')) add(h, ...a.map(partRow)); for (const [h, a] of S) put(h, a);
+    } else if (cat === 'in') for (const [h, a] of Gear.OLIST) put(h, a.map(id => optRow(h, id)));
+    else { if (cat === 'gun') put('設計', [{ id: 'free', n: '砲塔の寸法を指定', s: '口径 40〜460 mm、1〜12 門', c: { k: 'p', q: { ...F.read('@gun/203/3/50/100').q, cal: Math.min(203, F.topOf('gun', 'cal', Yard.open)[0]) }, n: 1, i: -1, how: 'add' } }]); const { S, add } = bins(cat); for (const [h, a] of A.list(cat)) add(h, ...a.map(partRow)); if (cat === 'asw') for (const k in A.OPT) { const h = A.OPT[k][8].sub; add(h, optRow(h, k)); } for (const [h, a] of S) put(h, a); }
     return L;
   }
   // 船体の基準の速力に届く、いちばん少ない基数
   const bestN = k => { const d = Yard.dimOf(R.h), e = A.ENG[k]; let b = 1; for (let n = 1; n <= e.max; n++) { b = n; if (Yard.plant({ en: [k, n] }, d).kr >= .92) break; } return b; };
 
+  // ───────── 選び出す：種類の札 → 絞り込み → 並べ替え。区分ごとに覚える（画面を開き直しても残り、ページを閉じると消える）
+  const VS = {}, vs = () => VS[cat] ||= { tab: '', key: '', dir: 1, nat: [], only: 0, shut: new Set() }, natName = w => A.NAT[w] || (cat === 'top' ? '汎用' : 'そのほか'); let menu = '', V0 = null;
+  // 絞り込みに合うか。使用中の物は「搭載できる物」に入れる。裏の計算がまだの物は、分かるまで残す
+  const fits = r => r.now ? true : r.lock || r.may === false ? false : TR.get(r.id)?.ok ?? true, gainOf = (r, k) => { if (r.now) return /^[ib]:/.test(r.id) ? null : [0, '±0', 0]; const t = TR.get(r.id); return t && k in t.P ? Perf.gain(k, P0[k], t.P[k]) : null; };
+  // ms：押した時に、この時間までは待たせて計算する（2 回目からは、ほとんどの場合に全部が間に合う）。残りは裏で続ける
+  function view(ms) {
+    const v = vs(), L = groups(), T = r => Pick.tabOf(cat, r.h), all = L.flatMap(([, a]) => a).filter(r => !v.tab || T(r) === v.tab), K = Pick.keys(cat, v.tab, all.filter(r => !/^[ib]:/.test(r.id))), k = K.find(q => q.id === v.key) || null, get = r => k.p ? gainOf(r, k.p) : Pick.val(r, k.id);
+    if (ms && (k?.p || v.only === 1)) { const t0 = performance.now(); for (const r of all) if (performance.now() - t0 > ms) break; else if (r.t) tryOn(r); }
+    const see = r => (!v.nat.length || v.nat.includes(r.w || '-')) && (!v.only || (v.only === 1 ? fits(r) : r.now)); let G = L.map(([h, a]) => [h, a.filter(r => (!v.tab || T(r) === v.tab) && see(r))]).filter(q => q[1].length); const wait = !!k?.p && all.some(r => r.t && !TR.has(r.id)), hid = all.filter(r => !see(r)).length;
+    if (k) { for (const [, a] of G) for (const r of a) r.v = get(r); const own = ([h]) => h === '搭載中' || h === '上部構造と一体', [a, b] = Pick.sort(G.filter(q => !own(q)).flatMap(q => q[1]), get, v.dir); G = [...G.filter(own), [`${k.n}　${v.dir > 0 ? k.up : k.dn}`, a], [k.p ? wait ? '計算中' : '変化を計算できない物' : '公表値なし', b.filter(r => r.key)], ['そのほか', b.filter(r => !r.key)]].filter(q => q[1].length); }
+    return { v, L, K, k, G, hid, wait, n: G.reduce((n, q) => n + q[1].length, 0) };
+  }
+  // 裏の計算：一覧の装備を 1 つずつ、いまの設計に載せてみる。性能と、新しい誤りが出ないかを覚える。設計が変わったら捨てる
+  const TR = new Map(), kind = e => e.replace(/[\d.,]+/g, ''); let trK = '', job = 0, JQ = [], down = 0, t1 = 0, t2 = 0; const needs = () => { const v = vs(); return v.only === 1 || !!V0?.k?.p; };
+  function tryOn(r) {
+    if (TR.has(r.id)) return; let t = { P: {}, ok: !r.lock }; try {
+      const c = r.t(); if (c.k !== 'p' || !lack(c.key)) { const x = planOf(c), was = new Set(O.errs.map(kind)); t = { P: x.P, ok: !x.bad && !x.O.errs.some(e => !was.has(kind(e))) }; }
+      // 形をまだ読んでいない上部構造：対空火力はレーダーの値だけで決まる。載るかどうかは、費用だけを見る
+      else { const p = R.p.slice(), a = c.how === 'swap' ? p[c.i] : null, n = [c.key, ...(a || [0, 0, 0, 0, 0]).slice(1)]; if (a) p[c.i] = n; else p.push(n); const N = { ...R, p }, q = Perf.yard(N, { ...O, rad: Yard.radOf(N) }); t = { P: { sam: q.sam, sn: q.sn }, ok: !!R.free || O.ct > O.bud || O.ct + ITEM[c.key].ct - (a ? ITEM[a[0]].ct : 0) <= O.bud }; }
+    } catch (e) { console.error(e); } TR.set(r.id, t);
+  }
+  // 使う時（性能で並べる・搭載できる物だけ）は続けて、そうでない時は、触っていない間に少しずつ済ませる
+  function arm() { clearTimeout(job); job = 0; if (!on || G || edit || !V0) return; const v = V0.v, a = V0.L.flatMap(q => q[1]).filter(r => r.t && !TR.has(r.id)), h = r => v.tab && Pick.tabOf(cat, r.h) !== v.tab; JQ = [...a.filter(r => !h(r)), ...a.filter(h)]; if (JQ.length) job = setTimeout(step, needs() ? 0 : 900); }
+  function step() {
+    job = 0; if (!on || !R || G || edit) return; const n = needs(); const d = performance.now() - t1; if (!n && (d < 700 || down && d < 5000)) return void (job = setTimeout(step, 350)); const t0 = performance.now(); while (JQ.length && performance.now() - t0 < (n ? 14 : 4)) tryOn(JQ.shift());
+    if (n && (!JQ.length || performance.now() - t2 > 450)) return draw(1, 0); if (JQ.length) job = setTimeout(step, n ? 8 : 70);
+  }
+
   // ───────── 画面の部品
-  const yov = el('canvas', { id: 'yov' }), hd = el('header', { className: 'hd' }), ct = el('nav', { className: 'yct', 'aria-label': '区分' }), ls = el('div', { className: 'yls' }), pn = el('div', { className: 'ypn' }), ft = el('div', { className: 'yfo' }), pl = el('div', { id: 'ypl', hidden: true }); box.append(el('i', { className: 'vl' }), yov, txt('元に戻す', () => undo(), 'yun'), ct, ls, pn, ft, pl, hd);
+  const yov = el('canvas', { id: 'yov' }), hd = el('header', { className: 'hd' }), ct = el('nav', { className: 'yct', 'aria-label': '区分' }), ls = el('div', { className: 'yls' }), tabE = el('div', { className: 'ytp', role: 'group', 'aria-label': '種類' }), toolE = el('div', { className: 'yto' }), co = el('div', { className: 'yco' }, el('div', { className: 'ykd' }, tabE, toolE), ls), mn = el('div', { className: 'ymn', role: 'group', hidden: true }), pn = el('div', { className: 'ypn' }), ft = el('div', { className: 'yfo' }), pl = el('div', { id: 'ypl', hidden: true }); box.append(el('i', { className: 'vl' }), yov, txt('元に戻す', () => undo(), 'yun'), ct, co, pn, ft, mn, pl, hd);
+  for (const [k, v] of [['pointerdown', 1], ['pointerup', 0], ['pointercancel', 0]]) box.addEventListener(k, () => { down = v; t1 = performance.now(); }, true); ls.addEventListener('scroll', () => { t1 = performance.now(); }, { passive: true });
+  // 並べ替え・絞り込みの窓は、一覧のほかの所を押すと閉じる（立体の上は、回す操作と分けるために、立体の側で見る）
+  box.addEventListener('click', e => { if (menu && !e.target.closest('.ymn,.yco,.hd,#yov')) shut1(); }, true);
   function head() {
     const d = O.M, over = !R.free && O.ct > O.bud; put(hd, el('button', { className: 'bk', 'aria-label': '戻る', on: { click: tap(back) } }), el('b', { textContent: G ? '位置決め' : '艦艇設計' }), G ? el('span', { textContent: fullName(G.key) }) : el('button', { className: 'ynm', 'aria-label': `設計一覧　${R.n}`, on: { click: tap(files) } }, R.n), G ? null : el('span', {}, HULL[R.h][2], el('s', { className: d > O.d.D ? 'er' : '', textContent: `　${num(Math.round(d / 10) * 10)} / ${num(O.d.D)} t` })),
       el('em', {}, G ? el('b', { className: 'ye', textContent: '未確定' }) : [txt('元に戻す', undo, 'un'), el('button', { className: 'ybd' + (over ? ' er' : ''), on: { click: tap(limits) } }, '建造費 ', el('b', { textContent: num(O.ct) }), R.free ? ' 億円' : ` / ${num(O.bud)} 億円`)]));
   }
-  function cats() { ct.replaceChildren(...A.CAT.map(([k, n]) => el('button', { textContent: n, 'aria-pressed': String(k === cat), className: mounted(k).some(([, i]) => Q.out[i].err) ? 'er' : '', on: { click: tap(() => { if (k === cat && !C) return; cat = k; C = X = null; ls.scrollTop = ls.scrollLeft = 0; refresh(1); }) } }))); if (!View.rot && VW() < VH()) ct.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  function cats() { ct.replaceChildren(...A.CAT.map(([k, n]) => el('button', { textContent: n, 'aria-pressed': String(k === cat), className: mounted(k).some(([, i]) => Q.out[i].err) ? 'er' : '', on: { click: tap(() => { if (k === cat && !C) return; go1(k); }) } }))); if (!View.rot && VW() < VH()) ct.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   let edit = 0; // 一覧の所に、寸法のつまみを出している
   function list(full) {
-    const e = cat === 'pnt' ? 'pnt' : C && (C.k === 'd' || C.q) ? C.k : ''; if (e) { if (edit !== e) { edit = e; ls.className = 'yls ed'; ls.replaceChildren(...(e === 'pnt' ? paint() : e === 'd' ? hullBars() : gunBars())); ls.scrollTop = 0; } return; }
-    if (full || edit) { const y = edit ? 0 : ls.scrollTop; edit = 0; ls.className = 'yls'; ls.replaceChildren(...groups().flatMap(([h, a]) => [el('h3', { textContent: h }), ...a])); ls.scrollTop = y; } const id = idOf(C); for (const b of ls.querySelectorAll('.yi')) b.setAttribute('aria-pressed', String(b.dataset.id === id)); const s = ls.querySelector('[aria-pressed=true]'); if (s && full) s.scrollIntoView({ block: 'nearest' });
+    const e = cat === 'pnt' ? 'pnt' : C && (C.k === 'd' || C.q) ? C.k : ''; if (e) { if (edit !== e) { edit = e; menu = ''; co.classList.add('no'); mn.hidden = true; ls.className = 'yls ed'; ls.replaceChildren(...(e === 'pnt' ? paint() : e === 'd' ? hullBars() : gunBars())); ls.scrollTop = 0; } return; }
+    if (full || edit) { const y = edit ? 0 : 1; edit = 0; ls.className = 'yls'; co.classList.remove('no'); draw(y); } const id = idOf(C); for (const b of ls.querySelectorAll('.yi')) b.setAttribute('aria-pressed', String(b.dataset.id === id)); const s = ls.querySelector('[aria-pressed=true]'); if (s && full) s.scrollIntoView({ block: 'nearest' }); if (!menu !== mn.hidden) { strip(); sheet(); }
   }
+  // 一覧を描き直す。keep なら、送った位置をそのままにする
+  function draw(keep, ms = 90) {
+    const y = ls.scrollTop, V = V0 = view(ms), { v, G, k } = V, row = o => el('button', { className: 'yi' + (o.lock ? ' lk' : '') + (o.on ? ' eq' : '') + (o.err ? ' er' : ''), 'data-id': o.id, 'aria-pressed': String(idOf(C) === o.id), on: { click: tap(() => sel(o.id, o.c)) } }, el('b', { textContent: o.n }), el('small', {}, o.v ? el('em', { className: k.p ? ['r', '', 'g'][o.v[2] + 1] : '', textContent: `${k.n} ${o.v[1]}` }) : null, o.err || o.lock || (typeof o.s === 'function' ? o.s(o.v ? k.p ? [''] : o.v.slice(2) : undefined) : o.s) || null), o.on ? el('i', { textContent: o.on }) : null);
+    const part = ([h, a]) => { const bd = el('div', { hidden: v.shut.has(h) }, a.map(row)), b = el('button', { 'aria-expanded': String(!bd.hidden), on: { click: tap(() => { bd.hidden = !bd.hidden; v.shut[bd.hidden ? 'add' : 'delete'](h); b.setAttribute('aria-expanded', String(!bd.hidden)); sheet(); }) } }, el('span', { textContent: h }), el('small', { textContent: String(a.length) })); return [el('h3', {}, b), bd]; };
+    const cat1 = G.some(([, a]) => a.some(r => !/^[ib]:/.test(r.id))), cut = v.nat.length || v.only; ls.replaceChildren(...G.flatMap(part), ...(cut && (V.hid || !cat1) ? [el('p', { className: 'yem' }, cat1 || v.only === 2 && V.n ? `絞り込みで ${V.hid} 点を非表示` : '該当する装備なし', txt('絞り込みを解除', () => { v.nat = []; v.only = 0; draw(); }))] : [])); ls.scrollTop = keep ? y : 0; t2 = performance.now(); strip(); sheet(); arm();
+  }
+  // 一覧の上の、種類の札と、並べ替え・絞り込みのボタン。効いている間は下線が付く
+  function strip() {
+    const { v, K, k } = V0, T = ['', ...Pick.tabs(cat)], b = (id, t, on) => el('button', { textContent: t, className: on ? 'on' : '', 'aria-expanded': String(menu === id), on: { click: tap(() => { menu = menu === id ? '' : id; strip(); sheet(); }) } });
+    tabE.style.setProperty('--n', T.length > 4 ? 3 : 2); put(tabE, T.map(t => el('button', { textContent: t || 'すべて', 'aria-pressed': String(v.tab === t), on: { click: tap(() => { if (v.tab === t) return; v.tab = t; draw(); }) } })));
+    put(toolE, K.length ? b('sort', '並べ替え', k) : null, b('cut', '絞り込み', v.nat.length || v.only));
+  }
+  // 並べ替えと絞り込みの窓。押すと、横の一覧がすぐ変わる
+  function sheet() {
+    mn.hidden = !menu; if (!menu) return; const { v, K, k, L, G } = V0, hs = G.map(q => q[0]), shut = hs.filter(h => v.shut.has(h)).length, chip = (t, on, f) => el('button', { textContent: t, 'aria-pressed': String(!!on), on: { click: tap(f) } }), cap = (t, ...c) => el('div', { className: 'ymh' }, el('b', { textContent: t }), c, txt('閉じる', shut1)), one = q => chip(q.n, q === k, () => { if (q === k) v.dir = -v.dir; else { v.key = q.id; v.dir = q.d; } draw(); }); mn.setAttribute('aria-label', menu === 'sort' ? '並べ替え' : '絞り込み');
+    if (menu === 'sort') { const g = K.filter(q => q.p); put(mn, cap('並べ替え', k ? seg('向き', [[1, k.up], [-1, k.dn]], v.dir, d => { v.dir = d; draw(); }) : hs.length > 1 ? seg('見出し', [[0, '見出しを開く'], [1, '見出しを畳む']], shut === hs.length ? 1 : shut ? -1 : 0, d => { for (const h of hs) v.shut[d ? 'add' : 'delete'](h); draw(); }) : null), el('div', { className: 'sg' }, chip('種類順', !k, () => { v.key = ''; draw(); }), K.filter(q => !q.p).map(one)), g.length ? [el('p', { textContent: '搭載した時の性能' }), el('div', { className: 'sg' }, g.map(one))] : null); return; }
+    const N = new Set(L.flatMap(q => q[1]).filter(r => !/^[ib]:/.test(r.id)).map(r => r.w || '-')), ws = [...Object.keys(A.NAT).filter(w => N.has(w)), ...(N.has('-') ? ['-'] : [])];
+    put(mn, cap('絞り込み', seg('表示', [[0, 'すべて'], [1, '搭載可'], [2, '搭載中']], v.only, o => { v.only = o; draw(); })), ws.length > 1 ? [el('p', { textContent: '国' }), el('div', { className: 'sg' }, chip('すべて', !v.nat.length, () => { v.nat = []; draw(); }), ws.map(w => chip(natName(w), v.nat.includes(w), () => { v.nat = v.nat.includes(w) ? v.nat.filter(q => q !== w) : [...v.nat, w]; draw(); })))] : null);
+  }
+  // 区分を開く。一覧は、搭載中の装備が見える所から始める
+  function go1(k) { cat = k; C = X = null; menu = ''; if (S3) S3.tag = null; refresh(1); home(); }
+  function home() { if (edit) return; ls.scrollTop = 0; const e = ls.querySelector('.yi.eq'); if (!e || e.closest('[hidden]') || V0?.G.some(([, a]) => /^[ib]:/.test(a[0].id))) return; const h = ls.clientHeight, t = e.offsetTop; if (t + e.offsetHeight > h) ls.scrollTop = t - (h - e.offsetHeight) * .4; }
   // つまみ：横に動かした分だけ変わる（触れただけでは変わらない。縦になぞれば、一覧が送られる）。押して離せば、その所の値になる。− ＋ は 1 段ずつ、長押しで続けて
   function bar({ n, u, min, max, step, get, set, end, next }) {
     const f = el('i'), v = el('b'), tk = el('div', { className: 'tk' }, f), dc = step < 1 ? 1 : 0, st = d => { const b = el('button', { className: 'yst', textContent: d > 0 ? '＋' : '−', 'aria-label': `${n}を${d > 0 ? '増やす' : '減らす'}`, on: { click: tap(() => { if (held) return void (held = 0); put(get() + d * step); end?.(); }) } }); let t = 0; const off = () => { if (t) { clearTimeout(t); clearInterval(t); t = 0; if (held) end?.(); } }; b.addEventListener('pointerdown', () => { held = 0; t = setTimeout(() => { held = 1; t = setInterval(() => put(get() + d * step), 60); }, 420); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, off); return b; }; let held = 0;
@@ -94,6 +160,8 @@
   const pickOf = (n, L, get, set, top = 99) => { const e = el('div', { className: 'yop' }, el('span', { textContent: n })), draw = () => { e.lastChild !== e.firstChild && e.lastChild.remove(); e.append(seg(n, L.map((t, i) => [i, t]), get(), v => { set(v); draw(); }, k => k > top)); }; draw(); return e; };
   // 寸法を変えている間は、計算と立体を少し間引く
   let tm = 0; const later = () => { if (tm) return; tm = setTimeout(() => { tm = 0; if (!on || !C) return; plan(); panel(); foot(); aim(); room(); }, 90); };
+  // つまみを離してすぐにボタンを押した時は、待っている計算を先に済ませる（前の寸法の場所や重さで進まないように）
+  const flush = () => { if (!tm) return; clearTimeout(tm); tm = 0; if (C) plan(); };
   const knob = (kind, p, q) => { const [top, next] = R.free ? [Infinity] : F.topOf(kind, p[0], Yard.open); return Array.isArray(p[2]) ? pickOf(p[1], p[2], () => q[p[0]], v => { q[p[0]] = v; if (p[0] === 'n' && gapB) gapB.hidden = !v; later(); }, top) : bar({ n: p[1], u: p[5], min: p[2], max: Math.min(p[3], top), step: p[4], get: () => q[p[0]], set: v => { q[p[0]] = v; later(); }, next }); };
   let gapB = null; function hullBars() { const q = C.q, f = !q.base; return [el('h3', { textContent: f ? '自由船型の寸法' : `${HULL[q.base][2]}船型の寸法` }), ...F.HP.filter(p => ['L', 'B', 'F'].includes(p[0]) || f).map(p => { const e = knob('hull', p, q); if (p[0] === 'gap') { gapB = e; e.hidden = !q.n; } return e; })]; }
   function gunBars() { const q = C.q; return [el('h3', { textContent: '砲塔の寸法' }), ...F.KIND.gun.P.map(p => knob('gun', p, q))]; }
@@ -128,7 +196,7 @@
   // 下の段：重量・重心・電力と、いま押せるボタン
   function foot() {
     const n = X && C && C.k !== 'i' ? X.O : O, g = (t, a, b) => { const v = b ?? a; return el('p', { className: v > 1 ? 'er' : v > .92 ? 'wa' : '' }, el('b', { textContent: t }), el('u', { textContent: num(v * 100) + '%' }), el('i', { style: `--a:${clamp(a, 0, 1) * 100}%;--v:${clamp(v, 0, 1) * 100}%` })); }, w = o => o.gen ? o.use / o.gen : 0, lock = C && C.k === 'p' ? lockIt(C.q ? keyOf(C) : C.key) : C && C.k === 'h' ? lockOf(HULL[C.h][0]) || HULL[C.h][5] && lockOf(25) : C && C.k === 'e' ? lockOf(A.ENG[C.id].un) : C && C.k === 'o' ? lockOf(Gear.OPT[C.id][2]) : C && C.k === 'a' ? lockOf(Yard.ARM[C.v][2]) : C && C.k === 'r' ? lockOf(ARS[C.v][3] || 0) : null;
-    const go = (t, f) => { const b = plate(t, f, 'pri'); if (C.k === 'd' && JSON.stringify(C.q) === C.s) b.disabled = true; if (lock) { b.disabled = true; b.firstChild.textContent = lock; } return b; }, c = C, act = !c ? [plate('この艦を使用', use, 'pri'), plate('試航', trial)] : c.k === 'p' ? c.how === 'swap' && !X.bad ? [go('換装', () => { change(X.R); Snd.play('clunk'); }), lock ? null : plate('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.i))] : [go('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.how === 'swap' ? c.i : -1))]
+    const go = (t, f) => { const b = plate(t, () => { flush(); f(); }, 'pri'); if (C.k === 'd' && JSON.stringify(C.q) === C.s) b.disabled = true; if (lock) { b.disabled = true; b.firstChild.textContent = lock; } return b; }, c = C, act = !c ? [plate('この艦を使用', use, 'pri'), plate('試航', trial)] : c.k === 'p' ? c.how === 'swap' && !X.bad ? [go('換装', () => { change(X.R); Snd.play('clunk'); }), lock ? null : plate('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.i))] : [go('位置決め', () => place(keyOf(c), X.R.p[X.ix], c.how === 'swap' ? c.i : -1))]
       : c.k === 'i' ? [plate('移設', () => place(R.p[c.i][0], R.p[c.i], c.i, 1), 'pri'), plate('複製', dup), plate('撤去', () => { change(X.R); Snd.play('tick'); }, 'red')] : c.k === 'o' ? [go(optOn(c.id) ? '撤去' : (R.o || []).some(k => sameO(k, c.id)) ? '換装' : '搭載', done)] : c.k === 'h' ? [go('船体のみ', done), lock ? null : plate('標準装備', std)] : [go(c.k === 'e' ? '換装' : '変更', done)];
     put(ft, el('div', { className: 'ygz' }, g('重量', O.load, n.load), g('重心', O.kg, n.kg), g('電力', w(O), w(n))), el('div', { className: 'act' + (act.length > 2 ? ' t3' : '') }, act));
   }
@@ -137,9 +205,10 @@
   async function std() { const B0 = { ...Yard.blankRec(slot), h: C.h, n: R.n }; let N; for (const k of ['c', 'free']) if (R[k]) B0[k] = R[k]; B0.en = Yard.fitEng(B0) || undefined; if (!await ready(async () => { N = await Yard.auto(B0); await Yard.need0(Yard.needOf(N)); }, B0)) return; change(N); Snd.play('clunk'); }
   function dup() { const p = R.p[C.i], s = Yard.seek(R, p[0], Q); place(p[0], s || [p[0], p[1] - 4, p[2], p[3], p[4]]); }
   // 縦画面：性能の表の分だけ一覧を短くし、選んだ行を見える所へ送る
-  function room(to) { const land = View.w > View.h, h = land || pn.classList.contains('all') ? 0 : pn.offsetHeight; if (box.dataset.ph !== String(h)) { box.dataset.ph = h; box.style.setProperty('--ph', h + 'px'); } if (!to) return; for (const [e, q] of [[ls, '.yi[aria-pressed=true]'], [ct, '[aria-pressed=true]']]) { const b = e.querySelector(q); if (!b) continue; const t = b.offsetTop, l = b.offsetLeft; if (e === ct && !land) { if (l < e.scrollLeft || l + b.offsetWidth > e.scrollLeft + e.clientWidth) e.scrollLeft = l - 40; } else if (t < e.scrollTop) e.scrollTop = t - 6; else if (t + b.offsetHeight > e.scrollTop + e.clientHeight) e.scrollTop = t + b.offsetHeight - e.clientHeight + 6; } }
+  function room(to) { const land = View.w > View.h, h = land || pn.classList.contains('all') ? 0 : pn.offsetHeight; if (box.dataset.ph !== String(h)) { box.dataset.ph = h; box.style.setProperty('--ph', h + 'px'); } if (co.classList.contains('sl') !== h > 0) { const y = ls.offsetTop; co.classList.toggle('sl', h > 0); ls.scrollTop += ls.offsetTop - y; } if (!to) return; for (const [e, q] of [[ls, '.yi[aria-pressed=true]'], [ct, '[aria-pressed=true]']]) { const b = e.querySelector(q); if (!b) continue; const t = b.offsetTop, l = b.offsetLeft; if (e === ct && !land) { if (l < e.scrollLeft || l + b.offsetWidth > e.scrollLeft + e.clientWidth) e.scrollLeft = l - 40; } else if (t < e.scrollTop) e.scrollTop = t - 6; else if (t + b.offsetHeight > e.scrollTop + e.clientHeight) e.scrollTop = t + b.offsetHeight - e.clientHeight + 6; } }
   function refresh(full) { if (!R) return; head(); cats(); list(full); panel(); foot(); aim(); room(1); }
-  function back() { if (G) return closePlace(1); if (C) { C = X = null; return refresh(); } leave(); UI.title(); }
+  const shut1 = () => { menu = ''; strip(); sheet(); };
+  function back() { if (G) return closePlace(1); if (menu) return shut1(); if (C) { C = X = null; return refresh(); } leave(); UI.title(); }
   async function use() { if (O.err) return U().toast(O.err); S.id = Yard.id(slot); U().save(); U().toast(`使用艦　${R.n}`); }
   function trial() { if (O.err) return U().toast(O.err); const n = slot, k = cat; leave(); Trial.open(n, () => open({ slot: n, cat: k })); }
 
@@ -169,7 +238,7 @@
   { const P = new Map(); let mv = 0, d0 = 0, z0 = 1; const ray = new T3.Raycaster(), pt = e => View.pt(e), two = () => { const [a, b] = [...P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     yov.addEventListener('pointerdown', e => { try { yov.setPointerCapture(e.pointerId); } catch { } P.set(e.pointerId, pt(e)); if (P.size === 1) mv = 0; if (P.size === 2) { d0 = two(); z0 = V.zm; mv = 9; } });
     yov.addEventListener('pointermove', e => { const q = P.get(e.pointerId); if (!q) return; const n = pt(e); if (P.size === 1) { mv += Math.abs(n[0] - q[0]) + Math.abs(n[1] - q[1]); if (mv > 6) { V.hold = 1; if (V.t) { V.t = { ...V.t, a: V.a, e: V.e }; } V.a -= (n[0] - q[0]) * .007; V.e = clamp(V.e + (n[1] - q[1]) * .005, -.04, 1.3); } } P.set(e.pointerId, n); if (P.size === 2) V.zm = clamp(z0 * two() / (d0 || 1), .7, 4); });
-    const end = e => { if (!P.delete(e.pointerId)) return; if (V.t) Object.assign(V.t, { a: V.a, e: V.e }); V.hold = 0; if (e.type === 'pointerup' && mv <= 6 && S3) { const [x, y] = pt(e); ray.setFromCamera({ x: x / VW() * 2 - 1, y: 1 - y / VH() * 2 }, W.cam); const h = ray.intersectObjects(S3.s.items.map(i => i.mesh), false)[0], i = h ? h.object.userData.it.p.ix : -1; if (i >= 0 && i < R.p.length && !(X && C.k !== 'i' && i === X.ix)) { Snd.play('click'); pickPart(i); } else if (C && !h) { C = X = null; refresh(); } } };
+    const end = e => { if (!P.delete(e.pointerId)) return; if (V.t) Object.assign(V.t, { a: V.a, e: V.e }); V.hold = 0; if (e.type === 'pointerup' && mv <= 6 && menu) shut1(); else if (e.type === 'pointerup' && mv <= 6 && S3) { const [x, y] = pt(e); ray.setFromCamera({ x: x / VW() * 2 - 1, y: 1 - y / VH() * 2 }, W.cam); const h = ray.intersectObjects(S3.s.items.map(i => i.mesh), false)[0], i = h ? h.object.userData.it.p.ix : -1; if (i >= 0 && i < R.p.length && !(X && C.k !== 'i' && i === X.ix)) { Snd.play('click'); pickPart(i); } else if (C && !h) { C = X = null; refresh(); } } };
     yov.addEventListener('pointerup', end); yov.addEventListener('pointercancel', end); yov.addEventListener('wheel', e => { e.preventDefault(); V.zm = clamp(V.zm * Math.exp(-e.deltaY * .0015), .7, 4); }, { passive: false }); }
   function drop3() { if (S3) S3.s.dispose(); S3 = null; sky = 0; delete W.IDX['Y-p']; delete W.MOD['Y-p']; W.cam.clearViewOffset(); }
 
@@ -178,9 +247,9 @@
   let cw = 0, ch = 0, dpr = 1, dirty = 0; const mark = () => { if (!dirty) { dirty = 1; requestAnimationFrame(() => { dirty = 0; if (G) draw2(); }); } }, near = v => Math.pow(2, Math.round(Math.log2(v) * 2) / 2);
   function place(key, at, i = -1, move = 0) {
     const kids = move ? Yard.riders(R, i, Q) : [], off = new Set([i, ...kids]), keep = R.p.map((_, j) => j).filter(j => !off.has(j)), N = { ...R, p: keep.map(j => R.p[j]) }, QN = Yard.solve(N);
-    G = { key, i, move, kids, N, QN, K: Yard.fieldOf(N, -1, QN), x: at[1], z: at[2], r: at[3], m: at[4], zm: 1, y0: move ? Q.out[i].y : 0, from: move ? [at[1], at[2]] : null }; pl.hidden = false; box.classList.add('pl'); size(); seat(); head(); tools(); mark();
+    G = { key, i, move, kids, N, QN, K: Yard.fieldOf(N, -1, QN), x: at[1], z: at[2], r: at[3], m: at[4], zm: 1, y0: move ? Q.out[i].y : 0, from: move ? [at[1], at[2]] : null }; menu = ''; pl.hidden = false; box.classList.add('pl'); size(); seat(); head(); tools(); mark();
   }
-  function closePlace() { G = null; pl.hidden = true; box.classList.remove('pl'); if (R) refresh(); }
+  function closePlace() { G = null; pl.hidden = true; box.classList.remove('pl'); if (R) { refresh(); arm(); } }
   function size() { if (!G) return; const b = View.box(wr); cw = b.width; ch = b.height; dpr = Math.min(2.4, devicePixelRatio || 1); cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px'; mark(); }
   addEventListener('resize', () => setTimeout(size, 60)); if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (G) { const b = View.box(wr); if (Math.abs(b.height - ch) > 1 || Math.abs(b.width - cw) > 1) size(); } }).observe(wr);
   const check = (x, z) => { const { K, key, r, m, N } = G, wz = Yard.wzOf(N.h, key, x), a = Yard.test(K, key, x, z, r, wz), b = m && z ? Yard.test(K, key, x, -z, (4 - r) % 4, wz) : null; return { y: a.y, y2: b ? b.y : a.y, wz, err: a.err || b && b.err || null }; };
@@ -252,14 +321,14 @@
   const ready = (f, r = R, n = visit) => UI.held(async () => { U().toast('読み込み中', 1); await new Promise(q => setTimeout(q, 20)); try { await Yard.need0(Yard.needOf(r)); if (f) await f(); } catch (e) { console.error(e); if (on && n === visit) U().toast('読み込めませんでした。通信を確認してください'); return false; } if (!on || n !== visit) return false; U().toast(''); return true; }, () => { leave(); UI.title(); });
   async function load(i, rec, fill) {
     const n = visit, r = rec || Yard.slots()[i], ok = Yard.okRec(r); let N = ok ? copyOf(r) : { ...Yard.blankRec(i), h: 'JP-cls-mogami' }; if (!ok) N.en = Yard.fitEng(N) || undefined; const z = await ready(async () => { if (!ok || fill) N = await Yard.auto(N); await Yard.need0(Yard.needOf(N)); }, N); if (!z) { if (on && n === visit && !R) { leave(); UI.title(); } return; }
-    slot = i; R = N; delete R.i; C = X = G = null; hist = []; edit = 0; V.d = 0; pl.hidden = true; box.classList.remove('pl'); ls.scrollTop = 0; fix(); refresh(1);
+    slot = i; R = N; delete R.i; C = X = G = null; hist = []; edit = 0; V.d = 0; pl.hidden = true; box.classList.remove('pl'); fix(); refresh(1); home();
   }
   async function open(o) {
-    Snd.init(); const y = U(); y.endDemo(); y.show('yard'); y.fade(0); on = 1; const n = ++visit; R = C = X = G = null; cat = o?.cat || 'hull'; hd.replaceChildren(); for (const e of [ct, ls, pn, ft]) e.replaceChildren(); A.load().then(() => { if (on && R) refresh(1); }).catch(e => console.warn(e)); sky = 1; W.setSky('ash').then(() => { if (n === visit) { sky = 2; W.step(9); } }, () => { sky = 0; });
+    Snd.init(); const y = U(); y.endDemo(); y.show('yard'); y.fade(0); on = 1; const n = ++visit; R = C = X = G = null; cat = o?.cat || 'hull'; hd.replaceChildren(); menu = ''; V0 = null; mn.hidden = true; for (const e of [ct, tabE, toolE, ls, pn, ft]) e.replaceChildren(); A.load().then(() => { if (on && R) refresh(1); }).catch(e => console.warn(e)); sky = 1; W.setSky('ash').then(() => { if (n === visit) { sky = 2; W.step(9); } }, () => { sky = 0; });
     const i = o?.slot ?? (S.id.startsWith('Y-') ? +S.id.slice(2) : S.ys || 0), Y = Yard.slots(); await load(Yard.okRec(Y[i]) ? i : Math.max(0, Y.findIndex(r => Yard.okRec(r))));
   }
-  function leave() { if (!on) return; on = 0; visit++; G = null; pl.hidden = true; box.classList.remove('pl'); box.hidden = true; if (R) S.ys = slot; U().save(); Yard.SP.clear(); drop3(); clearTimeout(tm); tm = 0; }
+  function leave() { if (!on) return; on = 0; visit++; G = null; pl.hidden = true; box.classList.remove('pl'); box.hidden = true; if (R) S.ys = slot; U().save(); Yard.SP.clear(); drop3(); clearTimeout(tm); clearTimeout(job); tm = job = 0; menu = ''; TR.clear(); trK = ''; }
 
-  Object.defineProperties(Yard, Object.getOwnPropertyDescriptors({ openScreen: open, leave, step3, silh, get on() { return on; }, get R() { return R; }, get Q() { return Q; }, get O() { return O; }, _: { refresh, choose, pick, place, moveTo, settle, back, undo, files, starts, limits, load, get C() { return C; }, get X() { return X; }, get G() { return G; }, get V() { return V; }, set cat(k) { cat = k; C = X = null; refresh(1); }, get cat() { return cat; }, get hist() { return hist; }, groups, ARS } }));
+  Object.defineProperties(Yard, Object.getOwnPropertyDescriptors({ openScreen: open, leave, step3, silh, get on() { return on; }, get R() { return R; }, get Q() { return Q; }, get O() { return O; }, _: { refresh, choose, pick, place, moveTo, settle, back, undo, files, starts, limits, load, get C() { return C; }, get X() { return X; }, get G() { return G; }, get V() { return V; }, set cat(k) { go1(k); }, get cat() { return cat; }, get view() { return V0; }, get trials() { return TR; }, get left() { return JQ.length; }, get hist() { return hist; }, groups, ARS } }));
   $('bYard')?.addEventListener('click', () => { Snd.init(); Snd.play('click'); open(); });
 })();

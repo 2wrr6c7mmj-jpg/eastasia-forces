@@ -33,11 +33,13 @@ const Perf = (() => {
   const len = (k, v) => { const [, , , , w, m] = DEF[IX[k]]; return m && v != null ? clamp(w < 0 ? 1 - v / m : v / m, .015, 1) : null; };
   // 差は、表示した桁の値どうしで出す（3.5 → 3.4 で −0.0 と出さない）
   const r1 = (k, v) => +v.toFixed(DEF[IX[k]][3]);
+  // 一覧の並べ替えに使う増減：[良くなる分（比べる数）, 出す字, 良い 1・悪い -1・同じ 0]
+  const gain = (k, x, y) => { if (y == null) return null; const [, , u, , w] = DEF[IX[k]], q = u ? (u === '%' ? '' : ' ') + u : ''; if (x == null) return [r1(k, y) * (w || 1), fmt(k, y) + q, 0]; const d = same(k, x, y) ? 0 : r1(k, y) - r1(k, x); return [d * (w || 1), (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt(k, Math.abs(d)) + q, Math.sign(d) * (w || 1)]; };
   // 表の行：いまの値 a と、変えた後の値 b（無ければいまの値だけ）
   function table(a, b, keys) {
     const { el } = Yard, T = el('table', { className: 'pt' }); for (const k of keys) { const [, n, u, , w] = DEF[IX[k]], x = a[k], y = b ? b[k] : x, d = b && x != null && y != null && !same(k, x, y) ? r1(k, y) - r1(k, x) : 0, up = d && w ? Math.sign(d) === w : null, q = len(k, y), p = len(k, x);
       T.append(el('tr', {}, el('th', { textContent: n }), b ? el('td', { textContent: fmt(k, x) }) : null, el('td', { className: 'u' }, fmt(k, y), u && y != null ? el('s', { textContent: u }) : null), b ? el('td', { className: d ? up == null ? 'n' : up ? 'g' : 'r' : 'o', textContent: d ? (d > 0 ? '+' : '−') + fmt(k, Math.abs(d)) : b && (x == null) !== (y == null) ? '' : '±0' }) : null, el('td', { className: 'b' }, q == null ? '' : el('i', { className: b && p != null && q < p ? 'd' : '', style: `--a:${Math.round((p ?? 0) * 100)}%;--b:${Math.round(q * 100)}%` })))); }
     return T;
   }
-  return { DEF, IX, yard, ship, dif, fmt, table, name: k => DEF[IX[k]][1] };
+  return { DEF, IX, yard, ship, dif, gain, fmt, table, name: k => DEF[IX[k]][1] };
 })();
