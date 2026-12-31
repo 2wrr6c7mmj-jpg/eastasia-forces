@@ -1,4 +1,4 @@
-// 作戦 29「洋上基地ザラタン」：2 万人の住む基地が、岸の町へ向かっている。後ろの口から真ん中の水路に入り、つなぎ目 4 か所を壊して止める
+// 作戦 29「洋上基地ラグーン」：2 万人の住む基地が、岸の町へ向かっている。後ろの口から真ん中の水路に入り、つなぎ目 4 か所を壊して止める
 // 基地は西北西へ進む。岸までの距離は、ゲームの中の RUN m を、台本の 22 km に直して見せる
 Story.add(29, (K, Q, t) => {
   const { W, T, clamp, rnd, wrap } = K, Z = BsZara(K, Q), HEAD = -2.6, RUN = 1780, KM = 22, HL = 920;
@@ -15,9 +15,9 @@ Story.add(29, (K, Q, t) => {
         exit: () => { if (!K.B.over && Z.left) once('bk', 25, () => now('back')); },
         open: (q, near) => { if (near && !my().op) { my().op = 1; Q.must(t.say('open')); } },
         broke: (q, n) => snap(n),
-        town: (n) => (n > 2 ? K.fail('住む区画に 3 回当てた') : now('town.' + (n - 1))),
+        town: (n) => (n > 2 ? K.fail('居住区画に 3 回命中') : now('town.' + (n - 1))),
         wall: () => once('wl', 22, () => t.run('wall')),
-        arrive: () => K.fail('基地が岸に着いた'),
+        arrive: () => K.fail('基地が海岸に到達'),
         half: () => K.after(4.5, () => K.go(2)),
         dead: () => { K.B.fin = 1; K.after(2.2, () => K.go(3)); },
         still: () => { my().still = 1; },
@@ -56,7 +56,7 @@ Story.add(29, (K, Q, t) => {
     my().shore = [c * (D + 40), s * (D + 40)];
   }
 
-  // ───────── ベガは、自艦の後ろを付いて水路を通る
+  // ───────── うすづきは、自艦の後ろを付いて水路を通る
   function vega(dt) {
     const A = K.A, P = K.P, e = Z.e;
     if (!e || A.hold || A.out) return;
@@ -74,7 +74,7 @@ Story.add(29, (K, Q, t) => {
     const l = [];
     for (let i = 0; i < n; i++) l.push(['haze', ...Z.at(HL + 160 + i * 150, i % 2 ? 26 : -26), { hp: 150 }]);
     for (const e of Q.wave(l)) Object.assign(e, { sw: rnd(6), ch: 1, h: HEAD + Math.PI, tr: 0.8, stay: 1, path: [[e.x, e.z]] });
-    UI.alert('前から艇が来る');
+    UI.alert('前方から高速艇');
     once('bt', 60, () => t.run('boats', { n }));
   }
   function steer(e) {
@@ -88,10 +88,10 @@ Story.add(29, (K, Q, t) => {
   }
 
   return {
-    sky: 'night', an: 'ベガ', cpMax: 2, mob: { s: '', f: 4, e: 4, n: 8, t: 16 },
+    sky: 'night', an: 'うすづき', cpMax: 2, mob: { s: '', f: 4, e: 4, n: 8, t: 16 },
     // sy：つなぎ目への特殊攻撃の威力。1 か所に 2 回は要るようにする
     ...Z.tab, sy: 0.32,
-    gl: { 1: ['後ろの口から水路に入る', 'つなぎ目 4 か所を壊すと、基地が止まる'], 2: ['残りのつなぎ目を壊す', '基地が岸に着く前に、あと 2 か所'] },
+    gl: { 1: ['後方の水路口から進入', '結合部 4 か所を破壊すると、基地が停止する'], 2: ['残りの結合部を破壊', '基地が海岸に到達するまでに、残り 2 か所'] },
     open(ph) {
       const late = ph > 1, m = (K.B.my = {}), go = late ? RUN * 0.45 : 0;
       // 水路の口に近づくまでは、特殊攻撃と自動の補助兵装を止めておく。外から撃つと、町に当たる
@@ -137,13 +137,13 @@ Story.add(29, (K, Q, t) => {
     },
     marks: () => {
       const l = Z.marks(), [x, z] = my().shore || [0, 0];
-      if (K.B.ph < 3 && Z.e) l.push({ x, z, y: 70, n: '岸の町', c: '#ffc14d', a: 0.75 });
+      if (K.B.ph < 3 && Z.e) l.push({ x, z, y: 70, n: '沿岸の市街地', c: '#dcb566', a: 0.75 });
       return l;
     },
-    bar: () => (K.B.ph < 3 && Z.e ? [Z.togo / RUN, `　岸まで ${kmT()} km`, km() > 7 ? 1 : 0] : null),
+    bar: () => (K.B.ph < 3 && Z.e ? [Z.togo / RUN, `　海岸まで ${kmT()} km`, km() > 7 ? 1 : 0] : null),
     PH: {
       1: {
-        goal: () => (Z.inside ? `つなぎ目を壊す　残り ${Z.left} ${Z.bar()}` : '後ろの口から、水路に入る'),
+        goal: () => (Z.inside ? `結合部を破壊　残り ${Z.left} ${Z.bar()}` : '後方の水路口から進入'),
         enter() {
           Snd.music('low', 1);
           K.cine('shore', 6.2);
@@ -153,7 +153,7 @@ Story.add(29, (K, Q, t) => {
         step() {},
       },
       2: {
-        goal: () => (Z.inside ? `つなぎ目を壊す　残り ${Z.left} ${Z.bar()}` : '後ろの口から、もう一度入る'),
+        goal: () => (Z.inside ? `結合部を破壊　残り ${Z.left} ${Z.bar()}` : '後方の水路口から再進入'),
         enter(re) {
           const B = K.B;
           B.co = Math.max(B.co || 0, 2);

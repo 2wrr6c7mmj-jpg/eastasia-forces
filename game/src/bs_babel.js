@@ -1,4 +1,4 @@
-// 規格外の砲バベル：砲身 312 m の固定砲。見えている相手を撃ち、撃った後の装填の間だけ尾栓が開く。
+// 規格外の砲スティープル：砲身 312 m の固定砲。見えている相手を撃ち、撃った後の装填の間だけ尾栓が開く。
 // 山（Land）か小島（W.islands）が間にあれば撃たれない。決めた距離より内側の真下も撃てない
 const BsBabel = (K, Q) => {
   const { W, T, fx, rnd, wrap, clamp, sm, after, loc } = K, S0 = 2, ELV = .62;
@@ -52,7 +52,7 @@ const BsBabel = (K, Q) => {
     W.scene.add(g);
     const mats = [base, gun, leg].map(m => m.material);
     const e = {
-      k: 'f', x, z, y0: y, h, h0: h, a: 0, v: 0, vx: 0, vz: 0, alt: y - 8, gy: y + 26, hp, max: hp, L: 170, B: 130, top: 90, sc: 1, val: c.val, n: 'バベル',
+      k: 'f', x, z, y0: y, h, h0: h, a: 0, v: 0, vx: 0, vz: 0, alt: y - 8, gy: y + 26, hp, max: hp, L: 170, B: 130, top: 90, sc: 1, val: c.val, n: 'スティープル',
       arm: c.arm, cd: c.first, cd0: c.first, vt: 0, lt: 0, vis: 0, st: 'hide', bk: 1, bkt: 1e9, boss2: 1, fires: [], i: { o: up, muzzle: 157 * S0, h: 0 },
       up, tr, gun, tw, c, stp: run,
       s: { root: g, tilt: g, mat: gun.material, items: [], place() { }, dispose() { W.scene.remove(g); mats.forEach(m => m.dispose()); } },
@@ -243,7 +243,7 @@ const BsBabel = (K, Q) => {
   // ───────── 作戦の表へ渡す物
   // 次の 1 発までの秒。0 は、もう撃てる（相手を探している）
   const left = () => { const e = me(); return e && !e.dead ? Math.max(0, e.cd) : 0; };
-  const NM = { see: 'バベルから見えている', hide: '陰に入っている', under: '砲の真下に入っている' };
+  const NM = { see: 'スティープルの射線内', hide: '遮蔽中', under: '砲の死角' };
   return {
     spawn, clear, left, step() { }, broke() { },
     // 形を先に作る。作戦の open で呼んでおくと、出る時に引っかからない
@@ -254,7 +254,7 @@ const BsBabel = (K, Q) => {
     // いまの間隔の全部の秒
     full: () => me()?.cd0 || 1,
     sees: (x, z) => { const e = me(); return e ? Math.hypot(x - e.x, z - e.z) >= e.c.min && !!sees(e, { x, z }) : false; },
-    tag: t => t === me() && t.open > 0 && '後ろの扉が開いた',
+    tag: t => t === me() && t.open > 0 && '尾栓 開放',
     marks: () => {
       const e = me();
       return e && !e.dead && e !== K.B.lock ? [{ x: e.x, z: e.z, y: e.y0 + 122, n: e.n, br: 1 }] : [];
@@ -264,7 +264,7 @@ const BsBabel = (K, Q) => {
       const e = me();
       if (!e || e.dead || K.B.cine) return null;
       const s = Math.ceil(left());
-      return [1 - left() / e.cd0, `　${s ? `次の弾まで ${s} 秒` : '次の弾を撃てる'}　${NM[e.st]}`, e.st !== 'see'];
+      return [1 - left() / e.cd0, `　${s ? `次発まで ${s} 秒` : '次発 装填完了'}　${NM[e.st]}`, e.st !== 'see'];
     },
     CINE: { babel: film },
     // 詳報の線画（作戦の表の plan.draw）

@@ -27,7 +27,7 @@ const Watch = (K, Q) => {
       ml: K.P.ml,
       sh: 0,
       max: 3,
-      why: '3 回見つかった',
+      why: '3 回探知された',
       mus: 'strait',
       tm: 3,
       dn: 0.07,
@@ -40,7 +40,7 @@ const Watch = (K, Q) => {
     };
   }
   function add(x, z, pts, o) {
-    const e = K.foe('haze', x, z, { id: 'haze', n: '見回りの艇', nom: 1, tru: 1, nof: 1, rd: 60, R: 460, vm: 15, v: 10, ...o });
+    const e = K.foe('haze', x, z, { id: 'haze', n: '哨戒艇', nom: 1, tru: 1, nof: 1, rd: 60, R: 460, vm: 15, v: 10, ...o });
     e.hp = e.max = 110 * DF().hp;
     e.tr = 0.5;
     e.gs = e.g;
@@ -77,7 +77,7 @@ const Watch = (K, Q) => {
     Object.assign(e, { tru: 0, nof: 0, act: Q.atk, g: e.gs, goal: null, vm: 34, ac: 2.5 });
     K.star(e.x, 14, e.z, P.x + P.vx * 4, P.z + P.vz * 4);
     Snd.play('alarm');
-    UI.alert(`見つかった　${q.n}／${q.max}`);
+    UI.alert(`被探知　${q.n}／${q.max}`);
     if (q.n >= q.max) return K.fail(q.why);
     B.sl = 0.5;
     Snd.music('fight', 0.8);
@@ -198,7 +198,7 @@ const Watch = (K, Q) => {
     m.visible = false;
     w().rf.push({ x, z, t: 0, m, l: null });
     fx.splash(P.x + Math.cos(a) * 26, P.z + Math.sin(a) * 26, 1);
-    UI.mark('いかだを流した', 1);
+    UI.mark('いかだ投下', 1);
   }
   // いかだを流すとよい時（ボタンが点滅する）：追われているか、近くに艇がいて、灯りの付いたいかだが無い
   const ready = () => {
@@ -399,10 +399,10 @@ const Watch = (K, Q) => {
     }
     if (q.ear && B.t > (q.et || 0)) {
       q.et = B.t + 9;
-      UI.alert('音に気付かれた');
+      UI.alert('航走音を探知された');
       if (!q.t1) {
         q.t1 = 1;
-        UI.tip('点線の輪が、音の届く所。12 ノットまで落とすと消える');
+        UI.tip('点線の円は航走音が届く範囲。12 ノット以下で消える');
       }
     }
     // 自分から撃つと、すぐに場所が知られる
@@ -426,7 +426,7 @@ const Watch = (K, Q) => {
         look(e, P.x, P.z, 9, null, 1);
         if (!q.st1) {
           q.st1 = 1;
-          UI.tip('同じ所に長く止まっていると、艇が調べに来る');
+          UI.tip('同じ位置に長く停止すると、哨戒艇が確認に来る');
         }
       }
     }
@@ -440,7 +440,7 @@ const Watch = (K, Q) => {
         q.lit = 1;
       }
     }
-    if (up && !(q.s > 0) && q.lit) UI.alert('光が当たっている');
+    if (up && !(q.s > 0) && q.lit) UI.alert('探照灯に照らされている');
     q.s = clamp(q.s + (up ? ((up * dt) / (q.tm * (K.P.air ? 1.6 : 1))) * Math.sqrt(DF().dm) : -dt * q.dn), 0, 1);
     if (q.s >= 1 && by) spot(by);
   }
@@ -509,7 +509,7 @@ const Watch = (K, Q) => {
   const marks = () => [
     ...w()
       .rf.filter(f => f.l)
-      .map(f => ({ x: f.x, z: f.z, y: 12, n: 'いかだ', c: '#7fd0ff', a: 0.8 })),
+      .map(f => ({ x: f.x, z: f.z, y: 12, n: 'いかだ', c: '#9fd4e6', a: 0.8 })),
     ...boats()
       .filter(e => dist(e) < 1500)
       .sort((a, b) => dist(a) - dist(b))
@@ -521,8 +521,8 @@ const Watch = (K, Q) => {
           x: e.x,
           z: e.z,
           y: 26,
-          n: ['見回りの艇', 'いかだへ', '探している', '追ってくる'][k],
-          c: ['#ffd27a', '#7fd0ff', '#ff9d5c', '#ff6a5a'][k],
+          n: ['哨戒艇', 'いかだへ移動中', '捜索中', '追尾中'][k],
+          c: ['#ffd27a', '#9fd4e6', '#ff9d5c', '#ff6a5a'][k],
           a: k === 1 ? 0.7 : 1,
           ar: !i && dist(e) < 950 && k !== 1
         };
@@ -549,7 +549,7 @@ const Watch = (K, Q) => {
         g.fill();
       }
     if (q.R > 60) {
-      g.strokeStyle = '#ffc14d';
+      g.strokeStyle = '#dcb566';
       g.lineWidth = 40;
       g.setLineDash([90, 70]);
       g.beginPath();
@@ -573,7 +573,7 @@ const Watch = (K, Q) => {
   const bar = () => {
     const q = w(),
       f = Math.max(0, ...q.prey().map(f => f.wv || 0));
-    return [q.h ? 1 : Math.max(q.s, f), `　見つかった ${q.n}／${q.max}`];
+    return [q.h ? 1 : Math.max(q.s, f), `　被探知 ${q.n}／${q.max}`];
   };
   return { open, add, look, back, spot, step, raft, ready, near, marks, rad, bar, plan, clear, busy: () => !!w().h, LB, TH };
 };
@@ -584,7 +584,7 @@ Story.add(3, (K, Q, t) => {
     WT = Watch(K, Q),
     hyp = Math.hypot,
     my = () => K.B.my;
-  // 水路の真ん中を通る線。フェリーとシリウスは、自艦の進み具合に合わせて、この線の上を付いてくる
+  // 水路の真ん中を通る線。フェリーとあきさめは、自艦の進み具合に合わせて、この線の上を付いてくる
   const LN = [
     [640, 2700],
     [620, 1560],
@@ -699,7 +699,7 @@ Story.add(3, (K, Q, t) => {
       g.setLineDash([]);
       WT.rad(g);
     },
-    gl: { 1: ['灯りを消して、水路を北へ', '12 ノットまでなら音が届かない'], 2: ['3 番船から艇を引き離す', 'いかだか、自艦の音で引き付ける'] },
+    gl: { 1: ['灯火管制で水路を北へ通過', '12 ノット以下なら航走音は探知されない'], 2: ['3 番船から哨戒艇を引き離す', 'いかだか、本艦の航走音で誘引'] },
     open(ph) {
       const P = K.P,
         B = K.B,
@@ -757,7 +757,7 @@ Story.add(3, (K, Q, t) => {
         const p = VW() < VH();
         Q.eye(250 + u * 110, 96 - u * 26, 2790 - u * 260, 650 - u * 20, p ? 6 : -4, 1650 - u * 220);
       },
-      // 浅瀬に止まった 3 番船と、後ろに付いているシリウス
+      // 浅瀬に止まった 3 番船と、後ろに付いているあきさめ
       reef(u) {
         const f = my().f[2],
           p = VW() < VH(),
@@ -807,15 +807,15 @@ Story.add(3, (K, Q, t) => {
         [x, z] = at(Math.min(S3, s + 620)),
         f = g.f[2];
       return [
-        { x, z, y: 22, n: s + 620 >= S3 ? '水路の出口' : '進む道', c: '#7fd0ff', a: 0.75, ar: !WT.busy() },
-        ...(g.stuck ? [{ x: f.x, z: f.z, y: 34, n: f.n, c: (f.wv || 0) > 0.35 ? '#ff8d7a' : '#ffc14d', v: 1 - (f.wv || 0), ar: 1 }] : []),
+        { x, z, y: 22, n: s + 620 >= S3 ? '水路の出口' : '推奨航路', c: '#9fd4e6', a: 0.75, ar: !WT.busy() },
+        ...(g.stuck ? [{ x: f.x, z: f.z, y: 34, n: f.n, c: (f.wv || 0) > 0.35 ? '#ff8d7a' : '#dcb566', v: 1 - (f.wv || 0), ar: 1 }] : []),
         ...WT.marks()
       ];
     },
     bar: WT.bar,
     PH: {
       1: {
-        goal: () => `水路を北へ抜ける　出口まで ${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
+        goal: () => `水路を北へ通過　出口まで ${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
         enter() {
           K.A.hold = 1;
           Snd.music('strait');
@@ -827,7 +827,7 @@ Story.add(3, (K, Q, t) => {
               25,
               () => {
                 t.run('raft');
-                UI.tip('「いかだ」を押すと、艇を遠くの灯りへ引き付けられる');
+                UI.tip('「いかだ」を押すと、灯火で哨戒艇を遠くへ誘引する');
               }
             ],
             [44, () => calmly()]
@@ -843,7 +843,7 @@ Story.add(3, (K, Q, t) => {
       },
       2: {
         goal: () =>
-          my().stuck ? `3 番船から艇を引き離す　離れるまで ${Math.max(1, Math.ceil(my().T))} 秒` : `水路の出口へ　あと ${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
+          my().stuck ? `3 番船から哨戒艇を引き離す　離礁まで ${Math.max(1, Math.ceil(my().T))} 秒` : `水路の出口へ　${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
         enter(re) {
           const g = my(),
             f = g.f[2];
@@ -863,7 +863,7 @@ Story.add(3, (K, Q, t) => {
               })
             );
           });
-          Q.at(15, () => UI.tip('12 ノットより速く走ると、音で艇が寄ってくる'));
+          Q.at(15, () => UI.tip('12 ノットを超えると、航走音で哨戒艇を誘引できる'));
         },
         step(dt) {
           const B = K.B,
@@ -874,7 +874,7 @@ Story.add(3, (K, Q, t) => {
             for (const e of B.wt.l) if (e.w.f === g.f[2]) WT.back(e);
             t.run('free', null, 1);
             Snd.play('ok');
-            UI.mark('3 番船　離れた', 1);
+            UI.mark('3 番船　離礁', 1);
             Q.at(9, () => calmly());
           }
           if (!B.done && !g.stuck && !WT.busy() && g.s >= S3) {
@@ -900,7 +900,7 @@ Story.add(3, (K, Q, t) => {
             g.s = 5900;
             train(0, 1);
             UI.fade(0);
-            Q.calm(t.say('end'), null, { c: ['23 時 50 分', '慶良間の北'], o: g.f[0], a: h + 1.1, d: VW() < VH() ? 470 : 330, y: 24, thr: K.I.thr });
+            Q.calm(t.say('end'), null, { c: ['2350', '慶良間列島の北'], o: g.f[0], a: h + 1.1, d: VW() < VH() ? 470 : 330, y: 24, thr: K.I.thr });
           });
         },
         step() {}

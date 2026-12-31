@@ -69,7 +69,8 @@ const App = (() => {
     if (o.v === 3) o = { ...o, v: 4, old: o.ok.length ? { ok: o.ok, bs: o.bs } : null, ok: [], bs: {}, sb: {}, hb: [0, 0], seen1: 0 };
     if (o.v !== S.v) return null;
     const r = { v: S.v, vfix: S.vfix, vv: 0, id: ship(o.id) || 'JP-cls-maya', ok: idOk(o.ok), bs: marks(o.bs), sb: marks(o.sb), hb: [0, 1].map(i => num(arr(o.hb)[i], 0, 1e6, 0)), df: num(o.df, 0, 2, 1) | 0, gq: num(o.gq, 0, 2, 1) | 0, vm: num(o.vm, 0, 1, .8), vs: num(o.vs, 0, 1, .9), yd: [] };
-    for (const k in o) if (/^(all|land|spm|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
+    for (const k in o) if (/^(all|land|spm|bn|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
+    if (o.bv) r.bv = marks(o.bv);
     if (o.old) r.old = { ok: idOk(o.old.ok), bs: marks(o.old.bs) };
     if (o.mine) r.mine = arr(o.mine).slice(0, 15).map(p => [0, 1].map(i => num(arr(p)[i], -2e4, 2e4, 0)));
     const g = obj(o.csg); if (typeof g.cv === 'string' && has(Deck.CV, g.cv)) r.csg = { cv: g.cv, esc: arr(g.esc).slice(0, 4).map(ship).filter(Boolean), m: num(g.m, 0, 99, 7), jet: String(g.jet ?? '').slice(0, 12), as: num(g.as, 0, 9, 1), inv: num(g.inv, 0, 1, 0), tut: num(g.tut, 0, 1, 0), auto: num(g.auto, 0, 1, 1), best: marks(g.best), wing: Object.fromEntries(Object.entries(obj(g.wing)).filter(([k]) => has(Deck.CV, k)).map(([k, w]) => { const d = Deck.CV[k], q = {}; let n = 0; for (const i in d.wing) n += q[i] = num(obj(w)[i], i === 'f' ? 2 : 0, 99, d.wing[i]) | 0; return [k, n > d.cap ? { ...d.wing } : q]; })) };

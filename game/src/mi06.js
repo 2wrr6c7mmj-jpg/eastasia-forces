@@ -22,12 +22,12 @@ Story.add(6, (K, Q, t) => {
 
   function ship(i, x, z) {
     const h1 = i === 3,
-      // ハウンド 1 だけは、隊長の艦の形（作戦 1・4 と同じ）
+      // 敵隊長艦 だけは、隊長の艦の形（作戦 1・4 と同じ）
       id = h1 ? 'hound' : 'okoze',
       e = K.foe(id, x, z, {
         id,
         nom: 1,
-        n: h1 ? 'ハウンド 1' : '連邦の駆逐艦',
+        n: h1 ? '敵隊長艦' : 'ケルマ級駆逐艦',
         h: i % 2 ? 0 : Math.PI,
         rd: 50,
         tr: 0.3,
@@ -200,7 +200,7 @@ Story.add(6, (K, Q, t) => {
     nosup: 1,
     aml: 1,
     few: 8, // 空母で出た時も、対空誘導弾は 8 発
-    gl: { 1: ['敵のすき間を走り抜ける', '誘導弾は 8 発。全部は沈めなくていい'], 2: ['岬の沖まで走る', '線を越えると、陸から撃てる'] },
+    gl: { 1: ['敵の隊列を突破', '対艦誘導弾は 8 発。撃滅は求めない'], 2: ['佐多岬沖へ到達', '射撃線を越えると、地対艦誘導弾が発射される'] },
     open(ph) {
       const P = K.P,
         two = ph > 1;
@@ -254,7 +254,7 @@ Story.add(6, (K, Q, t) => {
           UI.fade(0);
           Snd.music('morning', 2);
           Q.scene('emp', t.say('end'), () => K.win(0), { solo: 1, a: -1.75, t: 2.4 });
-          UI.card('07 時 25 分', '佐多岬の沖');
+          UI.card('0725', '佐多岬沖');
         });
       }
     },
@@ -269,7 +269,7 @@ Story.add(6, (K, Q, t) => {
       g.sl = K.P.v < 5 ? (g.sl || 0) + dt : 0;
       if (g.sl > 25) {
         g.sl = -20;
-        UI.tip(B.ph === 1 ? '左の輪を上に倒し、敵のすき間へ進む' : '左の輪を上に倒し、岬の沖へ進む');
+        UI.tip(B.ph === 1 ? '左スティックを上に倒し、敵の間隙へ進む' : '左スティックを上に倒し、佐多岬沖へ進む');
       }
       if (B.ph === 1) row();
       else chase();
@@ -294,16 +294,16 @@ Story.add(6, (K, Q, t) => {
       const g = my(),
         B = K.B,
         l = [];
-      if (g.gp && B.t < g.gp.t) l.push({ x: g.gp.x, z: g.gp.z, y: 6, n: '空いている', c: '#8dffb0' });
+      if (g.gp && B.t < g.gp.t) l.push({ x: g.gp.x, z: g.gp.z, y: 6, n: '間隙', c: '#8dffb0' });
       if (B.ph === 1) {
         const [x, w] = gap();
-        l.push({ x, z: RZ, y: 34, n: `すき間 ${Math.round(w / 10) * 10} m`, c: '#7fd0ff', ar: 1 });
-      } else if (B.ph === 2) l.push({ x: clamp(K.P.x, -1200, 900), z: GZ, y: 20, n: '陸から撃てる線', c: '#7fd0ff', ar: 1 });
+        l.push({ x, z: RZ, y: 34, n: `間隙 ${Math.round(w / 10) * 10} m`, c: '#9fd4e6', ar: 1 });
+      } else if (B.ph === 2) l.push({ x: clamp(K.P.x, -1200, 900), z: GZ, y: 20, n: '地対艦誘導弾 射撃線', c: '#9fd4e6', ar: 1 });
       return l;
     },
-    bar: () => [1 - left() / (SZ - GZ), `　誘導弾 残り ${K.P.ml}`, 1],
+    bar: () => [1 - left() / (SZ - GZ), `　対艦誘導弾 残り ${K.P.ml}`, 1],
     rad(g) {
-      g.strokeStyle = '#7fd0ff';
+      g.strokeStyle = '#9fd4e6';
       g.lineWidth = 60;
       g.beginPath();
       g.moveTo(-2600, GZ);
@@ -321,7 +321,7 @@ Story.add(6, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => `敵のすき間を走り抜ける　岬の沖まで ${(left() / 1852).toFixed(1)} マイル`,
+        goal: () => `敵の隊列を突破　佐多岬沖まで ${(left() / 1852).toFixed(1)} マイル`,
         enter() {
           Q.solo();
           Snd.music('strait');
@@ -346,8 +346,8 @@ Story.add(6, (K, Q, t) => {
           Q.at(23, () => {
             if (my().vc > 50) my().vc = 0.1;
           });
-          Q.at(9.6, () => UI.tip('左の輪を上に倒し、全速ですき間へ向かう'));
-          Q.at(20, () => UI.tip('敵は、向かった先を塞ぎに来る。手前で曲がると、隣が空く'));
+          Q.at(9.6, () => UI.tip('左スティックを上に倒し、最大戦速で間隙へ向かう'));
+          Q.at(20, () => UI.tip('敵は本艦の針路を塞ぎに来る。手前で転舵すると、隣の間隙が広がる'));
         },
         step() {
           const B = K.B;
@@ -358,7 +358,7 @@ Story.add(6, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `岬の沖まで走る　あと ${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
+        goal: () => `佐多岬沖へ到達　残り ${Math.max(0.1, left() / 1852).toFixed(1)} マイル`,
         enter(re) {
           const g = my(),
             P = K.P;
@@ -369,7 +369,7 @@ Story.add(6, (K, Q, t) => {
             K.cine('in', 3.4);
             K.B.co = Math.max(K.B.co || 0, 1);
           }
-          UI.mark('敵の列を抜けた', 1);
+          UI.mark('敵の隊列を突破', 1);
           Snd.play('ok');
           Q.at(re ? 4 : 2.5, () => t.run('half', null, 1));
           // 右から魚雷 2 本
@@ -401,7 +401,7 @@ Story.add(6, (K, Q, t) => {
           K.ms = [];
           K.tp = [];
           K.rings = [];
-          // 追ってきた 3 隻を、自艦の後ろに並べる。ハウンド 1 とほかの艦は、南へ下がる
+          // 追ってきた 3 隻を、自艦の後ろに並べる。敵隊長艦 とほかの艦は、南へ下がる
           let l = foes().filter(e => e.i !== 3);
           while (l.length < 3) l.push(ship(l.length, P.x, P.z + 2600));
           g.tg = l.slice(0, 3).sort((a, b) => a.x - b.x);

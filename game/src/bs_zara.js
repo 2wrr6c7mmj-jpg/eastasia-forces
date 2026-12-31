@@ -214,7 +214,7 @@ const BsZara = (K, Q) => {
   // vm 進む速さ、goal 着くと負けになる所までの距離、ck つなぎ目の強さ、cut 壊れた状態で出すつなぎ目の数（後ろから）
   // out 1 なら、水路の外からもつなぎ目をねらえる。reach 後ろの口から、つなぎ目をねらえる所までの距離
   // town 人が住む区画 [列, 区画]、mark 町の印、aim ねらえる部位の種類、tur・rad 0 なら壊れた状態、auto 0 なら自分からは撃たない
-  function spawn({ x = 2600, z = 0, h = 0, n = 'ザラタン', vm = 8, goal = 0, ck = 1, cut = 0, hid = 0, on: f, ...q } = {}) {
+  function spawn({ x = 2600, z = 0, h = 0, n = 'ラグーン', vm = 8, goal = 0, ck = 1, cut = 0, hid = 0, on: f, ...q } = {}) {
     clear();
     on = f || {};
     o = { town: [[0, 1], [1, 2], [0, 3]], mark: 1, aim: ['cn'], tur: 1, rad: 1, auto: 1, val: 9000, drop: 1, ...q };
@@ -272,7 +272,7 @@ const BsZara = (K, Q) => {
       sp[1].position.z = -HW;
       p.add(link, core, ...cs, ...sp);
       g.add(p);
-      const q = part(`第 ${j + 1} のつなぎ目`, l, GY - 11, 0, dead ? 0 : 3000 * ck, { cn: 1, j, r: 36, L: 46, nof: 1, sh: 1, i: { top: 0 }, g: p, link, core, cs, sp, sl: 0, th: 0, tv: 0 });
+      const q = part(`第 ${j + 1} 結合部`, l, GY - 11, 0, dead ? 0 : 3000 * ck, { cn: 1, j, r: 36, L: 46, nof: 1, sh: 1, i: { top: 0 }, g: p, link, core, cs, sp, sl: 0, th: 0, tv: 0 });
       if (dead) {
         link.visible = core.visible = cs[0].visible = cs[1].visible = false;
         q.fall = 9;
@@ -351,11 +351,11 @@ const BsZara = (K, Q) => {
         e.bc = e.t + 1.8;
         W.shake = Math.max(W.shake, 0.9);
         Snd.play('hit', 0.6);
-        UI.alert('壁に接触');
+        UI.alert('壁面に接触');
         const [l, w] = local(P.x, P.z), q = at(l + 0.3 * P.L * Math.sign(P.v), Math.abs(w) < HW ? Math.sign(w) * HW : w);
         for (let i = 0; i < 4; i++) fx.spark(q[0], 5 + i * 3, q[1]);
         tell('wall', ++e.bumps);
-        K.wound(P.max * 0.008, q[0], 5, q[1], `${e.n}の壁に押しつぶされた`);
+        K.wound(P.max * 0.008, q[0], 5, q[1], `${e.n}の壁面に挟まれて沈没した`);
       }
     }
     for (const a of [K.A, ...K.F, ...Mob.S]) if (a && !a.dead && a.s.root.visible) bump(a);
@@ -384,7 +384,7 @@ const BsZara = (K, Q) => {
         if (e.hc <= 0) {
           // 1 回の斉射は、何発当たっても 1 回と数える
           e.hc = 1.2;
-          UI.mark('住む区画に命中', 1);
+          UI.mark('居住区画に命中', 1);
           tell('town', ++e.hits, q);
         }
         return false;
@@ -774,16 +774,16 @@ const BsZara = (K, Q) => {
   }
   function marks() {
     if (!live() || e.hid || e.dying || K.B.cine) return [];
-    const r = up().filter((q) => q.open > 0 && q !== K.B.lock && !q.sh).map((q) => ({ x: q.x, z: q.z, y: GY - 10, n: '開いた', br: 1 }));
+    const r = up().filter((q) => q.open > 0 && q !== K.B.lock && !q.sh).map((q) => ({ x: q.x, z: q.z, y: GY - 10, n: '開放', br: 1 }));
     if (o.mark)
       for (const s of e.sec)
         if (s.town) {
           const [x, z] = at(s.x + s.dx, s.z + s.dz + (s.r ? -34 : 34));
-          if (Math.hypot(x - K.P.x, z - K.P.z) < 1500) r.push({ x, z, y: 72, n: '住む区画', c: '#ffd9a0' });
+          if (Math.hypot(x - K.P.x, z - K.P.z) < 1500) r.push({ x, z, y: 72, n: '居住区画', c: '#ffd9a0' });
         }
     if (!e.inn && o.gate !== 0 && up().length) {
       const [x, z] = at(rear(), 0);
-      r.push({ x, z, y: 12, n: '水路の入口', c: '#7fd0ff', br: 1 });
+      r.push({ x, z, y: 12, n: '水路口', c: '#9fd4e6', br: 1 });
     }
     return r;
   }
@@ -832,7 +832,7 @@ const BsZara = (K, Q) => {
       K.cl.set(x, 0, z);
     },
   };
-  const tag = (t) => t.par === e && t.cn && (t.open > 0 ? (t.sh ? '水路の中からねらう' : '覆いが外れた') : false);
+  const tag = (t) => t.par === e && t.cn && (t.open > 0 ? (t.sh ? '水路の中から攻撃' : '覆い 脱落') : false);
   return {
     spawn, step, broke, marks, tag, CINE, clear, open, fire, wing, ap, at, local,
     // 作戦の表に ...Z.tab で広げる

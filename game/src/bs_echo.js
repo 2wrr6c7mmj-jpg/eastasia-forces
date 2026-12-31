@@ -22,7 +22,7 @@ const BsEcho = (K, Q) => {
     leaks = 0;
   }
   // port：港の場所 {x, z, n: 印の名前}。渡さなければ、港へは撃たない。k：途中からやり直す時の、残りの割合
-  function spawn({ x = 1500, z = -500, h = Math.PI, n = 'エコー', hp = 16000, k = 1, port = null, on: f, ...q } = {}) {
+  function spawn({ x = 1500, z = -500, h = Math.PI, n = 'カスケード', hp = 16000, k = 1, port = null, on: f, ...q } = {}) {
     clear();
     on = f || {};
     o = { form: STEP, arm: 0.34, open: 4.6, vm: 34, near: 300, first: 16, val: 12000, port: port && { y: 14, vx: 0, vz: 0, site: 1, ...port }, ...q };
@@ -177,7 +177,7 @@ const BsEcho = (K, Q) => {
     // 自艦の、弾道に近い側を通す。真上は通らない
     const sd = Math.sign(-wx * s + wz * c) || 1, v = { n, down: 0, leak: 0, l: [], wait: n };
     V.push(v);
-    UI.alert('港へ向かう誘導弾');
+    UI.alert('那覇へ向かう誘導弾');
     Snd.play('alarm');
     tell('port', n, e);
     eject(n, (i) => {
@@ -271,8 +271,8 @@ const BsEcho = (K, Q) => {
       if (e) view(2.2 + C.t * 0.02, VW() < VH() ? 400 : 330, 22, 12);
     },
   };
-  const marks = () => (o.port && live() && !e.dead ? [{ x: o.port.x, z: o.port.z, y: 60, n: o.port.n || '港', c: '#7fd0ff', ar: V.length ? 1 : 0, nf: 1 }] : []); // nf：行き先ではない印
-  const tag = (t) => t === e && t.open > 0 && '横腹の扉が開いた', broke = () => {};
+  const marks = () => (o.port && live() && !e.dead ? [{ x: o.port.x, z: o.port.z, y: 60, n: o.port.n || '港', c: '#9fd4e6', ar: V.length ? 1 : 0, nf: 1 }] : []); // nf：行き先ではない印
+  const tag = (t) => t === e && t.open > 0 && '側面の扉 開放', broke = () => {};
   return {
     spawn, step, broke, marks, tag, CINE, clear, FORM: STEP,
     // 作戦の表に ...E.tab で広げる

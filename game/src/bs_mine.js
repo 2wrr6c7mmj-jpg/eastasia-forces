@@ -117,7 +117,7 @@ const BsMine = (K, Q) => {
     fx.column(m.x, m.z, .7);
     Snd.at('column', m.x, m.z, .8);
     const o = { own: m.own ? 1 : 0, ally: m.own ? 0 : 1 };
-    if (a === K.P) K.wound(m.dmg, m.x, 0, m.z, '機雷に触れて沈没した', 'to');
+    if (a === K.P) K.wound(m.dmg, m.x, 0, m.z, '触雷して沈没した', 'to');
     else if (a === K.A) smoke(a);
     else if (a.mob || K.F.includes(a)) K.hitF(a, m.fd * DF().dm, m.x, 2, m.z);
     else if (a.mine) a.mine(m);
@@ -166,7 +166,7 @@ const BsMine = (K, Q) => {
     for (const m of all()) {
       const d = Math.hypot(m.x - P.x, m.z - P.z);
       if (m.own ? d < 1300 : m.seen && d < m.see * 1.5 && m.e !== K.B.lock) {
-        o.push({ x: m.x, z: m.z, y: 6, n: '機雷', d, ...(m.own ? { c: '#a9f0cf', a: clamp(1.25 - d / 1300, .3, .9) } : {}) });
+        o.push({ x: m.x, z: m.z, y: 6, n: '機雷', d, ...(m.own ? { c: '#cfe9da', a: clamp(1.25 - d / 1300, .3, .9) } : {}) });
       }
     }
     return o.sort((a, b) => a.d - b.d).slice(0, 12);

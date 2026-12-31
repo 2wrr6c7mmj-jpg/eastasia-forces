@@ -21,7 +21,7 @@ const BsDuel = (K, Q) => {
   }
   // flee：この割合まで減ると、煙幕を張って逃げる。0 なら最後まで戦う。exit：逃げて行く先 {x, z}。k：途中からやり直す時の、残りの割合
   // lee：隠れてよい所を選ぶ関数 (x, z) => 真偽、far：隠れる所までの長さ（200 m のます目の数）、veil：1 なら煙幕の間はねらえない
-  function spawn({ x = 1700, z = -350, h, cls = 'hound', n = 'ハウンド 1', hp = 4600, k = 1, on: f, ...q } = {}) {
+  function spawn({ x = 1700, z = -350, h, cls = 'hound', n = '敵隊長艦', hp = 4600, k = 1, on: f, ...q } = {}) {
     clear();
     on = f || {};
     o = { form: FORM, flee: 0, exit: null, gun: 2, dmg: 8, rl: 3, lob: { n: 3, r: 46, dm: 0.34, ck: 0.5 }, tr: 0.27, val: 5000, sink: 2.4, ...q };

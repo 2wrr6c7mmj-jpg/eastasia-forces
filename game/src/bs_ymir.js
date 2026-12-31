@@ -1,4 +1,4 @@
-// 規格外艦ユミル（氷山空母、全長 915 m）。作戦の表に ...Y.tab を広げ、open で Y.bergs()（氷山）と Y.spawn({…}) を呼べば出る。
+// 規格外艦クレバス（氷山空母、全長 915 m）。作戦の表に ...Y.tab を広げ、open で Y.bergs()（氷山）と Y.spawn({…}) を呼べば出る。
 // 進み方：tower 甲板の冷却塔 4 基（壊しても溶けない）→ hunt 弱い所が分かるまで → drain 水線の排水口 3 か所（開いている間だけ効く）→ 割れる
 const BsYmir = (K) => {
   const { W, fx, clamp, rnd, wrap, sm, loc, LP, cq, cl } = K,
@@ -47,7 +47,7 @@ const BsYmir = (K) => {
     for (const k in PART) s[k] = { ...PART[k], ...o[k] };
     const a = K.agent(Ymir.design(), 'Y'), h = o.h ?? Math.PI + 0.5, k = G.hpk(), x = o.x ?? K.P.x + 3000, z = o.z ?? K.P.z;
     Object.assign(a, {
-      ymir: s, n: 'ユミル', x, z, h, v: s.v, boss: 1, ice: 1, hp: 9e9, max: 9e9, top: 90, hid: s.hid, val: s.val, vc: 4, hc: null, lamps: [],
+      ymir: s, n: 'クレバス', x, z, h, v: s.v, boss: 1, ice: 1, hp: 9e9, max: 9e9, top: 90, hid: s.hid, val: s.val, vc: 4, hc: null, lamps: [],
     });
     a.s.mat.userData.u.uCol.value.set('#77817f');
     a.prof = (l, w) => {
@@ -355,7 +355,7 @@ const BsYmir = (K) => {
     e.hid = s.show = 1;
     view(e, [[620, 9, 250], [290, 16, 190]]);
     K.cine('ymirIn', o.t || 11.5);
-    if (o.card !== 0) G.later(e, 4.6, () => { if (s.show) UI.card('氷山空母・全長 915 m', 'ユミル'); });
+    if (o.card !== 0) G.later(e, 4.6, () => { if (s.show) UI.card('氷山空母・全長 915 m', 'クレバス'); });
   }
   function wake() {
     const e = me();
@@ -393,11 +393,11 @@ const BsYmir = (K) => {
     },
   };
   const isOpen = (q) => q.dr && q.hp > 0 && q.open > 0,
-    tag = (t) => t.par && t.par.ymir && isOpen(t) && '排水口が開いた',
+    tag = (t) => t.par && t.par.ymir && isOpen(t) && '排水口 開放',
     marks = () => {
       const e = me();
       if (!e || e.dying || e.hid || e.ymir.stage !== 'drain') return [];
-      return e.drn.filter((q) => isOpen(q) && q !== K.B.lock).map((q) => ({ x: q.x, z: q.z, y: 22, n: '排水口が開いた' }));
+      return e.drn.filter((q) => isOpen(q) && q !== K.B.lock).map((q) => ({ x: q.x, z: q.z, y: 22, n: '排水口 開放' }));
     };
   return {
     spawn, step, broke, marks, tag, CINE, open, shut, find, wing, missiles, reveal, wake, bergs, BG,

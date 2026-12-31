@@ -10,12 +10,12 @@ Story.add(2, (K, Q, t) => {
   function leave(i) { const f = all()[i]; f.go = 1; f.vm = 30; f.path = [[Port.QX + 230, BZ[i] * .5 + 20], [-520, 30], [500, 20], [GX + 700, -60]]; t.run('off.' + i); Snd.play('horn'); }
   // 集合点に着いた船は、敵にねらわれず、ゆっくり回る
   function arrive(f) { f.ok = 1; f.neu = 1; f.vm = 9; f.hp = Math.max(f.hp, 400); f.path = null; Snd.play('ok'); UI.mark(`${f.n}　集合点に到着`, 1); if (there() === 2 && !my().hf) { my().hf = 1; Q.at(3, () => t.run('half')); } }
-  // 動けなくなった船は、沈まずに止まる。1 隻目はベガが引き、2 隻目で失敗
+  // 動けなくなった船は、沈まずに止まる。1 隻目はうすづきが引き、2 隻目で失敗
   function stall(f) {
     f.hp = 1; f.halt = f.neu = 1; f.vm = 0; f.way = f.path.slice(f.pi || 0); f.path = null; f.pi = 0; fx.boom(f.x, 9, f.z, 2); Snd.at('boom', f.x, f.z, 2);
-    if (lost() > 1) return K.fail('フェリーが 2 隻、動けなくなった'); UI.alert(`${f.n}　動けない`); t.run('lost'); for (const e of K.E) if (e.goal === f) e.goal = near(); const v = Mob.S[0]; if (v) { v.wd = 1; v.stp = tow(f); }
+    if (lost() > 1) return K.fail('フェリー 2 隻が航行不能'); UI.alert(`${f.n}　航行不能`); t.run('lost'); for (const e of K.E) if (e.goal === f) e.goal = near(); const v = Mob.S[0]; if (v) { v.wd = 1; v.stp = tow(f); }
   }
-  // ベガがフェリーの前へ回り、向きをそろえてから、綱で引いて沖へ出る
+  // うすづきがフェリーの前へ回り、向きをそろえてから、綱で引いて沖へ出る
   const tow = f => {
     let tied = 0; return (a, dt) => {
       const to = tied && f.way[f.pi] || [f.x + Math.cos(f.h) * 900, f.z + Math.sin(f.h) * 900], be = Math.atan2(to[1] - f.z, to[0] - f.x), l = (f.L + a.L) * .5 + 46, gx = f.x + Math.cos(be) * l, gz = f.z + Math.sin(be) * l, d = Math.hypot(gx - a.x, gz - a.z);
@@ -27,15 +27,15 @@ Story.add(2, (K, Q, t) => {
   };
   const air = (n, x, z, h = 150) => { const g = near(); return Q.wing(n, x, z, g, {}); };
 
-  const line = () => `フェリーを沖まで守る　着いた ${there()}／4${lost() ? `　動けない ${lost()}` : ''}`;
+  const line = () => `フェリーを集合点まで護衛　到着 ${there()}／4${lost() ? `　航行不能 ${lost()}` : ''}`;
 
   return {
     sky: 'noon', port: 1, nr: 180, cpMax: 2, mob: { s: 'm', f: 4, e: 6, n: 10, t: 16 },
-    gl: { 1: ['フェリー 4 隻を沖まで守る', '集合点は、港の西 1.5 マイル'], 2: ['残りのフェリーを守る', '2 隻動けなくなると失敗'] },
+    gl: { 1: ['フェリー 4 隻を護衛', '集合点は港口の西 1.5 マイル'], 2: ['残りのフェリーを護衛', '失敗条件　フェリー 2 隻の航行不能'] },
     open(ph) {
       const P = K.P, B = K.B; Port.open(0, 330); Port.lamp(1); W.U.uAmp.value = .6; W.U.uFog.value = .00014; B.my = { f: [] }; B.my.f = [0, 1, 2, 3].map(ferry); K.M.kn = 1;
       Object.assign(P, { x: -330, z: 560, h: .2, v: 14 });
-      Q.wreck(merc('f:cargo', '#5a3b32'), -500, -300, { n: '沈みかけた貨物船', h: 1.1, roll: .3, down: -5 }); Q.wreck(merc('f:cargo', '#3c4a50'), -430, 330, { n: '沈みかけた貨物船', h: -.7, roll: -.24, down: -4 });
+      Q.wreck(merc('f:cargo', '#5a3b32'), -500, -300, { n: '擱座した貨物船', h: 1.1, roll: .3, down: -5 }); Q.wreck(merc('f:cargo', '#3c4a50'), -430, 330, { n: '擱座した貨物船', h: -.7, roll: -.24, down: -4 });
       if (ph > 1) for (const i of [0, 1]) { const f = my().f[i]; Object.assign(f, { x: GX + 60 + i * 260, z: -220 + i * 330, h: 2 + i, v: 8, go: 1 }); arrive(f); }
       Port.burn(Port.QX - 260, 14, -420, 1.6); Port.burn(Port.QX - 420, 20, 260, 1.4);
     },
@@ -43,8 +43,8 @@ Story.add(2, (K, Q, t) => {
     CINE: { quay(u) { const z = 560 - u * 210; Q.eye(Port.QX + 250 - u * 40, 11 + u * 9, z, Port.QX + 40, 15, z - 420); } },
     tick() { for (const f of all()) if (f.go && !f.ok && !f.halt && f.x > GX) arrive(f); },
     ap: () => { const f = near(); return [f.x + 330, f.z + 190]; },
-    marks: () => [{ x: GX, z: 0, y: 30, n: '集合点', c: '#7fd0ff', a: .8 }, ...all().filter(f => !f.ok).map(f => f.halt ? { x: f.x, z: f.z, y: 34, n: `${f.n}　動けない`, c: '#9fb2ba', a: .7 } : { x: f.x, z: f.z, y: 34, n: f.n, c: f.hp < f.max * .4 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), a: f.go ? 1 : .55 })],
-    loss: () => ['動けなくなったフェリー', lost(), 2],
+    marks: () => [{ x: GX, z: 0, y: 30, n: '集合点', c: '#9fd4e6', a: .8 }, ...all().filter(f => !f.ok).map(f => f.halt ? { x: f.x, z: f.z, y: 34, n: `${f.n}　航行不能`, c: '#9fb2ba', a: .7 } : { x: f.x, z: f.z, y: 34, n: f.n, c: f.hp < f.max * .4 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), a: f.go ? 1 : .55 })],
+    loss: () => ['航行不能のフェリー', lost(), 2],
     // 岸壁にいる間と、集合点に着いた後は、動けなくならない
     hitF(f) { if (f.no == null) return; if (f.halt) { f.hp = 1; return; } if (!f.go || f.ok) f.hp = Math.max(f.hp, f.max * .5); if (f.hp <= 0) return stall(f); K.chat('fh', 22, 'CIC', [t.say('hit')[0][1]]); },
     PH: {
@@ -54,7 +54,7 @@ Story.add(2, (K, Q, t) => {
           K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: -260, z: -620, h: 0 }); Snd.music('strait'); K.cine(re ? 'in' : 'quay', re ? 6.4 : 7.4);
           const x = 900, z = 3100; Q.seq([
             [1, () => t.run('go', { tb: K.tb(x, z), n: Q.wn(4) })], [6, () => air(4, x, z)], [11, () => leave(0)], [27, () => t.run('wreck')],
-            [32, () => { K.raid(4, 1.1, 3000, { at: near(), sp: .4 }); Q.wave([['haze', 1300, -2300], ['ida', 900, -2500]], { g: near }); }], [44, () => leave(1)], [53, () => { const n = Q.wn(4); air(4, -200, -3100); K.say(K.L, `無人機 ${n}、南からも来ます。狙いはフェリーです。`); }], [65, () => K.vampire(6, .5, 3200, { sp: .6 })]
+            [32, () => { K.raid(4, 1.1, 3000, { at: near(), sp: .4 }); Q.wave([['haze', 1300, -2300], ['ida', 900, -2500]], { g: near }); }], [44, () => leave(1)], [53, () => { const n = Q.wn(4); air(4, -200, -3100); K.say(K.L, `無人機 ${n}、南からも接近。フェリーに向首。`); }], [65, () => K.vampire(6, .5, 3200, { sp: .6 })]
           ]);
         },
         step() { const B = K.B; if (B.pt > 82 && !B.cine && !B.ST) K.go(2); }
@@ -73,9 +73,9 @@ Story.add(2, (K, Q, t) => {
           B.done = B.fin = 1; K.ms = K.ms.filter(m => m.own); for (const e of K.E) if (!e.dead && e.k !== 'a') Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 34, path: [[e.x + 2500, e.z + 5000]] }); else if (e.k === 'a') { e.away = 99; e.ah = .6; } Snd.music(null, 3); Q.at(4, () => K.go(3));
         }
       },
-      3: { goal: () => '', enter() { Q.calm(t.say('end'), null, { c: ['12 時 10 分', '那覇港'], o: { x: Port.LH[0], z: Port.LH[1] }, a: .55, d: 300, y: 20 }); }, step() { } }
+      3: { goal: () => '', enter() { Q.calm(t.say('end'), null, { c: ['1210', '那覇港'], o: { x: Port.LH[0], z: Port.LH[1] }, a: .55, d: 300, y: 20 }); }, step() { } }
     }
   };
   // 2 方向から一度に来て、1 発ずつでは間に合わない。AW AUTO を使わせる
-  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); t.run('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n }); UI.tip('「AW AUTO」を押すと、全部の艦が手分けして落とす'); }
+  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); t.run('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n }); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }
 });

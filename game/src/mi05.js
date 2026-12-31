@@ -219,7 +219,7 @@ Story.add(5, (K, Q, t) => {
   }
 
   const on = {
-    ready: () => UI.goal('島の陰で機関を直す', '島を挟めば撃たれない。修理は、波の低い島の陰で進む'),
+    ready: () => UI.goal('島陰で機関を復旧', '島を挟めば射線は通らない。修理は波の低い島陰で進む'),
     bounce: n => n > 3 && armor(1),
     shade: b => {
       const m = my();
@@ -246,7 +246,7 @@ Story.add(5, (K, Q, t) => {
     cpMax: 3,
     lone: 1,
     land: ['tokara'],
-    gl: { 2: ['北の島の陰へ走る', '半分直って、20 ノットまで出せる。着いたら残りを直す'], 3: ['全速で引き離す', '敵がレーダーから消えるまで走る'] },
+    gl: { 2: ['北の島陰へ移動', '最大 20 ノットまで回復。到着後に残りを修理'], 3: ['最大戦速で離脱', '敵がレーダーから消えるまで航行'] },
     open(ph) {
       const P = K.P,
         B = K.B,
@@ -322,13 +322,13 @@ Story.add(5, (K, Q, t) => {
           x: a.x,
           z: a.z,
           y: 62,
-          n: vis ? 'カリュブディス' : '最後に見えた所',
-          c: '#ff8b7d',
+          n: vis ? 'カルデラ' : '最終探知位置',
+          c: '#f3a48a',
           a: vis ? 1 : clamp(1.2 - old / 9, 0.2, 0.8),
           ar: 1,
           t: B.wasR ? '' : `${vis ? '敵' : '敵？'} ${(D / 1852).toFixed(1)}`
         });
-      if (B.ph < 3 && !safe() && !m.amb && m.rt) l.push({ x: m.rt.x, z: m.rt.z, y: 26, n: '島の陰', c: '#7fe3c6', br: 1, t: '島の陰' });
+      if (B.ph < 3 && !safe() && !m.amb && m.rt) l.push({ x: m.rt.x, z: m.rt.z, y: 26, n: '島陰', c: '#7fe3c6', br: 1, t: '島陰' });
       return l;
     },
     // レーダーに、隠れる所と、最後に見えた敵を描き足す
@@ -399,7 +399,7 @@ Story.add(5, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => (!Y.e || Y.e.kary.off ? '北へ進む　機関の修理を待つ' : safe() ? `島の陰で機関を直す　あと ${left()} %` : `島の陰へ入る　${mile()} マイル`),
+        goal: () => (!Y.e || Y.e.kary.off ? '北上　機関の復旧待ち' : safe() ? `島陰で機関を復旧　残り ${left()} %` : `島陰へ　${mile()} マイル`),
         enter() {
           Snd.music('dark');
           K.cine('sail', 6.6);
@@ -408,7 +408,7 @@ Story.add(5, (K, Q, t) => {
           // 見張りの声と一緒に、登場の場面を出す。艦の名前が無線に出た時に、題の札を出す
           const l = t.say('see');
           l[0].push(show);
-          l[2].push(() => K.B.cine && UI.card('円形装甲艦・直径 191 m', 'カリュブディス'));
+          l[2].push(() => K.B.cine && UI.card('円形装甲艦・直径 191 m', 'カルデラ'));
           K.lines(l);
           Q.at(30, show);
         },
@@ -428,7 +428,7 @@ Story.add(5, (K, Q, t) => {
       },
       2: {
         goal: () =>
-          my().amb ? `敵の渦から離れる　機関の修理 あと ${left()} %` : safe() ? `島の陰で機関を直す　あと ${left()} %` : `北の島の陰へ走る　${mile()} マイル`,
+          my().amb ? `渦流から離脱　機関の復旧 残り ${left()} %` : safe() ? `島陰で機関を復旧　残り ${left()} %` : `北の島陰へ　${mile()} マイル`,
         enter(re) {
           const m = my();
           slow(2);
@@ -459,7 +459,7 @@ Story.add(5, (K, Q, t) => {
         }
       },
       3: {
-        goal: () => `敵を引き離す　あと ${Math.max(0.1, (FAR - Y.dist()) / 1852).toFixed(1)} マイル`,
+        goal: () => `敵から離脱　残り ${Math.max(0.1, (FAR - Y.dist()) / 1852).toFixed(1)} マイル`,
         enter(re) {
           K.M.kn = 1;
           my().fix = 1;
@@ -492,7 +492,7 @@ Story.add(5, (K, Q, t) => {
           Snd.music(null, 2);
           W.calm();
           W.skyMix('gale', 'night', 0.75);
-          Q.calm(t.say('end'), null, { c: ['22 時 00 分', 'トカラ列島の北'], a: K.P.h + 2.2, y: 11, d: K.P.L * (innerWidth < innerHeight ? 1.35 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['2200', 'トカラ列島の北'], a: K.P.h + 2.2, y: 11, d: K.P.L * (innerWidth < innerHeight ? 1.35 : 1.1) });
         },
         step() {}
       }

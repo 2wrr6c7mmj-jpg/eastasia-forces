@@ -71,7 +71,7 @@ Story.add(23, (K, Q, t) => {
   function spy(dt) {
     const c = my().c; for (const e of spies()) {
       const air = e.k === 'a'; if (hyp(e.x - c.x, e.z - c.z) > (air ? 950 : 620) || (e.ct = (e.ct || 0) + dt) < 3.4) continue;
-      e.spy = 0; UI.mark(air ? '偵察機に数えられた' : '艇に見られた', 1); Snd.play('ng'); if (air) { e.away = 99; e.ah = Math.PI; } lose(air ? 22 : 16, '囮だと見破られた');
+      e.spy = 0; UI.mark(air ? '偵察機に隻数を確認された' : '高速艇に視認された', 1); Snd.play('ng'); if (air) { e.away = 99; e.ah = Math.PI; } lose(air ? 22 : 16, '欺瞞が露見した');
     }
   }
   function scout(n) {
@@ -88,8 +88,8 @@ Story.add(23, (K, Q, t) => {
   }
 
   return {
-    sky: 'night', night: 1, cpMax: 2, mob: { s: 'm', f: 0, e: 0, n: 0, t: 9e9 }, gauge: '囮の効き目', gk: '囮の効き目',
-    gl: { 1: ['敵の主力を東へ引き離す', 'レーダーの 2 本の輪の間に、敵を入れておく'], 2: ['そのまま東へ引っ張る', '沖縄から 300 km まで'] },
+    sky: 'night', night: 1, cpMax: 2, mob: { s: 'm', f: 0, e: 0, n: 0, t: 9e9 }, gauge: '欺瞞の効果', gk: '欺瞞の効果',
+    gl: { 1: ['敵主力を東へ誘引', 'レーダー画面の 2 本の円の間に敵を保つ'], 2: ['東への誘引を継続', '沖縄から 300 km まで'] },
     open(ph) {
       const P = K.P; W.islands([]); W.U.uAmp.value = .8; Object.assign(P, { x: 0, z: 0, h: 0, v: 20 });
       const c = K.friend(merc('f:lst', '#59636a', 1.2), 560, -190, { n: '輸送船', v: 20, vm: 20, hp: 1100, max: 1100, tr: .2 });
@@ -107,30 +107,30 @@ Story.add(23, (K, Q, t) => {
       const m = my(), c = off() ? '255,141,122' : '125,255,176', ring = R => { g.beginPath(); g.arc(140, 140, R * sc, 0, 6.3); g.stroke(); }; if (K.B.ph > 2) return;
       g.fillStyle = `rgba(${c},.16)`; g.beginPath(); g.arc(140, 140, OUT * sc, 0, 6.3); g.arc(140, 140, NEAR * sc, 6.3, 0, true); g.fill();
       g.strokeStyle = `rgba(${c},.95)`; g.lineWidth = 3; ring(NEAR); ring(OUT);
-      g.fillStyle = '#ffb0a6'; for (const q of FORM) { const [x, y] = M(...spot(...q)); g.fillRect(x - 3, y - 3, 6, 6); }
-      const [x, y] = M(m.f.x, m.f.z); g.fillStyle = '#ff5140'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
+      g.fillStyle = '#e9a48e'; for (const q of FORM) { const [x, y] = M(...spot(...q)); g.fillRect(x - 3, y - 3, 6, 6); }
+      const [x, y] = M(m.f.x, m.f.z); g.fillStyle = '#f0805e'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
     },
     marks() {
       const { c, f } = my(), o = []; if (K.B.ph > 2) return o;
-      o.push({ x: c.x, z: c.z, y: 40, n: '囮の輸送船', c: c.hp < c.max * .5 ? '#ff8d7a' : '#7fd0ff', v: clamp(c.hp / c.max, 0, 1), a: .85 });
+      o.push({ x: c.x, z: c.z, y: 40, n: '陽動用の輸送船', c: c.hp < c.max * .5 ? '#ff8d7a' : '#9fd4e6', v: clamp(c.hp / c.max, 0, 1), a: .85 });
       // ねらっている敵と同じ向きにある時は、札が重なるので出さない
       const P = K.P, l = K.B.lock, dir = q => Math.atan2(q.z - P.z, q.x - P.x);
-      if (!l || Math.abs(wrap(dir(f) - dir(l))) > .15) o.push({ x: f.x, z: f.z, y: 60, n: '敵の主力', t: '敵の主力', c: off() ? '#ff8d7a' : '#ffc14d', ar: 1 });
+      if (!l || Math.abs(wrap(dir(f) - dir(l))) > .15) o.push({ x: f.x, z: f.z, y: 60, n: '敵主力', t: '敵主力', c: off() ? '#ff8d7a' : '#dcb566', ar: 1 });
       // 棒は、数え終わるまでの残り
       spies().slice(0, 4).forEach((e, i) => {
-        const air = e.k === 'a', n = air ? '偵察機' : '敵の艇'; o.push({ x: e.x, z: e.z, y: air ? e.alt + 8 : 20, n, t: n, c: '#ff8d7a', v: 1 - clamp((e.ct || 0) / 3.4, 0, 1), ar: air && !i ? 1 : 0 });
+        const air = e.k === 'a', n = air ? '偵察機' : '敵高速艇'; o.push({ x: e.x, z: e.z, y: air ? e.alt + 8 : 20, n, t: n, c: '#ff8d7a', v: 1 - clamp((e.ct || 0) / 3.4, 0, 1), ar: air && !i ? 1 : 0 });
       });
       return o;
     },
     bar() { const m = my(); if (!m.on || K.B.ph > 2) return null; const d = m.D; return [clamp((d - 1000) / 1850, .02, 1), '', !off()]; },
-    lostF(f) { if (f === my().c && !K.B.over) K.fail('輸送船が沈み、囮だと見破られた'); },
+    lostF(f) { if (f === my().c && !K.B.over) K.fail('輸送船が沈没し、欺瞞が露見した'); },
     PH: {
       1: {
         goal: () => aim(),
         enter() {
           Snd.music('low'); K.cine(UI.brisk ? 'in' : 'decoy', UI.brisk ? 5 : 7);
           Q.seq([
-            [2, () => t.run('go', null, 1)], [13, () => { my().on = 1; now('bait'); Snd.music('strait', 2); }], [21, () => UI.tip('敵が近づいたら速力を上げ、離れたら落とす')],
+            [2, () => t.run('go', null, 1)], [13, () => { my().on = 1; now('bait'); Snd.music('strait', 2); }], [21, () => UI.tip('敵が接近したら増速、離れたら減速')],
             [30, () => scout(3)], [48, () => boats(['haze', 'ida', 'haze'])], [66, () => scout(3)], [82, () => boats(['haze', 'haze', 'ida'])], [98, () => scout(3)],
             [116, () => boats(['ida', 'haze', 'haze'])]
           ]);
@@ -159,7 +159,7 @@ Story.add(23, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; UI.fade(1); K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); for (const e of K.E) if (!e.at) e.gone = 1; const m = my(), c = m.c, l = t.say('end'); m.f.x -= 2600;
             l[1].push(() => { m.dark = 1; Snd.play('click'); });
-            Q.calm(l, null, { c: ['翌 05 時 30 分', '沖縄の東 300 km'], o: c, a: 2.5, d: 330, y: 17 });
+            Q.calm(l, null, { c: ['翌 0530', '沖縄東方 300 km'], o: c, a: 2.5, d: 330, y: 17 });
           });
         },
         step() { }
@@ -168,15 +168,15 @@ Story.add(23, (K, Q, t) => {
   };
   // 目標の行：帯から外れている時は、どちらへ直すかを書く
   function aim() {
-    const m = my(), d = m.D; if (!m.on) return '空母の艦隊のふりをする';
-    return `${d < NEAR ? '近すぎる。敵から離れる' : d > OUT ? '遠すぎる。速力を落とす' : '敵を東へ引き離す'}　沖縄から ${Math.min(GOAL, m.km | 0)}／${GOAL} km`;
+    const m = my(), d = m.D; if (!m.on) return '空母打撃群に偽装';
+    return `${d < NEAR ? '近すぎる。敵から離隔' : d > OUT ? '遠すぎる。減速して接近' : '敵を東へ誘引'}　沖縄から ${Math.min(GOAL, m.km | 0)}／${GOAL} km`;
   }
   // 毎コマの進み：帯に入れている間だけ、敵が東へ付いてくる
   function run(dt) {
     const B = K.B, m = my(), P = K.P, near = m.D < NEAR; if (B.cine || B.done || !m.on) return; const o = off(); spy(dt); if (B.over) return;
     if (!o) { m.km += RATE * dt; B.gauge = Math.min(100, B.gauge + dt * 1.6); m.st = 0; }
     else {
-      if (near) m.km += RATE * .5 * dt; m.st += dt; if (m.st > 1.5) lose(dt * (2.4 + Math.min(2.5, o) * 1.6), near ? '囮だと見破られた' : '敵に見失われた'); if (B.over) return;
+      if (near) m.km += RATE * .5 * dt; m.st += dt; if (m.st > 1.5) lose(dt * (2.4 + Math.min(2.5, o) * 1.6), near ? '欺瞞が露見した' : '敵が本艦を失探した'); if (B.over) return;
       if (m.st > 1 && B.t - m.nt > 19) { m.nt = B.t; now(near ? 'near' : 'far'); }
     }
     // 砲撃は、近いほど激しい

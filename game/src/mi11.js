@@ -1,5 +1,5 @@
-// 作戦 11「早期警戒機を守る」：甑島の北西の海で、真上を飛ぶアルゴス 21 が敵の船団を調べ終わるまで守る。
-// 敵機に近づかれると、調べるのが遅れる。山の陰から来る敵は、アルゴス 21 が先に知らせる
+// 作戦 11「早期警戒機を守る」：甑島の北西の海で、真上を飛ぶモナーク 21 が敵の船団を調べ終わるまで守る。
+// 敵機に近づかれると、調べるのが遅れる。山の陰から来る敵は、モナーク 21 が先に知らせる
 Story.add(11, (K, Q, t) => {
   const { W, T, fx, clamp, wrap, rnd, mix } = K,
     hyp = Math.hypot,
@@ -18,7 +18,7 @@ Story.add(11, (K, Q, t) => {
     ],
     SUN = 2.62;
 
-  // ───────── アルゴス 21。m.c を中心に円を描いて飛ぶ。段階 2 は左の翼を傷め、低くなって西へ流れる
+  // ───────── モナーク 21。m.c を中心に円を描いて飛ぶ。段階 2 は左の翼を傷め、低くなって西へ流れる
   function plane(x, z) {
     const S = 2.6,
       g = Q.put(new T.Group()),
@@ -48,7 +48,7 @@ Story.add(11, (K, Q, t) => {
       B: 58,
       top: 17,
       sc: 1,
-      n: 'アルゴス 21',
+      n: 'モナーク 21',
       fires: [],
       air: 1,
       rl: 0,
@@ -136,7 +136,7 @@ Story.add(11, (K, Q, t) => {
     const [x, z] = from;
     for (let i = 0; i < n; i++)
       K.uav(x + ((i % 4) - 1.5) * 130 + rnd(-30, 30), z + (i >> 2) * 150 + rnd(-30, 30), 60, i % 4 === 3 ? K.P : my().f, {
-        n: '連邦の無人機',
+        n: '連邦軍無人機',
         hp: 76 * DF().hp,
         max: 76 * DF().hp,
         cd: rnd(0.1, 1.4),
@@ -161,7 +161,7 @@ Story.add(11, (K, Q, t) => {
     W.scene.add(v.g);
     K.E.push({
       k: 'a',
-      n: '連邦の攻撃機',
+      n: '連邦軍攻撃機',
       big: 1,
       goal: my().f,
       x,
@@ -244,7 +244,7 @@ Story.add(11, (K, Q, t) => {
       K.missile({ x: e.x, y: e.alt - 7, z: e.z, dx: Math.cos(e.h), dy: 0, dz: Math.sin(e.h), up: 0.1, v: 185, dmg: 40, sz: 1.4, at: f, sd: 2.4 });
       Snd.at('msl', e.x, e.z, 0.8);
       if (e.sn === 1) {
-        UI.alert('攻撃機が撃った');
+        UI.alert('攻撃機、誘導弾発射');
         Snd.play('alarm');
       }
       if (e.sn > 3) {
@@ -285,7 +285,7 @@ Story.add(11, (K, Q, t) => {
       }
     }
   }
-  // 400 m まで近づいた敵機は、機関砲でアルゴス 21 を撃つ
+  // 400 m まで近づいた敵機は、機関砲でモナーク 21 を撃つ
   function strafe(dt) {
     const m = my(),
       f = m.f,
@@ -312,7 +312,7 @@ Story.add(11, (K, Q, t) => {
     }
     if (B.t > (m.sb || 0)) {
       m.sb = B.t + 9;
-      UI.alert('アルゴス 21 が撃たれている');
+      UI.alert('モナーク 21、射撃を受けている');
       if (!m.gk) {
         m.gk = 1;
         t.run('gun');
@@ -330,7 +330,7 @@ Story.add(11, (K, Q, t) => {
     K.ms = K.ms.filter(m => m.own);
   };
 
-  // ───────── 味方：シリウスは南、ベガは西
+  // ───────── 味方：あきさめは南、うすづきは西
   function sirius(dt) {
     const A = K.A,
       P = K.P,
@@ -348,7 +348,7 @@ Story.add(11, (K, Q, t) => {
     g.z += Math.sin(g.h) * g.v * dt;
     Object.assign(A, g);
   }
-  // アルゴス 21 が回る所の真下の輪。入っていると、近接防御が届く
+  // モナーク 21 が回る所の真下の輪。入っていると、近接防御が届く
   function shade() {
     const f = my().c,
       e = W.cam.position,
@@ -383,12 +383,12 @@ Story.add(11, (K, Q, t) => {
     sky: 'dusk',
     land: ['koshiki', 2600, 2900],
     need: ['L-JP-cls-akizuki'],
-    gauge: 'アルゴス 21',
+    gauge: 'モナーク 21',
     cpMax: 2,
     lone: 1,
     mob: { s: 'm', f: 4, e: 6, n: 16, t: 9 },
     rr: 2700,
-    gl: { 1: ['アルゴス 21 を守る', '敵機に近づかれると、調べるのが遅れる'], 2: ['傷ついたアルゴス 21 を守る', '真下に入ると、近接防御が届く'] },
+    gl: { 1: ['モナーク 21 を直衛', '敵機の接近を許すと、針路の特定が遅れる'], 2: ['損傷したモナーク 21 を直衛', '直下に占位すると、CIWS の射程に入る'] },
     open(ph) {
       const B = K.B,
         P = K.P,
@@ -403,7 +403,7 @@ Story.add(11, (K, Q, t) => {
       if (two) wound();
     },
     CINE: {
-      // 夕日の海。3 隻の上を、アルゴス 21 が越えていく
+      // 夕日の海。3 隻の上を、モナーク 21 が越えていく
       over(u, C) {
         // カメラの後ろから頭の上を越えて、夕日の方へ抜ける
         const m = my(),
@@ -427,7 +427,7 @@ Story.add(11, (K, Q, t) => {
         });
         Q.eye(x, 13 + u * 5, z, P.x - 210, p ? 58 : 40, P.z + 130);
       },
-      // 夕日の中から降りてきた敵機が、アルゴス 21 の左の翼を撃つ
+      // 夕日の中から降りてきた敵機が、モナーク 21 の左の翼を撃つ
       dive(u, C) {
         const m = my(),
           f = m.f,
@@ -463,7 +463,7 @@ Story.add(11, (K, Q, t) => {
           a = f.h + 2.5 + k * 0.05;
         Q.eye(f.x + Math.cos(a) * D, f.y + 9 - k, f.z + Math.sin(a) * D, f.x, f.y + (p ? 6 : 3), f.z);
       },
-      // アルゴス 21 から見た、60 隻の船団
+      // モナーク 21 から見た、60 隻の船団
       fleet(u, C) {
         const m = my(),
           f = m.f,
@@ -518,7 +518,7 @@ Story.add(11, (K, Q, t) => {
     cineEnd(k) {
       const m = my();
       m.film = 0;
-      if (k === 'over') UI.tip('敵機と誘導弾を、アルゴス 21 に近づく前に落とす');
+      if (k === 'over') UI.tip('敵機と誘導弾を、モナーク 21 に接近する前に撃墜');
     },
     hitF(f) {
       const m = my();
@@ -527,11 +527,11 @@ Story.add(11, (K, Q, t) => {
       m.h0 = f.hp;
       K.B.gauge = Math.max(0, (f.hp / f.max) * 100);
       UI.portHit();
-      UI.alert('アルゴス 21 に命中');
+      UI.alert('モナーク 21、被弾');
       Snd.at('blast', f.x, f.z, 0.7);
     },
     lostF(f) {
-      if (f === my().f) K.fail('アルゴス 21 が撃墜された');
+      if (f === my().f) K.fail('モナーク 21 を喪失');
     },
     tick(dt) {
       const B = K.B,
@@ -560,8 +560,8 @@ Story.add(11, (K, Q, t) => {
     },
     tag(e) {
       if (e.k !== 'a') return null;
-      if (e.vs) return `山の陰　出るまで ${e.vs} 秒`;
-      return e.big && !e.away ? `攻撃機　撃つまで ${Math.max(0, (far(e, my().f) - SHOOT) / e.v).toFixed(0)} 秒` : null;
+      if (e.vs) return `山陰　出現まで ${e.vs} 秒`;
+      return e.big && !e.away ? `攻撃機　発射まで ${Math.max(0, (far(e, my().f) - SHOOT) / e.v).toFixed(0)} 秒` : null;
     },
     marks() {
       const m = my(),
@@ -569,12 +569,12 @@ Story.add(11, (K, Q, t) => {
         B = K.B,
         o = [];
       if (B.ph > 2) return o;
-      o.push({ x: f.x, z: f.z, y: f.y + 12, n: m.on ? 'アルゴス 21' : 'アルゴス 21　真下へ', c: m.bw ? '#ff8d7a' : '#7fd0ff', v: clamp(f.hp / f.max, 0, 1), ar: 1 });
+      o.push({ x: f.x, z: f.z, y: f.y + 12, n: m.on ? 'モナーク 21' : 'モナーク 21　直下へ', c: m.bw ? '#ff8d7a' : '#9fd4e6', v: clamp(f.hp / f.max, 0, 1), ar: 1 });
       const l = air().filter(e => e !== B.lock && !(e.away > 20)),
         h = l.filter(e => e.vs).sort((a, b) => a.vs - b.vs)[0];
-      if (h) o.push({ x: h.x, z: h.z, y: Math.max(h.alt, 120) + 24, n: `山の陰　出るまで ${h.vs} 秒`, c: '#ffc14d', br: 1 });
+      if (h) o.push({ x: h.x, z: h.z, y: Math.max(h.alt, 120) + 24, n: `山陰　出現まで ${h.vs} 秒`, c: '#dcb566', br: 1 });
       const g = l.filter(e => e.big && !e.away && !e.vs).sort((a, b) => far(a, f) - far(b, f))[0];
-      if (g) o.push({ x: g.x, z: g.z, y: g.alt + 22, n: `攻撃機　撃つまで ${Math.max(0, (far(g, f) - SHOOT) / g.v).toFixed(0)} 秒`, c: '#ff8d7a', br: 1 });
+      if (g) o.push({ x: g.x, z: g.z, y: g.alt + 22, n: `攻撃機　発射まで ${Math.max(0, (far(g, f) - SHOOT) / g.v).toFixed(0)} 秒`, c: '#ff8d7a', br: 1 });
       return o;
     },
     bar: () => [my().q, '', my().bw ? 0 : 1],
@@ -590,7 +590,7 @@ Story.add(11, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => `${my().on ? 'アルゴス 21 を守る' : 'アルゴス 21 の真下へ入る'}　船団を調べる ${pct()} %${my().q > 0.498 ? '、旋回中' : my().bw ? '、敵機が近い' : ''}`,
+        goal: () => `${my().on ? 'モナーク 21 を直衛' : 'モナーク 21 の直下へ'}　針路の特定 ${pct()} %${my().q > 0.498 ? '、旋回中' : my().bw ? '、敵機接近' : ''}`,
         enter() {
           const m = my(),
             B = K.B,
@@ -607,7 +607,7 @@ Story.add(11, (K, Q, t) => {
                 must('w1', { tb: K.tb(...LEE[1]), n });
               }
             ],
-            [12, () => UI.tip('山の陰の敵も、アルゴス 21 が先に知らせる')],
+            [12, () => UI.tip('山陰の敵も、モナーク 21 が先に探知して知らせる')],
             [17, () => wing(7, west(SUN, 2700))],
             [
               26,
@@ -617,7 +617,7 @@ Story.add(11, (K, Q, t) => {
                 own(6, SUN);
               }
             ],
-            // 敵が途切れたところで、アルゴス 21 の管制員が話す
+            // 敵が途切れたところで、モナーク 21 の管制員が話す
             [
               34,
               function calm() {
@@ -643,7 +643,7 @@ Story.add(11, (K, Q, t) => {
               raid(6, a - 0.35, { pop: 1, gap: 0.3 });
               own(n - 15, a + 0.5);
               must('asm', { tb: K.tb(...west(a, 3000)), n });
-              UI.tip('「AW AUTO」を押すと、3 隻が手分けして落とす');
+              UI.tip('「AW AUTO」を押すと、3 隻の対空誘導弾で分担して迎撃する');
             });
             Q.at(9, () => lee(8, 2));
             Q.at(17, () => {
@@ -663,7 +663,7 @@ Story.add(11, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `${my().on ? 'アルゴス 21 を守る' : 'アルゴス 21 の真下へ入る'}　船団を調べる ${pct()} %${my().bw ? '、敵機が近い' : ''}`,
+        goal: () => `${my().on ? 'モナーク 21 を直衛' : 'モナーク 21 の直下へ'}　針路の特定 ${pct()} %${my().bw ? '、敵機接近' : ''}`,
         enter(re) {
           const B = K.B,
             m = my(),
@@ -759,7 +759,7 @@ Story.add(11, (K, Q, t) => {
           if (B.done || B.cine || m.q < 1) return;
           B.done = B.fin = 1;
           home();
-          UI.mark('船団を見つけた', 1);
+          UI.mark('敵船団の針路を特定', 1);
           Snd.play('ok');
           Snd.music(null, 3);
           Q.at(3.2, () => K.go(3));
@@ -783,7 +783,7 @@ Story.add(11, (K, Q, t) => {
             UI.fade(0);
             K.cine('fleet', 1e9, { hold: 1, talk: 1 });
             Snd.music('done', 1.5);
-            UI.card('17 時 38 分', '奄美の東');
+            UI.card('1738', '奄美東方');
             K.after(3, () => UI.card(null));
             K.after(1.6, () =>
               K.talk(l.slice(0, 2), () => {

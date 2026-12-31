@@ -61,16 +61,16 @@ Story.add(25, (K, Q, t) => {
   function sight() {
     const m = my(), P = K.P, e = K.B.lock; m.hit = e && 'mslf'.includes(e.k) && K.B.ph < 3 && !K.B.done ? past(P.x, P.z, e.x, e.z) : null;
   }
-  const main = (a, b) => my().hit ? `後ろに街がある。横へ回って撃つ　${b}` : `${a}　${b}`;
+  const main = (a, b) => my().hit ? `後方に市街地。側面へ回って射撃　${b}` : `${a}　${b}`;
 
   return {
-    sky: 'naha0', port: 1, nr: 180, cpMax: 2, ally: 'L-JP-cls-akizuki', an: 'ベガ', gauge: '港', mob: { s: '', f: 4, e: 5, n: 8, t: 22 },
-    gl: { 1: ['湾の入口の敵艦と砲台を壊す', '外れた弾が街に当たらない向きから撃つ'], 2: ['沖から戻ってきた艇を止める', '港に近づくと、岸壁を撃たれる'] },
+    sky: 'naha0', port: 1, nr: 180, cpMax: 2, ally: 'L-JP-cls-akizuki', an: 'うすづき', gauge: '港', mob: { s: '', f: 4, e: 5, n: 8, t: 22 },
+    gl: { 1: ['湾口の敵艦と砲台を制圧', '外れた弾が市街地に当たらない方向から射撃'], 2: ['沖合から戻った高速艇を阻止', '接近されると、岸壁が射撃を受ける'] },
     open(ph) {
       const P = K.P, m = K.B.my = { hit: null, w: [], nf: 0, sk: 0 }; Port.open(.1, 330); Port.lamp(1); W.U.uAmp.value = .5; W.U.uFog.value = .0001; W.skyMix('naha0', 'naha1', ph > 1 ? .7 : .35);
       Object.assign(P, { x: 1500, z: 90, h: Math.PI + .05, v: 18 });
       // 作戦 2 で沈みかけていた貨物船。同じ場所に、もっと深く沈んでいる
-      const old = (c, x, z, o) => Q.wreck(merc('f:cargo', c), x, z, { n: '沈んだ貨物船', fire: 0, ...o });
+      const old = (c, x, z, o) => Q.wreck(merc('f:cargo', c), x, z, { n: '沈没した貨物船', fire: 0, ...o });
       old('#5a3b32', -500, -300, { h: 1.1, roll: .44, down: -9 }); old('#3c4a50', -430, 330, { h: -.7, roll: -.36, down: -8 });
       m.f = build(); m.e = fleet(); m.c = craft(); for (const [x, z] of [[1500, 1750], [1750, 1500]]) Q.lite('xlst', x, z, { neu: 1, n: '揚陸艦', h: Math.PI + .3 });
       if (ph > 1) for (const e of [...m.f, ...m.e]) Object.assign(e, { dead: 1, dt: 20, hp: 0, gone: e.k === 'f' ? 0 : 1 });
@@ -89,33 +89,33 @@ Story.add(25, (K, Q, t) => {
       if (m.hit) K.I.fire = 0; if (K.B.ph > 1) return e && e.k === 's' ? [clamp(e.x, -500, 900), e.z * .6] : [0, 200];
       return e ? [e.x + 430, e.z + 860 + Math.sin(K.B.t * .1) * 90] : [-300, 700];
     },
-    tag: () => my().hit ? '後ろに街' : '',
+    tag: () => my().hit ? '後方に市街地' : '',
     // レーダーに、街の範囲と、撃つ向きの線を描く
     radar(g, M) {
       const h = my().hit, P = K.P, e = K.B.lock, b = edge(WID), town = [[QX, -640], [QX, 640], [b, WID], [b - 200, WID], [QX - 350, 0], [b - 200, -WID], [b, -WID]]; if (K.B.ph > 2) return;
       const line = (p, q) => { g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); };
       g.fillStyle = 'rgba(255,176,98,.5)'; g.beginPath(); town.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...M(...q))); g.fill();
       if (!e || !'mslf'.includes(e.k)) return; const d = hyp(e.x - P.x, e.z - P.z) || 1, at = M(e.x, e.z), to = h || [e.x + (e.x - P.x) / d * 900, e.z + (e.z - P.z) / d * 900];
-      g.strokeStyle = h ? '#ff5140' : '#7dffb0'; g.lineWidth = 3; line([140, 140], at); g.setLineDash([6, 5]); line(at, M(...to)); g.setLineDash([]);
+      g.strokeStyle = h ? '#f0805e' : '#7dffb0'; g.lineWidth = 3; line([140, 140], at); g.setLineDash([6, 5]); line(at, M(...to)); g.setLineDash([]);
     },
     // 街と岸壁に弾が当たった。k は被害
     site(x, y, z, k) {
       const B = K.B, m = my(); fx.boom(x, y, z, 1.5); fx.shards(x, y, z, 8, 40, 90); Snd.at('blast', x, z, .9); if (B.over || B.done) return;
-      B.gauge = Math.max(0, B.gauge - k * DF().dm); UI.portHit(); if (m.nf++ % 3 === 0) Port.burn(x, y, z, 1); if (k > 2) UI.mark('街に当たった', 1);
-      if (B.gauge <= 0) K.fail('街と港に当てすぎた'); else if (!m.t1 && B.gauge < 50) { m.t1 = 1; now('town.1'); } else if (k > 2 && !m.t0) { m.t0 = 1; now('town.0'); }
+      B.gauge = Math.max(0, B.gauge - k * DF().dm); UI.portHit(); if (m.nf++ % 3 === 0) Port.burn(x, y, z, 1); if (k > 2) UI.mark('市街地に着弾', 1);
+      if (B.gauge <= 0) K.fail('市街地と港湾施設の被害が限度を超えた'); else if (!m.t1 && B.gauge < 50) { m.t1 = 1; now('town.1'); } else if (k > 2 && !m.t0) { m.t0 = 1; now('town.0'); }
     },
     PH: {
       1: {
-        goal: () => main('湾の入口の敵を沈める', `敵艦 ${alive(my().e)}　砲台 ${alive(my().f)}`),
+        goal: () => main('湾口の敵を制圧', `敵艦 ${alive(my().e)}　砲台 ${alive(my().f)}`),
         enter() {
           Snd.music('strait'); K.M.soft = .9; K.B.stk = 1; K.cine(UI.brisk ? 'in' : 'light', UI.brisk ? 5 : 7.5);
-          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('街が後ろにある時は、横へ回るか、誘導弾を使う')], [27, () => t.run('wreck')], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
+          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('後方に市街地がある時は、側面へ回るか、誘導弾を使用する')], [27, () => t.run('wreck')], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
         },
         kill(e) { const n = alive(my().f); if (e.k === 'f' && n) t.run('fort', { n }); },
         step() { const B = K.B, n = alive(my().e) + alive(my().f); if (B.done || B.cine || B.ST || n > 2 || (n && B.pt < 105)) return; K.go(2); }
       },
       2: {
-        goal: () => my().still ? '撃つのをやめる　上陸部隊が港に入る' : main('艇を港に近づけない', `敵の艇 ${alive(my().w)}${alive(my().f) ? `　砲台 ${alive(my().f)}` : ''}`),
+        goal: () => my().still ? '射撃中止　上陸部隊が港に進入' : main('高速艇の港への接近を阻止', `高速艇 ${alive(my().w)}${alive(my().f) ? `　砲台 ${alive(my().f)}` : ''}`),
         enter(re) {
           const B = K.B, m = my(); K.M.soft = .7; B.stk = 1; B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) { K.cine('in', 4); Object.assign(K.P, { x: -350, z: 420, h: .1, v: 18 }); }
           // 艇は港へまっすぐ向かい、岸壁を撃つ
@@ -149,7 +149,7 @@ Story.add(25, (K, Q, t) => {
             ['xlst', 'xca', 'xlst', 'xcb'].forEach((k, i) => Q.lite(k, sea.x + 270 + i * 235, sea.z + 90 - i % 2 * 120, { neu: 1, n: '輸送船', h: Math.PI, v: 7, vm: 7 }));
             l[1].push(() => B.cine && Object.assign(B.cine, { o: P, a0: 2.9, d: 300, y: 24, t: 0 }));
             l[2].push(() => { Port.set(.85); if (B.cine) Object.assign(B.cine, { o: { x: QX + 30, z: 30 }, a0: .35, d: 470, y: 34, t: 0 }); });
-            Q.calm(l, null, { c: ['08 時 20 分', '那覇港'], o: { x: LX, z: LZ }, a: .55, d: 300, y: 20 });
+            Q.calm(l, null, { c: ['0820', '那覇港'], o: { x: LX, z: LZ }, a: .55, d: 300, y: 20 });
           });
         },
         step() { }

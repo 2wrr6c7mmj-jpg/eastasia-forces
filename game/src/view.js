@@ -4,6 +4,8 @@ const View = (() => {
   function apply() {
     const a = el(), up = innerWidth < innerHeight; V.rot = V.land && up ? 1 : 0; V.w = V.rot ? innerHeight : innerWidth; V.h = V.rot ? innerWidth : innerHeight;
     if (a) { a.style.width = V.w + 'px'; a.style.height = V.h + 'px'; a.style.transform = V.rot ? `translateX(${innerWidth}px) rotate(90deg)` : ''; a.classList.toggle('land', V.w > V.h); a.classList.toggle('rot', !!V.rot); a.classList.toggle('low', V.h < 480); a.classList.toggle('short', V.h < 700); a.classList.toggle('tight', V.w > V.h && V.w < 660); a.classList.toggle('cmp', V.w > V.h && V.w < 730 && V.h < 400); }
+    // 1 rem：戦闘以外の画面の大きさの元。横に持ったスマホ（高さ 390）で 16 px、縦とパソコンでは画面に合わせて大きくする
+    const q = (v, a, b) => Math.min(b, Math.max(a, v)); st.fontSize = 16 * (V.w > V.h ? V.h < 480 ? q(V.h / 390, .82, 1.1) : q(Math.min(V.w / 960, V.h / 540), 1, 1.9) : q(Math.min(V.w / 368, V.h / 600), .84, 1.7)) + 'px';
     st.setProperty('--vw', V.w / 100 + 'px'); st.setProperty('--vh', V.h / 100 + 'px'); const e = k => `env(safe-area-inset-${k},0px)`, m = V.rot ? ['top', 'bottom', 'right', 'left'] : ['left', 'right', 'top', 'bottom']; ['--sl', '--sr', '--st', '--sb'].forEach((k, i) => st.setProperty(k, e(m[i])));
   }
   // 指の位置を、回した後の座標へ直す

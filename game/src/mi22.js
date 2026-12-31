@@ -18,14 +18,14 @@ Story.add(22, (K, Q, t) => {
       if (s !== 'under' && m.s2 && !m.fin && K.B.t - (m.gn ?? -99) > 40) { m.gn = K.B.t; UI.first(t.say('gone')); }
     },
     shot(g, T) { const m = my(); if (g !== K.P || K.B.t - (m.st ?? -99) < 26) return; m.st = K.B.t; UI.first(t.say('shot', { n: Math.round(T) })); },
-    open() { Q.cue('open', t.say('open')); if (!my().o1) { my().o1 = 1; UI.tip('後ろの扉が開いている間に、主砲と誘導弾を撃つ'); } else UI.alert('後ろの扉が開いた'); },
+    open() { Q.cue('open', t.say('open')); if (!my().o1) { my().o1 = 1; UI.tip('尾栓が開いている間に、主砲と対艦誘導弾で攻撃'); } else UI.alert('尾栓開放'); },
     dead() {
       const B = K.B; B.tEnd ||= B.t; my().fin = 1; UI.cut(); for (const f of K.E) if (f !== B1.e && !f.dead) Object.assign(f, { tru: 1, act: null, g: [] });
       Snd.music(null, 2); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(1, () => K.cine('babel', 1e9, { hold: 1 }));
     },
     fell() { Q.at(1.6, () => K.go(3)); }
   };
-  // 陰にいる間は、最後に見えた所のあたりへ撃ち続ける。真下にいる間は、沖のシリウスの方へ撃つ
+  // 陰にいる間は、最後に見えた所のあたりへ撃ち続ける。真下にいる間は、沖のあきさめの方へ撃つ
   const prey = e => e.st === 'under' ? { x: -4600, z: 2300 } : { x: (e.lx ?? K.P.x) + K.rnd(-90, 90), z: (e.lz ?? K.P.z) + K.rnd(-90, 90) };
   const spawn = first => B1.spawn({ x: GX, z: GZ, h: Math.PI, min: MIN, arm: .1, veil: 1, low: 1, lead: .95, first, prey, on });
   // 島の裏から出てくる艇
@@ -54,7 +54,7 @@ Story.add(22, (K, Q, t) => {
         Q.eye(P.x + Math.cos(a) * D, 26 + C.t * .5, P.z + Math.sin(a) * D, GX, tall ? 150 : 90, GZ);
       }
     },
-    gl: { 1: ['小島の陰を伝って近づく', '撃った直後に、次の陰へ渡る'], 2: ['バベルを壊す', '後ろの扉が開いている 6 秒の間に撃つ'] },
+    gl: { 1: ['小島の陰を伝って接近', '発砲の直後に、次の島陰へ移動'], 2: ['スティープルを破壊', '尾栓が開いている 6 秒間に攻撃'] },
     open(ph) {
       const P = K.P; W.U.uAmp.value = .42; K.B.my = {}; W.islands(IS.map(([x, z, r, h]) => ({ x, z, r, h, e: 1 }))); B1.prep(); spawn(ph > 1 ? 7 : 2.5);
       Object.assign(P, ph > 1 ? { x: SH[3].x, z: SH[3].z, h: .9, v: 12 } : { x: -4830, z: -1500, h: 1.5, v: 26 });
@@ -65,7 +65,7 @@ Story.add(22, (K, Q, t) => {
     tick() { if (K.B.ph < 2 && !K.B.cine) edges(); },
     marks() {
       if (K.B.ph > 2) return []; const q = K.B.ph === 1 && next(), o = B1.marks();
-      if (q) o.push({ x: q.x, z: q.z, y: 14, n: '島の陰', c: '#7fd0ff', a: .9, ar: 1 }); else if (K.B.ph === 1) o.push({ x: -1700, z: 1210, y: 14, n: '砲の真下', c: '#7fd0ff', a: .9, ar: 1 });
+      if (q) o.push({ x: q.x, z: q.z, y: 14, n: '島陰', c: '#9fd4e6', a: .9, ar: 1 }); else if (K.B.ph === 1) o.push({ x: -1700, z: 1210, y: 14, n: '砲の死角', c: '#9fd4e6', a: .9, ar: 1 });
       return o;
     },
     // 陰で次の弾を待ち、撃った直後に渡る。真下では、ゆっくり行き来する
@@ -76,9 +76,9 @@ Story.add(22, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => '小島の陰を伝って近づく',
+        goal: () => '小島の陰を伝って接近',
         enter() {
-          Q.solo(); K.B.last = { x: GX, z: GZ }; Snd.music('strait'); K.cine(UI.brisk ? 'in' : 'babel', UI.brisk ? 5 : 7.2); if (!UI.brisk) UI.card('固定砲・砲身 312 m', 'バベル'); t.run('go');
+          Q.solo(); K.B.last = { x: GX, z: GZ }; Snd.music('strait'); K.cine(UI.brisk ? 'in' : 'babel', UI.brisk ? 5 : 7.2); if (!UI.brisk) UI.card('長射程砲・砲身長 312 m', 'スティープル'); t.run('go');
         },
         step(dt) {
           const m = my(), P = K.P; if (K.B.cine) return;
@@ -90,7 +90,7 @@ Story.add(22, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `後ろの扉が開いたら撃つ　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
+        goal: () => `尾栓が開いたら攻撃　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else Q.must(t.say('close'));
           const more = l => () => my().fin || Q.wave(l);

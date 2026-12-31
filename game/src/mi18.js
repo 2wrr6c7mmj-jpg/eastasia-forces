@@ -137,7 +137,7 @@ Story.add(18, (K, Q, t) => {
     return Array.from({ length: 40 }, (_, i) => {
       const c = i % 4, r = i / 4 | 0, esc = ESC.includes(i), y = (1.5 - c) * 46, k = esc ? 'xdd' : ['xlst', 'xca', 'xcb', 'xlst', 'xcc'][(i * 3 + r) % 5];
       const x = 900 + dx - r * GAP + (i * 37 % 56) - 28, path = [[GX - 700, MZ + y * 2.4], [GX - 60, MZ + y], [GX + 3000, MZ + y]].filter(p => p[0] > x + 200);
-      const o = { n: esc ? '各国の艦' : '輸送船', load: esc ? 0 : 1, esc, hp: esc ? 900 : 330, v: V, vm: V, path, act: esc ? guard : null, gc: rnd(3) };
+      const o = { n: esc ? '友軍艦' : '輸送船', load: esc ? 0 : 1, esc, hp: esc ? 900 : 330, v: V, vm: V, path, act: esc ? guard : null, gc: rnd(3) };
       return Q.lite(k, x, LANE[c] + (i * 53 % 50) - 25, o);
     });
   }
@@ -160,7 +160,7 @@ Story.add(18, (K, Q, t) => {
   const wave = (l, z = 1350) => Q.wave(l.map(([id, x, dz = 0, q]) => [id, mid() + x, z + dz, q]), { g: prey });
   return {
     sky: 'dawn', cpMax: 2, mob: { s: 'mhg', f: 4, e: 6, n: 14, t: 26 }, isl: ISL,
-    gl: { 1: ['船団の南側を守る', '佐世保に入るまで、輸送船をねらう敵を止める'], 2: ['残りの船を守る', '輸送船を 3 隻沈められると失敗'] },
+    gl: { 1: ['船団の南側を護衛', '佐世保に入港するまで、輸送船を狙う敵を阻止'], 2: ['残りの輸送船を護衛', '失敗条件　輸送船 3 隻の沈没'] },
     open(ph) {
       const P = K.P; W.islands(ISL.map(([x, z, r, h]) => ({ x, z, r, h, e: 1 }))); K.M.asw = 0; W.U.uAmp.value = .5;
       K.B.my = { f: null, sp: 1 }; my().f = convoy(ph > 1 ? GX - 960 : 0);
@@ -184,20 +184,20 @@ Story.add(18, (K, Q, t) => {
     },
     // 画面の外の矢は、いちばん危ない 1 隻にだけ付ける
     marks: () => K.B.ph > 2 ? [] : [
-      { x: GX, z: MZ, y: 40, n: '佐世保', c: '#7fd0ff', a: .8 },
+      { x: GX, z: MZ, y: 40, n: '佐世保', c: '#9fd4e6', a: .8 },
       ...Q.aimed(f => f.load && !f.ok).map(([f, k, n], i) => ({
-        x: f.x, z: f.z, y: 36, n: (k > 1 ? 'ねらわれている' : '輸送船') + (n > 1 ? `　${n} 隻` : ''), t: '輸送船', c: k > 1 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0
+        x: f.x, z: f.z, y: 36, n: (k > 1 ? '敵の攻撃目標' : '輸送船') + (n > 1 ? `　${n} 隻` : ''), t: '輸送船', c: k > 1 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0
       }))
     ],
     hitF(f) { if (f.load && f.hp > 0) UI.portHit(); },
-    loss: () => ['沈んだ輸送船', lost(), 3],
+    loss: () => ['沈没した輸送船', lost(), 3],
     lostF(f) {
       f.sunk = 1; if (!f.load || K.B.over) return; UI.mark('輸送船　沈没', 1); const n = lost();
-      if (n >= 3) K.fail('輸送船を 3 隻沈められた'); else now('lost.' + (n - 1));
+      if (n >= 3) K.fail('輸送船 3 隻が沈没'); else now('lost.' + (n - 1));
     },
     PH: {
       1: {
-        goal: () => `輸送船を守る　佐世保に入った船 ${there()}／40　沈没 ${lost()}`,
+        goal: () => `輸送船を護衛　入港 ${there()}／40　沈没 ${lost()}`,
         enter() {
           Snd.music('morning'); K.cine(UI.brisk ? 'in' : 'fleet', UI.brisk ? 5 : 7.6);
           Q.seq([
@@ -212,11 +212,11 @@ Story.add(18, (K, Q, t) => {
         step() { const B = K.B; if (!B.done && there() > 3) K.go(2); }
       },
       2: {
-        goal: () => `輸送船を守る　佐世保に入った船 ${there()}／40　沈没 ${lost()}`,
+        goal: () => `輸送船を護衛　入港 ${there()}／40　沈没 ${lost()}`,
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('fight', 2); if (re) K.cine('in', 4); now('half');
           Q.seq([
-            [6, () => { rain(9, 2.6, .4); rain(9, 1.45, .4); rain(8, -2.5, .4); now('all', { n: 26 }); UI.tip('「AW AUTO」を押すと、全部の艦が手分けして落とす'); }],
+            [6, () => { rain(9, 2.6, .4); rain(9, 1.45, .4); rain(8, -2.5, .4); now('all', { n: 26 }); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }],
             [24, () => { my().big = wave([['hata', 200, 600, { hp: 2300 }], ['okoze', -700, 300], ['okoze', 900, 300]]); now('big'); Snd.music('last', 2); }],
             [38, () => Q.wing(5, mid() + 300, 2200, prey())], [50, () => rain(10, 2.1, .8)],
             [62, () => wave([['haze', -900], ['ida', -700, 120], ['haze', 800], ['haze', 1000]])], [78, () => rain(12, 1.4, .9)]
@@ -231,14 +231,14 @@ Story.add(18, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; UI.fade(1); K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); for (const e of K.E) e.gone = 1;
             for (let i = 0; i < 7; i++) Q.lite(['xca', 'xlst', 'xcb'][i % 3], GX - 160 - i * 200, MZ + (i % 2 ? 34 : -34), { neu: 1, v: 11, vm: 11, path: [[GX + 3000, MZ]] });
-            K.put(K.P, { x: GX - 900, z: MZ + 520, h: -.1, v: 8 }); Q.calm(t.say('end'), null, { c: ['10 時 20 分', '佐世保の沖'], o: { x: GX - 380, z: MZ + 30 }, a: 2.35, d: 460, y: 30 });
+            K.put(K.P, { x: GX - 900, z: MZ + 520, h: -.1, v: 8 }); Q.calm(t.say('end'), null, { c: ['1020', '佐世保港外'], o: { x: GX - 380, z: MZ + 30 }, a: 2.35, d: 460, y: 30 });
           });
         },
         step() { }
       }
     }
   };
-  // 味方の艦の持ち場：アルタイルは左、リゲルは右の後ろ、ベガは前
+  // 味方の艦の持ち場：レッドオークは左、ランタンは右の後ろ、うすづきは前
   function station() {
     const P = K.P, S = { h: [240, -330], g: [-420, 480], m: [760, 180] };
     const c = Math.cos(P.h), s = Math.sin(P.h);

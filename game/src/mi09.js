@@ -1,4 +1,4 @@
-// 作戦 9「海峡の夜戦」：灯りを消して待ち、東へ走る敵を、撃って自分の機雷の上へ寄せる（4 隻を 2 回） → カリュブディスを機雷へ引っ張る → 割れた装甲を撃って沈める
+// 作戦 9「海峡の夜戦」：灯りを消して待ち、東へ走る敵を、撃って自分の機雷の上へ寄せる（4 隻を 2 回） → カルデラを機雷へ引っ張る → 割れた装甲を撃って沈める
 Story.add(9, (K, Q, t) => {
   const { W, clamp, rnd } = K,
     hyp = Math.hypot,
@@ -20,7 +20,7 @@ Story.add(9, (K, Q, t) => {
     [950, 1950],
     [2150, 1250]
   ];
-  // 4 隻ずつの組。最後の組は、カリュブディスと一緒に来る
+  // 4 隻ずつの組。最後の組は、カルデラと一緒に来る
   const HP = { haze: 190, ida: 190, okoze: 900, kajika: 900 },
     FLEET = [
       ['okoze', 'haze', 'kajika', 'okoze'],
@@ -98,7 +98,7 @@ Story.add(9, (K, Q, t) => {
     if (was || e.on || !ahead(e)) return;
     e.on = 1;
     Snd.play('ok');
-    UI.mark('機雷の線に乗った', 1);
+    UI.mark('機雷線に到達', 1);
     const o = moving()
       .filter(o => o !== e && !ahead(o) && far(o) < 2600)
       .sort((a, b) => far(a) - far(b))[0];
@@ -139,8 +139,8 @@ Story.add(9, (K, Q, t) => {
     const m = my();
     m.pass++;
     Snd.play('alarm');
-    UI.alert('抜けられた');
-    if (m.pass > 3) K.fail('敵 4 隻に抜けられた');
+    UI.alert('突破された');
+    if (m.pass > 3) K.fail('敵 4 隻に突破された');
     else Q.must(t.say('pass.' + (m.pass - 1)));
   }
   // 2 組目は、照明弾を上げてこちらを探す。照らされると気付かれる
@@ -159,7 +159,7 @@ Story.add(9, (K, Q, t) => {
   }
 
   // ───────── 機雷
-  // 敵の艦は、そばを通るだけで触れる。最後の 2 個と、カリュブディスが来た後の分は、カリュブディスのために残す。味方と自艦のそばでは、触れた時だけ
+  // 敵の艦は、そばを通るだけで触れる。最後の 2 個と、カルデラが来た後の分は、カルデラのために残す。味方と自艦のそばでは、触れた時だけ
   function mines(dt) {
     const l = [K.P, K.A, ...Mob.S];
     for (const q of M.l) q.rad = l.some(a => a && !a.out && far(a, q) < 230) ? 5 : K.B.ph === 1 && M.left(1) > 2 ? TOUCH - 12 : -999;
@@ -171,11 +171,11 @@ Story.add(9, (K, Q, t) => {
       if (!a.nv) return;
       m.hit++;
       if (m.hit < 3) Q.must(t.say('mine.' + (m.hit - 1)));
-      UI.mark('機雷に触れた', 1);
+      UI.mark('触雷', 1);
       alarm();
     }
   };
-  // カリュブディスが自艦へまっすぐ来る時に、通り道に入る機雷
+  // カルデラが自艦へまっすぐ来る時に、通り道に入る機雷
   function under(e, w) {
     const P = K.P,
       dx = P.x - e.x,
@@ -240,7 +240,7 @@ Story.add(9, (K, Q, t) => {
     }
     for (const q of M.l) if (far(q) < 2300) ring(q, hot.has(q) ? [0.16, 0.7, 0.42] : [0.09, 0.24, 0.2], hot.has(q));
   }
-  // 踏ませる機雷：カリュブディスから見て、自艦の側にある、いちばん近い物。
+  // 踏ませる機雷：カルデラから見て、自艦の側にある、いちばん近い物。
   // 自艦が横切る間に通り過ぎてしまう物は後回しにする。印がちらつかないように、いまの物を少し優先する
   function next() {
     const e = Y.e,
@@ -258,7 +258,7 @@ Story.add(9, (K, Q, t) => {
   // 次に使う機雷：自艦から D くらい離れた物
   const pickMine = D => M.l.slice().sort((a, b) => Math.abs(far(a) - D) - Math.abs(far(b) - D))[0] || { x: K.P.x - D, z: K.P.z };
 
-  // ───────── カリュブディス
+  // ───────── カルデラ
   function boss(o) {
     Y.spawn({
       x: -9000,
@@ -332,9 +332,9 @@ Story.add(9, (K, Q, t) => {
     land: ['sata'],
     mob: { s: 'm', f: 0, e: 0, n: 0, t: 1 / 0 },
     gl: {
-      1: ['敵を機雷へ追い込む', '4 隻に抜けられると失敗'],
-      2: ['カリュブディスを機雷の上へ引っ張る', '弾は通らない。前を横切って、後ろを追わせる'],
-      3: ['割れた装甲を撃つ', '砲塔を全部壊すと、中央砲をねらえる']
+      1: ['敵を機雷原へ誘導', '4 隻に突破されると失敗'],
+      2: ['カルデラを機雷の上へ誘導', '砲弾は貫徹しない。前方を横切って追尾させる'],
+      3: ['装甲の破口を射撃', '砲塔を全て破壊すると、中央砲を狙える']
     },
     open(ph) {
       K.M.nosup = 0;
@@ -410,7 +410,7 @@ Story.add(9, (K, Q, t) => {
     },
     tag(e) {
       if (!e.nv) return Y.tab.tag(e);
-      if (K.B.ph !== 1 || e.stuck) return e.stuck ? '止まった艦' : null;
+      if (K.B.ph !== 1 || e.stuck) return e.stuck ? '停止した艦' : null;
       const q = ahead(e),
         n = q ? null : near(e);
       return q
@@ -418,8 +418,8 @@ Story.add(9, (K, Q, t) => {
         : !n
           ? null
           : n.ok
-            ? `機雷の線まで ${Math.ceil(n.d / 5) * 5} m`
-            : '反対側から撃つ';
+            ? `機雷線まで ${Math.ceil(n.d / 5) * 5} m`
+            : '反対側から射撃';
     },
     // レーダーに、敵が進む線と機雷の輪を描き足す
     radar(g, M2) {
@@ -460,11 +460,11 @@ Story.add(9, (K, Q, t) => {
       }
       if (B.ph === 2 && Y.e && !Y.e.hid && my().tq) {
         const q = my().tq;
-        l.push({ x: q.x, z: q.z, y: 16, n: '踏ませる機雷', c: '#7fe3c6', br: 1, t: '機雷' });
+        l.push({ x: q.x, z: q.z, y: 16, n: '目標の機雷', c: '#7fe3c6', br: 1, t: '機雷' });
       }
       return l;
     },
-    bar: () => (K.B.ph < 4 ? [stopped() / 12, my().pass ? `　抜けた ${my().pass}` : '', my().pass < 2 ? 1 : 0] : null),
+    bar: () => (K.B.ph < 4 ? [stopped() / 12, my().pass ? `　突破 ${my().pass}` : '', my().pass < 2 ? 1 : 0] : null),
     miss(e) {
       if (e.nv && K.B.lock === e) push(e);
       alarm();
@@ -479,7 +479,7 @@ Story.add(9, (K, Q, t) => {
       mines(dt);
       draw();
     },
-    // 自動操縦：段階 1 は、敵の列と並んで走る。段階 2 は、カリュブディスとの間に機雷をはさむ
+    // 自動操縦：段階 1 は、敵の列と並んで走る。段階 2 は、カルデラとの間に機雷をはさむ
     ap() {
       const B = K.B,
         P = K.P,
@@ -503,12 +503,12 @@ Story.add(9, (K, Q, t) => {
         goal() {
           const m = my(),
             l = moving();
-          if (!l.length) return '次の敵を待つ';
+          if (!l.length) return '後続の敵を待つ';
           if (!m.al) {
             const d = Math.min(...m.a.flatMap(q => l.map(e => q.x - e.x)).filter(d => d > 0));
-            return d > 750 ? `灯りを消して待つ　敵は機雷まで ${(d / 1852).toFixed(1)} マイル` : '撃つ　敵が機雷の手前に来た';
+            return d > 750 ? `灯火管制で待機　敵は機雷まで ${(d / 1852).toFixed(1)} マイル` : '射撃開始　敵が機雷原の手前に到達';
           }
-          return `敵を機雷へ追い込む　残り ${l.length} 隻`;
+          return `敵を機雷原へ誘導　残り ${l.length} 隻`;
         },
         enter() {
           const m = my();
@@ -518,7 +518,7 @@ Story.add(9, (K, Q, t) => {
           K.cine('wait', 7);
           t.run('go', 0, 1);
           Q.seq([
-            [11, () => UI.tip('撃つと、敵はこちらから離れる側へよける。進む線を、機雷の輪に重ねる')],
+            [11, () => UI.tip('射撃すると、敵は本艦から離れる側へ転舵する。敵の進路を機雷の円に重ねる')],
             [30, () => Snd.music('strait', 2)]
           ]);
         },
@@ -550,8 +550,8 @@ Story.add(9, (K, Q, t) => {
           return !e || e.hid
             ? ''
             : my().lu && q
-              ? `カリュブディスを機雷の上へ引っ張る　あと ${Math.max(0, (far(q, e) - Kary.R) / 1852).toFixed(1)} マイル`
-              : 'カリュブディスを止める';
+              ? `カルデラを機雷の上へ誘導　残り ${Math.max(0, (far(q, e) - Kary.R) / 1852).toFixed(1)} マイル`
+              : 'カルデラを阻止';
         },
         enter() {
           const m = my(),
@@ -613,7 +613,7 @@ Story.add(9, (K, Q, t) => {
           const e = Y.e;
           if (!e || e.dying) return '';
           const n = e.tur.filter(q => q.hp > 0).length;
-          return n ? `割れた装甲を撃つ　砲塔 残り ${n}` : '中央砲を壊す';
+          return n ? `装甲の破口を射撃　砲塔 残り ${n}` : '中央砲を破壊';
         },
         enter(re) {
           const P = K.P,
@@ -635,7 +635,7 @@ Story.add(9, (K, Q, t) => {
         goal: () => '',
         enter() {
           Y.clear();
-          Q.calm(t.say('end'), null, { c: ['02 時 20 分', '大隅海峡'], a: K.P.h + 2.3, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['0220', '大隅海峡'], a: K.P.h + 2.3, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
         },
         step() {}
       }

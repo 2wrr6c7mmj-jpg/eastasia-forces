@@ -1,4 +1,4 @@
-// ユミル：1942〜43 年に英国で検討された「ハバクック計画」（氷に木くずを混ぜた材料で造る、全長 610 m・幅 91 m・220 万 t の空母）を元に、1.5 倍へ引き伸ばした架空の艦
+// クレバス：1942〜43 年に英国で検討された「ハバクック計画」（氷に木くずを混ぜた材料で造る、全長 610 m・幅 91 m・220 万 t の空母）を元に、1.5 倍へ引き伸ばした架空の艦
 const Ymir = (() => {
   const { D, G, HULLS } = Parts, { bits, house, cage, rail } = Hydra.H, S = 1.5, q = 2.4 / S, FB = 15, at = (b, x, y, z, ry, f) => b.at(x, y, z, { s: q, ry }, f), N = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); };
   const TW = [[-196, -33], [-84, 33], [104, -33], [222, 33]], DR = [-236, -104, 54], GN = [[-272, -36], [-272, 36], [-24, -38], [160, 38], [284, -26], [284, 26]];
@@ -25,7 +25,7 @@ b.skin(X.map(x => [...Y.map(y => [x, y, -Math.max(.4, wall(x, y, -1))]), ...Y.sl
   G.drain = b => { for (const s of [-1, 1]) { b.at(0, 0, s * 45.6, {}, b => { b.box(-9, 9, -.4, .6, -1.6, 1.6, 2); b.box(-9, 9, 7, 8, -1.6, 1.6, 2); for (const x of [-9.4, 9.4]) b.box(x - .7, x + .7, -.4, 8, -1.7, 1.7, 2); b.box(-9, 9, .6, 7, -s * .9 - .15, -s * .9 + .15, 19); for (let i = 0; i < 13; i++) b.box(-8.7 + i * 1.44, -8.3 + i * 1.44, .6, 7, s * .5 - .2, s * .5 + .2, 7); for (const x of [-12, 12]) b.tube(x - 1.6, x + 1.6, 3.8, 0, 1.3, 1.3, 2, 12); }); } };
   D['x:ctw'] = { t: 'x:ctw', n: '冷却塔', cat: '構造', k: 'box', tier: 9, m: 900, bk: 0 }; D['x:drain'] = { t: 'x:drain', n: '温排水口', cat: '構造', k: 'box', tier: 9, m: 900, bk: 0 };
   function design() {
-    const d = Ship.blank('f:ymir'), P = Ship.part; Object.assign(d.h, { sl: S, sw: S, sh: S }); d.c = { pat: 0, col: '#77817f' }; d.n = 'ユミル';
+    const d = Ship.blank('f:ymir'), P = Ship.part; Object.assign(d.h, { sl: S, sw: S, sh: S }); d.c = { pat: 0, col: '#77817f' }; d.n = 'クレバス';
     d.p = [...TW.map(([x, z], i) => ({ ...P('x:ctw', x * S, FB * S, z * S, { s: S }), tg: `第 ${i + 1} 冷却塔` })), ...DR.map((x, i) => ({ ...P('x:drain', x * S, 0, 0, { s: S }), tg: `${['後', '中', '前'][i]}部排水口` })), ...GN.map(([x, z]) => ({ ...P('x:twin', x * S, FB * S, z * S, { s: 4, yaw: x < 0 ? 180 : 0 }), tg: '備砲' }))]; return d;
   }
   const drawing = Hydra.lineArt(() => [[W.shape({ t: 'f:ymir', q: {} }).g, 0, 0, 0, 0, 1], ...design().p.slice(0, 7).map(p => [W.shape(p).g, p.x / S, p.y / S, p.z / S, 0, 1])], 700, { y0: 14 });

@@ -1,4 +1,4 @@
-// 規格外艦ケートス：大砲を積んだ潜水艦（全長 270 m）。潜って近づき、砲身だけを海から出して撃ち、また潜る。
+// 規格外艦モンスーン：大砲を積んだ潜水艦（全長 270 m）。潜って近づき、砲身だけを海から出して撃ち、また潜る。
 // 傷が増えると潜れなくなり、浮いたまま撃ち合う。作戦の表には asw: 1 が要る
 const BsCetus = (K, Q) => {
   const { W, T, fx, rnd, wrap, clamp, after, loc } = K, SC = 3, COL = '#363e3c';
@@ -21,7 +21,7 @@ const BsCetus = (K, Q) => {
     };
     const hp = c.hp * DF().hp, [x, z] = Land.sea(c.x ?? P.x + 1700, c.z ?? P.z - 700, 170);
     const e = K.AS.spawn(x, z, {
-      h: c.h ?? Math.atan2(P.z - z, P.x - x), prey: 'P', n: 'ケートス', L: 90 * SC, B: 9 * SC, top: 28, hp, max: hp, val: c.val,
+      h: c.h ?? Math.atan2(P.z - z, P.x - x), prey: 'P', n: 'モンスーン', L: 90 * SC, B: 9 * SC, top: 28, hp, max: hp, val: c.val,
       am: 1.7, dc: 0, rise: 17, big: c.big, nz: c.nz, boss2: 1, keep: hp * c.keep, brain, c, md: 'go', mt: c.first,
     });
     const r = e.s.root, body = Giant.mesh('cetus', COL, SC), gun = new T.Mesh(Giant.shape('cetgun'), body.material), gg = new T.Group();
@@ -114,7 +114,7 @@ const BsCetus = (K, Q) => {
       e.noisy = Math.max(e.noisy || 0, 2);
       if (e.mt < 0) {
         Object.assign(e, { md: 'up', mt: c.out, sf: 0 });
-        UI.alert('砲身が出た');
+        UI.alert('砲身 露出');
         Snd.play('alarm');
         tell(e, 'up', e);
       }
@@ -212,8 +212,8 @@ const BsCetus = (K, Q) => {
 
   // ───────── 作戦の表へ渡す物
   const marks = () => {
-    const e = me(), l = K.AS.lt.filter(m => m.a === K.P).map(m => ({ x: m.x, z: m.z, y: 3, n: '魚雷', c: '#a9f0cf' }));
-    if (e && !e.dead && e.k === 'u' && e.md !== 'go' && e !== K.B.lock) l.push({ x: e.x, z: e.z, y: 26, n: e.md === 'up' ? '砲身' : '注排水音', br: 1 });
+    const e = me(), l = K.AS.lt.filter(m => m.a === K.P).map(m => ({ x: m.x, z: m.z, y: 3, n: '魚雷', c: '#cfe9da' }));
+    if (e && !e.dead && e.k === 'u' && e.md !== 'go' && e !== K.B.lock) l.push({ x: e.x, z: e.z, y: 26, n: e.md === 'up' ? '砲身' : 'ブロー音', br: 1 });
     return l;
   };
   return {

@@ -1,4 +1,4 @@
-// 規格外機スレイプニル：海面すれすれを飛ぶ巨大輸送機（翼幅 304 m）。自艦の横を通り過ぎて、向きを変えて戻ってくる。
+// 規格外機クレイドル：海面すれすれを飛ぶ巨大輸送機（翼幅 304 m）。自艦の横を通り過ぎて、向きを変えて戻ってくる。
 // 翼のエンジン 4 か所を止めると、滑って着水する。陸（Land）と小島（W.islands）はよけて飛ぶ
 const BsSlei = (K, Q) => {
   const { W, T, fx, rnd, wrap, clamp, sm, after, loc } = K, S0 = 2;
@@ -39,7 +39,7 @@ const BsSlei = (K, Q) => {
     const x = c.x ?? P.x + 2700, z = c.z ?? P.z - 700;
     const e = {
       k: 'l', x, z, h: c.h ?? Math.atan2(P.z - z, P.x - x), v: c.v[0] + c.v[1] * 4, vx: 0, vz: 0, alt: 6, hp: 9e9, max: 9e9,
-      L: 122 * S0, B: 2 * WING, top: 40, sc: 1, val: c.val, n: 'スレイプニル', round: 1, fly: 1, fires: [], roll: 0, md: 'in', off: 520, dt: 0, t: 0, ps, c,
+      L: 122 * S0, B: 2 * WING, top: 40, sc: 1, val: c.val, n: 'クレイドル', round: 1, fly: 1, fires: [], roll: 0, md: 'in', off: 520, dt: 0, t: 0, ps, c,
       hid: c.hid ? 1 : 0, stp() { },
       s: { root: g, tilt: g, mat: body.material, items: [], place() { }, dispose() { W.scene.remove(g); body.material.dispose(); pm.material.dispose(); } },
       prof,
@@ -248,7 +248,7 @@ const BsSlei = (K, Q) => {
     P.kz += uz * 26 * k;
     P.rv += (Math.random() < .5 ? -1 : 1) * .7 * k;
     W.shake = Math.max(W.shake, 1.7);
-    K.wound(e.c.wdm * k, P.x, 6, P.z, 'スレイプニルの風圧で沈没した');
+    K.wound(e.c.wdm * k, P.x, 6, P.z, 'クレイドルの風圧で沈没した');
     Snd.at('blast', P.x, P.z, .7);
     Snd.at('jet', P.x, P.z, 1.6);
     tell(e, 'wind', e);

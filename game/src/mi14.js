@@ -1,4 +1,4 @@
-// 作戦 14「氷山空母ユミル」：季節はずれの氷山の間から、滑走路を載せた氷山が現れる → 塔 4 本を壊しても溶けない → 水面の近くの穴を、攻撃機ガネットと交代で撃つ → 氷が割れる
+// 作戦 14「氷山空母クレバス」：季節はずれの氷山の間から、滑走路を載せた氷山が現れる → 塔 4 本を壊しても溶けない → 水面の近くの穴を、攻撃機パイクと交代で撃つ → 氷が割れる
 // 薄曇りの、寒い朝の空。日の光が弱く、海が光りすぎない
 W.SKY.ice ||= { ...W.SKY.cold, sunC: [1.35, 1.3, 1.26], zen: [0.085, 0.15, 0.25], hor: [0.34, 0.42, 0.49], haz: [0.55, 0.6, 0.63], cov: 0.7, dark: 0.2 };
 Story.add(14, (K, Q, t) => {
@@ -6,12 +6,12 @@ Story.add(14, (K, Q, t) => {
     hyp = Math.hypot,
     Y = BsYmir(K, Q),
     my = () => K.B.my;
-  // 穴が開いている秒と、次が開くまでの秒。ガネットを待たせる最長の秒
+  // 穴が開いている秒と、次が開くまでの秒。パイクを待たせる最長の秒
   const OPEN = 5.8,
     GAP = 3.4,
     WAIT = 32,
     AIR = 30;
-  // 氷山 [x, z, 半径]。始めは間を抜け、ユミルの前は広く空ける
+  // 氷山 [x, z, 半径]。始めは間を抜け、クレバスの前は広く空ける
   const ICE = [
     [620, 330, 90],
     [560, -640, 120],
@@ -31,7 +31,7 @@ Story.add(14, (K, Q, t) => {
   const far = (a, b = K.P) => hyp(a.x - b.x, a.z - b.z),
     vents = () => (Y.e ? Y.e.drn.filter(q => q.hp > 0) : []);
 
-  // ───────── 攻撃機ガネット 4 機。自艦の近くを回って待ち、敵機が減ると突入して、開いた穴へ誘導弾を 2 本ずつ放つ
+  // ───────── 攻撃機パイク 14 機。自艦の近くを回って待ち、敵機が減ると突入して、開いた穴へ誘導弾を 2 本ずつ放つ
   function flight() {
     const e = Y.e,
       P = K.P,
@@ -52,7 +52,7 @@ Story.add(14, (K, Q, t) => {
       vz: 0
     }));
     Snd.at('jet', P.x, P.z, 1.3);
-    // 迎え撃つ敵の無人機。自艦ではなく、ガネットへ向かう
+    // 迎え撃つ敵の無人機。自艦ではなく、パイクへ向かう
     m.dr = [];
     for (let i = 0; i < 12; i++)
       K.after(1 + (i % 6) * 0.5 + (i > 5 ? 11 : 0), () => {
@@ -115,7 +115,7 @@ Story.add(14, (K, Q, t) => {
       if (p.hp <= 0 && p.i) {
         p.dead = 1;
         fx.boom(p.x, p.y, p.z, 0.8);
-        UI.alert('ガネット 1 機、離脱');
+        UI.alert('パイク隊 1 機、離脱');
       }
     }
     if (g.st === 0 && g.t > 7 && ((m.dr.length > 11 && drones().length < 2) || g.t > WAIT)) {
@@ -255,7 +255,7 @@ Story.add(14, (K, Q, t) => {
     sky: 'ice',
     cpMax: 2,
     mob: { s: 'm', f: 4, e: 5, n: 14, t: AIR },
-    gl: { 2: ['水面の近くの穴を撃つ', '湯気が出ている間だけ、扉が開く'] },
+    gl: { 2: ['水線付近の排水口を射撃', '蒸気が出ている間だけ、扉が開く'] },
     open(ph) {
       const P = K.P,
         B = K.B;
@@ -294,10 +294,10 @@ Story.add(14, (K, Q, t) => {
               x: p.x,
               z: p.z,
               y: p.y + 12,
-              n: p.i ? '' : 'ガネット',
+              n: p.i ? '' : 'パイク',
               v: clamp(p.hp / 100, 0, 1),
-              c: '#7fd0ff',
-              ...(p.i ? {} : { ar: 1, t: 'ガネット' })
+              c: '#9fd4e6',
+              ...(p.i ? {} : { ar: 1, t: 'パイク' })
             });
       return l;
     },
@@ -307,7 +307,7 @@ Story.add(14, (K, Q, t) => {
         for (const p of q.l)
           if (!p.dead) {
             const [x, y] = M(p.x, p.z);
-            g.fillStyle = '#7fd0ff';
+            g.fillStyle = '#9fd4e6';
             g.beginPath();
             g.moveTo(x, y - 6);
             g.lineTo(x + 5, y + 4);
@@ -328,7 +328,7 @@ Story.add(14, (K, Q, t) => {
       if (!m) return;
       if (B.ph === 3) ditch(dt);
       if (B.over) return;
-      // ユミルのまわりは、海の上に冷気の霧が出る
+      // クレバスのまわりは、海の上に冷気の霧が出る
       const D = Y.dist(),
         f = 0.00013 + 0.0003 * clamp(1.3 - D / 1700, 0, 1);
       W.U.uFog.value += (f - W.U.uFog.value) * dt * 0.4;
@@ -344,9 +344,9 @@ Story.add(14, (K, Q, t) => {
       1: {
         goal: () => {
           const e = Y.e;
-          if (!e || e.hid) return '氷山の間を東へ進む';
+          if (!e || e.hid) return '氷山の間を東へ航行';
           const n = e.twr.filter(q => q.hp > 0).length;
-          return n ? `甲板の塔を壊す　残り ${n}` : '溶けない理由を探す';
+          return n ? `甲板の塔を破壊　残り ${n}` : '融解しない原因を確認';
         },
         enter() {
           Snd.music('low');
@@ -358,7 +358,7 @@ Story.add(14, (K, Q, t) => {
             Y.reveal({ t: 10 });
             Q.at(12.5, () => {
               Q.must(t.say('tower'));
-              UI.goal('甲板の塔を壊す', '湯気の出ている塔が 4 本ある');
+              UI.goal('甲板の塔を破壊', '蒸気の出ている塔が 4 基ある');
             });
           });
         },
@@ -371,9 +371,9 @@ Story.add(14, (K, Q, t) => {
             g = m.g;
           if (!e || e.dying) return '';
           const o = e.drn.find(q => q.hp > 0 && q.open > 0);
-          if (g && g.st === 0) return `ガネットを守る　敵機 残り ${drones().length}`;
-          if (m.st < 3) return g ? 'ガネットが穴を撃つ' : '船体の横の湯気を見る';
-          return `湯気の出た穴を撃つ　残り ${vents().length}　${o ? `閉じるまで ${Math.ceil(o.open)} 秒` : `次が開くまで ${Math.max(0, Math.ceil(m.nx))} 秒`}`;
+          if (g && g.st === 0) return `パイク隊を援護　敵機 残り ${drones().length}`;
+          if (m.st < 3) return g ? 'パイク隊が排水口を攻撃' : '船体側面の蒸気を確認';
+          return `蒸気の出た排水口を射撃　残り ${vents().length}　${o ? `閉鎖まで ${Math.ceil(o.open)} 秒` : `次の開放まで ${Math.max(0, Math.ceil(m.nx))} 秒`}`;
         },
         enter(re) {
           const m = my();
@@ -384,7 +384,7 @@ Story.add(14, (K, Q, t) => {
             Y.wake();
             K.B.stk = 1;
           }
-          // 3 つの穴が一度に湯気を出す。その後、ガネットが来る
+          // 3 つの穴が一度に湯気を出す。その後、パイクが来る
           for (const i of [0, 1, 2]) Q.at(0.6 + i * 0.7, () => Y.open(i, 7));
           Q.must(t.say('vent'));
           Q.at(4.5, () => Y.find());
@@ -411,7 +411,7 @@ Story.add(14, (K, Q, t) => {
           for (const m of W.isl) if (far(m.userData, Y.e) < 950) m.visible = false;
           K.cine('ymirCalm', 1e9, { hold: 1 });
           Snd.music('done', 0.8);
-          UI.card('08 時 40 分', '足摺岬の南');
+          UI.card('0840', '足摺岬の南方');
           K.after(3.6, () => UI.card(null));
           K.after(3.2, () =>
             K.talk(t.say('end'), () =>

@@ -1,4 +1,4 @@
-// 規格外車両ベヘモット：山の上を履帯で走る巨大な砲車（全長 92 m）。渡した折れ線の道の上だけを走る。
+// 規格外車両スレッジ：山の上を履帯で走る巨大な砲車（全長 92 m）。渡した折れ線の道の上だけを走る。
 // 自艦との間に山がある間は、どちらからも撃てない。山の切れ目に出て撃ち、撃った直後に後ろの蓋が開き、閉じると近い陰へ戻る
 const BsRatte = (K, Q) => {
   const { W, T, fx, rnd, wrap, clamp, after } = K;
@@ -141,7 +141,7 @@ const BsRatte = (K, Q) => {
     W.scene.add(g);
     const [x, z] = at(r, c.u), q = at(r, c.u + 30 * c.dir), p = at(r, c.u - 30 * c.dir), h = Math.atan2(q[1] - p[1], q[0] - p[0]);
     const e = {
-      k: 'f', x, z, h, v: 0, vx: 0, vz: 0, alt: 0, gy: 0, yy: 0, pit: 0, rl2: 0, hp, max: hp, L: 92, B: 40, top: 34, sc: 1, val: c.val, n: 'ベヘモット', boss2: 1,
+      k: 'f', x, z, h, v: 0, vx: 0, vz: 0, alt: 0, gy: 0, yy: 0, pit: 0, rl2: 0, hp, max: hp, L: 92, B: 40, top: 34, sc: 1, val: c.val, n: 'スレッジ', boss2: 1,
       hid: 0, bk: 0, bkt: 1e9, lt: 0, vt: 0, nt: 0, u: c.u, dir: c.dir, face: c.dir, cd: 3, a: 0, i: { o: tg, muzzle: 21 * S0, h: 2.3 * S0 }, tg,
       road: r, spy, si: 0, md: 'show', to: null, sn: 0, wt: 0, fires: [], c, stp: run,
       s: { root: g, tilt: g, mat, items: [], place() { }, dispose() { W.scene.remove(g); mat.dispose(); } },
@@ -358,11 +358,11 @@ const BsRatte = (K, Q) => {
     get e() { return me(); },
     // 山の陰にいて、撃てない間は真
     hid: () => !!me()?.hid,
-    tag: t => t === me() && t.open > 0 && '蓋が開いた',
+    tag: t => t === me() && t.open > 0 && '閉鎖機 開放',
     marks: () => {
       const e = me();
       if (!e || e.dead || e === K.B.lock) return [];
-      return [{ x: e.x, z: e.z, y: e.gy + 30, br: 1, ...(e.hid ? { n: '山の陰', a: .6 } : { n: e.n }) }];
+      return [{ x: e.x, z: e.z, y: e.gy + 30, br: 1, ...(e.hid ? { n: '山陰', a: .6 } : { n: e.n }) }];
     },
     CINE: { ratte: film },
     // 詳報の線画（作戦の表の plan.draw）

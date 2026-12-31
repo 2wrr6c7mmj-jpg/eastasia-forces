@@ -37,7 +37,7 @@ const Wrap = (() => {
   const len = q => Array.from(q.trim()).reduce((n, c) => n + (/[ -~]/.test(c) ? .5 : 1), 0), big = (e, t) => { const p = parts(t).flatMap(q => len(q) < 6 ? [q] : q.split(/(?<=[一-龠々])(?=[ァ-ヶ][ァ-ヶー])|(?<=[ァ-ヶー])(?=[一-龠]{2})/)), q = f(t, p); typeof q === 'string' ? e.textContent = q : e.replaceChildren(q); e.style.setProperty('--n', Math.max(...p.map(len))); return e; };
   const wm = new Map(); let g = null;
   // 100px で描いた時の幅。書体が届く前に測った値は覚えない
-  const wid = t => { let w = wm.get(t); if (w != null) return w; g ||= document.createElement('canvas').getContext('2d'); g.font = '100px UI,"Hiragino Sans","Noto Sans CJK JP",sans-serif'; w = g.measureText(t).width; if (!document.fonts || document.fonts.status === 'loaded') { if (wm.size > 9000) wm.clear(); wm.set(t, w); } return w; };
+  const wid = t => { let w = wm.get(t); if (w != null) return w; g ||= document.createElement('canvas').getContext('2d'); g.font = '100px L,J,"Hiragino Sans","Noto Sans CJK JP",sans-serif'; w = g.measureText(t).width; if (!document.fonts || document.fonts.status === 'loaded') { if (wm.size > 9000) wm.clear(); wm.set(t, w); } return w; };
   // 幅 W・大きさ fs の時の行の数
   function rows(t, W, fs) { const k = fs / 100; let n = 1, x = 0; for (const p of parts(t)) { const a = wid(p) * k, b = wid(p.trimEnd()) * k; if (x && x + b > W) { n++; x = 0; } if (b > W) { n += Math.ceil(b / W) - 1; x = b % W; } else x += a; } return n; }
   return { parts, f: t => f(t), put, big, rows };

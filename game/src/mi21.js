@@ -1,5 +1,5 @@
 // 作戦 21「大島海峡」：山に挟まれた細い海峡の奥へ進み、入り江に隠れた補給船 5 隻を沈める
-// 南の山の上を走る砲車ベヘモットが、山の切れ目に出るたびに撃ってくる。両方を終えたら終わり
+// 南の山の上を走る砲車スレッジが、山の切れ目に出るたびに撃ってくる。両方を終えたら終わり
 Story.add(21, (K, Q, t) => {
   const { W, T, clamp } = K, R = BsRatte(K, Q), SIGHT = 1450;   // 山でレーダーが届かないので、見張りに見える距離まで近づいて初めてねらえる
   // 砲車の道：海峡のすぐ南の尾根の、表と裏を行き来する。南の岸に寄って進む自艦から 700〜1,250 m に、見える所と隠れる所が並ぶ
@@ -16,7 +16,7 @@ Story.add(21, (K, Q, t) => {
   // ───────── 補給船と、山の上の小さい物
   function supply([x, z], i) {
     const a = K.agent(merc('f:cargo', '#59615c'), 'm'), [gx, gz] = Land.grad(x, z), hp = 560 * DF().hp;
-    Object.assign(a, { x, z, h: Math.atan2(gz, gx) + (i % 2 ? 1 : -1) * Math.PI / 2, n: '連邦の補給船', hp, max: hp, val: 700, hid: 1, sup: 1 },
+    Object.assign(a, { x, z, h: Math.atan2(gz, gx) + (i % 2 ? 1 : -1) * Math.PI / 2, n: '連邦軍補給船', hp, max: hp, val: 700, hid: 1, sup: 1 },
       { vm: 0, v: 0, R: 1, tr: 0, side: 1, g: [], mc: 99, pc: 99, nom: 1, path: [], stay: 1, pd: 0 });
     a.s.place(x, z, a.h, 0, 0, 0); K.E.push(a); return a;
   }
@@ -48,16 +48,16 @@ Story.add(21, (K, Q, t) => {
 
   // ───────── 砲車
   const on = {
-    hide() { if (K.B.t > 22) Q.cue('shade', t.say('shade')); }, open() { Q.cue('lid', t.say('lid')); }, half() { now('half'); }, dead() { my().rd = 1; UI.cut(); UI.mark('ベヘモット　破壊', 1); }
+    hide() { if (K.B.t > 22) Q.cue('shade', t.say('shade')); }, open() { Q.cue('lid', t.say('lid')); }, half() { now('half'); }, dead() { my().rd = 1; UI.cut(); UI.mark('スレッジ　破壊', 1); }
   };
   const tank = o => R.spawn({ path: PATH, hp: 3300, cap: .2, n: 3, dm: 1.05, cd: [6.6, 5.4], see: .7, rest: [3, 5.5], chase: 1, on, ...o });
-  // シリウスは、海峡の東の口で待つ
+  // あきさめは、海峡の東の口で待つ
   const wait = () => { K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: 3820, z: 2330, h: -2.5 }); };
   const boats = (l, say) => { const w = Q.wave(l); if (say) Q.must(t.say('foe', { n: w.length })); };
 
   return {
     sky: 'polar', land: ['oshima'], cpMax: 2, lone: 1, mr: 1600, tag: R.tag, broke: R.broke,
-    gl: { 1: ['入り江の補給船 5 隻を沈める', '南の岸に沿って、海峡の奥へ進む'], 2: ['補給船を沈め、ベヘモットを壊す', '砲車は、撃った後に後ろの蓋が開く'] },
+    gl: { 1: ['入り江の補給船 5 隻を撃沈', '南岸に沿って海峡の奥へ進入'], 2: ['補給船を撃沈し、スレッジを破壊', 'スレッジは、発砲の後に後部の閉鎖機が開く'] },
     open(ph) {
       const P = K.P, m = K.B.my = { s: [] }; W.U.uAmp.value = .3; K.M.kn = .85; K.M.quiet = ph > 1 ? 0 : 1; R.prep(); props(); m.s = BAY.map(supply);
       Object.assign(P, ph > 1 ? { x: 900, z: 1060, h: -2.35, v: 14 } : { x: 3230, z: 1860, h: -2.42, v: 18 }); K.I.thr = K.I.thrS = .5;
@@ -81,7 +81,7 @@ Story.add(21, (K, Q, t) => {
     cineEnd(k) { if (k === 'gate') K.cine('in', 4); if (k === 'run') K.M.quiet = 0; },
     tick() {
       const B = K.B, P = K.P, m = my(); if (B.over || B.cine || B.ph > 2) return;
-      for (const s of m.s) if (s.hid && !s.dead && near(s) < SIGHT && !Land.block(P.x, P.z, s.x, s.z, 45, 16, 0)) { s.hid = 0; if (!m.fd) { m.fd = 1; t.run('find'); } UI.mark('補給船を見つけた', 1); Snd.play('click'); }
+      for (const s of m.s) if (s.hid && !s.dead && near(s) < SIGHT && !Land.block(P.x, P.z, s.x, s.z, 45, 16, 0)) { s.hid = 0; if (!m.fd) { m.fd = 1; t.run('find'); } UI.mark('補給船を発見', 1); Snd.play('click'); }
     },
     ap() {
       const P = K.P, m = my(); m.w ??= K.B.ph > 1 ? 5 : 0;
@@ -90,22 +90,22 @@ Story.add(21, (K, Q, t) => {
       return [q[0], q[1], { thr: m.s.some(s => !s.dead && !s.hid) ? .4 : .75 }];
     },
     marks() {
-      const s = my().s.find(s => !s.dead && s.hid), o = R.marks(); if (s && K.B.ph < 3) o.push({ x: s.x, z: s.z, y: 26, n: '入り江', c: '#7fd0ff', a: .9, ar: 1 }); return o;
+      const s = my().s.find(s => !s.dead && s.hid), o = R.marks(); if (s && K.B.ph < 3) o.push({ x: s.x, z: s.z, y: 26, n: '入り江', c: '#9fd4e6', a: .9, ar: 1 }); return o;
     },
     PH: {
       1: {
-        goal: () => `補給船を沈める　残り ${left()}　${hull()}`,
+        goal: () => `補給船を撃沈　残り ${left()}　${hull()}`,
         enter() {
           wait(); Snd.music('strait'); K.cine(UI.brisk ? 'in' : 'gate', UI.brisk ? 5 : 6.4); t.run('go');
           const rat = () => {
-            tank({ u: U0, dir: -1, run: 1 }); K.cine('run', 6.8); UI.cut(); t.run('rat', null, 1); UI.card('陸上の砲車・全長 92 m', 'ベヘモット'); Snd.music('fight', 1);
+            tank({ u: U0, dir: -1, run: 1 }); K.cine('run', 6.8); UI.cut(); t.run('rat', null, 1); UI.card('自走重砲・全長 92 m', 'スレッジ'); Snd.music('fight', 1);
           };
           Q.seq([[UI.brisk ? 6 : 12.5, rat], [33, () => boats([['haze', 1500, 700], ['ida', 1350, 500], ['haze', 1250, 800]])], [70, () => boats([['ida', 700, 200], ['haze', 850, 50]])]]);
         },
         kill, step() { if (!K.B.done && (left() < 3 || K.P.x < 760)) { K.B.done = 1; K.go(2); } }
       },
       2: {
-        goal: () => left() ? `補給船を沈める　残り ${left()}　${hull()}` : `砲車を壊す　残り ${pct()} %`,
+        goal: () => left() ? `補給船を撃沈　残り ${left()}　${hull()}` : `スレッジを破壊　残り ${pct()} %`,
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { wait(); K.cine('in', 5); }
           Q.seq([[re ? 7 : 2, () => boats([['haze', 200, -1100], ['ida', 400, -1250], ['haze', 50, -1300], ['ida', 300, -1500]], 1)],
@@ -118,13 +118,13 @@ Story.add(21, (K, Q, t) => {
         // 山の上の集落の下に、艦を寄せる
         enter() {
           const P = K.P; for (const f of K.E) if (!f.dead) Object.assign(f, { tru: 1, act: null, g: [] }); K.put(P, { x: 40, z: 560, h: 2.5, v: 4 }); K.A.out = 0;
-          UI.cut(); Q.calm(t.say('end'), null, { c: ['08 時 30 分', '大島海峡'], a: -1.12, d: innerWidth < innerHeight ? 300 : 240, y: 24, thr: .1 });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['0830', '大島海峡'], a: -1.12, d: innerWidth < innerHeight ? 300 : 240, y: 24, thr: .1 });
         },
         step() { }
       }
     }
   };
   function pct() { return Math.max(0, Math.ceil(R.e.hp / R.e.max * 100)); }
-  function hull() { const e = R.e; return !e ? '' : e.dead ? '砲車は止まった' : `砲車 ${pct()} %`; }
+  function hull() { const e = R.e; return !e ? '' : e.dead ? 'スレッジ 停止' : `スレッジ ${pct()} %`; }
   function kill(e) { if (!e.sup) return; const n = left(); if (n) t.run('ship', { n }); }
 });

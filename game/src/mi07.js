@@ -327,7 +327,7 @@ Story.add(7, (K, Q, t) => {
       const w = (i - (n - 1) / 2) * 105,
         x = Math.cos(a) * (D + (i % 2) * 130) - Math.sin(a) * w,
         z = Math.sin(a) * (D + (i % 2) * 130) + Math.cos(a) * w;
-      K.uav(x, z, 70 + rnd(60), i < n * door ? DOOR : K.P, { n: '連邦の無人機', ga: 58, hp: 52 * DF().hp, max: 52 * DF().hp, cd: rnd(0.2, 1.4) });
+      K.uav(x, z, 70 + rnd(60), i < n * door ? DOOR : K.P, { n: '連邦軍無人機', ga: 58, hp: 52 * DF().hp, max: 52 * DF().hp, cd: rnd(0.2, 1.4) });
     }
   }
   // 扉をねらう対艦誘導弾
@@ -339,7 +339,7 @@ Story.add(7, (K, Q, t) => {
     W.scene.add(v.g);
     K.E.push({
       k: 'a',
-      n: '連邦の爆撃機',
+      n: '連邦軍爆撃機',
       bmb: 1,
       x: DOOR.x + Math.cos(a) * D - Math.sin(a) * w,
       z: Math.sin(a) * D + Math.cos(a) * w,
@@ -454,7 +454,7 @@ Story.add(7, (K, Q, t) => {
         Snd.at('blast', b.x, b.z, 0.7);
         W.shake = Math.max(W.shake, 0.9);
         for (let i = 0; i < 6; i++) fx.puff(b.x + rnd(-14, 14), 5, b.z + rnd(-14, 14), [0.3, 0.28, 0.25], rnd(9, 16), rnd(8, 16), 4);
-        if (Math.abs(b.z) < 24 && Math.abs(b.x) < K.P.L * 0.5) K.wound(58, b.x, 8, b.z, '爆弾が艦に当たった');
+        if (Math.abs(b.z) < 24 && Math.abs(b.x) < K.P.L * 0.5) K.wound(58, b.x, 8, b.z, '本艦に爆弾命中');
       }
     }
     if (g.bm.some(b => b.d)) g.bm = g.bm.filter(b => !b.d);
@@ -533,7 +533,7 @@ Story.add(7, (K, Q, t) => {
     lone: 1,
     mr: 1850,
     sal: 4,
-    gl: { 1: ['修理が終わるまでドックを守る', '扉が壊れると失敗'], 2: ['爆撃機から扉を守る', '爆弾を落とす前に撃つ'] },
+    gl: { 1: ['修理完了までドックを防護', '失敗条件　扉の破壊'], 2: ['爆撃機から扉を防護', '投弾前に撃墜'] },
     open(ph) {
       const B = K.B,
         P = K.P;
@@ -549,7 +549,7 @@ Story.add(7, (K, Q, t) => {
       P.bq = 0;
       if (P.fit && P.fit.c) P.fit.c = P.fit.c.slice(0, 1);
       if (K.A.fit && K.A.fit.c) K.A.fit.c = [];
-      Q.mate('L-JP-cls-akizuki', { n: 'ベガ 6', nm: 1, nosam: 1, x: 148, z: 246, h: Math.PI / 2, v: 0, vm: 0, hp: 5000, max: 5000, path: [[148, 9000]] });
+      Q.mate('L-JP-cls-akizuki', { n: 'うすづき 艦長', nm: 1, nosam: 1, x: 148, z: 246, h: Math.PI / 2, v: 0, vm: 0, hp: 5000, max: 5000, path: [[148, 9000]] });
       const v = (my().tr = Avia.mesh('tra', '#8d9ba3', 1.9));
       Q.put(v.g);
       v.g.visible = false;
@@ -624,7 +624,7 @@ Story.add(7, (K, Q, t) => {
     },
     cineEnd(k) {
       if (k === 'dock') K.cine('gun', 4.8);
-      else if (k === 'gun') UI.tip('艦は動かない。画面をなぞって向きを変え、敵を選ぶ');
+      else if (k === 'gun') UI.tip('本艦は移動できない。画面をなぞって視点を動かし、目標を選ぶ');
     },
     // 扉に当たった時。p は弾ごとの重さ
     site(x, y, z, p) {
@@ -643,7 +643,7 @@ Story.add(7, (K, Q, t) => {
       } else UI.alert('扉に命中');
       if (B.gauge <= 0) {
         g.fill = -0.4;
-        K.fail('ドックの扉が壊れた');
+        K.fail('ドックの扉が破壊された');
       }
     },
     tick(dt) {
@@ -673,16 +673,16 @@ Story.add(7, (K, Q, t) => {
         .filter(e => !e.past && !e.nb && e !== K.B.lock)
         .sort((a, b) => hyp(a.x, a.z) - hyp(b.x, b.z))
         .slice(0, 1)
-        .map(e => ({ x: e.x, z: e.z, y: e.alt + 24, n: `爆撃機　投下まで ${Math.max(0, (hyp(DOOR.x - e.x, e.z) - 390) / e.v).toFixed(0)} 秒`, c: '#ff8d7a', br: 1 })),
-    tag: e => (e.bmb && !e.past && !e.nb ? `爆撃機　投下まで ${Math.max(0, (hyp(DOOR.x - e.x, e.z) - 390) / e.v).toFixed(0)} 秒` : null),
+        .map(e => ({ x: e.x, z: e.z, y: e.alt + 24, n: `爆撃機　投弾まで ${Math.max(0, (hyp(DOOR.x - e.x, e.z) - 390) / e.v).toFixed(0)} 秒`, c: '#ff8d7a', br: 1 })),
+    tag: e => (e.bmb && !e.past && !e.nb ? `爆撃機　投弾まで ${Math.max(0, (hyp(DOOR.x - e.x, e.z) - 390) / e.v).toFixed(0)} 秒` : null),
     bar: () => [1 - my().T / T1, '', 1],
     rad(c) {
-      c.fillStyle = K.B.gauge < 40 ? '#ff6a5a' : '#7fd0ff';
+      c.fillStyle = K.B.gauge < 40 ? '#ff6a5a' : '#9fd4e6';
       c.fillRect(DOOR.x - 20, -110, 60, 220);
     },
     PH: {
       1: {
-        goal: () => `ドックを守る　修理が終わるまで ${Math.ceil(my().T)} 秒`,
+        goal: () => `ドックを防護　修理完了まで ${Math.ceil(my().T)} 秒`,
         enter() {
           const n = Q.wn(5);
           Snd.music('strait');
@@ -707,7 +707,7 @@ Story.add(7, (K, Q, t) => {
                 raid(15, 0.72, 0.45);
                 K.after(1.2, () => K.raid(6, 0.2, 3000, { just: 1, f: 0 }));
                 t.talk('asm', null, { tb: K.tb(2300, 2040), n: 21 });
-                UI.tip('「AW AUTO」を押すと、3 隻が手分けして落とす');
+                UI.tip('「AW AUTO」を押すと、3 隻の対空誘導弾で分担して迎撃する');
               }
             ],
             [48, () => wing(7, 0.1, 2500, 0.5)],
@@ -724,7 +724,7 @@ Story.add(7, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => (my().T > 0 ? `ドックを守る　修理が終わるまで ${Math.ceil(my().T)} 秒` : ''),
+        goal: () => (my().T > 0 ? `ドックを防護　修理完了まで ${Math.ceil(my().T)} 秒` : ''),
         enter(re) {
           const B = K.B,
             g = my();
@@ -767,7 +767,7 @@ Story.add(7, (K, Q, t) => {
                       if (!B.done && !B.over) bomber(a, 3000, 0, i > 3 ? 1.35 : 0.85);
                     })
                   );
-                  UI.alert('爆撃機 5 機が続けて来る');
+                  UI.alert('爆撃機 5 機が続けて進入する');
                 }
               ],
               [46, () => raid(8, 0.9, 0.4, 1)],
@@ -815,7 +815,7 @@ Story.add(7, (K, Q, t) => {
               e.ah = 1.2;
             }
           }
-          UI.mark('修理　終わった', 1);
+          UI.mark('修理完了', 1);
           Snd.play('ok');
           Snd.music(null, 3);
           Q.at(3.6, () => K.go(3));
@@ -846,7 +846,7 @@ Story.add(7, (K, Q, t) => {
                   B.cine = null;
                   UI.fade(0);
                   Q.scene('emp', l.slice(1), () => K.win(0), { a: -0.66, t: 2.2 });
-                  UI.card('16 時 05 分', '鹿児島のドック');
+                  UI.card('1605', '鹿児島造船所');
                 });
               })
             );

@@ -9,7 +9,7 @@ Story.add(13, (K, Q, t) => {
   // いちばん先を行く船が、港に着くまでの秒
   const eta = () => Math.min(...run().map((e) => (e.x - PORT) / V), 999);
 
-  const goal = () => `輸送船の機関を止める　止めた ${stopped()}　逃げた ${away()}／4${sunk() ? `　沈めた ${sunk()}／3` : ''}`;
+  const goal = () => `輸送船の機関を破壊　停止 ${stopped()}　離脱 ${away()}／4${sunk() ? `　撃沈 ${sunk()}／3` : ''}`;
 
   // ───────── 輸送船。撃ってこない。残りが STOP を切ると、機関が止まる
   function ship(i, x, z) {
@@ -43,8 +43,8 @@ Story.add(13, (K, Q, t) => {
     if (e.st === 'run') {
       if (e.x < PORT) {
         Object.assign(e, { st: 'away', go: 0, tru: 1, keep: e.max });
-        UI.alert(`港に着いた輸送船　${away()}／4`);
-        if (away() > 3) return K.fail('輸送船 4 隻に逃げられた');
+        UI.alert(`奄美に入港した輸送船　${away()}／4`);
+        if (away() > 3) return K.fail('輸送船 4 隻が離脱');
         t.run('away.' + (away() - 1), null, 1);
       } else if (e.hp <= e.max * STOP) {
         // 機関が止まる。知らせが出てから 2 秒近くは、飛んでいた弾が当たっても沈まない。その後も撃ち続けると沈む
@@ -67,8 +67,8 @@ Story.add(13, (K, Q, t) => {
     Object.assign(e, { st: 'sunk', go: 0 });
     my().oil.push([e.x, e.z, 0]);
     K.B.score = Math.max(0, K.B.score - 1500);
-    UI.mark('輸送船が沈没　油が流れた', 1);
-    if (sunk() > 2) K.fail('輸送船を 3 隻沈め、油が流れた');
+    UI.mark('輸送船沈没　燃料流出', 1);
+    if (sunk() > 2) K.fail('輸送船 3 隻を撃沈し、燃料が流出');
     else if (sunk() < 2) t.run('spill');
   }
   function oil(dt) {
@@ -85,8 +85,8 @@ Story.add(13, (K, Q, t) => {
   // 電磁砲の艦は、初めは船団と一緒に走る。段階 2 で横へ回り、線を出し始める。それまでは沈まない
   function dorn(x, z) {
     const e = (my().dorn = R.spawn({
-      x, z, h: Math.PI, hp: 3400, vm: 40, R: 1350, first: 1e9, n: '電磁砲艦ドルン', on: {
-        dark: () => { if (!my().dk) { my().dk = 1; UI.tip('撃った後の「停電中」は、弾がよく効く'); } },
+      x, z, h: Math.PI, hp: 3400, vm: 40, R: 1350, first: 1e9, n: '電磁砲搭載艦', on: {
+        dark: () => { if (!my().dk) { my().dk = 1; UI.tip('発射後の「停電中」は、与える損害が大きくなる'); } },
         dead: () => t.run('dorn'),
       },
     }));
@@ -109,7 +109,7 @@ Story.add(13, (K, Q, t) => {
 
   return {
     sky: 'dawn', cpMax: 2,
-    gl: { 1: ['輸送船の機関を撃って止める', '4 隻逃がすか、3 隻沈めると失敗'], 2: ['残りの輸送船を止める', '赤い線が見えたら、舵を切る'] },
+    gl: { 1: ['輸送船の機関を射撃して停止', '失敗条件　4 隻の離脱、または 3 隻の撃沈'], 2: ['残りの輸送船を停止', '赤色の照準線が見えたら転舵する'] },
     open(ph) {
       const P = K.P, B = K.B, late = ph > 1;
       K.M.quiet = 0;
@@ -159,7 +159,7 @@ Story.add(13, (K, Q, t) => {
         : { x: e.x, z: e.z, y: 40, n: e.n, c: '#ffb45c', v: clamp((e.hp / e.max - STOP) / (1 - STOP), 0, 1), a: 0.9 })),
     ],
     tag: (e) => R.tag(e) || (e.st === 'slow' && '機関停止'),
-    bar: () => (K.B.ph < 3 && run().length ? [clamp(eta() / 200, 0, 1), `　港まで ${Math.max(0, Math.round(eta()))} 秒`] : null),
+    bar: () => (K.B.ph < 3 && run().length ? [clamp(eta() / 200, 0, 1), `　入港まで ${Math.max(0, Math.round(eta()))} 秒`] : null),
     PH: {
       1: {
         goal,
@@ -169,7 +169,7 @@ Story.add(13, (K, Q, t) => {
           Q.at(1.2, () => t.run('go', { tb: K.tb(-2900, 0) }, 1));
           dorn(-2650, 760);
           Q.at(3, () => { guards([['haze', -1750, 420], ['haze', -1800, -460], ['okoze', -2000, -60, { hp: 700 }]], 0, 0); });
-          Q.at(16, () => S.seen13 || UI.tip('輸送船の横の棒がなくなると、機関が止まる。止まったら撃つのをやめる'));
+          Q.at(16, () => S.seen13 || UI.tip('輸送船の横の目盛りが尽きると、機関が停止する。停止したら射撃をやめる'));
           Q.at(44, () => K.vampire(4, 2.6, 3000, { sp: 0.5, gap: 0.6 }));
         },
         kill(e) { if (e.no != null) spill(e); },
@@ -196,7 +196,7 @@ Story.add(13, (K, Q, t) => {
           arm(re ? 10 : 7);
           Q.seq([
             [re ? 7 : 12, () => guards([['haze', -1500, -1300], ['ida', -1700, -1200]], P.x, P.z)],
-            [re ? 16 : 24, () => { B.stk = 1; t.run('jet', null, 1); UI.tip('「TOT」に、攻撃機 2 機が加わる'); }],
+            [re ? 16 : 24, () => { B.stk = 1; t.run('jet', null, 1); UI.tip('「TOT」に攻撃機 2 機が加わる'); }],
             [36, () => Q.wing(4, P.x - 2300, P.z - 500)],
             [48, () => K.vampire(5, 3.5, 3100, { sp: 0.6, gap: 0.5 })],
             [58, () => guards([['haze', -1700, 900], ['okoze', -2100, 700, { hp: 600 }]], P.x, P.z)],
@@ -236,7 +236,7 @@ Story.add(13, (K, Q, t) => {
             UI.fade(0);
             Snd.music('done', 2);
             K.cine('help', 1e9, { hold: 1, talk: 1 });
-            UI.card('07 時 05 分', '奄美の東');
+            UI.card('0705', '奄美東方');
             K.after(3.4, () => { if (K.B === B) { UI.card(null); t.talk('end', () => K.win(0), { n: stopped() }); } });
           });
         },

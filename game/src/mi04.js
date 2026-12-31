@@ -34,7 +34,7 @@ Story.add(4, (K, Q, t) => {
     e.ac = rnd(20, 28);
     Q.salvo(e, 3, K.P);
   }
-  // 前に味方の艦がいると速さが落ち、あいた側へよける。シリウスの前では、いつも東側へよける
+  // 前に味方の艦がいると速さが落ち、あいた側へよける。あきさめの前では、いつも東側へよける
   function steer(e, dt) {
     let k = 1,
       gx = e.gx;
@@ -60,12 +60,12 @@ Story.add(4, (K, Q, t) => {
     const n = lost() + 1;
     Object.assign(e, { out: 1, tru: 1, nof: 1, act: null, g: [], vm: VR, goal: { x: e.x + 700, z: -9000, site: 1 } });
     Snd.play('alarm');
-    UI.alert(`線を越えられた　${n}／3`);
-    if (n >= 3) return K.fail('敵 3 隻が線を越えた');
-    // 1 隻目の知らせは「シリウスの東側」なので、位置が合う時だけ流す
+    UI.alert(`阻止線突破　${n}／3`);
+    if (n >= 3) return K.fail('敵 3 隻が阻止線を突破');
+    // 1 隻目の知らせは「あきさめの東側」なので、位置が合う時だけ流す
     if (n > 1 || e.x > K.A.x) t.run('pass.' + (n - 1));
   }
-  // シリウスは、自艦から遠い方の敵の前に出て塞ぐ
+  // あきさめは、自艦から遠い方の敵の前に出て塞ぐ
   function sirius(dt) {
     const A = K.A,
       P = K.P,
@@ -101,7 +101,7 @@ Story.add(4, (K, Q, t) => {
   }
   // 隊長の艦（作戦 1 で追ってきたのと同じ艦）。線へは走らず、自艦の前に出て撃ち合う。半分になると煙を張って下がる
   function hound(x, z) {
-    const e = K.foe('hound', x, z, { id: 'hound', nom: 1, n: 'ハウンド 1', ace: 1, boss2: 1, h: -Math.PI / 2, R: 1000, tr: 0.24, val: 1200, act: duel, ac: 5, bc: 8 });
+    const e = K.foe('hound', x, z, { id: 'hound', nom: 1, n: '敵隊長艦', ace: 1, boss2: 1, h: -Math.PI / 2, R: 1000, tr: 0.24, val: 1200, act: duel, ac: 5, bc: 8 });
     e.hp = e.max = 1500 * DF().hp;
     e.keep = e.max * 0.45;
     e.vm = 33;
@@ -140,7 +140,7 @@ Story.add(4, (K, Q, t) => {
         ]
       });
       K.SY.cloud(e, 6);
-      UI.mark('ハウンド 1　後退', 1);
+      UI.mark('敵隊長艦　後退', 1);
       K.B.score += 800;
     }
   }
@@ -171,7 +171,7 @@ Story.add(4, (K, Q, t) => {
     land: ['tokuno', 3000, 900],
     cpMax: 2,
     lone: 1,
-    gl: { 1: ['敵を北へ通さない', '3 隻に線を越えられると失敗'], 2: ['後ろの 3 隻を止める', 'フェリーが陰に入るまで'] },
+    gl: { 1: ['敵駆逐隊の北上を阻止', '失敗条件　敵 3 隻の突破'], 2: ['後続の 3 隻を阻止', 'フェリーが島陰に入るまで'] },
     open(ph) {
       const P = K.P,
         B = K.B,
@@ -256,7 +256,7 @@ Story.add(4, (K, Q, t) => {
         t.run('half', null, 1);
       }
     },
-    // 線にいちばん近い敵の前へ出る。1 隻はシリウスに任せる
+    // 線にいちばん近い敵の前へ出る。1 隻はあきさめに任せる
     ap() {
       const P = K.P,
         l = runs(),
@@ -268,7 +268,7 @@ Story.add(4, (K, Q, t) => {
       return [x, z, { thr: d < 160 ? 0.25 : 1 }];
     },
     // ねらっている敵には、名前の代わりに線までの距離を出す
-    tag: e => (e.run && !e.dead ? (e.blk ? `${e.n}　塞いでいる` : `${e.n}　線まで ${(gap(e) / 1852).toFixed(1)}`) : null),
+    tag: e => (e.run && !e.dead ? (e.blk ? `${e.n}　阻止中` : `${e.n}　阻止線まで ${(gap(e) / 1852).toFixed(1)}`) : null),
     marks: () => [
       ...runs()
         .filter(e => e !== K.B.lock)
@@ -277,15 +277,15 @@ Story.add(4, (K, Q, t) => {
           x: e.x,
           z: e.z,
           y: 40,
-          n: e.blk ? '塞いでいる' : `線まで ${(gap(e) / 1852).toFixed(1)}`,
-          c: e.blk ? '#7fd0ff' : gap(e) < 800 ? '#ff7a66' : '#ffc14d',
+          n: e.blk ? '阻止中' : `阻止線まで ${(gap(e) / 1852).toFixed(1)}`,
+          c: e.blk ? '#9fd4e6' : gap(e) < 800 ? '#ff7a66' : '#dcb566',
           ar: !i
         })),
-      ...(K.B.lock ? [] : [{ x: 0, z: LZ, y: 14, n: '通さない線', c: '#7fd0ff', a: 0.6 }])
+      ...(K.B.lock ? [] : [{ x: 0, z: LZ, y: 14, n: '阻止線', c: '#9fd4e6', a: 0.6 }])
     ],
-    bar: () => [1 - clamp(my().T / my().all, 0, 1), `　越えられた ${lost()}／3`, 1],
+    bar: () => [1 - clamp(my().T / my().all, 0, 1), `　突破 ${lost()}／3`, 1],
     rad(g) {
-      g.strokeStyle = runs().some(e => gap(e) < 650) ? '#ff6a5a' : '#7fd0ff';
+      g.strokeStyle = runs().some(e => gap(e) < 650) ? '#ff6a5a' : '#9fd4e6';
       g.lineWidth = 60;
       g.beginPath();
       g.moveTo(LX[0], LZ);
@@ -294,21 +294,21 @@ Story.add(4, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => `敵を北へ通さない　フェリーが陰に入るまで ${Math.max(0, Math.ceil(my().T))} 秒`,
+        goal: () => `敵駆逐隊の北上を阻止　フェリーが島陰に入るまで ${Math.max(0, Math.ceil(my().T))} 秒`,
         enter() {
           const g = my();
           Snd.music('strait');
-          runner('ハウンド 4', 900, 3000, 980);
-          runner('ハウンド 5', 60, 3120, -120);
-          runner('ハウンド 6', -950, 3750, -820);
-          runner('ハウンド 7', 480, 3900, 420);
+          runner('ケルマ級駆逐艦', 900, 3000, 980);
+          runner('ケルマ級駆逐艦', 60, 3120, -120);
+          runner('ケルマ級駆逐艦', -950, 3750, -820);
+          runner('ケルマ級駆逐艦', 480, 3900, 420);
           K.cine('flee', 4);
           Q.at(1, () => t.run('go', { tb: K.tb(g.e[0].x, g.e[0].z) }, 1));
           Q.at(21, () =>
             t.talk('tot', () => {
               K.M.quiet = 0;
               Snd.play('ok');
-              UI.tip('敵の前に出ると、敵は遅くなる。遅くなった艦に TOT を撃つ');
+              UI.tip('敵の前方を塞ぐと、敵は減速する。減速した艦に TOT を使用');
             })
           );
         },
@@ -322,7 +322,7 @@ Story.add(4, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `後ろの 3 隻を止める　フェリーが陰に入るまで ${Math.max(0, Math.ceil(my().T))} 秒`,
+        goal: () => `後続の 3 隻を阻止　フェリーが島陰に入るまで ${Math.max(0, Math.ceil(my().T))} 秒`,
         enter(re) {
           const B = K.B,
             g = my();
@@ -333,8 +333,8 @@ Story.add(4, (K, Q, t) => {
             g.T = Math.min(g.T, T2 + 4);
           }
           const x = clamp(K.P.x, -700, 300);
-          runner('ハウンド 2', x - 420, 2900, -900, 840);
-          runner('ハウンド 3', x + 620, 2900, 860, 840);
+          runner('ケルマ級駆逐艦', x - 420, 2900, -900, 840);
+          runner('ケルマ級駆逐艦', x + 620, 2900, 860, 840);
           hound(x + 80, 2750);
           // 隊長が名乗る場面。言い終わるまで見せる
           K.cine('hound', 1e9, { hold: 1 });
@@ -342,7 +342,7 @@ Story.add(4, (K, Q, t) => {
           K.after(0.15, () => {
             if (K.B !== B || !B.cine) return;
             B.cine.talk = 1;
-            UI.card('連邦の駆逐隊', 'ハウンド 1');
+            UI.card('連邦海軍第 3 駆逐隊', '敵隊長艦');
             K.after(3.6, () => UI.card(null));
             t.talk('two', () => {
               if (K.B === B && B.cine && B.cine.k === 'hound') {
@@ -367,7 +367,7 @@ Story.add(4, (K, Q, t) => {
           if (g.T > 0 || B.ST) return;
           B.done = B.fin = 1;
           home();
-          UI.mark('フェリー　奄美の陰に入った', 1);
+          UI.mark('フェリー　島陰に到着', 1);
           Snd.play('ok');
           Snd.music(null, 3);
           Q.at(4.5, () => K.go(3));
@@ -376,7 +376,7 @@ Story.add(4, (K, Q, t) => {
       3: {
         goal: () => '',
         enter() {
-          Q.calm(t.say('end'), null, { c: ['07 時 20 分', '徳之島の西'], a: 2.9, d: 300, y: 18 });
+          Q.calm(t.say('end'), null, { c: ['0720', '徳之島西方'], a: 2.9, d: 300, y: 18 });
         },
         step() {}
       }

@@ -1,4 +1,4 @@
-// 作戦 26「空中空母ジズ」：空を飛ぶ空母を、上の戦闘機と下の自艦で交互に撃つ
+// 作戦 26「空中空母メインセイル」：空を飛ぶ空母を、上の戦闘機と下の自艦で交互に撃つ
 // 戦闘機が上から当てるとエンジンの覆いが外れ、下から撃てるようになる。4 つ止めると低く下りて、腹の噴き出し口をねらえる
 Story.add(26, (K, Q, t) => {
   const { W, clamp, rnd } = K, J = BsJiz(K, Q), LEAD = 6, WIN = 8.5;
@@ -32,7 +32,7 @@ Story.add(26, (K, Q, t) => {
     J.set({ only: l });
     if (!m.sy) {
       m.sy = 1;
-      t.talk('sync', () => { K.M.quiet = 0; UI.tip('覆いが外れる頃に当たるように「TOT」を押すと、よく効く'); });
+      t.talk('sync', () => { K.M.quiet = 0; UI.tip('エンジンの覆いが外れた所に「TOT」を使用'); });
     }
     // 2 回目と 3 回目は、次にねらうエンジンを知らせる
     const key = l.join();
@@ -49,7 +49,7 @@ Story.add(26, (K, Q, t) => {
     if (m.ph === 'wait' && m.c <= 0) {
       Object.assign(m, { ph: 'fire', c: WIN + (m.l.length - 1) * 2 });
       m.l.forEach((i) => J.open(i, m.c));
-      UI.mark('覆いが外れた　いま撃つ', 1);
+      UI.mark('覆い脱落　射撃の好機', 1);
     } else if (m.ph === 'fire' && m.c <= 0) Object.assign(m, { ph: 'rest', c: 3 });
     else if (m.ph === 'rest' && m.c <= 0) round();
   }
@@ -96,10 +96,10 @@ Story.add(26, (K, Q, t) => {
   }
 
   return {
-    sky: 'noon', cpMax: 2, an: 'ベガ', mob: { s: '', f: 6, e: 3, n: 9, t: 34 },
+    sky: 'noon', cpMax: 2, an: 'うすづき', mob: { s: '', f: 6, e: 3, n: 9, t: 34 },
     // sy：部位への特殊攻撃の威力。TOT 1 回だけでは、エンジンも噴き出し口も止まらない
     ...J.tab, sy: 0.36,
-    gl: { 1: ['エンジン 4 つを止める', '戦闘機が覆いを外したら、下から撃つ'], 2: ['腹の噴き出し口 3 つを壊す', '開いた所を撃つ'] },
+    gl: { 1: ['エンジン 4 基を停止させる', '戦闘機が覆いを破壊した後、下方から射撃'], 2: ['機体下面の揚力ノズル 3 か所を破壊', '開いた所を射撃'] },
     open(ph) {
       const P = K.P;
       K.B.my = { ph: '', nx: 0 };
@@ -140,9 +140,9 @@ Story.add(26, (K, Q, t) => {
       1: {
         goal: () => {
           const m = my(), s = Math.max(1, Math.ceil(m.c || 0));
-          if (m.ph === 'wait') return `${name(m.l)}　戦闘機が撃つまで ${s} 秒`;
-          if (m.ph === 'fire') return `${name(m.l.filter(alive))}を撃つ　あと ${s} 秒`;
-          return `エンジンを止める　残り ${!jz() ? 4 : jz().st === 'eng' ? J.left : 0}`;
+          if (m.ph === 'wait') return `${name(m.l)}　戦闘機の攻撃まで ${s} 秒`;
+          if (m.ph === 'fire') return `${name(m.l.filter(alive))}を射撃　残り ${s} 秒`;
+          return `エンジンを停止させる　残り ${!jz() ? 4 : jz().st === 'eng' ? J.left : 0}`;
         },
         enter() {
           Snd.music('wing');
@@ -153,7 +153,7 @@ Story.add(26, (K, Q, t) => {
             J.place({ x: P.x + 950, z: P.z - 420, alt: 235, hid: 0, md: 'away', lp: 10 });
             jz().h = Math.atan2(P.z - jz().z, P.x - jz().x) + 0.25;
             K.cine('jizIn', 7.6);
-            UI.card('翼の幅 341 m・空中空母', 'ジズ');
+            UI.card('空中空母・翼幅 341 m', 'メインセイル');
             Snd.music('six', 1);
             t.run('see', null, 1);
           });
@@ -163,7 +163,7 @@ Story.add(26, (K, Q, t) => {
         step() {},
       },
       2: {
-        goal: () => `腹の噴き出し口を壊す　残り ${jz() ? J.left : 3}`,
+        goal: () => `揚力ノズルを破壊　残り ${jz() ? J.left : 3}`,
         enter(re) {
           const B = K.B;
           B.co = Math.max(B.co || 0, 2);
@@ -199,7 +199,7 @@ Story.add(26, (K, Q, t) => {
               UI.fade(0);
               Snd.music('done', 1.5);
               K.cine('sky', 1e9, { hold: 1, talk: 1 });
-              UI.card('13 時 05 分', '沖縄の西');
+              UI.card('1305', '沖縄西方');
               K.after(3.2, () => { if (K.B === B) { UI.card(null); K.talk(l.slice(1), () => K.after(1.4, () => K.B === B && K.win(0))); } });
             });
           });
