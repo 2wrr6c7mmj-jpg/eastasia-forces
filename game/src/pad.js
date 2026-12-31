@@ -87,7 +87,7 @@ const Pad = (() => {
 
   // ───────── 計器の文字。明るい海と空の上でも読めるように、細く暗い縁を付ける
   const GR = '#cfe9da', FF = 'N,L,J,"Hiragino Sans","Noto Sans CJK JP",sans-serif', F = (s, w = 400) => `${w} ${s}px ${FF}`;
-  function txt(g, s, x, y, c, font, al = 'center', w = 2.4) { g.font = font; g.textAlign = al; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = 'rgba(4,12,12,.55)'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
+  function txt(g, s, x, y, c, font, al = 'center', w = 2.4) { g.font = font; g.textAlign = al; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = 'rgba(4,12,12,.76)'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
   // 名札。同じコマの中で先に置いた字と重なる時は、上へ 1 段ずつずらす。up 段でも入らなければ書かない（0 は必ず書く、-1 は空いている時だけ）
   let LB = []; const wipe = (K = []) => { LB = [...K]; };
   function tag(g, s, x, y, c, font, up = 3) {

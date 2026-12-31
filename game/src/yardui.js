@@ -90,7 +90,7 @@
   }
   const pickOf = (n, L, get, set, top = 99) => { const e = el('div', { className: 'yop' }, el('span', { textContent: n })), draw = () => { e.lastChild !== e.firstChild && e.lastChild.remove(); e.append(seg(n, L.map((t, i) => [i, t]), get(), v => { set(v); draw(); }, k => k > top)); }; draw(); return e; };
   // 寸法を変えている間は、計算と立体を少し間引く
-  let tm = 0; const later = () => { if (tm) return; tm = setTimeout(() => { tm = 0; if (!on || !C) return; plan(); panel(); foot(); aim(); }, 90); };
+  let tm = 0; const later = () => { if (tm) return; tm = setTimeout(() => { tm = 0; if (!on || !C) return; plan(); panel(); foot(); aim(); room(); }, 90); };
   const knob = (kind, p, q) => { const [top, next] = R.free ? [Infinity] : F.topOf(kind, p[0], Yard.open); return Array.isArray(p[2]) ? pickOf(p[1], p[2], () => q[p[0]], v => { q[p[0]] = v; later(); }, top) : bar({ n: p[1], u: p[5], min: p[2], max: Math.min(p[3], top), step: p[4], get: () => q[p[0]], set: v => { q[p[0]] = v; later(); }, next }); };
   function hullBars() { const q = C.q, f = !q.base; return [el('h3', { textContent: f ? '自由船型の寸法' : `${HULL[q.base][2]}船型の寸法` }), ...F.HP.filter(p => ['L', 'B', 'F'].includes(p[0]) || f && (p[0] !== 'gap' || 1)).map(p => knob('hull', p, q))]; }
   function gunBars() { const q = C.q; return [el('h3', { textContent: '砲塔の寸法' }), ...F.KIND.gun.P.map(p => knob('gun', p, q))]; }
@@ -131,7 +131,9 @@
   // 選んだ船体に替えて、装備も、その船体の実艦の兵装で組み直す
   async function std() { const B0 = { ...Yard.blankRec(slot), h: C.h, n: R.n }; let N; for (const k of ['c', 'free']) if (R[k]) B0[k] = R[k]; B0.en = Yard.fitEng(B0) || undefined; if (!await ready(async () => { N = await Yard.auto(B0); await Yard.need0(Yard.needOf(N)); }, B0)) return; change(N); Snd.play('clunk'); }
   function dup() { const p = R.p[C.i], s = Yard.seek(R, p[0], Q); place(p[0], s || [p[0], p[1] - 4, p[2], p[3], p[4]]); }
-  function refresh(full) { if (!R) return; head(); cats(); list(full); panel(); foot(); aim(); }
+  // 縦画面：性能の表の分だけ一覧を短くし、選んだ行を見える所へ送る
+  function room(to) { const land = View.w > View.h, h = land || pn.classList.contains('all') ? 0 : pn.offsetHeight; if (box.dataset.ph !== String(h)) { box.dataset.ph = h; box.style.setProperty('--ph', h + 'px'); } if (!to) return; for (const [e, q] of [[ls, '.yi[aria-pressed=true]'], [ct, '[aria-pressed=true]']]) { const b = e.querySelector(q); if (!b) continue; const t = b.offsetTop, l = b.offsetLeft; if (e === ct && !land) { if (l < e.scrollLeft || l + b.offsetWidth > e.scrollLeft + e.clientWidth) e.scrollLeft = l - 40; } else if (t < e.scrollTop) e.scrollTop = t - 6; else if (t + b.offsetHeight > e.scrollTop + e.clientHeight) e.scrollTop = t + b.offsetHeight - e.clientHeight + 6; } }
+  function refresh(full) { if (!R) return; head(); cats(); list(full); panel(); foot(); aim(); room(1); }
   function back() { if (G) return closePlace(1); if (C) { C = X = null; return refresh(); } leave(); UI.title(); }
   async function use() { if (O.err) return U().toast(O.err); S.id = Yard.id(slot); U().save(); U().toast(`使用艦　${R.n}`); }
   function trial() { if (O.err) return U().toast(O.err); const n = slot, k = cat; leave(); Trial.open(n, () => open({ slot: n, cat: k })); }
