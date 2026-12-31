@@ -2,20 +2,13 @@
 const Mob = (() => {
   const { clamp, rnd, fx } = W, K = Battle.K, { wrap, chat, lines, after, brg, tb } = K, TAU = Math.PI * 2, pick = a => a[Math.random() * a.length | 0];
   const NM = { m: 'ベガ 6', h: 'アルタイル 6', s: 'カペラ 6', g: 'リゲル 6' }, CL = { m: 'L-JP-cls-akizuki', h: 'L-US-cls-DDG51-III', s: 'L-JP-cls-mogami', g: 'L-KR-cls-KDX-II' }, SL = { m: [420, -430], h: [180, 560], s: [-240, -620], g: [760, 210] };
-  // s 味方の艦、f 味方の戦闘機、e 敵機、n 敵機の控え、t 始まる時刻（秒）。話の都合で 1 隻だけの作戦と、潜水艦を聴く作戦には置かない
-  const TAB = {
-    1: { s: 'm', f: 4, e: 5, n: 8, t: 70 }, 2: { s: 'mh', f: 4, e: 6, n: 10, t: 14 }, 4: { s: 'm', f: 4, e: 6, n: 10, t: 16 }, 5: { s: 's', f: 4, e: 4, n: 6, t: 24 }, 7: { s: 'ms', f: 4, e: 6, n: 10, t: 18 }, 9: { s: 'mh', f: 4, e: 6, n: 10, t: 26 },
-    10: { s: 's', f: 6, e: 5, n: 8, t: 14 }, 11: { s: 'mhg', f: 6, e: 6, n: 12, t: 16 }, 12: { s: 'mh', f: 6, e: 9, n: 18, t: 12 }, 13: { s: 'mh', f: 6, e: 7, n: 14, t: 22 }, 15: { s: 'sg', f: 4, e: 6, n: 10, t: 20 }, 17: { s: 'mh', f: 6, e: 5, n: 10, t: 18 }, 18: { s: '', f: 6, e: 9, n: 20, t: 14 },
-    24: { s: '', f: 6, e: 7, n: 16, t: 36, x: 1 }, 25: { s: '', f: 8, e: 10, n: 26, t: 16 }, 26: { s: '', f: 10, e: 12, n: 30, t: 12 }, 27: { s: 'mhs', f: 6, e: 8, n: 18, t: 20 }, 28: { s: '', f: 10, e: 12, n: 30, t: 14 }, 29: { s: '', f: 8, e: 10, n: 26, t: 12 }
-  };
-  // 補給を呼べない作戦：沈んだことになっている間と、最後の 1 対 1
-  const LONE = [6, 8, 16, 19, 20, 21, 22, 23, 30];
+  // 数は作戦の表の mob で決める：s 味方の艦（m ベガ、h アルタイル、s カペラ、g リゲル）、f 味方の戦闘機、e 敵機、n 敵機の控え、t 始まる時刻（秒）。無ければ、自艦と僚艦だけになる。lone: 1 なら補給のヘリが来ない
   let on = 0, T = null, t = 0, S = [], A = [], R = [], C = [], pf = 0, pe = 0, nf = 0, ne = 0, td = {}, fh = 0, H = null, id = 0, km = {};
-  const need = i => TAB[i] ? [...TAB[i].s].map(k => CL[k]) : [], live = () => S.filter(a => !a.dead && !a.wd);
+  const need = m => m.mob ? [...m.mob.s].map(k => CL[k]) : [], live = () => S.filter(a => !a.dead && !a.wd);
   const gfx0 = () => W.q === 0, q0 = () => gfx0() ? .6 : 1;
   // ───────── 始まりと終わり
   function start(i, ph) {
-    stop(); id = i; T = TAB[i]; t = 0; km = {}; const P = K.P; fh = P.h; H = null; td = { shell: 6, run: rnd(9, 13), stk: rnd(20, 26), sup: 0, spf: 0, spe: 4, hs: 0 }; if (!T) return; on = 1; pf = Math.round(T.f * q0()); pe = Math.round(T.e * q0()); nf = pf * 2; ne = T.n; if (ph > 1) t = Math.max(0, T.t - 4);
+    stop(); id = i; T = K.M.mob; t = 0; km = {}; const P = K.P; fh = P.h; H = null; td = { shell: 6, run: rnd(9, 13), stk: rnd(20, 26), sup: 0, spf: 0, spe: 4, hs: 0 }; if (!T) return; on = 1; pf = Math.round(T.f * q0()); pe = Math.round(T.e * q0()); nf = pf * 2; ne = T.n; if (ph > 1) t = Math.max(0, T.t - 4);
     for (const k of T.s) { const [u, w] = SL[k], c = Math.cos(P.h), s = Math.sin(P.h), a = K.KT.mate(CL[k], { n: NM[k], slot: [u, w], x: P.x + c * u - s * w, z: P.z + s * u + c * w, h: P.h, v: Math.max(10, P.v), vm: 54, hp: 1500, max: 1500, mob: 1, pw: 6, kk: k, sc2: rnd(16, 24), as: rnd(5, 11) }); K.F.pop(); K.fitOut(a); S.push(a); }
   }
   function stop() { for (const a of S) a.s.dispose(); S = []; A = []; R = []; C = []; on = 0; T = null; if (H) { H = null; } }
@@ -23,7 +16,7 @@ const Mob = (() => {
   function sail(a, dt) {
     const P = K.P, B = K.B, c = Math.cos(fh), s = Math.sin(fh), [u, w] = a.wd ? [-2600, a.slot[1] * 2.4] : a.slot; let tx = P.x + c * u - s * w, tz = P.z + s * u + c * w; const d = Math.hypot(tx - a.x, tz - a.z), dp = Math.hypot(P.x - a.x, P.z - a.z); let be = d > 90 ? Math.atan2(tz - a.z, tx - a.x) : fh, v = clamp(P.v + (d - 80) * .12 * Math.cos(wrap(be - a.h)), 4, a.vm);
     for (const o of [P, K.A, ...S, ...K.F]) if (o && o !== a && !o.dead) { const q = Math.hypot(o.x - a.x, o.z - a.z), l = (o.L + a.L) * .62 + 30; if (q < l) { be = Math.atan2(a.z - o.z, a.x - o.x); if (o === P) v = Math.min(v, 14); } } if (dp < 200 && Math.abs(wrap(Math.atan2(P.z - a.z, P.x - a.x) - a.h)) < .5) v = Math.min(v, 9);
-    const e = wrap(be - a.h); a.om = (a.om || 0) + (clamp(e, -.17, .17) - (a.om || 0)) * dt * .9; a.h += a.om * dt; a.v += (v - a.v) * dt * .4; a.vx = Math.cos(a.h) * a.v; a.vz = Math.sin(a.h) * a.v; a.x += a.vx * dt; a.z += a.vz * dt; K.shore(a); a.s.place(a.x, a.z, a.h, a.v, -a.om * .35, dt); if (B.over || B.cine) return;
+    const e = wrap(Land.steer(a, be) - a.h); a.om = (a.om || 0) + (clamp(e, -.17, .17) - (a.om || 0)) * dt * .9; a.h += a.om * dt; a.v += (v - a.v) * dt * .4; a.vx = Math.cos(a.h) * a.v; a.vz = Math.sin(a.h) * a.v; a.x += a.vx * dt; a.z += a.vz * dt; K.shore(a); a.s.place(a.x, a.z, a.h, a.v, -a.om * .35, dt); if (B.over || B.cine) return;
     if (a.uc > 3.2) a.uc = rnd(5.5, 8); if (!a.wd) K.ciws(a, dt); const E = K.E.filter(e => !e.dead && !e.hid && !e.tru && 'sml'.includes(e.k) && e !== K.Y);
     // 対艦誘導弾
     if ((a.sc2 -= dt) < 0 && !a.wd) { a.sc2 = rnd(20, 32); const g = E.filter(e => e.k !== 's').concat(E).find(e => Math.hypot(e.x - a.x, e.z - a.z) < 2900); if (g) { const f = a.fit.s, sd = Math.sin(Math.atan2(g.z - a.z, g.x - a.x) - a.h) > 0 ? 1 : -1; for (let i = 0; i < 2; i++) after(i * .6, () => { if (a.dead || g.dead || !K.B || K.B.over) return; const p = K.loc(a, f.x + i * 2, f.y + 1.6, sd * a.B * .2), h = a.h + sd * 1.2, dx = Math.cos(h) * .84, dz = Math.sin(h) * .84; K.missile({ x: p[0], y: p[1], z: p[2], dx, dy: .54, dz, up: 1, v: 262, dmg: 34, sz: 1.4, tg: g, own: 1, ally: 1, sk: 1, pop: i, bk: 'ssmb', dk: 'ssmd' }); fx.asm(...p, dx, dz); Snd.at('asm', p[0], p[2], .7); }); say(a, 'ssm', 20, SHIP.ssm); } }
@@ -62,7 +55,7 @@ const Mob = (() => {
       else { want = Math.atan2(cz - p.z, cx - p.x) + (far < 900 ? 1.45 : 0); W1 = .45; wg = clamp((170 + p.no % 5 * 22 - p.y) * .006, -.3, .3); }
       if (far > 1900) { want = Math.atan2(cz - p.z, cx - p.x); W1 = 1.2; }
     }
-    let fl = p.role ? 24 : 46; for (const m of W.isl) { const o = m.userData; if (Math.hypot(p.x - o.x, p.z - o.z) < o.r * .9) fl = Math.max(fl, 210); } if (p.y < fl + 26) wg = Math.max(wg, clamp((fl + 14 - p.y) * .05, -.1, .7)); if (p.y > 330) wg = Math.min(wg, -.12);
+    let fl = p.role ? 24 : 46; for (const m of W.isl) { const o = m.userData; if (Math.hypot(p.x - o.x, p.z - o.z) < o.r * .9) fl = Math.max(fl, 210); } if (Land.on) fl = Math.max(fl, Land.y(p.x + Math.cos(p.h) * 180, p.z + Math.sin(p.h) * 180) + 70, Land.y(p.x, p.z) + 46); if (p.y < fl + 26) wg = Math.max(wg, clamp((fl + 14 - p.y) * .05, -.1, .7)); if (p.y > 330) wg = Math.min(wg, -.12);
     const dw = wrap(want - p.h); p.w += (clamp(dw * 2, -W1, W1) - p.w) * Math.min(1, dt * 3.4); p.h += p.w * dt; p.g += clamp(wg - p.g, -1.1 * dt, 1.1 * dt); p.rl += (clamp(p.w * 1.25, -1.4, 1.4) - p.rl) * Math.min(1, dt * 4); const cg = Math.cos(p.g); p.vx = Math.cos(p.h) * cg * v; p.vz = Math.sin(p.h) * cg * v; p.x += p.vx * dt; p.z += p.vz * dt; p.y = Math.max(16, p.y + Math.sin(p.g) * v * dt); p.alt = p.ty = p.y; p.tx = p.x; p.tz = p.z;
     const d = Math.hypot(p.x - W.cam.position.x, p.z - W.cam.position.z); if (d < 3600) { W.prop(p.pk, p.x, p.y, p.z, Math.cos(p.h) * cg, Math.sin(p.g), Math.sin(p.h) * cg, 1.9, p.rl); const tx = p.x - Math.cos(p.h) * 14 * cg, tz = p.z - Math.sin(p.h) * 14 * cg, ty = p.y - Math.sin(p.g) * 14, k = p.role === 'stk' || Math.abs(p.w) > .8 ? 1 : .35; W.line(tx - Math.cos(p.h) * 9 * k, ty, tz - Math.sin(p.h) * 9 * k, tx, ty, tz, 1.1, .9 * k, .42 * k, .14 * k); if (Math.abs(p.w) > .85 && d < 1500 && !gfx0() && Math.random() < dt * 16) for (const s of [-1, 1]) fx.trail(p.x - Math.sin(p.h) * s * 9 * Math.cos(p.rl), p.y + s * 9 * Math.sin(-p.rl), p.z + Math.cos(p.h) * s * 9 * Math.cos(p.rl), 0, .3); }
     const dp = Math.hypot(p.x - P.x, p.z - P.z); if (dp < 300 && td.jet < 0 && live0) { td.jet = 3.4; Snd.at('jet', p.x, p.z, p.role === 'stk' ? 1.2 : .7); }
@@ -80,7 +73,7 @@ const Mob = (() => {
   }
   // ───────── 補給：残りが少なくなると、ヘリコプターが弾を吊って来る
   function supply(dt) {
-    const P = K.P, B = K.B; td.sup -= dt; if (!H) { if (P.ml <= P.ml0 * .3 && td.sup < 0 && !B.over && !B.cine && B.ph && B.t > 6) { if (LONE.includes(id)) { td.sup = 80; const n = Math.round(P.ml0 * .4); chat('mbsp', 1, '砲雷長', ['残弾、わずか。予備弾庫から上げろ。急げ。']); after(13, () => { if (K.B !== B || B.over) return; give(n); K.say('砲雷長', '予備弾、装填よし。'); }); } else { td.sup = 95; const a = P.h + Math.PI + rnd(-.5, .5); H = { x: P.x + Math.cos(a) * 1500, z: P.z + Math.sin(a) * 1500, y: 60, h: a + Math.PI, g: 0, st: 0, t: 0, r: 0 }; lines([['砲雷長', 'ペリカン、ポラリス。誘導弾、残りわずか。補給を頼む。'], ['ペリカン 7', 'ポラリス、ペリカン 7。誘導弾を吊って、そちらに向かっている。艦尾の方から近づく。']]); } } return; }
+    const P = K.P, B = K.B; td.sup -= dt; if (H && (B.tEnd || B.fin) && H.st < 2) { H.st = 2; H.t = 0; } if (!H) { if (!K.M.nosup && !B.tEnd && !B.fin && P.ml <= P.ml0 * .3 && td.sup < 0 && !B.over && !B.cine && B.ph && B.t > 6) { if (K.M.lone) { td.sup = 80; const n = Math.round(P.ml0 * .4); chat('mbsp', 1, '砲術士', ['残弾、わずか。予備弾庫から上げろ。急げ。']); after(13, () => { if (K.B !== B || B.over || B.tEnd || B.fin) return; give(n); K.say('砲術士', '予備弾、装填よし。'); }); } else { td.sup = 95; const a = P.h + Math.PI + rnd(-.5, .5); H = { x: P.x + Math.cos(a) * 1500, z: P.z + Math.sin(a) * 1500, y: 60, h: a + Math.PI, g: 0, st: 0, t: 0, r: 0 }; lines([['砲術士', 'ペリカン、ポラリス。誘導弾、残りわずか。補給を頼む。'], ['ペリカン 7', 'ポラリス、ペリカン 7。誘導弾を吊って、そちらに向かっている。艦尾の方から近づく。']]); } } return; }
     H.t += dt; H.r += dt * 21; const c = Math.cos(P.h), s = Math.sin(P.h), gx = P.x - c * P.L * .3, gz = P.z - s * P.L * .3, d = Math.hypot(gx - H.x, gz - H.z); let vx, vz;
     if (H.st < 2) { const v = clamp(d * .55, 0, 92); vx = P.vx + (gx - H.x) / (d || 1) * v; vz = P.vz + (gz - H.z) / (d || 1) * v; const hy = d < 160 ? 34 : 58; H.y += (hy - H.y) * dt * .9; if (d < 26) { H.st = 1; H.dn = (H.dn || 0) + dt; if (H.dn > 3.6 && !B.over) { H.st = 2; H.t = 0; give(Math.max(26, Math.round(P.ml0 * .5))); K.say('ペリカン 7', pick(['投下した。足りなくなったら、また呼んでくれ。', '荷下ろし、終わった。離脱する。'])); } } } else { vx = P.vx * .4 - c * 70 - s * 34; vz = P.vz * .4 - s * 70 + c * 34; H.y += dt * 9; if (H.t > 16) { H = null; return; } }
     H.x += vx * dt; H.z += vz * dt; const w = Math.atan2(vz, vx); H.h += clamp(wrap((Math.hypot(vx, vz) > 12 ? w : P.h) - H.h), -1.3 * dt, 1.3 * dt); H.g += (clamp(-Math.hypot(vx - P.vx, vz - P.vz) * .003, -.24, 0) - H.g) * dt * 2; const cx = Math.cos(H.h), sx = Math.sin(H.h), S1 = 1.35; W.prop('ph', H.x, H.y, H.z, cx, H.g, sx, S1, 0); W.prop('pr', H.x + cx * 4.24 * S1, H.y + 1.25 * S1, H.z + sx * 4.24 * S1, Math.cos(H.r), 0, Math.sin(H.r), S1);
@@ -91,16 +84,16 @@ const Mob = (() => {
   // ───────── 毎フレーム
   function step(dt) {
     const B = K.B, P = K.P; if (!B || !P) return; supply(dt); fh += clamp(wrap(P.h - fh), -.07 * dt, .07 * dt); for (const a of S) if (a.stp) a.stp(a, dt); if (!on) return; const busy = !B.cine && !B.over; if (!B.cine || B.cine.k === 'orb') t += dt; for (const k in td) if (k !== 'sup' && k !== 'hs') td[k] -= dt; td.jet ??= 0;
-    if (busy && !km.org && S.length && B.t > 9 && UI.quiet()) { km.org = 1; const a = S[0], b = S[1] || S[0], w = a.n.split(' ')[0], v = b.n.split(' ')[0], bb = tb(P.x + Math.cos(front()) * 900, P.z + Math.sin(front()) * 900); lines(K.pickLn('org', [
-      [['砲雷長', `各艦、ポラリス。対空戦は本艦が指揮を執る。対潜は${w}${v !== w ? `、対水上は${v}` : ''}。脅威方位、${bb}。`], [a.n, `${w}、了解。対潜は本艦が担当する。`]],
-      [['砲雷長', `各艦、脅威方位 ${bb}。武器使用、ウエポンズ・タイト。敵と識別した物だけ撃て。`], [a.n, `${w}、ウエポンズ・タイト、了解。`], ...(v !== w ? [[b.n, `${v}、了解。レーダー、分担区域を捜索中。`]] : [])],
-      [[a.n, `ポラリス、${w}、占位よし。貴艦の${a.slot[1] < 0 ? '左' : '右'} 2 マイル。`], ['砲雷長', `${w}、ポラリス。分担は外側 180 度。抜けてきた物は、こちらで落とす。`]]])); }
-    if (busy && km.org && !km.free && T.t < t && K.inbound().length > 2 && S.length) { km.free = 1; chat('mbwf', 1, '砲雷長', ['全艦、ウエポンズ・フリー。味方と識別した物以外、撃ってよい。']); }
+    if (busy && !km.org && S.length && B.t > 9 && UI.quiet()) { km.org = 1; const a = S[0], b = S[1] || S[0], w = a.n.split(' ')[0], v = b.n.split(' ')[0], [o, on] = id < 17 && K.A && !K.A.out ? ['シリウス 6', 'シリウス'] : ['砲術士', 'ポラリス'], bb = tb(P.x + Math.cos(front()) * 900, P.z + Math.sin(front()) * 900); lines(K.pickLn('org', [
+      ...(T.e ? [[[o, `各艦、${on}。対空戦はこちらが指揮を執る。対潜は${w}${v !== w ? `、対水上は${v}` : ''}。脅威方位、${bb}。`], [a.n, `${w}、了解。対潜は本艦が担当する。`]]] : []),
+      [[o, `各艦、脅威方位 ${bb}。武器使用、ウエポンズ・タイト。敵と識別した物だけ撃て。`], [a.n, `${w}、ウエポンズ・タイト、了解。`], ...(v !== w ? [[b.n, `${v}、了解。レーダー、分担区域を捜索中。`]] : [])],
+      [[a.n, `ポラリス、${w}、占位よし。貴艦の${a.slot[1] < 0 ? '左' : '右'} 2 マイル。`], ['砲術士', `${w}、ポラリス。分担は外側 180 度。抜けてきた物は、こちらで落とす。`]]])); }
+    if (busy && km.org && !km.free && T.t < t && K.inbound().length > 2 && S.length) { km.free = 1; chat('mbwf', 1, '砲術士', ['全艦、ウエポンズ・フリー。味方と識別した物以外、撃ってよい。']); }
     const fr = front(), cx = P.x + Math.cos(fr) * 640, cz = P.z + Math.sin(fr) * 640;
     if (busy && t > T.t) {
       if (!km.in) { km.in = 1; td.spf = td.spe = 0; const bb = tb(cx, cz), ml = 18 + (P.x * 7 + P.z | 0 & 7); lines(K.pickLn('pic', [
-        [['アルゴス 21', `ファルコン、アルゴス 21。ピクチャー、2 群、方位 ${bb}。敵の無人機と識別、ホスタイル。`], ['ファルコン 1', `ファルコン 1、コミット。${pf} 機、手前の群から行く。`], ['砲雷長', 'ファルコン、ポラリス。CIWS は味方を見分けない。3 マイル以内に入るな。'], ['ファルコン 1', 'ファルコン 1、了解。3 マイルより外で戦う。']],
-        [['アルゴス 21', `ファルコン、アルゴス 21。方位 ${bb}、敵無人機。高度 5,000、降下中。`], ['ファルコン 1', 'ファルコン、タリー。高い所の敵はこちらで落とす。低く降りた分は頼む。'], ['砲雷長', 'ポラリス、了解。低く来た物だけ、こちらで撃つ。']],
+        [['アルゴス 21', `ファルコン、アルゴス 21。ピクチャー、2 群、方位 ${bb}。敵の無人機と識別、ホスタイル。`], ['ファルコン 1', `ファルコン 1、コミット。${pf} 機、手前の群から行く。`], ['砲術士', 'ファルコン、ポラリス。CIWS は味方を見分けない。3 マイル以内に入るな。'], ['ファルコン 1', 'ファルコン 1、了解。3 マイルより外で戦う。']],
+        [['アルゴス 21', `ファルコン、アルゴス 21。方位 ${bb}、敵無人機。高度 5,000、降下中。`], ['ファルコン 1', 'ファルコン、タリー。高い所の敵はこちらで落とす。低く降りた分は頼む。'], ['砲術士', 'ポラリス、了解。低く来た物だけ、こちらで撃つ。']],
         [['ファルコン 1', 'ポラリス、ファルコン 1。上空に着いた。ミサイルは 1 機 6 本。'], ['アルゴス 21', `ファルコン、アルゴス 21。方位 ${bb} に敵の群、${pe} 機。`], ['ファルコン 1', 'こちらは ' + pf + ' 機。手前の敵から攻撃する。エンゲージ。']]])); }
       if (td.spe < 0) { const n = cnt('e'); if (n < pe && ne > 0) { const m = Math.min(ne, km.e1 ? 3 : pe, pe - n), a = fr + rnd(-.5, .5); km.e1 = 1; ne -= m; for (let i = 0; i < m; i++) add('e', P.x + Math.cos(a) * (2500 + i * 60) - Math.sin(a) * (i - m / 2) * 95, rnd(90, 240), P.z + Math.sin(a) * (2500 + i * 60) + Math.cos(a) * (i - m / 2) * 95, a + Math.PI); } td.spe = rnd(11, 16); }
       if (td.spf < 0) { const n = cnt('f'); if (n < pf && nf > 0) { const m = Math.min(nf, km.f1 ? 2 : pf, pf - n), a = fr + Math.PI + rnd(-.4, .4); if (km.f1) chat('mbin', 40, 'ファルコン 3', AIR.join); km.f1 = 1; nf -= m; for (let i = 0; i < m; i++) add('f', P.x + Math.cos(a) * (1500 + i * 70) - Math.sin(a) * (i - m / 2) * 80, rnd(100, 220), P.z + Math.sin(a) * (1500 + i * 70) + Math.cos(a) * (i - m / 2) * 80, a + Math.PI); } td.spf = rnd(13, 19); }
@@ -108,9 +101,9 @@ const Mob = (() => {
       if (td.run < 0) { td.run = rnd(8, 13); const L = A.filter(p => p.o === 'e' && !p.dead && !p.role && Math.hypot(p.x - P.x, p.z - P.z) > 700); if (L.length > 1) { const p = pick(L), m = live(); p.role = 'run'; p.br = 0; p.rt = m.length && Math.random() < .66 ? pick(m) : P; if (p.rt === P) chat('mbrun', 14, '見張り', [`敵機、${brg(p.x, p.z)}。低く来る！`, `無人機 1、${brg(p.x, p.z)}から突っ込んでくる！`]); } }
       // 攻撃機が頭の上を越えていく
       if (td.stk < 0) { td.stk = rnd(30, 42); const L = K.E.filter(e => !e.dead && !e.hid && !e.tru && (e.k === 'm' || e.k === 'l') && e !== K.Y && Math.hypot(e.x - P.x, e.z - P.z) < 3600 && !e.boss2); if (L.length) { const g = L.reduce((a, b) => a.hp > b.hp ? a : b), n = gfx0() ? 2 : 3, B1 = K.B, tl = UI.quiet(), nm = g.k === 'l' ? '大型艦' : 'フリゲート'; if (tl) lines(K.pickLn('lsk', [
-        [['ガネット 1', `ポラリス、ガネット 1。${n} 機、対艦誘導弾 2 本ずつ。目標をくれ。`], ['砲雷長', `ガネット、ポラリス。目標、方位 ${tb(g.x, g.z)}、${nm}。対空は、本艦が引き付ける。`], ['ガネット 1', '目標、了解。貴艦の真上を抜ける。対空射撃、待ってくれ。']],
-        [['砲雷長', `ガネット、ポラリス。方位 ${tb(g.x, g.z)} の${nm}を頼む。本艦の SSM は、まだ撃っていない。`], ['ガネット 1', 'ガネット、了解。低高度で進入する。']],
-        [['ガネット 1', 'ポラリス、ガネット 1。進入位置。射線は空いてるか。'], ['砲雷長', `ガネット、ポラリス。射線に味方なし。方位 ${tb(g.x, g.z)}、${nm}、発射はそちらの時刻で。`], ['ガネット 1', '30 秒で撃つ。']]]));
+        [['ガネット 1', `ポラリス、ガネット 1。${n} 機、対艦誘導弾 2 本ずつ。目標をくれ。`], ['砲術士', `ガネット、ポラリス。目標、方位 ${tb(g.x, g.z)}、${nm}。対空は、本艦が引き付ける。`], ['ガネット 1', '目標、了解。貴艦の真上を抜ける。対空射撃、待ってくれ。']],
+        [['砲術士', `ガネット、ポラリス。方位 ${tb(g.x, g.z)} の${nm}を頼む。本艦の SSM は、まだ撃っていない。`], ['ガネット 1', 'ガネット、了解。低高度で進入する。']],
+        [['ガネット 1', 'ポラリス、ガネット 1。進入位置。射線は空いてるか。'], ['砲術士', `ガネット、ポラリス。射線に味方なし。方位 ${tb(g.x, g.z)}、${nm}、発射はそちらの時刻で。`], ['ガネット 1', '30 秒で撃つ。']]]));
         after(tl ? 7.4 : 0, () => { if (K.B !== B1 || B1.over || B1.cine || g.dead) return; const a = Math.atan2(g.z - P.z, g.x - P.x), R = { g, n: n * 2, h: 0 }; for (let i = 0; i < n; i++) { const w = [-34, 38, -96][i]; add('f', P.x - Math.cos(a) * (1250 + i * 90) - Math.sin(a) * w, 66 + i * 13, P.z - Math.sin(a) * (1250 + i * 90) + Math.cos(a) * w, a, { role: 'stk', tg: g, i, pk: 'ps', sy: 66 + i * 13, n: 'ガネット', R }); }
           after(16, () => { if (K.B !== B1 || B1.over) return; const hd = R.h ? `命中 ${R.h}。` : '命中なし。'; chat('mbbda', 20, 'アルゴス 21', [`戦果確認。${hd}${g.dead ? '目標、沈みます。' : R.h ? '目標、火災。まだ走っています。' : '全部、近接防御に落とされました。'}`]); }); }); } }
       // 敵艦が、味方の艦を撃つ
@@ -134,5 +127,5 @@ const Mob = (() => {
     ssm: ['ブルドッグ、2。', '同じ目標をもらう。ブルドッグ、2。弾着は、そちらの 5 秒後。'], sam: ['敵機 1、バーズ・アウェイ。', '上の 1 機は、こちらで取る。バーズ・アウェイ。'], hit: ['被弾した。速力は落ちていない。戦闘を続ける。', '艦尾に 1 発。火災、消火中。戦闘に支障なし。', '被弾。けが人を確認している。航行に支障なし。'],
     out: ['機関室に浸水。速力が出ないので、隊列を離れる。', '浸水が止まらない。後方へ下がって応急修理をする。', '砲塔が動かなくなった。戦闘を続けられないので、離脱する。']
   };
-  return { need, start, stop, step, sail, hit, hurt, at, tgt, live, more, share, TAB, get S() { return S; }, get A() { return A; }, get R() { return R; }, get on() { return on; }, get H() { return H; } };
+  return { need, start, stop, step, sail, hit, hurt, at, tgt, live, more, share, get S() { return S; }, get A() { return A; }, get R() { return R; }, get on() { return on; }, get H() { return H; } };
 })();

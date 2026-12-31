@@ -73,7 +73,7 @@ const Ship = (() => {
 
   // 甲板や他の部品の上へ落とす（上から光線を当てる）
   const RC = new T.Raycaster(), vv = new T.Vector3();
-  function drop(ship, x, z, skip) { ship.root.updateMatrixWorld(true); const o = ship.tilt.localToWorld(vv.set(x, 400, z)).clone(), d2 = ship.tilt.localToWorld(vv.set(x, 0, z)).clone().sub(o).normalize(); RC.set(o, d2); const l = [...ship.hulls]; for (const it of ship.items) if (it.p !== skip) l.push(it.mesh); const h = RC.intersectObjects(l, false)[0]; return h ? ship.tilt.worldToLocal(h.point.clone()).y : null; }
+  function drop(ship, x, z, skip) { ship.root.updateMatrixWorld(true); const o = ship.tilt.localToWorld(vv.set(x, 400, z)).clone(), d2 = ship.tilt.localToWorld(vv.set(x, 0, z)).clone().sub(o).normalize(); RC.set(o, d2); const l = [...ship.hulls]; for (const it of ship.items) if (it.mesh && it.p !== skip) l.push(it.mesh); const h = RC.intersectObjects(l, false)[0]; return h ? ship.tilt.worldToLocal(h.point.clone()).y : null; }
 
   // 真上から見た高さの表（2 m ますごと）。カメラが船体に隠れないかを、これで調べる
   function skyline(s) {

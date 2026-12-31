@@ -80,8 +80,8 @@ async function open(w, h, save, touch = 0, keep = 0) {
   if (!keep) await cmd('Network.setBypassServiceWorker', {bypass: true});
   await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
   await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
-  const mem = save && JSON.stringify(JSON.stringify({v: 3, ok: [], bs: {}, sb: {}, ...save}));
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__pano=512;${mem ? `if(!localStorage.getItem('ashen.g'))localStorage.setItem('ashen.g',${mem});` : ''}`});
+  const mem = save && JSON.stringify(JSON.stringify({v: 4, ok: [], bs: {}, sb: {}, ...save})), key = save?.v === 3 ? 'ashen.g' : 'ashen.g4'; // 前の版（3）は、保存の場所が違う
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__pano=512;${mem ? `if(!localStorage.getItem('${key}'))localStorage.setItem('${key}',${mem});` : ''}`});
   const ev = async x => {
     const r = await cmd('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true});
     if (r.exceptionDetails) throw new Error(`${x.slice(0, 80)} → ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
@@ -143,8 +143,8 @@ const PLAY = {
     const p = await open(390, 675, null, 1); await p.tap('#bCamp'); await p.until("UI.mode==='chart'&&document.querySelector('#ord .ob .plate')", '作戦を選ぶ画面');
     await p.tap('#ord .ob .plate'); await p.until("document.querySelector('#bf .sk')", '作戦説明'); await p.tap('#bf .sk'); await p.until("document.querySelector('#bf .go .red')", '作戦説明の終わり'); await p.tap('#bf .go .red');
     await battle(p, SHIP, '作戦 1', {real: 1});
-    // 敵が出て、誘導弾が届く所まで進めてから、右手のボタンを順に押す
-    if (!await p.ev('(()=>{for(let i=0;i<1600&&!(Battle.B.lock&&Battle.B.mok);i++)Battle.step(.05);return Battle.B.lock&&Battle.B.mok?1:0})()')) throw new Error('敵が射程に入らない');
+    // 艦橋の会話と被弾の場面を抜け、敵が出て誘導弾が届く所まで進めてから、右手のボタンを順に押す
+    if (!await p.ev('(()=>{for(let i=0;i<1600&&!(Battle.B.lock&&Battle.B.mok);i++){Battle.step(.05);UI.hud(.05)}return Battle.B.lock&&Battle.B.mok?1:0})()')) throw new Error('敵が射程に入らない');
     for (const [id, name, x, n] of [['fG', '主砲', 'Battle.B.shot', 60], ['fM', '誘導弾', 'Battle.P.ml', 40], ['fD', '囮', 'Battle.P.chn', 6]]) { const a = await p.ev(x); await press(p, id, n); if (await p.ev(x) === a) throw new Error(`${name}のボタンを押しても働かない`); }
     const was = await p.ev("(()=>{window.__l=Battle.B.lock;return Battle.B.tg.length})()"); await p.tap('#fN'); if (was > 1 && await p.ev('Battle.B.lock===__l')) throw new Error('目標のボタンを押しても切り替わらない');
     return p;
@@ -167,17 +167,41 @@ const PLAY = {
     await p.tap('#rep', '次の作戦'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない');
     await p.ev('UI.sortie(1,2),0'); await p.until('Battle.B&&Battle.B.id===2', '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
   },
+  '前の版の進み具合を引き継ぎ、前の版に消されない': async () => {
+    // 前の版で 12 作戦を終え、電磁砲と 28 cm 砲塔の艦を造った人。図面の番号が入れ替わっても、使えたままにする
+    const a = await open(390, 675, {tut: 1, all: 1}), yd = await a.ev("(async()=>{const r=Yard.blankRec(0);r.h='JP-cls-maya';const R=await Yard.auto(r),g=R.p.findIndex(q=>/^g\\d/.test(q[0]));R.p[g][0]='rail';R.p.push(['g280',0,0,0,0]);return R})()"); await a.close();
+    const p = await open(390, 675, {v: 3, tut: 1, ok: Array.from({length: 12}, (_, i) => i + 1), bs: {1: [5000, 'A']}, yd: [yd]});
+    await p.until("document.querySelector('#dbox').textContent.includes('新しくなりました')", '作戦が新しくなった知らせ', 60); await p.tap('#dbox', '閉じる');
+    if (!await p.ev('S.v===4&&!S.ok.length&&S.old.ok.length===12')) throw new Error('前の版の進み具合の移り方が違う');
+    const no = await p.ev("(async()=>{const r=S.yd[0];await Yard.need0(Yard.needOf(r));return Yard.calc(Yard.solve(r)).errs.filter(t=>t.includes('まだ使えない'))})()"); if (no.length) throw new Error('前の版で使えた部品が使えない：' + no[0]);
+    // 新しい版で 1 つ終えた後に、残っていた前の版のタブが、古い中身を書く
+    await p.ev("S.ok.push(1),save(),localStorage.setItem('ashen.g',JSON.stringify({v:3,ok:[],bs:{}})),window.__was=1"); await p.go(HOME); await p.until('typeof UI!=="undefined"&&!window.__was&&UI.ready', '開き直した表題');
+    if (!await p.ev('S.ok.length===1&&S.old&&S.old.ok.length===12')) throw new Error('前の版のタブが書いた中身で、進み具合が消えた'); return p;
+  },
+  '機雷を敷く作戦を、どの艦でも始められる': async () => {
+    // 主砲が船体と一体の艦、まだ立体を読んでいない艦、囮の発射機を積んでいない設計の艦、空母。開いてすぐの出撃で、機雷が 8 個ある
+    const ids = ['US-cls-DDG1000', 'JP-cls-asagiri', 'JP-cls-izumo', '']; let last;
+    for (const id of ids) {
+      if (last) await last.close(); const p = last = await open(390, 675, {tut: 1, all: 1, cvn: 1}), n = id || '設計の艦'; if (id) await p.ev(`S.id='${id}',0`);
+      if (!id && !await p.ev("(async()=>{let r=Yard.blankRec(0);r.h='JP-cls-hayabusa';r=await Yard.auto(r);r.p=r.p.filter(q=>q[0]!=='dec');await Yard.need0(Yard.needOf(r));Yard.seal(r);Yard.slots()[0]=r;Yard.reg();save();S.id=Yard.id(0);return r.q.ok})()")) throw new Error('設計が出撃できる形にならない');
+      await p.ev('UI.sortie(1,8),0'); await battle(p, id === 'JP-cls-izumo' ? CV : SHIP, `作戦 8（${n}）`); const c = await p.ev('Battle.P.chn'); if (c !== 8) throw new Error(`${n}：機雷が ${c} 個しか無い`);
+    }
+    return last;
+  },
   '設計室で造った艦で出る': async () => {
     const p = await open(390, 675, {tut: 1});
     if (!await p.ev("(async()=>{let r=Yard.blankRec(0);r.h='JP-cls-mogami';r=await Yard.auto(r);await Yard.need0(Yard.needOf(r));Yard.seal(r);Yard.slots()[0]=r;Yard.reg();save();return r.q.ok})()")) throw new Error('設計が出撃できる形にならない');
-    await p.ev('S.id=Yard.id(0),UI.sortie(1,2),0'); await battle(p, SHIP, '設計室の艦'); return p;
+    await p.ev('S.id=Yard.id(0),UI.sortie(1,2),0'); await battle(p, SHIP, '設計室の艦');
+    // まだ使えない部品の札に、書き損じ（undefined）が出ない
+    const q = await open(390, 675, {tut: 1, yt: 2}); await q.tap('#bYard'); await q.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); for (const t of ['船体', '艦内', '上部', '武装', '装甲', '塗装']) { await q.tap('#yard .yb', t); await wait(300); const m = (await q.ev("document.querySelector('#yard').textContent")).match(/.{0,12}(undefined|NaN).{0,12}/); if (m) throw new Error(`${t}の画面に「${m[0]}」と出る`); }
+    if (q.bad.length) throw new Error(q.bad[0]); return p;
   },
   '設計室で、6 つの画面を使う': async () => {
     // 図の上を、指と同じ出来事で引く。座標は図の中の位置（px）
     const DRAG = `window.__drag=async(a,b,n=6)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:r.left+x,clientY:r.top+y}));e('pointerdown',a);for(let i=1;i<=n;i++){e('pointermove',[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);await new Promise(r=>requestAnimationFrame(r))}e('pointerup',b);await new Promise(r=>setTimeout(r,260))},0`;
     // 1 本目の指で a から b へ引いている途中で、2 本目の指が触れる。引いた物は元に戻り、保存も元のままになる
     const PINCH = `window.__pinch=async(a,b)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,i,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:i,pointerType:'touch',isPrimary:i===7,clientX:r.left+x,clientY:r.top+y})),f=()=>new Promise(r=>requestAnimationFrame(r));e('pointerdown',7,a);for(let i=1;i<=6;i++){e('pointermove',7,[a[0]+(b[0]-a[0])*i/6,a[1]+(b[1]-a[1])*i/6]);await f()}const o=[a[0]-120,a[1]+50];e('pointerdown',8,o);await f();e('pointermove',8,[o[0]-20,o[1]+10]);await f();e('pointerup',7,b);e('pointerup',8,o);await new Promise(r=>setTimeout(r,260));UI.yd.save()},0`;
-    const KEEP = `JSON.stringify([Yard.R,Yard.slots()[0],JSON.parse(localStorage.getItem('ashen.g')).yd[0]].map(r=>JSON.stringify([r.h,r.p,r.i,r.ar])))`;
+    const KEEP = `JSON.stringify([Yard.R,Yard.slots()[0],JSON.parse(localStorage.getItem('ashen.g4')).yd[0]].map(r=>JSON.stringify([r.h,r.p,r.i,r.ar])))`;
     // 棚の字が枠からはみ出したり、下の 3 つのボタンが隠れたりしていないか
     const FIT = `(()=>{const out=[],W0=innerWidth;for(const b of document.querySelectorAll('#yard .yb button,#yard .yf button,#yard .yl button,#yard .yl p,#yard .yl h3')){const r=b.getBoundingClientRect();if(!r.width||b.closest('.ykr,.ysb'))continue;if(r.right>W0+1||r.left<-1)out.push('画面の外「'+b.textContent.slice(0,14)+'」');const g=document.createRange();g.selectNodeContents(b);const t=g.getBoundingClientRect();if(t.width&&t.right>r.right+2)out.push('はみ出す「'+b.textContent.slice(0,14)+'」')}for(const b of document.querySelectorAll('#yard .yf button')){const r=b.getBoundingClientRect();if(r.bottom>innerHeight+1||r.height<34)out.push('下のボタンが見えない')}return out})()`;
     let last; for (const [w, h] of [[390, 675], [360, 640], [667, 375]]) {
@@ -252,15 +276,15 @@ const PLAY = {
       await battle(p, [...SHIP, 'fS'], k); return r.res;
     }, run = k => `if(!Coop.run('${k}'))return {no:Coop.KIND.${k}.why()||'理由なし'};`;
     const near = "(()=>{for(let i=0;i<1600&&Coop.best()!=='tot';i++){Battle.P.hp=Battle.P.max;Battle.step(.05)}return Coop.best()})()", out = [];
-    let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); if (await p.ev(near) !== 'tot') throw new Error('TOT を使う相手が来ない');
+    let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30'); if (await p.ev(near) !== 'tot') throw new Error('TOT を使う相手が来ない');
     // ボタンを 1 回押すと始まり、映像は画面に触れると終わる
     await p.ev('UI.tick(.05);Battle.B.co=2,0'); await press(p, 'fS', 1); if (await p.ev("Battle.B.SP&&Battle.B.SP.k") !== 'tot') throw new Error('TOT のボタンを押しても始まらない');
     if (!await p.ev("(()=>{for(let i=0;i<60&&!Battle.B.ins;i++)Battle.step(.05);for(let i=0;i<8;i++)Battle.step(.05);const a=!!Battle.B.ins;document.getElementById('gl').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return a&&!Battle.B.ins})()")) throw new Error('映像が、画面に触れても終わらない');
     out.push(await use(p, 'tot', 1, "for(let i=0;i<500&&(Battle.B.SP||Battle.B.ins||Coop.best()!=='tot');i++){P.hp=P.max;Battle.step(.05)}Battle.B.co=2;" + run('tot')));
     for (const film of [1, 0]) out.push(await use(p, 'aaw', film, `Battle.K.vampire(8,.35,2600,{sp:1.1,gap:.22});for(let i=0;i<60;i++)Battle.step(.05);Battle.B.co=2;${run('aaw')}`));
     if (p.bad.length) throw new Error(p.bad[0]); await p.close();
-    p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,3),0'); await battle(p, SHIP, '作戦 3');
-    out.push(await use(p, 'hat', 1, `for(let i=0;i<900&&!Battle.E.some(e=>e.k==='u'&&!e.dead);i++)Battle.step(.05);const u=Battle.E.find(e=>e.k==='u'&&!e.dead);if(!u)return {no:'潜水艦が来ない'};Object.assign(u,{det:1.25,hold:60,ex:u.x,ez:u.z});Battle.step(.05);${run('hat')}`));
+    p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,10),0'); await battle(p, SHIP, '作戦 10');
+    out.push(await use(p, 'hat', 1, `for(let i=0;i<900&&!Battle.E.some(e=>e.k==='u'&&!e.dead);i++)Battle.step(.05);const u=Battle.E.find(e=>e.k==='u'&&!e.dead);if(!u)return {no:'潜水艦が来ない'};Object.assign(u,{det:1.25,hold:60,ex:u.x,ez:u.z});Battle.step(.05);Battle.B.M.quiet=0;${run('hat')}`));
     console.log('　' + out.join('　／　')); return p;
   },
   '特殊攻撃の説明と結果が、ほかの表示に重ならない': async () => {
@@ -269,9 +293,9 @@ const PLAY = {
       window.__meet=(sec,o)=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<sec*10&&Battle.B&&!Battle.B.over;i++){Battle.P.hp=Battle.P.max;UI.tick(.1);const q=['spx','spr','dmg','tip'].map(k=>[k,see($(k))]).filter(a=>a[1]);for(const[k]of q)o.seen[k]=1;q.forEach(([k,a],n)=>q.slice(n+1).forEach(([l,b])=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)o.bad[k+' と '+l]=1}));const r=see($('spr'));if(r)for(const e of $('spr').querySelectorAll('w-p,b,small,p')){const g=document.createRange();g.selectNodeContents(e);if(g.getBoundingClientRect().right>r.right-1)o.bad['帯からはみ出す「'+e.textContent+'」']=1}}}finally{W.render=f}return o}})(),0`;
     let last; const seen = {}; for (const [w, h] of [[390, 844], [360, 640], [667, 375]]) {
       if (last) await last.close(); const p = last = await open(w, h), o = async (n, js) => { const r = await p.ev(js); Object.assign(seen, r.seen); const b = Object.keys(r.bad); if (b.length) throw new Error(`${w}×${h} の${n}：${b.slice(0, 3).join('、')}`); };
-      await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev(MEET); await o('作戦 1 の初め', '__meet(45,{seen:{},bad:{}})');
+      await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev(MEET); await o('作戦 1 の初め', '(Object.assign(Battle.P.dm,{gun:9,rdr:13,eng:15}),__meet(45,{seen:{},bad:{}}))');
       await p.ev('Battle.stop(),S.all=1,UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); await o('TOT', "(()=>{const o={seen:{},bad:{}};for(let i=0;i<80&&Coop.best()!=='tot';i++)__meet(1,o);Battle.B.co=3;if(!Coop.run('tot'))o.bad['TOT が始まらない']=1;return __meet(16,o)})()");
-      for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
+      for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Battle.B.co=0,__meet(.6,{seen:{},bad:{}}),Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
     }
     for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
   },
@@ -303,7 +327,7 @@ const PLAY = {
     // 別の端末：途中で切れたコードは受け取らず、正しいコードは、前後に字が付いていても読む。読む前に戻せる
     const q = await open(390, 675); await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む'); const put = t => q.ev(`document.querySelector('#dbox textarea').value=${JSON.stringify(t)}`);
     await put(code.slice(0, 120)); await q.tap(box, '読み込む'); await busy(q, "document.querySelector('#dbox').textContent.includes('読めない')", '途中で切れたコードを断る'); if (await q.ev('S.ok.length')) throw new Error('途中で切れたコードを読んだ');
-    const odd = await q.ev(`(()=>{const c=App.clean({v:S.v,ok:[1,1,-3,'2',7],id:'toString',yd:[{h:'x'},{h:'constructor'}],csg:{cv:'toString'},bs:{__proto__x:1,1:[1e99,'<b>'],2:'x'},evil:{a:1},df:9});return JSON.stringify([c.id,c.ok,c.yd,c.csg||0,c.evil||0,c.df,App.clean({v:S.v-1,ok:[1]}),App.clean([])])})()`);
+    const odd = await q.ev(`(()=>{const c=App.clean({v:S.v,ok:[1,1,-3,'2',7],id:'toString',yd:[{h:'x'},{h:'constructor'}],csg:{cv:'toString'},bs:{__proto__x:1,1:[1e99,'<b>'],2:'x'},evil:{a:1},df:9});return JSON.stringify([c.id,c.ok,c.yd,c.csg||0,c.evil||0,c.df,App.clean({v:99,ok:[1]}),App.clean([])])})()`);
     if (odd !== JSON.stringify(['JP-cls-maya', [1, 7], [null, null], 0, 0, 1, null, null])) throw new Error('形の違うコードの扱いが違う：' + odd);
     await q.ev('window.__was=1'); await put(`送ります　${code} です`); await q.tap(box, '読み込む'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===22&&S.bs[1][0]===5000', '読み込んだ進み具合で始まる');
     if (!await q.ev(`!!(S.yd[0]&&S.yd[0].q.ok&&W.IDX['Y-0'])`)) throw new Error('造った艦が、移した先で使えない');
@@ -313,7 +337,9 @@ const PLAY = {
   },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
-    for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`); } catch (e) { ng.push(e.message); } await p.close(); }
+    for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`);
+      // 作戦の ap() は、自動操縦の試験で使う行き先。ねらいや引き金を書き換える物があるので、遊んでいる間に呼ばない
+      await p.ev(`(()=>{const M=Battle.B.M,f=M.ap;M.ap=()=>{throw new Error('作戦 ${m}：遊んでいる間に ap() を呼んだ')};try{for(let i=0;i<70&&Battle.B;i++)Battle.step(.05)}finally{M.ap=f}})()`); } catch (e) { ng.push(e.message); } await p.close(); }
     if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`);
   },
 };

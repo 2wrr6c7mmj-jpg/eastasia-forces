@@ -117,7 +117,7 @@ const Flight = (() => {
     if (a.y < W.height(a.x, a.z) + 2 || a.y < floor(a.x, a.z) + 2) return crash(a, '海面に接触'); if (!(a.auto > 0)) for (const s of [K.P, ...K.F, ...K.E]) if (s && s !== a && !s.dead && s.k !== 'a' && s.k !== 'u' && s.L && hyp(s.x - a.x, s.z - a.z) < s.L * .6 + 30 && K.inside(s, a.x, a.y, a.z, 1)) return crash(a, '艦に衝突'); if (CSG.solid(a.x, a.y, a.z)) return crash(a, '基地に衝突');
   }
   // 島の高さ
-  function floor(x, z) { let h = 0; for (const m of W.isl) { const o = m.userData; if (hyp(x - o.x, z - o.z) < o.r) h = Math.max(h, Port.land(m, x, z)); } return h; }
+  function floor(x, z) { let h = Land.on ? Land.y(x, z) : 0; for (const m of W.isl) { const o = m.userData; if (hyp(x - o.x, z - o.z) < o.r) h = Math.max(h, Port.land(m, x, z)); } return h; }
   function crash(a, why) { if (a.st === 'dead') return; a.why = why; a.hp = 0; die(a, why); }
   function die(a, why) { if (a.dead) return; a.dead = 1; a.dt = 0; a.sp = rnd(1.5, 3) * (Math.random() < .5 ? 1 : -1); fx.burst(a.x, a.y, a.z, .9); fx.boom(a.x, a.y, a.z, .7); Snd.at('boom', a.x, a.z, .9); if (a.y > 30) CH.push({ x: a.x, y: a.y + 10, z: a.z, t: 0 }); if (a === me) { me.st = 'dead'; W.shake = Math.max(W.shake, 1.6); Snd.play('blast', .8); CSG.lostMe(why || '撃墜された'); } else CSG.lostAc(a); }
   function hitMe(dmg, why) { if (!me || me.dead || me.st !== 'air' || K.B.over || K.B.cine) return; me.hp -= dmg * DF().dm; me.hurt = 1; UI.hurt(Math.min(1, dmg / 40)); W.shake = Math.max(W.shake, clamp(dmg / 26, .3, 1.8)); Snd.hurt(dmg * 1.5); if (me.hp <= 0) die(me, why); else if (me.hp < 45 && !me.sm) { me.sm = 1; say('僚機', '煙を引いています。空母へ戻った方がいいです。'); } }

@@ -23,7 +23,7 @@ const Deck = (() => {
   const reg = () => { for (const id of ORD) { if (W.IDX[id]) continue; const [l, b, k, h, d] = DIM[id], c = CV[id]; W.IDX[id] = { id, n: c.n, c: id.slice(0, 2), t: 'CV', l, b, k, h, fb: c.y, d, kn: c.kn, v: 0, s: 0, w: 3, q: 0, g: 0, mm: 0, light: 1, cv: 1 }; W.BD[id] = 'cv-' + id.split('-cls-')[1].toLowerCase(); } };
   const load0 = W.loadIndex; W.loadIndex = async () => { await load0(); reg(); };
   // 全 30 作戦を終えると、作戦の艦選びに空母が並ぶ
-  const won = () => !!S.all || Array.from({ length: 30 }, (_, i) => i + 1).every(i => S.ok.includes(i));
+  const won = () => !!S.all || [S, S.old].some(o => o && Array.from({ length: 30 }, (_, i) => i + 1).every(i => o.ok.includes(i)));
   const PROPS = {
     // 甲板員：色つきの上着。黄 誘導、緑 カタパルト、赤 兵装
     ...Object.fromEntries([['cy', 11], ['cg', 12], ['cr', 10]].map(([k, c]) => [k, b => { b.box(-.13, .13, .02, .84, -.2, -.04, 28); b.box(-.13, .13, .02, .84, .04, .2, 28); b.fr(-.15, .15, -.24, .24, .84, -.17, .17, -.27, .27, 1.44, c); b.ball(0, 1.66, 0, .16, c, 1, 1.1, 1, 8, 6); b.box(.1, .18, 1.6, 1.74, -.1, .1, 16); if (k === 'cy') { b.bar([0, 1.38, .28], [.62, 1.6, .4], .06, c); b.bar([0, 1.38, -.28], [-.1, .9, -.42], .06, c); } else for (const s of [-1, 1]) b.bar([0, 1.38, s * .28], [.12, .86, s * .36], .06, c); }])),

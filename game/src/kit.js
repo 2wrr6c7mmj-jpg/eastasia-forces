@@ -29,15 +29,14 @@ const Kit = K => {
   // l：[艦級, x, z, 追加]。o.g は守る相手を返す関数
   // 水上の敵が出た時：識別 → 割り当て → 攻撃始め。ほかの無線が静かな時だけ
   function assign(l, k = 0) { const B = K.B; after(k ? 2 : 4, () => { const r = l.filter(e => !e.dead && !e.gone && !e.tru); if (K.B !== B || B.over || B.cine || r.length < 2 || B.t - (B.asg ?? -99) < 45) return; if (!UI.quiet()) return k < 8 && assign(l, k + 1); B.asg = B.t; const e = r[0], t = `方位 ${tb(e.x, e.z)}`; lines(K.pickLn('asg', [
-    [['CIC', `${t}、水上目標 ${r.length}。応答なし、敵と識別。`], ['砲雷長', '対水上戦闘、CIC 指示の目標。主砲、攻撃始め。']],
-    ...(K.A && !K.A.out && !K.A.hold ? [[['砲雷長', `シリウス、ポラリス。${t} の敵、先頭は本艦が取る。後続を頼む。`], [H, 'シリウス、了解。後続は本艦が撃つ。']]] : []),
-    [['CIC', `${t} の ${r.length} 隻、識別よし。敵です。射線に味方なし。`], ['砲雷長', '近い目標から取る。主砲、攻撃始め。']]])); }); }
+    [['CIC', `${t}、水上目標 ${r.length}。応答なし、敵と識別。`], ['砲術士', '対水上戦闘、CIC 指示の目標。主砲、攻撃始め。']],
+    ...(K.A && !K.A.out && !K.A.hold ? [[['砲術士', `{A}、ポラリス。${t} の敵、先頭は本艦が取る。後続を頼む。`], [H, '{A}、了解。後続は本艦が撃つ。']]] : []),
+    [['CIC', `${t} の ${r.length} 隻、識別よし。敵です。射線に味方なし。`], ['砲術士', '近い目標から取る。主砲、攻撃始め。']]])); }); }
   function wave(l, o = {}) { l = Mob.more(l, o); const r = l.map(([id, x, z, q = {}]) => { const e = foe(id, (o.x ?? 0) + x, (o.z ?? 0) + z), hp = (q.hp || HPS[id]) * DF().hp; Object.assign(e, { id, act: atk, rd: RD[id], R: RD[id], vm: VM[id] * rnd(.94, 1.06), hp, max: hp, nom: 1, goal: o.g ? o.g() : null }, q, q.hp ? { hp, max: hp } : {}); e.v = e.vm * .8; if (e.k === 'l') e.g = e.g.slice(0, 1); return e; }); Mob.share(r, o); assign(r); return r; }
   const wn = n => Mob.on ? Math.ceil(n * 1.5) : n, wing = (n, x, z, g, o) => { n = wn(n); for (let i = 0; i < n; i++) uav(x + (i % 2) * 60 + i * 70, z + (i % 2 ? 1 : -1) * i * 55, 40 + rnd(10), g || K.P, o); }, planes = () => K.E.filter(e => e.k === 'a' && !e.dead).length, subs = () => K.E.filter(e => e.k === 'u' && !e.dead).length, ships = () => K.E.filter(e => !e.dead && !e.gone && 'sml'.includes(e.k)).length;
   // 敵の一部を、味方の艦に向かわせる
   const share = l => { l.forEach((e, i) => { if (i % 2) { const m = K.F.filter(f => f.nm && !f.dead); if (m.length) { e.goal = m[(i >> 1) % m.length]; e.gl = 1; } } }); return l; };
   // 攻撃機が使えるようになる
-  function jets(t, l) { at(t, () => { K.B.stk = 1; lines(l || [[L, 'ポラリス、アルゴス 21。攻撃機ガネット 2 機を、貴艦の統制下に入れます。']]); lines(K.pickLn('jt', [[['ガネット 1', 'ポラリス、ガネット 1。F-2、2 機、対艦誘導弾 4 本ずつ。30 分いられる。'], ['砲雷長', 'ガネット、ポラリス、感明よし。南で待て。目標は、こちらで割り当てる。']], [['ガネット 1', 'ポラリス、ガネット 1、到着。高度は低い。マストに気を付けて飛ぶ。'], ['砲雷長', 'ガネット、感明よし。本艦の周り 3 マイルは、対空射撃区域。外で待て。']], [['ガネット 1', 'ガネット 1、チェックイン。弾は満載、燃料は半分だ。早めに頼む。'], ['砲雷長', 'ガネット、ポラリス、了解。すぐに目標を割り当てる。']]])); if (!S.tj) { S.tj = 1; UI.tip('「TOT」に、攻撃機ガネット 2 機が加わる'); } }); }
   // ───────── 漂流者：艦を止めて、内火艇で拾う
   function rafts(l) { const B = K.B; B.rf = l.map(([x, z, n, o]) => { const m = mesh('raft', '#c65a1c', .021), g = put(new T.Group()); g.add(m); return { x, z, n, p: 0, m: g, l: B.night ? W.lamp(x, 7, z, 60, [2.6, .5, .2]) : null, ...o }; }); B.saved ||= 0; B.all = B.rf.reduce((a, r) => a + r.n, 0) + (B.all || 0); }
   function stepRafts(dt) {
@@ -49,11 +48,6 @@ const Kit = K => {
   }
   const raftMarks = R => (K.B.rf || []).filter(r => !r.ok && (!R || r.d < R || r.seen)).map(r => ({ x: r.x, z: r.z, y: 8, n: `${r.n} 名`, v: r.p, c: '#ffd9a0', br: r.p > 0 || r.d < 900 ? 0 : 1 })), raftsLeft = () => (K.B.rf || []).filter(r => !r.ok).length;
   // ───────── 並走（洋上補給）：給油艦の横の枠に入り続ける
-  function ras(dt, f, o = {}) {
-    const P = K.P, B = K.B, c = Math.cos(f.h), s = Math.sin(f.h), dx = P.x - f.x, dz = P.z - f.z, l = dx * c + dz * s - (o.l || 0), w = -dx * s + dz * c, sd = o.sd || 1, w0 = f.B * f.sc * .5 + P.B * .5 + 34, W1 = 92, ok = Math.abs(l) < 78 && w * sd > w0 - 24 && w * sd < w0 + W1 && Math.abs(wrap(P.h - f.h)) < .35, k = ok ? [.3, .9, .6] : [.95, .7, .25], q = ok ? .34 : .5, R = (a, b) => [f.x + c * a - s * b * sd, f.z + s * a + c * b * sd], C = [R(-78 + (o.l || 0), w0 - 24), R(78 + (o.l || 0), w0 - 24), R(78 + (o.l || 0), w0 + W1), R(-78 + (o.l || 0), w0 + W1)];
-    for (let i = 0; i < 4; i++) { const a = C[i], b = C[(i + 1) % 4], n = 10; for (let j = 0; j < n; j++) { if (!ok && j % 2) continue; const x0 = mix(a[0], b[0], j / n), z0 = mix(a[1], b[1], j / n), x1 = mix(a[0], b[0], (j + 1) / n), z1 = mix(a[1], b[1], (j + 1) / n); W.line(x0, W.height(x0, z0) + 1.6, z0, x1, W.height(x1, z1) + 1.6, z1, 1.4, k[0] * q, k[1] * q, k[2] * q, 0); } }
-    if (ok) { const u = clamp((B.rk = (B.rk || 0) + dt) / 2, 0, 1); for (const e of [-26, 0, 26]) { const a = loc(f, (o.l || 0) + e, 22, sd * f.B * .4), b = loc(P, e, 12, -sd * P.B * .4); let p = null; for (let i = 0; i <= 10; i++) { const t = i / 10 * u, y = mix(a[1], b[1], t) - 26 * t * (1 - t), n = [mix(a[0], b[0], t), y, mix(a[2], b[2], t)]; if (p) W.line(...p, ...n, .3, .35, .33, .3, 1); p = n; } } } else B.rk = 0; return ok;
-  }
   // ───────── 陸の砲台
   function fort(x, z, y, o = {}) {
     const g = put(new T.Group()), m = mesh('fort', '#8b8d82', .017), t = mesh('tur', '#6d756e', .019), tg = new T.Group(); m.material.dispose(); m.material = W.shipMat({ pat: 9, col: '#8b8d82' }, rnd(50)); tg.position.set(-2, 8.6, 0); tg.add(t); g.add(m, tg); g.position.set(x, y, z); const face = o.h ?? Math.atan2(-z, -x); g.rotation.y = -face;
@@ -86,6 +80,14 @@ const Kit = K => {
   // 艦橋の絵を手前に置いて話す。終わったら f
   function scene(st, l, f, o = {}) { const P = K.P, B = K.B; B.da = o.a ?? P.h; P.s.root.visible = false; if (K.A) K.A.s.root.visible = !o.solo && !K.A.out; UI.stage(st); K.cine('deck', 1e9, { hold: 1, talk: 1, roll: t => Math.sin(t * .62) * .02 + Math.sin(t * .37) * .011 }); after(o.t ?? 1.6, () => { if (K.B !== B) return; UI.card(null); K.talk(l, () => { if (K.B !== B) return; UI.stage(0); P.s.root.visible = true; if (K.A) K.A.s.root.visible = !K.A.out; if (B.cine && B.cine.k === 'deck') B.cine = null; f && f(); }); }); }
   // 戦いのあと：海を回りながら無線を聞いて終わる
-  function calm(l, T0, o = {}) { const B = K.B; B.tEnd ||= B.t; K.sh = []; K.ms = []; K.tp = []; K.rings = []; K.I.thr = K.I.thrS = o.thr ?? .25; K.cine('orb', 1e9, { hold: 1, a0: o.a ?? rnd(6.28), o: o.o, d: o.d, y: o.y }); Snd.music(o.m ?? 'done', .8); if (o.c) { UI.card(...o.c); after(3.6, () => UI.card(null)); } after(o.c ? 3.2 : 1.4, () => lines(l)); after(T0, () => { if (K.B === B && !B.nw) K.win(0); }); }
-  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, jets, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, ras, fort, shoreAt, mine, mate, sense, lane, solo, scene, calm, mesh, put, shape, afloat };
+  function calm(l, T0, o = {}) { const B = K.B; B.tEnd ||= B.t; K.sh = []; K.ms = []; K.tp = []; K.rings = []; K.I.thr = K.I.thrS = o.thr ?? .25; K.cine('orb', 1e9, { hold: 1, a0: o.a ?? rnd(6.28), o: o.o, d: o.d, y: o.y }); Snd.music(o.m ?? 'done', .8); if (o.c) { UI.card(...o.c); after(3.6, () => UI.card(null)); } const end = () => { if (K.B === B && !B.nw) K.win(0); }; after(o.c ? 3.2 : 1.4, () => T0 == null ? K.talk(l, () => after(1.2, end)) : lines(l)); if (T0 != null) after(T0, end); }
+  // 沈みかけて燃えている船。動かず、敵にもねらわれない。ほかの船は、よけて通る
+  function wreck(d, x, z, o = {}) {
+    const f = K.friend(typeof d === 'string' ? Ship.blank(d) : d, x, z, { n: o.n || '', h: o.h || 0, v: 0, neu: 1, wk: 1, hp: 9999, max: 9999 }), roll = o.roll ?? .2, down = o.down ?? -2.4, k = o.fire ?? 1;
+    f.stp = () => { f.s.down = down + Math.sin(K.B.t * .5) * .3; f.s.place(f.x, f.z, f.h, 0, roll, 0); if (Math.random() < .5 * k) { const p = loc(f, rnd(-.26, .2) * f.L, 11, rnd(-4, 4)); fx.burn(p[0], p[1], p[2], rnd(1.2, 2.4)); } if (Math.random() < .22 * k) { const p = loc(f, -.07 * f.L, 18, 0); fx.puff(p[0], p[1], p[2], W.C.dark, 14, 9, 8); } };
+    return f;
+  }
+  // カメラの位置と、見る点（作戦の CINE の中で使う）
+  const eye = (x, y, z, a, b, c) => { K.cq.set(x, y, z); K.cl.set(a, b, c); };
+  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, fort, shoreAt, mine, mate, sense, lane, solo, scene, calm, wreck, eye, mesh, put, shape, afloat };
 };
