@@ -230,6 +230,28 @@ const pickAll = async (no, all) => {
   return out;
 };
 
+// 区分を開いた時に、搭載中・使用中の物のどれかが、一覧の見える所にある（使っている物が無い区分は、よい）
+const seeUse = () => { const l = document.querySelector('#yard .yls'), b = T$.box(l), e = [...l.querySelectorAll('.yi')].filter(b => /^[ib]:/.test(b.dataset.id) || b.classList.contains('eq')); return !e.length || e.some(e => { const r = T$.box(e); return r.left > b.left - 3 && r.right < b.right + 3 && r.top > b.top - 3 && r.bottom < b.bottom + 3; }); };
+// 設計室の一覧から選び出す：種類の札、並べ替え、絞り込み、見出しの開け閉め。区分ごとに覚えていて、設計は変わらない
+const sift = async (p, {act, cat, fit, ng}) => {
+  const rows = () => p.run(() => [...document.querySelectorAll('#yard .yls .yi')].filter(b => b.getClientRects().length).map(b => b.dataset.id).filter(i => i.startsWith('p:'))), vals = () => p.run(() => [...document.querySelectorAll('#yard .yls .yi em')].map(e => Math.max(...e.textContent.replace(/,/g, '').match(/\d+(\.\d+)?/g).map(Number))));
+  const tab = n => act('#yard .ytp', n), tool = n => act('#yard .yto', n), opt = n => act('#yard .ymn', n), calc = () => p.until('!Yard._.left', '一覧の性能の計算', 60), A = await plan(p); await cat('レーダー'); const all = await rows(), sum = [];
+  for (const t of await p.run(() => [...document.querySelectorAll('#yard .ytp button')].slice(1).map(b => b.textContent))) { await tab(t); await fit(`レーダーの「${t}」`); const l = await rows(); if (!l.length) ng(`種類の札「${t}」に装備が無い`); sum.push(...l); }
+  if (all.length < 20 || [...sum].sort().join() !== [...all].sort().join()) ng(`種類の札を合わせても、レーダーの全部にならない（${all.length} と ${sum.length}）`);
+  await tab('すべて'); await tool('並べ替え'); await opt('探知距離'); await fit('並べ替えの窓'); const a = await vals(); await opt('短い順'); const b = await vals(); if (a.length < 20 || a.some((v, i) => i && v > a[i - 1]) || b.some((v, i) => i && v < b[i - 1])) ng(`探知距離の順に並ばない（${a.slice(0, 5)}、逆は ${b.slice(0, 5)}）`);
+  // 性能の増減で並べた行の値は、その装備を選んだ時の表と同じ。装備を選ぶと、窓は閉じる
+  await cat('砲熕武器'); await tool('並べ替え'); await opt('主砲火力'); await calc(); const [id, t] = await p.run(() => { const b = [...document.querySelectorAll('#yard .yls .yi')].find(b => b.dataset.id.startsWith('p:') && b.querySelector('em')); return [b.dataset.id, b.querySelector('em').textContent]; }); await act(`#yard .yls .yi[data-id="${id}"]`, '', id); await p.until('Yard._.C&&Yard._.X', `${id} の性能`, 20);
+  const [d, off] = await p.run(() => [[...document.querySelectorAll('#yard .ypn .pt tr')].find(r => r.firstChild.textContent === '主砲火力')?.children[3].textContent, document.querySelector('#yard .ymn').hidden]); if (!/^\+/.test(d) || t !== `主砲火力 ${d}`) ng(`一覧の「${t}」と、選んだ時の表の「${d}」が違う`); if (!off) ng('装備を選んでも、並べ替えの窓が閉じない'); await act('#yard .hd .bk', '', '戻る');
+  await cat('レーダー'); if (!await p.run(() => /探知距離\s*短い順/.test(document.querySelector('#yard .yls').textContent))) ng('区分を移ると、並べ替えを忘れる'); await tool('絞り込み'); await opt('日本'); await fit('絞り込みの窓'); const jp = await rows(); if (!jp.length || jp.length >= all.length || !await p.run(l => l.every(i => Arsenal.db(i.slice(2)).c === 'JP'), jp)) ng(`国を日本にしても、日本の装備だけにならない（${jp}）`);
+  await opt('日本'); await opt('韓国'); await opt('搭載中'); if ((await rows()).length || !await p.run(() => document.querySelector('#yard .yem')?.textContent.includes('該当する装備なし'))) ng('該当が無い時の知らせが出ない'); await fit('該当が無い一覧'); await act('#yard .yls', '絞り込みを解除'); if ((await rows()).length !== all.length) ng('「絞り込みを解除」で、全部に戻らない');
+  // もがみ型に載らない 46 cm 砲は「搭載可」で消え、76 mm 砲は残る。畳んだ見出しは、区分を移っても畳んだまま
+  await cat('砲熕武器'); await tool('絞り込み'); await opt('搭載可'); await calc(); const g = await rows(); if (g.includes('p:type94-46cm') || !g.includes('p:oto76-sr')) ng(`「搭載可」で残る砲が違う（${g}）`); await opt('すべて'); await opt('閉じる'); await act('#yard .yls h3 button', '', '見出し'); const shut = () => p.run(() => document.querySelector('#yard .yls h3+div').hidden); if (!await shut()) ng('見出しを押しても畳まない');
+  await cat('レーダー'); await tool('並べ替え'); await opt('種類順'); await cat('砲熕武器'); if (!await shut()) ng('区分を移ると、畳んだ見出しが開く'); await tool('並べ替え'); await opt('種類順'); await opt('見出しを畳む'); await fit('見出しだけの一覧'); if ((await rows()).length) ng('「見出しを畳む」で、装備の行が残る'); await opt('見出しを開く'); await opt('閉じる'); if (await shut()) ng('「見出しを開く」で開かない');
+  // 中が長い札（艦橋）は、見出しだけで始まり、押した見出しが開く。「すべて」の側は開いたまま
+  await cat('上部構造'); const n0 = (await rows()).length; await tab('艦橋'); await fit('「艦橋」の見出し'); if ((await rows()).length) ng('「艦橋」を選んだ時に、見出しが畳まれていない'); await act('#yard .yls h3', '艦橋（外国の艦）11'); const n1 = (await rows()).length; await tab('すべて'); if (n1 !== 11 || (await rows()).length !== n0) ng(`見出しを押した後の行の数が違う（${n1}、すべては ${n0} → ${(await rows()).length}）`);
+  if (await plan(p) !== A) ng('一覧の並べ替えや絞り込みで、設計が変わった');
+};
+
 // 窓が開く・閉じるのを待つ。clean は、その画面の字とボタンに、はみ出し・重なり・書き損じが無いことを見る
 const dlg = (p, t) => p.until(`!document.getElementById('dlg').hidden&&document.querySelector('#dbox h2')?.textContent===${JSON.stringify(t)}`, `「${t}」の窓`, 60), shut = p => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 60);
 const clean = async (p, what, q = '#dbox') => { const l = await p.run('T$.fit', q); if (l.length) throw new Error(`${what}：${l.slice(0, 3).join('、')}`); };
@@ -370,7 +392,8 @@ const PLAY = {
       const perf = () => p.run(() => Perf.yard(Yard.R, Yard.O)), same = async (a, what) => { if (await plan(p) !== a) ng(what); };
       await yard(p); if (await p.run('T$.ink', 24) < 40) ng('艦の立体が出ない');
       // 全部の区分を開いて、装備を 1 つずつ選ぶ。装備は 4 つの画面で分け合い、全部を 1 回ずつ見る
-      for (const c of await p.run(() => [...document.querySelectorAll('#yard .yct button')].map(b => b.textContent))) { await cat(c); await fit(c); bad.push(...(await p.run(pickAll, no, 4)).map(t => `${at}の${c}：${t}`)); }
+      for (const c of await p.run(() => [...document.querySelectorAll('#yard .yct button')].map(b => b.textContent))) { await cat(c); if (!await p.run(seeUse)) bad.push(`${at}の${c}：開いた時に、搭載中の物が見えない`); await fit(c); bad.push(...(await p.run(pickAll, no, 4)).map(t => `${at}の${c}：${t}`)); }
+      await sift(p, {act, cat, fit, ng});
       // 選んで、位置を決めて、「搭載」を押した時だけ設計が変わる。「取消」なら元のまま、「元に戻す」で前の設計に戻る
       const A = await plan(p), back = async what => { await act('#yard', '元に戻す'); await p.until(`${PLAN}===${JSON.stringify(A)}`, `${what}の後、「元に戻す」で戻る`, 15); };
       await cat('上部構造'); await row('p:@mast/14/2'); await go('位置決め'); await p.until('Yard._.G', '位置決めの画面', 20); await fit('位置決め'); const x = await p.ev('Yard._.G.x');

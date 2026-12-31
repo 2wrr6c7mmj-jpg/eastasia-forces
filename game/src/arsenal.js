@@ -174,10 +174,10 @@ Object.assign(Gear.OPT, Arsenal.OPT);
 // ═════════ 一覧の並べ替え：項目と、その値の取り方。画面は yardui.js
 const Pick = (() => {
   const A = Arsenal;
-  // [名, 大きい順の言い方, 小さい順の言い方, はじめの向き（1 大きい順）]
+  // [名, 大きい順の言い方, 小さい順の言い方, はじめの向き（1 大きい順）, 値の無い物の見出し（書かなければ「公表値なし」）]
   const KEY = {
     cal: ['口径', '大きい順', '小さい順', 1], rof: ['発射速度', '速い順', '遅い順', 1], rng: ['射程', '長い順', '短い順', 1], num: ['装填数', '多い順', '少ない順', 1], spd: ['速力', '速い順', '遅い順', 1], war: ['弾頭', '重い順', '軽い順', 1], dep: ['最大深度', '深い順', '浅い順', 1], det: ['探知距離', '長い順', '短い順', 1], trk: ['同時追尾数', '多い順', '少ない順', 1], vel: ['最大速度', '速い順', '遅い順', 1], mag: ['即応弾', '多い順', '少ない順', 1], pow: ['出力', '大きい順', '小さい順', 1],
-    len: ['全長', '長い順', '短い順', 1], dis: ['排水量', '大きい順', '小さい順', 1], kn: ['速力', '速い順', '遅い順', 1], ex: ['排気能力', '大きい順', '小さい順', 1], mass: ['重量', '重い順', '軽い順', -1], cost: ['建造費', '高い順', '安い順', -1], year: ['年代', '新しい順', '古い順', 1]
+    len: ['全長', '長い順', '短い順', 1], dis: ['排水量', '大きい順', '小さい順', 1], kn: ['速力', '速い順', '遅い順', 1], ex: ['排気能力', '大きい順', '小さい順', 1, '排気口なし'], mass: ['重量', '重い順', '軽い順', -1], cost: ['建造費', '高い順', '安い順', -1], year: ['年代', '新しい順', '古い順', 1]
   };
   // 区分ごとの項目と、その区分で伸びる性能（perf.js の印）。「区分/札」があれば、その札の間はそちら
   const SET = { hull: ['len', 'dis', 'kn', 'cost'], top: ['ex', 'cost'], gun: ['cal', 'rof', 'rng', 'mass', 'cost', 'year'], sam: ['rng', 'num', 'spd', 'mass', 'cost', 'year'], ssm: ['rng', 'num', 'spd', 'war', 'mass', 'cost', 'year'], asw: ['rng', 'dep', 'det', 'vel', 'mass', 'cost', 'year'], cw: ['rng', 'rof', 'mag', 'mass', 'cost', 'year'], rad: ['det', 'trk', 'mass', 'cost', 'year'], ew: ['mass', 'cost', 'year'], eng: ['pow', 'mass', 'cost', 'year'], in: ['mass', 'cost'] };
@@ -193,7 +193,7 @@ const Pick = (() => {
   // 行 r の項目 k の値：[比べる数, 出す字, 重ねて出さない諸元の名…]。無ければ null。r は { cat, key 台帳の鍵, cal, ct, m, ex, L, D, kn }
   function val(r, k) { const q = OWN[k]; if (q) { const v = r[q[0]]; return v == null ? null : [v, `${fmt(v)} ${q[1]}`, ...q.slice(2)]; } if (k === 'year') { const y = A.db(r.key)?.y; return y ? [y, `${y} 年`] : null; } return r.key ? spec(r.key, k === 'rng' ? RNG[r.cat] || [] : SPEC[k]) : null; }
   // いま出している行で、比べる意味のある項目（違う値が 2 つ以上ある）と、その区分で伸びる性能
-  const keys = (c, tab, L) => [...(SET[c] || []).filter(k => new Set(L.map(r => val(r, k)?.[0]).filter(v => v != null)).size > 1).map(k => { const [n, up, dn, d] = KEY[k]; return { id: k, n, up, dn, d }; }), ...(GAIN[c + '/' + tab] || GAIN[c] || []).map(k => ({ id: 'P:' + k, p: k, n: Perf.name(k), up: '良い順', dn: '悪い順', d: 1 }))];
+  const keys = (c, tab, L) => [...(SET[c] || []).filter(k => new Set(L.map(r => val(r, k)?.[0]).filter(v => v != null)).size > 1).map(k => { const [n, up, dn, d, no = '公表値なし'] = KEY[k]; return { id: k, n, up, dn, d, no }; }), ...(GAIN[c + '/' + tab] || GAIN[c] || []).map(k => ({ id: 'P:' + k, p: k, n: Perf.name(k), up: '良い順', dn: '悪い順', d: 1 }))];
   // 並べる：[値のある行, 無い行]。同じ値は元の並びのまま
   const sort = (L, f, dir) => { const a = L.map((r, i) => [r, f(r), i]); return [a.filter(q => q[1]).sort((p, q) => (q[1][0] - p[1][0]) * dir || p[2] - q[2]).map(q => q[0]), a.filter(q => !q[1]).map(q => q[0])]; };
   const tabs = c => (A.TABS[c] || []).map(t => t[0]), tabOf = (c, h) => A.TABS[c]?.find(t => t[1].includes(h))?.[0] || '';
