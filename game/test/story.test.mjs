@@ -18,6 +18,23 @@ test('台詞の話し手と長さ', () => {
   for (const n of all) for (const [k, v] of Object.entries(T[n].say)) for (const l of Array.isArray(v[0]?.[0]) ? v : [v]) for (const [w, t] of l) { assert.ok(w && t, `作戦 ${n} の ${k}`); assert.ok(t.length <= 90, `作戦 ${n} の ${k}：長すぎる（${t.length} 字）`); assert.ok(!/釦|超兵器|連合/.test(t), `作戦 ${n} の ${k}`); }
 });
 
+// 艦内の号令と報告は日本語で、艦艇と航空機の間の無線だけが符号（所有者、2027-01-01「戦闘時の号令とかのリアリティが足りない」）
+const lines = f => { for (const n of all) for (const [k, v] of Object.entries(T[n].say)) for (const l of Array.isArray(v[0]?.[0]) ? v : [v]) for (const [w, t] of l) f(n, k, w, t); };
+test('艦内の人は、無線の符号を使わない', () => {
+  const IN = /^([BXLCIGKMDEQ]|射管員|射撃員|水雷員|電測員|衛生員|操縦室)$/, CODE = /バンディット|ボギー|スカンク|ホスタイル|ヴァンパイア|リーカー|バーズ|スプラッシュ|ピクチャー|ウェポンズ|グランドスラム|ブルドッグ/;
+  lines((n, k, w, t) => { if (IN.test(w) && !t.includes('「いしづち」')) assert.ok(!CODE.test(t), `作戦 ${n} の ${k}：${t}`); });
+});
+test('どの作戦にも、戦闘に備える号令がある。戦死した艦長と砲雷長は、作戦 5 から後で話さない', () => {
+  const has = new Set(); lines((n, k, w, t) => { if (w === 'B' && /戦闘配置につけ|戦闘用意|射撃用意|敷設用意|電波管制とする/.test(t)) has.add(n); assert.ok(n < 5 || w !== 'X' && w !== 'L', `作戦 ${n} の ${k}：戦死した人が話している`); });
+  assert.deepEqual(all.filter(n => !has.has(n)), []);
+});
+// 同じ名前だと共通の方が使われて、作戦の映像が出ない（作戦 6 の終わりが止まった。2027-01-01）
+test('作戦の映像の名前は、共通の映像と重ならない', () => {
+  const keys = (t, i) => { const r = []; for (let d = 1, k = i, s = 1; d && k < t.length; k++) { const c = t[k]; if (d === 1 && s) { const m = /^\s*(?:\/\/.*\n\s*)*(\w+)\s*[(:]/.exec(t.slice(k)); if (m) r.push(m[1]); s = 0; } if ('{(['.includes(c)) d++; else if ('})]'.includes(c)) d--; else if (c === ',' && d === 1) s = 1; } return r; };
+  const B = read('battle.js'), com = keys(B, B.indexOf('const CINE = {') + 14); assert.ok(com.includes('cut') && com.includes('in'), com.join());
+  for (const f of readdirSync(R).filter(f => /^(mi|bs_|csg).*\.js$/.test(f))) { const t = read(f); for (const m of t.matchAll(/\bCINE\s*[:=]\s*\{/g)) assert.deepEqual(keys(t, m.index + m[0].length).filter(k => com.includes(k)), [], f); }
+});
+
 test('日付は作戦の順に進み、ニュースと台詞の日数がそろっている', () => {
   const day = n => { const [, a, b] = T[n].date.match(/(\d+) 月 (\d+) 日/).map(Number); return a === 10 ? b - 13 : a === 11 ? b + 18 : a === 12 ? b + 48 : b + 79; }, min = n => { const [, h, m] = T[n].date.match(/　(\d\d)(\d\d)$/).map(Number); return day(n) * 1440 + h * 60 + m; };
   for (const n of all.slice(1)) assert.ok(min(n) > min(n - 1), `作戦 ${n} の日付が、前の作戦より前`);

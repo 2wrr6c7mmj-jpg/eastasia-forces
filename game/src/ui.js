@@ -170,7 +170,7 @@ const UI = (() => {
     return V.sort((p, q) => p[0] - q[0]).slice(0, 40).map(([t, s]) => el('li', {}, el('time', { textContent: clock(b.M, t) }), el('span', { textContent: s })));
   }
   function result(b, p) {
-    hush(); if (window.CSG && CSG.nm) CSG.rest(); const T = b.tEnd || b.t, r = $('rep'), ttl = `${order(b.M)}　${b.M.n}`;
+    hush(); if (window.CSG && CSG.nm) CSG.rest(); const T = b.tEnd || b.t, r = $('rep'), ttl = VW() < VH() ? b.M.n : `${order(b.M)}　${b.M.n}`;
     if (!b.win) {
       Snd.play('ng'); const cp = b.cp; S.ls = S.li === b.id ? (S.ls || 0) + 1 : 1; S.li = b.id; save(); $('hud').hidden = true; ov.hidden = true; r.hidden = false; r.scrollTop = 0; r.className = 'lost';
       r.replaceChildren(el('div', {}, el('p', { className: 'k' }, el('b', { textContent: '作戦失敗' }), el('span', { textContent: b.M.n })), el('h2', { className: 'in', textContent: b.wy + '。' }), rows('', row('交戦時間', dur(T)), b.kills ? row('撃沈・撃墜', `${b.kills}`) : null),
