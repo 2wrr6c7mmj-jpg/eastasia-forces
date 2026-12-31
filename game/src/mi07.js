@@ -557,7 +557,7 @@ Story.add(7, (K, Q, t) => {
     close() {
       W.dock(null);
       W.flood(null);
-      for (const o of my().own || []) {
+      for (const o of my()?.own || []) {
         o.geometry.dispose();
         o.material.dispose();
       }
