@@ -10,7 +10,7 @@ const Sensor = (() => {
   const fsq = (u, fs) => new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 v;float H(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\n${fs}` });
   const Q = { s: new T.Scene(), c: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), m: new T.Mesh(new T.PlaneGeometry(2, 2)) }; Q.m.frustumCulled = false; Q.s.add(Q.m);
   const go = (m, t) => { Q.m.material = m; W.R.setRenderTarget(t); W.R.render(Q.s, Q.c); };
-  const mk = (w, h, o) => new T.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), { type: T.HalfFloatType, depthBuffer: false, generateMipmaps: false, ...o });
+  const mk = (w, h, o) => new T.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), { type: W.HF, depthBuffer: false, generateMipmaps: false, ...o }); // 半精度の描画先が使えない端末では 8 ビット（world.js と同じ）。1 を超える熱さは白く飽和する
 
   // ───────── 材料
   // 露出：画面の 64 点の平均とばらつき。明るい物が入るとすぐ絞り、ゆっくり戻す
@@ -25,7 +25,7 @@ float P(vec2 p){vec3 c=texture2D(t,p).rgb;return min(c.r,2.2);}
 void main(){float row=floor(v.y*rs.y),fr=floor(tm*${HZ}.),y=(row+.5)/rs.y;float sx=sync(v.y,row,fr,z)+(H(vec2(row,fr))-.5)*.0011*low;vec2 c=vec2(v.x+sx,fract(y+z*z*.22*sin(fr*1.7))),d=1./rs;
 float s=P(c),a=(P(c+vec2(d.x*1.6,0.))+P(c-vec2(d.x*1.6,0.))+P(c+vec2(0.,d.y*1.6))+P(c-vec2(0.,d.y*1.6)))*.25;vec2 E=texture2D(e,vec2(.5)).rg;float cx=floor(c.x*rs.x),x;
 if(snr>.5){float g=H(vec2(cx,row)+floor(tm*9.)*vec2(13.,29.)),w=fract(tm*.55),q=1.-v.y,ed=abs(s-a)*1.6;x=(sqrt(max(s,0.))*.95+ed+texture2D(b,c).r*.4)*(.3+1.15*g*g)+.075*g*(.4+.6*v.y);x*=.62+.6*exp(-fract(w-q+1.)*2.6);x+=.2*smoothstep(.01,0.,abs(q-w));}
-else{s=min(s,1.7);s+=(s-min(a,1.7))*.75+texture2D(b,c).r*.55+hot;float G=clamp(.2/max(E.y,.05),.62,2.7);x=.43+(s-E.x)*G;x+=(H(vec2(cx,1.))-.5)*.034+(H(vec2(row,fr))-.5)*.03*low+(texture2D(uNz,c*vec2(asp,1.)*.31).b-.5)*.07;x+=(H(vec2(cx,row)+fr*vec2(17.,31.))-.5)*.17*(1.-.6*clamp(x-.7,0.,1.));x=clamp(x,0.,1.);x=mix(x,x*x*(3.-2.*x),.4);x=mix(x,1.-x,bh);if(H(vec2(cx,row)*1.7+3.)>.99985)x=step(.5,H(vec2(row,cx)));}
+else{s=min(s,1.7);s+=(s-min(a,1.7))*.75+texture2D(b,c).r*.55+hot;float G=clamp(.2/max(E.y,.05),.62,2.7);x=.43+(s-E.x)*G;x+=(H(vec2(cx,1.))-.5)*.034+(H(vec2(row,fr))-.5)*.03*low+(texture2D(uNz,c*vec2(asp,1.)*.31).b-.5)*.07;x+=(H(vec2(cx,row)+fr*vec2(17.,31.))-.5)*.17*(.5+.5*low)*(1.-.6*clamp(x-.7,0.,1.));x=clamp(x,0.,1.);x=mix(x,x*x*(3.-2.*x),.4);x=mix(x,1.-x,bh);if(H(vec2(cx,row)*1.7+3.)>.99985)x=step(.5,H(vec2(row,cx)));}
 float sn=H(vec2(floor(v.x*rs.x*.7),row)+fr*vec2(37.,11.));x=mix(x,sn*sn*.95,smoothstep(.5,1.,z));x*=1.+.05*sin((v.y+tm*.21)*6.2832);
 vec2 q=vec2(1.1/rs.x,0.),hp=vec2(v.x+sx*(1.-fix),v.y);vec4 o=texture2D(h,hp)*.6+(texture2D(h,hp+q*.45)+texture2D(h,hp-q*.45))*.2;x=x*.8*(1.-o.a)+1.06*dot(o.rgb,vec3(.3,.5,.2))*(1.-.7*smoothstep(.55,1.,z)*(1.-fix));
 x*=1.-(.2-.1*o.a)*(.5+.5*cos(6.2832*v.y*rs.y));vec2 k=v-.5;x*=1.-dot(k,k)*.75*(1.-o.a*.7);x=.022+.95*max(x,0.);vec3 col=snr>.5?vec3(.42,1.,.62)*x+vec3(0.,.012,.01):vec3(.945,1.,.972)*x;gl_FragColor=vec4(col,1.);}`);
@@ -42,6 +42,7 @@ c+=vec3(.011,.02,.024)*(1.+.35*texture2D(uNz,v*.6).b);c+=vec3(.5,.62,.66)*(.018*
 vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*step(on,.98);gl_FragColor=vec4(c*in1,1.);}`);
 
   // ───────── 器：大きさが変わった時だけ作り直す
+  let dead = false, chk = ''; // 描画先を作れない端末では、元の仕上げのまま写す
   let ir = null, ae = null, b1 = null, b2 = null, ph = null, c1 = null, c2 = null, key = '', ck = '', ai = 0, first = 1, phN = 0; const v2 = new T.Vector2();
   // 走査線の数。描く絵の画素の整数倍にそろえて、縞（モアレ）が出ないようにする
   const rows = (w, h) => Math.round(h / Math.max(2, Math.round(Math.min(w, h) / 262)));
@@ -59,10 +60,10 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     if (pt >= 1 / (s.hz || 15) - .002) { pt = 0; const g = sheet(w, h); g.globalAlpha = 1; g.clearRect(0, 0, w, h); draw(g); fresh = 1; }
   }
   function draw(sc, cam) {
-    const R = W.R, s = spec; R.getDrawingBufferSize(v2); const w = v2.x, h = v2.y, z = clamp((typeof s.z === 'function' ? s.z(s.t) : s.z || 0) + jolt, 0, 1), zz = z < .5 ? z * calm : z; if (s.k === 'crt') return tube(w, h, s, zz); vessels(w, h);
+    const R = W.R, s = spec; R.getDrawingBufferSize(v2); const w = v2.x, h = v2.y, z = clamp((typeof s.z === 'function' ? s.z(s.t) : s.z || 0) + jolt, 0, 1), zz = z * calm; if (s.k === 'crt') return tube(w, h, s, zz); vessels(w, h);
     const sn = s.k === 'snr'; if (sc && !s.hold) {
-      const us = U.uScale.value; R.shadowMap.needsUpdate = false; U.uIR.value = sn ? 0 : 1; U.uScale.value = us * ir.height / h; const rain = sc.children.find(o => o.isLineSegments && o.visible); if (rain) rain.visible = false;
-      try { R.setRenderTarget(ir); R.clear(); R.render(sc, cam); } finally { U.uIR.value = 0; U.uScale.value = us; if (rain) rain.visible = true; }
+      const us = U.uScale.value; R.shadowMap.needsUpdate = false; U.uIR.value = sn ? 0 : 1; U.uScale.value = us * ir.height / h; const rain = W.rain && W.rain.visible ? W.rain : null; if (rain) rain.visible = false;
+      try { R.setRenderTarget(ir); R.clear(); if (chk !== key) { chk = key; const gl = R.getContext(); dead = gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE; } R.render(sc, cam); } finally { U.uIR.value = 0; U.uScale.value = us; if (rain) rain.visible = true; }
       const A = ae[ai], N = ae[ai ^= 1]; mAE.uniforms.t.value = ir.texture; mAE.uniforms.p.value = A.texture; mAE.uniforms.k.value = first ? 1 : .045; go(mAE, N); first = 0; draw.e = N;
     }
     if (!draw.e) return; const d = mB.uniforms.d.value; mB.uniforms.cut.value = sn ? 0 : .82; mB.uniforms.t.value = ir.texture; d.set(1 / b1.width, 0); go(mB, b1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = b1.texture; d.set(0, 1 / b1.height); go(mB, b2);
@@ -74,6 +75,6 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     const d = mB.uniforms.d.value; mB.uniforms.cut.value = 0; mB.uniforms.t.value = N.texture; d.set(1.2 / c1.width, 0); go(mB, c1); mB.uniforms.t.value = c1.texture; d.set(0, 1.2 / c1.height); go(mB, c2);
     uCr.p.value = N.texture; uCr.b.value = c2.texture; uCr.rs.value.set(rows(w, h) * w / h, rows(w, h)); uCr.px.value.set(1 / a, 1 / b); uCr.tm.value = t0 % 97; uCr.z.value = z; uCr.on.value = s.on ?? 1; uCr.asp.value = w / h; uCr.low.value = calm; go(mC, null);
   }
-  W.lens = { get on() { return !!spec; }, draw };
-  return { set, get on() { return spec; }, get calm() { return calm; }, jolt: v => { jolt = Math.max(jolt, v); }, burn: v => { hot = Math.max(hot, v); } };
+  W.lens = { get on() { return !!spec && !dead; }, draw };
+  return { set, get on() { return spec; }, get calm() { return calm; }, get dead() { return dead; }, jolt: v => { jolt = Math.max(jolt, v); }, burn: v => { hot = Math.max(hot, v); } };
 })();

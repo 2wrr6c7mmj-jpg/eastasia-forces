@@ -129,7 +129,7 @@ function inPage() {
 
 const pages = new Set(), scene = new AsyncLocalStorage(); // 開いているページ。場面ごとに分けて覚え（2 つ並べて回すため）、失敗した場面の分も、場面の終わりに閉じる
 // ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める。touch を 1 にすると、画面に触れて音も始め、待っている間も遊ぶ人と同じに描く
-async function open(w, h, save, touch = 0, keep = 0) {
+async function open(w, h, save, touch = 0, keep = 0, pre = '') {
   const {browserContextId} = await send('Target.createBrowserContext');
   const {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId});
   const {sessionId} = await send('Target.attachToTarget', {targetId, flatten: true});
@@ -148,7 +148,7 @@ async function open(w, h, save, touch = 0, keep = 0) {
   await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
   await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
   const mem = save && JSON.stringify(JSON.stringify({v: 4, ok: [], bs: {}, sb: {}, ...save})), key = save?.v === 3 ? 'ashen.g' : 'ashen.g4'; // 前の版（3）は、保存の場所が違う
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__lazy=${touch ? 0 : 1};(${inPage})();${mem ? `if(!localStorage.getItem('${key}'))localStorage.setItem('${key}',${mem});` : ''}`});
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `${pre}window.__lazy=${touch ? 0 : 1};(${inPage})();${mem ? `if(!localStorage.getItem('${key}'))localStorage.setItem('${key}',${mem});` : ''}`});
   const ev = async x => {
     const r = await cmd('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true});
     if (r.exceptionDetails) throw new Error(`${x.slice(0, 80)} → ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
@@ -501,6 +501,10 @@ const PLAY = {
     await raid(); out.push(done(await watch(p), 'aaw', ['迎撃']));
     // 中断の窓で映像を切ると、カットを出さずに同じ攻撃をする
     await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox .ck input'); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()'); await raid(); out.push(done(await watch(p), 'aaw', null)); await battle(p, [...SHIP, 'fS'], '特殊攻撃の後'); if (p.bad.length) throw new Error(p.bad[0]); await p.close();
+    // 半精度の描画先が使えない端末でも、センサーの映像が写る（8 ビットの描画先に落ちる）
+    p = await open(390, 675, {tut: 1, all: 1}, 0, 0, "{const g=WebGL2RenderingContext.prototype.getExtension;WebGL2RenderingContext.prototype.getExtension=function(n){return /color_buffer_(half_)?float/.test(n)?null:g.call(this,n)}};"); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30（半精度なし）');
+    if (await p.ev('W.HF===THREE.HalfFloatType')) throw new Error('半精度の描画先を、試験で使えなくできていない'); if (!await near(p, 'tot')) throw new Error('半精度なし：TOT を使う相手が来ない'); await go(p, 'tot');
+    if (!await p.run(() => T$.pass(60, () => { Battle.P.hp = Battle.P.max; const X = Battle.B.ins; return X && !X.o2 && X.t > .4; }))) throw new Error('半精度なし：センサーの映像のカットが来ない'); await p.ev('T$.ink(24,.03,"gl"),0'); if (!await p.ev('!!Sensor.on&&!Sensor.dead')) throw new Error('半精度の描画先が使えない端末で、センサーの映像の描画先を作れない'); if (p.bad.length) throw new Error(p.bad[0]); await p.close();
     p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,10),0'); await battle(p, SHIP, '作戦 10'); await p.ev('Film.want(),0'); await p.until('Film.want.ok', '水中の形', 60);
     if (!await p.run(() => { const sub = () => Battle.E.find(e => e.k === 'u' && !e.dead); T$.pass(60, () => { Battle.P.hp = Battle.P.max; return sub(); }); const u = sub(); if (!u) return 0; Object.assign(u, {det: 1.25, hold: 60, ex: u.x, ez: u.z}); Battle.step(.05); Battle.B.M.quiet = 0; return 1; })) throw new Error('潜水艦が来ない');
     if (!await near(p, 'hat', 'fC')) throw new Error(`HATS を使えない（${await p.ev("Coop.KIND.hat.why()||'理由なし'")}）`); await go(p, 'hat', 'fC'); out.push(done(await watch(p), 'hat', ['水中'])); console.log('　' + out.join('　／　')); return p;
