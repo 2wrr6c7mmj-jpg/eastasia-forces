@@ -16,15 +16,31 @@ const Foe = (() => {
       ['x:free', .37, 0, { cal: 130, brl: 2, len: 1.2 }], ['x:free', -.36, 0, { cal: 130, brl: 2, len: 1.2 }, { yaw: 180 }], ['x:vls', .285, 0, { cells: 32 }], ['x:ssm', .215, .4, {}, { mir: 1, yaw: 16 }], ['x:cw', -.1, .4, {}, { mir: 1 }], ['x:cw', -.29, 0, {}, { yaw: 180 }]] },
     donau: { k: 'm', n: '敷設艦', L: 138, B: 21, F: 7.4, f: { bow: 1, stern: 0, fl: .5, st: 0 }, col: '#87919a', p: [['x:house', .24, 0, { l: 34, w: 18, h: 8, rk: 4, win: 1 }], ['x:pagoda', .27, 0, { fl: 4, w: 15, sty: 0 }], ['x:mast', .22, 0, { h: 16, sty: 2 }], ['x:stack', .1, .22, { h: 9, r: 1.6, n: 1 }, { mir: 1 }], ['x:cbl', -.2, 0, {}], ['x:cblb', -.47, 0, {}], ['x:free', .43, 0, { cal: 40, brl: 1, len: 1 }]] }
   };
+  // 焼き込んだ形（m/f-<鍵>.json）で出す時の兵装。砲の置き場所は形の側が持つ： sk 形、gn [砲の番号, 口径, 門数, 砲身長, 置き方]、x 船体に載せる部品 [種類, 前後 m, 左右 m, 寸法, 置き方]
+  const FIT = {
+    haze: { gn: [[0, 57, 1, 1.3]] }, ida: { gn: [[0, 76, 1, 1]] }, okoze: { gn: [[0, 127, 1, 1.2]] }, kajika: { gn: [[0, 203, 2, 1], [1, 203, 2, 1]] }, hata: { gn: [[0, 203, 3, 1.1], [1, 203, 3, 1.1], [2, 203, 3, 1.1]] },
+    kue: { gn: [[0, 305, 3, 1], [1, 305, 3, 1], [2, 305, 4, 1], [3, 127, 2, 1, { mir: 1, an: 3, ad: 13 }]] }, ankou: { gn: [[0, 127, 2, 1]] }, hound: { gn: [[0, 130, 2, 1.2], [1, 130, 2, 1.2]] },
+    levi: { gn: [] }, dorn: { sk: 'hata', gn: [[2, 203, 3, 1.1]], x: [['x:rail', 52.5, 0, {}, { s: 1.5 }]] }
+  };
+  // 作戦ごとに出る艦。始める前に、その形だけを読む
+  const USE = { 1: 'haze okoze hound', 2: 'haze ida okoze', 3: 'haze', 4: 'hound okoze', 5: 'okoze', 6: 'hound okoze', 9: 'haze ida kajika okoze', 12: 'haze ida okoze', 13: 'haze ida okoze dorn', 15: 'haze ida', 16: 'haze ida', 17: 'hound', 18: 'haze ida okoze hata', 19: 'haze ida', 20: 'haze ida', 21: 'haze ida', 22: 'haze ida', 23: 'haze ida okoze hata', 24: 'haze ida okoze hata', 25: 'haze ida okoze kajika hata', 27: 'haze ida okoze kajika hata kue', 28: 'hound', 29: 'haze' };
+  const skin = id => 'F-' + (FIT[id]?.sk || id), skins = l => [...new Set((l || []).filter(k => FIT[k]).map(skin))], need = id => skins((USE[id] || '').split(' '));
+  for (const id in FIT) W.BD[skin(id)] = 'f-' + (FIT[id].sk || id);
   const SET = { s: ['haze', 'haze', 'ida'], m: ['okoze', 'kajika'], l: ['hata', 'kue', 'ankou'] };
   // 進むと、同じ級でも試製の兵器を載せてくる
-  const REFIT = { hata: d => { const g = d.p.filter(p => p.t === 'x:free'); g[1].t = 'x:rail'; g[1].q = {}; g[1].s = 1.05; }, kue: d => { const m = d.p.find(p => p.t === 'x:mast'); Object.assign(m, { t: 'x:coil', q: {}, s: .9, yaw: 180 }); }, okoze: d => { d.p.find(p => p.t === 'x:cw').t = 'x:laser'; } };
+  const REFIT = {
+    hata: d => { const g = d.p.filter(p => p.t === 'x:free'); g[1].t = 'x:rail'; g[1].q = {}; g[1].s = 1.05; delete g[1].gk; }, kue: d => { const m = d.h.skin ? d.p[2] : d.p.find(p => p.t === 'x:mast'); Object.assign(m, { t: 'x:coil', q: {}, s: .9, yaw: 180 }); delete m.gk; },
+    okoze: d => { const c = d.p.find(p => p.t === 'x:cw'); if (c) c.t = 'x:laser'; else d.p.push(P('x:laser', -30, 0, 0, { yaw: 180, dr: 1 })); }
+  };
   function make(id, refit) {
-    const key = id + (refit ? '+' : ''); if (done[key]) return JSON.parse(done[key]); const c = C[id], d = Ship.blank('f:own'); Object.assign(d.h, { sl: c.L / 150, sw: c.B / 18, sh: c.F / 5.6, f: c.f }); d.n = c.n; d.c = { pat: 0, col: c.col }; const H = Ship.hullDim(d);
-    for (const [t, u, v, q, o] of c.p) { const p = P(t, +(u * H.L).toFixed(1), 0, +(v * H.B).toFixed(1), { q, ...(o || {}) }), s = Ship.make(d, { hm: false }), y = Ship.drop(s, p.x, p.z); s.dispose(); p.y = +(y ?? H.F).toFixed(1); d.p.push(p); }
-    if (refit && REFIT[id]) { REFIT[id](d); d.n = c.n.replace('級', '級改'); } done[key] = JSON.stringify(d); return d;
+    const fx = FIT[id], M = fx && W.MOD[skin(id)], key = id + (refit ? '+' : '') + (M ? '*' : ''); if (done[key]) return JSON.parse(done[key]); const c = C[id], d = Ship.blank('f:own'); Object.assign(d.h, { sl: c.L / 150, sw: c.B / 18, sh: c.F / 5.6, f: c.f }); d.n = c.n; d.c = { pat: 0, col: c.col }; const H = Ship.hullDim(d);
+    // 甲板や、すでに載せた物の上へ落とす
+    const seat = p => { const s = Ship.make(d, { hm: false }), y = Ship.drop(s, p.x, p.z); s.dispose(); p.y = +(y ?? H.F).toFixed(1); };
+    if (M) { d.h.skin = skin(id); for (const [k, cal, brl, len, o] of fx.gn) { const g = M.guns[k]; d.p.push(P('x:free', g.x, g.y, g.z || 0, { yaw: g.yaw, gk: k, q: { cal, brl, len }, ...(o || {}) })); } for (const [t, x, z, q, o] of fx.x || []) { const p = P(t, x, 0, z, { q, ...(o || {}) }); seat(p); d.p.push(p); } }
+    else for (const [t, u, v, q, o] of c.p) { const p = P(t, +(u * H.L).toFixed(1), 0, +(v * H.B).toFixed(1), { q, ...(o || {}) }); seat(p); d.p.push(p); }
+    if (refit && REFIT[id]) { REFIT[id](d); for (const p of d.p) if (p.dr) { delete p.dr; const i = d.p.indexOf(p); d.p.splice(i, 1); seat(p); d.p.splice(i, 0, p); } d.n = c.n.replace('級', '級改'); } done[key] = JSON.stringify(d); return d;
   }
   const pickClass = (k, i) => { const L = SET[k]; return L[i % L.length]; };
 
-  return { C, SET, make, pickClass };
+  return { C, SET, FIT, USE, make, pickClass, skin, skins, need };
 })();
