@@ -92,6 +92,8 @@ const Pad = (() => {
   let LB = []; const wipe = (K = []) => { LB = [...K]; };
   function tag(g, s, x, y, c, font, up = 3) {
     g.font = font; const q = g.measureText(s).width / 2 + 3; x = Math.max(q + 16, Math.min(View.w - q - 4, x));
+    // 必ず書く名札は、誘導弾の警告の行（5 つ目が 1 の箱）に掛かる時、その下へずらす
+    if (!up) { const h = LB.find(b => b[4] && x - q < b[1] && x + q > b[0] && y - 11 < b[3] && y + 2 > b[2]); if (h) y = h[3] + 12; }
     for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 14; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 11 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 11, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0;
   }
   // 数値と単位を 1 行に、その下に補足を小さく

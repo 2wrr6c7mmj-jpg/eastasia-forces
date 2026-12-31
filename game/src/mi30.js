@@ -3,7 +3,7 @@
 // 途中であきさめが戻り、夜が明ける。作戦 1 と同じ言い方で当直を渡して終わる
 Story.add(30, (K, Q, t) => {
   const { W, clamp } = K, MAX = 12, Y = BsEcho(K, Q);
-  const my = () => K.B.my;
+  const my = () => K.B.my, now = (k, v) => UI.first(t.say(k, v)); // now：ほかの無線より先に出す
   // 那覇は西。見えない所なので、弾が抜けていく先の点だけを置く
   const port = () => ({ x: K.P.x - 6400, z: K.P.z - 500, n: '那覇' });
 
@@ -12,9 +12,9 @@ Story.add(30, (K, Q, t) => {
     Y.spawn({
       x: P.x + 2500, z: P.z + 440, h: Math.PI, k, hp: 19800, near: 900, port: port(), first: k < 1 ? 9 : 30,
       on: {
-        port(n) { if (!my().go) { my().go = 1; Q.at(4, () => { t.run('go', { n }, 1); UI.tip('本艦の側方を通過する誘導弾も「対空誘導弾」で迎撃できる'); }); } else t.run('more', { n }); },
-        wave(w) { if (!w.leak && (my().ok = (my().ok || 0) + 1) < 3) t.run('clear'); },
-        leak, turn(n) { if (n === 1) t.run('left'); }, open() { if (!my().op) { my().op = 1; t.run('door'); } },
+        port(n) { if (!my().go) { my().go = 1; Q.at(4, () => { t.run('go', { n }, 1); UI.tip('本艦の側方を通過する誘導弾も「対空誘導弾」で迎撃できる'); }); } else now('more', { n }); },
+        wave(w) { if (!w.leak && (my().ok = (my().ok || 0) + 1) < 3) now('clear'); },
+        leak, turn(n) { if (n === 1) now('left'); }, open() { if (!my().op) { my().op = 1; now('door'); } },
         dead() { K.go(3); },
       },
     });
@@ -23,7 +23,7 @@ Story.add(30, (K, Q, t) => {
   function leak(n) {
     if (K.B.over) return;
     if (n >= MAX) return K.fail('誘導弾 12 発が那覇に着弾');
-    const i = { 1: 0, 4: 1, 8: 2 }[n]; if (i != null) t.run('leak.' + i);
+    const i = { 1: 0, 4: 1, 8: 2 }[n]; if (i != null) now('leak.' + i);
     UI.alert(`那覇着弾　${n}／${MAX}`);
   }
   // 無人艦の返事と、司令部の呼びかけ

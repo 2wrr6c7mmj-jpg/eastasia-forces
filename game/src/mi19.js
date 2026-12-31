@@ -185,5 +185,5 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
     }
   };
   // 北から来る艇。6 割は舟艇を、残りは自艦をねらう
-  function north(l) { Q.wave(l.map(([id, x, dz = 0]) => [id, x, -2350 + dz]), { g: () => Math.random() < .6 ? prey() : null }); t.run('foe', { n: l.length }); }
+  function north(l) { Q.wave(l.map(([id, x, dz = 0]) => [id, x, -2350 + dz]), { g: () => Math.random() < .6 ? prey() : null }); now('foe', { n: l.length }); }
 });
