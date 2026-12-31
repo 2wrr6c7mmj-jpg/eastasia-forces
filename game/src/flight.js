@@ -62,6 +62,9 @@ const Flight = (() => {
     for (const k in d) d[k].userData.csg = k; W.props(d, c); W.scene.traverse(o => { if (o.isInstancedMesh && o.geometry.userData.csg) { o.castShadow = true; o.receiveShadow = o.geometry.userData.csg.length > 2; o.renderOrder = 0; } });
   }).catch(e => { wt = null; throw e; });
 
+  // 焼き込みの絵の付いた細かい形。その機種を初めて出す時に、裏で読む。読み終わるまでは軽い形で描く
+  const FINE = new Set(), fine = p => { if (FINE.has(p) || !META || !'fa18 f35 j15 j35 ea18 e2 kj6 mh60 sh60 z20 ya yo ab ku hi pe'.split(' ').includes(p)) return; FINE.add(p); W.hq('c-' + p, { [p]: 'g', [p + 'g']: 'gear', [p + 'l']: 'far', [p + 'r']: 'rot', [p + 't']: 'trot', [p + 'p']: 'prop' }).then(x => { if (!META[p]) META[p] = { l: x.l, w: x.w, nz: x.nz || [] }; }).catch(e => { console.warn(e); FINE.delete(p); }); };
+
   // ───────── 雲：飛び抜けられる綿雲。空の絵の雲とは別に、低い所へ置く
   const CN = 20, CP = 9;
   function clouds() {
@@ -86,11 +89,11 @@ const Flight = (() => {
   const say = (w, t) => UI.radio(w, t), chat = (k, c, w, p) => { if (!CSG.nm || UI.quiet() && (CSG.ctl === 'jet' || Math.random() < .3)) K.chat('f' + k, CSG.nm ? c * 2.5 : c, w, p); }; // 通常の作戦では、話の邪魔にならないように減らす
 
   // ───────── 味方の機体
-  function make(kind, o = {}) { const TT = TY[kind], a = { air: 1, k: 'f1', T: TT, kind, id: nid++, x: 0, y: 100, z: 0, h: 0, g: 0, rl: 0, v: TT.cr, w: 0, hp: TT.hp, max: TT.hp, n: TT.n, st: 'air', role: 'cap', t: rnd(6), cd: rnd(1, 4), ev: 0, gear: 0, sc: 1, vx: 0, vy: 0, vz: 0, aam: TT.aam || 0, asm: TT.asm || 0, fl: 4, L: 18, B: 14, ...o }; return a; }
+  function make(kind, o = {}) { const TT = TY[kind]; fine(TT.p); const a = { air: 1, k: 'f1', T: TT, kind, id: nid++, x: 0, y: 100, z: 0, h: 0, g: 0, rl: 0, v: TT.cr, w: 0, hp: TT.hp, max: TT.hp, n: TT.n, st: 'air', role: 'cap', t: rnd(6), cd: rnd(1, 4), ev: 0, gear: 0, sc: 1, vx: 0, vy: 0, vz: 0, aam: TT.aam || 0, asm: TT.asm || 0, fl: 4, L: 18, B: 14, ...o }; return a; }
   function player(kind, o = {}) { const TT = TY[kind], a = make(kind, { role: 'me', gun: TT.gun, fl: TT.fl, lk: 0, thr: 0, p: 0, r: 0, st: 'deck', q: new T.Quaternion(), rail: [0, 0], ...o }); basis(a); return me = a; }
   const add = a => { A.push(a); return a; };
   // ───────── 敵の機体：Battle.E に入れる（艦の対空や地図が、そのまま使う）
-  function foe(kind, x, y, z, h, o = {}) { const q = EY[kind], hp = q.hp * DF().hp, a = { k: 'a', T: q, kind, id: nid++, x, y, z, alt: y, h, g: 0, rl: 0, v: q.v * rnd(.95, 1.05), w: 0, hp, max: hp, n: q.n, role: 'ftr', t: rnd(9), cd: rnd(3, 7), gc: 0, ev: 0, vx: 0, vy: 0, vz: 0, L: q.L, B: q.L * .8, top: 6, sc: 1, val: q.val, fl: q.fl || 0, fires: [], s: stub(), down: 0, sd: Math.random() < .5 ? 1 : -1, tx: x, tz: z, stp: ai, ...o }; K.E.push(a); return a; }
+  function foe(kind, x, y, z, h, o = {}) { const q = EY[kind]; fine(q.p); const hp = q.hp * DF().hp, a = { k: 'a', T: q, kind, id: nid++, x, y, z, alt: y, h, g: 0, rl: 0, v: q.v * rnd(.95, 1.05), w: 0, hp, max: hp, n: q.n, role: 'ftr', t: rnd(9), cd: rnd(3, 7), gc: 0, ev: 0, vx: 0, vy: 0, vz: 0, L: q.L, B: q.L * .8, top: 6, sc: 1, val: q.val, fl: q.fl || 0, fires: [], s: stub(), down: 0, sd: Math.random() < .5 ? 1 : -1, tx: x, tz: z, stp: ai, ...o }; K.E.push(a); return a; }
 
   // ───────── 自機の飛び方
   function fly(a, dt, I) {
@@ -195,7 +198,9 @@ const Flight = (() => {
   function fall(a, dt) { a.dt += dt; if (a.dt < dt * 1.5) { a.vy = Math.sin(a.g || 0) * a.v * .5; } a.vy -= 38 * dt; a.vx *= 1 - dt * .15; a.vz *= 1 - dt * .15; a.x += a.vx * dt; a.z += a.vz * dt; a.y += a.vy * dt; if (a.k === 'a') a.alt = a.y; a.rl += (a.sp || 2.6) * dt; if (a.T.big) a.rl = clamp(a.rl, -.9, .9); a.g = clamp((a.g || 0) - dt * .5, -1.3, 1); if (Math.random() < dt * 30) fx.burn(a.x, a.y, a.z, a.T.big ? 1.2 : .45); if (!a.brk && a.dt > .5 && Math.random() < dt * 1.6) { a.brk = 1; fx.boom(a.x, a.y, a.z, a.T.big ? 2 : .8); Snd.at('boom', a.x, a.z, .8); } if (a.y < W.height(a.x, a.z) + 1) { fx.column(a.x, a.z, a.T.big ? .5 : .16); fx.splash(a.x, a.z, 2.4); Snd.at('column', a.x, a.z, .5); a.gone = 1; return; } a.q = null; draw(a); }
   // 描く：近い物は細かい形、遠い物は軽い形。遠いほど少し大きく見せる
   function draw(a, hard) {
-    basis(a); const TT = a.T, c = W.cam.position, d = hyp(a.x - c.x, a.y - c.y, a.z - c.z); if (d > 9000) return; const far = a.st && a.st !== 'air' ? 0 : clamp((d - 170) / 1000, 0, 1), s = (a.sc2 || 1) * (1 + far * (TT.big ? .15 : .75)), f = a.F, r = a.q ? rollOf(a) : a.rl, G2 = META[TT.p]; W.prop(G2 && !TT.heli && d > 330 && a !== me ? TT.p + 'l' : TT.p, a.x, a.y, a.z, f.x, f.y, f.z, s, r); if (a.gear > .02 && d < 900 && G2 && !TT.heli) W.prop(TT.p + 'g', a.x, a.y, a.z, f.x, f.y, f.z, s, r);
+    basis(a); const TT = a.T, c = W.cam.position, d = hyp(a.x - c.x, a.y - c.y, a.z - c.z); if (d > 9000) return; const far = a.st && a.st !== 'air' ? 0 : clamp((d - 170) / 1000, 0, 1), s = (a.sc2 || 1) * (1 + far * (TT.big ? .15 : .75)), f = a.F, r = a.q ? rollOf(a) : a.rl, G2 = META[TT.p]; if (!(TT.heli && W.HX[TT.p])) W.prop(G2 && !TT.heli && d > 330 && a !== me ? TT.p + 'l' : TT.p, a.x, a.y, a.z, f.x, f.y, f.z, s, r); if (a.gear > .02 && d < 900 && G2 && !TT.heli) W.prop(TT.p + 'g', a.x, a.y, a.z, f.x, f.y, f.z, s, r);
+    const X = W.HX[TT.p]; if (X && X.prop && d < 2200) for (const q of [1, -1]) { const [x, y, z] = at(a, X.prop[0], X.prop[1], X.prop[2] * q, s); W.prop(TT.p + 'p', x, y, z, f.x, f.y, f.z, s, r + (a.st === 'park' ? 0 : a.t * 38 * q)); }
+    if (TT.heli && X) { W.helo(TT.p, a.x, a.y, a.z, f.x, f.y, f.z, s, a.st === 'park' ? 0 : a.t * 30, r); return; }
     if (TT.heli) { const h = G2.hub, [x, y, z] = at(a, h[0], h[1], 0, s), t = (a.t * 34) % TAU; W.prop('rotor', x, y, z, Math.cos(t), 0, Math.sin(t), s); return; } if (a.dead || a.st === 'park') return;
     // 排気
     const ab = a === me ? a.ab || 0 : a.ab2 ?? (hard ? .55 : .12); if (!TT.prop && d < 3600 && TT.p !== 'yu') { const N = G2 ? G2.nz : a.T.big ? [[-9, 2.1, 5.2, .7], [-9, 2.1, 8, .7], [-9, 2.1, -5.2, .7], [-9, 2.1, -8, .7]] : TT.p === 'hi' ? [[-3.4, -.9, 4, .4], [-3.4, -.9, -4, .4]] : [[-8.2, 0, .72, .5], [-8.2, 0, -.72, .5]]; if (d < 700 || N.length < 3) for (const n of d > 1200 ? N.slice(0, 1) : N) { const [x, y, z] = at(a, n[0], n[1], d > 1200 ? 0 : n[2], s), l = (1.6 + ab * 8.5) * s * rnd(.88, 1.1), k = .25 + ab * .75; if (a === me && d < 300) { const w = n[3] * s; W.line(x - f.x * l, y - f.y * l, z - f.z * l, x, y, z, w * .55, .6 * k, .22 * k, .07 * k); if (ab > .15) { W.line(x - f.x * l * .55, y - f.y * l * .55, z - f.z * l * .55, x, y, z, w * .62, .75 * k, .4 * k, .16 * k); for (let i = 1; i < 5; i++) { const q = i * 1.35 * s; fx.dot(x - f.x * q, y - f.y * q, z - f.z * q, [6 * ab, 3.6 * ab, 2 * ab], w * (1.9 - i * .24), .035); } } } else W.line(x - f.x * l, y - f.y * l, z - f.z * l, x, y, z, .5 * s, .8 * k, .34 * k, .12 * k); } }
