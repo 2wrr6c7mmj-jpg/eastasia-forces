@@ -89,7 +89,8 @@ async function open(w, h, save, touch = 0, keep = 0) {
   };
   const until = async (x, what, sec = 120) => {
     for (const t0 = Date.now(); ;) {
-      if (await ev(`!!(${x})`)) return;
+      // ページが開き直す最中の問い合わせは、答えが返らない。次の回で聞き直す
+      if (await ev(`!!(${x})`).catch(e => { if (/navigated or closed|context was destroyed|Cannot find context/.test(e.message)) return 0; throw e; })) return;
       if (Date.now() - t0 > sec * 1e3) throw new Error(`${what}：${sec} 秒待っても来ない${bad.length ? '　' + bad[0] : ''}`);
       await wait(150);
     }
@@ -276,24 +277,26 @@ const PLAY = {
   },
   '電波が無くても遊べて、進み具合を移せる': async () => {
     if (live) return; // 公開中のページは、電波を切った形を作れない
-    const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), p = await open(390, 675, {ok: [1, 2], bs: {1: [5000, 'S']}, tut: 1, all: 1}, 0, 1);
+    const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), done = Array.from({length: 22}, (_, i) => i + 1), p = await open(390, 675, {ok: done, bs: {1: [5000, 'S']}, tut: 1}, 0, 1);
     const again = async what => { await p.go(HOME); await busy(p, 'typeof UI!=="undefined"&&UI.ready', what); }, keeps = u => p.ev(`caches.open('fib').then(c=>c.match('${u}')).then(r=>!!r)`);
     await busy(p, 'navigator.serviceWorker.controller', '残す仕組みが動き始める'); await again('2 回目に開く');
     await p.tap('#bSnd'); await p.tap(box, 'アプリのように使う'); await p.tap(box, '全部入れる'); await busy(p, "document.querySelector('#dbox').textContent.includes('入っている。電波の無い所でも')", '全部入れる');
     if (await p.ev('App.left().then(l=>l.length)')) throw new Error('入れ終わったのに、残りがある');
+    // 22 作戦を終えた人の建造費でしか造れない艦を、1 隻造っておく
+    if (!await p.ev(`(async()=>{const R=await Yard.auto({...Yard.blankRec(0),h:'o:/192/21.5/7/0/14/3/0/0/4/0'});await Yard.need0(Yard.needOf(R));Yard.seal(R);S.yd=[R];save();return R.q.ok})()`)) throw new Error('大きい艦を造れない');
     await p.tap(box, '書き出す'); await busy(p, "/^FIBS[01]-/.test(document.querySelector('#dbox textarea').value)", '進み具合のコード'); const code = await p.ev("document.querySelector('#dbox textarea').value");
-    // 中身が 1 つだけ変わった、次の版を作る
-    const file = f => readFileSync(join(dist, f), 'utf8'), sha = t => createHash('sha256').update(t).digest('hex'), F = 'm/parts.json', html = file('index.html'), A = html.match(/game\.[0-9a-f]+\.js/)[0], body = file(F) + ' ', mark = sha(body).slice(0, 8);
-    const js = file(A).replace(new RegExp(`("${F}":\\[")[0-9a-f]{8}`), `$1${mark}`), B = `game.${sha(js).slice(0, 12)}.js`, runs = async (g, what) => { await again(what); if (!await p.ev(`[...document.scripts].some(s=>s.src.endsWith('${g}'))`)) throw new Error(`${what}：違う版が開いた`); };
-    const news = {'/index.html': html.replace(A, B), [`/${B}`]: js, [`/${F}`]: body}, give = o => { over.clear(); for (const [k, v] of Object.entries(o)) over.set(k, v); };
+    // 中身が 1 つ変わり、ファイルが 1 つ増えた、次の版を作る
+    const file = f => readFileSync(join(dist, f), 'utf8'), sha = t => createHash('sha256').update(t).digest('hex'), F = 'm/parts.json', html = file('index.html'), A = html.match(/game\.[0-9a-f]+\.js/)[0], body = file(F) + ' ', mark = sha(body).slice(0, 8), add = '{"new":1}', mark2 = sha(add).slice(0, 8);
+    const js = file(A).replace(new RegExp(`("${F}":\\[")[0-9a-f]{8}`), `$1${mark}`).replace('asset.v = {', `asset.v = {"m/zz.json":["${mark2}",1],`), B = `game.${sha(js).slice(0, 12)}.js`, runs = async (g, what) => { await again(what); if (!await p.ev(`[...document.scripts].some(s=>s.src.endsWith('${g}'))`)) throw new Error(`${what}：違う版が開いた`); };
+    const news = {'/index.html': html.replace(A, B), [`/${B}`]: js, [`/${F}`]: body, '/m/zz.json': add}, give = o => { over.clear(); for (const [k, v] of Object.entries(o)) over.set(k, v); };
     try {
       // 新しい版のページと js だけが届いて、残りの途中で電波が切れた：前の版の一式で開ける
-      give({...news, [`/${F}`]: null}); await p.go(HOME); await wait(4000); cut = 1; await runs(A, '新しい版の途中で電波が切れた後'); if (await p.ev('S.ok.length') !== 2) throw new Error('進み具合が残っていない');
+      give({...news, [`/${F}`]: null}); await p.go(HOME); await wait(4000); cut = 1; await runs(A, '新しい版の途中で電波が切れた後'); if (await p.ev('S.ok.length') !== 22) throw new Error('進み具合が残っていない');
       await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '電波が切れた後の作戦 2', {ok: '127.0.0.1'});
       const miss = await p.ev(`Promise.all(Object.keys(asset.v).map(k=>fetch(asset(k)).then(r=>r.ok?0:k,()=>k))).then(l=>l.filter(Boolean).slice(0,3))`); if (miss.length) throw new Error('残っていないファイル：' + miss.join('、'));
       // 公開の切り替えの最中：新しい住所で古い中身が返った。それは残さず、切り替えが済めば、新しい版の一式がそろう
       cut = 0; give({...news, [`/${F}`]: file(F)}); await p.go(HOME); await wait(4000); if (await keeps(`${F}?${mark}`)) throw new Error('印と違う中身を残した');
-      give(news); await runs(B, '新しい版'); await busy(p, `caches.open('fib').then(c=>c.match('./')).then(r=>r.text()).then(t=>t.includes('${B}'))`, '新しい版が残る'); if (!await keeps(`${F}?${mark}`)) throw new Error('変わったファイルが残っていない');
+      give(news); await runs(B, '新しい版'); await busy(p, `caches.open('fib').then(c=>c.match('./')).then(r=>r.text()).then(t=>t.includes('${B}'))`, '新しい版が残る'); if (!await keeps(`${F}?${mark}`)) throw new Error('変わったファイルが残っていない'); if (!await keeps(`m/zz.json?${mark2}`)) throw new Error('全部入れた端末に、増えたファイルが入っていない');
       cut = 1; await runs(B, '新しい版を、電波が無い所で開く');
     } finally { cut = 0; over.clear(); }
     p.bad.length = 0; // 電波が切れている間に、読みに行って失敗した分
@@ -302,8 +305,11 @@ const PLAY = {
     await put(code.slice(0, 120)); await q.tap(box, '読み込む'); await busy(q, "document.querySelector('#dbox').textContent.includes('読めない')", '途中で切れたコードを断る'); if (await q.ev('S.ok.length')) throw new Error('途中で切れたコードを読んだ');
     const odd = await q.ev(`(()=>{const c=App.clean({v:S.v,ok:[1,1,-3,'2',7],id:'toString',yd:[{h:'x'},{h:'constructor'}],csg:{cv:'toString'},bs:{__proto__x:1,1:[1e99,'<b>'],2:'x'},evil:{a:1},df:9});return JSON.stringify([c.id,c.ok,c.yd,c.csg||0,c.evil||0,c.df,App.clean({v:S.v-1,ok:[1]}),App.clean([])])})()`);
     if (odd !== JSON.stringify(['JP-cls-maya', [1, 7], [null, null], 0, 0, 1, null, null])) throw new Error('形の違うコードの扱いが違う：' + odd);
-    await q.ev('window.__was=1'); await put(`送ります　${code} です`); await q.tap(box, '読み込む'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===2&&S.bs[1][0]===5000', '読み込んだ進み具合で始まる'); await q.ev('window.__was=1');
-    await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む前に戻す'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&!S.ok.length', '読み込む前に戻る'); return q;
+    await q.ev('window.__was=1'); await put(`送ります　${code} です`); await q.tap(box, '読み込む'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===22&&S.bs[1][0]===5000', '読み込んだ進み具合で始まる');
+    if (!await q.ev(`!!(S.yd[0]&&S.yd[0].q.ok&&W.IDX['Y-0'])`)) throw new Error('造った艦が、移した先で使えない');
+    // 読み込んだ後に作戦を 1 つ進めてから戻し、もう一度押すと、進めた所へ返る
+    await q.ev('S.ok.push(23);save();window.__was=1'); const back = async (n, what) => { await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む前に戻す'); await busy(q, `typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===${n}`, what); await q.ev('window.__was=1'); };
+    await back(0, '読み込む前に戻る'); await back(23, 'もう一度押して、進めた所へ返る'); return q;
   },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
