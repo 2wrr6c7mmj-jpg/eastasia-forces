@@ -1,7 +1,7 @@
 // 特殊攻撃：水上と陸の目標に TOT、経空目標に AW AUTO、潜水艦に HATS。1 回押すと、いまの目標に合う物を始める。
 // 始まると、戦闘指揮所の画面 → 発射 → 弾着までを、数カットで見せる（絵は film.js）。画面に触れると飛ばす。撃つ時機を合わせる操作は無い
 const Coop = (() => {
-  const { fx, clamp } = W, K = Battle.K, { rnd, wrap, after, loc, sm, mix, tb } = K, hyp = Math.hypot, $ = i => document.getElementById(i), TAU = Math.PI * 2, MAX = 3, RE = 12;
+  const { fx, clamp } = W, K = Battle.K, { rnd, wrap, after, loc, sm, mix, tb } = K, hyp = Math.hypot, $ = i => document.getElementById(i), TAU = Math.PI * 2, MAX = 2, RE = () => DF().co / (1 + .3 * (K.P?.gx?.com || 0)), left = B => Math.max(1, Math.ceil((1 - (B.coT || 0)) * RE())); // RE：1 回分がたまるまでの秒
   let open = 0, box = null, sig = '', hold = null, HS = [], last = 'tot', hk = '', ht = 0;
   // 短魚雷（頭部、胴、舵と輪、推進器）と、その減速傘。傘は後ろ（x の先）へ開く
   Object.assign(Battle.PROPS, {
@@ -66,7 +66,7 @@ const Coop = (() => {
 
   // ───────── 始める時
   const T1 = 2.35, K1 = .05, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, o2, on: () => Snd.blip(880, .09, .05) });
-  // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵隊長艦、砲台など）→ そのまま
+  // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵司令駆逐艦、砲台など）→ そのまま
   const call = g => { const n = g.n || '敵艦'; return g.k === 'p' ? g.n || '弱点' : /級/.test(n) ? '敵' + n.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(n) ? '敵' + n.replace(/^(連邦|敵)の/, '') : n; };
   const RUN = {
     // TOT：発射時刻をずらし、全弾を同じ時刻に着ける。戦闘の時間で、発射 → 並走 → 弾着が T 秒に収まる
@@ -151,16 +151,16 @@ const Coop = (() => {
   // ───────── 押す：すぐ離せば今の 1 つを始める。押し続けると、3 つから選ぶ札を出す
   function press(off) { hold = !off && ready() ? { t: performance.now(), k: 0, b: best() && last } : null; }
   function release() { const h = hold; hold = null; if (h && !h.k) tap(h.b); }
-  function tap(b) { if (!ready()) return; if (open) return close(); const B = K.B, k = b && has(b) && !KIND[b].why() ? b : best(), no = t => { Snd.play('ng'); UI.tip(t); }; if (B.SP || B.ST) return Snd.play('ng'); if (B.co < 1) return no(`協同攻撃、準備中。あと ${Math.ceil((1 - (B.coT || 0)) * RE)} 秒`); if (!k) { const q = K.M.asw && has('hat') ? 'hat' : 'tot'; return no(`${KIND[q].n}　${KIND[q].why() || '使用不可'}`); } run(k); }
+  function tap(b) { if (!ready()) return; if (open) return close(); const B = K.B, k = b && has(b) && !KIND[b].why() ? b : best(), no = t => { Snd.play('ng'); UI.tip(t); }; if (B.SP || B.ST) return Snd.play('ng'); if (B.co < 1) return no(`協同攻撃、準備中。あと ${left(B)} 秒`); if (!k) { const q = K.M.asw && has('hat') ? 'hat' : 'tot'; return no(`${KIND[q].n}　${KIND[q].why() || '使用不可'}`); } run(k); }
   function show() { if (!ready()) return; $('hud').classList.add('pick'); open = 1; sig = ''; K.B.coO = 0; draw(); box.hidden = false; Snd.play('click'); }
   function close() { if (open) $('hud').classList.remove('pick'); open = 0; hold = null; if (box) box.hidden = true; const e = $('spx'); if (e) { e.hidden = true; $('hud').classList.remove('hnt'); } }
   function draw() { box ||= $('cop'); const B = K.B, b = best(), L = kinds().map(k => [k, KIND[k].why() || (B.SP || B.ST ? '攻撃中' : B.co < 1 ? '準備中' : ''), k === b]), q = JSON.stringify(L); if (q === sig) return; sig = q; box.replaceChildren(...L.map(([k, w, on]) => { const e = el('button', (w ? 'no' : '') + (on ? ' hot' : '')), d = el('small'); e.disabled = !!w; Wrap.put(d, w || KIND[k].d); e.append(el('b', '', KIND[k].n), d); e.addEventListener('pointerdown', v => { v.preventDefault(); run(k); }); return e; })); }
   // ボタンに出す中身と、その横の 1 行
-  function tag() { const B = K.B, Q = B.SP, b = ready() ? best() : null; if (b) last = b; else if (!Q && K.M.asw && has('hat') && !surf().length) last = 'hat'; const k = Q ? Q.k : last, n = B.co || 0, ok = !Q && !B.ST && n > 0 && b; return { l: KIND[k].l, n, i: { tot: 'co', aaw: 'awa', hat: 'hat' }[k] || 'co', sp: 1, al: `協同攻撃 ${KIND[k].n}`, k: Q ? Q.f : n >= top() ? 1 : B.coT || 0, on: !!(ok || Q || open), no: !ok && !Q, hot: !!(ok && ht > 0 && (B.t * 3 | 0) % 2 === 0) }; }
+  function tag() { const B = K.B, Q = B.SP, b = ready() ? best() : null; if (b) last = b; else if (!Q && K.M.asw && has('hat') && !surf().length) last = 'hat'; const k = Q ? Q.k : last, n = B.co || 0, ok = !Q && !B.ST && n > 0 && b; return { l: KIND[k].l, n: n || Q || B.ST ? n : `${left(B)} 秒`, i: { tot: 'co', aaw: 'awa', hat: 'hat' }[k] || 'co', sp: 1, al: `協同攻撃 ${KIND[k].n}`, k: Q ? Q.f : n >= top() ? 1 : B.coT || 0, on: !!(ok || Q || open), no: !ok && !Q, hot: !!(ok && ht > 0 && (B.t * 3 | 0) % 2 === 0) }; }
   function hint() { const B = K.B, e = $('spx'), dt = Math.max(0, B.t - (hint.t ?? B.t)); hint.t = B.t; const b = ready() && !B.SP && !B.ST && B.co > 0 && !open && B.t > 5 ? best() : null, k = b ? b + who(b) : '', wait = Film.busy || !!$('tip').firstChild || !!$('mk').querySelector('small') || $('app').classList.contains('land') && !!$('rad').firstChild; /* 横画面では、無線の帯と同じ所に出る */ if (b !== hk) { hk = b; if (b) ht = 5; } if (!wait) ht = Math.max(0, ht - dt); const on = !!b && ht > 0 && !wait; if (on && e.dataset.k !== k) { e.dataset.k = k; Wrap.put(e, `${KIND[b].n}　${who(b)}`); hint.h = 0; } if (e.hidden === on) { e.hidden = !on; $('hud').classList.toggle('hnt', on); hint.h = 0; } if (on && !hint.h) { hint.h = e.offsetHeight; $('hud').style.setProperty('--xh', hint.h + 'px'); } }
   // 計器の中の 1 行。カットの間は出さない
   function hud(g, { cx, cy, w, land, np, low = 0 }) {
-    const B = K.B, Q = B.SP, { txt } = Pad; if (!Q || B.ins) return; const x = w < 350 ? cx - 32 : cx, busy = B.adv || np || B.inb && B.inb.length, y = cy + (land ? Math.max(B.adv ? 63 : 52, low) : B.adv ? 112 : busy ? 98 : 76), q = Q.k === 'tot' ? B.ST ? B.ST.tot - B.t : 0 : Q.k === 'aaw' ? Q.T - Q.t : Q.at ? Q.at - B.t : 1; if (q <= .05) return; txt(g, Q.k === 'tot' ? `TOT　弾着まで ${Math.ceil(q)} 秒` : Q.k === 'aaw' ? `AW AUTO　残り ${Math.ceil(q)} 秒　撃墜 ${Q.dn || 0}` : Q.at ? `HATS　命中まで ${Math.ceil(q)} 秒` : 'HATS　ヘリ、進入中', x, y + 4, '#cfe9da', '500 13px N,L,J,"Hiragino Sans","Noto Sans CJK JP",sans-serif', 'center', 4);
+    const B = K.B, Q = B.SP, { txt } = Pad; if (!Q || B.ins) return; const x = w < 350 ? cx - 32 : cx, busy = B.adv || np || B.inb && B.inb.length, y = cy + (land ? Math.max(B.adv ? 63 : 52, low) : B.adv ? 112 : busy ? 98 : 76) + ($('mk').firstChild ? 30 : 0), q = Q.k === 'tot' ? B.ST ? B.ST.tot - B.t : 0 : Q.k === 'aaw' ? Q.T - Q.t : Q.at ? Q.at - B.t : 1; if (q <= .05) return; txt(g, Q.k === 'tot' ? `TOT　弾着まで ${Math.ceil(q)} 秒` : Q.k === 'aaw' ? `AW AUTO　残り ${Math.ceil(q)} 秒　撃墜 ${Q.dn || 0}` : Q.at ? `HATS　命中まで ${Math.ceil(q)} 秒` : 'HATS　ヘリ、進入中', x, y + 4, '#cfe9da', '500 13px N,L,J,"Hiragino Sans","Noto Sans CJK JP",sans-serif', 'center', 4);
   }
 
   // ───────── 毎フレーム
@@ -169,8 +169,8 @@ const Coop = (() => {
       const c = Math.cos(h.h), s = Math.sin(h.h), S1 = 1.35; W.helo('ph', h.x, h.y, h.z, c, h.g, s, S1, h.r); if (h.y < 30) for (let i = 0; i < 3; i++) if (Math.random() < dt * 34) { const a = rnd(6.28), r = rnd(6, 15); fx.spray(h.x + Math.cos(a) * r, .8, h.z + Math.sin(a) * r, Math.cos(a) * 15, rnd(1, 4), Math.sin(a) * 15, 1.3); } if ((h.sn = (h.sn || 0) - dt) < 0) { h.sn = 2.5; Snd.at('heli', h.x, h.z, .8); } }
   }
   function step(dt) {
-    const B = K.B; if (!B) return close(); if (B.coT == null) { B.co ??= B.id === 1 && B.ph < 2 ? 1 : 2; B.coT = 0; B.spt = B.t; } const g = Math.max(0, B.t - (B.spt ?? B.t)); B.spt = B.t;
-    if (!B.over && !B.cine && B.co < top()) { B.coT += dt / RE * (1 + .3 * (K.P.gx?.com || 0)) + ((B.kills || 0) - (B.coK || 0)) * .22; if (B.coT >= 1) { B.co++; B.coT = 0; } } B.coK = B.kills || 0; if (B.co >= top()) B.coT = 0; if (B.stk && !B.coS) { B.coS = 1; B.co = Math.min(top(), B.co + 1); }
+    const B = K.B; if (!B) return close(); if (B.coT == null) { B.co ??= 1; B.coT = 0; B.spt = B.t; } const g = Math.max(0, B.t - (B.spt ?? B.t)); B.spt = B.t;
+    if (!B.over && !B.cine && B.co < top()) { B.coT += dt / RE() + ((B.kills || 0) - (B.coK || 0)) * .05; if (B.coT >= 1) { B.co++; B.coT = 0; } } B.coK = B.kills || 0; if (B.co >= top()) B.coT = 0; if (B.stk && !B.coS) { B.coS = 1; B.co = Math.min(top(), B.co + 1); }
     if (!B.coN0 && B.t > 16 && !B.cine && !B.over && !B.M.quiet) { B.coN0 = 1; const q = Object.values(KIND).find(k => k.un === B.id && B.id > 1); if (q && !S.ok.includes(B.id)) UI.tip(`協同攻撃「${q.n}」使用可能　${q.d}`); }
     const Q = B.SP; if (Q) { Q.t += g; if (B.over || B.cine) { B.ins = null; end(Q); } else if (g > 0) STEP[Q.k](Q, g); } if (B.ST && (B.t - B.ST.tot > 2.1 || B.over)) B.ST = null; if (B.over || B.cine) B.ins = null; helos(g);
     if (hold && !hold.k && performance.now() - hold.t > 420) { hold.k = 1; show(); } if (open) { if (!ready()) close(); else { B.coO += dt; if (B.coO < 1.2) B.sl = Math.max(B.sl, .1); if (B.coO > 6) close(); else draw(); } } if (K.I.co) { K.I.co = 0; tap(); }

@@ -187,7 +187,7 @@ Story.add(27, (K, Q, t) => {
       2: {
         goal: () => my().rl && my().rl.dead ? `残存する前衛を撃破　残り ${alive(my().w)}` : `電磁砲搭載艦を阻止　${sub()}`,
         enter(re) {
-          const B = K.B; Q.solo(); B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
+          const B = K.B; Q.solo(); B.co = Math.max(B.co || 0, 1); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
           const add = (l, g) => my().w.push(...spread(l, 2000, g));
           Q.seq([
             [re ? 4 : 1, rail], [5, () => add([['okoze', 350, -700], ['haze', -150, 500], ['ida', -100, -250]])], [20, () => K.vampire(10, -.2, 3100, { sp: .7 })],
@@ -203,7 +203,7 @@ Story.add(27, (K, Q, t) => {
           return `旗艦の護衛を撃破　護衛 ${alive(m.g)}${m.r.length ? `　右翼の敵 ${alive(m.r)}` : ''}　残り ${left()}／${ALL}`;
         },
         enter(re) {
-          const B = K.B, m = my(); Q.solo(); B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) K.cine('in', 4);
+          const B = K.B, m = my(); Q.solo(); B.co = Math.max(B.co || 0, 1); Snd.music('last', 1.5); if (re) K.cine('in', 4);
           Q.seq([
             [re ? 3 : 1, () => {
               m.g = spread([['hata', 0, -420], ['okoze', -160, 420]], 2300);

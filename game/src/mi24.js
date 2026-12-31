@@ -160,7 +160,7 @@ Story.add(24, (K, Q, t) => {
       2: {
         goal: line,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); B.stk = 1; Snd.music('fight', 1.5); if (re) { K.cine('in', 4); K.put(K.A, { x: 2100, z: 215, h: 0, v: 8 }); }
+          const B = K.B; B.co = Math.max(B.co || 0, 1); B.stk = 1; Snd.music('fight', 1.5); if (re) { K.cine('in', 4); K.put(K.A, { x: 2100, z: 215, h: 0, v: 8 }); }
           Q.seq([
             [2, () => { wave([['hata', -350, 0, { hp: 2300 }], ['hata', 550, -100, { hp: 2300 }]]); now('two'); }], [10, () => wave([['haze', -800], ['ida', 900, 60]])], [20, unload],
             [22, () => K.vampire(6, -1.2, 3000, { at: no(8), sp: .6 })], [30, () => wave([['haze', 0], ['haze', 1000]])]
@@ -172,7 +172,7 @@ Story.add(24, (K, Q, t) => {
       3: {
         goal: line,
         enter(re) {
-          const B = K.B, m = my(), A = K.A; B.co = Math.max(B.co || 0, 2); B.stk = 1; Snd.music('last', 1.5);
+          const B = K.B, m = my(), A = K.A; B.co = Math.max(B.co || 0, 1); B.stk = 1; Snd.music('last', 1.5);
           if (re) { K.cine('in', 4); K.put(A, { x: 2500, z: 330, h: .5, v: 0 }); A.out = 1; m.hero = { hit: 4 }; m.wt = 20; m.wl = W.lamp(2500, 26, 330, 230, [3.6, 1.5, .42]); }
           Q.seq([
             [.3, rescue], [3, () => { if (!tank().length) wave([['hata', 200, 0, { hp: 1900 }]]); wave([['okoze', -500, 100], ['haze', 700, 200], ['haze', -900, 250]]); }], [9, () => now('last')],

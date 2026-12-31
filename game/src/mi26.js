@@ -166,7 +166,7 @@ Story.add(26, (K, Q, t) => {
         goal: () => `揚力ノズルを破壊　残り ${jz() ? J.left : 3}`,
         enter(re) {
           const B = K.B;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           my().ph = '';
           Snd.music('fight', 1.4);
           if (re) K.cine('in', 4.6);

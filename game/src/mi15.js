@@ -183,7 +183,7 @@ Story.add(15, (K, Q, t) => {
           return `${m.on ? '停止したまま収容' : '救命いかだの近くで停止'}　${[0, 1, 3, 5][m.n]}／5 名`;
         },
         enter(re) {
-          const B = K.B, m = my(), P = K.P; m.go = 1; B.co = Math.max(B.co || 0, 2); if (re) { Q.solo(); K.cine('in', 4); }
+          const B = K.B, m = my(), P = K.P; m.go = 1; B.co = Math.max(B.co || 0, 1); if (re) { Q.solo(); K.cine('in', 4); }
           Snd.music('fight', 1.5); now('see', { brg: K.brg(m.r.x, m.r.z) });
           // 敵は 1 組ずつ、別の向きから来る。自艦へ来る組と、いかだへ行く組がある
           const a = way(m.r, P), s = re ? 3 : 0, come = (...q) => () => hunters(...q);

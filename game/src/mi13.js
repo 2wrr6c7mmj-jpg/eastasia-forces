@@ -186,7 +186,7 @@ Story.add(13, (K, Q, t) => {
         goal,
         enter(re) {
           const P = K.P, B = K.B;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           Snd.music('fight', 1.4);
           if (re) {
             K.cine('in', 4);

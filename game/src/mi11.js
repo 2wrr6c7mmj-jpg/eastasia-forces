@@ -669,7 +669,7 @@ Story.add(11, (K, Q, t) => {
             m = my(),
             f = m.f;
           m.go = 1;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           K.ms = K.ms.filter(m => m.own);
           for (const e of air()) {
             e.away = 99;

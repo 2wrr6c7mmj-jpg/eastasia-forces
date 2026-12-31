@@ -62,7 +62,7 @@ Story.add(2, (K, Q, t) => {
       2: {
         goal: line,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); if (re) { Object.assign(K.P, { x: -200, z: 300 }); K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: -260, z: -620, h: 0 }); } Snd.music('fight', 1.5);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); if (re) { Object.assign(K.P, { x: -200, z: 300 }); K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: -260, z: -620, h: 0 }); } Snd.music('fight', 1.5);
           Q.seq([
             [re ? 6 : 2, () => leave(2)], [13, () => aw()], [36, () => leave(3)], [48, () => { my().gate = Q.wave([['haze', 700, 2500], ['haze', 1050, 2600], ['ida', 380, 2700], ['okoze', 900, 2950, { hp: 700 }]], { g: near }); t.run('gate'); }],
             [68, () => air(5, 2900, -1500)], [82, () => K.vampire(6, .2, 3300, { sp: .8, at: near() })], [96, () => Q.wave([['haze', 1500, -2500], ['haze', 1900, -2300], ['ida', 1200, -2700]], { g: near })], [114, () => K.raid(6, -.6, 3000, { at: near(), sp: .7 })]

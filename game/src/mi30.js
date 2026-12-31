@@ -33,7 +33,7 @@ Story.add(30, (K, Q, t) => {
   function sirius(near) {
     const A = K.A, P = K.P; A.out = 0; A.s.root.visible = true;
     K.put(A, near ? { x: P.x - 180, z: P.z + 300, h: P.h, v: 24 } : { x: P.x - 1250, z: P.z + 620, h: -.4, v: 40 });
-    K.B.co = Math.max(K.B.co || 0, 2);
+    K.B.co = Math.max(K.B.co || 0, 1);
   }
 
   // 沈んだ後：艦橋で当直を渡し、朝の海へ

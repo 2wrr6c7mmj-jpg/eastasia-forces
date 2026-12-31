@@ -734,7 +734,7 @@ Story.add(7, (K, Q, t) => {
             e.ah = e.h;
           }
           if (!re) K.rest(0.2, 30);
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           g.sm = 1;
           const go = () => {
             g.t0 = 1;

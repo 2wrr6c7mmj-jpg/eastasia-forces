@@ -1,4 +1,4 @@
-// 作戦 17「甑海峡の一騎打ち」：島に沿って北へ抜けようとする敵隊長艦 を、夜の海峡で止める
+// 作戦 17「甑海峡の一騎打ち」：島に沿って北へ抜けようとする敵司令駆逐艦 を、夜の海峡で止める
 // 近づく → 撃ち合う → 煙幕と島の陰に隠れて北側から出てくる → 4 割まで減ると、機雷を捨てて南へ逃げる
 Story.add(17, (K, Q, t) => {
   const { W, fx, clamp, rnd, loc } = K, D = BsDuel(K, Q), NORTH = -4300, TIDE = 5.8, OUT = 0.4, MID = 0.76;
@@ -128,7 +128,7 @@ Story.add(17, (K, Q, t) => {
 
   return {
     sky: 'night', night: 1, land: ['koshiki'], cpMax: 2, lone: 1,
-    gl: { 1: ['敵隊長艦を海峡で阻止', '失敗条件　敵の北口突破'], 2: ['隠れた敵を捜索して攻撃', '残り 4 割で、敵は離脱する'] },
+    gl: { 1: ['敵司令駆逐艦を海峡で阻止', '失敗条件　敵の北口突破'], 2: ['隠れた敵を捜索して攻撃', '残り 4 割で、敵は離脱する'] },
     open(ph) {
       const P = K.P;
       K.B.my = { on: ph > 1 };
@@ -162,7 +162,7 @@ Story.add(17, (K, Q, t) => {
       const B = K.B, q = e(), m = my();
       if (!q || B.over || B.ph > 2 || m.fled) return;
       if (!m.on && !B.cine && found(q)) engage();
-      if (q.z < NORTH) return K.fail('敵隊長艦が海峡の北口を突破');
+      if (q.z < NORTH) return K.fail('敵司令駆逐艦が海峡の北口を突破');
       if (q.z < NORTH + 1000 && !m.ex) {
         m.ex = 1;
         UI.first(t.say('exit'));
@@ -191,7 +191,7 @@ Story.add(17, (K, Q, t) => {
     marks: () => {
       const q = e(), m = my(), B = K.B, l = D.marks();
       if (!q || B.ph > 2 || m.fled) return l;
-      if (!m.on) l.push({ x: q.x, z: q.z, y: 36, n: '敵隊長艦', c: '#ff9d8a', br: 1 });
+      if (!m.on) l.push({ x: q.x, z: q.z, y: 36, n: '敵司令駆逐艦', c: '#ff9d8a', br: 1 });
       if (!m.on || (q.path && !m.sl)) l.push({ x: -900, z: NORTH, y: 30, n: '北口', c: '#dcb566', a: 0.8 });
       // 島の陰にいる間は、居場所の代わりに、出てくるはずの海を示す
       if (m.sl === 'in') l.push({ x: -950, z: -1700, y: 30, n: '島の北側', c: '#dcb566', br: 1 });
@@ -201,7 +201,7 @@ Story.add(17, (K, Q, t) => {
     bar: () => (K.B.ph < 3 && e() && !my().fled ? [left() / 100, `　離脱まで ${left()} %`] : null),
     PH: {
       1: {
-        goal: () => `${my().on ? '敵隊長艦を阻止' : '敵隊長艦を追撃'}　北口まで ${Math.max(0, (e() ? e().z - NORTH : 0) / 1852).toFixed(1)} マイル`,
+        goal: () => `${my().on ? '敵司令駆逐艦を阻止' : '敵司令駆逐艦を追撃'}　北口まで ${Math.max(0, (e() ? e().z - NORTH : 0) / 1852).toFixed(1)} マイル`,
         enter() {
           Q.solo();
           Snd.music('dark');
@@ -217,11 +217,11 @@ Story.add(17, (K, Q, t) => {
         },
       },
       2: {
-        goal: () => (my().fled ? '敵は南へ離脱　追撃は不要' : my().sl === 'in' ? '敵は島陰　北側で待機' : e()?.hid ? '敵は煙幕の中　出現を待つ' : '敵隊長艦を攻撃'),
+        goal: () => (my().fled ? '敵は南へ離脱　追撃は不要' : my().sl === 'in' ? '敵は島陰　北側で待機' : e()?.hid ? '敵は煙幕の中　出現を待つ' : '敵司令駆逐艦を攻撃'),
         enter(re) {
           const B = K.B, q = e();
           Q.solo();
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           if (re) { Snd.music('duel', 1); K.cine('in', 4.4); }
           q.keep = q.max * 0.6;
           t.run('close', null, 1);

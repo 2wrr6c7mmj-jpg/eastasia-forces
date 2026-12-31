@@ -81,6 +81,11 @@ const Kit = K => {
   function solo() { const A = K.A; A.out = 1; A.s.root.visible = false; A.x = 9e5; }
   // 艦橋の絵を手前に置いて話す。終わったら f
   function scene(st, l, f, o = {}) { const P = K.P, B = K.B; B.da = o.a ?? P.h; P.s.root.visible = false; if (K.A) K.A.s.root.visible = !o.solo && !K.A.out; UI.stage(st); K.cine('deck', 1e9, { hold: 1, talk: 1, roll: t => Math.sin(t * .62) * .02 + Math.sin(t * .37) * .011 }); after(o.t ?? 1.6, () => { if (K.B !== B) return; UI.card(null); K.talk(l, () => { if (K.B !== B) return; UI.stage(0); P.s.root.visible = true; if (K.A) K.A.s.root.visible = !K.A.out; if (B.cine && B.cine.k === 'deck') B.cine = null; f && f(); }); }); }
+  // 被弾の場面：閃光と 1 秒の暗転の後、燃える自艦を外から写して、艦内の報告を聞く。at は燃えている所（船体の長さと幅に対する割合、高さ）、a は写す向き
+  function struck(l, f, o = {}) {
+    const B = K.B, P = K.P; UI.cut(); UI.stage(0); UI.white(); UI.fade(1); W.shake = 2.4; for (let i = 0; i < (o.n || 1); i++) after(i * .45, () => { Snd.play('blast', 1.6); Snd.play('hit', 1.6); }); after(.5, () => Snd.play('boom', 1.2)); P.s.root.visible = true; K.cine('burn', 1e9, { hold: 1, talk: 1, at: o.at || [[-.28, .3, 9]], a: o.a ?? 2.45 });
+    after(1, () => { if (K.B === B) UI.fade(0); }); after(1.6, () => Snd.play('alarm')); after(2, () => { if (K.B === B) K.talk(l, f); });
+  }
   // 戦いのあと：海を回りながら無線を聞いて終わる
   function calm(l, T0, o = {}) { const B = K.B; B.tEnd ||= B.t; K.sh = []; K.ms = []; K.tp = []; K.rings = []; K.I.thr = K.I.thrS = o.thr ?? .25; K.cine('orb', 1e9, { hold: 1, a0: o.a ?? rnd(6.28), o: o.o, d: o.d, y: o.y }); Snd.music(o.m ?? 'done', .8); if (o.c) { UI.card(...o.c); after(3.6, () => UI.card(null)); } const end = () => { if (K.B === B && !B.nw) K.win(0); }; after(o.c ? 3.2 : 1.4, () => T0 == null ? K.talk(l, () => after(1.2, end)) : lines(l)); if (T0 != null) after(T0, end); }
   // 沈みかけて燃えている船。動かず、敵にもねらわれない。ほかの船は、よけて通る
@@ -91,5 +96,5 @@ const Kit = K => {
   }
   // カメラの位置と、見る点（作戦の CINE の中で使う）
   const eye = (x, y, z, a, b, c) => { K.cq.set(x, y, z); K.cl.set(a, b, c); };
-  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, fort, shoreAt, mine, mate, sense, lane, solo, scene, calm, wreck, eye, mesh, put, shape, afloat };
+  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, fort, shoreAt, mine, mate, sense, lane, solo, scene, struck, calm, wreck, eye, mesh, put, shape, afloat };
 };

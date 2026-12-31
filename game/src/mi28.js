@@ -1,12 +1,12 @@
-// 作戦 28「敵隊長艦」：弾の少ない相手が、煙幕の中から突っ込んできて、近くで魚雷を撃つ。撃った後の急な舵で速力が落ちた所をねらう
-// 止めた後は、日が沈むまでに、いかだの乗員と、最後まで艦に残った隊長を助ける
+// 作戦 28「敵司令駆逐艦」：弾の少ない相手が、煙幕の中から突っ込んできて、近くで魚雷を撃つ。撃った後の急な舵で速力が落ちた所をねらう
+// 止めた後は、日が沈むまでに、いかだの乗員と、最後まで艦に残った敵の司令を助ける
 Story.add(28, (K, Q, t) => {
   const { W, fx, clamp, rnd, loc, wrap } = K, D = BsDuel(K, Q), NEAR = 620, SLOW = 4.6, SUN = 120, LAMP = 120;
   const my = () => K.B.my, e = () => D.e, dist = (a) => Math.hypot(a.x - K.P.x, a.z - K.P.z);
   // 突っ込んでくるまでは、これより下には減らない：1 回目の前、2 回目の前、砲が 1 つになってから HOLD 秒の間
   const FLOOR = [0.66, 0.36, 0.13], HOLD = 15, LEFT = ['負傷者', '救命いかだ', '救命いかだ', '救命いかだ'];
 
-  // ───────── 敵隊長艦。残りが少なくなると、砲が 1 つになり、煙幕も使わずにゆっくり近づいてくる
+  // ───────── 敵司令駆逐艦。残りが少なくなると、砲が 1 つになり、煙幕も使わずにゆっくり近づいてくる
   function hound(x, z, k = 1) {
     const q = D.spawn({
       x, z, h: Math.PI, k, hp: 8600, veil: 1, hide: 0, sink: null, dmg: 19, lob: { n: 3, r: 52, dm: 0.46, ck: 0.6 }, form: [
@@ -99,7 +99,7 @@ Story.add(28, (K, Q, t) => {
   const boss = () => (K.B.rf || []).find((r) => r.cap);
   // 次に行くいかだ：けが人のいる方が先、後は近い順。ここだけ、画面の外でも向きを出す
   const left = () => (K.B.rf || []).filter((r) => !r.ok), next = () => left().find((r) => r.nm === '負傷者') || left().sort((a, b) => dist(a) - dist(b))[0];
-  // 隊長のいかだを浮かべる所：艦のまわりで、自艦が大きく曲がらずに行ける所。間に艦をはさむ所は選ばない
+  // 司令のいかだを浮かべる所：艦のまわりで、自艦が大きく曲がらずに行ける所。間に艦をはさむ所は選ばない
   function spot(q) {
     const P = K.P, l = [];
     for (let i = 0; i < 16; i++) {
@@ -109,13 +109,13 @@ Story.add(28, (K, Q, t) => {
     }
     return l.sort((a, b) => a[0] - b[0])[0].slice(1);
   }
-  // 隊長は、乗員が全部離れてから、最後に艦を降りる
+  // 司令は、乗員が全部離れてから、最後に艦を降りる
   function captain() {
     const q = e(), P = K.P, o = K.B.rf, [x, z] = q ? spot(q) : [P.x + 420, P.z], a = q ? Math.atan2(z - q.z, x - q.x) : 0;
-    Q.rafts([[x, z, 1, { nm: '隊長', cap: 1, l: glow(x, z) }]]);
+    Q.rafts([[x, z, 1, { nm: '敵司令', cap: 1, l: glow(x, z) }]]);
     K.B.rf = [...o, ...K.B.rf];
     t.run('cap', null, 1);
-    // 日が沈んだ後でも、隊長の所へ行く時間は残す
+    // 日が沈んだ後でも、司令の所へ行く時間は残す
     my().lamp = Math.max(my().lamp, K.B.pt + 60);
     if (q) Q.cut(3.4, 1.1, (c, l, u) => { const b = a + 0.75; c.set(q.x + Math.cos(b) * (260 - u * 20), 10, q.z + Math.sin(b) * (260 - u * 20)); l.set(q.x, 16, q.z); });
     Q.at(3.6, () => D.sink());
@@ -144,7 +144,7 @@ Story.add(28, (K, Q, t) => {
   return {
     sky: 'dusk', cpMax: 2, lone: 1, need: ['L-US-cls-DDG51-III'],
     ...D.tab,
-    gl: { 1: ['敵隊長艦を阻止', '煙幕から出て魚雷を発射した直後、敵の速力が落ちる'], 2: ['漂流する乗員を救助', '9 ノット以下で救命いかだに接近'] },
+    gl: { 1: ['敵司令駆逐艦を阻止', '煙幕から出て魚雷を発射した直後、敵の速力が落ちる'], 2: ['漂流する乗員を救助', '9 ノット以下で救命いかだに接近'] },
     open(ph) {
       const P = K.P;
       // lamp：いかだの灯りが消える時刻（段階 2 の始まりからの秒）。過ぎると、いかだを見失う
@@ -164,7 +164,7 @@ Story.add(28, (K, Q, t) => {
     },
     CINE: {
       ...D.CINE,
-      // 話している相手を写す：敵隊長艦 → 逃げていく 9 隻 → 自艦
+      // 話している相手を写す：敵司令駆逐艦 → 逃げていく 9 隻 → 自艦
       face(u, C) {
         const q = e() || K.P, P = K.P, v = VW() < VH(), m = my(), f = m.fl[4];
         if (C.n !== m.cut) Object.assign(C, { n: m.cut, t0: C.t });
@@ -202,7 +202,7 @@ Story.add(28, (K, Q, t) => {
         return l;
       }
       const f = next();
-      return left().map((r) => ({ x: r.x, z: r.z, y: 9, n: r.cap ? '隊長' : `${r.nm}　${r.n} 名`, v: r.p, c: r.nm === '負傷者' || r.cap ? '#ff9d7a' : '#ffd9a0', br: r === f && !(r.p > 0) ? 1 : 0 }));
+      return left().map((r) => ({ x: r.x, z: r.z, y: 9, n: r.cap ? '敵司令' : `${r.nm}　${r.n} 名`, v: r.p, c: r.nm === '負傷者' || r.cap ? '#ff9d7a' : '#ffd9a0', br: r === f && !(r.p > 0) ? 1 : 0 }));
     },
     tag: (q) => q === e() && q.open > 0 && '速力低下',
     bar() {
@@ -224,7 +224,7 @@ Story.add(28, (K, Q, t) => {
           const m = my(), q = e();
           if (m.c === 'in') return '煙幕の中から接近中　魚雷に備える';
           if (q && q.open > 0) return `敵の速力低下　射撃の好機　残り ${Math.ceil(q.open)} 秒`;
-          return '敵隊長艦を阻止';
+          return '敵司令駆逐艦を阻止';
         },
         enter() {
           Q.solo();
@@ -240,7 +240,7 @@ Story.add(28, (K, Q, t) => {
         step() {},
       },
       2: {
-        goal: () => (boss() ? '最後に退艦した隊長を救助' : `乗員を救助　救命いかだの近くで停止　残り ${Q.raftsLeft()}`),
+        goal: () => (boss() ? '最後に退艦した敵司令を救助' : `乗員を救助　救命いかだの近くで停止　残り ${Q.raftsLeft()}`),
         enter(re) {
           const B = K.B, q = e();
           Q.solo();

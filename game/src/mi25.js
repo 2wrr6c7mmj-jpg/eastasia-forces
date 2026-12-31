@@ -117,7 +117,7 @@ Story.add(25, (K, Q, t) => {
       2: {
         goal: () => my().still ? '射撃中止　上陸部隊が港に進入' : main('高速艇の港への接近を阻止', `高速艇 ${alive(my().w)}${alive(my().f) ? `　砲台 ${alive(my().f)}` : ''}`),
         enter(re) {
-          const B = K.B, m = my(); K.M.soft = .7; B.stk = 1; B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) { K.cine('in', 4); Object.assign(K.P, { x: -350, z: 420, h: .1, v: 18 }); }
+          const B = K.B, m = my(); K.M.soft = .7; B.stk = 1; B.co = Math.max(B.co || 0, 1); Snd.music('fight', 1.5); if (re) { K.cine('in', 4); Object.assign(K.P, { x: -350, z: 420, h: .1, v: 18 }); }
           // 艇は港へまっすぐ向かい、岸壁を撃つ
           const go = l => m.w.push(...Q.wave(l.map(([id, x, z, gz]) => [id, x, z, { raid: 1, gz, side: gz > 0 ? 1 : -1, pc: 1, ...(id !== 'okoze' && { vm: 45 }) }])));
           Q.seq([

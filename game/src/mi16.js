@@ -78,7 +78,7 @@ Story.add(16, (K, Q, t) => {
       2: {
         goal: () => 'エンジンを停止させる　' + S.pips(),
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); B.stk = 1; Snd.music('last', 1.5);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); B.stk = 1; Snd.music('last', 1.5);
           if (re) { K.cine('in', 5); Q.at(5.2, () => { come(3600); my().run = 1; }); }
           Q.at(re ? 9 : 5, () => t.run('join'));
           Q.seq([[re ? 20 : 9, () => boats(['haze', 'ida', 'haze'], .5, 2000)], [62, () => boats(['ida', 'haze'], 2.4, 1900)]]);

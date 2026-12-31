@@ -99,9 +99,9 @@ Story.add(4, (K, Q, t) => {
       k = hot ? [0.5, 0.11, 0.07].map(v => v * (0.7 + 0.3 * Math.sin(K.B.t * 9))) : [0.05, 0.2, 0.32];
     for (let x = LX[0]; x < LX[1]; x += 130) if (hyp(x - c.x, LZ - c.z) < 2700) W.line(x, W.height(x, LZ) + 2.4, LZ, x + 82, W.height(x + 82, LZ) + 2.4, LZ, 2.6, ...k, 0);
   }
-  // 隊長の艦（作戦 1 で追ってきたのと同じ艦）。線へは走らず、自艦の前に出て撃ち合う。半分になると煙を張って下がる
+  // 司令駆逐艦（作戦 1 で誘導弾を撃ってきたのと同じ艦）。線へは走らず、自艦の前に出て撃ち合う。半分になると煙を張って下がる
   function hound(x, z) {
-    const e = K.foe('hound', x, z, { id: 'hound', nom: 1, n: '敵隊長艦', ace: 1, boss2: 1, h: -Math.PI / 2, R: 1000, tr: 0.24, val: 1200, act: duel, ac: 5, bc: 8 });
+    const e = K.foe('hound', x, z, { id: 'hound', nom: 1, n: '敵司令駆逐艦', ace: 1, boss2: 1, h: -Math.PI / 2, R: 1000, tr: 0.24, val: 1200, act: duel, ac: 5, bc: 8 });
     e.hp = e.max = 1500 * DF().hp;
     e.keep = e.max * 0.45;
     e.vm = 33;
@@ -140,7 +140,7 @@ Story.add(4, (K, Q, t) => {
         ]
       });
       K.SY.cloud(e, 6);
-      UI.mark('敵隊長艦　後退', 1);
+      UI.mark('敵司令駆逐艦　後退', 1);
       K.B.score += 800;
     }
   }
@@ -327,7 +327,7 @@ Story.add(4, (K, Q, t) => {
           const B = K.B,
             g = my();
           K.M.quiet = 0;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           if (!re) {
             K.rest(0.12, 20);
             g.T = Math.min(g.T, T2 + 4);
@@ -336,13 +336,13 @@ Story.add(4, (K, Q, t) => {
           runner('ケルマ級駆逐艦', x - 420, 2900, -900, 840);
           runner('ケルマ級駆逐艦', x + 620, 2900, 860, 840);
           hound(x + 80, 2750);
-          // 隊長が名乗る場面。言い終わるまで見せる
+          // 後続の 3 隻を望遠で写し、司令駆逐艦と分かるまで
           K.cine('hound', 1e9, { hold: 1 });
           Snd.music('duel', 1);
           K.after(0.15, () => {
             if (K.B !== B || !B.cine) return;
             B.cine.talk = 1;
-            UI.card('連邦海軍第 3 駆逐隊', '敵隊長艦');
+            UI.card('連邦海軍第 3 駆逐隊', '敵司令駆逐艦');
             K.after(3.6, () => UI.card(null));
             t.talk('two', () => {
               if (K.B === B && B.cine && B.cine.k === 'hound') {
@@ -376,7 +376,9 @@ Story.add(4, (K, Q, t) => {
       3: {
         goal: () => '',
         enter() {
-          Q.calm(t.say('end'), null, { c: ['0720', '徳之島西方'], a: 2.9, d: 300, y: 18 });
+          // 退く敵の最後の斉射が、艦橋の右舷と CIC の後部に当たる。艦長を失い、当直士官が指揮を継ぐ
+          const B = K.B, P = K.P; B.tEnd ||= B.t; K.sh = []; K.ms = []; K.tp = []; K.rings = []; K.I.thr = K.I.thrS = .5; K.cine('orb', 1e9, { hold: 1, talk: 1, a0: P.h + 2.7, d: P.L * 1.5, y: 18 });
+          K.after(.8, () => t.talk('fall', () => Q.struck(t.say('hitcap'), () => { UI.fade(1); K.after(1.2, () => { if (K.B !== B) return; UI.fade(0); Q.calm(t.say('end'), null, { c: ['0840', '徳之島北西'], a: 2.9, d: 300, y: 18 }); }); }, { n: 2, a: 1.1, at: [[.16, .3, 17], [.02, .1, 14]] })));
         },
         step() {}
       }

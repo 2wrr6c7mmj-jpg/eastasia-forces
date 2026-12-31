@@ -104,7 +104,7 @@ const Pad = (() => {
     for (let a = Math.floor(hd / 5) * 5 - 60; a <= hd + 60; a += 5) {
       const u = (a - hd) * pp; if (Math.abs(u) > hw) continue; g.globalAlpha = Math.min(1, (hw - Math.abs(u)) / 36 + .08);
       const l = a % 30 === 0 ? 7 : a % 10 ? 3 : 5; for (const [c, w] of [['rgba(4,12,12,.45)', 2.6], [GR, 1]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x + u, y); g.lineTo(x + u, y + l); g.stroke(); }
-      if (a % 10 === 0 && Math.abs(u) > 17) txt(g, String(((a % 360) + 360) % 360).padStart(3, '0'), x + u, y - 5, GR, F(a % 30 ? 9.5 : 10.5), 'center', 2);
+      if (a % 10 === 0 && Math.abs(u) > 25) txt(g, String(((a % 360) + 360) % 360).padStart(3, '0'), x + u, y - 5, GR, F(a % 30 ? 9.5 : 10.5), 'center', 2);
     }
     g.globalAlpha = 1; g.fillStyle = GR; g.beginPath(); g.moveTo(x, y + 10); g.lineTo(x + 3.5, y + 15); g.lineTo(x - 3.5, y + 15); g.closePath(); g.fill(); txt(g, String(Math.round(hd) % 360).padStart(3, '0'), x, y - 5, '#fff', F(14, 500));
   }

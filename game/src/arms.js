@@ -77,8 +77,8 @@ const Arms = (() => {
   // 空母：主砲の代わりに機関砲。敵艦は攻撃機が、敵機は戦闘機が受け持つ（csg.js）
   { const g = { n: '機関砲', d: '近くの小さい目標を撃つ。威力は小さい', rl: .16, k: .09, pw: .55, s: ['gl2', 'gl'], cs: 0, sm: 1, ab: .1 }, a4 = '2 機が、対艦誘導弾を 2 発ずつ撃つ。1 機で 2 回攻撃できる', a2 = '2 機が、対艦誘導弾を 2 発ずつ撃つ。1 発の威力は大きいが、1 回撃つと補給に戻る', f = '上空で待ち、敵機を撃つ。「操縦」で自分でも飛べる', h = '潜水艦の近くで待ち、短魚雷を落とす', C = (air, jet, hel, sam, d) => ({ gun: g, ssm: T17, sam: { ...ESSM, ...sam }, air: { n: air, d }, jet: { n: jet, d: f }, hel: { n: hel, d: h } }), AA = { v: '対空誘導弾', n: 'HHQ-10' }, RAM = { v: '対空誘導弾', n: 'RAM' };
     Object.assign(SPEC, { 'US-cls-CVN68': C('F/A-18E 攻撃機', 'F/A-18E 戦闘機', 'MH-60R ヘリ', {}, a4), 'CN-cls-003': C('J-15 攻撃機', 'J-35 戦闘機', 'Z-20 ヘリ', AA, a4), 'CN-cls-002': C('J-15 攻撃機', 'J-15 戦闘機', 'Z-20 ヘリ', AA, a4), 'JP-cls-izumo': C('F-35B 攻撃機', 'F-35B 戦闘機', 'SH-60K ヘリ', RAM, a2), 'US-cls-LHA6': C('F-35B 攻撃機', 'F-35B 戦闘機', 'MH-60R ヘリ', RAM, a2) }); }
-  // 主砲：1 秒あたりの威力はほぼ同じにして、間隔と 1 発の重さだけを艦級で変える。2 門の艦は 1 門あたり 6 割
-  function fit(P) { const g = P.gs = of(P).gun, L = P.s.items.filter(i => i.w && i.w.k === 'gun'); for (const i of L) i.w = { ...i.w, brl: 1, rl: g.rl, dmg: 23.4 * (i.w.cal < 100 ? .92 : 1) * g.rl * (L.length > 1 ? .62 : 1), spl: clamp(10 * Math.sqrt(g.rl), 4, 15) }; for (const i of L) i.w.dmg *= g.pw || 1; }
+  // 主砲：1 秒あたりの威力（28）はほぼ同じにして、間隔と 1 発の重さだけを艦級で変える。2 門の艦は 1 門あたり 6 割
+  function fit(P) { const g = P.gs = of(P).gun, L = P.s.items.filter(i => i.w && i.w.k === 'gun'); for (const i of L) i.w = { ...i.w, brl: 1, rl: g.rl, dmg: 28 * (i.w.cal < 100 ? .92 : 1) * g.rl * (L.length > 1 ? .62 : 1), spl: clamp(10 * Math.sqrt(g.rl), 4, 15) }; for (const i of L) i.w.dmg *= g.pw || 1; }
   const D = []; const reset = () => { D.length = 0; }, drop = (k, x, y, z, vx, vy, vz, sc) => { if (D.length < 60) D.push({ k, x, y, z, vx, vy, vz, sc, t: 0, a: rnd(6), b: rnd(6), wa: rnd(-7, 7), wb: rnd(-7, 7) }); };
   // 撃った瞬間：閃光・砲煙・反動・薬莢・音
   let gi = 0; function fire(P, i, x, y, z, ux, uz, cam) {

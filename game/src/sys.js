@@ -1,8 +1,8 @@
 // 難しさ・自艦の被害・電子戦（囮、電波妨害）。battle.js から呼ぶ
 const DFS = [
-  { n: '低', dm: .55, hp: .85, rt: 1.22, ft: .55, heal: 3, sc: .7, dc: .95, t: '敵弾の威力が低く、弾着予測から弾着までの時間が長い' },
-  { n: '標準', dm: 1, hp: 1.18, rt: 1, ft: 1, heal: 2, sc: 1, dc: .84, t: '' },
-  { n: '高', dm: 1.4, hp: 1.38, rt: .88, ft: 1.4, heal: 1, sc: 1.4, dc: .72, t: '敵弾の威力が高く、応急修理は 1 回。評定点は 1.4 倍' }];
+  { n: '低', dm: .55, hp: .85, rt: 1.22, ft: .55, heal: 3, sc: .7, dc: .95, co: 36, t: '敵弾の威力が低く、弾着予測から弾着までの時間が長い' },
+  { n: '標準', dm: 1, hp: 1.18, rt: 1, ft: 1, heal: 2, sc: 1, dc: .84, co: 42, t: '' },
+  { n: '高', dm: 1.4, hp: 1.38, rt: .88, ft: 1.4, heal: 1, sc: 1.4, dc: .72, co: 50, t: '敵弾の威力が高く、応急修理は 1 回。評定点は 1.4 倍' }];
 const DF = () => DFS[S.df ?? 1] || DFS[1];
 const Sys = K => {
   const { W, fx, clamp, rnd, wrap, mix, loc, say, chat, after, inbound, tb, brg } = K, ND = ['前部', '中部', '後部'];

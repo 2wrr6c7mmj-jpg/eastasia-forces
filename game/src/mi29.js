@@ -156,7 +156,7 @@ Story.add(29, (K, Q, t) => {
         goal: () => (Z.inside ? `結合部を破壊　残り ${Z.left} ${Z.bar()}` : '後方の水路口から再進入'),
         enter(re) {
           const B = K.B;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           Snd.music('last', 1.6);
           if (re) K.cine('aisle', 4.6);
           Q.must(t.say('half', { n: kmT() }));

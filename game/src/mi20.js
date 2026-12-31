@@ -233,7 +233,7 @@ Story.add(20, (K, Q, t) => {
       2: {
         goal: () => my().sx ? `後続船を護衛　通過 ${out()}／${my().n}` : `海峡を通過　後続船 ${my().n} 隻${my().tl == null ? '　' + tide() : ''}`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); if (re) { Q.solo(); K.cine('in', 5); } Snd.music('strait', 2);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); if (re) { Q.solo(); K.cine('in', 5); } Snd.music('strait', 2);
           Q.at(re ? 6 : 3, () => { boats([['haze', 0, 0], ['ida', -140, 160], ['haze', 60, -190], ['haze', -200, -60]], 1); Snd.music('fight', 2); });
         },
         step() {

@@ -92,7 +92,7 @@ Story.add(22, (K, Q, t) => {
       2: {
         goal: () => `尾栓が開いたら攻撃　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else Q.must(t.say('close'));
+          const B = K.B; B.co = Math.max(B.co || 0, 1); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else Q.must(t.say('close'));
           const more = l => () => my().fin || Q.wave(l);
           Q.seq([[re ? 26 : 12, () => my().fin || boats(3, -1500, 2650)], [re ? 52 : 38, more([['haze', -2500, -500], ['ida', -2400, -700], ['haze', -2650, -600]])],
             [80, more([['haze', -1600, 2800], ['ida', -1700, 2900]])]]);
