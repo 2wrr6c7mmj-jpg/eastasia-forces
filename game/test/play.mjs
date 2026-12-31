@@ -311,6 +311,8 @@ const PLAY = {
       } finally { over.delete(f); }
       await p.until(up, `${f} が届いた後に始まる`, 40);
     }
+    // よその js（SNS のアプリの中のブラウザなどが差し込む物）が読めないだけで、遊んでいる途中に開き直さないこと
+    await p.ev("(()=>{window.__same=1;const s=document.createElement('script');s.src='https://example.com/x.js';document.head.append(s)})()"); await wait(8000); if (!await p.ev('window.__same')) throw new Error('よその js が読めないだけで、開き直した');
     p.bad.length = 0; // 届かない間に、読みに行って失敗した分
     await p.tap('#bCamp'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); return p;
   },
