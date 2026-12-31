@@ -1,5 +1,6 @@
 // 空母：飛行甲板の寸法と個性、並んでいる機体、発艦と着艦。甲板の数は、立体の標識・カタパルト・昇降機の位置から取った
 const Deck = (() => {
+  const TAU = 6.28319;
   const T = THREE, { clamp, rnd, fx } = W, K = Battle.K, { wrap, mix } = K, hyp = Math.hypot, F = () => Flight, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
   // cx 立体の中心（艦尾から m）、y 甲板の高さ、cats 発艦の線 [始まり x,z, 終わり x,z]、land 着艦の中心線（x,z と角度）、vert 垂直着艦の場所、park 並べる場所 [x, z, 向き, 種類]
   const CV = {
@@ -25,8 +26,27 @@ const Deck = (() => {
   // 全 30 作戦を終えると、作戦の艦選びに空母が並ぶ
   const won = () => !!S.all || [S, S.old].some(o => o && Array.from({ length: 30 }, (_, i) => i + 1).every(i => o.ok.includes(i)));
   const PROPS = {
-    // 甲板員：色つきの上着。黄 誘導、緑 カタパルト、赤 兵装
-    ...Object.fromEntries([['cy', 11], ['cg', 12], ['cr', 10]].map(([k, c]) => [k, b => { b.box(-.13, .13, .02, .84, -.2, -.04, 28); b.box(-.13, .13, .02, .84, .04, .2, 28); b.fr(-.15, .15, -.24, .24, .84, -.17, .17, -.27, .27, 1.44, c); b.ball(0, 1.66, 0, .16, c, 1, 1.1, 1, 8, 6); b.box(.1, .18, 1.6, 1.74, -.1, .1, 16); if (k === 'cy') { b.bar([0, 1.38, .28], [.62, 1.6, .4], .06, c); b.bar([0, 1.38, -.28], [-.1, .9, -.42], .06, c); } else for (const s of [-1, 1]) b.bar([0, 1.38, s * .28], [.12, .86, s * .36], .06, c); }])),
+    // 甲板員：上着と帽体の色で係が分かる。黄 誘導、緑 射出、赤 兵装。姿勢は、合図・片膝・立ち
+    ...Object.fromEntries([['cy', 32], ['cg', 33], ['cr', 34]].map(([k, c]) => [k, b => {
+      const nv = 36, bk = 7, sk = 35, sq = Math.hypot;
+      // 2 点の間の、太さの変わる円い棒
+      const li = (p, q, r0, r1, m, n = 8) => { const d = [0, 1, 2].map(i => q[i] - p[i]), l = sq(...d), u = d.map(v => v / l), a = Math.abs(u[1]) < .9 ? [0, 1, 0] : [1, 0, 0], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; let e = X(u, a); const z = sq(...e); e = e.map(v => v / z); const f = X(u, e), ring = (o, r) => Array.from({ length: n }, (_, i) => { const t = i / n * TAU, s = Math.sin(t) * r, w = Math.cos(t) * r; return [0, 1, 2].map(j => o[j] + e[j] * w + f[j] * s); }); b.skin([ring(p, r0), ring(q, r1)], m); };
+      const ov = (y, rx, rz, x = 0) => Array.from({ length: 10 }, (_, i) => { const t = i / 10 * TAU; return [x + Math.cos(t) * rx, y, Math.sin(t) * rz]; });
+      const kn = k === 'cg', dy = kn ? -.42 : 0, lean = kn ? .1 : k === 'cy' ? .02 : 0, Y = y => y + dy;
+      // 脚と靴
+      if (kn) { li([0, Y(.92), .1], [.4, .5, .13], .095, .07, nv); li([.4, .5, .13], [.34, .1, .13], .068, .05, nv); b.box(.24, .52, 0, .1, .08, .18, bk); li([0, Y(.92), -.1], [.06, .1, -.15], .095, .072, nv); li([.06, .1, -.15], [-.36, .08, -.15], .066, .048, nv); b.box(-.46, -.34, 0, .24, -.2, -.1, bk); }
+      else for (const s of [-1, 1]) { const w = k === 'cr' ? .16 : .13, f = s * .05; li([0, .92, s * .095], [.03 + f, .5, s * w], .095, .07, nv); li([.03 + f, .5, s * w], [f - .01, .09, s * (w + .015)], .068, .05, nv); b.box(f - .1, f + .19, 0, .1, s * (w + .015) - .05, s * (w + .015) + .05, bk); }
+      // 胴と救命胴衣
+      b.skin([ov(Y(.86), .115, .165, 0), ov(Y(.98), .12, .165, lean * .2), ov(Y(1.1), .11, .15, lean * .4)], nv); b.skin([ov(Y(1.02), .135, .18, lean * .3), ov(Y(1.12), .15, .2, lean * .5), ov(Y(1.32), .165, .222, lean * .8), ov(Y(1.42), .14, .205, lean), ov(Y(1.475), .07, .1, lean)], c); b.skin([ov(Y(1.085), .162, .208, lean * .45), ov(Y(1.125), .164, .212, lean * .5)], bk);
+      for (const z of [-.1, .1]) b.box(.13 + lean * .7, .2 + lean * .7, Y(1.17), Y(1.31), z - .06, z + .06, bk); b.box(-.18 + lean * .7, -.13 + lean * .7, Y(1.16), Y(1.3), -.1, .1, bk);
+      // 首・頭・帽体・防じん眼鏡・耳当て
+      const hx = lean * 1.2 + .015, hy = Y(1.635); li([lean, Y(1.45), 0], [hx, hy - .06, 0], .055, .055, sk); b.ball(hx + .012, hy, 0, .096, sk, 1, 1.16, .88, 12, 8); b.skin([ov(hy + .01, .118, .108, hx - .006), ov(hy + .06, .121, .11, hx - .008), ov(hy + .105, .1, .092, hx - .01), ov(hy + .135, .05, .046, hx - .01)], c); b.box(hx + .075, hx + .125, hy + .0, hy + .052, -.075, .075, 3); for (const s of [-1, 1]) b.disc(hx - .005, hy - .012, s * .118 - .022, s * .118 + .022, .046, bk, 12);
+      // 腕と手袋
+      const arm = (s, e, h) => { li([lean, Y(1.4), s * .2], e, .062, .05, c); li(e, h, .05, .04, c); b.ball(h[0], h[1], h[2], .052, bk, 1, 1, 1, 8, 6); };
+      if (k === 'cy') { arm(1, [.1, 1.5, .47], [.16, 1.78, .5]); li([.16, 1.8, .5], [.18, 2.1, .49], .022, .026, 10); arm(-1, [.05, 1.33, -.49], [.2, 1.36, -.76]); li([.2, 1.36, -.78], [.3, 1.37, -1.06], .022, .026, 10); }
+      else if (kn) { arm(1, [.28, Y(1.2), .27], [.44, Y(1.02), .16]); arm(-1, [.02, Y(1.16), -.3], [.2, Y(.94), -.26]); }
+      else { arm(1, [.03, 1.14, .285], [.14, .9, .27]); arm(-1, [.02, 1.14, -.285], [.12, .9, -.27]); }
+    }])),
     jbd: b => { b.at(0, 0, 0, { rz: .92 }, b => { b.box(0, 4.3, -.12, .12, -4.6, 4.6, 5); for (let i = -2; i <= 2; i++) b.box(.2, 4.1, .12, .2, i * 1.8 - .05, i * 1.8 + .05, 7); }); for (const z of [-3, 0, 3]) b.bar([2.2, 2.6, z], [3.4, .1, z], .12, 7); },
     tug: b => { b.box(-1.5, 1.5, .35, 1.0, -.8, .8, 11); b.box(-1.4, -.4, 1.0, 1.5, -.7, .7, 11); for (const x of [-1, 1]) for (const z of [-.8, .8]) b.disc(x, .38, z - .14, z + .14, .38, 7, 10); }
   };
@@ -106,7 +126,7 @@ const Deck = (() => {
   // ───────── 毎コマ：並んでいる機体と甲板員
   function step(dt) {
     if (!cv || cv.dead) return; sync(); feed(dt); const d = hyp(W.cam.position.x - cv.x, W.cam.position.z - cv.z); if (d > 3200 || !cv.s.root.visible) return; // 艦橋の場面では、艦と一緒に甲板の物も隠す
-    const left = { ...pool }, mt = F().META; for (const s of sp) { const [x, z, h, k] = s.k, t = C.ty[k]; const kind = k === 'f' ? CSG.jt() : t; if (!kind || !(left[k] > 0)) continue; left[k]--; const p = F().TY[kind].p; if (Math.abs(x - C.cats[0][0]) < 15 && Math.abs(z - C.cats[0][1]) < 9) continue; const [X, Yy, Zz] = pt(x - C.cx, yAt(x - C.cx) + mt[p].gy, z); const a = cv.h + h / 57.2958 * -1; W.prop(F().TY[kind].heli ? p : p + 'd', X, Yy, Zz, Math.cos(a), 0, Math.sin(a), 1, 0); }
+    const left = { ...pool }, mt = F().META; for (const s of sp) { const [x, z, h, k] = s.k, t = C.ty[k]; const kind = k === 'f' ? CSG.jt() : t; if (!kind || !(left[k] > 0)) continue; left[k]--; const p = F().TY[kind].p; if (Math.abs(x - C.cats[0][0]) < 15 && Math.abs(z - C.cats[0][1]) < 9) continue; const [X, Yy, Zz] = pt(x - C.cx, yAt(x - C.cx) + mt[p].gy, z); const a = cv.h + h / 57.2958 * -1; F().parked(p, X, Yy, Zz, Math.cos(a), Math.sin(a), d); }
     if (d < 700) for (const [x, z, h, c] of crew) { if (F().me && F().me.st === 'stroke' && c === 'cy' && x > 0) { } const [X, Yy, Zz] = pt(x, C.y, z), a = cv.h + h + Math.sin(K.B.t * .8 + x) * .12; W.prop(c, X, Yy, Zz, Math.cos(a), 0, Math.sin(a), 1); } if (d < 900) { const [X, Yy, Zz] = pt(C.isl[0] - C.cx - 24, C.y, C.isl[1] - 11); W.prop('tug', X, Yy, Zz, Math.cos(cv.h), 0, Math.sin(cv.h), 1); }
   }
 

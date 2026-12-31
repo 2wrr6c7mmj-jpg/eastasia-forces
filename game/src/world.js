@@ -132,7 +132,9 @@ c*=ex*tint;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat)
 
   // ───────── 艦の塗りと質感
   const ships = new Set();
-  const PC = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [.02, .03, .038], [.72, .73, .71], [.12, .135, .145], [.74, .74, .7], [.03, .03, .032], [.42, .13, .03], [.25, .8, 1], [.6, .02, .012], [.9, .52, .02], [.04, .23, .05], [.85, .28, .33], [.28, .15, .07], [.8, .8, .77], [.018, .018, .02], [.62, .4, .06], [.15, .48, .75], [.82, .22, .02], [1, .12, .04], [.4, .12, 1], [.66, .6, .47], [.09, .11, .14], [.34, .33, .305], [.5, .67, .74], [.2, .05, .026], [.32, .43, .34], [.028, .1, .25], [.03, .19, .1], [1, .84, .56], [.4, .42, .43]];
+  const PC = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [.02, .03, .038], [.72, .73, .71], [.12, .135, .145], [.74, .74, .7], [.03, .03, .032], [.42, .13, .03], [.25, .8, 1], [.6, .02, .012], [.9, .52, .02], [.04, .23, .05], [.85, .28, .33], [.28, .15, .07], [.8, .8, .77], [.018, .018, .02], [.62, .4, .06], [.15, .48, .75], [.82, .22, .02], [1, .12, .04], [.4, .12, 1], [.66, .6, .47], [.09, .11, .14], [.34, .33, .305], [.5, .67, .74], [.2, .05, .026], [.32, .43, .34], [.028, .1, .25], [.03, .19, .1], [1, .84, .56], [.4, .42, .43],
+    // 甲板員の服：くすんだ黄・緑・赤、肌、作業ズボン
+    [.33, .21, .03], [.03, .085, .038], [.17, .02, .014], [.3, .175, .115], [.016, .023, .04]];
   const MAT_V = `attribute float kind,va;attribute vec3 tg;varying float vK,vVa;varying vec2 vUv;varying vec3 vOP,vL,vWN,vW,vON,vTg;uniform mat4 uInv;
 #include <common>
 #include <shadowmap_pars_vertex>
@@ -167,7 +169,7 @@ vec4 worldPosition2=wp;
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
 ` + GL_SKY + `uniform sampler2D uNz,uHm,uNo,uAtC,uAtN;uniform float uAt;uniform vec3 uHmS,uAmb,uDeep,uScat,uCol,uCo2;uniform vec4 uNoR;uniform vec2 uCt;uniform float uHit,uPat,uSeed,uChar,uGhost,uSel,uGam,uBare,uAir;varying float vK,vVa;varying vec2 vUv;varying vec3 vOP,vL,vWN,vW,vON,vTg;
-const vec3 PC[32]=vec3[32](${PC.map(c => `vec3(${c.map(f)})`).join(',')});
+const vec3 PC[${PC.length}]=vec3[${PC.length}](${PC.map(c => `vec3(${c.map(f)})`).join(',')});
 float hs(float n){return fract(sin(n*91.7+uSeed*17.3)*4375.5);}
 vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
 void main(){if(uCt.y!=0.&&(vL.x-uCt.x+(texture2D(uNz,vL.yz*.017).b-.5)*46.+(texture2D(uNz,vL.yz*.09).a-.5)*12.)*uCt.y>0.)discard;int k=int(vK+.5);vec3 N=vWN/max(length(vWN),1e-5),V=normalize(cameraPosition-vW);if(dot(N,V)<0.&&!gl_FrontFacing)N=-N;float dist=length(cameraPosition-vW);

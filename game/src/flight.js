@@ -63,7 +63,10 @@ const Flight = (() => {
   }).catch(e => { wt = null; throw e; });
 
   // 焼き込みの絵の付いた細かい形。その機種を初めて出す時に、裏で読む。読み終わるまでは軽い形で描く
-  const FINE = new Set(), fine = p => { if (FINE.has(p) || !META || !'fa18 f35 j15 j35 ea18 e2 kj6 mh60 sh60 z20 ya yo ab ku hi pe'.split(' ').includes(p)) return; FINE.add(p); W.hq('c-' + p, { [p]: 'g', [p + 'g']: 'gear', [p + 'l']: 'far', [p + 'r']: 'rot', [p + 't']: 'trot', [p + 'p']: 'prop' }).then(x => { if (!META[p]) META[p] = { l: x.l, w: x.w, nz: x.nz || [] }; }).catch(e => { console.warn(e); FINE.delete(p); }); };
+  const FINE = new Set(), fine = p => { if (FINE.has(p) || !META || !'fa18 f35 j15 j35 ea18 e2 kj6 mh60 sh60 z20 ya yo ab ku hi pe'.split(' ').includes(p)) return; FINE.add(p); W.hq('c-' + p, { [p]: 'g', [p + 'g']: 'gear', [p + 'l']: 'far', [p + 'r']: 'rot', [p + 't']: 'trot', [p + 'p']: 'prop', [p + 'd']: 'fold', [p + 'dl']: 'foldl' }).then(x => { if (!META[p]) META[p] = { l: x.l, w: x.w, nz: x.nz || [] }; }).catch(e => { console.warn(e); FINE.delete(p); }); };
+
+  // 甲板に並べる機体：翼を折り、脚を出した形。遠い時は軽い形
+  const parked = (p, x, y, z, dx, dz, d = 0) => { fine(p); W.prop(W.HX[p] ? p + (d > 520 ? 'dl' : 'd') : META[p].hub ? p : p + 'd', x, y, z, dx, 0, dz, 1, 0); };
 
   // ───────── 雲：飛び抜けられる綿雲。空の絵の雲とは別に、低い所へ置く
   const CN = 20, CP = 9;
@@ -334,5 +337,5 @@ const Flight = (() => {
     for (const e of foes()) { const tg = me && e === me.tg && !o; if (air(e)) tri(e.x, e.z, e.h, tg ? RED : '#e9a48e', e.T.big ? 8 : 6, tg || D9(a, e) < 9000); else { const p = M(e.x, e.z, 1); if (p) { const s = e.k === 'l' ? 8 : e.k === 'm' ? 6 : 5; mp.fillStyle = tg ? RED : '#ff8c7a'; mp.fillRect(p[0] - s, p[1] - s, s * 2, s * 2); } } } for (const m of K.ms) { const p = M(m.x, m.z); if (p) { mp.fillStyle = m.own ? GR : '#fff'; mp.fillRect(p[0] - 2.5, p[1] - 2.5, 5, 5); } } for (const m of R) if (m.tg === me && !o) { const p = M(m.x, m.z, 1); mp.fillStyle = (K.B.t * 6 | 0) % 2 ? RED : '#fff'; mp.fillRect(p[0] - 4, p[1] - 4, 8, 8); } mp.restore(); if (!o) { mp.fillStyle = GR; mp.beginPath(); mp.moveTo(140, 126); mp.lineTo(149, 151); mp.lineTo(131, 151); mp.fill(); }
   }
   const D9 = (a, e) => hyp(a.x - e.x, a.z - e.z);
-  return { TY, EY, SH, ROLE, gone, load, reset, make, player, add, foe, step, camera, sound, hush, hud, map, next, flares, asm, shot, basis, quat, at, draw, die, fight, orbit, foes, air, ty, vis, fall, IN, cam, crash, hitMe, floor, set look(v) { look = v; }, get look() { return look; }, get me() { return me; }, set me(v) { me = v; }, get A() { return A; }, get R() { return R; }, get G() { return G; }, get META() { return META; }, get jam() { return jam; }, get FL() { return FL; } };
+  return { parked, TY, EY, SH, ROLE, gone, load, reset, make, player, add, foe, step, camera, sound, hush, hud, map, next, flares, asm, shot, basis, quat, at, draw, die, fight, orbit, foes, air, ty, vis, fall, IN, cam, crash, hitMe, floor, set look(v) { look = v; }, get look() { return look; }, get me() { return me; }, set me(v) { me = v; }, get A() { return A; }, get R() { return R; }, get G() { return G; }, get META() { return META; }, get jam() { return jam; }, get FL() { return FL; } };
 })();
