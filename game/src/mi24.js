@@ -53,8 +53,8 @@ Story.add(24, (K, Q, t) => {
     Q.at(3.4, () => Q.cut(2.5, 1.15, (q, l) => { const d = m.hero, c = Math.cos(d.a), s = Math.sin(d.a); q.set(d.x - c * 118 - s * 70, 9, d.z - s * 118 + c * 70); l.set(A.x, 13, A.z); }));
   }
   function hero(dt) {
-    // 特殊攻撃の途中は、誘導弾をゆっくり近づける。着弾の場面を見せるため
-    const d = my().hero, A = K.A; if (!d || d.hit > 3) return; d.t += dt * (K.B.SP || K.B.ST ? .2 : 1); const c = Math.cos(d.a), s = Math.sin(d.a), u = K.sm(0, FLY - .6, d.t);
+    // 特殊攻撃の途中は、誘導弾をゆっくり近づける。着弾の場面を見せるため（続けて使っても、待つのは合わせて 12 秒まで）
+    const d = my().hero, A = K.A; if (!d || d.hit > 3) return; const slow = (K.B.SP || K.B.ST) && (d.wq = (d.wq || 0) + dt) < 12; d.t += dt * (slow ? .2 : 1); const c = Math.cos(d.a), s = Math.sin(d.a), u = K.sm(0, FLY - .6, d.t);
     // 射線に横腹を向けて止まる
     const go = Math.atan2(d.z - d.z0, d.x - d.x0), side = wrap(d.a + Math.PI / 2 - go) > 0 ? 1 : -1, h = u > .6 ? d.a + side * Math.PI / 2 : go;
     Object.assign(A, { hold: 1, v: 0, x: d.x0 + (d.x - d.x0) * u, z: d.z0 + (d.z - d.z0) * u });
@@ -76,7 +76,7 @@ Story.add(24, (K, Q, t) => {
     const B = K.B, A = K.A, m = my(); A.out = 1; A.s.mat.userData.u.uChar.value = .4; fx.tower(A.x, A.z, 210, .8); fx.shards(A.x, 16, A.z, 16, 60, 160); if (B.ins) B.sl = .8;
     m.wt = 0; m.wl = W.lamp(A.x, 26, A.z, 230, [3.6, 1.5, .42]); Snd.music('low', 2.5);
     B.hu = Math.max(B.hu || 0, B.t + 17); Q.at(2.6, () => Q.tell(t.say('sink')));
-    const on = () => B.SP || B.ST ? Q.at(.6, on) : K.go(3); Q.at(20, on);
+    let n = 0; const on = () => (B.SP || B.ST) && n++ < 20 ? Q.at(.6, on) : K.go(3); Q.at(20, on);
   }
   // 燃えながら、ゆっくり傾いて沈んでいく
   function sinking(dt) {

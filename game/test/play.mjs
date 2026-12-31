@@ -337,7 +337,9 @@ const PLAY = {
   },
   '30 作戦を、1 つずつまっさらなページで始める': async () => {
     const ng = [];
-    for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`); } catch (e) { ng.push(e.message); } await p.close(); }
+    for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`);
+      // 作戦の ap() は、自動操縦の試験で使う行き先。ねらいや引き金を書き換える物があるので、遊んでいる間に呼ばない
+      await p.ev(`(()=>{const M=Battle.B.M,f=M.ap;M.ap=()=>{throw new Error('作戦 ${m}：遊んでいる間に ap() を呼んだ')};try{for(let i=0;i<70&&Battle.B;i++)Battle.step(.05)}finally{M.ap=f}})()`); } catch (e) { ng.push(e.message); } await p.close(); }
     if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`);
   },
 };

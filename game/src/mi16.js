@@ -11,7 +11,7 @@ Story.add(16, (K, Q, t) => {
     wind() { if (K.B.t - (my().wd ?? -99) < 45) return; my().wd = K.B.t; UI.first(t.say('wind')); },
     // 続けて止まった時は、最後の数だけを言う
     broke(q, n) {
-      my().en = n; if (n) Q.at(1.2, () => my().en === n && Q.must(t.say('eng', { n }))); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => my().en === 2 && K.go(2));
+      my().en = n; if (n) Q.at(1.2, () => my().en === n && Q.must(t.say('eng', { n }))); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => my().en < 4 && !K.B.tEnd && K.go(2));
     },
     dead() { K.B.tEnd ||= K.B.t; Snd.music(null, 2.5); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); const B = K.B; K.after(2.4, () => K.B === B && !B.over && K.go(3)); }
   };

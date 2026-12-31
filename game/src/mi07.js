@@ -307,6 +307,7 @@ Story.add(7, (K, Q, t) => {
     );
     sc.scale.setScalar(0.01);
     my().sc = sc;
+    my().own = [m, sc];
     my().I = I;
     // 渠の中の艦は、波でも砲の反動でも揺れない
     const pl = P.s.place;
@@ -556,6 +557,10 @@ Story.add(7, (K, Q, t) => {
     close() {
       W.dock(null);
       W.flood(null);
+      for (const o of my().own || []) {
+        o.geometry.dispose();
+        o.material.dispose();
+      }
     },
     CINE: {
       // ドックと艦の向こうに桜島を見る

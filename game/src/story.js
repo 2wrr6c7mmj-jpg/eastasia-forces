@@ -10,7 +10,7 @@ const Story = (() => {
   // run と at は、ほかの無線が続いて 15 秒たっても始まらなければ捨てる（起きた事の知らせが、終わった後に流れないように）。keep を 1 にすると、遅れても必ず流す
   const add = (id, f) => Op(id, (K, Q) => {
     const s = T[id]; if (!s) throw Error('台本がない：' + id); const one = (k, v) => say(id, k, typeof v === 'function' ? v() : v), t = { s, say: one, run: (k, v, keep) => K.lines(one(k, v), keep ? 0 : 15), talk: (k, end, v) => K.talk(one(k, v), end), at: (sec, k, v, keep) => Q.at(sec, () => K.lines(one(k, v), keep ? 0 : 15)) };
-    return { n: s.n, code: `作戦 ${id}`, no: s.no, date: s.date, ob: s.ob, brf: s.brf, bf: 0, sea: { at: s.at, way: s.way, foe: s.foe, news: s.news, mid: s.mid, after: (s.after || []).map(x => /\{/.test(x) ? b => fill(x, b.my) : x), lead: s.lead }, who: s.who, ...f(K, Q, t) };
+    return { n: s.n, code: `作戦 ${id}`, no: s.no, date: s.date, ob: s.ob, brf: s.brf, bf: 0, sea: { at: s.at, way: s.way, foe: s.foe, news: s.news, mid: s.mid, after: (s.after || []).map(x => typeof x === 'string' && /\{/.test(x) ? b => fill(x, b.my) : x), lead: s.lead }, who: s.who, ...f(K, Q, t) };
   });
   return { T, WHO, write, say, add };
 })();
