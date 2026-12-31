@@ -109,7 +109,7 @@ Story.add(25, (K, Q, t) => {
         goal: () => main('湾口の敵を制圧', `敵艦 ${alive(my().e)}　砲台 ${alive(my().f)}`),
         enter() {
           Snd.music('strait'); K.M.soft = .9; K.B.stk = 1; K.cine(UI.brisk ? 'in' : 'light', UI.brisk ? 5 : 7.5);
-          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('後方に市街地がある時は、側面へ回るか、誘導弾を使用する')], [27, () => t.run('wreck')], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
+          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('後方に市街地がある時は、側面へ回るか、誘導弾を使用する')], [27, () => t.run('wreck', null, 1)], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
         },
         kill(e) { const n = alive(my().f); if (e.k === 'f' && n) t.run('fort', { n }); },
         step() { const B = K.B, n = alive(my().e) + alive(my().f); if (B.done || B.cine || B.ST || n > 2 || (n && B.pt < 105)) return; K.go(2); }
