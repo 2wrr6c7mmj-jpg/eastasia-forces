@@ -484,10 +484,10 @@ const PLAY = {
     if (r.n < 3) throw new Error(`あきさめが迎撃弾を撃たない（${r.n} 発）`); if (r.far > r.half + 12) throw new Error(`あきさめの弾が、艦の真ん中から ${r.far} m の所に出る（艦首まで ${r.half} m）`); return p;
   },
   '特殊攻撃（TOT・AW AUTO・HATS）を使う': async () => {
-    // 始まった特殊攻撃を、何も押さずに終わりまで進める。映像のカットを 1 枚ずつ写し（名前と明るさの幅）、結果の帯の中身を控える
+    // 始まった特殊攻撃を、何も押さずに終わりまで進める。映像のカットを 1 枚ずつ写し（名前と明るさの幅。計算の画面も、センサーの映像と同じく立体の側の絵に映る）、結果の帯の中身を控える
     const watch = p => p.run(() => {
       const o = {cut: []}, say = Film.result, P = Battle.P, name = X => X.o2 ? '計算の画面' : X.deep ? '水中' : X.g ? '命中' : X.cap?.a || 'カット'; Film.result = (r, t) => { o.res = {...o.res, ...r}; return say(r, t); };
-      try { for (let i = 0; i < 30; i++) { const ok = T$.pass(60, () => { P.hp = P.max; const B = Battle.B, X = B.ins; return B.over || !B.SP && !B.ST && !X && !Film.busy || X && !X.shot && X.t > .4; }), X = Battle.B.ins; if (!ok) { o.stuck = 1; break; } if (!X || X.shot) break; X.shot = 1; o.cut.push([name(X), T$.ink(24, .03, X.o2 ? 'spv' : 'gl')]); } } finally { Film.result = say; } return o;
+      try { for (let i = 0; i < 30; i++) { const ok = T$.pass(60, () => { P.hp = P.max; const B = Battle.B, X = B.ins; return B.over || !B.SP && !B.ST && !X && !Film.busy || X && !X.shot && X.t > .4; }), X = Battle.B.ins; if (!ok) { o.stuck = 1; break; } if (!X || X.shot) break; X.shot = 1; o.cut.push([name(X), T$.ink(24, .03, 'gl')]); } } finally { Film.result = say; } return o;
     });
     // k を使える相手が来て、ボタンの名前もそれに変わる所まで進める（押すと、ボタンに出ている物が始まる）
     const near = (p, k, btn = 'fS') => p.run((k, btn) => T$.pass(150, () => { const B = Battle.B; Battle.P.hp = Battle.P.max; B.co = 2; return !B.SP && !B.ST && !B.ins && Coop.best() === k && (document.getElementById(btn)?.getAttribute('aria-label') || '').includes(Coop.KIND[k].n); }), k, btn);

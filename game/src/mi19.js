@@ -62,7 +62,7 @@ Story.add(19, (K, Q, t) => {
     g.computeVertexNormals();
     const vertexShader = 'varying vec3 vP,vN;void main(){vN=normal;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}';
     const fragmentShader = `${W.GL_SKY}uniform sampler2D uNz;uniform vec3 uAmb;varying vec3 vP,vN;
-void main(){vec3 v=cameraPosition-vP;float r=length(v);v/=r;float a=texture2D(uNz,vP.xz*.009).b*.7+texture2D(uNz,vP.xz*.05).b*.5-.1;
+void main(){vec3 v=cameraPosition-vP;float r=length(v);v/=r;float a=texture2D(uNz,vP.xz*.009).b*.7+texture2D(uNz,vP.xz*.05).b*.5-.1;if(uIR>.5){gl_FragColor=vec4(vec3(irFar(.48+.12*uIRs*max(dot(normalize(vN),uSun),0.)+.1*(a-.5),r)),1.);return;}
 vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=vec4(haze(c*(uSunC*max(dot(normalize(vN),uSun),0.)*.95+uAmb),v,r),1.);}`;
     Q.put(new T.Mesh(g, new T.ShaderMaterial({ uniforms: W.U, vertexShader, fragmentShader }))).position.set(x, 0, z);
   }
