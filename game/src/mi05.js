@@ -408,7 +408,7 @@ Story.add(5, (K, Q, t) => {
           // 見張りの声と一緒に、登場の場面を出す。艦の名前が無線に出た時に、題の札を出す
           const l = t.say('see');
           l[0].push(show);
-          l[2].push(() => K.B.cine && UI.card('円形装甲艦・直径 191 m', 'カルデラ'));
+          l[2].push(() => K.B.cine && UI.card('円形装甲艦・直径 190 m', 'カルデラ'));
           K.lines(l);
           Q.at(30, show);
         },

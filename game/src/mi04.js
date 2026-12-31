@@ -268,7 +268,7 @@ Story.add(4, (K, Q, t) => {
       return [x, z, { thr: d < 160 ? 0.25 : 1 }];
     },
     // ねらっている敵には、名前の代わりに線までの距離を出す
-    tag: e => (e.run && !e.dead ? (e.blk ? `${e.n}　阻止中` : `${e.n}　阻止線まで ${(gap(e) / 1852).toFixed(1)}`) : null),
+    tag: e => (e.run && !e.dead ? (e.blk ? `${e.n}　阻止中` : `${e.n}　阻止線まで ${(gap(e) / 1852).toFixed(1)} NM`) : null),
     marks: () => [
       ...runs()
         .filter(e => e !== K.B.lock)
@@ -277,7 +277,7 @@ Story.add(4, (K, Q, t) => {
           x: e.x,
           z: e.z,
           y: 40,
-          n: e.blk ? '阻止中' : `阻止線まで ${(gap(e) / 1852).toFixed(1)}`,
+          n: e.blk ? '阻止中' : `阻止線まで ${(gap(e) / 1852).toFixed(1)} NM`,
           c: e.blk ? '#9fd4e6' : gap(e) < 800 ? '#ff7a66' : '#dcb566',
           ar: !i
         })),

@@ -8,7 +8,7 @@ const Yard = (() => {
     'JP-cls-mogami': [0, 170, 'もがみ型', '低被探知船型', 1], 'JP-cls-murasame': [0, 185, 'むらさめ型', '汎用護衛艦の船型'], 'JP-cls-hayabusa': [0, 38, 'はやぶさ型', '高速艇船型'], 'JP-cls-asagiri': [2, 150, 'あさぎり型', '幅が狭く、復原力の余裕は小さい'],
     'TW-cls-tuochiang': [3, 54, '沱江級', '双胴船型。動揺が小さい', 1], 'JP-cls-hatakaze': [4, 180, 'はたかぜ型', '前甲板が長い'], 'JP-cls-akizuki': [5, 205, 'あきづき型', '固定平面レーダーに対応する幅'], 'KR-cls-KDX-II': [6, 200, '忠武公李舜臣級', '乾舷が低く、復原力に余裕がある'],
     'US-cls-DDG51-III': [7, 290, 'アーレイ・バーク級', '幅広の船型。復原力に余裕がある'], 'CN-cls-052D': [8, 235, '052D 型', '排水量の割に建造費が低い'], 'US-cls-LCS2': [9, 210, 'インディペンデンス級', '三胴船型。甲板面積が大きい', 1], 'JP-cls-kongo': [9, 300, 'こんごう型', '大型艦橋に対応する幅'], 'JP-cls-maya': [10, 330, 'まや型', '排水量と甲板面積に余裕がある'],
-    'KR-cls-KDX-III-B2': [12, 345, '世宗大王級', '垂直発射装置 128 セルに対応する幅'], 'RU-cls-1164': [14, 340, 'スラバ級', '両舷に大型対艦誘導弾の発射筒を並べられる'], 'CN-cls-055': [16, 375, '055 型', '全長 180 m。甲板面積が大きい'], 'JP-cls-asev': [18, 450, 'イージス搭載艦（計画）', '2026 年の時点で建造中。幅 25 m'], 'US-cls-DDG1000': [20, 500, 'ズムウォルト級', '波浪貫通船型。低被探知', 1],
+    'KR-cls-KDX-III-B2': [12, 345, '世宗大王級', '垂直発射装置 88 セルに対応する幅'], 'RU-cls-1164': [14, 340, 'スラバ級', '両舷に大型対艦誘導弾の発射筒を並べられる'], 'CN-cls-055': [16, 375, '055 型', '全長 180 m。甲板面積が大きい'], 'JP-cls-asev': [18, 450, 'イージス搭載艦（計画）', '2026 年の時点で建造中。幅 25 m'], 'US-cls-DDG1000': [20, 500, 'ズムウォルト級', '波浪貫通船型。低被探知', 1],
     'f:montana': [25, 860, 'モンタナ級戦艦', '1943 年に建造中止。口径 40 cm 以上の砲塔を搭載できる', 0, 1]
   };
   // 表に無い鍵は、寸法から作る（yform.js）
@@ -212,8 +212,9 @@ const Yard = (() => {
 
   // ═════════ おまかせ：元の艦の並びをなぞり、金と重さが足りるところまで積む
   const mid = (key, r = 0) => { const s = stamp(key, r, 1); return (s.x0 + s.x1) / 2; };
-  // いちばん近い、置ける所
-  function spot(K, h, key, x0, z0, r = 0, m = 0, reach = 400) { const L = K.H.d.L, it = ITEM[key]; let best = null; for (let n = 0; n < reach; n++) { const x = Math.round((x0 + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * .5) * 2) / 2; if (Math.abs(x) > L * .5) { if (n > L * 2.2) break; continue; } const wz = wzOf(h, key, x); for (const z of Array.isArray(z0) ? z0 : [z0]) { const a = test(K, key, x, z, r, wz); if (a.err) continue; if (m && test(K, key, x, -z, (4 - r) % 4, wz).err) continue; if (it.c === 'gun') { const G = geoOf(it), q = arcs(K, 999, x, a.y, z, it, G), o = q.reduce((s, v) => s + v, 0); if (o < (it.fix ? 5 : 40)) { if (!best || o > best[5]) best = [key, x, z, r, m, o]; continue; } } return [key, x, z, r, m]; } } return best ? best.slice(0, 5) : null; }
+  // いちばん近い、置ける所。重い砲と垂直発射装置は甲板の上を先に探し、艦橋などの屋根は、ほかに無い時だけ使う
+  const rise = (K, x, z, y) => { const { nz, cx, cz, F } = K.H; return y - F[(Math.round(x / C) + cx) * nz + Math.round(z / C) + cz]; };
+  function spot(K, h, key, x0, z0, r = 0, m = 0, reach = 400) { const L = K.H.d.L, it = ITEM[key], low = !it.blk && !it.hou && (it.c === 'gun' && it.m > 12 || it.cell); let best = null, roof = null; for (let n = 0; n < reach; n++) { const x = Math.round((x0 + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * .5) * 2) / 2; if (Math.abs(x) > L * .5) { if (n > L * 2.2) break; continue; } const wz = wzOf(h, key, x); for (const z of Array.isArray(z0) ? z0 : [z0]) { const a = test(K, key, x, z, r, wz); if (a.err) continue; if (m && test(K, key, x, -z, (4 - r) % 4, wz).err) continue; if (low && rise(K, x, z, a.y) > 2.6) { roof ||= [key, x, z, r, m]; continue; } if (it.c === 'gun') { const G = geoOf(it), q = arcs(K, 999, x, a.y, z, it, G), o = q.reduce((s, v) => s + v, 0); if (o < (it.fix ? 5 : 40)) { if (!best || o > best[5]) best = [key, x, z, r, m, o]; continue; } } return [key, x, z, r, m]; } } return best ? best.slice(0, 5) : roof; }
   const side = (h, x, w = 1.6) => { const b = beam(h, x, 6) / 2; return [b - w, b - w - 1, b - w - 2.5, b * .6].map(v => Math.round(v * 2) / 2).filter(v => v > 1.4); };
   // 装備を載せる既定の場所。種類ごとに探し始める位置を決めて、置ける所を返す。どこにも無ければ null
   function seek(R, key, Q = solve(R)) {

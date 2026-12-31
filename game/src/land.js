@@ -1,6 +1,6 @@
 // 実際の海岸線から作った陸地。形は m/ld-*.webp：赤＝高さの平方根、緑＝海岸線までの距離、青＝崖の多さ
 const Land = (() => {
-  const T = THREE, { U, clamp } = W, SM = 2400, C = {}; let J = null, on = null, tx = null, mat = null, map = null;
+  const T = THREE, { U, clamp } = W, SM = 2400, C = {}; let J = null, on = null, tx = null, mat = null, map = {};
   Object.assign(U, { uLdT: { value: null }, uLdR: { value: new T.Vector4() }, uLdC: { value: new T.Vector4(1e4, 1, 1, 1) } });
   const need = n => C[n] ||= (async () => {
     J ||= await fetch(asset('m/land.json')).then(r => { if (!r.ok) throw Error('land'); return r.json(); }); const o = J[n]; if (!o) throw Error('陸地がない：' + n);
@@ -34,7 +34,7 @@ vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl
     m.position.set(x, 0, z); W.scene.add(m); on.m = m; on.g = g;
     tx = new T.DataTexture(new Uint8Array(D.buffer.slice(0)), N, N, T.RGBAFormat); tx.magFilter = tx.minFilter = T.LinearFilter; tx.needsUpdate = true; U.uLdT.value = tx; U.uLdR.value.set(x, z, 1 / (2 * half), 1); U.uLdC.value.set(...(o.look || [1e4, 1, 1, 1])); return on;
   }
-  function close() { if (!on) return; W.scene.remove(on.m); for (const q of on.m.children) q.geometry.dispose(); tx.dispose(); map = null; U.uLdT.value = null; U.uLdR.value.w = 0; on = tx = null; }
+  function close() { if (!on) return; W.scene.remove(on.m); for (const q of on.m.children) q.geometry.dispose(); tx.dispose(); map = {}; U.uLdT.value = null; U.uLdR.value.w = 0; on = tx = null; }
   // 作戦が地形の高さを変える。f(x, z, 今の高さ) が新しい高さを返す。頂点と法線は 25 枚が分け合うので、元の 1 枚で計算し直す
   function mold(f) { const p = on.g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, f(p.getX(i) + on.x, p.getZ(i) + on.z, p.getY(i))); p.needsUpdate = true; on.g.computeVertexNormals(); for (const q of on.m.children) q.geometry.boundingSphere.radius += 60; }
   // 船を海へ戻す。艦首・艦尾・中央で見て、入り込んだ深さを返す
@@ -59,6 +59,11 @@ vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl
   // 陸の中や岸のすぐ近くなら、近い海へずらす
   function sea(x, z, m = 90) { if (!on) return [x, z]; for (let i = 0; i < 60 && sd(x, z) > -m; i++) { const [a, b] = grad(x, z), q = Math.max(24, sd(x, z) + m); x -= a * q; z -= b * q; } return [x, z]; }
   // 地図に重ねる陸の形
-  function pic() { if (!on) return null; if (map) return map; const N = on.n, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), I = g.createImageData(N, N); for (let i = 0; i < N * N; i++) { const s = on.S[i]; I.data[i * 4] = 169; I.data[i * 4 + 1] = 240; I.data[i * 4 + 2] = 207; I.data[i * 4 + 3] = s > 0 ? s < on.px * 1.3 ? 210 : 66 : 0; } g.putImageData(I, 0, 0); return map = c; }
+  // 海岸からの距離の格子を細かく補間して描く（格子のままだと、海岸線が階段に見える）
+  function pic(m = 4) {
+    if (!on) return null; if (map[m]) return map[m]; const { n: N, S, px } = on, M = N * m, r = N / M, c = document.createElement('canvas'); c.width = c.height = M; const g = c.getContext('2d'), I = g.createImageData(M, M), O = I.data, w = px * .42;
+    for (let y = 0; y < M; y++) { const v = Math.min(N - 1.001, Math.max(0, (y + .5) * r - .5)), j = v | 0, b = v - j, a0 = j * N; for (let x = 0; x < M; x++) { const u = Math.min(N - 1.001, Math.max(0, (x + .5) * r - .5)), i = u | 0, a = u - i, k = a0 + i, s = (S[k] * (1 - a) + S[k + 1] * a) * (1 - b) + (S[k + N] * (1 - a) + S[k + N + 1] * a) * b, l = Math.max(0, 1 - Math.abs(s) / w), q = (y * M + x) * 4; O[q] = 169; O[q + 1] = 226; O[q + 2] = 214; O[q + 3] = Math.max(s > 0 ? 62 : 0, 235 * Math.min(1, l * 1.7)); } }
+    g.putImageData(I, 0, 0); return map[m] = c;
+  }
   return { push, steer, block, hid, sea, pic, mold, need: async n => { const o = await need(n); C[n].v = o; return o; }, open, close, sd, y, grad, get on() { return on; } };
 })();

@@ -95,23 +95,23 @@ const App = (() => {
 
   function give() {
     const { dlg, H, P, acts, B, toast } = UI.yd, a = el('textarea', { className: 'yin yta', readOnly: true, value: '', 'aria-label': 'データのコード' });
-    dlg(H('データの書き出し'), P('このコードをコピーし、移行先の「読み込み」に貼り付ける。作戦の進行状況、建造費、設計、設定を含む。'), a, acts(B('戻る', win), B('コピー', async () => { try { await navigator.clipboard.writeText(a.value); toast('コピー完了'); } catch { a.focus(); a.select(); toast('選択した文字を長押しし、コピーする'); } }, 'pri')));
+    dlg(H('データの書き出し'), P('このコードをコピーし、移行先の「読み込み」に貼り付けてください。作戦の進行状況、建造費、設計、設定を含みます。'), a, acts(B('戻る', win), B('コピー', async () => { try { await navigator.clipboard.writeText(a.value); toast('コピーしました'); } catch { a.focus(); a.select(); toast('選択した文字を長押しでコピー'); } }, 'pri')));
     write().then(t => { a.value = t; });
   }
   function get() {
-    const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': 'データのコード' }), m = P('書き出したコードを貼り付ける。現在のデータは、読み込んだデータに置き換わる。');
+    const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': 'データのコード' }), m = P('書き出したコードを貼り付けてください。現在のデータは、読み込んだデータに置き換わります。');
     const go = B('読み込み', async () => {
       go.disabled = true; Wrap.put(m, '読み込み中'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (!a.isConnected) return; /* 途中で「戻る」を押した */ if (n) return take(n);
-      go.disabled = false; Wrap.put(m, net ? '艦の形を読み込めない。通信状態を確認し、もう一度押す。' : 'コードを読み取れない。途中で切れていないかを確認し、もう一度貼り付ける。'); Snd.play('ng');
+      go.disabled = false; Wrap.put(m, net ? '艦の形を読み込めませんでした。通信状態を確認し、もう一度押してください。' : 'コードを読み取れません。途中で切れていないかを確認し、もう一度貼り付けてください。'); Snd.play('ng');
     }, 'pri');
     dlg(H('データの読み込み'), m, a, acts(B('戻る', win), go)); a.focus();
   }
 
   // ───── 画面
-  const HOW = () => home() ? 'ホーム画面から起動中。' : ask ? 'ホーム画面に追加すると、全画面で起動する。'
-    : /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ブラウザの共有ボタンから「ホーム画面に追加」を選択する。全画面で起動する。進行状況は引き継がれないため、下の「書き出し」で移行する。'
-      : 'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選択する。全画面で起動する。';
-  const BAD = { old: '新しい版が公開されている。再読み込みの後、もう一度ダウンロードする。', full: '端末の空き容量が不足している。空きを確保してもう一度押すと、続きから再開する。', net: '通信が中断した。もう一度押すと、続きから再開する。' };
+  const HOW = () => home() ? 'ホーム画面から起動中です。' : ask ? 'ホーム画面に追加すると、全画面で起動します。'
+    : /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ブラウザの共有ボタンから「ホーム画面に追加」を選択してください。全画面で起動します。進行状況は引き継がれないため、下の「書き出し」で移行してください。'
+      : 'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選択してください。全画面で起動します。';
+  const BAD = { old: '新しい版が公開されています。再読み込みの後、もう一度ダウンロードしてください。', full: '端末の空き容量が不足しています。空きを確保してもう一度押すと、続きから再開します。', net: '通信が中断しました。もう一度押すと、続きから再開します。' };
   function win() {
     const { dlg, H, P, acts, B } = UI.yd, h3 = t => el('h3', { className: 'dh', textContent: t }), row = (...b) => el('div', { className: 'acts apr' }, ...b.filter(Boolean));
     const st = el('p', { textContent: '確認中' }), again = B('再読み込み', () => location.reload()), go = B('全データをダウンロード', async () => { if (job) return; const bad = await fill(); if (draw) await draw(bad); });
@@ -120,15 +120,15 @@ const App = (() => {
     const me = draw = async bad => {
       if (draw !== me) return;
       if (job) { go.hidden = false; go.disabled = true; again.hidden = true; return Wrap.put(st, `ダウンロード中　${mb(job[0])}／${mb(job[1])} MB`); }
-      let L; try { L = await left(); } catch { go.hidden = true; return Wrap.put(st, 'この端末では、データを保存できない。'); }
+      let L; try { L = await left(); } catch { go.hidden = true; return Wrap.put(st, 'この端末では、データを保存できません。'); }
       if (job || draw !== me) return; const a = sum(list()), n = sum(L); go.disabled = false; go.hidden = !n || bad === 'old'; again.hidden = bad !== 'old';
-      Wrap.put(st, bad ? BAD[bad] : n ? `全 ${mb(a)} MB のうち ${mb(a - n)} MB を端末に保存済み。全データをダウンロードすると、圏外でも使用できる。` : `全データ（${mb(a)} MB）を端末に保存済み。圏外でも使用できる。更新があった場合は、変更分だけを自動でダウンロードする。`);
+      Wrap.put(st, bad ? BAD[bad] : n ? `全 ${mb(a)} MB のうち ${mb(a - n)} MB を端末に保存済みです。全データをダウンロードすると、圏外でも使用できます。` : `全データ（${mb(a)} MB）を端末に保存済みです。圏外でも使用できます。更新があった場合は、変更分だけを自動でダウンロードします。`);
     };
     const bak = kept();
     dlg(H('端末への保存・データの引き継ぎ'),
       ...(can ? [h3('ホーム画面への追加'), P(HOW()), ask && !home() ? row(B('ホーム画面に追加', async () => { const e = ask; ask = null; e.prompt(); await e.userChoice.catch(() => { }); win(); })) : null, h3('端末への保存'), st, row(go, again)] : []),
-      h3('データの引き継ぎ'), P('進行状況は、この端末のこのブラウザにだけ保存されている。'), row(B('書き出し', give), B('読み込み', get)),
-      bak ? P('読み込み前のデータを 1 件保管している。押すと、現在のデータと入れ替わる。もう一度押すと元に戻る。') : null, bak ? row(B('読み込み前に戻す', () => take(bak))) : null,
+      h3('データの引き継ぎ'), P('進行状況は、この端末のこのブラウザにだけ保存されています。'), row(B('書き出し', give), B('読み込み', get)),
+      bak ? P('読み込み前のデータを 1 件保管しています。押すと、現在のデータと入れ替わります。もう一度押すと元に戻ります。') : null, bak ? row(B('読み込み前に戻す', () => take(bak))) : null,
       acts(B('戻る', () => UI.yd.sound())));
     if (can) me();
   }

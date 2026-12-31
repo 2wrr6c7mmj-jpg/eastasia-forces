@@ -16,7 +16,7 @@ Story.add(1, (K, Q, t) => {
   const front = () => my().front.filter(e => !e.dead && !e.gone).length, left = () => Math.max(0, GOAL + K.P.z);
   // 艦橋の場面から、いきなり真っ暗になる。声だけが残る
   function hit() {
-    UI.cut(); UI.stage(0); UI.white(); UI.fade(1); W.shake = 2.4; Snd.play('blast', 1.6); Snd.play('hit', 1.6); K.after(.5, () => Snd.play('boom', 1.2)); K.after(1.7, () => Snd.play('alarm'));
+    UI.cut(); UI.stage(0); UI.white(); UI.fade(1); K.cine('deck', 1e9, { hold: 1, talk: 1 }); W.shake = 2.4; Snd.play('blast', 1.6); Snd.play('hit', 1.6); K.after(.5, () => Snd.play('boom', 1.2)); K.after(1.7, () => Snd.play('alarm'));
     K.after(2.3, () => t.talk('dark', () => { UI.fade(0); fight(); }));
   }
   function fight() {

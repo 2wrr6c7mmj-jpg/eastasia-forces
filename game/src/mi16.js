@@ -47,7 +47,7 @@ Story.add(16, (K, Q, t) => {
         Q.eye(P.x - Math.cos(a - .5) * 74, 21 - u * 2, P.z - Math.sin(a - .5) * 74, P.x + Math.cos(a) * 900, 30, P.z + Math.sin(a) * 900);
       }
     },
-    cineEnd(k) { if (k === 'isle') K.cine('in', 4.4); if (k === 'far') { K.cine('slei', 6.2); UI.card('地面効果機・翼幅 304 m', 'クレイドル'); my().run = 1; } },
+    cineEnd(k) { if (k === 'isle') K.cine('in', 4.4); if (k === 'far') { K.cine('slei', 6.2); UI.card('地面効果翼機・翼幅 300 m', 'クレイドル'); my().run = 1; } },
     tick(dt) {
       S.step(dt); const B = K.B, m = my(), e = S.e, q = S.pass();
       if (q && !B.cine) track(e, q);
