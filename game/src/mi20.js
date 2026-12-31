@@ -233,7 +233,7 @@ Story.add(20, (K, Q, t) => {
       2: {
         goal: () => my().sx ? `後続船を護衛　通過 ${out()}／${my().n}` : `海峡を通過　後続船 ${my().n} 隻${my().tl == null ? '　' + tide() : ''}`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); if (re) { Q.solo(); K.cine('in', 5); } Snd.music('strait', 2);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); if (re) { Q.solo(); K.cine('in', 5); } Snd.music('strait', 2);
           Q.at(re ? 6 : 3, () => { boats([['haze', 0, 0], ['ida', -140, 160], ['haze', 60, -190], ['haze', -200, -60]], 1); Snd.music('fight', 2); });
         },
         step() {
@@ -255,7 +255,7 @@ Story.add(20, (K, Q, t) => {
           ships().forEach((f, i) => {
             const d = 210 + (i >> 1) * GAP, w = i % 2 ? OFF : -OFF; Object.assign(f, { free: 1, h, v: 9, vm: 9, path: null, x: P.x - c * d - s * w, z: P.z - s * d + c * w });
           });
-          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['2055', 'トカラ海峡の南'], a: 1.76, d: innerWidth < innerHeight ? 270 : 210, y: 38, thr: .45 });
+          UI.cut(); m.n = ships().length; Q.calm(t.say('end', { n: m.n }), null, { c: ['2055', 'トカラ海峡の南'], a: 1.76, d: VW() < VH() ? 270 : 210, y: 38, thr: .45 });
         },
         step() { }
       }

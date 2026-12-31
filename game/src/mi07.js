@@ -694,10 +694,10 @@ Story.add(7, (K, Q, t) => {
             [
               14,
               () => {
-                tell('north', () => Q.at(1, () => tell('plane.0')));
                 wing(6, -1.05, 2600, 0.8);
               }
             ],
+            [19, () => tell('north', () => Q.at(1, () => tell('plane.0')))],
             [20, () => raid(5, 0.55, 0.3, 1)],
             [25, () => wing(6, 0.35, 2500, 0.5)],
             [33, () => wing(7, -0.3, 2600, 0.5)],
@@ -734,7 +734,7 @@ Story.add(7, (K, Q, t) => {
             e.ah = e.h;
           }
           if (!re) K.rest(0.2, 30);
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           g.sm = 1;
           const go = () => {
             g.t0 = 1;
@@ -838,14 +838,14 @@ Story.add(7, (K, Q, t) => {
             g.wl = Math.max(g.wl, -7);
             K.cine('fill', 1e9, { hold: 1, talk: 1 });
             Snd.music('morning', 2);
-            K.talk(l.slice(0, 1), () =>
+            K.talk(l.slice(0, 2), () =>
               K.after(1.6, () => {
                 UI.fade(1);
                 K.after(1.6, () => {
                   if (K.B !== B) return;
                   B.cine = null;
                   UI.fade(0);
-                  Q.scene('emp', l.slice(1), () => K.win(0), { a: -0.66, t: 2.2 });
+                  Q.scene(l.slice(2), () => K.win(0), { a: -0.66, t: 2.2 });
                   UI.card('1605', '鹿児島造船所');
                 });
               })

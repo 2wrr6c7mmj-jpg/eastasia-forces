@@ -107,7 +107,7 @@ Story.add(21, (K, Q, t) => {
       2: {
         goal: () => left() ? `補給船を撃沈　残り ${left()}　${hull()}` : `スレッジを破壊　残り ${pct()} %`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { wait(); K.cine('in', 5); }
+          const B = K.B; B.co = Math.max(B.co || 0, 1); Snd.music('last', 1.5); if (re) { wait(); K.cine('in', 5); }
           Q.seq([[re ? 7 : 2, () => boats([['haze', 200, -1100], ['ida', 400, -1250], ['haze', 50, -1300], ['ida', 300, -1500]], 1)],
             [38, () => left() > 1 && boats([['haze', -200, -1100], ['ida', -350, -1000], ['haze', -100, -1250]])]]);
         },
@@ -118,7 +118,7 @@ Story.add(21, (K, Q, t) => {
         // 山の上の集落の下に、艦を寄せる
         enter() {
           const P = K.P; for (const f of K.E) if (!f.dead) Object.assign(f, { tru: 1, act: null, g: [] }); K.put(P, { x: 40, z: 560, h: 2.5, v: 4 }); K.A.out = 0;
-          UI.cut(); Q.calm(t.say('end'), null, { c: ['0830', '大島海峡'], a: -1.12, d: innerWidth < innerHeight ? 300 : 240, y: 24, thr: .1 });
+          UI.cut(); Q.calm(t.say('end'), null, { c: ['0830', '大島海峡'], a: -1.12, d: VW() < VH() ? 300 : 240, y: 24, thr: .1 });
         },
         step() { }
       }

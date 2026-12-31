@@ -4,6 +4,7 @@ Story.add(26, (K, Q, t) => {
   const { W, clamp, rnd } = K, J = BsJiz(K, Q), LEAD = 6, WIN = 8.5;
   // 戦闘機がねらう順。番号は 0 から（2 は 3 番エンジン）。最後は 2 つ同時
   const ORD = [[2], [1], [3, 0]];
+  const now = (k, v) => UI.first(t.say(k, v)); // ほかの無線より先に出す
   const my = () => K.B.my, jz = () => J.e, alive = (i) => jz() && jz().eng[i].hp > 0;
   const name = (l) => l.map((i) => i + 1).sort().join('・') + ' 番エンジン';
 
@@ -14,7 +15,7 @@ Story.add(26, (K, Q, t) => {
       auto: low ? 1 : 0, shut: 1, only: [], lead: 1, eng: 1950, lift: 1750, turn: 8.5, open: 8.2,
       first: 11, away: 13, bombs: 8, rows: 2, drones: 4, gap: [15, 23], cap: [7, 3], gun: 5.2, gun1: 6.5, fan: 3, on: {
         bomb: () => { if (K.B.t - (my().bm ?? -99) > 24) { my().bm = K.B.t; t.run('bomb', null, 1); } },
-        wing: (n) => { if (K.B.t - (my().wg ?? -99) > 50) { my().wg = K.B.t; t.run('wing', { n }); } },
+        wing: (n) => { if (K.B.t - (my().wg ?? -99) > 50) { my().wg = K.B.t; now('wing', { n }); } },
         broke: (q, n) => { if (n) t.run(q.eng ? 'eng' : 'vent', { n }, 1); if (q.eng) hit(); },
         half: () => K.after(1.6, () => K.go(2)),
         dead: () => { K.B.fin = 1; K.after(0.4, () => K.go(3)); },
@@ -36,7 +37,7 @@ Story.add(26, (K, Q, t) => {
     }
     // 2 回目と 3 回目は、次にねらうエンジンを知らせる
     const key = l.join();
-    if (m.l0 && key !== m.l0 && m.nx < 2) t.run('next.' + m.nx++);
+    if (m.l0 && key !== m.l0 && m.nx < 2) now('next.' + m.nx++);
     m.l0 = key;
     Snd.play('ping', 0.6);
     // 弾が当たるのは、呼んでから 2.7 秒後
@@ -76,7 +77,7 @@ Story.add(26, (K, Q, t) => {
     K.raid(n, a, 3000, { sp: 0.6, gap: 0.45, f: 0.2 });
     if (!my().sh) {
       my().sh = 1;
-      t.run('shore', { tb: K.tb(P.x + Math.cos(a) * 3000, P.z + Math.sin(a) * 3000), n });
+      now('shore', { tb: K.tb(P.x + Math.cos(a) * 3000, P.z + Math.sin(a) * 3000), n });
     }
   }
 
@@ -166,7 +167,7 @@ Story.add(26, (K, Q, t) => {
         goal: () => `揚力ノズルを破壊　残り ${jz() ? J.left : 3}`,
         enter(re) {
           const B = K.B;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           my().ph = '';
           Snd.music('fight', 1.4);
           if (re) K.cine('in', 4.6);

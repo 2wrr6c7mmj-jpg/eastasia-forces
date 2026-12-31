@@ -109,7 +109,7 @@ Story.add(25, (K, Q, t) => {
         goal: () => main('湾口の敵を制圧', `敵艦 ${alive(my().e)}　砲台 ${alive(my().f)}`),
         enter() {
           Snd.music('strait'); K.M.soft = .9; K.B.stk = 1; K.cine(UI.brisk ? 'in' : 'light', UI.brisk ? 5 : 7.5);
-          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('後方に市街地がある時は、側面へ回るか、誘導弾を使用する')], [27, () => t.run('wreck')], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
+          Q.seq([[1, () => t.run('go', null, 1)], [16, () => UI.tip('後方に市街地がある時は、側面へ回るか、誘導弾を使用する')], [27, () => t.run('wreck', null, 1)], [52, () => Q.wing(3, 1800, -2300, K.P)]]);
         },
         kill(e) { const n = alive(my().f); if (e.k === 'f' && n) t.run('fort', { n }); },
         step() { const B = K.B, n = alive(my().e) + alive(my().f); if (B.done || B.cine || B.ST || n > 2 || (n && B.pt < 105)) return; K.go(2); }
@@ -117,7 +117,7 @@ Story.add(25, (K, Q, t) => {
       2: {
         goal: () => my().still ? '射撃中止　上陸部隊が港に進入' : main('高速艇の港への接近を阻止', `高速艇 ${alive(my().w)}${alive(my().f) ? `　砲台 ${alive(my().f)}` : ''}`),
         enter(re) {
-          const B = K.B, m = my(); K.M.soft = .7; B.stk = 1; B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) { K.cine('in', 4); Object.assign(K.P, { x: -350, z: 420, h: .1, v: 18 }); }
+          const B = K.B, m = my(); K.M.soft = .7; B.stk = 1; B.co = Math.max(B.co || 0, 1); Snd.music('fight', 1.5); if (re) { K.cine('in', 4); Object.assign(K.P, { x: -350, z: 420, h: .1, v: 18 }); }
           // 艇は港へまっすぐ向かい、岸壁を撃つ
           const go = l => m.w.push(...Q.wave(l.map(([id, x, z, gz]) => [id, x, z, { raid: 1, gz, side: gz > 0 ? 1 : -1, pc: 1, ...(id !== 'okoze' && { vm: 45 }) }])));
           Q.seq([

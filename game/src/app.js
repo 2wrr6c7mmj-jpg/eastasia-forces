@@ -69,7 +69,7 @@ const App = (() => {
     if (o.v === 3) o = { ...o, v: 4, old: o.ok.length ? { ok: o.ok, bs: o.bs } : null, ok: [], bs: {}, sb: {}, hb: [0, 0], seen1: 0 };
     if (o.v !== S.v) return null;
     const r = { v: S.v, vfix: S.vfix, vv: 0, id: ship(o.id) || 'JP-cls-maya', ok: idOk(o.ok), bs: marks(o.bs), sb: marks(o.sb), hb: [0, 1].map(i => num(arr(o.hb)[i], 0, 1e6, 0)), df: num(o.df, 0, 2, 1) | 0, gq: num(o.gq, 0, 2, 1) | 0, vm: num(o.vm, 0, 1, .8), vs: num(o.vs, 0, 1, .9), yd: [] };
-    for (const k in o) if (/^(all|land|spm|bn|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut1?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
+    for (const k in o) if (/^(all|land|spm|bn|mc|li|ls|cvn|cvt|ys|yt|tj|o4|tut[12]?|seen\d{1,2})$/.test(k)) r[k] = num(o[k] === true ? 1 : o[k], 0, 99, 0);
     if (o.bv) r.bv = marks(o.bv);
     if (o.old) r.old = { ok: idOk(o.old.ok), bs: marks(o.old.bs) };
     if (o.mine) r.mine = arr(o.mine).slice(0, 15).map(p => [0, 1].map(i => num(arr(p)[i], -2e4, 2e4, 0)));
@@ -94,41 +94,41 @@ const App = (() => {
   const kept = () => { try { return JSON.parse(localStorage.getItem(BAK)); } catch { return null; } };
 
   function give() {
-    const { dlg, H, P, acts, B, toast } = UI.yd, a = el('textarea', { className: 'yin yta', readOnly: true, value: '', 'aria-label': '進み具合のコード' });
-    dlg(H('進み具合を書き出す'), P('この文字を写して、移す先で「読み込む」に貼る。作戦、建造費、造った艦、設定が全部入っている。'), a, acts(B('戻る', win), B('写す', async () => { try { await navigator.clipboard.writeText(a.value); toast('写した'); } catch { a.focus(); a.select(); toast('選んだ文字を、長押しで写す'); } }, 'pri')));
+    const { dlg, H, P, acts, B, toast } = UI.yd, a = el('textarea', { className: 'yin yta', readOnly: true, value: '', 'aria-label': 'データのコード' });
+    dlg(H('データの書き出し'), P('このコードをコピーし、移行先の「読み込み」に貼り付けてください。作戦の進行状況、建造費、設計、設定を含みます。'), a, acts(B('戻る', win), B('コピー', async () => { try { await navigator.clipboard.writeText(a.value); toast('コピーしました'); } catch { a.focus(); a.select(); toast('選択した文字を長押しでコピー'); } }, 'pri')));
     write().then(t => { a.value = t; });
   }
   function get() {
-    const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': '進み具合のコード' }), m = P('書き出した文字を、ここに貼る。いまの進み具合は、読み込んだ物に入れ替わる。');
-    const go = B('読み込む', async () => {
-      go.disabled = true; Wrap.put(m, '読み込んでいる'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (!a.isConnected) return; /* 途中で「戻る」を押した */ if (n) return take(n);
-      go.disabled = false; Wrap.put(m, net ? '艦の形を読めなかった。電波の良い所で、もう一度押す。' : '読めない。文字が途中で切れていないか確かめて、もう一度貼る。'); Snd.play('ng');
+    const { dlg, H, P, acts, B } = UI.yd, a = el('textarea', { className: 'yin yta', placeholder: 'FIBS1-…', 'aria-label': 'データのコード' }), m = P('書き出したコードを貼り付けてください。現在のデータは、読み込んだデータに置き換わります。');
+    const go = B('読み込み', async () => {
+      go.disabled = true; Wrap.put(m, '読み込み中'); let n, net = 0; try { n = await read(a.value); } catch { net = 1; } if (!a.isConnected) return; /* 途中で「戻る」を押した */ if (n) return take(n);
+      go.disabled = false; Wrap.put(m, net ? '艦の形を読み込めませんでした。通信状態を確認し、もう一度押してください。' : 'コードを読み取れません。途中で切れていないかを確認し、もう一度貼り付けてください。'); Snd.play('ng');
     }, 'pri');
-    dlg(H('進み具合を読み込む'), m, a, acts(B('戻る', win), go)); a.focus();
+    dlg(H('データの読み込み'), m, a, acts(B('戻る', win), go)); a.focus();
   }
 
   // ───── 画面
-  const HOW = () => home() ? 'いまは、ホーム画面から開いている。' : ask ? 'アプリのように、画面いっぱいで開けるようになる。'
-    : /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ブラウザの共有ボタンを押して、「ホーム画面に追加」を選ぶ。画面いっぱいで開けるようになる。進み具合は別になるので、下の「書き出す」で移す。'
-      : 'ブラウザのメニューから、「ホーム画面に追加」か「インストール」を選ぶ。画面いっぱいで開けるようになる。';
-  const BAD = { old: '新しい版が出ている。開き直してから、もう一度入れる。', full: '端末の空きが足りない。空きを作ってからもう一度押すと、続きから入れる。', net: '途中で止まった。電波の良い所でもう一度押すと、続きから入れる。' };
+  const HOW = () => home() ? 'ホーム画面から起動中です。' : ask ? 'ホーム画面に追加すると、全画面で起動します。'
+    : /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ブラウザの共有ボタンから「ホーム画面に追加」を選択してください。全画面で起動します。進行状況は引き継がれないため、下の「書き出し」で移行してください。'
+      : 'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選択してください。全画面で起動します。';
+  const BAD = { old: '新しい版が公開されています。再読み込みの後、もう一度ダウンロードしてください。', full: '端末の空き容量が不足しています。空きを確保してもう一度押すと、続きから再開します。', net: '通信が中断しました。もう一度押すと、続きから再開します。' };
   function win() {
     const { dlg, H, P, acts, B } = UI.yd, h3 = t => el('h3', { className: 'dh', textContent: t }), row = (...b) => el('div', { className: 'acts apr' }, ...b.filter(Boolean));
-    const st = el('p', { textContent: '調べている' }), again = B('開き直す', () => location.reload()), go = B('全部入れる', async () => { if (job) return; const bad = await fill(); if (draw) await draw(bad); });
+    const st = el('p', { textContent: '確認中' }), again = B('再読み込み', () => location.reload()), go = B('全データをダウンロード', async () => { if (job) return; const bad = await fill(); if (draw) await draw(bad); });
     again.hidden = go.hidden = true;
     // 窓を閉じて開き直しても、続きの様子が出る。ほかの窓に替わっていたら、何もしない
     const me = draw = async bad => {
       if (draw !== me) return;
-      if (job) { go.hidden = false; go.disabled = true; again.hidden = true; return Wrap.put(st, `入れている　${mb(job[0])}／${mb(job[1])} MB`); }
-      let L; try { L = await left(); } catch { go.hidden = true; return Wrap.put(st, 'この端末では、データを残せない。'); }
+      if (job) { go.hidden = false; go.disabled = true; again.hidden = true; return Wrap.put(st, `ダウンロード中　${mb(job[0])}／${mb(job[1])} MB`); }
+      let L; try { L = await left(); } catch { go.hidden = true; return Wrap.put(st, 'この端末では、データを保存できません。'); }
       if (job || draw !== me) return; const a = sum(list()), n = sum(L); go.disabled = false; go.hidden = !n || bad === 'old'; again.hidden = bad !== 'old';
-      Wrap.put(st, bad ? BAD[bad] : n ? `全部で ${mb(a)} MB。いま ${mb(a - n)} MB が端末に入っている。全部入れると、電波の無い所でも遊べる。` : `全部（${mb(a)} MB）入っている。電波の無い所でも遊べる。新しい版が出たら、変わった分だけを自動で入れる。`);
+      Wrap.put(st, bad ? BAD[bad] : n ? `全 ${mb(a)} MB のうち ${mb(a - n)} MB を端末に保存済みです。全データをダウンロードすると、圏外でも使用できます。` : `全データ（${mb(a)} MB）を端末に保存済みです。圏外でも使用できます。更新があった場合は、変更分だけを自動でダウンロードします。`);
     };
     const bak = kept();
-    dlg(H('アプリのように使う'),
-      ...(can ? [h3('ホーム画面に置く'), P(HOW()), ask && !home() ? row(B('ホーム画面に置く', async () => { const e = ask; ask = null; e.prompt(); await e.userChoice.catch(() => { }); win(); })) : null, h3('電波の無い所で遊ぶ'), st, row(go, again)] : []),
-      h3('進み具合を移す'), P('進み具合は、この端末の、このブラウザの中だけにある。'), row(B('書き出す', give), B('読み込む', get)),
-      bak ? P('最後に読み込む前の進み具合を控えてある。押すと、いまの進み具合と入れ替わる。もう一度押すと元に戻る。') : null, bak ? row(B('読み込む前に戻す', () => take(bak))) : null,
+    dlg(H('端末への保存・データの引き継ぎ'),
+      ...(can ? [h3('ホーム画面への追加'), P(HOW()), ask && !home() ? row(B('ホーム画面に追加', async () => { const e = ask; ask = null; e.prompt(); await e.userChoice.catch(() => { }); win(); })) : null, h3('端末への保存'), st, row(go, again)] : []),
+      h3('データの引き継ぎ'), P('進行状況は、この端末のこのブラウザにだけ保存されています。'), row(B('書き出し', give), B('読み込み', get)),
+      bak ? P('読み込み前のデータを 1 件保管しています。押すと、現在のデータと入れ替わります。もう一度押すと元に戻ります。') : null, bak ? row(B('読み込み前に戻す', () => take(bak))) : null,
       acts(B('戻る', () => UI.yd.sound())));
     if (can) me();
   }

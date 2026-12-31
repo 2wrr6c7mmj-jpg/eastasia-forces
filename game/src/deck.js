@@ -23,7 +23,7 @@ const Deck = (() => {
   // 艦級の表に足す（作戦の艦選びには出ない）
   const reg = () => { for (const id of ORD) { if (W.IDX[id]) continue; const [l, b, k, h, d] = DIM[id], c = CV[id]; W.IDX[id] = { id, n: c.n, c: id.slice(0, 2), t: 'CV', l, b, k, h, fb: c.y, d, kn: c.kn, v: 0, s: 0, w: 3, q: 0, g: 0, mm: 0, light: 1, cv: 1 }; W.BD[id] = 'cv-' + id.split('-cls-')[1].toLowerCase(); } };
   const load0 = W.loadIndex; W.loadIndex = async () => { await load0(); reg(); };
-  // 空母打撃群・戦闘機の操縦・乗艦の空母は凍結中（所有者、2027-01-01）。1 に戻すと、題名の画面の入口、艦選び、説明、用語集に出る
+  // 空母打撃群・戦闘機の操縦・乗艦の空母は凍結中。1 に戻すと、題名の画面の入口、艦選び、説明、用語集に出て、専用の形と絵（build.mjs の ICE）も公開に入る
   const OPEN = 0;
   // 全 30 作戦を終えると、作戦の艦選びに空母が並ぶ
   const won = () => !!OPEN && (!!S.all || [S, S.old].some(o => o && Array.from({ length: 30 }, (_, i) => i + 1).every(i => o.ok.includes(i))));

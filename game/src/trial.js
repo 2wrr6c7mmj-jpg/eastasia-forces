@@ -17,7 +17,7 @@ window.Trial = (() => {
 
   // ───────── 操作
   const guns = () => K.P.s.items.filter(i => !i.off && i.w && i.w.k === 'gun');
-  function full() { th = th ? 0 : 1; act = 'full'; T = { t: 0, v: kn(), done: 0 }; draw(); }
+  function full(v) { th = v; act = 'full'; T = { t: 0, v: kn(), done: 0 }; draw(); }
   function turn(s) { rd = rd === s ? 0 : s; if (rd && !th) th = 1; act = 'turn'; T = { t: 0, r: 0, m: 0, n: 0 }; draw(); }
   function salvo() { const P = K.P, G = guns(), can = s => G.filter(i => !i.arc || Yard.sees(i.arc, s * Math.PI / 2)); side = -side; let L = can(side); if (!L.length) L = can(-side), side = -side; let s = side; if (!L.length) { L = G.filter(i => !i.arc || Yard.sees(i.arc, 0)); s = 0; } act = 'salvo'; T = { t: 0, s, L, all: G.length, n: L.reduce((q, i) => q + (i.w.brl || 1), 0), st: 0, rl: Math.max(0, ...L.map(i => i.w.rl)) }; for (const i of G) i.cd = Math.min(i.cd, 0); draw(); }
   const SPOT = [['bow', '艦首'], ['mag', '弾薬庫'], ['eng', '機関室'], ['gen', '発電機室'], ['cic', '戦闘指揮所'], ['fuel', '燃料'], ['stern', '艦尾']];
@@ -35,7 +35,7 @@ window.Trial = (() => {
     if (!pic) { pic = el('div', { className: 'tv' }); orbit(pic); box.append(pic, el('i', { className: 'vl' }), el('header', { className: 'hd' }), el('div', { className: 'tc' }), el('div', { className: 'tp' })); }
     box.hidden = false; const [, , hd, tc, tp] = box.children, B = (t, f, o, c = '') => el('button', { className: c, textContent: t, 'aria-pressed': String(!!o), on: { click: click(f) } });
     hd.replaceChildren(el('button', { className: 'bk', 'aria-label': '戻る', on: { click: click(close) } }), el('b', { textContent: '試航' }), el('span', { textContent: `${K.P.s.d.n}　計画速力 ${top().toFixed(1)} kt` }));
-    tc.replaceChildren(B(th ? '停止' : '前進一杯', full, act === 'full'), B('取舵一杯', () => turn(-1), rd < 0), B('面舵一杯', () => turn(1), rd > 0), B('斉射', salvo, act === 'salvo'), B('被弾試験', hit, act === 'hit'), ...(K.SY.list().length || K.P.hp < K.P.max ? [B('復旧', mend)] : []));
+    tc.replaceChildren(B('前進一杯', () => full(1), act === 'full' && th), B('停止', () => full(0), act === 'full' && !th), B('取舵一杯', () => turn(-1), rd < 0), B('面舵一杯', () => turn(1), rd > 0), B('斉射', salvo, act === 'salvo'), B('被弾試験', hit, act === 'hit'), ...(K.SY.list().length || K.P.hp < K.P.max ? [B('復旧', mend)] : []));
     out.t = el('b'); out.p = el('p'); tp.replaceChildren(el('div', { className: 'yh' }, out.t), out.p, act === 'hit' ? el('div', { className: 'sg', role: 'group', 'aria-label': '被弾部位' }, SPOT.filter(([k]) => k === 'bow' || k === 'stern' || IN().r.some(q => q[0] === k)).map(([k, n]) => B(n, () => { where = k; T.i = 0; hit(); }, where === k))) : '', el('table', { className: 'pt' }, ROW.map(([k, n]) => el('tr', {}, el('th', { textContent: n }), out[k] = el('td', { className: 'u' }))))); say(); gauge();
   }
   const lean = () => { const P = K.P; return Math.abs((P.roll + (P.s.rollK || 0)) * DEG + (P.s.d.yd.q.li || 0)); };

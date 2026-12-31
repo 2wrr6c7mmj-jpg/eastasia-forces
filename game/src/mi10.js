@@ -87,7 +87,7 @@ Story.add(10, (K, Q, t) => {
       2: {
         goal: () => `モンスーンを撃沈${C.e ? `　残り ${Math.max(0, Math.ceil(C.e.hp / C.e.max * 100))} %` : ''}　補給船 ${live().length}／5`,
         enter(re) {
-          const B = K.B, P = K.P; K.M.quiet = 0; B.co = Math.max(B.co || 0, 2); Snd.music('low', 2); if (re) { dip(-300, 980); K.cine('in', 5); }
+          const B = K.B, P = K.P; K.M.quiet = 0; B.co = Math.max(B.co || 0, 1); Snd.music('low', 2); if (re) { dip(-300, 980); K.cine('in', 5); }
           Q.at(re ? 5 : 2, () => C.spawn({ x: P.x + 900, z: P.z + 1300, first: 1.5, dive: [12, 15], prey, on }));
         },
         // 長引くほど、モンスーンのねらいが正確になる。何もしなければ、補給船が沈む

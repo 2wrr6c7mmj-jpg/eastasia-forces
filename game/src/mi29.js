@@ -10,7 +10,7 @@ Story.add(29, (K, Q, t) => {
 
   function base(x, z, cut) {
     Z.spawn({
-      x, z, h: HEAD, vm: 8, goal: cut ? RUN * 0.55 : RUN, cut, reach: 300, ck: 1.35, on: {
+      x, z, h: HEAD, vm: 8, goal: cut ? RUN * 0.55 : RUN, cut, reach: 300, ck: 1, on: {
         enter: () => { if (!my().in) { my().in = 1; Q.must(t.say('enter')); } },
         exit: () => { if (!K.B.over && Z.left) once('bk', 25, () => now('back')); },
         open: (q, near) => { if (near && !my().op) { my().op = 1; Q.must(t.say('open')); } },
@@ -90,7 +90,7 @@ Story.add(29, (K, Q, t) => {
   return {
     sky: 'night', an: 'うすづき', cpMax: 2, mob: { s: '', f: 4, e: 4, n: 8, t: 16 },
     // sy：つなぎ目への特殊攻撃の威力。1 か所に 2 回は要るようにする
-    ...Z.tab, sy: 0.32,
+    ...Z.tab, sy: 0.5,
     gl: { 1: ['後方の水路口から進入', '結合部 4 か所を破壊すると、基地が停止する'], 2: ['残りの結合部を破壊', '基地が海岸に到達するまでに、残り 2 か所'] },
     open(ph) {
       const late = ph > 1, m = (K.B.my = {}), go = late ? RUN * 0.45 : 0;
@@ -148,7 +148,7 @@ Story.add(29, (K, Q, t) => {
           Snd.music('low', 1);
           K.cine('shore', 6.2);
           Q.at(1, () => t.run('go', { n: kmT() }, 1));
-          Q.at(20.5, () => Q.must(t.say('noah')));
+          Q.at(29, () => Q.must(t.say('noah')));
         },
         step() {},
       },
@@ -156,7 +156,7 @@ Story.add(29, (K, Q, t) => {
         goal: () => (Z.inside ? `結合部を破壊　残り ${Z.left} ${Z.bar()}` : '後方の水路口から再進入'),
         enter(re) {
           const B = K.B;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           Snd.music('last', 1.6);
           if (re) K.cine('aisle', 4.6);
           Q.must(t.say('half', { n: kmT() }));

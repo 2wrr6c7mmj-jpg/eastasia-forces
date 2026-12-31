@@ -214,7 +214,7 @@ Story.add(18, (K, Q, t) => {
       2: {
         goal: () => `輸送船を護衛　入港 ${there()}／40　沈没 ${lost()}`,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('fight', 2); if (re) K.cine('in', 4); now('half');
+          const B = K.B; B.co = Math.max(B.co || 0, 1); Snd.music('fight', 2); if (re) K.cine('in', 4); now('half');
           Q.seq([
             [6, () => { rain(9, 2.6, .4); rain(9, 1.45, .4); rain(8, -2.5, .4); now('all', { n: 26 }); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }],
             [24, () => { my().big = wave([['hata', 200, 600, { hp: 2300 }], ['okoze', -700, 300], ['okoze', 900, 300]]); now('big'); Snd.music('last', 2); }],

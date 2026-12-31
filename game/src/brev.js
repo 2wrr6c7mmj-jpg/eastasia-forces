@@ -11,6 +11,7 @@ const Brev = (() => {
       ['bandit', 'バンディット', 'BANDIT', '敵と識別した航空機'],
       ['skunk', 'スカンク', 'SKUNK', '識別不明の水上目標'],
       ['hostile', 'ホスタイル', 'HOSTILE', '交戦を許可された敵目標'],
+      ['track', 'トラック', 'TRACK NUMBER', '目標番号', /トラック(?= |を|。)/],
       ['scrub', 'スクラブ', 'SCRUB', '低速の航空目標', 0, 1],
       ['hot', 'ホット', 'HOT', '当方に向首'],
       ['cold', 'コールド', 'COLD', '離隔する針路']]],
@@ -48,11 +49,23 @@ const Brev = (() => {
       ['defend', 'ディフェンディング', 'DEFENDING', '脅威に対し回避機動中'],
       ['break', 'ブレイク', 'BREAK', '直ちに最大の急旋回', 0, 1]]],
     ['対潜戦', [
-      ['datum', 'データム', 'DATUM', '潜水艦を最後に探知した位置'],
-      ['possub', 'ポッサブ', 'POSSUB', '潜水艦の可能性あり'],
       ['probsub', 'プロブサブ', 'PROBSUB', '潜水艦の公算大'],
       ['diphot', 'ディップ、ホット', 'DIP HOT', '吊下ソーナー、探知あり', /ディップ[・、]ホット/],
       ['dipcold', 'ディップ、コールド', 'DIP COLD', '吊下ソーナー、探知なし', /ディップ[・、]コールド/]]],
+    ['艦内の号令と報告', [
+      ['cicd', 'CIC 指示の目標', 'CIC DESIGNATED TARGET', 'CIC（戦闘指揮所）が割り当てた目標'],
+      ['zebra', '非常閉鎖', 'CONDITION ZEBRA', '艦内の扉とハッチを全て閉鎖'],
+      ['aaw', 'AAW オート', 'CIWS AAW AUTO', 'CIWS の対空自動射撃'],
+      ['es', 'ES 探知', 'ELECTRONIC SUPPORT', '敵の電波を探知'],
+      ['ea', 'EA', 'ELECTRONIC ATTACK', '電波妨害', /EA(?= 攻撃始め|、有効)/],
+      ['seek', 'シーカー波', 'SEEKER', '誘導弾が目標の捜索に用いる電波'],
+      ['mint', 'マーク・インターセプト', 'MARK INTERCEPT', '対空誘導弾が目標に到達'],
+      ['tkill', 'ターゲット・キル', 'TARGET KILL', '目標の撃墜を確認'],
+      ['tsurv', 'ターゲット・サバイブ', 'TARGET SURVIVED', '目標は健在'],
+      ['bore', '砲中弾なし', 'BORE CLEAR', '砲身に残弾なし'],
+      ['plug', '遮防', 'PLUGGING', '破口を塞ぐ応急作業'],
+      ['aft', '応急操舵', 'AFTER STEERING', '舵機室で直接操舵'],
+      ['sec', '用具収め', 'SECURE', '戦闘配置を解除']]],
     ['着艦', [
       ['rball', 'ラジャー・ボール', 'ROGER BALL', '視認の報告を了解', 0, 1],
       ['ball', 'ボール', 'BALL', '光学着艦装置の灯火を視認', 0, 1]]]];

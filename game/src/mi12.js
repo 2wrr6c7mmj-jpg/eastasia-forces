@@ -417,7 +417,7 @@ Story.add(12, (K, Q, t) => {
         const l = my().l,
           e = l[l.length - 1],
           P = K.P,
-          w = innerWidth < innerHeight ? 1 : 0.8;
+          w = VW() < VH() ? 1 : 0.8;
         if (u < 0.56 && e) {
           const c = Math.cos(e.h),
             s = Math.sin(e.h),
@@ -436,7 +436,7 @@ Story.add(12, (K, Q, t) => {
         const o = my().t0,
           c = Math.cos(o.a),
           s = Math.sin(o.a),
-          w = innerWidth < innerHeight ? 1.25 : 1,
+          w = VW() < VH() ? 1.25 : 1,
           r = my().runs[0],
           f = r ? r.t * 165 : 900;
         if (C.t < 3.6) {
@@ -624,7 +624,7 @@ Story.add(12, (K, Q, t) => {
         enter() {
           Y.clear();
           my().runs = [];
-          Q.calm(t.say('end'), null, { c: ['1750', '志布志湾'], a: K.P.h + 2.4, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
+          Q.calm(t.say('end'), null, { c: ['1750', '志布志湾'], a: K.P.h + 2.4, y: 12, d: K.P.L * (VW() < VH() ? 1.4 : 1.1) });
         },
         step() {}
       }

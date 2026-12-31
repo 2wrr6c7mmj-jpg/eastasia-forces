@@ -17,7 +17,9 @@ export function scripts(html) {
 }
 
 // 端末に残すファイル（遊ぶのに要る物）。住所に中身の印を付けて、中身が変わった物だけが読み直されるようにする
-const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^(three\.min|wait)\.js$/;
+const KEEP = /^(m|snd|font)\/|^[\w-]+\.webp$|^(three\.min|wait)\.js$/;
+// 空母打撃群と戦闘機だけが使う形と絵。凍結中（src/deck.js の OPEN が 0）は、公開に入れない
+const ICE = /^m\/(cv-|csgair\.|f-(ankou|levi)[-.]|c-(ab|e2|ea18|fa18|hi|j15|j35|kj6|ku|mh60|ya|yo|z20)[-.])|^silcv\.webp$/;
 const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
 
 // css は別のファイルで書き、公開する時にページの中へ入れる（最初の表示を待たせないため）
@@ -33,16 +35,18 @@ export function build(out) {
   const own = list.slice(2);
   const loose = readdirSync(SRC).filter(n => n.endsWith('.js') && n !== 'sw.js' && !list.includes(n));
   if (loose.length) throw new Error('index.html が読んでいない js がある：' + loose.join('、'));
-  const table = {};
+  const table = {}, name0 = f => relative(SRC, f).replaceAll('\\', '/'), iced = /const OPEN = 0;/.test(readFileSync(join(SRC, 'deck.js'), 'utf8')), gone = p => iced && ICE.test(p);
   for (const f of files(SRC)) {
-    const p = relative(SRC, f).replaceAll('\\', '/');
-    if (KEEP.test(p)) table[p] = [mark(readFileSync(f)), Math.ceil(statSync(f).size / 1024)];
+    const p = name0(f);
+    if (KEEP.test(p) && !gone(p)) table[p] = [mark(readFileSync(f)), Math.ceil(statSync(f).size / 1024)];
   }
   const slot = 'asset.v = {/*V*/};';
   const code = own.map(n => `// ${n}\n${readFileSync(join(SRC, n), 'utf8')}\n;\n`).join('').replace(slot, `asset.v = ${JSON.stringify(table)};`);
   if (code.includes(slot) || !code.includes(`asset.v = {"`)) throw new Error('ファイルの印を書き込めない（files.js）');
   const name = `game.${createHash('sha256').update(code).digest('hex').slice(0, 12)}.js`;
-  cpSync(SRC, out, {recursive: true, filter: p => !own.includes(relative(SRC, p)) && !p.endsWith('.css')});
+  cpSync(SRC, out, {recursive: true, filter: p => !own.includes(relative(SRC, p)) && !p.endsWith('.css') && !gone(name0(p))});
+  // 出典の頁からも、公開していない形の節を外す
+  if (iced) { const f = join(out, 'models.html'); writeFileSync(f, readFileSync(f, 'utf8').replace(/<!--ice-->[^]*?<!--\/ice-->/g, '')); }
   writeFileSync(join(out, name), code);
   const first = `<script src="${own[0]}"></script>`;
   let page = styled(html).replace(first, `<script src="${name}"></script>`);

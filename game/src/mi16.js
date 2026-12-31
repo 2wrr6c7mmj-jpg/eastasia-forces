@@ -38,7 +38,7 @@ Story.add(16, (K, Q, t) => {
       ...S.CINE,
       // 朝日を受けた屋久島の山を後ろに、待っている自艦
       isle(u) {
-        const P = K.P, tall = innerWidth < innerHeight, a = 1.25 - u * .22, D = P.L * (tall ? 1.9 : 1.25);
+        const P = K.P, tall = VW() < VH(), a = 1.25 - u * .22, D = P.L * (tall ? 1.9 : 1.25);
         Q.eye(P.x + Math.cos(a) * D, 9 + u * 5, P.z + Math.sin(a) * D, P.x - 30, tall ? 46 : 30, P.z - 60);
       },
       // 自艦の横から、水平線の白いしぶきを見る
@@ -47,7 +47,7 @@ Story.add(16, (K, Q, t) => {
         Q.eye(P.x - Math.cos(a - .5) * 74, 21 - u * 2, P.z - Math.sin(a - .5) * 74, P.x + Math.cos(a) * 900, 30, P.z + Math.sin(a) * 900);
       }
     },
-    cineEnd(k) { if (k === 'isle') K.cine('in', 4.4); if (k === 'far') { K.cine('slei', 6.2); UI.card('地面効果機・翼幅 304 m', 'クレイドル'); my().run = 1; } },
+    cineEnd(k) { if (k === 'isle') K.cine('in', 4.4); if (k === 'far') { K.cine('slei', 6.2); UI.card('地面効果翼機・翼幅 300 m', 'クレイドル'); my().run = 1; } },
     tick(dt) {
       S.step(dt); const B = K.B, m = my(), e = S.e, q = S.pass();
       if (q && !B.cine) track(e, q);
@@ -78,7 +78,7 @@ Story.add(16, (K, Q, t) => {
       2: {
         goal: () => 'エンジンを停止させる　' + S.pips(),
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); B.stk = 1; Snd.music('last', 1.5);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); B.stk = 1; Snd.music('last', 1.5);
           if (re) { K.cine('in', 5); Q.at(5.2, () => { come(3600); my().run = 1; }); }
           Q.at(re ? 9 : 5, () => t.run('join'));
           Q.seq([[re ? 20 : 9, () => boats(['haze', 'ida', 'haze'], .5, 2000)], [62, () => boats(['ida', 'haze'], 2.4, 1900)]]);
@@ -89,7 +89,7 @@ Story.add(16, (K, Q, t) => {
         goal: () => '',
         // 海に降りた機体のまわりを回る。あきさめが横へ着けに行く
         enter() {
-          const e = S.e, P = K.P, c = Math.cos(e.h), s = Math.sin(e.h), p = innerWidth < innerHeight;
+          const e = S.e, P = K.P, c = Math.cos(e.h), s = Math.sin(e.h), p = VW() < VH();
           for (const f of K.E) if (f !== e && !f.dead) {
             if (f.k === 'a') Object.assign(f, { away: 99, ah: 1 }); else Object.assign(f, { tru: 1, act: null, g: [], goal: null, path: [[f.x + 3000, f.z + 4000]] });
           }

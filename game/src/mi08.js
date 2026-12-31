@@ -577,7 +577,7 @@ Story.add(8, (K, Q, t) => {
         g.lt = 1;
         t.run('late', null, 1);
       }
-      if (g.T <= 0 && !B.done) K.fail('日出');
+      if (g.T <= 0 && !B.done) K.fail('天明');
     },
     ap() {
       const P = K.P,
@@ -620,7 +620,7 @@ Story.add(8, (K, Q, t) => {
     bar: WT.bar,
     PH: {
       1: {
-        goal: () => `機雷を敷設　残り ${8 - my().n} 個、日出まで ${Math.ceil(my().T)} 秒`,
+        goal: () => `機雷を敷設　残り ${8 - my().n} 個、天明まで ${Math.ceil(my().T)} 秒`,
         enter() {
           K.A.hold = 1;
           Snd.music('strait');
@@ -646,7 +646,7 @@ Story.add(8, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => (my().mf ? `航走音で哨戒艇を機雷から引き離す` : `機雷を敷設　残り ${8 - my().n} 個、日出まで ${Math.ceil(my().T)} 秒`),
+        goal: () => (my().mf ? `航走音で哨戒艇を機雷から引き離す` : `機雷を敷設　残り ${8 - my().n} 個、天明まで ${Math.ceil(my().T)} 秒`),
         enter(re) {
           const g = my(),
             P = K.P,
@@ -730,7 +730,7 @@ Story.add(8, (K, Q, t) => {
                     W.U.uFog.value = 0.00008;
                     UI.fade(0);
                     UI.card('0540', '大隅海峡の入口');
-                    Q.scene('crew', l.slice(2), () => K.win(0), { a: 0.4, t: 2.4 });
+                    Q.scene(l.slice(2), () => K.win(0), { a: 0.4, t: 2.4 });
                   });
                 })
               )

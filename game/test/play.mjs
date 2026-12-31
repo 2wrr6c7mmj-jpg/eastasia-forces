@@ -1,12 +1,13 @@
 // 本物のブラウザ（Chrome）で遊び始めて、戦闘の画面が最後まで動くかを見る。
-//   node game/test/play.mjs [--dist 組み立て済みの置き場 | --url 公開中のアドレス] [場面の名前の一部]
+//   node game/test/play.mjs [--dist 組み立て済みの置き場 | --url 公開中のアドレス] [場面の名前の一部（「,」で区切って、いくつでも）]
 // 場面ごとに、保存の無いまっさらなページを開く。前の場面で作られた部品が残っていると、
 // 「無い部品を読みに行って止まる」誤りを見逃す（2026-12-30、#465）。
+import {AsyncLocalStorage} from 'node:async_hooks';
 import {spawn} from 'node:child_process';
 import {existsSync, mkdtempSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
-import {tmpdir} from 'node:os';
+import {availableParallelism, tmpdir} from 'node:os';
 import {extname, join, normalize} from 'node:path';
 
 const arg = process.argv.slice(2);
@@ -20,11 +21,11 @@ if (!given && !live) (await import('../build.mjs')).build(dist);
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8'};
 const heads = () => Object.fromEntries(readFileSync(join(dist, '_headers'), 'utf8').split('\n\n')[0].split('\n').slice(1).filter(Boolean).map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
 const head = live ? {} : heads();
-let cut = 0; // 1 にすると、電波が切れたのと同じになる
+const net = {cut: 0}; // cut を 1 にすると、電波が切れたのと同じになる
 const over = new Map(); // 住所 → 代わりに返す中身。null なら、そこだけ電波が切れる。404 なら、まだ無い
 const server = createServer((q, s) => {
   const name = q.url.split('?')[0].replace(/^\/$/, '/index.html');
-  if (cut || over.get(name) === null) return q.socket.destroy();
+  if (net.cut || over.get(name) === null) return q.socket.destroy();
   if (over.get(name) === 404) return s.writeHead(404, {'Cache-Control': 'no-store'}).end();
   if (over.has(name)) return s.writeHead(200, {...head, 'Content-Type': MIME[extname(name)] || 'application/octet-stream'}).end(over.get(name));
   const f = join(dist, normalize(decodeURIComponent(q.url.split('?')[0])));
@@ -38,7 +39,10 @@ const HOME = live || `http://127.0.0.1:${server.address().port}/`;
 // ───── Chrome を起こして、開発者用の口（CDP）で動かす
 const bin = [process.env.CHROME_BIN, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => p && existsSync(p));
 if (!bin) throw new Error('Chrome が見つからない（CHROME_BIN に場所を渡す）');
-const chrome = spawn(bin, ['--headless=new', '--no-sandbox', '--no-first-run', '--mute-audio', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--remote-debugging-port=0', `--user-data-dir=${join(work, 'prof')}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+const chrome = spawn(bin, ['--headless=new', '--no-sandbox', '--no-first-run', '--mute-audio', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--remote-debugging-port=0', `--user-data-dir=${join(work, 'prof')}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+// 途中で止められた時も、起こした Chrome と置き場を残さない
+process.on('exit', () => { chrome.kill('SIGKILL'); try { rmSync(work, {recursive: true, force: true}); } catch { } });
+for (const g of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(g, () => process.exit(1));
 const wsUrl = await new Promise((ok, ng) => {
   let t = '';
   chrome.stderr.on('data', d => { t += d; const m = t.match(/DevTools listening on (ws:\S+)/); if (m) ok(m[1]); });
@@ -61,8 +65,70 @@ const send = (method, params = {}, sessionId) => new Promise((ok, ng) => {
   calls.set(id, {ok, ng, t}); ws.send(JSON.stringify({id, method, params, sessionId}));
 });
 
-const pages = new Set(); // 開いているページ。失敗した場面の分も、場面の終わりに閉じる
-// ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める
+// ───── ページの中で使う道具（T$）。関数のまま書き、文字にして渡す。ページが開き直しても入る
+function inPage() {
+  window.__pano = 512; // 空の絵を小さくして、開くのを速くする
+  // 待っている間は描かない（__lazy が 1 の時）。描画が遅い機械では、開いた時の 1 コマ目だけで 4 秒かかる。描く回数（__r）は数え、絵を見る所（pic）では本当に描く
+  window.__r = 0; addEventListener('DOMContentLoaded', () => { if (typeof W === 'undefined') return; const f = W.render, v = W.view; W.render = (...a) => { window.__r++; return window.__lazy ? v(null) : f(...a); }; W.view = (...a) => v(...(window.__lazy ? [null] : a)); });
+  const css = e => getComputedStyle(e), box = e => e.getBoundingClientRect(), mid = r => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], turn = () => typeof View !== 'undefined' && View.rot;
+  const name = e => String(e.textContent.trim().replace(/\s+/g, ' ') || e.getAttribute('aria-label') || e.id || (e.className.baseVal ?? e.className) || e.tagName).slice(0, 18);
+  const seen = e => { if (!e || !e.getClientRects().length || css(e).visibility === 'hidden') return false; for (let a = e; a; a = a.parentElement) if (+css(a).opacity < .05) return false; return true; };
+  // 押す所の上にある別の物の名。何もかぶっていなければ ''
+  const over = e => { const t = document.elementFromPoint(...mid(box(e))); return t && (t === e || e.contains(t)) ? '' : t ? t.id || name(t) : '画面の外'; };
+  // 送って見る箱の [横, 縦] に、続きがあるか。画面を 90 度回している時は、縦と横が入れ替わる
+  const rolls = (a, s = css(a)) => { const x = /auto|scroll/.test(s.overflowX) && a.scrollWidth > a.clientWidth + 1, y = /auto|scroll/.test(s.overflowY) && a.scrollHeight > a.clientHeight + 1; return turn() ? [y, x] : [x, y]; };
+  const bring = e => { for (let a = e.parentElement; a; a = a.parentElement) if (rolls(a).some(Boolean)) { const [x, y] = mid(box(e)), [u, v] = mid(box(a)); a.scrollLeft += turn() ? y - v : x - u; a.scrollTop += turn() ? u - x : y - v; } };
+  // 指で押せる時（見えていて、上に別の物が無い）だけ押す。押せなければ、その理由を返す
+  const press = (q, t) => {
+    const e = t ? [...document.querySelectorAll(q + ' button')].find(b => b.textContent.trim() === t && b.getClientRects().length) : document.querySelector(q); if (!e) return '画面に無い'; if (e.disabled) return '押せない印が付いている'; if (!seen(e)) return '見えていない';
+    if (over(e)) bring(e); const o = over(e); if (o) return `上に「${o}」がある`; e.click(); return '';
+  };
+  // 要素の中の割合（左から u、上から v）を、画面の座標にする
+  const at = (q, u, v = .5) => { const r = box(typeof q === 'string' ? document.querySelector(q) : q); return turn() ? [r.right - v * r.width, r.top + u * r.height] : [r.left + u * r.width, r.top + v * r.height]; };
+  // 画面の字とボタンを調べる：字が切れる・枠からはみ出す・同じ札の中で重なる、ボタンが画面の外か小さすぎるか隠れている、undefined や NaN。
+  // 送って見る箱の中では、送れる向きに出ていてよい。「…」で終わる省略は、2 行目の説明だけに許す
+  const fit = q => {
+    const root = document.querySelector(q), out = new Set(), add = (t, e) => out.add(`${t}「${name(e)}」`), pad = 2;
+    // 「…」で終わる箱は、右の余白の手前で字が切れる
+    const inner = (a, s) => { const b = box(a), p = s.textOverflow === 'ellipsis' ? parseFloat(s.paddingRight) || 0 : 0; return {left: b.left, top: b.top, right: b.right - (turn() ? 0 : p), bottom: b.bottom - (turn() ? p : 0)}; };
+    const cut = (e, r) => { let fx = 0, fy = 0; for (let a = e; a && a !== document.body; a = a.parentElement) { const s = css(a); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const b = inner(a, s), [x, y] = rolls(a, s), dots = s.textOverflow === 'ellipsis' ? '省略' : '切れる'; if (!fx && (r.left < b.left - pad || r.right > b.right + pad)) { if (!x) return dots; fx = 1; } if (!fy && (r.top < b.top - pad || r.bottom > b.bottom + pad)) { if (!y) return dots; fy = 1; } }
+      return !fx && (r.left < -pad || r.right > innerWidth + pad) || !fy && (r.top < -pad || r.bottom > innerHeight + pad) ? '画面の外' : fx || fy ? '送れば見える' : ''; };
+    const T = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), kin = e => e.closest('button,tr,.hd,.yh,.yo,.ysl,.yop,.ygz,.act') || e.parentElement;
+    while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !seen(e)) continue; const g = document.createRange(), b = box(e.closest('button,th,td,p,h3') || e); g.selectNodeContents(n);
+      for (const r of g.getClientRects()) { if (r.width < .5) continue; const c = cut(e, r); if (c === '省略') { if (!e.closest('small,.yo,.yh')) add('途中で切れる', e); } else if (c && c !== '送れば見える') add(c === '切れる' ? '字が切れる' : '字が画面の外', e); else if (!c && (r.left < b.left - pad || r.right > b.right + pad || Math.max(b.top - r.top, r.bottom - b.bottom) > Math.max(pad + 1, r.height * .16))) add('枠からはみ出す', e); if (!c) T.push([e, r]); } }
+    T.forEach(([e, a], i) => { for (const [f, b] of T.slice(i + 1)) if (e !== f && kin(e) === kin(f) && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4) add(`「${name(f)}」と重なる`, e); });
+    for (const b of root.querySelectorAll('button,[role=slider]')) { if (!seen(b)) continue; const r = box(b), c = cut(b, r); if (c === '送れば見える') continue; if (c) { add('画面に出ていないボタン', b); continue; } if (Math.min(r.width, r.height) < 22) add(`小さすぎるボタン（${Math.round(r.width)}×${Math.round(r.height)}）`, b); const o = over(b); if (o && !(b.closest('.yls') && document.elementFromPoint(...mid(r))?.closest('.yfo,.ypn'))) add(`「${o}」に隠れたボタン`, b); }
+    const m = [root.textContent, ...[...root.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label'))].join('\n').match(/.{0,14}(undefined|NaN|\[object|Infinity).{0,14}/); if (m) out.add(`書き損じ「${m[0]}」`); return [...out];
+  };
+  // 1 コマ描いて（dt 秒進める。0 なら海もカメラも止まったまま）、その絵を n×n に写した色の並び。ink はその明るさの幅（真っ黒や 1 色は 2 以下、30 作戦はどれも 70 以上）
+  const pic = (n, dt = .03, id = 'gl') => { const z = window.__lazy; window.__lazy = 0; try { UI.tick(dt); } finally { window.__lazy = z; } const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.drawImage(document.getElementById(id), 0, 0, n, n); return [...x.getImageData(0, 0, n, n).data]; };
+  const ink = (n, dt, id) => { const d = pic(n, dt, id), l = []; for (let i = 0; i < d.length; i += 4) l.push((d[i] + d[i + 1] + d[i + 2]) / 3); return Math.round(Math.max(...l) - Math.min(...l)); };
+  // 描かずに s 秒進める（描画の遅い機械で、待ち時間の大半を占めるため）。f は 1 コマごとに呼び、true を返すと止まる
+  const pass = (s, f, dt = .05) => { const z = window.__lazy; window.__lazy = 1; try { for (let i = 0; i < s / dt; i++) { UI.tick(dt); if (f?.(i)) return i + 1; } return 0; } finally { window.__lazy = z; } };
+  // canvas に書いた字の場所を覚える。計器（ov）と、特殊攻撃の画面と結果（spv）
+  const inked = {ov: [], spv: []}; let tag = 0;
+  const spy = () => {
+    if (inked.on) return; inked.on = 1; const t0 = Pad.tag; Pad.tag = (...a) => { tag = 1; try { return t0(...a); } finally { tag = 0; } };
+    for (const id of ['ov', 'spv']) { const g = document.getElementById(id).getContext('2d'), L = inked[id], c0 = g.clearRect, f0 = g.fillText; g.clearRect = function (...a) { L.length = 0; return c0.apply(this, a); };
+      g.fillText = function (t, x, y, ...o) { const m = this.getTransform(), k = this.measureText(t), l = this.textAlign === 'center' ? x - k.width / 2 : this.textAlign === 'right' ? x - k.width : x, q = devicePixelRatio, P = [[l, y - k.actualBoundingBoxAscent], [l + k.width, y + k.actualBoundingBoxDescent]].map(([x, y]) => [(m.a * x + m.c * y + m.e) / q, (m.b * x + m.d * y + m.f) / q]).map(([x, y]) => turn() ? [innerWidth - y, x] : [x, y]), X = P.map(v => v[0]), Y = P.map(v => v[1]); if (this.globalAlpha > .25 && String(t).trim()) L.push({t: String(t), tag, left: Math.min(...X), right: Math.max(...X), top: Math.min(...Y), bottom: Math.max(...Y)}); return f0.call(this, t, x, y, ...o); }; }
+  };
+  // いま画面に出ている物 [名, 四角, 円か]。背景のある札はその箱、無い物は字の範囲で測る
+  const items = () => {
+    const o = [], all = q => [...document.querySelectorAll('#hud ' + q)].filter(e => seen(e)), put = (n, r, c) => { if (r && r.right - r.left > 1 && r.bottom - r.top > 1) o.push([n, {left: r.left, right: r.right, top: r.top, bottom: r.bottom}, c]); }, sum = L => L.length ? {left: Math.min(...L.map(r => r.left)), right: Math.max(...L.map(r => r.right)), top: Math.min(...L.map(r => r.top)), bottom: Math.max(...L.map(r => r.bottom))} : null;
+    const text = e => { const s = css(e); if (s.backgroundImage !== 'none' || !/rgba\(.*, 0\)|transparent/.test(s.backgroundColor)) return box(e); const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+    for (const [n, q] of [['無線', '#rad .rb'], ['特殊攻撃の説明', '#spx'], ['故障の一覧', '#dmg'], ['ヒント', '#tip'], ['任務の札', '#gol'], ['警報', '#al'], ['知らせ', '#mk'], ['特殊攻撃の札', '#cop'], ['作戦名', '#card']]) for (const e of all(q)) if (e.textContent.trim()) put(n, text(e));
+    if (!document.getElementById('spv').hidden) put('結果の帯', sum(inked.spv)); for (const [n, q] of [['船体', '#hbO'], ['被害', '#sts'], ['守る物', '#hbP'], ['任務', '#obj']]) for (const e of all(q)) if (e.textContent.trim()) put(n, text(e));
+    for (const [n, q] of [['応急修理', '#bHeal'], ['中断', '#bPause'], ['レーダー', '#map'], ['舵', '#stk'], ['ボタン', '.fb']]) for (const e of all(q)) put(n + (e.matches('.fb') ? name(e) : ''), box(e), 1);
+    for (const q of inked.ov) if (!q.tag) put('計器「' + q.t + '」', q); return o;
+  };
+  // 字の札どうし、字の札とボタンや計器が重なっている組。計器の中では、秒読みと、接近する誘導弾の警告も札に数える
+  const TX = /^(無線|特殊攻撃|故障|ヒント|任務の札|警報|知らせ|作戦名|結果|計器「(TOT|AW AUTO|HATS|[^」]*対艦誘導弾 \d))/, hits = (a, b, ca, cb) => { if (ca && cb) return false; if (ca) [a, b, ca, cb] = [b, a, cb, ca]; const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w <= 1 || h <= 1) return false; if (!cb) return true; const [x, y] = mid(b), r = Math.min(b.right - b.left, b.bottom - b.top) / 2 - 4; return Math.hypot(Math.max(a.left - x, 0, x - a.right), Math.max(a.top - y, 0, y - a.bottom)) < r - 1; };
+  const meet = () => { const L = items(), o = []; L.forEach(([n, a, ca], i) => { for (const [m, b, cb] of L.slice(i + 1)) if ((TX.test(n) || TX.test(m)) && n !== m && hits(a, b, ca, cb)) o.push(`${n} と ${m}`); }); return o; };
+  window.T$ = {css, box, name, seen, press, at, fit, pic, ink, pass, spy, items, meet};
+}
+
+const pages = new Set(), scene = new AsyncLocalStorage(); // 開いているページ。場面ごとに分けて覚え（2 つ並べて回すため）、失敗した場面の分も、場面の終わりに閉じる
+// ───── ページ 1 枚。誤り（例外、console.error、読めないファイル、CSP で止められた物）を集める。touch を 1 にすると、画面に触れて音も始め、待っている間も遊ぶ人と同じに描く
 async function open(w, h, save, touch = 0, keep = 0) {
   const {browserContextId} = await send('Target.createBrowserContext');
   const {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId});
@@ -74,15 +140,15 @@ async function open(w, h, save, touch = 0, keep = 0) {
     if (m.method === 'Runtime.consoleAPICalled' && q.type === 'error') bad.push('console.error ' + top(q.args.map(a => a.description || a.value).join(' ')));
     if (m.method === 'Log.entryAdded' && q.entry.level === 'error' && !q.entry.text.includes('navigator.vibrate')) bad.push(`${q.entry.text} ${q.entry.url || ''}`);
   };
-  const close = async () => { pages.delete(close); hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); };
-  pages.add(close); hear.add(on);
+  const mine = scene.getStore() || pages, close = async () => { mine.delete(close); hear.delete(on); await send('Target.disposeBrowserContext', {browserContextId}); };
+  mine.add(close); hear.add(on);
   for (const d of ['Runtime', 'Page', 'Log', 'Network']) await cmd(d + '.enable');
   // 端末に残す仕組み（sw.js）は、それを見る場面（keep）だけで動かす。動いていると、hold で通信を止められない
   if (!keep) await cmd('Network.setBypassServiceWorker', {bypass: true});
   await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true});
   await cmd('Emulation.setTouchEmulationEnabled', {enabled: true});
   const mem = save && JSON.stringify(JSON.stringify({v: 4, ok: [], bs: {}, sb: {}, ...save})), key = save?.v === 3 ? 'ashen.g' : 'ashen.g4'; // 前の版（3）は、保存の場所が違う
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__pano=512;${mem ? `if(!localStorage.getItem('${key}'))localStorage.setItem('${key}',${mem});` : ''}`});
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `window.__lazy=${touch ? 0 : 1};(${inPage})();${mem ? `if(!localStorage.getItem('${key}'))localStorage.setItem('${key}',${mem});` : ''}`});
   const ev = async x => {
     const r = await cmd('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true});
     if (r.exceptionDetails) throw new Error(`${x.slice(0, 80)} → ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
@@ -96,28 +162,31 @@ async function open(w, h, save, touch = 0, keep = 0) {
       await wait(150);
     }
   };
-  // 画面のボタンを、id か、窓の中の文字で押す。出るまで待つ
-  const tap = async (q, text) => { const e = text ? `[...document.querySelectorAll('${q} button')].find(b=>b.offsetParent&&b.textContent.trim()==='${text}')` : `document.querySelector('${q}')`; await until(e, `押す物（${q} ${text || ''}）`, 60); await ev(`${e}.click()`); };
+  // 関数のまま書いた JS を、ページの中で動かす
+  const run = (f, ...a) => ev(`(${f})(${a.map(v => JSON.stringify(v)).join(',')})`);
+  // 画面のボタンを、id か、窓の中の文字で押す。指で押せるようになるまで待つ
+  const tap = async (q, text = '') => { for (const t0 = Date.now(); ;) { const no = await run('T$.press', q, text).catch(e => e.message); if (!no) return; if (Date.now() - t0 > 6e4) throw new Error(`「${text || q}」を押せない（${q}）：${no}${bad.length ? '　' + bad[0] : ''}`); await wait(150); } };
+  // 本物の指。a から b へなぞる。座標は画面の [x, y]
+  const finger = (type, ...l) => cmd('Input.dispatchTouchEvent', {type, touchPoints: l.map(([x, y], id) => ({x, y, id}))});
+  const swipe = async (a, b, n = 5) => { await finger('touchStart', a); for (let i = 1; i <= n; i++) await finger('touchMove', a.map((v, k) => v + (b[k] - v) * i / n)); await finger('touchEnd'); };
   await cmd('Page.navigate', {url: HOME});
   await until('typeof UI!=="undefined"&&UI.ready', '表題');
-  await ev('(()=>{window.__r=0;const f=W.render;W.render=(...a)=>{window.__r++;return f(...a)}})()'); // 絵を描いた回数
-  if (touch) { await cmd('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: w / 2, y: 120}]}); await cmd('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); } // 画面に触れて、音も始める
+  if (touch) { await finger('touchStart', [w / 2, 120]); await finger('touchEnd'); } // 画面に触れて、音も始める
   // 名前に part を含むファイルを、返す関数を呼ぶまで届けない（通信が止まった時の場面）
   const hold = async part => {
     const q = [], f = m => { if (m.sessionId === sessionId && m.method === 'Fetch.requestPaused') q.push(m.params.requestId); }; hear.add(f); await cmd('Fetch.enable', {patterns: [{urlPattern: `*${part}*`}]});
     return async () => { for (const requestId of q) await cmd('Fetch.continueRequest', {requestId}); hear.delete(f); await cmd('Fetch.disable'); return q.length; };
   };
   const go = url => cmd('Page.navigate', {url});
-  return {ev, until, tap, hold, go, bad, close};
+  return {ev, run, until, tap, finger, swipe, hold, go, bad, close};
 }
 
-// 演出を飛ばし、甲板にいる機は発艦させて、操作できる所まで進める
+// 演出を「スキップ」のボタンで飛ばし、甲板にいる機は発艦させて、操作できる所まで進める。早送りは UI.tick の中（Battle.rush）で進むので、Battle.step だけを回しても終わらない
 const SKIP = `(()=>{const $=id=>document.getElementById(id);
-  for(let i=0;i<4000&&Battle.B&&Battle.B.cine;i++){if(Battle.B.cine.talk)$('sk2').click();else Battle.skip();Battle.step(.05);UI.hud(.05)}
-  for(let i=0;i<400&&$('hud').classList.contains('gnd');i++){const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx();Battle.step(.05);UI.hud(.05)}})()`;
-// 描いた直後の絵を小さく写して、明るさの幅を見る（真っ黒や 1 色は 2 以下、30 作戦はどれも 70 以上）
-const INK = `(()=>{UI.tick(.03);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(document.getElementById('gl'),0,0,32,32);
-  const d=x.getImageData(0,0,32,32).data;let a=255,b=0;for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;a=Math.min(a,v);b=Math.max(b,v)}return Math.round(b-a)})()`;
+  if(!T$.pass(60,()=>{const B=Battle.B;if(!B||!B.cine&&!B.adv0)return true;if(!B.adv0&&!$('sk2').hidden)$('sk2').click()}))throw new Error('「スキップ」を押しても、操作できる所まで進まない');
+  T$.pass(20,()=>{if(!$('hud').classList.contains('gnd'))return true;const a=Flight.me;if(a&&a.st==='deck'&&a.t0>.6)CSG.ctx()})})()`;
+// 終わりの場面を「スキップ」で飛ばし、結果の画面（詳報）まで進める
+const FINISH = "T$.pass(60,()=>{const $=id=>document.getElementById(id);if(!$('sk2').hidden)$('sk2').click();return !$('rep').hidden}),0";
 // 右手のボタンが画面の中にあって、押す所に別の物がかぶっていないか。絵の縦横が画面と合っているか
 const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){const b=document.getElementById(id);if(!b){out.push(id+' が無い');continue}
   const r=b.getBoundingClientRect();if(r.width<34||r.height<34||r.left<-3||r.top<0||r.right>innerWidth+3||r.bottom>innerHeight+3){out.push(id+' が画面に出ていない '+[r.left,r.top,r.width,r.height].map(Math.round));continue}
@@ -128,10 +197,10 @@ const LOOK = ids => `(()=>{const out=[];for(const id of ${JSON.stringify(ids)}){
 async function battle(p, ids, what, {real = 0, ok = ''} = {}) {
   const wrong = () => p.bad.find(t => !ok || !t.includes(ok)) || '', ng = t => new Error(`${what}：${t}${wrong() ? '　' + wrong() : ''}`);
   await p.until("UI.mode==='hud'&&Battle.B", `${what}：戦闘の画面`); await p.ev(SKIP);
-  if (real) { const a = await p.ev('__r'); await p.until(`__r>=${a + 3}`, `${what}：ゲームのループで絵が 3 コマ進む`, 60); } // 1 コマに 1 秒かかる機械もある
-  else { await p.ev('UI.stopLoop()'); // 12 コマは描く手前まで進めて数え、本当に描くのは下の INK の 1 回だけ（描画の遅い機械では 1 コマに 1 秒かかる）
+  if (real) { const a = await p.ev('window.__lazy=0,__r'); await p.until(`__r>=${a + 3}`, `${what}：ゲームのループで絵が 3 コマ進む`, 60); } // 1 コマに 1 秒かかる機械もある
+  else { await p.ev('UI.stopLoop()'); // 12 コマは描く手前まで進めて数え、本当に描くのは下の ink の 1 回だけ（描画の遅い機械では 1 コマに 1 秒かかる）
     const n = await p.ev('(()=>{const f=W.render;let n=0;W.render=()=>{n++};try{for(let i=0;i<12;i++)UI.tick(.05)}finally{W.render=f}return n})()'); if (n < 12) throw ng(`絵が進まない（12 コマのうち ${n} コマ）`); }
-  const ink = await p.ev(INK); if (ink < 20) throw ng(`絵が真っ黒か 1 色（明るさの幅 ${ink}）`);
+  const ink = await p.run('T$.ink', 32); if (ink < 20) throw ng(`絵が真っ黒か 1 色（明るさの幅 ${ink}）`);
   const miss = await p.ev(LOOK(ids)); if (miss.length) throw ng(miss.join('、'));
   if (wrong()) throw ng('誤りが出た');
 }
@@ -139,34 +208,145 @@ async function battle(p, ids, what, {real = 0, ok = ''} = {}) {
 const press = (p, id, n) => p.ev(`(()=>{const b=document.getElementById('${id}'),f=t=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7}));f('pointerdown');for(let i=0;i<${n};i++)Battle.step(.05);f('pointerup')})()`);
 const SHIP = ['fG', 'fM', 'fN', 'fD'], CV = ['fG', 'fM', 'fN', 'fD', 'fJ'], GROUP = ['zA', 'zC', 'zV', 'zD'], JET = ['yG', 'yM', 'yA', 'yF'];
 
+// ───── 場面
+// 設計室を開き、艦の立体が描かれたら、描画を止める（字とボタンを見る間は要らない。要る所では T$.pic が 1 コマ描く）
+const yard = async p => { await p.tap('#bYard'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); const n = await p.ev('__r'); await p.until(`__r>${n}`, '設計室に出る艦の立体', 60); await p.ev('UI.stopLoop()'); };
+// いまの設計を 1 行の文字にする。画面が持つ物と、端末に保存した物が違えば '' になる
+const PLAN = `(()=>{const [a,b]=[Yard.R,JSON.parse(localStorage.getItem(KEY)).yd.find(r=>r&&r.n===Yard.R.n)].map(r=>JSON.stringify([r.n,r.h,r.p,r.o||[],r.en||0,r.a||0,r.ar||0,r.c||0]));return a===b?a:''})()`;
+const plan = async p => { const t = await p.ev(PLAN); if (!t) throw new Error('画面の設計と、保存した設計が違う'); return t; };
+// 一覧の札を 1 つずつ選ぶ（番号を all で割った余りが no の物だけ）。選んだだけでは設計が変わらず、性能と諸元の表に書き損じやはみ出しが無く、寸法のつまみは船体と砲だけに出る
+const pickAll = async (no, all) => {
+  const $ = q => document.querySelector(q), nap = ms => new Promise(r => setTimeout(r, ms)), keep = JSON.stringify(Yard.R), cat = Yard._.cat, out = [];
+  for (const [i, id] of [...document.querySelectorAll('#yard .yls .yi')].map(b => b.dataset.id).entries()) {
+    if (i % all !== no || id === 'old' || id.startsWith('b:')) continue; // b: は上部構造と一体の物で、押すと上部構造の区分へ移る
+    const e = $(`#yard .yls .yi[data-id="${id}"]`), nm = e.firstChild.textContent, add = (t, l) => { if (l.length) out.push(`${nm}（${t}）${l[0]}`); }; e.click();
+    for (let k = 0; k < 150 && !(Yard._.C && Yard._.X && $('#toast').hidden); k++) await nap(20);
+    if (!Yard._.X) { out.push(`${nm}：選んでも性能が出ない`); Yard._.cat = cat; continue; }
+    add('性能', T$.fit('#yard')); const b = [...document.querySelectorAll('#yard .yh button')].find(b => b.textContent === '諸元'); if (b) { b.click(); add('諸元', T$.fit('#yard')); }
+    const n = document.querySelectorAll('#yard .ysl').length; if (n > 0 !== (id === 'd:' || id === 'free')) out.push(`${nm}：寸法のつまみが ${n} 個`);
+    if (JSON.stringify(Yard.R) !== keep) out.push(`${nm}：選んだだけで設計が変わった`);
+    $('#yard .hd .bk').click(); if (Yard._.C) out.push(`${nm}：「戻る」で選択が外れない`);
+  }
+  return out;
+};
+
+// 区分を開いた時に、搭載中・使用中の物のどれかが、一覧の見える所にある（使っている物が無い区分は、よい）
+const seeUse = () => { const l = document.querySelector('#yard .yls'), b = T$.box(l), e = [...l.querySelectorAll('.yi')].filter(b => /^[ib]:/.test(b.dataset.id) || b.classList.contains('eq')); return !e.length || e.some(e => { const r = T$.box(e); return r.left > b.left - 3 && r.right < b.right + 3 && r.top > b.top - 3 && r.bottom < b.bottom + 3; }); };
+// 設計室の一覧から選び出す：種類の札、並べ替え、絞り込み、見出しの開け閉め。区分ごとに覚えていて、設計は変わらない
+const sift = async (p, {act, cat, fit, ng}) => {
+  const rows = () => p.run(() => [...document.querySelectorAll('#yard .yls .yi')].filter(b => b.getClientRects().length).map(b => b.dataset.id).filter(i => i.startsWith('p:'))), vals = () => p.run(() => [...document.querySelectorAll('#yard .yls .yi em')].map(e => Math.max(...e.textContent.replace(/,/g, '').match(/\d+(\.\d+)?/g).map(Number))));
+  const tab = n => act('#yard .ytp', n), tool = n => act('#yard .yto', n), opt = n => act('#yard .ymn', n), calc = () => p.until('!Yard._.left', '一覧の性能の計算', 60), A = await plan(p); await cat('レーダー'); const all = await rows(), sum = [];
+  for (const t of await p.run(() => [...document.querySelectorAll('#yard .ytp button')].slice(1).map(b => b.textContent))) { await tab(t); await fit(`レーダーの「${t}」`); const l = await rows(); if (!l.length) ng(`種類の札「${t}」に装備が無い`); sum.push(...l); }
+  if (all.length < 20 || [...sum].sort().join() !== [...all].sort().join()) ng(`種類の札を合わせても、レーダーの全部にならない（${all.length} と ${sum.length}）`);
+  await tab('すべて'); await tool('並べ替え'); await opt('探知距離'); await fit('並べ替えの窓'); const a = await vals(); await opt('短い順'); const b = await vals(); if (a.length < 20 || a.some((v, i) => i && v > a[i - 1]) || b.some((v, i) => i && v < b[i - 1])) ng(`探知距離の順に並ばない（${a.slice(0, 5)}、逆は ${b.slice(0, 5)}）`);
+  // 性能の増減で並べた行の値は、その装備を選んだ時の表と同じ。装備を選ぶと、窓は閉じる
+  await cat('砲熕武器'); await tool('並べ替え'); await opt('主砲火力'); await calc(); const [id, t] = await p.run(() => { const b = [...document.querySelectorAll('#yard .yls .yi')].find(b => b.dataset.id.startsWith('p:') && b.querySelector('em')); return [b.dataset.id, b.querySelector('em').textContent]; }); await act(`#yard .yls .yi[data-id="${id}"]`, '', id); await p.until('Yard._.C&&Yard._.X', `${id} の性能`, 20);
+  const [d, off] = await p.run(() => [[...document.querySelectorAll('#yard .ypn .pt tr')].find(r => r.firstChild.textContent === '主砲火力')?.children[3].textContent, document.querySelector('#yard .ymn').hidden]); if (!/^\+/.test(d) || t !== `主砲火力 ${d}`) ng(`一覧の「${t}」と、選んだ時の表の「${d}」が違う`); if (!off) ng('装備を選んでも、並べ替えの窓が閉じない'); await act('#yard .hd .bk', '', '戻る');
+  await cat('レーダー'); if (!await p.run(() => /探知距離\s*短い順/.test(document.querySelector('#yard .yls').textContent))) ng('区分を移ると、並べ替えを忘れる'); await tool('絞り込み'); await opt('日本'); await fit('絞り込みの窓'); const jp = await rows(); if (!jp.length || jp.length >= all.length || !await p.run(l => l.every(i => Arsenal.db(i.slice(2)).c === 'JP'), jp)) ng(`国を日本にしても、日本の装備だけにならない（${jp}）`);
+  await opt('日本'); await opt('韓国'); await opt('搭載中'); if ((await rows()).length || !await p.run(() => document.querySelector('#yard .yem')?.textContent.includes('該当する装備なし'))) ng('該当が無い時の知らせが出ない'); await fit('該当が無い一覧'); await act('#yard .yls', '絞り込みを解除'); if ((await rows()).length !== all.length) ng('「絞り込みを解除」で、全部に戻らない');
+  // もがみ型に載らない 46 cm 砲は「搭載可」で消え、76 mm 砲は残る。畳んだ見出しは、区分を移っても畳んだまま
+  await cat('砲熕武器'); await tool('絞り込み'); await opt('搭載可'); await calc(); const g = await rows(); if (g.includes('p:type94-46cm') || !g.includes('p:oto76-sr')) ng(`「搭載可」で残る砲が違う（${g}）`); await opt('すべて'); await opt('閉じる'); await act('#yard .yls h3 button', '', '見出し'); const shut = () => p.run(() => document.querySelector('#yard .yls h3+div').hidden); if (!await shut()) ng('見出しを押しても畳まない');
+  await cat('レーダー'); await tool('並べ替え'); await opt('種類順'); await cat('砲熕武器'); if (!await shut()) ng('区分を移ると、畳んだ見出しが開く'); await tool('並べ替え'); await opt('種類順'); await opt('見出しを畳む'); await fit('見出しだけの一覧'); if ((await rows()).length) ng('「見出しを畳む」で、装備の行が残る'); await opt('見出しを開く'); await opt('閉じる'); if (await shut()) ng('「見出しを開く」で開かない');
+  // 中が長い札（艦橋）は、見出しだけで始まり、押した見出しが開く。「すべて」の側は開いたまま
+  await cat('上部構造'); const n0 = (await rows()).length; await tab('艦橋'); await fit('「艦橋」の見出し'); if ((await rows()).length) ng('「艦橋」を選んだ時に、見出しが畳まれていない'); await act('#yard .yls h3', '艦橋（外国の艦）11'); const n1 = (await rows()).length; await tab('すべて'); if (n1 !== 11 || (await rows()).length !== n0) ng(`見出しを押した後の行の数が違う（${n1}、すべては ${n0} → ${(await rows()).length}）`);
+  if (await plan(p) !== A) ng('一覧の並べ替えや絞り込みで、設計が変わった');
+};
+
+// 窓が開く・閉じるのを待つ。clean は、その画面の字とボタンに、はみ出し・重なり・書き損じが無いことを見る
+const dlg = (p, t) => p.until(`!document.getElementById('dlg').hidden&&document.querySelector('#dbox h2')?.textContent===${JSON.stringify(t)}`, `「${t}」の窓`, 60), shut = p => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 60);
+const clean = async (p, what, q = '#dbox') => { const l = await p.run('T$.fit', q); if (l.length) throw new Error(`${what}：${l.slice(0, 3).join('、')}`); };
+// 空母と戦闘機は凍結中（src/deck.js の OPEN が 0）。その間、空母の場面は飛ばし、「どこにも出ない」の場面を回す
+const ice = {}, frozen = async () => { if (ice.air == null) { const p = await open(390, 675); ice.air = await p.ev('Deck.OPEN'); await p.close(); } return !ice.air; };
+// 作戦を 1 つずつ、まっさらなページで始める
+const start = async (from, to) => {
+  const ng = [];
+  for (let m = from; m <= to; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`);
+    // 作戦の ap() は、自動操縦の試験で使う行き先。ねらいや引き金を書き換える物があるので、遊んでいる間に呼ばない
+    await p.ev(`(()=>{const M=Battle.B.M,f=M.ap;M.ap=()=>{throw new Error('作戦 ${m}：遊んでいる間に ap() を呼んだ')};try{for(let i=0;i<70&&Battle.B;i++)Battle.step(.05)}finally{M.ap=f}})()`); } catch (e) { ng.push(e.message); } await p.close(); }
+  if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`);
+};
+
 const PLAY = {
   '初めて来た人が作戦 1 を始める': async () => {
     const p = await open(390, 675, null, 1); await p.tap('#bCamp'); await p.until("UI.mode==='chart'&&document.querySelector('#ord .act .plate.pri')", '作戦を選ぶ画面');
     await p.tap('#ord .act .plate.pri'); await p.until("document.querySelector('#bf .sk')", '作戦説明'); await p.tap('#bf .sk'); await p.until("document.querySelector('#bf .go .red')", '作戦説明の終わり'); await p.tap('#bf .go .red');
     await battle(p, SHIP, '作戦 1', {real: 1});
     // 艦橋の会話と被弾の場面を抜け、敵が出て誘導弾が届く所まで進めてから、右手のボタンを順に押す
-    if (!await p.ev('(()=>{for(let i=0;i<1600&&!(Battle.B.lock&&Battle.B.mok);i++){Battle.step(.05);UI.hud(.05)}return Battle.B.lock&&Battle.B.mok?1:0})()')) throw new Error('敵が射程に入らない');
+    if (!await p.ev('T$.pass(80,()=>Battle.B.lock&&Battle.B.mok)')) throw new Error('敵が射程に入らない');
     for (const [id, name, x, n] of [['fG', '主砲', 'Battle.B.shot', 60], ['fM', '誘導弾', 'Battle.P.ml', 40], ['fD', '囮', 'Battle.P.chn', 6]]) { const a = await p.ev(x); await press(p, id, n); if (await p.ev(x) === a) throw new Error(`${name}のボタンを押しても働かない`); }
     const was = await p.ev("(()=>{window.__l=Battle.B.lock;return Battle.B.tg.length})()"); await p.tap('#fN'); if (was > 1 && await p.ev('Battle.B.lock===__l')) throw new Error('目標のボタンを押しても切り替わらない');
     return p;
   },
   '画面を順に開く': async () => {
-    const p = await open(390, 675, {tut: 1, ok: [1, 2]}, 1), shut = () => p.until("document.getElementById('dlg').hidden", '窓を閉じる', 60), dlg = () => p.until("!document.getElementById('dlg').hidden", '窓', 60);
-    for (const [id, end] of [['#bCast', '戻る'], ['#bInfo', '戻る'], ['#bSnd', '閉じる']]) { await p.tap(id); await dlg(); await p.tap('#dbox', end); await shut(); }
-    await p.tap('#bInfo'); await dlg(); await p.tap('#dbox', '用語と戦い方の出典'); await p.until("document.querySelector('#dbox .dh')", '用語の一覧'); await p.tap('#dbox', '戻る'); await p.until("!document.querySelector('#dbox .dh')", '出典の窓'); await p.tap('#dbox', '戻る'); await shut();
-    await p.tap('#bShip'); await p.until('UI.shipReady()', '艦を選ぶ画面'); await p.tap('#dk .dl button:nth-child(4)'); await p.until('UI.shipReady()', '艦の入れ替え'); await p.tap('#dk .plate'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('S.id') !== 'JP-cls-akizuki') throw new Error('選んだ艦にならない');
+    const p = await open(390, 675, {tut: 1, ok: [1, 2]}, 1), chart = () => p.until("UI.mode==='chart'&&document.querySelector('#ord .act .plate')", '作戦を選ぶ画面', 60), title = () => p.until("UI.mode==='title'", '表題', 60);
+    await clean(p, '表題', '#title');
+    await p.tap('#bSnd'); await dlg(p, '設定'); await clean(p, '設定'); await p.tap('#dbox', '端末への保存・データの引き継ぎ'); await dlg(p, '端末への保存・データの引き継ぎ'); await clean(p, '端末への保存'); await p.tap('#dbox', '戻る'); await dlg(p, '設定'); await p.tap('#dbox', '閉じる'); await shut(p);
+    // 資料は、全部の項目を開いて戻る
+    await p.tap('#bInfo'); await p.until("document.querySelectorAll('#dbox .lst button').length>3", '資料の窓', 60); const top = await p.ev("document.querySelector('#dbox h2').textContent"), all = await p.run(() => [...document.querySelectorAll('#dbox .lst button')].map(b => b.textContent.trim())); await clean(p, '資料');
+    for (const t of all) { await p.tap('#dbox', t); await dlg(p, t); await clean(p, t); await p.tap('#dbox', '戻る'); await dlg(p, top); }
+    await p.tap('#dbox', '戻る'); await shut(p);
+    // 艦を選ぶ。題名から来たら題名へ、作戦から来たら作戦へ戻る
+    const ship = async (i, id) => { await p.until('UI.shipReady()', '艦を選ぶ画面', 60); await p.tap(`#dk .dl [data-i="${i}"]`); await p.until('UI.shipReady()', '艦の入れ替え', 60); await clean(p, id, '#dk'); await p.tap('#dk .di', 'この艦を使用'); await p.until(`S.id==='${id}'`, '選んだ艦になる', 20); };
+    await p.tap('#bShip'); await ship(3, 'JP-cls-akizuki'); await p.tap('#dk .bk'); await title(); if (!await p.ev("document.getElementById('title').textContent.includes('あきづき')")) throw new Error('題名の画面に、選んだ艦の名前が出ない');
+    await p.tap('#bCamp'); await chart(); await clean(p, '作戦を選ぶ画面', '#chart'); await p.tap('#ord .st2 .lk'); await ship(1, 'JP-cls-murasame'); await chart();
     await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1', {real: 1});
-    await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '操作'); await p.tap('#dbox', '戻る'); await shut(); await p.tap('#bPause'); await dlg(); await p.tap('#dbox', '再開'); await shut();
-    await p.ev("(()=>{Battle.K.fail('試し');for(let i=0;i<400&&document.getElementById('rep').hidden;i++){Battle.step(.05);if(Battle.B)UI.hud(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 60);
-    await p.tap('#rep', '作戦を選ぶ'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); await p.tap('#chp .tx'); await p.until("UI.mode==='title'", '表題');
-    await p.tap('#bYard'); await p.until("document.querySelector('#yard .yl button')", '設計室'); await p.tap('#yard .yh .yt'); await p.until("UI.mode==='title'", '表題'); return p;
+    await p.tap('#bPause'); await dlg(p, '中断'); await clean(p, '中断'); await p.tap('#dbox', '操作'); await dlg(p, '操作'); await p.tap('#dbox', '戻る'); await shut(p); await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox', '再開'); await shut(p);
+    await p.ev("Battle.K.fail('試し'),T$.pass(20,()=>!document.getElementById('rep').hidden),0"); await p.until("!document.getElementById('rep').hidden", '負けた結果の画面', 60); await clean(p, '負けた結果', '#rep');
+    await p.tap('#rep', '作戦一覧'); await chart(); await p.tap('#chp .bk'); await title();
+    await p.tap('#bYard'); await p.until("Yard.R&&document.querySelector('#yard .yls .yi')", '設計室'); await p.tap('#yard .hd .bk'); await title(); return p;
   },
   '作戦を終えて、次の作戦に出る': async () => {
     // 遊ぶ人と同じに、端末に残す仕組みを動かしたまま回す
-    const p = await open(390, 675, {tut: 1}, 0, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0');
-    await p.ev("(()=>{const $=id=>document.getElementById(id);for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();Battle.step(.05);if(Battle.B)UI.hud(.05);if(i%20===0)UI.tick(.05)}})()"); await p.until("!document.getElementById('rep').hidden", '結果の画面', 60);
+    const p = await open(390, 675, {tut: 1}, 0, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev('Battle.K.win(4),0'); await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden", '結果の画面', 60);
     await p.tap('#rep', '次の作戦'); await p.until("UI.mode==='chart'", '作戦を選ぶ画面'); if (await p.ev('UI.mid') !== 2) throw new Error('次の作戦が選ばれていない');
     await p.ev('UI.sortie(1,2),0'); await p.until('Battle.B&&Battle.B.id===2', '作戦 2'); await battle(p, SHIP, '作戦 2'); return p;
+  },
+  '会話と映像は、触れば次へ進み、ボタンで飛ばせる': async () => {
+    // 所有者の指摘（2027-01-01「スキップできないし、触っても進まない。ミッションの始まる直前と終わった瞬間のムービーも同様」）の再発を防ぐ。
+    // 横画面の設定（中身を 90 度回す）で、本物の指で触る。ゲームの時間は試験が進め、触ってから 0.5 秒の間に、台詞が替わるか場面が進むことを見る。触らなければ、その間には何も変わらない
+    const p = await open(390, 675, {tut: 1, all: 1, land: 1}), out = [], bad = new Set(); await p.ev("UI.stopLoop(),window.__n=0,addEventListener('click',()=>{__n++},true),0");
+    const touch = async ([x, y], what) => { const n = await p.ev('__n'); await p.finger('touchStart', [x, y]); await p.finger('touchEnd'); await p.until(`__n>${n}`, `${what}：指で触った事がページに届く`, 5); };
+    // s 秒進める。a を渡すと、その時の様子（出した台詞の数、字幕の有無、場面、詳報）から変わった所で止まる。[変わったか, いまの様子, 話し手, 文] を返す
+    const pass = (s, a) => p.run((s, a) => { const see = () => { const C = Battle.B && Battle.B.cine; if (C) C.no ||= window.__c = (window.__c || 0) + 1; return [UI.said, document.querySelector('#rad p') ? 1 : 0, C ? C.no : 0, document.getElementById('rep').hidden ? 0 : 1].join(); }, q = T$.pass(s, () => a != null && see() !== a), e = i => (document.querySelector('#rad ' + i) || {textContent: ''}).textContent; return [q, see(), e('b'), e('p')]; }, s, a);
+    // last があれば、1 秒だけ戦ってボタンを並べてから、作戦の最後の局面（終わりの場面）へ飛ぶ
+    const begin = async (m, last) => { await p.ev(`window.__b=Battle.B,UI.sortie(1,${m}),0`); await p.until(`UI.mode==='hud'&&Battle.B&&Battle.B!==__b&&Battle.B.id===${m}`, `作戦 ${m}`); if (last) { await p.ev(SKIP); await p.ev('T$.pass(1),Battle.go(Math.max(...Object.keys(Battle.M.PH)),1),0'); } };
+    // 触る所。親指が乗っている、舵と主砲の所も入れる（見えない間も、触ると次へ進むこと）
+    const SPOT = [['真ん中', .5, .5], ['舵の所', '#stk', .16], ['主砲の所', '#fG', .84], ['字幕の所', .5, .92], ['左上寄り', .3, .35]];
+    for (const [m, last, name] of [[1, 0, '作戦 1 の始まりの会話'], [2, 0, '作戦 2 の始まりの映像'], [4, 1, '作戦 4 の終わり'], [6, 1, '作戦 6 の終わり']]) {
+      const end = last ? "!document.getElementById('rep').hidden" : '!Battle.B.cine&&!Battle.B.adv0', ok = async what => { if (last) return; const l = await p.ev(LOOK(SHIP)); if (l.length) throw new Error(`${name}を${what}後、操作できない：${l[0]}`); };
+      await begin(m, last); let n = 0, still = 0; const said = [], dead = new Set();
+      for (; n < 120; n++) {
+        const [, a, , t] = await pass(.3); if (await p.ev(end)) break;
+        // 見えない舵やボタンが触る所を取っていないか。触らなければ進まないか。どちらも、長めの台詞が出ている時に 1 回だけ見る
+        if (!still && t.length > 14) { still = 1; const l = await p.run(() => [...document.querySelectorAll('#hud button,#stk')].filter(e => { if (!e.getClientRects().length || T$.seen(e)) return false; const o = document.elementFromPoint(...T$.at(e, .5)); return o && (o === e || e.contains(o)); }).map(e => e.getAttribute('aria-label') || e.id)); if (l.length) bad.add(`${name}：見えないのに触れる物がある（${l.join('・')}）`); if ((await pass(.5, a))[0]) throw new Error(`${name}：触らなくても 0.5 秒で進む（この試験の見方が合っていない）`); }
+        const [w, x, y] = SPOT[n % 5]; await touch(await p.run((x, y) => typeof x !== 'string' ? T$.at('#hud', x, y) : T$.box(document.querySelector(x)).width ? T$.at(x, .5) : T$.at('#hud', y, .72), x, y), name); const b = await pass(.5, a); if (!b[0] && !await p.ev(end)) dead.add(w); if (b[3]) said.push(b[2] + '：' + b[3]);
+      }
+      if (dead.size) bad.add(`${name}：触っても進まない所がある（${[...dead].join('・')}）`); if (n >= 120) throw new Error(`${name}：120 回触っても終わらない`); if (!n) throw new Error(`${name}：触る間も無く終わる（この試験が何も見ていない）`); await ok('触って進めた');
+      // 作戦 4 の終わりでは、艦長が戦死し、当直士官が指揮を継ぐ
+      if (m === 4) { const miss = (await p.ev("Story.T[4].say.hitcap.map(q=>q[1].slice(0,9))")).filter(t => !said.some(s => s.includes(t))); if (miss.length) throw new Error(`${name}：艦長が戦死する場面の台詞が出ない（「${miss[0]}…」）`); }
+      // 右上の「スキップ」を 1 回だけ触る
+      await begin(m, last); await pass(.6); const no = await p.run(() => { const e = document.getElementById('sk2'), [x, y] = T$.at(e, .5); return T$.seen(e) && document.elementFromPoint(x, y) === e ? '' : '「スキップ」が見えていないか、上に別の物がある'; }); if (no) throw new Error(`${name}：${no}`);
+      await touch(await p.run('T$.at', '#sk2', .5), `${name}の「スキップ」`); if (!await p.run(end => T$.pass(10, () => eval(end)), end)) throw new Error(`${name}：「スキップ」を 1 回押しても、${last ? '詳報' : '操作できる所'}まで進まない`); await ok('飛ばした'); out.push(`${name} ${n} 回`);
+    }
+    console.log('　触った数：' + out.join('、')); if (p.bad.length) bad.add(p.bad[0]); if (bad.size) throw new Error([...bad].join(' ／ ')); return p;
+  },
+  '作戦 1 で、操作を 1 つずつ覚えて、詳報まで進む': async () => {
+    // 段（my.st）が 1 から 5 へ進み、段ごとに、使う物へ枠（.tch）と説明が付く。枠の付いた物を使って進める。艦と「あきさめ」は、沈まないようにしておく
+    const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); const keep = 'Battle.P.hp=Battle.P.max,Battle.B.gauge=100', out = [];
+    const go = (s, x) => p.ev(`T$.pass(${s},()=>{${keep};return ${x}})`), use = async (st, id, name, act, x) => {
+      if (!await go(90, `Battle.B.my.st===${st}&&document.getElementById('${id}').classList.contains('tch')`)) throw new Error(`「${name}」の段に進まないか、枠が出ない（いまは段 ${await p.ev('Battle.B.my.st')}）`); out.push(name);
+      await go(1, 0); const [on, tip] = await p.run(() => [[...document.querySelectorAll('#hud .tch')].filter(e => T$.seen(e)).map(e => e.id).join('・'), document.getElementById('tip').textContent]); if (on !== id) throw new Error(`「${name}」の段で、枠の付いた物が違う（${on || 'なし'}）`); if (tip.length < 9) throw new Error(`「${name}」の段で、説明が出ない`);
+      const a = await p.ev(x); await act(); if (await p.ev(x) === a) throw new Error(`「${name}」の段で、枠の付いた物を使っても働かない`);
+    }, push = (id, n) => press(p, id, n);
+    await use(1, 'stk', '舵と速力', async () => { const h = await p.ev('[Battle.P.h,Battle.P.v]'), c = await p.run('T$.at', '#stk', .5); await p.finger('touchStart', c); await p.finger('touchMove', [c[0] + 40, c[1] - 45]); await go(5, 0); await p.finger('touchEnd'); const [a, b] = await p.ev('[Battle.P.h,Battle.P.v]'); if (!(a > h[0] + .05 && b > h[1] + 1)) throw new Error(`左スティックを右上へ倒しても、面舵と増速にならない（針路 ${(a - h[0]).toFixed(2)} rad、速力 ${(b - h[1]).toFixed(1)}）`); }, 'Battle.P.h');
+    await use(2, 'fG', '主砲', () => push('fG', 80), 'Battle.B.shot'); await use(3, 'fM', '対艦誘導弾', () => push('fM', 40), 'Battle.P.ml');
+    await use(4, 'fM', '対空誘導弾', async () => { if (!await go(20, "Battle.B.inb.length&&/対空/.test(document.getElementById('fM').textContent)")) throw new Error('敵の誘導弾が来ても、ボタンが「対空誘導弾」に替わらない'); await push('fM', 20); }, 'Battle.P.ml');
+    await use(5, 'fS', 'TOT', () => push('fS', 1), "Battle.B.SP?Battle.B.SP.k:''");
+    // 残りは 1 発で沈む所まで弱めておき、終わりの場面を飛ばして、詳報まで行く
+    if (!await p.ev(`T$.pass(150,i=>{${keep};for(const e of Battle.E)if(!e.dead)e.hp=Math.min(e.hp,30);if(i%60===0)document.getElementById('fM').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:7}));if(i%60===8)document.getElementById('fM').dispatchEvent(new PointerEvent('pointerup',{bubbles:true,cancelable:true,pointerId:7}));return Battle.B.ph===4||Battle.outro})`)) throw new Error('残りの敵を沈めても、終わりの場面にならない');
+    await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden&&S.ok.includes(1)", '詳報', 20); if (p.bad.length) throw new Error(p.bad[0]);
+    // 1 度覚えた人には、枠を出さない
+    await p.ev('window.__b=Battle.B,UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B&&Battle.B!==__b", '2 度目の作戦 1'); await p.ev(SKIP); await go(3, 0); if (await p.ev("Battle.B.my.st!==1||!!document.querySelector('#hud .tch')")) throw new Error('2 度目の作戦 1 でも、枠が出る'); return p;
   },
   '前の版の進み具合を引き継ぎ、前の版に消されない': async () => {
     // 前の版で 12 作戦を終え、電磁砲と 28 cm 砲塔の艦を造った人。図面の番号が入れ替わっても、使えたままにする。設計は、前の版（2026-12-31 に公開していた物）が保存した形のまま
@@ -193,50 +373,70 @@ const PLAY = {
     const p = await open(390, 675, {tut: 1});
     if (!await p.ev("(async()=>{let r=Yard.blankRec(0);r.h='JP-cls-mogami';r=await Yard.auto(r);await Yard.need0(Yard.needOf(r));Yard.seal(r);Yard.slots()[0]=r;Yard.reg();save();return r.q.ok})()")) throw new Error('設計が出撃できる形にならない');
     await p.ev('S.id=Yard.id(0),UI.sortie(1,2),0'); await battle(p, SHIP, '設計室の艦');
-    // まだ使えない部品の札に、書き損じ（undefined）が出ない
-    const q = await open(390, 675, {tut: 1, yt: 2}); await q.tap('#bYard'); await q.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); for (const t of ['船体', '艦内', '上部', '武装', '装甲', '塗装']) { await q.tap('#yard .yb', t); await wait(300); const m = (await q.ev("document.querySelector('#yard').textContent")).match(/.{0,12}(undefined|NaN).{0,12}/); if (m) throw new Error(`${t}の画面に「${m[0]}」と出る`); }
-    if (q.bad.length) throw new Error(q.bad[0]); return p;
-  },
-  '設計室で、6 つの画面を使う': async () => {
-    // 図の上を、指と同じ出来事で引く。座標は図の中の位置（px）
-    const DRAG = `window.__drag=async(a,b,n=6)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:r.left+x,clientY:r.top+y}));e('pointerdown',a);for(let i=1;i<=n;i++){e('pointermove',[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);await new Promise(r=>requestAnimationFrame(r))}e('pointerup',b);await new Promise(r=>setTimeout(r,260))},0`;
-    // 1 本目の指で a から b へ引いている途中で、2 本目の指が触れる。引いた物は元に戻り、保存も元のままになる
-    const PINCH = `window.__pinch=async(a,b)=>{const c=document.querySelector('#yard canvas'),r=c.getBoundingClientRect(),e=(t,i,[x,y])=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:i,pointerType:'touch',isPrimary:i===7,clientX:r.left+x,clientY:r.top+y})),f=()=>new Promise(r=>requestAnimationFrame(r));e('pointerdown',7,a);for(let i=1;i<=6;i++){e('pointermove',7,[a[0]+(b[0]-a[0])*i/6,a[1]+(b[1]-a[1])*i/6]);await f()}const o=[a[0]-120,a[1]+50];e('pointerdown',8,o);await f();e('pointermove',8,[o[0]-20,o[1]+10]);await f();e('pointerup',7,b);e('pointerup',8,o);await new Promise(r=>setTimeout(r,260));UI.yd.save()},0`;
-    const KEEP = `JSON.stringify([Yard.R,Yard.slots()[0],JSON.parse(localStorage.getItem('ashen.g4')).yd[0]].map(r=>JSON.stringify([r.h,r.p,r.i,r.ar])))`;
-    // 棚の字が枠からはみ出したり、下の 3 つのボタンが隠れたりしていないか
-    const FIT = `(()=>{const out=[],W0=innerWidth;for(const b of document.querySelectorAll('#yard .yb button,#yard .yf button,#yard .yl button,#yard .yl p,#yard .yl h3')){const r=b.getBoundingClientRect();if(!r.width||b.closest('.ykr,.ysb'))continue;if(r.right>W0+1||r.left<-1)out.push('画面の外「'+b.textContent.slice(0,14)+'」');const g=document.createRange();g.selectNodeContents(b);const t=g.getBoundingClientRect();if(t.width&&t.right>r.right+2)out.push('はみ出す「'+b.textContent.slice(0,14)+'」')}for(const b of document.querySelectorAll('#yard .yf button')){const r=b.getBoundingClientRect();if(r.bottom>innerHeight+1||r.height<34)out.push('下のボタンが見えない')}return out})()`;
-    let last; for (const [w, h] of [[390, 675], [360, 640], [667, 375]]) {
-      if (last) await last.close(); const p = last = await open(w, h, {tut: 1, all: 1}), fail = m => { throw new Error(`${w}×${h}：${m}`); }, tab = async n => { await p.tap('#yard .yb', n); await wait(350); const f = await p.ev(FIT); if (f.length) fail(`${n}の画面　${f.slice(0, 2).join('、')}`); if (p.bad.length) fail(`${n}の画面　${p.bad[0]}`); };
-      await p.tap('#bYard'); await p.tap('#dlg', '始める'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); await p.ev(DRAG); await p.ev(PINCH);
-      // 2 本の指：船体のつまみ、艦内の部屋、装甲。その後に足した部品が、次に引いた時に消えない
-      const pinch = async (n, at) => { await tab(n); await p.ev('UI.yd.save(),0'); const a = await p.ev(KEEP); await p.ev(at); const b = await p.ev(KEEP); if (a !== b) fail(`${n}で引いている途中に 2 本目の指が触れると、設計が元に戻らない`); };
-      if (w === 390) { await pinch('船体', "(()=>{const q=Yard._.grips().find(q=>q.id==='L');return __pinch([q.x,q.y],[q.x-50,q.y])})()"); await pinch('装甲', '(()=>{const L=Yard.lay2();return __pinch([L.cx+40,L.ys-3],[L.cx-40,L.ys-3])})()'); await pinch('艦内', "(()=>{const i=Yard.O.in.I.r.findIndex(r=>r[0]==='eng'&&r[1]>-120),q=Yard._.inAt(i);return __pinch(q,[q[0]-60,q[1]])})()"); await tab('上部'); const c0 = await p.ev('Yard.R.p.length'); await p.tap('#yard .yl', 'マスト'); await wait(300); await tab('船体'); await p.ev("(()=>{const q=Yard._.grips().find(q=>q.id==='B')||Yard._.grips()[0];return __drag([q.x,q.y],[q.x+2,q.y+2])})()"); if (await p.ev('Yard.R.p.length') !== c0 + 1) fail('2 本の指の後に足した部品が、船体を引いた時に消える'); }
-      // 船体：全長のつまみを内側へ引くと、短くなる
-      await tab('船体'); const L0 = await p.ev('Yard.O.d.L'); await p.ev("(()=>{const q=Yard._.grips().find(q=>q.id==='L');return __drag([q.x,q.y],[q.x-40,q.y])})()"); const L1 = await p.ev('Yard.O.d.L'); if (!(L1 < L0 - 5)) fail(`全長のつまみを引いても変わらない（${L0} → ${L1}）`);
-      // 艦内：部屋を引くと動き、発射筒と砲の装填が変わる
-      await tab('艦内'); const i0 = await p.ev('JSON.stringify(Yard.O.in.I.r)'); await p.ev("(()=>{const i=Yard.O.in.I.r.findIndex(r=>r[0]==='eng'&&r[1]>-120),q=Yard._.inAt(i);return __drag(q,[q[0]-70,q[1]])})()"); if (await p.ev('JSON.stringify(Yard.O.in.I.r)') === i0) fail('部屋を引いても動かない'); await p.tap('#yard .yl', '弾薬庫'); await tab('艦内');
-      // 上部：階を足す。武装：砲塔を作る
-      await tab('上部'); const n0 = await p.ev('Yard.R.p.length'); await p.tap('#yard .yl', 'マスト'); await wait(300); if (await p.ev('Yard.R.p.length') !== n0 + 1) fail('マストを足せない'); await tab('武装');
-      // 装甲：なぞった所だけ厚くなる
-      await tab('装甲'); await p.ev("(()=>{const L=Yard.lay2();return __drag([L.cx-30,L.ys-3],[L.cx+40,L.ys-3])})()"); const s = await p.ev('Yard.R.ar&&Yard.R.ar.s'); if (!s || !/[1-6]/.test(s) || !/0/.test(s)) fail(`装甲を塗れない（${s}）`);
-      // 塗装：実物の絵が出る（真っ黒や 1 色でない）
-      await tab('塗装'); await wait(1500); await p.ev('Yard._.paint()'); const ink = await p.ev("(()=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(document.querySelector('#yard canvas'),0,0,24,24);const d=x.getImageData(0,0,24,24).data;let a=255,b=0;for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;a=Math.min(a,v);b=Math.max(b,v)}return Math.round(b-a)})()"); if (ink < 40) fail(`塗装の画面に艦の絵が出ない（明るさの幅 ${ink}）`);
-      const PIC = "(()=>{Yard._.paint();const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(document.querySelector('#yard canvas'),0,0,24,24);return [...x.getImageData(0,0,24,24).data]})()", c1 = await p.ev(PIC); await p.ev("document.querySelectorAll('#yard .ycl button')[10].click(),0"); await wait(1200); const c2 = await p.ev(PIC), df = c1.reduce((q, v, i) => q + Math.abs(v - c2[i]), 0) / c1.length; if (df < .4) fail(`色を替えても、艦の絵が変わらない（差 ${df.toFixed(2)}）`);
-      // 設計コード：渡して、同じ物が造れる。壊れた文字は受け付けない
-      if (!await p.ev("(async()=>{const c=await Yard.pack(Yard.R),N=await Yard.unpack('これ '+c),k=r=>JSON.stringify([r.n,r.h,r.p,r.i,r.ar]);return k(N)===k(Yard.R)&&!await Yard.unpack(c.slice(0,40))&&!await Yard.unpack('違う')})()")) fail('設計コードで同じ艦が造れない');
+    // 作戦を 1 つも終えていない人の設計室：書き損じが無く、まだ使えない物は、選んで性能を見られるだけで載せられない
+    const q = await open(390, 675, {tut: 1}); await yard(q); const A = await plan(q); let n = 0;
+    for (const c of await q.run(() => [...document.querySelectorAll('#yard .yct button')].map(b => b.textContent))) {
+      await q.tap('#yard .yct', c); await clean(q, c, '#yard'); const id = await q.run(() => document.querySelector('#yard .yls .yi.lk')?.dataset.id || ''); if (!id) continue;
+      await q.tap(`#yard .yls .yi[data-id="${id}"]`); await q.until('Yard._.C&&Yard._.X', `${c}の、まだ使えない物の性能`, 20); const [t, off] = await q.run(() => { const b = document.querySelector('#yard .yfo .pri'); return [b.textContent, b.disabled]; });
+      if (!off || !/作戦 \d+/.test(t)) throw new Error(`${c}：まだ使えない物なのに「${t}」が押せる`); if (await plan(q) !== A) throw new Error(`${c}：まだ使えない物で設計が変わった`); await q.tap('#yard .hd .bk'); n++;
     }
-    return last;
+    if (n < 5) throw new Error(`まだ使えない物が ${n} 区分にしか無い（この試験が何も見ていない）`); if (q.bad.length) throw new Error(q.bad[0]); return p;
   },
-  '設計した艦を、海で試してから使う': async () => {
-    const p = await open(390, 675, {tut: 1, all: 1}); await p.tap('#bYard'); await p.tap('#dlg', '始める'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); await p.tap('#yard .yb', '艦内'); await wait(300); await p.tap('#yard .yl', '弾薬庫'); await wait(400); await p.tap('#yard .yf', '海で試す'); await p.until('window.Trial&&Trial.on', '海で試す画面'); const go = s => p.ev(`(()=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<${s * 20};i++)UI.tick(.05)}finally{W.render=f}UI.tick(.01);return document.querySelector('#tri h3').textContent+'／'+document.querySelector('#tri .tp p').textContent})()`), out = [];
-    for (const [t, s, re] of [['全速', 25, /ノットまで/], ['面舵', 12, /一周 \d/], ['斉射', 8, /斉射.*基が向く/], ['被弾', 1, /被弾.*−\d/]]) { if (t === '被弾') await p.ev("window.__d=Battle.SY.demo,Battle.SY.demo=()=>'',0"); await p.tap('#tri .ta', t); const r = await go(s); out.push(r.replace('／', '　')); if (!re.test(r)) throw new Error(`${t}：結果が出ない（${r}）`); if (p.bad.length) throw new Error(`${t}：${p.bad[0]}`); if (t === '全速' && !await p.ev('Battle.P.dm.fu<Battle.P.s.d.yd.q.in.fuel-5')) throw new Error('部屋を並べた艦で、全速で走っても燃料が減らない'); }
-    const hp = await p.ev('Battle.P.hp/Battle.P.max'); if (!(hp < .99)) throw new Error('被弾しても船体が減らない'); await p.ev('Battle.SY.demo=__d,0'); await p.tap('#tri .ta', '全部直す'); if (await p.ev('Battle.P.hp<Battle.P.max')) throw new Error('全部直らない');
-    await p.tap('#tri .th', '設計に戻る'); await p.until('Yard.on&&!Trial.on&&Yard.R&&Yard.Q', '設計室に戻る'); await p.tap('#yard .yf', 'この艦を使う'); await p.until("UI.mode==='chart'&&S.id.startsWith('Y-')", '作戦を選ぶ画面'); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '設計した艦'); console.log('　' + out.join('　／　')); return p;
+  '設計室を、4 つの画面で使う': async () => {
+    let last; const bad = [];
+    for (const [no, [w, h, land]] of [[390, 675, 0], [360, 640, 0], [667, 375, 0], [390, 675, 1]].entries()) {
+      if (last) await last.close();
+      const p = last = await open(w, h, {tut: 1, all: 1, land}), at = `${w}×${h}${land ? '（横画面の設定）' : ''}`, did = [], ng = t => { throw new Error(t); }, act = (q, n, what = n) => { did.push(what); return p.tap(q, n); };
+      const fit = async (what, q = '#yard') => bad.push(...(await p.run('T$.fit', q)).map(t => `${at}の${what}：${t}`)), row = id => act(`#yard .yls .yi[data-id="${id}"]`, '', id), cat = n => act('#yard .yct', n), go = n => act('#yard .yfo', n), put1 = n => act('#ypl .act', n);
+      try {
+      const perf = () => p.run(() => Perf.yard(Yard.R, Yard.O)), same = async (a, what) => { if (await plan(p) !== a) ng(what); };
+      await yard(p); if (await p.run('T$.ink', 24) < 40) ng('艦の立体が出ない');
+      // 全部の区分を開いて、装備を 1 つずつ選ぶ。装備は 4 つの画面で分け合い、全部を 1 回ずつ見る
+      for (const c of await p.run(() => [...document.querySelectorAll('#yard .yct button')].map(b => b.textContent))) { await cat(c); if (!await p.run(seeUse)) bad.push(`${at}の${c}：開いた時に、搭載中の物が見えない`); await fit(c); bad.push(...(await p.run(pickAll, no, 4)).map(t => `${at}の${c}：${t}`)); }
+      await sift(p, {act, cat, fit, ng});
+      // 選んで、位置を決めて、「搭載」を押した時だけ設計が変わる。「取消」なら元のまま、「元に戻す」で前の設計に戻る
+      const A = await plan(p), back = async what => { await act('#yard', '元に戻す'); await p.until(`${PLAN}===${JSON.stringify(A)}`, `${what}の後、「元に戻す」で戻る`, 15); };
+      await cat('上部構造'); await row('p:@mast/14/2'); await go('位置決め'); await p.until('Yard._.G', '位置決めの画面', 20); await fit('位置決め'); const x = await p.ev('Yard._.G.x');
+      const tr = u => p.run('T$.at', '#ytr', u); await p.swipe(await tr(.5), await tr(.2)); if (await p.ev('Yard._.G.x') === x) ng('位置決めの帯をなぞっても、装備が動かない');
+      await p.swipe(await tr(.9), await tr(.998)); if (!await p.ev("Yard._.G.err&&document.querySelector('#ypl .act .pri').disabled&&document.querySelector('#ypl .ywy').textContent.length>3")) ng('載せられない所で、理由が出ないか「搭載」が押せる');
+      await put1('取消'); await same(A, '「取消」を押したのに、設計が変わった'); await go('位置決め'); await p.until('Yard._.G', '位置決めの画面', 20); await put1('搭載');
+      const B = JSON.parse(await plan(p))[2]; if (B.length !== JSON.parse(A)[2].length + 1 || B.at(-1)[0] !== '@mast/14/2') ng('「搭載」を押しても、マストが載らない'); await back('搭載');
+      // 換装、艦内装備の搭載、装甲の変更も、押した時だけ変わって、元に戻る
+      for (const [c, id, b, ok] of [['砲熕武器', 'p:oto76-sr', '換装', a => a[2].some(q => q[0] === 'oto76-sr')], ['艦内装備', 'o:aid', '搭載', a => a[3].includes('aid')], ['船体', 'r:3', '変更', a => /3/.test(a[6].s)]]) { await cat(c); await row(id); await same(A, `${c}を選んだだけで、設計が変わった`); await go(b); if (!ok(JSON.parse(await plan(p)))) ng(`${c}の「${b}」を押しても変わらない`); await back(`${c}の${b}`); }
+      // 船体の寸法：つまみを引くと見込みの性能が変わり、「変更」で全長と性能が変わる。見込みは少し間引いて計算されるので、いまの寸法に追い付くのを待つ
+      const bar = (n, u) => p.run((n, u) => T$.at(`#yard .ysl[aria-label="${n}"] .tk`, u), n, u), P0 = await perf(), L0 = await p.ev('Yard.O.d.L');
+      await cat('船体'); await row('d:'); await p.swipe(await bar('全長', .3), await bar('全長', .5)); await p.until(`Yard._.X.R.h===YForm.hkey(Yard._.C.q)&&Yard._.X.O.d.L>${L0}+40&&document.querySelectorAll('#yard .ypn .pt tr').length>2`, '全長のつまみに合わせて、見込みの性能が出る', 15);
+      await fit('船体の寸法'); await same(A, '寸法のつまみを引いただけで、設計が変わった'); await go('変更'); const P1 = await perf(), L1 = await p.ev('Yard.O.d.L'); if (!(L1 > L0 + 40 && P1.D > P0.D * 1.1 && P1.turn < P0.turn && P1.kn !== P0.kn)) ng(`船体の寸法を変えても、性能が変わらない（全長 ${L0} → ${L1} m、旋回率 ${P0.turn.toFixed(1)} → ${P1.turn.toFixed(1)}）`); await back('船体の寸法の変更');
+      // 船体を選ぶ：「船体のみ」は装備をそのまま移し、「標準装備」は、その船体の兵装で組み直す
+      if (!no) for (const [b, ok] of [['船体のみ', (a, b) => a[2].some(q => b[2].some(r => r[0] === q[0]))], ['標準装備', (a, b) => a[2].length > 3]]) { await cat('船体'); await row('h:JP-cls-akizuki'); await p.until("Yard._.C?.k==='h'&&Yard._.X&&document.getElementById('toast').hidden", '選んだ船体の性能', 40); await fit(`船体の「${b}」`); await same(A, '船体を選んだだけで、設計が変わった'); await go(b); await p.until(`${PLAN}&&${PLAN}!==${JSON.stringify(A)}`, `船体の「${b}」で変わる`, 40); const r = JSON.parse(await plan(p)); if (r[1] !== 'JP-cls-akizuki' || !ok(r, JSON.parse(A))) ng(`船体の「${b}」で、船体か装備が違う`); await back(`船体の「${b}」`); }
+      // 砲の寸法：口径を変えると、火力と射撃間隔が変わる
+      await cat('砲熕武器'); await row('free'); await p.until('Yard._.X', '砲塔の寸法', 15); const g0 = await p.ev('[Yard._.X.P.gun,Yard._.X.P.rl]'); await p.swipe(await bar('口径', .3), await bar('口径', .15)); await p.until(`Yard._.X.R.p[Yard._.X.ix][0]===YForm.key('gun',Yard._.C.q)&&Yard._.X.P.gun!==${g0[0]}&&Yard._.X.P.rl!==${g0[1]}`, '口径のつまみに合わせて、砲の性能が変わる', 15); await fit('砲塔の寸法');
+      await same(A, '砲の寸法を変えただけで、設計が変わった'); await go('位置決め'); await p.until('Yard._.G', '位置決めの画面', 20); await put1('搭載'); const P2 = await perf(); if (!(P2.gun > P0.gun * 1.02)) ng(`寸法を決めた砲を載せても、火力が変わらない（${P0.gun.toFixed(0)} → ${P2.gun.toFixed(0)}）`); await back('砲の搭載');
+      // 塗装：押すと、すぐ艦の色が変わる。海もカメラも止めて、色だけを替えた絵を比べる
+      await cat('塗装'); await p.run(() => T$.pass(4)); const look = () => p.run(() => T$.pic(64, 0)), dif = (a, b) => a.reduce((q, v, i) => q + Math.abs(v - b[i]), 0) / a.length, c0 = await look(), c1 = await look();
+      await p.tap('#yard .ycl button[aria-label="黒"]'); const c2 = await look(), still = dif(c0, c1), moved = dif(c1, c2); if (!(moved > .8 && moved > still * 3)) ng(`塗装を変えても、艦の色が変わらない（絵の差 ${still.toFixed(2)} → ${moved.toFixed(2)}）`); await fit('塗装');
+      // 設計コード：渡して、同じ艦が造れる。壊れた文字は受け付けない
+      const now = await plan(p), list = async n => { await p.tap('#yard .ynm'); await fit('設計一覧', '#dbox'); await p.tap('#dbox', n); }, put = async t => { await list('設計コード入力'); await p.run(t => { document.querySelector('#dbox textarea').value = t; }, t); await p.tap('#dbox', '読み込む'); };
+      await list('設計コード出力'); await p.until("/^FIB[01]-/.test(document.querySelector('#dbox textarea')?.value)", '設計コード', 20); const code = await p.ev("document.querySelector('#dbox textarea').value"); await p.tap('#dbox', '閉じる');
+      for (const t of ['違う', code.slice(0, 50)]) { await p.ev("UI.toast('')"); await put(t); await p.until("document.getElementById('toast').textContent.includes('不正')", '壊れた設計コードを断る', 20); await p.tap('#dbox', '戻る'); await same(now, '壊れた設計コードで、設計が変わった'); }
+      await put(`これ　${code}　です`); await p.until(`Yard.slots().filter(Boolean).length===2&&Yard.R&&document.getElementById('toast').hidden`, '設計コードの艦が開く', 40); if (JSON.stringify(JSON.parse(await plan(p))) !== now) ng('設計コードで、同じ艦が造れない');
+      } catch (e) { throw new Error(`${at}：${e.message}（直前の操作：${did.slice(-4).join(' → ')}）`); }
+      if (p.bad.length) bad.push(`${at}：${p.bad[0]}`);
+    }
+    if (bad.length) throw new Error(`${bad.length} 件　${bad.slice(0, 4).join(' ／ ')}`); return last;
   },
-  '「海で試す」の読み込みをやめても、設計室に残る': async () => {
-    const p = await open(390, 675, {tut: 1, all: 1, yt: 2}); await p.tap('#bYard'); await p.until('Yard.R&&Yard.Q&&Yard.O', '設計室'); const free = await p.hold('/m/'); await p.tap('#yard .yf', '海で試す'); await p.until("!document.getElementById('quit').hidden", '「やめる」', 40); await p.tap('#quit'); await p.until('Yard.on&&Yard.R&&Yard.Q', '設計室に戻る');
-    if (!await free()) throw new Error('読み込みを止められていない'); await wait(1800); if (await p.ev("Trial.on||!Yard.on||document.getElementById('yard').hidden||document.getElementById('yard').inert")) throw new Error('やめた後に届いた読み込みで、設計室が消えた');
-    await p.tap('#yard .yf', '海で試す'); await p.until('window.Trial&&Trial.on', 'もう一度、海で試す'); return p;
+  '設計した艦を、試航してから使う': async () => {
+    const p = await open(390, 675, {tut: 1, all: 1}); await yard(p); await p.tap('#yard .yfo', '試航'); await p.until('window.Trial&&Trial.on', '試航の画面', 60); await p.ev('UI.stopLoop()'); if (await p.run('T$.ink', 24) < 20) throw new Error('試航の画面が真っ黒');
+    const go = s => p.run(s => { T$.pass(s); UI.tick(.01); return document.querySelector('#tri .tp').textContent; }, s), hit = t => p.tap('#tri .tc', t), out = [], want = (what, t, re) => { out.push(what); if (!re.test(t)) throw new Error(`${what}：結果が出ない（${t}）`); if (p.bad.length) throw new Error(`${what}：${p.bad[0]}`); };
+    await clean(p, '試航', '#tri'); await hit('前進一杯'); want('前進一杯', await go(40), /[\d.]+\s*(kt|ノット)/); await clean(p, '前進一杯の結果', '#tri'); await hit('面舵一杯'); want('面舵一杯', await go(25), /旋回/); const v = await p.ev('Battle.P.v'); if (!(v > 3)) throw new Error(`前進一杯なのに進まない（${v}）`);
+    const n = await p.ev('Battle.B.shot'); await hit('斉射'); want('斉射', await go(8), /\d+\s*\/\s*\d+\s*基/); if (!(await p.ev('Battle.B.shot') > n)) throw new Error('斉射を押しても、砲が撃たない'); await clean(p, '斉射の結果', '#tri');
+    await hit('被弾試験'); want('被弾試験', await go(1), /−\s*\d/); await p.tap('#tri .tp .sg', '機関室'); await hit('被弾試験'); want('機関室への被弾', await go(1), /−\s*\d/); await clean(p, '被弾の結果', '#tri'); if (!(await p.ev('Battle.P.hp/Battle.P.max') < .99)) throw new Error('被弾しても船体が減らない'); await hit('復旧'); if (await p.ev('Battle.P.hp<Battle.P.max')) throw new Error('「復旧」で直らない');
+    await p.tap('#tri .hd .bk'); await p.until('Yard.on&&!Trial.on&&Yard.R&&Yard.Q', '設計室に戻る'); await p.tap('#yard .yfo', 'この艦を使用'); await p.until("S.id.startsWith('Y-')", '設計した艦を使う', 20); await p.tap('#yard .hd .bk'); await p.until("UI.mode==='title'", '表題'); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '設計した艦'); return p;
+  },
+  '試航の読み込みを中止しても、設計室に残る': async () => {
+    const p = await open(390, 675, {tut: 1, all: 1}); await yard(p); const free = await p.hold('/m/'); await p.tap('#yard .yfo', '試航'); await p.until("!document.getElementById('quit').hidden", '「中止」', 40); await p.tap('#quit'); await p.until('Yard.on&&Yard.R&&Yard.Q', '設計室に戻る');
+    if (!await free()) throw new Error('読み込みを止められていない'); await wait(1800); if (await p.ev("Trial.on||!Yard.on||document.getElementById('yard').hidden||document.getElementById('yard').inert")) throw new Error('中止した後に届いた読み込みで、設計室が消えた');
+    await p.tap('#yard .yfo', '試航'); await p.until('window.Trial&&Trial.on', 'もう一度、試航'); return p;
   },
   '横画面で始めて、縦画面に戻す': async () => {
     const p = await open(390, 675, {land: 1, tut: 1}, 1); await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '横画面', {real: 1});
@@ -248,57 +448,89 @@ const PLAY = {
       const p = await open(390, 675, {tut: 1}); await p.ev('UI.sortie(1,1),0'); await p.until("UI.mode==='hud'&&Battle.B", '戦闘の画面'); await p.ev(SKIP);
       await p.ev(`(()=>{const E=()=>{throw new Error('わざと起こした誤り')};${x}})()`);
       await battle(p, SHIP, what, {ok: 'わざと'}); if (!p.bad.length) throw new Error(`${what}：誤りが記録に残っていない`);
-      await p.ev("(()=>{const $=id=>document.getElementById(id);Battle.K.win(4);const f=W.render;W.render=()=>{};for(let i=0;i<900&&$('rep').hidden;i++){if(!$('sk2').hidden)$('sk2').click();UI.tick(.05)}W.render=f})()"); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 30);
+      await p.ev('Battle.K.win(4),0'); await p.ev(FINISH); await p.until("!document.getElementById('rep').hidden", `${what}：勝った後の結果`, 30);
       const other = p.bad.find(t => !t.includes('わざと')); if (other) throw new Error(`${what}：${other}`); await p.close();
     }
   },
   '空母で出た後に、普通の艦で出る': async () => {
+    if (await frozen()) return {skip: '空母は凍結中（src/deck.js の OPEN が 0）'};
     const p = await open(390, 675, {tut: 1, all: 1, cvt: 1}); await p.ev("S.id='US-cls-CVN68',UI.sortie(1,2),0"); await battle(p, CV, '空母');
     await p.ev("S.id='JP-cls-maya',UI.sortie(1,2),0"); await p.until("UI.mode==='hud'&&Battle.B&&!CSG.nm", '艦の入れ替え'); await battle(p, SHIP, '普通の艦'); return p;
   },
   '空母打撃群で出る': async () => {
+    if (await frozen()) return {skip: '空母は凍結中（src/deck.js の OPEN が 0）'};
     const p = await open(390, 675, {tut: 1}); await p.ev('S.csg.tut=1,CSG.open(),0'); await p.until("!document.getElementById('csg').hidden", '編成の画面');
     await p.ev('CSG.start(),0'); await p.until("UI.mode==='hud'&&Battle.B&&CSG.on", '打撃群'); await battle(p, await p.ev("CSG.ctl==='jet'") ? JET : GROUP, '打撃群'); return p;
   },
+  '凍結中の空母と戦闘機が、どこにも出ない': async () => {
+    if (!await frozen()) return {skip: '空母は凍結中でない（src/deck.js の OPEN が 1）'};
+    // 前に空母で遊んでいた人。30 作戦を全部終え、空母を選んだまま保存してある
+    const p = await open(390, 675, {tut: 1, all: 1, cvn: 1, cvt: 1, id: 'US-cls-CVN68', ok: Array.from({length: 30}, (_, i) => i + 1)}), NO = '空母|航空母艦|戦闘機の操縦|着艦|発艦|艦載機|操縦', none = async (what, q, re = NO) => { const m = await p.run((q, re) => { const t = [...document.querySelectorAll(q)].filter(e => T$.seen(e)).map(e => e.innerText).join('\n').match(new RegExp(`.{0,12}(${re}).{0,12}`)); return t && t[0]; }, q, re); if (m) throw new Error(`${what}に「${m}」と出る`); };
+    if (await p.ev("T$.seen(document.getElementById('bCsg'))")) throw new Error('題名に、空母打撃群の入口が出ている'); await none('題名', '#title'); if (await p.ev('!!Deck.CV[S.id]')) throw new Error('空母を選んだままになっている');
+    await p.tap('#bShip'); await p.until('UI.shipReady()', '艦を選ぶ画面', 60); const cv = await p.run(() => { const l = document.querySelector('#dk .dl'), t = l.textContent; return Object.values(Deck.CV).map(c => c.n).filter(n => t.includes(n)); }); if (cv.length) throw new Error(`艦艇の一覧に「${cv[0]}」が出ている`); await none('艦艇の一覧', '#dk'); await p.tap('#dk .bk'); await p.until("UI.mode==='title'", '表題', 60);
+    await p.tap('#bSnd'); await dlg(p, '設定'); await none('設定', '#dbox'); await p.tap('#dbox', '閉じる'); await shut(p);
+    // 敵の大型兵器の原型（実在の空母の計画など）は、説明なので出てよい
+    await p.tap('#bInfo'); await p.until("document.querySelectorAll('#dbox .lst button').length>3", '資料の窓', 60); const top = await p.ev("document.querySelector('#dbox h2').textContent"); await none('資料', '#dbox');
+    for (const t of await p.run(() => [...document.querySelectorAll('#dbox .lst button')].map(b => b.textContent.trim()))) { await p.tap('#dbox', t); await dlg(p, t); if (t !== '敵の大型兵器') await none(t, '#dbox', t === '操作' ? NO : '空母打撃群|戦闘機の操縦|着艦'); await p.tap('#dbox', '戻る'); await dlg(p, top); } await p.tap('#dbox', '戻る'); await shut(p);
+    // 空母を選んだ保存のまま出撃しても、普通の艦で始まる
+    await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '空母を選んだ保存での出撃'); const odd = await p.run(() => [Battle.P.air && '航空隊がある', T$.seen(document.getElementById('fJ')) && '発艦のボタンが出る', (CSG.nm || CSG.on) && '空母打撃群が始まる'].filter(Boolean)); if (odd.length) throw new Error(`空母を選んだ保存での出撃：${odd[0]}`);
+    await p.tap('#bPause'); await dlg(p, '中断'); await none('中断の窓', '#dbox'); await p.tap('#dbox', '操作'); await dlg(p, '操作'); await none('戦闘中の操作の窓', '#dbox'); return p;
+  },
   '僚艦の弾が、艦から出る': async () => {
     const p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2');
-    // 敵の誘導弾を何度か来させ、シリウスが撃った迎撃弾が現れた所を、シリウスの真ん中から測る
+    // 敵の誘導弾を何度か来させ、あきさめが撃った迎撃弾が現れた所を、あきさめの真ん中から測る
     const r = await p.ev(`(()=>{const K=Battle.K,A=K.A,got=new Map();for(let i=0;i<1200&&got.size<6&&Battle.B&&!Battle.B.over;i++){if(i%160===0){K.P.hp=K.P.max;K.raid(6,.4,2300,{just:1,at:K.P})}Battle.step(.05);for(const s of K.sam)if(s.a===A&&!got.has(s))got.set(s,Math.hypot(s.x-A.x,s.z-A.z))}
       return {n:got.size,far:Math.round(Math.max(0,...got.values())),half:Math.round(A.L/2)}})()`);
-    if (r.n < 3) throw new Error(`シリウスが迎撃弾を撃たない（${r.n} 発）`); if (r.far > r.half + 12) throw new Error(`シリウスの弾が、艦の真ん中から ${r.far} m の所に出る（艦首まで ${r.half} m）`); return p;
+    if (r.n < 3) throw new Error(`あきさめが迎撃弾を撃たない（${r.n} 発）`); if (r.far > r.half + 12) throw new Error(`あきさめの弾が、艦の真ん中から ${r.far} m の所に出る（艦首まで ${r.half} m）`); return p;
   },
   '特殊攻撃（TOT・AW AUTO・HATS）を使う': async () => {
-    // 押してから終わるまで進めて、映像（ins）、結果の帯（res）、終わった後のボタンを見る。描くのは最後の 1 回だけ
-    const use = async (p, k, film, go) => {
-      const r = await p.ev(`(()=>{const $=id=>document.getElementById(id),f=W.render,o={ins:0,res:'',i:0};W.render=()=>{};try{S.spm=${film};Battle.B.co=2;const P=Battle.P;P.hp=P.max;${go}
-        for(;o.i<700&&Battle.B&&!Battle.B.over;o.i++){const B=Battle.B;P.hp=P.max;if(o.i&&!B.SP&&!B.ins&&$('spr').hidden)break;UI.tick(.05);if(B.ins)o.ins++;if(!$('spr').hidden)o.res=$('spr').innerText.replace(/\\s+/g,' ')}
-        o.k=!!Battle.B?.SP;o.co=Battle.B?.co}finally{W.render=f}return o})()`);
-      if (r.no) throw new Error(`${k}：始まらない（${r.no}）`); if (r.k) throw new Error(`${k}：終わらない`); if (!!r.ins !== !!film) throw new Error(`${k}：${film ? '映像が出ない' : '切ったのに映像が出る'}`); if (!r.res) throw new Error(`${k}：結果の帯が出ない`);
-      await battle(p, [...SHIP, 'fS'], k); return r.res;
-    }, run = k => `if(!Coop.run('${k}'))return {no:Coop.KIND.${k}.why()||'理由なし'};`;
-    const near = "(()=>{for(let i=0;i<1600&&Coop.best()!=='tot';i++){Battle.P.hp=Battle.P.max;Battle.step(.05)}return Coop.best()})()", out = [];
-    let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30'); if (await p.ev(near) !== 'tot') throw new Error('TOT を使う相手が来ない');
-    // ボタンを 1 回押すと始まり、映像は画面に触れると終わる
-    await p.ev('UI.tick(.05);Battle.B.co=2,0'); await press(p, 'fS', 1); if (await p.ev("Battle.B.SP&&Battle.B.SP.k") !== 'tot') throw new Error('TOT のボタンを押しても始まらない');
-    if (!await p.ev("(()=>{for(let i=0;i<60&&!Battle.B.ins;i++)Battle.step(.05);for(let i=0;i<8;i++)Battle.step(.05);const a=!!Battle.B.ins;document.getElementById('gl').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return a&&!Battle.B.ins})()")) throw new Error('映像が、画面に触れても終わらない');
-    out.push(await use(p, 'tot', 1, "for(let i=0;i<500&&(Battle.B.SP||Battle.B.ins||Coop.best()!=='tot');i++){P.hp=P.max;Battle.step(.05)}Battle.B.co=2;" + run('tot')));
-    for (const film of [1, 0]) out.push(await use(p, 'aaw', film, `Battle.K.vampire(8,.35,2600,{sp:1.1,gap:.22});for(let i=0;i<60;i++)Battle.step(.05);Battle.B.co=2;${run('aaw')}`));
-    if (p.bad.length) throw new Error(p.bad[0]); await p.close();
-    p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,10),0'); await battle(p, SHIP, '作戦 10');
-    out.push(await use(p, 'hat', 1, `for(let i=0;i<900&&!Battle.E.some(e=>e.k==='u'&&!e.dead);i++)Battle.step(.05);const u=Battle.E.find(e=>e.k==='u'&&!e.dead);if(!u)return {no:'潜水艦が来ない'};Object.assign(u,{det:1.25,hold:60,ex:u.x,ez:u.z});Battle.step(.05);Battle.B.M.quiet=0;${run('hat')}`));
-    console.log('　' + out.join('　／　')); return p;
+    // 始まった特殊攻撃を、何も押さずに終わりまで進める。映像のカットを 1 枚ずつ写し（名前と明るさの幅）、結果の帯の中身を控える
+    const watch = p => p.run(() => {
+      const o = {cut: []}, say = Film.result, P = Battle.P, name = X => X.o2 ? '計算の画面' : X.deep ? '水中' : X.g ? '命中' : X.cap?.a || 'カット'; Film.result = (r, t) => { o.res = {...o.res, ...r}; return say(r, t); };
+      try { for (let i = 0; i < 30; i++) { const ok = T$.pass(60, () => { P.hp = P.max; const B = Battle.B, X = B.ins; return B.over || !B.SP && !B.ST && !X && !Film.busy || X && !X.shot && X.t > .4; }), X = Battle.B.ins; if (!ok) { o.stuck = 1; break; } if (!X || X.shot) break; X.shot = 1; o.cut.push([name(X), T$.ink(24, .03, X.o2 ? 'spv' : 'gl')]); } } finally { Film.result = say; } return o;
+    });
+    // k を使える相手が来て、ボタンの名前もそれに変わる所まで進める（押すと、ボタンに出ている物が始まる）
+    const near = (p, k, btn = 'fS') => p.run((k, btn) => T$.pass(150, () => { const B = Battle.B; Battle.P.hp = Battle.P.max; B.co = 2; return !B.SP && !B.ST && !B.ins && Coop.best() === k && (document.getElementById(btn)?.getAttribute('aria-label') || '').includes(Coop.KIND[k].n); }), k, btn);
+    const go = async (p, k, btn = 'fS') => { const n = await p.ev('Battle.B.co'); await press(p, btn, 1); if (await p.ev('Battle.B.SP&&Battle.B.SP.k') !== k) throw new Error(`${k}：ボタンを押しても始まらない（${await p.ev(`Coop.KIND['${k}'].why()||'理由なし'`)}）`); if (await p.ev('Battle.B.co') !== n - 1) throw new Error(`${k}：使っても、残りの回数が減らない`); };
+    const done = (o, k, cuts) => { if (o.stuck) throw new Error(`${k}：終わらない`); const L = o.cut.map(c => c[0]), dark = o.cut.find(c => c[1] < 16); if (dark) throw new Error(`${k}：「${dark[0]}」のカットが真っ黒（明るさの幅 ${dark[1]}）`); if (!cuts && L.length) throw new Error(`${k}：映像を切ったのに「${L[0]}」が出る`); if (cuts && (L[0] !== '計算の画面' || !cuts.every(c => L.includes(c)))) throw new Error(`${k}：映像のカットが足りない（${L.join('・') || 'なし'}）`); if (!o.res || typeof o.res.a !== 'number' || !o.res.r) throw new Error(`${k}：結果が出ない`); return `${k} ${o.res.l} ${o.res.a}${o.res.b ? '／' + o.res.b : ''}　${o.res.r}`; }, out = [];
+    let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30');
+    if (!await near(p, 'tot')) throw new Error('TOT を使う相手が来ない'); await go(p, 'tot'); out.push(done(await watch(p), 'tot', ['命中']));
+    // 映像は、画面に触れると終わる。その後も攻撃は続き、結果が出る
+    if (!await near(p, 'tot')) throw new Error('2 度目の TOT を使う相手が来ない'); await go(p, 'tot'); await p.ev('T$.pass(1),0'); if (!await p.ev('!!Battle.B.ins')) throw new Error('TOT の映像が始まらない'); await p.finger('touchStart', [195, 250]); await p.finger('touchEnd'); if (await p.ev('!!Battle.B.ins')) throw new Error('映像が、画面に触れても終わらない'); done(await watch(p), 'tot', null);
+    const raid = async () => { await p.run(() => { T$.pass(20, () => { Battle.P.hp = Battle.P.max; return !Battle.B.SP && !Battle.B.ST; }); Battle.K.vampire(8, .35, 2600, {sp: 1.1, gap: .22}); T$.pass(3); Battle.B.co = 2; }); if (!await near(p, 'aaw')) throw new Error('AW AUTO を使う相手が来ない'); await go(p, 'aaw'); };
+    await raid(); out.push(done(await watch(p), 'aaw', ['迎撃']));
+    // 中断の窓で映像を切ると、カットを出さずに同じ攻撃をする
+    await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox .ck input'); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()'); await raid(); out.push(done(await watch(p), 'aaw', null)); await battle(p, [...SHIP, 'fS'], '特殊攻撃の後'); if (p.bad.length) throw new Error(p.bad[0]); await p.close();
+    p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,10),0'); await battle(p, SHIP, '作戦 10'); await p.ev('Film.want(),0'); await p.until('Film.want.ok', '水中の形', 60);
+    if (!await p.run(() => { const sub = () => Battle.E.find(e => e.k === 'u' && !e.dead); T$.pass(60, () => { Battle.P.hp = Battle.P.max; return sub(); }); const u = sub(); if (!u) return 0; Object.assign(u, {det: 1.25, hold: 60, ex: u.x, ez: u.z}); Battle.step(.05); Battle.B.M.quiet = 0; return 1; })) throw new Error('潜水艦が来ない');
+    if (!await near(p, 'hat', 'fC')) throw new Error(`HATS を使えない（${await p.ev("Coop.KIND.hat.why()||'理由なし'")}）`); await go(p, 'hat', 'fC'); out.push(done(await watch(p), 'hat', ['水中'])); console.log('　' + out.join('　／　')); return p;
   },
-  '特殊攻撃の説明と結果が、ほかの表示に重ならない': async () => {
-    // 説明の 1 行（spx）・結果の帯（spr）・故障の一覧（dmg）・ヒント（tip）が重なる所と、帯からはみ出す字を集める
-    const MEET = `(()=>{const $=id=>document.getElementById(id),see=e=>{if(!e||e.hidden||!e.textContent.trim())return null;const s=getComputedStyle(e),b=e.getBoundingClientRect();return s.display==='none'||s.visibility==='hidden'||+s.opacity<.05||!b.width?null:b};
-      window.__meet=(sec,o)=>{const f=W.render;W.render=()=>{};try{for(let i=0;i<sec*10&&Battle.B&&!Battle.B.over;i++){Battle.P.hp=Battle.P.max;UI.tick(.1);const q=['spx','spr','dmg','tip'].map(k=>[k,see($(k))]).filter(a=>a[1]);for(const[k]of q)o.seen[k]=1;q.forEach(([k,a],n)=>q.slice(n+1).forEach(([l,b])=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)o.bad[k+' と '+l]=1}));const r=see($('spr'));if(r)for(const e of $('spr').querySelectorAll('w-p,b,small,p')){const g=document.createRange();g.selectNodeContents(e);if(g.getBoundingClientRect().right>r.right-1)o.bad['帯からはみ出す「'+e.textContent+'」']=1}}}finally{W.render=f}return o}})(),0`;
-    let last; const seen = {}; for (const [w, h] of [[390, 844], [360, 640], [667, 375]]) {
-      if (last) await last.close(); const p = last = await open(w, h), o = async (n, js) => { const r = await p.ev(js); Object.assign(seen, r.seen); const b = Object.keys(r.bad); if (b.length) throw new Error(`${w}×${h} の${n}：${b.slice(0, 3).join('、')}`); };
-      await p.ev('UI.sortie(1,1),0'); await battle(p, SHIP, '作戦 1'); await p.ev(MEET); await o('作戦 1 の初め', '(Object.assign(Battle.P.dm,{gun:9,rdr:13,eng:15}),__meet(45,{seen:{},bad:{}}))');
-      await p.ev('Battle.stop(),S.all=1,UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2'); await o('TOT', "(()=>{const o={seen:{},bad:{}};for(let i=0;i<80&&Coop.best()!=='tot';i++)__meet(1,o);Battle.B.co=3;if(!Coop.run('tot'))o.bad['TOT が始まらない']=1;return __meet(16,o)})()");
-      for (const a of ["{k:'tot'},10,12,'ドラスト級フリゲート','撃沈','合わせ撃ち　威力 1.5 倍'", "{k:'aaw'},24,36,'AW AUTO','12 発に抜けられた','敵機 6 機も撃墜　残り 12 発'"]) await o('結果の帯', `(Battle.B.co=0,__meet(.6,{seen:{},bad:{}}),Coop.strip(${a}),__meet(.3,{seen:{},bad:{}}))`);
+  '無線の略語に、注釈が付く': async () => {
+    const p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2');
+    // 文を無線に流し、字幕に出た文と注釈を集める。戦闘は進めないので、ほかの無線は混ざらない
+    const say = t => p.run(t => { UI.cut(); for (let i = 0; i < 200; i++) UI.hud(.1); UI.radio('CIC', t); const o = {t: '', n: ''}; for (let i = 0; i < 400; i++) { UI.hud(.05); const a = document.querySelector('#rad p'), b = document.querySelector('#rad .bv'); if (!a) { if (o.t) break; continue; } if (!o.t.includes(a.textContent)) o.t += a.textContent; if (b && T$.seen(b) && !o.n.includes(b.textContent)) o.n += b.textContent; } return o; }, t);
+    const V = 'ヴァンパイア、2 発。方位 090。', look = async (what, t, re) => { const o = await say(t); if (!o.t.includes(t.slice(0, 5))) throw new Error(`${what}：無線が流れない（${o.t}）`); if (re ? !re.test(o.n) : o.n) throw new Error(`${what}：注釈が${re ? '出ない' : '出る'}（${o.n || 'なし'}）`); }, W = /VAMPIRE.*誘導弾/;
+    await p.ev('S.bv={},S.bn=1,0'); await look('1 回目', V, W); await look('2 回目', V, W); await look('3 回目', V, null); await look('別の語の 1 回目', 'スプラッシュ、1。', /SPLASH/); await look('略語の無い無線', '各部、異状なし。', null);
+    // 中断の窓で変える。「常時」では何度でも出て、「なし」では、初めての語でも出ない
+    const set = async (i, t) => { await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox .gq .sg', t); await p.until(`(S.bn??1)===${i}`, `注釈の設定「${t}」`, 10); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()'); };
+    await set(2, '常時'); for (let i = 1; i <= 3; i++) await look(`「常時」の ${i} 回目`, V, W); await set(0, 'なし'); await look('「なし」', V, null); await p.ev('S.bv={},0'); await look('「なし」で、初めての語', V, null); return p;
+  },
+  '無線の注釈と特殊攻撃の表示が、ほかの表示に重ならない': async () => {
+    // 説明の 1 行・計算の後の結果・無線と注釈・故障の一覧・ヒントなどを、縦と横の画面で同時に出し、0.3 秒より長く重なる組を集める。動く印の数だけの字は、名札と違って避けないので除く
+    const bad = new Set(), seen = new Set();
+    for (const [w, h, land, m] of [[390, 844, 0, 2], [390, 675, 0, 10], [360, 640, 0, 17], [667, 375, 0, 2], [390, 675, 1, 17]]) {
+      const p = await open(w, h, {tut: 1, all: 1, land, bn: 2, spm: 0}), at = `${w}×${h}${land ? '（横画面の設定）' : ''} 作戦 ${m}`; await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, at);
+      const r = await p.run(() => {
+        T$.spy(); const run = new Map(), bad = new Set(), seen = new Set(), B = Battle.B, P = Battle.P; let next = 6; if (B.M.asw) B.M.quiet = 0;
+        T$.pass(70, i => {
+          P.hp = P.max; if (B.over) return true; if (i % 100 === 0) Object.assign(P.dm, {gun: 9, rdr: 13, eng: 15}); if (i % 80 === 40) UI.radio('CIC', 'ヴァンパイア、2 発。ディップ、ホット。'); const u = Battle.E.find(e => e.k === 'u' && !e.dead); if (u && !B.SP) Object.assign(u, {det: 1.25, hold: 60, ex: u.x, ez: u.z});
+          if ((next -= .1) < 0 && !B.SP && !B.ST && !B.cine) { next = 7; B.co = 2; const k = Coop.best(); if (k) Coop.run(k); } if (B.cine || B.ins) { run.clear(); return; }
+          for (const [n] of T$.items()) seen.add(n); const now = new Set(T$.meet().filter(t => !/計器「[\d.]+」/.test(t))); for (const t of [...run.keys()]) if (!now.has(t)) run.delete(t); for (const t of now) { run.set(t, (run.get(t) || 0) + 1); if (run.get(t) === 3) bad.add(t.replace(/(ボタン.*?)[\d.]+( 秒)?(?= と|$)/g, '$1').replace(/\d+/g, 'N')); }
+        }, .1); return {bad: [...bad], seen: [...seen], x: document.documentElement.scrollWidth > innerWidth + 1};
+      });
+      for (const t of r.bad) bad.add(`${at}：${t}`); for (const t of r.seen) seen.add(t); if (r.x) bad.add(`${at}：画面の横にはみ出す`); if (p.bad.length) bad.add(`${at}：${p.bad[0]}`); await p.close();
     }
-    for (const k of ['spx', 'spr', 'dmg', 'tip']) if (!seen[k]) throw new Error(`#${k} が一度も出ない（この試験が何も見ていない）`); return last;
+    for (const k of ['無線', '特殊攻撃の説明', '結果の帯', '故障の一覧', 'ヒント']) if (!seen.has(k)) throw new Error(`「${k}」が一度も出ない（この試験が何も見ていない）`); for (const t of bad) console.log('　' + t); if (bad.size) throw new Error(`${bad.size} 件　${[...bad].slice(0, 6).join(' ／ ')}`);
   },
   '公開の切り替えで js がまだ無い時は、届いてから自分で始まる': async () => {
     if (live) return; // 公開中のページでは、js を消せない
@@ -321,63 +553,60 @@ const PLAY = {
     const box = '#dbox', busy = async (p, x, what) => p.until(x, what, 90), done = Array.from({length: 22}, (_, i) => i + 1), p = await open(390, 675, {ok: done, bs: {1: [5000, 'S']}, tut: 1}, 0, 1);
     const again = async what => { await p.go(HOME); await busy(p, 'typeof UI!=="undefined"&&UI.ready', what); }, keeps = u => p.ev(`caches.open('fib').then(c=>c.match('${u}')).then(r=>!!r)`);
     await busy(p, 'navigator.serviceWorker.controller', '残す仕組みが動き始める'); await again('2 回目に開く');
-    await p.tap('#bSnd'); await p.tap(box, 'アプリのように使う'); await p.tap(box, '全部入れる'); await busy(p, "document.querySelector('#dbox').textContent.includes('入っている。電波の無い所でも')", '全部入れる');
+    await p.tap('#bSnd'); await p.tap(box, '端末への保存・データの引き継ぎ'); await p.tap(box, '全データをダウンロード'); await busy(p, "document.querySelector('#dbox').textContent.includes('全データ（')", '全データをダウンロード');
     if (await p.ev('App.left().then(l=>l.length)')) throw new Error('入れ終わったのに、残りがある');
     // 22 作戦を終えた人の建造費でしか造れない艦を、1 隻造っておく
     if (!await p.ev(`(async()=>{const R=await Yard.auto({...Yard.blankRec(0),h:'o:/192/21.5/7/0/14/3/0/0/4/0'});await Yard.need0(Yard.needOf(R));Yard.seal(R);S.yd=[R];save();return R.q.ok})()`)) throw new Error('大きい艦を造れない');
-    await p.tap(box, '書き出す'); await busy(p, "/^FIBS[01]-/.test(document.querySelector('#dbox textarea').value)", '進み具合のコード'); const code = await p.ev("document.querySelector('#dbox textarea').value");
+    await p.tap(box, '書き出し'); await busy(p, "/^FIBS[01]-/.test(document.querySelector('#dbox textarea').value)", 'データのコード'); const code = await p.ev("document.querySelector('#dbox textarea').value");
     // 中身が 1 つ変わり、ファイルが 1 つ増えた、次の版を作る
     const file = f => readFileSync(join(dist, f), 'utf8'), sha = t => createHash('sha256').update(t).digest('hex'), F = 'm/parts.json', html = file('index.html'), A = html.match(/game\.[0-9a-f]+\.js/)[0], body = file(F) + ' ', mark = sha(body).slice(0, 8), add = '{"new":1}', mark2 = sha(add).slice(0, 8);
     const js = file(A).replace(new RegExp(`("${F}":\\[")[0-9a-f]{8}`), `$1${mark}`).replace('asset.v = {', `asset.v = {"m/zz.json":["${mark2}",1],`), B = `game.${sha(js).slice(0, 12)}.js`, runs = async (g, what) => { await again(what); if (!await p.ev(`[...document.scripts].some(s=>s.src.endsWith('${g}'))`)) throw new Error(`${what}：違う版が開いた`); };
     const news = {'/index.html': html.replace(A, B), [`/${B}`]: js, [`/${F}`]: body, '/m/zz.json': add}, give = o => { over.clear(); for (const [k, v] of Object.entries(o)) over.set(k, v); };
     try {
       // 新しい版のページと js だけが届いて、残りの途中で電波が切れた：前の版の一式で開ける
-      give({...news, [`/${F}`]: null}); await p.go(HOME); await wait(4000); cut = 1; await runs(A, '新しい版の途中で電波が切れた後'); if (await p.ev('S.ok.length') !== 22) throw new Error('進み具合が残っていない');
+      give({...news, [`/${F}`]: null}); await p.go(HOME); await wait(4000); net.cut = 1; await runs(A, '新しい版の途中で電波が切れた後'); if (await p.ev('S.ok.length') !== 22) throw new Error('進み具合が残っていない');
       await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '電波が切れた後の作戦 2', {ok: '127.0.0.1'});
       const miss = await p.ev(`Promise.all(Object.keys(asset.v).map(k=>fetch(asset(k)).then(r=>r.ok?0:k,()=>k))).then(l=>l.filter(Boolean).slice(0,3))`); if (miss.length) throw new Error('残っていないファイル：' + miss.join('、'));
       // 公開の切り替えの最中：新しい住所で古い中身が返った。それは残さず、切り替えが済めば、新しい版の一式がそろう
-      cut = 0; give({...news, [`/${F}`]: file(F)}); await p.go(HOME); await wait(4000); if (await keeps(`${F}?${mark}`)) throw new Error('印と違う中身を残した');
+      net.cut = 0; give({...news, [`/${F}`]: file(F)}); await p.go(HOME); await wait(4000); if (await keeps(`${F}?${mark}`)) throw new Error('印と違う中身を残した');
       give(news); await runs(B, '新しい版'); await busy(p, `caches.open('fib').then(c=>c.match('./')).then(r=>r.text()).then(t=>t.includes('${B}'))`, '新しい版が残る'); if (!await keeps(`${F}?${mark}`)) throw new Error('変わったファイルが残っていない'); if (!await keeps(`m/zz.json?${mark2}`)) throw new Error('全部入れた端末に、増えたファイルが入っていない');
-      cut = 1; await runs(B, '新しい版を、電波が無い所で開く');
-    } finally { cut = 0; over.clear(); }
+      net.cut = 1; await runs(B, '新しい版を、電波が無い所で開く');
+    } finally { net.cut = 0; over.clear(); }
     p.bad.length = 0; // 電波が切れている間に、読みに行って失敗した分
     // 別の端末：途中で切れたコードは受け取らず、正しいコードは、前後に字が付いていても読む。読む前に戻せる
-    const q = await open(390, 675); await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む'); const put = t => q.ev(`document.querySelector('#dbox textarea').value=${JSON.stringify(t)}`);
-    await put(code.slice(0, 120)); await q.tap(box, '読み込む'); await busy(q, "document.querySelector('#dbox').textContent.includes('読めない')", '途中で切れたコードを断る'); if (await q.ev('S.ok.length')) throw new Error('途中で切れたコードを読んだ');
+    const q = await open(390, 675); await q.tap('#bSnd'); await q.tap(box, '端末への保存・データの引き継ぎ'); await q.tap(box, '読み込み'); const put = t => q.ev(`document.querySelector('#dbox textarea').value=${JSON.stringify(t)}`);
+    await put(code.slice(0, 120)); await q.tap(box, '読み込み'); await busy(q, "document.querySelector('#dbox').textContent.includes('読み取れ')", '途中で切れたコードを断る'); if (await q.ev('S.ok.length')) throw new Error('途中で切れたコードを読んだ');
     const odd = await q.ev(`(()=>{const c=App.clean({v:S.v,ok:[1,1,-3,'2',7],id:'toString',yd:[{h:'x'},{h:'constructor'}],csg:{cv:'toString'},bs:{__proto__x:1,1:[1e99,'<b>'],2:'x'},evil:{a:1},df:9});return JSON.stringify([c.id,c.ok,c.yd,c.csg||0,c.evil||0,c.df,App.clean({v:99,ok:[1]}),App.clean([])])})()`);
     if (odd !== JSON.stringify(['JP-cls-maya', [1, 7], [null, null], 0, 0, 1, null, null])) throw new Error('形の違うコードの扱いが違う：' + odd);
-    await q.ev('window.__was=1'); await put(`送ります　${code} です`); await q.tap(box, '読み込む'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===22&&S.bs[1][0]===5000', '読み込んだ進み具合で始まる');
+    await q.ev('window.__was=1'); await put(`送ります　${code} です`); await q.tap(box, '読み込み'); await busy(q, 'typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===22&&S.bs[1][0]===5000', '読み込んだ進み具合で始まる');
     if (!await q.ev(`!!(S.yd[0]&&S.yd[0].q.ok&&W.IDX['Y-0'])`)) throw new Error('造った艦が、移した先で使えない');
     // 読み込んだ後に作戦を 1 つ進めてから戻し、もう一度押すと、進めた所へ返る
-    await q.ev('S.ok.push(23);save();window.__was=1'); const back = async (n, what) => { await q.tap('#bSnd'); await q.tap(box, 'アプリのように使う'); await q.tap(box, '読み込む前に戻す'); await busy(q, `typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===${n}`, what); await q.ev('window.__was=1'); };
+    await q.ev('S.ok.push(23);save();window.__was=1'); const back = async (n, what) => { await q.tap('#bSnd'); await q.tap(box, '端末への保存・データの引き継ぎ'); await q.tap(box, '読み込み前に戻す'); await busy(q, `typeof UI!=="undefined"&&!window.__was&&UI.ready&&S.ok.length===${n}`, what); await q.ev('window.__was=1'); };
     await back(0, '読み込む前に戻る'); await back(23, 'もう一度押して、進めた所へ返る'); return q;
   },
-  '30 作戦を、1 つずつまっさらなページで始める': async () => {
-    const ng = [];
-    for (let m = 1; m <= 30; m++) { const p = await open(390, 675, {tut: 1, all: 1}); try { await p.ev(`UI.sortie(1,${m}),0`); await battle(p, SHIP, `作戦 ${m}`);
-      // 作戦の ap() は、自動操縦の試験で使う行き先。ねらいや引き金を書き換える物があるので、遊んでいる間に呼ばない
-      await p.ev(`(()=>{const M=Battle.B.M,f=M.ap;M.ap=()=>{throw new Error('作戦 ${m}：遊んでいる間に ap() を呼んだ')};try{for(let i=0;i<70&&Battle.B;i++)Battle.step(.05)}finally{M.ap=f}})()`); } catch (e) { ng.push(e.message); } await p.close(); }
-    if (ng.length) throw new Error(`${ng.length} 作戦で止まる　${ng.slice(0, 3).join(' ／ ')}`);
-  },
+  '作戦 1〜15 を、1 つずつまっさらなページで始める': () => start(1, 15),
+  '作戦 16〜30 を、1 つずつまっさらなページで始める': () => start(16, 30),
 };
 
-// 画面・設計室・特殊攻撃を作り直した（2027-01-01）。前の画面に合わせてある場面は、書き直しが済むまで飛ばす。空母は凍結中
-const LATER = /^画面を順に開く|設計室|設計した艦|海で試す|^空母|^特殊攻撃|^電波が無くても/, later = [];
-let ran = 0, fail = 0; const took = [];
-for (const [name, f] of Object.entries(PLAY)) {
-  if (!name.includes(only)) continue;
-  if (LATER.test(name)) { ran++; later.push(name); console.log(`－ ${name}：書き直し中なので飛ばす`); continue; }
-  const t0 = Date.now(), max = name.startsWith('30') ? 600 : 240, sec = () => Math.round((Date.now() - t0) / 1e3); ran++; let clock;
+// CPU が 4 つ以上なら、2 つずつ並べて回す（2 つの機械では、描画で CPU を使い切っていて、並べても速くならない）。長い場面から始める。
+// 電波を切る場面と、公開の切り替えの場面は、ほかの場面の通信も止めるので、最後に 1 つずつ回す
+const ALONE = /^公開の切り替え|^電波/, most = n => /^作戦 \d/.test(n) ? 800 : n.startsWith('設計室を、') ? 480 : 300;
+let ran = 0, fail = 0; const took = [], t00 = Date.now();
+const one = async ([name, f]) => {
+  const t0 = Date.now(), max = most(name), sec = () => Math.round((Date.now() - t0) / 1e3), mine = new Set(); ran++; let clock;
   try {
-    const p = await Promise.race([f(), new Promise((_, ng) => { clock = setTimeout(() => ng(new Error(`${max} 秒たっても終わらない`)), max * 1e3); })]);
-    if (p?.bad.length) throw new Error(p.bad[0]); console.log(`○ ${name}（${sec()} 秒）`);
+    const p = await Promise.race([scene.run(mine, f), new Promise((_, ng) => { clock = setTimeout(() => ng(new Error(`${max} 秒たっても終わらない`)), max * 1e3); })]);
+    if (p?.bad?.length) throw new Error(p.bad[0]); console.log(p?.skip ? `－ ${name}：${p.skip}` : `○ ${name}（${sec()} 秒）`);
   } catch (e) { fail++; console.log(`× ${name}（${sec()} 秒）：${e.message}`); if (process.env.GITHUB_ACTIONS) console.log(`::error::${name}：${e.message.replace(/\n/g, ' ')}`); }
-  clearTimeout(clock); took.push(`${name.slice(0, 6)}… ${sec()}`); for (const close of [...pages]) await close().catch(() => {});
-  if (dead) { fail++; break; }
-}
+  clearTimeout(clock); took.push(`${name.slice(0, 9)}… ${sec()}`); for (const close of [...mine]) await close().catch(() => {});
+};
+const list = Object.entries(PLAY).filter(([n]) => only.split(',').some(t => n.includes(t))), alone = list.filter(([n]) => ALONE.test(n)), pair = list.filter(([n]) => !ALONE.test(n)).sort((a, b) => most(b[0]) - most(a[0]));
+const lane = async () => { while (pair.length && !dead) await one(pair.shift()); };
+await Promise.all(Array.from({length: availableParallelism() < 4 ? 1 : 2}, lane)); for (const s of alone) if (!dead) await one(s);
+if (dead) { fail++; console.log(`× ${dead}`); }
 if (process.env.GITHUB_ACTIONS) console.log(`::notice::場面ごとの秒　${took.join('、')}`); // ログの本文は外から読めないので、注釈に出す
-if (later.length && process.env.GITHUB_ACTIONS) console.log(`::notice::書き直し中で飛ばした場面　${later.join('、')}`);
 if (!ran) { fail = 1; console.log(`「${only}」に当たる場面が無い`); }
+console.log(`${ran} 場面、${Math.round((Date.now() - t00) / 1e3)} 秒`);
 ws.close(); chrome.kill(); server.close(); await wait(500);
 try { rmSync(work, {recursive: true, force: true, maxRetries: 8, retryDelay: 250}); } catch { }
 process.exit(fail ? 1 : 0);

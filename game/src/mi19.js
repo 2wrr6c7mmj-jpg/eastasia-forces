@@ -154,7 +154,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
       2: {
         goal: () => `舟艇を海岸まで掩護　達着 ${there()}／20　舟艇の沈没 ${lost()}／${LIM}`,
         enter(re) {
-          const B = K.B, m = my(); B.co = Math.max(B.co || 0, 2); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
+          const B = K.B, m = my(); B.co = Math.max(B.co || 0, 1); Snd.music('fight', 1.5); if (re) K.cine('in', 4);
           Q.seq([
             [3, () => { wake(3, 6); for (const i of [0, 1, 2]) wake(i); }], [10, () => north([['haze', 900], ['haze', 1150, -90], ['ida', 700, -160], ['haze', 1400]])],
             [30, () => K.vampire(6, -1.1, 3100, { at: prey(), sp: .6 })], [40, () => north([['ida', 850], ['haze', 1100, -100], ['ida', 1300], ['haze', 1500, -140], ['haze', 1700]])],
@@ -185,5 +185,5 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
     }
   };
   // 北から来る艇。6 割は舟艇を、残りは自艦をねらう
-  function north(l) { Q.wave(l.map(([id, x, dz = 0]) => [id, x, -2350 + dz]), { g: () => Math.random() < .6 ? prey() : null }); t.run('foe', { n: l.length }); }
+  function north(l) { Q.wave(l.map(([id, x, dz = 0]) => [id, x, -2350 + dz]), { g: () => Math.random() < .6 ? prey() : null }); now('foe', { n: l.length }); }
 });

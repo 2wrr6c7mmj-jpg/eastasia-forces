@@ -156,7 +156,7 @@ Story.add(11, (K, Q, t) => {
       hp = 560 * DF().hp;
     if (!my().bg) {
       my().bg = 1;
-      t.run('big', { tb: K.tb(x, z) });
+      t.run('big', { tb: K.tb(x, z) }, 1);
     }
     W.scene.add(v.g);
     K.E.push({
@@ -315,7 +315,7 @@ Story.add(11, (K, Q, t) => {
       UI.alert('モナーク 21、射撃を受けている');
       if (!m.gk) {
         m.gk = 1;
-        t.run('gun');
+        must('gun');
       }
     }
     if (f.hp <= 0) K.hitF(f, 1);
@@ -669,7 +669,7 @@ Story.add(11, (K, Q, t) => {
             m = my(),
             f = m.f;
           m.go = 1;
-          B.co = Math.max(B.co || 0, 2);
+          B.co = Math.max(B.co || 0, 1);
           K.ms = K.ms.filter(m => m.own);
           for (const e of air()) {
             e.away = 99;

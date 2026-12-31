@@ -140,7 +140,7 @@ Story.add(23, (K, Q, t) => {
       2: {
         goal: () => aim(),
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); my().on = 1; if (re) K.cine('in', 4); Snd.music('fight', 1.5); now('half');
+          const B = K.B; B.co = Math.max(B.co || 0, 1); my().on = 1; if (re) K.cine('in', 4); Snd.music('fight', 1.5); now('half');
           Q.seq([
             [6, () => asm(9)], [20, () => scout(4)], [34, () => boats(['haze', 'ida', 'haze', 'haze'])], [48, () => asm(13)], [60, () => scout(4)],
             [72, () => boats(['ida', 'haze', 'ida', 'haze'])], [86, () => asm(12)], [100, () => scout(4)], [116, () => asm(14)]

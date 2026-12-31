@@ -6,6 +6,3 @@
 
 /snd/*
   Cache-Control: public, max-age=86400
-
-/who/*
-  Cache-Control: public, max-age=86400

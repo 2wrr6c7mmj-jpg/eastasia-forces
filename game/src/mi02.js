@@ -7,7 +7,7 @@ Story.add(2, (K, Q, t) => {
   function ferry(i) {
     return K.friend(merc('f:ferry', COL[i]), Port.QX + 36, BZ[i], { n: `フェリー ${i + 1} 番船`, no: i, h: i < 2 ? Math.PI / 2 : -Math.PI / 2, v: 0, vm: 0, hp: 640, max: 640, tr: .17 });
   }
-  function leave(i) { const f = all()[i]; f.go = 1; f.vm = 30; f.path = [[Port.QX + 230, BZ[i] * .5 + 20], [-520, 30], [500, 20], [GX + 700, -60]]; t.run('off.' + i); Snd.play('horn'); }
+  function leave(i) { const f = all()[i]; f.go = 1; f.vm = 30; f.path = [[Port.QX + 230, BZ[i] * .5 + 20], [-520, 30], [500, 20], [GX + 700, -60]]; t.run('off.' + i, null, 1); Snd.play('horn'); }
   // 集合点に着いた船は、敵にねらわれず、ゆっくり回る
   function arrive(f) { f.ok = 1; f.neu = 1; f.vm = 9; f.hp = Math.max(f.hp, 400); f.path = null; Snd.play('ok'); UI.mark(`${f.n}　集合点に到着`, 1); if (there() === 2 && !my().hf) { my().hf = 1; Q.at(3, () => t.run('half')); } }
   // 動けなくなった船は、沈まずに止まる。1 隻目はうすづきが引き、2 隻目で失敗
@@ -62,7 +62,7 @@ Story.add(2, (K, Q, t) => {
       2: {
         goal: line,
         enter(re) {
-          const B = K.B; B.co = Math.max(B.co || 0, 2); if (re) { Object.assign(K.P, { x: -200, z: 300 }); K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: -260, z: -620, h: 0 }); } Snd.music('fight', 1.5);
+          const B = K.B; B.co = Math.max(B.co || 0, 1); if (re) { Object.assign(K.P, { x: -200, z: 300 }); K.A.hold = 1; K.A.v = 0; K.put(K.A, { x: -260, z: -620, h: 0 }); } Snd.music('fight', 1.5);
           Q.seq([
             [re ? 6 : 2, () => leave(2)], [13, () => aw()], [36, () => leave(3)], [48, () => { my().gate = Q.wave([['haze', 700, 2500], ['haze', 1050, 2600], ['ida', 380, 2700], ['okoze', 900, 2950, { hp: 700 }]], { g: near }); t.run('gate'); }],
             [68, () => air(5, 2900, -1500)], [82, () => K.vampire(6, .2, 3300, { sp: .8, at: near() })], [96, () => Q.wave([['haze', 1500, -2500], ['haze', 1900, -2300], ['ida', 1200, -2700]], { g: near })], [114, () => K.raid(6, -.6, 3000, { at: near(), sp: .7 })]
@@ -77,5 +77,5 @@ Story.add(2, (K, Q, t) => {
     }
   };
   // 2 方向から一度に来て、1 発ずつでは間に合わない。AW AUTO を使わせる
-  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); t.run('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n }); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }
+  function aw() { const a = .62, n = 14; K.raid(8, a, 3300, { sp: .8, gap: .26, just: 1, f: .5 }); K.raid(6, -.7, 3500, { sp: .6, gap: .3, just: 1, f: .6 }); UI.first(t.say('aw', { tb: K.tb(K.P.x + Math.cos(a) * 3000, K.P.z + Math.sin(a) * 3000), n })); UI.tip('「AW AUTO」を押すと、全艦の対空誘導弾で分担して迎撃する'); }
 });

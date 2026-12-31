@@ -19,7 +19,7 @@
     // 続けて 5 回開き直しても駄目なら、自分ではもう開き直さない。数えを書けない所では、初めから開き直さない
     const n = mem(s => { const v = +s.getItem(KEY) || 0; s.setItem(KEY, v + 1); return v; }, 9), t = document.getElementById('lt'), b = document.createElement('button'), br = () => document.createElement('br');
     b.className = 'plate'; b.textContent = '開き直す'; b.style.marginTop = '14px'; b.onclick = () => location.reload();
-    t.replaceChildren('まだ読み込めていません。', br(), n < 5 ? '読み込めたら、自動で始まります。' : '電波を確かめて、開き直してください。', br(), b);
+    t.replaceChildren('まだ読み込めていません。', br(), n < 5 ? '読み込めたら、自動で始まります。' : '通信状態を確認し、再読み込みしてください。', br(), b);
     // 開き直しても駄目だった時ほど、間を空ける（3・6・12・24・48 秒。切り替えの 1〜2 分を覆う）
     if (n < 5) setTimeout(look, 3000 * 2 ** n);
   }, true);

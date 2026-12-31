@@ -22,12 +22,12 @@ Story.add(6, (K, Q, t) => {
 
   function ship(i, x, z) {
     const h1 = i === 3,
-      // 敵隊長艦 だけは、隊長の艦の形（作戦 1・4 と同じ）
+      // 敵司令駆逐艦だけは、第 3 駆逐隊の艦の形（作戦 1・4 と同じ）
       id = h1 ? 'hound' : 'okoze',
       e = K.foe(id, x, z, {
         id,
         nom: 1,
-        n: h1 ? '敵隊長艦' : 'ケルマ級駆逐艦',
+        n: h1 ? '敵司令駆逐艦' : 'コルダ級フリゲート',
         h: i % 2 ? 0 : Math.PI,
         rd: 50,
         tr: 0.3,
@@ -253,7 +253,7 @@ Story.add(6, (K, Q, t) => {
           K.put(K.P, { x: -1700, z: -300, h: -1.9, v: 12 });
           UI.fade(0);
           Snd.music('morning', 2);
-          Q.scene('emp', t.say('end'), () => K.win(0), { solo: 1, a: -1.75, t: 2.4 });
+          Q.scene(t.say('end'), () => K.win(0), { solo: 1, a: -1.75, t: 2.4 });
           UI.card('0725', '佐多岬沖');
         });
       }
@@ -401,7 +401,7 @@ Story.add(6, (K, Q, t) => {
           K.ms = [];
           K.tp = [];
           K.rings = [];
-          // 追ってきた 3 隻を、自艦の後ろに並べる。敵隊長艦 とほかの艦は、南へ下がる
+          // 追ってきた 3 隻を、自艦の後ろに並べる。敵司令駆逐艦 とほかの艦は、南へ下がる
           let l = foes().filter(e => e.i !== 3);
           while (l.length < 3) l.push(ship(l.length, P.x, P.z + 2600));
           g.tg = l.slice(0, 3).sort((a, b) => a.x - b.x);
