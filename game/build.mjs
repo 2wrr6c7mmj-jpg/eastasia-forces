@@ -20,6 +20,9 @@ export function scripts(html) {
 const KEEP = /^(m|snd|who|font)\/|^[\w-]+\.webp$|^photo\.jpg$|^(three\.min|wait)\.js$/;
 const mark = b => createHash('sha256').update(b).digest('hex').slice(0, 8);
 
+// css は別のファイルで書き、公開する時にページの中へ入れる（最初の表示を待たせないため）
+export const styled = html => html.replace(/<link rel="stylesheet" href="([\w.-]+\.css)">/g, (_, n) => `<style>${readFileSync(join(SRC, n), 'utf8')}</style>`);
+
 export function build(out) {
   rmSync(out, {recursive: true, force: true});
   mkdirSync(out, {recursive: true});
@@ -39,10 +42,10 @@ export function build(out) {
   const code = own.map(n => `// ${n}\n${readFileSync(join(SRC, n), 'utf8')}\n;\n`).join('').replace(slot, `asset.v = ${JSON.stringify(table)};`);
   if (code.includes(slot) || !code.includes(`asset.v = {"`)) throw new Error('ファイルの印を書き込めない（files.js）');
   const name = `game.${createHash('sha256').update(code).digest('hex').slice(0, 12)}.js`;
-  cpSync(SRC, out, {recursive: true, filter: p => !own.includes(relative(SRC, p))});
+  cpSync(SRC, out, {recursive: true, filter: p => !own.includes(relative(SRC, p)) && !p.endsWith('.css')});
   writeFileSync(join(out, name), code);
   const first = `<script src="${own[0]}"></script>`;
-  let page = html.replace(first, `<script src="${name}"></script>`);
+  let page = styled(html).replace(first, `<script src="${name}"></script>`);
   for (const n of own.slice(1)) page = page.replace(`<script src="${n}"></script>`, '');
   // ページの中の住所（書体・絵・three）にも、同じ印を付ける
   for (const [p, [h]] of Object.entries(table)) page = page.replaceAll(`url(${p})`, `url(${p}?${h})`).replaceAll(`src="${p}"`, `src="${p}?${h}"`);

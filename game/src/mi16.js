@@ -63,8 +63,8 @@ Story.add(16, (K, Q, t) => {
     },
     bar: () => K.B.ph < 3 && my().run ? [my().left / LIM, `　種子島まで ${clock()}`, my().left > 65] : null,
     marks() {
-      const e = S.e, o = [{ x: TS[0], z: TS[1], y: 60, n: '種子島', c: '#7fd0ff', a: .7 }]; if (!e || e.hid || e.dying || K.B.lock?.par === e) return o;
-      const q = S.pass(); return [...o, { x: e.x, z: e.z, y: e.alt + 54, n: q ? `${q.sd}を通過　${Math.ceil(q.t)} 秒` : e.n, br: 1, c: q && q.gap < 430 ? '#ff8d7a' : '#ffc14d' }];
+      const e = S.e, o = [{ x: TS[0], z: TS[1], y: 60, n: '種子島', c: '#9fd4e6', a: .7 }]; if (!e || e.hid || e.dying || K.B.lock?.par === e) return o;
+      const q = S.pass(); return [...o, { x: e.x, z: e.z, y: e.alt + 54, n: q ? `${q.sd}を通過　${Math.ceil(q.t)} 秒` : e.n, br: 1, c: q && q.gap < 430 ? '#ff8d7a' : '#dcb566' }];
     },
     PH: {
       1: {

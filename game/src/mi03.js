@@ -509,7 +509,7 @@ const Watch = (K, Q) => {
   const marks = () => [
     ...w()
       .rf.filter(f => f.l)
-      .map(f => ({ x: f.x, z: f.z, y: 12, n: 'いかだ', c: '#7fd0ff', a: 0.8 })),
+      .map(f => ({ x: f.x, z: f.z, y: 12, n: 'いかだ', c: '#9fd4e6', a: 0.8 })),
     ...boats()
       .filter(e => dist(e) < 1500)
       .sort((a, b) => dist(a) - dist(b))
@@ -522,7 +522,7 @@ const Watch = (K, Q) => {
           z: e.z,
           y: 26,
           n: ['哨戒艇', 'いかだへ移動中', '捜索中', '追尾中'][k],
-          c: ['#ffd27a', '#7fd0ff', '#ff9d5c', '#ff6a5a'][k],
+          c: ['#ffd27a', '#9fd4e6', '#ff9d5c', '#ff6a5a'][k],
           a: k === 1 ? 0.7 : 1,
           ar: !i && dist(e) < 950 && k !== 1
         };
@@ -549,7 +549,7 @@ const Watch = (K, Q) => {
         g.fill();
       }
     if (q.R > 60) {
-      g.strokeStyle = '#ffc14d';
+      g.strokeStyle = '#dcb566';
       g.lineWidth = 40;
       g.setLineDash([90, 70]);
       g.beginPath();
@@ -807,8 +807,8 @@ Story.add(3, (K, Q, t) => {
         [x, z] = at(Math.min(S3, s + 620)),
         f = g.f[2];
       return [
-        { x, z, y: 22, n: s + 620 >= S3 ? '水路の出口' : '推奨航路', c: '#7fd0ff', a: 0.75, ar: !WT.busy() },
-        ...(g.stuck ? [{ x: f.x, z: f.z, y: 34, n: f.n, c: (f.wv || 0) > 0.35 ? '#ff8d7a' : '#ffc14d', v: 1 - (f.wv || 0), ar: 1 }] : []),
+        { x, z, y: 22, n: s + 620 >= S3 ? '水路の出口' : '推奨航路', c: '#9fd4e6', a: 0.75, ar: !WT.busy() },
+        ...(g.stuck ? [{ x: f.x, z: f.z, y: 34, n: f.n, c: (f.wv || 0) > 0.35 ? '#ff8d7a' : '#dcb566', v: 1 - (f.wv || 0), ar: 1 }] : []),
         ...WT.marks()
       ];
     },

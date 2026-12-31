@@ -206,7 +206,7 @@ Story.add(20, (K, Q, t) => {
     },
     marks() {
       const m = my(), o = []; if (K.B.ph > 2) return o; const f = m.sx && ships().filter(f => !f.free).pop();
-      if (f) o.push({ x: f.x, z: f.z, y: 26, n: `最後尾の船　残り ${Math.max(0, Math.round((LEN - f.q.at) / 10) * 10)} m`, t: '最後尾の船', c: '#7fd0ff', ar: 1 });
+      if (f) o.push({ x: f.x, z: f.z, y: 26, n: `最後尾の船　残り ${Math.max(0, Math.round((LEN - f.q.at) / 10) * 10)} m`, t: '最後尾の船', c: '#9fd4e6', ar: 1 });
       else if (!m.sx) {
         const s = Math.min(m.to, S0 + Math.ceil((m.s - S0 + 90) / 400) * 400), q = at(s);
         o.push({ x: q.x, z: q.z, y: 8, n: `次の通過点　${Math.round((s - m.s) / 10) * 10} m`, t: '次の通過点', c: '#7fe0b0', ar: 1 });

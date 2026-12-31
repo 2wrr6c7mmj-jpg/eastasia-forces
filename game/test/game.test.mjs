@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join, relative} from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
-import {SRC, build, files, scripts} from '../build.mjs';
+import {SRC, build, files, scripts, styled} from '../build.mjs';
 
 const read = f => readFileSync(join(SRC, f), 'utf8');
 const texts = files(SRC).filter(f => /\.(js|html|txt|json|webmanifest)$/.test(f) && !f.endsWith('three.min.js'));
@@ -31,7 +31,7 @@ test('js がどれも文法どおりで、つないだ 1 つのファイルも�
 });
 
 test('ページと一覧が指すファイルがそろっている', () => {
-  const html = read('index.html');
+  const html = styled(read('index.html'));
   const refs = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => m[1]);
   refs.push(...[...html.matchAll(/url\(([\w./-]+)\)/g)].map(m => m[1]));
   refs.push(...JSON.parse(read('manifest.webmanifest')).icons.map(i => i.src));

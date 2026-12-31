@@ -107,15 +107,15 @@ Story.add(23, (K, Q, t) => {
       const m = my(), c = off() ? '255,141,122' : '125,255,176', ring = R => { g.beginPath(); g.arc(140, 140, R * sc, 0, 6.3); g.stroke(); }; if (K.B.ph > 2) return;
       g.fillStyle = `rgba(${c},.16)`; g.beginPath(); g.arc(140, 140, OUT * sc, 0, 6.3); g.arc(140, 140, NEAR * sc, 6.3, 0, true); g.fill();
       g.strokeStyle = `rgba(${c},.95)`; g.lineWidth = 3; ring(NEAR); ring(OUT);
-      g.fillStyle = '#ffb0a6'; for (const q of FORM) { const [x, y] = M(...spot(...q)); g.fillRect(x - 3, y - 3, 6, 6); }
-      const [x, y] = M(m.f.x, m.f.z); g.fillStyle = '#ff5140'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
+      g.fillStyle = '#e9a48e'; for (const q of FORM) { const [x, y] = M(...spot(...q)); g.fillRect(x - 3, y - 3, 6, 6); }
+      const [x, y] = M(m.f.x, m.f.z); g.fillStyle = '#f0805e'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
     },
     marks() {
       const { c, f } = my(), o = []; if (K.B.ph > 2) return o;
-      o.push({ x: c.x, z: c.z, y: 40, n: '陽動用の輸送船', c: c.hp < c.max * .5 ? '#ff8d7a' : '#7fd0ff', v: clamp(c.hp / c.max, 0, 1), a: .85 });
+      o.push({ x: c.x, z: c.z, y: 40, n: '陽動用の輸送船', c: c.hp < c.max * .5 ? '#ff8d7a' : '#9fd4e6', v: clamp(c.hp / c.max, 0, 1), a: .85 });
       // ねらっている敵と同じ向きにある時は、札が重なるので出さない
       const P = K.P, l = K.B.lock, dir = q => Math.atan2(q.z - P.z, q.x - P.x);
-      if (!l || Math.abs(wrap(dir(f) - dir(l))) > .15) o.push({ x: f.x, z: f.z, y: 60, n: '敵主力', t: '敵主力', c: off() ? '#ff8d7a' : '#ffc14d', ar: 1 });
+      if (!l || Math.abs(wrap(dir(f) - dir(l))) > .15) o.push({ x: f.x, z: f.z, y: 60, n: '敵主力', t: '敵主力', c: off() ? '#ff8d7a' : '#dcb566', ar: 1 });
       // 棒は、数え終わるまでの残り
       spies().slice(0, 4).forEach((e, i) => {
         const air = e.k === 'a', n = air ? '偵察機' : '敵高速艇'; o.push({ x: e.x, z: e.z, y: air ? e.alt + 8 : 20, n, t: n, c: '#ff8d7a', v: 1 - clamp((e.ct || 0) / 3.4, 0, 1), ar: air && !i ? 1 : 0 });

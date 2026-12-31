@@ -41,7 +41,7 @@ Story.add(10, (K, Q, t) => {
 
   return {
     sky: 'noon', asw: 1, cpMax: 2, nosup: 1, tag: C.tag, marks: () => [
-      ...C.marks(), ...live().map(f => ({ x: f.x, z: f.z, y: 30, n: `${f.no + 1} 番船`, c: f.hp < f.max * .6 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), a: .85 }))
+      ...C.marks(), ...live().map(f => ({ x: f.x, z: f.z, y: 30, n: `${f.no + 1} 番船`, c: f.hp < f.max * .6 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), a: .85 }))
     ],
     gl: { 1: ['敵潜水艦 3 隻を撃沈', '12 ノット以下に減速すると、探知距離が延びる'], 2: ['モンスーンを撃沈', '砲身が海面に出ている間は、主砲も命中する'] },
     open() {

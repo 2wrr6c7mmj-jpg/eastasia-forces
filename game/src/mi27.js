@@ -159,13 +159,13 @@ Story.add(27, (K, Q, t) => {
       // ねらっている敵と同じ向きにある時は、札が重なるので旗艦の印を出さない
       const m = my(), o = R.marks(), e = m.fl, P = K.P, l = K.B.lock, dir = q => Math.atan2(q.z - P.z, q.x - P.x); if (K.B.ph !== 3) return o;
       if (e && !e.out && e !== l && !(l && Math.abs(wrap(dir(e) - dir(l))) < .15))
-        o.push({ x: e.x, z: e.z, y: 62, n: '敵旗艦', t: '敵旗艦', c: e.tru ? '#ffc14d' : '#ff8d7a', v: clamp(e.hp / e.max, 0, 1), br: e.tru ? 0 : 1 });
+        o.push({ x: e.x, z: e.z, y: 62, n: '敵旗艦', t: '敵旗艦', c: e.tru ? '#dcb566' : '#ff8d7a', v: clamp(e.hp / e.max, 0, 1), br: e.tru ? 0 : 1 });
       const q = m.r.find(e => !e.dead); if (q && !m.th && q !== K.B.lock) o.push({ x: q.x, z: q.z, y: 40, n: '右翼の敵', t: '右翼の敵', c: '#ff8d7a', br: 1 }); return o;
     },
     // レーダーに、遠くの艦と、7 隻がねらっている線を描く
     radar(g, M) {
       const m = my(), dot = (l, c) => { g.fillStyle = c; for (const q of l) if (!q.dead) { const [x, y] = M(q.x, q.z); g.fillRect(x - 3, y - 3, 6, 6); } };
-      dot(m.a2, '#7fd0ff'); dot(m.e2, '#ffb0a6'); if (!m.tg || m.ft < 0 || K.B.ph > 3) return; const q = M(m.tg.x, m.tg.z);
+      dot(m.a2, '#9fd4e6'); dot(m.e2, '#e9a48e'); if (!m.tg || m.ft < 0 || K.B.ph > 3) return; const q = M(m.tg.x, m.tg.z);
       g.strokeStyle = 'rgba(127,208,255,.75)'; g.lineWidth = 1.6; for (const a of m.s) { g.beginPath(); g.moveTo(...M(a.x, a.z)); g.lineTo(...q); g.stroke(); }
     },
     PH: {

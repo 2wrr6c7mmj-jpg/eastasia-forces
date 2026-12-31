@@ -297,13 +297,13 @@ Story.add(6, (K, Q, t) => {
       if (g.gp && B.t < g.gp.t) l.push({ x: g.gp.x, z: g.gp.z, y: 6, n: '間隙', c: '#8dffb0' });
       if (B.ph === 1) {
         const [x, w] = gap();
-        l.push({ x, z: RZ, y: 34, n: `間隙 ${Math.round(w / 10) * 10} m`, c: '#7fd0ff', ar: 1 });
-      } else if (B.ph === 2) l.push({ x: clamp(K.P.x, -1200, 900), z: GZ, y: 20, n: '地対艦誘導弾 射撃線', c: '#7fd0ff', ar: 1 });
+        l.push({ x, z: RZ, y: 34, n: `間隙 ${Math.round(w / 10) * 10} m`, c: '#9fd4e6', ar: 1 });
+      } else if (B.ph === 2) l.push({ x: clamp(K.P.x, -1200, 900), z: GZ, y: 20, n: '地対艦誘導弾 射撃線', c: '#9fd4e6', ar: 1 });
       return l;
     },
     bar: () => [1 - left() / (SZ - GZ), `　対艦誘導弾 残り ${K.P.ml}`, 1],
     rad(g) {
-      g.strokeStyle = '#7fd0ff';
+      g.strokeStyle = '#9fd4e6';
       g.lineWidth = 60;
       g.beginPath();
       g.moveTo(-2600, GZ);

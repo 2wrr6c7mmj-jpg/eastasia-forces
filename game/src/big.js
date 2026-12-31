@@ -65,7 +65,7 @@ const Big = K => {
     const b = K.B;
     Object.assign(e, { dying: 1, dt: 0 });
     b.ST = null; b.score += e.val; b.kills++;
-    b.log.push({ t: b.t, x: e.x, z: e.z, n: e.n });
+    b.log.push({ t: b.t, x: e.x, z: e.z, n: e.n, k: 'b' });
     later(e, 0, () => { K.sh = []; K.rings = []; K.tp = []; K.ms = K.ms.filter(m => m.own); });
     Snd.music(null, 2);
   }

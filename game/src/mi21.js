@@ -90,7 +90,7 @@ Story.add(21, (K, Q, t) => {
       return [q[0], q[1], { thr: m.s.some(s => !s.dead && !s.hid) ? .4 : .75 }];
     },
     marks() {
-      const s = my().s.find(s => !s.dead && s.hid), o = R.marks(); if (s && K.B.ph < 3) o.push({ x: s.x, z: s.z, y: 26, n: '入り江', c: '#7fd0ff', a: .9, ar: 1 }); return o;
+      const s = my().s.find(s => !s.dead && s.hid), o = R.marks(); if (s && K.B.ph < 3) o.push({ x: s.x, z: s.z, y: 26, n: '入り江', c: '#9fd4e6', a: .9, ar: 1 }); return o;
     },
     PH: {
       1: {

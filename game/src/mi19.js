@@ -128,8 +128,8 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
     marks() {
       const m = my(), o = [], ph = K.B.ph; if (ph > 2) return o;
       const at = (e, n, c, q) => o.push({ x: e.x, z: e.z, y: e.k === 'f' ? e.gy + 26 : 14, n, t: n, c, ...q });
-      for (const e of m.f) if (!e.dead && e.hot && !e.hid) at(e, ph > 1 ? FORT[e.no][2] : `射撃目標　${FORT[e.no][2]}`, '#ffc14d', { t: FORT[e.no][2], br: 1 });
-      const l = up()[0]; if (l) at(l, '先頭の舟艇', '#7fd0ff', { a: .85 });
+      for (const e of m.f) if (!e.dead && e.hot && !e.hid) at(e, ph > 1 ? FORT[e.no][2] : `射撃目標　${FORT[e.no][2]}`, '#dcb566', { t: FORT[e.no][2], br: 1 });
+      const l = up()[0]; if (l) at(l, '先頭の舟艇', '#9fd4e6', { a: .85 });
       for (const [b] of Q.aimed(b => b.pr === 'xlcu' && !b.ok, 900)) at(b, '敵の攻撃目標', '#ff8d7a', { v: clamp(b.hp / b.max, 0, 1) }); return o;
     },
     loss: () => ['沈没した舟艇', lost(), LIM],

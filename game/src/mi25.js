@@ -96,7 +96,7 @@ Story.add(25, (K, Q, t) => {
       const line = (p, q) => { g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); };
       g.fillStyle = 'rgba(255,176,98,.5)'; g.beginPath(); town.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...M(...q))); g.fill();
       if (!e || !'mslf'.includes(e.k)) return; const d = hyp(e.x - P.x, e.z - P.z) || 1, at = M(e.x, e.z), to = h || [e.x + (e.x - P.x) / d * 900, e.z + (e.z - P.z) / d * 900];
-      g.strokeStyle = h ? '#ff5140' : '#7dffb0'; g.lineWidth = 3; line([140, 140], at); g.setLineDash([6, 5]); line(at, M(...to)); g.setLineDash([]);
+      g.strokeStyle = h ? '#f0805e' : '#7dffb0'; g.lineWidth = 3; line([140, 140], at); g.setLineDash([6, 5]); line(at, M(...to)); g.setLineDash([]);
     },
     // 街と岸壁に弾が当たった。k は被害
     site(x, y, z, k) {

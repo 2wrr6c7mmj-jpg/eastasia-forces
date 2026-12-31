@@ -160,7 +160,7 @@ Story.add(18, (K, Q, t) => {
   const wave = (l, z = 1350) => Q.wave(l.map(([id, x, dz = 0, q]) => [id, mid() + x, z + dz, q]), { g: prey });
   return {
     sky: 'dawn', cpMax: 2, mob: { s: 'mhg', f: 4, e: 6, n: 14, t: 26 }, isl: ISL,
-    gl: { 1: ['船団の南側を護衛', '佐世保に入港するまで、輸送船を狙う敵を阻止'], 2: ['残りの輸送船を護衛', '輸送船 3 隻の沈没で失敗'] },
+    gl: { 1: ['船団の南側を護衛', '佐世保に入港するまで、輸送船を狙う敵を阻止'], 2: ['残りの輸送船を護衛', '失敗条件　輸送船 3 隻の沈没'] },
     open(ph) {
       const P = K.P; W.islands(ISL.map(([x, z, r, h]) => ({ x, z, r, h, e: 1 }))); K.M.asw = 0; W.U.uAmp.value = .5;
       K.B.my = { f: null, sp: 1 }; my().f = convoy(ph > 1 ? GX - 960 : 0);
@@ -184,9 +184,9 @@ Story.add(18, (K, Q, t) => {
     },
     // 画面の外の矢は、いちばん危ない 1 隻にだけ付ける
     marks: () => K.B.ph > 2 ? [] : [
-      { x: GX, z: MZ, y: 40, n: '佐世保', c: '#7fd0ff', a: .8 },
+      { x: GX, z: MZ, y: 40, n: '佐世保', c: '#9fd4e6', a: .8 },
       ...Q.aimed(f => f.load && !f.ok).map(([f, k, n], i) => ({
-        x: f.x, z: f.z, y: 36, n: (k > 1 ? '敵の攻撃目標' : '輸送船') + (n > 1 ? `　${n} 隻` : ''), t: '輸送船', c: k > 1 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0
+        x: f.x, z: f.z, y: 36, n: (k > 1 ? '敵の攻撃目標' : '輸送船') + (n > 1 ? `　${n} 隻` : ''), t: '輸送船', c: k > 1 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0
       }))
     ],
     hitF(f) { if (f.load && f.hp > 0) UI.portHit(); },

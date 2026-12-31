@@ -212,7 +212,7 @@ const BsCetus = (K, Q) => {
 
   // ───────── 作戦の表へ渡す物
   const marks = () => {
-    const e = me(), l = K.AS.lt.filter(m => m.a === K.P).map(m => ({ x: m.x, z: m.z, y: 3, n: '魚雷', c: '#a9f0cf' }));
+    const e = me(), l = K.AS.lt.filter(m => m.a === K.P).map(m => ({ x: m.x, z: m.z, y: 3, n: '魚雷', c: '#cfe9da' }));
     if (e && !e.dead && e.k === 'u' && e.md !== 'go' && e !== K.B.lock) l.push({ x: e.x, z: e.z, y: 26, n: e.md === 'up' ? '砲身' : 'ブロー音', br: 1 });
     return l;
   };

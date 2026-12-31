@@ -65,7 +65,7 @@ Story.add(22, (K, Q, t) => {
     tick() { if (K.B.ph < 2 && !K.B.cine) edges(); },
     marks() {
       if (K.B.ph > 2) return []; const q = K.B.ph === 1 && next(), o = B1.marks();
-      if (q) o.push({ x: q.x, z: q.z, y: 14, n: '島陰', c: '#7fd0ff', a: .9, ar: 1 }); else if (K.B.ph === 1) o.push({ x: -1700, z: 1210, y: 14, n: '砲の死角', c: '#7fd0ff', a: .9, ar: 1 });
+      if (q) o.push({ x: q.x, z: q.z, y: 14, n: '島陰', c: '#9fd4e6', a: .9, ar: 1 }); else if (K.B.ph === 1) o.push({ x: -1700, z: 1210, y: 14, n: '砲の死角', c: '#9fd4e6', a: .9, ar: 1 });
       return o;
     },
     // 陰で次の弾を待ち、撃った直後に渡る。真下では、ゆっくり行き来する

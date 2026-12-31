@@ -533,7 +533,7 @@ Story.add(7, (K, Q, t) => {
     lone: 1,
     mr: 1850,
     sal: 4,
-    gl: { 1: ['修理完了までドックを防護', '扉が破壊されると失敗'], 2: ['爆撃機から扉を防護', '投弾前に撃墜'] },
+    gl: { 1: ['修理完了までドックを防護', '失敗条件　扉の破壊'], 2: ['爆撃機から扉を防護', '投弾前に撃墜'] },
     open(ph) {
       const B = K.B,
         P = K.P;
@@ -677,7 +677,7 @@ Story.add(7, (K, Q, t) => {
     tag: e => (e.bmb && !e.past && !e.nb ? `爆撃機　投弾まで ${Math.max(0, (hyp(DOOR.x - e.x, e.z) - 390) / e.v).toFixed(0)} 秒` : null),
     bar: () => [1 - my().T / T1, '', 1],
     rad(c) {
-      c.fillStyle = K.B.gauge < 40 ? '#ff6a5a' : '#7fd0ff';
+      c.fillStyle = K.B.gauge < 40 ? '#ff6a5a' : '#9fd4e6';
       c.fillRect(DOOR.x - 20, -110, 60, 220);
     },
     PH: {

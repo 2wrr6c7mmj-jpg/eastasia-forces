@@ -171,7 +171,7 @@ Story.add(4, (K, Q, t) => {
     land: ['tokuno', 3000, 900],
     cpMax: 2,
     lone: 1,
-    gl: { 1: ['敵駆逐隊の北上を阻止', '3 隻に突破されると失敗'], 2: ['後続の 3 隻を阻止', 'フェリーが島陰に入るまで'] },
+    gl: { 1: ['敵駆逐隊の北上を阻止', '失敗条件　敵 3 隻の突破'], 2: ['後続の 3 隻を阻止', 'フェリーが島陰に入るまで'] },
     open(ph) {
       const P = K.P,
         B = K.B,
@@ -278,14 +278,14 @@ Story.add(4, (K, Q, t) => {
           z: e.z,
           y: 40,
           n: e.blk ? '阻止中' : `阻止線まで ${(gap(e) / 1852).toFixed(1)}`,
-          c: e.blk ? '#7fd0ff' : gap(e) < 800 ? '#ff7a66' : '#ffc14d',
+          c: e.blk ? '#9fd4e6' : gap(e) < 800 ? '#ff7a66' : '#dcb566',
           ar: !i
         })),
-      ...(K.B.lock ? [] : [{ x: 0, z: LZ, y: 14, n: '阻止線', c: '#7fd0ff', a: 0.6 }])
+      ...(K.B.lock ? [] : [{ x: 0, z: LZ, y: 14, n: '阻止線', c: '#9fd4e6', a: 0.6 }])
     ],
     bar: () => [1 - clamp(my().T / my().all, 0, 1), `　突破 ${lost()}／3`, 1],
     rad(g) {
-      g.strokeStyle = runs().some(e => gap(e) < 650) ? '#ff6a5a' : '#7fd0ff';
+      g.strokeStyle = runs().some(e => gap(e) < 650) ? '#ff6a5a' : '#9fd4e6';
       g.lineWidth = 60;
       g.beginPath();
       g.moveTo(LX[0], LZ);

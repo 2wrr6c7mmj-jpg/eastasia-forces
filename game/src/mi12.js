@@ -456,15 +456,15 @@ Story.add(12, (K, Q, t) => {
         l = Y.tab.marks ? [...Y.marks()] : [];
       if (B.over || B.ph > 3) return l;
       for (const e of coming().slice(0, 3))
-        if (e.eta < 45 && e !== B.lock) l.push({ x: e.x, z: e.z, y: 44, n: `海岸まで ${Math.round(e.eta)} 秒`, c: '#ff8b7d', br: 1, t: '揚陸艦' });
-      if (B.ph === 2 && Y.e && !Y.e.hid && Y.e.hyd.aim) l.push({ x: Y.e.x, z: Y.e.z, y: 130, n: '海岸を砲撃中', c: '#ffc14d', br: 1, t: 'カテドラル' });
+        if (e.eta < 45 && e !== B.lock) l.push({ x: e.x, z: e.z, y: 44, n: `海岸まで ${Math.round(e.eta)} 秒`, c: '#f3a48a', br: 1, t: '揚陸艦' });
+      if (B.ph === 2 && Y.e && !Y.e.hid && Y.e.hyd.aim) l.push({ x: Y.e.x, z: Y.e.z, y: 130, n: '海岸を砲撃中', c: '#dcb566', br: 1, t: 'カテドラル' });
       return l;
     },
     // レーダーに、残っている陣地を描き足す
     radar(g, M) {
       for (const p of my().pos) {
         const [x, y] = M(p.x, p.z);
-        g.fillStyle = p.out ? '#7a4a42' : '#7fd0ff';
+        g.fillStyle = p.out ? '#7a4a42' : '#9fd4e6';
         g.fillRect(x - 3, y - 3, 6, 6);
       }
     },

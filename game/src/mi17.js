@@ -128,7 +128,7 @@ Story.add(17, (K, Q, t) => {
 
   return {
     sky: 'night', night: 1, land: ['koshiki'], cpMax: 2, lone: 1,
-    gl: { 1: ['敵隊長艦を海峡で阻止', '北口を突破されると失敗'], 2: ['隠れた敵を捜索して攻撃', '残り 4 割で、敵は離脱する'] },
+    gl: { 1: ['敵隊長艦を海峡で阻止', '失敗条件　敵の北口突破'], 2: ['隠れた敵を捜索して攻撃', '残り 4 割で、敵は離脱する'] },
     open(ph) {
       const P = K.P;
       K.B.my = { on: ph > 1 };
@@ -192,9 +192,9 @@ Story.add(17, (K, Q, t) => {
       const q = e(), m = my(), B = K.B, l = D.marks();
       if (!q || B.ph > 2 || m.fled) return l;
       if (!m.on) l.push({ x: q.x, z: q.z, y: 36, n: '敵隊長艦', c: '#ff9d8a', br: 1 });
-      if (!m.on || (q.path && !m.sl)) l.push({ x: -900, z: NORTH, y: 30, n: '北口', c: '#ffc14d', a: 0.8 });
+      if (!m.on || (q.path && !m.sl)) l.push({ x: -900, z: NORTH, y: 30, n: '北口', c: '#dcb566', a: 0.8 });
       // 島の陰にいる間は、居場所の代わりに、出てくるはずの海を示す
-      if (m.sl === 'in') l.push({ x: -950, z: -1700, y: 30, n: '島の北側', c: '#ffc14d', br: 1 });
+      if (m.sl === 'in') l.push({ x: -950, z: -1700, y: 30, n: '島の北側', c: '#dcb566', br: 1 });
       else if (m.on && q.hid) l.push({ x: q.x, z: q.z, y: 40, n: '煙幕', c: '#c9d3d8', a: 0.7 });
       return l;
     },

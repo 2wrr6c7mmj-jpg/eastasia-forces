@@ -166,7 +166,7 @@ const BsMine = (K, Q) => {
     for (const m of all()) {
       const d = Math.hypot(m.x - P.x, m.z - P.z);
       if (m.own ? d < 1300 : m.seen && d < m.see * 1.5 && m.e !== K.B.lock) {
-        o.push({ x: m.x, z: m.z, y: 6, n: '機雷', d, ...(m.own ? { c: '#a9f0cf', a: clamp(1.25 - d / 1300, .3, .9) } : {}) });
+        o.push({ x: m.x, z: m.z, y: 6, n: '機雷', d, ...(m.own ? { c: '#cfe9da', a: clamp(1.25 - d / 1300, .3, .9) } : {}) });
       }
     }
     return o.sort((a, b) => a.d - b.d).slice(0, 12);

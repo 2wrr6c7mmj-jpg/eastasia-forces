@@ -323,7 +323,7 @@ Story.add(5, (K, Q, t) => {
           z: a.z,
           y: 62,
           n: vis ? 'カルデラ' : '最終探知位置',
-          c: '#ff8b7d',
+          c: '#f3a48a',
           a: vis ? 1 : clamp(1.2 - old / 9, 0.2, 0.8),
           ar: 1,
           t: B.wasR ? '' : `${vis ? '敵' : '敵？'} ${(D / 1852).toFixed(1)}`

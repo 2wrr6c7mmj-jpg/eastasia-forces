@@ -296,7 +296,7 @@ Story.add(14, (K, Q, t) => {
               y: p.y + 12,
               n: p.i ? '' : 'パイク',
               v: clamp(p.hp / 100, 0, 1),
-              c: '#7fd0ff',
+              c: '#9fd4e6',
               ...(p.i ? {} : { ar: 1, t: 'パイク' })
             });
       return l;
@@ -307,7 +307,7 @@ Story.add(14, (K, Q, t) => {
         for (const p of q.l)
           if (!p.dead) {
             const [x, y] = M(p.x, p.z);
-            g.fillStyle = '#7fd0ff';
+            g.fillStyle = '#9fd4e6';
             g.beginPath();
             g.moveTo(x, y - 6);
             g.lineTo(x + 5, y + 4);

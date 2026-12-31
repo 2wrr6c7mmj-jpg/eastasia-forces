@@ -197,7 +197,7 @@ Story.add(28, (K, Q, t) => {
       const m = my(), q = e(), B = K.B, l = [];
       if (B.ph > 2 || !m.fl) return l;
       if (B.ph === 1) {
-        l.push({ x: m.fl[4].x, z: m.fl[4].z, y: 30, n: '離脱中の 9 隻', c: '#c9d3d8', a: 0.55 }, { x: m.al[1].x, z: m.al[1].z, y: 34, n: '先行する友軍', c: '#7fd0ff', a: 0.6 });
+        l.push({ x: m.fl[4].x, z: m.fl[4].z, y: 30, n: '離脱中の 9 隻', c: '#c9d3d8', a: 0.55 }, { x: m.al[1].x, z: m.al[1].z, y: 34, n: '先行する友軍', c: '#9fd4e6', a: 0.6 });
         if (q && q.hid) l.push({ x: q.x, z: q.z, y: 40, n: '煙幕', c: '#ff9d8a', br: 1 });
         return l;
       }

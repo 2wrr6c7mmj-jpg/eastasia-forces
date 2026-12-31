@@ -783,7 +783,7 @@ const BsZara = (K, Q) => {
         }
     if (!e.inn && o.gate !== 0 && up().length) {
       const [x, z] = at(rear(), 0);
-      r.push({ x, z, y: 12, n: '水路口', c: '#7fd0ff', br: 1 });
+      r.push({ x, z, y: 12, n: '水路口', c: '#9fd4e6', br: 1 });
     }
     return r;
   }

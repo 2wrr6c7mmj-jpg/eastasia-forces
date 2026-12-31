@@ -31,7 +31,7 @@ Story.add(2, (K, Q, t) => {
 
   return {
     sky: 'noon', port: 1, nr: 180, cpMax: 2, mob: { s: 'm', f: 4, e: 6, n: 10, t: 16 },
-    gl: { 1: ['フェリー 4 隻を護衛', '集合点は港口の西 1.5 マイル'], 2: ['残りのフェリーを護衛', '2 隻の航行不能で失敗'] },
+    gl: { 1: ['フェリー 4 隻を護衛', '集合点は港口の西 1.5 マイル'], 2: ['残りのフェリーを護衛', '失敗条件　フェリー 2 隻の航行不能'] },
     open(ph) {
       const P = K.P, B = K.B; Port.open(0, 330); Port.lamp(1); W.U.uAmp.value = .6; W.U.uFog.value = .00014; B.my = { f: [] }; B.my.f = [0, 1, 2, 3].map(ferry); K.M.kn = 1;
       Object.assign(P, { x: -330, z: 560, h: .2, v: 14 });
@@ -43,7 +43,7 @@ Story.add(2, (K, Q, t) => {
     CINE: { quay(u) { const z = 560 - u * 210; Q.eye(Port.QX + 250 - u * 40, 11 + u * 9, z, Port.QX + 40, 15, z - 420); } },
     tick() { for (const f of all()) if (f.go && !f.ok && !f.halt && f.x > GX) arrive(f); },
     ap: () => { const f = near(); return [f.x + 330, f.z + 190]; },
-    marks: () => [{ x: GX, z: 0, y: 30, n: '集合点', c: '#7fd0ff', a: .8 }, ...all().filter(f => !f.ok).map(f => f.halt ? { x: f.x, z: f.z, y: 34, n: `${f.n}　航行不能`, c: '#9fb2ba', a: .7 } : { x: f.x, z: f.z, y: 34, n: f.n, c: f.hp < f.max * .4 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), a: f.go ? 1 : .55 })],
+    marks: () => [{ x: GX, z: 0, y: 30, n: '集合点', c: '#9fd4e6', a: .8 }, ...all().filter(f => !f.ok).map(f => f.halt ? { x: f.x, z: f.z, y: 34, n: `${f.n}　航行不能`, c: '#9fb2ba', a: .7 } : { x: f.x, z: f.z, y: 34, n: f.n, c: f.hp < f.max * .4 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), a: f.go ? 1 : .55 })],
     loss: () => ['航行不能のフェリー', lost(), 2],
     // 岸壁にいる間と、集合点に着いた後は、動けなくならない
     hitF(f) { if (f.no == null) return; if (f.halt) { f.hp = 1; return; } if (!f.go || f.ok) f.hp = Math.max(f.hp, f.max * .5); if (f.hp <= 0) return stall(f); K.chat('fh', 22, 'CIC', [t.say('hit')[0][1]]); },

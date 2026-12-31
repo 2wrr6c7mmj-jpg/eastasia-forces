@@ -569,10 +569,10 @@ Story.add(11, (K, Q, t) => {
         B = K.B,
         o = [];
       if (B.ph > 2) return o;
-      o.push({ x: f.x, z: f.z, y: f.y + 12, n: m.on ? 'モナーク 21' : 'モナーク 21　直下へ', c: m.bw ? '#ff8d7a' : '#7fd0ff', v: clamp(f.hp / f.max, 0, 1), ar: 1 });
+      o.push({ x: f.x, z: f.z, y: f.y + 12, n: m.on ? 'モナーク 21' : 'モナーク 21　直下へ', c: m.bw ? '#ff8d7a' : '#9fd4e6', v: clamp(f.hp / f.max, 0, 1), ar: 1 });
       const l = air().filter(e => e !== B.lock && !(e.away > 20)),
         h = l.filter(e => e.vs).sort((a, b) => a.vs - b.vs)[0];
-      if (h) o.push({ x: h.x, z: h.z, y: Math.max(h.alt, 120) + 24, n: `山陰　出現まで ${h.vs} 秒`, c: '#ffc14d', br: 1 });
+      if (h) o.push({ x: h.x, z: h.z, y: Math.max(h.alt, 120) + 24, n: `山陰　出現まで ${h.vs} 秒`, c: '#dcb566', br: 1 });
       const g = l.filter(e => e.big && !e.away && !e.vs).sort((a, b) => far(a, f) - far(b, f))[0];
       if (g) o.push({ x: g.x, z: g.z, y: g.alt + 22, n: `攻撃機　発射まで ${Math.max(0, (far(g, f) - SHOOT) / g.v).toFixed(0)} 秒`, c: '#ff8d7a', br: 1 });
       return o;

@@ -130,9 +130,9 @@ Story.add(24, (K, Q, t) => {
     marks() {
       if (K.B.ph > 3) return []; const { hero: d, wt } = my(), A = K.A;
       const o = Q.aimed(f => f.load && !f.ok).map(([f, k], i) => {
-        const n = k > 1 ? `${f.no} 番　敵の攻撃目標` : f.n; return { x: f.x, z: f.z, y: 36, n, t: f.n, c: k > 1 ? '#ff8d7a' : '#ffc14d', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0 };
+        const n = k > 1 ? `${f.no} 番　敵の攻撃目標` : f.n; return { x: f.x, z: f.z, y: 36, n, t: f.n, c: k > 1 ? '#ff8d7a' : '#dcb566', v: clamp(f.hp / f.max, 0, 1), ar: !i && k > 1 ? 1 : 0 };
       });
-      if (d && d.hit < 4) { const q = (FLY - d.t) * 215; o.push({ x: d.x + Math.cos(d.a) * q, z: d.z + Math.sin(d.a) * q, y: 16, n: '対艦誘導弾 4', t: '対艦誘導弾 4', c: '#ff5140', br: 1 }); }
+      if (d && d.hit < 4) { const q = (FLY - d.t) * 215; o.push({ x: d.x + Math.cos(d.a) * q, z: d.z + Math.sin(d.a) * q, y: 16, n: '対艦誘導弾 4', t: '対艦誘導弾 4', c: '#f0805e', br: 1 }); }
       if (wt != null && wt < 80) o.push({ x: A.x, z: A.z, y: 44, n: 'あきさめ　総員離艦', t: 'あきさめ', c: '#ffb45c', ar: wt < 16 ? 1 : 0 }); return o;
     },
     // 最初に沈むのは 7 番。無線の番号に合わせる

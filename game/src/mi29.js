@@ -137,7 +137,7 @@ Story.add(29, (K, Q, t) => {
     },
     marks: () => {
       const l = Z.marks(), [x, z] = my().shore || [0, 0];
-      if (K.B.ph < 3 && Z.e) l.push({ x, z, y: 70, n: '沿岸の市街地', c: '#ffc14d', a: 0.75 });
+      if (K.B.ph < 3 && Z.e) l.push({ x, z, y: 70, n: '沿岸の市街地', c: '#dcb566', a: 0.75 });
       return l;
     },
     bar: () => (K.B.ph < 3 && Z.e ? [Z.togo / RUN, `　海岸まで ${kmT()} km`, km() > 7 ? 1 : 0] : null),
