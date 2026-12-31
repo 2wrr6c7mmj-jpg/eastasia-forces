@@ -40,7 +40,7 @@ const Parts = (() => {
   function clutter(b, sd, n, x0, x1, y, z0, z1, s = 1, k = 2) { const R = rng(sd * 7919 + 13); for (let i = 0; i < n; i++) { const x = x0 + R() * (x1 - x0), z = z0 + R() * (z1 - z0), a = (.3 + R() * 1.1) * s, c = (.3 + R() * .9) * s, h = (.4 + R() * 1.3) * s, q = R(); if (q < .62) b.box(x - a, x + a, y, y + h, z - c, z + c, q < .3 ? 1 : k); else if (q < .8) b.drum(x, z, y, y + h * 1.3, a * .45, a * .45, k, 8); else { b.drum(x, z, y, y + h, .16 * s, .16 * s, k, 6); b.ball(x, y + h, z, .36 * s, 1, 1, .7, 1, 8, 4); } } }
 
   // ───────── 船体の型：艦首・艦尾・舷側・段差を選んで線図を引く
-  const BOW = ['直立', '前傾', '逆傾斜', '波切り', '衝角'], STERN = ['角形', '巡洋艦形'], STEP = ['平甲板', '船首楼', '長船首楼', '低い艦尾'];
+  const BOW = ['直立', 'クリッパー', '逆傾斜', '波浪貫通', '衝角'], STERN = ['トランサム', '巡洋艦形'], STEP = ['平甲板', '船首楼', '長船首楼', '低船尾'];
   function form(b, { L, B, T, F, bow = 1, stern = 0, fl = .4, st = 1, full = 0, k = 0, gear = 1 }) {
     const pb = full ? 5 : [2.3, 1.95, 2.1, 1.6, 2][bow], u0 = full ? .62 : -.08, ww = u => { let w = 1; if (u > u0) w = Math.pow(Math.max(0, 1 - Math.pow((u - u0) / (1 - u0), pb)), full ? .62 : .95); if (stern === 0) { if (u < -.3) w *= 1 - (full ? .3 : .17) * Math.pow((-u - .3) / .7, 2); } else if (u < -.5) w *= Math.sqrt(Math.max(.0004, 1 - Math.pow((-u - .5) / .5, 2.3))); return Math.max(.006, w); };
     const dw = u => { const w = ww(u); if (fl < 0) return w * (1 + fl * .5); let d = w * (1 + fl * .06); if (u > u0) d = Math.max(d, Math.pow(Math.max(0, 1 - Math.pow((u - u0) / (1 - u0), pb + .5 + fl * 2.2)), .72)); return d; };
