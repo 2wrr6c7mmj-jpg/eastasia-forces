@@ -111,9 +111,10 @@
   }
   // 使う時（性能で並べる・搭載できる物だけ）は続けて、そうでない時は、触っていない間に少しずつ済ませる
   function arm() { clearTimeout(job); job = 0; if (!on || G || edit || !V0) return; const v = V0.v, a = V0.L.flatMap(q => q[1]).filter(r => r.t && !TR.has(r.id)), h = r => v.tab && Pick.tabOf(cat, r.h) !== v.tab; JQ = [...a.filter(r => !h(r)), ...a.filter(h)]; if (JQ.length) job = setTimeout(step, needs() ? 0 : 900); }
+  // 指が触れている間と、離してすぐは、一覧を描き直さない（押している行が消えて、押せなくなる）
   function step() {
-    job = 0; if (!on || !R || G || edit) return; const n = needs(), d = performance.now() - t1; if (!n && (d < 700 || down && d < 5000)) return void (job = setTimeout(step, 350)); const t0 = performance.now(); while (JQ.length && performance.now() - t0 < (n ? 14 : 4)) tryOn(JQ.shift());
-    if (n && (!JQ.length || performance.now() - t2 > 450)) return draw(1, 0); if (JQ.length) job = setTimeout(step, n ? 8 : 70);
+    job = 0; if (!on || !R || G || edit) return; const n = needs(), d = performance.now() - t1, busy = d < (n ? 120 : 700) || down && d < 5000; if (!n && busy) return void (job = setTimeout(step, 350)); const t0 = performance.now(); while (JQ.length && performance.now() - t0 < (n ? 14 : 4)) tryOn(JQ.shift());
+    if (n && !busy && (!JQ.length || performance.now() - t2 > 450)) return draw(1, 0); if (n || JQ.length) job = setTimeout(step, !n ? 70 : busy ? 40 : 8);
   }
 
   // ───────── 画面の部品
