@@ -95,7 +95,7 @@ const Coop = (() => {
         cut(1.6, 1.2, (q, l, u) => { const a = H.h + mix(.95, .5, u), D = mix(33, 25, u); q.set(H.x + Math.cos(a) * D, H.y + mix(-5, -2.5, u), H.z + Math.sin(a) * D); l.set(H.x, H.y + .6, H.z); }, { o: H, cap: w }),
         cut(1.7, 1.1, (q, l, u) => { const a = H.h + 2.3 - u * .2, D = mix(23, 27, u); q.set(H.x + Math.cos(a) * D, 5, H.z + Math.sin(a) * D); l.set(H.x + Math.cos(H.h) * 3, mix(H.y - .5, 6, sm(.3, .85, u)), H.z + Math.sin(H.h) * 3); }, { o: H, cap: { a: w.a, b: '投下' } }),
         cut(5, 1, keep, { deep: 1, sc: X => { const dt = X.t - (X.t1 ?? X.t); X.t1 = X.t; return Film.want.ok ? Film.deep(X, Q.near ?? 290, dt) : null; }, on: X => { if (!Film.want.ok) X.cut = 1; else { Snd.mute(9, 640); Snd.play('torp'); } }, off: () => Snd.unmute(), cap: { a: '短魚雷', b: '捕捉', r: () => Q.near < 280 ? `命中まで ${(Math.max(0, Q.near - 12) / 80).toFixed(1)} 秒` : '' } })]));
-      return [['いしづち', `ウィロー、「いしづち」。潜水艦、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ウィロー 71', 'ウィロー 71、ディップ、ホット。ウェポン・アウェイ、短魚雷。']];
+      return [['いしづち', `ウィロー、「いしづち」。プロブサブ、方位 ${tb(u.ex, u.ez)}。HATS、始め。`], ['ウィロー 71', 'ウィロー 71、ディップ、ホット。ウェポン・アウェイ、短魚雷。']];
     }
   };
   // 攻撃機が撃った時

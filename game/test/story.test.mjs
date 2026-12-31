@@ -25,7 +25,7 @@ test('艦内の人は、無線の符号を使わない', () => {
   lines((n, k, w, t) => { if (IN.test(w) && !t.includes('「いしづち」')) assert.ok(!CODE.test(t), `作戦 ${n} の ${k}：${t}`); });
 });
 test('どの作戦にも、戦闘に備える号令がある。戦死した艦長と砲雷長は、作戦 5 から後で話さない', () => {
-  const has = new Set(); lines((n, k, w, t) => { if (w === 'B' && /戦闘配置につけ|戦闘用意|射撃用意|敷設用意|電波管制とする/.test(t)) has.add(n); assert.ok(n < 5 || w !== 'X' && w !== 'L', `作戦 ${n} の ${k}：戦死した人が話している`); });
+  const has = new Set(); lines((n, k, w, t) => { if (w === 'B' && /戦闘配置につけ|戦闘用意|射撃用意|敷設用意|電波警戒管制とする|非常閉鎖/.test(t)) has.add(n); assert.ok(n < 5 || w !== 'X' && w !== 'L', `作戦 ${n} の ${k}：戦死した人が話している`); });
   assert.deepEqual(all.filter(n => !has.has(n)), []);
 });
 // 同じ名前だと共通の方が使われて、作戦の映像が出ない（作戦 6 の終わりが止まった。2027-01-01）

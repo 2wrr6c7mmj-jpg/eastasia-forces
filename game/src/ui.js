@@ -251,8 +251,8 @@ const UI = (() => {
     ['題名', 'Wikipedia「Fleet in being」', 'https://en.wikipedia.org/wiki/Fleet_in_being', [['Fleet in being', '現存艦隊。交戦しなくても、存在することで敵に備えの兵力を割かせる艦隊。1690 年に英海軍のトリントン卿が用いた']]],
     ['ブレビティ・コード', '米軍の多軍種共通教範 ATP 1-02.1（2025 年 4 月版、一般公開）', 'https://www.marines.mil/Portals/1/Publications/MCRP%203-30B.1%20(SECURED).pdf', [['語の一覧', '「ブレビティ・コード」に掲載。対潜戦の語は、下の資料による'], ['トラック', '追尾中の目標。後の数字は、データリンクで共有する番号']]],
     ['ソーナーの用語', '防衛省規格 NDS Y 0012B 水中音響用語－機器（防衛装備庁）', 'https://www.mod.go.jp/atla/nds/Y/Y0012B.pdf', [['探信・聴音', '音波を発して捜索する・目標の音を受けて捜索する'], ['探知・失探', '目標を捉える・捉えた目標を失う'], ['位置局限', '目標の存在する範囲を絞り込む'], ['類別', '探知した物が目標かどうかを判別する']]],
-    ['対潜戦の略語', '米海軍の用語集 ASW Lexicon（1990 年、一般公開）', 'https://apps.dtic.mil/sti/pdfs/ADA221065.pdf', [['データム', '潜水艦を最後に探知した位置'], ['ホット・コールド', '探知あり・探知なし']]],
-    ['潜水艦の類別', '米海軍ヘリコプター協会の会報 Rotor Review 153 号（2021 年夏）', 'https://issuu.com/rotorrev/docs/rr_153_summer.2021/78', [['ポッサブ', '潜水艦の可能性あり'], ['プロブサブ', '潜水艦の公算大']]],
+    ['対潜戦の略語', '米海軍の用語集 ASW Lexicon（1990 年、一般公開）', 'https://apps.dtic.mil/sti/pdfs/ADA221065.pdf', [['ホット・コールド', '探知あり・探知なし']]],
+    ['潜水艦の類別', '米海軍ヘリコプター協会の会報 Rotor Review 153 号（2021 年夏）', 'https://issuu.com/rotorrev/docs/rr_153_summer.2021/78', [['プロブサブ', '潜水艦の公算大']]],
     ['着艦の交信', '米海軍の飛行教程 P-1211 Carrier Qualification', 'https://navyflightmanuals.tpub.com/P-1211/Component-Description-18.htm', [['ボール', '光学着艦装置の灯火。降下角のずれを示す'], ['ラジャー・ボール', '着艦信号士官が、視認の報告を了解する時の応答']], 1],
     ['艦内の号令', '防衛省が編集に協力する広報誌 MAMOR 2026 年 1 月号「自衛隊の号令」', 'https://mamor-web.jp/_ct/17829358', [['射撃', '目標よし、打ち方始め'], ['操舵', '面かじ、取りかじ']]],
     ['ドクトリン', '米軍の統合教範 JP 3-32 Joint Maritime Operations', 'https://www.govinfo.gov/content/pkg/GOVPUB-D5-PURL-gpo124896/pdf/GOVPUB-D5-PURL-gpo124896.pdf', [['対水上戦', '目標を早期に割り当て、敵に先んじて攻撃する。航空機と協同する（第 4 章 1〜5 頁）'], ['対空戦', '早期警戒機、戦闘機、艦の誘導弾、電子戦、近接防御を重ねる（6 頁）'], ['対潜戦', '捜索、位置局限、追尾、攻撃の順に進める。友軍相撃を防ぐ手順を定める（10〜14 頁）'], ['指揮', '対空、対水上、対潜の指揮官を分ける（3〜14 頁）'], ['船団護衛', '船舶を集め、護衛を付ける。防護する海域は狭くなるが、攻撃が集中する（28〜30 頁）']]],
@@ -311,7 +311,7 @@ const UI = (() => {
           // 名札は、右手のボタンの下に入らないよう左へ寄せ、線で結ぶ
           const wk = b.M.tag && b.M.tag(t), v = clamp(t.hp / t.max, 0, 1), Y0 = y - s - 7, hw = Math.max(26, String(wk || t.n || '').length * 5.9 + 4), gx = w - Pad.geo.mw - 14 - hw, mv = x > gx && y > h - Pad.geo.top - 16, X0 = mv ? gx : clamp(x, 52, w - 52), bX = mv ? X0 : x; if (mv) { g.strokeStyle = RED; g.lineWidth = .9; g.globalAlpha = .7; g.beginPath(); g.moveTo(X0 + 25, Y0 + 1); g.lineTo(Math.max(X0 + 25, x - s - 8), Y0 + 1); g.lineTo(x - s * .5, y - s * .5); g.stroke(); g.globalAlpha = 1; }
           g.fillStyle = 'rgba(4,12,12,.5)'; g.fillRect(bX - 24, Y0 - 1, 48, 4); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(bX - 23, Y0, 46, 2); g.fillStyle = RED; g.fillRect(bX - 23, Y0, 46 * v, 2); tag(g, wk || t.n || '', X0, Y0 - 6, wk ? AM : '#fff', F(11.5, 500), 0);
-          if (b.dk) txt(g, '照明なし', x, y + s + 14, AM, F(10.5)); else if (t.bk) txt(g, '陸影', x, y + s + 14, AM, F(10.5));
+          if (b.dk || t.bk) tag(g, b.dk ? '照明なし' : '陸影', x, y + s + 14, AM, F(10.5), 0);
         }
       }
       if (L && b.lead) { const [lx, ly, lo] = prj(...b.lead); if (lo) { ln(() => { g.arc(lx, ly, 6, 0, 7); }, b.pr ? RED : '#fff', 1.1); g.fillStyle = b.pr ? RED : '#fff'; g.beginPath(); g.arc(lx, ly, 1.2, 0, 7); g.fill(); if (on && Math.hypot(lx - x, ly - y) > 14 + s0(t, d)) { g.strokeStyle = b.pr ? RED : '#fff'; g.lineWidth = .8; g.globalAlpha = .5; g.beginPath(); g.moveTo(x, y); g.lineTo(lx, ly); g.stroke(); g.globalAlpha = 1; } } } if (L && !on) arrow(X, Z, RED, 78);
