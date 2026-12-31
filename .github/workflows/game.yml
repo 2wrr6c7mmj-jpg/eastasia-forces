@@ -22,7 +22,7 @@ jobs:
   # 戦力データベースの試験（npm test）には game/ を入れない。ゲームの試験が落ちても、あちらの公開は止まらない
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25 # ブラウザの試験は 24 場面で、遅い機械だと 10 分かかる
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
