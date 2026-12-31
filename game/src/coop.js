@@ -177,5 +177,7 @@ const Coop = (() => {
   }
   function reset() { HS = []; hk = ''; ht = 0; hint.t = null; last = 'tot'; Film.reset(); if ($('spx')) { $('spx').hidden = true; $('hud').classList.remove('ins'); } close(); }
   const s0 = Battle.step, x0 = Battle.stop, a0 = Battle.start; Battle.start = (...a) => { reset(); return a0(...a); }; Battle.step = dt => { s0(dt); step(dt); }; Battle.stop = () => { reset(); x0(); };
-  return { tap, run, best, close, show, press, release, skip, land, away, sink, tag, hint, hud, KIND, has, ready, get open() { return open; }, get MAX() { return top(); }, get helos() { return HS; } };
+  // 戦闘機から見た TOT の弾着（csg.js が呼ぶ）
+  const strike = g => { const B = K.B; if (!film() || !B || B.ins || B.cine || B.over) return false; const X = hitCut(g, 2.5, { k: u => u < .2 ? .45 : 1 }); if (!X) return false; B.ins = X; X.on?.(X); return true; };
+  return { strike, tap, run, best, close, show, press, release, skip, land, away, sink, tag, hint, hud, KIND, has, ready, get open() { return open; }, get MAX() { return top(); }, get helos() { return HS; } };
 })();
