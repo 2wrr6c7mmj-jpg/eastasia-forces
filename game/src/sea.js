@@ -12,6 +12,6 @@ const Sea = (() => {
   const war = m => { if (!m.sea) return ''; const d = day(m), l = DAY - d; return m.id < 2 ? '平時' : m.id > 29 ? `開戦 ${d} 日目　停戦中` : `開戦 ${d} 日目` + (m.id > 5 && l > 0 ? `　援軍まで ${l} 日` : ''); };
   // 戦闘の合間に入る、よその戦域からの無線
   let done = {}; const reset = () => { done = {}; };
-  function step() { const B = Battle.B, L = B && B.M.sea && B.M.sea.mid; if (!L || B.over || B.cine || !UI.quiet()) return; for (let i = 0; i < L.length; i++) if (!done[i] && B.t > L[i][0] + (B.re ? -9e9 : 0)) { done[i] = 1; if (!B.re) UI.radio(L[i][1], L[i][2]); return; } }
+  function step() { const B = Battle.B, L = B && B.M.sea && B.M.sea.mid; if (!L || B.over || B.tEnd || B.fin || B.cine || !UI.quiet()) return; for (let i = 0; i < L.length; i++) if (!done[i] && B.t > L[i][0] + (B.re ? -9e9 : 0)) { done[i] = 1; if (!B.re) UI.radio(L[i][1], L[i][2]); return; } }
   return { OCC, LX, line, war, day, step, reset };
 })();

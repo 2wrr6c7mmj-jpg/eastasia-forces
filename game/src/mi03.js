@@ -441,7 +441,7 @@ const Watch = (K, Q) => {
       }
     }
     if (up && !(q.s > 0) && q.lit) UI.alert('光が当たっている');
-    q.s = clamp(q.s + (up ? ((up * dt) / q.tm) * Math.sqrt(DF().dm) : -dt * q.dn), 0, 1);
+    q.s = clamp(q.s + (up ? ((up * dt) / (q.tm * (K.P.air ? 1.6 : 1))) * Math.sqrt(DF().dm) : -dt * q.dn), 0, 1);
     if (q.s >= 1 && by) spot(by);
   }
   // 音の届く所を、海面に点線の輪で描く
@@ -878,7 +878,7 @@ Story.add(3, (K, Q, t) => {
             Q.at(9, () => calmly());
           }
           if (!B.done && !g.stuck && !WT.busy() && g.s >= S3) {
-            B.done = 1;
+            B.done = B.fin = 1;
             Snd.music(null, 3);
             Q.at(1.5, () => K.go(3));
           }

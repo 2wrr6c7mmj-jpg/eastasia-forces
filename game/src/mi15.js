@@ -23,7 +23,7 @@ Story.add(15, (K, Q, t) => {
   }
   // いかだは風に流され、乗員が明かりを振る
   function drift(dt) {
-    const m = my(), r = m.r, B = K.B; r.x += Math.cos(WIND) * 1.2 * dt; r.z += Math.sin(WIND) * 1.2 * dt;
+    const m = my(), r = m.r, B = K.B, f = m.on ? 0 : 1.2; r.x += Math.cos(WIND) * f * dt; r.z += Math.sin(WIND) * f * dt;
     if (K.inside(K.P, r.x, 1, r.z, 7)) { r.x += Math.cos(WIND) * 9 * dt; r.z += Math.sin(WIND) * 9 * dt; }
     const y = W.height(r.x, r.z); r.g.position.set(r.x, y - .4, r.z); r.g.rotation.set(Math.sin(B.t * 1.1) * .16, r.x, Math.sin(B.t * .9 + 2) * .16);
     const d = far(K.P); Object.assign(r.l, { x: r.x, z: r.z, y: y + 7, k: m.got ? 0 : .4 + .6 * Math.abs(Math.sin(B.t * 3.1)) });
@@ -198,7 +198,7 @@ Story.add(15, (K, Q, t) => {
         },
         step(dt) {
           const B = K.B, m = my(); if (B.done || B.cine) return; hoist(dt); grab(dt); if (B.over || m.up < 1) return;
-          B.done = 1; m.cap = 0; K.ms = K.ms.filter(m => m.own); Snd.music(null, 3); Q.at(5.5, () => K.go(3));
+          B.done = B.fin = 1; m.cap = 0; K.ms = K.ms.filter(m => m.own); Snd.music(null, 3); Q.at(5.5, () => K.go(3));
           for (const e of boats()) Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 36, path: [[e.x + (e.x - m.r.x) * 3, e.z + (e.z - m.r.z) * 3 + 900]] });
         }
       },

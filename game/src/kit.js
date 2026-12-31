@@ -37,7 +37,6 @@ const Kit = K => {
   // 敵の一部を、味方の艦に向かわせる
   const share = l => { l.forEach((e, i) => { if (i % 2) { const m = K.F.filter(f => f.nm && !f.dead); if (m.length) { e.goal = m[(i >> 1) % m.length]; e.gl = 1; } } }); return l; };
   // 攻撃機が使えるようになる
-  function jets(t, l) { at(t, () => { K.B.stk = 1; lines(l || [[L, 'ポラリス、アルゴス 21。攻撃機ガネット 2 機を、貴艦の統制下に入れます。']]); lines(K.pickLn('jt', [[['ガネット 1', 'ポラリス、ガネット 1。F-2、2 機、対艦誘導弾 4 本ずつ。30 分いられる。'], ['砲術士', 'ガネット、ポラリス、感明よし。南で待て。目標は、こちらで割り当てる。']], [['ガネット 1', 'ポラリス、ガネット 1、到着。高度は低い。マストに気を付けて飛ぶ。'], ['砲術士', 'ガネット、感明よし。本艦の周り 3 マイルは、対空射撃区域。外で待て。']], [['ガネット 1', 'ガネット 1、チェックイン。弾は満載、燃料は半分だ。早めに頼む。'], ['砲術士', 'ガネット、ポラリス、了解。すぐに目標を割り当てる。']]])); if (!S.tj) { S.tj = 1; UI.tip('「TOT」に、攻撃機ガネット 2 機が加わる'); } }); }
   // ───────── 漂流者：艦を止めて、内火艇で拾う
   function rafts(l) { const B = K.B; B.rf = l.map(([x, z, n, o]) => { const m = mesh('raft', '#c65a1c', .021), g = put(new T.Group()); g.add(m); return { x, z, n, p: 0, m: g, l: B.night ? W.lamp(x, 7, z, 60, [2.6, .5, .2]) : null, ...o }; }); B.saved ||= 0; B.all = B.rf.reduce((a, r) => a + r.n, 0) + (B.all || 0); }
   function stepRafts(dt) {
@@ -49,11 +48,6 @@ const Kit = K => {
   }
   const raftMarks = R => (K.B.rf || []).filter(r => !r.ok && (!R || r.d < R || r.seen)).map(r => ({ x: r.x, z: r.z, y: 8, n: `${r.n} 名`, v: r.p, c: '#ffd9a0', br: r.p > 0 || r.d < 900 ? 0 : 1 })), raftsLeft = () => (K.B.rf || []).filter(r => !r.ok).length;
   // ───────── 並走（洋上補給）：給油艦の横の枠に入り続ける
-  function ras(dt, f, o = {}) {
-    const P = K.P, B = K.B, c = Math.cos(f.h), s = Math.sin(f.h), dx = P.x - f.x, dz = P.z - f.z, l = dx * c + dz * s - (o.l || 0), w = -dx * s + dz * c, sd = o.sd || 1, w0 = f.B * f.sc * .5 + P.B * .5 + 34, W1 = 92, ok = Math.abs(l) < 78 && w * sd > w0 - 24 && w * sd < w0 + W1 && Math.abs(wrap(P.h - f.h)) < .35, k = ok ? [.3, .9, .6] : [.95, .7, .25], q = ok ? .34 : .5, R = (a, b) => [f.x + c * a - s * b * sd, f.z + s * a + c * b * sd], C = [R(-78 + (o.l || 0), w0 - 24), R(78 + (o.l || 0), w0 - 24), R(78 + (o.l || 0), w0 + W1), R(-78 + (o.l || 0), w0 + W1)];
-    for (let i = 0; i < 4; i++) { const a = C[i], b = C[(i + 1) % 4], n = 10; for (let j = 0; j < n; j++) { if (!ok && j % 2) continue; const x0 = mix(a[0], b[0], j / n), z0 = mix(a[1], b[1], j / n), x1 = mix(a[0], b[0], (j + 1) / n), z1 = mix(a[1], b[1], (j + 1) / n); W.line(x0, W.height(x0, z0) + 1.6, z0, x1, W.height(x1, z1) + 1.6, z1, 1.4, k[0] * q, k[1] * q, k[2] * q, 0); } }
-    if (ok) { const u = clamp((B.rk = (B.rk || 0) + dt) / 2, 0, 1); for (const e of [-26, 0, 26]) { const a = loc(f, (o.l || 0) + e, 22, sd * f.B * .4), b = loc(P, e, 12, -sd * P.B * .4); let p = null; for (let i = 0; i <= 10; i++) { const t = i / 10 * u, y = mix(a[1], b[1], t) - 26 * t * (1 - t), n = [mix(a[0], b[0], t), y, mix(a[2], b[2], t)]; if (p) W.line(...p, ...n, .3, .35, .33, .3, 1); p = n; } } } else B.rk = 0; return ok;
-  }
   // ───────── 陸の砲台
   function fort(x, z, y, o = {}) {
     const g = put(new T.Group()), m = mesh('fort', '#8b8d82', .017), t = mesh('tur', '#6d756e', .019), tg = new T.Group(); m.material.dispose(); m.material = W.shipMat({ pat: 9, col: '#8b8d82' }, rnd(50)); tg.position.set(-2, 8.6, 0); tg.add(t); g.add(m, tg); g.position.set(x, y, z); const face = o.h ?? Math.atan2(-z, -x); g.rotation.y = -face;
@@ -95,5 +89,5 @@ const Kit = K => {
   }
   // カメラの位置と、見る点（作戦の CINE の中で使う）
   const eye = (x, y, z, a, b, c) => { K.cq.set(x, y, z); K.cl.set(a, b, c); };
-  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, jets, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, ras, fort, shoreAt, mine, mate, sense, lane, solo, scene, calm, wreck, eye, mesh, put, shape, afloat };
+  return { reset, wn, share, at, seq, atk, wave, wing, planes, subs, ships, salvo, big, rafts, stepRafts, raftMarks, raftsLeft, fort, shoreAt, mine, mate, sense, lane, solo, scene, calm, wreck, eye, mesh, put, shape, afloat };
 };

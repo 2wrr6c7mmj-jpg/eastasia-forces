@@ -88,8 +88,8 @@ Story.add(23, (K, Q, t) => {
   }
 
   return {
-    sky: 'night', night: 1, cpMax: 2, mob: { s: 'm', f: 0, e: 0, n: 0, t: 9e9 }, gauge: '囮の効き目',
-    gl: { 1: ['敵の主力を東へ引き離す', 'レーダーの帯の中に、敵を入れておく'], 2: ['そのまま東へ引っ張る', '沖縄から 300 km まで'] },
+    sky: 'night', night: 1, cpMax: 2, mob: { s: 'm', f: 0, e: 0, n: 0, t: 9e9 }, gauge: '囮の効き目', gk: '囮の効き目',
+    gl: { 1: ['敵の主力を東へ引き離す', 'レーダーの 2 本の輪の間に、敵を入れておく'], 2: ['そのまま東へ引っ張る', '沖縄から 300 km まで'] },
     open(ph) {
       const P = K.P; W.islands([]); W.U.uAmp.value = .8; Object.assign(P, { x: 0, z: 0, h: 0, v: 20 });
       const c = K.friend(merc('f:lst', '#59636a', 1.2), 560, -190, { n: '輸送船', v: 20, vm: 20, hp: 1100, max: 1100, tr: .2 });
@@ -148,7 +148,7 @@ Story.add(23, (K, Q, t) => {
         },
         step(dt) {
           const B = K.B, m = my(); run(dt); if (B.done || B.over || m.km < GOAL) return;
-          B.done = 1; m.on = 0; K.ms = K.ms.filter(q => q.own); K.rings = []; K.sh = K.sh.filter(s => s.own); Snd.music(null, 3); Q.at(3, () => K.go(3));
+          B.done = B.fin = 1; m.on = 0; K.ms = K.ms.filter(q => q.own); K.rings = []; K.sh = K.sh.filter(s => s.own); Snd.music(null, 3); Q.at(3, () => K.go(3));
           for (const e of K.E) if (e.k === 'a') { e.away = 99; e.ah = Math.PI; }
         }
       },
@@ -159,7 +159,7 @@ Story.add(23, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; UI.fade(1); K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); for (const e of K.E) if (!e.at) e.gone = 1; const m = my(), c = m.c, l = t.say('end'); m.f.x -= 2600;
             l[1].push(() => { m.dark = 1; Snd.play('click'); });
-            Q.calm(l, null, { c: ['23 時 40 分', '沖縄の東 300 km'], o: c, a: 2.5, d: 330, y: 17 });
+            Q.calm(l, null, { c: ['翌 05 時 30 分', '沖縄の東 300 km'], o: c, a: 2.5, d: 330, y: 17 });
           });
         },
         step() { }

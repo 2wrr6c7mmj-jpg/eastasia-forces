@@ -6,10 +6,11 @@ W.SKY.glow ||= {
 };
 // Q.still(秒)：大事な台詞の間、並んで待っている無線を捨て、ほかの無線を受け付けない。この間に出せるのは Q.tell(台詞) だけ
 {
-  let on = 0, R = null;
+  let on = 0, R = null, F = null; const shut = () => { const B = Battle.B; return !on && B && B.hu > B.t; };
   Battle.KT.still = s => {
-    const B = Battle.B; UI.cut(); B.hu = B.t + s; if (R) return; R = UI.radio;
-    UI.radio = (w, x, f, g) => { const B = Battle.B; if (!on && B && B.hu > B.t) f?.(); else R(w, x, f, g); };
+    const B = Battle.B; UI.cut(); B.hu = B.t + s; if (R) return; R = UI.radio; F = UI.first;
+    UI.radio = (w, x, f, g) => { if (shut()) f?.(); else R(w, x, f, g); };
+    UI.first = l => { if (shut()) for (const r of l) r[2]?.(); else F(l); };
   };
   Battle.KT.tell = l => { on = 1; UI.first(l); on = 0; };
 }
@@ -74,7 +75,8 @@ Story.add(24, (K, Q, t) => {
   function burnt() {
     const B = K.B, A = K.A, m = my(); A.out = 1; A.s.mat.userData.u.uChar.value = .4; fx.tower(A.x, A.z, 210, .8); fx.shards(A.x, 16, A.z, 16, 60, 160); if (B.ins) B.sl = .8;
     m.wt = 0; m.wl = W.lamp(A.x, 26, A.z, 230, [3.6, 1.5, .42]); Snd.music('low', 2.5);
-    Q.at(2.6, () => { const l = t.say('sink'); l[4].push(() => Q.at(3.4, () => K.go(3))); Q.tell(l); });
+    B.hu = Math.max(B.hu || 0, B.t + 17); Q.at(2.6, () => Q.tell(t.say('sink')));
+    const on = () => B.SP || B.ST ? Q.at(.6, on) : K.go(3); Q.at(20, on);
   }
   // 燃えながら、ゆっくり傾いて沈んでいく
   function sinking(dt) {
@@ -138,6 +140,7 @@ Story.add(24, (K, Q, t) => {
     lostF(f) {
       if (!f.load) return; f.sunk = 1; if (K.B.over) return; UI.mark(`${f.n}　沈没`, 1); const n = lost(); if (n >= 3) K.fail('輸送船を 3 隻沈められた'); else now('lost.' + (n - 1));
     },
+    loss: () => ['沈んだ輸送船', lost(), 3],
     PH: {
       1: {
         goal: line,
@@ -178,7 +181,7 @@ Story.add(24, (K, Q, t) => {
           ]);
         },
         step() {
-          const B = K.B; if (B.done || B.cine || here().length || B.pt < 50) return; B.done = 1; Snd.music(null, 3); Q.at(5, () => K.go(4));
+          const B = K.B; if (B.done || B.cine || here().length || B.pt < 50) return; B.done = B.fin = 1; Snd.music(null, 3); Q.at(5, () => K.go(4));
           K.ms = K.ms.filter(m => m.own); K.sh = K.sh.filter(s => s.own); K.rings = [];
           for (const e of K.E) if (e.k === 'a') { e.away = 99; e.ah = -.3; } else if (!e.dead) Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 32, path: [[e.x + 4500, e.z - 1500]] });
         }
@@ -189,7 +192,7 @@ Story.add(24, (K, Q, t) => {
         enter() {
           const B = K.B; B.tEnd ||= B.t; Q.still(9); UI.fade(1); K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); for (const e of K.E) e.gone = 1;
-            const A = K.A, m = my(), v = Mob.S[0], l = t.say('end'); m.wt = Math.max(m.wt, 99);
+            const A = K.A, m = my(), v = Mob.S[0], l = t.say('end', { n: done() }); m.wt = Math.max(m.wt, 99);
             // 近くの輸送船は、もう離れたことにする
             for (const f of all()) if (hyp(f.x - A.x, f.z - A.z) < 1300) f.hide = f.dead = f.gone = 1;
             if (v) K.put(v, { x: A.x + 40, z: A.z - 150, h: A.h, v: 0 }); K.put(K.P, { x: A.x - 420, z: A.z - 520, h: .4, v: 5 });

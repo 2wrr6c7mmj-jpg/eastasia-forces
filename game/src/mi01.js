@@ -21,7 +21,7 @@ Story.add(1, (K, Q, t) => {
   }
   function fight() {
     const P = K.P, B = K.B; P.s.root.visible = true; B.cine = null; B.t = B.pt = 0; my().go = 1; K.M.kn = HALF; K.put(P, { x: 0, z: 0, h: -Math.PI / 2, v: 15 }); P.hp = P.max * .72;
-    K.SY.casualty(P.max * .06, 0, -P.L * .1, 'sh'); Snd.music('strait'); K.cine('in', 6.4); const [a] = chase(0);
+    K.SY.casualty(P.max * .06, 0, -P.L * .1, 'sh'); Snd.music('strait'); K.cine('in', 6.4); UI.goal('北へ逃げる', '後ろの敵を撃ちながら、シリウスのいる所まで走る'); const [a] = chase(0);
     Q.seq([
       [1.2, () => t.run('go', { tb: K.tb(a.x, a.z) })], [9, () => S.tut1 || UI.tip('左の輪を上に倒すと増速、左右に倒すと曲がる')], [20, () => S.tut1 || UI.tip('敵に照準が合ったら「主砲」を押し続ける')],
       [25, () => { if (!B.cine) K.cine('wreck', 7.6); t.run('wreck'); }], [36, () => t.run('stop')], [46, () => volley(3, 1)], [54, () => { S.tut1 = 1; save(); }],
@@ -38,7 +38,7 @@ Story.add(1, (K, Q, t) => {
 
   return {
     sky: 'first', deck: 'old', cpMax: 2, need: ['L-JP-cls-akizuki', 'L-JP-cls-asagiri', 'L-JP-cls-murasame'], lone: 1,
-    gl: { 1: ['北へ逃げる', '後ろの敵を撃ちながら、シリウスのいる所まで走る'], 2: ['前をふさぐ敵を沈める', 'フリゲート 1、艇 2'] },
+    gl: { 2: ['前をふさぐ敵を沈める', 'フリゲート 1、艇 2'] },
     open(ph) {
       // やさしいでは、僚艦だけで敵を沈めきれないようにする（何もしなくても勝てたため）
       const P = K.P, B = K.B; B.my = { go: ph > 1 }; K.M.adm = S.df ? 1 : .45; K.M.kn = 1; K.M.quiet = ph > 1 ? 0 : 1; W.U.uAmp.value = .62; W.skyMix('first', 'dawn', ph > 1 ? .5 : 0);
@@ -68,14 +68,14 @@ Story.add(1, (K, Q, t) => {
         enter(re) {
           const P = K.P, B = K.B; K.M.quiet = 1; K.M.kn = 1; B.co = Math.max(B.co || 0, 2); if (re) { chase(P.z); Snd.music('fight', 1); } else Snd.music('fight', 2);
           K.A.hold = 0; K.put(K.A, { x: P.x - 700, z: P.z + 120, h: P.h, v: 24 });
-          my().front = Q.wave([['okoze', 220, -2150, { hp: 760 }], ['haze', -520, -2000], ['haze', 760, -1900]], { x: P.x, z: P.z });
+          my().front = Q.wave([['okoze', 220, -2150, { hp: 760 }], ['haze', -520, -2000], ['haze', 760, -1900]], { x: P.x, z: P.z }); B.lock = my().front[0]; K.cam.off = 0;
           // TOT は、シリウスの説明が終わってから使えるようにする
           Q.at(re ? 1 : .6, () => t.talk('sirius', () => { K.M.quiet = 0; Snd.play('ok'); UI.tip('「TOT」を押すと、シリウスの弾と同時に当たる'); }));
           Q.seq([[40, () => K.vampire(5, -1.2, 3200, { sp: .5, gap: .6 })], [70, () => K.vampire(5, -2, 3200, { sp: .7, gap: .5 })]]);
         },
         step() {
           const B = K.B; if (B.done || B.pt < 9 || B.ST || K.M.quiet || (front() && (B.pt < 130 || front() > 2))) return;
-          B.done = 1; retreat(); Snd.music(null, 3); Q.at(5, () => K.go(3));
+          B.done = B.fin = 1; retreat(); Snd.music(null, 3); Q.at(5, () => K.go(3));
         }
       },
       3: {

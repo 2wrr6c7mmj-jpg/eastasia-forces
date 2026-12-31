@@ -1,4 +1,4 @@
-// 実際の海岸線から作った陸地。形は m/ld-*.webp（build/landgen.py が作る）：赤＝高さの平方根、緑＝海岸線までの距離、青＝崖の多さ
+// 実際の海岸線から作った陸地。形は m/ld-*.webp：赤＝高さの平方根、緑＝海岸線までの距離、青＝崖の多さ
 const Land = (() => {
   const T = THREE, { U, clamp } = W, SM = 2400, C = {}; let J = null, on = null, tx = null, mat = null, map = null;
   Object.assign(U, { uLdT: { value: null }, uLdR: { value: new T.Vector4() }, uLdC: { value: new T.Vector4(1e4, 1, 1, 1) } });
@@ -22,14 +22,21 @@ float k=smoothstep(.5,.74,s+(b.b-.5)*.34)*(1.-top);vec3 col=mix(ro,fo,k);float w
 col*=mix(.55,1.,smoothstep(-.4,1.6,vP.y));float ao=clamp(.62+vP.y*.0022,.62,1.)*mix(1.,.6+.4*smoothstep(.2,.75,b.b),k*.8);
 vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl_FragColor=vec4(haze(o,v,r),1.);}` });
   function open(n, x = 0, z = 0) {
-    const o = C[n].v; close(); on = { ...o, x, z }; const { n: N, px, H, S, D, half } = o, id = new Int32Array(N * N).fill(-1), P = [], K = [], I = [], X = i => (i + .5) * px - half;
+    const o = C[n].v; close(); on = { ...o, x, z }; const { n: N, px, H, S, D, half } = o, id = new Int32Array(N * N).fill(-1), P = [], K = [], I = [], X = i => (i + .5) * px - half, Q = 5, TL = Array.from({ length: Q * Q }, () => []), put = (i, j, ...t) => { I.push(...t); TL[(j * Q / N | 0) * Q + (i * Q / N | 0)].push(...t); };
     const land = k => S[k] > -px * 1.6, V = (i, j) => { const k = j * N + i; if (id[k] >= 0) return id[k]; let x = X(i), z = X(j), s = S[k], y = s > 0 ? Math.max(H[k], .8) : Math.max(-9, s * .16) - .4; if (Math.abs(s) < px * .62 && i && j && i < N - 1 && j < N - 1) { const a = S[k + 1] - S[k - 1], b = S[k + N] - S[k - N], l = Math.hypot(a, b) || 1; x -= a / l * s; z -= b / l * s; y = .7; } id[k] = P.length / 3; P.push(x, y, z); K.push(D[k * 4 + 2] / 255); return id[k]; };
-    for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; if (!(land(k) || land(k + 1) || land(k + N) || land(k + N + 1))) continue; const a = V(i, j), b = V(i + 1, j), c = V(i, j + 1), d = V(i + 1, j + 1); Math.abs(P[a * 3 + 1] - P[d * 3 + 1]) < Math.abs(P[b * 3 + 1] - P[c * 3 + 1]) ? I.push(a, c, d, a, d, b) : I.push(a, c, b, b, c, d); }
+    for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; if (!(land(k) || land(k + 1) || land(k + N) || land(k + N + 1))) continue; const a = V(i, j), b = V(i + 1, j), c = V(i, j + 1), d = V(i + 1, j + 1); Math.abs(P[a * 3 + 1] - P[d * 3 + 1]) < Math.abs(P[b * 3 + 1] - P[c * 3 + 1]) ? put(i, j, a, c, d, a, d, b) : put(i, j, a, c, b, b, c, d); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('cl', new T.Float32BufferAttribute(K, 1)); g.setIndex(new T.BufferAttribute(new Uint32Array(I), 1)); g.computeVertexNormals();
-    const m = new T.Mesh(g, M()); m.position.set(x, 0, z); W.scene.add(m); on.m = m;
+    // 画面に入る所だけを描くように、25 枚に分ける（頂点は分け合う）
+    const m = new T.Group(); for (const t of TL) {
+      if (!t.length) continue; const q = new T.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new T.BufferAttribute(new Uint32Array(t), 1));
+      const b = new T.Box3(), v = new T.Vector3(); for (const i of t) b.expandByPoint(v.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2])); q.boundingSphere = b.getBoundingSphere(new T.Sphere()); m.add(new T.Mesh(q, M()));
+    }
+    m.position.set(x, 0, z); W.scene.add(m); on.m = m; on.g = g;
     tx = new T.DataTexture(new Uint8Array(D.buffer.slice(0)), N, N, T.RGBAFormat); tx.magFilter = tx.minFilter = T.LinearFilter; tx.needsUpdate = true; U.uLdT.value = tx; U.uLdR.value.set(x, z, 1 / (2 * half), 1); U.uLdC.value.set(...(o.look || [1e4, 1, 1, 1])); return on;
   }
-  function close() { if (!on) return; W.scene.remove(on.m); on.m.geometry.dispose(); tx.dispose(); map = null; U.uLdT.value = null; U.uLdR.value.w = 0; on = tx = null; }
+  function close() { if (!on) return; W.scene.remove(on.m); for (const q of on.m.children) q.geometry.dispose(); tx.dispose(); map = null; U.uLdT.value = null; U.uLdR.value.w = 0; on = tx = null; }
+  // 作戦が地形の高さを変える。f(x, z, 今の高さ) が新しい高さを返す。頂点と法線は 25 枚が分け合うので、元の 1 枚で計算し直す
+  function mold(f) { const p = on.g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, f(p.getX(i) + on.x, p.getZ(i) + on.z, p.getY(i))); p.needsUpdate = true; on.g.computeVertexNormals(); for (const q of on.m.children) q.geometry.boundingSphere.radius += 60; }
   // 船を海へ戻す。艦首・艦尾・中央で見て、入り込んだ深さを返す
   function push(a) {
     if (!on) return 0; let hit = 0; const c = Math.cos(a.h), s = Math.sin(a.h), m = Math.min(a.B || 16, 60) * .5 + 6;
@@ -53,5 +60,5 @@ vec3 o=col*(uSunC*max(dot(n,uSun),0.)*.98+uAmb*ao*(.55+.45*s)+lampD(vP,n,.1));gl
   function sea(x, z, m = 90) { if (!on) return [x, z]; for (let i = 0; i < 60 && sd(x, z) > -m; i++) { const [a, b] = grad(x, z), q = Math.max(24, sd(x, z) + m); x -= a * q; z -= b * q; } return [x, z]; }
   // 地図に重ねる陸の形
   function pic() { if (!on) return null; if (map) return map; const N = on.n, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), I = g.createImageData(N, N); for (let i = 0; i < N * N; i++) { const s = on.S[i]; I.data[i * 4] = 169; I.data[i * 4 + 1] = 240; I.data[i * 4 + 2] = 207; I.data[i * 4 + 3] = s > 0 ? s < on.px * 1.3 ? 210 : 66 : 0; } g.putImageData(I, 0, 0); return map = c; }
-  return { push, steer, block, hid, sea, pic, need: async n => { const o = await need(n); C[n].v = o; return o; }, open, close, sd, y, grad, get on() { return on; } };
+  return { push, steer, block, hid, sea, pic, mold, need: async n => { const o = await need(n); C[n].v = o; return o; }, open, close, sd, y, grad, get on() { return on; } };
 })();

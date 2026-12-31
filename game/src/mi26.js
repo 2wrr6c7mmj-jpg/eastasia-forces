@@ -17,7 +17,7 @@ Story.add(26, (K, Q, t) => {
         wing: (n) => { if (K.B.t - (my().wg ?? -99) > 50) { my().wg = K.B.t; t.run('wing', { n }); } },
         broke: (q, n) => { if (n) t.run(q.eng ? 'eng' : 'vent', { n }, 1); if (q.eng) hit(); },
         half: () => K.after(1.6, () => K.go(2)),
-        dead: () => K.after(0.4, () => K.go(3)),
+        dead: () => { K.B.fin = 1; K.after(0.4, () => K.go(3)); },
         wet: () => { my().wet = 1; },
       },
     });
@@ -142,7 +142,7 @@ Story.add(26, (K, Q, t) => {
           const m = my(), s = Math.max(1, Math.ceil(m.c || 0));
           if (m.ph === 'wait') return `${name(m.l)}　戦闘機が撃つまで ${s} 秒`;
           if (m.ph === 'fire') return `${name(m.l.filter(alive))}を撃つ　あと ${s} 秒`;
-          return `エンジンを止める　残り ${jz() ? J.left : 4}`;
+          return `エンジンを止める　残り ${!jz() ? 4 : jz().st === 'eng' ? J.left : 0}`;
         },
         enter() {
           Snd.music('wing');
@@ -171,7 +171,7 @@ Story.add(26, (K, Q, t) => {
           Snd.music('fight', 1.4);
           if (re) K.cine('in', 4.6);
           J.set({ auto: 1 });
-          t.run('low', null, 1);
+          Q.must(t.say('low'));
           Q.seq([[14, () => shore(6)], [38, () => shore(7)], [66, () => shore(7)], [96, () => shore(7)]]);
         },
         step() {},

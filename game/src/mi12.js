@@ -539,7 +539,7 @@ Story.add(12, (K, Q, t) => {
         goal: () => {
           const s = Math.max(0, Math.ceil(SUN - K.B.pt)),
             a = Y.e && !Y.e.hid && Y.e.hyd.aim;
-          return a ? `ヒュドラを撃って、砲を引き付ける　日没まで ${s} 秒` : `揚陸艦を沈める　残り ${coming().length}　日没まで ${s} 秒`;
+          return a ? `ヒュドラを撃って、砲を引き付ける　日没まで ${s} 秒` : coming().length ? `揚陸艦を沈める　残り ${coming().length}　日没まで ${s} 秒` : `日没まで持ちこたえる　あと ${s} 秒`;
         },
         enter() {
           Snd.music('fight', 1.5);

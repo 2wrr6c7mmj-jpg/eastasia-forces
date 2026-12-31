@@ -88,7 +88,7 @@ Story.add(17, (K, Q, t) => {
   // 機雷を捨てながら、南へ走る
   function flee(e) {
     const B = K.B;
-    my().fled = 1;
+    my().fled = B.fin = 1;
     B.ST = null;
     UI.cut();
     t.run('flee', null, 1);

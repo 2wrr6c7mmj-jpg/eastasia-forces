@@ -590,7 +590,7 @@ Story.add(11, (K, Q, t) => {
     },
     PH: {
       1: {
-        goal: () => `${my().on ? 'アルゴス 21 を守る' : 'アルゴス 21 の真下へ入る'}　船団を調べる ${pct()} %${my().bw ? '、敵機が近い' : ''}`,
+        goal: () => `${my().on ? 'アルゴス 21 を守る' : 'アルゴス 21 の真下へ入る'}　船団を調べる ${pct()} %${my().q > 0.498 ? '、旋回中' : my().bw ? '、敵機が近い' : ''}`,
         enter() {
           const m = my(),
             B = K.B,
@@ -757,7 +757,7 @@ Story.add(11, (K, Q, t) => {
           const B = K.B,
             m = my();
           if (B.done || B.cine || m.q < 1) return;
-          B.done = 1;
+          B.done = B.fin = 1;
           home();
           UI.mark('船団を見つけた', 1);
           Snd.play('ok');
@@ -783,7 +783,7 @@ Story.add(11, (K, Q, t) => {
             UI.fade(0);
             K.cine('fleet', 1e9, { hold: 1, talk: 1 });
             Snd.music('done', 1.5);
-            UI.card('17 時 38 分', '種子島の東');
+            UI.card('17 時 38 分', '奄美の東');
             K.after(3, () => UI.card(null));
             K.after(1.6, () =>
               K.talk(l.slice(0, 2), () => {

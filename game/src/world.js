@@ -224,9 +224,10 @@ vec3 oc2=haze(col,V,dist);if(uGam>.5){oc2=col*.4;oc2=pow(clamp((oc2*(2.51*oc2+.0
 
   // ───────── 乾ドック：艦の大きさに合わせて渠・盤木・岸壁・クレーン・上屋を組む
   let dk = null, dkW = null, dkK = '', dkM;
+  const undock = () => dk.traverse(m => { if (!m.isMesh) return; m.geometry.dispose(); if (m.material.map) { m.material.map.dispose(); m.material.dispose(); } });
   function dock(o) {
-    if (!o) { if (dk) { scene.remove(dk); dk.traverse(m => m.isMesh && m.geometry.dispose()); dk = null; dkK = ''; } U.uDk.value.set(0, 0, 0); if (dkW) dkW.visible = false; return null; }
-    const q = v => Math.ceil(v / 12) * 12, a = q(o.L * .55 + 16), w = Math.ceil((o.B * .62 + 7) / 4) * 4, dp = Math.ceil(o.T + 2.2), key = [a, w, dp].join(), info = { a, w, dp }; if (key === dkK) return dk.userData = info; if (dk) { scene.remove(dk); dk.traverse(m => m.isMesh && m.geometry.dispose()); } dkK = key; dk = new T.Group(); scene.add(dk); dk.userData = info; dkM ||= shipMat({ col: '#8d9693', pat: 9 });
+    if (!o) { if (dk) { scene.remove(dk); undock(); dk = null; dkK = ''; } U.uDk.value.set(0, 0, 0); if (dkW) dkW.visible = false; return null; }
+    const q = v => Math.ceil(v / 12) * 12, a = q(o.L * .55 + 16), w = Math.ceil((o.B * .62 + 7) / 4) * 4, dp = Math.ceil(o.T + 2.2), key = [a, w, dp].join(), info = { a, w, dp }; if (key === dkK) return dk.userData = info; if (dk) { scene.remove(dk); undock(); } dkK = key; dk = new T.Group(); scene.add(dk); dk.userData = info; dkM ||= shipMat({ col: '#8d9693', pat: 9 });
     const mk = (S, fn, cast = true) => { const m = new T.Mesh(blt(b => { const v = p => p / S; fn({ ...b, box: (x0, x1, y0, y1, z0, z1, k) => b.box(v(x0), v(x1), v(y0), v(y1), v(z0), v(z1), k), bar: (p, r, t, k) => b.bar(p.map(v), r.map(v), v(t), k), at: b.at, raw: b }); }), dkM); m.scale.setScalar(.01 * S); m.castShadow = cast; m.receiveShadow = true; dk.add(m); return m; }, tag = (m, sd, k) => { m.userData.sd = sd; m.userData.k = k; return m; }, Y = 2.6, S = Math.max(1, a / 260, 1), F = Math.max(12, a / 24);
     // 岸壁の地面
     for (const s of [-1, 1]) tag(mk(F, b => { const f = 290 * F; b.box(-f, a, -3, Y, s > 0 ? w + 5 : -f, s > 0 ? f : -w - 5, 24); }, false), s, 'q'); mk(F, b => b.box(-290 * F, -a, -dp - 2, Y, -w - 5, w + 5, 24), false);

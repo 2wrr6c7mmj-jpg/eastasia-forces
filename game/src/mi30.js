@@ -10,7 +10,7 @@ Story.add(30, (K, Q, t) => {
   function echo(k) {
     const P = K.P;
     Y.spawn({
-      x: P.x + 2500, z: P.z + 440, h: Math.PI, k, hp: 22000, near: 900, port: port(), first: k < 1 ? 9 : 30,
+      x: P.x + 2500, z: P.z + 440, h: Math.PI, k, hp: 19800, near: 900, port: port(), first: k < 1 ? 9 : 30,
       on: {
         port(n) { if (!my().go) { my().go = 1; Q.at(4, () => { t.run('go', { n }, 1); UI.tip('横を抜けていく弾にも「迎撃弾」が使える'); }); } else t.run('more', { n }); },
         wave(w) { if (!w.leak && (my().ok = (my().ok || 0) + 1) < 3) t.run('clear'); },
@@ -56,7 +56,7 @@ Story.add(30, (K, Q, t) => {
 
   return {
     sky: 'first', deck: 'old', cpMax: 2, lone: 1, an: 'シリウス', ally: 'L-JP-cls-asagiri',
-    gl: { 1: ['那覇へ飛ぶ弾を落とし、エコーを沈める', '弾が落ちると左へよける。よけ終わりをねらう'], 2: ['エコーを沈める', 'シリウスが加わった。TOT を使える'] },
+    gl: { 1: ['那覇へ飛ぶ弾を落とし、エコーを沈める', '弾が落ちると曲がる。曲がり終わりをねらう'], 2: ['エコーを沈める', 'シリウスが加わった。TOT を使える'] },
     open(ph) {
       K.B.my = { go: ph > 1 }; W.islands([]); W.U.uAmp.value = .6; Object.assign(K.P, { x: 0, z: 0, h: 0, v: 24 }); W.skyMix('first', 'dawn', ph > 1 ? .3 : 0);
     },
@@ -74,7 +74,7 @@ Story.add(30, (K, Q, t) => {
     bar: () => K.B.ph < 3 ? [Y.leaks / MAX, `　届いた弾 ${Y.leaks}／${MAX}`] : null,
     PH: {
       1: {
-        goal: () => Y.fly ? `那覇へ行く弾を落とす　残り ${Y.fly}` : 'エコーを沈める　左へよけた後をねらう',
+        goal: () => Y.fly ? `那覇へ行く弾を落とす　残り ${Y.fly}` : 'エコーを沈める　曲がり終わりをねらう',
         enter() {
           Q.solo(); const go = () => { echo(1); Q.at(2.2, () => Y.volley(8)); K.cine('ecoIn', 6.2); UI.card('無人の多弾艦・全長 252 m', 'エコー'); Snd.music('echo2', 1); calls(); };
           if (S.seen30 && UI.brisk) return go();

@@ -102,7 +102,7 @@ Story.add(25, (K, Q, t) => {
     site(x, y, z, k) {
       const B = K.B, m = my(); fx.boom(x, y, z, 1.5); fx.shards(x, y, z, 8, 40, 90); Snd.at('blast', x, z, .9); if (B.over || B.done) return;
       B.gauge = Math.max(0, B.gauge - k * DF().dm); UI.portHit(); if (m.nf++ % 3 === 0) Port.burn(x, y, z, 1); if (k > 2) UI.mark('街に当たった', 1);
-      if (B.gauge <= 0) K.fail('港を壊しすぎた'); else if (!m.t1 && B.gauge < 50) { m.t1 = 1; now('town.1'); } else if (k > 2 && !m.t0) { m.t0 = 1; now('town.0'); }
+      if (B.gauge <= 0) K.fail('街と港に当てすぎた'); else if (!m.t1 && B.gauge < 50) { m.t1 = 1; now('town.1'); } else if (k > 2 && !m.t0) { m.t0 = 1; now('town.0'); }
     },
     PH: {
       1: {
@@ -129,8 +129,8 @@ Story.add(25, (K, Q, t) => {
         },
         kill(e) { const n = alive(my().f); if (e.k === 'f' && n) t.run('fort', { n }); },
         step() {
-          const B = K.B, m = my(); if (B.done || B.cine || B.pt < 50 || (alive(m.w) + alive(m.f) && B.pt < 110) || !m.c.every(b => b.ok)) return;
-          B.done = m.still = 1; Q.still(9); now('land'); Snd.music(null, 4); B.ins = null;
+          const B = K.B, m = my(); if (B.done || B.cine || B.pt < 50 || (alive(m.w) + alive(m.f) && B.pt < 110) || !m.c.every(b => b.ok || b.dead)) return;
+          B.done = B.fin = m.still = 1; Q.still(9); now('land'); Snd.music(null, 4); B.ins = null;
           Q.cut(3.6, 1.1, (q, l, u) => { q.set(SHORE[0] + 330 - u * 60, 24 - u * 6, SHORE[1] + 200 - u * 30); l.set(SHORE[0] - 70, 10, SHORE[1] - 30); });
           K.ms = K.ms.filter(q => q.own); K.sh = K.sh.filter(s => s.own); K.rings = []; Q.at(8, () => K.go(3));
           for (const e of K.E) {

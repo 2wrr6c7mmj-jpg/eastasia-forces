@@ -243,16 +243,7 @@ Story.add(7, (K, Q, t) => {
         if (Math.abs(z) < 3400 && x < X) D[k] = Math.max(D[k], X - x);
       }
     // 渠のまわりでは陸の面を深く下げ、コンクリートの床まで見えるようにする
-    const p = L.m.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i),
-        x = p.getX(i) + L.x,
-        z = p.getZ(i) + L.z;
-      if (x > -700 && x < X + 300 && Math.abs(z) < 300) p.setY(i, -60);
-      else if (y > 1) p.setY(i, mix(1, y, flat(x, z)));
-    }
-    p.needsUpdate = true;
-    L.m.geometry.computeVertexNormals();
+    Land.mold((x, z, y) => (x > -700 && x < X + 300 && Math.abs(z) < 300 ? -60 : y > 1 ? mix(1, y, flat(x, z)) : y));
     // 倉庫、建物、油のタンク。艦の真後ろは空けておく
     let s = 4711;
     const r = (a, b) => ((s = (s * 16807) % 2147483647), a + (s / 2147483647) * (b - a)),
@@ -289,21 +280,25 @@ Story.add(7, (K, Q, t) => {
     m.scale.setScalar(0.01 * S);
     m.castShadow = false;
     m.receiveShadow = true;
-    // 修理の足場。終わりが近づくと外れる
-    const sc = Q.put(
+    // 修理の足場。終わりが近づくと外れる。小さい艦が隠れないように、長さと高さを艦に合わせる
+    const n = clamp(Math.round((P.L * 0.38) / 13), 1, 5),
+      F = P.s.H.F + 4.5,
+      sc = Q.put(
       new T.Mesh(
         W.weld(
           Parts.build(b => {
             for (const q of [-1, 1])
-              for (let i = -5; i <= 4; i++) {
+              for (let i = -n; i < n; i++) {
                 const x = i * 13,
-                  w = q * (P.B * 0.5 + 3.4);
-                for (const d of [0, 3]) b.bar([x, -6, w + q * d], [x, 15, w + q * d], 0.16, 11);
-                for (const y of [2, 6, 10, 14]) {
+                  w = q * (P.B * 0.5 + 3.4),
+                  L = [2, 6, 10, 14].filter(y => y < F),
+                  t = L[L.length - 1];
+                for (const d of [0, 3]) b.bar([x, -6, w + q * d], [x, t + 1, w + q * d], 0.16, 11);
+                for (const y of L) {
                   b.bar([x, y, w], [x + 13, y, w], 0.1, 11);
                   b.box(x, x + 13, y - 0.1, y, Math.min(w, w + q * 3), Math.max(w, w + q * 3), 14);
                 }
-                b.bar([x, 2, w + q * 3], [x + 13, 14, w + q * 3], 0.09, 11);
+                b.bar([x, 2, w + q * 3], [x + 13, t, w + q * 3], 0.09, 11);
               }
           })
         ),
@@ -507,7 +502,7 @@ Story.add(7, (K, Q, t) => {
       f = () => {
         if (K.B !== B || B.ph !== ph || B.over || B.done) return;
         if (B.SP || B.ST) K.after(0.6, f);
-        else t.talk(k, next);
+        else t.talk(k, next && (() => K.B === B && B.ph === ph && next()));
       };
     f();
   };
@@ -694,7 +689,7 @@ Story.add(7, (K, Q, t) => {
             [
               14,
               () => {
-                tell('north', () => K.after(1, () => tell('plane.0')));
+                tell('north', () => Q.at(1, () => tell('plane.0')));
                 wing(6, -1.05, 2600, 0.8);
               }
             ],
@@ -751,7 +746,7 @@ Story.add(7, (K, Q, t) => {
                     [2, -150]
                   ])
                     bomber(0.06, 3100 + i * 420, w);
-                  t.run('bomb', { n: 3, tb: K.tb(2700, 160) }, 1);
+                  Q.must(t.say('bomb', { n: 3, tb: K.tb(2700, 160) }));
                 }
               ],
               [7, () => wing(5, 0.6, 2500, 0.5)],

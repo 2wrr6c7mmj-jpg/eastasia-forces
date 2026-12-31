@@ -365,7 +365,7 @@ Story.add(4, (K, Q, t) => {
           }
           if (!live().length && g.T > 5) g.T = 5;
           if (g.T > 0 || B.ST) return;
-          B.done = 1;
+          B.done = B.fin = 1;
           home();
           UI.mark('フェリー　奄美の陰に入った', 1);
           Snd.play('ok');

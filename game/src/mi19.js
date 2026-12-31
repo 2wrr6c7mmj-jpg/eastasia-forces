@@ -132,6 +132,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
       const l = up()[0]; if (l) at(l, '先頭の舟艇', '#7fd0ff', { a: .85 });
       for (const [b] of Q.aimed(b => b.pr === 'xlcu' && !b.ok, 900)) at(b, 'ねらわれている', '#ff8d7a', { v: clamp(b.hp / b.max, 0, 1) }); return o;
     },
+    loss: () => ['沈んだ舟艇', lost(), LIM],
     lostF(b) {
       if (b.pr !== 'xlcu') return; b.sunk = 1; if (K.B.over) return; const n = lost();
       if (n >= LIM) K.fail('舟艇を 9 隻沈められた'); else if (n === 1) now('boat.0'); else if (n === 5) now('boat.1');
@@ -164,7 +165,7 @@ vec3 c=mix(vec3(.13,.03,.012),vec3(.33,.092,.038),clamp(a,0.,1.));gl_FragColor=v
           const B = K.B, m = my(), l = up()[0]; for (const e of m.f) if (!e.on) e.cd = Math.max(e.cd, 1);
           // 舟艇が近づくと、残りの砲台が撃ち始める。最後は丘の上の、いちばん強い砲台
           if (l && l.x < 560) wake(5, 6); if (l && l.x < 60) wake(4, 4.8);
-          if (B.done || B.cine || l) return; B.done = 1; K.ms = K.ms.filter(m => m.own); Snd.music(null, 3); Q.at(4, () => K.go(3)); for (const e of m.f) e.cd = 99;
+          if (B.done || B.cine || l) return; B.done = B.fin = 1; K.ms = K.ms.filter(m => m.own); Snd.music(null, 3); Q.at(4, () => K.go(3)); for (const e of m.f) e.cd = 99;
           for (const e of K.E) if (!e.dead && 'sml'.includes(e.k)) Object.assign(e, { tru: 1, act: null, g: [], goal: null, vm: 34, path: [[e.x + 3000, e.z - 3000]] });
         }
       },

@@ -51,7 +51,7 @@ Story.add(13, (K, Q, t) => {
         Object.assign(e, { st: 'slow', keep: e.max * 0.24, sl: 2.8, vm: 9 });
         fx.boom(...loc(e, -e.L * 0.3, 12, 0), 2.4);
         Snd.at('blast', e.x, e.z, 0.7);
-        UI.mark('機関停止　撃ち方やめ', 1);
+        UI.mark('機関停止　打ち方やめ', 1);
       }
     } else if (e.st === 'slow') {
       e.sl -= dt;
@@ -192,7 +192,7 @@ Story.add(13, (K, Q, t) => {
             K.cine('in', 4);
             dorn(P.x - 500, P.z + 1500);
           }
-          t.run('rail', null, 1);
+          Q.must(t.say('rail'));
           arm(re ? 10 : 7);
           Q.seq([
             [re ? 7 : 12, () => guards([['haze', -1500, -1300], ['ida', -1700, -1200]], P.x, P.z)],

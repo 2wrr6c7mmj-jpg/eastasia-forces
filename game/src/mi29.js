@@ -19,7 +19,7 @@ Story.add(29, (K, Q, t) => {
         wall: () => once('wl', 22, () => t.run('wall')),
         arrive: () => K.fail('基地が岸に着いた'),
         half: () => K.after(4.5, () => K.go(2)),
-        dead: () => K.after(2.2, () => K.go(3)),
+        dead: () => { K.B.fin = 1; K.after(2.2, () => K.go(3)); },
         still: () => { my().still = 1; },
       },
     });

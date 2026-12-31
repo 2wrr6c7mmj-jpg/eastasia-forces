@@ -115,7 +115,7 @@ Story.add(27, (K, Q, t) => {
     if (Math.random() < dt * 4) fx.puff(e.x + rnd(-20, 20), 26, e.z + rnd(-20, 20), W.C.dark, 16, 12, 9);
   }
   function stop(e) {
-    const B = K.B, m = my(); if (B.done) return; B.done = 1; m.k++; Object.assign(e, { tru: 1, out: 1, act: null, g: [], stp: lame }); B.score += 3000; UI.pop(3000);
+    const B = K.B, m = my(); if (B.done) return; B.done = B.fin = 1; m.k++; m.n = ALL - left(); Object.assign(e, { tru: 1, out: 1, act: null, g: [], stp: lame }); B.score += 3000; UI.pop(3000);
     fx.tower(e.x, e.z, 260, .9); fx.shards(e.x, 20, e.z, 16, 70, 190); Snd.at('blast', e.x, e.z, 1.2); Q.still(9); now('flag'); B.ins = null;
     Q.cut(3.6, 1.1, (q, l, u) => { const a = e.h + 1.1 - u * .3; q.set(e.x + Math.cos(a) * 330, 26 + u * 10, e.z + Math.sin(a) * 330); l.set(e.x, 22, e.z); });
     K.ms = K.ms.filter(q => q.own); K.sh = K.sh.filter(s => s.own); K.rings = []; Snd.music(null, 4); Q.at(9, () => K.go(4));
@@ -227,7 +227,7 @@ Story.add(27, (K, Q, t) => {
           const B = K.B; B.tEnd ||= B.t; Q.still(9); UI.fade(1); K.after(1.4, () => {
             if (K.B !== B) return; UI.fade(0); Snd.music('done', 2); const m = my(), P = K.P, e = m.fl, l = t.say('end'), see = o => () => B.cine && Object.assign(B.cine, { t: 0, ...o });
             // 沈めた数。台本の結果の文から {n} で使える
-            m.n = ALL - left();
+            m.n = Math.max(m.n || 0, ALL - left());
             for (const q of K.E) if (q !== e) q.gone = 1; for (const q of m.e2) if (q.dead) q.gone = 1; K.put(P, { x: 0, z: 0, h: .3, v: 2 }); K.put(e, { x: 900, z: -260, h: 2.2, v: 0 });
             m.s.forEach((a, i) => { K.put(a, { x: 260 + i % 4 * 255 - (i > 3 ? 120 : 0), z: 90 + (i > 3 ? 280 : 0) + i % 4 * 70, h: .3, v: 3 }); a.stp = a => a.s.place(a.x, a.z, a.h, 3, 0, .016); });
             m.raft = RAFT.map(([x, z], i) => { const g = Q.put(new T.Group()); g.add(Q.mesh('raft', '#d8641e', .017)); return { g, x, z, i }; });

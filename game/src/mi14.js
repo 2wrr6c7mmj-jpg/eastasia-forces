@@ -400,6 +400,7 @@ Story.add(14, (K, Q, t) => {
         enter() {
           const B = K.B;
           B.tEnd ||= B.t;
+          UI.cut();
           K.sh = [];
           K.ms = [];
           K.tp = [];

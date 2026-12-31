@@ -1,7 +1,7 @@
 // 作戦 16「巨大輸送機スレイプニル」：屋久島の南で待ち、何度も戻ってくる巨大機の横から、エンジン 4 つを止める
 // ねらえるのは、すれ違う前後の数秒だけ。2,300 m まで来ると通る線が決まるので、来る前に艦の向きを決めて間合いを取る
 Story.add(16, (K, Q, t) => {
-  const { W, clamp } = K, S = BsSlei(K, Q), LIM = 215, TS = [4250, -1900];   // 種子島に着くまでの秒、種子島の南の端
+  const { W, clamp } = K, S = BsSlei(K, Q), LIM = 230, TS = [4250, -1900];   // 種子島に着くまでの秒、種子島の南の端
   const my = () => K.B.my, clock = () => { const s = Math.max(0, Math.ceil(my().left)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
   const boats = (l, a, d) => { const P = K.P, x = P.x + Math.cos(a) * d, z = P.z + Math.sin(a) * d; return Q.wave(l.map((id, i) => [id, (i % 2 ? 1 : -1) * 150, i * 90]), { x, z }); };
   const on = {
@@ -11,9 +11,9 @@ Story.add(16, (K, Q, t) => {
     wind() { if (K.B.t - (my().wd ?? -99) < 45) return; my().wd = K.B.t; UI.first(t.say('wind')); },
     // 続けて止まった時は、最後の数だけを言う
     broke(q, n) {
-      my().en = n; if (n) Q.at(1.2, () => my().en === n && Q.must(t.say('eng', { n }))); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => K.go(2));
+      my().en = n; if (n) Q.at(1.2, () => my().en === n && Q.must(t.say('eng', { n }))); if (n === 2 && K.B.ph === 1) Q.at(2.5, () => my().en === 2 && K.go(2));
     },
-    dead() { K.B.tEnd ||= K.B.t; Snd.music(null, 2.5); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(2.4, () => K.go(3)); }
+    dead() { K.B.tEnd ||= K.B.t; Snd.music(null, 2.5); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); const B = K.B; K.after(2.4, () => K.B === B && !B.over && K.go(3)); }
   };
   const OPT = { near: 1150, fix: 2300, far: 1700, off: [500, 590], hp: 1000, gun: 1300, on };
   // 通る線を海の上に描く。太い破線が機体の真下、両側の線の中は風圧が届く。すれ違う前に消える
@@ -31,7 +31,7 @@ Story.add(16, (K, Q, t) => {
     sky: 'dawn', land: ['yaku'], cpMax: 2, mob: { s: 'm', f: 4, e: 4, n: 8, t: 32 }, ...S.tab, broke: S.broke,
     gl: { 1: ['エンジンを止める', '横を通り過ぎる数秒だけ、ねらえる'], 2: ['残りのエンジンを止める', 'TOT に攻撃機が加わった'] },
     open(ph) {
-      const P = K.P; W.U.uAmp.value = .42; K.B.my = { left: ph > 1 ? 135 : LIM, run: 0 }; S.prep();
+      const P = K.P; W.U.uAmp.value = .42; K.B.my = { left: ph > 1 ? 145 : LIM, run: 0 }; S.prep();
       Object.assign(P, { x: -250, z: 1000, h: .3, v: 20 }); K.I.thr = K.I.thrS = .5; S.spawn({ ...OPT, hid: 1, dead: ph > 1 ? [0, 3] : [] });
     },
     CINE: {

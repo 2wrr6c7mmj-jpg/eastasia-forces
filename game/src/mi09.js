@@ -337,7 +337,7 @@ Story.add(9, (K, Q, t) => {
         B = K.B,
         l = (S.mine || window.MINES8 || M0).slice().sort((a, b) => a[0] - b[0]);
       // line は抜けられる線（東）。機雷が東に寄っている時は、少し東へずらす
-      B.my = { foe: [], n: 0, hit: 0, hits: 0, pass: 0, w: 0, st: 1.5, li: 0, line: clamp(l.reduce((n, q) => n + q[0] / l.length, 0) + 3700, 4800, 5700) };
+      B.my = { foe: [], get n() { return (ph > 1 ? 8 : 0) + stopped(); }, hit: 0, hits: 0, pass: 0, w: 0, st: 1.5, li: 0, line: clamp(l.reduce((n, q) => n + q[0] / l.length, 0) + 3700, 4800, 5700) };
       M.spawn({ l: ph > 1 ? l.slice(2) : l, own: 1, dmg: 110, on });
       // 1 組目に使う機雷 4 個の東で待つ。どの進む線からも 600 m くらい離れた、近い所
       const a = M.l.slice(0, 4),
@@ -629,7 +629,6 @@ Story.add(9, (K, Q, t) => {
       4: {
         goal: () => '',
         enter() {
-          my().n = stopped();
           Y.clear();
           Q.calm(t.say('end'), null, { c: ['02 時 20 分', '大隅海峡'], a: K.P.h + 2.3, y: 12, d: K.P.L * (innerWidth < innerHeight ? 1.4 : 1.1) });
         },

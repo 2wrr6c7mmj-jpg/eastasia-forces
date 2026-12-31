@@ -137,7 +137,7 @@ Story.add(18, (K, Q, t) => {
     return Array.from({ length: 40 }, (_, i) => {
       const c = i % 4, r = i / 4 | 0, esc = ESC.includes(i), y = (1.5 - c) * 46, k = esc ? 'xdd' : ['xlst', 'xca', 'xcb', 'xlst', 'xcc'][(i * 3 + r) % 5];
       const x = 900 + dx - r * GAP + (i * 37 % 56) - 28, path = [[GX - 700, MZ + y * 2.4], [GX - 60, MZ + y], [GX + 3000, MZ + y]].filter(p => p[0] > x + 200);
-      const o = { n: esc ? '各国の艦' : '輸送船', load: esc ? 0 : 1, esc, hp: esc ? 900 : 270, v: V, vm: V, path, act: esc ? guard : null, gc: rnd(3) };
+      const o = { n: esc ? '各国の艦' : '輸送船', load: esc ? 0 : 1, esc, hp: esc ? 900 : 330, v: V, vm: V, path, act: esc ? guard : null, gc: rnd(3) };
       return Q.lite(k, x, LANE[c] + (i * 53 % 50) - 25, o);
     });
   }
@@ -180,7 +180,7 @@ Story.add(18, (K, Q, t) => {
       }
       // 潜水艦がいる間だけ、対潜のボタンを出す
       K.M.asw = K.E.some(e => e.k === 'u' && !e.dead) ? 1 : 0;
-      if (!B.over && B.ph < 3 && !B.done && !left().length) { B.done = 1; Q.at(2, () => K.go(3)); }
+      if (!B.over && B.ph < 3 && !B.done && !left().length) { B.done = B.fin = 1; Q.at(2, () => K.go(3)); }
     },
     // 画面の外の矢は、いちばん危ない 1 隻にだけ付ける
     marks: () => K.B.ph > 2 ? [] : [
@@ -190,6 +190,7 @@ Story.add(18, (K, Q, t) => {
       }))
     ],
     hitF(f) { if (f.load && f.hp > 0) UI.portHit(); },
+    loss: () => ['沈んだ輸送船', lost(), 3],
     lostF(f) {
       f.sunk = 1; if (!f.load || K.B.over) return; UI.mark('輸送船　沈没', 1); const n = lost();
       if (n >= 3) K.fail('輸送船を 3 隻沈められた'); else now('lost.' + (n - 1));

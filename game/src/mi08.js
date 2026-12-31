@@ -543,6 +543,8 @@ Story.add(8, (K, Q, t) => {
         P = K.P,
         g = my(),
         q = g.mf || next();
+      // 機雷の残り。空母と設計室の艦は、支度の後で囮の数が書き換わるので、ここで合わせる
+      P.chn = Math.max(0, 8 - g.n);
       if (!B.cine && !B.over && B.ph < 3) {
         const [u, w, d] = (g.fl = flow(P.x, P.z));
         P.x += u * dt;
@@ -551,7 +553,7 @@ Story.add(8, (K, Q, t) => {
           g.t1 = 1;
           UI.tip('光る潮の道は、東へ速く流れる。敵もここを通ってくる');
         }
-        g.T = Math.max(0, g.T - dt);
+        g.T = Math.max(0, g.T - dt * (K.P.air ? 0.8 : 1)); // 空母は、曲がるのも止まるのも遅い
       }
       WT.step(dt);
       drops(dt);
@@ -692,7 +694,7 @@ Story.add(8, (K, Q, t) => {
             } else if (!e.w.st) WT.look(e, g.mf.x, g.mf.z, 99, g.mf);
           }
           if (!B.done && !B.cine && !WT.busy() && g.n >= 8) {
-            B.done = 1;
+            B.done = B.fin = 1;
             Snd.music(null, 3);
             Q.at(3, () => K.go(3));
           }

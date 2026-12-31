@@ -111,7 +111,7 @@ Story.add(21, (K, Q, t) => {
           Q.seq([[re ? 7 : 2, () => boats([['haze', 200, -1100], ['ida', 400, -1250], ['haze', 50, -1300], ['ida', 300, -1500]], 1)],
             [38, () => left() > 1 && boats([['haze', -200, -1100], ['ida', -350, -1000], ['haze', -100, -1250]])]]);
         },
-        kill, step() { const B = K.B; if (B.done || left() || !my().rd) return; B.done = 1; B.tEnd ||= B.t; Snd.music(null, 3); Q.at(4.5, () => K.go(3)); }
+        kill, step() { const B = K.B; if (B.done || left() || !my().rd) return; B.done = B.fin = 1; B.tEnd ||= B.t; K.ms = K.ms.filter(m => m.own); K.sh = K.sh.filter(s => s.own); K.rings = []; Snd.music(null, 3); Q.at(4.5, () => K.go(3)); }
       },
       3: {
         goal: () => '',

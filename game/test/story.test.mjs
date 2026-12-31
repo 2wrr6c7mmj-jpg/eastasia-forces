@@ -15,5 +15,19 @@ test('台本の台詞は、どれも使われている', () => {
   for (const n of all) { const used = new Set([...read(mi(n)).matchAll(/['"`]([a-zA-Z]\w*)(?:\.(?:\d+|\$\{[^}]*\})?)?['"`]/g)].map(m => m[1])); assert.deepEqual(Object.keys(T[n].say).filter(k => !used.has(k)), [], `作戦 ${n}`); }
 });
 test('台詞の話し手と長さ', () => {
-  for (const n of all) for (const [k, v] of Object.entries(T[n].say)) for (const l of Array.isArray(v[0]?.[0]) ? v : [v]) for (const [w, t] of l) { assert.ok(w && t, `作戦 ${n} の ${k}`); assert.ok(t.length <= 90, `作戦 ${n} の ${k}：長すぎる（${t.length} 字）`); assert.ok(!/釦|超兵器/.test(t), `作戦 ${n} の ${k}`); }
+  for (const n of all) for (const [k, v] of Object.entries(T[n].say)) for (const l of Array.isArray(v[0]?.[0]) ? v : [v]) for (const [w, t] of l) { assert.ok(w && t, `作戦 ${n} の ${k}`); assert.ok(t.length <= 90, `作戦 ${n} の ${k}：長すぎる（${t.length} 字）`); assert.ok(!/釦|超兵器|連合/.test(t), `作戦 ${n} の ${k}`); }
+});
+
+test('日付は作戦の順に進み、ニュースと台詞の日数がそろっている', () => {
+  const day = n => { const [, a, b] = T[n].date.match(/(\d+) 月 (\d+) 日/).map(Number); return a === 10 ? b - 13 : a === 11 ? b + 18 : a === 12 ? b + 48 : b + 79; }, min = n => { const [, h, m] = T[n].date.match(/(\d+) 時 (\d+) 分/).map(Number); return day(n) * 1440 + h * 60 + m; };
+  for (const n of all.slice(1)) assert.ok(min(n) > min(n - 1), `作戦 ${n} の日付が、前の作戦より前`);
+  assert.equal(day(18), 30, '援軍の着く日'); assert.equal(day(30), 80);
+  assert.ok(T[25].after.some(t => t.includes(`${day(25)} 日間`)), '灯台の日数が、開戦からの日数と違う');
+});
+// 海図の線が陸を横切ると、船が山を越えて見える。船の道筋だけを見る（航空機と陸の部隊の線は見ない）
+test('艦のいる場所と道筋は、海の上にある', () => {
+  const j = JSON.parse(read('m/ea.json')), P = j.c.map(c => { let [x, y] = c; const r = [[x / j.q, y / j.q]]; for (let i = 2; i < c.length; i += 2) r.push([(x += c[i]) / j.q, (y += c[i + 1]) / j.q]); return r; });
+  const land = (x, y) => P.some(r => { let k = false; for (let i = 0, n = r.length - 1; i < r.length; n = i++) { const [a, b] = r[i], [c, d] = r[n]; if (b > y !== d > y && x < (c - a) * (y - b) / (d - b) + a) k = !k; } return k; });
+  assert.ok(land(127.72, 26.2) && !land(127.4, 26.5), '海岸線の読み方が違う');
+  for (const n of all) { const {at, way} = T[n]; assert.ok(!land(...at), `作戦 ${n} の場所が陸の上`); let L = 0; for (let i = 0; i + 1 < way.length; i++) { const [a, b] = way[i], [c, d] = way[i + 1], m = Math.hypot((c - a) * .88, d - b) * 60, k = Math.ceil(m * 2) || 1; for (let t = 0; t < k; t++) if (land(a + (c - a) * t / k, b + (d - b) * t / k)) L += m / k; } assert.ok(L < 1, `作戦 ${n} の道筋が、陸を ${L.toFixed(1)} 海里通る`); }
 });

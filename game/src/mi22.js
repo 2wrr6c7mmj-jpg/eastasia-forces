@@ -18,7 +18,7 @@ Story.add(22, (K, Q, t) => {
       if (s !== 'under' && m.s2 && !m.fin && K.B.t - (m.gn ?? -99) > 40) { m.gn = K.B.t; UI.first(t.say('gone')); }
     },
     shot(g, T) { const m = my(); if (g !== K.P || K.B.t - (m.st ?? -99) < 26) return; m.st = K.B.t; UI.first(t.say('shot', { n: Math.round(T) })); },
-    open() { Q.cue('open', t.say('open')); if (!my().o1) { my().o1 = 1; UI.tip('尾栓が開いている間に、主砲と誘導弾を撃つ'); } else UI.alert('尾栓が開いた'); },
+    open() { Q.cue('open', t.say('open')); if (!my().o1) { my().o1 = 1; UI.tip('後ろの扉が開いている間に、主砲と誘導弾を撃つ'); } else UI.alert('後ろの扉が開いた'); },
     dead() {
       const B = K.B; B.tEnd ||= B.t; my().fin = 1; UI.cut(); for (const f of K.E) if (f !== B1.e && !f.dead) Object.assign(f, { tru: 1, act: null, g: [] });
       Snd.music(null, 2); K.after(0, () => { K.sh = K.sh.filter(s => s.own); K.rings = []; }); Q.at(1, () => K.cine('babel', 1e9, { hold: 1 }));
@@ -54,7 +54,7 @@ Story.add(22, (K, Q, t) => {
         Q.eye(P.x + Math.cos(a) * D, 26 + C.t * .5, P.z + Math.sin(a) * D, GX, tall ? 150 : 90, GZ);
       }
     },
-    gl: { 1: ['小島の陰を伝って近づく', '撃った直後に、次の陰へ渡る'], 2: ['バベルを壊す', '尾栓が開いている 6 秒の間に撃つ'] },
+    gl: { 1: ['小島の陰を伝って近づく', '撃った直後に、次の陰へ渡る'], 2: ['バベルを壊す', '後ろの扉が開いている 6 秒の間に撃つ'] },
     open(ph) {
       const P = K.P; W.U.uAmp.value = .42; K.B.my = {}; W.islands(IS.map(([x, z, r, h]) => ({ x, z, r, h, e: 1 }))); B1.prep(); spawn(ph > 1 ? 7 : 2.5);
       Object.assign(P, ph > 1 ? { x: SH[3].x, z: SH[3].z, h: .9, v: 12 } : { x: -4830, z: -1500, h: 1.5, v: 26 });
@@ -90,7 +90,7 @@ Story.add(22, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `尾栓が開いたら撃つ　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
+        goal: () => `後ろの扉が開いたら撃つ　残り ${Math.max(0, Math.ceil((B1.e?.hp || 0) / (B1.e?.max || 1) * 100))} %`,
         enter(re) {
           const B = K.B; B.co = Math.max(B.co || 0, 2); Snd.music('last', 1.5); if (re) { Q.solo(); K.cine('in', 5); } else Q.must(t.say('close'));
           const more = l => () => my().fin || Q.wave(l);

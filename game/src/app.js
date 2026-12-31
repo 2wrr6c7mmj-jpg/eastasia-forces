@@ -9,7 +9,7 @@ const App = (() => {
   const home = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   // つないだ js（game.xxxx.js）。大きさは印の表に無いので、おおよそ
   const own = () => [...document.scripts].map(s => s.getAttribute('src')).find(u => /^game\./.test(u || ''));
-  const list = () => [...files.map(p => [asset(p), asset.v[p][1]]), [own(), 1100], ['./', 100]].filter(q => q[0]);
+  const list = () => [...files.map(p => [asset(p), asset.v[p][1]]), [own(), 2000], ['./', 100]].filter(q => q[0]);
 
   // ───── 端末に残す
   // まだ残っていない物。残っているページが別の版の物なら、ページも「まだ」に数える

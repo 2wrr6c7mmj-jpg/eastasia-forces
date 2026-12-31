@@ -67,6 +67,7 @@ Story.add(10, (K, Q, t) => {
     },
     // 1 番船は、煙を出しても進み続ける
     hitF(f) { const m = my(); if (f.no === 0) f.hp = Math.max(f.hp, f.max * .45); if (f.no != null && f.hp > 0 && !m.hs) { m.hs = 1; t.run('hit'); } },
+    loss: () => ['沈んだ補給船', lost(), 3],
     lostF() { if (K.B.over) return; if (lost() >= 3) K.fail('補給船を 3 隻沈められた'); else Q.must(t.say('lost')); },
     ap() { const f = all()[0]; return K.E.some(e => !e.dead && 'ul'.includes(e.k)) ? null : [f.x + 330, f.z + 500, { thr: .55 }]; },
     PH: {
@@ -84,12 +85,13 @@ Story.add(10, (K, Q, t) => {
         }
       },
       2: {
-        goal: () => `ケートスを沈める${C.e ? `　残り ${Math.ceil(C.e.hp / C.e.max * 100)} %` : ''}　補給船 ${live().length}／5`,
+        goal: () => `ケートスを沈める${C.e ? `　残り ${Math.max(0, Math.ceil(C.e.hp / C.e.max * 100))} %` : ''}　補給船 ${live().length}／5`,
         enter(re) {
           const B = K.B, P = K.P; K.M.quiet = 0; B.co = Math.max(B.co || 0, 2); Snd.music('low', 2); if (re) { dip(-300, 980); K.cine('in', 5); }
           Q.at(re ? 5 : 2, () => C.spawn({ x: P.x + 900, z: P.z + 1300, first: 1.5, dive: [12, 15], prey, on }));
         },
-        step() { }
+        // 長引くほど、ケートスのねらいが正確になる。何もしなければ、補給船が沈む
+        step() { const e = C.e, u = K.B.pt - 100; if (e && u > 0) { e.c.er = Math.max(12, 45 - u * .4); e.c.fd = 110 + u * .8; } }
       },
       3: {
         goal: () => '',

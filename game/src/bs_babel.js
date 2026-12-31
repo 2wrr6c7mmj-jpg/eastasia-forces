@@ -254,7 +254,7 @@ const BsBabel = (K, Q) => {
     // いまの間隔の全部の秒
     full: () => me()?.cd0 || 1,
     sees: (x, z) => { const e = me(); return e ? Math.hypot(x - e.x, z - e.z) >= e.c.min && !!sees(e, { x, z }) : false; },
-    tag: t => t === me() && t.open > 0 && '尾栓が開いた',
+    tag: t => t === me() && t.open > 0 && '後ろの扉が開いた',
     marks: () => {
       const e = me();
       return e && !e.dead && e !== K.B.lock ? [{ x: e.x, z: e.z, y: e.y0 + 122, n: e.n, br: 1 }] : [];

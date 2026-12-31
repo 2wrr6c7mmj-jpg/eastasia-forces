@@ -74,7 +74,7 @@ const Pad = (() => {
   const GR = '#a9f0cf', MO = 'Num,"DejaVu Sans Mono",monospace', JP = 'UI,"Hiragino Sans","Noto Sans CJK JP",sans-serif';
   function txt(g, s, x, y, c, font, al = 'center', w = 3.2) { g.font = font; g.textAlign = al; g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = 'rgba(0,10,8,.62)'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
   // 名札。同じコマの中で先に置いた字と重なる時は、上へ 1 段ずつずらす。up 段でも入らなければ書かない（0 は必ず書く、-1 は空いている時だけ）
-  let LB = []; const wipe = (K = []) => { LB = [...K]; }; function tag(g, s, x, y, c, font, up = 3) { g.font = font; const q = g.measureText(s).width / 2 + 3; for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 15; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 12 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 12, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0; }
+  let LB = []; const wipe = (K = []) => { LB = [...K]; }; function tag(g, s, x, y, c, font, up = 3) { g.font = font; const q = g.measureText(s).width / 2 + 3; x = Math.max(q + 22, Math.min(View.w - q - 4, x)); for (let i = 0; i <= Math.max(0, up); i++) { const v = y - i * 15; if (up && LB.some(b => x - q < b[1] && x + q > b[0] && v - 12 < b[3] && v + 2 > b[2])) continue; LB.push([x - q, x + q, v - 12, v + 2]); txt(g, s, x, v, c, font); return 1; } return 0; }
   const num = (g, x, y, v, u, c = '#fff', s = 26) => { LB.push([x - 34, x + 34, y - 14, y + 28]); txt(g, v, x, y + s * .34, c, `${s}px ${MO}`, 'center', 4); txt(g, u, x, y + s * .34 + 17, GR, '12px ' + JP); };
   // 方位の目盛り。端へ行くほど薄くする
   function tape(g, x, y, hw, hd, pp) {

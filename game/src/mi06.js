@@ -199,6 +199,7 @@ Story.add(6, (K, Q, t) => {
     cpMax: 2,
     nosup: 1,
     aml: 1,
+    few: 8, // 空母で出た時も、対空誘導弾は 8 発
     gl: { 1: ['敵のすき間を走り抜ける', '誘導弾は 8 発。全部は沈めなくていい'], 2: ['岬の沖まで走る', '線を越えると、陸から撃てる'] },
     open(ph) {
       const P = K.P,
@@ -263,6 +264,13 @@ Story.add(6, (K, Q, t) => {
       if (B.ph < 3) line();
       fly(dt);
       if (B.cine || B.over || B.ph > 2) return;
+      // 止まったり回り続けたりしていると、だんだん深い傷を受ける
+      K.M.soft = 1 + Math.max(0, B.pt - 110) / 40;
+      g.sl = K.P.v < 5 ? (g.sl || 0) + dt : 0;
+      if (g.sl > 25) {
+        g.sl = -20;
+        UI.tip(B.ph === 1 ? '左の輪を上に倒し、敵のすき間へ進む' : '左の輪を上に倒し、岬の沖へ進む');
+      }
       if (B.ph === 1) row();
       else chase();
       if (!B.lock) {

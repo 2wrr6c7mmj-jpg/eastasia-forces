@@ -214,6 +214,7 @@ Story.add(20, (K, Q, t) => {
       return o;
     },
     bar() { const m = my(); return m.tl == null || K.B.ph > 2 ? null : [m.tl / slack(), m.tl > 0 ? `　潮が止まるまで ${Math.ceil(m.tl)} 秒` : '　潮が止まった', 0]; },
+    loss: () => ['沈んだ船', lost(), 3],
     lostF(f) {
       if (!f.trk || K.B.over) return; const n = lost(); UI.mark('後ろの船　沈没', 1); if (n > 2) K.fail('後ろの船が 3 隻沈んだ');
     },
