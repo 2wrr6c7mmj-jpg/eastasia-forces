@@ -107,7 +107,7 @@ test('凍結中の空母打撃群と戦闘機が、表題と説明に出ない',
   assert.ok(!/空母|戦闘機/.test(read('manifest.webmanifest')));
 });
 
-// 所有者の決まり（2026-12-31「変えないで。」）
+// 所有者の決まり（2027-01-01「変えないで。」）
 test('特殊攻撃は 3 つで、名前は TOT・AW AUTO・HATS のまま', () => {
   const ui = read('ui.js'), coop = read('coop.js');
   for (const w of ['TOT', 'AW AUTO', 'HATS']) { assert.ok(ui.includes(w), w); assert.ok(coop.includes(`'${w}'`), w); }
