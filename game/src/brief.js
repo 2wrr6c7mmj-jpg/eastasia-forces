@@ -5,7 +5,7 @@ const Brief = (() => {
   const my = a => Math.log(Math.tan(Math.PI / 4 + a * RAD / 2)) / RAD, unmy = y => Math.atan(Math.sinh(y * RAD)) / RAD, R0 = s => { let n = s * 7919 + 17; return () => (n = n * 16807 % 2147483647) / 2147483647; };
   const deg = (v, ax) => { const m = Math.round(Math.abs(v) * 60); return `${String(m / 60 | 0).padStart(ax ? 3 : 2, '0')}°${String(m % 60).padStart(2, '0')}′${ax ? 'E' : 'N'}`; };
   // ───────── 地図
-  let EA = null, load; const need = () => load ||= fetch('m/ea.json').then(r => { if (!r.ok) throw Error('ea'); return r.json(); }).then(j => {
+  let EA = null, load; const need = () => load ||= fetch(asset('m/ea.json')).then(r => { if (!r.ok) throw Error('ea'); return r.json(); }).then(j => {
     const q = 1 / j.q, ring = a => { const p = new Float32Array(a.length); let x = 0, y = 0, b = [1e9, -1e9, 1e9, -1e9]; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; p[i] = x * q; p[i + 1] = my(y * q); b = [Math.min(b[0], p[i]), Math.max(b[1], p[i]), Math.min(b[2], p[i + 1]), Math.max(b[3], p[i + 1])]; } p.b = b; return p; }, pt = a => { const p = new Float32Array(a.length); for (let i = 0; i < a.length; i += 2) { p[i] = a[i] * q; p[i + 1] = a[i + 1] * q; } return p; };
     EA = { c: j.c.map(ring), h: pt(j.h), f: pt(j.f), n: pt(j.n), d: j.d.map(a => { const p = ring(a.slice(1)); p.k = a[0]; return p; }) }; EA.my = a => my(a);
   }).catch(e => { console.warn(e); load = null; EA ||= { c: [], h: [], f: [], n: [], d: [], my: a => my(a) }; setTimeout(() => { if (B) need(); }, 4000); }); // 読めない間も、地図の無いまま話を進め、少し待ってまた読む
@@ -62,7 +62,7 @@ const Brief = (() => {
     camTo(poseOf(i), i < 0 ? 2.6 : 1.5, 1); const re = e => { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); };
     if (!s) { const no = m.code || `第 ${m.id} 作戦`; ttl.append(el('small', { textContent: no }), Wrap.big(el('strong'), m.n), el('span', { className: 'num', textContent: [m.no, m.date].filter(Boolean).join('　') })); if (i >= N && Sea.war) ttl.append(el('em', { textContent: Sea.war(m) })); re(ttl); h2.textContent = ''; kk.textContent = ''; Snd.play(i < 0 ? 'low' : 'done', .5); if (i >= N) { const r = [...(m.ob || []), ...(m.ord || [])].find(x => x[0] === '任務'); say(r ? r[1] : m.goal || ''); } return; }
     kk.replaceChildren(el('b', { textContent: `${String(i + 1).padStart(2, '0')}/${String(N).padStart(2, '0')}` }), el('span', { textContent: `${m.n}　${s.k || ''}` })); Wrap.put(h2, s.h || ''); re(h2); for (const [k, v, un, hot] of s.r || []) { const dd = el('dd', { textContent: un ? '' : v, className: un ? 'n' + (hot ? ' hot' : '') : hot ? 'hot' : '' }); if (un) { dd.append(el('span', { textContent: v }), el('small', { textContent: un })); dd.v = v; } dl.append(el('div', {}, el('dt', { textContent: k }), dd)); }
-    if (s.img) { B.img.replaceChildren(el('img', { src: s.img, alt: '' }), el('figcaption', { textContent: s.cap || '' })); B.img.hidden = false; re(B.img); } Snd.play('radio', .8);
+    if (s.img) { B.img.replaceChildren(el('img', { src: asset(s.img), alt: '' }), el('figcaption', { textContent: s.cap || '' })); B.img.hidden = false; re(B.img); } Snd.play('radio', .8);
   }
   function tick(dt) {
     if (B.w !== VW() || B.h !== VH()) size(); B.t += dt; B.u += dt; const s = B.st[B.i], u = B.u;

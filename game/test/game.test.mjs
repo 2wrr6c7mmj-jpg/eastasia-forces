@@ -16,7 +16,11 @@ test('js がどれも文法どおりで、つないだ 1 つのファイルも�
     const r = build(out);
     new vm.Script(readFileSync(join(out, r.name), 'utf8'), {filename: r.name});
     const page = readFileSync(join(out, 'index.html'), 'utf8');
-    assert.deepEqual(scripts(page), ['three.min.js', r.name]);
+    assert.match(scripts(page)[0], /^three\.min\.js\?[0-9a-f]{8}$/);
+    assert.deepEqual(scripts(page).slice(1), [r.name]);
+    // 書体・絵・three の住所に、中身の印が付いている（端末に残した物と新しい物が混ざらないように）
+    assert.ok(!/url\((font|who|m)\/[^)?]+\)|src="[^"?]+\.webp"/.test(page));
+    new vm.Script(readFileSync(join(out, 'sw.js'), 'utf8'), {filename: 'sw.js'});
     assert.ok(!existsSync(join(out, 'ui.js')));
     for (const f of ['_headers', '404.html', 'share.jpg', 'lic.txt', 'models.html', 'manifest.webmanifest']) assert.ok(existsSync(join(out, f)), f);
   } finally {
@@ -32,6 +36,13 @@ test('ページと一覧が指すファイルがそろっている', () => {
   for (const r of refs) assert.ok(existsSync(join(SRC, r)), r);
   const index = JSON.parse(read('m/index.json'));
   for (const b of new Set(Object.values(index.b))) assert.ok(existsSync(join(SRC, `m/${b}.json`)), b);
+});
+
+test('ゲームの中のファイルは、どれも asset() を通して読む', () => {
+  for (const f of texts.filter(f => f.endsWith('.js') && !/(files|sw|app)\.js$/.test(f))) {
+    const t = readFileSync(f, 'utf8');
+    for (const m of t.matchAll(/.{0,8}(['"`])(?:m|snd|who|font)\/[^'"`]*\1/g)) assert.ok(m[0].includes('asset('), `${relative(SRC, f)}：${m[0]}`);
+  }
 });
 
 test('外のサイトから部品を読まない', () => {
