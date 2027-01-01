@@ -83,8 +83,8 @@ const Coop = (() => {
   function skip() { const B = K.B; if (!B || !B.ins) return false; if (B.ins.t < .3) return true; B.ins.off?.(B.ins); B.ins = null; W.jolt = .7 * Sensor.calm; Snd.unmute(); return true; }
 
   // ───────── 始める時
-  // 1 枚目は、戦闘指揮所のコンソール（console.js）。モニターに計算の画面、手前で手が発射ボタンを押す。押した所で次のカットへ
-  const T1 = Con.T + .15, K1 = .1225 / T1, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; Snd.boot?.(); } });
+  // 1 枚目は、戦闘指揮所のコンソールの映像（console.js）。手が発射ボタンを押した所で、次のカットへ。映像をまだ読めていなければ、代わりに計算の画面（o2）を出す。.15 は、暗くして切り替える間（dk）
+  const T1 = Con.T + .15, K1 = .1225 / T1, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; } });
   // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵司令駆逐艦、砲台など）→ そのまま
   const call = g => { const n = g.n || '敵艦'; return g.k === 'p' ? g.n || '弱点' : /級/.test(n) ? '敵' + n.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(n) ? '敵' + n.replace(/^(連邦|敵)の/, '') : n; };
   const RUN = {
@@ -195,6 +195,7 @@ const Coop = (() => {
   function step(dt) {
     const B = K.B; if (!B) return close(); if (B.coT == null) { B.co ??= 1; B.coT = 0; B.spt = B.t; } const g = Math.max(0, B.t - (B.spt ?? B.t)); B.spt = B.t;
     if (!B.over && !B.cine && B.co < top()) { B.coT += dt / RE() + ((B.kills || 0) - (B.coK || 0)) * .05; if (B.coT >= 1) { B.co++; B.coT = 0; } } B.coK = B.kills || 0; if (B.co >= top()) B.coT = 0; if (B.stk && !B.coS) { B.coS = 1; B.co = Math.min(top(), B.co + 1); }
+    if (film() && B.t > 4 && !B.cine && !B.over && !B.M.quiet) Con.want(); // 1 枚目の映像を、戦闘の間に裏で読んでおく
     if (!B.coN0 && B.t > 16 && !B.cine && !B.over && !B.M.quiet) { B.coN0 = 1; const q = Object.values(KIND).find(k => k.un === B.id && B.id > 1); if (q && !S.ok.includes(B.id)) UI.tip(`協同攻撃「${q.n}」使用可能　${q.d}`); }
     const Q = B.SP; if (Q) { Q.t += g; if (B.over || B.cine) { B.ins = null; end(Q); } else if (g > 0) STEP[Q.k](Q, g); } if (B.ST && (B.t - B.ST.tot > 2.1 || B.over)) B.ST = null; if (B.over || B.cine) B.ins = null; helos(g);
     if (hold && !hold.k && performance.now() - hold.t > 420) { hold.k = 1; show(); } if (open) { if (!ready()) close(); else { B.coO += dt; if (B.coO < 1.2) B.sl = Math.max(B.sl, .1); if (B.coO > 6) close(); else draw(); } } if (K.I.co) { K.I.co = 0; tap(); }
