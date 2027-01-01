@@ -3,7 +3,7 @@
 // 形も表示も架空の物。実在の装置の写しではない。
 const Con = (() => {
   const T = THREE, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, TH = .31; // 操作盤の傾き
-  let S = null, key = '';
+  let S = null, key = '', snd = 0; // snd：鳴らし終えた音の番号。形を作り直しても鳴り直さない
   const lam = (c, o) => new T.MeshLambertMaterial({ color: c, ...o }), bas = (c, o) => new T.MeshBasicMaterial({ color: c, ...o });
   const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); return o; };
   const cap = (r, l, m) => new T.Mesh(new T.CapsuleGeometry(r, l, 3, 10), m);
@@ -22,7 +22,7 @@ const Con = (() => {
       fr(L.fk - .012, .018, L.fn * .024, .034, 'MODE'); fr(L.kx - .062, .082, .124, .124, 'TRK / ID'); fr(L.tx - .055, .145, .11, .112, 'BALL TAB'); fr(L.hx - .016, .1, .032, .034, 'HOOK');
       // 発射の区画：黄と黒の斜めの縞で囲む
       const a = L.fx - .052, b = L.fv - .05, ww = .104, hh = .112; g.save(); g.beginPath(); g.rect(X(a), Y(b), ww * 1000, hh * 1000); g.rect(X(a) + 9, Y(b) + 9, ww * 1000 - 18, hh * 1000 - 18); g.clip('evenodd'); g.fillStyle = '#b89a1e'; g.fillRect(X(a), Y(b), ww * 1000, hh * 1000); g.strokeStyle = '#16181a'; g.lineWidth = 7; for (let i = -140; i < 260; i += 18) { g.beginPath(); g.moveTo(X(a) + i, Y(b)); g.lineTo(X(a) + i + 112, Y(b) + 112); g.stroke(); } g.restore();
-      g.fillStyle = 'rgba(225,232,228,.9)'; g.font = `700 12px ${FONT}`; g.fillText('SALVO  FIRE', X(a) + 6, Y(b) - 6); g.font = `600 10px ${FONT}`; g.fillText('発射', X(a) + ww * 1000 - 28, Y(b) - 6);
+      g.fillStyle = 'rgba(225,232,228,.9)'; g.font = `700 12px ${FONT}`; g.fillText('SALVO  FIRE', X(a) + 6, Y(b) - 6); g.font = `600 10px ${FONT}`; g.fillText('発射', X(a) + 6, Y(b) + hh * 1000 + 14);
       fr(L.ax - .03, L.fv - .05, .06, .112, 'ARM'); g.fillStyle = 'rgba(205,216,214,.7)'; g.font = `600 9px ${FONT}`; g.fillText('SAFE', X(L.ax) - 24, Y(L.fv) + 30); g.fillText('ARMED', X(L.ax) + 2, Y(L.fv) - 24);
       fr(L.ax + .05, L.fv - .05, .2, .112, 'ILLUM / AUDIO'); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, h - 26, w, 26);
     });
@@ -71,13 +71,13 @@ const Con = (() => {
     const arm2 = new T.Group(); arm2.position.set(.03, .024, .19); arm2.rotation.set(-.16, -.2, 0); hand.add(arm2);
     const cy = (r1, r2, l, m, z) => { const o = new T.Mesh(new T.CylinderGeometry(r1, r2, l, 18), m); o.rotation.x = Math.PI / 2; o.position.z = z + l / 2; o.scale.y = 1; o.scale.z = .78; arm2.add(o); return o; };
     cy(.03, .034, .05, G, -.004); cy(.037, .036, .022, M.cuff, .044); cy(.048, .04, .5, M.slv, .062);
-    return { a, nar, Hm, Wm, L, sc, cam, scr, sd, lamp, glow, red, btn, lid: gd, ball, hand, desk, face, kl, hook, M, col, p: new T.Vector3(), q: new T.Vector3(), snd: 0 };
+    return { a, nar, Hm, Wm, L, sc, cam, scr, sd, lamp, glow, red, btn, lid: gd, ball, hand, desk, face, kl, hook, M, col, p: new T.Vector3(), q: new T.Vector3() };
   }
   const clamp2 = (v, a, b) => Math.max(a, Math.min(b, v));
   // 時刻：球を回す → 0.95 キー → 覆いを開ける → 2.55 発射ボタン。T（coop.js の T1）はこの後すぐ
   const HOOK = .95, LID = [1.72, 2.02], PUSH = 2.55;
   function frame(map, a, t, calm = 1) {
-    const k = (a < 1 ? 'p' : 'l') + Math.round(a * 20); if (k !== key) { if (S) S.sc.traverse(o => { o.geometry && o.geometry.dispose(); }); S = build(a); key = k; } const s = S, L = s.L; s.scr.material.map = map; s.cam.aspect = a; s.cam.updateProjectionMatrix();
+    const k = (a < 1 ? 'p' : 'l') + Math.round(a * 8); if (k !== key) { if (S) S.sc.traverse(o => { o.geometry && o.geometry.dispose(); const m = o.material; if (m) { m.map && m.map.image instanceof HTMLCanvasElement && m.map.dispose(); m.dispose(); } }); S = build(a); key = k; } const s = S, L = s.L; s.scr.material.map = map; s.cam.aspect = a; s.cam.updateProjectionMatrix();
     const lidK = sm(LID[0], LID[1], t), press = sm(PUSH, PUSH + .07, t) * (1 - .35 * sm(PUSH + .2, PUSH + .45, t)), lit = t > PUSH + .05 ? 1 : 0, hk = sm(HOOK - .06, HOOK, t) * (1 - sm(HOOK + .05, HOOK + .16, t));
     s.lid.rotation.x = -lidK * 2.05; s.btn.position.y = .008 - press * .0045; s.M.redb.emissive.setRGB(lit ? .95 : .145, lit ? .1 : .012, lit ? .05 : .008); s.red.intensity = lit ? 1.25 + .2 * Math.sin(t * 40) * calm : .0; s.ball.rotation.set(t * 2.2 * (1 - sm(.7, .9, t)), 0, Math.sin(t * 3.1) * .8 * (1 - sm(.7, .9, t)));
     s.kl.setColorAt(s.hook, s.col.set(t > HOOK ? 0xe9f3ee : 0x8a979a)); s.kl.instanceColor.needsUpdate = true; s.glow.intensity = .9 + .06 * Math.sin(t * 23) * calm; for (const m of s.sd) m.material.color.setScalar(.58 + .03 * Math.sin(t * 31 + m.id) * calm);
@@ -88,10 +88,10 @@ const Con = (() => {
     // 目：はじめはモニターと手元の両方、覆いを開ける所から手元へ下がり、押す時に少し寄る
     const d0 = s.nar ? .7 : .61, dn = sm(1.3, 2.1, t), inn = sm(PUSH - .3, PUSH + .2, t), sw = calm * .004, c = Math.cos(TH), sn = Math.sin(TH), fy = s.desk.position.y - L.fv * sn, fz = s.desk.position.z + L.fv * c;
     s.cam.position.set(mix(0, L.fx * .6, dn) + Math.sin(t * 1.3) * sw, mix(.12, .17, dn) + Math.sin(t * 1.9 + 1) * sw + (t > PUSH && t < PUSH + .12 ? -.003 : 0), d0 - dn * .15 - inn * .05);
-    s.cam.up.set(Math.sin(t * .9) * .012 * calm, 1, 0); s.cam.lookAt(mix(0, L.fx * .8, dn), mix(-.1, fy + .03, dn), mix(0, fz - .06, dn));
+    s.cam.up.set(Math.sin(t * .9) * .012 * calm, 1, 0); s.cam.lookAt(mix(0, L.fx * .8, dn), mix(s.nar ? -.1 : -.16, fy + .03, dn), mix(0, fz - .06, dn));
     s.red.position.set(L.fx, fy + .04, fz + .01);
     // 音：キー、覆い、発射ボタン
-    const n = t < HOOK ? 0 : t < LID[0] + .12 ? 1 : t < PUSH + .03 ? 2 : 3; if (n > s.snd && window.Snd) { Snd.play('ok', n === 3 ? .9 : .45); if (n === 3) { Snd.blip(620, .3, .05, 'square'); } } s.snd = n > s.snd || t < .1 ? n : s.snd;
+    const n = t < HOOK ? 0 : t < LID[0] + .12 ? 1 : t < PUSH + .03 ? 2 : 3; if (n > snd && typeof Snd !== 'undefined') { Snd.play('ok', n === 3 ? .9 : .45); if (n === 3) { Snd.blip(620, .3, .05, 'square'); } } snd = n > snd || t < .1 ? n : snd;
     return s;
   }
   return { frame, get T() { return PUSH + .45; }, get PUSH() { return PUSH; } };
