@@ -195,12 +195,12 @@ const Coop = (() => {
   function step(dt) {
     const B = K.B; if (!B) return close(); if (B.coT == null) { B.co ??= 1; B.coT = 0; B.spt = B.t; } const g = Math.max(0, B.t - (B.spt ?? B.t)); B.spt = B.t;
     if (!B.over && !B.cine && B.co < top()) { B.coT += dt / RE() + ((B.kills || 0) - (B.coK || 0)) * .05; if (B.coT >= 1) { B.co++; B.coT = 0; } } B.coK = B.kills || 0; if (B.co >= top()) B.coT = 0; if (B.stk && !B.coS) { B.coS = 1; B.co = Math.min(top(), B.co + 1); }
-    if (film() && B.t > 4 && !B.cine && !B.over && !B.M.quiet) Con.want(); // 1 枚目の映像を、戦闘の間に裏で読んでおく
+    if (film() && B.t > 4 && !B.cine && !B.over) Con.want(); // 1 枚目の映像を、戦闘の間に裏で読んでおく。使えるようになってすぐ押す人がいるので、まだ使えない間（quiet）にも読む
     if (!B.coN0 && B.t > 16 && !B.cine && !B.over && !B.M.quiet) { B.coN0 = 1; const q = Object.values(KIND).find(k => k.un === B.id && B.id > 1); if (q && !S.ok.includes(B.id)) UI.tip(`協同攻撃「${q.n}」使用可能　${q.d}`); }
     const Q = B.SP; if (Q) { Q.t += g; if (B.over || B.cine) { B.ins = null; end(Q); } else if (g > 0) STEP[Q.k](Q, g); } if (B.ST && (B.t - B.ST.tot > 2.1 || B.over)) B.ST = null; if (B.over || B.cine) B.ins = null; helos(g);
     if (hold && !hold.k && performance.now() - hold.t > 420) { hold.k = 1; show(); } if (open) { if (!ready()) close(); else { B.coO += dt; if (B.coO < 1.2) B.sl = Math.max(B.sl, .1); if (B.coO > 6) close(); else draw(); } } if (K.I.co) { K.I.co = 0; tap(); }
   }
-  function reset() { HS = []; hk = ''; ht = 0; hint.t = null; last = 'tot'; Film.reset(); if ($('spx')) { $('spx').hidden = true; $('hud').classList.remove('ins'); } close(); }
+  function reset() { HS = []; hk = ''; ht = 0; hint.t = null; last = 'tot'; Film.reset(); Con.fresh(); if ($('spx')) { $('spx').hidden = true; $('hud').classList.remove('ins'); } close(); }
   const s0 = Battle.step, x0 = Battle.stop, a0 = Battle.start; Battle.start = (...a) => { reset(); return a0(...a); }; Battle.step = dt => { s0(dt); step(dt); }; Battle.stop = () => { reset(); x0(); };
   // 戦闘機から見た TOT の弾着（csg.js が呼ぶ）
   const strike = g => { const B = K.B; if (!film() || !B || B.ins || B.cine || B.over) return false; const X = hitCut(g, 2.5, { k: u => u < .2 ? .45 : 1, sn: ir('照準ポッド', { rt: 'x' }) }); if (!X) return false; B.ins = X; X.on?.(X); return true; };

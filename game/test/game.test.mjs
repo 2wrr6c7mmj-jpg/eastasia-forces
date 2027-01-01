@@ -61,7 +61,7 @@ test('利用条件の表示がある', () => {
   for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'Barlow', 'Noto Sans JP', 'three.js', 'Apache License', 'BudouX', 'Human Base Meshes', 'Routed Gothic', 'Kosugi Maru'])
     assert.ok(lic.includes(w), w);
   const ui = read('ui.js');
-  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt', 'BudouX']) assert.ok(ui.includes(w), w);
+  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt', 'BudouX', 'Human Base Meshes', 'Routed Gothic', 'Kosugi Maru']) assert.ok(ui.includes(w), w);
 });
 
 test('使っている部品と用語の出典がそろっている', () => {
@@ -119,7 +119,7 @@ test('コンソールの映像は、縦長と横長の両方に、見せる長�
       assert.ok(!was || !was.equals(f), `${at}が、前のコマと同じ`); was = f; size.add(`${f.readUInt16LE(26) & 0x3fff}x${f.readUInt16LE(28) & 0x3fff}`);
     }
     assert.equal(p, b.length, `con-${k} の長さ`); assert.equal(size.size, 1, `con-${k} のコマの大きさ：${[...size]}`);
-    const [w, h] = [...size][0].split('x').map(Number); assert.equal(w > h, k === 'l', `con-${k} の向き`); assert.ok(b.length < 5 * 1024 * 1024, `con-${k} が大きすぎる`); count.push(n);
+    const [w, h] = [...size][0].split('x').map(Number); assert.equal(w > h, k === 'l', `con-${k} の向き`); assert.ok(Math.min(w, h) >= 480 && Math.max(w, h) >= 1000, `con-${k} の ${w}×${h} は、スマホの画面で拡大のぼけが見える`); assert.ok(b.length < 5 * 1024 * 1024, `con-${k} が大きすぎる`); count.push(n);
   }
   const need = Math.ceil((num('PUSH') + .45) * num('FPS')); assert.equal(count[0], count[1]); assert.ok(count[0] >= need, `${count[0]} コマ（要るのは ${need}）`);
 });
