@@ -270,7 +270,7 @@ const UI = (() => {
       P('砲・誘導弾・爆発・水柱の音は、録音を重ねて加工した。波・警報・無線の雑音などは、計算で作った。Freesound の CC0（自由に使える）音源：qubodup（米国防総省の映像からの砲撃・ロケット・近接防御）、craigsmith（1930〜60 年代の映画用録音）、morganpurkis、unfa、Selector、derplayer、xkeril、dslrguide、j1987、Richard27、Bird_man、bruno.auzet、PostProdDog、sirplus。'),
       P('音楽はこのゲームのための書き下ろし。楽器の音は MuseScore の音源 MS Basic（MIT ライセンス。FluidR3：Frank Wen、FluidR3Mono：Michael Cowgill、調整：S. Christian Collins、Temple Blocks：Ethan Winer、Drumline Cymbals：Michael Schorsch）。音楽・物語・絵・プログラムは AI（Claude）が作った。'),
       P('階級章は、海上自衛隊と航空自衛隊の物を線で描いた。連邦の階級章は架空の物。文字は Barlow、Barlow Condensed、Noto Sans JP（いずれも SIL Open Font License）。立体の描画は three.js（MIT ライセンス）、改行の位置を決める表は BudouX（Apache License 2.0）。'),
-      P('協同攻撃のコンソールの映像は、Blender で作った。手と人影の元の形は Blender Studio ほかの Human Base Meshes（CC0）、刻印の文字は Routed Gothic（SIL Open Font License）と Kosugi Maru（Apache License 2.0）。装置と表示は架空の物。'),
+      P('協同攻撃のコンソールの映像は、Blender で作った。手と人影の元の形は Blender Studio ほかの Human Base Meshes（CC0）、刻印の文字は Routed Gothic（SIL Open Font License）と Kosugi Maru（Apache License 2.0）。装置と、画面に出る目標や数字は架空の物。'),
       el('p', { className: 'ln' }, A('https://eastasia-forces.pages.dev/', '東アジア戦力データベース'), A('models.html', '艦艇と航空機の形の出典'), A('https://freesound.org/', 'Freesound'), A('https://creativecommons.org/licenses/by-nc/4.0/deed.ja', 'CC BY-NC 4.0'), A('lic.txt', '音源・書体・部品のライセンス')), acts(B('戻る', lib)));
   }
 

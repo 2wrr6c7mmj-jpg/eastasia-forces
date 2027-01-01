@@ -70,13 +70,13 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     if (!draw.e) return; const d = mB.uniforms.d.value; mB.uniforms.cut.value = sn ? 0 : .82; mB.uniforms.t.value = ir.texture; d.set(1 / b1.width, 0); go(mB, b1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = b1.texture; d.set(0, 1 / b1.height); go(mB, b2);
     uIr.t.value = ir.texture; uIr.b.value = b2.texture; uIr.h.value = texture(); uIr.e.value = draw.e.texture; uIr.rs.value.set(ir.width, ir.height); uIr.tm.value = t0 % 97; uIr.z.value = zz; uIr.bh.value = s.bh ? 1 : 0; uIr.snr.value = sn ? 1 : 0; uIr.asp.value = w / h; uIr.hot.value = hot; uIr.low.value = calm; uIr.fix.value = s.lost ? 1 : 0; go(mI, null);
   }
-  // コンソールの映像：明るい所のにじみ、粒、周りの暗さを足す。映像と画面の縦横の比が違えば、はみ出す側を切る
-  const mF = fsq({ t: val(null), b: val(null), sc: val(new T.Vector2()), rs: val(new T.Vector2()), tm: val(0), fade: val(1), low: val(1) }, 'uniform sampler2D t,b;uniform vec2 sc,rs;uniform float tm,fade,low;void main(){vec2 u=(v-.5)*sc+.5;vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*.4;float n=H(floor(u*rs)+floor(tm*24.)*vec2(7.,13.));c+=(n-.5)*.055*(.4+.6*low);vec2 k=v-.5;c*=1.-dot(k,k)*.7;gl_FragColor=vec4(max(c,0.)*fade,1.);}');
+  // コンソールの映像：明るい所のにじみ、粒、周りの暗さを足す。映像と画面の縦横の比が違えば、はみ出す側を切る。横長の映像は、正面の画面が上にあるので、下を多めに切る
+  const mF = fsq({ t: val(null), b: val(null), sc: val(new T.Vector2()), rs: val(new T.Vector2()), tm: val(0), fade: val(1), low: val(1), up: val(0) }, 'uniform sampler2D t,b;uniform vec2 sc,rs;uniform float tm,fade,low,up;void main(){vec2 u=(v-.5)*sc+.5;u.y+=(1.-sc.y)*up;vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*.4;float n=H(floor(u*rs)+floor(tm*24.)*vec2(7.,13.));c+=(n-.5)*.055*(.4+.6*low);vec2 k=v-.5;c*=1.-dot(k,k)*.7;gl_FragColor=vec4(max(c,0.)*fade,1.);}');
   let d1 = null, d2 = null, dk = '';
   function desk(w, h, s, z) {
     const t = Con.frame(w / h, s.t); if (!t) return tube(w, h, s, z); const { width: a, height: b } = t.image, k = a + 'x' + b, r = a / b / (w / h); if (k !== dk) { dk = k; for (const o of [d1, d2]) o && o.dispose(); d1 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); d2 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); }
     const d = mB.uniforms.d.value, u = mF.uniforms; mB.uniforms.cut.value = .5; mB.uniforms.t.value = t; d.set(1.5 / d1.width, 0); go(mB, d1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = d1.texture; d.set(0, 1.5 / d1.height); go(mB, d2);
-    u.t.value = t; u.b.value = d2.texture; u.sc.value.set(Math.min(1, 1 / r), Math.min(1, r)); u.rs.value.set(a, b); u.tm.value = t0 % 97; u.fade.value = clamp(s.t / .22, 0, 1); u.low.value = calm; go(mF, null);
+    u.t.value = t; u.b.value = d2.texture; u.sc.value.set(Math.min(1, 1 / r), Math.min(1, r)); u.rs.value.set(a, b); u.up.value = a > b ? .35 : 0; u.tm.value = t0 % 97; u.fade.value = clamp(s.t / .22, 0, 1); u.low.value = calm; go(mF, null);
   }
   function tube(w, h, s, z) {
     const a = page.width, b = page.height, k = a + 'x' + b; if (k !== ck) { ck = k; for (const q of [...ph || [], c1, c2]) q && q.dispose(); ph = [mk(a, b, { type: T.UnsignedByteType }), mk(a, b, { type: T.UnsignedByteType })]; c1 = mk(a >> 1, b >> 1); c2 = mk(a >> 1, b >> 1); }
