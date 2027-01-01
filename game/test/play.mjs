@@ -503,7 +503,7 @@ const PLAY = {
     const reel = async (p, wide) => {
       const see = async (t, n) => { await p.run(t => { T$.pass(9, () => !Battle.B.ins || Battle.B.ins.t >= t, .02); }, t); let r; for (let i = 0; i < 80; i++) { r = await p.run(() => { const d = T$.pic(80, .001); let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i] > d[i + 2] * 1.6) red++; return {k: Battle.B.ins?.sp?.k, at: Con.at, wide: Con.wide, red, rad: getComputedStyle(document.getElementById('rad')).opacity}; }); if (r.k === 'con' && r.at >= n) return r; await wait(100); } throw new Error(`コンソールの映像が進まない（${t} 秒で ${r.at} コマ目、${r.k}）`); };
       const o = await see(.6, 8), a = await see(2.08, 44), b = await see(2.28, 49); if (o.wide !== wide) throw new Error(`${wide ? '横' : '縦'}の画面で、${o.wide ? '横長' : '縦長'}の映像が出る`); if (o.rad !== '1') throw new Error('コンソールの映像の間、無線の字幕が隠れる');
-      if (b.red < a.red + 14) throw new Error(`発射ボタンを押した時刻に、赤く灯らない（赤い点 ${a.red} → ${b.red}）`);
+      if (b.red < a.red + 40) throw new Error(`発射ボタンを押した時刻に、赤く灯らない（赤い点 ${a.red} → ${b.red}）`);
     };
     let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30');
     await load(p);
