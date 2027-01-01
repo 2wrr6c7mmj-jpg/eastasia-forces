@@ -430,7 +430,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ==============================
 Console footage (m/con-l.bin, m/con-p.bin)
 
-Rendered for this game with Blender. The console, its markings and its displays are fictional.
+Rendered for this game with Blender. The console, its markings and the contacts shown on its displays are fictional. Only the coastline is real; it comes from the game's own map.
 The hands and figures start from "Human Base Meshes" by Blender Studio and community contributions, released under CC0 (https://www.blender.org/download/demo-files/).
 The lettering in the pictures was drawn with these fonts. The font files themselves are not included in this game.
 Routed Gothic - Copyright (c) 2017, Darren Embry (https://webonastick.com/), with Reserved Font Name Routed Gothic. SIL Open Font License 1.1.

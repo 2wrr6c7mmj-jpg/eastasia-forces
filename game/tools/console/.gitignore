@@ -1,0 +1,7 @@
+src/
+tex/
+out/
+*.blend
+*.blend1
+*.npz
+__pycache__/
