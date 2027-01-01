@@ -44,7 +44,7 @@ test('ふつうの端末では、コマが 1 つも抜けずに、終わりま�
 test('1 コマ開くのに 0.1 秒かかる端末でも、映像は止まらずに進み続ける', async () => {
   const w = world(); await w.load(TALL); let was = -1, still = 0, worst = 0;
   await w.play(TALL, 6, w.con.T, () => { still = w.con.at === was ? still + 1 : 0; was = w.con.at; worst = Math.max(worst, still); });
-  assert.ok(worst / 60 < .5, `${(worst / 60).toFixed(2)} 秒止まった`); assert.ok(w.con.at >= 62, `${w.con.at} コマ目までしか進まない`); assert.ok(w.most <= 4, `開きかけが ${w.most} 枚たまった`);
+  assert.ok(worst / 60 < .5, `${(worst / 60).toFixed(2)} 秒止まった`); assert.ok(w.con.at >= w.con.T * w.con.FPS - 14, `${w.con.at} コマ目までしか進まない`); assert.ok(w.most <= 4, `開きかけが ${w.most} 枚たまった`);
 });
 
 test('途中で端末を回すと、合う方のいまのコマが開いてから切り替わり、前へは戻らない', async () => {

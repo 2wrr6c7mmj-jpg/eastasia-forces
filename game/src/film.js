@@ -138,8 +138,8 @@ const Film = (() => {
     const c = X.cap || {}, cam = W.cam, e = cam.matrixWorld.elements, fx = -e[8], fy = -e[9], fz = -e[10], az = deg(Math.atan2(fz, fx)), el = Math.asin(clamp(fy, -1, 1)) * 57.2958, fv = cam.fov, cx = w / 2, cy = h / 2, y0 = Y0 + 11 * s, y1 = h - Y1, big = land ? 13 : 13.5, sm1 = 10.5, tk = q.tk && q.tk();
     // 信号が切れた時は、受ける側の表示だけが残る
     if (q.lost) { if (q.lost(X.t)) { const a = '映像　断'; g.font = F(17 * s, 600); const W9 = g.measureText(a).width; g.fillStyle = '#000'; g.fillRect(cx - W9 / 2 - 16 * s, cy - 19 * s, W9 + 32 * s, 34 * s); ot(a, cx, cy + 4.5 * s, 17, 'center', 600); } return; }
-    // 上の段：どのセンサーか、画角、時刻
-    ot(q.n, X0, y0 + 2 * s, big); ot(`${q.k === 'snr' ? 'ACT' : q.bh ? 'BHOT' : 'WHOT'}　${q.k === 'snr' ? '' : `FOV ${fv.toFixed(1)}`}`, X0, y0 + 17 * s, sm1, 'left', 500); ot(clk(K.B.t), X1, y0 + 2 * s, big, 'right'); if (q.t2) ot(q.t2, X1, y0 + 17 * s, sm1, 'right', 500);
+    // 上の段：どのカメラか、画角、時刻。ふつうの映像（vis）には、画角も目盛りも出さない
+    ot(q.n, X0, y0 + 2 * s, big); if (q.k !== 'vis') ot(`${q.k === 'snr' ? 'ACT' : q.bh ? 'BHOT' : 'WHOT'}　${q.k === 'snr' ? '' : `FOV ${fv.toFixed(1)}`}`, X0, y0 + 17 * s, sm1, 'left', 500); ot(clk(K.B.t), X1, y0 + 2 * s, big, 'right'); if (q.t2) ot(q.t2, X1, y0 + 17 * s, sm1, 'right', 500);
     // 方位の目盛り。1 度あたりの幅は、映像の画角に合わせる
     if (q.k === 'ir') {
       const hw = (land ? 92 : 62) * s, hf = Math.atan(Math.tan(fv / 114.6) * w / h) * 114.6, st = [1, 2, 5, 10, 20].find(v => v / hf * w > 15 * s) || 20, k = w / hf, L = [], y = y0 + 3 * s; for (let a = Math.ceil((az - hw / k) / st) * st; a <= az + hw / k; a += st) { const x = cx + (a - az) * k, B9 = Math.round(a / st) % 5 === 0; L.push([[x, y], [x, y + (B9 ? 6 : 3.5) * s]]); } ol(L, 1.1, .9); ol([[[cx - 3.5 * s, y + 13 * s], [cx, y + 8.5 * s], [cx + 3.5 * s, y + 13 * s]]], 1.2); ot(d3(Math.atan2(fz, fx)), cx, y - 3.5 * s, 12, 'center');
@@ -159,12 +159,12 @@ const Film = (() => {
   let cg = null, Y0 = 0, Y1 = 0;
   function frame(X, W1, H1, dt = 0) {
     cv ||= document.getElementById('spv'); w = W1; h = H1; land = w > h; s = land ? Math.min(w / 675, h / 390, 1.9) : Math.min(w / 390, h / 640, 1.9); const cs = getComputedStyle(document.documentElement), px = n => parseFloat(cs.getPropertyValue(n)) || 0; X0 = 18 * s + px('--sl'); X1 = w - 18 * s - px('--sr'); Y0 = 10 * s + px('--st'); Y1 = 14 * s + px('--sb');
-    const q = X && (X.o2 ? X.sp ||= { k: X.con && Con.ready(w / h) ? 'con' : 'crt', hz: 12 } : X.sn), go = q && !(X.t < X.dk); if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
-    Sensor.set(go ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con') return; if (X.o2) { c.fillStyle = C.bg; c.fillRect(0, 0, w, h); W.cam.updateMatrixWorld(); X.o2(X.t, X); } else { W.cam.updateMatrixWorld(); osd(X, q); } });
+    const q = X && (X.o2 ? X.sp ||= { k: X.con && Con.ready(w / h) ? 'con' : 'crt', hz: 12 } : X.sn), go = q && !(X.t < X.dk), vis = go && q.k === 'vis'; W.film = vis ? 1 : 0; if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
+    Sensor.set(go && !vis ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con') return; if (X.o2) { c.fillStyle = C.bg; c.fillRect(0, 0, w, h); W.cam.updateMatrixWorld(); X.o2(X.t, X); } else { W.cam.updateMatrixWorld(); osd(X, q); } });
     if (res && X) { res.t -= dt; res.u += dt; if (res.t <= 0) res = null; }
-    const on = !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
+    const on = vis || !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
     const r = Math.min(devicePixelRatio || 1, S.gq ? 2 : 1.5), a = Math.round(w * r), b = Math.round(h * r); if (cv.width !== a) cv.width = a; if (cv.height !== b) cv.height = b; g = cg ||= cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.textBaseline = 'alphabetic'; g.lineJoin = 'miter'; g.globalAlpha = 1; g.setLineDash([]);
-    if (res) tally(null, dt); if (fl > .01) { g.fillStyle = `rgba(255,250,238,${Math.min(.92, fl)})`; g.fillRect(0, 0, w, h); fl *= Math.exp(-Math.max(dt, .016) * 11); if (fl < .02) fl = 0; }
+    if (vis) { W.cam.updateMatrixWorld(); osd(X, q); } else if (res) tally(null, dt); if (fl > .01) { g.fillStyle = `rgba(255,250,238,${Math.min(.92, fl)})`; g.fillRect(0, 0, w, h); fl *= Math.exp(-Math.max(dt, .016) * 11); if (fl < .02) fl = 0; }
   }
-  return { tot, aaw, hat, deep, want, frame, clk, result, get busy() { return !!res; }, flash: v => { if (Sensor.on) Sensor.burn(v * 1.5); else fl = Math.max(fl, v); }, reset() { fl = 0; res = null; Sensor.set(null, 1, 1, 9); if (cv) cv.hidden = true; }, sea3 };
+  return { tot, aaw, hat, deep, want, frame, clk, result, get busy() { return !!res; }, flash: v => { if (Sensor.on) Sensor.burn(v * 1.5); else fl = Math.max(fl, v); }, reset() { fl = W.film = 0; res = null; Sensor.set(null, 1, 1, 9); if (cv) cv.hidden = true; }, sea3 };
 })();
