@@ -51,7 +51,10 @@ test('途中で端末を回すと、合う方のいまのコマが開いてか�
   const w = world(); await w.load(TALL); await w.load(WIDE); await w.play(t => t < 1.5 ? TALL : WIDE, 4);
   const k = w.drawn.findIndex(m => m.wide); assert.ok(k > 0, '切り替わらない'); assert.ok(w.drawn.slice(k).every(m => m.wide), '元の向きへ戻る');
   w.drawn.forEach((m, n) => assert.ok(!n || m.i >= w.drawn[n - 1].i, `${w.drawn[n - 1]?.i} コマ目の次に ${m.i} コマ目が出る`)); assert.ok(w.drawn[k].i >= 36);
-  const left = w.made.filter(m => !m.wide && !m.shut).length; assert.ok(left <= 7, `使わなくなった向きのコマが ${left} 枚、開いたまま`);
+});
+
+test('途中で端末を回すと、使わなくなった向きのコマを閉じる', async () => {
+  const w = world(); await w.load(TALL); await w.load(WIDE); await w.play(t => t < 1.5 ? TALL : WIDE, 1); const left = w.made.filter(m => !m.wide && !m.shut).length; assert.ok(left <= 7, `${left} 枚が開いたまま`);
 });
 
 test('途中で飛ばしても、次の回は絵も音も頭から始まり、押す音は押す時刻に 1 度だけ鳴る', async () => {
@@ -64,6 +67,15 @@ test('読めない時は 3 回でやめ、次の戦闘でまた読む', async ()
   const w = world(3); for (let i = 0; i < 6; i++) { w.con.want(TALL); await rest(); for (const f of w.later.splice(0)) f(); }
   assert.equal(w.asked, 3); assert.ok(!w.con.ready(TALL)); assert.equal(w.con.frame(TALL, .1), null);
   w.con.fresh(); await w.load(TALL); assert.equal(w.asked, 4);
+});
+
+test('読み直しの途中で次の戦闘へ移っても、二重には読まない', async () => {
+  const w = world(1); w.con.want(TALL); await rest(); for (const f of w.later.splice(0)) f(); w.con.want(TALL); w.con.fresh(); w.con.want(TALL); await rest(); assert.equal(w.asked, 2);
+});
+
+test('両手の音は、どれも決めた時刻に鳴る', async () => {
+  const w = world(); await w.load(TALL); await w.play(TALL, 1); const at = ['KEY', 'PICK', 'VIEW', 'SEL', 'SW', 'DIAL', 'LID', 'PUSH'].flatMap(k => JSON.parse(code.match(new RegExp(`\\b${k} = (\\[[^\\]]*\\]|[\\d.]+)`))[1].replace(/(^|[^\d])\./g, '$10.')));
+  for (const t of at) assert.ok(w.sound.some(q => q[1] >= t && q[1] < t + .02), `${t} 秒の音が鳴らない`); assert.ok(at.length > 15);
 });
 
 test('1 コマ開くのに 0.067 秒かかる端末では、押すコマまで出る', async () => {

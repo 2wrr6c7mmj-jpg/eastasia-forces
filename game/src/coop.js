@@ -83,8 +83,8 @@ const Coop = (() => {
   function skip() { const B = K.B; if (!B || !B.ins) return false; if (B.ins.t < .3) return true; B.ins.off?.(B.ins); B.ins = null; W.jolt = .7 * Sensor.calm; Snd.unmute(); return true; }
 
   // ───────── 始める時
-  // 1 枚目は、戦闘指揮所のコンソールの映像（console.js）。手が発射ボタンを押した所で、次のカットへ。映像をまだ読めていなければ、代わりに計算の画面（o2）を出す。.15 は、暗くして切り替える間（dk）
-  const T1 = Con.T + .15, K1 = .1225 / T1, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; } });
+  // 1 枚目は、戦闘指揮所のコンソールの映像（console.js）。手が発射ボタンを押した所で、次のカットへ。映像をまだ読めていなければ、代わりに計算の画面（o2）を出す。.15 は、暗くして切り替える間（dk）。入りの乱れ（jolt）は、発射のカットへ持ち越さない
+  const T1 = Con.T + .15, K1 = .1225 / T1, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; }, off: () => { W.jolt = 0; } });
   // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵司令駆逐艦、砲台など）→ そのまま
   const call = g => { const n = g.n || '敵艦'; return g.k === 'p' ? g.n || '弱点' : /級/.test(n) ? '敵' + n.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(n) ? '敵' + n.replace(/^(連邦|敵)の/, '') : n; };
   const RUN = {
