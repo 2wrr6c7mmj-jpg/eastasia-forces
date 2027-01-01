@@ -159,7 +159,7 @@ const Film = (() => {
   let cg = null, Y0 = 0, Y1 = 0;
   function frame(X, W1, H1, dt = 0) {
     cv ||= document.getElementById('spv'); w = W1; h = H1; land = w > h; s = land ? Math.min(w / 675, h / 390, 1.9) : Math.min(w / 390, h / 640, 1.9); const cs = getComputedStyle(document.documentElement), px = n => parseFloat(cs.getPropertyValue(n)) || 0; X0 = 18 * s + px('--sl'); X1 = w - 18 * s - px('--sr'); Y0 = 10 * s + px('--st'); Y1 = 14 * s + px('--sb');
-    const q = X && (X.o2 ? X.sp ||= { k: 'crt', hz: 12 } : X.sn), go = q && !(X.t < X.dk); if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
+    const q = X && (X.o2 ? X.sp ||= { k: X.con ? 'con' : 'crt', hz: 12 } : X.sn), go = q && !(X.t < X.dk); if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
     Sensor.set(go ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (X.o2) { c.fillStyle = C.bg; c.fillRect(0, 0, w, h); W.cam.updateMatrixWorld(); X.o2(X.t, X); } else { W.cam.updateMatrixWorld(); osd(X, q); } });
     if (res && X) { res.t -= dt; res.u += dt; if (res.t <= 0) res = null; }
     const on = !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
