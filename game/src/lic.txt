@@ -425,3 +425,13 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+==============================
+Console footage (m/con-l.bin, m/con-p.bin)
+
+Rendered for this game with Blender. The console, its markings and its displays are fictional.
+The hands and figures start from "Human Base Meshes" by Blender Studio and community contributions, released under CC0 (https://www.blender.org/download/demo-files/).
+The lettering in the pictures was drawn with these fonts. The font files themselves are not included in this game.
+Routed Gothic - Copyright (c) 2017, Darren Embry (https://webonastick.com/), with Reserved Font Name Routed Gothic. SIL Open Font License 1.1.
+Kosugi Maru - Copyright 2010 The Kosugi Maru Project Authors (https://github.com/googlefonts/kosugi-maru). Apache License 2.0.

@@ -58,10 +58,10 @@ test('外のサイトから部品を読まない', () => {
 
 test('利用条件の表示がある', () => {
   const lic = read('lic.txt');
-  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'Barlow', 'Noto Sans JP', 'three.js', 'Apache License', 'BudouX'])
+  for (const w of ['MIT License', 'SIL OPEN FONT LICENSE', 'Barlow', 'Noto Sans JP', 'three.js', 'Apache License', 'BudouX', 'Human Base Meshes', 'Routed Gothic', 'Kosugi Maru'])
     assert.ok(lic.includes(w), w);
   const ui = read('ui.js');
-  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt', 'BudouX']) assert.ok(ui.includes(w), w);
+  for (const w of ['CC BY-NC 4.0', 'Freesound', 'MuseScore', 'Natural Earth', 'すべて架空', 'models.html', 'lic.txt', 'BudouX', 'Human Base Meshes', 'Routed Gothic', 'Kosugi Maru']) assert.ok(ui.includes(w), w);
 });
 
 test('使っている部品と用語の出典がそろっている', () => {
@@ -105,6 +105,23 @@ test('凍結中の空母打撃群と戦闘機が、表題と説明に出ない',
   assert.match(html, /<button id="bCsg" hidden>/);
   for (const m of html.matchAll(/<meta [^>]*content="([^"]*)"/g)) assert.ok(!/空母|戦闘機/.test(m[1]), m[1]);
   assert.ok(!/空母|戦闘機/.test(read('manifest.webmanifest')));
+});
+
+// 中身の形は src/console.js の頭の説明のとおり。仮に同じコマを並べた物が残っていれば、ここで落ちる
+test('コンソールの映像は、縦長と横長の両方に、見せる長さの分のコマがそろっている', () => {
+  const con = read('console.js'), num = k => +con.match(new RegExp(`\\b${k} = ([\\d.]+)`))[1], count = [];
+  assert.match(con, /T = PUSH \+ \.55/);
+  for (const k of ['l', 'p']) {
+    const b = readFileSync(join(SRC, `m/con-${k}.bin`)), n = b.readUInt32LE(0), size = new Set(); let p = 4 + n * 4, was = null;
+    for (let i = 0; i < n; i++) {
+      const len = b.readUInt32LE(4 + i * 4), f = b.subarray(p, p += len), at = `con-${k} の ${i} コマ目`;
+      assert.equal(f.toString('latin1', 0, 4) + f.toString('latin1', 8, 16), 'RIFFWEBPVP8 ', at); assert.equal(f.readUInt32LE(4) + 8, len, at);
+      assert.ok(!was || !was.equals(f), `${at}が、前のコマと同じ`); was = f; size.add(`${f.readUInt16LE(26) & 0x3fff}x${f.readUInt16LE(28) & 0x3fff}`);
+    }
+    assert.equal(p, b.length, `con-${k} の長さ`); assert.equal(size.size, 1, `con-${k} のコマの大きさ：${[...size]}`);
+    const [w, h] = [...size][0].split('x').map(Number); assert.equal(w > h, k === 'l', `con-${k} の向き`); assert.ok(Math.min(w, h) >= 480 && Math.max(w, h) >= 1000, `con-${k} の ${w}×${h} は、スマホの画面で拡大のぼけが見える`); assert.ok(b.length < 5 * 1024 * 1024, `con-${k} が大きすぎる`); count.push(n);
+  }
+  const need = Math.ceil((num('PUSH') + .55) * num('FPS')); assert.equal(count[0], count[1]); assert.ok(count[0] >= need, `${count[0]} コマ（要るのは ${need}）`);
 });
 
 // 所有者の決まり（2027-01-01「変えないで。」）

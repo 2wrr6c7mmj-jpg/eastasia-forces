@@ -1,7 +1,7 @@
 // センサーの映像と、戦闘指揮所の表示装置の絵を作る。協同攻撃の見せ場（film.js・coop.js）の間だけ、world.js の仕上げに代わって働く。
 // ir ：赤外線の映像。粗い解像度で熱さを描き（材質の側は world.js の uIR）、自動の露出、固定の雑音、走査線、信号の乱れを掛ける
 // snr：水中の音響の画像。明るさだけを使い、奥から手前へ走査して更新する
-// con：戦闘指揮所のコンソールを、席に着いた人の目で見る（console.js）。モニターに crt の絵を映す
+// con：戦闘指揮所のコンソールの映像（console.js）に、にじみと粒を足す
 // crt：計器の画面。film.js の図を、残光・にじみ・走査線・ガラスの湾曲のある管面に映す
 // 字と印は、film.js が 1 枚の canvas（page）に描く。映像と同じ信号に載せるので、乱れも走査線も一緒に掛かる
 const Sensor = (() => {
@@ -70,20 +70,19 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     if (!draw.e) return; const d = mB.uniforms.d.value; mB.uniforms.cut.value = sn ? 0 : .82; mB.uniforms.t.value = ir.texture; d.set(1 / b1.width, 0); go(mB, b1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = b1.texture; d.set(0, 1 / b1.height); go(mB, b2);
     uIr.t.value = ir.texture; uIr.b.value = b2.texture; uIr.h.value = texture(); uIr.e.value = draw.e.texture; uIr.rs.value.set(ir.width, ir.height); uIr.tm.value = t0 % 97; uIr.z.value = zz; uIr.bh.value = s.bh ? 1 : 0; uIr.snr.value = sn ? 1 : 0; uIr.asp.value = w / h; uIr.hot.value = hot; uIr.low.value = calm; uIr.fix.value = s.lost ? 1 : 0; go(mI, null);
   }
-  // コンソールの場面：管面の絵をモニターの絵にして、部屋ごと描く。明るい所のにじみ、粒、周りの暗さを足す
-  const mF = fsq({ t: val(null), b: val(null), tm: val(0), fade: val(1), low: val(1) }, 'uniform sampler2D t,b;uniform float tm,fade,low;void main(){vec3 c=texture2D(t,v).rgb,g=texture2D(b,v).rgb;c=c+g*.5;float n=H(floor(v*vec2(1300.,900.))+floor(tm*24.)*vec2(7.,13.));c+=(n-.5)*.03*(.4+.6*low);vec2 k=v-.5;c*=1.-dot(k,k)*1.05;c=max(c,0.)*fade;gl_FragColor=vec4(c,1.);}');
-  let mon = null, cs = null, d1 = null, d2 = null, dk = '';
+  // コンソールの映像：明るい所のにじみ、粒、周りの暗さを足す。映像と画面の縦横の比が違えば、はみ出す側を切る。横長の映像は、正面の画面が上にあるので、下を多めに切る
+  const mF = fsq({ t: val(null), b: val(null), sc: val(new T.Vector2()), rs: val(new T.Vector2()), tm: val(0), fade: val(1), low: val(1), up: val(0) }, 'uniform sampler2D t,b;uniform vec2 sc,rs;uniform float tm,fade,low,up;void main(){vec2 u=(v-.5)*sc+.5;u.y+=(1.-sc.y)*up;vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*.4;float n=H(floor(u*rs)+floor(tm*24.)*vec2(7.,13.));c+=(n-.5)*.055*(.4+.6*low);vec2 k=v-.5;c*=1.-dot(k,k)*.7;gl_FragColor=vec4(max(c,0.)*fade,1.);}');
+  let d1 = null, d2 = null, dk = '';
   function desk(w, h, s, z) {
-    const a = page.width, b = page.height, q = Math.min(1, 1000 / Math.min(w, h)), cw = Math.round(w * q), ch = Math.round(h * q), k = [a, b, cw, ch].join(); if (k !== dk) { dk = k; for (const o of [mon, cs, d1, d2]) o && o.dispose(); const B = { type: T.UnsignedByteType }; mon = mk(a, b, B); cs = mk(cw, ch, { ...B, depthBuffer: true, samples: 4 }); d1 = mk(cw >> 2, ch >> 2, B); d2 = mk(cw >> 2, ch >> 2, B); }
-    tube(w, h, s, z, mon); const R = W.R, c = Con.frame(mon.texture, w / h, s.t, calm); R.setRenderTarget(cs); R.clear(); R.render(c.sc, c.cam);
-    const d = mB.uniforms.d.value; mB.uniforms.cut.value = .5; mB.uniforms.t.value = cs.texture; d.set(1.5 / d1.width, 0); go(mB, d1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = d1.texture; d.set(0, 1.5 / d1.height); go(mB, d2);
-    mF.uniforms.t.value = cs.texture; mF.uniforms.b.value = d2.texture; mF.uniforms.tm.value = t0 % 97; mF.uniforms.fade.value = clamp(s.t / .22, 0, 1); mF.uniforms.low.value = calm; go(mF, null);
+    const t = Con.frame(w / h, s.t); if (!t) return tube(w, h, s, z); const { width: a, height: b } = t.image, k = a + 'x' + b, r = a / b / (w / h); if (k !== dk) { dk = k; for (const o of [d1, d2]) o && o.dispose(); d1 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); d2 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); }
+    const d = mB.uniforms.d.value, u = mF.uniforms; mB.uniforms.cut.value = .5; mB.uniforms.t.value = t; d.set(1.5 / d1.width, 0); go(mB, d1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = d1.texture; d.set(0, 1.5 / d1.height); go(mB, d2);
+    u.t.value = t; u.b.value = d2.texture; u.sc.value.set(Math.min(1, 1 / r), Math.min(1, r)); u.rs.value.set(a, b); u.up.value = a > b ? .35 : 0; u.tm.value = t0 % 97; u.fade.value = clamp(s.t / .22, 0, 1); u.low.value = calm; go(mF, null);
   }
-  function tube(w, h, s, z, to = null) {
+  function tube(w, h, s, z) {
     const a = page.width, b = page.height, k = a + 'x' + b; if (k !== ck) { ck = k; for (const q of [...ph || [], c1, c2]) q && q.dispose(); ph = [mk(a, b, { type: T.UnsignedByteType }), mk(a, b, { type: T.UnsignedByteType })]; c1 = mk(a >> 1, b >> 1); c2 = mk(a >> 1, b >> 1); }
     const A = ph[phN], N = ph[phN ^= 1]; mP.uniforms.h.value = texture(); mP.uniforms.p.value = A.texture; mP.uniforms.k.value = s.t < .05 ? 0 : .8; go(mP, N);
     const d = mB.uniforms.d.value; mB.uniforms.cut.value = 0; mB.uniforms.t.value = N.texture; d.set(1.2 / c1.width, 0); go(mB, c1); mB.uniforms.t.value = c1.texture; d.set(0, 1.2 / c1.height); go(mB, c2);
-    uCr.p.value = N.texture; uCr.b.value = c2.texture; uCr.rs.value.set(rows(w, h) * w / h, rows(w, h)); uCr.px.value.set(1 / a, 1 / b); uCr.tm.value = t0 % 97; uCr.z.value = z; uCr.on.value = s.on ?? 1; uCr.asp.value = w / h; uCr.low.value = calm; go(mC, to);
+    uCr.p.value = N.texture; uCr.b.value = c2.texture; uCr.rs.value.set(rows(w, h) * w / h, rows(w, h)); uCr.px.value.set(1 / a, 1 / b); uCr.tm.value = t0 % 97; uCr.z.value = z; uCr.on.value = s.on ?? 1; uCr.asp.value = w / h; uCr.low.value = calm; go(mC, null);
   }
   W.lens = { get on() { return !!spec && !dead; }, draw };
   return { set, get on() { return spec; }, get calm() { return calm; }, get dead() { return dead; }, jolt: v => { jolt = Math.max(jolt, v); }, burn: v => { hot = Math.max(hot, v); } };
