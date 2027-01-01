@@ -20,8 +20,8 @@ const Con = (() => {
       q.cut = i => new Blob([new Uint8Array(b, p[i], p[i + 1] - p[i])], { type: 'image/webp' }); return Promise.all([0, 1, 2].map(i => open(q, i)));
     }).then(() => { if (!q.im[0]) throw Error(`con-${k}：1 コマ目を開けない`); q.ok = 1; }).catch(e => { console.warn(e); miss[k] = (miss[k] || 0) + 1; if (miss[k] < 3) setTimeout(() => { if (B[k] === q) delete B[k]; }, 2e4); });
   }
-  // 次の戦闘では、読めなかった方をまた読む
-  const fresh = () => { for (const k in miss) { if (!B[k]?.ok) delete B[k]; delete miss[k]; } };
+  // 次の戦闘では、3 回読めずにやめた方をまた読む（読み直しの途中の物は、そのまま待つ）
+  const fresh = () => { for (const k in miss) { if (miss[k] > 2) delete B[k]; delete miss[k]; } };
   // 音：球、目標の選択、照光ボタン（押す・戻る）、覆い（指が掛かる・開き切る・跳ね返る）、発射ボタン
   const say = (...a) => () => Snd.play(...a), CUE = [[.05, say('tick', .35)], [.22, say('tick', .3)], [.4, say('tick', .3)], [.6, () => Snd.blip(1560, .06, .04)], [HOOK, () => { Snd.play('ok', .7); Snd.blip(980, .08, .035); }], [HOOK + .1, say('tick', .3)], [LID[0], say('tick', .4)], [LID[1], say('ok', .5)], [LID[1] + .07, say('tick', .4)], [PUSH, () => { Snd.play('ok', 1.1); Snd.play('clunk', .3); Snd.blip(540, .32, .05, 'square'); }]];
   function paint(m) {

@@ -21,7 +21,7 @@
 
 ## 試験と公開
 
-- `test/game.test.mjs`：文法、足りないファイル、利用条件の表示、身元の混入、隠した物が出ていないこと、用語集の抜けを確かめる。`test/story.test.mjs`：台本と作戦の突き合わせ。`test/pick.test.mjs`：設計室の一覧の札と並べ替えの表。`node --test game/test/*.test.mjs`。
+- `test/game.test.mjs`：文法、足りないファイル、利用条件の表示、身元の混入、隠した物が出ていないこと、用語集の抜けを確かめる。`test/story.test.mjs`：台本と作戦の突き合わせ。`test/pick.test.mjs`：設計室の一覧の札と並べ替えの表。`test/console.test.mjs`：コンソールの映像の再生。時計を手で進めて、遅い端末・途中で回した時・読めない時を確かめる。`node --test game/test/*.test.mjs`。
 - `test/play.mjs`：本物の Chrome で遊び始めて、ボタンが画面の中に出て働くこと、絵が進んで真っ黒でないこと、誤りが出ないことを見る。`CHROME_BIN=<Chrome の場所> node game/test/play.mjs [場面の名前の一部]`（「,」で区切ると、いくつかの場面を続けて見る）。公開中のページは `--url https://fleet-in-being.pages.dev/` で見る。
 - どちらも、PR と公開の前に `game.yml` で回る。Chrome や環境の都合だけで落ちる時は、`game.yml` を手で起動して `skip_play` を入れると、ブラウザの試験を飛ばして出せる。戦力データベースの試験（`npm test`）には入れない。
 - 公開：main に入ると `.github/workflows/game.yml` が Cloudflare Pages の `fleet-in-being` へ直接アップロードする。戦力データベースのサイトの公開とは別。
