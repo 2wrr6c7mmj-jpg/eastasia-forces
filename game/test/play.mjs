@@ -178,7 +178,9 @@ async function open(w, h, save, touch = 0, keep = 0, pre = '') {
     return async () => { for (const requestId of q) await cmd('Fetch.continueRequest', {requestId}); hear.delete(f); await cmd('Fetch.disable'); return q.length; };
   };
   const go = url => cmd('Page.navigate', {url});
-  return {ev, run, until, tap, finger, swipe, hold, go, bad, close};
+  // 遊んでいる途中で、端末を回す
+  const size = async (w, h) => { await cmd('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: true}); await until(`innerWidth===${w}&&innerHeight===${h}&&document.getElementById('gl').clientWidth===${w}`, `画面の大きさ ${w}×${h}`, 20); };
+  return {ev, run, until, tap, finger, swipe, hold, go, size, bad, close};
 }
 
 // 演出を「スキップ」のボタンで飛ばし、甲板にいる機は発艦させて、操作できる所まで進める。早送りは UI.tick の中（Battle.rush）で進むので、Battle.step だけを回しても終わらない
@@ -339,8 +341,8 @@ const PLAY = {
       const a = await p.ev(x); await act(); if (await p.ev(x) === a) throw new Error(`「${name}」の段で、枠の付いた物を使っても働かない`);
     }, push = (id, n) => press(p, id, n);
     await use(1, 'stk', '舵と速力', async () => { const h = await p.ev('[Battle.P.h,Battle.P.v]'), c = await p.run('T$.at', '#stk', .5); await p.finger('touchStart', c); await p.finger('touchMove', [c[0] + 40, c[1] - 45]); await go(5, 0); await p.finger('touchEnd'); const [a, b] = await p.ev('[Battle.P.h,Battle.P.v]'); if (!(a > h[0] + .05 && b > h[1] + 1)) throw new Error(`左スティックを右上へ倒しても、面舵と増速にならない（針路 ${(a - h[0]).toFixed(2)} rad、速力 ${(b - h[1]).toFixed(1)}）`); }, 'Battle.P.h');
-    // TOT を教える前の、まだ使えない間から、1 枚目の映像を裏で読んでいる
-    if (!await p.ev('!!Battle.B.M.quiet')) throw new Error('作戦 1 の初めから、協同攻撃が使えてしまう'); await p.until('Con.ready(innerWidth/innerHeight)', 'TOT を教える前の、コンソールの映像', 90);
+    // TOT を教える前の、まだ使えない間から、1 枚目のコンソールの素材を、ゲームが自分で裏で読む。絵は戦闘の 1 コマごとに 1 枚ずつ GPU へ上がるので、待つ間も時間を進める（試験から Con.want を呼ぶと、ゲームが読んでいる事の確かめにならない）
+    if (!await p.ev('!!Battle.B.M.quiet')) throw new Error('作戦 1 の初めから、協同攻撃が使えてしまう'); await p.until(`(T$.pass(.05,()=>{${keep}}),Con.ready(innerWidth/innerHeight))`, 'TOT を教える前の、コンソールの素材', 90);
     await use(2, 'fG', '主砲', () => push('fG', 80), 'Battle.B.shot'); await use(3, 'fM', '対艦誘導弾', () => push('fM', 40), 'Battle.P.ml');
     await use(4, 'fM', '対空誘導弾', async () => { if (!await go(20, "Battle.B.inb.length&&/対空/.test(document.getElementById('fM').textContent)")) throw new Error('敵の誘導弾が来ても、ボタンが「対空誘導弾」に替わらない'); await push('fM', 20); }, 'Battle.P.ml');
     await use(5, 'fS', 'TOT', () => push('fS', 1), "Battle.B.SP?Battle.B.SP.k:''"); if (await p.run(() => { T$.pic(8); return Battle.B.ins?.sp?.k; }) !== 'con') throw new Error('初めての TOT で、コンソールの映像が出ない');
@@ -486,32 +488,59 @@ const PLAY = {
     if (r.n < 3) throw new Error(`あきさめが迎撃弾を撃たない（${r.n} 発）`); if (r.far > r.half + 12) throw new Error(`あきさめの弾が、艦の真ん中から ${r.far} m の所に出る（艦首まで ${r.half} m）`); return p;
   },
   '特殊攻撃（TOT・AW AUTO・HATS）を使う': async () => {
-    // 始まった特殊攻撃を、何も押さずに終わりまで進める。映像のカットを 1 枚ずつ写し（名前と明るさの幅。計算の画面も、センサーの映像と同じく立体の側の絵に映る）、結果の帯の中身を控える。後ろの 5 つは、どの見え方のカットか、ふつうの映像の仕上げ、センサーの映像の仕上げ、字の面、縦の画面で無線の字幕の下に空く高さ
+    // 始まった特殊攻撃を、何も押さずに終わりまで進める。映像のカットを 1 枚ずつ写し（名前と明るさの幅。計算の画面も、センサーの映像と同じく立体の側の絵に映る）、結果の帯の中身を控える。後ろの 5 つは、どの見え方のカットか、ふつうの映像の仕上げ、センサーの映像の仕上げ、字の面、無線の字幕の下の空きの余り（要る高さは、縦 60 px・横 48 px）
     const watch = p => p.run(() => {
       const o = {cut: []}, say = Film.result, P = Battle.P, name = X => X.o2 ? '計算の画面' : X.deep ? '水中' : X.g ? '命中' : X.cap?.a || 'カット'; Film.result = (r, t) => { o.res = {...o.res, ...r}; return say(r, t); };
-      try { for (let i = 0; i < 30; i++) { const ok = T$.pass(60, () => { P.hp = P.max; const B = Battle.B, X = B.ins; return B.over || !B.SP && !B.ST && !X && !Film.busy || X && !X.shot && X.t > .4; }), X = Battle.B.ins; if (!ok) { o.stuck = 1; break; } if (!X || X.shot) break; X.shot = 1; o.cut.push([name(X), T$.ink(24, .03, 'gl'), (X.sp || X.sn)?.k, W.film, !!Sensor.on, !document.getElementById('spv').hidden, !X.o2 && innerWidth < innerHeight ? Math.round(innerHeight - document.getElementById('rad').getBoundingClientRect().bottom) : 99]); } } finally { Film.result = say; } return o;
+      try { for (let i = 0; i < 30; i++) { const ok = T$.pass(60, () => { P.hp = P.max; const B = Battle.B, X = B.ins; return B.over || !B.SP && !B.ST && !X && !Film.busy || X && !X.shot && X.t > .4; }), X = Battle.B.ins; if (!ok) { o.stuck = 1; break; } if (!X || X.shot) break; X.shot = 1; o.cut.push([name(X), T$.ink(24, .03, 'gl'), (X.sp || X.sn)?.k, W.film, !!Sensor.on, !document.getElementById('spv').hidden, !X.o2 ? Math.round(innerHeight - document.getElementById('rad').getBoundingClientRect().bottom) - (innerWidth < innerHeight ? 60 : 48) : 99]); } } finally { Film.result = say; } return o;
     });
     // k を使える相手が来て、ボタンの名前もそれに変わる所まで進める（押すと、ボタンに出ている物が始まる）
     const near = (p, k, btn = 'fS') => p.run((k, btn) => T$.pass(150, () => { const B = Battle.B; Battle.P.hp = Battle.P.max; B.co = 2; return !B.SP && !B.ST && !B.ins && Coop.best() === k && (document.getElementById(btn)?.getAttribute('aria-label') || '').includes(Coop.KIND[k].n); }), k, btn);
-    const go = async (p, k, btn = 'fS') => { const n = await p.ev('Battle.B.co'); await press(p, btn, 1); if (await p.ev('Battle.B.SP&&Battle.B.SP.k') !== k) throw new Error(`${k}：ボタンを押しても始まらない（${await p.ev(`Coop.KIND['${k}'].why()||'理由なし'`)}）`); if (await p.ev('Battle.B.co') !== n - 1) throw new Error(`${k}：使っても、残りの回数が減らない`); };
+    const go = async (p, k, btn = 'fS') => { const n = await p.ev('Battle.B.co'), eye = await p.ev('Math.hypot(W.cam.position.x-Battle.P.x,W.cam.position.y,W.cam.position.z-Battle.P.z)'); await press(p, btn, 1); if (await p.ev('Battle.B.SP&&Battle.B.SP.k') !== k) throw new Error(`${k}：ボタンを押しても始まらない（${await p.ev(`Coop.KIND['${k}'].why()||'理由なし'`)}）`); if (await p.ev('Battle.B.co') !== n - 1) throw new Error(`${k}：使っても、残りの回数が減らない`);
+      // 押してから暗くなるまで（dk の間）は、いまの戦闘の絵のまま。次のカットのカメラへ、先に飛ばない
+      const off = await p.run(eye => { const P = Battle.P, c = W.cam.position, X = Battle.B.ins; let m = 0, n = 0; if (!X) return 0; for (; Battle.B.ins === X && X.t < X.dk && n < 12; n++) { T$.pass(.02, null, .02); if (X.t < X.dk) m = Math.max(m, Math.abs(Math.hypot(c.x - P.x, c.y, c.z - P.z) / eye - 1)); } return n ? m : 9; }, eye); if (off > .2) throw new Error(off === 9 ? `${k}：押した直後の絵を見られない` : `${k}：押した直後に、次のカットの構図へ飛ぶ（自艦との距離が ${Math.round(off * 100)}% 変わる）`); };
     const done = (o, k, cuts) => { if (o.stuck) throw new Error(`${k}：終わらない`); const L = o.cut.map(c => c[0]), dark = o.cut.find(c => c[1] < 16); if (dark) throw new Error(`${k}：「${dark[0]}」のカットが真っ黒（明るさの幅 ${dark[1]}）`); if (!cuts && L.length) throw new Error(`${k}：映像を切ったのに「${L[0]}」が出る`); if (cuts && (L[0] !== '計算の画面' || !cuts.every(c => L.includes(c)))) throw new Error(`${k}：映像のカットが足りない（${L.join('・') || 'なし'}）`);
-      // コンソール → 発射はふつうの映像 → 弾頭の追尾から弾着までは赤外線（HATS は、水中の音響画像をはさむ）
-      if (cuts) { const V = o.cut.slice(1).map(c => c[2]), i = V.findIndex(v => v !== 'vis'), odd = o.cut.slice(1).find(c => c[2] === 'vis' ? c[3] !== 1 || c[4] || !c[5] : c[3] || !c[4]); if (i !== (k === 'hat' ? 2 : 1) || V[i] !== (k === 'hat' ? 'snr' : 'ir') || V.slice(i).includes('vis')) throw new Error(`${k}：発射がふつうの映像、その後が${k === 'hat' ? '音響画像' : '赤外線'}になっていない（${V.join('・')}）`); if (odd) throw new Error(`${k}：「${odd[0]}」のカットの仕上げが、見え方（${odd[2]}）と合わない`); const low = o.cut.find(c => c[6] < 60); if (low) throw new Error(`${k}：「${low[0]}」のカットで、無線の字幕が、兵装と秒読みの字に重なる（下の空き ${low[6]} px）`); }
+      // コンソール → 発射はふつうの映像 → 弾頭の視点だけが赤外線（HATS は、水中の音響画像） → 弾着はふつうの映像
+      if (cuts) { const V = o.cut.slice(1).map(c => c[2]).join(' '), odd = o.cut.slice(1).find(c => c[2] === 'vis' ? c[3] !== 1 || c[4] || !c[5] : c[3] || !c[4]), ok = {tot: /^vis( ir)+( vis)+$/, aaw: /^vis( ir)+$/, hat: /^vis vis snr( vis)+$/}[k]; if (!ok.test(V)) throw new Error(`${k}：映像の見え方の並びが違う（${V}）`); if (odd) throw new Error(`${k}：「${odd[0]}」のカットの仕上げが、見え方（${odd[2]}）と合わない`); const low = o.cut.find(c => c[6] < 0); if (low) throw new Error(`${k}：「${low[0]}」のカットで、無線の字幕が、兵装と秒読みの字に重なる（空きが ${-low[6]} px 足りない）`); }
       if (!o.res || typeof o.res.a !== 'number' || !o.res.r) throw new Error(`${k}：結果が出ない`); return `${k} ${o.res.l} ${o.res.a}${o.res.b ? '／' + o.res.b : ''}　${o.res.r}`; }, out = [];
-    // 1 枚目のコンソールの映像：画面の向きに合う方が出て、コマが進み、無線の字幕も隠れず、発射ボタンを押した時刻に赤く灯る。コマは裏で開くので、同じ時刻を描き直して待つ
-    const load = async p => { await p.run(() => { T$.pass(5, () => { Battle.P.hp = Battle.P.max; }); }); await p.until('Con.ready(innerWidth/innerHeight)', 'コンソールの映像', 90); };
+    // 1 枚目のコンソール：画面の向きに合う素材が出て、画面の中身が動き、無線の字幕も隠れず、発射で灯りが赤へ替わり、主画面の窓に次のカットの映像が映る
+    const load = async p => { await p.run(() => { T$.pass(5, () => { Battle.P.hp = Battle.P.max; }); }); await p.until('(Con.want(),Con.ready(innerWidth/innerHeight))', 'コンソールの素材', 90); };
     const reel = async (p, wide) => {
-      const see = async (t, n) => { await p.run(t => { T$.pass(9, () => !Battle.B.ins || Battle.B.ins.t >= t, .02); }, t); let r; for (let i = 0; i < 80; i++) { r = await p.run(() => { const d = T$.pic(80, .001); let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i] > d[i + 2] * 1.6) red++; return {k: Battle.B.ins?.sp?.k, at: Con.at, wide: Con.wide, red, rad: getComputedStyle(document.getElementById('rad')).opacity}; }); if (r.k === 'con' && r.at >= n) return r; await wait(100); } throw new Error(`コンソールの映像が進まない（${t} 秒で ${r.at} コマ目、${r.k}）`); };
-      const o = await see(.6, 8), a = await see(2.08, 44), b = await see(2.28, 49); if (o.wide !== wide) throw new Error(`${wide ? '横' : '縦'}の画面で、${o.wide ? '横長' : '縦長'}の映像が出る`); if (o.rad !== '1') throw new Error('コンソールの映像の間、無線の字幕が隠れる');
-      if (b.red < a.red + 40) throw new Error(`発射ボタンを押した時刻に、赤く灯らない（赤い点 ${a.red} → ${b.red}）`);
+      // low は、下の 4 分の 1（操作盤。主画面の字の色に引きずられない所）の赤÷青。win は、窓に映す絵の明るさの幅
+      const see = t => p.run(t => {
+        T$.pass(9, () => !Battle.B.ins || Battle.B.ins.t >= t, .02); const X = Battle.B.ins, d = T$.pic(80, .001), tv = Con.feed(X); let r = 0, b = 0, h = 0, win = 0; for (let i = 0; i < d.length; i += 4) { h = (h * 31 + d[i + 1]) | 0; if (i >= d.length * .75) { r += d[i]; b += d[i + 2]; } }
+        if (tv) { const u = new Uint8Array(tv.width * tv.height * 4); W.R.readRenderTargetPixels(tv, 0, 0, tv.width, tv.height, u); let lo = 999, hi = 0; for (let i = 0; i < u.length; i += 252) { const v = u[i] + u[i + 1] + u[i + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); } win = Math.round((hi - lo) / 3); }
+        return {k: X?.sp?.k, wide: Con.q?.js.asp > 1, low: r / b, h, tv: !!tv, win, nx: X?.nx?.sn?.k, rad: getComputedStyle(document.getElementById('rad')).opacity};
+      }, t);
+      const o = await see(.9), a = await see(1.9), b = await see(2.09), c = await see(2.25); for (const q of [o, a, b, c]) if (q.k !== 'con') throw new Error(`コンソールが出ない（${q.k}）`); if (o.wide !== wide) throw new Error(`${wide ? '横' : '縦'}の画面で、${o.wide ? '横長' : '縦長'}の素材が出る`); if (o.rad !== '1') throw new Error('コンソールの間、無線の字幕が隠れる'); if (o.h === a.h) throw new Error('コンソールの画面が動かない');
+      // 飛び込みの終わりのコマと、次のカットの始まりのコマの差。窓の映像が、次のカットのカメラで描かれ、終わりには全画面に替わっていれば、同じ絵につながる
+      const j = await p.run(() => { const X = Battle.B.ins; T$.pass(9, () => Battle.B.ins !== X || X.t >= X.T - .012, .01); const a = T$.pic(48, .001), k = Battle.B.ins === X && X.sp?.k; T$.pass(.2, () => Battle.B.ins !== X, .01); const b = T$.pic(48, .001); return {k, n: Battle.B.ins?.sn?.k, d: a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length * 4 / 3}; });
+      if (process.env.SHOWNUM) console.log('　測った値', JSON.stringify({low: [o, a, b, c].map(q => +q.low.toFixed(2)), win: c.win, ...j, d: +j.d.toFixed(1)}));
+      if (b.low < a.low * 1.6) throw new Error(`発射で、室内の灯りが赤へ替わらない（操作盤の赤÷青 ${a.low.toFixed(2)} → ${b.low.toFixed(2)}）`); if (a.tv) throw new Error('発射の前から、次のカットを描いている'); if (!c.tv || c.nx !== 'vis' || c.win < 30) throw new Error(`主画面の窓に、次のカットの映像が無い（${c.nx}、明るさの幅 ${c.win}）`);
+      if (j.k !== 'con' || j.n !== 'vis' || j.d > 14) throw new Error(`飛び込みの終わりと、次のカットの始まりの絵がつながらない（${j.k} → ${j.n}、差 ${j.d.toFixed(1)}）`);
+      const w = await watch(p); w.cut.unshift(['計算の画面', c.win, 'con', 0, false, false, 99]); return w; // 1 枚目はここで見終えたので、並びの頭に足す
     };
     let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30');
     await load(p);
-    if (!await near(p, 'tot')) throw new Error('TOT を使う相手が来ない'); await go(p, 'tot'); await reel(p, false); out.push(done(await watch(p), 'tot', ['命中']));
+    // コンソールの途中で、GPU の中身が失われて、作り直しになる事がある（ほかのアプリから戻った時など。ゲームは中断の窓を出す）。上げた絵も消えるので、捨てて読み直す。読み終わるまでは、代わりの画面の中身が出て、真っ黒にならない。そのあとの 1 枚目は、元と同じに出る（下の reel）
+    if (!await near(p, 'tot')) throw new Error('初めの TOT を使う相手が来ない'); await go(p, 'tot'); await p.run(() => { T$.pass(9, () => !Battle.B.ins || Battle.B.ins.t >= .8, .02); }); const free = await p.hold('con-');
+    await p.run(() => { const x = W.R.getContext().getExtension('WEBGL_lose_context'), f = W.onLost; window.__gl = 0; W.onLost = v => { f(v); if (!v) { window.__gl = Con.any ? 2 : 1; W.onLost = f; } }; x.loseContext(); setTimeout(() => x.restoreContext(), 300); });
+    await p.until('window.__gl', 'GPU の中身の作り直し', 90); if (await p.ev('window.__gl') === 2) throw new Error('GPU の中身が失われても、コンソールの素材を捨てない（筐体の無い絵が出る）'); await dlg(p, '中断'); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()');
+    const dim = await p.run(() => { T$.pass(.09, null, .03); const ink = T$.ink(24, .03, 'gl'); /* 字の面は 1 秒に 24 回しか描かないので、少し進めてから見る */ return [Battle.B.ins?.sp?.k, Con.any, ink]; }); if (dim[0] !== 'con' || dim[1]) throw new Error(`コンソールの途中で、素材の無い所を見られない（${dim}）`); if (dim[2] < 40) throw new Error(`コンソールの途中で素材が消えると、真っ黒になる（明るさの幅 ${dim[2]}）`);
+    await free(); await p.run(() => { T$.pass(60, () => { const B = Battle.B; Battle.P.hp = Battle.P.max; return B.over || !B.SP && !B.ST && !B.ins && !Film.busy; }); }); await load(p);
+    // 主画面の目標の札：いちばん長い敵の名前でも、8 方位と遠近のどこにいても、海図の中に収まる（右の表・下の帯・枠の外に隠れない）
+    const hid = await p.run(() => {
+      const P = Battle.P, C = CanvasRenderingContext2D.prototype, f = C.fillText, g = Object.assign(document.createElement('canvas'), {width: ConUI.MW, height: ConUI.MH}).getContext('2d'), n = 'クレリン級電磁砲搭載艦', o = []; let at; C.fillText = function (t, x, y, ...r) { if (t === n) at = [x, y, this.measureText(t).width].map(Math.round); return f.call(this, t, x, y, ...r); };
+      try { for (const D of [900, 4100]) for (let d = 0; d < 8; d++) { at = null; const a = d * Math.PI / 4 + .2; ConUI.tot({tg: {k: 's', n, x: P.x + Math.cos(a) * D, z: P.z + Math.sin(a) * D}, tot: Battle.B.t + 8, T: 6.6, plan: [{a: P, x: P.x, z: P.z, n: 'まや', w: '17 式対艦誘導弾', v: 8, t: 0}]}).main(g, 1.7, [0, 0, 1, 1], false, null); if (!at || at[0] < 4 || at[0] + at[2] > 648 || at[1] < 85 || at[1] > 640) o.push(`${D} m・${d * 45} 度（${at}）`); } } finally { C.fillText = f; } return o;
+    });
+    if (hid.length) throw new Error(`TOT の主画面で、目標の名前が海図からはみ出す：${hid.join('、')}`);
+    if (!await near(p, 'tot')) throw new Error('TOT を使う相手が来ない'); await go(p, 'tot'); out.push(done(await reel(p, false), 'tot', ['命中']));
     // 映像は、画面に触れると終わる。その後も攻撃は続き、結果が出る
     if (!await near(p, 'tot')) throw new Error('2 度目の TOT を使う相手が来ない'); await go(p, 'tot'); await p.ev('T$.pass(1),0'); if (!await p.ev('!!Battle.B.ins')) throw new Error('TOT の映像が始まらない'); await p.finger('touchStart', [195, 250]); await p.finger('touchEnd'); if (await p.ev('!!Battle.B.ins')) throw new Error('映像が、画面に触れても終わらない'); done(await watch(p), 'tot', null);
     const raid = async () => { await p.run(() => { T$.pass(20, () => { Battle.P.hp = Battle.P.max; return !Battle.B.SP && !Battle.B.ST; }); Battle.K.vampire(8, .35, 2600, {sp: 1.1, gap: .22}); T$.pass(3); Battle.B.co = 2; }); if (!await near(p, 'aaw')) throw new Error('AW AUTO を使う相手が来ない'); await go(p, 'aaw'); };
-    await raid(); out.push(done(await watch(p), 'aaw', ['迎撃']));
+    // コンソールの途中で端末を回しても、いまある素材で続け、合う方が読めたら替えて、使わない方を捨てる。見せ場は終わりまで進む
+    await raid(); const spin = async (w, h, wide) => { await p.size(w, h); const q = await p.run(() => { const ink = T$.ink(24, .02, 'gl'); return [Battle.B.ins?.sp?.k, Con.q?.js.asp > 1, ink]; }); if (q[0] !== 'con' || q[1] !== wide || q[2] < 40) throw new Error(`途中で ${w}×${h} に回すと、コンソールが続かない（${q}）`); };
+    await p.run(() => { T$.pass(9, () => !Battle.B.ins || Battle.B.ins.t >= .8, .02); }); await spin(675, 390, false); await p.until('(Con.want(),Con.ready(innerWidth/innerHeight))', '回した後の、合う方の素材', 90); await spin(675, 390, true); if (await p.ev('(Con.want(),Con.ready(.5))')) throw new Error('端末を回した後も、使わない向きの素材を捨てない');
+    out.push(done(await watch(p), 'aaw', ['迎撃'])); await p.size(390, 675);
     // 中断の窓で映像を切ると、カットを出さずに同じ攻撃をする
     await p.tap('#bPause'); await dlg(p, '中断'); await p.tap('#dbox .ck input'); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()'); await raid(); out.push(done(await watch(p), 'aaw', null)); await battle(p, [...SHIP, 'fS'], '特殊攻撃の後'); if (p.bad.length) throw new Error(p.bad[0]); await p.close();
     // 半精度の描画先が使えない端末でも、センサーの映像が写る（8 ビットの描画先に落ちる）。コンソールの映像を読めない時は、代わりに計算の画面が出る
@@ -520,7 +549,7 @@ const PLAY = {
     if (!await p.run(() => T$.pass(60, () => { Battle.P.hp = Battle.P.max; const X = Battle.B.ins; return X && X.sn?.k === 'ir' && X.t > .4; }))) throw new Error('半精度なし：センサーの映像のカットが来ない'); await p.ev('T$.ink(24,.03,"gl"),0'); if (!await p.ev('!!Sensor.on&&!Sensor.dead')) throw new Error('半精度の描画先が使えない端末で、センサーの映像の描画先を作れない'); if (p.bad.length) throw new Error(p.bad[0]); await p.close();
     p = await open(675, 390, {tut: 1, all: 1}); await p.ev('UI.sortie(1,10),0'); await battle(p, SHIP, '作戦 10（横の画面）'); await load(p); await p.ev('Film.want(),0'); await p.until('Film.want.ok', '水中の形', 60);
     if (!await p.run(() => { const sub = () => Battle.E.find(e => e.k === 'u' && !e.dead); T$.pass(60, () => { Battle.P.hp = Battle.P.max; return sub(); }); const u = sub(); if (!u) return 0; Object.assign(u, {det: 1.25, hold: 60, ex: u.x, ez: u.z}); Battle.step(.05); Battle.B.M.quiet = 0; return 1; })) throw new Error('潜水艦が来ない');
-    if (!await near(p, 'hat', 'fC')) throw new Error(`HATS を使えない（${await p.ev("Coop.KIND.hat.why()||'理由なし'")}）`); await go(p, 'hat', 'fC'); await reel(p, true); out.push(done(await watch(p), 'hat', ['水中'])); console.log('　' + out.join('　／　')); return p;
+    if (!await near(p, 'hat', 'fC')) throw new Error(`HATS を使えない（${await p.ev("Coop.KIND.hat.why()||'理由なし'")}）`); await go(p, 'hat', 'fC'); out.push(done(await reel(p, true), 'hat', ['水中'])); console.log('　' + out.join('　／　')); return p;
   },
   '無線の略語に、注釈が付く': async () => {
     const p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(1,2),0'); await battle(p, SHIP, '作戦 2');

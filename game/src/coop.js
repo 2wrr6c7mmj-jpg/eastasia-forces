@@ -48,7 +48,7 @@ const Coop = (() => {
   function vlsCut(a, T, o = {}) { const p = a.fit.v[fore(a)], k = clamp(a.L / 150, .5, 1.1), sd = o.sd || 1, at = u => loc(a, p.x + mix(19, 14, u) * k, p.y + mix(1.5, 3, u), sd * (a.B * .5 + mix(9, 13, u) * k)), c = at(.5); if (!clear(c[0], c[2])) return wide(a, T, o); return cut(T, 1.02, (q, l, u) => { const c = at(u), t = loc(a, p.x - 1, p.y + mix(4, 17, sm(0, .8, u)) * k, 0); q.set(...c); l.set(...t); }, { o: a, a, ...o }); }
   // 攻撃機：1 番機の斜め前から、2 番機を奥に入れる。誘導弾を放って離れるまで
   function jetCut(R, T, o) { let j = null; return cut(T, 1.12, (q, l, u) => { j = Battle.jets.find(v => v.S === R && !v.i) || j; if (!j) return; const c = Math.cos(j.be), s = Math.sin(j.be), e = sm(0, 1, u), A = mix(37, -13, e), b = mix(-20, -31, e); q.set(j.x + c * A - s * b, j.y + mix(-7, 5, e), j.z + s * A + c * b); l.set(j.x + c * mix(-4, 13, e), j.y + mix(1, -3, e), j.z + s * mix(-4, 13, e)); }, o); }
-  // 発射は、甲板や機上のカメラのふつうの映像（vis）。弾頭の追尾から弾着までは、赤外線の映像（ir）。n 画面の左上に出す名、rt 照準の形、tk 追尾の枠を付ける物
+  // 赤外線の映像（ir）は、弾頭の視点だけ（所有者、2027-01-02「ミサイル視点でのみ赤外線」）。発射と弾着は、甲板や機上のカメラのふつうの映像（vis）。n 画面の左上に出す名、rt 照準の形、tk 追尾の枠を付ける物
   const vis = (n, o) => ({ k: 'vis', n, ...o }), ir = (n, o) => ({ k: 'ir', n, rt: 'c', ...o }), box9 = (g, f = .34) => ({ x: TX(g), y: Math.max(6, TY(g)), z: TZ(g), r: Math.max(16, (g.k === 'p' ? 26 : (g.L || 60) * (g.sc || 1) * .5)), f, l: g.tn ? 'TN ' + g.tn : '' });
   // 弾頭の画像：いちばん先を行く弾から目標を見る。落とされたら信号が切れ、次の弾の画像に替わる
   function seekCut(g, T, o) {
@@ -83,8 +83,9 @@ const Coop = (() => {
   function skip() { const B = K.B; if (!B || !B.ins) return false; if (B.ins.t < .3) return true; B.ins.off?.(B.ins); B.ins = null; W.jolt = .7 * Sensor.calm; Snd.unmute(); return true; }
 
   // ───────── 始める時
-  // 1 枚目は、戦闘指揮所のコンソールの映像（console.js）。手が発射ボタンを押した所で、次のカットへ。映像をまだ読めていなければ、代わりに計算の画面（o2）を出す。.15 は、暗くして切り替える間（dk）。入りの乱れ（jolt）は、発射のカットへ持ち越さない
-  const T1 = Con.T + .15, K1 = .1225 / T1, brief = o2 => cut(T1, 1, keep, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; }, off: () => { W.jolt = 0; } });
+  // 1 枚目は、戦闘指揮所のコンソール（console.js）。o2 はその画面の中身（conui.js）。素材をまだ読めていなければ、代わりに主画面だけを全画面に出す。.15 は、暗くして切り替える間（dk）。
+  // 次のカットがふつうの映像なら、その始まりのカメラを先に置いておく。主画面に開いた窓にそれが映り、そこへ飛び込むと、そのまま次のカットになる。暗くなる前（dk の間）は動かさない（いまの戦闘の絵が乱れて、暗くなる）。入りの乱れ（jolt）は、次のカットへ持ち越さない
+  const T1 = Con.T + .15, K1 = .1225 / T1, next = X => X.nx?.sn?.k === 'vis' ? X.nx : null, brief = o2 => cut(T1, 1, (q, l, u, X) => { const n = next(X); if (n && !(X.t < X.dk)) { n.f(q, l, 0, n); X.m = n.m; X.o = n.o; } }, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; }, off: () => { W.jolt = 0; Con.rest(); } });
   // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵司令駆逐艦、砲台など）→ そのまま
   const call = g => { const n = g.n || '敵艦'; return g.k === 'p' ? g.n || '弱点' : /級/.test(n) ? '敵' + n.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(n) ? '敵' + n.replace(/^(連邦|敵)の/, '') : n; };
   const RUN = {
@@ -98,20 +99,20 @@ const Coop = (() => {
       if (jet) { K.jets(g, R); R.n += 4; R.plan.push({ x: P.x - Math.cos(brg(P, g)) * 900, z: P.z - Math.sin(brg(P, g)) * 900, n: cn('パイク') + ' 11・14', w: '93 式空対艦誘導弾', v: 4, t: T - 4.35, air: 1 }); } if (P.air) { R.air = P.air.joint(g, tot); if (R.air) R.plan.push({ x: P.x, z: P.z, n: '攻撃隊', w: Arms.of(P).air?.n || '攻撃機', v: R.air, t: Math.max(.5, T - 5), air: 1 }); }
       // コンソールで発射ボタンを押す → 自艦の発射 → 弾頭の画像で弾着まで。僚艦と攻撃機は、その裏で撃つ
       const big = 'pf'.includes(g.k), lead = .14, tJ = T - 3.3 - lead, tF = one ? tA : jet ? tJ : 0, rest = T - tF - lead, rT = clamp(rest, 2.6, 4.2), t2 = `弾着 ${Film.clk(tot)}`, CA = one && fireCut(one, g, tA, { cap: wp(one, one === P ? nP : num(one)), sn: vis(`${who1(one)}　甲板カメラ`, { t2 }) }), CB = jet ? jetCut(R, one ? tB : tJ, { cap: { a: cn('パイク 11'), b: 'F-2　93 式空対艦誘導弾　4 発', r: secs }, sn: vis(`${cn('パイク 14')}　機上カメラ`, { t2 }) }) : one ? fireCut(two || one, g, tB, { v: 1, cap: wp(two || one, two ? num(two) : nP), sn: vis(`${who1(two || one)}　甲板カメラ`, { t2 }) }) : null;
-      if (Q.film) play(chain([brief(Film.tot(R)), CA || CB, seekCut(g, rT, { k: rest / rT, cap: { a: '対艦誘導弾', b: '弾頭画像', r: secs } }), lostCut(.26), big ? null : nearCut(g, 1.3, { k: u => u < .32 ? 1 : .22, sn: ir('哨戒機　光学装置', { rt: 'x', tk: () => box9(g) }) }), hitCut(g, big ? 3.3 : 2.7, { k: big ? null : u => u < .2 ? .45 : 1, sn: ir('哨戒機　光学装置', { rt: 'x', tk: () => gone(g) ? null : box9(g) }) })]));
+      if (Q.film) play(chain([brief(ConUI.tot(R)), CA || CB, seekCut(g, rT, { k: rest / rT, cap: { a: '対艦誘導弾', b: '弾頭画像', r: secs } }), lostCut(.26), big ? null : nearCut(g, 1.3, { k: u => u < .32 ? 1 : .22, sn: vis('哨戒機　光学装置') }), hitCut(g, big ? 3.3 : 2.7, { k: big ? null : u => u < .2 ? .45 : 1, sn: vis('哨戒機　光学装置') })]));
       const w = call(g); return sh.length ? [['いしづち', `各艦、「いしづち」。目標、${w}。TOT、${Film.clk(tot)}。攻撃始め。`], [cs(sh[0]), `${nm(sh[0])}、了解。ブルドッグ、${num(sh[0])}。`]] : [[K.GO(), `目標、${w}。TOT、${Film.clk(tot)}。SSM、攻撃始め。`], ['射管員', '発射用意。てー！']];
     },
     // AW AUTO：決めた時間、全部の艦が経空目標を自動で撃ち続ける
     aaw(Q) {
       const B = K.B, L = Q.arm = [K.P, ...ships()].filter(a => a.fit && a.fit.v && a.fit.v.length); Q.T = 9; Q.q = .3; Q.i = 0; Q.idle = 0; Q.all = new Set(); B.aw = Q.T; const a = L[0], b = L[1], c = q => ({ a: who1(q), b: Arms.of(q).sam.n }), D = inb().concat(air()).slice(0, 14); // コンソール → 自艦の発射 → 対空誘導弾の弾頭の画像
-      if (Q.film && a) play(chain([brief(Film.aaw(Q, D, L, who1)), vlsCut(a, 1.4, { cap: c(a), k: .75, vl: 1, sn: vis(`${who1(a)}　甲板カメラ`) }), samCut(3.4, { k: .62, cap: { a: '迎撃', b: '対空誘導弾', r: () => `撃墜 ${Q.dn || 0}` } })]));
+      if (Q.film && a) play(chain([brief(ConUI.aaw(Q, D, L, who1)), vlsCut(a, 1.4, { cap: c(a), k: .75, vl: 1, sn: vis(`${who1(a)}　甲板カメラ`) }), samCut(3.4, { k: .62, cap: { a: '迎撃', b: '対空誘導弾', r: () => `撃墜 ${Q.dn || 0}` } })]));
       return b ? [['いしづち', `全艦、${nm(K.P)}。ウェポンズ・フリー。AW AUTO、経空目標、自動交戦。`], [cs(b), `${nm(b)}、AW AUTO。バーズ・アウェイ。`]] : [[K.GO(), 'AW AUTO。経空目標、自動交戦。'], ['射管員', 'AW AUTO、作動。']];
     },
     // HATS：ヘリが空中で止まって魚雷を落とし、決めた方位へ走らせる
     hat(Q) {
       const B = K.B, P = K.P, u = Q.u = sub(), be = Math.atan2(u.ez - P.z, u.ex - P.x), t0 = Q.film ? T1 * K1 : 0; Film.want(); Q.n = 4; Q.fall = []; Q.ln = []; Q.T = 7; HS = [1, -1].map((s, i) => { const a = way(u.ex, u.ez, 290, [be + Math.PI + s * 1.15, be + Math.PI + s * .5, be + s * 1.1]) ?? be + Math.PI + s * 1.15, c = Math.cos(a), n = Math.sin(a); return { x: u.ex + c * 450, z: u.ez + n * 450, sx: u.ex + c * 450, sz: u.ez + n * 450, gx: u.ex + c * 290, gz: u.ez + n * 290, h: a + Math.PI, y: 46, r: rnd(6), g: 0, t: 0, i, B }; });
       [1.75, 1.87, 2.2, 2.32].forEach((t, i) => after(t0 + t, () => { const h = HS[i % 2]; if (B.SP !== Q || !h) return; Q.fall.push({ x: h.x + Math.cos(h.h) * 2, z: h.z + Math.sin(h.h) * 2, y: h.y - 2.4, v: 5, h, t: 0 }); Snd.at('clunk', h.x, h.z, .7); }));
-      const H = HS[0], w = { a: cn('ウィロー 71'), b: 'SH-60K　短魚雷 2 本' }; if (Q.film) play(chain([brief(Film.hat(Q, HS, i => cn(`ウィロー 7${i + 1}`))),
+      const H = HS[0], w = { a: cn('ウィロー 71'), b: 'SH-60K　短魚雷 2 本' }; if (Q.film) play(chain([brief(ConUI.hat(Q, HS, i => cn(`ウィロー 7${i + 1}`))),
         cut(1.6, 1.2, (q, l, u) => { const a = H.h + mix(.95, .5, u), D = mix(33, 25, u); q.set(H.x + Math.cos(a) * D, H.y + mix(-5, -2.5, u), H.z + Math.sin(a) * D); l.set(H.x, H.y + .6, H.z); }, { o: H, cap: w, sn: vis(`${cn('ウィロー 72')}　機上カメラ`) }),
         cut(1.7, 1.1, (q, l, u) => { const a = H.h + 2.3 - u * .2, D = mix(23, 27, u); q.set(H.x + Math.cos(a) * D, 5, H.z + Math.sin(a) * D); l.set(H.x + Math.cos(H.h) * 3, mix(H.y - .5, 6, sm(.3, .85, u)), H.z + Math.sin(H.h) * 3); }, { o: H, cap: { a: w.a, b: '短魚雷　投下' }, sn: vis(`${cn('ウィロー 72')}　機上カメラ`) }),
         cut(5, 1, keep, { deep: 1, sc: X => { const dt = X.t - (X.t1 ?? X.t); X.t1 = X.t; return Film.want.ok ? Film.deep(X, Q.near ?? 290, dt) : null; }, on: X => { if (!Film.want.ok) X.cut = 1; else { Snd.mute(9, 640); Snd.play('torp'); } }, off: () => Snd.unmute(), sn: { k: 'snr', n: 'ソーナー　音響画像', rt: '' }, cap: { a: '短魚雷', b: '捕捉', r: () => Q.near < 280 ? `命中まで ${(Math.max(0, Q.near - 12) / 80).toFixed(1)} 秒` : '' } })]));
@@ -157,7 +158,7 @@ const Coop = (() => {
       if (!B.ins) for (const [a, b, h] of Q.ln) { const c = Math.cos(h), s = Math.sin(h); for (let d = 10; d < 280; d += 26) { const x0 = a + c * d, z0 = b + s * d, x1 = x0 + c * 13, z1 = z0 + s * 13; W.line(x0, W.height(x0, z0) + 1.2, z0, x1, W.height(x1, z1) + 1.2, z1, .8, .16, .34, .27, 0); } }
       Q.f = Q.at ? 1 - clamp((Q.at - B.t) / 4, 0, 1) : 0; const near = Math.min(9e9, ...L.map(m => hyp(m.x - u.x, m.z - u.z))); if (L.length) Q.near = near;
       // 命中：水中から海面へ切り替え、盛り上がりと水柱をもう 1 度見せる
-      if ((near < 17 || Q.hit) && !x.b) { x.b = 1; Snd.unmute(); if (Q.film && (B.ins ? B.ins.deep : 1)) { const P = K.P, a0 = Math.atan2(P.z - u.z, P.x - u.x), b0 = way(u.x, u.z, 150, [a0 + .3, a0 - .3, a0 + 1.2, a0 - 1.2]) ?? a0; if (B.ins) Film.flash(.9); play(cut(3, 1, (q, l, k) => { const a = b0 + k * .12, D = 158 * (narrow() ? 1 : .92); q.set(u.x + Math.cos(a) * D, 10 + k * 6, u.z + Math.sin(a) * D); l.set(u.x, mix(6, narrow() ? 34 : 25, sm(.08, .4, k)), u.z); }, { o: { x: u.x, z: u.z }, k: k => k < .3 ? .6 : 1, sn: ir(`${cn('ウィロー 72')}　赤外線`, { rt: 'x' }) })); after(.22, () => { fx.dome(u.x, u.z, .95); Snd.at('deep', u.x, u.z, 1); }); after(.62, () => { fx.column(u.x, u.z, .8); fx.column(u.x + 14, u.z - 9, .5); Snd.at('column', u.x, u.z, 1.1); W.shake = Math.max(W.shake, .8); }); } }
+      if ((near < 17 || Q.hit) && !x.b) { x.b = 1; Snd.unmute(); if (Q.film && (B.ins ? B.ins.deep : 1)) { const P = K.P, a0 = Math.atan2(P.z - u.z, P.x - u.x), b0 = way(u.x, u.z, 150, [a0 + .3, a0 - .3, a0 + 1.2, a0 - 1.2]) ?? a0; if (B.ins) Film.flash(.9); play(cut(3, 1, (q, l, k) => { const a = b0 + k * .12, D = 158 * (narrow() ? 1 : .92); q.set(u.x + Math.cos(a) * D, 10 + k * 6, u.z + Math.sin(a) * D); l.set(u.x, mix(6, narrow() ? 34 : 25, sm(.08, .4, k)), u.z); }, { o: { x: u.x, z: u.z }, k: k => k < .3 ? .6 : 1, sn: vis(`${cn('ウィロー 72')}　機上カメラ`) })); after(.22, () => { fx.dome(u.x, u.z, .95); Snd.at('deep', u.x, u.z, 1); }); after(.62, () => { fx.column(u.x, u.z, .8); fx.column(u.x + 14, u.z - 9, .5); Snd.at('column', u.x, u.z, 1.1); W.shake = Math.max(W.shake, .8); }); } }
       const all = Q.hit + Q.miss >= Q.n; if (Q.hit && (!B.ins || B.ins.t > .7)) { Film.result({ l: '命中', a: Q.hit, b: Q.n, n: u.n || '潜水艦', r: u.dead ? '撃沈' : `残存 ${Math.max(1, Math.ceil(u.hp / u.max * 100))}%`, m: '', ok: u.dead }, x.res ? 0 : 3); x.res = 1; }
       if ((all || Q.t > 13) && (Q.z = (Q.z || 0) + dt) > .9) { if (B.ins && B.ins.deep) { B.ins.cut = 1; Snd.unmute(); } if (!Q.hit) Film.result({ l: '命中', a: 0, b: Q.n, n: u.n || '潜水艦', r: '命中なし', m: '' }, 2.6); UI.first([['ソーナー', Q.hit ? `命中音、${Q.hit}。${u.dead ? '' : '推進器音、継続中。'}` : '命中音なし。魚雷、目標を失探。']]); end(Q); }
     }
@@ -203,6 +204,6 @@ const Coop = (() => {
   function reset() { HS = []; hk = ''; ht = 0; hint.t = null; last = 'tot'; Film.reset(); Con.fresh(); if ($('spx')) { $('spx').hidden = true; $('hud').classList.remove('ins'); } close(); }
   const s0 = Battle.step, x0 = Battle.stop, a0 = Battle.start; Battle.start = (...a) => { reset(); return a0(...a); }; Battle.step = dt => { s0(dt); step(dt); }; Battle.stop = () => { reset(); x0(); };
   // 戦闘機から見た TOT の弾着（csg.js が呼ぶ）
-  const strike = g => { const B = K.B; if (!film() || !B || B.ins || B.cine || B.over) return false; const X = hitCut(g, 2.5, { k: u => u < .2 ? .45 : 1, sn: ir('照準ポッド', { rt: 'x' }) }); if (!X) return false; B.ins = X; X.on?.(X); return true; };
+  const strike = g => { const B = K.B; if (!film() || !B || B.ins || B.cine || B.over) return false; const X = hitCut(g, 2.5, { k: u => u < .2 ? .45 : 1, sn: vis('照準ポッド') }); if (!X) return false; B.ins = X; X.on?.(X); return true; };
   return { strike, tap, run, best, close, show, press, release, skip, land, away, sink, tag, hint, hud, KIND, has, ready, get open() { return open; }, get MAX() { return top(); }, get helos() { return HS; } };
 })();

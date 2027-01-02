@@ -1,99 +1,16 @@
-// 特殊攻撃の見せ場：戦闘指揮所の画面（TOT・AW AUTO）、ソーナーの画面（HATS）、カットの字幕、水中の場面。
-// 進み方とカメラは coop.js。ここは絵だけを描く。#spv の 1 枚に、案 A の色と書体で描く
+// 特殊攻撃の見せ場：カットの字幕（カメラの名・時刻・秒読み・追尾の枠）、戦果、水中の場面。1 枚目のコンソールは console.js と conui.js。
+// 進み方とカメラは coop.js。ここは絵だけを描く。ふつうの映像の字は #spv の 1 枚に、センサーの映像の字は sensor.js の面に描く
 const Film = (() => {
-  const T = THREE, { clamp } = W, K = Battle.K, { mix, sm, wrap } = K, hyp = Math.hypot, TAU = Math.PI * 2, NM = 1852;
-  const C = { bg: '#060b0e', gd: 'rgba(122,160,170,.1)', ln: 'rgba(150,186,196,.36)', tx: '#e6e9e5', mu: '#8d9a9d', ac: '#a9d3dc', en: '#e08468', ye: '#dcb566', ok: '#8fc79f' };
+  const T = THREE, { clamp } = W, K = Battle.K, { mix, sm } = K, hyp = Math.hypot, TAU = Math.PI * 2, NM = 1852;
+  const C = { ln: 'rgba(150,186,196,.36)', tx: '#e6e9e5', mu: '#8d9a9d', en: '#e08468', ye: '#dcb566' };
   const F = (z, b = 400) => `${b} ${z}px N,L,J,"Hiragino Sans","Noto Sans CJK JP",sans-serif`;
   let cv, g, w = 0, h = 0, s = 1, fl = 0, land = true;
   const tx = (t, x, y, c = C.tx, z = 11, al = 'left', b = 400) => { g.font = F(z * s, b); g.textAlign = al; g.fillStyle = c; g.fillText(t, x, y); }, wd = (t, z, b = 400) => { g.font = F(z * s, b); return g.measureText(t).width; };
-  const cutTo = (t, z, W1) => { while (t.length > 2 && wd(t, z) > W1) t = t.slice(0, -2) + '…'; return t; };
   const ln = (x0, y0, x1, y1, c = C.ln, lw = 1) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const deg = a => ((a * 57.2958 + 90 + (K.M.nr || 0)) % 360 + 360) % 360, d3 = a => String(Math.round(deg(a)) % 360).padStart(3, '0');
   // 作戦の時刻（0412:38）。日時の無い作戦は、始まってからの分と秒
   const clk = t => { const q = /　(\d\d)(\d\d)$/.exec(K.M.date || ''), p = v => String(v).padStart(2, '0'), n = Math.floor(t), m = q ? (+q[1] * 60 + +q[2] + Math.floor(n / 60)) % 1440 : 0; return q ? `${p(m / 60 | 0)}${p(m % 60)}:${p(n % 60)}` : `${p(n / 60 | 0)}:${p(n % 60)}`; };
-  // 戦術記号：味方は円、敵はひし形。航空機と弾は上半分、潜水艦は下半分だけを描く
-  function sym(x, y, k, c, r = 7, lw = 1.5) { r *= s; g.strokeStyle = c; g.lineWidth = lw * s; g.beginPath(); if (k === 'f') g.arc(x, y, r, 0, TAU); else if (k === 'fa') g.arc(x, y, r, Math.PI, 0); else if (k === 'e') { g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); } else if (k === 'ea') { g.moveTo(x - r, y); g.lineTo(x, y - r); g.lineTo(x + r, y); } else { g.moveTo(x - r, y); g.lineTo(x, y + r); g.lineTo(x + r, y); } g.stroke(); g.fillStyle = c; g.beginPath(); g.arc(x, y, 1.4 * s, 0, TAU); g.fill(); }
-  // 海図：北が上。点が全部入る縮尺にする
-  function chart(L, x0, y0, x1, y1, pad = 30, min = 900) {
-    const a = (K.M.nr || 0) / 57.2958, c = Math.cos(a), q = Math.sin(a), R = L.map(([x, z]) => [x * c - z * q, x * q + z * c]), X = R.map(p => p[0]), Y = R.map(p => p[1]), mx = (Math.min(...X) + Math.max(...X)) / 2, my = (Math.min(...Y) + Math.max(...Y)) / 2, k = Math.min((x1 - x0 - pad * 2 * s) / Math.max(min, Math.max(...X) - Math.min(...X)), (y1 - y0 - pad * 2 * s) / Math.max(min * .6, Math.max(...Y) - Math.min(...Y))), ox = (x0 + x1) / 2 - mx * k, oy = (y0 + y1) / 2 - my * k;
-    return { k, p: (x, z) => [ox + (x * c - z * q) * k, oy + (x * q + z * c) * k], back() {
-      g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip(); g.strokeStyle = C.gd; g.lineWidth = 1; g.beginPath(); const S = NM / 2 * k; for (let x = ox % S; x < x1; x += S) if (x > x0) { g.moveTo(x, y0); g.lineTo(x, y1); } for (let y = oy % S; y < y1; y += S) if (y > y0) { g.moveTo(x0, y); g.lineTo(x1, y); } g.stroke();
-      if (Land.on) { const o = Land.on; g.save(); g.setTransform(g.getTransform().multiply(new DOMMatrix([c * k, q * k, -q * k, c * k, ox, oy]))); g.globalAlpha = .3; try { g.drawImage(Land.pic(), o.x - o.half, o.z - o.half, o.half * 2, o.half * 2); } catch { } g.restore(); } else { g.fillStyle = 'rgba(120,140,140,.16)'; g.strokeStyle = 'rgba(160,184,184,.4)'; for (const m of W.isl) { const u = m.userData, [x, y] = this.p(u.x, u.z); g.beginPath(); for (let i = 0; i < 40; i++) { const b = i / 40 * TAU, r = u.r * .74 * k * (1 + .06 * Math.sin(b * 3 + u.r) + .03 * Math.sin(b * 7)), X = x + Math.cos(b) * r, Y = y + Math.sin(b) * r / (u.e || 1); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath(); g.fill(); g.stroke(); } }
-      g.restore(); } };
-  }
-  // 名札の置き場：記号とほかの名札に重ならない側を選ぶ。N は { t, x, y, r 記号の半径, z 字の大きさ, b 太さ, pf 先に試す側 }。返すのは、左端と字の下端
-  function lay(N, x0, y0, x1, y1) {
-    const B = N.map(n => [n.x - n.r, n.y - n.r, n.x + n.r, n.y + n.r]), over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-    return N.map((n, i) => {
-      if (!n.t) return null; const W1 = wd(n.t, n.z, n.b || 400), H = n.z * s * .56, d = n.r + 4 * s, P = [[n.x + d, n.y], [n.x - d - W1, n.y], [n.x - W1 / 2, n.y - d - H * .8], [n.x - W1 / 2, n.y + d + H * .8], [n.x + d * .75, n.y - d * .95], [n.x + d * .75, n.y + d * .95], [n.x - d * .75 - W1, n.y - d * .95], [n.x - d * .75 - W1, n.y + d * .95]]; let b = null, m = 1e18;
-      P.forEach(([x, y], j) => { const R = [x - 2 * s, y - H, x + W1 + 2 * s, y + H]; let q = j * 3 - (n.pf === j ? 40 : 0); B.forEach((o, k) => { if (k !== i) q += over(R, o) * 5; }); q += (Math.max(0, x0 - R[0]) + Math.max(0, R[2] - x1) + Math.max(0, y0 - R[1]) + Math.max(0, R[3] - y1)) * 90; if (q < m) { m = q; b = [x, y, R]; } }); B.push(b[2]); return [b[0], b[1] + n.z * s * .36];
-    });
-  }
-  // 上の帯：名前と、右端の 1 行
-  function top(n, d, r) { const y = 23 * s; g.font = `600 ${19 * s}px C,L,J,sans-serif`; g.textAlign = 'left'; g.fillStyle = C.tx; g.fillText(n, X0, y); const a = X0 + g.measureText(n).width + 11 * s; tx(d, a, y - 1 * s, C.mu, 11); if (r) tx(r, X1, y - 1 * s, C.tx, 11, 'right'); ln(X0, 32 * s, X1, 32 * s); }
-  let X0 = 18, X1 = 0; const bar = (x, y, t, W1 = 62) => { ln(x, y, x + W1 * s, y, 'rgba(150,186,196,.22)', 2); ln(x, y, x + W1 * s * clamp(t, 0, 1), y, C.ac, 2); };
-  // 行が出るたびに、計器の音を小さく鳴らす
-  const beep = (X, n, f = 1650) => { if ((X.bn || 0) < n) { X.bn = n; Snd.blip(f, .028, .035); } };
-
-  // ───────── TOT：攻撃計画。各艦の発射時刻をずらし、全弾を同じ時刻に着ける
-  function tot(R) {
-    const G = R.tg, gx = Battle.TX(G), gz = Battle.TZ(G), L = R.plan.slice().sort((a, b) => a.t - b.t), nm = G.n || '敵艦', own = K.P, be = Math.atan2(gz - own.z, gx - own.x), sum = L.reduce((n, q) => n + q.v, 0), t1 = K.B.t + R.T; let LB = null, lk = '';
-    return (t, X) => {
-      const u = X.t, wide = land, mx = wide ? w * .585 : w, my = wide ? h - 14 * s : h * .5, M = chart([[gx, gz], ...L.map(q => [q.x, q.z])], X0, 40 * s, mx - 8 * s, my), q0 = M.p(gx, gz), a0 = sm(0, .25, u); if (lk !== (lk = w + ',' + h)) LB = lay([{ t: nm, x: q0[0], y: q0[1], r: 8.5 * s, z: 10.5, b: 500, pf: 2 }, ...L.map(q => { const [x, y] = M.p(q.x, q.z); return { t: q.n, x, y, r: (q.a === own ? 8 : 6.5) * s, z: 10, pf: x > q0[0] - 4 * s ? 0 : 1 }; })], X0, 38 * s, mx - 4 * s, my - 16 * s); g.globalAlpha = a0; M.back();
-      { const e = NM / 2 * M.k, y = my - 9 * s; ln(X0, y, X0 + e, y, C.mu); ln(X0, y - 3 * s, X0, y + 3 * s, C.mu); ln(X0 + e, y - 3 * s, X0 + e, y + 3 * s, C.mu); tx('0.5 NM', X0 + e + 5 * s, y + 3.4 * s, C.mu, 9.5); }
-      const run = clamp((u - 1.05) / .85, 0, 1) * R.T; L.forEach((q, i) => {
-        const [x, y] = M.p(q.x, q.z), dx = q0[0] - x, dy = q0[1] - y, bd = (i % 2 ? .15 : -.15) * (q.air ? .35 : 1), cx = (x + q0[0]) / 2 - dy * bd, cy = (y + q0[1]) / 2 + dx * bd, at = k => [(1 - k) * (1 - k) * x + 2 * k * (1 - k) * cx + k * k * q0[0], (1 - k) * (1 - k) * y + 2 * k * (1 - k) * cy + k * k * q0[1]], dr = sm(.25 + i * .07, .8 + i * .07, u), v = clamp((run - q.t) / Math.max(.1, R.T - q.t), 0, 1);
-        g.strokeStyle = 'rgba(169,211,220,.42)'; g.lineWidth = 1 * s; g.setLineDash([4 * s, 3 * s]); g.beginPath(); for (let j = 0; j <= 24 * dr; j++) { const p = at(j / 24); j ? g.lineTo(...p) : g.moveTo(...p); } g.stroke(); g.setLineDash([]); if (v > 0) { g.strokeStyle = C.ac; g.lineWidth = 1.6 * s; g.beginPath(); for (let j = 0; j <= 24; j++) { const p = at(j / 24 * v); j ? g.lineTo(...p) : g.moveTo(...p); } g.stroke(); const p = at(v); g.fillStyle = C.tx; g.fillRect(p[0] - 1.8 * s, p[1] - 1.8 * s, 3.6 * s, 3.6 * s); }
-        sym(x, y, q.air ? 'fa' : 'f', C.ac, q.a === own ? 8 : 6.5); tx(q.n, ...LB[i + 1], C.ac, 10);
-      });
-      const hot = u > 1.88 && (u * 12 | 0) % 2 === 0; sym(q0[0], q0[1], 'e', hot ? '#fff' : C.en, 8.5, 1.8); tx(nm, ...LB[0], C.en, 10.5, 'left', 500); g.globalAlpha = 1;
-      top('TOT', '同時弾着射撃', `目標　${nm}　方位 ${d3(be)}　${(hyp(gx - own.x, gz - own.z) / NM).toFixed(2)} NM`);
-      const x = wide ? mx + 6 * s : X0, W1 = X1 - x, y0 = (wide ? 52 : my / s + 22) * s, H = 19.5 * s, c1 = x + W1 * .33, c2 = x + W1 * .77; tx('攻撃艦', x, y0, C.mu, 10); tx('弾種', c1, y0, C.mu, 10); tx('発数', c2, y0, C.mu, 10, 'right'); tx('発射', X1, y0, C.mu, 10, 'right'); ln(x, y0 + 6 * s, X1, y0 + 6 * s);
-      const N = Math.min(L.length, wide ? 10 : 12); for (let i = 0; i < N; i++) { const q = L[i], a = sm(.28 + i * .075, .38 + i * .075, u); if (a <= 0) break; if (a > .5) beep(X, i + 1); const y = y0 + (i + 1) * H, go = run >= q.t && u > 1.05; g.globalAlpha = a; tx(cutTo(q.n, 11.5, c1 - x - 6 * s), x, y, go ? C.ac : C.tx, 11.5); tx(cutTo(q.w, 11, c2 - c1 - 34 * s), c1, y, C.tx, 11); tx(String(q.v), c2, y, C.tx, 12, 'right', 500); tx(clk(t1 - Math.max(0, R.T - q.t)), X1, y, go ? C.ye : C.tx, 11.5, 'right', 500); g.globalAlpha = 1; }
-      const y = y0 + (N + 1) * H + 3 * s; if (u > .95) { ln(x, y - H + 7 * s, X1, y - H + 7 * s); tx('計', x, y, C.mu, 11); tx(String(sum), c2, y, C.tx, 12.5, 'right', 500); }
-      const yb = h - (wide ? 24 : 34) * s; tx('弾着', x, yb, C.mu, 11); tx(clk(t1), X1, yb, C.tx, 23, 'right', 500); bar(x, yb + 9 * s, u / X.T, W1 / s); if (u > X.T - .13) { g.fillStyle = `rgba(0,0,0,${(u - X.T + .13) / .13})`; g.fillRect(0, 0, w, h); }
-    };
-  }
-
-  // ───────── AW AUTO：脅威の順位と、目標の割り当て
-  function aaw(Q, D, arm, nm, wn) {
-    const P = K.P, L = D.map((m, i) => { const x = m.x, z = m.z, d = hyp(x - P.x, z - P.z), v = m.k === 'a' ? hyp(m.vx || 0, m.vz || 0) || 180 : m.vv || m.v || 220; return { m, x, z, d, v, s: d / v, tn: m.tn ??= (K.B.tn = (K.B.tn || 4010) + 1), air: m.k === 'a' }; }).sort((a, b) => a.s - b.s); L.forEach((q, i) => { q.a = arm[i % Math.max(1, arm.length)] || P; }); const Rm = Math.max(1500, ...L.map(q => q.d)) * 1.06; let LB = null, lk = '';
-    return (t, X) => {
-      const u = X.t, wide = land, mx = wide ? w * .52 : w, my = wide ? h - 12 * s : h * .5, a = Math.min(mx - X0, my - 40 * s) / 2, cx = (X0 + mx) / 2 - (wide ? 6 * s : 0), cy = (40 * s + my) / 2, k = (a - 12 * s) / Rm, nr = (K.M.nr || 0) / 57.2958, c = Math.cos(nr), q0 = Math.sin(nr), p = (x, z) => { const X9 = x - P.x, Z9 = z - P.z; return [cx + (X9 * c - Z9 * q0) * k, cy + (X9 * q0 + Z9 * c) * k]; };
-      const AR = arm.filter(a => a !== P); if (lk !== (lk = w + ',' + h)) LB = lay([{ x: cx, y: cy, r: 7.5 * s }, ...AR.map(a => { const [x, y] = p(a.x, a.z); return { t: nm(a), x, y, r: 5.5 * s, z: 9.5, pf: 0 }; }), ...L.map((q, i) => { const [x, y] = p(q.x, q.z); return { t: i < 7 ? String(q.tn) : '', x, y, r: 6 * s, z: 9, pf: 4 }; })], X0, 38 * s, mx - 2 * s, my);
-      g.globalAlpha = sm(0, .25, u); g.strokeStyle = C.gd; g.lineWidth = 1; for (let r = NM / 2; r < Rm * 1.1; r += NM / 2) { g.beginPath(); g.arc(cx, cy, r * k, 0, TAU); g.stroke(); tx((r / NM).toFixed(1), cx + 3 * s, cy - r * k + 11 * s, 'rgba(141,154,157,.65)', 9); } for (let i = 0; i < 12; i++) { const b = i / 12 * TAU, r = Rm * k; ln(cx + Math.cos(b) * r * .96, cy + Math.sin(b) * r * .96, cx + Math.cos(b) * r, cy + Math.sin(b) * r, C.ln); }
-      const sw = u * 5.2 % TAU; g.strokeStyle = 'rgba(169,211,220,.32)'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(sw) * Rm * k, cy + Math.sin(sw) * Rm * k); g.stroke();
-      L.forEach((q, i) => { const e = sm(.12 + i * .03, .3 + i * .03, u), [x, y] = p(q.x, q.z), [ox, oy] = p(P.x, P.z), l = hyp(ox - x, oy - y) || 1, on = u > 1.2 + i * .05; if (e <= 0) return; g.globalAlpha = e; if (on) { const [ax, ay] = p(q.a.x, q.a.z), v = sm(1.2 + i * .05, 1.42 + i * .05, u); ln(ax, ay, mix(ax, x, v), mix(ay, y, v), 'rgba(169,211,220,.55)', 1 * s); } ln(x, y, x + (ox - x) / l * 17 * s, y + (oy - y) / l * 17 * s, C.en, 1.2 * s); sym(x, y, 'ea', on ? '#fff' : C.en, 6); if (i < 7) tx(String(q.tn), ...LB[AR.length + 1 + i], C.en, 9); g.globalAlpha = 1; });
-      AR.forEach((a, i) => { const [x, y] = p(a.x, a.z); sym(x, y, 'f', C.ac, 5.5); tx(nm(a), ...LB[i + 1], C.ac, 9.5); }); sym(cx, cy, 'f', C.tx, 7.5); g.globalAlpha = 1;
-      top('AW AUTO', '全艦自動交戦', `目標 ${L.length}　対空可動 ${arm.length} 隻`);
-      const x = wide ? mx + 6 * s : X0, W1 = X1 - x, y0 = (wide ? 52 : my / s + 22) * s, H = 19 * s, cl = [x, x + W1 * .27, x + W1 * .42, x + W1 * .57, x + W1 * .64], hd = ['目標', '方位', '距離', '秒', '割当']; hd.forEach((n, i) => tx(n, cl[i], y0, C.mu, 10, i && i < 4 ? 'right' : 'left')); tx('状態', X1, y0, C.mu, 10, 'right'); ln(x, y0 + 6 * s, X1, y0 + 6 * s);
-      const N = Math.min(L.length, Math.floor((h - y0 - 34 * s) / H)); for (let i = 0; i < N; i++) { const q = L[i]; if (u < .22 + i * .055) break; beep(X, i + 1, 1900); const y = y0 + (i + 1) * H, on = u > 1.2 + i * .05; tx(String(q.tn), cl[0], y, C.tx, 12, 'left', 500); tx(d3(Math.atan2(q.z - P.z, q.x - P.x)), cl[1], y, C.tx, 12, 'right'); tx((q.d / NM).toFixed(1), cl[2], y, C.tx, 12, 'right'); tx(q.s.toFixed(0), cl[3], y, q.s < 8 ? C.en : C.tx, 12, 'right', 500); if (u > .75 + i * .04) tx(cutTo(nm(q.a), 11, X1 - cl[4] - 34 * s), cl[4], y, C.ac, 11); tx(on ? '交戦' : '追尾', X1, y, on ? C.ye : C.mu, 11, 'right'); }
-      const yb = h - 15 * s; if (L.length > N) tx(`ほか ${L.length - N}`, x, yb, C.mu, 10.5); bar(X1 - 90 * s, yb - 3 * s, u / X.T, 90); if (u > X.T - .13) { g.fillStyle = `rgba(0,0,0,${(u - X.T + .13) / .13})`; g.fillRect(0, 0, w, h); }
-    };
-  }
-
-  // ───────── HATS：受波の履歴（方位と時間）と、目標の動きの解析
-  let WF = null; function fall(b0, dr) {
-    // 横が方位、縦が時間。雑音の上に、目標の線と、ほかの船の線を引く
-    const a = 240, b = 230, c = WF ||= document.createElement('canvas'); c.width = a; c.height = b; const q = c.getContext('2d'), I = q.createImageData(a, b), D = I.data, col = Array.from({ length: a }, (_, i) => .5 + .5 * Math.sin(i * .21) * Math.sin(i * .047 + 1)); for (let y = 0; y < b; y++) { const t = (y - 50) / 170, x0 = (b0 / 360 + dr * Math.max(0, t) + .006 * Math.sin(t * 9)) * a, x1 = (((b0 + 118) % 360) / 360 + .05 * t) * a, x2 = (((b0 + 231) % 360) / 360 - .03 * t) * a; for (let x = 0; x < a; x++) { const df = m => { let d = Math.abs(x - m); d = Math.min(d, a - d); return d; }; let v = .1 * col[x] + Math.random() * .24; v += .95 * Math.exp(-((df(x0) / 1.5) ** 2)) * (.62 + .38 * Math.random()) + .34 * Math.exp(-((df(x1) / 2.4) ** 2)) * Math.random() + .28 * Math.exp(-((df(x2) / 1.3) ** 2)); v = clamp(v, 0, 1); const i = (y * a + x) * 4; D[i] = 8 + v * v * 200; D[i + 1] = 20 + v * 176; D[i + 2] = 22 + v * 158; D[i + 3] = 255; } } q.putImageData(I, 0, 0); return c;
-  }
-  function hat(Q, H, nm) {
-    const P = K.P, u0 = Q.u, be = Math.atan2(u0.ez - P.z, u0.ex - P.x), b0 = deg(be), D = hyp(u0.ex - P.x, u0.ez - P.z), img = fall(b0, .07), kt = clamp(Math.abs(u0.v || 9) / 1.45, 4, 24), hd = deg(u0.h), dp = Math.max(30, u0.dp || 70) * 1.6, J = Array.from({ length: 6 }, () => Math.random() * 2 - 1), pk = [92, 148, 215].map((f, i) => [f / 400, [.95, .6, .44][i]]);
-    return (t, X) => {
-      const u = X.t, wide = land, mx = wide ? w * .56 : X1, y0 = 42 * s, hh = wide ? h * .5 : h * .28, W1 = mx - X0 - (wide ? 10 * s : 0), ap = sm(0, .22, u); g.globalAlpha = ap; g.imageSmoothingEnabled = true; g.drawImage(img, 0, clamp(50 - u * 18, 0, 50), 240, 170, X0, y0, W1, hh); g.strokeStyle = C.ln; g.lineWidth = 1; g.strokeRect(X0 + .5, y0 + .5, W1, hh); for (let i = 0; i <= 6; i++) tx(String(i * 60).padStart(3, '0'), X0 + W1 * i / 6, y0 + hh + 13 * s, C.mu, 9.5, i ? i === 6 ? 'right' : 'center' : 'left');
-      const xm = X0 + W1 * b0 / 360, lk = sm(.35, .62, u); g.globalAlpha = lk; ln(xm, y0, xm, y0 + hh, 'rgba(220,181,102,.85)', 1.2 * s); tx(`方位 ${d3(be)}`, clamp(xm + 6 * s, X0, mx - 70 * s), y0 + 15 * s, C.ye, 11, 'left', 500); g.globalAlpha = ap; if (u > .4) beep(X, 1, 720);
-      // 周波数の分布
-      const ys = y0 + hh + 24 * s, hs = (wide ? h - 16 * s : h * .5) - ys; ln(X0, ys + hs, X0 + W1, ys + hs); g.strokeStyle = 'rgba(169,211,220,.75)'; g.lineWidth = 1 * s; g.beginPath(); const N = 150; for (let i = 0; i <= N; i++) { const f = i / N; let v = .13 + .12 * Math.exp(-f * 4) + .1 * Math.abs(Math.sin(i * 12.9898 + (u * 20 | 0) * 7.1) * 43.7 % 1); for (const [c, m] of pk) v += m * lk * Math.exp(-(((f - c) / .006) ** 2)); const y = ys + hs - clamp(v, 0, 1.05) * hs * .86; i ? g.lineTo(X0 + W1 * f, y) : g.moveTo(X0, y); } g.stroke(); for (const [c] of pk) if (lk > .5) { ln(X0 + W1 * c, ys, X0 + W1 * c, ys + 5 * s, C.ye, 1.4 * s); } tx('Hz', X0 + W1, ys + 10 * s, C.mu, 9.5, 'right'); g.globalAlpha = 1;
-      top('HATS', 'ヘリコプター対潜攻撃', `目標　${u0.n || '潜水艦'}`);
-      // 目標の動き：値が揺れながら決まる
-      const x = wide ? mx + 6 * s : X0, y1 = (wide ? 54 : h * .5 / s + 24) * s, HR = 21 * s, set = i => sm(.55 + i * .13, 1.05 + i * .16, u), jt = (v, r, i) => v + J[i] * r * (1 - set(i)) + (set(i) < 1 ? Math.sin(u * 31 + i * 2) * r * .12 : 0), row = [['種別', u > .55 ? '潜水艦' : '解析中', ''], ['距離', (Math.max(.1, jt(D / NM, .5, 0))).toFixed(2), 'NM'], ['針路', String(Math.round((jt(hd, 60, 1) + 720) % 360)).padStart(3, '0'), '度'], ['速力', Math.max(1, jt(kt, 7, 2)).toFixed(1), 'kt'], ['深度', String(Math.round(Math.max(20, jt(dp, 70, 3)))), 'm']];
-      tx('目標運動解析', x, y1 - 2 * s, C.mu, 10); tx(u > 1.62 ? '完了' : '計算中', X1, y1 - 2 * s, u > 1.62 ? C.ye : C.mu, 10, 'right'); ln(x, y1 + 5 * s, X1, y1 + 5 * s); row.forEach(([n, v, q], i) => { const y = y1 + (i + 1) * HR; tx(n, x, y, C.mu, 11); const e = q ? wd(q, 10) + 4 * s : 0; if (q) tx(q, X1, y, C.mu, 10, 'right'); tx(v, X1 - e, y, i && set(i - 1) >= 1 || !i && u > .55 ? C.tx : 'rgba(230,233,229,.55)', 13, 'right', 500); if (i && set(i - 1) >= 1) beep(X, i + 1, 1500); });
-      // 投下の位置：目標を両側から挟む
-      const cx = (x + X1) / 2, cy = (y1 + 5.6 * HR + h - 12 * s) / 2, r = Math.min((X1 - x) * .42, (h - y1 - 5.6 * HR - 12 * s) * .42), v = sm(1.15, 1.6, u), nr = (K.M.nr || 0) / 57.2958; g.globalAlpha = v; sym(cx, cy, 'eu', C.en, 7.5, 1.8); const hx = u0.h + nr; ln(cx, cy, cx + Math.cos(hx) * 20 * s, cy + Math.sin(hx) * 20 * s, C.en, 1.4 * s); H9(H, u0).forEach(([a, n]) => { const b = a + nr, X9 = cx + Math.cos(b) * r, Y9 = cy + Math.sin(b) * r, e = sm(1.4, 1.95, u); g.setLineDash([4 * s, 3 * s]); ln(X9, Y9, mix(X9, cx, e * .86), mix(Y9, cy, e * .86), C.ac, 1.2 * s); g.setLineDash([]); sym(X9, Y9, 'fa', C.ac, 6.5); tx(nm(n), clamp(X9, x + 26 * s, X1 - 26 * s), Y9 + (Math.sin(b) > 0 ? 18 : -11) * s, C.ac, 9.5, 'center'); }); g.globalAlpha = 1;
-      if (u > X.T - .13) { g.fillStyle = `rgba(0,0,0,${(u - X.T + .13) / .13})`; g.fillRect(0, 0, w, h); }
-    };
-  }
-  const H9 = (H, u) => H.map((q, i) => [Math.atan2(q.gz - u.ez, q.gx - u.ex), i]);
+  let X0 = 18, X1 = 0;
 
   // ───────── 水中：短魚雷が、下から潜水艦へ寄っていく
   // 色でなく、音の跳ね返りの強さを描く（面が向いているほど、近いほど強い）。粒立ちと走査は sensor.js が掛ける
@@ -155,16 +72,21 @@ const Film = (() => {
     const r = c.r && c.r(); if (r) { const m = /^(\D+?)\s*([\d.]+)\s*(\D*)$/.exec(r); if (m) { ot(m[3], X1, y1, 11, 'right', 500); const a = m[3] ? wd(m[3], 11) + 4 * s : 0; ot(m[2], X1 - a, y1, 25, 'right', 600); ot(m[1], X1, y1 - 23 * s, 11, 'right', 500); } else ot(r, X1, y1, 13, 'right'); }
   }
 
+  // 次のカットの字を、コンソールの主画面に開いた窓の中へ描く（conui.js）。画面に出る時と同じ並びを、縮めて写す
+  function inset(c, x, y, a, b, X) { if (!X || !X.sn) return; const g0 = g; g = c; c.save(); c.translate(x, y); c.scale(a / w, b / h); osd(X, X.sn); c.restore(); g = g0; }
+
   // ───────── 毎フレーム：いまのカットの絵
   let cg = null, Y0 = 0, Y1 = 0;
   function frame(X, W1, H1, dt = 0) {
     cv ||= document.getElementById('spv'); w = W1; h = H1; land = w > h; s = land ? Math.min(w / 675, h / 390, 1.9) : Math.min(w / 390, h / 640, 1.9); const cs = getComputedStyle(document.documentElement), px = n => parseFloat(cs.getPropertyValue(n)) || 0; X0 = 18 * s + px('--sl'); X1 = w - 18 * s - px('--sr'); Y0 = 10 * s + px('--st'); Y1 = 14 * s + px('--sb');
-    const q = X && (X.o2 ? X.sp ||= { k: X.con && Con.ready(w / h) ? 'con' : 'crt', hz: 12 } : X.sn), go = q && !(X.t < X.dk), vis = go && q.k === 'vis'; W.film = vis ? Sensor.calm < 1 ? .5 : 1 : 0; if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
-    Sensor.set(go && !vis ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con') return; if (X.o2) { c.fillStyle = C.bg; c.fillRect(0, 0, w, h); W.cam.updateMatrixWorld(); X.o2(X.t, X); } else { W.cam.updateMatrixWorld(); osd(X, q); } });
+    const q = X && (X.o2 ? X.sp ||= { k: Con.ready(w / h) ? 'con' : 'crt', hz: 24, X } : X.sn), go = q && !(X.t < X.dk), vis = go && q.k === 'vis'; W.film = vis ? Sensor.calm < 1 ? .5 : 1 : 0; if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
+    // コンソールの主画面へ飛び込み終わる所で、次のカットの字を重ね始める
+    const nx = go && X.o2 && q.k === 'con' && X.t - (X.dk || 0) > Con.T - .05 && X.nx?.sn?.k === 'vis' ? X.nx : null;
+    Sensor.set(go && !vis ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con' && Con.any) return; /* コンソールの途中で素材が消えたら（GPU の中身が失われた時など）、読み直すまで、代わりの画面の中身を描く */ if (X.o2) X.o2.page(c, w, h, X.t - (X.dk || 0)); else { W.cam.updateMatrixWorld(); osd(X, q); } });
     if (res && X) { res.t -= dt; res.u += dt; if (res.t <= 0) res = null; }
-    const on = vis || !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
+    const on = vis || nx || !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
     const r = Math.min(devicePixelRatio || 1, S.gq ? 2 : 1.5), a = Math.round(w * r), b = Math.round(h * r); if (cv.width !== a) cv.width = a; if (cv.height !== b) cv.height = b; g = cg ||= cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.textBaseline = 'alphabetic'; g.lineJoin = 'miter'; g.globalAlpha = 1; g.setLineDash([]);
-    if (vis) { W.cam.updateMatrixWorld(); osd(X, q); } else if (res) tally(null, dt); if (fl > .01) { g.fillStyle = `rgba(255,250,238,${Math.min(.92, fl)})`; g.fillRect(0, 0, w, h); fl *= Math.exp(-Math.max(dt, .016) * 11); if (fl < .02) fl = 0; }
+    if (vis) { W.cam.updateMatrixWorld(); osd(X, q); } else if (nx) osd(nx, nx.sn); else if (res) tally(null, dt); if (fl > .01) { g.fillStyle = `rgba(255,250,238,${Math.min(.92, fl)})`; g.fillRect(0, 0, w, h); fl *= Math.exp(-Math.max(dt, .016) * 11); if (fl < .02) fl = 0; }
   }
-  return { tot, aaw, hat, deep, want, frame, clk, result, get busy() { return !!res; }, flash: v => { if (Sensor.on) Sensor.burn(v * 1.5); else fl = Math.max(fl, v); }, reset() { fl = W.film = 0; res = null; Sensor.set(null, 1, 1, 9); if (cv) cv.hidden = true; }, sea3 };
+  return { inset, deep, want, frame, clk, result, get busy() { return !!res; }, flash: v => { if (Sensor.on) Sensor.burn(v * 1.5); else fl = Math.max(fl, v); }, reset() { fl = W.film = 0; res = null; Sensor.set(null, 1, 1, 9); if (cv) cv.hidden = true; }, sea3 };
 })();

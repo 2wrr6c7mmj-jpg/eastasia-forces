@@ -428,10 +428,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 ==============================
-Console footage (m/con-l.bin, m/con-p.bin)
+Console pictures (m/con-l.bin, m/con-p.bin)
 
-Rendered for this game with Blender. The console, its markings and its displays are fictional.
-The hands and figures start from "Human Base Meshes" by Blender Studio and community contributions, released under CC0 (https://www.blender.org/download/demo-files/).
+Rendered for this game with Blender. The console and its markings are fictional and do not depict a real system.
 The lettering in the pictures was drawn with these fonts. The font files themselves are not included in this game.
-Routed Gothic - Copyright (c) 2017, Darren Embry (https://webonastick.com/), with Reserved Font Name Routed Gothic. SIL Open Font License 1.1.
+Barlow Condensed - Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). SIL Open Font License 1.1.
 Kosugi Maru - Copyright 2010 The Kosugi Maru Project Authors (https://github.com/googlefonts/kosugi-maru). Apache License 2.0.
