@@ -39,6 +39,10 @@ test('目の動きは、途中で飛ばない', () => {
   for (const r of [TALL, WIDE]) { const js = json(r < 1 ? 'p' : 'l'); let was = null; for (let t = 0; t <= C.T; t += 1 / 60) { const e = C.pose(js, t, r, 1); assert.ok([...e.p, ...e.at, ...e.up, e.fov].every(Number.isFinite), `${t} 秒`); if (was) assert.ok(Math.hypot(...sub([...e.p], was)) < .05, `${r}：${t.toFixed(2)} 秒で ${Math.hypot(...sub([...e.p], was)).toFixed(3)} m 動く`); was = [...e.p]; } }
 });
 
+test('端末が「視差効果を減らす」の時は、主画面へ飛び込まない', () => {
+  for (const r of [TALL, WIDE]) { const js = json(r < 1 ? 'p' : 'l'), go = c => Math.hypot(...sub([...C.pose(js, C.T - .01, r, c).p], [...C.pose(js, C.DIVE, r, c).p])); assert.ok(go(1) > .2, `${r}：ふつうの設定で ${go(1).toFixed(3)} m しか寄らない`); assert.ok(go(.3) < .01, `${r}：減らす設定でも ${go(.3).toFixed(3)} m 寄る`); }
+});
+
 test('灯りが点いてから飛び込むまで、絵の無い所が見えない', () => {
   // 画面の端を通る線が当たる面を探し、そこが、描いた絵の中に入っているかを見る
   for (const r of [.46, TALL, .75, 1.33, WIDE, 2.17]) {
