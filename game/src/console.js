@@ -68,7 +68,8 @@ vec3 B=texture2D(b,v).rgb,C=texture2D(b2,v).rgb;c=mix(c,C*1.05,soft);c+=B*.16+C*
     const S0 = new Q3.Scene(), C0 = new Q3.OrthographicCamera(-1, 1, 1, -1, 0, 1), m0 = new Q3.Mesh(new Q3.PlaneGeometry(2, 2)); m0.frustumCulled = false; S0.add(m0); const go = (m, t) => { m0.material = m; W.R.setRenderTarget(t); W.R.render(S0, C0); };
     const S1 = new Q3.Scene(), C1 = new Q3.PerspectiveCamera(50, 1, .012, 12), m1 = new Q3.Mesh(new Q3.BufferGeometry(), desk); m1.frustumCulled = false; S1.add(m1);
     const page = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = new Q3.CanvasTexture(c); x.generateMipmaps = true; x.minFilter = Q3.LinearMipmapLinearFilter; x.anisotropy = 4; return { c, g: c.getContext('2d', { alpha: false }), x }; };
-    G = { u, desk, pk, bl, fin, go, S1, C1, m1, A: page(ConUI.MW, ConUI.MH), P: page(ConUI.SW, ConUI.SH), cam: new Q3.PerspectiveCamera(), key: '', ut: -9 }; u.tM.value = G.A.x; u.tS.value = G.P.x; return G;
+    G = { u, desk, pk, bl, fin, go, S1, C1, m1, A: page(ConUI.MW, ConUI.MH), P: page(ConUI.SW, ConUI.SH), cam: new Q3.PerspectiveCamera(), key: '', ut: -9 }; u.tM.value = G.A.x; u.tS.value = G.P.x;
+    W.R.domElement.addEventListener('webglcontextrestored', () => { for (const k in B) delete B[k]; }); return G; // GPU の中身が失われて戻ると、上げた絵も消えている（ほかのアプリから戻った時など）。元の絵は閉じてあるので、捨てて、次の want で読み直す
   }
   // 絵を 1 枚、GPU へ上げる。明るさだけの 4 枚は、1 枚の 4 つの色に詰める。終わったら、面を組む
   function lift(q) {

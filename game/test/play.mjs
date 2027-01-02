@@ -507,6 +507,15 @@ const PLAY = {
     };
     let p = await open(390, 675, {tut: 1, all: 1}); await p.ev('UI.sortie(2,30),0'); await battle(p, SHIP, '作戦 30');
     await load(p);
+    // ほかのアプリから戻った時などに、GPU の中身が失われて、作り直しになる事がある（ゲームは中断の窓を出す）。素材を読み直して、そのあとの 1 枚目も同じに出る
+    await p.run(() => { const x = W.R.getContext().getExtension('WEBGL_lose_context'), f = W.onLost; window.__gl = 0; W.onLost = v => { f(v); if (!v) { window.__gl = 1; W.onLost = f; } }; x.loseContext(); setTimeout(() => x.restoreContext(), 300); });
+    await p.until('window.__gl', 'GPU の中身の作り直し', 90); await dlg(p, '中断'); await p.tap('#dbox', '再開'); await shut(p); await p.ev('UI.stopLoop()'); await load(p);
+    // 主画面の目標の札：いちばん長い敵の名前でも、8 方位と遠近のどこにいても、海図の中に収まる（右の表・下の帯・枠の外に隠れない）
+    const hid = await p.run(() => {
+      const P = Battle.P, C = CanvasRenderingContext2D.prototype, f = C.fillText, g = Object.assign(document.createElement('canvas'), {width: ConUI.MW, height: ConUI.MH}).getContext('2d'), n = 'クレリン級電磁砲搭載艦', o = []; let at; C.fillText = function (t, x, y, ...r) { if (t === n) at = [x, y, this.measureText(t).width].map(Math.round); return f.call(this, t, x, y, ...r); };
+      try { for (const D of [900, 4100]) for (let d = 0; d < 8; d++) { at = null; const a = d * Math.PI / 4 + .2; ConUI.tot({tg: {k: 's', n, x: P.x + Math.cos(a) * D, z: P.z + Math.sin(a) * D}, tot: Battle.B.t + 8, T: 6.6, plan: [{a: P, x: P.x, z: P.z, n: 'まや', w: '17 式対艦誘導弾', v: 8, t: 0}]}).main(g, 1.7, [0, 0, 1, 1], false, null); if (!at || at[0] < 4 || at[0] + at[2] > 648 || at[1] < 85 || at[1] > 640) o.push(`${D} m・${d * 45} 度（${at}）`); } } finally { C.fillText = f; } return o;
+    });
+    if (hid.length) throw new Error(`TOT の主画面で、目標の名前が海図からはみ出す：${hid.join('、')}`);
     if (!await near(p, 'tot')) throw new Error('TOT を使う相手が来ない'); await go(p, 'tot'); await reel(p, false); out.push(done(await watch(p), 'tot', ['命中']));
     // 映像は、画面に触れると終わる。その後も攻撃は続き、結果が出る
     if (!await near(p, 'tot')) throw new Error('2 度目の TOT を使う相手が来ない'); await go(p, 'tot'); await p.ev('T$.pass(1),0'); if (!await p.ev('!!Battle.B.ins')) throw new Error('TOT の映像が始まらない'); await p.finger('touchStart', [195, 250]); await p.finger('touchEnd'); if (await p.ev('!!Battle.B.ins')) throw new Error('映像が、画面に触れても終わらない'); done(await watch(p), 'tot', null);
