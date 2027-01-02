@@ -31,8 +31,8 @@ const Con = (() => {
   const fovOf = r => r < 1 ? 2 * Math.atan(.2936 / r) : 2 * Math.atan(Math.min(.43, .79 / r));
   // t 秒の目の位置・見る点・上の向き。初めは手元を見ていて、目を上げながら前へ寄り、最後は窓の四隅が画面の四隅に重なる所まで飛び込む
   function pose(js, t, r, calm = 1) {
-    const M = js.M ||= face(js), fv = fovOf(r), v = win(M, r), a = out(t / .62), b = sm(.3, GO, t), D0 = len(sub(M.c, js.eye)), d = uni(js.dir), rt = uni([-d[2], 0, d[0]]), up = [0, 1, 0];
-    let p = add(js.eye, d, .17 * b), at = add(add(js.eye, d, D0), up, mix(r < 1 ? -.075 * clamp((r - .4) / .12, 0, 1) : -.06, r < 1 ? .01 : .035, a) + .03 * b); p = add(add(p, rt, Math.sin(t * 1.5 + .4) * .0042 * calm + (1 - a) * -.03), up, Math.sin(t * 2.1) * .003 * calm + (1 - a) * .012); let U = add(up, rt, (Math.sin(t * 1.2 + 1) * .007 + (1 - a) * .03) * calm);
+    const M = js.M ||= face(js), fv = fovOf(r), v = win(M, r), a = out(t / .62), b = sm(.3, GO, t), D0 = len(sub(M.c, js.eye)), d = uni(js.dir), rt = uni([-d[2], 0, d[0]]), up = [0, 1, 0], ta = clamp((r - .4) / .12, 0, 1); // ta：とても縦に長い画面では、絵の上下に余りが無いので、目の上げ下げを小さくする
+    let p = add(js.eye, d, .17 * b), at = add(add(js.eye, d, D0), up, (mix(r < 1 ? -.075 : -.06, r < 1 ? .01 : .035, a) + .03 * b) * ta); p = add(add(p, rt, Math.sin(t * 1.5 + .4) * .0042 * calm + (1 - a) * (r < 1 ? -.008 : -.03)), up, Math.sin(t * 2.1) * .003 * calm + (1 - a) * .012); let U = add(up, rt, (Math.sin(t * 1.2 + 1) * .007 + (1 - a) * (r < 1 ? .016 : .03)) * calm);
     if (t > GO) { const h = t - GO, k = Math.exp(-h * 15) * calm; p = add(p, up, -Math.sin(h * 62) * .006 * k); at = add(at, up, Math.sin(h * 50) * .012 * k); U = add(U, rt, Math.sin(h * 44) * .02 * k); }
     if (t > DIVE) { const u = clamp((t - DIVE) / (T - DIVE), 0, 1), e = u * u * (1.9 - .9 * u), De = (v[3] - v[1]) * M.h / 2 / Math.tan(fv / 2), D = D0 * .84 * Math.pow(De / (D0 * .84), e), s = sm(0, .62, u); at = lerp(at, M.c, s); const q = uni(lerp(uni(sub(p, at)), M.n, s)); p = add(at, q, mix(len(sub(p, at)), D, sm(0, .2, u))); U = lerp(U, M.y, s); }
     return { p, at, up: uni(U), fov: fv * 57.29578 * (1 + .03 * (1 - a)) };
