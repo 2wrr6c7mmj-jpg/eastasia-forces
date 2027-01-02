@@ -406,7 +406,7 @@ const UI = (() => {
 
   // ───────── 毎フレーム
   const sf = new THREE.Vector3(); function tick(dt) {
-    const stop = pause && mode === 'hud', slowK = mode === 'hud' && Battle.B ? Battle.tk : 1; W.hold = stop; W.step(stop ? 0 : dt * slowK); let sz = 130, f;
+    const stop = pause && mode === 'hud', slowK = mode === 'hud' && Battle.B ? Con.feed(Battle.B.ins) ? 1 : Battle.tk : 1; W.hold = stop; W.step(stop ? 0 : dt * slowK); let sz = 130, f;
     if (mode === 'hud') { if (!pause) { const kx = (K.d || K.ArrowRight ? 1 : 0) - (K.a || K.ArrowLeft ? 1 : 0), ky = (K.w || K.ArrowUp ? 1 : 0) - (K.s || K.ArrowDown ? 1 : 0); I.rud = clamp(kx || sv[0] * 1.15, -1, 1); const y = ky || (Math.abs(sv[1]) > .35 ? -sv[1] : 0); I.thr += y * dt * .8; Battle.B && Battle.B.adv0 ? safe(Battle.rush, radioStep) : safe(Battle.step, dt); } safe(hud, dt); if (Battle.P) { sz = Math.max(90, Battle.P.L * .58); f = Battle.P.s.root.position; const X = Battle.B && !Battle.B.cine && Battle.B.ins; if (X && X.o) { sf.set(X.o.x, 0, X.o.z); f = sf; sz = Math.max(90, (X.o.L || 130) * .58); } } }
     else if (mode === 'yard') { const q = Yard.step3(dt); if (!q) return void frames++; [f, sz] = q; }
     else if (demo) {
@@ -415,7 +415,7 @@ const UI = (() => {
       else seaShot(dt);
       f = demo.root.position; sz = 100; if (mode === 'dock') gauge();
     }
-    const X = mode === 'hud' && Battle.B && !Battle.B.cine && !Battle.B.over ? Battle.B.ins : null; if (X && (X.sc || X.dark && !(X.t < X.dk))) W.view(X.sc && X.sc(X), 0); else W.render(f, mode === 'hud' && !Battle.B?.cine ? Math.min(.45, hurtV * .6) : 0, sz); frames++;
+    const X = mode === 'hud' && Battle.B && !Battle.B.cine && !Battle.B.over ? Battle.B.ins : null, tv = Con.feed(X); if (tv) W.live(tv, f, sz, Sensor.calm < 1 ? .5 : 1); if (X && (X.sc || X.dark && !(X.t < X.dk))) W.view(X.sc && X.sc(X), 0); else W.render(f, mode === 'hud' && !Battle.B?.cine ? Math.min(.45, hurtV * .6) : 0, sz); frames++;
   }
   let t0 = 0, acc = 0, nf = 0, run = 1; function loop(t) { if (!run) return; requestAnimationFrame(loop);
     // 端末が 120 コマで回っていても、決めたコマ数までしか描かない。止まっている画面は、ほとんど描かない

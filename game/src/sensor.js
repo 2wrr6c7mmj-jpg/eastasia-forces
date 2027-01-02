@@ -1,7 +1,7 @@
 // センサーの映像と、戦闘指揮所の表示装置の絵を作る。協同攻撃の見せ場（film.js・coop.js）の間だけ、world.js の仕上げに代わって働く。
 // ir ：赤外線の映像。粗い解像度で熱さを描き（材質の側は world.js の uIR）、自動の露出、固定の雑音、走査線、信号の乱れを掛ける
 // snr：水中の音響の画像。明るさだけを使い、奥から手前へ走査して更新する
-// con：戦闘指揮所のコンソールの映像（console.js）に、にじみと粒を足す
+// con：戦闘指揮所のコンソール。描くのは console.js の Con.draw
 // crt：計器の画面。film.js の図を、残光・にじみ・走査線・ガラスの湾曲のある管面に映す
 // 字と印は、film.js が 1 枚の canvas（page）に描く。映像と同じ信号に載せるので、乱れも走査線も一緒に掛かる
 const Sensor = (() => {
@@ -61,7 +61,7 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     if (pt >= 1 / (s.hz || 15) - .002) { pt = 0; const g = sheet(w, h); g.globalAlpha = 1; g.clearRect(0, 0, w, h); draw(g); fresh = 1; }
   }
   function draw(sc, cam) {
-    const R = W.R, s = spec; R.getDrawingBufferSize(v2); const w = v2.x, h = v2.y, z = clamp((typeof s.z === 'function' ? s.z(s.t) : s.z || 0) + jolt, 0, 1), zz = z * calm; if (s.k === 'con') return desk(w, h, s, zz); if (s.k === 'crt') return tube(w, h, s, zz); vessels(w, h);
+    const R = W.R, s = spec; R.getDrawingBufferSize(v2); const w = v2.x, h = v2.y, z = clamp((typeof s.z === 'function' ? s.z(s.t) : s.z || 0) + jolt, 0, 1), zz = z * calm; if (s.k === 'con' && Con.draw(s, w, h, calm)) return; if (s.k === 'con' || s.k === 'crt') return tube(w, h, s, zz); vessels(w, h);
     const sn = s.k === 'snr'; if (sc && !s.hold) {
       const us = U.uScale.value; R.shadowMap.needsUpdate = false; U.uIR.value = sn ? 0 : 1; U.uScale.value = us * ir.height / h; const rain = W.rain && W.rain.visible ? W.rain : null; if (rain) rain.visible = false;
       try { R.setRenderTarget(ir); R.clear(); if (chk !== key) { chk = key; const gl = R.getContext(); dead = gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE; } R.render(sc, cam); } finally { U.uIR.value = 0; U.uScale.value = us; if (rain) rain.visible = true; }
@@ -69,14 +69,6 @@ vec2 k=v-.5;c*=1.-dot(k,k)*.62;c+=(1.-o)*vec3(.6,.95,.9)*exp(-abs(q.y)*2.5)*1.4*
     }
     if (!draw.e) return; const d = mB.uniforms.d.value; mB.uniforms.cut.value = sn ? 0 : .82; mB.uniforms.t.value = ir.texture; d.set(1 / b1.width, 0); go(mB, b1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = b1.texture; d.set(0, 1 / b1.height); go(mB, b2);
     uIr.t.value = ir.texture; uIr.b.value = b2.texture; uIr.h.value = texture(); uIr.e.value = draw.e.texture; uIr.rs.value.set(ir.width, ir.height); uIr.tm.value = t0 % 97; uIr.z.value = zz; uIr.bh.value = s.bh ? 1 : 0; uIr.snr.value = sn ? 1 : 0; uIr.asp.value = w / h; uIr.hot.value = hot; uIr.low.value = calm; uIr.fix.value = s.lost ? 1 : 0; go(mI, null);
-  }
-  // コンソールの映像：明るい所のにじみ、粒、周りの暗さを足す。映像と画面の縦横の比が違えば、はみ出す側を切る。横長の映像は、正面の画面が上にあるので、下を多めに切る
-  const mF = fsq({ t: val(null), b: val(null), sc: val(new T.Vector2()), rs: val(new T.Vector2()), tm: val(0), fade: val(1), low: val(1), up: val(0) }, 'uniform sampler2D t,b;uniform vec2 sc,rs;uniform float tm,fade,low,up;void main(){vec2 u=(v-.5)*sc+.5;u.y+=(1.-sc.y)*up;vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*.4;float n=H(floor(u*rs)+floor(tm*24.)*vec2(7.,13.));c+=(n-.5)*.055*(.4+.6*low);vec2 k=v-.5;c*=1.-dot(k,k)*.7;gl_FragColor=vec4(max(c,0.)*fade,1.);}');
-  let d1 = null, d2 = null, dk = '';
-  function desk(w, h, s, z) {
-    const t = Con.frame(w / h, s.t); if (!t) return tube(w, h, s, z); const { width: a, height: b } = t.image, k = a + 'x' + b, r = a / b / (w / h); if (k !== dk) { dk = k; for (const o of [d1, d2]) o && o.dispose(); d1 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); d2 = mk(a >> 2, b >> 2, { type: T.UnsignedByteType }); }
-    const d = mB.uniforms.d.value, u = mF.uniforms; mB.uniforms.cut.value = .5; mB.uniforms.t.value = t; d.set(1.5 / d1.width, 0); go(mB, d1); mB.uniforms.cut.value = 0; mB.uniforms.t.value = d1.texture; d.set(0, 1.5 / d1.height); go(mB, d2);
-    u.t.value = t; u.b.value = d2.texture; u.sc.value.set(Math.min(1, 1 / r), Math.min(1, r)); u.rs.value.set(a, b); u.up.value = a > b ? .35 : 0; u.tm.value = t0 % 97; u.fade.value = clamp(s.t / .22, 0, 1); u.low.value = calm; go(mF, null);
   }
   function tube(w, h, s, z) {
     const a = page.width, b = page.height, k = a + 'x' + b; if (k !== ck) { ck = k; for (const q of [...ph || [], c1, c2]) q && q.dispose(); ph = [mk(a, b, { type: T.UnsignedByteType }), mk(a, b, { type: T.UnsignedByteType })]; c1 = mk(a >> 1, b >> 1); c2 = mk(a >> 1, b >> 1); }
