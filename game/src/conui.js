@@ -85,7 +85,7 @@ const ConUI = (() => {
   }
   function clock() { const [x, y, w] = AT[5]; tx(clk(K.B.t), x + w / 2, y + 57, C.am, 54, 'center', 500); }
   // 1 つにまとめる。main 主画面、rest ほかの画面、page 素材が無い時に、主画面だけを全画面に出す
-  const set = (main, side, N) => ({ main(ctx, t, v, live, X) { open(ctx, MW, MH); tk++; main(t); fired(t, v, live, X, N[5]); }, rest(ctx, t) { open(ctx, SW, SH); side(t); keys(t, N); clock(); }, page(c, w, h, t) { const k = Math.min(w / MW, h / MH) * (w < h ? 1 : .98), q = c.getTransform(); const b = set.b ||= Object.assign(document.createElement('canvas'), { width: MW, height: MH }); this.main(b.getContext('2d'), t + Con.SCR[0], [0, 0, 1, 1], false, null); c.setTransform(q); c.fillStyle = '#03090d'; c.fillRect(0, 0, w, h); c.drawImage(b, (w - MW * k) / 2, (h - MH * k) / 2, MW * k, MH * k); } });
+  const set = (main, side, N) => ({ main(ctx, t, v, live, X) { open(ctx, MW, MH); tk++; main(t); fired(t, v, live, X, N[5]); }, rest(ctx, t) { open(ctx, SW, SH); side(t); keys(t, N); clock(); }, page(c, w, h, t) { const k = Math.min(w / MW, h / MH) * (w < h ? 1 : .98), q = c.getTransform(); const b = set.b ||= Object.assign(document.createElement('canvas'), { width: MW, height: MH }); Con.ring(t); this.main(b.getContext('2d'), t + Con.SCR[0], [0, 0, 1, 1], false, null); c.setTransform(q); c.fillStyle = '#03090d'; c.fillRect(0, 0, w, h); c.drawImage(b, (w - MW * k) / 2, (h - MH * k) / 2, MW * k, MH * k); } });
 
   // ───────── TOT：攻撃計画。各艦の発射時刻をずらし、全弾を同じ時刻に着ける
   function tot(R) {
