@@ -339,8 +339,8 @@ const PLAY = {
       const a = await p.ev(x); await act(); if (await p.ev(x) === a) throw new Error(`「${name}」の段で、枠の付いた物を使っても働かない`);
     }, push = (id, n) => press(p, id, n);
     await use(1, 'stk', '舵と速力', async () => { const h = await p.ev('[Battle.P.h,Battle.P.v]'), c = await p.run('T$.at', '#stk', .5); await p.finger('touchStart', c); await p.finger('touchMove', [c[0] + 40, c[1] - 45]); await go(5, 0); await p.finger('touchEnd'); const [a, b] = await p.ev('[Battle.P.h,Battle.P.v]'); if (!(a > h[0] + .05 && b > h[1] + 1)) throw new Error(`左スティックを右上へ倒しても、面舵と増速にならない（針路 ${(a - h[0]).toFixed(2)} rad、速力 ${(b - h[1]).toFixed(1)}）`); }, 'Battle.P.h');
-    // TOT を教える前の、まだ使えない間から、1 枚目の映像を裏で読んでいる
-    if (!await p.ev('!!Battle.B.M.quiet')) throw new Error('作戦 1 の初めから、協同攻撃が使えてしまう'); await p.until('Con.ready(innerWidth/innerHeight)', 'TOT を教える前の、コンソールの映像', 90);
+    // TOT を教える前の、まだ使えない間から、1 枚目のコンソールの素材を、ゲームが自分で裏で読む。絵は戦闘の 1 コマごとに 1 枚ずつ GPU へ上がるので、待つ間も時間を進める（試験から Con.want を呼ぶと、ゲームが読んでいる事の確かめにならない）
+    if (!await p.ev('!!Battle.B.M.quiet')) throw new Error('作戦 1 の初めから、協同攻撃が使えてしまう'); await p.until(`(T$.pass(.05,()=>{${keep}}),Con.ready(innerWidth/innerHeight))`, 'TOT を教える前の、コンソールの素材', 90);
     await use(2, 'fG', '主砲', () => push('fG', 80), 'Battle.B.shot'); await use(3, 'fM', '対艦誘導弾', () => push('fM', 40), 'Battle.P.ml');
     await use(4, 'fM', '対空誘導弾', async () => { if (!await go(20, "Battle.B.inb.length&&/対空/.test(document.getElementById('fM').textContent)")) throw new Error('敵の誘導弾が来ても、ボタンが「対空誘導弾」に替わらない'); await push('fM', 20); }, 'Battle.P.ml');
     await use(5, 'fS', 'TOT', () => push('fS', 1), "Battle.B.SP?Battle.B.SP.k:''"); if (await p.run(() => { T$.pic(8); return Battle.B.ins?.sp?.k; }) !== 'con') throw new Error('初めての TOT で、コンソールの映像が出ない');
