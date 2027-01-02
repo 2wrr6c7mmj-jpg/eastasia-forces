@@ -2,7 +2,7 @@
 // 灯りが点く → 画面が立ち上がる → 照合・海図・目標・諸元（画面の中身は conui.js）→ 発射 → 主画面に開いた次のカットの映像へ飛び込む。
 // 絵は、前もって描いた静止画を、光の組ごとに足し合わせて作る：amb 常夜灯、btn 照光ボタン、scr 主画面の光、sub ほかの画面の光、alm 赤い警報灯、fire 発射ボタン。
 // それを、同じ寸法の面へ、描いた時と同じ位置から映し込む。だから、灯りも画面の中身も目の位置も、その場で動かせる。形も刻印も架空の物で、実在の装置の写しではない。
-// 素材は m/con-l.bin（横長の画面）と m/con-p.bin（縦長の画面）。画面の向きに合う方だけを読む。
+// 素材は m/con-l.bin（横長の画面）と m/con-p.bin（縦長の画面）。画面の向きに合う方だけを読み、端末を回したら、使わなくなった方を捨てる。
 // 中身：ファイルの数、それぞれの大きさ（4 バイトで、下の桁から）、続けて JSON（目の位置・画角・明るさの倍率・面）と WebP。明るさは平方根で詰めてある
 const Con = (() => {
   // 時刻（秒）。KEY 灯り、SCR 画面の点く時（主・左・右・下・時計）、CHK 照合、MAP 海図、NET 僚艦の接続、AIM 枠が締まり始める、SET 枠が止まる、OK 用意よし、GO 発射、WIN 窓が開く、DIVE 飛び込み始める、T 終わり
@@ -13,12 +13,13 @@ const Con = (() => {
   const B = {}, miss = {}, side = a => a < 1 ? 'p' : 'l', ready = a => !!B[side(a)]?.up;
   // 裏で読み、絵を開いて、1 回に 1 枚ずつ GPU へ上げる（戦闘の絵が引っかからないように）。読めなければ、20 秒置いて、1 つの戦闘で 3 回まで読む
   function want(a = VW() / VH()) {
-    const k = side(a), h = B[k]; if (h) { if (h.ok && !h.up) lift(h); return; } const q = B[k] = { im: [] };
+    const k = side(a), h = B[k]; if (h) { if (h.up) drop(k === 'p' ? 'l' : 'p'); else if (h.ok) lift(h); return; } const q = B[k] = { im: [] };
     fetch(asset(`m/con-${k}.bin`)).then(r => { if (!r.ok) throw Error(`con-${k}：${r.status}`); return r.arrayBuffer(); }).then(b => {
       const d = new DataView(b), n = d.getUint32(0, true), L = []; let p = 4 + n * 4; for (let i = 0; i < n; i++) { const l = d.getUint32(4 + i * 4, true); L.push(new Uint8Array(b, p, l)); p += l; } if (p !== b.byteLength) throw Error(`con-${k}：長さが合わない`);
       q.js = JSON.parse(new TextDecoder().decode(L[0])); return Promise.all(q.js.im.map((_, i) => createImageBitmap(new Blob([L[i + 1]], { type: 'image/webp' })).then(m => { q.im[i] = m; })));
     }).then(() => { q.ok = 1; }).catch(e => { console.warn(e); miss[k] = (miss[k] || 0) + 1; if (miss[k] < 3) setTimeout(() => { if (B[k] === q) delete B[k]; }, 2e4); });
   }
+  const drop = k => { const q = B[k]; if (!q || !q.up) return; delete B[k]; for (const n of ['amb', 'btn', 'g', 'geo']) q[n].dispose(); };
   // 次の戦闘では、3 回読めずにやめた方をまた読む（読み直しの途中の物は、そのまま待つ）
   const fresh = () => { for (const k in miss) { if (miss[k] > 2) delete B[k]; delete miss[k]; } };
 
@@ -27,8 +28,8 @@ const Con = (() => {
   function face(js) { const q = js.q.find(v => v[0] === 1).slice(1).map(v => v / 1e4), p = [0, 1, 2, 3].map(i => q.slice(i * 3, i * 3 + 3)), x = sub(p[1], p[0]), y = sub(p[3], p[0]), X = uni(x), Y = uni(y); return { c: add(add(p[0], x, .5), y, .5), x: X, y: Y, n: [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]], w: len(x), h: len(y) }; }
   // 窓：画面と同じ縦横の比で、主画面の中に開く。返すのは、主画面に対する割合（左・下・右・上）
   function win(M, r) { const h = Math.min(M.h * .9, M.w * .94 / r), w = h * r; return [.5 - w / M.w / 2, .5 - h / M.h / 2, .5 + w / M.w / 2, .5 + h / M.h / 2]; }
-  // 縦の画角：縦長の画面では主画面の幅が、横長の画面では操作盤までの高さが収まる。とても横に長い画面では、絵の左右が足りなくならないように狭める
-  const fovOf = r => r < 1 ? 2 * Math.atan(.2936 / r) : 2 * Math.atan(Math.min(.43, .79 / r));
+  // 縦の画角：縦長の画面では主画面の幅が、横長の画面では操作盤までの高さが収まる。とても横に長い画面と、とても縦に長い画面では、絵の端が足りなくならないように狭める（主画面の左右の縁が、少し切れる）
+  const fovOf = r => r < 1 ? 2 * Math.atan(.2936 / Math.max(r, .46)) : 2 * Math.atan(Math.min(.43, .79 / r));
   // t 秒の目の位置・見る点・上の向き。初めは手元を見ていて、目を上げながら前へ寄り、最後は窓の四隅が画面の四隅に重なる所まで飛び込む。「視差効果を減らす」の時（calm が 1 より小さい）は飛び込まず、draw が窓の映像へ溶かして替える
   function pose(js, t, r, calm = 1) {
     const M = js.M ||= face(js), fv = fovOf(r), v = win(M, r), a = out(t / .62), b = sm(.3, GO, t), D0 = len(sub(M.c, js.eye)), d = uni(js.dir), rt = uni([-d[2], 0, d[0]]), up = [0, 1, 0], ta = clamp((r - .4) / .12, 0, 1); // ta：とても縦に長い画面では、絵の上下に余りが無いので、目の上げ下げを小さくする
@@ -92,17 +93,19 @@ vec3 B=texture2D(b,v).rgb,C=texture2D(b2,v).rgb;c=mix(c,C*1.05,soft);c+=B*.16+C*
   // s：いまのカット（X）と時刻。描けなければ false
   function draw(s, w, h, calm) {
     const r = w / h, fit = B[side(r)], q = fit && fit.up ? fit : Object.values(B).find(v => v.up); if (!q) { want(r); return false; } if (!fit || !fit.up) want(r); const R = W.R, o = rig(), u = o.u, t = Math.min(s.t, T - .001), v = win(q.js.M, r), X = s.X; ring(s.t);
-    const k = w + 'x' + h; if (k !== o.key) { o.key = k; for (const n of ['rt', 'b1', 'b2', 'c1', 'c2', 'tv']) o[n]?.dispose(); const mk = (a, b, e) => new THREE.WebGLRenderTarget(Math.max(2, a), Math.max(2, b), { type: W.HF, depthBuffer: false, generateMipmaps: false, ...e }); o.rt = mk(w, h, { depthBuffer: true, samples: 4 }); o.b1 = mk(w >> 2, h >> 2); o.b2 = mk(w >> 2, h >> 2); o.c1 = mk(w >> 4, h >> 4); o.c2 = mk(w >> 4, h >> 4); o.tv = mk(w * .75 | 0, h * .75 | 0, { type: THREE.UnsignedByteType, depthBuffer: false }); u.tL.value = o.tv.texture; }
+    const k = [w, h, W.aa].join('x'); if (k !== o.key) { o.key = k; rest(); const mk = (a, b, e) => new THREE.WebGLRenderTarget(Math.max(2, a), Math.max(2, b), { type: W.HF, depthBuffer: false, generateMipmaps: false, ...e }); o.rt = mk(w, h, { depthBuffer: true, samples: W.aa }); o.b1 = mk(w >> 2, h >> 2); o.b2 = mk(w >> 2, h >> 2); o.c1 = mk(w >> 4, h >> 4); o.c2 = mk(w >> 4, h >> 4); o.tv = mk(w * .75 | 0, h * .75 | 0, { type: THREE.UnsignedByteType, depthBuffer: false }); u.tL.value = o.tv.texture; }
     // 画面の中身は 1 秒に 30 回描く
     if (s.t < o.ut || s.t - o.ut >= 1 / 30 - .004) { o.ut = s.t; X.o2.main(o.A.g, t, v, live(X, s.t), X); X.o2.rest(o.P.g, t); o.A.x.needsUpdate = o.P.x.needsUpdate = true; }
     if (o.q !== q) { o.q = q; o.m1.geometry = q.geo; u.tA.value = q.amb; u.tD.value = q.btn; u.tG.value = q.g.texture; u.uB.value.copy(q.B); u.kA.value = q.js.k.amb; u.kD.value = q.js.k.btn; u.kG.value.set(q.js.k.scr, q.js.k.sub, q.js.k.alm, q.js.k.fire); }
-    light(t, u, calm); u.asp.value = r; u.wn.value.set(...v); u.wo.value = live(X, s.t) ? out((t - WIN) / .1) : 0; const d = sm(DIVE, T, t); u.lc.value = 1 - sm(.1, .6, d); u.br.value.set(1.15 + .5 * sm(0, .05, t - GO) * Math.exp(-Math.max(0, t - GO) * 7), 1.05);
+    light(t, u, calm); u.asp.value = r; u.wn.value.set(...v); u.wo.value = live(X, s.t) ? out((t - WIN) / .1) : 0; const d = sm(DIVE, T, t); u.lc.value = 1 - sm(.1, .6, d); u.br.value.set(1.15 + .5 * sm(0, .05, t - GO) * Math.exp(-Math.max(0, t - GO) * 7) * calm, 1.05);
     const e = pose(q.js, t, r, calm), c = o.C1; c.fov = e.fov; c.aspect = r; c.updateProjectionMatrix(); c.position.set(...e.p); c.up.set(...e.up); c.lookAt(...e.at); c.updateMatrixWorld(); const sh = R.shadowMap.needsUpdate; R.setRenderTarget(o.rt); R.clear(); R.render(o.S1, c); R.shadowMap.needsUpdate = sh;
     const bu = o.bl.uniforms, blur = (a, p, n, cut) => { bu.cut.value = cut; bu.t.value = a; bu.d.value.set(1 / p.width, 0); o.go(o.bl, p); bu.cut.value = 0; bu.t.value = p.texture; bu.d.value.set(0, 1 / n.height); o.go(o.bl, n); }; blur(o.rt.texture, o.b1, o.b2, .18); blur(o.b2.texture, o.c1, o.c2, 0);
     const f = o.fin.uniforms; f.t.value = o.rt.texture; f.b.value = o.b2.texture; f.b2.value = o.c2.texture; f.l.value = o.tv.texture; f.ex.value = 2.3; f.rb.value = .34 * sm(.05, .55, d) * (1 - sm(.8, 1, d)) * calm; f.ca.value = (.02 * Math.exp(-Math.abs(t - GO) * 14) * (t > GO) + .012 * sm(0, .5, d) * (1 - sm(.8, 1, d))) * calm; f.di.value = live(X, s.t) ? calm < 1 ? sm(DIVE, DIVE + .3, t) : sm(T - .085, T - .015, t) : 0; f.tm.value = s.t; f.soft.value = .55 * (1 - sm(.1, .5, t)) * calm; f.fade.value = sm(0, .12, t) * (live(X, s.t) ? 1 : 1 - sm(T - .12, T - .01, t)); f.fl.value = .06 * Math.exp(-Math.max(0, t - GO) * 30) * (t > GO) * calm; /* 発射の瞬間の光。強くすると、室内が白く飛んで、赤へ替わる所が見えない（主画面の光り方は ConUI.fired） */ f.rs.value.set(w * .7 | 0, h * .7 | 0); o.go(o.fin, null); return true;
   }
+  // 画面の大きさの描画先を捨てる。1 枚目が終わったら呼び、スマホの GPU の空きを戦闘に残す（次に描く時に、three.js が作り直す）
+  const rest = () => { if (G) for (const n of ['rt', 'b1', 'b2', 'c1', 'c2', 'tv']) G[n]?.dispose(); };
   // 窓に映す、次のカットの映像があるか。あれば、その間だけ、ui.js が先に o.tv へ描く（W.live）
   const live = (X, t) => !!(X && X.nx && X.nx.sn && X.nx.sn.k === 'vis') && t > WIN - .05;
   const feed = X => X && X.con && X.sp && X.sp.k === 'con' && G && G.tv && live(X, X.t - (X.dk || 0)) ? G.tv : null;
-  return { want, fresh, ready, draw, feed, ring, pose, win, fovOf, face, T, GO, WIN, DIVE, KEY, SCR, CHK, MAP, NET, AIM, SET, OK, get q() { return G && G.q; } };
+  return { want, fresh, ready, draw, feed, rest, get any() { return Object.values(B).some(v => v.up); }, ring, pose, win, fovOf, face, T, GO, WIN, DIVE, KEY, SCR, CHK, MAP, NET, AIM, SET, OK, get q() { return G && G.q; } };
 })();

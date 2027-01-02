@@ -62,7 +62,7 @@ const ConUI = (() => {
   // 発射の後：赤い縁と、次のカットの映像の窓
   function fired(t, v, live, X, n) {
     const f = t - Con.GO; if (f < 0) return; const k = Math.exp(-f * 24), x0 = v[0] * MW, x1 = v[2] * MW, y0 = (1 - v[3]) * MH, y1 = (1 - v[1]) * MH, u = live ? out((t - Con.WIN) / .1) : 0; g.globalAlpha = .55; bx(0, 52, MW, MH - 52, '#050102'); g.globalAlpha = 1; g.strokeStyle = C.rd; g.lineWidth = 10; g.strokeRect(5, 57, MW - 10, MH - 62);
-    g.font = F(190, 500); g.textAlign = 'center'; g.fillStyle = C.rd; g.globalAlpha = clamp(f / .03, 0, 1) * (1 - u); g.fillText(n[0], MW / 2 - 130, 470); g.fillText(n[1], MW / 2 + 130, 470); g.globalAlpha = 1; if (k > .05) { g.globalAlpha = k * .55; bx(0, 0, MW, MH, '#ffe2d8'); g.globalAlpha = 1; }
+    g.font = F(190, 500); g.textAlign = 'center'; g.fillStyle = C.rd; g.globalAlpha = clamp(f / .03, 0, 1) * (1 - u); g.fillText(n[0], MW / 2 - 130, 470); g.fillText(n[1], MW / 2 + 130, 470); g.globalAlpha = 1; if (k > .05) { g.globalAlpha = k * .55 * Sensor.calm; bx(0, 0, MW, MH, '#ffe2d8'); g.globalAlpha = 1; }
     if (!live) return; const h = (y1 - y0) * u, m = (y0 + y1) / 2; bx(x0, m - h / 2, x1 - x0, h, '#000'); if (u > .9) Film.inset(g, x0, y0, x1 - x0, y1 - y0, X.nx); g.strokeStyle = '#fff'; g.lineWidth = 3; g.globalAlpha = 1 - sm(Con.DIVE + .2, Con.T, t); g.strokeRect(x0, m - h / 2, x1 - x0, h); g.globalAlpha = 1;
   }
 

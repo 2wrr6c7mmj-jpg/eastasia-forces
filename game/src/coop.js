@@ -84,8 +84,8 @@ const Coop = (() => {
 
   // ───────── 始める時
   // 1 枚目は、戦闘指揮所のコンソール（console.js）。o2 はその画面の中身（conui.js）。素材をまだ読めていなければ、代わりに主画面だけを全画面に出す。.15 は、暗くして切り替える間（dk）。
-  // 次のカットがふつうの映像なら、その始まりのカメラを先に置いておく。主画面に開いた窓にそれが映り、そこへ飛び込むと、そのまま次のカットになる。入りの乱れ（jolt）は、次のカットへ持ち越さない
-  const T1 = Con.T + .15, K1 = .1225 / T1, next = X => X.nx?.sn?.k === 'vis' ? X.nx : null, brief = o2 => cut(T1, 1, (q, l, u, X) => { const n = next(X); if (n) { n.f(q, l, 0, n); X.m = n.m; X.o = n.o; } }, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; }, off: () => { W.jolt = 0; } });
+  // 次のカットがふつうの映像なら、その始まりのカメラを先に置いておく。主画面に開いた窓にそれが映り、そこへ飛び込むと、そのまま次のカットになる。暗くなる前（dk の間）は動かさない（いまの戦闘の絵が乱れて、暗くなる）。入りの乱れ（jolt）は、次のカットへ持ち越さない
+  const T1 = Con.T + .15, K1 = .1225 / T1, next = X => X.nx?.sn?.k === 'vis' ? X.nx : null, brief = o2 => cut(T1, 1, (q, l, u, X) => { const n = next(X); if (n && !(X.t < X.dk)) { n.f(q, l, 0, n); X.m = n.m; X.o = n.o; } }, { k: K1, dark: 1, dk: .15, o2, con: 1, on: () => { W.jolt = Sensor.calm; }, off: () => { W.jolt = 0; Con.rest(); } });
   // 呼び方：何々級 → 敵巡洋艦、連邦の何々・敵の何々 → 敵何々、名前だけの物（敵司令駆逐艦、砲台など）→ そのまま
   const call = g => { const n = g.n || '敵艦'; return g.k === 'p' ? g.n || '弱点' : /級/.test(n) ? '敵' + n.split('級').pop().replace(/^改/, '') : /^(連邦|敵)の/.test(n) ? '敵' + n.replace(/^(連邦|敵)の/, '') : n; };
   const RUN = {

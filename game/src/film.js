@@ -82,7 +82,7 @@ const Film = (() => {
     const q = X && (X.o2 ? X.sp ||= { k: Con.ready(w / h) ? 'con' : 'crt', hz: 24, X } : X.sn), go = q && !(X.t < X.dk), vis = go && q.k === 'vis'; W.film = vis ? Sensor.calm < 1 ? .5 : 1 : 0; if (go && X.o2) q.on = clamp((X.t - (X.dk || 0)) / .24, 0, 1);
     // コンソールの主画面へ飛び込み終わる所で、次のカットの字を重ね始める
     const nx = go && X.o2 && q.k === 'con' && X.t - (X.dk || 0) > Con.T - .05 && X.nx?.sn?.k === 'vis' ? X.nx : null;
-    Sensor.set(go && !vis ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con') return; if (X.o2) X.o2.page(c, w, h, X.t - (X.dk || 0)); else { W.cam.updateMatrixWorld(); osd(X, q); } });
+    Sensor.set(go && !vis ? q : null, w, h, dt, c => { g = c; c.textBaseline = 'alphabetic'; c.lineJoin = 'miter'; c.setLineDash([]); if (q.k === 'con' && Con.any) return; /* コンソールの途中で素材が消えたら（GPU の中身が失われた時など）、読み直すまで、代わりの画面の中身を描く */ if (X.o2) X.o2.page(c, w, h, X.t - (X.dk || 0)); else { W.cam.updateMatrixWorld(); osd(X, q); } });
     if (res && X) { res.t -= dt; res.u += dt; if (res.t <= 0) res = null; }
     const on = vis || nx || !X && (fl > .01 || !!res); if (cv.hidden === on) cv.hidden = !on; if (!on) { fl = 0; return; }
     const r = Math.min(devicePixelRatio || 1, S.gq ? 2 : 1.5), a = Math.round(w * r), b = Math.round(h * r); if (cv.width !== a) cv.width = a; if (cv.height !== b) cv.height = b; g = cg ||= cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.textBaseline = 'alphabetic'; g.lineJoin = 'miter'; g.globalAlpha = 1; g.setLineDash([]);

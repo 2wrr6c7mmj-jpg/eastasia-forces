@@ -29,7 +29,7 @@ test('時刻は、灯り → 画面 → 照合 → 海図 → 僚艦 → 枠 →
 });
 
 test('飛び込みの終わりで、窓の四隅が画面の四隅に重なる', () => {
-  for (const r of [.46, TALL, .58, .75, 1.33, WIDE, 2.17]) {
+  for (const r of [.4, .43, .46, TALL, .58, .75, 1.33, WIDE, 2.17]) {
     const js = json(r < 1 ? 'p' : 'l'), M = C.face(js), v = C.win(M, r), e = C.pose(js, C.T, r, 1), E = eye([...e.p], [...e.at], [...e.up], e.fov, r); assert.ok(v.every(n => n >= 0 && n <= 1), `${r}：窓が主画面からはみ出す`);
     for (const [i, j, x, y] of [[0, 1, -1, -1], [2, 1, 1, -1], [2, 3, 1, 1], [0, 3, -1, 1]]) { const q = [0, 1, 2].map(n => M.c[n] + M.x[n] * (v[i] - .5) * M.w + M.y[n] * (v[j] - .5) * M.h), s = put(E, q); assert.ok(Math.hypot(s[0] - x, s[1] - y) < .012, `${r}：隅が ${s.slice(0, 2).map(n => n.toFixed(3))}（${x},${y} のはず）`); }
   }
@@ -45,7 +45,7 @@ test('端末が「視差効果を減らす」の時は、主画面へ飛び込�
 
 test('灯りが点いてから飛び込むまで、絵の無い所が見えない', () => {
   // 画面の端を通る線が当たる面を探し、そこが、描いた絵の中に入っているかを見る
-  for (const r of [.46, TALL, .75, 1.33, WIDE, 2.17]) {
+  for (const r of [.4, .43, .46, TALL, .75, 1.33, WIDE, 2.17]) {
     const js = json(r < 1 ? 'p' : 'l'), Q = faces(js), B = eye(js.eye, js.eye.map((v, i) => v + js.dir[i]), [0, 1, 0], js.fov, js.asp); let worst = 0, hole = 0;
     for (let t = .15; t < C.DIVE; t += .15) { const c = C.pose(js, t, r, 1), E = eye([...c.p], [...c.at], [...c.up], c.fov, r);
       for (let i = 0; i <= 12; i++) for (const [x, y] of [[-1 + i / 6, -1], [-1 + i / 6, 1], [-1, -1 + i / 6], [1, -1 + i / 6]]) {
